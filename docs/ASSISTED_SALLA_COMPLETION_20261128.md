@@ -53,6 +53,12 @@ acceptance documents were read; this checkpoint records this work explicitly.
 6. The private shipping request suppresses only its HTTPX URL log records,
    using task-local context. This prevents postal-code query leakage while
    preserving ordinary/concurrent request logs and resetting on error/cancel.
+7. Existing signed checkout reads now optionally report a verified online
+   payment state (`pending`, `paid`, `partial`) after the exact canonical
+   order identity, SAR total, payment method, paid amount and collection/status
+   agree. Contradictory/missing evidence and bank transfers emit no such
+   assertion. Paid/partial responses include no checkout link; this is a
+   read-only conversation fact and never records or approves a payment.
 
 The bank pipeline still creates `pending_payment`, then verifies the exact
 active custom status **بإنتظار المراجعة**. A shared `under_review` slug or
@@ -63,7 +69,7 @@ No new path confirms paid state, writes GL/Qoyod or enables fulfillment.
 
 - Python 3.13 task venv; no network/provider calls in tests:
   `PYTHONPATH=backend python -m pytest --noconftest backend/tests/test_salla_order_creation_*.py -q`
-  — **640 passed**.
+  — **658 passed** (including 18 payment-follow-up cases).
 - Isolated actual canonical mapper:
   `PYTHONPATH=backend python backend/tests/run_assisted_salla_mapper_tests.py`
   — **24 passed**.

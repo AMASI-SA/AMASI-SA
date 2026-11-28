@@ -125,6 +125,42 @@ def _not_ready(state: str, *, salla_order_id: int | None = None,
     }
 
 
+def _online_payment_evidence(order: Any) -> dict:
+    """Read-only payment speech evidence, never a payment/accounting write.
+
+    Caller has already matched the original order ID/reference and intent.
+    A receipt, outgoing link or customer click cannot populate these fields.
+    Require consistent canonical method, currency, amount and collection state;
+    bank transfers and conflicting/partial metadata never imply a paid order.
+    """
+    payment, totals = getattr(order, "payment", None), getattr(order, "totals", None)
+    if payment is None or totals is None:
+        return {}
+    methods = {_status(getattr(payment, "method", None)),
+               _status(getattr(payment, "method_native", None))} - {""}
+    if not methods or not methods.issubset({"mada", "card", "credit card"}):
+        return {}
+    if _status(getattr(order, "status", None)) in {"cancelled", "canceled", "refunded"}:
+        return {}
+    total, paid = _money(getattr(totals, "total", None)), _money(getattr(payment, "paid_amount", None))
+    if (str(getattr(totals, "currency", "")).upper() != "SAR"
+            or total is None or total <= 0 or paid is None or not 0 <= paid <= total):
+        return {}
+    status, collected = _status(getattr(payment, "status", None)), _status(getattr(payment, "collection_status", None))
+    state = None
+    if paid == total and status == "paid" and collected == "paid":
+        state = "paid"
+    elif 0 < paid < total and collected == "partial" and status in {
+        "pending payment", "waiting payment", "partially paid", "partial", "unpaid",
+    }:
+        state = "partial"
+    elif paid == 0 and collected == "unpaid" and status in {
+        "pending payment", "waiting payment", "pending", "unpaid",
+    }:
+        state = "pending"
+    return {"payment_state": state, "payment_state_verified": True} if state else {}
+
+
 async def resolve_synced_checkout(
     db: Any, *,
     owner_id: str,
@@ -212,13 +248,14 @@ async def resolve_synced_checkout(
     ):
         return _not_ready("synced_order_identity_mismatch", salla_order_id=order_id,
                           reference_id=ref_id)
+    payment_evidence = _online_payment_evidence(order)
     status = _status(getattr(order, "status", "")) or _status(
         getattr(order, "status_native", "")
     )
     native_status = _status(getattr(order, "status_native", ""))
     if status not in ALLOWED_STATUS and native_status not in ALLOWED_STATUS:
-        return _not_ready("order_not_waiting_for_payment", salla_order_id=order_id,
-                          reference_id=ref_id)
+        return {**_not_ready("order_not_waiting_for_payment", salla_order_id=order_id,
+                            reference_id=ref_id), **payment_evidence}
 
     payment = getattr(order, "payment", None)
     totals = getattr(order, "totals", None)
@@ -228,8 +265,8 @@ async def resolve_synced_checkout(
     if (_status(getattr(payment, "status", "")) in (
             "paid", "refunded", "cancelled", "partially paid") or
             getattr(payment, "collection_status", None) in ("paid", "partial")):
-        return _not_ready("not_an_unpaid_order", salla_order_id=order_id,
-                          reference_id=ref_id)
+        return {**_not_ready("not_an_unpaid_order", salla_order_id=order_id,
+                            reference_id=ref_id), **payment_evidence}
     paid = _money(getattr(payment, "paid_amount", None))
     total = _money(getattr(totals, "total", None))
     if (paid is None or paid != 0 or total is None or
@@ -249,8 +286,8 @@ async def resolve_synced_checkout(
         getattr(payment, "checkout_url", None), allowed_hosts,
     )
     if not url:
-        return _not_ready("waiting_for_verified_mezan_checkout_url",
-                          salla_order_id=order_id, reference_id=ref_id)
+        return {**_not_ready("waiting_for_verified_mezan_checkout_url",
+                            salla_order_id=order_id, reference_id=ref_id), **payment_evidence}
     return {
         "state": "ready",
         "salla_order_id": order_id,
@@ -259,4 +296,5 @@ async def resolve_synced_checkout(
         "pricing_mode": pricing_mode,
         "checkout_url": url,
         "amount_verified": True,
+        **payment_evidence,
     }
