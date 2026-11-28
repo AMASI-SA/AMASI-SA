@@ -1,10 +1,12 @@
 {
   "task_id": "OP-BALANCES-LOAD-20261128",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-balances-release-v5-20261128",
+  "branch": "codex/operational-balances-release-evidence-20261128",
+  "source_branch": "codex/operational-balances-release-v5-20261128",
+  "source_sha": "bcc7cd48593eeb50cc9ac5f0c6732a4516e92c9f",
   "base_sha": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "implementation_commit": "6d36a5dfea70f412aa01b92a8eb87ed879fbda37",
-  "status": "Shared Release Guard inactive; current-base source candidate ready for fresh integrated CI and governed build",
+  "status": "Evidence checkpoint: governed source A build passed; fresh Backend CI pending; not deployable yet",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -42,7 +44,7 @@
   },
   "authorization": "User explicitly authorized completion, merge and production publication on 2026-11-28",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
-  "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pulls?q=is%3Apr+head%3Acodex%2Foperational-balances-loading-20261128",
+  "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2202",
   "next_safe_action": "Open the current-base source candidate PR; run fresh integrated checks and governed source A build, freeze intent-only B, complete exact-B adapter checks, then recheck shared status before merge/update and prepare/prepublish/publish/verify3.",
   "production_changed": false,
   "release_guard_lease_created": false,
@@ -63,9 +65,26 @@
     "shared_app_guard": "Actual Emergent /app command python scripts/production_release_guard.py status returned active=false on 2026-11-28 before any release rehearsal or /app change",
     "shared_app_head_observed": "6116371c13c1cad9e244b184966574980c34a5e8",
     "shared_app_unrelated_files": "Untracked pre-existing Emergent/testing/release-preserved/helper files observed and preserved; no tracked changes reported",
-    "governed_rehearsal": "Not started",
-    "intent": "Not frozen",
+    "governed_source_build": {
+      "run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46180951771",
+      "result": "success",
+      "candidate_artifact_id": 15277773234,
+      "archive_sha256": "09b7a0530f0786dc8f6e5cb089092283b174e15e9a31c3e09bee272ed7c5e808",
+      "intent_sha256": "9664d334e5645a85c3aa42a5ac43755f12ff742505b6d99b0bd7869ef7203a80",
+      "runtime_release_id": "rg5-2530578d2ce0fd1564b3d04b2f84e60f95b586fbb28e13adc5202260dd9bb125",
+      "validation": "Official load_candidate_release_intent succeeded in Linux CI; local archive digest and source A/base J matched"
+    },
+    "governed_rehearsal": "Exact-B and actual shared /app adapter pending",
+    "intent": "Candidate saved and digest verified; not committed as B yet",
     "publication": "Not started"
   },
-  "verification_applies_to": "Historical source 36ced2d3003f5d928a481a4dfdc5843cbb1bf9f7 unless explicitly marked fresh"
+  "fresh_A_verification": {
+    "release_readiness": "Four applicable jobs passed; source-A adapter rehearsal conditionally skipped until B",
+    "frontend_and_browser": "Operational Frontend and browser/mobile/visibility acceptance passed",
+    "worker_isolation": "passed",
+    "backend": "Operational contracts in progress; final result pending",
+    "local_environment": "Mongo could not start because C was full; no tests ran. Windows candidate validation rejected filesystem mode 0666; Linux validation remains authoritative."
+  },
+  "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
+  "verification_applies_to": "Fresh A evidence applies to bcc7cd48593eeb50cc9ac5f0c6732a4516e92c9f; earlier test counts remain historical"
 }
