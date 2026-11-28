@@ -3,7 +3,8 @@ import hashlib
 import hmac
 import json
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -242,18 +243,60 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
             {"order_number":"301153283"},{"order_number":"301153284"},
             {"order_number":"301153285"},
         ])
-        results=await MongoSenderOrderNumbers(collection)(
-            user_id="synthetic-owner",normalized_mobile=PHONE,
-        )
+        results=await MongoSenderOrderNumbers(
+            collection,now_fn=lambda:NOW
+        )(user_id="synthetic-owner",normalized_mobile=PHONE)
         self.assertEqual(results,[
             "301153281","301153282","301153283","301153284",
         ])
         self.assertEqual(collection.query["user_id"],"synthetic-owner")
         self.assertIn("customer_mobile",str(collection.query))
         self.assertNotIn("email",str(collection.query))
+        today=datetime.fromtimestamp(NOW,ZoneInfo("Asia/Riyadh")).date()
+        self.assertEqual(collection.query["order_date"],{
+            "$gte":(today-timedelta(days=15)).isoformat(),
+            "$lt":(today+timedelta(days=1)).isoformat(),
+        })
         self.assertEqual(collection.projection,{"_id":0,"order_number":1})
         self.assertEqual(collection.cursor.limited,MAX_CANDIDATES)
         self.assertEqual(collection.cursor.max_duration_ms,1500)
+
+    async def test_automatic_search_does_not_include_older_orders(self):
+        """Only the 15-day window is in Mongo query; known IDs use other route."""
+        today=datetime.fromtimestamp(NOW,ZoneInfo("Asia/Riyadh")).date()
+        boundary=(today-timedelta(days=15)).isoformat()
+        older=(today-timedelta(days=16)).isoformat()
+        class DateAwareCollection(FakeCollection):
+            def find(self,query,projection):
+                self.query=query
+                self.projection=projection
+                low=query["order_date"]["$gte"]
+                high=query["order_date"]["$lt"]
+                rows=[{"order_number":row["order_number"]}
+                      for row in self.rows
+                      if low<=row["order_date"]<high]
+                self.cursor=FakeCursor(rows)
+                return self.cursor
+        rows=[
+            {"order_number":"301153281","order_date":older},
+            {"order_number":"301153282","order_date":boundary},
+            {"order_number":"301153283","order_date":today.isoformat()},
+        ]
+        db=DateAwareCollection(rows)
+        result=await MongoSenderOrderNumbers(
+            db,now_fn=lambda:NOW
+        )(user_id="synthetic-owner",normalized_mobile=PHONE)
+        self.assertEqual(result,["301153282","301153283"])
+        self.assertEqual(db.query["order_date"]["$gte"],boundary)
+        self.assertEqual(db.query["order_date"]["$lt"],
+                         (today+timedelta(days=1)).isoformat())
+
+    async def test_invalid_clock_never_scans_orders(self):
+        db=FakeCollection([])
+        with self.assertRaises(ValueError):
+            await MongoSenderOrderNumbers(db,now_fn=lambda:None)(
+                user_id="synthetic-owner",normalized_mobile=PHONE)
+        self.assertIsNone(db.query)
 
     async def test_phone_and_candidate_validation(self):
         for phone in ("wrong","0550000001","",None):
