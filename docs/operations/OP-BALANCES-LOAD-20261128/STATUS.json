@@ -1,10 +1,10 @@
 {
   "task_id": "OP-BALANCES-LOAD-20261128",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-balances-loading-20261128",
-  "base_sha": "6116371c13c1cad9e244b184966574980c34a5e8",
-  "implementation_commit": "e9b73031138e147efa4a7bf71e1b1e9ca5bb6f4f",
-  "status": "Implemented; independent Linux checks and reviewer decision are recorded on the pull request",
+  "branch": "codex/operational-balances-release-v5-20261128",
+  "base_sha": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
+  "implementation_commit": "6d36a5dfea70f412aa01b92a8eb87ed879fbda37",
+  "status": "Release source ported to latest Production; governed build and publication pending",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -40,12 +40,30 @@
     "canonical_financial_state_unchanged": true,
     "limitation": "The initial cold projection still uses the canonical full financial calculation"
   },
-  "authorization": "User approved an independent GitHub branch, a draft pull request and Issue #1006 continuation entry; merge and production publication are not authorized",
+  "authorization": "User explicitly authorized completion, merge and production publication on 2026-11-28",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pulls?q=is%3Apr+head%3Acodex%2Foperational-balances-loading-20261128",
-  "next_safe_action": "Verify current remote branch SHA and latest PR checks, review the bounded diff, and obtain separate authorization before merging or changing production",
+  "next_safe_action": "Read actual shared /app Release Guard status. When inactive, run fresh integrated checks, governed source A build, freeze intent-only B, complete exact-B adapter checks, merge without rewriting A/B, then prepare/prepublish/publish/verify3.",
   "production_changed": false,
   "release_guard_lease_created": false,
   "production_financial_or_provider_writes": false,
-  "unrelated_original_checkout_changes": "Preserved without changes"
+  "unrelated_original_checkout_changes": "Preserved without changes",
+  "previous_verified_source": {
+    "sha": "36ced2d3003f5d928a481a4dfdc5843cbb1bf9f7",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2192",
+    "evidence_sha": "22f5714db42bb4d89c83863af5273d83df2e7f63",
+    "checks": "23 applicable checks succeeded; six unrelated conditional skips",
+    "note": "Historical verification; the integrated source requires fresh checks."
+  },
+  "release": {
+    "protocol": 5,
+    "production_base": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
+    "preserved_upstream_change": "PR2195 shipment-bound courier evidence",
+    "source_port_commit": "843417b7557050fa7e96ebd77ef3872cd10595b5",
+    "shared_app_guard": "Pending actual /app status; no local status is treated as shared evidence",
+    "governed_rehearsal": "Not started",
+    "intent": "Not frozen",
+    "publication": "Not started"
+  },
+  "verification_applies_to": "Historical source 36ced2d3003f5d928a481a4dfdc5843cbb1bf9f7 unless explicitly marked fresh"
 }
