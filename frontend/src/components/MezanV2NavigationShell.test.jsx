@@ -74,6 +74,7 @@ test("Mezan 2 shell is limited to Mezan 2 routes including the advanced dashboar
         "/dashboard-advanced",
         "/dashboard-v2",
         "/orders-v2/280001234",
+        "/whatsapp-bank-review",
         "/fulfillment-v2",
         "/inventory-receiving-v2",
         "/recurring-obligations",
@@ -120,7 +121,7 @@ test("orders and fulfillment are independent top-level sections", () => {
     const orders = MEZAN_V2_NAV_SECTIONS.find((section) => section.id === "orders");
     const fulfillment = MEZAN_V2_NAV_SECTIONS.find((section) => section.id === "fulfillment");
 
-    expect(orders.items.map((item) => item.to)).toEqual(["/orders-v2"]);
+    expect(orders.items.map((item) => item.to)).toEqual(["/orders-v2", "/whatsapp-bank-review"]);
     expect(fulfillment.items.map((item) => item.to)).toEqual([
         "/fulfillment-v2",
         "/fulfillment-v2?workspace=my-products",
@@ -333,4 +334,26 @@ test("provider statement review is connected inside the operational Mezan 2 navi
     expect(MEZAN_V2_NAV_SECTIONS.find(section => section.id === "operational-balances").items)
         .toContainEqual({ to: "/operational-balances/provider-statements", label: "مطابقة كشوف منصات الدفع" });
     expect(markup).not.toContain('href="/payment-settlements"');
+});
+
+
+test("bank review requires its own permission and does not grant accounting access", () => {
+    const staff = { is_owner: false, permissions: [] };
+    const denied = navigationSectionsForAccountingAccess(staff);
+    const allowed = navigationSectionsForAccountingAccess(staff, true);
+    expect(denied.flatMap(section => section.items).some(item => item.to === "/whatsapp-bank-review")).toBe(false);
+    expect(allowed.find(section => section.id === "orders").items).toContainEqual({
+        to: "/whatsapp-bank-review", label: "مراجعة حوالات واتساب", requiredPermission: "bank_receipts.view",
+    });
+    expect(allowed.some(section => section.id === "accounting")).toBe(false);
+    expect(allowed.find(section => section.id === "orders").items.filter(item => item.to === "/whatsapp-bank-review")).toHaveLength(1);
+});
+
+test("bank review keeps the production accounting and operational navigation", () => {
+    const markup = renderToStaticMarkup(<MezanV2NavigationShell location={{ pathname: "/whatsapp-bank-review", search: "" }} onOpenAll={() => {}} />);
+    expect(markup).toContain('data-testid="mezan-v2-secondary-orders"');
+    expect(markup).toContain('href="/whatsapp-bank-review"');
+    expect(markup).toContain('data-testid="mezan-v2-primary-accounting"');
+    expect(markup).toContain('data-testid="mezan-v2-primary-operational-balances"');
+    expect(activeNavigationSection({ pathname: "/whatsapp-bank-review", search: "" })?.id).toBe("orders");
 });

@@ -1013,6 +1013,15 @@ def map_salla_order(raw_order: dict[str, Any], *, native_payment_source: Optiona
     status_raw = raw_order.get("status")
     status_obj = _dict(status_raw)
 
+    customized = _dict(status_obj.get("customized"))
+    custom_raw_id = customized.get("id")
+    status_customized_id = (
+        custom_raw_id if type(custom_raw_id) is int and custom_raw_id > 0 else None
+    )
+    status_customized_name = _text(
+        _first(customized.get("name"), customized.get("label"), customized.get("title"))
+    ) or None
+
     status_native = _text(
         _first(
             status_obj.get("name"),
@@ -1107,11 +1116,16 @@ def map_salla_order(raw_order: dict[str, Any], *, native_payment_source: Optiona
             collection_status = "paid"
         else:
             collection_status = "unknown"
+    order_urls = _dict(raw_order.get("urls"))
     checkout_url = _text(
         _first(
             raw_order.get("payment_checkout_url"),
             payment_raw.get("checkout_url"),
             remaining_action.get("checkout_url"),
+            # Preserve production collection-clear semantics: a cached
+            # original checkout URL cannot revive a settled payment link.
+            order_urls.get("checkout") if collection_status != "paid" else None,
+            raw_order.get("checkout_url") if collection_status != "paid" else None,
         )
     )
     receipt_url = (
@@ -1283,6 +1297,8 @@ def map_salla_order(raw_order: dict[str, Any], *, native_payment_source: Optiona
         created_at=created_at,
         status=status,
         status_native=status_native,
+        status_customized_id=status_customized_id,
+        status_customized_name=status_customized_name,
         completed_at=_parse_datetime(raw_order.get("completed_at")),
         cancelled_at=_parse_datetime(raw_order.get("cancelled_at")),
         refunded_at=_parse_datetime(raw_order.get("refunded_at")),
