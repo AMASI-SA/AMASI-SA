@@ -26,10 +26,12 @@ class SignedPrivateVaultPrepare(BaseModel):
     intent_id: str = Field(pattern=ID)
     source_message_id: int = Field(gt=0)
     source_contact_id: int = Field(gt=0)
+    vault_ref: str = Field(pattern=r"^vault\.[0-9a-f]{32}$")
+    vault_revision: int = Field(gt=0)
     receiver_country_code: Literal["SA", "QA", "KW", "AE", "BH", "OM"]
     country_id: int = Field(gt=0)
     city_id: int = Field(gt=0)
-    district_id: int = Field(gt=0)
+    district_id: int | None = Field(default=None, gt=0)
     courier_id: int = Field(gt=0)
     selected_rate_id: int = Field(gt=0)
     branch_id: int | None = Field(default=None, gt=0)

@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
 from typing import Any, Awaitable, Callable
+from .capabilities import scope_claims
+from .privacy_http_logs import private_http_request_logs
 
 # Import the full Salla runtime lazily: this pure reader and its synthetic
 # tests must not require FastAPI or Mongo connections merely at import time.
@@ -53,7 +55,7 @@ async def _scope(db: Any, user_id: str, scope: str, read_integration) -> None:
     if not user_id:
         raise SourceUnavailable("merchant_scope_missing")
     record = await read_integration(db, user_id)
-    scopes = set(str((record or {}).get("scope") or "").split())
+    scopes = scope_claims((record or {}).get("scope"))
     # A read_write OAuth grant permits the corresponding read. Check the
     # actual stored merchant token scope, NOT the app's requested scopes.
     accepted = {scope}
@@ -179,9 +181,12 @@ async def read_shipping_rate_candidates(
     params: dict = {"country_id": country_id, "city_id": city_id}
     if postal_code:
         params["postal_code"] = postal_code
-    response = await request(
-        db, user_id, "GET", "/shipping/companies/estimate-rate", params=params
-    )
+    # Standard HTTPX INFO logging prints full URLs, including this private
+    # destination. Scope the log guard to this request, not the whole worker.
+    with private_http_request_logs():
+        response = await request(
+            db, user_id, "GET", "/shipping/companies/estimate-rate", params=params
+        )
     rows = _reply_data(response, expected_list=True)
     if len(rows) > 100:
         raise SourceUnavailable("too_many_shipping_rates")

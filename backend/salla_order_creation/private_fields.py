@@ -309,6 +309,7 @@ async def load_private_order_fields(
         return {
             "fields":fields, "revision":revision,
             "vault_ref":"vault."+key[:32],
+            "last_message_id": row.get("last_message_id"),
         }
     return fields
 

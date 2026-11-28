@@ -101,12 +101,14 @@ def mock_private_key(monkeypatch):
 
 def vault(db):
     for idx,(field,value) in enumerate(fields().items(),start=101):
-        asyncio.run(save_private_order_field(
+        result=asyncio.run(save_private_order_field(
             db,owner_id="owner",account_id=1,inbox_id=2,
             conversation_id=3,intent_id="intent-0001",
             contact_id=77,message_id=idx,
             field=field,value=value,now=NOW,
         ))
+    return {"expected_vault_ref":result["vault_ref"],
+            "expected_vault_revision":result["revision"]}
 
 
 def test_assembler_from_complete_private_facts():
@@ -180,11 +182,12 @@ async def methods_reader(db,owner):
 
 def test_end_to_end_encrypted_private_fields_to_unpriced_quote():
     db=DB()
-    vault(db)
+    binding=vault(db)
     data=asyncio.run(prepare_from_private_vault(
         db,owner_id="owner",account_id=1,inbox_id=2,
         conversation_id=3,intent_id="intent-0001",
         contact_id=77,current_message_id=900,
+        **binding,
         selected_rate_id=888,enabled=True,
         **params(),now=NOW,
         product_reader=product_reader,rate_reader=rate_reader,
@@ -212,12 +215,13 @@ def test_end_to_end_encrypted_private_fields_to_unpriced_quote():
 
 def test_wrong_contact_cannot_read_private_vault_or_prepare_quote():
     db=DB()
-    vault(db)
+    binding=vault(db)
     with pytest.raises(PrivateOrderAssemblyDenied,match="fields_unavailable"):
         asyncio.run(prepare_from_private_vault(
             db,owner_id="owner",account_id=1,inbox_id=2,
             conversation_id=3,intent_id="intent-0001",
             contact_id=99,current_message_id=900,
+            **binding,
             selected_rate_id=888,enabled=True,
             **params(),now=NOW,
             product_reader=product_reader,rate_reader=rate_reader,
@@ -228,12 +232,13 @@ def test_wrong_contact_cannot_read_private_vault_or_prepare_quote():
 
 def test_default_off_private_quote_does_not_decrypt_or_read():
     db=DB()
-    vault(db)
+    binding=vault(db)
     with pytest.raises(PrivateOrderAssemblyDenied,match="disabled"):
         asyncio.run(prepare_from_private_vault(
             db,owner_id="owner",account_id=1,inbox_id=2,
             conversation_id=3,intent_id="intent-0001",
             contact_id=77,current_message_id=900,
+            **binding,
             selected_rate_id=888,enabled=False,
             **params(),now=NOW,
             product_reader=product_reader,rate_reader=rate_reader,
@@ -267,3 +272,51 @@ def test_missing_or_wrong_engraving_placeholder_does_not_guess_name():
             assemble_pending_from_private_fields(
                 fields(),**params(products=selected),
             )
+
+
+@pytest.mark.parametrize("edit", ["city_name", "address_line"])
+def test_options_from_prior_vault_cannot_quote_new_destination(edit):
+    db=DB()
+    binding=vault(db)
+    asyncio.run(save_private_order_field(
+        db,owner_id="owner",account_id=1,inbox_id=2,conversation_id=3,
+        intent_id="intent-0001",contact_id=77,message_id=800,
+        field=edit,value="Different private destination",now=NOW,
+    ))
+
+    async def no_provider(*args,**kwargs):
+        raise AssertionError("stale options must fail before provider access")
+
+    with pytest.raises(PrivateOrderAssemblyDenied,match="options_vault_changed"):
+        asyncio.run(prepare_from_private_vault(
+            db,owner_id="owner",account_id=1,inbox_id=2,
+            conversation_id=3,intent_id="intent-0001",contact_id=77,
+            current_message_id=900,selected_rate_id=888,enabled=True,
+            **binding,**params(),now=NOW,product_reader=no_provider,
+        ))
+    assert db.salla_ai_order_quotes.rows==[]
+    assert db.salla_ai_order_intents.rows==[]
+
+
+def test_stale_message_cannot_prepare_after_new_private_fields():
+    db=DB()
+    binding=vault(db)
+    with pytest.raises(PrivateOrderAssemblyDenied,match="stale_private_quote"):
+        asyncio.run(prepare_from_private_vault(
+            db,owner_id="owner",account_id=1,inbox_id=2,
+            conversation_id=3,intent_id="intent-0001",contact_id=77,
+            current_message_id=100,selected_rate_id=888,enabled=True,
+            **binding,**params(),now=NOW,
+        ))
+    assert db.salla_ai_order_quotes.rows==[]
+
+
+def test_nullable_district_preserves_private_district_without_inventing_id():
+    private=fields()
+    private["district_name"]="Synthetic district"
+    selected=assemble_pending_from_private_fields(private,**params(district_id=None))
+    assert selected.ship_to.district is None
+    assert selected.ship_to.address_line=="Synthetic street، Synthetic district"
+    private.pop("address_line")
+    with pytest.raises(PrivateOrderAssemblyDenied,match="incomplete"):
+        assemble_pending_from_private_fields(private,**params(district_id=None))

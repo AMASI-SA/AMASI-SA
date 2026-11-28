@@ -1,3 +1,11 @@
+# 28 November 2026 continuation
+
+Current implementation/verification and operational gates are recorded in
+[ASSISTED_SALLA_COMPLETION_20261128.md](ASSISTED_SALLA_COMPLETION_20261128.md).
+The signed choices/private quote contract now binds vault revision/ref;
+file/text bank creation and private shipping-log gaps are repaired. These
+source changes do not establish live OAuth grants or staging acceptance.
+
 # Assisted Salla order creation V1 — design + implementation checkpoint
 
 ## 2026-11-27 — Exact-HEAD CI failure diagnosed and isolated, OAuth readiness report (unreleased)

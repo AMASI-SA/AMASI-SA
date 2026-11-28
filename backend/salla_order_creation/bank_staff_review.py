@@ -41,6 +41,9 @@ async def ensure_staff_bank_review(
             or receipt.get("state") != "appearance_plausible"
             or receipt.get("credit_received") is not False):
         raise BankReviewDenied("verified_pending_bank_review_required")
+    account_id = receipt.get("account_id")
+    if account_id is not None and (type(account_id) is not int or account_id <= 0):
+        raise BankReviewDenied("invalid_bank_review_source_account")
     clock = now or datetime.now(timezone.utc)
     key = hashlib.sha256(
         f"bank-staff-review:{user_id}:{intent_id}".encode("utf-8")
@@ -49,6 +52,9 @@ async def ensure_staff_bank_review(
         "user_id": user_id, "intent_id": intent_id,
         "salla_order_id": salla_order_id,
         "salla_reference_id": reference_id,
+        # Old source-only cases did not persist account_id. Keep them visible,
+        # but never infer a deep-link account from an operator's configuration.
+        "account_id": account_id,
         "inbox_id": receipt["inbox_id"],
         "conversation_id": receipt["conversation_id"],
         "source_contact_id": receipt["source_contact_id"],
@@ -89,6 +95,51 @@ async def ensure_staff_bank_review(
         "bank_credit_confirmed": False,
         "replayed": False,
     }
+
+
+async def repair_staff_bank_review_reference(
+    db: Any, *, user_id: str, intent_id: str,
+    salla_order_id: int, reference_id: int,
+) -> bool:
+    """Fill one missing internal reference after exact provider GET readback.
+
+    This does not approve bank credit or alter Salla/payment/fulfillment. A
+    conflicting reference is preserved and explicitly requires reconciliation.
+    """
+    if (not user_id or not intent_id or type(salla_order_id) is not int
+            or salla_order_id <= 0 or type(reference_id) is not int or reference_id <= 0):
+        raise BankReviewDenied("invalid_bank_review_reference_scope")
+    reviews = db.salla_ai_bank_staff_reviews
+    scope = {"user_id": user_id, "intent_id": intent_id, "salla_order_id": salla_order_id}
+    case = await reviews.find_one(scope)
+    if case is None:
+        # A known unqueued case remains a separate reconciliation task.
+        return False
+    if (case.get("review_state") != "awaiting_staff_bank_verification"
+            or case.get("bank_credit_confirmed") is not False
+            or case.get("paid") is not False
+            or case.get("fulfillment_eligible") is not False):
+        raise BankReviewDenied("bank_review_no_longer_pending")
+    current = case.get("salla_reference_id")
+    if current == reference_id and type(current) is int:
+        return True
+    if current is not None:
+        raise BankReviewDenied("bank_review_reference_conflict")
+    changed = await reviews.update_one(
+        {**scope, "salla_reference_id": None,
+         "review_state": "awaiting_staff_bank_verification",
+         "bank_credit_confirmed": False, "paid": False, "fulfillment_eligible": False},
+        {"$set": {"salla_reference_id": reference_id}},
+    )
+    if getattr(changed, "modified_count", 0) != 1:
+        after = await reviews.find_one(scope)
+        if (not isinstance(after, dict) or after.get("salla_reference_id") != reference_id
+                or after.get("review_state") != "awaiting_staff_bank_verification"
+                or after.get("bank_credit_confirmed") is not False
+                or after.get("paid") is not False
+                or after.get("fulfillment_eligible") is not False):
+            raise BankReviewDenied("concurrent_bank_review_reference_conflict")
+    return True
 
 
 def assess_bank_order_total(case: dict, *,

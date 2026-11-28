@@ -13,6 +13,13 @@ from __future__ import annotations
 from typing import Any, Awaitable, Callable
 
 from .service import intent_storage_id
+from .bank_staff_review import BankReviewDenied, repair_staff_bank_review_reference
+
+_BANK_STATES = (
+    "created_bank_review_pending", "created_bank_review_unqueued",
+    "created_bank_review_status_unverified",
+)
+_CONFIRMED_STATES = ("created", "created_amount_unverified") + _BANK_STATES
 
 
 class ReferenceUnverified(ValueError):
@@ -33,13 +40,25 @@ async def recover_salla_reference(
     })
     if not isinstance(previous,dict):
         raise ReferenceUnverified("unknown_order_intent")
-    if previous.get("state") not in ("created", "created_amount_unverified"):
+    if (previous.get("state") not in _CONFIRMED_STATES
+            or (previous.get("state") in _BANK_STATES
+                and previous.get("pricing_mode") != "salla_bank_review")):
         raise ReferenceUnverified("salla_creation_not_confirmed")
+    async def repair_bank_case(reference: int) -> None:
+        if previous.get("state") in _BANK_STATES:
+            try:
+                await repair_staff_bank_review_reference(
+                    db, user_id=user_id, intent_id=intent_id,
+                    salla_order_id=order_id, reference_id=reference,
+                )
+            except BankReviewDenied:
+                raise ReferenceUnverified("bank_review_reference_conflict") from None
     order_id = previous.get("salla_order_id")
     if type(order_id) is not int or order_id < 1:
         raise ReferenceUnverified("salla_order_id_not_proven")
     known = previous.get("reference_id")
     if type(known) is int and known > 0:
+        await repair_bank_case(known)
         return {"state":"reference_known", "salla_order_id":order_id,
                 "reference_id":known, "provider_get_used":False}
 
@@ -71,7 +90,7 @@ async def recover_salla_reference(
     changed = await db.salla_ai_order_intents.update_one({
         "_id":key, "user_id":user_id,
         "salla_order_id":order_id, "reference_id":None,
-        "state":{"$in":["created","created_amount_unverified"]},
+        "state":{"$in":list(_CONFIRMED_STATES)},
     },{"$set":{"reference_id":reference}})
     if getattr(changed,"modified_count",0) != 1:
         latest=await db.salla_ai_order_intents.find_one({
@@ -81,5 +100,6 @@ async def recover_salla_reference(
                 latest.get("salla_order_id")!=order_id or
                 latest.get("reference_id")!=reference):
             raise ReferenceUnverified("concurrent_reference_conflict")
+    await repair_bank_case(reference)
     return {"state":"reference_recovered","salla_order_id":order_id,
             "reference_id":reference,"provider_get_used":True}

@@ -35,6 +35,9 @@ from .bank_receipt_action import verify_bank_receipt_action
 from .bank_receipt_stage import stage_bank_receipt, BankReceiptStageDenied
 from .bank_review_readback import read_synced_bank_review
 from .capabilities import assisted_salla_scope_report
+from .options_action import verify_order_options
+from .order_options import OrderOptionsDenied, read_private_order_options
+from .bank_staff_links import attach_bank_staff_links
 from .bank_status_guard import (
     BankStatusDenied, ensure_bank_review_custom_status,
     exact_active_review_status,
@@ -231,6 +234,8 @@ def make_assisted_salla_order_router(
                 conversation_id=action.conversation_id,
                 intent_id=action.intent_id,contact_id=action.source_contact_id,
                 current_message_id=action.source_message_id,
+                expected_vault_ref=action.vault_ref,
+                expected_vault_revision=action.vault_revision,
                 receiver_country_code=action.receiver_country_code,
                 country_id=action.country_id,city_id=action.city_id,
                 district_id=action.district_id,courier_id=action.courier_id,
@@ -362,6 +367,41 @@ def make_assisted_salla_order_router(
             ),
         )
 
+    @router.post("/signed-order-options")
+    async def signed_order_options(request: Request) -> dict:
+        """Native-only public choices; private destination stays in Mezan."""
+        if (os.environ.get("MEZAN_ASSISTED_SALLA_OPTIONS_READ_ENABLED", "0") != "1"
+                or os.environ.get("MEZAN_ASSISTED_SALLA_PRIVATE_FIELDS_ENABLED", "0") != "1"):
+            raise HTTPException(status_code=503, detail={"code": "order_options_read_disabled"})
+        owner_id = str(os.environ.get("MEZAN_ASSISTED_SALLA_OWNER_ID") or "").strip()
+        secret = str(os.environ.get("MEZAN_ASSISTED_SALLA_OPTIONS_HMAC_SECRET") or "").encode()
+        account = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_ACCOUNT") or "")
+        inbox = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_INBOX") or "")
+        if not owner_id or len(secret) < 32 or not account.isdigit() or not inbox.isdigit():
+            raise HTTPException(status_code=503, detail={"code": "order_options_scope_unconfigured"})
+        try:
+            raw = await read_bounded_action_body(request)
+        except BodyTooLarge as exc:
+            raise HTTPException(status_code=413, detail={"code": exc.args[0]}) from None
+        try:
+            action = verify_order_options(
+                raw, request.headers.get("x-mezan-action-timestamp", ""),
+                request.headers.get("x-mezan-action-delivery", ""),
+                request.headers.get("x-mezan-action-signature", ""), secret,
+            )
+        except SignatureDenied:
+            raise HTTPException(status_code=401, detail={"code": "invalid_order_options_signature"}) from None
+        if action.account_id != int(account) or action.inbox_id != int(inbox):
+            raise HTTPException(status_code=403, detail={"code": "outside_approved_inbox"})
+        try:
+            return await read_private_order_options(
+                db, owner_id=owner_id, action=action, enabled=True,
+            )
+        except OrderOptionsDenied as exc:
+            raise HTTPException(status_code=409, detail={"code": str(exc)}) from None
+        except Exception:
+            raise HTTPException(status_code=503, detail={"code": "order_options_unavailable"}) from None
+
     @router.post("/bank-review/{intent_id}/ensure-under-review")
     async def ensure_bank_status_owner_pilot(
         intent_id: str, user: dict = Depends(current_user),
@@ -412,8 +452,14 @@ def make_assisted_salla_order_router(
         if os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "0") != "1":
             raise HTTPException(status_code=503, detail={"code": "bank_review_read_disabled"})
         try:
-            return await list_pending_bank_reviews(
+            result = await list_pending_bank_reviews(
                 db, owner_id=owner_id, limit=limit, offset=offset,
+            )
+            return attach_bank_staff_links(
+                result,
+                chatwoot_origin=os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_ORIGIN"),
+                expected_account_id=os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_ACCOUNT"),
+                expected_inbox_id=os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_INBOX"),
             )
         except BankWorklistDenied:
             raise HTTPException(
@@ -444,6 +490,13 @@ def make_assisted_salla_order_router(
                 raise LookupError("mezan_bank_order_not_synced") from exc
 
         try:
+            # Recover only the reference of the already-created Salla order.
+            # Also repairs an interrupted staff-case reference update; never
+            # repeat order creation or claim that the transfer was received.
+            await recover_salla_reference(
+                db, user_id=owner_id, intent_id=intent_id,
+                provider_get=call_salla,
+            )
             # A merchant may rename/create custom statuses after deployment:
             # resolve the current active, unique review ID from Mezan's OWN
             # authenticated Salla integration on each intentional staff GET.

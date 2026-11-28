@@ -53,6 +53,7 @@ def _source(row: dict) -> dict:
     message = row.get("source_message_id")
     conversation = row.get("conversation_id")
     inbox = row.get("inbox_id")
+    account = row.get("account_id")
     if (type(intent) is not str or not _INTENT.fullmatch(intent)
             or not _positive(order_id)
             or kind not in ("image", "file", "text")
@@ -62,6 +63,9 @@ def _source(row: dict) -> dict:
             or not _positive(message)
             or not str(conversation or "").isdigit()
             or not str(inbox or "").isdigit()
+            or int(str(conversation or "0")) <= 0
+            or int(str(inbox or "0")) <= 0
+            or (account is not None and not _positive(account))
             or row.get("review_state") != "awaiting_staff_bank_verification"
             or row.get("bank_credit_confirmed") is not False
             or row.get("paid") is not False
@@ -92,6 +96,7 @@ def _source(row: dict) -> dict:
         "source_kind": kind,
         "source_message_id": message,
         "source_attachment_id": attachment,
+        "account_id": account,
         "conversation_id": str(conversation),
         "inbox_id": str(inbox),
         "created_at": created_at.isoformat(),

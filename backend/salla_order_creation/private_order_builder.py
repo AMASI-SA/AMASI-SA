@@ -30,7 +30,7 @@ def assemble_pending_from_private_fields(
     receiver_country_code: str,
     country_id: int,
     city_id: int,
-    district_id: int,
+    district_id: int | None,
     courier_id: int,
     products: list[dict],
     accepted_methods: list[str],
@@ -40,8 +40,9 @@ def assemble_pending_from_private_fields(
     if type(data) is not dict or receiver_country_code not in ALLOWED_COUNTRIES:
         raise PrivateOrderAssemblyDenied("unverified_private_order_scope")
     if (not all(type(v) is int and v > 0 for v in (
-        country_id, city_id, district_id, courier_id,
-    )) or (branch_id is not None and
+        country_id, city_id, courier_id,
+    )) or (district_id is not None and
+           (type(district_id) is not int or district_id < 1)) or (branch_id is not None and
            (type(branch_id) is not int or branch_id < 1))):
         raise PrivateOrderAssemblyDenied("valid_salla_region_ids_required")
     if type(products) is not list or len(products) < 1 or len(products) > 50:
@@ -106,7 +107,11 @@ def assemble_pending_from_private_fields(
             "district": district_id,
             "block": None,
             "street_number": data.get("street_number"),
-            "address_line": data.get("address_line"),
+            "address_line": (
+                str(data.get("address_line") or "") + "، " + data["district_name"]
+                if district_id is None and data.get("district_name") and data.get("address_line")
+                else data.get("address_line")
+            ),
             "postal_code": data.get("postal_code"),
             "short_address": data.get("short_address"),
             "building_number": data.get("building_number"),
@@ -143,10 +148,12 @@ async def prepare_from_private_vault(
     intent_id: str,
     contact_id: int,
     current_message_id: int,
+    expected_vault_ref: str,
+    expected_vault_revision: int,
     receiver_country_code: str,
     country_id: int,
     city_id: int,
-    district_id: int,
+    district_id: int | None,
     courier_id: int,
     selected_rate_id: int,
     products: list[dict],
@@ -175,6 +182,13 @@ async def prepare_from_private_vault(
         )
     except PrivateOrderFieldDenied as exc:
         raise PrivateOrderAssemblyDenied("private_order_fields_unavailable") from exc
+    if (type(expected_vault_revision) is not int or expected_vault_revision < 1
+            or private["revision"] != expected_vault_revision
+            or private["vault_ref"] != expected_vault_ref):
+        raise PrivateOrderAssemblyDenied("private_options_vault_changed")
+    if (type(current_message_id) is not int or type(private.get("last_message_id")) is not int
+            or current_message_id < private["last_message_id"]):
+        raise PrivateOrderAssemblyDenied("stale_private_quote_customer_message")
     payload = assemble_pending_from_private_fields(
         private["fields"], receiver_country_code=receiver_country_code,
         country_id=country_id, city_id=city_id, district_id=district_id,

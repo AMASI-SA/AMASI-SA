@@ -17,6 +17,7 @@ from typing import Any, Awaitable, Callable
 
 from .payload import PendingOrder, build_pending_order_payload
 from .bank_receipt_review import bank_pending_payload
+from .bank_receipt_source import bank_receipt_source_kind
 from .bank_staff_review import BankReviewDenied, ensure_staff_bank_review
 
 PostSalla = Callable[..., Awaitable[dict[str, Any]]]
@@ -224,8 +225,7 @@ async def create_confirmed_salla_order(
                     "receipt." + str(bank_receipt.get("_id", ""))[:32]
                 or bank_receipt.get("credit_received") is not False
                 or bank_receipt.get("staff_review_required") is not True
-                or bank_receipt.get("source") !=
-                    "chatwoot_verified_image_bank_receipt_v1"):
+                or bank_receipt_source_kind(bank_receipt) is None):
             raise CreationDenied("independent_bank_receipt_evidence_required")
         expiry = _utc(bank_receipt.get("expires_at"))
         if not expiry or expiry <= now:
@@ -285,7 +285,10 @@ async def create_confirmed_salla_order(
                 "staff_review_required": True,
                 "bank_credit_confirmed": False,
                 "needs_reconciliation": (
-                    prior.get("state") == "created_bank_review_unqueued"
+                    prior.get("state") in (
+                        "created_bank_review_unqueued",
+                        "created_bank_review_status_unverified",
+                    )
                 ),
                 "checkout_url": None,
             } if prior.get("pricing_mode") == "salla_bank_review" else {}),
@@ -325,11 +328,13 @@ async def create_confirmed_salla_order(
                 "replayed": False, "needs_reconciliation": True}
 
     reference = data.get("reference_id")
-    reference = reference if str(reference).isdigit() else None
+    reference = (reference if type(reference) in (str, int)
+                 and str(reference).isdigit() and int(reference) > 0 else None)
 
     # Salla remains the price authority after creation. A mismatched/absent
     # provider total must never lead to automatic checkout-link delivery.
-    total_raw = (data.get("amounts") or {}).get("total")
+    amounts = data.get("amounts")
+    total_raw = amounts.get("total") if isinstance(amounts, dict) else None
     total_currency = ""
     if isinstance(total_raw, dict):
         total_currency = str(total_raw.get("currency") or "").upper()

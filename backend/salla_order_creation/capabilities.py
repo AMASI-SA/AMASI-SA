@@ -51,6 +51,7 @@ def assisted_salla_scope_report(
     return {
         "connected": bool(connected),
         **found,
+        "destination_metadata_read_scope": "metadata.read" in claims,
         "missing_required_scope_groups": sorted(
             name for name, okay in found.items() if not okay
         ),

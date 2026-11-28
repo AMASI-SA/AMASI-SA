@@ -16,6 +16,26 @@ const STATE = {
     waiting_for_salla_reference: "بانتظار مرجع سلة",
 };
 const validIntent = (v) => typeof v === "string" && /^[A-Za-z0-9_-]{8,100}$/.test(v);
+const sourceId = (v) => (typeof v === "string" && /^[1-9][0-9]{0,18}$/.test(v)) ||
+    (typeof v === "number" && Number.isSafeInteger(v) && v > 0);
+export const safeBankConversationUrl = (row) => {
+    if (!sourceId(row?.account_id) || !sourceId(row?.conversation_id) ||
+        typeof row?.staff_conversation_url !== "string") return null;
+    try {
+        const url = new URL(row.staff_conversation_url);
+        const expected = "/app/accounts/" + row.account_id + "/conversations/" + row.conversation_id;
+        return url.protocol === "https:" && !url.username && !url.password &&
+            !url.port && !url.search && !url.hash && url.pathname === expected
+            ? url.href : null;
+    } catch { return null; }
+};
+export const safeBankOrderPath = (detail, selected) => {
+    const ref = detail?.reference_id;
+    return sourceId(ref) && sourceId(detail?.salla_order_id) && sourceId(selected?.salla_order_id) &&
+        String(detail.salla_order_id) === String(selected.salla_order_id) &&
+        detail?.mezan_order_path === "/orders-v2/" + ref
+        ? detail.mezan_order_path : null;
+};
 const shown = (v) => v == null ? "—" : String(v);
 const money = (v) => {
     const n = Number(v);
@@ -134,6 +154,10 @@ export default function WhatsAppBankReview() {
                                     <td className="p-3 text-xs">
                                         <div>محادثة: {shown(row.conversation_id)}</div>
                                         <div>رسالة: {shown(row.source_message_id)}</div>
+                                        {safeBankConversationUrl(row) &&
+                                            <a href={safeBankConversationUrl(row)} target="_blank" rel="noopener noreferrer"
+                                                className="mt-1 inline-block text-blue-700 underline"
+                                                data-testid="wa-bank-review-conversation">فتح المحادثة الأصلية</a>}
                                         {row.source_attachment_id > 0 &&
                                             <div>مرفق: {shown(row.source_attachment_id)}</div>}
                                     </td>
@@ -174,6 +198,14 @@ export default function WhatsAppBankReview() {
                         ، رسالة رقم {shown(selected.source_message_id)}،
                         بصلاحيات الموظف المعتمد.
                     </p>
+                    <div className="flex flex-wrap gap-4 text-sm">
+                        {safeBankConversationUrl(selected) &&
+                            <a href={safeBankConversationUrl(selected)} target="_blank" rel="noopener noreferrer"
+                                className="text-blue-700 underline">عرض الإثبات في المحادثة الأصلية</a>}
+                        {safeBankOrderPath(detail, selected) &&
+                            <a href={safeBankOrderPath(detail, selected)} target="_blank" rel="noopener noreferrer"
+                                className="text-blue-700 underline" data-testid="wa-bank-review-order">فتح الطلب المطابق في ميزان</a>}
+                    </div>
                     <p className="text-sm font-semibold text-amber-800">
                         لم يؤكد النظام وصول المبلغ. لا تبدأ تجهيز الطلب قبل تحقق البنك الفعلي.
                     </p>

@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "frontend/src/App.js"
+      - "frontend/src/pages/WhatsAppBankReview.jsx"
+      - "frontend/src/pages/WhatsAppBankReview.test.js"
       - "frontend/src/components/Sidebar.jsx"
       - "frontend/src/defaultDashboardRoute.test.js"
       - "frontend/src/components/Layout.jsx"
@@ -45,6 +47,7 @@ jobs:
         run: >-
           yarn test --watchAll=false --runInBand --runTestsByPath
           src/defaultDashboardRoute.test.js
+          src/pages/WhatsAppBankReview.test.js
           src/components/MezanV2NavigationShell.test.jsx
           src/components/GoogleAdsAllPlatformsCard.test.jsx
           src/pages/MarketingPlatformWorkspace.test.jsx

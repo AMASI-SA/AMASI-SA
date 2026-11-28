@@ -27,6 +27,7 @@ from .readers import (
     read_shipping_rate_candidates,
 )
 from .bank_source import read_active_salla_payment_bank
+from .bank_receipt_source import bank_receipt_source_kind
 from .service import intent_storage_id, order_digest, quote_pricing_mode
 from .shipping_selection import (
     ShippingSelectionUnverified, validate_shipping_selection,
@@ -116,7 +117,7 @@ async def prepare_salla_unpaid_order_intent(
             "state": "appearance_plausible",
         })
         if (not isinstance(bank_receipt, dict) or
-                bank_receipt.get("source") != "chatwoot_verified_image_bank_receipt_v1"
+                bank_receipt_source_kind(bank_receipt) is None
                 or bank_receipt.get("credit_received") is not False
                 or bank_receipt.get("staff_review_required") is not True
                 or type(bank_receipt.get("bank_id")) is not int

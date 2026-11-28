@@ -79,6 +79,7 @@ def test_bank_salla_order_stays_under_review_and_unpaid():
     assert result["paid"] is False
     assert result["bank_credit_confirmed"] is False
     assert result["fulfillment_eligible"] is False
+    assert result["mezan_order_path"] == "/orders-v2/302076044"
 
 
 def test_not_yet_synced_bank_order_does_not_change_status():
@@ -90,6 +91,7 @@ def test_not_yet_synced_bank_order_does_not_change_status():
 def test_wrong_bank_order_id_cannot_attach_receipt():
     row=check(existing=order(order_id="99999"))
     assert row["state"]=="synced_bank_order_id_mismatch"
+    assert "mezan_order_path" not in row
 
 
 def test_bank_total_disagreement_routes_to_staff_reconciliation():
@@ -210,3 +212,13 @@ def test_no_live_merchant_customized_status_id_cannot_mark_review_ready():
     assert result["state"]=="needs_staff_reconciliation"
     assert "salla_order_not_in_review_status" in result["flags"]
     assert result["paid"] is False
+
+
+def test_status_update_unknown_is_reconciled_by_read_only_exact_synced_status():
+    db = DB()
+    db.salla_ai_order_intents.rows[0]["state"] = "created_bank_review_status_unverified"
+    result = check(db=db)
+    assert result["state"] == "awaiting_staff_bank_verification"
+    assert result["paid"] is False
+    assert result["mezan_order_path"] == "/orders-v2/302076044"
+    assert db.salla_ai_order_intents.rows[0]["state"] == "created_bank_review_status_unverified"

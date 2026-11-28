@@ -256,3 +256,50 @@ def test_actual_staff_review_writer_schema_flows_to_read_only_staff_queue():
     assert case["fulfillment_eligible"] is False
     assert "reference_fingerprint" not in str(response)
     assert "source_contact_id" not in str(response)
+
+
+def test_native_account_is_retained_for_staff_navigation_without_bank_evidence():
+    from salla_order_creation.bank_staff_links import attach_bank_staff_links
+    out = read(DB([item(account_id=1)]))
+    result = attach_bank_staff_links(
+        out, chatwoot_origin="https://support.example.test",
+        expected_account_id="1", expected_inbox_id="2",
+    )
+    row = result["items"][0]
+    assert row["staff_conversation_url"] == "https://support.example.test/app/accounts/1/conversations/3"
+    assert "PRIVATE-SYNTHETIC" not in str(result)
+    assert "source_contact_id" not in row
+    assert "staff_conversation_url" not in out["items"][0]
+
+
+@pytest.mark.parametrize("row_change,account,inbox", [
+    ({}, "1", "2"),  # Legacy case: account was never recorded.
+    ({"account_id": 2}, "1", "2"),
+    ({"account_id": 1, "inbox_id": "3"}, "1", "2"),
+    ({"account_id": 1}, "invalid", "2"),
+    ({"account_id": 1}, "1", "invalid"),
+])
+def test_mismatched_or_missing_native_scope_never_fabricates_staff_link(row_change, account, inbox):
+    from salla_order_creation.bank_staff_links import attach_bank_staff_links
+    out = read(DB([item(**row_change)]))
+    result = attach_bank_staff_links(
+        out, chatwoot_origin="https://support.example.test",
+        expected_account_id=account, expected_inbox_id=inbox,
+    )
+    assert result["items"][0]["staff_conversation_url"] is None
+
+
+@pytest.mark.parametrize("origin", [
+    None, "", "javascript:alert(1)", "http://support.example.test",
+    "https://user:secret@support.example.test", "https://127.0.0.1",
+    "https://support.example.test/untrusted-path", "https://support.example.test?x=1",
+    "https://support.example.test#fragment", "https://support.example.test:8080",
+    "https://support.example.test\\@evil.test", "https://support.example.test\n",
+])
+def test_staff_link_requires_configured_https_origin_only(origin):
+    from salla_order_creation.bank_staff_links import attach_bank_staff_links
+    result = attach_bank_staff_links(
+        read(DB([item(account_id=1)])), chatwoot_origin=origin,
+        expected_account_id="1", expected_inbox_id="2",
+    )
+    assert result["items"][0]["staff_conversation_url"] is None

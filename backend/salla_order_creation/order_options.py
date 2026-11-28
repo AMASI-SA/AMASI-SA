@@ -1,0 +1,231 @@
+"""Read authentic Salla choices without exporting private customer fields.
+
+Only the Mezan service decrypts the destination. Exact country/city metadata
+matching supplies provider IDs; ambiguous/unknown cities require clarification.
+All provider calls are GETs through Mezan's existing refreshing OAuth client.
+Shipping prices are estimates. These reads authorize neither creation nor payment.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+from typing import Any
+import asyncio
+import unicodedata
+
+from .options_action import SignedOrderOptions
+from .private_fields import (
+    PrivateOrderFieldDenied, load_private_order_fields, require_unchanged_private_vault,
+)
+from .readers import (
+    SourceUnavailable, _resolve_salla_readers, _scope,
+    read_exact_product, read_shipping_rate_candidates, read_checkout_payment_methods,
+)
+
+
+class OrderOptionsDenied(ValueError):
+    pass
+
+
+OPTIONS_TIMEOUT_SECONDS = 18
+
+
+def _name(value: Any) -> str:
+    if type(value) is not str or not value.strip() or len(value) > 180:
+        return ""
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+
+async def _metadata(db, owner_id, path, request):
+    """Bounded pages, fixed own-origin path; never follow provider next URLs."""
+    seen_ids = set()
+    for page in range(1, 101):
+        response = await request(db, owner_id, "GET", path, params={"page": page})
+        if (type(response) is not dict or response.get("success") is False
+                or type(response.get("data")) is not list
+                or len(response["data"]) > 100):
+            raise OrderOptionsDenied("salla_destination_metadata_unavailable")
+        for row in response["data"]:
+            if (type(row) is not dict or type(row.get("id")) is not int
+                    or not 0 < row["id"] < 2**63 or row["id"] in seen_ids):
+                raise OrderOptionsDenied("salla_destination_metadata_invalid")
+            seen_ids.add(row["id"])
+            yield row
+        pagination = response.get("pagination")
+        if pagination is None:
+            return
+        if (type(pagination) is not dict
+                or type(pagination.get("currentPage")) is not int
+                or pagination["currentPage"] != page
+                or type(pagination.get("totalPages")) is not int
+                or not page <= pagination["totalPages"] <= 100):
+            raise OrderOptionsDenied("salla_destination_pagination_unverified")
+        if page == pagination["totalPages"]:
+            return
+    raise OrderOptionsDenied("salla_destination_pagination_limit")
+
+
+async def resolve_private_destination(db, owner_id: str, *, country_code: str,
+                                      city_name: str, request=None,
+                                      integration_reader=None) -> dict:
+    """Match private city text to exact provider metadata, never guess IDs.
+
+    Official localization endpoints require metadata.read. This code does not
+    change OAuth requests or infer a grant from another connected Salla app.
+    """
+    city_text = _name(city_name)
+    if country_code not in {"SA", "QA", "KW", "AE", "BH", "OM"} or not city_text:
+        raise OrderOptionsDenied("private_destination_city_required")
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    await _scope(db, owner_id, "metadata.read", integration_reader)
+    countries = [row async for row in _metadata(db, owner_id, "/countries", request)
+                 if row.get("code") == country_code]
+    if len(countries) != 1:
+        raise OrderOptionsDenied("salla_destination_country_ambiguous")
+    country_id = countries[0]["id"]
+    cities = [row async for row in _metadata(
+        db, owner_id, f"/countries/{country_id}/cities", request,
+    ) if city_text in {_name(row.get("name")), _name(row.get("name_en"))}]
+    if (len(cities) != 1 or type(cities[0].get("country_id")) is not int
+            or cities[0]["country_id"] != country_id):
+        raise OrderOptionsDenied("salla_destination_city_ambiguous")
+    return {"receiver_country_code": country_code, "country_id": country_id,
+            "city_id": cities[0]["id"], "district_id": None}
+
+
+async def _public_bank_choices(db, owner_id, request):
+    """Bank identity only, never receiving IBAN/account or receipt contents.
+
+    List Banks has two documented pagination shapes. Both advance a bounded
+    numeric page on our fixed path; provider-supplied URLs are never fetched.
+    Detailed beneficiary verification still runs during receipt staging.
+    """
+    result, seen = [], set()
+    for page in range(1, 101):
+        response = await request(db, owner_id, "GET", "/payment/banks",
+                                 params={"page": page, "status": "active"})
+        if (type(response) is not dict or response.get("success") is False
+                or type(response.get("data")) is not list
+                or len(response["data"]) > 100):
+            raise OrderOptionsDenied("payment_bank_choices_unavailable")
+        for bank in response["data"]:
+            if (type(bank) is not dict or type(bank.get("id")) is not int
+                    or not 0 < bank["id"] < 2**63 or bank["id"] in seen):
+                raise OrderOptionsDenied("payment_bank_choices_unverified")
+            seen.add(bank["id"])
+            if bank.get("status") == "active":
+                name = bank.get("bank_name")
+                if type(name) is not str or not name.strip() or len(name) > 120:
+                    raise OrderOptionsDenied("payment_bank_name_unavailable")
+                result.append({"bank_id": bank["id"], "bank_name": name.strip()})
+        pagination = response.get("pagination")
+        if pagination is None:
+            return result
+        if type(pagination) is not dict:
+            raise OrderOptionsDenied("payment_bank_pagination_unverified")
+        if "totalPages" in pagination:
+            current, total = pagination.get("currentPage"), pagination["totalPages"]
+            if type(current) is not int or current != page or type(total) is not int or not page <= total <= 100:
+                raise OrderOptionsDenied("payment_bank_pagination_unverified")
+            if page == total:
+                return result
+        elif type(pagination.get("current")) is int and pagination["current"] == page:
+            if pagination.get("next") in (None, ""):
+                return result
+            if not response["data"] or type(pagination.get("next")) is not str:
+                raise OrderOptionsDenied("payment_bank_pagination_unverified")
+        else:
+            raise OrderOptionsDenied("payment_bank_pagination_unverified")
+    raise OrderOptionsDenied("payment_bank_pagination_limit")
+
+
+async def _read_private_order_options(
+    db: Any, *, owner_id: str, action: SignedOrderOptions,
+    enabled: bool = False, request=None, integration_reader=None,
+    now: datetime | None = None,
+) -> dict:
+    if not enabled:
+        raise OrderOptionsDenied("order_options_read_disabled")
+    clock = now or datetime.now(timezone.utc)
+    if clock.tzinfo is None:
+        raise OrderOptionsDenied("order_options_clock_untrusted")
+    clock = clock.astimezone(timezone.utc)
+    if not isinstance(action, SignedOrderOptions):
+        raise OrderOptionsDenied("signed_order_options_required")
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    try:
+        private = await load_private_order_fields(
+            db, owner_id=owner_id, account_id=action.account_id,
+            inbox_id=action.inbox_id, conversation_id=action.conversation_id,
+            intent_id=action.intent_id, contact_id=action.source_contact_id,
+            now=clock, with_revision=True,
+        )
+        if (type(private.get("last_message_id")) is not int
+                or private["last_message_id"] > action.source_message_id):
+            raise OrderOptionsDenied("stale_options_customer_message")
+        destination = await resolve_private_destination(
+            db, owner_id, country_code=action.receiver_country_code,
+            city_name=private["fields"].get("city_name"),
+            request=request, integration_reader=integration_reader,
+        )
+        products = [await read_exact_product(
+            db, owner_id, product_id, request=request,
+            integration_reader=integration_reader,
+        ) for product_id in action.product_ids]
+        rates = await read_shipping_rate_candidates(
+            db, owner_id, country_id=destination["country_id"],
+            city_id=destination["city_id"],
+            postal_code=private["fields"].get("postal_code"),
+            request=request, integration_reader=integration_reader,
+        )
+        methods = await read_checkout_payment_methods(
+            db, owner_id, request=request, integration_reader=integration_reader,
+        )
+        if not rates:
+            raise OrderOptionsDenied("no_verified_shipping_choices")
+        # Never broaden the order builder's reviewed enum to a provider slug.
+        supported = [method for method in
+                     methods["eligible_create_order_method_candidates"]
+                     if method in ("mada", "credit_card", "bank")]
+        if not supported:
+            raise OrderOptionsDenied("no_verified_payment_choices")
+        banks = await _public_bank_choices(db, owner_id, request) if "bank" in supported else []
+        if "bank" in supported and not banks:
+            supported.remove("bank")
+        if not supported:
+            raise OrderOptionsDenied("no_verified_payment_choices")
+        # A simultaneous customer edit invalidates these choices. No stale
+        # private destination can be paired with a later vault revision.
+        await require_unchanged_private_vault(
+            db, owner_id=owner_id, account_id=action.account_id,
+            inbox_id=action.inbox_id, conversation_id=action.conversation_id,
+            intent_id=action.intent_id, contact_id=action.source_contact_id,
+            expected_revision=private["revision"],
+            expected_vault_ref=private["vault_ref"], now=clock,
+        )
+    except (PrivateOrderFieldDenied, SourceUnavailable):
+        # Omit underlying values/provider errors from HTTP/logging responses.
+        raise OrderOptionsDenied("private_order_options_unavailable") from None
+    finished = clock if now is not None else datetime.now(timezone.utc)
+    if finished - clock > timedelta(minutes=2):
+        raise OrderOptionsDenied("order_options_sources_stale")
+    return {
+        "state": "options_ready", "read_only": True,
+        "products": products, "shipping_rates": rates,
+        "payment_methods": supported,
+        "payment_bank_ids": [bank["bank_id"] for bank in banks],
+        "payment_bank_choices": banks,
+        "vault_ref": private["vault_ref"], "vault_revision": private["revision"],
+        "destination": destination,
+        "final_total_sar": None, "pricing_mode": "salla_post_create",
+        "expires_at": (finished + timedelta(minutes=5)).isoformat(),
+    }
+
+
+async def read_private_order_options(db: Any, **kwargs) -> dict:
+    """One bounded native read, including all metadata pages and OAuth reads."""
+    try:
+        async with asyncio.timeout(OPTIONS_TIMEOUT_SECONDS):
+            return await _read_private_order_options(db, **kwargs)
+    except TimeoutError:
+        raise OrderOptionsDenied("order_options_read_deadline") from None

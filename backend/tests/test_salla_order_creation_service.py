@@ -573,3 +573,38 @@ def test_unknown_bank_custom_status_result_is_quarantined_once(
     assert second["replayed"] is True
     assert len(sent)==1
     assert len(db.salla_ai_bank_staff_reviews.rows)==1
+
+
+@pytest.mark.parametrize("amounts", [[], "invalid", 1, True])
+def test_malformed_optional_amounts_never_lose_confirmed_order_id_or_repost(
+    salla_pending_order, amounts,
+):
+    db = fixture_db(salla_pending_order)
+    calls = []
+    async def provider(*args, **kwargs):
+        calls.append(1)
+        return {"success": True, "data": {"id": 90123, "reference_id": 0, "amounts": amounts}}
+    first = asyncio.run(call_create(db, salla_pending_order, provider))
+    replay = asyncio.run(call_create(db, salla_pending_order, provider))
+    assert first["state"] == "created_amount_unverified"
+    assert first["salla_order_id"] == replay["salla_order_id"] == 90123
+    assert first["reference_id"] is None
+    assert replay["replayed"] is True
+    assert calls == [1]
+
+
+@pytest.mark.parametrize("changes", [
+    {"source_kind": "text", "source_attachment_id": 0},
+    {"source_kind": "file", "source": "model_claim"},
+    {"source_kind": "text", "source": "chatwoot_verified_text_bank_receipt_v1", "source_attachment_id": 9001},
+])
+def test_receipt_source_mutation_after_quote_blocks_salla_creation(salla_pending_order, changes):
+    order = salla_pending_order.model_copy(deep=True)
+    order.accepted_methods = ["bank"]
+    db = bank_review_fixture(order)
+    db.salla_ai_bank_receipt_evidence.rows[0].update(changes)
+    async def forbidden(*args, **kwargs):
+        raise AssertionError("untrusted bank source cannot reach provider")
+    with pytest.raises(CreationDenied, match="independent_bank_receipt"):
+        asyncio.run(call_create(db, order, forbidden, bank_status_setter=confirmed_bank_review_status))
+    assert db.salla_ai_order_intents.rows == []

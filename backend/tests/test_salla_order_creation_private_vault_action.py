@@ -21,6 +21,7 @@ def message(**changes):
         "account_id":1,"inbox_id":2,"conversation_id":3,
         "intent_id":"intent-0001","source_message_id":900,
         "source_contact_id":77,"receiver_country_code":"SA",
+        "vault_ref":"vault." + "a" * 32,"vault_revision":15,
         "country_id":1,"city_id":2,"district_id":3,
         "courier_id":220,"selected_rate_id":888,
         "accepted_methods":["mada"],
@@ -62,6 +63,9 @@ def test_signed_vault_action_contains_no_customer_pii():
     {"source_contact_id":True},
     {"country_id":0},
     {"source_message_id":0},
+    {"vault_revision":True},
+    {"vault_revision":0},
+    {"vault_ref":"another-intent"},
     {"action":"salla.create_pending_order"},
 ])
 def test_signed_selection_cannot_contain_private_customer_data_or_payment(bad):

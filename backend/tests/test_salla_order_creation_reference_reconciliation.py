@@ -142,3 +142,84 @@ def test_salla_false_response_not_trusted():
     result=asyncio.run(recover_salla_reference(
         db,user_id="owner",intent_id="intent-1234",provider_get=no))
     assert result["state"]=="reference_not_yet_available"
+
+
+def bank_db(**changes):
+    db = DB(state="created_bank_review_pending", pricing_mode="salla_bank_review", **changes)
+    db.salla_ai_bank_staff_reviews = Intents()
+    db.salla_ai_bank_staff_reviews.row.update({
+        "user_id": "owner", "intent_id": "intent-1234", "salla_order_id": 90001,
+        "salla_reference_id": None, "review_state": "awaiting_staff_bank_verification",
+        "bank_credit_confirmed": False, "paid": False, "fulfillment_eligible": False,
+    })
+    return db
+
+
+@pytest.mark.parametrize("state", [
+    "created_bank_review_pending", "created_bank_review_unqueued", "created_bank_review_status_unverified",
+])
+def test_bank_reference_recovery_repairs_original_staff_case_without_provider_write(state):
+    db = bank_db()
+    db.salla_ai_order_intents.row["state"] = state
+    calls = []
+    async def provider(db_arg, owner, method, path, **kwargs):
+        calls.append((owner, method, path))
+        return {"success": True, "data": {"id": 90001, "reference_id": 302076044}}
+    result = asyncio.run(recover_salla_reference(
+        db, user_id="owner", intent_id="intent-1234", provider_get=provider,
+    ))
+    assert result["state"] == "reference_recovered"
+    assert calls == [("owner", "GET", "/orders/90001")]
+    case = db.salla_ai_bank_staff_reviews.row
+    assert case["salla_reference_id"] == 302076044
+    assert case["paid"] is case["bank_credit_confirmed"] is case["fulfillment_eligible"] is False
+
+
+def test_known_bank_reference_repairs_case_after_interrupted_internal_write():
+    db = bank_db(reference_id=302076044)
+    async def no_provider(*args, **kwargs):
+        raise AssertionError("no provider operation required")
+    first = asyncio.run(recover_salla_reference(
+        db, user_id="owner", intent_id="intent-1234", provider_get=no_provider,
+    ))
+    second = asyncio.run(recover_salla_reference(
+        db, user_id="owner", intent_id="intent-1234", provider_get=no_provider,
+    ))
+    assert first["state"] == second["state"] == "reference_known"
+    assert db.salla_ai_bank_staff_reviews.row["salla_reference_id"] == 302076044
+
+
+def test_bank_reference_repair_cannot_overwrite_another_reference():
+    db = bank_db(reference_id=302076044)
+    db.salla_ai_bank_staff_reviews.row["salla_reference_id"] = 99999
+    async def no_provider(*args, **kwargs):
+        raise AssertionError("known reference requires no provider call")
+    with pytest.raises(ReferenceUnverified, match="bank_review_reference_conflict"):
+        asyncio.run(recover_salla_reference(
+            db, user_id="owner", intent_id="intent-1234", provider_get=no_provider,
+        ))
+    assert db.salla_ai_bank_staff_reviews.row["salla_reference_id"] == 99999
+
+
+def test_resolved_bank_case_cannot_be_mutated_by_reference_repair():
+    db = bank_db(reference_id=302076044)
+    db.salla_ai_bank_staff_reviews.row["paid"] = True
+    async def no_provider(*args, **kwargs):
+        raise AssertionError("known reference requires no provider call")
+    with pytest.raises(ReferenceUnverified, match="bank_review_reference_conflict"):
+        asyncio.run(recover_salla_reference(
+            db, user_id="owner", intent_id="intent-1234", provider_get=no_provider,
+        ))
+    assert db.salla_ai_bank_staff_reviews.row["salla_reference_id"] is None
+
+
+def test_bank_reference_repair_does_not_attach_another_merchants_case():
+    db = bank_db(reference_id=302076044)
+    db.salla_ai_bank_staff_reviews.row["user_id"] = "another-merchant"
+    async def no_provider(*args, **kwargs):
+        raise AssertionError("known reference requires no provider call")
+    result = asyncio.run(recover_salla_reference(
+        db, user_id="owner", intent_id="intent-1234", provider_get=no_provider,
+    ))
+    assert result["state"] == "reference_known"
+    assert db.salla_ai_bank_staff_reviews.row["salla_reference_id"] is None

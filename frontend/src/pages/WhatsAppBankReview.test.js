@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { safeBankConversationUrl, safeBankOrderPath } from "./WhatsAppBankReview";
 
 // Source contract check: the bank review screen must never become a payment
 // confirmation button or accidentally re-use legacy GL-writing routes.
@@ -49,5 +50,40 @@ describe("read-only WhatsApp bank evidence review", () => {
         expect(v2).toContain("bankReviewAllowed");
         expect(layout).toContain("bankReviewAllowed={user?.is_owner");
         expect(v2).toContain('requiredPermission: "bank_receipts.view"');
+    });
+});
+
+describe("bank staff navigation stays bound to original source and synced order", () => {
+    const row = {
+        account_id: 1, conversation_id: "3", salla_order_id: 90001,
+        staff_conversation_url: "https://support.example.test/app/accounts/1/conversations/3",
+    };
+
+    test("opens the staff-authenticated original conversation", () => {
+        expect(safeBankConversationUrl(row)).toBe(row.staff_conversation_url);
+        expect(page).toContain('rel="noopener noreferrer"');
+    });
+
+    test.each([
+        "javascript:alert(1)",
+        "http://support.example.test/app/accounts/1/conversations/3",
+        "https://user:pass@support.example.test/app/accounts/1/conversations/3",
+        "https://support.example.test/app/accounts/2/conversations/3",
+        "https://support.example.test/app/accounts/1/conversations/4",
+        "https://support.example.test/app/accounts/1/conversations/3?receipt=private",
+    ])("denies unsafe or mismatched source URL %s", (value) => {
+        expect(safeBankConversationUrl({ ...row, staff_conversation_url: value })).toBeNull();
+    });
+
+    test("legacy accountless records expose no guessed conversation URL", () => {
+        expect(safeBankConversationUrl({ ...row, account_id: null })).toBeNull();
+    });
+
+    test("only opens the exact canonical Salla order read back through Mezan", () => {
+        const detail = { salla_order_id: 90001, reference_id: 302076044, mezan_order_path: "/orders-v2/302076044" };
+        expect(safeBankOrderPath(detail, row)).toBe("/orders-v2/302076044");
+        expect(safeBankOrderPath({ ...detail, salla_order_id: 90002 }, row)).toBeNull();
+        expect(safeBankOrderPath({ ...detail, mezan_order_path: "//untrusted.example.test/" }, row)).toBeNull();
+        expect(safeBankOrderPath({ ...detail, mezan_order_path: "/orders-v2/99999" }, row)).toBeNull();
     });
 });

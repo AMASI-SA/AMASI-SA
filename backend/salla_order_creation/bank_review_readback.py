@@ -48,6 +48,7 @@ async def read_synced_bank_review(
             intent.get("pricing_mode") != "salla_bank_review" or
             intent.get("state") not in (
                 "created_bank_review_pending", "created_bank_review_unqueued",
+                "created_bank_review_status_unverified",
             )):
         return _not_ready("bank_salla_creation_not_confirmed")
     order_id=intent.get("salla_order_id")
@@ -76,20 +77,25 @@ async def read_synced_bank_review(
     if (str(getattr(order,"order_id", ""))!=str(order_id)
             or str(getattr(order,"order_number", ""))!=str(reference)):
         return _not_ready("synced_bank_order_id_mismatch")
+    navigation = {
+        "salla_order_id": order_id,
+        "reference_id": reference,
+        "mezan_order_path": f"/orders-v2/{reference}",
+    }
     method=_text(getattr(getattr(order,"payment",None),"method",None))
     native_method=_text(getattr(getattr(order,"payment",None),"method_native",None))
     if method!="bank" and native_method!="bank":
-        return _not_ready("salla_payment_method_not_bank")
+        return {**_not_ready("salla_payment_method_not_bank"), **navigation}
 
     payment=getattr(order,"payment",None)
     totals=getattr(order,"totals",None)
     if not payment or not totals:
-        return _not_ready("bank_order_details_incomplete")
+        return {**_not_ready("bank_order_details_incomplete"), **navigation}
     if (_text(getattr(payment,"status",None)) in ("paid","refunded") or
             _text(getattr(payment,"collection_status",None)) in (
                 "paid","partial"
             ) or getattr(payment,"paid_amount",None) != 0):
-        return _not_ready("payment_not_pending_bank_review")
+        return {**_not_ready("payment_not_pending_bank_review"), **navigation}
     # The top-level Salla status.name may be canonical "بإنتظار المراجعة"
     # for MANY custom statuses, including processed "تم المراجعة".
     # Resolve the actual active target ID from Salla merchant status metadata
@@ -114,8 +120,7 @@ async def read_synced_bank_review(
     )
     return {
         **assessment,
-        "salla_order_id":order_id,
-        "reference_id":reference,
+        **navigation,
         "receipt_message_id":case["source_message_id"],
         "receipt_attachment_id":case["source_attachment_id"],
         "receipt_source_kind":case.get("source_kind", "image"),
