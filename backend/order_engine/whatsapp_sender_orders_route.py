@@ -16,6 +16,8 @@ import hmac
 import json
 import re
 import time
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
 
@@ -38,6 +40,8 @@ MAX_BODY = 2048
 MAX_AGE_SECONDS = 60
 MAX_DISPLAY = 3
 MAX_CANDIDATES = MAX_DISPLAY + 1
+RECENT_DAYS = 15
+RIYADH = ZoneInfo("Asia/Riyadh")
 ALLOWED = frozenset((
     "proof_version","account_id","inbox_id","conversation_id",
     "message_id","attested_at","sender_mobile","buyer_proof",
@@ -72,20 +76,35 @@ class MongoSenderOrderNumbers:
     """Read ONLY bounded exact-phone candidates from the canonical V2 store.
 
     The final order stage must still pass fresh DTO and exact buyer matching.
-    Uses no email, name or fuzzy/prefix match. Index inspection is a rollout
-    gate; never silently replace bounded query with full-order scanning.
+    Uses no email, name or fuzzy/prefix match. Automatic phone discovery
+    is limited to the last 15 days in Riyadh time. Older orders must be
+    looked up using a previously shared or newly typed/screenshot order ID.
+    Index inspection is a rollout gate; never do unbounded order scans.
     """
-    def __init__(self, collection):
+    def __init__(self, collection, *, now_fn=lambda: int(time.time())):
+        if not callable(now_fn):
+            raise ValueError("invalid_sender_lookup_clock")
         self._collection=collection
+        self._now_fn=now_fn
 
     async def __call__(self, *, user_id, normalized_mobile):
         if (type(user_id) is not str or not user_id.strip()
                 or type(normalized_mobile) is not str
                 or MOBILE.fullmatch(normalized_mobile) is None):
             raise ValueError("invalid_sender_query")
+        current=self._now_fn()
+        if type(current) is not int or current<=0:
+            raise ValueError("invalid_sender_lookup_clock")
+        today=datetime.fromtimestamp(current,RIYADH).date()
+        # Recent automatic discovery only. An explicitly supplied order ID
+        # is looked up by the separate signed stage reader without this limit.
+        # YYYY-MM-DD sorts before ISO timestamps on the same calendar date.
+        oldest=(today-timedelta(days=RECENT_DAYS)).isoformat()
+        tomorrow=(today+timedelta(days=1)).isoformat()
         exact = _mobile_exact_values(normalized_mobile)
         query = {
             "user_id":user_id,
+            "order_date":{"$gte":oldest,"$lt":tomorrow},
             "raw_by_source.salla_direct":{"$exists":True},
             "$or":[{field:{"$in":exact}} for field in _MOBILE_FIELDS],
         }
