@@ -1,11 +1,11 @@
 {
   "task_id": "OP-BALANCES-LOAD-20261128",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-balances-prod63dd-20261128",
+  "branch": "codex/operational-balances-prod63dd-evidence-20261128",
   "source_branch": "codex/operational-balances-prod63dd-20261128",
   "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Fresh source above reviewed Production63dd; governed source build and exact-intent integrated verification pending",
+  "status": "Evidence only: new governed A build passed; exact intent-only B frozen; PR2203 full exact-B CI running; no runtime publication",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -43,8 +43,8 @@
   },
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
-  "pull_request_lookup": "Pending successor after governed source build and intent-only freeze; old PR2202 remains Draft and is superseded for publication",
-  "next_safe_action": "Dispatch governed source-A build on this branch with exact candidate source base63dd; verify candidate artifact, freeze only intent as B, then open successor PR and require all exact-B checks before merge/shared adapter/publication.",
+  "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
+  "next_safe_action": "Use release branch codex/operational-balances-prod63dd-20261128 at a570a64d4d174c9ea3376e42ce67a22e117a5929; require all exact-B checks and Host20/24 adapters, merge preserving A/B only if Production still63dd, actual shared status+fast-forward+adapter, prepare/prepublish/single publication/newer success/official verify3. Never deploy this evidence branch.",
   "production_changed": false,
   "release_guard_lease_created": false,
   "production_financial_or_provider_writes": false,
@@ -78,11 +78,35 @@
     "shared_app_guard": "Actual shared /app status rechecked active=false after Production movement; no source/build/lease/publication change in /app",
     "shared_app_head_observed": "6116371c13c1cad9e244b184966574980c34a5e8",
     "shared_app_unrelated_files": "Observed untracked Emergent/testing/release-preserved/helper files preserved; no tracked changes reported",
-    "governed_source_build": "Pending workflow dispatch on this new source",
-    "governed_rehearsal": "Pending exact new intent B and actual /app adapter",
-    "intent": "Not frozen for this source",
-    "publication": "Not started"
+    "governed_source_build": {
+      "run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46185354989",
+      "result": "success",
+      "official_linux_candidate_validation": "passed",
+      "candidate_artifact_id": 15279481840,
+      "archive_sha256": "5a879f425fbdc3df73eae03a005ec4d182f8ce2dc83ce17e43184c506a5090ec",
+      "intent_sha256": "69675c962079f4663539623bfaad9bb02b4c060fbc8f37bd3134361bffbfefe0",
+      "backend_and_control_manifests_rederived_from_Git": true,
+      "runtime_release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9"
+    },
+    "governed_rehearsal": "Exact-B46185798180 queued/running; actual shared /app adapter pending",
+    "intent": "Frozen B changes only release/release-intent-v5.json and exactly matches reviewed candidate bytes",
+    "publication": "Not started",
+    "shared_guard_before_B": "Actual /app status rechecked active=false immediately before opening PR2203"
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
-  "verification_applies_to": "Historical source bcc7 and intent3a920 unless explicitly marked fresh for this new source; exact A/B SHAs will be recorded in Issue1006 and evidence STATUS"
+  "verification_applies_to": "Fresh source build applies to eb1aece2e9d0850ffd836568f6632621ac2268fe; exact-B tests still pending; prior test counts are historical",
+  "source_sha": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
+  "intent_B_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
+  "fresh_verification": {
+    "source_A_build": "four applicable jobs passed; adapter rehearsal expected only after B",
+    "exact_B_all_checks": "pending",
+    "exact_B_operational_run": 46185797958,
+    "exact_B_release_run": 46185798180,
+    "source_B_relation": "Only tracked release intent changes between A and B; immutable source branches preserved",
+    "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code"
+  },
+  "superseded_reviews": {
+    "2192": "closed without merge; source branch preserved",
+    "2202": "closed without merge; all25 applicable B checks succeeded but old Production base superseded"
+  }
 }
