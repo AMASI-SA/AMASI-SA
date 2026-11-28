@@ -93,7 +93,7 @@ class MongoSenderOrderNumbers:
         # canonical fresh stages are reloaded individually afterwards.
         cursor = self._collection.find(
             query,{"_id":0,"order_number":1}
-        ).sort([("order_date",-1),("order_number",-1)]).limit(MAX_CANDIDATES)
+        ).sort([("order_date",-1),("order_number",-1)]).limit(MAX_CANDIDATES).max_time_ms(1500)
         found = []
         seen = set()
         async for row in cursor:
