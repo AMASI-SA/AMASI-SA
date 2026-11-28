@@ -1,0 +1,65 @@
+# Mezan read-only WhatsApp order lookup when customer has no order number
+
+**Draft/source-only. DO NOT enable or publish from this document.**
+Paired CSA Draft [PR #155](https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/155);
+Mezan Draft [PR #2199](https://github.com/AMASI-SA/AMASI-SA/pull/2199).
+
+## Customer journey
+
+- If customer supplies typed order ID or a screenshot carrying one, CSA uses
+  existing purpose-bound signed Mezan exact-order reader and answers when
+  automatically authorized, without OTP/card/ID requests.
+- If customer sends "وين طلبي؟", "دور طلبي", "معي طلب؟" with NO ID, CSA's
+  pinned native Chatwoot obtains current verified sender mobile and calls
+  POST /api/internal/whatsapp/order-stage/sender-orders exactly once.
+- Mezan queries only that verified phone in fixed-owner canonical unified_orders,
+  and independently reloads each order. One match => status and number.
+  Several => up to three bounded status entries, asks which order.
+  No matches => honestly say no order was found **on this WhatsApp number**
+  and offer a lookup by supplied order ID if purchased on another phone.
+- Never expose names, delivery addresses, payment/bank data, product engraving,
+  other order customers, sender phone, or raw records in the answer.
+- This is a one-way **read-only** request, never a write to Mezan, Salla or
+  customer contact. No invented status/ETA; unknown and stale data fail closed.
+
+## Transport and privacy
+
+- Same independent 32+ byte Mezan stage HMAC key and fixed HTTPS host
+  mezansalla.com. Timestamp <=60 seconds, per-request nonce replay, account=1,
+  inbox=2, current Chatwoot bot-assigned message identity, purpose-specific
+  signed proof and HMAC'd request body.
+- Only the new sender-search route carries the normalized mobile between the
+  two merchant-controlled hosts under TLS/HMAC, where Mezan already stores
+  order mobile numbers; **never export it to an OpenAI/model/tool or log it**.
+  The public specific-order attested-read still carries proof hash only.
+- Service and HMAC-pseudonymous sender-level rate limits both apply. No
+  user/customer-supplied mobile or identity, owner token, Salla bearer token,
+  external URL or lookup string can be inserted by a model.
+- Exact Mongo phone candidates only, no name/email/regex broad searches.
+  Fixed owner_id, max four candidates, 1.5-second max DB query time. Reload
+  canonical DTO and validate exact buyer, operational stage, upstream
+  freshness for every displayed order. Never silently scan all customer orders.
+
+## OFF-by-default flags and hard preflight requirements
+
+- AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED=0 by default.
+- AMASI_WHATSAPP_SENDER_ORDERS_ENABLED=0 by default.
+- Sender-orders mode may mount only if attested stage mode is explicitly 1.
+- No legacy reverse Chatwoot stage mode mixed with attested mode.
+- Require read-only getIndexes()/explain("executionStats") evidence that
+  unified_orders owner/customer_mobile and corresponding Salla mobile fields
+  are adequately indexed, low CPU/cost and predictable latency before rollout.
+  Do not auto-create indexes or run an unbounded scan in production.
+- Exact-head Mezan CI + CSA compiled pinned Chatwoot CE image/worker receipt,
+  verified HMAC field alignment and signed buyer proof, separate backup and
+  rollback readiness, and isolated owner test inbox 1/2 acceptance all gate.
+- Do not replay historical unknown native send attempt #87 or old #240.
+  Preserve idempotency, other Chatwoot/Mezan services, accounting/ads/shipping.
+
+## Synthetic-only tests
+
+This draft's test_whatsapp_sender_orders_route.py proves signed requests,
+verification failures, one/multiple/no order, bounded index candidates,
+wrong owner, data field minimization, nonce replay, timestamp, per-sender rate
+and separate enable flag. No actual customer data or real API calls are
+used in CI. Need live host and Mezan PREVIEW readback before production.
