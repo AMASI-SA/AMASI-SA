@@ -1,6 +1,6 @@
 {
   "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
-  "status": "SHARED_SOURCE_UPDATED_GOVERNED_ADAPTER_PENDING",
+  "status": "MERGED_REHEARSAL_PASSED_SUPERSEDED_BY_CURRENT_RELEASE_OWNER",
   "branch": "codex/whatsapp-assisted-prod91b-20261128",
   "production_base_j": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
@@ -56,7 +56,7 @@
       "exit_code": 0
     },
     "integrated_source_ci": "Exact source567, B3f89 and production merge63dd release readiness succeeded; 60 applicable B checks passed and6 conditional skipped. Ready-event accounting rerun also succeeded.",
-    "release_v5_ab_and_clean_clone_rehearsal": "Source A/B build, exact B and production merge Host20/24 clean-clone adapters succeeded. Actual shared-app governed package build is next; no lease yet.",
+    "release_v5_ab_and_clean_clone_rehearsal": "Source A/B, exact B and merge Linux/Host20/24 contracts passed. Actual shared governed63dd package build passed; newer production868492 subsequently superseded63dd before lease. Current owner must rehearse and verify newer reviewed intent.",
     "sync_checkout_collection_clear": {
       "passed": 2,
       "exit_code": 0
@@ -160,6 +160,13 @@
       "all_prior_untracked_preserved": true,
       "official_git_intent_relation": "passed",
       "exit_code": 0
+    },
+    "actual_shared_governed_rehearsal": {
+      "record": "shared-rehearsal-63dd.json",
+      "exit_code": 0,
+      "elapsed_seconds": 98.83,
+      "historical_source_only": true,
+      "post_check_failed_closed_on_new_head": true
     }
   },
   "release": {
@@ -167,14 +174,14 @@
     "source_a": "56733597b7ec08f8a69e6385e35e3fa0896b81b0",
     "intent_b": "3f89c638008ca16e8dc4f32e430f2dc50e0e85f3",
     "own_lease_created": false,
-    "shared_app_status": "Fresh actual guard returned active:false before fetch and again immediately before fast-forward. Shared source now exact63dd, tracked clean, existing untracked preserved, official Git intent relation passed. No own lease, adapter, prepublish or publish yet.",
+    "shared_app_status": "Post-build first HEAD assertion detected another task fast-forwarded63dd to868492. Read-only actual status: tracked clean, active:false. No own lease/prepare/prepublish/publish. Preserve current source and other release owner.",
     "publish_started": false,
-    "production_changed_by_this_task": "Git source branch yes; runtime no. No publish, lease or shared source change by this task.",
+    "production_changed_by_this_task": "Production source merge yes; no Production runtime publication by this task.",
     "public_baseline_source_sha": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
     "public_baseline_release_id": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
     "intent_sha256": "291faf3c840c3a7c5f3f5d2c065d8a2416f2d5b478ca75ce9ae1166fb23a8739",
     "runtime_release_id": "rg5-8727d78c69065b6452fdb5f7f6f18793ad0b476a4c48c228251b5bf1cfde0d17",
-    "shared_app_head_observed": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+    "shared_app_head_observed": "868492d063c44737b7112a2e48cc370d290708f0",
     "shared_app_tracked_clean": true,
     "shared_app_untracked_preserved": true,
     "merge_state": "merged",
@@ -185,18 +192,29 @@
     "production_runtime_changed_by_this_task": false,
     "runtime_publication_verified": false,
     "shared_app_previous_head": "6116371c13c1cad9e244b184966574980c34a5e8",
-    "shared_workspace_source_changed_by_this_task": true
+    "shared_workspace_source_changed_by_this_task": true,
+    "historical_runtime_release_id": "rg5-8727d78c69065b6452fdb5f7f6f18793ad0b476a4c48c228251b5bf1cfde0d17",
+    "current_successor": {
+      "pr": 2203,
+      "deployment_git_sha": "868492d063c44737b7112a2e48cc370d290708f0",
+      "source_a": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
+      "intent_b": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
+      "runtime_release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9",
+      "retains_assisted_integration": true,
+      "publication_owner_task": "OP-BALANCES-LOAD-20261128",
+      "runtime_publication_verified": false
+    }
   },
   "operational_gates": [
-    "Restore an authorized connection to the shared Emergent workspace and existing CSA host",
+    "Existing authenticated Emergent and strict SSH access restored; no new key or trust change",
     "Read actual Mezan OAuth grants without assuming orders permission is missing",
     "Validate current vault TTL indexes, scoped credentials, checkout host allowlist, and matching native worker/overlay",
     "Provision and certify the approved private image processor before enabling bank receipt inspection",
-    "Run actual shared governed adapter against63dd with reviewed public origin and private external cache, then prepare/immediate prepublish and authorized publication",
+    "Current reviewed868492 owner OP-BALANCES-LOAD-20261128 owns actual adapter/prepare/immediate prepublish/single publish. Do not publish historical63dd or touch another lease.",
     "After guarded publication, require newer visible success and three-probe exact identity verification"
   ],
   "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
-  "next_safe_action": "Recheck guard inactive and exact tracked-clean63dd. Preserve only untracked generated bytecode outside Backend/scripts runtime scopes (do not delete unrelated files), create private task cache under roomy /tmp, run cd /app/frontend then the governed yarn build with reviewed public client origin and external XDG cache; retain sanitized logs and inspect exact identity/artifact/package proof. No lease during build. Only after matching adapter prepare/immediate prepublish/one authorized publish; newer platform success plus official three-probe verify and inactive status required. CSA read-only authenticated host inventory in progress; no apply/restart.",
+  "next_safe_action": "Read current owner ledger1006#issuecomment-6238897056 and compact native status; preserve shared868492 and newer CSAc936. Observe newer explicit Deployment Succeeded and current intent's exact identity/JSON MIME probes and inactive guard after owner verification. Do not repeat old adapter or create own lease while current owner publishes. Read-only OAuth/TTL/feature preflight may continue independently. Actual assisted creation/bank activation still requires scoped credentials, matching overlays and certified private processor; no live customer/order scenario executed.",
   "continuation_ledger": {
     "canonical": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
     "linked_task_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
@@ -225,7 +243,11 @@
     "manifest_download_and_pin_verification_exit": 0,
     "documentation_merge_commit": "5025be13604ec0ae95cb2c8dc00969f75266e684",
     "documentation_pr": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/156",
-    "evidence_source_commit": "cf325046fb0d36406baa1920a7dc1513d234c83c"
+    "evidence_source_commit": "cf325046fb0d36406baa1920a7dc1513d234c83c",
+    "external_current_host_audit": "csa-readonly-audit-20261128.json",
+    "newer_source_deployed_externally": "c936b40ab15147825e91b0db34e63fafa2f385e5",
+    "our842_bundle_not_applied": true,
+    "assisted_features_activated": false
   },
   "evidence_only": true,
   "evidence_branch": "codex/whatsapp-assisted-release-evidence-20261128",

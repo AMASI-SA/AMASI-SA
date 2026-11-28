@@ -1,0 +1,50 @@
+{
+  "kind": "readonly_csa_host_audit",
+  "host_deployed_by_this_task": false,
+  "external_deployment_observed": true,
+  "previous_source": "4a6e95ca97201bee596ff23a9042c86882066440",
+  "current_source": "c936b40ab15147825e91b0db34e63fafa2f385e5",
+  "main_observed": "1bf2a41856e385fb25da5949f68a7ad89d504b7d",
+  "newer_source_contains_original842": true,
+  "commits_ahead_of842": 15,
+  "source_main_executable_tree_equal": true,
+  "source_main_full_tree_equal": false,
+  "source_main_diff": [
+    "docs/ASSISTED_SALLA_RELEASE_20261128.md",
+    "docs/STATUS.md"
+  ],
+  "pr": 153,
+  "unit_active_running": true,
+  "rails_and_sidekiq_image": "sha256:bfa295a21e4a7ea2008aac4ca295acf4bf69611f3a287fed91b23d93b2f31d97",
+  "containers_started_at_utc": "2026-11-28T20:37:02Z",
+  "journal": {
+    "path": "/srv/mezan-data/chatwoot/updates/c936b40ab15147825e91b0db34e63fafa2f385e5-1795898218/journal.json",
+    "sha256": "ed0836ecddc31550308675406b8e1ff078156412d5177340aa9070dc3622e273",
+    "last_stage_runtime_ready": true,
+    "receipt_sha256": "a221d1a9dc642efe538239b2b2d3c137c75bd172ff73ee5317c4c62f0051d1b3",
+    "backup_reference": "Older Nov26 backup; differs from independently hashed Nov28 set"
+  },
+  "root_independent_recheck": {
+    "strict_original_key_ssh_exit": 0,
+    "current_path_match": true,
+    "full_image_ids_match": true,
+    "journal_sha256_match": true,
+    "unit_active_running": true
+  },
+  "agent_readonly_config_projection": {
+    "owner_test": true,
+    "assisted_order_enabled": false,
+    "assisted_bank_enabled": false,
+    "order_stage_enabled": false,
+    "source_and_running_projection_match": true,
+    "new_purpose_credentials_and_private_processor_ready": false
+  },
+  "backup": {
+    "path": "/srv/mezan-data/backups/csa-20261128-161244-f7ffd951",
+    "components_hashed": 5,
+    "components_hash_match": 5,
+    "sha256sums_sha256": "fbfebe513418baca3ca2a51b56bd20a643d11ebd2b8d6db148b0cfae7d947b34",
+    "decrypted_or_restored": false
+  },
+  "next_safe_action": "Preserve newer externally deployed source. Do not stage/apply842 or bypass strict accepted source/merge tree contract. Reconcile any additional activation against current source and existing operator configuration; no customer or financial actions."
+}
