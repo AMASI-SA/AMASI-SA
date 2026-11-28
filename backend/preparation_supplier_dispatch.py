@@ -365,7 +365,9 @@ def _piece_selector_group_key(piece: dict[str, Any]) -> str:
 
 
 def _supplier_receipt_awaiting_handoff(piece: dict[str, Any]) -> bool:
-    """A supplier invoice records a physical receipt even if services remain."""
+    """Use the current stage for annotated employee views, preserving other receipt reports."""
+    if "employee_received_stage" in piece:
+        return piece["employee_received_stage"] is True
     return (
         _text(piece.get("supplier_dispatch_status")) in {
             DISPATCH_STATUS_PARTIAL, DISPATCH_STATUS_RECEIVED,
@@ -1281,6 +1283,10 @@ async def _employee_workspace(
         },
         {"_id": 0, "user_id": 0, "image_b64": 0},
     ).sort("updated_at", -1).limit(50000).to_list(50000)
+    from preparation_received_stage import received_stage_ids
+    received_ids = await received_stage_ids(db, user_id, employee_id, pieces)
+    for piece in pieces:
+        piece["employee_received_stage"] = piece.get("piece_id") in received_ids
     pieces = await annotate_waiting_pieces(db, user_id=user_id, pieces=pieces)
     batch_ids = sorted({
         _text(row.get("batch_id")) for row in pieces if _text(row.get("batch_id"))
