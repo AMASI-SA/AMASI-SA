@@ -10,13 +10,21 @@ Mezan Draft [PR #2199](https://github.com/AMASI-SA/AMASI-SA/pull/2199).
   existing purpose-bound signed Mezan exact-order reader and answers when
   automatically authorized, without OTP/card/ID requests.
 - If customer sends "وين طلبي؟", "دور طلبي", "معي طلب؟" with NO ID, CSA's
-  pinned native Chatwoot obtains current verified sender mobile and calls
-  POST /api/internal/whatsapp/order-stage/sender-orders exactly once.
+  same-conversation prior customer ID is reused first, including a remembered
+  verified photo. A newer typed ID supersedes an older remembered reference.
+  Each exact-ID read rechecks the current buyer and has no order-age limit.
+  Only when no ID is known does pinned native Chatwoot obtain the current
+  verified sender mobile and call the sender-orders endpoint exactly once.
 - Mezan queries only that verified phone in fixed-owner canonical unified_orders,
   and independently reloads each order. One match => status and number.
   Several => up to three bounded status entries, asks which order.
-  No matches => honestly say no order was found **on this WhatsApp number**
-  and offer a lookup by supplied order ID if purchased on another phone.
+  Automatic discovery is limited to the preceding 15 days, independently
+  checked against the canonical creation timestamp; future records and an
+  order older than 15 days even by one second are excluded. The indexed Mongo
+  date range is a coarse candidate filter, not the final age authorization.
+  No recent matches => explain the order may be older than 15 days and ask
+  for its number. Never claim the customer has no Amasi orders. No OTP or
+  identity-document request is introduced by automatic buyer matching.
 - Never expose names, delivery addresses, payment/bank data, product engraving,
   other order customers, sender phone, or raw records in the answer.
 - This is a one-way **read-only** request, never a write to Mezan, Salla or
@@ -63,3 +71,20 @@ verification failures, one/multiple/no order, bounded index candidates,
 wrong owner, data field minimization, nonce replay, timestamp, per-sender rate
 and separate enable flag. No actual customer data or real API calls are
 used in CI. Need live host and Mezan PREVIEW readback before production.
+
+## Paired-source continuation evidence
+
+Fresh local boundary run: 63 tests PASS, including exact 15-day boundary and
+future-record rejection. CSA adds `acceptance/mezan_order_contract.py`, run
+with `--mezan-source /path/to/reviewed/mezan`: ten synthetic acceptance cases
+exercise the real signed CSA clients against these real FastAPI routers and
+stage projection, with storage/Chatwoot/decoder fixtures and no network. Typed
+and photographed 60-day-old orders remain readable by ID when buyer matches;
+prior-ID reuse, recent/old-only/multiple results, wrong buyer, source outage,
+nonce replay, no model access and one guarded outbound attempt pass.
+
+The paired test exposed CSA native verified-buyer rejecting image snapshots
+after successful OCR; its fix preserves the ordinary native snapshot guards.
+This evidence does not establish live Mongo index/CPU readiness, actual host
+OCR/key parity, a production deployment or owner-handset acceptance. All
+previous default-OFF flags and production release gates remain in force.

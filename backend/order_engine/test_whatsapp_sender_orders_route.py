@@ -182,6 +182,21 @@ class SignedSenderOrdersTests(unittest.TestCase):
                          [recent])
         self.assertFalse(response.json()["more_orders"])
 
+    def test_recent_window_checks_exact_age_and_rejects_future_orders(self):
+        raw=encode(payload())
+        for age,included in ((15*86400-1,True),(15*86400,True),
+                             (15*86400+1,False),(-1,False)):
+            with self.subTest(age_seconds=age):
+                client,_=setup()
+                with patch(
+                    "backend.order_engine.whatsapp_sender_orders_route.get_order",
+                    new=AsyncMock(return_value=dto(ORDER,created_ts=NOW-age)),
+                ):
+                    response=client.post(SENDER_ORDERS_PATH,content=raw,
+                                         headers=headers(raw))
+                self.assertEqual(response.status_code,200)
+                self.assertEqual(len(response.json()["orders"]),int(included))
+
     def test_forged_sender_number_cannot_modify_signed_proof(self):
         body=payload()
         body["sender_mobile"]="966550000002"
