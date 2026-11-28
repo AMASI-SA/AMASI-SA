@@ -4,7 +4,7 @@
   "branch": "codex/operational-balances-loading-20261128",
   "base_sha": "6116371c13c1cad9e244b184966574980c34a5e8",
   "implementation_commit": "e9b73031138e147efa4a7bf71e1b1e9ca5bb6f4f",
-  "status": "Implemented; independent Linux checks and reviewer decision are recorded on the pull request",
+  "status": "Verified source ready for review; merge and production publication await explicit authorization",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -17,13 +17,32 @@
     "regression_before_fix": "Changing a directory filter tried to wake a new full projection despite a ready directory",
     "new_real_mongo_tests": 5,
     "local_neighbor_checks_passed": 232,
-    "local_run_note": "131 supported read/workspace cases passed before an unrelated test URI setup failure; corrected URI yielded 101 additional permission, position, dashboard and assembly cases. A consolidated supported run is retained outside the repository.",
+    "local_run_note": "Consolidated real-Mongo local run: 232 passed, exit 0; three Windows/platform exclusions were subsequently exercised in Linux CI.",
     "platform_limits": [
-      "Linux child-process lifecycle and resource checks require Linux CI",
-      "The existing Mongo explain check encounters InvalidBSON on the Windows MongoDB binary; reproduced against the original production source"
+      "Windows parent-process pipe tests and Mongo explain were verified on Linux; the original-source Windows failures are retained in local evidence."
     ],
     "static": "git diff --check and AST parsing passed",
-    "ci": "Use the latest exact-head checks of the pull request from this branch"
+    "ci": {
+      "reviewed_head": "36ced2d3003f5d928a481a4dfdc5843cbb1bf9f7",
+      "successful_checks": 23,
+      "unrelated_conditional_skips": 6,
+      "pending_or_failed_checks": 0,
+      "operational_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46171024191",
+      "backend_cases": 8159,
+      "backend_subtests": 151,
+      "demand_read_cases": 111,
+      "new_directory_cases": 5,
+      "frontend_cases": 1849,
+      "frontend_suites": 115,
+      "shipping_cases": 16,
+      "shipping_subtests": 18,
+      "skips_failures_errors_in_these_test_groups": 0,
+      "browser_and_mobile_acceptance": "passed",
+      "canonical_worker_isolation": "passed",
+      "artifact_id": 15274341072,
+      "artifact_digest": "sha256:9dc23726744f283d5647d62c61a302619962a21baaf374c7802ec703217650a7",
+      "downloaded_artifact_source_sha_and_tree_match": true
+    }
   },
   "benchmark": {
     "environment": "Local Windows, isolated loopback MongoDB 8.0.12, in-process worker, synthetic data; not production timings",
@@ -43,9 +62,14 @@
   "authorization": "User approved an independent GitHub branch, a draft pull request and Issue #1006 continuation entry; merge and production publication are not authorized",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pulls?q=is%3Apr+head%3Acodex%2Foperational-balances-loading-20261128",
-  "next_safe_action": "Verify current remote branch SHA and latest PR checks, review the bounded diff, and obtain separate authorization before merging or changing production",
+  "next_safe_action": "Review PR2192 at the exact verified source commit; merge or publish only after separate explicit authorization and the repository release gates. This evidence branch changes documentation only.",
   "production_changed": false,
   "release_guard_lease_created": false,
   "production_financial_or_provider_writes": false,
-  "unrelated_original_checkout_changes": "Preserved without changes"
+  "unrelated_original_checkout_changes": "Preserved without changes",
+  "reviewed_source_commit": "36ced2d3003f5d928a481a4dfdc5843cbb1bf9f7",
+  "reviewed_source_tree": "093b005531dfdfb7914721b5dea6e870bcf097da",
+  "continuation_evidence_branch": "codex/operational-balances-loading-evidence-20261128",
+  "evidence_only": true,
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2192"
 }
