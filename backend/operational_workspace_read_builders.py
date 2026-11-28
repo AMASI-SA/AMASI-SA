@@ -31,6 +31,7 @@ ASSET_KINDS = ("bank", "cash", "provider", "pos_receivable", "ad_account")
 PARTY_KINDS = ("supplier", "employee", "employee_custody", "courier", "store_driver",
                "external_person", "owner_withdrawal", "operating_expense")
 PROJECTION_VERSION = "workspace-v2"
+DIRECTORY_PROJECTION_VERSION = "workspace-directory-v3"
 HEADER_FIELDS = {"_id": 1, "owner_id": 1, "revision": 1, "status": 1,
                  "started_at": 1, "engine.as_of": 1}
 _PATHS = {"operational_home": "home", "operational_directory": "directory",
@@ -67,7 +68,7 @@ def validate_spec(spec):
     from operational_financial_position_views import FinancialPositionView
     family, filters = spec.get("family"), spec.get("filters")
     if (family not in FAMILIES or spec.get("schema") != 1
-            or spec.get("projection_version") != PROJECTION_VERSION
+            or spec.get("projection_version") != (DIRECTORY_PROJECTION_VERSION if family == "operational_directory" else PROJECTION_VERSION)
             or spec.get("client_kind") not in {"web", "mobile"}
             or spec.get("cache_seconds") != 300
             or not isinstance(filters, dict) or not set(filters) <= _FILTERS[family]):
@@ -255,7 +256,8 @@ async def make_spec(db, principal, request, family, *, filters=None, resource=No
         "permission_fingerprint": permission_fingerprint(actor, policy),
         "source_revision": source_revision(header), "resource": list(resource) if resource else None,
         "currency": filters.get("currency"), "period": {k: filters.get(k) for k in ("date_from", "date_to")},
-        "filters": filters, "projection_version": PROJECTION_VERSION, "cache_seconds": 300}
+        "filters": filters, "projection_version": DIRECTORY_PROJECTION_VERSION if family == "operational_directory" else PROJECTION_VERSION,
+        "cache_seconds": 300}
     if family == "operational_history":
         spec["calendar_month"] = history_month()
     validate_spec(spec)
