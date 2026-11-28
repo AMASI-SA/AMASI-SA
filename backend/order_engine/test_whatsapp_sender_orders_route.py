@@ -220,6 +220,7 @@ class FakeCursor:
     def __init__(self,rows):self.rows=rows;self.sorted=None;self.limited=None
     def sort(self,sort):self.sorted=sort;return self
     def limit(self,num):self.limited=num;return self
+    def max_time_ms(self,ms):self.max_duration_ms=ms;return self
     def __aiter__(self):
         async def iterator():
             for row in self.rows[:self.limited]:yield row
@@ -252,6 +253,7 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("email",str(collection.query))
         self.assertEqual(collection.projection,{"_id":0,"order_number":1})
         self.assertEqual(collection.cursor.limited,MAX_CANDIDATES)
+        self.assertEqual(collection.cursor.max_duration_ms,1500)
 
     async def test_phone_and_candidate_validation(self):
         for phone in ("wrong","0550000001","",None):
