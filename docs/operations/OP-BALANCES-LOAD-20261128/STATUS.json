@@ -1,0 +1,51 @@
+{
+  "task_id": "OP-BALANCES-LOAD-20261128",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-balances-loading-20261128",
+  "base_sha": "6116371c13c1cad9e244b184966574980c34a5e8",
+  "implementation_commit": "e9b73031138e147efa4a7bf71e1b1e9ca5bb6f4f",
+  "status": "Implemented; independent Linux checks and reviewer decision are recorded on the pull request",
+  "scope": "Operational account and party directory search, category filters and pagination",
+  "behavior": [
+    "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
+    "Search normalized names and paginate saved rows without another financial snapshot read or calculation",
+    "Retain the existing five-minute display-cache lifetime and fresh authorization before returning data",
+    "Reject incomplete generations and invalidate the cache after source or permission changes",
+    "Keep all canonical financial calculations, financial mutations and other report families unchanged"
+  ],
+  "verification": {
+    "regression_before_fix": "Changing a directory filter tried to wake a new full projection despite a ready directory",
+    "new_real_mongo_tests": 5,
+    "local_neighbor_checks_passed": 232,
+    "local_run_note": "131 supported read/workspace cases passed before an unrelated test URI setup failure; corrected URI yielded 101 additional permission, position, dashboard and assembly cases. A consolidated supported run is retained outside the repository.",
+    "platform_limits": [
+      "Linux child-process lifecycle and resource checks require Linux CI",
+      "The existing Mongo explain check encounters InvalidBSON on the Windows MongoDB binary; reproduced against the original production source"
+    ],
+    "static": "git diff --check and AST parsing passed",
+    "ci": "Use the latest exact-head checks of the pull request from this branch"
+  },
+  "benchmark": {
+    "environment": "Local Windows, isolated loopback MongoDB 8.0.12, in-process worker, synthetic data; not production timings",
+    "suppliers": 240,
+    "money_movements": 10000,
+    "http_queries": 7,
+    "baseline_full_calculations": 6,
+    "candidate_full_calculations": 1,
+    "baseline_after_first_median_ms": 427.738,
+    "candidate_after_first_median_ms": 29.875,
+    "baseline_total_ms": 3190.174,
+    "candidate_total_ms": 987.559,
+    "exact_page_values_match": true,
+    "canonical_financial_state_unchanged": true,
+    "limitation": "The initial cold projection still uses the canonical full financial calculation"
+  },
+  "authorization": "User approved an independent GitHub branch, a draft pull request and Issue #1006 continuation entry; merge and production publication are not authorized",
+  "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
+  "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pulls?q=is%3Apr+head%3Acodex%2Foperational-balances-loading-20261128",
+  "next_safe_action": "Verify current remote branch SHA and latest PR checks, review the bounded diff, and obtain separate authorization before merging or changing production",
+  "production_changed": false,
+  "release_guard_lease_created": false,
+  "production_financial_or_provider_writes": false,
+  "unrelated_original_checkout_changes": "Preserved without changes"
+}
