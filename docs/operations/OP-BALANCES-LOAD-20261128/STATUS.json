@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-current-release-20261129",
   "base_sha": "868492d063c44737b7112a2e48cc370d290708f0",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: old owned lease formally aborted after prepublish refused newer Production; adopting already-reviewed current8fc30 which includes the unchanged performance fix",
+  "status": "Evidence only: current reviewed8fc30 source fast-forwarded in actual shared /app; exactB109 test artifacts verified; current adapter rehearsal next",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,7 +44,7 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Use remotely recoverable adoption branch at8fc30 and its existing reviewed source2ad/intent109. Do not reapply performance code or create a redundant intent. Fresh actual guard must be inactive, then clean fast-forward8fc30 preserving unrelated files, current adapter with private verified cache, new owned prepare only after success, immediate prepublish and one publish only if no matching current publication intervened; newer explicit success and official verify3+inactive.",
+  "next_safe_action": "Run current actual shared adapter rehearsal with fresh inactive guard, exact8fc30 source and external verified toolchain cache; no lease until success. Then NEW own prepare, immediate prepublish, one authorized publication, newer explicit success, official verify3 and inactive.",
   "production_changed": false,
   "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
@@ -86,10 +86,17 @@
     "previous_owned_lease_closed": true,
     "governed_rehearsal": "Current8fc30 actual shared adapter pending; do not reuse older runtime identity7623",
     "publication": "Not started",
-    "planned_actor": "codex-op-balances-load-01a22320-20261129-current"
+    "planned_actor": "codex-op-balances-load-01a22320-20261129-current",
+    "shared_app_fast_forward": {
+      "head": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+      "tracked_clean": true,
+      "untracked_paths_preserved": true,
+      "guard_before": "active=false",
+      "process_scan": "none"
+    }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
-  "verification_applies_to": "Earlier detailed test counts are historical exactBa570; adopted exactB109 CI all passed, current artifact download verification and actual rehearsal are pending",
+  "verification_applies_to": "Current B109c9 and treefda61 verified from fresh run46189124208 artifacts; all current exact-B checks passed",
   "source_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
   "intent_B_sha": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
   "fresh_verification": {
@@ -242,6 +249,41 @@
     "production_readiness46190387528": "success",
     "production_security46190387566": "success",
     "production_CodeQL46190387531": "success",
-    "six_performance_files": "byte-identical to previously tested source; no reimplementation or history rewrite"
+    "six_performance_files": "byte-identical to previously tested source; no reimplementation or history rewrite",
+    "exact_B_test_artifacts": {
+      "source_sha": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
+      "tree": "fda61a57eb738c63fbf9719a24abf1dccb87495b",
+      "operational-backend": {
+        "counts": {
+          "tests": 8310,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "new_directory_cases": []
+      },
+      "operational-demand-read": {
+        "counts": {
+          "tests": 111,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "new_directory_cases": [
+          "test_directory_search_and_kind_changes_reuse_exact_balances_without_another_build",
+          "test_filtered_directory_coalesces_before_ready_and_invalidates_after_source_change",
+          "test_directory_index_is_actor_bound_and_rechecks_permission_changes",
+          "test_asset_filters_keep_cash_metadata_and_never_reuse_party_rows",
+          "test_directory_rejects_incomplete_saved_generation"
+        ]
+      },
+      "frontend": {
+        "success": true,
+        "numPassedTests": 1851,
+        "numPassedTestSuites": 115,
+        "numFailedTests": 0,
+        "numPendingTests": 0
+      }
+    }
   }
 }
