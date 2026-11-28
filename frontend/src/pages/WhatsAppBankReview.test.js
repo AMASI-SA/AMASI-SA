@@ -1,11 +1,13 @@
 import fs from "fs";
 import path from "path";
 
+// Match the existing Sidebar permission suite's virtual module identity.
+// Mixed identities in Jest 27 can load the real ESM router across suites.
 jest.mock("react-router-dom", () => ({
     NavLink: () => null,
     useLocation: () => ({ pathname: "/whatsapp-bank-review", search: "" }),
     useNavigate: () => jest.fn(),
-}));
+}), { virtual: true });
 jest.mock("../components/SidebarVisibilityDialog", () => () => null);
 
 import { safeBankConversationUrl, safeBankOrderPath } from "./WhatsAppBankReview";

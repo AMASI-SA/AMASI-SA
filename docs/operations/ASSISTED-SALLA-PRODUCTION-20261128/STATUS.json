@@ -29,7 +29,9 @@
       "active merchant check",
       "private no-store bank reads",
       "Original checkout fallback never revives a paid collection link"
-    ]
+    ],
+    "production_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2197",
+    "original_pr_state": "2140 closed without merge, preserved branch b95, superseded by2197"
   },
   "verification": {
     "production_mapper": {
@@ -37,7 +39,7 @@
       "exit_code": 0
     },
     "assisted_domain": {
-      "passed": 658,
+      "passed": 660,
       "exit_code": 0
     },
     "bank_page_and_production_navigation": {
@@ -55,6 +57,16 @@
     "sync_checkout_collection_clear": {
       "passed": 2,
       "exit_code": 0
+    },
+    "combined_bank_and_existing_sidebar": {
+      "passed": 40,
+      "exit_code": 0
+    },
+    "source_44948_ci": {
+      "source": "44948aa7affb44db374433c8fa73c3ea1cbf3ac2",
+      "full_frontend_cases_passed": 5585,
+      "suite_loading_failure": "Jest 27 mixed virtual/nonvirtual router mock identities; reproduced with three suites and corrected in the new bank test only",
+      "superseded_intent_candidate": "Do not freeze or deploy the source44948 candidate artifact; rebuild from the corrected source commit"
     }
   },
   "release": {
