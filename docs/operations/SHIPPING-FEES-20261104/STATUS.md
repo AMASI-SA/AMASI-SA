@@ -51,3 +51,23 @@ This replacement preserves one source A and one intent-only B after the producti
 - Freeze, test and publish the print follow-up with a new v5 A/B contract, then verify the report print preview.
 
 Issue #1006 reached its comment capacity. The release PRs and this status document preserve continuation. Private merchant evidence and fee configuration remain outside Git.
+
+## November 28 observed courier fee checkpoint
+
+Draft scope: isolated correction for shipment-bound undated courier evidence on branch
+`codex/operational-courier-observed-shipment-id-20261128`, based on `6116371c13c1cad9e244b184966574980c34a5e8`.
+A qualified status event can carry a validated shipment-bound ID from the native
+resolver. The observed-fee writer now checks that identity against the order and shipment
+and continues to accept the existing order-only status event. Enriching an undated courier
+event with shipment evidence retains the register's first observation time.
+
+Focused unit checks reproduced two failures against the existing writer and passed three
+tests after the change. Python compilation of the modified modules passed. Provider payments,
+store drivers, prepaid cash, and payout allocations require integrated verification before
+release. Existing production review holds and their policies are unchanged. Production
+was inspected read-only. No publish, production write, cash charge or fee recovery ran.
+
+Remaining: reconcile the full operational cohort against stored obligations and shipment
+identities, prove the scope of prior payout holds with allocation evidence, verify legacy orders
+delivered after opening separately, and run integration and Release Guard V5 checks on an
+approved base before publishing. Issue #1006 is at its comment limit.

@@ -7,7 +7,7 @@ cash, COD, provider charges and the existing native shipment/fee ledger.
 from decimal import Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 
-from operational_delivery_evidence import STATUS_BASIS, STATUS_SCHEMA, _instant
+from operational_delivery_evidence import STATUS_BASIS, STATUS_SCHEMA, _instant, _text, courier_delivery_event_id
 
 
 PROOF = "observed_courier_base:"
@@ -98,8 +98,15 @@ def apply_observed_courier_base(state, order, start, now, put, fact, issue, allo
     try:
         created = _instant(order["created_at"])
         observed = _instant(event["recorded_at"])
+        shipment = _text(event.get("shipment_id"))
+        waybill = _text(event.get("waybill"))
+        event_id = event.get("id")
+        if shipment or waybill:
+            identity_matches = bool(shipment and waybill and event_id == courier_delivery_event_id(oid, shipment))
+        else:
+            identity_matches = event_id == "salla-delivery:" + oid
         if (not start < created <= observed <= now
-                or event.get("id") != "salla-delivery:" + oid
+                or not identity_matches
                 or event.get("order_id") != oid
                 or event.get("order_number") != number
                 or _instant(event.get("order_created_at")) != created

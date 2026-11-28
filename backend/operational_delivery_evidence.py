@@ -403,6 +403,11 @@ def recorded_courier_fee(state, order_id):
                    for movement in (state or {}).get('movements', []) for a in movement.get('allocations', [])))
 
 
+def courier_delivery_event_id(order_id, shipment_id):
+    identity = sha256(json.dumps([order_id, shipment_id], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    return "courier-delivery:" + identity
+
+
 def resolve_delivery_event(raw, *, source, owner, assignments, setup, started_at, as_of, history=(), shipment_conflicts=(),
                            frozen_event=None, frozen_shipping=None, recorded_fee=False, owner_confirmation=None,
                            assignment_index=None):
@@ -524,8 +529,7 @@ def resolve_delivery_event(raw, *, source, owner, assignments, setup, started_at
         if dated is None:
             return None
     party, carrier_key = _courier(setup, owner, current)
-    identity = sha256(json.dumps([order_id, shipment], ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
-    binding = {"id": "courier-delivery:" + identity, "party_type": "courier", "party_id": party,
+    binding = {"id": courier_delivery_event_id(order_id, shipment), "party_type": "courier", "party_id": party,
                "currency": _currency(raw), "shipment_id": shipment, "waybill": waybill,
                "source_carrier_key": carrier_key}
     if not status_admission:

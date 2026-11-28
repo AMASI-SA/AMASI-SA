@@ -1848,7 +1848,7 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
                     if event and delivered:
                         # Retain any independently proven shipment / custody / clock from
                         # the normal reader. Failure here cannot revoke Salla's delivery.
-                        from operational_delivery_evidence import resolve_delivery_event
+                        from operational_delivery_evidence import STATUS_SCHEMA, resolve_delivery_event
                         if not confirmation_facts.get('delivery_event:' + identity):
                             try:
                                 detailed = resolve_delivery_event(raw, source=source, owner=owner,
@@ -1860,6 +1860,8 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
                             except (TypeError, ValueError, KeyError):
                                 detailed = None
                             if detailed and (detailed['party_type'], detailed['party_id']) == (event['party_type'], event['party_id']):
+                                if detailed['party_type'] == 'courier' and detailed.get('schema') == event.get('schema') == STATUS_SCHEMA:
+                                    detailed = {**detailed, 'recorded_at': event['recorded_at']}
                                 event = detailed
                         order['delivered_at'] = event.get('delivered_at')
                     if register and not allow_shipping:
