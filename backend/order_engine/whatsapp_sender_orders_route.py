@@ -216,7 +216,7 @@ def make_whatsapp_sender_orders_router(
                            for r in refs) or len(set(refs))!=len(refs)):
                 raise ValueError("invalid_sender_candidates")
             result=[]
-            for order_number in refs[:MAX_DISPLAY]:
+            for order_number in refs:
                 dto=await get_order(
                     repository,user_id=fixed_owner_id,order_number=order_number,
                 )
@@ -244,9 +244,11 @@ def make_whatsapp_sender_orders_router(
                     "eta_verified":False,
                     "order_changes_allowed":False,
                 })
+                if len(result)>MAX_DISPLAY:
+                    break
             return {
                 "schema":"amasi_verified_sender_orders_v1",
-                "orders":result,"more_orders":len(refs)>MAX_DISPLAY,
+                "orders":result[:MAX_DISPLAY],"more_orders":len(result)>MAX_DISPLAY,
             }
         except HTTPException:
             raise
