@@ -1,0 +1,88 @@
+{
+  "task_id": "OP-BALANCES-LOAD-20261128",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-balances-prod63dd-20261128",
+  "source_branch": "codex/operational-balances-prod63dd-20261128",
+  "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+  "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
+  "status": "Fresh source above reviewed Production63dd; governed source build and exact-intent integrated verification pending",
+  "scope": "Operational account and party directory search, category filters and pagination",
+  "behavior": [
+    "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
+    "Search normalized names and paginate saved rows without another financial snapshot read or calculation",
+    "Retain the existing five-minute display-cache lifetime and fresh authorization before returning data",
+    "Reject incomplete generations and invalidate the cache after source or permission changes",
+    "Keep all canonical financial calculations, financial mutations and other report families unchanged"
+  ],
+  "verification": {
+    "regression_before_fix": "Changing a directory filter tried to wake a new full projection despite a ready directory",
+    "new_real_mongo_tests": 5,
+    "local_neighbor_checks_passed": 232,
+    "local_run_note": "131 supported read/workspace cases passed before an unrelated test URI setup failure; corrected URI yielded 101 additional permission, position, dashboard and assembly cases. A consolidated supported run is retained outside the repository.",
+    "platform_limits": [
+      "Linux child-process lifecycle and resource checks require Linux CI",
+      "The existing Mongo explain check encounters InvalidBSON on the Windows MongoDB binary; reproduced against the original production source"
+    ],
+    "static": "git diff --check and AST parsing passed",
+    "ci": "Use the latest exact-head checks of the pull request from this branch"
+  },
+  "benchmark": {
+    "environment": "Local Windows, isolated loopback MongoDB 8.0.12, in-process worker, synthetic data; not production timings",
+    "suppliers": 240,
+    "money_movements": 10000,
+    "http_queries": 7,
+    "baseline_full_calculations": 6,
+    "candidate_full_calculations": 1,
+    "baseline_after_first_median_ms": 427.738,
+    "candidate_after_first_median_ms": 29.875,
+    "baseline_total_ms": 3190.174,
+    "candidate_total_ms": 987.559,
+    "exact_page_values_match": true,
+    "canonical_financial_state_unchanged": true,
+    "limitation": "The initial cold projection still uses the canonical full financial calculation"
+  },
+  "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
+  "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
+  "pull_request_lookup": "Pending successor after governed source build and intent-only freeze; old PR2202 remains Draft and is superseded for publication",
+  "next_safe_action": "Dispatch governed source-A build on this branch with exact candidate source base63dd; verify candidate artifact, freeze only intent as B, then open successor PR and require all exact-B checks before merge/shared adapter/publication.",
+  "production_changed": false,
+  "release_guard_lease_created": false,
+  "production_financial_or_provider_writes": false,
+  "unrelated_original_checkout_changes": "Preserved without changes",
+  "previous_verified_source": {
+    "sha": "bcc7cd48593eeb50cc9ac5f0c6732a4516e92c9f",
+    "intent_B": "3a920f91ad690eaa3320ee6756aadd5edf7a4792",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2202",
+    "source_checks": "23 applicable pass;6 conditional skip",
+    "B_checks": "25 applicable pass;6 conditional skip",
+    "backend_XML_cases_including_subtests": 8310,
+    "durable_read_cases": 111,
+    "new_directory_cases": 5,
+    "frontend_cases": 1849,
+    "frontend_suites": 115,
+    "failure_error_skip_in_test_artifacts": 0,
+    "source_build_run": 46180951771,
+    "source_operational_run": 46180951630,
+    "B_release_rehearsal_run": 46183699313,
+    "B_operational_run": 46183699611,
+    "note": "Historical validated patch evidence only. This source and intent are superseded for publication because Production advanced to63dd; preserve immutable branches and do not reuse their runtime identity."
+  },
+  "release": {
+    "protocol": 5,
+    "production_base": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+    "preserved_upstream_changes": [
+      "PR2195 shipment-bound courier evidence",
+      "PR2201 private WhatsApp checkout and human bank review, exact reviewed A567/B3f89 merge63dd"
+    ],
+    "source_port_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
+    "shared_app_guard": "Actual shared /app status rechecked active=false after Production movement; no source/build/lease/publication change in /app",
+    "shared_app_head_observed": "6116371c13c1cad9e244b184966574980c34a5e8",
+    "shared_app_unrelated_files": "Observed untracked Emergent/testing/release-preserved/helper files preserved; no tracked changes reported",
+    "governed_source_build": "Pending workflow dispatch on this new source",
+    "governed_rehearsal": "Pending exact new intent B and actual /app adapter",
+    "intent": "Not frozen for this source",
+    "publication": "Not started"
+  },
+  "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
+  "verification_applies_to": "Historical source bcc7 and intent3a920 unless explicitly marked fresh for this new source; exact A/B SHAs will be recorded in Issue1006 and evidence STATUS"
+}

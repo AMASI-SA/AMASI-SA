@@ -171,6 +171,8 @@ async def ensure_indexes(db):
                                unique=True, name="demand_read_page")
     await db[ROWS].create_index([("projection_id", 1), ("generation", 1), ("row_id", 1), ("ordinal", 1)],
                                name="demand_read_focus")
+    await db[ROWS].create_index([("projection_id", 1), ("generation", 1), ("directory_kind", 1), ("ordinal", 1)],
+                               partialFilterExpression={"directory_kind": {"$exists": True}}, name="demand_read_directory")
     await db[ROWS].create_index("retire_at", expireAfterSeconds=0, name="demand_read_row_retention")
     _INDEXED[id(db)] = db
     _INDEXED.move_to_end(id(db))
@@ -333,6 +335,12 @@ async def materialize(db, claim, result, checkpoint):
             "owner_id": claim["owner_id"], "actor_id": claim["actor_id"],
             "ordinal": ordinal, "row_id": row_id if isinstance(row_id, str) else None,
             "value": value, "retire_at": retire_at}
+        if claim["family"] == "operational_directory":
+            from operational_workspace_read_builders import directory_search
+            if (not isinstance(value, dict) or not isinstance(value.get("kind"), str)
+                    or not isinstance(value.get("name"), str)):
+                raise ProjectionUnavailable("read_directory_invalid")
+            document.update(directory_kind=value["kind"], directory_name=directory_search(value["name"]))
         size = len(BSON.encode(document))
         total_bytes += size
         if size > MAX_ROW_BYTES or total_bytes > MAX_RESULT_BYTES:

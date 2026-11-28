@@ -155,6 +155,7 @@ const MEZAN_V2_PATHS = [
     "/dashboard-advanced",
     "/dashboard-v2",
     "/orders-v2",
+    "/whatsapp-bank-review",
     "/fulfillment-v2",
     "/inventory-receiving-v2",
     "/employees-v2",

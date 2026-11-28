@@ -34,6 +34,7 @@ const AdsV2Report = lazy(() => import("./pages/AdsV2Report"));
 const ProductCosts = lazy(() => import("./pages/ProductCosts"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const BankTransferReview = lazy(() => import("./pages/BankTransferReview"));
+const WhatsAppBankReview = lazy(() => import("./pages/WhatsAppBankReview"));
 const SettlementDashboard = lazy(() => import("./pages/SettlementDashboard"));
 const ProductPreparation = lazy(() => import("./pages/ProductPreparation"));
 const ImageCatalog = lazy(() => import("./pages/ImageCatalog"));
@@ -187,6 +188,7 @@ export function AppRoutes() {
             <Route path="/product-costs" element={<ProtectedRoute><Layout><ProductCosts /></Layout></ProtectedRoute>} />
             <Route path="/products" element={<ProtectedRoute><Layout><ProductsPage /></Layout></ProtectedRoute>} />
             <Route path="/bank-transfer-review" element={<ProtectedRoute><Layout><BankTransferReview /></Layout></ProtectedRoute>} />
+            <Route path="/whatsapp-bank-review" element={<ProtectedRoute><Layout><WhatsAppBankReview /></Layout></ProtectedRoute>} />
             <Route path="/settlement-engine" element={<ProtectedRoute><Layout><SettlementDashboard /></Layout></ProtectedRoute>} />
             <Route path="/product-preparation" element={<ProtectedRoute><Layout><ProductPreparation /></Layout></ProtectedRoute>} />
             <Route path="/image-catalog" element={<ProtectedRoute><Layout><ImageCatalog /></Layout></ProtectedRoute>} />

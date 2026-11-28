@@ -265,6 +265,9 @@ class OrderDTO(CanonicalDTO):
 
     status: Optional[str] = None
     status_native: Optional[str] = None
+    # Merchant-customized identity is distinct from its shared parent status.
+    status_customized_id: Optional[int] = None
+    status_customized_name: Optional[str] = None
     is_new: bool = False
     is_gift: bool = False
 

@@ -88,3 +88,5 @@ after successful OCR; its fix preserves the ordinary native snapshot guards.
 This evidence does not establish live Mongo index/CPU readiness, actual host
 OCR/key parity, a production deployment or owner-handset acceptance. All
 previous default-OFF flags and production release gates remain in force.
+
+The 29 November continuation reconciles the current production branch without enabling any feature. The paired CSA candidate retains current pricing/visual dialogue, includes a receipt-bound optional stage credential projection and passes 290 combined Linux source/runtime/updater/visual tests. The 63 Mezan boundary tests and ten paired cases pass again on the reconciled sources. Actual stage source-file format and synthetic host OCR were inspected without installation, restart, customer read or send. Private Mezan key parity, indexed-query explain, fresh exact-head CI and the shared production release gates still block activation.

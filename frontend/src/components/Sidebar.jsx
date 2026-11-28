@@ -36,6 +36,18 @@ function normalizeAr(s) {
 // is removed.
 const SECTIONS = [
     {
+        id: "whatsapp_bank_review",
+        label: "مراجعة حوالات واتساب",
+        icon: Receipt,
+        requiredPermission: "bank_receipts.view",
+        items: [{
+            to: "/whatsapp-bank-review",
+            label: "إثباتات التحويل قيد المراجعة",
+            icon: Receipt,
+            testid: "nav-whatsapp-bank-review",
+        }],
+    },
+    {
         id: "customer_service",
         label: "خدمة العملاء",
         icon: ChatsCircle,

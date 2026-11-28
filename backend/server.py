@@ -124,6 +124,7 @@ from salla_marketing_attribution import (
     attach_projected_salla_attribution,
 )
 from order_engine.routes import make_order_engine_router
+from salla_order_creation.routes import make_assisted_salla_order_router
 from order_activity_routes import make_order_activity_router
 from mobile_order_tracking import make_mobile_order_tracking_router
 from order_item_engine.routes import make_order_item_engine_router
@@ -363,6 +364,7 @@ PERMISSIONS_CATALOGUE: dict[str, str] = {
     "reports.view":           "عرض التقارير",
     "orders.view":            "عرض الطلبات",
     "orders.manage":          "إدارة الطلبات (إعادة معالجة، حذف)",
+    "bank_receipts.view":     "عرض إثباتات التحويل البنكي قيد المراجعة (قراءة فقط)",
     "preparation.view":       "عرض تجهيز المنتجات",
     "preparation.manage":     "إدارة تجهيز المنتجات",
     "product_costs.view":     "عرض تكاليف المنتجات",
@@ -3336,6 +3338,11 @@ api.include_router(
     make_dashboard_v2_router(db, current_user, dashboard, _require_owner)
 )
 api.include_router(make_order_engine_router(db, current_user))
+# Signed assisted actions are independently gated and OFF by default.
+api.include_router(make_assisted_salla_order_router(
+    db, current_user,
+    can_read_bank_review=lambda user: "bank_receipts.view" in _effective_perms(user),
+))
 api.include_router(make_order_activity_router(db, current_user))
 api.include_router(make_mobile_order_tracking_router(db, current_user))
 api.include_router(make_first_party_attribution_router(db, current_user))
