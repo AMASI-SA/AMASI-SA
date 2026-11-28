@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-current-release-20261129",
   "base_sha": "868492d063c44737b7112a2e48cc370d290708f0",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: same reviewed release is publishing under concurrent owner codex-emkan-2204; preserve its lease and observe success plus official verification",
+  "status": "Published current reviewed source; independent public3 and all live directory acceptance passed. Owner official full verification timed out reading a 353-byte chart asset; matching asset independently rechecked, owner lease active, final closure pending.",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,8 +44,8 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Observe same current release publication by codex-emkan-2204; do not prepare/prepublish/publish/abort/verify-close its lease. Require newer explicit success, matching public identity and frontend JSON bytes/MIME, owner official verify3 and inactive; read-only party navigation acceptance; final remote checkpoint.",
-  "production_changed": false,
+  "next_safe_action": "Owner codex-emkan-2204 must rerun official verify and close its own matching lease only after all3 full frontend checks; no duplicate publish or abort. User asked for explicit internal-message permission, pending. Our public3 exact identity+metadata and live categories/search/pages passed; final remote handoff after owner success/inactive.",
+  "production_changed": true,
   "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
   "unrelated_original_checkout_changes": "Preserved without changes",
@@ -99,7 +99,7 @@
       "D_log": "D:\\Mezan\\operational-evidence\\OP-BALANCES-LOAD-20261128\\actual-shared8fc30-adapter.log",
       "observed_scope": "actual shared /app rehearsal; no full actual Cloud Build transcript yet"
     },
-    "publication": "Started by concurrent owner; observed Building your website",
+    "publication": "Newer explicit green Deployment finished Nov29 01:05AM, same deployment6729aba0 and newer platform snapshot73ff4b4; actual literal Succeeded label not exposed in this UI",
     "planned_actor": "codex-op-balances-load-01a22320-20261129-current",
     "shared_app_fast_forward": {
       "head": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
@@ -112,7 +112,63 @@
     "owner_prepared_at": "2026-11-28T21:55:18.455779+00:00",
     "platform_deployment_id": "6729aba0-d5c4-5965-859d-aed990d96558",
     "platform_started_visible": "Nov29 12:55AM Asia/Riyadh",
-    "own_new_prepare_attempt": "Stopped before prepare because fresh status active=true; no new own lease or publish"
+    "own_new_prepare_attempt": "Stopped before prepare because fresh status active=true; no new own lease or publish",
+    "platform_snapshot": "73ff4b4",
+    "public_identity_three_probes": {
+      "scope": "Independent read-only public corroboration; does not run or close another owner lease and does not replace full official guard verification",
+      "verified": true,
+      "checks": 3,
+      "checked_at": "2026-11-28T22:14:12.757193+00:00",
+      "observations": [
+        {
+          "probe": 1,
+          "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+          "release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+          "boot_started_at": "2026-11-28T22:05:43.896736+00:00",
+          "all_health_flags_and_full_identity_match": true,
+          "canonical_and_cache_busted_metadata_accept_json_and_wildcard_exact": true,
+          "metadata_bytes": 593129,
+          "metadata_sha256": "36a09f364614c7cb4f8636228f620a1c68962862d2a86d502e8d1072ccc8233d"
+        },
+        {
+          "probe": 2,
+          "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+          "release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+          "boot_started_at": "2026-11-28T22:05:43.896736+00:00",
+          "all_health_flags_and_full_identity_match": true,
+          "canonical_and_cache_busted_metadata_accept_json_and_wildcard_exact": true,
+          "metadata_bytes": 593129,
+          "metadata_sha256": "36a09f364614c7cb4f8636228f620a1c68962862d2a86d502e8d1072ccc8233d"
+        },
+        {
+          "probe": 3,
+          "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+          "release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+          "boot_started_at": "2026-11-28T22:04:44.290458+00:00",
+          "all_health_flags_and_full_identity_match": true,
+          "canonical_and_cache_busted_metadata_accept_json_and_wildcard_exact": true,
+          "metadata_bytes": 593129,
+          "metadata_sha256": "36a09f364614c7cb4f8636228f620a1c68962862d2a86d502e8d1072ccc8233d"
+        }
+      ]
+    },
+    "owner_official_verification": {
+      "process_was_observed": "python production_release_guard.py verify --url https://mezansalla.com",
+      "stdout_path": "/tmp/emkan2204.verify",
+      "stderr_path": "/tmp/emkan2204.verify.err",
+      "outcome": "read timeout for /assets/chart-column-coqW4Hip.js; no success JSON",
+      "guard_active_after_failure": true,
+      "owner": "codex-emkan-2204",
+      "independent_exact_asset_recheck": {
+        "path": "assets/chart-column-coqW4Hip.js",
+        "bytes": 353,
+        "sha256": "cff550c02e66151679a9aa190dab213c7283a2db7a9f7858ed5d1d89322bff27",
+        "matches_reviewed_artifact": true,
+        "content_type": "application/javascript; charset=utf-8",
+        "seconds": 1.137,
+        "scope": "Read-only exact official-header recheck after owner transport timeout; no lease operation"
+      }
+    }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
   "verification_applies_to": "Current B109c9 and treefda61 verified from fresh run46189124208 artifacts; all current exact-B checks passed",
@@ -304,5 +360,26 @@
         "numPendingTests": 0
       }
     }
+  },
+  "live_directory_acceptance": {
+    "checked_after_source": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+    "categories": [
+      "all",
+      "suppliers",
+      "employees_and_custody",
+      "shipping_and_drivers",
+      "external_parties",
+      "owner_and_expenses"
+    ],
+    "all_categories_loaded": true,
+    "supplier_values_identical_to_all": true,
+    "synthetic_search_no_results": true,
+    "search_cleared": true,
+    "page2_loaded": true,
+    "page1_restored_with_identical_values": true,
+    "financial_source_refresh_clicked": false,
+    "financial_mutations": false,
+    "source_freshness_banner": "Existing failed-source-refresh indicator remains; no source refresh attempted",
+    "timing_note": "UI call overhead is variable; no live latency claim derived from automation timings"
   }
 }
