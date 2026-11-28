@@ -9,7 +9,8 @@ jest.mock('../services/providerStatementAccess', () => ({ getProviderStatementAc
 const employee = { id: 'employee', name: 'هلال', account: { user_id: 'staff' } };
 const current = { employee_id: 'employee', user: { id: 'staff', name: 'هلال' },
     access: { mode: 'none', providers: [], policy_version: 3, page_revision: 5, session_scope: 'a'.repeat(64), enabled: false },
-    providers: [{ id: 'tabby', name: 'تابي' }, { id: 'tamara', name: 'تمارا' }, { id: 'salla', name: 'سلة' }] };
+    providers: [{ id: 'tabby', name: 'تابي' }, { id: 'tamara', name: 'تمارا' }, { id: 'salla', name: 'سلة' },
+        { id: 'emkan', name: 'إمكان' }, { id: 'paypal', name: 'باي بال' }] };
 const saved = (mode = 'write', providers = ['tabby']) => ({ ...current,
     access: { ...current.access, mode, providers, enabled: true, policy_version: 4, page_revision: 6 } });
 const deferred = () => { let resolve; const promise = new Promise(yes => { resolve = yes; }); return { promise, resolve }; };
