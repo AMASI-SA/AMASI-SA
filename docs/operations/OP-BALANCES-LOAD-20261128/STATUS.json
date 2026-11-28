@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-prod63dd-20261128",
   "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: actual shared governed adapter rehearsal verified against exact intent; own lease/publication not started",
+  "status": "Evidence only: owned v5 production lease prepared; immediate prepublish and single authorized publication next",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,9 +44,9 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Recheck actual inactive guard, exact current Production868492 and public identity; if no other owner or already-completed matching publication intervened, prepare actor codex-op-balances-load-01a22320-20261128, checkpoint lease, immediate prepublish and exactly one authorized publish. Then newer explicit Deployment Succeeded and official verify3+inactive; no financial/provider actions.",
+  "next_safe_action": "Do not repeat prepare. Verify owned active lease for actor codex-op-balances-load-01a22320-20261128/sourceeb1/deployment868492/runtime7623; run official prepublish immediately before one authorized publish, observe newer explicit Deployment Succeeded, then official verify3 and inactive status. Never clear another lease or perform financial/provider/customer/order actions.",
   "production_changed": false,
-  "release_guard_lease_created": false,
+  "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
   "unrelated_original_checkout_changes": "Preserved without changes",
   "previous_verified_source": {
@@ -163,7 +163,24 @@
       "security46187564769": "success",
       "CodeQL46187564771": "success"
     },
-    "rehearsal_note": "Owned logging wrapper had SyntaxError before any execution; corrected line endings, then unique actual adapter attempt1 completed successfully. Full sanitized log copied through editor UI and matched its server SHA256."
+    "rehearsal_note": "Owned logging wrapper had SyntaxError before any execution; corrected line endings, then unique actual adapter attempt1 completed successfully. Full sanitized log copied through editor UI and matched its server SHA256.",
+    "lease": {
+      "prepared": true,
+      "actor": "codex-op-balances-load-01a22320-20261128",
+      "prepared_at": "2026-11-28T21:10:44.390456+00:00",
+      "protocol_version": 5,
+      "deployment_git_sha": "868492d063c44737b7112a2e48cc370d290708f0",
+      "source_git_sha": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
+      "release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9",
+      "active": true
+    },
+    "public_before_prepare": {
+      "source": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
+      "release_id": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
+      "verified_identity_available": true,
+      "critical_file_hashes_match": true,
+      "frontend_build_verified": true
+    }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
   "verification_applies_to": "Fresh tests and Host20/24 rehearsals apply to exact B a570a64d4d174c9ea3376e42ce67a22e117a5929; production merge868492d063c44737b7112a2e48cc370d290708f0 has identical content",
