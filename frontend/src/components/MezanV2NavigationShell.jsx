@@ -37,7 +37,7 @@ function accountingPermissionSet(access) {
     return new Set(Array.isArray(access?.permissions) ? access.permissions : []);
 }
 
-export function navigationSectionsForAccountingAccess(access) {
+export function navigationSectionsForAccountingAccess(access, bankReviewAllowed = false) {
     const permissions = accountingPermissionSet(access);
     const accountingItems = accountingNavItems().filter(
         (item) => userCanAccessAccounting(
@@ -68,7 +68,13 @@ export function navigationSectionsForAccountingAccess(access) {
         }
         return [{
             ...section,
-            items: section.items.map((item) => ({ ...item })),
+            items: section.items.map((item) => ({ ...item })).concat(
+                section.id === "orders" && bankReviewAllowed ? [{
+                    to: "/whatsapp-bank-review",
+                    label: "مراجعة حوالات واتساب",
+                    requiredPermission: "bank_receipts.view",
+                }] : [],
+            ),
         }];
     }).concat([{ id: "shipping-settings", label: "شركات الشحن", Icon: Receipt,
         items: [{to: "/shipping-settings-v2", label: "إدارة شركات الشحن والأسعار", exactSearch: true}] }]);
@@ -92,6 +98,8 @@ export default function MezanV2NavigationShell(props) {
     const userId = user?.id || "";
     const ownerFromSession = user?.is_owner === true
         || String(user?.role || "").toLowerCase() === "owner";
+    const bankReviewAllowed = ownerFromSession
+        || (Array.isArray(user?.permissions) && user.permissions.includes("bank_receipts.view"));
     const effectiveAccess = access?.user_id === userId
         ? access
         : ownerFromSession
@@ -116,7 +124,7 @@ export default function MezanV2NavigationShell(props) {
 
     const sections = useMemo(
         () => {
-            const sections = navigationSectionsForAccountingAccess(effectiveAccess);
+            const sections = navigationSectionsForAccountingAccess(effectiveAccess, bankReviewAllowed);
             if (userId) {
                 const items = [{ to: "/operational-balances", pathPrefix: "/operational-balances", label: "الأرصدة التشغيلية" },
                     { to: "/operational-balances/daily-movements", label: "الأرصدة والحركات المالية" }];
@@ -134,7 +142,7 @@ export default function MezanV2NavigationShell(props) {
             }
             return sections;
         },
-        [effectiveAccess, userId],
+        [effectiveAccess, userId, bankReviewAllowed],
     );
     installNavigationSections(sections);
 

@@ -1,0 +1,81 @@
+{
+  "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
+  "status": "TESTED_SOURCE_PENDING_CI",
+  "branch": "codex/whatsapp-assisted-prod-20261128",
+  "production_base_j": "6116371c13c1cad9e244b184966574980c34a5e8",
+  "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
+  "original_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2140",
+  "companion_pr": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/104",
+  "authorization": {
+    "owner_request_date": "2026-11-28",
+    "scope": "Continue implementation, merge tested changes, and deploy through the governed release protocol",
+    "real_customer_test_order_or_message": "not executed; requires a specifically authorized test scenario",
+    "financial_or_advertising_writes": false
+  },
+  "integration": {
+    "strategy": "Fresh single-parent production branch; preserve the original feature history without rewriting it",
+    "reason": "An old-feature two-parent merge introduces forbidden full-history intent-path changes under protocol v5, even with identical final intent bytes",
+    "reused_additive_paths": 79,
+    "preserved": [
+      "production release controls and intent",
+      "governed Vite toolchain",
+      "accounting and operational navigation",
+      "current payment and shipping normalization"
+    ],
+    "added_production_guards": [
+      "exact read-only managed bank page grant",
+      "independent bank_receipts.view",
+      "authenticated same-merchant relationship",
+      "active merchant check",
+      "private no-store bank reads",
+      "Original checkout fallback never revives a paid collection link"
+    ]
+  },
+  "verification": {
+    "production_mapper": {
+      "passed": 91,
+      "exit_code": 0
+    },
+    "assisted_domain": {
+      "passed": 658,
+      "exit_code": 0
+    },
+    "bank_page_and_production_navigation": {
+      "passed": 35,
+      "exit_code": 0
+    },
+    "production_auth_and_page_acl": {
+      "root_focused_passed": 27,
+      "root_broader_passed": 60,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "integrated_source_ci": "pending source checkpoint and production-target PR",
+    "release_v5_ab_and_clean_clone_rehearsal": "pending",
+    "sync_checkout_collection_clear": {
+      "passed": 2,
+      "exit_code": 0
+    }
+  },
+  "release": {
+    "protocol": 5,
+    "source_a": null,
+    "intent_b": null,
+    "own_lease_created": false,
+    "shared_app_status": "unobserved; do not infer inactivity from healthy public probes",
+    "publish_started": false,
+    "production_changed_by_this_task": false,
+    "public_baseline_source_sha": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
+    "public_baseline_release_id": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d"
+  },
+  "operational_gates": [
+    "Restore an authorized connection to the shared Emergent workspace and existing CSA host",
+    "Read actual Mezan OAuth grants without assuming orders permission is missing",
+    "Validate current vault TTL indexes, scoped credentials, checkout host allowlist, and matching native worker/overlay",
+    "Provision and certify the approved private image processor before enabling bank receipt inspection",
+    "Complete v5 source A / intent-only B / clean-clone CI, then fresh shared status and adapter rehearsal",
+    "After guarded publication, require newer visible success and three-probe exact identity verification"
+  ],
+  "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
+  "next_safe_action": "Finish production ACL acceptance, checkpoint and push this source branch, open a superseding production-target PR, complete exact-source CI and reviewed v5 intent; do not modify shared /app or create a lease without its actual status."
+}
