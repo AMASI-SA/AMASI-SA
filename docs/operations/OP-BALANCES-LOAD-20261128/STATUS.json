@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-current-release-20261129",
   "base_sha": "868492d063c44737b7112a2e48cc370d290708f0",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Published current reviewed source; independent public3 and all live directory acceptance passed. Owner official full verification timed out reading a 353-byte chart asset; matching asset independently rechecked, owner lease active, final closure pending.",
+  "status": "Published and live acceptance passed; user-authorized follow-up sent to original owner; new official verify PID76881 observed running with empty error log, final closure pending",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,7 +44,7 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Owner codex-emkan-2204 must rerun official verify and close its own matching lease only after all3 full frontend checks; no duplicate publish or abort. User asked for explicit internal-message permission, pending. Our public3 exact identity+metadata and live categories/search/pages passed; final remote handoff after owner success/inactive.",
+  "next_safe_action": "Wait for current owner verify PID76881; read full success JSON and exit status/owner handoff, assert current source/runtime/checks3 and fresh status inactive, preserve full proof on D and final remote STATUS+Issue1006. Never call verify-close/abort on its lease.",
   "production_changed": true,
   "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
@@ -167,6 +167,14 @@
         "content_type": "application/javascript; charset=utf-8",
         "seconds": 1.137,
         "scope": "Read-only exact official-header recheck after owner transport timeout; no lease operation"
+      },
+      "retry": {
+        "pid": 76881,
+        "stdout": "/tmp/emkan2204.verify",
+        "stderr": "/tmp/emkan2204.verify.err",
+        "stderr_bytes_when_observed": 0,
+        "lease_present": true,
+        "source_and_identity_unchanged": true
       }
     }
   },
@@ -381,5 +389,11 @@
     "financial_mutations": false,
     "source_freshness_banner": "Existing failed-source-refresh indicator remains; no source refresh attempted",
     "timing_note": "UI call overhead is variable; no live latency claim derived from automation timings"
+  },
+  "user_authorized_owner_followup": {
+    "thread_id": "6b0aec8e-17a8-83eb-a266-4290f7c794ee",
+    "thread_title": "\u0627\u0639\u062a\u0645\u0627\u062f V5 \u0648\u0627\u0644\u062a\u062d\u0642\u0642 \u0627\u0644\u0646\u0647\u0627\u0626\u064a",
+    "sent": true,
+    "purpose": "complete official3 verification and close original owner matching lease; no duplicate publish"
   }
 }
