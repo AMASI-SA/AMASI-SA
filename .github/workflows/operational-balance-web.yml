@@ -135,6 +135,7 @@ jobs:
           backend/tests/test_demand_read_runner_lifecycle.py
           backend/tests/test_operational_workspace_demand_reads.py
           backend/tests/test_operational_workspace_demand_http.py
+          backend/tests/test_operational_directory_read_reuse.py
           backend/tests/test_dashboard_demand_builders.py
           backend/tests/test_assembly_demand_builders.py
           --asyncio-mode=auto --tb=short --junitxml=operational-demand-read.xml
