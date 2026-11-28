@@ -267,5 +267,36 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
                 user_id="synthetic-owner",normalized_mobile=PHONE)
 
 
+class SenderLookupMountFlagTests(unittest.TestCase):
+    def test_new_sender_lookup_is_default_off(self):
+        import os
+        from unittest.mock import patch
+        from backend.order_engine.whatsapp_stage_mount import mount_if_enabled
+        flags={
+            "AMASI_WHATSAPP_ORDER_STAGE_ENABLED":"0",
+            "AMASI_WHATSAPP_CATALOG_ENABLED":"0",
+            "AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED":"0",
+            "AMASI_WHATSAPP_SENDER_ORDERS_ENABLED":"0",
+        }
+        with patch.dict(os.environ,flags,clear=False):
+            self.assertFalse(mount_if_enabled(object(),object()))
+
+    def test_sender_lookup_cannot_mount_without_attested_stage_mode(self):
+        import os
+        from unittest.mock import patch
+        from backend.order_engine.whatsapp_stage_mount import mount_if_enabled
+        flags={
+            "AMASI_WHATSAPP_ORDER_STAGE_ENABLED":"0",
+            "AMASI_WHATSAPP_CATALOG_ENABLED":"0",
+            "AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED":"0",
+            "AMASI_WHATSAPP_SENDER_ORDERS_ENABLED":"1",
+        }
+        with patch.dict(os.environ,flags,clear=False):
+            with self.assertRaisesRegex(
+                RuntimeError,"sender_orders_requires_attested_stage"
+            ):
+                mount_if_enabled(object(),object())
+
+
 if __name__=="__main__":
     unittest.main()
