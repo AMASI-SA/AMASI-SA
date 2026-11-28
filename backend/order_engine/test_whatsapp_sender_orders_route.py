@@ -56,9 +56,10 @@ def headers(raw,*,nonce=NONCE,signing_key=KEY,path=SENDER_ORDERS_PATH):
     }
 
 
-def dto(n,phone="0550000001",state="قيد التنفيذ"):
+def dto(n,phone="0550000001",state="قيد التنفيذ",created_ts=NOW-1000):
     return SimpleNamespace(
         order_number=n,customer=SimpleNamespace(mobile=phone),
+        created_at=datetime.fromtimestamp(created_ts,timezone.utc),
         status_native=state,
         engine_updated_at=datetime.fromtimestamp(NOW-50,timezone.utc),
     )
@@ -147,6 +148,39 @@ class SignedSenderOrdersTests(unittest.TestCase):
                     )
                 self.assertEqual(response.status_code,404)
                 self.assertEqual(response.json()["detail"],"verification_required")
+
+    def test_old_order_is_not_auto_revealed_by_sender_lookup(self):
+        raw=encode(payload())
+        client,_=setup()
+        with patch(
+            "backend.order_engine.whatsapp_sender_orders_route.get_order",
+            new=AsyncMock(return_value=dto(
+                ORDER,created_ts=NOW-17*86400)),
+        ):
+            response=client.post(SENDER_ORDERS_PATH,content=raw,
+                                 headers=headers(raw))
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.json(),{
+            "schema":"amasi_verified_sender_orders_v1",
+            "orders":[],"more_orders":False,
+        })
+
+    def test_recent_order_can_be_returned_even_with_old_candidate(self):
+        old="301153281"
+        recent="301153282"
+        raw=encode(payload())
+        client,_=setup(refs=[old,recent])
+        async def read(*_,**kw):
+            return dto(kw["order_number"],created_ts=(
+                NOW-17*86400 if kw["order_number"]==old else NOW-1000))
+        with patch("backend.order_engine.whatsapp_sender_orders_route.get_order",
+                   new=read):
+            response=client.post(SENDER_ORDERS_PATH,content=raw,
+                                 headers=headers(raw))
+        self.assertEqual(response.status_code,200)
+        self.assertEqual([x["order_number"] for x in response.json()["orders"]],
+                         [recent])
+        self.assertFalse(response.json()["more_orders"])
 
     def test_forged_sender_number_cannot_modify_signed_proof(self):
         body=payload()
