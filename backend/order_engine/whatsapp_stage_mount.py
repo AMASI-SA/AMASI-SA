@@ -16,6 +16,7 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 from .repository import MongoOrderRepository
 from .whatsapp_stage_route import make_whatsapp_stage_router
 from .whatsapp_stage_attested_route import make_whatsapp_attested_stage_router
+from .whatsapp_sender_orders_route import make_whatsapp_sender_orders_router, MongoSenderOrderNumbers
 from .whatsapp_catalog_route import make_whatsapp_catalog_router
 from .whatsapp_sender_reader import ChatwootVerifiedSenderReader
 
@@ -92,13 +93,17 @@ def mount_if_enabled(api_router, db):
     stage_mode=os.environ.get("AMASI_WHATSAPP_ORDER_STAGE_ENABLED","0")
     catalog_mode=os.environ.get("AMASI_WHATSAPP_CATALOG_ENABLED","0")
     attested_mode=os.environ.get("AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED","0")
-    if stage_mode=="0" and catalog_mode=="0" and attested_mode=="0":
+    sender_mode=os.environ.get("AMASI_WHATSAPP_SENDER_ORDERS_ENABLED","0")
+    if stage_mode=="0" and catalog_mode=="0" and attested_mode=="0" and sender_mode=="0":
         return False
     if any(value not in ("0","1") for value in (
-            stage_mode,catalog_mode,attested_mode)):
+            stage_mode,catalog_mode,attested_mode,sender_mode)):
         raise RuntimeError("invalid_whatsapp_readonly_flag")
     stage_on=stage_mode=="1"
     attested_on=attested_mode=="1"
+    sender_orders_on=sender_mode=="1"
+    if sender_orders_on and not attested_on:
+        raise RuntimeError("sender_orders_requires_attested_stage")
     # Never run the broken reverse-Chatwoot and new one-way verification
     # together: each path must be explicitly and separately reviewed.
     if stage_on and attested_on:
@@ -157,4 +162,14 @@ def mount_if_enabled(api_router, db):
             rate_limit=limit,
             source_freshness=_fresh_salla_source,
         ))
+        if sender_orders_on:
+            api_router.include_router(make_whatsapp_sender_orders_router(
+                repository=MongoOrderRepository(db),
+                fixed_owner_id=fields["AMASI_WHATSAPP_STAGE_OWNER_ID"],
+                active_keys=active_keys,
+                claim_nonce=nonce,
+                rate_limit=limit,
+                sender_order_numbers=MongoSenderOrderNumbers(db.unified_orders),
+                source_freshness=_fresh_salla_source,
+            ))
     return True
