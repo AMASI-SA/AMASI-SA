@@ -1,8 +1,8 @@
 {
   "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
-  "status": "TESTED_SOURCE_PENDING_CI",
-  "branch": "codex/whatsapp-assisted-prod-20261128",
-  "production_base_j": "6116371c13c1cad9e244b184966574980c34a5e8",
+  "status": "CURRENT_PRODUCTION_SOURCE_PENDING_FRESH_CI",
+  "branch": "codex/whatsapp-assisted-prod91b-20261128",
+  "production_base_j": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
   "original_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2140",
   "companion_pr": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/104",
@@ -14,7 +14,7 @@
   },
   "integration": {
     "strategy": "Fresh single-parent production branch; preserve the original feature history without rewriting it",
-    "reason": "An old-feature two-parent merge introduces forbidden full-history intent-path changes under protocol v5, even with identical final intent bytes",
+    "reason": "Concurrent production courier-fee PR2195 changed governed source and reviewed intent; fresh single-parent source preserves it without old intent ancestry. Previous source candidate8a and449 are not deployment inputs.",
     "reused_additive_paths": 79,
     "preserved": [
       "production release controls and intent",
@@ -30,8 +30,11 @@
       "private no-store bank reads",
       "Original checkout fallback never revives a paid collection link"
     ],
-    "production_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2197",
-    "original_pr_state": "2140 closed without merge, preserved branch b95, superseded by2197"
+    "production_pr": "pending fresh current-base PR; exact link recorded in linked handoff",
+    "original_pr_state": "2140 closed without merge, preserved branch b95, superseded by2197",
+    "previous_source_checkpoint": "8a98ef71da70f51cc0524420f074ba532fb95a9c",
+    "previous_production_base_j": "6116371c13c1cad9e244b184966574980c34a5e8",
+    "superseded_production_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2197"
   },
   "verification": {
     "production_mapper": {
@@ -52,7 +55,7 @@
       "skipped": 0,
       "exit_code": 0
     },
-    "integrated_source_ci": "pending source checkpoint and production-target PR",
+    "integrated_source_ci": "Pending exact new source CI; no reuse of old source candidate or frozen intent",
     "release_v5_ab_and_clean_clone_rehearsal": "pending",
     "sync_checkout_collection_clear": {
       "passed": 2,
@@ -67,7 +70,16 @@
       "full_frontend_cases_passed": 5585,
       "suite_loading_failure": "Jest 27 mixed virtual/nonvirtual router mock identities; reproduced with three suites and corrected in the new bank test only",
       "superseded_intent_candidate": "Do not freeze or deploy the source44948 candidate artifact; rebuild from the corrected source commit"
-    }
+    },
+    "previous_source_8a_ci": {
+      "source": "8a98ef71da70f51cc0524420f074ba532fb95a9c",
+      "checks_success": 58,
+      "checks_expected_conditional_skip": 6,
+      "release_readiness_run": 46176817774,
+      "security_gate_run": 46176817930,
+      "conclusion": "success; superseded for release by production movement"
+    },
+    "local_full_frontend_limit": "Borrowed PNPM dependency graph:463 suites and5269 cases passed,30 suite load errors due missing root-hoisted react-router/package.json. Not a complete passing local run; previous exact-source Linux full Security Gate succeeded."
   },
   "release": {
     "protocol": 5,
@@ -89,5 +101,24 @@
     "After guarded publication, require newer visible success and three-probe exact identity verification"
   ],
   "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
-  "next_safe_action": "Finish production ACL acceptance, checkpoint and push this source branch, open a superseding production-target PR, complete exact-source CI and reviewed v5 intent; do not modify shared /app or create a lease without its actual status."
+  "next_safe_action": "Run current-base focused integration checks, push source checkpoint, create fresh production-target PR and complete exact-source normal CI. Freeze only that source's new v5 intent, then actual B clean-clone checks. Shared /app status and host preflight remain required before rehearsal/lease/publish. Exact SHAs and later release state live in the intent-only commit and linked handoff.",
+  "continuation_ledger": {
+    "canonical": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
+    "linked_task_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
+    "canonical_cross_reference_verified": true,
+    "reason": "Canonical issue has2500comments; new comment403 and GraphQL preserved-body update rejected Body is too long. Native cross-reference to this task record verified in canonical timeline; prior content unchanged."
+  },
+  "companion_checkpoint": {
+    "source": "842ef287eb98f9fc93bd2c39c55c2ab13bfd6388",
+    "checks_success": 23,
+    "checks_manual_publish_skip": 1,
+    "accepted_run": 46174492840,
+    "artifact_id": 15276613080,
+    "artifact_zip_sha256": "a07d136b0f02559b29971a533b2d0af4d03a5d6a648bedc8930c72f9c4c2bba1",
+    "receipt_sha256": "e86a7ff091288d6e24970c0d0f0911760d74c4c3e2b741c861c6382444dbd67b",
+    "image_id": "sha256:0cff32e508a35a892a3654b8fa6f9042fd8671ce16b08529c306c137c4575c0b",
+    "merged": false,
+    "private_release_published": false,
+    "host_deployed": false
+  }
 }
