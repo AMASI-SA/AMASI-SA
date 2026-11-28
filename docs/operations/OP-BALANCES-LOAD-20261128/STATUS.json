@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-prod63dd-20261128",
   "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: new governed A build passed; exact intent-only B frozen; PR2203 full exact-B CI running; no runtime publication",
+  "status": "Evidence only: exact-B governed readiness passed including both clean-clone adapters; PR2203 ready for review; four integrated checks pending",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -88,10 +88,18 @@
       "backend_and_control_manifests_rederived_from_Git": true,
       "runtime_release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9"
     },
-    "governed_rehearsal": "Exact-B46185798180 queued/running; actual shared /app adapter pending",
+    "governed_rehearsal": "Run46185798180 SUCCESS: Frontend build, Backend preflight, Host20/24 contracts, real Host20/24 clean-clone adapter and JSON route/package checks all passed. Actual shared /app adapter remains pending.",
     "intent": "Frozen B changes only release/release-intent-v5.json and exactly matches reviewed candidate bytes",
     "publication": "Not started",
-    "shared_guard_before_B": "Actual /app status rechecked active=false immediately before opening PR2203"
+    "shared_guard_before_B": "Actual /app status rechecked active=false immediately before opening PR2203",
+    "shared_app_fetch": "Actual shared Linux terminal rechecked active=false, branchhotfix/prod-snap-meta-final and both tracked diffs clean; git fetch exit0. Shared source remains6116371c13c1cad9e244b184966574980c34a5e8, fetched origin63dd02f6d3246782a51015dc1d83b1e8c2057337. No source fast-forward/build/lease/publication yet.",
+    "clean_clone_artifacts": {
+      "generated_host20": 15278644785,
+      "generated_host24": 15280020325,
+      "evidence_host20": 15278989312,
+      "evidence_host24": 15278509808,
+      "note": "Generated outputs are retained evidence, never deployment inputs"
+    }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
   "verification_applies_to": "Fresh source build applies to eb1aece2e9d0850ffd836568f6632621ac2268fe; exact-B tests still pending; prior test counts are historical",
@@ -99,11 +107,12 @@
   "intent_B_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
   "fresh_verification": {
     "source_A_build": "four applicable jobs passed; adapter rehearsal expected only after B",
-    "exact_B_all_checks": "pending",
+    "exact_B_all_checks": "20 applicable passed;4 pending (Operational Backend, Stock eligibility, CodeQL Python, resumable review);7 conditional skips at checkpoint. Includes ready-for-review triggered scope reruns.",
     "exact_B_operational_run": 46185797958,
     "exact_B_release_run": 46185798180,
     "source_B_relation": "Only tracked release intent changes between A and B; immutable source branches preserved",
-    "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code"
+    "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code",
+    "review": "PR2203 marked ready after exact-B governed build/adapter readiness; normal merge remains gated by all remaining checks."
   },
   "superseded_reviews": {
     "2192": "closed without merge; source branch preserved",
