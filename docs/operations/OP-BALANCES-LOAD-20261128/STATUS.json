@@ -2,10 +2,10 @@
   "task_id": "OP-BALANCES-LOAD-20261128",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-prod63dd-evidence-20261128",
-  "source_branch": "codex/operational-balances-prod63dd-20261128",
-  "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+  "source_branch": "codex/operational-balances-current-release-20261129",
+  "base_sha": "868492d063c44737b7112a2e48cc370d290708f0",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: owned v5 production lease prepared; immediate prepublish and single authorized publication next",
+  "status": "Evidence only: old owned lease formally aborted after prepublish refused newer Production; adopting already-reviewed current8fc30 which includes the unchanged performance fix",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,7 +44,7 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Do not repeat prepare. Verify owned active lease for actor codex-op-balances-load-01a22320-20261128/sourceeb1/deployment868492/runtime7623; run official prepublish immediately before one authorized publish, observe newer explicit Deployment Succeeded, then official verify3 and inactive status. Never clear another lease or perform financial/provider/customer/order actions.",
+  "next_safe_action": "Use remotely recoverable adoption branch at8fc30 and its existing reviewed source2ad/intent109. Do not reapply performance code or create a redundant intent. Fresh actual guard must be inactive, then clean fast-forward8fc30 preserving unrelated files, current adapter with private verified cache, new owned prepare only after success, immediate prepublish and one publish only if no matching current publication intervened; newer explicit success and official verify3+inactive.",
   "production_changed": false,
   "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
@@ -68,6 +68,54 @@
     "note": "Historical validated patch evidence only. This source and intent are superseded for publication because Production advanced to63dd; preserve immutable branches and do not reuse their runtime identity."
   },
   "release": {
+    "protocol": 5,
+    "deployment_git_sha": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+    "deployment_tree": "fda61a57eb738c63fbf9719a24abf1dccb87495b",
+    "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+    "intent_B": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
+    "production_base": "868492d063c44737b7112a2e48cc370d290708f0",
+    "runtime_release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+    "intent_sha256": "2d480a57a5b917d4b535a8e09a5abf37e16c0c927d4f02f8030179288dfa2dd5",
+    "source_branch": "codex/operational-balances-current-release-20261129",
+    "adopted_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2204",
+    "adopted_change": "Two already-reviewed Emkan header-recognition files plus frozen intent; all six performance files unchanged",
+    "preserved_performance_merge": "868492d063c44737b7112a2e48cc370d290708f0",
+    "portable_manifest_verification": "complete Backend/control manifests rederived from Git; merge tree equals intentB; A ancestor and only intent differs",
+    "current_guard_active": false,
+    "current_lease_created": false,
+    "previous_owned_lease_closed": true,
+    "governed_rehearsal": "Current8fc30 actual shared adapter pending; do not reuse older runtime identity7623",
+    "publication": "Not started",
+    "planned_actor": "codex-op-balances-load-01a22320-20261129-current"
+  },
+  "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
+  "verification_applies_to": "Earlier detailed test counts are historical exactBa570; adopted exactB109 CI all passed, current artifact download verification and actual rehearsal are pending",
+  "source_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+  "intent_B_sha": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
+  "fresh_verification": {
+    "source_A_build": "four applicable jobs passed; adapter rehearsal expected only after B",
+    "exact_B_all_checks": "25 applicable checks passed;6 conditional skips; no pending/failed checks after ready-event reruns",
+    "exact_B_operational_run": 46185797958,
+    "exact_B_release_run": 46185798180,
+    "source_B_relation": "Only tracked release intent changes between A and B; immutable source branches preserved",
+    "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code",
+    "review": "PR2203 merged normally with expected B SHA and all current checks green",
+    "test_artifact_provenance": {
+      "source_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
+      "tree": "498669fd72b20821e4975233dc908ef164448cef",
+      "backend_XML_cases_including_subtests": 8310,
+      "durable_read_cases": 111,
+      "new_directory_regressions": 5,
+      "frontend_tests_passed": 1851,
+      "frontend_suites": 115,
+      "failure_error_skip_in_groups": 0
+    }
+  },
+  "superseded_reviews": {
+    "2192": "closed without merge; source branch preserved",
+    "2202": "closed without merge; all25 applicable B checks succeeded but old Production base superseded"
+  },
+  "previous_release_attempt_868492": {
     "protocol": 5,
     "production_base": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
     "preserved_upstream_changes": [
@@ -120,7 +168,7 @@
       "toolchain_platform": "linux-arm64"
     },
     "intent": "Frozen B changes only release/release-intent-v5.json and exactly matches reviewed candidate bytes",
-    "publication": "Not started",
+    "publication": "Not started; superseded by current reviewed Production8fc30",
     "shared_guard_before_B": "Actual /app status rechecked active=false immediately before opening PR2203",
     "shared_app_fetch": "Actual shared Linux terminal rechecked active=false, branchhotfix/prod-snap-meta-final and both tracked diffs clean; git fetch exit0. Shared source remains6116371c13c1cad9e244b184966574980c34a5e8, fetched origin63dd02f6d3246782a51015dc1d83b1e8c2057337. No source fast-forward/build/lease/publication yet.",
     "clean_clone_artifacts": {
@@ -172,7 +220,10 @@
       "deployment_git_sha": "868492d063c44737b7112a2e48cc370d290708f0",
       "source_git_sha": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
       "release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9",
-      "active": true
+      "active": false,
+      "aborted": true,
+      "abort_expected_sha": "868492d063c44737b7112a2e48cc370d290708f0",
+      "reason": "prepublish refused because Production advanced to8fc30; no publish clicked"
     },
     "public_before_prepare": {
       "source": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
@@ -182,31 +233,15 @@
       "frontend_build_verified": true
     }
   },
-  "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
-  "verification_applies_to": "Fresh tests and Host20/24 rehearsals apply to exact B a570a64d4d174c9ea3376e42ce67a22e117a5929; production merge868492d063c44737b7112a2e48cc370d290708f0 has identical content",
-  "source_sha": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
-  "intent_B_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
-  "fresh_verification": {
-    "source_A_build": "four applicable jobs passed; adapter rehearsal expected only after B",
-    "exact_B_all_checks": "25 applicable checks passed;6 conditional skips; no pending/failed checks after ready-event reruns",
-    "exact_B_operational_run": 46185797958,
-    "exact_B_release_run": 46185798180,
-    "source_B_relation": "Only tracked release intent changes between A and B; immutable source branches preserved",
-    "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code",
-    "review": "PR2203 merged normally with expected B SHA and all current checks green",
-    "test_artifact_provenance": {
-      "source_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
-      "tree": "498669fd72b20821e4975233dc908ef164448cef",
-      "backend_XML_cases_including_subtests": 8310,
-      "durable_read_cases": 111,
-      "new_directory_regressions": 5,
-      "frontend_tests_passed": 1851,
-      "frontend_suites": 115,
-      "failure_error_skip_in_groups": 0
-    }
-  },
-  "superseded_reviews": {
-    "2192": "closed without merge; source branch preserved",
-    "2202": "closed without merge; all25 applicable B checks succeeded but old Production base superseded"
+  "adopted_current_verification": {
+    "PR2204": "24 applicable checks passed;6 conditional skips",
+    "exact_B": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
+    "readiness_run": 46189124209,
+    "operational_run": 46189124208,
+    "both_clean_clone_adapters": "success",
+    "production_readiness46190387528": "success",
+    "production_security46190387566": "success",
+    "production_CodeQL46190387531": "success",
+    "six_performance_files": "byte-identical to previously tested source; no reimplementation or history rewrite"
   }
 }
