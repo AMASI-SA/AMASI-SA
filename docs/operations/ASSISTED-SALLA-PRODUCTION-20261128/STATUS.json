@@ -1,6 +1,6 @@
 {
   "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
-  "status": "MERGED_ACCESS_RESTORED_SHARED_REHEARSAL_PENDING",
+  "status": "SHARED_SOURCE_UPDATED_GOVERNED_ADAPTER_PENDING",
   "branch": "codex/whatsapp-assisted-prod91b-20261128",
   "production_base_j": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
@@ -55,8 +55,8 @@
       "skipped": 0,
       "exit_code": 0
     },
-    "integrated_source_ci": "Pending exact new source CI; no reuse of old source candidate or frozen intent",
-    "release_v5_ab_and_clean_clone_rehearsal": "Source governed A/B CI succeeded; exact B Host20/24 Linux clean-clone CI pending. Actual shared-app rehearsal not run.",
+    "integrated_source_ci": "Exact source567, B3f89 and production merge63dd release readiness succeeded; 60 applicable B checks passed and6 conditional skipped. Ready-event accounting rerun also succeeded.",
+    "release_v5_ab_and_clean_clone_rehearsal": "Source A/B build, exact B and production merge Host20/24 clean-clone adapters succeeded. Actual shared-app governed package build is next; no lease yet.",
     "sync_checkout_collection_clear": {
       "passed": 2,
       "exit_code": 0
@@ -148,6 +148,18 @@
       "inherited_frontend_node_modules_mib": 615,
       "inherited_frontend_build_mib": 12,
       "action": "Use a private task-specific cache under /tmp for reviewed toolchain/dependency cache. Adapter owns its documented generated/dependency cleanup. Preserve unrelated files and existing .release-preserved content."
+    },
+    "actual_shared_source_transition": {
+      "before": "6116371c13c1cad9e244b184966574980c34a5e8",
+      "after": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+      "guard_checked_inactive_twice": true,
+      "canonical_remote_exact": true,
+      "fast_forward_only": true,
+      "tree_equals_reviewed_b": true,
+      "tracked_clean": true,
+      "all_prior_untracked_preserved": true,
+      "official_git_intent_relation": "passed",
+      "exit_code": 0
     }
   },
   "release": {
@@ -155,14 +167,14 @@
     "source_a": "56733597b7ec08f8a69e6385e35e3fa0896b81b0",
     "intent_b": "3f89c638008ca16e8dc4f32e430f2dc50e0e85f3",
     "own_lease_created": false,
-    "shared_app_status": "Fresh authenticated VSCode terminal4 observation: active:false. Before source change, tracked-clean source611, production branch, AGENTS blob0e0bbff4d9625f9323affae84b620a0cf12eb209 verified. This is not a lease reservation; recheck before mutation/rehearsal.",
+    "shared_app_status": "Fresh actual guard returned active:false before fetch and again immediately before fast-forward. Shared source now exact63dd, tracked clean, existing untracked preserved, official Git intent relation passed. No own lease, adapter, prepublish or publish yet.",
     "publish_started": false,
     "production_changed_by_this_task": "Git source branch yes; runtime no. No publish, lease or shared source change by this task.",
     "public_baseline_source_sha": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
     "public_baseline_release_id": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
     "intent_sha256": "291faf3c840c3a7c5f3f5d2c065d8a2416f2d5b478ca75ce9ae1166fb23a8739",
     "runtime_release_id": "rg5-8727d78c69065b6452fdb5f7f6f18793ad0b476a4c48c228251b5bf1cfde0d17",
-    "shared_app_head_observed": "6116371c13c1cad9e244b184966574980c34a5e8",
+    "shared_app_head_observed": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
     "shared_app_tracked_clean": true,
     "shared_app_untracked_preserved": true,
     "merge_state": "merged",
@@ -171,18 +183,20 @@
     "deployment_tree": "59b523e39d4e66fe86acf7849dccda72f6f50abb",
     "production_branch_changed_by_this_task": true,
     "production_runtime_changed_by_this_task": false,
-    "runtime_publication_verified": false
+    "runtime_publication_verified": false,
+    "shared_app_previous_head": "6116371c13c1cad9e244b184966574980c34a5e8",
+    "shared_workspace_source_changed_by_this_task": true
   },
   "operational_gates": [
     "Restore an authorized connection to the shared Emergent workspace and existing CSA host",
     "Read actual Mezan OAuth grants without assuming orders permission is missing",
     "Validate current vault TTL indexes, scoped credentials, checkout host allowlist, and matching native worker/overlay",
     "Provision and certify the approved private image processor before enabling bank receipt inspection",
-    "Complete v5 source A / intent-only B / clean-clone CI, then fresh shared status and adapter rehearsal",
+    "Run actual shared governed adapter against63dd with reviewed public origin and private external cache, then prepare/immediate prepublish and authorized publication",
     "After guarded publication, require newer visible success and three-probe exact identity verification"
   ],
   "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
-  "next_safe_action": "Recheck actual guard inactive and tracked source still611; fetch canonical origin production and require exact reviewed merge63dd. Preserve unrelated/untracked files, fast-forward only, verify intent/relation. Preserve only generated bytecode outside governed package if necessary; no source reset. Run reviewed adapter with approved public origin and private /tmp toolchain/dependency cache, retain sanitized output. No lease until matching rehearsal; then prepare/prepublish/one authorized publish/explicit platform success/three-probe verification/inactive status. CSA still awaits loaded owner-local key and existing-host preflight.",
+  "next_safe_action": "Recheck guard inactive and exact tracked-clean63dd. Preserve only untracked generated bytecode outside Backend/scripts runtime scopes (do not delete unrelated files), create private task cache under roomy /tmp, run cd /app/frontend then the governed yarn build with reviewed public client origin and external XDG cache; retain sanitized logs and inspect exact identity/artifact/package proof. No lease during build. Only after matching adapter prepare/immediate prepublish/one authorized publish; newer platform success plus official three-probe verify and inactive status required. CSA read-only authenticated host inventory in progress; no apply/restart.",
   "continuation_ledger": {
     "canonical": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
     "linked_task_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
@@ -217,9 +231,9 @@
   "evidence_branch": "codex/whatsapp-assisted-release-evidence-20261128",
   "do_not_deploy_evidence_branch": "This task-status update is outside the governed A/B deployment branch. Deploy only reviewed B or a verified tree-equivalent production merge; never this documentation checkpoint.",
   "operational_access": {
-    "emergent": "Restored existing Salla Analytics project and authenticated VSCode terminal through documented IAB; intermittent browser timeouts remain. No Preview/Publish clicked.",
-    "windows_ssh_agent": "Now Running/Manual after owner-local action; ssh-add -l still reports no identities. Existing key unlock remains owner-local. Repeated authorized PowerShell launch attempt still product-policy blocked.",
-    "key": "Existing authorized encrypted key preserved; owner-local unlock pending",
+    "emergent": "Existing authenticated Salla Analytics IDE terminal4 restored; dedicated terminal2 now at/tmp with Python source update explicitly chdir/app. Native Windows PowerShell launch remains product-policy blocked.",
+    "windows_ssh_agent": "Running/Manual after owner-local action; existing RSA identity loaded. Root authenticated strict SSH to the documented Tailscale host and read x86_64(exit0). No new key or host trust change.",
+    "key": "Existing authorized key loaded by owner; plaintext/passphrase not read or logged.",
     "owner_handoff": "Agent app policy blocked opening local PowerShell. Owner script attempt was blocked by execution policy; ordinary commands then failed Access denied in a non-elevated shell. Owner instructed to open an elevated PowerShell using Start-Process powershell.exe -Verb RunAs and enter the existing passphrase locally. No credential or execution policy changed by agent."
   },
   "public_readback_after_merge": {
