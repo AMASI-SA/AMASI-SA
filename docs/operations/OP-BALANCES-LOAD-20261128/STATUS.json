@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-current-release-20261129",
   "base_sha": "868492d063c44737b7112a2e48cc370d290708f0",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Published and live acceptance passed; user-authorized follow-up sent to original owner; new official verify PID76881 observed running with empty error log, final closure pending",
+  "status": "Complete: performance fix published in reviewed8fc30; exact CI, shared adapter, independent public3, live category/search/page acceptance and official3 verification exit0 all passed; fresh guard inactive",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,7 +44,7 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Wait for current owner verify PID76881; read full success JSON and exit status/owner handoff, assert current source/runtime/checks3 and fresh status inactive, preserve full proof on D and final remote STATUS+Issue1006. Never call verify-close/abort on its lease.",
+  "next_safe_action": "No further action required for this published performance fix. Preserve evidence/source branches. Any future release follows the then-current Production and its own inactive guard; do not repeat this completed publish.",
   "production_changed": true,
   "release_guard_lease_created": true,
   "production_financial_or_provider_writes": false,
@@ -81,7 +81,7 @@
     "adopted_change": "Two already-reviewed Emkan header-recognition files plus frozen intent; all six performance files unchanged",
     "preserved_performance_merge": "868492d063c44737b7112a2e48cc370d290708f0",
     "portable_manifest_verification": "complete Backend/control manifests rederived from Git; merge tree equals intentB; A ancestor and only intent differs",
-    "current_guard_active": true,
+    "current_guard_active": false,
     "current_lease_created": false,
     "previous_owned_lease_closed": true,
     "governed_rehearsal": {
@@ -97,9 +97,10 @@
       "duration_seconds": 91.07,
       "log_bytes": 217514,
       "D_log": "D:\\Mezan\\operational-evidence\\OP-BALANCES-LOAD-20261128\\actual-shared8fc30-adapter.log",
-      "observed_scope": "actual shared /app rehearsal; no full actual Cloud Build transcript yet"
+      "observed_scope": "actual shared /app rehearsal; no full actual Cloud Build transcript yet",
+      "actual_cloud_transcript_limit": "Actual platform UI exposed runtime logs and packaging/building stages; historic Cloud outer argv/cwd and snapshot order not independently exposed. No such observation is claimed."
     },
-    "publication": "Newer explicit green Deployment finished Nov29 01:05AM, same deployment6729aba0 and newer platform snapshot73ff4b4; actual literal Succeeded label not exposed in this UI",
+    "publication": "Published: newer green Deployment finished Nov29 01:05AM, deployment6729aba0-d5c4-5965-859d-aed990d96558 and new snapshot73ff4b4; current official3 verification exit0 and fresh inactive guard independently observed",
     "planned_actor": "codex-op-balances-load-01a22320-20261129-current",
     "shared_app_fast_forward": {
       "head": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
@@ -174,8 +175,35 @@
         "stderr": "/tmp/emkan2204.verify.err",
         "stderr_bytes_when_observed": 0,
         "lease_present": true,
-        "source_and_identity_unchanged": true
+        "source_and_identity_unchanged": true,
+        "result": "success",
+        "official_exit_code": 0,
+        "checks": 3,
+        "guard_active_after": false,
+        "stderr_bytes": 0,
+        "durable_owner_evidence": "/root/release-evidence/emkan-2204-20261129",
+        "stdout_bytes": 43235,
+        "stdout_sha256": "63121b71d24985aaaf968a53d2f4be34b6d9961db4b21cf72f595b25ed56f233"
       }
+    },
+    "final_verification": {
+      "completed_at_utc": "2026-11-28T22:39:12.004153+00:00",
+      "official_command": "python scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "official_exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "guard_active": false,
+      "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+      "deployment_git_sha": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+      "release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+      "frontend_checked_requests_per_probe": 772,
+      "frontend_total_checked_requests": 2316,
+      "full_official_stdout_bytes": 43235,
+      "full_official_stdout_sha256": "63121b71d24985aaaf968a53d2f4be34b6d9961db4b21cf72f595b25ed56f233",
+      "official_stdout_D": "D:\\Mezan\\operational-evidence\\OP-BALANCES-LOAD-20261128\\official-current8fc30-verification.json",
+      "owner_durable_evidence": "/root/release-evidence/emkan-2204-20261129",
+      "all_required_live_acceptance_passed": true,
+      "financial_or_provider_mutations_by_this_task": false
     }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
@@ -395,5 +423,20 @@
     "thread_title": "\u0627\u0639\u062a\u0645\u0627\u062f V5 \u0648\u0627\u0644\u062a\u062d\u0642\u0642 \u0627\u0644\u0646\u0647\u0627\u0626\u064a",
     "sent": true,
     "purpose": "complete official3 verification and close original owner matching lease; no duplicate publish"
+  },
+  "completed_at_utc": "2026-11-28T22:39:12.004153+00:00",
+  "final_handoff": {
+    "complete": true,
+    "remaining_required_work": [],
+    "source_branch_remotely_recoverable": "codex/operational-balances-current-release-20261129 at8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+    "evidence_branch_never_deploy": "codex/operational-balances-prod63dd-evidence-20261128",
+    "unrelated_work_preserved": true,
+    "no_duplicate_publish": true,
+    "all_search_and_filters_restored": true,
+    "limitations": [
+      "Initial cold display still prepares the canonical full projection; improvement targets repeated directory filters/search/pages",
+      "Existing failed financial-source-refresh banner is independent of this performance fix and was preserved; no source refresh attempted"
+    ],
+    "separate_upstream_work": "PR2205 and other unrelated source/financial/activation work remain outside this completed task"
   }
 }
