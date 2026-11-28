@@ -1,6 +1,6 @@
 {
   "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
-  "status": "INTENT_B_PUSHED_EXACT_B_CI_PENDING_NO_DEPLOYMENT",
+  "status": "MERGED_RUNTIME_PUBLICATION_PENDING_ACCESS",
   "branch": "codex/whatsapp-assisted-prod91b-20261128",
   "production_base_j": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
@@ -108,6 +108,39 @@
     "official_git_intent_relation": {
       "command": "scripts.emergent_deployment_adapter.verify_release_intent_git(reviewed_intent)",
       "exit_code": 0
+    },
+    "exact_intent_b_ci": {
+      "source": "3f89c638008ca16e8dc4f32e430f2dc50e0e85f3",
+      "success": 60,
+      "expected_conditional_skip": 6,
+      "failed": 0,
+      "pending": 0,
+      "release_readiness_run": 46181776331,
+      "host20_clean_clone": "success",
+      "host24_clean_clone": "success"
+    },
+    "ready_event_accounting_rerun": {
+      "run": 46184283706,
+      "conclusion": "success",
+      "scope": "Manual tax/atomic recovery, accounting backend and frontend",
+      "timing_note": "Ready event restarted this check after prior full success; root merged before the new rerun finished. Subsequent rerun succeeded. No runtime publication occurred during the pending check."
+    },
+    "production_merge_readiness": {
+      "run": 46184481189,
+      "head": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "independent_generated_artifact": {
+      "artifact": 15278765408,
+      "zip_sha256": "024fe164e38181a55e37edffd7143469338268cc31e83787c0c24965d221ad88",
+      "public_and_metadata_records_verified": 383,
+      "complete_artifact_records_excluding_metadata": 384,
+      "complete_tree_sha256": "a391536c8eb85f1d8d8101c371270bafaae585b91a3c8f8136b812a0cff0174a",
+      "runtime_identity_and_reproducibility_file_exact": true,
+      "tracked_intent_bytes_exact": true,
+      "exit_code": 0,
+      "deployment_input": false
     }
   },
   "release": {
@@ -115,9 +148,9 @@
     "source_a": "56733597b7ec08f8a69e6385e35e3fa0896b81b0",
     "intent_b": "3f89c638008ca16e8dc4f32e430f2dc50e0e85f3",
     "own_lease_created": false,
-    "shared_app_status": "Observed active:false in authenticated existing Emergent VSCode terminal before any source change. Must recheck before rehearsal/handoff; not a lease reservation.",
+    "shared_app_status": "Earlier authenticated active:false and tracked-clean611 observation is historical. Later IDE DNS resolution failed and official project UI calls repeatedly timed out; latest browser initialization also failed. Fresh actual status required before any shared source change/rehearsal/lease.",
     "publish_started": false,
-    "production_changed_by_this_task": false,
+    "production_changed_by_this_task": "Git source branch yes; runtime no. No publish, lease or shared source change by this task.",
     "public_baseline_source_sha": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
     "public_baseline_release_id": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
     "intent_sha256": "291faf3c840c3a7c5f3f5d2c065d8a2416f2d5b478ca75ce9ae1166fb23a8739",
@@ -125,7 +158,13 @@
     "shared_app_head_observed": "6116371c13c1cad9e244b184966574980c34a5e8",
     "shared_app_tracked_clean": true,
     "shared_app_untracked_preserved": true,
-    "merge_state": "not merged"
+    "merge_state": "merged",
+    "deployment_git_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
+    "merge_tree_equals_b": true,
+    "deployment_tree": "59b523e39d4e66fe86acf7849dccda72f6f50abb",
+    "production_branch_changed_by_this_task": true,
+    "production_runtime_changed_by_this_task": false,
+    "runtime_publication_verified": false
   },
   "operational_gates": [
     "Restore an authorized connection to the shared Emergent workspace and existing CSA host",
@@ -136,7 +175,7 @@
     "After guarded publication, require newer visible success and three-probe exact identity verification"
   ],
   "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
-  "next_safe_action": "Wait for exact B normal CI and both actual Host20/24 clean-clone adapters. Recheck live production head still J91b and shared guard inactive immediately before authorized ordinary merge of PR2201 with expected B (no squash/rebase). Preserve untracked /app files and only fast-forward to the verified production merge, run actual governed adapter rehearsal before prepare/prepublish/publication. After newer visible Deployment Succeeded require official three-probe verification and inactive lease. CSA host deployment still awaits owner-local SSH unlock and existing-host preflight.",
+  "next_safe_action": "Finish observing production-merge readiness46184481189; no repeat merge or private CSA publisher. Restore authenticated Emergent project/terminal, run cd /app then PYTHONDONTWRITEBYTECODE=1 python scripts/production_release_guard.py status and continue only active:false. Compare current clean source, origin still63dd, preserve unrelated/untracked files, fast-forward only to exact verified deployment commit, perform governed adapter with approved public origin and retain sanitized exact commands/package evidence. Only after matching rehearsal prepare and immediate prepublish then authorized publish once; require newer explicit Deployment Succeeded, official verify three probes, then inactive status. SSH host remains pending owner-local unlock followed by read-only existing-host/backup/credentials/processor preflight. Do not infer live OAuth, bank credit or customer acceptance.",
   "continuation_ledger": {
     "canonical": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
     "linked_task_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
@@ -162,9 +201,25 @@
     "published_bundle_sha256": "9c02f38ba4c89e4bc821efc746cdf35c99e769fc32828ba042c0e2521c639daa",
     "published_bundle_bytes": 758984152,
     "manifest_sha256": "4527fba17538f44c9500a5f4996e21f437d48a9d0da836a611500e21484b80e9",
-    "manifest_download_and_pin_verification_exit": 0
+    "manifest_download_and_pin_verification_exit": 0,
+    "documentation_merge_commit": "5025be13604ec0ae95cb2c8dc00969f75266e684",
+    "documentation_pr": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/156",
+    "evidence_source_commit": "cf325046fb0d36406baa1920a7dc1513d234c83c"
   },
   "evidence_only": true,
   "evidence_branch": "codex/whatsapp-assisted-release-evidence-20261128",
-  "do_not_deploy_evidence_branch": "This task-status update is outside the governed A/B deployment branch. Deploy only reviewed B or a verified tree-equivalent production merge; never this documentation checkpoint."
+  "do_not_deploy_evidence_branch": "This task-status update is outside the governed A/B deployment branch. Deploy only reviewed B or a verified tree-equivalent production merge; never this documentation checkpoint.",
+  "operational_access": {
+    "emergent": "Unavailable after successful initial read-only access; do not bypass browser URL or app policy controls",
+    "windows_ssh_agent": "Last observed Stopped/Disabled; no usable agent socket",
+    "key": "Existing authorized encrypted key preserved; owner-local unlock pending",
+    "owner_handoff": "Agent app policy blocked opening local PowerShell. Owner script attempt was blocked by execution policy; ordinary commands then failed Access denied in a non-elevated shell. Owner instructed to open an elevated PowerShell using Start-Process powershell.exe -Verb RunAs and enter the existing passphrase locally. No credential or execution policy changed by agent."
+  },
+  "public_readback_after_merge": {
+    "http": 200,
+    "ok": true,
+    "source": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
+    "runtime": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
+    "note": "Previous runtime still serves; this is a baseline health read, not official three-probe release verification"
+  }
 }
