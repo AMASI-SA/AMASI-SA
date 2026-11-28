@@ -179,7 +179,7 @@ def make_whatsapp_sender_orders_router(
                     key,("sender-rate:"+parsed["sender_mobile"]).encode(),
                     hashlib.sha256,
                 ).hexdigest()
-                for bucket in (key_id,key_id+":sender:"+marker):
+                for bucket in (key_id,"sender:"+marker[:40]):
                     try:
                         if await asyncio.to_thread(rate_limit,bucket) is not True:
                             raise HTTPException(429,"rate_limited")
