@@ -71,7 +71,7 @@ async def test_native_autodetect_rejects_unrecognized_excel_and_never_creates_ev
         assert await db[STATEMENTS].count_documents({}) == 0
 
 
-def emkan_bytes():
+def emkan_bytes(descriptive_headers=False):
     wb = openpyxl.Workbook()
     sheet = wb.active
     sheet.append(["Merchant name:", "Synthetic"])
@@ -86,7 +86,11 @@ def emkan_bytes():
         "Fixed Fee", "Total Fee", "VAT rate", "VAT amount",
         "Total deduction for EMKAN", "Settelment:", "PO:",
     ]
-    sheet.append(names)
+    descriptions = {
+        "Total deduction for EMKAN": "Total deduction for EMKAN: (Total Fee + VAT amount)",
+        "Net bill amount": "Net bill amount (Order amount after Refund if ",
+    } if descriptive_headers else {}
+    sheet.append([descriptions.get(name, name) for name in names])
     values = {"Merchant name": "Synthetic", "Merchant Code": "demo",
               "Order ID": "synthetic-order", "Order creation date": "2026-11-27",
               "Original bill Amount": 100, "REFUND STATUS": "NO REFUND",
@@ -104,6 +108,7 @@ def emkan_bytes():
 @pytest.mark.asyncio
 @pytest.mark.parametrize("provider,raw,filename", [
     ("emkan", emkan_bytes(), "report.xlsx"),
+    ("emkan", emkan_bytes(descriptive_headers=True), "native.xlsx"),
     ("paypal", (
         b"Date,Time,TimeZone,Name,Type,Status,Currency,Gross,Fee,Net,Transaction ID\n"
         b"11/27/2026,12:00,GMT,Synthetic,Payment,Completed,USD,100.00,-3.00,97.00,TEST-01\n"

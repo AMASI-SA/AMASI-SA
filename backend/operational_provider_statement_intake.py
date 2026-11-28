@@ -144,7 +144,10 @@ def _sniff(workbook):
                 providers.add('tamara')
             if 'رقم الطلب' in cells and any('إجمالي الطلب' in v for v in cells) and any('الرسوم' in v for v in cells):
                 providers.add('salla')
-            if {'total deduction for emkan', 'order id', 'net bill amount'} <= cells:
+            # Native Emkan headers append descriptions after ':' or ' ('.
+            if 'order id' in cells and {'total deduction for emkan', 'net bill amount'} <= {
+                re.split(r'\s*[:(]', label, maxsplit=1)[0].rstrip() for label in cells
+            }:
                 providers.add('emkan')
         found.extend((provider, sheet) for provider in providers)
     if not found:
