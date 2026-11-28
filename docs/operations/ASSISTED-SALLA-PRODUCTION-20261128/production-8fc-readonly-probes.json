@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-11-28T22:23:39.717223+00:00",
+  "verified_readonly": true,
+  "official_guard_verify": false,
+  "lease_touched": false,
+  "deployment_git_sha": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+  "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+  "runtime_release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+  "intent_sha256": "2d480a57a5b917d4b535a8e09a5abf37e16c0c927d4f02f8030179288dfa2dd5",
+  "boot_started_at": "2026-11-28T22:05:43.896736+00:00",
+  "contains_original_integration": true,
+  "consecutive_probes": 3,
+  "all_three": {
+    "verified_identity_available": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "backend_runtime_source_verified": true,
+    "release_control_source_bound": true,
+    "canonical_metadata_exact": true,
+    "cache_busted_metadata_exact": true,
+    "metadata_bytes": 593129,
+    "metadata_sha256": "36a09f364614c7cb4f8636228f620a1c68962862d2a86d502e8d1072ccc8233d",
+    "metadata_content_type": "application/json; charset=utf-8"
+  },
+  "limitation": "Supplemental independent public readback. Owner's official verify and closed guard are recorded separately in official-owner-verify.json."
+}

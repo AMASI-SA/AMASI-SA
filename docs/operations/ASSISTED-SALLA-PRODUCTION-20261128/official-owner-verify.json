@@ -1,0 +1,29 @@
+{
+  "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
+  "observation": "Root read the actual shared guard status and the separate release owner's official verify output; root did not create, publish, clear or verify another owner's lease",
+  "guard_active": false,
+  "shared_head": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+  "owner_verify": {
+    "path": "/tmp/emkan2204.verify",
+    "bytes": 43235,
+    "sha256": "63121b71d24985aaaf968a53d2f4be34b6d9961db4b21cf72f595b25ed56f233",
+    "verified": true,
+    "checks": 3,
+    "release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
+    "source_git_sha": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+    "deployment_git_sha": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+    "protocol_version": 5
+  },
+  "canonical_git_contract_verified": true,
+  "retains_original_pr2201": true,
+  "platform_ui": {
+    "status": "Deployment finished",
+    "displayed_time": "Nov29 01:05AM",
+    "deployment_id": "6729aba0-d5c4-5965-859d-aed990d96558",
+    "snapshot": "73ff4b4",
+    "literal_Deployment_Succeeded_observed": false,
+    "complete_cloud_build_transcript_observed": false
+  },
+  "production_changed": "yes, separately published by codex-emkan-2204",
+  "read_only": true
+}

@@ -1,6 +1,6 @@
 {
   "task_id": "ASSISTED-SALLA-PRODUCTION-20261128",
-  "status": "MERGED_REHEARSAL_PASSED_SUPERSEDED_BY_CURRENT_RELEASE_OWNER",
+  "status": "MEZAN_VERIFIED_PRIVATE_PROCESSOR_IN_PROGRESS",
   "branch": "codex/whatsapp-assisted-prod91b-20261128",
   "production_base_j": "91b03a137a57d6ec5b5b698ba15b7df388b9a4d8",
   "reused_feature_sha": "b95c0e712b081dff9670c3405c8dc1d673181120",
@@ -190,19 +190,23 @@
     "deployment_tree": "59b523e39d4e66fe86acf7849dccda72f6f50abb",
     "production_branch_changed_by_this_task": true,
     "production_runtime_changed_by_this_task": false,
-    "runtime_publication_verified": false,
+    "runtime_publication_verified": true,
     "shared_app_previous_head": "6116371c13c1cad9e244b184966574980c34a5e8",
     "shared_workspace_source_changed_by_this_task": true,
     "historical_runtime_release_id": "rg5-8727d78c69065b6452fdb5f7f6f18793ad0b476a4c48c228251b5bf1cfde0d17",
     "current_successor": {
-      "pr": 2203,
-      "deployment_git_sha": "868492d063c44737b7112a2e48cc370d290708f0",
-      "source_a": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
-      "intent_b": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
-      "runtime_release_id": "rg5-7623136c770be5a1a3ef20ae7f6699a3d6ae8298643a00ffdeb8c59f8ebfcbd9",
+      "pr": 2204,
+      "deployment_git_sha": "8fc30e226d34078cd8bad2a3cd79f7f6f8770d84",
+      "source_a": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+      "intent_b": "109c9e523168f4d29c5e61e191badc8c2eb3a9c8",
+      "runtime_release_id": "rg5-49ec9f1aae416e0238403c2c9d040b2f5e533ba0527fa24a3da10120e4e56964",
       "retains_assisted_integration": true,
-      "publication_owner_task": "OP-BALANCES-LOAD-20261128",
-      "runtime_publication_verified": false
+      "publication_owner": "codex-emkan-2204",
+      "runtime_publication_verified": true,
+      "root_independent_public_probes": "production-8fc-readonly-probes.json",
+      "owner_official_verify_and_closed_guard": "official-owner-verify.json",
+      "production_changed": "yes, by the separate release owner; own PR2201 is retained",
+      "platform_ui": "Newer green Deployment finished Nov29 01:05AM, deployment6729aba0-d5c4-5965-859d-aed990d96558, snapshot73ff4b4. Literal Deployment Succeeded and complete Cloud Build transcript were not visible."
     }
   },
   "operational_gates": [
@@ -210,11 +214,11 @@
     "Read actual Mezan OAuth grants without assuming orders permission is missing",
     "Validate current vault TTL indexes, scoped credentials, checkout host allowlist, and matching native worker/overlay",
     "Provision and certify the approved private image processor before enabling bank receipt inspection",
-    "Current reviewed868492 owner OP-BALANCES-LOAD-20261128 owns actual adapter/prepare/immediate prepublish/single publish. Do not publish historical63dd or touch another lease.",
-    "After guarded publication, require newer visible success and three-probe exact identity verification"
+    "Current8fc successor has official owner verification(checks3) and guard active:false; do not repeat publication of historical63dd/868 or clear another lease.",
+    "Mezan runtime identity and metadata bytes/MIME are verified; actual full assisted/bank activation still requires the operational gates above"
   ],
   "functional_limit": "A checkout URL that arrives after an intervening answered turn creates one native staff task; a new current customer turn can receive the URL once. Uninterrupted late automatic sending is not certified.",
-  "next_safe_action": "Read current owner ledger1006#issuecomment-6238897056 and compact native status; preserve shared868492 and newer CSAc936. Observe newer explicit Deployment Succeeded and current intent's exact identity/JSON MIME probes and inactive guard after owner verification. Do not repeat old adapter or create own lease while current owner publishes. Read-only OAuth/TTL/feature preflight may continue independently. Actual assisted creation/bank activation still requires scoped credentials, matching overlays and certified private processor; no live customer/order scenario executed.",
+  "next_safe_action": "Preserve verified Mezan8fc and installed CSAc936. Continue CSA issue159/Draft PR160 from remote db1cc4d90453e0db1657a6725b7eb7df8f9296e3: exact-source real OCR/socket/network/resource CI and independent immutable component artifact/installer. Latest rerun stopped at startup; GitHub account reports failed payment authorization despite available Actions budget. Owner-local billing resolution required; do not change financial settings or bypass CI. No live customer/order scenario executed.",
   "continuation_ledger": {
     "canonical": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
     "linked_task_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
@@ -258,11 +262,31 @@
     "key": "Existing authorized key loaded by owner; plaintext/passphrase not read or logged.",
     "owner_handoff": "Agent app policy blocked opening local PowerShell. Owner script attempt was blocked by execution policy; ordinary commands then failed Access denied in a non-elevated shell. Owner instructed to open an elevated PowerShell using Start-Process powershell.exe -Verb RunAs and enter the existing passphrase locally. No credential or execution policy changed by agent."
   },
-  "public_readback_after_merge": {
+  "historical_public_readback_after_merge": {
     "http": 200,
     "ok": true,
     "source": "ebddc21ea6cba45a38dc74d867d709b449baaf2b",
     "runtime": "rg5-eadf1c651aaaaa645a0e63d5b835b98875ce54dd53d7822bfb94a57f960edc7d",
     "note": "Previous runtime still serves; this is a baseline health read, not official three-probe release verification"
+  },
+  "actual_stored_oauth_claims": {
+    "source": "Authenticated production settings/salla UI, read-only",
+    "present": ["settings.read", "orders.read_write", "carts.read", "categories.read", "products.read_write", "webhooks.read_write", "offline_access"],
+    "absent_from_displayed_list": ["payments.read", "shipping.read", "shipping.read_write", "metadata.read"],
+    "limitation": "Stored claims only, not live provider permission or Partners enabled-capability proof. No reconnect, test connection or sync performed.",
+    "ledger_correction": "https://github.com/AMASI-SA/AMASI-SA/issues/2149#issuecomment-7245872762"
+  },
+  "private_bank_image_task": {
+    "repository": "AMASI-SA/MEZAN-CUSTOMER-SERVICE",
+    "issue": 159,
+    "draft_pr": 160,
+    "branch": "codex/private-bank-image-159-20261129",
+    "remote_checkpoint": "db1cc4d90453e0db1657a6725b7eb7df8f9296e3",
+    "portable_contract_tests": "35 passed, exit0; original27 methods preserved plus8 Arabic-formatting regressions",
+    "real_engine_evidence": "Previous a840 run passed EnglishPNG/JPEG/WebP and rejected uncertain full-Arabic fixture. New bilingual and full HTTP/isolation/resource acceptance still pending exact-source CI.",
+    "ci_state": "11 original checks prevented from starting by Actions budget annotation. Fresh failed-jobs and full-run retry returned startup_failure, no latest jobs. Read-only account UI additionally confirms failed payment authorization; no financial or settings write.",
+    "host_installed": false,
+    "existing_product_photo_model_unchanged": true,
+    "no_customer_or_financial_action": true
   }
 }
