@@ -41,12 +41,23 @@ async def _serve_projection(db, user, request, family, *, filters=None, resource
     from demand_read_diagnostics import capture, phase, save_delivery_trace
     response_started = time.monotonic()
     consumer = request.headers.get("X-Mezan-Read-Consumer")
-    spec = await make_spec(db, user, request, family, filters=filters, resource=resource)
+    # A directory's balances are independent of its search/category/page. Bind
+    # one group projection to the same actor, permissions and source revision;
+    # the HTTP path subsequently reads only the matching saved display rows.
+    spec_filters = {"group": filters["group"]} if family == "operational_directory" else filters
+    spec = await make_spec(db, user, request, family, filters=spec_filters, resource=resource)
     key = projection_key(spec)
+
+    async def read_page(*, offset, limit, snapshot=None):
+        if family == "operational_directory":
+            from operational_directory_read import read_directory_page
+            return await read_directory_page(db, spec, filters, offset=offset, limit=limit, snapshot=snapshot)
+        return await read_ready(db, spec, offset=offset, limit=limit, snapshot=snapshot)
+
     try:
         # The first bounded page supplies the manifest's count; an out-of-range
         # or focused page is then clamped without scanning the result rows.
-        result = await read_ready(db, spec, offset=(page - 1) * page_size, limit=page_size)
+        result = await read_page(offset=(page - 1) * page_size, limit=page_size)
         if result is not None:
             total = result["total"]
             pages = max(1, ceil(total / page_size))
@@ -56,8 +67,8 @@ async def _serve_projection(db, user, request, family, *, filters=None, resource
                 if ordinal is not None:
                     selected_page = ordinal // page_size + 1
             if selected_page != page:
-                result = await read_ready(db, spec, offset=(selected_page - 1) * page_size,
-                                          limit=page_size, snapshot=result["snapshot"])
+                result = await read_page(offset=(selected_page - 1) * page_size,
+                                         limit=page_size, snapshot=result["snapshot"])
                 if result is None:
                     fail("operational_read_source_changed", "تغيرت البيانات؛ أعد تحميل الصفحة", 409)
             await authorize_spec(db, spec)
