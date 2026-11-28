@@ -220,6 +220,17 @@ def make_whatsapp_sender_orders_router(
                 dto=await get_order(
                     repository,user_id=fixed_owner_id,order_number=order_number,
                 )
+                # The query window is not sufficient proof if a stored
+                # order_date is stale/misleading. Recheck the canonical DTO's
+                # real creation date in Riyadh; an older or future order
+                # must not appear in automatic discovery.
+                order_created=getattr(dto,"created_at",None)
+                if not isinstance(order_created,datetime) or order_created.tzinfo is None:
+                    raise ValueError("unverified_order_date")
+                today=datetime.fromtimestamp(now,RIYADH).date()
+                date=order_created.astimezone(RIYADH).date()
+                if date<today-timedelta(days=RECENT_DAYS) or date>today:
+                    continue
                 if await source_freshness(dto) is not True:
                     raise ValueError("source_not_fresh")
                 fact=stage_fact(
