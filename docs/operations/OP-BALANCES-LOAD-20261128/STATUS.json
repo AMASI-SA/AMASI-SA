@@ -5,7 +5,7 @@
   "source_branch": "codex/operational-balances-prod63dd-20261128",
   "base_sha": "63dd02f6d3246782a51015dc1d83b1e8c2057337",
   "implementation_commit": "3036ca382870665a4122797b38ab27ec436e32f2",
-  "status": "Evidence only: exact-B governed readiness passed including both clean-clone adapters; PR2203 ready for review; four integrated checks pending",
+  "status": "Evidence only: PR2203 merged with exact reviewed tree; all25 applicable B checks passed; actual shared fast-forward/adapter/publication pending",
   "scope": "Operational account and party directory search, category filters and pagination",
   "behavior": [
     "Prepare one saved display projection per directory group, actor, effective permissions and canonical source revision",
@@ -44,7 +44,7 @@
   "authorization": "User explicitly authorized completion, merge and production publication; later requested release evidence on D",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006",
   "pull_request_lookup": "https://github.com/AMASI-SA/AMASI-SA/pull/2203",
-  "next_safe_action": "Use release branch codex/operational-balances-prod63dd-20261128 at a570a64d4d174c9ea3376e42ce67a22e117a5929; require all exact-B checks and Host20/24 adapters, merge preserving A/B only if Production still63dd, actual shared status+fast-forward+adapter, prepare/prepublish/single publication/newer success/official verify3. Never deploy this evidence branch.",
+  "next_safe_action": "Recheck actual shared guard active=false and tracked source clean; fetch origin Production and require868492d063c44737b7112a2e48cc370d290708f0, fast-forward only preserving all unrelated files; actual governed adapter with reviewed public origin, wait Production merge readiness, then prepare/immediate prepublish/one authorized publication/newer explicit success/official verify3+inactive. Never deploy this evidence branch.",
   "production_changed": false,
   "release_guard_lease_created": false,
   "production_financial_or_provider_writes": false,
@@ -99,20 +99,49 @@
       "evidence_host20": 15278989312,
       "evidence_host24": 15278509808,
       "note": "Generated outputs are retained evidence, never deployment inputs"
+    },
+    "deployment_git_sha": "868492d063c44737b7112a2e48cc370d290708f0",
+    "deployment_tree": "498669fd72b20821e4975233dc908ef164448cef",
+    "merge": {
+      "pr": 2203,
+      "merged_at": "2026-11-28T20:39:44Z",
+      "tree_equals_reviewed_B": true,
+      "A_ancestor_and_only_intent_diff": true,
+      "production_source_branch_changed": true,
+      "production_runtime_changed": false
+    },
+    "reviewed_package_inspection": {
+      "all384_frontend_records_match": true,
+      "no_extra_frontend_files": true,
+      "full_build_metadata_matches_intent": true,
+      "full_reproducibility_file_matches_intent": true,
+      "isolated_backend_identity_matches": true,
+      "new_backend_module_bound": true,
+      "archive_sha256": "dd4fcd9c9a2f10ad66e6db3b78652fcbae632848fe427a3c6f1f7bcd0873ae40"
     }
   },
   "evidence_storage": "User requested D: D:/Mezan/operational-evidence/OP-BALANCES-LOAD-20261128",
-  "verification_applies_to": "Fresh source build applies to eb1aece2e9d0850ffd836568f6632621ac2268fe; exact-B tests still pending; prior test counts are historical",
+  "verification_applies_to": "Fresh tests and Host20/24 rehearsals apply to exact B a570a64d4d174c9ea3376e42ce67a22e117a5929; production merge868492d063c44737b7112a2e48cc370d290708f0 has identical content",
   "source_sha": "eb1aece2e9d0850ffd836568f6632621ac2268fe",
   "intent_B_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
   "fresh_verification": {
     "source_A_build": "four applicable jobs passed; adapter rehearsal expected only after B",
-    "exact_B_all_checks": "20 applicable passed;4 pending (Operational Backend, Stock eligibility, CodeQL Python, resumable review);7 conditional skips at checkpoint. Includes ready-for-review triggered scope reruns.",
+    "exact_B_all_checks": "25 applicable checks passed;6 conditional skips; no pending/failed checks after ready-event reruns",
     "exact_B_operational_run": 46185797958,
     "exact_B_release_run": 46185798180,
     "source_B_relation": "Only tracked release intent changes between A and B; immutable source branches preserved",
     "static": "five changed Python files parse; diff check exit0; six performance files match prior verified code",
-    "review": "PR2203 marked ready after exact-B governed build/adapter readiness; normal merge remains gated by all remaining checks."
+    "review": "PR2203 merged normally with expected B SHA and all current checks green",
+    "test_artifact_provenance": {
+      "source_sha": "a570a64d4d174c9ea3376e42ce67a22e117a5929",
+      "tree": "498669fd72b20821e4975233dc908ef164448cef",
+      "backend_XML_cases_including_subtests": 8310,
+      "durable_read_cases": 111,
+      "new_directory_regressions": 5,
+      "frontend_tests_passed": 1851,
+      "frontend_suites": 115,
+      "failure_error_skip_in_groups": 0
+    }
   },
   "superseded_reviews": {
     "2192": "closed without merge; source branch preserved",
