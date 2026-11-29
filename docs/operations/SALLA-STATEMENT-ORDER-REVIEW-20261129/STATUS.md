@@ -1,5 +1,23 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-INTENT-B2 -->
+## Current intent-only B2, exact-head checks running
+
+PR2216 / codex/salla-statement-release-2bd47-20261129 now at
+9aca4d38cd518f3abb7b36c59a4084570fb949b5; tree35f0ec08ec556d2af613e64c4f4e6f912364cd77.
+Direct parent is exactA2 b0874248289d766cc83be14090ae0b4aae8dc8ad; B2 changes ONLY
+release/release-intent-v5.json. Candidate bytes match SHA2560aa268766ef75d7346e74f07ab4ad6fb8b43cf322317d2e7d4d1fa8b69daee00;
+unchanged verify_release_intent_git passed exit0. Fresh remote canonicalJ2
+and prior taskheadA2 matched before normal push, exit0. Actual guard was
+inactive at18:56UTC. No source/intent rewrite or foreign lease operation.
+Full exact-B2 CI/both isolated adapter routes pending. Independent provenance
+review requested; no broad test repetition. WhatsApp owner received exact
+A2/B2/runtime and holds own publication. Previous sections retain history.
+Production changed by this task:no; sharedsource remainsJ2/trackedclean,
+no own lease/rehearsal/publish/live financial/source write. Next require
+all current checks, fresh unchangedJ2 then normal merge and actual rehearsal.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-A2 -->
 ## Current release A2 above reviewed Production J2
 
