@@ -1,0 +1,27 @@
+{
+  "task": "COMBINED-SERVER-2206-20261129",
+  "evidence_only": true,
+  "source_git_sha": "75753b753b24f1ef6acd1770b933df09a2a407ff",
+  "source_base_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+  "workflow_run": 46309209683,
+  "artifact_id": 15329188094,
+  "zip_bytes": 456665,
+  "zip_sha256": "4d736abfb97fe4abc6688ff55566e26428321a8d34c1018d887ab30af3edb3ba",
+  "intent_bytes": 1592459,
+  "intent_sha256": "be47972045a2030387896ffa817a35b5a732683ab4dd7a0cc848ba269ca32a34",
+  "candidate_release_id": "rg5-edc6049d5b740fcb4b2f09f901b8d11653286eb34a1e2a7cfdb6c3dcfacee25b",
+  "official_candidate_validation": "passed",
+  "backend_source_files": 1458,
+  "release_control_files": 336,
+  "source_ci": {
+    "total": 35,
+    "success": 34,
+    "skipped": 1,
+    "failure": 0,
+    "running": 0
+  },
+  "private_week_acceptance": false,
+  "B_created": false,
+  "protected_merge": false,
+  "published": false
+}
