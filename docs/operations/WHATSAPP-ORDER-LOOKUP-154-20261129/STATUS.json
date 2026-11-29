@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "WAITING_FOREIGN_RELEASE_LEASE_AFTER_READY_B",
-  "updated_at": "2026-11-29T21:17:42.495104+00:00",
+  "status": "WAIT_2222_WINDOW_NEW_SOURCE_PAIR_AFTER_M",
+  "updated_at": "2026-11-29T21:36:02.403929+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-db-preflight-0259-20261129",
@@ -94,7 +94,7 @@
   },
   "csa": {
     "continuity_branch": "codex/private-order-image-ocr-154-20261128",
-    "continuity_docs_commit": "32521c7eb402deb15dea917a45c825c7ebee0873",
+    "continuity_docs_commit": "a3a8e58c273d6aa45a10362a8c86e99087197a84",
     "main": "d87206fbd4299ce13ed45153de3df745fda56bd8",
     "accepted_executable": "4cb406780cdc5b73b30d3f9de38d47550795096e",
     "fresh_current_process_match_and_ready": true,
@@ -183,10 +183,10 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Wait on peer thread01a222fa with compact cursor21522407-f6a6-4f88-a960-5bfcf53001ff:2 for official verify/inactive. No duplicate guard while its operation lock is held. Then fresh actual inactive status; merge ready PR2221 exact head d91bf without admin bypass, and execute normal source/adapter/prepare/prepublish/platform-success/verify3 gates. Actual DB and final-mode/native credential/UAT gates remain.",
+  "next_safe_action": "Wait for2222 final merge M. While its publisher rehearses/publishes/verifies, create a NEW source branch directly at M, apply the retained ten-file source patch only and update docs, verify all eight executable/workflow/test files byte-identical to old A and other peer files unchanged. Push WIP A without PR, dispatch release-readiness(candidate_source_base_git_sha=M) and WhatsApp exact A, review original artifact and freeze intent-only B, then create replacement PR for full B acceptance/actual adapters. Do not merge, change/app/Secrets/flags or publish until peer2222 verify3/inactive and fresh actual inactive.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
-  "candidate_review_ready": true,
+  "candidate_review_ready": false,
   "foreign_active_lease": {
     "actor": "codex-SALLA-OPTIONS-READINESS-2149",
     "deployment_sha": "0259a8174632e807fa41e4b7f576669f29629790",
@@ -215,5 +215,38 @@
     "csa_runtime_config_service_images_or_customer_data": false,
     "csa_nonruntime_transfer_archive_and_installer_cache_storage": true,
     "all_relocated_files_retained_byte_identical_and_reversible": true
+  },
+  "current_pr_is_preserved_draft": true,
+  "coordination_authorization": {
+    "source_thread": "01a22320-23e1-72e2-bbc5-dc78758f3e78",
+    "human_user_message": "01a2289d-7eac-72f3-9e9c-19a34075912d",
+    "human_answer": "\u0646\u0639\u0645\u060c \u0646\u0633\u0651\u0642 \u0645\u0639\u0647\u0627",
+    "scope": "Merge/publication order and fixed-base coordination with this WhatsApp chat",
+    "incoming_agent_message_alone_not_used_as_authorization": true
+  },
+  "agreed_publication_order": {
+    "first": "2149 publication/verify3/inactive",
+    "second": "2222 financial approval correction alone; no WhatsApp secret/flag/preflight changes",
+    "third": "fresh WhatsApp A/B directly above final2222 merge M; no old intent reuse",
+    "peer2222_thread": "01a22320-23e1-72e2-bbc5-dc78758f3e78",
+    "peer2222_current_source": "22dd6e8b66b7dca4269472f8b86132da061800d5",
+    "peer2222_backup_only_intent": "da362aabff18901baa286572cfa658c86999c034",
+    "five_peer_paths_overlap_our_ten": false,
+    "production_app_secrets_flags_held_during_peer_window": true
+  },
+  "peer2149_final_report": {
+    "verify3_success_reported": true,
+    "peer2222_fresh_actual_guard_inactive_observed": true,
+    "production_still0259": true,
+    "no_duplicate_guard_or_aborts_from_this_task": true
+  },
+  "retained_exact_source_patch": {
+    "path": "evidence/retained-source-8b-over-0259.patch",
+    "bytes": 78499,
+    "sha256": "97b88ab4f785981a4ffbd89bc143a6a6a45143c5cba2d5aa316ea8928227ff91",
+    "source_A": "8b5500df9e94bb91f2317da04e85a3ed2395944c",
+    "base": "0259a8174632e807fa41e4b7f576669f29629790",
+    "files": 10,
+    "intent_included": false
   }
 }

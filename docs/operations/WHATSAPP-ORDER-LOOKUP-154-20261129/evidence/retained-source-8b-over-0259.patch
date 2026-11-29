@@ -1,0 +1,1433 @@
+diff --git a/.github/workflows/whatsapp-order-stage-boundary.yml b/.github/workflows/whatsapp-order-stage-boundary.yml
+index f258ca2940589622d5cb26fa11bf55c6b42a946b..975c699c4910bcc681e11467196975708fb47115 100644
+--- a/.github/workflows/whatsapp-order-stage-boundary.yml
++++ b/.github/workflows/whatsapp-order-stage-boundary.yml
+@@ -7,7 +7,10 @@ on:
+       - 'backend/order_engine/test_whatsapp_sender_orders_route.py'
+       - 'backend/order_engine/test_whatsapp_stage_*.py'
+       - 'backend/whatsapp_sender_index_audit.py'
++      - 'backend/whatsapp_sender_query.py'
+       - 'backend/tests/test_whatsapp_sender_index_audit.py'
++      - 'backend/tests/test_whatsapp_sender_preflight*.py'
++      - 'backend/server.py'
+       - 'backend/order_engine/whatsapp_stage_mount.py'
+       - 'backend/order_engine/whatsapp_stage_attested_route.py'
+       - 'backend/order_engine/whatsapp_stage_service_auth.py'
+@@ -17,15 +20,27 @@ jobs:
+   verify:
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
++    services:
++      mongo:
++        image: mongo:7.0.14
++        ports:
++          - 27017:27017
++        options: >-
++          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
++          --health-interval 5s --health-timeout 5s --health-retries 12
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.11'
+       - name: Dependencies
+-        run: python -m pip install 'fastapi>=0.100,<1' 'httpx>=0.24,<1' 'pydantic>=2,<3' 'pytest>=8,<10' 'pymongo>=4,<5' 'motor>=3,<4' 'cryptography>=42,<50' 'python-jose>=3,<4' 'PyJWT>=2,<4' 'requests>=2,<3' 'python-multipart>=0.0.9' 'reportlab>=4,<5' 'pillow>=10,<13'
++        run: python -m pip install 'fastapi>=0.100,<1' 'httpx>=0.24,<1' 'pydantic>=2,<3' 'pytest>=8,<10' 'pymongo==4.18.3' 'motor==3.7.1' 'cryptography>=42,<50' 'python-jose>=3,<4' 'PyJWT>=2,<4' 'requests>=2,<3' 'python-multipart>=0.0.9' 'reportlab>=4,<5' 'pillow>=10,<13'
+       - name: Private index metadata lifecycle tests
+-        run: PYTHONPATH=.:backend python -m unittest -v backend.tests.test_whatsapp_sender_index_audit
++        run: PYTHONPATH=.:backend python -m unittest -v backend.tests.test_whatsapp_sender_index_audit backend.tests.test_whatsapp_sender_preflight
++      - name: Real MongoDB approved indexes and bounded explain
++        env:
++          WA_PREFLIGHT_TEST_MONGO_URI: mongodb://127.0.0.1:27017
++        run: PYTHONPATH=.:backend python -m unittest -v backend.tests.test_whatsapp_sender_preflight_mongo
+       - name: Synthetic order-stage tests only
+         run: |
+           PYTHONPATH=.:backend python -m pytest -q \
+diff --git a/backend/order_engine/test_whatsapp_sender_orders_route.py b/backend/order_engine/test_whatsapp_sender_orders_route.py
+index 736eeba8100d46123df0d0634406cfc49b1f322e..b9d815311d55a59c41b2747e2e2dc6611b4d5964 100644
+--- a/backend/order_engine/test_whatsapp_sender_orders_route.py
++++ b/backend/order_engine/test_whatsapp_sender_orders_route.py
+@@ -298,14 +298,18 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
+         self.assertEqual(results,[
+             "301153281","301153282","301153283","301153284",
+         ])
+-        self.assertEqual(collection.query["user_id"],"synthetic-owner")
+         self.assertIn("customer_mobile",str(collection.query))
+         self.assertNotIn("email",str(collection.query))
+         today=datetime.fromtimestamp(NOW,ZoneInfo("Asia/Riyadh")).date()
+-        self.assertEqual(collection.query["order_date"],{
+-            "$gte":(today-timedelta(days=15)).isoformat(),
+-            "$lt":(today+timedelta(days=1)).isoformat(),
+-        })
++        self.assertEqual(set(collection.query), {"$or"})
++        self.assertEqual(len(collection.query["$or"]), 3)
++        for branch in collection.query["$or"]:
++            self.assertEqual(branch["user_id"],"synthetic-owner")
++            self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists":True})
++            self.assertEqual(branch["order_date"],{
++                "$gte":(today-timedelta(days=15)).isoformat(),
++                "$lt":(today+timedelta(days=1)).isoformat(),
++            })
+         self.assertEqual(collection.projection,{"_id":0,"order_number":1})
+         self.assertEqual(collection.cursor.limited,MAX_CANDIDATES)
+         self.assertEqual(collection.cursor.max_duration_ms,1500)
+@@ -319,8 +323,8 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
+             def find(self,query,projection):
+                 self.query=query
+                 self.projection=projection
+-                low=query["order_date"]["$gte"]
+-                high=query["order_date"]["$lt"]
++                low=query["$or"][0]["order_date"]["$gte"]
++                high=query["$or"][0]["order_date"]["$lt"]
+                 rows=[{"order_number":row["order_number"]}
+                       for row in self.rows
+                       if low<=row["order_date"]<high]
+@@ -336,9 +340,10 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
+             db,now_fn=lambda:NOW
+         )(user_id="synthetic-owner",normalized_mobile=PHONE)
+         self.assertEqual(result,["301153282","301153283"])
+-        self.assertEqual(db.query["order_date"]["$gte"],boundary)
+-        self.assertEqual(db.query["order_date"]["$lt"],
+-                         (today+timedelta(days=1)).isoformat())
++        for branch in db.query["$or"]:
++            self.assertEqual(branch["order_date"]["$gte"],boundary)
++            self.assertEqual(branch["order_date"]["$lt"],
++                             (today+timedelta(days=1)).isoformat())
+ 
+     async def test_invalid_clock_never_scans_orders(self):
+         db=FakeCollection([])
+diff --git a/backend/order_engine/whatsapp_sender_orders_route.py b/backend/order_engine/whatsapp_sender_orders_route.py
+index 3076f1e83ec76344c384eca9b4cfa26417e7b29d..b23e5c1f0743a5e0ebd5aea18648e361b777080b 100644
+--- a/backend/order_engine/whatsapp_sender_orders_route.py
++++ b/backend/order_engine/whatsapp_sender_orders_route.py
+@@ -24,7 +24,8 @@ from typing import Any
+ from fastapi import APIRouter, HTTPException, Request
+ 
+ from .customer_history import normalize_saudi_mobile
+-from .customer_history_store import _mobile_exact_values, _MOBILE_FIELDS
++from .customer_history_store import _mobile_exact_values
++from whatsapp_sender_query import sender_recent_filter
+ from .service import get_order, OrderNotFoundError
+ from .whatsapp_stage_projection import stage_fact, StageNotVerified
+ from .whatsapp_stage_service_auth import (
+@@ -102,12 +103,9 @@ class MongoSenderOrderNumbers:
+         oldest=(today-timedelta(days=RECENT_DAYS)).isoformat()
+         tomorrow=(today+timedelta(days=1)).isoformat()
+         exact = _mobile_exact_values(normalized_mobile)
+-        query = {
+-            "user_id":user_id,
+-            "order_date":{"$gte":oldest,"$lt":tomorrow},
+-            "raw_by_source.salla_direct":{"$exists":True},
+-            "$or":[{field:{"$in":exact}} for field in _MOBILE_FIELDS],
+-        }
++        query = sender_recent_filter(
++            user_id=user_id, exact_values=exact, oldest=oldest, tomorrow=tomorrow,
++        )
+         # Only the order ref is read from the candidate index query;
+         # canonical fresh stages are reloaded individually afterwards.
+         cursor = self._collection.find(
+diff --git a/backend/server.py b/backend/server.py
+index df1365929fa0a17e8923fc07dd3e7675dbf3529b..74cc4a328925cc61c7025e5c3d5e07c0071be056 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -232,7 +232,10 @@ async def health_check(response: Response):
+     """Deployment health probe; no database or external API calls."""
+     response.status_code = 200 if is_ready(app) else 503
+     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+-    return release_health_payload()
++    from whatsapp_sender_index_audit import sender_readiness_snapshot
++    payload = dict(release_health_payload())
++    payload["whatsapp_sender_readiness"] = sender_readiness_snapshot(app)
++    return payload
+ 
+ 
+ @app.get("/live", include_in_schema=False)
+@@ -3709,7 +3712,7 @@ from operational_instruction_comments import make_instruction_comments_router
+ api.include_router(make_instruction_comments_router(db, current_user))
+ # Explicit opt-in, signed read-only Mezan→WhatsApp bridge; default OFF.
+ from order_engine.whatsapp_stage_mount import mount_if_enabled as mount_whatsapp_stage_if_enabled
+-mount_whatsapp_stage_if_enabled(api, db)
++app.state.whatsapp_readonly_routes_mounted = mount_whatsapp_stage_if_enabled(api, db)
+ app.include_router(api)
+ 
+ # CORS — production origins are explicit and never fall back to wildcard.
+diff --git a/backend/tests/test_whatsapp_sender_preflight.py b/backend/tests/test_whatsapp_sender_preflight.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0a86ae48894b50ab8d36e6761f54b65c21a31bfb
+--- /dev/null
++++ b/backend/tests/test_whatsapp_sender_preflight.py
+@@ -0,0 +1,305 @@
++"""Fixed health projection and explicitly opted-in, synthetic-only DB preflight."""
++import asyncio
++import ast
++import copy
++import json
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from backend import whatsapp_sender_index_audit as audit
++from backend.tests.test_whatsapp_sender_index_audit import Database, Log, metadata
++
++
++OWNER = "synthetic-owner-canary"
++
++
++def environment(**changes):
++    result = {
++        audit.AUDIT_FLAG: "1", audit.PREFLIGHT_FLAG: "1", audit.SETUP_FLAG: "0",
++        "AMASI_WHATSAPP_STAGE_OWNER_ID": OWNER,
++        "MEZAN_AMASI_BROWSER_OWNER_ID": OWNER,
++    }
++    result.update(changes)
++    return result
++
++
++def indexed_plan():
++    return {"ok": 1, "queryPlanner": {"winningPlan": {
++        "stage": "SORT_MERGE", "inputStages": [
++            {"stage": "IXSCAN", "keyPattern": dict(spec["key"]),
++             "indexName": "PRIVATE-INDEX-CANARY", "filter": {"PRIVATE": OWNER}}
++            for spec in metadata().values()
++        ],
++    }}}
++
++
++class Cursor:
++    def __init__(self, rows):
++        self.rows = rows
++        self.limit_value = None
++        self.time_limit = None
++
++    def limit(self, value):
++        self.limit_value = value
++        return self
++
++    def max_time_ms(self, value):
++        self.time_limit = value
++        return self
++
++    def __aiter__(self):
++        async def iterate():
++            for row in self.rows[:self.limit_value]:
++                yield copy.deepcopy(row)
++        return iterate()
++
++
++class PreflightDatabase(Database):
++    def __init__(self, *, rows=None, result=None, plan=None, cost=None):
++        super().__init__(result=result)
++        self.rows = rows if rows is not None else [{
++            "user_id": OWNER, "store_id": 1673234356,
++            "status": "connected", "store_domain": "https://amasi-sa.com/ar",
++            "access_token": "PRIVATE-TOKEN-CANARY",
++        }]
++        self.salla_integrations = self
++        self.finds = []
++        self.plan = indexed_plan() if plan is None else plan
++        self.cost = {"executionSuccess": True, "nReturned": 0,
++                     "totalDocsExamined": 0, "totalKeysExamined": 24,
++                     "executionTimeMillis": 1} if cost is None else cost
++
++    def find(self, query, projection):
++        cursor = Cursor(self.rows)
++        self.finds.append((copy.deepcopy(query), copy.deepcopy(projection), cursor))
++        return cursor
++
++    async def command(self, command):
++        if "createIndexes" in command:
++            self.calls.append(copy.deepcopy(command))
++            for spec in command["indexes"]:
++                self.result[spec["name"]] = copy.deepcopy(spec)
++            return {"ok": 1}
++        if "explain" in command:
++            self.calls.append(copy.deepcopy(command))
++            result = copy.deepcopy(self.plan)
++            if command["verbosity"] == "executionStats":
++                result["executionStats"] = copy.deepcopy(self.cost)
++            return result
++        return await super().command(command)
++
++
++class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
++    async def test_every_indexable_or_branch_carries_the_same_tenant_date_and_source_bounds(self):
++        from backend.whatsapp_sender_query import sender_recent_filter
++        values = ["__SYNTHETIC_PHONE__", -101]
++        query = sender_recent_filter(
++            user_id=OWNER, exact_values=values, oldest="2026-11-14", tomorrow="2026-11-30")
++        self.assertEqual(set(query), {"$or"})
++        self.assertEqual(len(query["$or"]), 3)
++        fields = {"customer_mobile", "raw_by_source.salla_direct.customer.mobile",
++                  "raw_by_source.salla_direct.customer.phone"}
++        found = set()
++        for branch in query["$or"]:
++            self.assertEqual(branch["user_id"], OWNER)
++            self.assertEqual(branch["order_date"], {"$gte": "2026-11-14", "$lt": "2026-11-30"})
++            self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists": True})
++            field, = fields.intersection(branch)
++            self.assertEqual(set(branch), {field, "user_id", "order_date", "raw_by_source.salla_direct"})
++            self.assertEqual(branch[field], {"$in": values})
++            found.add(field)
++        self.assertEqual(found, fields)
++
++    async def run_audit(self, db, env=None):
++        app, log = SimpleNamespace(state=SimpleNamespace()), Log()
++        task = audit.start_sender_index_audit(
++            app, db, environment=environment() if env is None else env, log=log)
++        self.assertIsNotNone(task)
++        return app, await task, log
++
++    async def test_retained_health_result_never_reads_database_or_exposes_private_values(self):
++        app, report, log = await self.run_audit(PreflightDatabase())
++        self.assertEqual(report["preflight"]["status"], "passed")
++        self.assertEqual(report["matching_index_count"], 3)
++        snapshot = audit.sender_readiness_snapshot(app, environment=environment())
++        self.assertEqual(snapshot["audit"], "complete")
++        self.assertEqual(snapshot["mode"], "off")
++        self.assertFalse(snapshot["routes_mounted"])
++        self.assertEqual(snapshot["preflight"]["status"], "passed")
++        serialized = json.dumps(snapshot) + "".join(log.lines)
++        self.assertNotIn("PRIVATE", serialized)
++        self.assertNotIn(OWNER, serialized)
++        # A completed task result is still an untrusted projection boundary.
++        report["unexpected"] = OWNER
++        report["preflight"]["probe_cost"]["private"] = OWNER
++        self.assertNotIn(OWNER, json.dumps(audit.sender_readiness_snapshot(
++            app, environment=environment())))
++
++    async def test_unique_store_and_both_owner_settings_are_required_before_any_explain_or_ddl(self):
++        for rows, change, verdict in (
++            ([], {}, "not_found"),
++            ([{"user_id": OWNER}] * 2, {}, "ambiguous"),
++            ([{"user_id": "another-owner", "store_id": 1673234356,
++               "status": "connected"}], {}, "owner_mismatch"),
++            (None, {"MEZAN_AMASI_BROWSER_OWNER_ID": "another-owner"}, "configuration_mismatch"),
++            (None, {"AMASI_WHATSAPP_STAGE_OWNER_ID": ""}, "unconfigured"),
++            ([{"user_id": OWNER, "store_id": 1673234356, "status": "connected",
++               "store_domain": "https://wrong.example"}], {}, "store_mismatch"),
++        ):
++            with self.subTest(verdict=verdict):
++                db = PreflightDatabase(rows=rows, result={})
++                _, report, _ = await self.run_audit(db, environment(**{
++                    audit.SETUP_FLAG: "1", **change}))
++                self.assertEqual(report["preflight"]["tenant"], verdict)
++                self.assertFalse(any("explain" in c or "createIndexes" in c for c in db.calls))
++
++    async def test_only_missing_approved_definitions_can_be_created_and_rechecked(self):
++        data = metadata()
++        kept = next(iter(data))
++        data = {kept: data[kept]}
++        db = PreflightDatabase(result=data)
++        _, report, _ = await self.run_audit(db, environment(**{audit.SETUP_FLAG: "1"}))
++        self.assertEqual(report["preflight"]["status"], "passed")
++        self.assertEqual(report["matching_index_count"], 3)
++        self.assertTrue(all(i["state"] == "matching" for i in report["indexes"]))
++        self.assertNotIn("refreshed_metadata_projection", report["preflight"])
++        writes = [c for c in db.calls if "createIndexes" in c]
++        self.assertEqual(len(writes), 1)
++        self.assertEqual(writes[0]["createIndexes"], "unified_orders")
++        self.assertEqual(writes[0]["maxTimeMS"], 15000)
++        self.assertEqual({i["name"] for i in writes[0]["indexes"]}, set(metadata()) - {kept})
++        for definition in writes[0]["indexes"]:
++            self.assertEqual(set(definition), {"name", "key", "partialFilterExpression", "collation"})
++            self.assertEqual(definition["partialFilterExpression"], {
++                "raw_by_source.salla_direct": {"$exists": True}})
++            self.assertEqual(definition["collation"], {"locale": "simple"})
++        self.assertEqual(sum("listIndexes" in c for c in db.calls), 2)
++
++    async def test_missing_without_explicit_setup_and_conflicting_name_never_write(self):
++        wrong = metadata()
++        wrong[next(iter(wrong))]["unique"] = True
++        for data, env, state in (({}, environment(), "missing"),
++                                  (wrong, environment(**{audit.SETUP_FLAG: "1"}), "conflicting")):
++            db = PreflightDatabase(result=data)
++            _, report, _ = await self.run_audit(db, env)
++            self.assertEqual(report["preflight"]["setup"], state)
++            self.assertFalse(any("createIndexes" in c or "explain" in c for c in db.calls))
++
++    async def test_equivalent_existing_names_are_reused_without_index_write(self):
++        db = PreflightDatabase(result={"PRIVATE-ALIAS-" + str(i): spec
++                                      for i, spec in enumerate(metadata().values())})
++        _, report, _ = await self.run_audit(db, environment(**{audit.SETUP_FLAG: "1"}))
++        self.assertEqual(report["preflight"]["status"], "passed")
++        self.assertFalse(any("createIndexes" in c for c in db.calls))
++        self.assertNotIn("PRIVATE", json.dumps(report))
++
++    async def test_planner_must_pass_before_statistics_and_cost_must_be_bounded(self):
++        for stage in ("COLLSCAN", "SORT"):
++            plan = indexed_plan()
++            plan["queryPlanner"]["winningPlan"]["inputStages"].append({"stage": stage})
++            db = PreflightDatabase(plan=plan)
++            _, report, _ = await self.run_audit(db)
++            self.assertEqual(report["preflight"]["plan"], "blocked")
++            self.assertEqual(report["preflight"]["plan_reason"],
++                             "collection_scan" if stage == "COLLSCAN" else "blocking_sort")
++            self.assertEqual([c["verbosity"] for c in db.calls if "explain" in c], ["queryPlanner"])
++        db = PreflightDatabase(cost={"executionSuccess": True, "nReturned": 0,
++                                    "totalDocsExamined": 257, "totalKeysExamined": 1,
++                                    "executionTimeMillis": 1})
++        _, report, _ = await self.run_audit(db)
++        self.assertEqual(report["preflight"]["plan"], "cost_exceeded")
++        self.assertNotIn("probe_cost", report["preflight"])
++
++    async def test_tenant_query_projection_and_synthetic_find_never_request_customer_documents(self):
++        db = PreflightDatabase()
++        await self.run_audit(db)
++        query, projection, cursor = db.finds[0]
++        self.assertEqual(query, {"status": "connected", "store_id": {"$in": [1673234356, "1673234356"]}})
++        self.assertEqual(projection, {"_id": 0, "user_id": 1, "store_id": 1, "store_domain": 1, "status": 1})
++        self.assertEqual((cursor.limit_value, cursor.time_limit), (2, 1500))
++        probes = [c for c in db.calls if "explain" in c]
++        self.assertEqual([c["verbosity"] for c in probes], ["queryPlanner", "executionStats"])
++        for command in probes:
++            find = command["explain"]
++            self.assertEqual(find["projection"], {"_id": 0, "order_number": 1})
++            self.assertEqual((find["limit"], find["maxTimeMS"]), (4, 1500))
++            for branch in find["filter"]["$or"]:
++                self.assertEqual(branch["user_id"], OWNER)
++                self.assertIn("$gte", branch["order_date"])
++                self.assertIn("$lt", branch["order_date"])
++                self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists": True})
++                field, = {f for _, f in audit.EXPECTED_INDEXES}.intersection(branch)
++                values = branch[field]["$in"]
++                self.assertEqual(len(values), 8)
++                self.assertTrue(all((type(v) is int and v < 0) or
++                                    (type(v) is str and v.startswith("__WA_PLAN_")) for v in values))
++
++    async def test_invalid_preflight_configuration_and_enabled_lookup_never_access_database(self):
++        for change in ({audit.PREFLIGHT_FLAG: "true"}, {audit.SETUP_FLAG: "true"},
++                       {audit.PREFLIGHT_FLAG: "0", audit.SETUP_FLAG: "1"},
++                       {audit.LOOKUP_FLAGS[1]: "1"}, {audit.LOOKUP_FLAGS[2]: "invalid"}):
++            db, app = PreflightDatabase(), SimpleNamespace(state=SimpleNamespace())
++            self.assertIsNone(audit.start_sender_index_audit(
++                app, db, environment=environment(**change), log=Log()))
++            self.assertFalse(db.calls)
++            self.assertFalse(db.finds)
++
++    async def test_health_states_are_fixed_and_follow_actual_route_mount(self):
++        app = SimpleNamespace(state=SimpleNamespace(whatsapp_readonly_routes_mounted=True))
++        snapshot = audit.sender_readiness_snapshot(app, environment={
++            audit.LOOKUP_FLAGS[0]: "0", audit.LOOKUP_FLAGS[1]: "1", audit.LOOKUP_FLAGS[2]: "1"})
++        self.assertEqual(snapshot["mode"], "attested_with_sender")
++        self.assertTrue(snapshot["routes_mounted"])
++        task = asyncio.create_task(asyncio.sleep(10))
++        setattr(app.state, audit.TASK_ATTRIBUTE, task)
++        self.assertEqual(audit.sender_readiness_snapshot(app, environment=environment())["audit"], "pending")
++        task.cancel()
++        await asyncio.gather(task, return_exceptions=True)
++        self.assertEqual(audit.sender_readiness_snapshot(app, environment=environment())["audit"], "cancelled")
++
++    async def test_lookup_enable_during_planning_prevents_execution_stats(self):
++        env = environment()
++
++        class ChangingDatabase(PreflightDatabase):
++            async def command(self, command):
++                reply = await super().command(command)
++                if command.get("verbosity") == "queryPlanner":
++                    env[audit.LOOKUP_FLAGS[1]] = "1"
++                return reply
++
++        db = ChangingDatabase()
++        _, report, _ = await self.run_audit(db, env)
++        self.assertEqual(report["preflight"]["status"], "blocked")
++        self.assertEqual([c["verbosity"] for c in db.calls if "explain" in c], ["queryPlanner"])
++
++    async def test_existing_health_handler_preserves_identity_and_readiness_without_network(self):
++        # Load only the actual handler, avoiding the monolithic server's DB,
++        # credentials and external background-worker import side effects.
++        source = Path(__file__).resolve().parents[1] / "server.py"
++        tree = ast.parse(source.read_text(encoding="utf-8"))
++        handler = next(node for node in tree.body
++                       if isinstance(node, ast.AsyncFunctionDef) and node.name == "health_check")
++        handler.decorator_list = []
++        namespace = {
++            "Response": SimpleNamespace,
++            "app": SimpleNamespace(state=SimpleNamespace()),
++            "is_ready": lambda app: False,
++        }
++        original = {"git_sha": "synthetic-source", "verified_identity_available": True}
++        namespace["release_health_payload"] = lambda: original
++        exec(compile(ast.Module(body=[handler], type_ignores=[]), str(source), "exec"), namespace)
++        response = SimpleNamespace(headers={})
++        with patch.dict("sys.modules", {"whatsapp_sender_index_audit": audit}), patch.dict("os.environ", {}, clear=True):
++            result = await namespace["health_check"](response)
++        self.assertEqual(response.status_code, 503)
++        self.assertIn("no-store", response.headers["Cache-Control"])
++        self.assertEqual(result["git_sha"], original["git_sha"])
++        self.assertIsNot(result, original)
++        self.assertNotIn("whatsapp_sender_readiness", original)
++        self.assertEqual(result["whatsapp_sender_readiness"]["mode"], "off")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/backend/tests/test_whatsapp_sender_preflight_mongo.py b/backend/tests/test_whatsapp_sender_preflight_mongo.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..85ef0700adbdb5fcaff0ffbb0e4a7e8408dfe325
+--- /dev/null
++++ b/backend/tests/test_whatsapp_sender_preflight_mongo.py
+@@ -0,0 +1,142 @@
++"""Isolated real MongoDB: approved index DDL, command options and query plans.
++
++Only a credential-free loopback MongoDB is accepted. The random test database
++is created and removed by this suite; no production connection is imported.
++"""
++import asyncio
++import copy
++import os
++import unittest
++import uuid
++from datetime import datetime, timedelta, timezone
++from types import SimpleNamespace
++from urllib.parse import urlsplit
++
++from backend import whatsapp_sender_index_audit as audit
++from backend.tests.test_whatsapp_sender_index_audit import Log
++
++
++URI = os.environ.get("WA_PREFLIGHT_TEST_MONGO_URI", "")
++OWNER = "synthetic-wa-preflight-owner"
++
++
++@unittest.skipUnless(URI, "isolated loopback MongoDB was not configured")
++class SenderPreflightMongoTests(unittest.IsolatedAsyncioTestCase):
++    async def asyncSetUp(self):
++        from motor.motor_asyncio import AsyncIOMotorClient
++        parsed = urlsplit(URI)
++        self.assertEqual(parsed.scheme, "mongodb")
++        self.assertIn(parsed.hostname, ("127.0.0.1", "localhost", "::1"))
++        self.assertIsNone(parsed.username)
++        self.assertIsNone(parsed.password)
++        self.assertIn(parsed.path, ("", "/"))
++        self.client = AsyncIOMotorClient(URI, serverSelectionTimeoutMS=3000)
++        await self.client.admin.command("ping")
++        self.db_name = "wa_preflight_test_" + uuid.uuid4().hex
++        self.db = self.client[self.db_name]
++        today = datetime.now(timezone(timedelta(hours=3))).date()
++        documents = []
++        for i in range(1024):
++            documents.append({
++                "user_id": OWNER if i < 128 else "synthetic-other-tenant",
++                "customer_mobile": "__SYNTHETIC_OTHER_" + str(i),
++                "order_date": (today - timedelta(days=i % 14)).isoformat(),
++                "order_number": "__SYNTHETIC_ORDER_" + str(i),
++                "raw_by_source": {"salla_direct": {"customer": {
++                    "mobile": "__SYNTHETIC_MOBILE_" + str(i),
++                    "phone": "__SYNTHETIC_PHONE_" + str(i),
++                }}},
++            })
++        await self.db.unified_orders.insert_many(documents)
++        await self.db.salla_integrations.insert_one({
++            "user_id": OWNER, "status": "connected", "store_id": 1673234356,
++            "store_domain": "https://amasi-sa.com/ar",
++            "access_token": "SYNTHETIC-TOKEN-NOT-SELECTED",
++        })
++        self.env = {
++            audit.AUDIT_FLAG: "1", audit.PREFLIGHT_FLAG: "1", audit.SETUP_FLAG: "1",
++            "AMASI_WHATSAPP_STAGE_OWNER_ID": OWNER,
++            "MEZAN_AMASI_BROWSER_OWNER_ID": OWNER,
++        }
++
++    async def asyncTearDown(self):
++        if hasattr(self, "db_name"):
++            self.assertTrue(self.db_name.startswith("wa_preflight_test_"))
++            await self.client.drop_database(self.db_name)
++        if hasattr(self, "client"):
++            self.client.close()
++
++    async def check(self):
++        app = SimpleNamespace(state=SimpleNamespace())
++        task = audit.start_sender_index_audit(app, self.db, environment=self.env, log=Log())
++        self.assertIsNotNone(task)
++        report = await asyncio.wait_for(task, timeout=45)
++        return report, audit.sender_readiness_snapshot(app, environment=self.env)
++
++    async def test_approved_indexes_and_explain_commands_work_and_repeat_without_mutation(self):
++        report, snapshot = await self.check()
++        self.assertEqual(report["status"], "complete", report)
++        self.assertEqual(report["preflight"]["status"], "passed", report)
++        self.assertEqual(report["preflight"]["tenant"], "matching")
++        self.assertEqual(report["preflight"]["setup"], "created")
++        self.assertEqual(snapshot["preflight"]["definition_matches"], 3)
++        self.assertEqual(snapshot["preflight"]["probe_cost"]["nReturned"], 0)
++        before = await self.db.unified_orders.index_information()
++        self.assertEqual(set(before), {"_id_", "wa_sender_mobile_recent_v1",
++                                      "wa_sender_salla_mobile_recent_v1", "wa_sender_salla_phone_recent_v1"})
++        report, _ = await self.check()
++        self.assertEqual(report["preflight"]["status"], "passed", report)
++        self.assertEqual(report["preflight"]["setup"], "not_needed")
++        self.assertEqual(await self.db.unified_orders.index_information(), before)
++        self.assertEqual(await self.db.unified_orders.count_documents({}), 1024)
++
++    async def test_existing_conflicting_index_is_preserved_and_never_used_for_statistics(self):
++        await self.db.unified_orders.create_index(
++            [("customer_mobile", 1)], name="wa_sender_mobile_recent_v1")
++        before = await self.db.unified_orders.index_information()
++        report, _ = await self.check()
++        self.assertEqual(report["preflight"]["setup"], "conflicting", report)
++        self.assertEqual(report["preflight"]["plan"], "not_checked")
++        self.assertEqual(await self.db.unified_orders.index_information(), before)
++
++    async def test_branch_local_filter_preserves_tenant_dates_sources_duplicates_and_sort(self):
++        report, _ = await self.check()
++        self.assertEqual(report["preflight"]["status"], "passed", report)
++        today = datetime.now(timezone(timedelta(hours=3))).date()
++        base = {"user_id": OWNER, "order_date": today.isoformat(),
++                "raw_by_source": {"salla_direct": {"customer": {}}}}
++        rows = []
++        for number in ("900001", "900002", "900003", "900004", "999999", "999998", "999997", "999996"):
++            row = copy.deepcopy(base)
++            row["order_number"] = number
++            row["customer_mobile"] = "__WA_PLAN_A__"
++            rows.append(row)
++        del rows[1]["customer_mobile"]
++        rows[1]["raw_by_source"]["salla_direct"]["customer"]["mobile"] = -101
++        del rows[2]["customer_mobile"]
++        rows[2]["raw_by_source"]["salla_direct"]["customer"]["phone"] = "__WA_PLAN_E__"
++        rows[3]["raw_by_source"]["salla_direct"]["customer"]["phone"] = "__WA_PLAN_E__"
++        rows[4]["user_id"] = "synthetic-wrong-tenant"
++        rows[5]["order_date"] = (today - timedelta(days=16)).isoformat()
++        del rows[6]["raw_by_source"]
++        rows[7]["order_date"] = (today + timedelta(days=1)).isoformat()
++        await self.db.unified_orders.insert_many(rows)
++        find = audit._probe_find(OWNER)
++        new_filter = find["filter"]
++        first = new_filter["$or"][0]
++        old_filter = {key: first[key] for key in ("user_id", "order_date", "raw_by_source.salla_direct")}
++        old_filter["$or"] = [{field: branch[field]}
++                             for branch in new_filter["$or"]
++                             for field in ("customer_mobile", "raw_by_source.salla_direct.customer.mobile",
++                                           "raw_by_source.salla_direct.customer.phone") if field in branch]
++        expected = ["900004", "900003", "900002", "900001"]
++        for query in (old_filter, new_filter):
++            cursor = self.db.unified_orders.find(query, {"_id": 0, "order_number": 1}).sort(
++                [("order_date", -1), ("order_number", -1)]).limit(4).max_time_ms(1500)
++            self.assertEqual([row["order_number"] async for row in cursor], expected)
++        plan = await self.db.command({"explain": find, "verbosity": "queryPlanner"})
++        self.assertEqual(audit._plan_verdict(plan), "matching")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/backend/whatsapp_sender_index_audit.py b/backend/whatsapp_sender_index_audit.py
+index 1afe42cd2abe8c4fcdf2f01d797239ae8f87009a..e3861ed22dc7e50ad3bb6c22124edc95e1f7a924 100644
+--- a/backend/whatsapp_sender_index_audit.py
++++ b/backend/whatsapp_sender_index_audit.py
+@@ -1,7 +1,9 @@
+-"""Explicitly enabled, finite index-metadata audit on the app's DB connection.
++"""Finite, default-OFF sender readiness check on the existing DB connection.
+ 
+-No request route, order read, index creation or scheduler. Output is a fixed
+-projection of the three reviewed definitions, never raw database metadata.
++Metadata audit remains read-only. Two additional, explicit OFF-by-default
++flags permit a tenant-bound synthetic query preflight and creation of only
++the three approved missing indexes. No customer phone or document is used.
++Health reads only a fixed projection of the retained task result.
+ """
+ from __future__ import annotations
+ 
+@@ -10,10 +12,19 @@ import json
+ import logging
+ import os
+ import time
++from datetime import datetime, timedelta, timezone
+ from typing import Any, Mapping
++from urllib.parse import urlsplit
++
++if __package__:
++    from .whatsapp_sender_query import sender_recent_filter
++else:
++    from whatsapp_sender_query import sender_recent_filter
+ 
+ 
+ AUDIT_FLAG = "AMASI_WHATSAPP_SENDER_INDEX_AUDIT_ENABLED"
++PREFLIGHT_FLAG = "AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED"
++SETUP_FLAG = "AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED"
+ LOOKUP_FLAGS = (
+     "AMASI_WHATSAPP_ORDER_STAGE_ENABLED",
+     "AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED",
+@@ -23,6 +34,10 @@ READ_TIMEOUT_SECONDS = 3.0
+ READ_MAX_TIME_MS = 1500
+ TASK_ATTRIBUTE = "whatsapp_sender_index_audit_task"
+ SCHEMA = "amasi_wa_sender_index_metadata_v1"
++AMASI_STORE_ID = 1673234356
++AMASI_STORE_HOST = "amasi-sa.com"
++CREATE_MAX_TIME_MS = 15000
++PREFLIGHT_TIMEOUT_SECONDS = 35.0
+ EXPECTED_INDEXES = (
+     ("wa_sender_mobile_recent_v1", "customer_mobile"),
+     ("wa_sender_salla_mobile_recent_v1", "raw_by_source.salla_direct.customer.mobile"),
+@@ -31,6 +46,206 @@ EXPECTED_INDEXES = (
+ log = logging.getLogger(__name__)
+ 
+ 
++def _lookups_off(env: Mapping[str, str]) -> bool:
++    return all(env.get(name, "0") == "0" for name in LOOKUP_FLAGS)
++
++
++def _valid_audit_flags(env: Mapping[str, str]) -> bool:
++    if any(env.get(name, "0") not in ("0", "1")
++           for name in (AUDIT_FLAG, PREFLIGHT_FLAG, SETUP_FLAG)):
++        return False
++    if env.get(SETUP_FLAG, "0") == "1" and env.get(PREFLIGHT_FLAG, "0") != "1":
++        return False
++    return env.get(PREFLIGHT_FLAG, "0") != "1" or env.get(AUDIT_FLAG, "0") == "1"
++
++
++def _coverage(metadata: dict[str, Any]) -> dict[str, str]:
++    result = {}
++    for name, field in EXPECTED_INDEXES:
++        if name in metadata:
++            result[name] = "matching" if _matches(metadata[name], field) else "conflicting"
++        elif any(_matches(spec, field) for spec in metadata.values()):
++            result[name] = "matching_alias"
++        else:
++            result[name] = "missing"
++    return result
++
++
++async def _tenant_binding(db: Any, env: Mapping[str, str]) -> str:
++    owner = env.get("AMASI_WHATSAPP_STAGE_OWNER_ID", "").strip()
++    browser = env.get("MEZAN_AMASI_BROWSER_OWNER_ID", "").strip()
++    if not owner or not browser:
++        return "unconfigured"
++    if owner != browser:
++        return "configuration_mismatch"
++    # Only connection metadata for the independently observed Amasi merchant.
++    # Never read tokens, profiles, customers or the first available user.
++    cursor = db.salla_integrations.find(
++        {"status": "connected", "store_id": {"$in": [AMASI_STORE_ID, str(AMASI_STORE_ID)]}},
++        {"_id": 0, "user_id": 1, "store_id": 1, "store_domain": 1, "status": 1},
++    ).limit(2).max_time_ms(READ_MAX_TIME_MS)
++    rows = []
++    async for row in cursor:
++        rows.append(row)
++        if len(rows) == 2:
++            break
++    if not rows:
++        return "not_found"
++    if len(rows) != 1:
++        return "ambiguous"
++    row = rows[0]
++    if (type(row) is not dict or row.get("status") != "connected"
++            or row.get("store_id") not in (AMASI_STORE_ID, str(AMASI_STORE_ID))):
++        return "invalid_metadata"
++    domain = row.get("store_domain")
++    if domain:
++        if type(domain) is not str or len(domain) > 512:
++            return "store_mismatch"
++        parsed = urlsplit(domain if "://" in domain else "https://" + domain)
++        if (parsed.scheme != "https" or parsed.hostname != AMASI_STORE_HOST
++                or parsed.username or parsed.password or parsed.port not in (None, 443)):
++            return "store_mismatch"
++    return "matching" if type(row.get("user_id")) is str and row["user_id"] == owner else "owner_mismatch"
++
++
++def _probe_find(owner: str) -> dict[str, Any]:
++    today = datetime.now(timezone(timedelta(hours=3))).date()
++    # Match the live adapter's eight-value/three-path query shape without a
++    # real or plausible customer mobile. These values cannot be phone numbers.
++    values: list[Any] = ["__WA_PLAN_A__", "__WA_PLAN_B__", "__WA_PLAN_C__",
++                         "__WA_PLAN_D__", "__WA_PLAN_E__", -101, -202, -303]
++    return {
++        "find": "unified_orders",
++        "filter": sender_recent_filter(
++            user_id=owner, exact_values=values,
++            oldest=(today - timedelta(days=15)).isoformat(),
++            tomorrow=(today + timedelta(days=1)).isoformat(),
++        ),
++        "projection": {"_id": 0, "order_number": 1},
++        "sort": {"order_date": -1, "order_number": -1},
++        "limit": 4,
++        "maxTimeMS": READ_MAX_TIME_MS,
++    }
++
++
++def _plan_verdict(response: Any) -> str:
++    if type(response) is not dict or response.get("ok") != 1:
++        return "invalid_plan"
++    planner = response.get("queryPlanner")
++    if type(planner) is not dict or type(planner.get("winningPlan")) is not dict:
++        return "invalid_plan"
++    pending = [planner["winningPlan"]]
++    covered = set()
++    visited = 0
++    while pending:
++        value = pending.pop()
++        visited += 1
++        if visited > 8192:
++            return "plan_too_large"
++        if type(value) is dict:
++            if value.get("stage") == "COLLSCAN":
++                return "collection_scan"
++            if value.get("stage") == "SORT":
++                return "blocking_sort"
++            if value.get("stage") in ("IXSCAN", "EXPRESS_IXSCAN"):
++                keys = value.get("keyPattern")
++                if type(keys) is dict:
++                    for _, field in EXPECTED_INDEXES:
++                        if list(keys.items()) == [
++                            ("user_id", 1), (field, 1), ("order_date", -1), ("order_number", -1)
++                        ]:
++                            covered.add(field)
++            pending.extend(value.values())
++        elif type(value) is list:
++            pending.extend(value)
++    return "matching" if len(covered) == len(EXPECTED_INDEXES) else "incomplete_index_paths"
++
++
++async def _run_preflight(db: Any, metadata: dict[str, Any],
++                         env: Mapping[str, str]) -> dict[str, Any]:
++    result: dict[str, Any] = {"status": "blocked", "tenant": "not_checked",
++                              "setup": "disabled", "plan": "not_checked"}
++    if not _lookups_off(env):
++        return result
++    result["tenant"] = await asyncio.wait_for(
++        _tenant_binding(db, env), timeout=READ_TIMEOUT_SECONDS,
++    )
++    if result["tenant"] != "matching" or not _lookups_off(env):
++        return result
++    coverage = _coverage(metadata)
++    if "conflicting" in coverage.values():
++        result["setup"] = "conflicting"
++        return result
++    missing = [name for name, _ in EXPECTED_INDEXES if coverage[name] == "missing"]
++    if missing:
++        if env.get(SETUP_FLAG, "0") != "1":
++            result["setup"] = "missing"
++            return result
++        definitions = []
++        for name, field in EXPECTED_INDEXES:
++            if name in missing:
++                definitions.append({
++                    "name": name,
++                    "key": {"user_id": 1, field: 1, "order_date": -1, "order_number": -1},
++                    "partialFilterExpression": {"raw_by_source.salla_direct": {"$exists": True}},
++                    "collation": {"locale": "simple"},
++                })
++        if not _lookups_off(env):
++            return result
++        # The only write capability: at most these three reviewed, non-unique,
++        # non-TTL definitions. No existing index is dropped, renamed or altered.
++        reply = await asyncio.wait_for(db.command({
++            "createIndexes": "unified_orders", "indexes": definitions,
++            "maxTimeMS": CREATE_MAX_TIME_MS,
++        }), timeout=18.0)
++        if type(reply) is not dict or reply.get("ok") != 1:
++            result["setup"] = "unavailable"
++            return result
++        metadata = await asyncio.wait_for(_read_metadata(db), timeout=READ_TIMEOUT_SECONDS)
++        if type(metadata) is not dict:
++            result["setup"] = "unavailable"
++            return result
++        coverage = _coverage(metadata)
++        result["setup"] = "created"
++        result["refreshed_metadata_projection"] = _project(metadata)
++    else:
++        result["setup"] = "not_needed"
++    result["definition_matches"] = sum(v in ("matching", "matching_alias") for v in coverage.values())
++    if result["definition_matches"] != 3 or not _lookups_off(env):
++        return result
++    find = _probe_find(env["AMASI_WHATSAPP_STAGE_OWNER_ID"].strip())
++    planner = await asyncio.wait_for(db.command({
++        "explain": find, "verbosity": "queryPlanner",
++    }), timeout=READ_TIMEOUT_SECONDS)
++    verdict = _plan_verdict(planner)
++    if verdict != "matching":
++        result["plan"] = "blocked"
++        result["plan_reason"] = verdict
++        return result
++    result["plan"] = "matching"
++    if not _lookups_off(env):
++        return result
++    # Execution statistics are allowed only after the exact indexed/sorted
++    # plan passes. Never return parsed queries, plans, index names or documents.
++    statistics = await asyncio.wait_for(db.command({
++        "explain": find, "verbosity": "executionStats",
++    }), timeout=READ_TIMEOUT_SECONDS)
++    stats = statistics.get("executionStats") if type(statistics) is dict else None
++    if (_plan_verdict(statistics) != "matching" or type(stats) is not dict
++            or stats.get("executionSuccess") is not True):
++        result["plan"] = "unavailable"
++        return result
++    limits = {"nReturned": 4, "totalDocsExamined": 256,
++              "totalKeysExamined": 512, "executionTimeMillis": READ_MAX_TIME_MS}
++    if any(type(stats.get(k)) is not int or not 0 <= stats[k] <= maximum
++           for k, maximum in limits.items()):
++        result["plan"] = "cost_exceeded"
++        return result
++    result["probe_cost"] = {k: stats[k] for k in limits}
++    result["status"] = "passed"
++    return result
++
++
+ def _matches(spec: Any, field: str) -> bool:
+     if type(spec) is not dict:
+         return False
+@@ -65,16 +280,14 @@ def _project(metadata: Any) -> dict[str, Any]:
+     if type(metadata) is not dict or len(metadata) > 512:
+         return {"schema": SCHEMA, "status": "invalid_metadata"}
+     result = []
+-    for name, field in EXPECTED_INDEXES:
+-        state = ("missing" if name not in metadata else
+-                 "matching" if _matches(metadata[name], field) else "conflicting")
++    for name, state in _coverage(metadata).items():
+         result.append({"name": name, "state": state})
+     return {
+         "schema": SCHEMA,
+         "status": "complete",
+         "total_index_count": len(metadata),
+         "indexes": result,
+-        "matching_index_count": sum(item["state"] == "matching" for item in result),
++        "matching_index_count": sum(item["state"] in ("matching", "matching_alias") for item in result),
+     }
+ 
+ 
+@@ -117,13 +330,13 @@ def start_sender_index_audit(
+     app: Any, db: Any, *, environment: Mapping[str, str] | None = None,
+     log: Any = log,
+ ) -> asyncio.Task | None:
+-    """Schedule at most one bounded metadata read per opted-in app process.
++    """Schedule at most one bounded readiness check per opted-in app process.
+ 
+     Called after normal local initialization. All lookup modes must remain OFF.
+     Failure is diagnostic only and never changes web readiness or other jobs.
+     """
+     env = os.environ if environment is None else environment
+-    if env.get(AUDIT_FLAG, "0") != "1":
++    if env.get(AUDIT_FLAG, "0") != "1" or not _valid_audit_flags(env):
+         return None
+     if any(env.get(name, "0") != "0" for name in LOOKUP_FLAGS):
+         return None
+@@ -139,6 +352,20 @@ def start_sender_index_audit(
+                 timeout=READ_TIMEOUT_SECONDS,
+             )
+             report = _project(metadata)
++            if env.get(PREFLIGHT_FLAG, "0") == "1" and report["status"] == "complete":
++                try:
++                    report["preflight"] = await asyncio.wait_for(
++                        _run_preflight(db, metadata, env), timeout=PREFLIGHT_TIMEOUT_SECONDS,
++                    )
++                    refreshed = report["preflight"].pop("refreshed_metadata_projection", None)
++                    if refreshed is not None:
++                        report.update(refreshed)
++                except TimeoutError:
++                    report["preflight"] = {"status": "timeout"}
++                except asyncio.CancelledError:
++                    raise
++                except Exception:
++                    report["preflight"] = {"status": "unavailable"}
+         except asyncio.CancelledError:
+             raise
+         except TimeoutError:
+@@ -156,6 +383,90 @@ def start_sender_index_audit(
+     return task
+ 
+ 
++def sender_readiness_snapshot(
++    app: Any, *, environment: Mapping[str, str] | None = None,
++) -> dict[str, Any]:
++    """Public, fixed vocabulary only; no DB, network or task scheduling.
++
++    Never copy a task result or an environment mapping into a health response.
++    This boundary stays safe even if a future diagnostic adds private fields.
++    """
++    env = os.environ if environment is None else environment
++    legacy, attested, sender = (env.get(name, "0") for name in LOOKUP_FLAGS)
++    if (any(v not in ("0", "1") for v in (legacy, attested, sender))
++            or (legacy == attested == "1") or (sender == "1" and attested != "1")):
++        mode = "invalid"
++    elif legacy == "1":
++        mode = "legacy"
++    elif attested == "1":
++        mode = "attested_with_sender" if sender == "1" else "attested_only"
++    else:
++        mode = "off"
++    result: dict[str, Any] = {
++        "schema": "amasi_wa_sender_readiness_v1", "mode": mode,
++        "routes_mounted": getattr(app.state, "whatsapp_readonly_routes_mounted", False) is True,
++    }
++    task = getattr(app.state, TASK_ATTRIBUTE, None)
++    if task is None:
++        result["audit"] = ("invalid_configuration" if not _valid_audit_flags(env) else
++                           "disabled" if env.get(AUDIT_FLAG, "0") != "1" else
++                           "disabled_while_lookup_enabled" if not _lookups_off(env) else "not_started")
++        return result
++    try:
++        if not task.done():
++            result["audit"] = "pending"
++            return result
++        if task.cancelled():
++            result["audit"] = "cancelled"
++            return result
++        report = task.result()
++    except Exception:
++        report = None
++    if type(report) is not dict:
++        result["audit"] = "unavailable"
++        return result
++    state = report.get("status")
++    result["audit"] = state if state in ("complete", "invalid_metadata", "timeout", "unavailable") else "unavailable"
++    for source, target, maximum in (("matching_index_count", "matching_indexes", 3),
++                                     ("total_index_count", "total_indexes", 512)):
++        value = report.get(source)
++        if type(value) is int and 0 <= value <= maximum:
++            result[target] = value
++    preflight = report.get("preflight")
++    if type(preflight) is dict:
++        safe: dict[str, Any] = {}
++        vocabulary = {
++            "status": ("passed", "blocked", "timeout", "unavailable"),
++            "tenant": ("not_checked", "unconfigured", "configuration_mismatch", "not_found",
++                       "ambiguous", "invalid_metadata", "store_mismatch", "owner_mismatch", "matching"),
++            "setup": ("disabled", "conflicting", "missing", "unavailable", "created", "not_needed"),
++            "plan": ("not_checked", "blocked", "matching", "unavailable", "cost_exceeded"),
++            "plan_reason": ("invalid_plan", "plan_too_large", "collection_scan",
++                            "blocking_sort", "incomplete_index_paths"),
++        }
++        for key, choices in vocabulary.items():
++            value = preflight.get(key)
++            if type(value) is str and value in choices:
++                safe[key] = value
++        if "status" not in safe:
++            safe["status"] = "unavailable"
++        count = preflight.get("definition_matches")
++        if type(count) is int and 0 <= count <= 3:
++            safe["definition_matches"] = count
++        cost = preflight.get("probe_cost")
++        if type(cost) is dict:
++            selected = {}
++            for key, maximum in (("nReturned", 4), ("totalDocsExamined", 256),
++                                 ("totalKeysExamined", 512), ("executionTimeMillis", READ_MAX_TIME_MS)):
++                value = cost.get(key)
++                if type(value) is int and 0 <= value <= maximum:
++                    selected[key] = value
++            if len(selected) == 4:
++                safe["probe_cost"] = selected
++        result["preflight"] = safe
++    return result
++
++
+ async def stop_sender_index_audit(app: Any) -> None:
+     task = getattr(app.state, TASK_ATTRIBUTE, None)
+     if task is not None:
+diff --git a/backend/whatsapp_sender_query.py b/backend/whatsapp_sender_query.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1638eb615eb5cfdba814e68c7fc6fa7af44ac283
+--- /dev/null
++++ b/backend/whatsapp_sender_query.py
+@@ -0,0 +1,25 @@
++"""Pure shared query shape for the live sender reader and synthetic preflight."""
++from typing import Any
++
++
++PHONE_FIELDS = (
++    "customer_mobile",
++    "raw_by_source.salla_direct.customer.mobile",
++    "raw_by_source.salla_direct.customer.phone",
++)
++
++
++def sender_recent_filter(*, user_id: str, exact_values: list[Any],
++                         oldest: str, tomorrow: str) -> dict[str, Any]:
++    # Keep every tenant/date/source restriction in EVERY OR branch. Mongo7
++    # can subplan these branches and merge the indexes in date/order order;
++    # factoring the same predicates outside OR introduces a blocking sort.
++    return {"$or": [
++        {
++            "user_id": user_id,
++            "order_date": {"$gte": oldest, "$lt": tomorrow},
++            "raw_by_source.salla_direct": {"$exists": True},
++            field: {"$in": list(exact_values)},
++        }
++        for field in PHONE_FIELDS
++    ]}
+diff --git a/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md b/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md
+index 553a336518c9277c8c5b2147c7bf37fed39a8e53..aca85e23c252edcd1983287c47ae210f41a60438 100644
+--- a/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md
++++ b/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md
+@@ -1,85 +1,43 @@
+-# Production sender-index metadata checkpoint
+-
+-The owner approved the private order lookup, protected configuration/index
+-setup, merge and guarded publication. CSA source
+-`ffe83b1a1dc3c885b27961e956fd34788649ba1d` is already deployed and independently
+-healthy, with lookup OFF. Do not repeat the CSA updater apply.
+-
+-The owner separately approved the metadata-only support request on29 November
+-2026. Emergent replied that production Mongo commands must use the app's own
+-backend connection; there is no separate index/command operator console.
+-The [official FAQ](https://help.emergent.sh/faqs) and
+-[export guide](https://help.emergent.sh/export-your-app) confirm that external
+-production database access is unsupported. The provider's suggested code is
+-guidance, not authorization or acceptance evidence.
+-
+-## First stage: inspect definitions
+-
+-The existing process-local startup lifecycle schedules one finite audit only
+-when `AMASI_WHATSAPP_SENDER_INDEX_AUDIT_ENABLED=1` and all three order lookup
+-flags remain exactly0. The default is OFF. A process retains its task handle
+-even after completion; no scheduler or retry loop is introduced. Shutdown
+-cancels an in-flight read before the application's existing DB client closes.
+-
+-The audit uses the existing async backend connection and the MongoDB
+-`listIndexes` command with `maxTimeMS=1500`, a512-metadata-entry batch cap and
+-a3-second client deadline. It rejects an incomplete batch and closes only its
+-own metadata cursor, without a getMore loop. Driver `index_information()`
+-does not accept the maxTimeMS option. Failure, invalid metadata or timeout produces a bounded status
+-without changing web readiness. It performs no index/document/configuration
+-write, order query or explain operation and registers no HTTP route.
+-
+-The single `wa_sender_index_audit` JSON log contains only:
+-
+-- A fixed schema/status, elapsed milliseconds and total index count.
+-- The three reviewed constant names and missing/matching/conflicting states.
+-- A matching-definition count.
+-
+-Matching compares exact ordered user/phone/date/order keys, the reviewed Salla
+-partial filter, non-unique/non-TTL/non-sparse/non-hidden options and simple
+-collation. Raw metadata, unrelated names/keys/options/partial values,
+-connection strings, namespaces, exception text and environment values never
+-enter the projection. A matching definition does not establish index build
+-completion, query-plan coverage, tenant binding or feature readiness.
+-
+-## Verification and remaining work
+-
+-Eight synthetic unit cases cover default/invalid flags with no DB access,
+-active lookup modes, asynchronous nonblocking scheduling, one bounded read per
+-process, conflicting definitions, raw-metadata/exception redaction, timeout
+-without retry, incomplete-cursor cleanup and shutdown cancellation. Their
+-storage boundary accepts only the fixed index-metadata command and closing
+-its own metadata cursor; it has no document or index-write API.
+-
+-The wider release suites were attempted on Windows:98 tests,7 failures and76
+-errors, including POSIX directory-mode0777 rejection and WinError1314 symlink
+-privilege failures. That run is not release acceptance. No release guard was
+-weakened; fresh exact-source Linux CI remains required.
+-
+-The first source candidate's Linux backend preflight passed. Its WhatsApp job
+-failed before test collection because adding a stdlib-only test under
+-backend/tests to pytest loaded unrelated spreadsheet fixtures requiring
+-openpyxl. The workflow now runs the eight metadata cases with unittest,
+-followed by the unchanged existing pytest boundary suite. No fixture, product
+-dependency or test was removed/skipped; acceptance must run on the corrected
+-source, and no obsolete candidate intent may be reused.
+-
+-Before a production audit, inspect actual live lookup flags and use the
+-normal release gates. The prior frozen A/B pair remains unchanged; Production
+-has advanced through courier and statement work. This candidate starts above
+-`12ef59c513eab74c0efdb2aafb6a456171ad392b`, preserving those changes, and needs
+-a fresh source A / intent-only B, complete CI, actual adapter rehearsal,
+-prepare/prepublish, newer explicit Deployment Succeeded and exact verify3.
+-The earlier /app rehearsal at5fb3a2 is stale against origin. No new lease,
+-republish, audit flag or production Mongo call has occurred for this candidate.
+-
+-Review the resulting production metadata before adding the three approved
+-indexes. Their creation, tenant/fixed-owner/HMAC parity, queryPlanner then
+-bounded executionStats/CPU proof and owner handset UAT remain separate gates.
+-No startup index creation or automatic feature activation is included here.
+-
+-Current durable evidence is the
+-[owned paired checkpoint](https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725).
+-Issue1006 rejects new comments above its2500-comment limit. Temporary private
+-URI/key cleanup remains incomplete under the recorded Windows approval-review
+-rejection and Preview terminal outage; protected scratch is outside source.
++# WhatsApp sender readiness follow-up
++
++The combined PR2216 release includes the earlier metadata audit. The newer platform success was observed at19:34UTC. Its release owner subsequently reported official verify exit0, three consecutive rounds and an inactive lease at20:02:07UTC. Do not repeat that publication or verifier. The exact deployment/source/runtime identities are in STATUS.json and the owned paired checkpoint.
++
++## Observable gap
++
++Production View Logs exposes its latest100 records and the startup audit result was outside that observed window. No index readiness or absence is inferred from an unavailable log. This follow-up retains a fixed, non-sensitive readiness projection under the existing /health and /api/health responses. Health does not query the DB, schedule a task, alter readiness, or replace release identity. The actual route factory return is retained separately to prove a later controlled activation.
++
++## Explicit, finite preflight
++
++AMASI_WHATSAPP_SENDER_INDEX_AUDIT_ENABLED=1 preserves the original bounded metadata audit. All three order lookup modes must remain exactly0. The audit is once per process and diagnostic only. Default OFF and metadata-only behavior remain available.
++
++AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED=1 additionally checks a unique connected salla_integrations metadata record for the independently observed Amasi merchant1673234356. It selects only user_id/store_id/store_domain/status and requires the configured stage owner to match both that record and the configured browser owner. No token, user profile, customer or order document is returned.
++
++AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED=1 separately permits only the three already approved missing definitions: wa_sender_mobile_recent_v1, wa_sender_salla_mobile_recent_v1 and wa_sender_salla_phone_recent_v1. Their exact user/phone/date/order keys, Salla partial filter, non-unique/non-TTL/non-sparse/non-hidden options and simple collation remain fixed. An equivalent existing definition is reused. A conflicting approved name blocks the check. No drop, alteration, rename, arbitrary index definition or document write is supported. Creation has a15000ms server limit and an18-second client deadline, followed by a fresh metadata read. An interrupted build is not success; inspect metadata before deciding the next operation.
++
++Only after tenant/index proof, a synthetic eight-value, three-path15-day queryPlanner must show all three approved index key patterns without COLLSCAN or blocking SORT. Its values are impossible phone strings and negative integers, never real or plausible mobiles. Only a passing plan allows executionStats with maxTimeMS1500, limit4 and a3-second client deadline. Fixed cost ceilings reject excessive work. The entire optional preflight is bounded by35seconds, with no retry/scheduler. Lookup modes are rechecked before writes and execution. No probe result document, raw plan, predicate, customer value, connection string or exception text is logged or returned.
++
++The public snapshot uses a fixed vocabulary, small bounded counts and the four bounded execution cost counters only. The three lookup modes and actual mounted-route boolean allow activation proof without exposing protected configuration. All diagnostics remain OFF by default and never activate a feature.
++
++## Verification and release boundary
++
++Twenty focused local lifecycle, privacy, tenant, write-boundary, planner/cost, concurrent flag and actual health-handler cases pass. The initial new test failed because the optional preflight result was absent, demonstrating the gap. Isolated real MongoDB7.0.14 CI is mandatory for actual createIndexes/explain options and query-plan behavior; it has not yet run at this checkpoint. Its fixture accepts only a credential-free loopback URI and creates/removes its own random synthetic database. The existing signed-order boundary suite remains required.
++
++This is a WIP source checkpoint above e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f, not a deployment or a reviewed A/B pair. After exact-head CI, freeze a fresh protocol-v5 source A / intent-only B, inspect complete evidence, rehearse the actual adapter, and use status/prepare/prepublish/newer platform success/verify3. Preserve all previous frozen pairs and unrelated Emergent files.
++
++Final activation is Mezan legacy OFF, attested ON, sender ON. Accepted CSA source remains4cb406780cdc5b73b30d3f9de38d47550795096e: all55 receipt-bound worker/template files, original updater/archive and offline Arabic/English OCR were verified. Stored HMAC parity is matching; enabled-runtime credential projection remains pending. Never reapply an older executable, replay an uncertain job or send a synthetic customer message. Owner handset UAT is last and requires no OTP, identity document or extra routine customer question.
++
++Issue #1006 is the continuation ledger. Its comment cap requires the existing [owned paired checkpoint](https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725) fallback. Protected scratch remains outside source; a previous Windows cleanup automatic-review rejection is unresolved and must not be bypassed.
++
++
++## Indexed-query regression diagnosis
++
++Linux real Mongo7.0.14 rejected the original factored AND/OR filter with a blocking SORT over OR/three IXSCAN branches. A controlled local Mongo reproduction demonstrated the cause: placing the identical tenant/date/source restrictions inside every OR branch allows SUBPLAN/SORT_MERGE over24 bounded index intervals. The live reader and synthetic preflight now share a small pure builder, with the same exact values,15-day bounds, source requirement, order-only projection, one query, sorting, limit4 and1500ms cap. No field, scope or customer policy is broadened. The new real-Mongo regression compares old/new results against explicit tenant/date/source/duplicate/sort fixtures. Local Windows Mongo command metadata needed a replacement codec for diagnosis only; no production codec was changed and exact-driver Linux acceptance is still mandatory. Twenty stdlib cases pass; the local actual-route suite could not collect because pydantic is unavailable.
++
++The dashboard frozen-reference gate independently fails38cases/2passed on upstream production source0259a8174632e807fa41e4b7f576669f29629790 without this task's changes (run46306680760/job141483522945), matching the extra settings/operational-balance reads observed in the Draft. This is an existing baseline discrepancy, not a successful gate or a waiver. Dashboard code, oracle and tests remain untouched. Production branch advanced through merged PR2218 while this Draft was being diagnosed; integrate that source before freezing any new release.
++
++
++## Clean source lineage after upstream publication advance
++
++The original ordinary merge of upstream0259 into the task branch made that merge visible in the protocol's full-history intent paths. Candidate classification correctly rejected it. No guard was changed and no intent was frozen for that source. The replacement task branch codex/whatsapp-db-preflight-0259-20261129 starts directly at reviewed J0259a8174632e807fa41e4b7f576669f29629790 and carries only the three unfrozen task source commits. Before this documentary update its full source tree exactly equaled the previous integrated source. The full-history intent path list is empty and J's intent bytes are unchanged. Previous branches, PR2219 and all reviewed A/B pairs are preserved; there was no force push, reset, rebase or amend.
++
++The prior integrated source's exact Linux WhatsApp run46307451744/job141485947165 passed20 unit cases,3 actual Mongo7.0.14 cases,63 signed-boundary tests and66 subtests, with no failure or skip. New source-identity CI is still required. The independently reproduced dashboard baseline failure is not among the repository's four required branch contexts; no required check or test is waived. Its source/oracle/tests stay untouched and its failed result must remain disclosed.
+diff --git a/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json b/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json
+index 8b38a6ef6e5167e7a986a99acc466518cb3d8a51..13cfc9e2c283c1747684cca31c37f2750682425a 100644
+--- a/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json
++++ b/docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json
+@@ -1,76 +1,194 @@
+ {
+   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
+-  "status": "IN_PROGRESS",
+-  "scope": "First supported internal production sender-index metadata proof; no index creation or activation",
+-  "owner_authorization_received": true,
+-  "same_release_authorization_must_not_be_requested_again": true,
+-  "support_request_authorized_and_sent": true,
+-  "support_reply_received": true,
+-  "provider_reply_is_not_authorization": true,
+-  "source_base_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+-  "branch": "codex/whatsapp-verified-sender-orders-20261128",
+-  "current_source_sha": "recorded in Git commit and Draft PR metadata; not self-embedded",
+-  "historical_frozen_source_a": "4d2362341979adfca104a9b4fd931f964f2beb07",
+-  "historical_frozen_intent_b": "7b368b01e1e60fa7140914a22afba25580a2cb98",
+-  "historical_merge": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
+-  "frozen_pair_unchanged": true,
+-  "source_changes": [
+-    "backend/whatsapp_sender_index_audit.py",
+-    "backend/server.py",
+-    "backend/tests/test_whatsapp_sender_index_audit.py",
+-    ".github/workflows/whatsapp-order-stage-boundary.yml",
+-    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
+-    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
+-  ],
++  "status": "IN_PROGRESS_VALID_LINEAGE_EXACT_HEAD_CI_PENDING",
++  "updated_at": "2026-11-29T20:40:39.837317+00:00",
++  "branch": "codex/whatsapp-db-preflight-0259-20261129",
++  "source_base_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
++  "current_source_sha": "recorded by this commit and Draft PR; not self-embedded",
++  "authorization": {
++    "merge_publish_previously_approved": true,
++    "same_scope_do_not_request_again": true,
++    "exact_three_missing_indexes_previously_approved": true
++  },
++  "completed_shared_release": {
++    "pr": 2216,
++    "deployment_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
++    "source_git_sha": "b0874248289d766cc83be14090ae0b4aae8dc8ad",
++    "runtime_release_id": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
++    "independent_source_manifest_records_verified": 3241,
++    "deployment_id": "125b6349-1e53-5c1c-9496-2779cdd56519",
++    "newer_platform_success": "2026-11-29T19:34:00Z",
++    "owner_reported_official_verify": {
++      "exit": 0,
++      "consecutive_checks": 3,
++      "duration_seconds": 984.051,
++      "requests_per_round": 772,
++      "stdout_sha256": "0835f673e395cebe0c8e4d70f72949f133c035b8bdf9a9305a1cd6423bd5b898",
++      "stderr_bytes": 0
++    },
++    "owner_reported_lease_active": false,
++    "owner_status_at": "2026-11-29T20:02:07Z",
++    "do_not_repeat_publish_or_verify": true,
++    "independent_current_health": {
++      "http_status": 200,
++      "exact_source_runtime_match": true,
++      "critical_file_hashes_match": true,
++      "frontend_build_verified": true,
++      "boot_started_at": "2026-11-29T19:34:14.792293+00:00"
++    },
++    "independent_actual_status_active": false
++  },
++  "observed_gap": {
++    "production_log_window": 100,
++    "startup_index_audit_result_observed": false,
++    "no_inference_about_missing_indexes": true
++  },
++  "candidate_behavior": {
++    "existing_health_only": "Fixed vocabulary from retained task; no request-time DB calls or new route",
++    "preflight_default_off": true,
++    "setup_separate_default_off": true,
++    "all_three_lookup_flags_must_be_off": true,
++    "tenant": "Unique connected integration for independently observed Amasi store ID; exact configured owner parity; optional domain must match",
++    "ddl": "Only approved missing partial definitions, no existing index drop/alter/rename or document write",
++    "probe": "No plausible phone; queryPlanner must prove all three index paths and no COLLSCAN/blocking SORT before bounded executionStats",
++    "health_privacy": "No identifiers, keys, connection strings, raw metadata/plans/predicates or documents",
++    "diagnosis": "Fixed plan rejection reasons only; post-DDL metadata projection is refreshed before health/log output",
++    "indexed_query_fix": "Distribute identical tenant/date/source predicates into each OR branch; pure shared builder used by actual reader and synthetic preflight, one query and same projection/limit/time bound"
++  },
+   "verification": {
+-    "focused_synthetic_unit_tests": {
+-      "passed": 8,
++    "focused_local_tests": {
++      "passed": 20,
+       "failed": 0,
+       "skipped": 0
+     },
+-    "initial_correct_failure": "ImportError for absent audit module after isolating the stdlib-only boundary from unavailable unrelated package dependencies",
+-    "broader_release_checks": "Windows attempt:98 tests,7 failures,76 errors including unsafe POSIX0777 modes and WinError1314; not acceptance. Exact-source Linux CI required.",
+-    "new_exact_head_ci": "pending on corrected source; first candidate Linux Backend preflight passed but WhatsApp pytest invocation loaded unrelated openpyxl fixtures before collection",
+-    "ci_invocation_correction": "Run all eight stdlib metadata cases with unittest before the existing unchanged pytest boundary suite; no test skipped or unrelated dependency added",
+-    "new_reviewed_intent": "pending",
++    "real_mongo_7_ci": {
++      "source": "0cf196cfd2aa48638aa7e05fde226f42a0c3711b",
++      "run": 46305464677,
++      "job": 141479671251,
++      "result": "FAIL",
++      "approved_index_creation": "PASS",
++      "conflicting_index_preservation": "PASS",
++      "planner": "REJECTED_BEFORE_EXECUTION_STATS",
++      "fix_or_diagnosis_pending": true
++    },
+     "source_ast": "PASS",
+-    "status_json": "PASS",
+     "diff_check": "PASS",
+     "actionlint": {
+       "version": "1.7.12",
+       "exit": 0,
+       "shellcheck_pyflakes": "unavailable and disabled"
+     },
+-    "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead"
++    "additional_ci_failure": {
++      "run": 46305464878,
++      "job": 141479672075,
++      "check": "frozen-reference-and-runtime",
++      "result": "38failed2passed",
++      "reason": "one extra settings find and operational_balance_states_v1 read against immutable baseline; causal attribution pending",
++      "baseline_dispatch_required": true
++    },
++    "query_regression": {
++      "linux_run": 46306683437,
++      "job": 141483528322,
++      "prior_reason": "blocking_sort",
++      "local_mongo_version": "7.0.14",
++      "legacy_stages": "SORT/FETCH/OR/3 IXSCAN",
++      "corrected_stages": "SUBPLAN/LIMIT/PROJECTION_DEFAULT/SORT_MERGE/24 IXSCAN",
++      "corrected_synthetic_cost": {
++        "nReturned": 0,
++        "totalDocsExamined": 0,
++        "totalKeysExamined": 0,
++        "executionTimeMillis": 2
++      },
++      "local_driver_caveat": "Windows command metadata InvalidBSON required explicit replacement codec for diagnostics only; this is NOT exact-driver acceptance; no production code codec change",
++      "exact_linux_driver_acceptance": "pending"
++    },
++    "actual_sender_route_local": "not collected: local pydantic unavailable; exact Linux boundary suite required",
++    "dashboard_baseline": {
++      "run": 46306680760,
++      "job": 141483522945,
++      "head": "0259a8174632e807fa41e4b7f576669f29629790",
++      "result": "FAIL",
++      "passed": 2,
++      "failed": 38,
++      "same_extra_reads": "find42 versus41 and operational_balance_states_v1",
++      "order_feature_changes_present": false,
++      "no_gate_waived_or_dashboard_source_modified": true
++    },
++    "prior_exact_linux_sender_ci": {
++      "head": "0be11c656399480a153f8e08044dac4e8e468092",
++      "run": 46307451744,
++      "job": 141485947165,
++      "status": "SUCCESS",
++      "unit_cases": 20,
++      "real_mongo_cases": 3,
++      "signed_boundary_cases": 63,
++      "signed_subtests": 66,
++      "warning_count": 1,
++      "new_source_identity_ci_still_required": true
++    },
++    "required_branch_contexts": [
++      "Backend preflight",
++      "Backend security contracts",
++      "Frontend build",
++      "Frontend dependency and CSP checks"
++    ],
++    "dashboard_gate_is_required_branch_context": false
+   },
+-  "new_candidate": {
++  "candidate_release": {
++    "draft": true,
+     "merged": false,
+-    "emergent_workspace_updated": false,
+-    "adapter_rehearsal": "pending",
++    "new_A_B_intent_frozen": false,
++    "app_workspace_changed": false,
+     "lease_created": false,
+-    "republish_clicked": false,
+-    "runtime_verified": false,
+-    "audit_flag_enabled": false,
+-    "production_metadata_read": false
++    "published": false
+   },
+-  "existing_csa": {
+-    "accepted_deployed_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
+-    "checks_passed": 17,
+-    "workflows_passed": 14,
+-    "independently_verified": true,
+-    "lookup_enabled": false,
+-    "repeat_apply": false
++  "csa": {
++    "main": "d87206fbd4299ce13ed45153de3df745fda56bd8",
++    "accepted_executable_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
++    "original_receipt_ci_run": 46274093140,
++    "all_55_installed_and_bundled_files_verified": true,
++    "image_archive_and_updater_verified": true,
++    "offline_arabic_and_english_ocr": "PASS",
++    "stored_hmac_parity": "MATCH_ONLY_NO_VALUES_RECORDED",
++    "lookup_flag": false,
++    "assist_and_bank_flags": false,
++    "do_not_reapply_older_source": true
+   },
++  "activation_pending": [
++    "actual Production tenant and index metadata",
++    "queryPlanner then bounded synthetic executionStats",
++    "runtime credential projection",
++    "Mezan legacy OFF / attested ON / sender ON rollout",
++    "accepted CSA worker-only protected stage activation and readiness",
++    "owner handset UAT without OTP or identity questions"
++  ],
+   "production_changed_by_this_candidate": false,
+-  "no_financial_ad_order_shipping_bulk_writes": true,
+-  "no_task_initiated_customer_or_model_test_sends": true,
+-  "temporary_private_scratch_cleanup_complete": false,
+-  "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
+-  "next": [
+-    "Complete proportional source/release checks and preserve this source as a pushed Draft candidate",
+-    "Freeze a NEW intent-only B from the actual exact-source CI artifact; preserve historical A/B",
+-    "Recover actual Emergent editor/publish controls; fresh guard status and fresh origin comparison before workspace changes",
+-    "Use official rehearsal/prepare/prepublish/deployment-success/verify3 for a staged metadata-only release",
+-    "Review production index definitions, then finish separately gated approved index setup, tenant/key parity, bounded plans/CPU and owner handset UAT"
+-  ]
++  "prohibited_writes_performed": false,
++  "protected_scratch": "outside source; Windows cleanup review rejection unresolved, do not retry through another mechanism",
++  "next_safe_action": "Run exact-head Linux source/build CI on this clean-lineage branch, freeze a fresh v5 A/B from its reviewed intent artifact, verify all required contexts and affected checks, and disclose the separately reproduced optional dashboard baseline failure. No /app action until fresh inactive guard.",
++  "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
++  "repository_ledger": "Issue #1006 (new-comment cap reached; owned paired checkpoint cross-reference)",
++  "source_changes": [
++    "backend/whatsapp_sender_query.py",
++    "backend/whatsapp_sender_index_audit.py",
++    "backend/server.py",
++    "backend/order_engine/whatsapp_sender_orders_route.py",
++    "backend/order_engine/test_whatsapp_sender_orders_route.py",
++    "backend/tests/test_whatsapp_sender_preflight.py",
++    "backend/tests/test_whatsapp_sender_preflight_mongo.py",
++    ".github/workflows/whatsapp-order-stage-boundary.yml",
++    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
++    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
++  ],
++  "superseded_draft_pr": 2219,
++  "lineage_repair": {
++    "prior_source": "0be11c656399480a153f8e08044dac4e8e468092",
++    "guard_failure": "The ordinary upstream merge appeared in full-history intent paths, so candidate classification correctly rejected it",
++    "replacement_base": "0259a8174632e807fa41e4b7f576669f29629790",
++    "method": "new task branch from J; cherry-pick only the three unfrozen own source commits; preserve old branch/PR and all frozen pairs",
++    "source_tree_exact_match_before_documentary_update": true,
++    "full_history_intent_paths_empty": true,
++    "no_guard_change": true,
++    "no_force_push_reset_rebase_or_amend": true
++  }
+ }
