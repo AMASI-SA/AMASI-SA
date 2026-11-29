@@ -73,7 +73,7 @@
       "proof": "Archive digest, exact source/tree stamps and actual XML cases independently parsed."
     }
   },
-  "production_changed": false,
+  "production_changed": true,
   "release_guard": {
     "active": true,
     "actor": "codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59",
@@ -82,7 +82,7 @@
     "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
     "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
     "ownership_rule": "Only this owner may continue or explicitly abort the matching lease. Other conversations must stop; never clear/reuse it.",
-    "observation_status": "Fresh CUA terminal command after user restored editor confirms same owned active lease, exact M, tracked clean and materialized identity file present. No prepare repeated or source change."
+    "observation_status": "Same owned active lease freshly confirmed; official prepublish PASS twice including immediately before final Publish changes. Lease retained while rollout is in progress; official verify not run yet."
   },
   "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated. Fresh replacement PR must reference both2208 and1006.",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
@@ -100,7 +100,21 @@
     "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
     "shared_guard_read_only": "Actual /app guard inactive before and after fast-forward5fb to reviewed M12ef59c513eab74c0efdb2aafb6a456171ad392b. Canonical branch and tracked clean; unrelated files preserved; official Linux Git J/A/M relation passed.",
     "merge": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
-    "publication": "NOT clicked or performed by this task. Prepublish command was submitted before session interruption but its result was not observed; it is NOT current publish readiness evidence.",
+    "publication": {
+      "status": "IN_PROGRESS",
+      "observed_at_utc": "2026-11-29T17:55:32.145785+00:00",
+      "actual_publish_clicks": 1,
+      "ui_observed": "Publishing... disabled; final confirmation modal closed",
+      "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+      "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+      "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+      "prepublish_before_modal": "prepublish-12ef59-resume-20261129T175305522237.json",
+      "fresh_prepublish_before_final_click": "prepublish-12ef59-final-20261129T175438838629.json",
+      "prepublish_ready": true,
+      "newer_deployment_success_observed": false,
+      "runtime_verified": false,
+      "actual_cloud_build_transcript": "not observed; do not substitute shared rehearsal for cloud snapshot evidence"
+    },
     "merge_proof": "PR2212 merged normally with expected B head after clean canonical-base and30check preflight. M tree equals tested B and official Git J/A/M proof passed. No source changes after A except tracked intent.",
     "shared_preflight": {
       "head": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
@@ -114,7 +128,7 @@
     "rehearsal_evidence": "docs/operations/SALLA-STATEMENT-PROOF-2208/REHEARSAL.json",
     "rehearsal": "Actual /app/frontend yarn build exit0 in93.537s; exact reviewed identity/source/artifacts and isolated package boundaries verified, tracked clean, guard inactive. Outputs remain ignored/untracked. Shared rehearsal host observed Node24.19.0; historic/actual Cloud Build host is not inferred from this."
   },
-  "next_safe_action": "Continue same owned active V5 lease; no new prepare or /app source mutation. Run fresh official prepublish and require ready_to_publish for exact M/A/runtime, then immediately click already-authorized Emergent Republish once. If modal, rerun prepublish before final button. Observe newer explicit success, preserve available sanitized cloud/runtime evidence with limits, official verify3 exact identity/artifact/JSON MIME then guard inactive. No financial/provider/statement writes.",
+  "next_safe_action": "DO NOT click Publish/Republish again. Watch this in-progress deployment until explicit newer Deployment Succeeded or failure. Preserve available sanitized Cloud/runtime evidence without secrets and without claiming complete Cloud transcript/snapshot timing. After success run official guard verify --url https://mezansalla.com; require3 consecutive exact identity/source/critical/frontend/artifact and canonical/cache-busted JSON bytes/MIME probes, then status active:false and final durable handoff. Do not clear/recreate own lease while deployment is pending. No financial/provider/statement writes.",
   "resume_observation": {
     "observed_at_utc": "2026-11-29T17:41:23.844162+00:00",
     "canonical_remote_verified": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
@@ -141,5 +155,6 @@
     "source_change": false,
     "lease_recreated": false,
     "publication_clicked": false
-  }
+  },
+  "production_change_evidence": "Production publish request accepted: final Publish changes clicked once, modal closed and Publishing... disabled observed. Runtime rollout and intended source are still UNVERIFIED, not an acceptance claim."
 }
