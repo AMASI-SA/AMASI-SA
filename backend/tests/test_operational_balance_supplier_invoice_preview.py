@@ -269,6 +269,30 @@ def test_no_standalone_or_non_snapshot_fallback():
     assert e.value.status_code==503 and e.value.detail['code']=='supplier_preview_snapshot_unavailable'
 
 
+def test_statement_source_uses_owner_scope_and_the_existing_snapshot_without_write_access():
+    from operational_statement_payment_sources import COLLECTION
+    session = object()
+    calls = []
+
+    class Statements:
+        def find(self, query, projection, **kwargs):
+            calls.append((query, projection, kwargs))
+            return 'snapshot-cursor'
+
+    scoped = SnapshotReads({COLLECTION: Statements()}, 'owner', session)[COLLECTION]
+    query = {'owner_id': 'owner', 'uploaded_by': 'owner'}
+    assert scoped.find(query, {'statement': 1}) == 'snapshot-cursor'
+    assert calls == [(query, {'statement': 1}, {'session': session})]
+    for bad in ({}, {'user_id': 'owner'}, {'owner_id': 'other'}):
+        with pytest.raises(ValueError, match='owner_scope_required'):
+            scoped.find(bad, {'statement': 1})
+    with pytest.raises(AttributeError):
+        scoped.update_one(query, {'$set': {'uploaded_by': 'owner'}})
+    with pytest.raises(ValueError, match='write_or_unscoped_stage_forbidden'):
+        scoped.aggregate([{'$match': query}, {'$merge': 'elsewhere'}])
+    assert len(calls) == 1
+
+
 def test_snapshot_audit_page_only_allows_an_exact_owner_key_in_the_same_session():
     from operational_balance_store import AUDIT_PAGES
 

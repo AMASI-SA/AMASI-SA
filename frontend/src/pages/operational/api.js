@@ -29,6 +29,7 @@ export const operationalApi = {
     return data(api.post(`${base}/provider-statements/upload`, form, {timeout: 60000, ...config}));
   },
   confirmProviderStatement: (id, body, config = {}) => data(api.post(`${base}/provider-statements/${encodeURIComponent(id)}/confirm`, body, {timeout: 30000, ...config})),
+  approveProviderStatementPaymentProof: (id, body, config = {}) => data(api.post(`${base}/provider-statements/${encodeURIComponent(id)}/approve-payment-proof`, body, {timeout: 30000, ...config})),
   nativePurchaseCandidates: (id, config = {}) => data(api.get(`${base}/native-purchase-links/${encodeURIComponent(id)}/candidates`, config)),
   previewNativePurchaseLink: (body, config = {}) => data(api.post(`${base}/native-purchase-links/preview`, body, config)),
   approveNativePurchaseLink: body => data(api.post(`${base}/native-purchase-links/approve`, body)),

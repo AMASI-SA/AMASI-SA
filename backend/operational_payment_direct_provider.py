@@ -17,6 +17,7 @@ from datetime import datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation
 
 from operational_provider_fees import provider_projection
+from operational_statement_payment import statement_records
 
 RIYADH = timezone(timedelta(hours=3))
 PROVIDERS = frozenset({"salla", "tabby", "tamara", "emkan", "paypal"})
@@ -100,6 +101,7 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
     if not all(isinstance(unit, dict) for unit in (facts, obligations, reports, fee_inputs)):
         raise InitialCaptureHold("canonical_ledger_source_incomplete")
     obligation_key, capture_key = "provider:" + order_id, "capture:" + native_ref
+    statements = tuple(statement_records(state))
     # A native transaction identity may already belong to a different Salla
     # order's cumulative paid-page evidence, even if its dated capture fact
     # has not been written yet. The reverse path is checked by the page
@@ -112,6 +114,11 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
                 and (str(fact_value.get("order_id")) != order_id
                      or fact_value.get("provider") != provider)):
             raise InitialCaptureHold("capture_reference_reused")
+    if any(record["order_id"] != order_id and any(
+            isinstance(source, dict) and source.get("event_reference") == native_ref
+            for source in record.get("sources", []))
+            for record in statements):
+        raise InitialCaptureHold("capture_reference_reused")
     # A manual provider collection may already have registered the same
     # external transaction. It is not enough to inspect capture:* facts:
     # a confirmed collection is a distinct operational financial workflow.
@@ -137,6 +144,11 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
                 and _cash(obligations[obligation_key].get("confirmed")) >= captured):
             return {"status": "already_posted", "provider": provider, "reference": native_ref}
         raise InitialCaptureHold("capture_identity_conflict")
+    if any(record["order_id"] == order_id for record in statements):
+        # A statement can use a retained parent or a provider-suffixed claim.
+        # A new native reference corroborates that money through refresh; it
+        # cannot create another unsuffixed first-capture claim here.
+        raise InitialCaptureHold("preexisting_order_financial_effect")
     # An exact replay remains idempotent even if the normal scheduled
     # refresh has advanced beyond the original capture timestamp.
     if captured_at <= last_source:
