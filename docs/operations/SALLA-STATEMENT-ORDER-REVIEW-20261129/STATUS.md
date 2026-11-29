@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-ACTUAL-ADAPTER-PREPARED -->
+## Current checkpoint: Actual shared adapter matches intent and own lease prepared
+
+Actual /app was fast-forwarded J2 to exact mergedM e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f only after fresh official inactive guard, clean tracked source and exact remoteM/tree checks. All preexisting untracked paths preserved. Configured cd frontend && yarn build with reviewed public origin passed exit0 in102.576s on actual Linux aarch64 HostNode24.19.0/Yarn1.22.22, governed Node22.23.2/Yarn1.22.22. Exact server217465-byte sanitized log SHA256524788bc9b88ae9c36e9e25fc5856adf5e2eb7831f111cb94014dabab40e5c54 retained on D; clipboard CRLF normalization recovered byte-exact server hash. Full artifact/proof/identity/package boundaries match reviewed intent and both CI hosts. This actual rehearsal does not prove Cloud outer argv/snapshot timing. After success only, own V5 prepare exit0 at2026-11-29T19:22:53.605020UTC, actor codex-SALLA-STATEMENT-ORDER-REVIEW-20261129-2216, deploymentM/sourceA2/runtime rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83; prepare stdout SHA2566a6f771e2a7f5533ee6a124899fbc92d3848b98c491681255ab1d97eedcb5212. No foreign lease reused/cleared. Production runtime changed by task:no, publication not started, no financial/source writes. Next fresh prepublish immediately before the one user-authorized Republish, repeat it before final modal action, observe newer explicit success then official verify3+inactive. Do not prepare another lease or repeat completed build.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-MERGED-2216 -->
 ## Current checkpoint: Merged green B2 with exact reviewed tree
 
