@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-PUBLISHING-2216 -->
+## Current checkpoint: Single authorized publication in progress
+
+Own prepublish exit0/ready_to_publish=true observed2026-11-29T19:24:31.869185UTC, exactM/sourceA2/runtime76f4. Clicked existing Republish exactly once immediately afterward; no second confirmation appeared. UI Publishing and Packaging your latest changes / Taking a snapshot of your latest code observed at2026-11-29T19:24:54.738Z; previous publishedversion100/internal165e2cc. Current subscription/billing untouched, no Preview clicked. Own lease remains active, actor2216. Newer explicit deployment success and live identity still pending. No verified Production runtime change yet; no financial/statement approval, sync or backfill. Do not republish/prepare again. Next monitor same attempt to explicit success, retain screenshot/time/version; run unchanged official verify against https://mezansalla.com under this own lease, require all3 probes and final inactive. Full verifier can take about16 minutes; status shares its lock so do not queue status while running.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-ACTUAL-ADAPTER-PREPARED -->
 ## Current checkpoint: Actual shared adapter matches intent and own lease prepared
 
