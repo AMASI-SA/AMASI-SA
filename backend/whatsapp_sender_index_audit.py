@@ -16,6 +16,11 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping
 from urllib.parse import urlsplit
 
+if __package__:
+    from .whatsapp_sender_query import sender_recent_filter
+else:
+    from whatsapp_sender_query import sender_recent_filter
+
 
 AUDIT_FLAG = "AMASI_WHATSAPP_SENDER_INDEX_AUDIT_ENABLED"
 PREFLIGHT_FLAG = "AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED"
@@ -111,15 +116,11 @@ def _probe_find(owner: str) -> dict[str, Any]:
                          "__WA_PLAN_D__", "__WA_PLAN_E__", -101, -202, -303]
     return {
         "find": "unified_orders",
-        "filter": {
-            "user_id": owner,
-            "order_date": {
-                "$gte": (today - timedelta(days=15)).isoformat(),
-                "$lt": (today + timedelta(days=1)).isoformat(),
-            },
-            "raw_by_source.salla_direct": {"$exists": True},
-            "$or": [{field: {"$in": values}} for _, field in EXPECTED_INDEXES],
-        },
+        "filter": sender_recent_filter(
+            user_id=owner, exact_values=values,
+            oldest=(today - timedelta(days=15)).isoformat(),
+            tomorrow=(today + timedelta(days=1)).isoformat(),
+        ),
         "projection": {"_id": 0, "order_number": 1},
         "sort": {"order_date": -1, "order_number": -1},
         "limit": 4,
