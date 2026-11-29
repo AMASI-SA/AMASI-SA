@@ -3,10 +3,12 @@ from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 
 from operational_split_payment import provider_shares, split_reference_owners
+from operational_statement_payment import statement_records
 
 PLATFORMS = {"salla": "سلة", "tabby": "تابي", "tamara": "تمارا", "emkan": "إمكان", "paypal": "باي بال"}
 LABELS = {
     "order_page": "لها مبلغ مدفوع مثبت في صفحة الطلب",
+    "statement": "لها مبلغ مدفوع مثبت في كشف المنصة",
     "capture": "لها قيد تحصيل محفوظ", "settlement_allocation": "خُصص لها سداد كلي أو جزئي",
     "missing_time": "ينقصها وقت التحصيل", "fee_review": "تحتاج مطابقة الرسوم",
     "settlement_review": "تحتاج مطابقة التسوية", "capture_review": "تحتاج مراجعة إثبات التحصيل",
@@ -51,6 +53,12 @@ def provider_evidence_coverage(projection):
         party_for_order[oid + ":" + party] = party
         counts[party]["order_page" if status == "saved" else "settlement_review"].add(oid)
 
+    for row in statement_records(projection):
+        party, oid = row["provider"], row["order_id"]
+        party_for_order[oid] = party
+        party_for_order[oid + ":" + party] = party
+        counts[party]["statement"].add(oid)
+
     for issue in projection["issues"]:
         if issue.get("code") == "provider_net_balance_incomplete":
             continue  # This is an account status, never an additional order.
@@ -86,7 +94,7 @@ def provider_evidence_coverage(projection):
     for party, groups in sorted(counts.items()):
         observed = {key: len(groups[key]) for key in LABELS if groups.get(key)}
         text = "، ".join(f"{n} {LABELS[key]}" for key, n in observed.items())
-        confirmed = groups["order_page"] | groups["capture"]
+        confirmed = groups["order_page"] | groups["capture"] | groups["statement"]
         pending = set().union(*(groups[key] for key in ("missing_time", "fee_review", "settlement_review", "capture_review")))
         for balance in balances[party]:
             pending.update(balance.get("pending_order_ids", []))
@@ -113,6 +121,19 @@ def provider_customer_payments(projection):
         row = issue.get("order_page_balance_review")
         if isinstance(row, dict) and row.get("order_id") and issue.get("source_id") == "provider:" + str(row["order_id"]):
             records[("review", row["order_id"])] = {**row, "review_code": issue.get("code")}
+
+    # A statement prices the provider's share, which can be smaller than the
+    # order total. A whole-order page attribution is corroborating evidence,
+    # never an additional payment or a replacement for that explicit share.
+    statements = {(row["currency"], row["provider"], row["order_id"]): row
+                  for row in statement_records(projection)}
+    statement_pairs = {(row["provider"], row["order_id"]): row for row in statements.values()}
+    records = {key: row for key, row in records.items()
+               if (row.get("currency"), row.get("provider"), row.get("order_id")) not in statements}
+    for (_, provider, oid), row in statements.items():
+        records[("saved", oid + ":" + provider)] = {
+            "provider": provider, "currency": row["currency"], "order_id": oid,
+            "paid": row["amount"], "gross": row["amount"], "remaining": "0.00"}
 
     groups = defaultdict(lambda: [0, Decimal(0), Decimal(0)])
     paid_by_order = defaultdict(Decimal)
@@ -154,7 +175,8 @@ def provider_customer_payments(projection):
         if not key.startswith("capture:") or not isinstance(fact, dict):
             continue
         oid, party = fact.get("order_id"), fact.get("provider")
-        claim = claims.get("provider:" + str(oid))
+        statement = statement_pairs.get((party, oid))
+        claim = claims.get(statement["obligation_id"] if statement else "provider:" + str(oid))
         if claim and party in PLATFORMS and claim["party_id"] == party:
             native_currency = (claim.get("native_balance") or {}).get("currency", claim["currency"])
             captured[(native_currency, party, oid)] += Decimal(fact["amount"])

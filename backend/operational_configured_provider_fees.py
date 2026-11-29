@@ -326,7 +326,7 @@ def refresh_provider_fee_inputs(state, sources):
             # a zero-paid terminal snapshot. Only its review observation moves.
             saved_payment["customer_adjustment"] = deepcopy(observation["customer_adjustment"])
             saved["retained_customer_adjustment"] = deepcopy(observation)
-        if (payment.get("provider") not in PROVIDERS and not payment.get("split")
+        if (payment.get("provider") not in PROVIDERS and not payment.get("split") and not payment.get('statement_basis')
                 and not PROVIDERS.intersection(valuation.get("native", {}))):
             continue
         orders[identity] = {k: deepcopy(order[k]) for k in (
@@ -335,5 +335,5 @@ def refresh_provider_fee_inputs(state, sources):
         "settings": deepcopy(sources["provider_fee_settings"]), "orders": orders,
         "policies": deepcopy(sources.get("fee_policies", [])),
         "source_mode": sources.get("provider_fee_source_mode", "legacy_settings"),
-        **{key: deepcopy(previous[key]) for key in ("statement_events", "statement_evidence_as_of", "average_profiles") if key in previous},
+        **{key: deepcopy(previous[key]) for key in ("statement_events", "statement_evidence_as_of", "average_profiles", "statement_payment_events") if key in previous},
     }

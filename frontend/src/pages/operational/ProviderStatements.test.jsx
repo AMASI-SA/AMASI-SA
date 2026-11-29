@@ -7,7 +7,7 @@ import { statementMoney, statementActionHref } from "./providerStatementPresenta
 
 jest.mock("../../context/AuthContext", () => ({ useOptionalAuth: jest.fn() }));
 jest.mock("./api", () => ({ operationalApi: { providerStatements: jest.fn(), providerStatementReview: jest.fn(),
-    uploadProviderStatement: jest.fn(), confirmProviderStatement: jest.fn(),
+    uploadProviderStatement: jest.fn(), confirmProviderStatement: jest.fn(), approveProviderStatementPaymentProof: jest.fn(),
     providerStatementSavedFiles: jest.fn(), useSavedProviderStatement: jest.fn() }, requestId: jest.fn() }));
 
 const scope = "owner-one-period-one", stamp = "2026-11-15T08:00:00Z";
@@ -40,6 +40,11 @@ const confirmation = (ids = ["missing"], patch = {}) => {
     result.rows = result.rows.map(row => ids.includes(row.id) ? { ...row, status: "already_confirmed", can_confirm: false, allowed_actions: [] } : row);
     return { ...result, revision: 8, preview_hash: "q".repeat(64), applied_row_ids: ids, replayed: false, ...patch };
 };
+const paymentProofReview = (patch = {}) => ({ ...fixture(), payment_proof_approval: {
+    required: true, approved: false, allowed: true, document_hash: 'd'.repeat(64), ...patch,
+} });
+const paymentProofApproved = (patch = {}) => ({ ...paymentProofReview({ approved: true }),
+    revision: 8, preview_hash: 'q'.repeat(64), ...patch });
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
 let root, host, mounted;
 const render = async (props = {}) => { await act(async () => root.render(<ProviderStatements {...props} />)); mounted = true; };
@@ -73,6 +78,7 @@ beforeEach(() => {
     api.providerStatements.mockResolvedValue(history()); api.providerStatementReview.mockResolvedValue(fixture());
     api.uploadProviderStatement.mockResolvedValue(fixture()); api.confirmProviderStatement.mockResolvedValue(confirmation());
     api.providerStatementSavedFiles.mockResolvedValue(savedFiles()); api.useSavedProviderStatement.mockResolvedValue(fixture());
+    api.approveProviderStatementPaymentProof.mockResolvedValue(paymentProofApproved());
     let serial = 0; requestId.mockImplementation(() => `intent-${++serial}`);
     host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host); mounted = false;
 });
@@ -774,4 +780,126 @@ test('revoking statement page access aborts pending upload and removes its late 
     await act(async () => pendingUpload.resolve(fixture()));
     expect(host.querySelector('[data-testid="provider-statement-review"]')).toBeNull();
     expect(api.uploadProviderStatement).toHaveBeenCalledTimes(1);
+});
+
+test('owner approves a staff statement once with the reviewed scope and no ledger confirmation', async () => {
+    const permissions = { upload: true, confirm: false, use_saved_file: false };
+    api.providerStatements.mockResolvedValue(history({ permissions }));
+    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview(), permissions });
+    const pendingApproval = deferred(); api.approveProviderStatementPaymentProof.mockReturnValueOnce(pendingApproval.promise);
+    await render(); await review();
+    const approve = button('اعتماد الكشف كإثبات دفع');
+    expect(approve).toBeDefined(); expect(approve.disabled).toBe(false);
+    await act(async () => { approve.click(); approve.click(); });
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledWith('statement-one', {
+        request_id: 'intent-1', expected_session_scope: scope, expected_started_at: snapshot.started_at,
+        preview_hash: 'p'.repeat(64),
+    }, { signal: expect.any(AbortSignal) });
+    expect(requestId).toHaveBeenCalledTimes(1);
+    expect(button('جارٍ اعتماد الكشف كإثبات دفع…').disabled).toBe(true);
+    await act(async () => pendingApproval.resolve({ ...paymentProofApproved(), permissions }));
+    expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
+    expect(host.textContent).toContain('حُفظ اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).not.toContain('d'.repeat(64));
+    expect(host.textContent).not.toContain('p'.repeat(64));
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+    expect(api.providerStatements).toHaveBeenCalledTimes(1); expect(api.providerStatementReview).toHaveBeenCalledTimes(1);
+});
+
+test.each(['read', 'write'])('staff with a %s grant sees owner approval pending without gaining approval or ledger rights', async mode => {
+    const permissions = { upload: mode === 'write', confirm: false, use_saved_file: false };
+    useOptionalAuth.mockReturnValue({ user: employeeGrant(1, mode), loading: false, authStatus: 'authenticated' });
+    api.providerStatements.mockResolvedValue(history({ permissions }));
+    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview({ allowed: false }), permissions });
+    await render(); await review();
+    expect(host.textContent).toContain('الكشف بانتظار اعتماد المالك لإثبات الدفع.');
+    expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
+    expect(api.approveProviderStatementPaymentProof).not.toHaveBeenCalled();
+    expect(host.querySelector('[aria-label="اختيار العملية 1002"]').disabled).toBe(true);
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+});
+
+test('a staff view cannot acquire the owner approval button from an inconsistent allowed flag', async () => {
+    useOptionalAuth.mockReturnValue({ user: employeeGrant(), loading: false, authStatus: 'authenticated' });
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    await render(); await review();
+    expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
+    expect(api.approveProviderStatementPaymentProof).not.toHaveBeenCalled();
+});
+
+test('existing owner-uploaded reviews without an approval flag keep their original actions', async () => {
+    await render(); await review();
+    expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
+    expect(host.textContent).not.toContain('الكشف بانتظار اعتماد المالك');
+    expect(host.querySelector('[aria-label="اختيار العملية 1002"]').disabled).toBe(false);
+    expect(api.approveProviderStatementPaymentProof).not.toHaveBeenCalled();
+});
+
+test.each([true, false])('approved staff source with required=%j stays approved without a second approval action', async required => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    api.approveProviderStatementPaymentProof.mockResolvedValue(paymentProofApproved({
+        payment_proof_approval: { ...paymentProofReview().payment_proof_approval, approved: true, required },
+    }));
+    await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).toContain('حُفظ اعتماد الكشف كإثبات دفع');
+    expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
+});
+
+test('uncertain payment-proof approval reuses the exact request only after an explicit retry', async () => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    api.approveProviderStatementPaymentProof.mockRejectedValueOnce({ code: 'ERR_NETWORK' })
+        .mockResolvedValueOnce(paymentProofApproved({ replayed: true }));
+    await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).toContain('لم نتأكد من نتيجة الاعتماد');
+    await visibility('hidden'); await visibility('visible');
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
+    await click('إعادة نفس محاولة الاعتماد');
+    expect(api.approveProviderStatementPaymentProof.mock.calls[1][1]).toBe(api.approveProviderStatementPaymentProof.mock.calls[0][1]);
+    expect(requestId).toHaveBeenCalledTimes(1);
+    expect(host.textContent).toContain('هذا الكشف معتمد مسبقًا كإثبات دفع');
+});
+
+test('stale payment-proof approval needs a fresh review and a new deliberate approval', async () => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    api.approveProviderStatementPaymentProof.mockRejectedValueOnce({ response: { status: 409,
+        data: { detail: { code: 'statement_preview_stale' } } } });
+    await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).toContain('تغيرت المطابقة');
+    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview(), preview_hash: 'new-preview' });
+    await click('قراءة المطابقة مجددًا');
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
+    await click('اعتماد الكشف كإثبات دفع');
+    expect(api.approveProviderStatementPaymentProof.mock.calls[1][1]).toEqual({ request_id: 'intent-2',
+        expected_session_scope: scope, expected_started_at: snapshot.started_at, preview_hash: 'new-preview' });
+});
+
+test.each([
+    value => ({ ...value, session_scope: 'another-owner' }),
+    value => ({ ...value, started_at: '2026-11-10T00:00:00Z' }),
+    value => ({ ...value, payment_proof_approval: { ...value.payment_proof_approval, document_hash: 'e'.repeat(64) } }),
+    value => ({ ...value, payment_proof_approval: { ...value.payment_proof_approval, approved: false } }),
+])('unbound or unapproved payment-proof responses never report approval success', async change => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    api.approveProviderStatementPaymentProof.mockResolvedValue(change(paymentProofApproved()));
+    await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).not.toContain('حُفظ اعتماد الكشف كإثبات دفع');
+    expect(host.querySelector('[role="alert"]')).not.toBeNull();
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+});
+
+test('revoking owner approval access aborts the pending source approval and ignores its late response', async () => {
+    const pendingApproval = deferred(); api.approveProviderStatementPaymentProof.mockReturnValueOnce(pendingApproval.promise);
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
+    const signal = api.approveProviderStatementPaymentProof.mock.calls[0][2].signal;
+    useOptionalAuth.mockReturnValue({ user: employeeGrant(), loading: false, authStatus: 'authenticated' });
+    api.providerStatements.mockResolvedValue(history({ items: [], permissions: { upload: true, confirm: false, use_saved_file: false } }));
+    await render(); expect(signal.aborted).toBe(true);
+    await act(async () => pendingApproval.resolve(paymentProofApproved()));
+    expect(host.textContent).not.toContain('حُفظ اعتماد الكشف كإثبات دفع');
+    expect(host.textContent).not.toContain('SYNTHETIC-STATEMENT');
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
 });

@@ -20,6 +20,7 @@ from operational_balance_store import STATES, digest
 from operational_entity_freshness import recovery_snapshot
 from operational_demand_refresh import calculation_checkpoint, demand_context
 from operational_financial_activity_runtime import preparation_scope
+from operational_statement_payment import BASIS as STATEMENT_BASIS, statement_records
 
 
 FIELD = "recovery_proof_v1"
@@ -131,6 +132,7 @@ def _source_indexes(sources, state):
         for row in _checked(sources.get("supplier_returns", []))
         if type(row) is dict and row.get("accepted") is True)
     return {"salary_candidates": {}, "ad_parts": ad_parts, "ad_verified": {},
+            "statement_payments": _index(statement_records(state), lambda row: row["obligation_id"]),
             "supplier_receipts": _index(sources.get("supplier_receipts", []), lambda row: str(row.get("id", ""))),
             "supplier_returns": supplier_returns,
             "orders": _index(sources.get("orders", []), lambda row: str(row.get("id", ""))),
@@ -231,6 +233,40 @@ def _supplier_original(state, sources, identity, row, day, stamp):
         and row.get("tax_evidence") == frozen["tax_evidence"])
 
 
+def _statement_order_date(state, sources, identity, row, stamp):
+    """Verify the explicit order-creation policy without asserting capture time."""
+    record = sources["statement_payments"].get(identity)
+    if record is None:
+        return False
+    order = sources["orders"].get(record["order_id"])
+    if not isinstance(order, dict):
+        return False
+    created, started = _instant(record.get("order_created_at")), _instant(state.get("started_at"))
+    paid, refunded = _money(record.get("amount")), _money(record.get("refunded_amount", "0.00"))
+    if (created is None or started is None or not started < created <= stamp
+            or _instant(order.get("created_at")) != created
+            or str(order.get("id")) != record["order_id"]
+            or str(order.get("order_number")) != record["order_number"]
+            or order.get("currency") != record["currency"]
+            or record["owner_id"] != state.get("owner_id")
+            or (row.get("id"), row.get("kind"), row.get("party_type"), row.get("party_id"),
+                row.get("currency"), row.get("direction")) !=
+               (identity, "provider", "provider", record["provider"], record["currency"], "receivable")
+            or row.get("incomplete") or row.get("superseded") or row.get("derived_credit")
+            or paid is None or refunded is None or paid <= 0 or not Decimal(0) <= refunded <= paid
+            or _money(row.get("confirmed")) != paid - refunded or _money(row.get("expected")) != 0
+            or any(row.get(key) not in (None, STATEMENT_BASIS)
+                   for key in ("business_date_basis", "recognition_basis"))):
+        return False
+    day = created.astimezone(RIYADH).date().isoformat()
+    if record.get("business_date") != day or row.get("business_date") != day:
+        return False
+    evidence = record.get("sources")
+    return (isinstance(evidence, list) and bool(evidence) and all(
+        isinstance(source, dict) and (at := _instant(source.get("file_received_at"))) is not None
+        and created <= at <= stamp for source in evidence))
+
+
 def _original_date(state, sources, identity, row, stamp, *, movement=False):
     """Use paired source evidence; a saved display date alone proves nothing."""
     engine = state.get("engine", {})
@@ -271,6 +307,11 @@ def _original_date(state, sources, identity, row, stamp, *, movement=False):
             valid = _supplier_original(state, sources, identity, row, day, stamp)
             return valid, "supplier_invoice_approval" if valid else "supplier_invoice_date_unproven"
         if row.get("kind") == "provider":
+            if (identity in sources["statement_payments"]
+                    or row.get("business_date_basis") == STATEMENT_BASIS
+                    or row.get("recognition_basis") == STATEMENT_BASIS):
+                valid = _statement_order_date(state, sources, identity, row, stamp)
+                return valid, "provider_statement_order_created_at" if valid else "provider_statement_evidence_mismatch"
             from operational_provider_dates import verified_original_obligation
             order_id = identity.removeprefix("provider:").split(":", 1)[0]
             valid = verified_original_obligation(state, sources["orders"].get(order_id), identity, row, stamp)
@@ -440,21 +481,28 @@ def _build_recovery_proof(before, after, sources, as_of):
         first, last = min(days + [today]).isoformat(), max(days + [today]).isoformat()
         indexed = _source_indexes(sources, after)
         dated, undated, dated_moves, undated_moves, reasons = {}, {}, [], [], Counter()
+        date_bases = Counter()
         for key, row in _checked(additions.items()):
             verified, reason = _original_date(after, indexed, key, row, stamp)
             (dated if verified else undated)[key] = row
             if not verified:
                 reasons[reason] += 1
+            else:
+                date_bases[reason] += 1
         for row in _checked(added_moves):
             verified, reason = _original_date(after, indexed, str(row.get("id", "")), row, stamp, movement=True)
             (dated_moves if verified else undated_moves).append(row)
             if not verified:
                 reasons[reason] += 1
+            else:
+                date_bases[reason] += 1
         changed_reasons = Counter()
         for key in _checked(changed):
             verified, reason = _original_date(after, indexed, key, current[key], stamp)
             if not verified:
                 changed_reasons[reason] += 1
+            else:
+                date_bases[reason] += 1
         manual_before = _movement_manifest(old_moves, manual_only=True)
         all_after = _movement_manifest(moves)
         preservation = {"manual_movements": _preservation(manual_before, all_after),
@@ -487,6 +535,10 @@ def _build_recovery_proof(before, after, sources, as_of):
                             and not base["unidentified_movement_count"]
                             and all(value["preserved"] for value in preservation.values()))
         base["original_dates_verified"] = not reasons and not changed_reasons
+        if date_bases["provider_statement_order_created_at"]:
+            # Counts expose the recognized date basis without file/order IDs.
+            # This accepted business date is not a native capture timestamp.
+            base["date_basis_counts"] = dict(date_bases)
         if groups > MAX_GROUPS or len(json.dumps(base, ensure_ascii=False).encode()) > MAX_BYTES:
             return _unavailable(base, "metadata_limit", omitted_group_count=groups,
                 financial_delta_digest=base["financial_delta_digest"], new_obligation_count=len(additions),

@@ -17,6 +17,7 @@ export const STATEMENT_AVERAGE_REASONS = {
 };
 export const MAX_STATEMENT_FILE_BYTES = 10 * 1024 * 1024;
 export const STATEMENT_REASONS = {
+    statement_payment_proved: "أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة، بما فيها الدفع الموزع مع منصة أخرى أو المحفظة.",
     statement_currency_missing: "عملة العملية غير موضحة في الكشف.",
     statement_amount_missing: "بعض المبالغ المطلوبة غير موضحة في الكشف.",
     statement_amount_invalid: "أحد مبالغ الكشف غير صالح للمطابقة.",

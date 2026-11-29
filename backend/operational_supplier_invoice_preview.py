@@ -15,6 +15,7 @@ from pymongo.errors import PyMongoError
 from operational_balance_engine import reconcile
 from operational_balance_sources import ALLOWED_COLLECTIONS, collect_sources, instant, rows
 from operational_balance_store import AUDIT_PAGES, STATES, digest, fail, read
+from operational_statement_payment_sources import COLLECTION as STATEMENT_COLLECTION
 from operational_supplier_reconciliation import compare_supplier_invoices
 from operational_financial_activity_runtime import checked_rows, preparation_checkpoint, prepare_in_thread
 
@@ -42,7 +43,7 @@ class SnapshotReads:
             return AuditPage()
 
         def check(query):
-            field = 'owner_id' if name == STATES else '_id' if name == 'mz2_atomic_owners' else 'user_id'
+            field = 'owner_id' if name in {STATES, STATEMENT_COLLECTION} else '_id' if name == 'mz2_atomic_owners' else 'user_id'
             if not isinstance(query, dict) or query.get(field) != owner:
                 raise ValueError('supplier_preview_owner_scope_required')
             if name == STATES and query.get('_id') != owner:
