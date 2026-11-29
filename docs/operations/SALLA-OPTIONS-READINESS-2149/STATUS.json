@@ -1,13 +1,13 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T19:25:09.422168+00:00",
+  "recorded_at_utc": "2026-11-29T19:28:29.538296+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-options-readiness-2149-20261129",
   "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2149",
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
-  "scope": "Owner-authorized payment/shipping choices integration. Add bounded owner-only live GET readiness to existing Mezan Salla connection, clear per-operation results and source/UI tests. Creation remains orders.read_write; these list/read gates do not claim the POST itself requires payment/shipping scopes.",
+  "scope": "Use owned native Salla order history for owner-confirmed currently enabled payment method choices without waiting for payments.read. Preserve same-new-order unpaid/payment-link/confirmation and independent bank review contracts. Partners read-scope update remains under Salla review.",
   "authorization": "Owner replied tam am ibda after explicit payment-list payments.read and active-carrier-list shipping.read explanation. Prior continue/merge/publish authorization persists, but no live order/customer send, financial mutation or unreviewed OAuth access expansion.",
   "observations": {
     "production_connection_ui": "Connected/active. Stored claims include orders.read_write and products.read_write, omit payments.read, shipping.read/write and metadata.read. This alone is not proof of a live provider403.",
@@ -33,11 +33,12 @@
     "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
     "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
     "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)",
-    "frontend_tests": "Standard frozen Yarn install completed with unchanged manifest/lock. Local Jest on the hidden Arabic Windows checkout reports No tests found (exit1); no UI execution pass claimed. Use actual Linux CI or a source-hashed Latin-path snapshot, not --passWithNoTests.",
-    "history_tests": "Initial gap: missing module collection error. Before writer/dispatch integration, two targeted tests failed as expected (unrecognized history source; revocation not enforced). Integrated focused source/writer/dispatch/readers108 passed +14 subtests, exit0. New history+owner HTTP slice15 passed +21 subtests, exit0."
+    "frontend_tests": "New owner history UI/contract tests prepared. Direct local Jest still cannot discover tests under hidden Arabic Windows checkout; next test an exact committed Latin-path snapshot with source hashes, then Linux CI. No --passWithNoTests.",
+    "history_tests": "108 focused source/writer/service/readers tests+14subtests passed0; history and owner HTTP15+21subtests passed0. Full test_salla_order_creation_*.py run started and remains in progress; no result claimed.",
+    "syntax": "All five changed history/reader/writer/service/router Python modules parse; exit0."
   },
   "production_changed": true,
-  "next_safe_action": "Add explicit owner historical-method preview/selection/approval/revocation UI; verify its contract. Resolve timeout cancellation of the refresh-capable diagnostic before shipping; run broader assisted/API/UI CI, review, and the existing governed release process. Do not resubmit the successful Partners review or assume its grant is active. Mezan live history approval/order creation remain untouched.",
+  "next_safe_action": "Run exact-checkpoint UI tests in a Latin-path validation snapshot and inspect in-progress assisted suite. Resolve actual failures, checkpoint evidence and create a reviewable PR. Follow governed v5 release only after checks/review. Then owner-authorized live local history approval can be applied without payments.read. Do not repeat the submitted Partners review or prior statement deployment.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -64,7 +65,7 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "WIP: verified owner-confirmed historical payment backend; local config UI and diagnostic cancellation remain incomplete",
+  "checkpoint_kind": "WIP: owner historical payment approval UI prepared; final UI and broader assisted verification pending",
   "changed_files": [
     ".github/workflows/salla-assisted-order-synthetic.yml",
     "backend/salla_integration/payment_history_routes.py",
@@ -79,6 +80,8 @@
     "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json",
     "frontend/src/components/SallaOptionReadiness.jsx",
     "frontend/src/components/SallaOptionReadiness.test.jsx",
+    "frontend/src/components/SallaPaymentHistory.jsx",
+    "frontend/src/components/SallaPaymentHistory.test.jsx",
     "frontend/src/pages/SallaIntegration.jsx"
   ],
   "completed_behavior": "New owner-only GET /api/salla/options-readiness uses the existing Mezan OAuth client for three fixed list reads. Returns only bounded count/verdict/claims, no raw records, private no-store. Never enables order creation or treats stored claims/empty lists as proof of eligible options.",
@@ -106,9 +109,10 @@
     "production_activation": "Not deployed or approved in the live Mezan integration; all approvals/mutations so far are synthetic test database only."
   },
   "incomplete_and_risks": [
-    "Pending Salla approval and normal merchant reauthorization for the two added reads.",
-    "New historical payment policy needs tenant-specific owner approval provenance, source/runtime tests and review before activation.",
-    "Backend diagnostic deadline currently wraps the refreshing OAuth client: verify cancellation cannot interrupt single-use token rotation before shipping; not release-ready.",
-    "No Mezan CI/PR/release rehearsal/lease/deployment for this task yet."
-  ]
+    "Salla review pending; merchant reconnect deferred.",
+    "Owner history UI has not run yet. Full assisted regression and actual Linux CI pending.",
+    "Historical configuration has not been activated in live Mezan; no real order or customer send is authorized by test fixtures.",
+    "No PR/rehearsal/lease/Mezan deployment for this task yet."
+  ],
+  "prototype_retirement": "Removed the never-deployed three-endpoint live diagnostic and its prototype UI/tests. Owner chose confirmed historical payment methods, so the extra probe is unnecessary. This also removes the new cancellation-around-OAuth-refresh risk; existing OAuth refresh code is unchanged."
 }
