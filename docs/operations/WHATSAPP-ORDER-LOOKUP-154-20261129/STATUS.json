@@ -115,7 +115,7 @@
     "lookup_enabled": false,
     "repeat_apply": false,
     "continuity_branch_sha": "2f9b96dcf59d75b85be094c0be5f57e453f38c63",
-    "current_verification_scope": "Six reviewed runtime/template file hashes, process/cwd/current source, both accepted images, service/health/scope and optional feature defaults; no fresh55-file receipt replay",
+    "current_verification_scope": "Six-file/process/images/config/health probe plus fresh original CI-bound55 installed/bundled file hashes, original updater and full image archive; no apply/restart",
     "current_verification_at": "2026-11-29T18:53:39.966147+00:00",
     "current_feature_modes_off": true,
     "credential_source_permissions_and_format_valid": true,
@@ -123,7 +123,11 @@
     "current_native_working_count": 0,
     "current_native_uncertain_count": 1,
     "stored_live_vs_vps_source_key_and_id_parity_verified": true,
-    "actual_enabled_runtime_credential_projection_unverified": true
+    "actual_enabled_runtime_credential_projection_unverified": true,
+    "current_full_55_installed_and_bundled_files_verified": true,
+    "current_archive_and_original_updater_hashes_verified": true,
+    "original_receipt_hash_reconfirmed_from_successful_original_ci": true,
+    "full_receipt_verification_at": "2026-11-29T19:19:54.364719+00:00"
   },
   "production_changed_by_this_candidate": false,
   "no_financial_ad_order_shipping_bulk_writes": true,
@@ -181,7 +185,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T19:12:12.118594+00:00",
+  "updated_at_utc": "2026-11-29T19:32:46.285762+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -224,10 +228,10 @@
     "all_six_own_files_exact_blob_equal": true,
     "new_source_includes_production_2bd47": true,
     "latest_ci_observation": {
-      "successful": 30,
-      "in_progress": 2,
+      "successful": 32,
       "nonapplicable_skipped": 6,
-      "release_acceptance": false
+      "failed": 0,
+      "pending": 0
     },
     "intent_b2": "9aca4d38cd518f3abb7b36c59a4084570fb949b5",
     "runtime_b2": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
@@ -260,7 +264,18 @@
     },
     "both_new_clean_clone_host_adapters_success": true,
     "host20_adapter_job": 141457035654,
-    "host24_adapter_job": 141457035671
+    "host24_adapter_job": 141457035671,
+    "deployment_m": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "merged": true,
+    "merge_tree_exact_intent_b2": true,
+    "owner_reported_actual_adapter_exit": 0,
+    "owner_reported_actual_adapter_seconds": 102.576,
+    "owner_reported_actual_app_head": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "owner_reported_actual_materialized_identity_matches": true,
+    "publication_started_observed_in_ui": true,
+    "publication_started_ui": "Nov29,10:24PM Riyadh",
+    "newer_platform_success_observed": false,
+    "official_runtime_verify_pending": true
   },
   "production_log_ui_preflight": {
     "view_logs_available": true,
@@ -310,5 +325,24 @@
         "recognized_expected_synthetic_number": true
       }
     ]
+  },
+  "current_shared_release_lease": {
+    "actor": "codex-SALLA-STATEMENT-ORDER-REVIEW-20261129-2216",
+    "prepared_at_owner_report": "2026-11-29T19:22:53Z",
+    "source_git_sha": "b0874248289d766cc83be14090ae0b4aae8dc8ad",
+    "deployment_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "release_id": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
+    "owned_by_this_task": false,
+    "cleared_or_reused_or_verified_by_this_task": false,
+    "owner_manages_single_publish_and_official_verify3": true
+  },
+  "connected_store_identity": {
+    "source": "Connected Salla app store_context_get",
+    "public_domain": "amasi-sa.com",
+    "name_matches_amasi": true,
+    "merchant_id_available_privately": true,
+    "mezan_production_tenant_binding_verified": false,
+    "no_order_or_customer_tool_used": true,
+    "unused_branch_settings_not_returned_to_model": true
   }
 }
