@@ -91,7 +91,12 @@
     "materialized_runtime_exact": true,
     "audit_live_setting_saved_pending_republish": true,
     "all_three_lookup_live_modes_confirmed_off": true,
-    "preview_task_flags_all_off": true
+    "preview_task_flags_all_off": true,
+    "prepare_command_executed": false,
+    "prepare_command_pasted_but_not_submitted": true,
+    "own_pending_input_terminal_closed": true,
+    "own_prepare_directory_confirmed_absent": true,
+    "standalone_publication_deferred_for_combined_release": true
   },
   "existing_csa": {
     "historical_accepted_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
@@ -109,11 +114,11 @@
   "temporary_private_scratch_cleanup_complete": false,
   "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "next": [
-    "Fresh actual guard inactive/HEAD/canonical M and final required merge checks; own prepare using actor codex-WHATSAPP-ORDER-LOOKUP-154-20261129-audit-2bd47",
-    "Immediate official prepublish before Republish and any final publish modal; one click, newer explicit platform success, official verify3 then own status inactive",
-    "Inspect only fixed sanitized Production metadata report; audit-only is not tenant/index-readiness/query-plan/CPU proof",
-    "Complete approved tenant/HMAC/index/planner/CPU gates and owner handset UAT before enabling customer lookup",
-    "Never deploy evidence branch, reapply superseded CSA image, clear foreign lease, or bypass prior Windows protected-scratch cleanup review rejection"
+    "Keep Production and shared /app stable at2bd47 while owner2215 builds fresh A2/B2 above it; do not execute own pending prepare or standalone Republish",
+    "Read published A2/B2 checkpoints and independently verify our metadata module/startup hook remain unchanged; no old frozen identity reuse",
+    "Other owner retains its own guarded deployment/verification; no duplicate verifier/publish or foreign lease clearing",
+    "After exact combined runtime accepted and guard inactive, inspect only the finite sanitized Production index-metadata report; continue remaining authorized tenant/HMAC/index/planner/CPU/UAT gates",
+    "Preserve newer CSA4cb4067 runtime and all protected/unrelated files; no financial/ad/order/shipping/bulk/customer/model writes"
   ],
   "intent_b": "6db5b9f2370cc9eb91b122f7e838dec013518a01",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
@@ -159,7 +164,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T18:42:44.334733+00:00",
+  "updated_at_utc": "2026-11-29T18:46:21.899956+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -180,5 +185,22 @@
     "platform_secrets_ui_discovered_new_names": true
   },
   "production_runtime_changed_by_this_candidate": false,
-  "staged_live_configuration_changed": true
+  "staged_live_configuration_changed": true,
+  "combined_release_coordination": {
+    "incoming_thread": "01a22320-23e1-72e2-bbc5-dc78758f3e78",
+    "owner_task_pr": 2215,
+    "new_source_branch": "codex/salla-statement-release-2bd47-20261129",
+    "production_base_to_preserve": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
+    "other_owner_reported_user_approved_coordination": true,
+    "this_task_will_not_move_production_or_app_during_other_source_ci": true,
+    "incoming_message_does_not_authorize_financial_writes": true,
+    "standalone_a_b_preserved": true,
+    "new_combined_identity_and_fresh_verification_required": true,
+    "audit_only_live_setting_staged": true,
+    "all_three_lookup_modes_off": true,
+    "actual_guard_after_cancel": "inactive",
+    "no_own_lease_or_prepare_directory": true,
+    "no_foreign_lease_clear_or_abort": true,
+    "next": "Wait for other owner reviewed A2/B2/CI/rehearsal/prepare/prepublish/newer platform success/verify3/inactive; independently verify own module retained; then inspect sanitized Production metadata report"
+  }
 }
