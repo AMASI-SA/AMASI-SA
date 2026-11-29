@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-A -->
+## Current checkpoint: Stable source-approval candidate remotely recoverable
+
+Source candidate A 22dd6e8b66b7dca4269472f8b86132da061800d5, treebca50b9f665bc2ac01489e7720c6f792d71cafc1, normal-pushed codex/salla-statement-source-approval-20261129, Draft https://github.com/AMASI-SA/AMASI-SA/pull/2222. BaseJ3 0259a8174632e807fa41e4b7f576669f29629790 is reviewed PR2218 with28SUCCESS/10conditionalSKIPPED;13 upstream paths preserved. Prior WIP2e3e3759f30092c3aabb7b2714867c53f9a86ae4 preserved; no intent transition betweenJ3/A. Unchanged candidate-source-base resolver passed. Five task paths: Backend approval service/test, Frontend ProviderStatements/test and taskSTATUS. Source-only versioned approval_hash binds content/file/provenance/owner/actor/session/period, ignores live financial metadata/revision/asof; new record/replay hash binding and legacy receipt compatibility enforced. Two heavy pre-commit native evidence reads removed; ordinary final presentation review retained. Financial confirmation preview untouched. Backend focused40 pass0failure/error/skip exit0/84.86s, negative/churn/legacy/CAS/read-budget coverage; private log/XML and verifiedpatch on D. New UI tests cover stable sourcehash, malformed/hash-mismatched responses and explicitfresh retries; local cache validation and exact-A CI running/pending, not release acceptance. No follow-up intent B, merge, sharedapp change/rehearsal/lease/publish. Prior2216 runtime changedyes/verified3/inactive already complete; no repeat. Two manual owner source approvals saved, third remains unapproved on freshGET after stale/indeterminate retries; no financial/source refresh bytask. Customer evidence private D only. Next finish UI/current-A CI, retrieve/validate newcandidate, freshactualinactive guard before any B adapterrehearsal, then newintentB/exactB CI/currentbase/merge/rehearsal/ownlease/publish/verify3. Latestcurrentguard and other2218 publication state must be read; do not assume lastowninactive still current.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B None; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-OFFICIAL-VERIFIED-2216 -->
 ## Current checkpoint: Official three probes passed and own lease closed
 
