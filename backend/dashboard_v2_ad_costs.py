@@ -200,7 +200,9 @@ def apply_cost_settings_to_fact_rows(
                 raw_pct = setting.get("bank_commission_pct")
                 if apply_fee is False:
                     # Explicitly disabled spend-based commission proves zero fee.
-                    commission_pct = 0.0 if not valid_spend(raw_pct) else float(raw_pct)
+                    commission_pct = (
+                        float(raw_pct) if valid_spend(raw_pct) and float(raw_pct) <= 20 else 0.0
+                    )
                 elif apply_fee is True and valid_spend(raw_pct) and float(raw_pct) <= 20:
                     commission_pct = float(raw_pct)
                 else:
