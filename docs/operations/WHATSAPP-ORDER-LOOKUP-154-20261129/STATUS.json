@@ -70,8 +70,8 @@
   },
   "new_candidate": {
     "merged": true,
-    "emergent_workspace_updated": false,
-    "adapter_rehearsal": "pending",
+    "emergent_workspace_updated": true,
+    "adapter_rehearsal": "next; no lease prepared",
     "lease_created": false,
     "republish_clicked": false,
     "runtime_verified": false,
@@ -79,7 +79,10 @@
     "production_metadata_read": false,
     "source_pr_ready": true,
     "blocked_on_foreign_lease": false,
-    "deployment_git_sha": "2bd47afe3811f510fdcaac2901482e491bf0b7b4"
+    "deployment_git_sha": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
+    "actual_app_head": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
+    "unrelated_untracked_files_preserved": 453,
+    "untracked_preservation_proof": "/tmp/wa154-preserve-1795977138822013285.json"
   },
   "existing_csa": {
     "historical_accepted_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
@@ -143,7 +146,7 @@
     "user_restored_editor": true,
     "shared_terminal_displays_foreign_release_prepublication": "Observed matching owner metadata",
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
-    "shared_app_written": false
+    "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T18:31:25.558869+00:00"
+  "updated_at_utc": "2026-11-29T18:32:48.690867+00:00"
 }
