@@ -326,3 +326,37 @@ async def test_executive_metrics_keep_verified_tiktok_amount_including_explicit_
     assert result["providers"]["tiktok"]["spend_sar"] == amount
     assert result["providers"]["tiktok"]["coverage_complete"] is True
     assert result["total"]["spend_sar"] == canonical["total"] == shown["total_sar"]
+
+
+@pytest.mark.asyncio
+async def test_incomplete_tiktok_keeps_verified_day_and_unknown_full_metrics():
+    db = database(accounts=[account(), account("second-native")],
+                  facts=[fact(25.0), fact(10.0, account_id="second-native"),
+                         fact(30.0, day=NEXT_DAY)])
+    canonical, shown = await both(db, end=NEXT_DAY)
+    assert canonical["breakdown"]["tiktok"] == 65.0  # compatibility subtotal
+    assert canonical["providers"]["tiktok"]["known_subtotal_sar"] == 65.0
+    assert canonical["providers"]["tiktok"]["amount_complete"] is False
+    assert canonical["providers"]["tiktok"]["amount_available"] is False
+    for key in ("spend", "orders", "revenue", "roas", "cpa", "cpc"):
+        assert canonical["providers"]["tiktok"][key] is None
+    assert [row["tiktok"] for row in canonical["history"]] == [35.0, None]
+    assert canonical["tiktok_daily_known_subtotals_sar"] == {DAY: 35.0, NEXT_DAY: 30.0}
+    assert canonical["bank_commissions"]["coverage"]["complete"] is False
+    assert canonical["total"] is shown["total_sar"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("facts,subtotal,daily,complete", [
+    ([], None, None, False),
+    ([fact(0.0)], 0.0, 0.0, True),
+    ([fact(0.0), fact(0.0)], None, None, False),
+])
+async def test_tiktok_zero_requires_verified_unambiguous_coverage(facts, subtotal, daily, complete):
+    canonical, _ = await both(database(facts=facts))
+    metrics = canonical["providers"]["tiktok"]
+    assert metrics["known_subtotal_sar"] == subtotal
+    assert metrics["spend"] == daily
+    assert metrics["amount_complete"] is complete
+    assert canonical["history"][0]["tiktok"] == daily
+    assert canonical["tiktok_daily_known_subtotals_sar"][DAY] == subtotal
