@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-OFFICIAL-VERIFIED-2216 -->
+## Current checkpoint: Official three probes passed and own lease closed
+
+Production changed:yes, single deployment125b6349-1e53-5c1c-9496-2779cdd56519/new green finish22:34Riyadh and live boot19:34:14.792293UTC. Unchanged official verify exit0 after984.051s, verified=true/checks=3; exact sourceA2 b0874248289d766cc83be14090ae0b4aae8dc8ad/runtime rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83/deploymentM e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f.772 public requests per round,2316 total; full canonical/cache-busted metadata JSON bytes/MIME, shells/cache and retirement workers passed. Stdout43236bytes SHA2560835f673e395cebe0c8e4d70f72949f133c035b8bdf9a9305a1cd6423bd5b898, stderr0; full file retained /root/release-evidence/SALLA-STATEMENT-ORDER-REVIEW-20261129/own-official-verify-1.stdout.json, summary/hash and screenshots on D. Copying full stdout to D remains to finish after browser connection instability. Actual official status active=false observed20:02:07.518702UTC; own lease automatically closed, no foreign lease touched. Independent live /api/health snapshot matches source/runtime with all identity/critical/frontend/backend flags true. Never repeat completed publish/verify/prepare. Live same-case review identified an outstanding source authority prerequisite: saved statement requires owner payment-proof approval; current actor is owner and action allowed.11 saved Salla files visible, no approval/refresh/financial action by this task yet. User explicitly instructed adopting the statements as final proof; next use guarded owner UI for those existing Salla sources, then explicit normal refresh and compare same case/current snapshot. Do not approve refunds, bank receipt or other platforms. Source remains immutable, no code edits required by this observation.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-PUBLISHED-VERIFYING-2216 -->
 ## Current checkpoint: New green platform finish; official three-round verifier running
 
