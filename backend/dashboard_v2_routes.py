@@ -1893,6 +1893,65 @@ async def build_provider_summary(db: Any, user_id: str, provider: str) -> dict[s
     today_s = today.isoformat()
     month_start = today.replace(day=1).isoformat()
     d30_start = (today - timedelta(days=29)).isoformat()
+    if provider == "tiktok":
+        # The standalone provider summary must use the same verified account/day
+        # authority as the executive reader, not raw analytics or fabricated zeros.
+        account_ids = await _selected_account_ids(db, user_id, provider)
+        read_start = min(month_start, d30_start)
+        raw_rows = await _provider_rows(
+            db, user_id, provider, read_start, today_s, account_ids=account_ids
+        )
+        _, verified_rows = verified_tiktok_reporting_rows(
+            account_ids, read_start, today_s, raw_rows
+        )
+        costed = await apply_mezan_v2_ad_account_costs(
+            db, user_id, {"snapchat": [], "meta": [], "tiktok": verified_rows}
+        )
+        rows = costed["platform_rows"].get(provider, [])
+
+        def period(start: str, end: str) -> dict[str, Any]:
+            coverage, _ = verified_tiktok_reporting_rows(
+                account_ids, start, end, raw_rows
+            )
+            metrics = _aggregate_provider_rows(rows, start, end)
+            known = metrics["spend"] if coverage["covered_account_days"] else None
+            complete = bool(account_ids) and coverage["coverage_complete"]
+            if not complete:
+                metrics = {key: None for key in metrics}
+            return {
+                **metrics,
+                **coverage,
+                "coverage_complete": complete,
+                "data_state": "complete" if complete else "incomplete",
+                "amount_complete": complete,
+                "amount_available": complete,
+                "known_subtotal_sar": known,
+            }
+
+        history = []
+        for offset in range(29, -1, -1):
+            day = (today - timedelta(days=offset)).isoformat()
+            daily = period(day, day)
+            history.append({
+                "date": day,
+                "spend": daily["spend"],
+                "known_subtotal_sar": daily["known_subtotal_sar"],
+                "amount_complete": daily["amount_complete"],
+            })
+        return {
+            "today": {"date": today_s, **period(today_s, today_s)},
+            "month": {"start": month_start, **period(month_start, today_s)},
+            "last_30d": {"start": d30_start, **period(d30_start, today_s)},
+            "history": history,
+            "source": "mezan_v2_tiktok_native_with_account_fx",
+            "cost_settings_coverage": costed.get("coverage") or {},
+            "has_data": bool(rows),
+            "connection_status": "ok" if account_ids else "unavailable",
+            "source_only": True,
+            "accounting_write_reached": False,
+            "qoyod_write_reached": False,
+        }
+
     raw_rows = await _provider_rows(db, user_id, provider, d30_start, today_s)
     costed = await apply_mezan_v2_ad_account_costs(
         db,
