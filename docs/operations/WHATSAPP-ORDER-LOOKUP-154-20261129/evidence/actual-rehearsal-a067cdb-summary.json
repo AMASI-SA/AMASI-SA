@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "observed_at": "2026-11-29T23:50:26.791397+00:00",
+  "completed_at": "recorded in actual private rehearsal.summary.json; not transcribed from narrow terminal",
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "runtime_release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "configured_command": [
+    "yarn",
+    "build"
+  ],
+  "cwd": "/app/frontend",
+  "host_node": "v24.19.0",
+  "host_yarn": "1.22.22",
+  "seconds": 69.295,
+  "actual_configured_adapter_exit": 0,
+  "reviewed_frontend_verifier_exit": 0,
+  "materialized_identity_exact_reviewed": true,
+  "tracked_source_clean": true,
+  "lease_created": false,
+  "published": false,
+  "evidence": "Actual own Terminal4 completion; server-private logs and rehearsal.summary.json retained"
+}

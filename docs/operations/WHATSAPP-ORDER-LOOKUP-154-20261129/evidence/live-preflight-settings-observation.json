@@ -1,0 +1,12 @@
+{
+  "status": "SAVED_AND_INDEPENDENT_COPY_READBACK_MATCHED",
+  "observed_at": "2026-11-29T23:50:26.791397+00:00",
+  "scope": "normal Emergent Live Secrets controls only; Test untouched",
+  "all_three_order_lookups_disabled": true,
+  "audit_preflight_exact_index_setup_staged_enabled": true,
+  "stage_owner_copied_opaquely_from_existing_browser_owner_and_equal_on_readback": true,
+  "hmac_keys_unchanged": true,
+  "clipboard_restored": true,
+  "not_yet_published": true,
+  "raw_owner_or_key_recorded": false
+}

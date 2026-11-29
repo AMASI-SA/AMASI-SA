@@ -1,0 +1,198 @@
+"""Run the unchanged release guard, retaining private logs and a bounded report.
+
+Usage inside /app: python3 -B - <preflight|active> <prepare|prepublish|verify>
+The script cannot publish, alter source/configuration, abort, or clear a lease.
+"""
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import time
+
+APP = Path('/app')
+M = 'a067cdbc09dea7bc4d87e4446635d2e04df304da'
+A = '7e6b5e2995fef28f155bab135b8f544d8a15e9f8'
+J = 'e1dd2ea636df92e8b525662fcf19e4dab50107dd'
+RELEASE = 'rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e'
+INTENT_SHA256 = '94b6c575546c6e6ef54f06b4f4b1e35ca27b17f7024a610eb4d10b94fa6ec116'
+GUARD = ['python3', '-B', 'scripts/production_release_guard.py']
+BASE = APP / '.release-preserved/WA154-PR2223-a067cdb-preflight'
+
+
+class Stop(Exception):
+    pass
+
+
+def require(condition, reason):
+    if not condition:
+        raise Stop(reason)
+
+
+def command(*argv):
+    result = subprocess.run(argv, cwd=APP, capture_output=True, text=True)
+    require(result.returncode == 0, 'read_command_failed')
+    return result.stdout.strip()
+
+
+def private_directory(path):
+    item = path.lstat()
+    require(stat.S_ISDIR(item.st_mode) and not path.is_symlink()
+            and item.st_uid == os.getuid() and stat.S_IMODE(item.st_mode) == 0o700,
+            'private_journal_directory_invalid')
+
+
+def stream(path):
+    descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    return os.fdopen(descriptor, 'wb')
+
+
+def save(path, value):
+    with stream(path) as file:
+        file.write((json.dumps(value, indent=2) + '\n').encode())
+        file.flush()
+        os.fsync(file.fileno())
+
+
+def read_json(path):
+    item = path.lstat()
+    require(stat.S_ISREG(item.st_mode) and not path.is_symlink()
+            and item.st_nlink == 1 and item.st_size <= 12 * 1024 * 1024,
+            'journal_file_invalid')
+    return json.loads(path.read_bytes())
+
+
+def status():
+    return json.loads(command(*GUARD, 'status'))
+
+
+def inactive(value):
+    return value.get('active') is False and not value.get('incomplete_lease_directory')
+
+
+def owned(value, actor):
+    return (value.get('active') is True and value.get('actor') == actor
+            and value.get('source_git_sha') == A and value.get('deployment_git_sha') == M
+            and value.get('release_id') == RELEASE and value.get('protocol_version') == 5)
+
+
+def log_metadata(path):
+    content = path.read_bytes()
+    return {'name': path.name, 'bytes': len(content),
+            'sha256': hashlib.sha256(content).hexdigest()}
+
+
+rollout = operation = 'unparsed'
+try:
+    require(len(sys.argv) == 3, 'expected_fixed_rollout_and_operation')
+    rollout, operation = sys.argv[1:]
+    require(rollout in ('preflight', 'active')
+            and operation in ('prepare', 'prepublish', 'verify'), 'operation_not_allowed')
+    os.chdir(APP)
+    actor = 'codex-WHATSAPP-ORDERS-154-PR2223-' + rollout + '-20261130'
+    private_directory(BASE)
+    rehearsal = read_json(BASE / 'rehearsal.summary.json')
+    require(rehearsal.get('status') == 'PASS'
+            and rehearsal.get('deployment_git_sha') == M
+            and rehearsal.get('source_git_sha') == A
+            and rehearsal.get('runtime_release_id') == RELEASE
+            and rehearsal.get('actual_configured_adapter_exit') == 0
+            and rehearsal.get('reviewed_frontend_verifier_exit') == 0
+            and rehearsal.get('materialized_identity_exact_reviewed') is True,
+            'successful_actual_rehearsal_missing')
+    require(command('git', 'rev-parse', 'HEAD') == M
+            and command('git', 'branch', '--show-current') == 'hotfix/prod-snap-meta-final'
+            and not command('git', 'status', '--porcelain', '--untracked-files=no'),
+            'reviewed_production_source_changed')
+    intent_bytes = (APP / 'release/release-intent-v5.json').read_bytes()
+    require(hashlib.sha256(intent_bytes).hexdigest() == INTENT_SHA256, 'reviewed_intent_changed')
+    intent = json.loads(intent_bytes)
+    require(intent.get('source_git_sha') == A
+            and intent.get('source_base_git_sha') == J
+            and intent['runtime_identity']['release_id'] == RELEASE
+            and read_json(APP / 'backend/release_identity.json') == intent['runtime_identity'],
+            'materialized_reviewed_identity_changed')
+    before = status()
+    if operation == 'prepare':
+        require(inactive(before), 'release_lease_not_inactive')
+    else:
+        require(owned(before, actor), 'active_lease_not_owned_by_this_rollout')
+    directory = BASE if rollout == 'preflight' else APP / '.release-preserved/WA154-PR2223-a067cdb-active'
+    if rollout == 'active':
+        first = read_json(BASE / 'verify.success.summary.json')
+        require(first.get('status') == 'PASS' and first.get('verified') is True
+                and first.get('checks') == 3 and first.get('actual_status_active') is False,
+                'preflight_publication_not_officially_verified')
+        if not directory.exists():
+            require(operation == 'prepare', 'active_journal_not_prepared')
+            directory.mkdir(mode=0o700)
+    private_directory(directory)
+    stamp = str(time.time_ns())
+    stdout = directory / (operation + '.' + stamp + '.stdout.json')
+    stderr = directory / (operation + '.' + stamp + '.stderr.log')
+    argv = GUARD + [operation]
+    if operation == 'prepare':
+        argv += ['--actor', actor]
+    elif operation == 'verify':
+        argv += ['--url', 'https://mezansalla.com']
+    started_at = datetime.now(timezone.utc).isoformat()
+    started = time.monotonic()
+    print('WA154_GUARD_STARTED ' + json.dumps({'rollout': rollout, 'operation': operation,
+          'actor': actor, 'started_at': started_at}), flush=True)
+    with stream(stdout) as out, stream(stderr) as err:
+        result = subprocess.run(argv, cwd=APP, stdout=out, stderr=err)
+        out.flush()
+        err.flush()
+        os.fsync(out.fileno())
+        os.fsync(err.fileno())
+    report = {'task': 'WA154-PR2223', 'rollout': rollout, 'operation': operation,
+              'actor': actor, 'started_at': started_at,
+              'completed_at': datetime.now(timezone.utc).isoformat(),
+              'seconds': round(time.monotonic() - started, 3), 'exit': result.returncode,
+              'source_git_sha': A, 'deployment_git_sha': M, 'release_id': RELEASE,
+              'stdout': log_metadata(stdout), 'stderr': log_metadata(stderr)}
+    if result.returncode != 0:
+        report['status'] = 'BLOCKED'
+        report['fixed_reason'] = 'unchanged_official_guard_failed_review_private_log'
+        save(directory / (operation + '.' + stamp + '.summary.json'), report)
+        print('WA154_GUARD_RESULT ' + json.dumps(report, separators=(',', ':')), flush=True)
+        sys.exit(2)
+    value = read_json(stdout)
+    require(value.get('source_git_sha') == A and value.get('deployment_git_sha') == M
+            and value.get('release_id') == RELEASE and value.get('protocol_version') == 5,
+            'successful_guard_returned_unexpected_identity')
+    if operation == 'prepare':
+        require(value.get('actor') == actor, 'prepared_actor_mismatch')
+        report.update({'prepared_at': value['prepared_at'],
+                       'critical_file_hashes': value['critical_file_hashes']})
+    elif operation == 'prepublish':
+        require(value.get('ready_to_publish') is True, 'prepublish_not_ready')
+        report['ready_to_publish'] = True
+    else:
+        require(value.get('verified') is True and value.get('checks') == 3,
+                'official_verifier_did_not_complete_three_rounds')
+        report.update({name: value[name] for name in (
+            'verified', 'checks', 'boot_started_at', 'boot_started_at_observations',
+            'frontend_artifact_tree_sha256', 'frontend_checked_requests')})
+        report['critical_file_hashes'] = before['critical_file_hashes']
+    after = status()
+    require(inactive(after) if operation == 'verify' else owned(after, actor),
+            'guard_finished_with_unexpected_lease_state')
+    report.update({'status': 'PASS', 'actual_status_active': after['active']})
+    save(directory / (operation + '.' + stamp + '.summary.json'), report)
+    # This is a new exclusive file. A successful prepare or verify must not be repeated.
+    if operation in ('prepare', 'verify'):
+        save(directory / (operation + '.success.summary.json'), report)
+    print('WA154_GUARD_RESULT ' + json.dumps(report, separators=(',', ':')), flush=True)
+except Stop as error:
+    print('WA154_GUARD_RESULT ' + json.dumps({'task': 'WA154-PR2223', 'rollout': rollout,
+          'operation': operation, 'status': 'BLOCKED', 'fixed_reason': str(error)}), flush=True)
+    sys.exit(2)
+except Exception:
+    print('WA154_GUARD_RESULT ' + json.dumps({'task': 'WA154-PR2223', 'rollout': rollout,
+          'operation': operation, 'status': 'BLOCKED',
+          'fixed_reason': 'review_private_journal_without_repeating_guard'}), flush=True)
+    sys.exit(2)
