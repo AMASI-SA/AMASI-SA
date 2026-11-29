@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-MERGED-2222 -->
+## Current checkpoint: PR2222 merged normally with exact frozen B tree
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. PR2222 merged normally2026-11-29T21:51:58Z into canonical Production M e1dd2ea636df92e8b525662fcf19e4dab50107dd. Immediately before merge, exact headBda362aabff18901baa286572cfa658c86999c034, base0259a8174632e807fa41e4b7f576669f29629790 and mergeStateCLEAN confirmed; ready-specific scopes included,27SUCCESS/10conditional workflow skips/no pending or failure. No admin bypass, squash/rebase or branch deletion. Source and backup remain remotely recoverable.
+
+Fresh fetch/readback proves M parents0259 and frozenB; M treefccf92f84ec3bf7164341061da6508767f0be231 equals B. SourceA22dd6e8b66b7dca4269472f8b86132da061800d5 ancestor of M, A->M content changes only release/release-intent-v5.json. Exact intent/runtime and all five source paths remain reviewed. Stable source-approval behavior and unchanged financial confirmation fences are the same accepted implementation. Exact-B raw8451Backendincl151subtests/8300records,111demand,1873Frontend/115suites allpass0fail/error/skip; both isolated adapters/routes, full artifacts/proof/identity/package checks and independent review passed. Full reports/logs are on D.
+
+No shared /app mutation/rehearsal, new own lease or follow-up publication yet. Actual pre-B guard inactive observed21:29:40UTC; latest read-only shared snapshot0259/trackedclean/466untracked at21:34UTC. These observations do not replace a fresh actual inactive gate before mutation. All unrelated files and upstream Production work preserved. Authorized WhatsApp coordination confirms it will prepare only its task branch above M and hold shared source/settings/Production through our publication/verify. No further source approval or refresh. Production RUNTIME changed YES by completed2216 only for this task; follow-up runtime changed NO, reviewed Production Git source now M.
+
+Next safe action: actual official inactive guard, require shared HEAD0259/production branch/trackedclean, preserve all actual current untracked paths, normal fast-forward to exact remote M, run configured cd frontend && yarn build with public origin and no bytecode, retain sanitized full output. Rehearsal must match immutable reviewed intent/proof/identity and package boundaries before new own prepare/prepublish/one authorized publish. Then new explicit platform finish, officialverify3/inactive and live owner source approval/report recalculation acceptance. Never deploy evidence branch or repeat completed prior/foreign publication.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-ACCEPTED -->
 ## Current checkpoint: Exact immutable B full acceptance passed and PR marked ready
 
