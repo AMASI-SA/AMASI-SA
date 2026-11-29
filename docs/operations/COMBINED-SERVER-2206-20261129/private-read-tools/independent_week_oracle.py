@@ -587,7 +587,14 @@ def payment_totals(sources, settings, orders, as_of):
     for state in sources.rows("operational_balance_states_v1", required=False):
         inputs = (state.get("engine") or {}).get("provider_fee_inputs") or {}
         orders_by_id = inputs.get("orders") or {}
-        for event in ((state.get("provider_statement_reconciliation") or {}).get("events") or {}).values():
+        accepted_events = ((state.get("provider_statement_reconciliation") or {}).get("events") or {})
+        statement_events = inputs.get("statement_payment_events") or {}
+        if not isinstance(accepted_events, dict) or not isinstance(statement_events, dict):
+            raise Unproved("accepted_statement_source_shape_unproved")
+        # New production principal proofs have their own frozen fee-event
+        # authority. Their absence from the legacy acceptance map must never
+        # permit an unrelated tariff estimate to look independently proved.
+        for event in [*accepted_events.values(), *statement_events.values()]:
             if isinstance(event, dict):
                 saved = orders_by_id.get(str(event.get("order_id"))) or {}
                 if saved.get("order_number") is not None:

@@ -252,6 +252,17 @@ class TestOrderFees(unittest.TestCase):
         self.assertFalse(result["complete"])
         self.assertIn("accepted_operational_statement_requires_independent_coverage_review", result["reasons"])
 
+    def test_new_statement_principal_event_without_legacy_acceptance_blocks_estimate(self):
+        state = {"engine": {"provider_fee_inputs": {
+            "orders": {"native": {"order_number": "synthetic-order"}},
+            "statement_payment_events": {"principal-fee-event": {"order_id": "native", "provider": "salla"}}}},
+            "provider_statement_reconciliation": {"events": {}}}
+        result = payment([order()], states=[state])
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["known"], 0)
+        self.assertEqual(result["priced_orders"], 0)
+        self.assertIn("accepted_operational_statement_requires_independent_coverage_review", result["reasons"])
+
     def test_card_net_and_tax_round_independently_from_unrounded_fee(self):
         self.assertEqual(oracle.legacy_fee(Decimal(".25"), (Decimal("2"), Decimal(0), Decimal("15")), card=True), Decimal(".01"))
 
