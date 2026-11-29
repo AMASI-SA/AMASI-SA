@@ -37,6 +37,7 @@ from awaiting_payment_history import defer_financial_cohort_history
 from customer_identity import CUSTOMER_IDENTITY_COLLECTION, decrypt_private_payload
 from dashboard_v2_ad_costs import (
     apply_mezan_v2_ad_account_costs,
+    bank_commission_amount_available,
     merge_ad_bank_fees_into_dashboard,
 )
 from dashboard_v2_ads_executive import build_salla_ads_executive_breakdown_cooperative
@@ -1609,6 +1610,8 @@ async def build_mezan_v2_ads(
         user_id,
         raw_platform_rows,
     )
+    base_cost_coverage = account_costs.get("coverage") or {}
+    base_cost_complete = base_cost_coverage.get("complete") is True
     platform_rows = account_costs["platform_rows"]
     platform_rows["snapchat"] = list(snapchat.get("rows") or [])
     breakdown = {
@@ -1645,15 +1648,28 @@ async def build_mezan_v2_ads(
             if key != "platform_rows"
         }
         snap_bank = snapchat.get("bank_commissions") or {}
+        base_fee_available = bank_commission_amount_available(base_bank)
+        snap_fee_available = bank_commission_amount_available(snap_bank)
+        # Google is transitional and has no per-account commission allocation.
+        # Only an out-of-scope provider or a confirmed zero spend proves no
+        # spend-based commission; a positive subtotal is not a zero fee.
+        google_fee_covered = (
+            google_quality.get("data_state") == "not_required"
+            or (google_quality.get("amount_complete") is True
+                and google["total_sar"] == 0)
+        )
+        fee_coverage_complete = (
+            base_fee_available and snap_fee_available and not tiktok_incomplete
+            and google_fee_covered
+        )
         base_accounts = list(base_bank.get("accounts") or [])
         snap_accounts = list(snap_bank.get("accounts") or [])
         bank_commissions = {
             **base_bank,
             "accounts": base_accounts + snap_accounts,
-            "total_fee_sar": round(
-                _float(base_bank.get("total_fee_sar"))
-                + _float(snap_bank.get("total_fee_sar")),
-                2,
+            "total_fee_sar": (
+                round(float(base_bank["total_fee_sar"]) + float(snap_bank["total_fee_sar"]), 2)
+                if fee_coverage_complete else None
             ),
             "fee_subject_spend_sar": round(
                 _float(base_bank.get("fee_subject_spend_sar"))
@@ -1668,8 +1684,12 @@ async def build_mezan_v2_ads(
             "coverage": {
                 "meta_tiktok": base_bank.get("coverage") or {},
                 "snapchat": snap_bank.get("coverage") or {},
-                "complete": not tiktok_incomplete,
+                "complete": fee_coverage_complete,
                 "tiktok_reporting_complete": not tiktok_incomplete,
+                "meta_tiktok_fee_available": base_fee_available,
+                "snapchat_fee_available": snap_fee_available,
+                "google_fee_covered": google_fee_covered,
+                "provisional": provisional_amount,
             },
             "google_transitional_spend_sar": breakdown["google_transitional"],
             "google_account_allocation": (
@@ -1781,11 +1801,11 @@ async def build_mezan_v2_ads(
     ), 2)
     overall_available = (
         amount_available and google_quality["amount_available"]
-        and tiktok_coverage["coverage_complete"]
+        and tiktok_coverage["coverage_complete"] and base_cost_complete
     )
     overall_complete = (
         amount_complete and google_quality["amount_complete"]
-        and tiktok_coverage["coverage_complete"]
+        and tiktok_coverage["coverage_complete"] and base_cost_complete
     )
     overall_provisional = (
         overall_available and not overall_complete
@@ -1817,6 +1837,7 @@ async def build_mezan_v2_ads(
             "known_subtotal_sar": known_subtotal,
             "snapchat": snap_quality,
             "google": google_quality,
+            "meta_tiktok_cost_coverage": base_cost_coverage,
             **({"tiktok": tiktok_coverage} if tiktok_coverage["accounts_expected"] else {}),
         },
         "bank_commissions": bank_commissions,
@@ -2263,7 +2284,7 @@ async def _compute_dashboard_v2(
         "legacy_analyses_count": 0,
         "analyses_count": 0,
     })
-    if ads_amount_available and ads.get("bank_commissions") is not None:
+    if ads_amount_available and bank_commission_amount_available(ads.get("bank_commissions")):
         merge_ad_bank_fees_into_dashboard(response, ads)
     else:
         totals["ad_bank_commission_fees"] = None
