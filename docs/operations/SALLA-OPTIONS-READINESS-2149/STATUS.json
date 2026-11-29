@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T20:56:23.678886+00:00",
+  "recorded_at_utc": "2026-11-29T20:58:31.198388+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -144,7 +144,24 @@
       "full_payload_sha256": "a0c4c3f0ee466c3f23b155969f12ff5cb9ae337e9ffacb5fcddecf6ca84c9874",
       "evidence": "Actual own Terminal5 guard output; full prepare.json preserved in server rehearsal evidence directory. No secrets/customer/environment values."
     },
-    "deployment": "NOT STARTED; next stage requires own prepare/prepublish and one authorized platform publication."
+    "deployment": {
+      "observed_at_utc": "2026-11-29T20:58:31.198388+00:00",
+      "origin": "Emergent existing salla-analytics project, canonical mezansalla.com",
+      "final_publish_clicks": 1,
+      "prepublish": {
+        "ready_to_publish": true,
+        "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+        "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+        "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+        "protocol_version": 5
+      },
+      "new_visible_event": "Deployment Started, Nov29 11:57PM",
+      "phase": "Packaging your latest changes; Workspace ready; Taking a snapshot of your latest code",
+      "result": "IN_PROGRESS",
+      "publication_success": false,
+      "official_live_verification": "not yet run",
+      "cloud_build_transcript": "not exposed by the observed progress panel; exact outer argv/snapshot order remains unproved"
+    }
   },
   "operator_helper": {
     "file": "REHEARSE_FROZEN_INTENT.py",
@@ -188,7 +205,7 @@
     "host_yarn_observed": "1.22.22",
     "local_adapter_exit": 0,
     "local_identity": "Exact reviewed runtime identity materialized; frontend metadata matches reviewed hash",
-    "public_production_published": false,
+    "public_production_published": "in progress, final click once",
     "own_lease_created": true
   },
   "partner_proposal": {
@@ -218,8 +235,8 @@
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
   "historical_payment_activation": "NOT YET RUN in live Mezan; after verified publication use owner UI preview, explicit active-method approval and read-back. No provider/order mutation.",
-  "production_runtime_changed": false,
-  "mezan_production_changed": false,
+  "production_runtime_changed": "verification_pending",
+  "mezan_production_changed": "publication_in_progress",
   "canonical_source_changed": true,
   "salla_partner_configuration_changed": true,
   "incomplete_and_risks": [
@@ -229,5 +246,5 @@
     "Broader shipping/address and private receipt component remain separate unfinished work."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "In own Terminal5 verify active lease actor/release/source/deployment pins, run prepublish, immediately click one authorized Republish. Preserve newer explicit success and actual Cloud evidence; official verify3 closes only this matching lease. No further source edits."
+  "next_safe_action": "Observe this single in-progress publication to newer explicit Deployment Succeeded; never click Publish again while it runs. Preserve Cloud evidence if exposed. Run official matching-lease verify3 and require inactive status before live owner history approval."
 }

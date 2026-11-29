@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-11-29T20:58:31.198388+00:00",
+  "origin": "Emergent existing salla-analytics project, canonical mezansalla.com",
+  "final_publish_clicks": 1,
+  "prepublish": {
+    "ready_to_publish": true,
+    "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+    "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+    "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+    "protocol_version": 5
+  },
+  "new_visible_event": "Deployment Started, Nov29 11:57PM",
+  "phase": "Packaging your latest changes; Workspace ready; Taking a snapshot of your latest code",
+  "result": "IN_PROGRESS",
+  "publication_success": false,
+  "official_live_verification": "not yet run",
+  "cloud_build_transcript": "not exposed by the observed progress panel; exact outer argv/snapshot order remains unproved"
+}
