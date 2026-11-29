@@ -11,6 +11,8 @@ from collections import defaultdict
 from math import isfinite
 from typing import Any
 
+from dashboard_tiktok_coverage import valid_spend
+
 from ads_manager.account_cost_settings import (
     ACCOUNT_COLLECTION,
     COLLECTION as COST_SETTINGS_COLLECTION,
@@ -45,6 +47,27 @@ def _number(value: Any, fallback: float = 0.0) -> float:
 def _currency(value: Any) -> str:
     normalized = _text(value).upper()
     return normalized if normalized in {"SAR", "USD"} else ""
+
+
+def _tiktok_fx_evidence_issue(
+    source_row: dict[str, Any], account: dict[str, Any], setting: dict[str, Any] | None
+) -> str | None:
+    """Refuse ambiguous TikTok native units; retain existing approved rate policy."""
+    native = _currency(source_row.get("currency_native"))
+    if not native or not valid_spend(source_row.get("spend_native")):
+        return "invalid_native_amount_or_currency"
+    for reported in (source_row.get("currency"), account.get("currency")):
+        if _text(reported) and _currency(reported) != native:
+            return "native_currency_conflict"
+    if setting is not None:
+        if _currency(setting.get("native_currency")) != native:
+            return "configured_currency_conflict"
+        rate = setting.get("exchange_rate_to_sar")
+        if not valid_spend(rate) or not 0 < float(rate) <= 20:
+            return "invalid_configured_fx"
+        if native == "SAR" and abs(float(rate) - 1.0) > 0.000001:
+            return "invalid_configured_fx"
+    return None
 
 
 async def _to_list(cursor: Any, length: int = 1000) -> list[dict[str, Any]]:
@@ -90,6 +113,7 @@ def apply_cost_settings_to_fact_rows(
         "native_spend_rows": 0,
         "stored_sar_fallback_rows": 0,
         "unresolved_rows": 0,
+        "tiktok_fx_unresolved_rows": 0,
         "configured_accounts": 0,
         "defaulted_accounts": 0,
     }
@@ -114,6 +138,21 @@ def apply_cost_settings_to_fact_rows(
                 if identity
                 else None
             ) or settings_by_external.get((provider_id, external_id))
+
+            if provider_id == "tiktok_ads":
+                issue = _tiktok_fx_evidence_issue(source_row, account, setting)
+                if issue:
+                    coverage["unresolved_rows"] += 1
+                    coverage["tiktok_fx_unresolved_rows"] += 1
+                    # Keep original evidence and its identity for coverage/duplicate
+                    # checks, but do not put an unvalued row in account subtotals.
+                    output_rows.append({
+                        **source_row,
+                        "effective_spend_sar": None,
+                        "effective_cost_unresolved": True,
+                        "effective_cost_issue": issue,
+                    })
+                    continue
 
             native_currency = _currency((setting or {}).get("native_currency"))
             if not native_currency:
