@@ -80,6 +80,31 @@ async def test_verified_split_prices_external_transactions_without_changing_sale
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("rail", ["mada", "credit_card", "stc_pay"])
+async def test_wallet_prices_only_the_external_rail_using_its_saved_tariff(rail):
+    order = split_order("wallet")
+    raw = order["raw_by_source"]["salla_direct"]
+    order["payment_method"] = raw["payment_method"] = rail
+    raw["payment_methods"][0].update(payment_method=rail, provider=None)
+    context = fee_context()
+    context["policies"] = [policy(
+        id="dated-" + rail, provider="salla", payment_method=rail, event_type="capture",
+        components=[{"id": "processing", "percentage": "2", "fixed_amount": "1",
+                     "vat_treatment": "exclusive", "vat_rate": "15",
+                     "refund_fee_treatment": "retain"}],
+    )]
+
+    result = await dashboard_fee_breakdown([order], [], context)
+    assert result["payment_fees_complete"], result["fee_review_reasons"]
+    row, = result["payment_breakdown"]
+    # Apply the tariff to the external 145.86 SAR and charge one fixed fee.
+    assert (row["base_commission"], row["vat_amount"]) == (3.92, .59)
+    assert result["total_payment_fees"] == 4.51
+    assert row["total_sales"] == 178.87
+    assert row["internal_wallet_paid_sar"] == 33.01
+
+
+@pytest.mark.asyncio
 async def test_identical_duplicate_reference_is_charged_once_and_wallet_alias_has_the_same_cash_basis():
     order = split_order()
     raw = order["raw_by_source"]["salla_direct"]
