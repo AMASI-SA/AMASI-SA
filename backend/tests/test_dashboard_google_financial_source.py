@@ -148,5 +148,43 @@ async def test_missing_google_is_not_zero_and_proven_zero_keeps_financials_avail
     assert body["totals"]["net_profit"] == expected_profit
     assert body["totals"]["ads_spend_amount_available"] is native_present
     assert body["totals"]["total_ads_cost"] == (4 if native_present else None)
-    assert body["totals"]["total_payment_fees"] == (0.08 if native_present else None)
+    assert body["totals"]["total_payment_fees"] == 0.08
     assert body["ads_v2"]["providers"]["snapchat"]["amount_available"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("effective_day, expected_fee", [("2026-11-12", 0.08), (DAY, 2.01)])
+async def test_google_commission_uses_saved_sar_and_business_date(card_app, monkeypatch, effective_day, expected_fee):
+    from ads_manager.account_cost_settings import COLLECTION
+
+    await install_sources(card_app, monkeypatch)
+    policy = {"bank_commission_pct": 2, "apply_bank_commission": True}
+    await card_app.db[COLLECTION].insert_one({
+        "user_id": "a", "provider": "google_ads", "external_account_id": ACCOUNT,
+        **policy, "bank_commission_baseline": {"apply_bank_commission": False, "bank_commission_pct": 0},
+        "bank_commission_revisions": [{"effective_date": effective_day, **policy}],
+    })
+    response = await card_app.client.get("/dashboard-v2/cards/executive", params=PARAMS)
+    assert response.status_code == 200
+    totals = response.json()["totals"]
+    assert totals["total_ads_cost"] == 100.48
+    assert totals["total_payment_fees"] == expected_fee
+    assert totals["net_profit"] == round(100 - 10 - 100.48 - expected_fee, 2)
+
+
+@pytest.mark.asyncio
+async def test_undetermined_google_fee_keeps_profit_and_deducts_known_snap_fee(card_app, monkeypatch):
+    from ads_manager.account_cost_settings import COLLECTION
+
+    await install_sources(card_app, monkeypatch)
+    await card_app.db[COLLECTION].insert_one({
+        "user_id": "a", "provider": "google_ads", "external_account_id": ACCOUNT,
+        "apply_bank_commission": True, "bank_commission_pct": None,
+    })
+    response = await card_app.client.get("/dashboard-v2/cards/executive", params=PARAMS)
+    assert response.status_code == 200
+    totals = response.json()["totals"]
+    assert totals["ad_bank_commission_fees"] is None
+    assert totals["total_ads_cost"] == 100.48
+    assert totals["total_payment_fees"] == 0.08
+    assert totals["net_profit"] == totals["net_sales"] == -10.56

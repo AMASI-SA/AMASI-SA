@@ -942,6 +942,7 @@ async def test_dashboard_v2_keeps_dependent_financial_totals_null_when_snapchat_
         return {
             "totals": {
                 "total_sales": 100,
+                "total_payment_fees": 1.75,
                 "total_orders": 1,
                 "total_product_cost": 20,
                 "total_ads_cost": 30,
@@ -1038,6 +1039,6 @@ async def test_dashboard_v2_keeps_dependent_financial_totals_null_when_snapchat_
     assert totals["daily_costs_total"] is None
     assert totals["ads_spend_data_complete"] is False
     assert totals["ad_bank_commission_fees"] is None
-    assert totals["total_payment_fees"] is None
+    assert totals["total_payment_fees"] == 1.75
     assert totals["net_profit"] is None
     assert totals["net_sales"] is None

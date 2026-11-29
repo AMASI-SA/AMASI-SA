@@ -23,6 +23,7 @@ on:
       - 'backend/tests/test_supplier_invoice_report_integration.py'
       - 'backend/server.py'
       - 'backend/tests/*dashboard_runtime*'
+      - 'backend/tests/*combined_fee_tiktok*'
       - '.github/workflows/dashboard-runtime-adoption.yml'
 permissions:
   contents: read
@@ -134,6 +135,7 @@ jobs:
           tests/test_dashboard_runtime_google_read_contract.py
           tests/test_dashboard_runtime_fee_contract.py
           tests/test_dashboard_runtime_fee_read_contract.py
+          tests/test_dashboard_combined_fee_tiktok_expectations.py
           tests/test_dashboard_runtime_reducers.py
           tests/test_dashboard_v2_product_cost.py
           tests/test_historical_service_applicability.py

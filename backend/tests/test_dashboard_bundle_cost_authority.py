@@ -4,6 +4,7 @@ from copy import deepcopy
 
 import httpx
 import pytest
+from tests.dashboard_card_fee_fixture import card_bank_fees
 import pytest_asyncio
 from fastapi import FastAPI
 from mongomock_motor import AsyncMongoMockClient
@@ -335,7 +336,7 @@ async def test_executive_http_replaces_old_cost_and_decreases_profit_by_140_once
         return {
             "total": 0, "breakdown": {"snapchat": 0, "tiktok": 0, "meta": 0, "google_transitional": 0},
             "spend_quality": {"amount_available": True, "amount_complete": True},
-            "bank_commissions": {"total_fee_sar": 0}, "source_contract": {},
+            "bank_commissions": card_bank_fees(0), "source_contract": {},
             "providers": {key: {"spend": 0, "orders": 0, "revenue": 0, "roas": 0}
                           for key in ("snapchat", "tiktok", "meta", "google")},
         }

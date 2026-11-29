@@ -155,6 +155,31 @@ def _frozen_candidates(state):
             'fingerprint': digest(fact), 'amount': fact['paid'],
             'reference': fact.get('transaction_reference'), 'event_date': None,
             'financial_effect': 'already_recorded', 'effect_id': key, 'currency': fact.get('currency')})
+    # A native wallet split is booked as one frozen provider_split fact and
+    # one external receivable, not individual capture facts. Allow a statement
+    # to cover that *existing* fee principal only for a verified single
+    # external tender with an explicit native reference; no new sale or
+    # payment fact may be inserted by this matching reader.
+    from operational_provider_statement_fees import verified_fee_only_wallet_split
+    for key, fact in checked_rows(facts.items()):
+        if not key.startswith('provider_split:') or not isinstance(fact, dict):
+            continue
+        oid = key.removeprefix('provider_split:')
+        if oid not in orders:
+            continue
+        share = verified_fee_only_wallet_split(state, oid)
+        if not share:
+            continue
+        party = share['provider']
+        if candidates[oid, party, 'capture']:
+            continue
+        candidate = {'kind': 'fact', 'id': key,
+            'fingerprint': digest(fact), 'amount': format(share['principal'], '.2f'),
+            'reference': share['reference'], 'event_date': None,
+            'financial_effect': 'already_recorded',
+            'effect_id': key + ':' + party + ':' + share['reference'],
+            'currency': 'SAR'}
+        candidates[oid, party, 'capture'].append(candidate)
     for case in checked_rows(state.get('customer_returns', [])):
         if not isinstance(case, dict):
             continue
@@ -809,7 +834,9 @@ def _event(state, document, row, candidate, oid, confirmation):
             'amount': candidate['amount'], 'financial_effect': 'operational_fee' if candidate['financial_effect'] == 'operational_fee' else 'fee_only'},
         'source': {'file_hash': document['statement']['file_hash'], 'row_fingerprint': row['row_fingerprint'],
             'statement_ref': document['statement'].get('statement_reference') or 'file:' + document['statement']['file_hash'],
-            'plan_id': row.get('plan_id'), 'payment_method': row.get('payment_method')},
+            'plan_id': row.get('plan_id'), 'payment_method': row.get('payment_method'),
+            **({'transaction_reference': row.get('event_reference')}
+               if str(candidate.get('id') or '').startswith('provider_split:') else {})},
         'confirmation': confirmation, 'accepted_at': document['uploaded_at']}
 
 

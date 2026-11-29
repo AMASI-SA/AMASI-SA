@@ -18,6 +18,13 @@ const fmtSar = (v) =>
 
 const fmtDate = (d) => d || "—";
 
+// Reporting observations are not posted financial entries. Do not coerce a
+// missing source amount to a confirmed zero.
+const fmtObservedSar = (v) =>
+    typeof v === "number" && Number.isFinite(v) ? fmtSar(v) : "غير مكتمل";
+const fmtObservedMoney = (v) =>
+    typeof v === "number" && Number.isFinite(v) ? `${fmtSar(v)} ر.س` : "غير مكتمل";
+
 const PROVIDER_LABEL = {
     meta: "Meta (Facebook/Instagram)",
     facebook: "Facebook",
@@ -42,6 +49,7 @@ export default function AdsCostBreakdownModal({
         let cancel = false;
         (async () => {
             setLoading(true);
+            setData(null);
             try {
                 const params = new URLSearchParams();
                 if (fromDate) params.set("from_date", fromDate);
@@ -64,6 +72,11 @@ export default function AdsCostBreakdownModal({
 
     if (!open) return null;
 
+    return <AdsCostBreakdownView {...{ onClose, fromDate, toDate, loading, data }} />;
+}
+
+export function AdsCostBreakdownView({ onClose, fromDate, toDate, loading, data }) {
+    const sourceOnly = data?.source_only === true;
     const items = data?.items || [];
     const byProvider = data?.by_provider || {};
 
@@ -105,22 +118,27 @@ export default function AdsCostBreakdownModal({
                 <div className="flex-1 overflow-y-auto p-5 space-y-4">
                     {loading && (
                         <p className="text-center text-gray-500 py-8">
-                            جارٍ تحميل القيود...
+                            جارٍ تحميل التفاصيل...
                         </p>
                     )}
 
                     {!loading && data && (
                         <>
+                            {sourceOnly && (
+                                <p data-testid="ads-source-only-notice" className="text-xs text-gray-600">
+                                    بيانات رصد من مصادر الإعلانات وليست قيوداً محاسبية أو إثباتاً للرصيد والمديونية. مبالغ المنصات والصفوف هي المبالغ المتاحة من المصدر وقد تكون جزئية؛ لا تعني الصفوف الغائبة صفراً.
+                                </p>
+                            )}
                             {/* Summary */}
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                 <Stat
                                     label="إجمالي تكاليف الإعلانات"
-                                    value={`${fmtSar(data.total_amount)} ر.س`}
+                                    value={sourceOnly ? fmtObservedMoney(data.total_amount) : `${fmtSar(data.total_amount)} ر.س`}
                                     big
                                     testid="ads-total-amount"
                                 />
                                 <Stat
-                                    label="عدد القيود"
+                                    label={sourceOnly ? "عدد صفوف المصدر" : "عدد القيود"}
                                     value={data.total_entries}
                                     testid="ads-total-entries"
                                 />
@@ -132,7 +150,7 @@ export default function AdsCostBreakdownModal({
                                 <Stat
                                     label="عدد الحسابات الإعلانية"
                                     value={
-                                        Object.keys(data.by_account || {}).length
+                                        sourceOnly ? "—" : Object.keys(data.by_account || {}).length
                                     }
                                     testid="ads-accounts-count"
                                 />
@@ -142,7 +160,7 @@ export default function AdsCostBreakdownModal({
                             {Object.keys(byProvider).length > 0 && (
                                 <div className="bg-gray-50 rounded-lg p-4">
                                     <h3 className="text-sm font-bold mb-2 text-gray-700">
-                                        التوزيع حسب المنصة
+                                        {sourceOnly ? "المبالغ المتاحة من المصدر حسب المنصة" : "التوزيع حسب المنصة"}
                                     </h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
                                         {Object.entries(byProvider)
@@ -157,7 +175,7 @@ export default function AdsCostBreakdownModal({
                                                         {provLabel(prov)}
                                                     </span>
                                                     <span className="text-rose-700 font-bold font-mono">
-                                                        {fmtSar(amt)} ر.س
+                                                        {sourceOnly ? fmtObservedMoney(amt) : `${fmtSar(amt)} ر.س`}
                                                     </span>
                                                 </div>
                                             ))}
@@ -169,7 +187,7 @@ export default function AdsCostBreakdownModal({
                             <div className="bg-white rounded-lg border">
                                 <div className="px-4 py-2 bg-gray-100 border-b">
                                     <h3 className="text-sm font-bold">
-                                        قائمة القيود ({items.length})
+                                        {sourceOnly ? "صفوف المصدر" : "قائمة القيود"} ({items.length})
                                     </h3>
                                 </div>
                                 <div className="overflow-x-auto">
@@ -203,13 +221,13 @@ export default function AdsCostBreakdownModal({
                                                         {provLabel(it.ad_provider)}
                                                     </td>
                                                     <td className="p-2 font-mono font-bold text-rose-700">
-                                                        {fmtSar(it.amount)}
+                                                        {sourceOnly ? fmtObservedSar(it.amount) : fmtSar(it.amount)}
                                                     </td>
                                                     <td className="p-2 font-mono text-emerald-700">
-                                                        {fmtSar(it.covered_from_balance)}
+                                                        {sourceOnly ? "—" : fmtSar(it.covered_from_balance)}
                                                     </td>
                                                     <td className="p-2 font-mono text-amber-700">
-                                                        {fmtSar(it.created_debt)}
+                                                        {sourceOnly ? "—" : fmtSar(it.created_debt)}
                                                     </td>
                                                     <td className="p-2 text-[11px] text-gray-600">
                                                         {it.source}
@@ -223,7 +241,7 @@ export default function AdsCostBreakdownModal({
                                                 <tr>
                                                     <td colSpan={8}
                                                         className="p-6 text-center text-gray-500">
-                                                        لا توجد قيود إعلانية مسجَّلة في هذه الفترة.
+                                                        {sourceOnly ? "لا توجد صفوف متاحة من المصدر لهذه الفترة؛ لا يثبت ذلك صفراً." : "لا توجد قيود إعلانية مسجَّلة في هذه الفترة."}
                                                     </td>
                                                 </tr>
                                             )}
@@ -233,8 +251,7 @@ export default function AdsCostBreakdownModal({
                             </div>
 
                             <p className="text-xs text-gray-500 leading-relaxed">
-                                المصدر الظاهر في كل صف هو نفس المصدر المستخدم في
-                                إجمالي بطاقة الملخص، والنافذة للقراءة فقط.
+                                {sourceOnly ? "النافذة للقراءة فقط، ولا تُستخدم هذه الصفوف لإثبات تخصيص الرصيد أو إنشاء المديونية." : "المصدر الظاهر في كل صف هو نفس المصدر المستخدم في إجمالي بطاقة الملخص، والنافذة للقراءة فقط."}
                             </p>
                         </>
                     )}
