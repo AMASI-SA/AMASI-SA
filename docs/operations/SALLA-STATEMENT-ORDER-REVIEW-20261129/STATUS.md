@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-B2-ISOLATED -->
+## Current checkpoint: B2 isolated adapters and independent review passed
+
+Both exact-B2 Node20.20.2/24.19.0 clean-clone adapter jobs passed in readiness46298154457. Downloaded generated archives and sanitized logs to D. Independently rehashed all384 artifacts, exact intent bytes, metadata/proof/identity; cross-host package proofs identical. Backend isolated1454 files/health verified, no sibling Frontend or Git; Frontend1837 files/JSON route verified. Frontend1866 tests/115 suites pass zero failures/pending. Independent A2/B2 review found no blocker:1453 Backend/336 control/1452 Frontend records and all25 financial modules bound,38 feature blobs unchanged, all upstream paths preserved. Shared host toolchain ensure exit0, guard inactive, HEADJ2/trackedclean455 untracked preserved; no lease or source edit. Broad Backend/Stock/G47/CodeQL still running, no observed failure. Production changed by this task:no. Next require all exact-B2 CI and raw results before merge.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-INTENT-B2 -->
 ## Current intent-only B2, exact-head checks running
 
