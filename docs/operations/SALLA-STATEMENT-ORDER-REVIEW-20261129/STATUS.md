@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-REVIEW-HELD -->
+## Current checkpoint: Independent review passed; immutable follow-up waits for current publisher verification
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. Source branch codex/salla-statement-source-approval-20261129 remains remotely at A 22dd6e8b66b7dca4269472f8b86132da061800d5, Draft PR2222. Immutable intent B da362aabff18901baa286572cfa658c86999c034 is remotely recoverable on codex/salla-source-approval-intent-checkpoint-20261129 only. Base0259a8174632e807fa41e4b7f576669f29629790 and local clean B tree fccf92f84ec3bf7164341061da6508767f0be231 confirmed by fresh fetch/readback; one local intent commit ahead of primary PR is intentional. No evidence discrepancy.
+
+The five source paths remain Backend approval service/test, Frontend ProviderStatements/test and task STATUS. Separate source approval token binds immutable file/document authority and actor/session/period; ordinary financial confirmation retains its strict financial preview. Independent frozen-pair review found no material blocker, including provenance, legacy idempotency, CAS/access rollback, negative cases and one-presentation-read budget. Local40 Backend and274 UI/5 suites passed; exact A has23 successful checks/6 conditional skips, raw8451 Backend including151 subtests,111 demand and1873 Frontend/115 suites, zero failures/errors/skips in test results. Linux candidate and immutable Git intent checks passed. Exact-B checks, isolated adapters and release acceptance have not started.
+
+First release PR2216 remains already published and officially verified3 with closed lease. Its COMPLETE43236-byte sanitized official stdout was recovered byte-exactly to durable D evidence, SHA2560835f673e395cebe0c8e4d70f72949f133c035b8bdf9a9305a1cd6423bd5b898. Never repeat that publication. Foreign PR2218 has a newer green platform finish and is running its own official verification; do not reuse or clear its lease, change /app, duplicate its verification or publish again. Authorized WhatsApp coordination chat was informed of the planned2222 sequence; no message was sent to the separate2218 owner. No additional source approvals or refresh by this task. Customer evidence stays private on D.
+
+Production changed: YES by completed2216; NO follow-up publication/merge/shared source change/rehearsal/own lease. Next safe action: wait current publisher verification/closure, then read actual official inactive guard. Confirm canonical base still0259 and PR head stillA; normal fast-forward primary PR to frozenB, require all exact-B checks and both isolated adapter routes, normal merge with tree/ancestry/intent-only checks, actual adapter rehearsal, new own lease and one authorized publish/verify3/inactive. Any canonical source advance requires fresh source A and new intent B. Preserve unrelated work and every foreign lease.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-HELD -->
 ## Current checkpoint: A green and immutable B checkpointed without competing rehearsal
 
