@@ -65,3 +65,18 @@ def test_missing_date_with_history_is_unresolved_not_zero():
     current = save(None, setting(2), "2026-11-29")
     assert commission_policy_for_day(current, "meta_ads", None)["apply_bank_commission"] is None
     assert report([current], None)["total_fee_sar"] is None
+
+
+def test_snapchat_spanning_rate_preserves_provider_default():
+    old = {"provider": "snapchat_ads", "external_account_id": "snap",
+           "native_currency": "SAR", "exchange_rate_to_sar": 1,
+           "bank_commission_pct": 4, "apply_bank_commission": True}
+    current = {**old, **commission_history_on_save(None, "snapchat_ads", old, "2026-11-29")}
+    def run(*days):
+        return apply_cost_settings_to_fact_rows(
+            {"snapchat": [{"date": day, "ad_account_id": "snap",
+                           "currency_native": "SAR", "spend_native": 100}
+                          for day in days]}, [], [current])
+    assert run("2026-11-28")["total_fee_sar"] == 2.30
+    assert run("2026-11-29")["total_fee_sar"] == 4
+    assert run("2026-11-28", "2026-11-29")["total_fee_sar"] == 6.30
