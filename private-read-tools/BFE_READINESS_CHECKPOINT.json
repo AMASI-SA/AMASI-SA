@@ -1,0 +1,67 @@
+{
+  "source_git_sha": "bfe1b3a5f8d034eae8141b31c0f7cc5e83062ad5",
+  "source_base_git_sha": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+  "source_tree": "462c0e124b6af49c92fd9aa8283c991d38695523",
+  "workflows": {
+    "success": 34,
+    "intentional_skip": 1,
+    "failed": 0,
+    "running": 0
+  },
+  "readiness": {
+    "run": 46318943162,
+    "artifact": 15332633194,
+    "zip_sha256": "65f2ca9e62f21721e1e73eeff5bf3e8d220015f62bb31617a698fe1f3ac4b2fd",
+    "intent_sha256": "84b41e00896ff81ba12ea51c1cb9576816bc1b88d790be5e7c1a193e9b8e392b",
+    "runtime_release_id": "rg5-8b8c76ed4ff2ab8466a77f5f2408b53ed01efa9943e276273f5dec80d68bc987",
+    "reviewer_loader_exit": 0,
+    "root_loader_exit": 0
+  },
+  "helpers": [
+    {
+      "name": "manual_ui_capture.py",
+      "sha256": "2150b00b0081385d210d8671cb530d9f56d6a5d3db3a1ab6289a1d9cfe1ab7ed"
+    },
+    {
+      "name": "test_manual_ui_capture.py",
+      "sha256": "134eefe8c4990cbdd9393fc4b6553820faaf5f3855afcbd781ba4f7257ab1e8f"
+    },
+    {
+      "name": "manual_ui_replay.py",
+      "sha256": "0153fc4d8f413a8bea0e8c1e2ca2a4a7c7b2864fd487dd9c704790121f1f5605"
+    },
+    {
+      "name": "test_manual_ui_replay.py",
+      "sha256": "3bb70b578cd05b44d3b4cf776a932244dfb6d3a025bcc906a26ad01f33dd01ef"
+    },
+    {
+      "name": "independent_manual_cohort.py",
+      "sha256": "bbdb56f3dd7004c90a7dcfd4c0bbba1c4697aa4111eaeb538de879f274f94897"
+    },
+    {
+      "name": "test_independent_manual_cohort.py",
+      "sha256": "44159a7fc5df55536c1725dbf9de53685f523368978176a1551729aa328b9c10"
+    },
+    {
+      "name": "independent_snapchat.py",
+      "sha256": "57c6138e096852b1cc48b1c1442dd788f6aa56966f2b1c86abae8979d4376b84"
+    },
+    {
+      "name": "test_independent_snapchat.py",
+      "sha256": "71c2b3ac323d96909eec9020b7e1cec37dfa816054706635fa9eaf3be05a0c17"
+    },
+    {
+      "name": "independent_final_net.py",
+      "sha256": "b1471e60d07ccb705621e696c98726edc413c018d60486574fef59c670abd231"
+    },
+    {
+      "name": "test_independent_final_net.py",
+      "sha256": "360e33a83d5eafe37d2b491332398e984c572151edca2752b230ddb5cdc4f326"
+    }
+  ],
+  "weekly_financial_acceptance": false,
+  "B_created": false,
+  "merged": false,
+  "published": false,
+  "production_changed_by_task": false
+}
