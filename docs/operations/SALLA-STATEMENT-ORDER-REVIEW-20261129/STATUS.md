@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-PLATFORM-FINISHED-2222 -->
+## Current checkpoint: New explicit successful platform finish observed; own official verification next
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, merged PR2222. Frozen sourceA22dd6e8b66b7dca4269472f8b86132da061800d5/intentBda362aabff18901baa286572cfa658c86999c034/deploymentM e1dd2ea636df92e8b525662fcf19e4dab50107dd unchanged; exact tree, source-only approval implementation and all reviewed upstream work preserved. Source, backup and evidence branches remotely recoverable. Full exact-B raw tests, independent review, both isolated adapters/routes and actual69.329s configured rehearsal were accepted before own prepare/prepublish.
+
+The one authorized follow-up publication has a NEW explicit platform success. Deployment7222228c-ae08-567c-92be-60df6f910303 progressed Building Package -> Building your website -> Publishing your website to cloud. At2026-11-29T22:12:03.204UTC observed exact labels Deployment finished Nov30 01:11AM Riyadh and Deployment successful. Latest platform snapshot9e0cc4d replaces58989e6; UI ordinal remains100, do not invent101. Full native AX, screenshot and metadata are durable on D. Do not misquote the UI as Deployment Succeeded. No second Republish action, credits purchase, terms or settings change. Current details surface exposes progress stages, not complete Cloud install/build argv or package snapshot ordering; those unknowns remain unproved. Full sanitized actual adapter and prepare/prepublish records are now byte-exact on D, including696947-byte prepare SHA256d8152b78bf91b186d2c15b20656ddb05821295dde1f5c43153b64aaffb794e88.
+
+Production publication changed YES; exact live code/frontend identity acceptance remains PENDING. Own2222 lease remains active, actorcodex-SALLA-STATEMENT-SOURCE-APPROVAL-2222-20261130/sourceA22dd/M e1dd/runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc, prepared21:58:06UTC. No source approval, report refresh, financial/bank/refund operation or unrelated /app/source/settings mutation during this publish. All466 shared untracked paths preserved. Prior2216 and foreign2218 releases are complete and must never be repeated.
+
+Next safe action: validate exact own active actor/source/M/runtime with official status, then run unchanged python -B scripts/production_release_guard.py verify --url https://mezansalla.com ONCE. Preserve PID/start/full stdout/stderr/exit/hash; complete verifier can take about16minutes. Never queue repeated status against its lock or repeat publication. Require verified=true/checks3 and actual inactive. Then fresh owner UI/source review, approve only remaining existing Salla files through guarded source-only action, normal refresh and same-case/current-cohort acceptance. Keep real evidence conflicts explicit.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-PUBLISHING-2222 -->
 ## Current checkpoint: Single authorized follow-up publication started after own ready prepublish
 
