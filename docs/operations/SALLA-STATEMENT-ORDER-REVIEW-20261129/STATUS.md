@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-REFRESH-IN-PROGRESS -->
+## Current checkpoint: One normal source and balance refresh running after all eleven source approvals
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, branch codex/salla-statement-source-approval-20261129 remains frozen Bda362aabff18901baa286572cfa658c86999c034; source A22dd6e8b66b7dca4269472f8b86132da061800d5, published M e1dd2ea636df92e8b525662fcf19e4dab50107dd/runtime22f2955. All code/CI/adapter/independent verification evidence remains accepted; one deployment7222228c officially verified3 and own lease closed. Source, backup and evidence branches recoverable, no further source or deployment change.
+
+All11 saved Salla source authorities are confirmed,2 prior+9 new. Private receipts/readbacks preserved and no uncertain POST repeated. Last indeterminate UI state cleared through normal history read. Used the existing provider balances link and clicked تحديث المصادر والأرصدة exactly ONCE. UI now displays disabled جارٍ تحديث المصادر and a status saying the last snapshot remains visible until refresh finishes. Exact start metadata saved privately on D. Previous saved report as_of21:34:16.800077UTC/459 review orders is the stable full comparison cohort. No new count/fee result is accepted yet.
+
+Production changed YES by verified release and owner authority records; this explicit normal refresh is currently RUNNING. No financial transaction, bank, refund confirmation or unrelated source/settings write. Preserve all unrelated files and other publisher's waiting window; do not hand it off while this refresh is still writing. Prior source freshness warnings include unrelated integrations and must not be presented as fixed.
+
+Next safe action: observe this SAME refresh to terminal UI/status, then read saved report as_of and verify it follows all source approvals. If client response times out or is indeterminate, read current refresh status/report before considering another action; never blindly click refresh again. Only after the last data write/recalculation ends, explicitly release the shared publication window to the authorized WhatsApp chat. Then finish read-only exact459-cohort and same statement-case comparison, classify genuine remaining evidence/identity/currency/refund conflicts and record the final handoff. No repeat of any completed publish/prepare/verify.
+
+Repository AMASI-SA/AMASI-SA; frozen task branch codex/salla-statement-source-approval-20261129. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-ALL-SALLA-SOURCE-AUTHORITY-SAVED -->
 ## Current checkpoint: All eleven existing Salla sources have confirmed owner authority; one refresh next
 
