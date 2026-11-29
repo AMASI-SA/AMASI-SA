@@ -56,6 +56,14 @@ errors, including POSIX directory-mode0777 rejection and WinError1314 symlink
 privilege failures. That run is not release acceptance. No release guard was
 weakened; fresh exact-source Linux CI remains required.
 
+The first source candidate's Linux backend preflight passed. Its WhatsApp job
+failed before test collection because adding a stdlib-only test under
+backend/tests to pytest loaded unrelated spreadsheet fixtures requiring
+openpyxl. The workflow now runs the eight metadata cases with unittest,
+followed by the unchanged existing pytest boundary suite. No fixture, product
+dependency or test was removed/skipped; acceptance must run on the corrected
+source, and no obsolete candidate intent may be reused.
+
 Before a production audit, inspect actual live lookup flags and use the
 normal release gates. The prior frozen A/B pair remains unchanged; Production
 has advanced through courier and statement work. This candidate starts above
