@@ -1,0 +1,138 @@
+"""Review an original successful CI artifact against exact source Git objects.
+
+This helper is outside either repository. It never changes source or an intent.
+All run/artifact/digest pins must be supplied from independently inspected CI.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import zipfile
+
+
+parser = argparse.ArgumentParser()
+for name in ("source", "base", "intent", "intent-sha256", "zip", "zip-sha256", "run", "artifact-id", "output"):
+    parser.add_argument("--" + name, required=True)
+args = parser.parse_args()
+for value in (args.source, args.base):
+    assert re.fullmatch(r"[0-9a-f]{40}", value)
+for value in (args.intent_sha256, args.zip_sha256):
+    assert re.fullmatch(r"[0-9a-f]{64}", value)
+assert args.source != args.base
+assert args.run.isdecimal() and args.artifact_id.isdecimal()
+
+root = Path(__file__).resolve().parents[1]
+repo = root / "mezan-orders"
+sys.path[:0] = [str(repo), str(repo / "backend")]
+os.chdir(repo)
+
+from scripts.emergent_deployment_adapter import _git_source_manifest, _git_blob_contents
+from release_protocol_v5 import (
+    BACKEND_RUNTIME_SOURCE_SCOPE, RELEASE_CONTROL_SOURCE_SCOPE,
+    deterministic_release_id, source_manifest_summary,
+)
+from frontend_build_identity import _canonical_source_tree_sha256
+
+
+def git(*parts):
+    return subprocess.check_output(["git", *parts])
+
+
+def github_json(endpoint):
+    return json.loads(subprocess.check_output(["gh", "api", endpoint]))
+
+
+run = github_json("repos/AMASI-SA/AMASI-SA/actions/runs/" + args.run)
+assert run["head_sha"] == args.source
+assert run["status"] == "completed" and run["conclusion"] == "success"
+assert run["event"] == "workflow_dispatch"
+assert run["path"] == ".github/workflows/mezan-production-release.yml"
+artifact = github_json("repos/AMASI-SA/AMASI-SA/actions/artifacts/" + args.artifact_id)
+assert artifact["name"] == "release-v5-reviewed-intent-candidate"
+assert artifact["expired"] is False
+assert artifact["workflow_run"]["id"] == int(args.run)
+assert artifact["workflow_run"]["head_sha"] == args.source
+archive = Path(args.zip).read_bytes()
+assert len(archive) == artifact["size_in_bytes"]
+assert hashlib.sha256(archive).hexdigest() == args.zip_sha256
+if artifact.get("digest"):
+    assert artifact["digest"] == "sha256:" + args.zip_sha256
+raw = Path(args.intent).read_bytes()
+assert hashlib.sha256(raw).hexdigest() == args.intent_sha256
+with zipfile.ZipFile(args.zip) as zipped:
+    assert zipped.namelist() == ["release-intent-v5.json"]
+    assert zipped.read("release-intent-v5.json") == raw
+
+intent = json.loads(raw)
+assert intent["schema_version"] == 2 and intent["protocol_version"] == 5
+assert intent["source_git_sha"] == args.source
+assert intent["source_base_git_sha"] == args.base
+assert intent["branch"] == "hotfix/prod-snap-meta-final"
+assert intent["client_environment"] == {"REACT_APP_BACKEND_URL": {"present": True, "value": "https://mezansalla.com"}}
+assert git("rev-parse", "HEAD").decode().strip() == args.source
+assert not git("status", "--porcelain", "--untracked-files=normal")
+assert git("rev-parse", args.source + "^").decode().strip() == args.base
+assert not git("rev-list", "--full-history", args.base + ".." + args.source, "--", "release/release-intent-v5.json")
+for field, scope in (("backend_runtime_source", BACKEND_RUNTIME_SOURCE_SCOPE),
+                     ("release_control_source", RELEASE_CONTROL_SOURCE_SCOPE)):
+    derived = _git_source_manifest(scope=scope, source_git_sha=args.source, source_base_git_sha=args.base)
+    assert derived == intent[field], field
+    identity_source = derived if field == "backend_runtime_source" else source_manifest_summary(derived, expected_scope=scope, label=field)
+    assert identity_source == intent["runtime_identity"][field]
+
+tree = git("ls-tree", "-rz", "--full-tree", args.source, "--", "frontend")
+entries = []
+for record in tree.split(b"\0"):
+    if not record:
+        continue
+    metadata, name = record.split(b"\t", 1)
+    mode, kind, blob = metadata.decode("ascii").split()
+    assert mode in ("100644", "100755") and kind == "blob"
+    relative = name.decode("utf-8")
+    assert relative.startswith("frontend/")
+    entries.append((relative[len("frontend/"):], mode, blob))
+contents = _git_blob_contents([entry[2] for entry in entries])
+files = []
+for name, mode, blob in entries:
+    content = contents[blob]
+    assert hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest() == blob
+    files.append({"path": name, "mode": mode, "git_blob": blob,
+                  "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()})
+files.sort(key=lambda row: row["path"])
+frontend = {
+    "scope": "git_head_frontend_tree_v1",
+    "git_tree_oid": git("rev-parse", args.source + ":frontend").decode().strip(),
+    "file_count": len(files), "files": files,
+    "tree_sha256": _canonical_source_tree_sha256(files),
+}
+assert frontend == intent["frontend_source"]
+backend_records = {row["path"]: row for row in intent["backend_runtime_source"]["files"]}
+for name, digest in intent["critical_file_hashes"].items():
+    assert backend_records[name]["sha256"] == digest
+identity = intent["runtime_identity"]
+for field in ("source_git_sha", "source_base_git_sha", "branch", "critical_file_hashes",
+              "frontend_build", "frontend_reproducibility"):
+    assert identity[field] == intent[field], field
+assert deterministic_release_id(identity) == identity["release_id"]
+result = {
+    "source_a": args.source, "source_base_j": args.base,
+    "runtime_release_id": identity["release_id"],
+    "original_ci_run": int(args.run), "original_artifact_id": int(args.artifact_id),
+    "original_artifact_zip_sha256": args.zip_sha256,
+    "original_run_and_artifact_exact_source_success": True,
+    "raw_intent_sha256": args.intent_sha256, "raw_intent_bytes": len(raw),
+    "backend_records": intent["backend_runtime_source"]["file_count"],
+    "frontend_records": frontend["file_count"],
+    "control_records": intent["release_control_source"]["file_count"],
+    "all_git_blob_mode_size_sha256_and_derived_manifests_match": True,
+    "critical_hash_count": len(intent["critical_file_hashes"]),
+    "critical_hashes_match": True, "deterministic_identity_rederived": True,
+    "full_history_intent_paths_empty": True, "source_clean": True,
+    "intent_only_b_created": False, "production_changed": False,
+}
+Path(args.output).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(result, indent=2))
