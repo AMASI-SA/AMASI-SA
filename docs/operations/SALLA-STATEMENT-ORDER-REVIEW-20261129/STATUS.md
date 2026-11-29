@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-ALL-SALLA-SOURCE-AUTHORITY-SAVED -->
+## Current checkpoint: All eleven existing Salla sources have confirmed owner authority; one refresh next
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. Frozen source branch codex/salla-statement-source-approval-20261129 at Bda362aabff18901baa286572cfa658c86999c034; A22dd6e8b66b7dca4269472f8b86132da061800d5, published M e1dd2ea636df92e8b525662fcf19e4dab50107dd/runtime22f2955 unchanged. Exact source and intent remain immutable; source/backup/evidence branches recoverable. All prior code/CI/adapter evidence passed, and the one2222 publication officially verified3/exit0/910.628s with actual inactive status. Never repeat its release steps.
+
+Completed the authorized source-authority stage for ALL11 existing saved Salla documents: two earlier confirmed legacy approvals preserved, nine further guarded owner source approvals performed exactly once each. Three new approvals returned the positive saved receipt; six had an indeterminate UI response, and a fresh visible review explicitly proved payment_proof_approval.approved=true before proceeding. No uncertain POST was repeated. Private receipts/readbacks/progress with exact source references and timestamps are durable on D; none go into GitHub. The previously stale source case now saved successfully on the stable document token. Large-file/read-response latency remains a real UI limitation: some30-second POST responses timed out after saving, resolved through fresh readback; do not claim every source response was fast or a timeout means failure. No financial transaction, refund or bank confirmation was clicked; no money movement was executed. Source approval alone does not recalculate the saved financial report.
+
+The complete pre-remaining-approval cohort is459 unique orders/58 pages/as_of21:34:16.800077UTC, saved privately with all reason groups. No report refresh by this task yet, so recognition/fee/count effects remain unverified. Do not claim all original509 orders or all current reviews resolved. Uploaded evidence coverage, aliases, split shares and genuine conflicts must be assessed against the refreshed report. All unrelated source/settings and466 shared untracked paths preserved; own release lease is closed, other publisher is waiting for a release-window handoff after our last data write/recalculation. Production changed YES by the already verified deployment and owner source-authority records; financial matching acceptance remains pending.
+
+Next safe action: clear the last indeterminate UI panel through an ordinary history read, navigate through the existing provider balances link, perform ONE normal explicit source/balance refresh, follow it to completion/readback and verify a new report as_of after all source approvals. Then hand the shared-source publication window to the authorized WhatsApp chat and continue read-only exact-cohort/case comparison. Retain real currency/identity/refund/uncovered exceptions, never invent payments, wallet shares, FX or fees. If refresh outcome is uncertain, read its status/saved report before considering another action.
+
+Repository AMASI-SA/AMASI-SA; task branch codex/salla-statement-source-approval-20261129/source22dd6e8b66b7dca4269472f8b86132da061800d5/intentda362aabff18901baa286572cfa658c86999c034. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-OFFICIAL-VERIFIED-2222 -->
 ## Current checkpoint: Official three probes passed and matching own lease closed
 
