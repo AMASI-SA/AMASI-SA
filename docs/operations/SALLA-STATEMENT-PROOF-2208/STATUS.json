@@ -134,9 +134,27 @@
     },
     "merge_push_ci": "Exact M Production-push Mezan Release Readiness46277190955, Security Gate46277191014 and CodeQL46277190960 all SUCCESS. M is tree-equivalent to fully tested B.",
     "rehearsal_evidence": "docs/operations/SALLA-STATEMENT-PROOF-2208/REHEARSAL.json",
-    "rehearsal": "Actual /app/frontend yarn build exit0 in93.537s; exact reviewed identity/source/artifacts and isolated package boundaries verified, tracked clean, guard inactive. Outputs remain ignored/untracked. Shared rehearsal host observed Node24.19.0; historic/actual Cloud Build host is not inferred from this."
+    "rehearsal": "Actual /app/frontend yarn build exit0 in93.537s; exact reviewed identity/source/artifacts and isolated package boundaries verified, tracked clean, guard inactive. Outputs remain ignored/untracked. Shared rehearsal host observed Node24.19.0; historic/actual Cloud Build host is not inferred from this.",
+    "official_verification": {
+      "state": "RUNNING",
+      "command": "python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "started_at_utc": "2026-11-29T18:10:47.805011+00:00",
+      "proof_file": "/app/.release-preserved/SALLA-STATEMENT-PROOF-2208/verify-12ef59-20261129T181047805011.json",
+      "ownership_precheck": "Actual /app matching active own actor and exact M checked immediately before verifier; HEAD unchanged. No new prepare or publish.",
+      "public_files_per_round": 382,
+      "acceptance": "Pending complete official three-round result. Do not interrupt or run another verify/status against its operation lock."
+    },
+    "read_only_statement_smoke": {
+      "result": "Authenticated Production statement history and existing review loaded successfully after deployment.",
+      "observed_reasons": [
+        "Original payment party or currency does not match saved order",
+        "Independent payment/refund record requires review before any further financial effect"
+      ],
+      "limits": "History is saved prior matching metadata. This smoke is not proof all unmatched rows were corrected or that every live row shares the demonstrated projection bug. No original customer/order/payment identifiers or monetary values retained.",
+      "actions": "GET history/review and local pagination only. No upload, confirm, sync, backfill, bank posting or financial write."
+    }
   },
-  "next_safe_action": "Do not publish again. Run official production_release_guard.py verify --url https://mezansalla.com on actual /app for this matching own lease. Require3 consecutive exact intended identity/source/critical/frontend/artifact and canonical/cache-busted metadata JSON bytes/MIME checks. Successful verify closes only matching lease; then require status active:false, read-only statement UI smoke and final durable handoff. Retain runtime-log limitation; no financial/provider/statement writes.",
+  "next_safe_action": "Official verify is already running on actual /app, started18:10:47UTC. Read its eventual result; do not republish, prepare again or duplicate verifier. Require exact A/M/runtime, verified:true/checks3 and final guard active:false; preserve result then final durable handoff. Review UI smoke already passed read-only; limits remain documented.",
   "resume_observation": {
     "observed_at_utc": "2026-11-29T17:41:23.844162+00:00",
     "canonical_remote_verified": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
