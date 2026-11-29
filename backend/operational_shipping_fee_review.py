@@ -8,7 +8,7 @@ support the base delivery cost. Any applicable delivery policy must agree.
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 
-from operational_delivery_evidence import STATUS_BASIS, _instant, _text, delivery_time_matches, status_delivery
+from operational_delivery_evidence import STATUS_BASIS, STATUS_SCHEMA, _instant, _text, delivery_time_matches, status_delivery
 from operational_delivery_confirmation import BASIS as OWNER_DELIVERY_BASIS
 from operational_issue_index import append_issue, update_issue
 
@@ -282,6 +282,37 @@ def courier_issue(out, code, raw, source, *, carrier=None, event=None, setup=Non
         append_issue(out, entry)
 
 
+def _contract_delivery(event, carrier):
+    return (carrier and carrier.get("kind") == "courier"
+            and carrier.get("id") == event.get("party_id") and carrier.get("contract_id")
+            and carrier.get("payment_mode") != "prepaid"
+            and event.get("schema") in (STATUS_SCHEMA, "operational_delivery_event_v1"))
+
+
+def _independent_delivery_payment(event, carrier, movement):
+    return (_contract_delivery(event, carrier)
+            and movement.get("settlement_scope") in (None, "account")
+            and not any(movement.get(key) for key in
+                        ("order_id", "order_number", "shipment_id", "waybill", "obligation_id")))
+
+
+def payment_holds_delivery(event, carrier, movement, allocations, payable_ids, checked=iter):
+    """Check pooled movements after the caller has ruled out exact allocations."""
+    if movement.get("kind") != "payment":
+        return True
+    try:
+        independent = _independent_delivery_payment(event, carrier, movement)
+        if not allocations:
+            return not independent or amount(movement["amount"]) <= 0
+        allocated = sum((amount(row["amount"]) for row in checked(allocations)), Decimal(0))
+        paid = amount(movement["amount"])
+        if allocated != paid and not (independent and allocated < paid):
+            return True
+        return any(row.get("obligation_id") not in payable_ids for row in checked(allocations))
+    except (ValueError, ArithmeticError, TypeError, KeyError):
+        return True
+
+
 def hold_prior_courier_event(state, event, carrier):
     if not state or not event or event["party_type"] != "courier":
         return False
@@ -314,12 +345,7 @@ def hold_prior_courier_event(state, event, carrier):
         # comparing it with the unrelated customer currency.
         if fee_currency is not None and movement.get("currency") != fee_currency:
             continue
-        try:
-            if (movement.get("kind") != "payment" or not allocations
-                    or sum((amount(row["amount"]) for row in allocations), Decimal(0)) != amount(movement["amount"])
-                    or any(row.get("obligation_id") not in payable_ids for row in allocations)):
-                return True
-        except (ValueError, ArithmeticError, TypeError, KeyError):
+        if payment_holds_delivery(event, carrier, movement, allocations, payable_ids):
             return True
     return False
 
@@ -342,7 +368,10 @@ async def hold_native_fee_overlaps(db, owner, out, state, *, max_rows):
                                  for part in carrier.get("fee_components", []))
         if has_fee:
             new_fees.append(order)
-    candidates = out.get("historical_fee_candidates", []) + [order["delivery_event"] for order in new_fees]
+    candidates = list(out.get("historical_fee_candidates", []))
+    for order in new_fees:
+        event = order["delivery_event"]
+        candidates.append({**event, "contract_delivery_accrual": bool(_contract_delivery(event, order["carrier"]))})
     if not candidates:
         return
     conflicts = await native_conflicts(db, owner, candidates, max_rows=max_rows)

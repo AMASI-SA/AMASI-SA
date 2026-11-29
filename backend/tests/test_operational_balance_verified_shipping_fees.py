@@ -370,9 +370,10 @@ def test_courier_payout_overlap_holds_new_fee_without_rewriting_settlements(allo
         'kind':'payment', 'direction':'outgoing', 'amount':'10.00',
         'allocations':[] if allocation is None else [{'obligation_id':allocation, 'amount':'10.00'}]}]
     result=calculated(courier_data(), prior)
-    assert fee_total(result)==0
+    assert fee_total(result) == (12 if allocation is None else 0)
     assert result['movements']==prior['movements'] and result['openings']==prior['openings']
-    assert any(i['code']=='courier_fee_historical_review_required' for i in result['engine']['issues'])
+    assert any(i['code']=='courier_fee_historical_review_required' for i in result['engine']['issues']) == (allocation is not None)
+    assert calculated(courier_data(), result) == result
 
 
 def test_courier_payment_allocated_to_opening_does_not_hide_new_poststart_fee():

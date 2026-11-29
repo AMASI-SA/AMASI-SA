@@ -98,7 +98,7 @@ export default function BalanceAutomationSettings({ context }) {
   const value = saved?.key === key ? saved.value : null;
   return <section className="panel sheet" aria-label="جدولة الأرصدة التلقائية">
     <h2>جدولة الأرصدة التلقائية</h2>
-    <p>تعمل كل ساعتين بعد تفعيلها، حتى عند إغلاق المتصفح. فتح الكشوف يقرأ الأرصدة المحفوظة فقط.</p>
+    <p>بعد التفعيل تُجمع إشعارات توصيل iMile وسمسا وأرامكس في دفعة احتساب خلال بضع دقائق، مع احتساب دوري كل ساعتين عند عدم وجود إشعارات. فتح الكشوف يقرأ الأرصدة المحفوظة فقط.</p>
     {value && <>
       <p><strong>{value.enabled ? 'الجدولة مفعّلة' : 'الجدولة متوقفة'}</strong></p>
       <p>المحاولة التالية: {showTime(value.next_due_at)} · آخر محاولة: {showTime(value.last_attempt_at)}</p>

@@ -255,15 +255,12 @@ def test_legacy_aggregate_courier_base_is_not_charged_again():
 
 
 @pytest.mark.parametrize("payout_allocation,should_accrue", [
-    ("unallocated", False),
+    ("unallocated", True),
+    ("this_order", False),
     ("settled_previous_invoice", True),
 ])
 def test_canonical_payout_guard_preserves_existing_company_settlements(payout_allocation, should_accrue):
-    """An unallocated company payment may be an advance for a new order.
-
-    Only an explicitly allocated old payable can be excluded from the
-    candidate's own fee. The earlier movement itself is never changed.
-    """
+    """Only a settlement linked to this obligation can overlap its new fee."""
     from test_operational_balance_sources import HardBoundaryDB, run
     from test_operational_balance_source_fixes import shipping_data
     from operational_balance_sources import collect_sources
@@ -305,6 +302,8 @@ def test_canonical_payout_guard_preserves_existing_company_settlements(payout_al
         "settlement_scope": "account" if payout_allocation == "unallocated" else "payable",
         "occurred_at": "2026-11-20T00:00:00+00:00",
     }]
+    if payout_allocation == "this_order":
+        previous["movements"][0]["allocations"] = [{"obligation_id": "shipping:100:base_shipping", "amount": "35.00"}]
     originals = deepcopy(previous["movements"])
     sources = run(collect_sources(
         HardBoundaryDB(data), "owner", START, OBSERVED,

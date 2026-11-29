@@ -306,7 +306,7 @@ def test_new_delivery_freezes_contract_currency_and_keeps_foreign_cod_separate()
 
 
 @pytest.mark.parametrize("paid_currency,opening_currency,held", [
-    ("SAR", None, True), ("SAR", "KWD", True), ("KWD", None, False), ("SAR", "SAR", False)])
+    ("SAR", None, False), ("SAR", "KWD", True), ("KWD", None, False), ("SAR", "SAR", False)])
 def test_mixed_currency_payout_guard_checks_the_fee_and_its_payables(paid_currency, opening_currency, held):
     prior = initial()
     allocations = []
@@ -407,7 +407,7 @@ def test_sar_return_quote_accepts_legacy_domestic_evidence_and_rejects_explicit_
 
 @pytest.mark.parametrize("old_currency", ["KWD", "SAR"])
 @pytest.mark.parametrize("hold", ["pooled", "native"])
-def test_delivery_hold_removes_only_open_shipping_forecast_and_replays(monkeypatch, old_currency, hold):
+def test_delivery_with_prior_payout_or_native_conflict_replays(monkeypatch, old_currency, hold):
     prior = old_estimate() if old_currency == "KWD" else reconcile(
         initial(), foreign_order_sources(cod=True, percent="0"), NOW)
     if hold == "pooled":
@@ -422,15 +422,18 @@ def test_delivery_hold_removes_only_open_shipping_forecast_and_replays(monkeypat
         return foreign_order_sources(cod=True, percent="0", delivered=True, operational_state=state)
     result = reconcile(prior, read(prior), NOW)
     obs = result["engine"]["obligations"]
-    assert key not in obs
     if hold == "native":
+        assert key not in obs and key not in result["engine"]["facts"]
         # An empty old KWD payable would itself reject a later SAR review,
         # independently of the separately reported native conflict.
         from operational_historical_shipping_fee import review
         preview = foreign_order_sources(delivered=True, operational_state=result, historical_fee_order="10")
         candidate, = preview["historical_fee_candidates"]
         assert not review(result, candidate)[2]
-    assert key not in result["engine"]["facts"] and result["engine"]["facts"]["delivery_event:100"]["currency"] == "KWD"
+    else:
+        assert (obs[key]["confirmed"], obs[key]["currency"]) == ("17.25", "SAR")
+        assert result["engine"]["facts"][key]["currency"] == "SAR"
+    assert result["engine"]["facts"]["delivery_event:100"]["currency"] == "KWD"
     assert (obs["cod:100"]["confirmed"], obs["cod:100"]["currency"]) == ("100.00", "KWD")
     assert result["movements"] == prior["movements"] and result["openings"] == prior["openings"]
     assert reconcile(result, read(result), NOW) == result
