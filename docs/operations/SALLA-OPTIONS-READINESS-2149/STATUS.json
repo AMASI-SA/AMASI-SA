@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T19:06:24.071796+00:00",
+  "recorded_at_utc": "2026-11-29T19:16:33.787305+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-options-readiness-2149-20261129",
   "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
@@ -12,7 +12,8 @@
   "observations": {
     "production_connection_ui": "Connected/active. Stored claims include orders.read_write and products.read_write, omit payments.read, shipping.read/write and metadata.read. This alone is not proof of a live provider403.",
     "shipping_scope_correction": "Existing _scope accepts read/read_write alternatives; a broader shipping write grant is not required by the local reader. Estimate endpoint is distinct from active company listing; no scope widening or reader rewrite performed.",
-    "partner_portal": "Owner signed in locally and explicitly approved exactly payments.read and metadata.read at action time. Update Scopes clicked once; after deliberate page reload the same six prior selections plus those two reads persisted (8/24). No new write selection."
+    "partner_portal": "Owner signed in locally and explicitly approved exactly payments.read and metadata.read at action time. Update Scopes clicked once; after deliberate page reload the same six prior selections plus those two reads persisted (8/24). No new write selection.",
+    "earlier_review_note": "Prior notes asked the owner to contact developer support directly. No support email was sent. The newly submitted update now shows successful submission and the current under-review banner."
   },
   "invariants": [
     "No source changes in shared /app or other release lease",
@@ -31,10 +32,11 @@
     "diff_check": "exit0",
     "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
     "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
-    "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)"
+    "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)",
+    "frontend_tests": "Not run yet; frontend source preserved as explicit WIP. Backend15+15 remains the latest actual local test; no UI runtime pass or production readiness claimed."
   },
   "production_changed": true,
-  "next_safe_action": "Complete manual Salla settings UI and contract tests, include diagnostic in existing assisted CI, review and checkpoint. Separately inspect normal owner reauthorization and verify real GET results. No real order, send, sync or disabled shipping-control bypass. Finish standard governed review before any Mezan publication.",
+  "next_safe_action": "Implement and verify owner-approved historical payment discovery/selection without relying on payments.read, preserving exact tenant and new unpaid order semantics. Resolve diagnostic cancellation risk; run focused and affected tests, checkpoint and normal review. Keep WIP out of Production; do not repeat successful Partners submission or earlier statement deployment.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -49,16 +51,28 @@
     "existing_scope_selections_preserved": true,
     "update_scopes_clicked": true,
     "applied": true,
-    "next_ui_action": "Inspect normal Mezan reconnect flow and actual merchant consent. Scope saving does not prove merchant-token grant or published-app review completion. Shipping controls remain platform-disabled; never bypass them.",
+    "next_ui_action": "Wait for actual Salla approval; do not resubmit or revoke the submitted request. Merchant reconnect was deferred at owner direction; no merchant token grant proved.",
     "persisted_after_reload": true,
-    "installed_token_updated": "unverified"
+    "installed_token_updated": "unverified",
+    "review_submission": "confirmed successful",
+    "review_submission_origin": "Salla Partners Portal accounting application, not merchant dashboard",
+    "review_submission_description": "Arabic and English descriptions restricted to adding payments.read and metadata.read, preserving existing scopes and requesting no additional write access.",
+    "review_result_observed": [
+      "Request sent successfully",
+      "Application under review; Salla team will notify the owner by email"
+    ],
+    "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "WIP: verified backend diagnostic; frontend, real-token proof and release remain incomplete",
+  "checkpoint_kind": "WIP: Partners update submitted; manual diagnostic UI source not yet verified; owner-approved historical payment source newly authorized",
   "changed_files": [
     "backend/salla_integration/readiness.py",
     "backend/salla_integration/routes.py",
     "backend/tests/test_salla_order_creation_option_readiness.py",
-    "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json"
+    "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json",
+    "frontend/src/components/SallaOptionReadiness.jsx",
+    "frontend/src/components/SallaOptionReadiness.test.jsx",
+    "frontend/src/pages/SallaIntegration.jsx",
+    ".github/workflows/salla-assisted-order-synthetic.yml"
   ],
   "completed_behavior": "New owner-only GET /api/salla/options-readiness uses the existing Mezan OAuth client for three fixed list reads. Returns only bounded count/verdict/claims, no raw records, private no-store. Never enables order creation or treats stored claims/empty lists as proof of eligible options.",
   "production_change_kind": "Salla Partners application read-scope configuration only, observed persisted after reload. No Mezan source/runtime deployment, live merchant-token grant proof, order, customer send or financial mutation.",
@@ -69,5 +83,23 @@
     "source_ci": "not yet run",
     "release_guard": "not accessed; no lease or shared /app change",
     "deployment": "none for this task"
-  }
+  },
+  "historical_payment_direction": {
+    "authorized": true,
+    "owner_statement": "Owner explicitly confirmed methods used on prior store orders are currently active and requested using that history.",
+    "existing_behavior": "Order mapper/sync already retain payment_method and payment.method. Official POST orders requires orders.read_write; payments.read lists current methods and is not a separate creation prerequisite.",
+    "implementation": "not yet changed",
+    "requirements": [
+      "Read only authenticated owner merchant history; no cross-owner fallback or guessed gateway mapping.",
+      "Record owner-confirmed method provenance distinctly from current Salla list verification.",
+      "Never reuse prior payment status, paid amount or checkout link for a new order.",
+      "Preserve customer confirmation, one-attempt creation and bank receipt/staff review rules."
+    ]
+  },
+  "incomplete_and_risks": [
+    "Pending Salla approval and normal merchant reauthorization for the two added reads.",
+    "New historical payment policy needs tenant-specific owner approval provenance, source/runtime tests and review before activation.",
+    "Backend diagnostic deadline currently wraps the refreshing OAuth client: verify cancellation cannot interrupt single-use token rotation before shipping; not release-ready.",
+    "No Mezan CI/PR/release rehearsal/lease/deployment for this task yet."
+  ]
 }
