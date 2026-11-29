@@ -29,9 +29,19 @@ def verified_tiktok_reporting_rows(
     for row in rows:
         account = str(row.get("ad_account_id") or "")
         report_day = str(row.get("date") or "")
-        if account not in unique_ids or not start <= report_day <= end:
+        if account not in unique_ids:
             continue
         pair = (account, report_day)
+        try:
+            canonical_day = date.fromisoformat(report_day).isoformat()
+        except ValueError:
+            invalid_pairs.add(pair)
+            continue
+        if canonical_day != report_day:
+            invalid_pairs.add(pair)
+            continue
+        if not start <= report_day <= end:
+            continue
         if pair in observed_pairs or pair in invalid_pairs:
             duplicate_pairs.add(pair)
         proof = row.get("source_close_proof")
