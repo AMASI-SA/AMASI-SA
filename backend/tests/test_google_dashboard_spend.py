@@ -115,6 +115,16 @@ async def test_native_google_agrees_across_surfaces_with_provisional_snapchat(
         await db[collection].insert_one({
             "user_id": OWNER, "provider": provider + "_ads", "ad_account_id": account,
             "date": DAY, "spend_native": amount, "spend_sar": amount, "currency_native": "SAR",
+            **({"account_timezone": "Asia/Riyadh",
+                "source_mode": "tiktok_marketing_reporting_v2",
+                "observed_at": DAY + "T12:00:00+00:00",
+                "source_close_proof": close_proof(
+                    account_id=account, business_date=DAY, timezone="Asia/Riyadh", currency="SAR",
+                    spend=amount, provider_row_count=1, complete_response=True,
+                    explicit_spend_present=True, identity_proven=True,
+                    source_mode="tiktok_marketing_reporting_v2",
+                    observed_at=DAY + "T12:00:00+00:00",
+                )} if provider == "tiktok" else {}),
         })
     hour = local_hour_start_utc(date.fromisoformat(DAY), 1, "Asia/Riyadh").isoformat(timespec="seconds")
     await db.mezan_ads_platform_hourly_v2.insert_many([
@@ -136,7 +146,7 @@ async def test_native_google_agrees_across_surfaces_with_provisional_snapchat(
     assert card["spend_quality"]["provisional"] is True
     assert ads["providers"]["snapchat"]["amount_available"] is True
     assert ads["providers"]["snapchat"]["platform_reported_metrics_complete"] is False
-    assert ads["bank_commissions"]["google_account_allocation"] == "not_available"
+    assert ads["bank_commissions"]["google_account_allocation"] == "native_account_day"
     assert COLLECTION in ads["source_contract"]["google"]
     synchronous = build_salla_ads_executive_breakdown([], ads)
     cooperative = await build_salla_ads_executive_breakdown_cooperative([], ads)

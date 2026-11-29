@@ -873,7 +873,15 @@ def _dashboard_bank_commissions(
     spend_native: float,
 ) -> dict[str, Any]:
     base_spend_sar = round(float(cost.get("base_spend_sar") or 0), 2)
-    commission_sar = round(float(cost.get("commission_sar") or 0), 2)
+    raw_fee = cost.get("commission_sar")
+    coverage = dict(cost.get("cost_coverage") or {})
+    fee_complete = (
+        isinstance(raw_fee, (int, float)) and not isinstance(raw_fee, bool)
+        and isfinite(raw_fee) and raw_fee >= 0
+        and coverage.get("complete") is True
+        and coverage.get("bank_commission_complete") is not False
+    )
+    commission_sar = round(float(raw_fee), 2) if fee_complete else None
     applies = cost.get("apply_bank_commission") is True
     account_row = {
         "provider": "snapchat_ads",
@@ -895,16 +903,20 @@ def _dashboard_bank_commissions(
         "native_spend_complete": True,
         "source_rows": 1,
         "bank_commission_fee_sar": commission_sar,
+        "bank_commission_complete": fee_complete,
         "source_mode": "mezan2_ad_account_cost_settings_v1",
     }
     return {
         "accounts": [account_row],
         "total_fee_sar": commission_sar,
-        "fee_subject_spend_sar": base_spend_sar if applies else 0.0,
+        "fee_subject_spend_sar": (
+            cost.get("fee_subject_spend_sar", base_spend_sar if applies else 0.0)
+        ),
         "total_effective_spend_sar": base_spend_sar,
         "coverage": {
-            **dict(cost.get("cost_coverage") or {}),
-            "complete": True,
+            **coverage,
+            "complete": fee_complete,
+            "bank_commission_complete": fee_complete,
             "legacy_ads_currency_settings_read": False,
             "accounting_write_reached": False,
             "qoyod_write_reached": False,
@@ -1134,6 +1146,11 @@ async def _load_snapchat_v2_single_account_dashboard_spend(
             user_id=str(user_id),
             account=account,
             spend_native=total_native,
+            daily_spend=[
+                (str(projection.get("report_date") or ""),
+                 float(projection.get("base_spend_native") or 0))
+                for projection in projections
+            ],
         )
         exchange_rate = float(cost.get("exchange_rate_to_sar") or 0) or None
     except Exception:  # noqa: BLE001 - fail closed on unresolved FX

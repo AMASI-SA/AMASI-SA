@@ -9,7 +9,8 @@ jest.mock('../services/providerStatementAccess', () => ({ getProviderStatementAc
 const employee = { id: 'employee', name: 'هلال', account: { user_id: 'staff' } };
 const current = { employee_id: 'employee', user: { id: 'staff', name: 'هلال' },
     access: { mode: 'none', providers: [], policy_version: 3, page_revision: 5, session_scope: 'a'.repeat(64), enabled: false },
-    providers: [{ id: 'tabby', name: 'تابي' }, { id: 'tamara', name: 'تمارا' }, { id: 'salla', name: 'سلة' }] };
+    providers: [{ id: 'tabby', name: 'تابي' }, { id: 'tamara', name: 'تمارا' }, { id: 'salla', name: 'سلة' },
+        { id: 'emkan', name: 'إمكان' }, { id: 'paypal', name: 'باي بال' }] };
 const saved = (mode = 'write', providers = ['tabby']) => ({ ...current,
     access: { ...current.access, mode, providers, enabled: true, policy_version: 4, page_revision: 6 } });
 const deferred = () => { let resolve; const promise = new Promise(yes => { resolve = yes; }); return { promise, resolve }; };
@@ -33,6 +34,49 @@ async function render(props = {}) {
 async function mode(value) { await act(async () => { const el = host.querySelector('select'); el.value = value; el.dispatchEvent(new Event('change', { bubbles: true })); }); }
 async function pick() { await act(async () => host.querySelector('input[aria-label="تابي"]').click()); }
 async function submit() { await act(async () => host.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))); }
+
+test('loads all five payment-platform choices without changing the employee grant', async () => {
+    await render();
+    expect(host.querySelector('form')).not.toBeNull();
+    expect([...host.querySelectorAll('input[type="checkbox"]')].map(input => input.getAttribute('aria-label')))
+        .toEqual(['تابي', 'تمارا', 'سلة', 'إمكان', 'باي بال']);
+    expect([...host.querySelectorAll('input[type="checkbox"]')].every(input => !input.checked)).toBe(true);
+    expect(host.querySelector('select').value).toBe('none');
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(saveProviderStatementAccess).not.toHaveBeenCalled();
+});
+
+test.each([
+    ['read', ['emkan'], ['إمكان']],
+    ['write', ['paypal'], ['باي بال']],
+    ['write', ['emkan', 'paypal'], ['إمكان', 'باي بال']],
+])('reopens saved %s access for %j with the same selections and no repeated save', async (accessMode, providers, labels) => {
+    const persisted = saved(accessMode, providers);
+    saveProviderStatementAccess.mockResolvedValue(persisted);
+    const onSaved = await render();
+    await mode(accessMode);
+    for (const label of labels) {
+        await act(async () => host.querySelector(`input[aria-label="${label}"]`).click());
+    }
+    await submit();
+    expect(saveProviderStatementAccess).toHaveBeenCalledTimes(1);
+    expect(saveProviderStatementAccess).toHaveBeenCalledWith('employee', {
+        mode: accessMode, providers, expected_policy_version: 3,
+        expected_page_revision: 5, expected_session_scope: 'a'.repeat(64),
+    }, expect.any(AbortSignal));
+    expect(onSaved).toHaveBeenCalledTimes(1);
+
+    await act(async () => root.render(null));
+    getProviderStatementAccess.mockResolvedValue(persisted);
+    await render();
+    expect(getProviderStatementAccess).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('select').value).toBe(accessMode);
+    expect([...host.querySelectorAll('input[type="checkbox"]')]
+        .filter(input => input.checked).map(input => input.getAttribute('aria-label'))).toEqual(labels);
+    expect(host.querySelectorAll('input[type="checkbox"]').length).toBe(5);
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    expect(saveProviderStatementAccess).toHaveBeenCalledTimes(1);
+});
 
 test('saves only selected platforms and observed revisions, with no financial confirmation option', async () => {
     saveProviderStatementAccess.mockResolvedValue(saved());
