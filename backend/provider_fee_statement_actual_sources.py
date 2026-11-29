@@ -1,7 +1,8 @@
 """Read accepted per-order operational fees without refreshing or posting.
 
 An indexed existence check keeps average-only imports out of the larger
-financial snapshot read. When accepted events exist, both the input and the
+financial snapshot read. A compact event count preserves this check when new
+statement-principal events are packed. Both the input and the
 completed calculation must belong to the cache's exact owner revision.
 """
 from datetime import datetime, timezone
@@ -61,8 +62,11 @@ async def load_operational_statement_fee_index(db, owner, order_numbers, *, sour
             return rejected("provider_statement_fee_source_invalid")
         if expected.get("status") != "active":
             return {}
-        present = await db[STATES].find_one({**query, "revision": expected["revision"],
-            "provider_statement_reconciliation.events": {"$exists": True, "$ne": {}}}, HEADER_PROJECTION)
+        present = await db[STATES].find_one({**query, "revision": expected["revision"], "$or": [
+            {"provider_statement_reconciliation.events": {"$exists": True, "$ne": {}}},
+            {"engine.provider_fee_inputs.statement_payment_events": {"$exists": True, "$ne": {}}},
+            {"engine.statement_payment_fee_event_count": {"$gt": 0}},
+        ]}, HEADER_PROJECTION)
         if present is None:
             # An empty event set and a concurrently changed revision are
             # different results. Check the latter before allowing estimates.
@@ -76,8 +80,10 @@ async def load_operational_statement_fee_index(db, owner, order_numbers, *, sour
         state = await read_financial_position_state(db, owner)
         if not _header_valid(state, owner) or _binding(state) != _binding(expected):
             return rejected("provider_statement_fee_source_changed")
-        reconciliation = state.get("provider_statement_reconciliation")
-        if not isinstance(reconciliation, dict) or not isinstance(reconciliation.get("events"), dict):
+        reconciliation = state.get("provider_statement_reconciliation") or {}
+        proved = (state.get('engine', {}).get('provider_fee_inputs') or {}).get('statement_payment_events') or {}
+        if (not isinstance(reconciliation, dict) or not isinstance(reconciliation.get("events", {}), dict)
+                or not isinstance(proved, dict)):
             return rejected("provider_statement_fee_source_invalid")
         result = await prepare_in_thread(build_operational_statement_fee_index,
             owner, state, numbers, accepted_as_of=accepted_as_of)

@@ -85,6 +85,11 @@ class ProviderOrders:
         entry.update(currency=row["native_currency"], balance_currency=row["currency"],
                      reference=page.get("transaction_reference") or payment.get("order_page_reference") or payment.get("reference")
                                or payment.get("transaction_reference"))
+        if row.get('recognition_basis') == 'statement_order_created_at':
+            entry['recognition_basis'] = row['recognition_basis']
+            entry['statement_sources'] = [{key: source.get(key) for key in
+                ('statement_id', 'statement_date', 'event_date', 'file_received_at')}
+                for source in row.get('statement_sources', [])]
         if row["paid_proven"]:
             entry["paid"] = money(amount if row["native_currency"] == row["currency"] else row["native_gross"])
             if row["currency"] == "SAR":

@@ -13,6 +13,7 @@ from operational_bank_receipt_rollout import (
     FOUR_STATUS_MARKER, HISTORICAL_REVIEW, MARKER, needs_historical_review, recorded_bank_credits,
 )
 from operational_demand_refresh import refresh_stage
+from operational_statement_payment import PREFIX as STATEMENT_PREFIX, statement_records
 
 
 STATUS_INELIGIBLE = "operational_order_bank_status_ineligible"
@@ -98,6 +99,17 @@ class BankCreditRecognition:
             prefix, _, rest = key.removeprefix("credit:").partition(":")
             if prefix == "provider" and rest:
                 self.provider_claims[rest.partition(":")[0]].append((key, claim))
+        for record in statement_records(self.state):
+            order_id = record["order_id"]
+            self.provider_facts[order_id].append((STATEMENT_PREFIX + order_id + ":" + record["provider"], record))
+            claim_id = record["obligation_id"]
+            claim = engine.get("obligations", {}).get(claim_id)
+            if claim is not None and not any(key == claim_id for key, _ in self.provider_claims[order_id]):
+                self.provider_claims[order_id].append((claim_id, claim))
+            for source in record.get("sources", []):
+                reference = source.get("event_reference") if isinstance(source, dict) else None
+                if isinstance(reference, str) and reference:
+                    self.reference_owners[reference].add(order_id)
 
     def _provider_conflict(self, raw, order):
         from operational_payment_evidence import _identity

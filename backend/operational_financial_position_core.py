@@ -17,6 +17,7 @@ from operational_delivery_report_coverage import delivery_coverage_diagnostics
 from operational_profit_projection import project_profit, valid_snapshot
 from operational_forecast_projection import cod_forecast_coverage, project_forecast
 from operational_provider_report_coverage import provider_evidence_coverage
+from operational_statement_payment import statement_records
 from operational_balance_completeness import GLOBAL_FAILURES, apply_table_coverage, annotate_report_coverage
 from operational_delivery_confirmation import applied_metadata as applied_delivery_confirmation
 
@@ -462,7 +463,7 @@ def _provider_table(rows, issues):
     return result
 
 
-def _fully_paid_provider_claim(row, facts):
+def _fully_paid_provider_claim(row, facts, statements=None):
     if row.get("incomplete") or row.get("party_type") != "provider":
         return False
     native = row.get("native_balance") or row
@@ -470,6 +471,15 @@ def _fully_paid_provider_claim(row, facts):
     if confirmed is None or confirmed <= ZERO:
         return False
     identity, provider = str(row["id"]), row["party_id"]
+    if statements is None:
+        statements = {record["obligation_id"]: record for record in statement_records({"facts": facts})}
+    statement = statements.get(identity)
+    if statement is not None:
+        paid, refunded = _number(statement["amount"]), _number(statement.get("refunded_amount", "0.00"))
+        return (statement["provider"] == provider and statement["currency"] == native["currency"]
+                and row.get("direction") == "receivable" and not row.get("superseded")
+                and paid is not None and refunded is not None and ZERO <= refunded <= paid
+                and paid - refunded == confirmed and _number(native.get("expected")) == ZERO)
     order = identity.removeprefix("provider:")
     page = facts.get("provider_order_balance:" + order, {})
     if ((page.get("order_id"), page.get("provider"), page.get("currency")) == (order, provider, native["currency"])
@@ -493,6 +503,10 @@ def _fully_paid_provider_claim(row, facts):
 
 def _provider_collection_table(obligations, details, issues):
     collections = []
+    statements = {}
+    for record in statement_records(details):
+        identity = record["obligation_id"]
+        statements[identity] = record if identity not in statements else None
     # A failed policy can prevent the obligation from being created at all.
     # Absence of a row is not evidence of zero fees or zero future collection.
     complete = not any(str(issue.get("source_id", "")).startswith("provider:")
@@ -501,7 +515,7 @@ def _provider_collection_table(obligations, details, issues):
         preparation_checkpoint()
         if row.get("kind") != "provider" or row.get("derived_credit"):
             continue
-        if _fully_paid_provider_claim(row, details.get("facts") or {}):
+        if _fully_paid_provider_claim(row, details.get("facts") or {}, statements):
             continue
         projection = (details.get("provider_reports") or {}).get(row["id"])
         pending = None

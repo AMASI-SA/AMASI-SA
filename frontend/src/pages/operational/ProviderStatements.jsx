@@ -30,6 +30,9 @@ const uncertain = kind => kind === "upload"
     : "لم نتأكد من نتيجة الاعتماد. أعد نفس المحاولة أو اقرأ المطابقة مجددًا للتحقق من السجل.";
 const snapshot = result => ({ session_scope: result.session_scope, active: result.active, revision: result.revision,
     started_at: result.started_at, as_of: result.as_of, permissions: result.permissions });
+const canApprovePaymentProof = review => review?.payment_proof_approval?.required === true
+    && review.payment_proof_approval.approved === false && review.payment_proof_approval.allowed === true
+    && typeof review.payment_proof_approval.document_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.document_hash);
 
 function ProposedEffect({ row }) {
     if (statementConfirmationAction(row) === "link_native_refund") return <div className="op-statement-effect">
@@ -107,10 +110,10 @@ export default function ProviderStatements({ providerId: selectedProvider } = {}
         <p>الاستيراد المتاح لكشوف تابي وتمارا وسلة وإمكان وباي بال؛ إمكان وباي بال للمراجعة فقط. لا يوجد مستورد معتمد لهذه المنصة في هذه الصفحة.</p>
         <a className="op-statement-link" href={statementPath()}>عرض الكشوف المدعومة</a>
     </section></Frame>;
-    return <Frame providerId={providerId}><StatementWorkspace key={JSON.stringify([identity, providerId])} providerId={providerId} writable={owner || grant?.mode === "write"} /></Frame>;
+    return <Frame providerId={providerId}><StatementWorkspace key={JSON.stringify([identity, providerId])} providerId={providerId} owner={owner} writable={owner || grant?.mode === "write"} /></Frame>;
 }
 
-function StatementWorkspace({ writable, providerId }) {
+function StatementWorkspace({ writable, providerId, owner }) {
     const inProvider = item => !providerId || item.provider === providerId;
     const pages = managedWebPages(useOptionalAuth()?.user);
     const ledgerPath = `/operational-balances?view=ledger&kind=provider&id=${encodeURIComponent(providerId)}`;
@@ -239,9 +242,17 @@ function StatementWorkspace({ writable, providerId }) {
     async function send(command) {
         if (!writable || !command || writeLock.current || !alive.current || !canReadOperationalPage() || denied) return;
         const current = context.current;
+        const proofApproval = command.kind === "payment_proof";
         if (command.kind === "saved" && current?.permissions.use_saved_file !== true) return;
-        if (!current?.active || command.body.expected_session_scope !== current.session_scope
-            || current.permissions[intake(command.kind) ? "upload" : "confirm"] !== true) return;
+        if (!current?.active || command.body.expected_session_scope !== current.session_scope) return;
+        if (proofApproval) {
+            const reviewed = currentDetail.current;
+            if (!owner || !canApprovePaymentProof(reviewed) || !inProvider(reviewed.statement)
+                || reviewed.statement.id !== command.id || reviewed.session_scope !== current.session_scope
+                || reviewed.started_at !== current.started_at || command.body.expected_started_at !== current.started_at
+                || command.body.preview_hash !== reviewed.preview_hash
+                || command.documentHash !== reviewed.payment_proof_approval.document_hash) return;
+        } else if (current.permissions[intake(command.kind) ? "upload" : "confirm"] !== true) return;
         if (intake(command.kind) && (!current.started_at || command.body.expected_started_at !== current.started_at)) return;
         writeLock.current = true; readGeneration.current += 1; readCleanup.current?.();
         const attempt = { command, controller: new AbortController(), valid: true };
@@ -253,8 +264,14 @@ function StatementWorkspace({ writable, providerId }) {
             const result = command.kind === "upload"
                 ? await api.uploadProviderStatement(command.file, command.body, config)
                 : command.kind === "saved" ? await api.useSavedProviderStatement(command.id, command.body, config)
+                : proofApproval ? await api.approveProviderStatementPaymentProof(command.id, command.body, config)
                 : await api.confirmProviderStatement(command.id, command.body, config);
             if (!stillCurrent()) return;
+            if (proofApproval && (result?.payment_proof_approval?.approved !== true
+                || typeof result.payment_proof_approval.required !== "boolean"
+                || result.payment_proof_approval.document_hash !== command.documentHash)) {
+                throw new Error("unconfirmed_statement_payment_approval");
+            }
             if (command.kind === "confirm" && (!Array.isArray(result?.applied_row_ids)
                 || result.applied_row_ids.length !== command.body.decisions.length
                 || new Set(result.applied_row_ids).size !== result.applied_row_ids.length
@@ -264,7 +281,9 @@ function StatementWorkspace({ writable, providerId }) {
             acceptReview(result, command.body.expected_session_scope, intake(command.kind) ? result?.statement?.id : command.id,
                 intake(command.kind) ? command.body.expected_started_at : command.startedAt, true);
             clearPending(); setFile(null); setFileKey(value => value + 1);
-            setNotice(intake(command.kind)
+            setNotice(proofApproval ? result.replayed ? "هذا الكشف معتمد مسبقًا كإثبات دفع."
+                : "حُفظ اعتماد الكشف كإثبات دفع. حدّث الأرصدة لإظهار أثره."
+                : intake(command.kind)
                 ? result.replayed || result.duplicate ? "هذا الكشف محفوظ مسبقًا. عُرضت مطابقته دون تكرار العمليات."
                     : command.kind === "saved" ? "استُخدم الملف الأصلي المحفوظ وعُرضت مطابقته. راجع العمليات التي تحتاج قرارًا أدناه."
                         : "حُفظ الكشف وعُرضت المطابقة. راجع العمليات التي تحتاج قرارًا أدناه."
@@ -341,6 +360,15 @@ function StatementWorkspace({ writable, providerId }) {
                 ...(row.existing.length ? { existing_id: choices[row.id] } : {}) })), confirmed: true,
             ...(recordsNewEvents ? { confirmed_unrecorded: true } : {}) } });
     }
+    function approvePaymentProof() {
+        const reviewed = currentDetail.current;
+        if (!owner || !writable || busy || pendingCommand.current || !canApprovePaymentProof(reviewed)
+            || !inProvider(reviewed.statement)) return;
+        send({ kind: "payment_proof", id: reviewed.statement.id, startedAt: reviewed.started_at,
+            documentHash: reviewed.payment_proof_approval.document_hash, body: { request_id: requestId(),
+                expected_session_scope: reviewed.session_scope, expected_started_at: reviewed.started_at,
+                preview_hash: reviewed.preview_hash } });
+    }
 
     const selected = detail?.rows.filter(row => Object.hasOwn(choices, row.id)) || [];
     const completeSelection = selected.length > 0 && selected.every(row => accepts(row)
@@ -364,13 +392,13 @@ function StatementWorkspace({ writable, providerId }) {
         {denied ? <p className="op-muted">تعذّر الوصول إلى كشوف المنصات ضمن صلاحيات هذا الحساب.</p> : <>
             <div className="op-statement-toolbar">
                 <button type="button" onClick={() => read("history")} disabled={Boolean(busy) || !readable}>قراءة سجل الكشوف</button>
-                {busy && <span role="status">{busy === "upload" ? "جارٍ رفع الكشف ومطابقته…" : busy === "saved" ? "جارٍ استخدام الكشف المحفوظ ومطابقته…" : busy === "confirm" ? "جارٍ حفظ الاعتماد…" : "جارٍ قراءة الكشوف…"}</span>}
+                {busy && <span role="status">{busy === "upload" ? "جارٍ رفع الكشف ومطابقته…" : busy === "saved" ? "جارٍ استخدام الكشف المحفوظ ومطابقته…" : busy === "payment_proof" ? "جارٍ اعتماد الكشف كإثبات دفع…" : busy === "confirm" ? "جارٍ حفظ الاعتماد…" : "جارٍ قراءة الكشوف…"}</span>}
             </div>
             {pending && !busy && <section className="op-statement-pending" aria-label="محاولة تحتاج تحقق">
                 <p>احتُفظ بنفس المحاولة لحماية السجل من التكرار. لا تبدأ عملية أخرى قبل التحقق من النتيجة.</p>
                 <button type="button" onClick={() => send(pendingCommand.current)} disabled={Boolean(busy) || !readable}>
                     {pending.kind === "upload" ? "إعادة نفس محاولة الرفع" : pending.kind === "saved" ? "إعادة نفس محاولة استخدام الكشف" : "إعادة نفس محاولة الاعتماد"}</button>
-                {pending.kind === "confirm" && <button type="button" onClick={() => read("review", pending.id)} disabled={Boolean(busy) || !readable}>قراءة المطابقة مجددًا</button>}
+                {["confirm", "payment_proof"].includes(pending.kind) && <button type="button" onClick={() => read("review", pending.id)} disabled={Boolean(busy) || !readable}>قراءة المطابقة مجددًا</button>}
             </section>}
             {history && <>
                 {!history.active && <p className="op-error">التشغيل غير نشط. يمكنك قراءة الكشوف المحفوظة، ويتاح الرفع والاعتماد أثناء التشغيل.</p>}
@@ -415,6 +443,13 @@ function StatementWorkspace({ writable, providerId }) {
                         <p className="op-muted">{statementText(detail.statement.filename)} · مصادر الأرصدة كما في: {date(detail.as_of)}</p>
                         <p className="op-muted">دليل رسوم الكشف كما في: {date(detail.statement_evidence_as_of)}</p>
                     </header>
+                    {detail.payment_proof_approval?.required === true && detail.payment_proof_approval.approved !== true && <>
+                        {owner && detail.payment_proof_approval.allowed === true
+                            ? <div className="op-statement-toolbar"><button type="button" className="op-primary" onClick={approvePaymentProof}
+                                disabled={disabled || !inProvider(detail.statement) || !canApprovePaymentProof(detail)}>
+                                {busy === "payment_proof" ? "جارٍ اعتماد الكشف كإثبات دفع…" : "اعتماد الكشف كإثبات دفع"}</button></div>
+                            : !owner && detail.payment_proof_approval.allowed === false && <p role="status" className="op-muted">الكشف بانتظار اعتماد المالك لإثبات الدفع.</p>}
+                    </>}
                     <div className="op-summary">{STATEMENT_COUNTS.map(([key, label]) => <article key={key}><span>{label}</span><strong>{detail.counts[key]}</strong></article>)}</div>
                     <AverageSummary value={detail.statement_average} provider={detail.statement.provider} currency={detail.statement.native_currency} />
                     <form onSubmit={confirm}>
