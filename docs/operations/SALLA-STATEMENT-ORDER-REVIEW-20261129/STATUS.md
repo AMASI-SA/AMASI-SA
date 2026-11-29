@@ -1,5 +1,42 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-A2 -->
+## Current release A2 above reviewed Production J2
+
+Only PR #2216 / codex/salla-statement-release-2bd47-20261129 is current.
+Source A2 b0874248289d766cc83be14090ae0b4aae8dc8ad, tree
+25a9e5594c4ba9e73e271347afa1e53aec00a50a, direct parent reviewed J2
+2bd47afe3811f510fdcaac2901482e491bf0b7b4 (WhatsApp audit PR2214).
+The earlier A1/B1 pair and closed PR2215 are SUPERSEDED; NEVER DEPLOY them.
+
+All38 non-STATUS feature blobs are byte-identical to fully tested A1;
+all7 J2 paths are preserved exactly, no overlap. Frontend source unchanged.
+Unchanged candidate-base validation passed. Exact-A2 Linux readiness run
+46297239039 / job141453876000 passed clean A/B, retained proof verification,
+candidate freeze/validation and clean-worktree steps. Supplemental Git-object
+checks matched all1452 Frontend blobs, Backend/control manifests, critical
+hashes, deterministic identity and both artifact/meta passes, exit0.
+Candidate1587949bytes SHA2560aa268766ef75d7346e74f07ab4ad6fb8b43cf322317d2e7d4d1fa8b69daee00.
+Runtime rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83.
+B2 not yet committed; remaining exact-A2 checks pending, no observed failure.
+
+User authorized coordination with the WhatsApp chat. Its owner agreed to hold
+its separate publication: no lease or publish started; this task will publish
+the combined reviewed source once. Actual /app official status active=false
+observed 2026-11-29T18:56:07.505Z. Shared HEAD J2, tracked clean,454 unrelated
+untracked paths preserved. Prior2208 owner completed its own official verify3
+and lease closure; do not repeat that publication or verification.
+
+Production changed by this task: no. No own lease/shared-source edit/rehearsal,
+publication, financial confirmation, statement approval, sync or backfill.
+Next: freeze exact validated candidate as intent-only B2; unchanged Git
+verification; normal-push PR2216; require all exact-B2 checks and both isolated
+adapter routes before normal merge and actual shared rehearsal. Never deploy
+this status-only evidence branch; preserve old recoverable branches.
+
+## Historical checkpoints (superseded where stated)
+
+
 EVIDENCE BRANCH ONLY. Never merge or deploy this branch or its HEAD.
 Runtime source and intent remain immutable on their separate release branches.
 
