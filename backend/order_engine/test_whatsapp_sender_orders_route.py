@@ -298,14 +298,18 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(results,[
             "301153281","301153282","301153283","301153284",
         ])
-        self.assertEqual(collection.query["user_id"],"synthetic-owner")
         self.assertIn("customer_mobile",str(collection.query))
         self.assertNotIn("email",str(collection.query))
         today=datetime.fromtimestamp(NOW,ZoneInfo("Asia/Riyadh")).date()
-        self.assertEqual(collection.query["order_date"],{
-            "$gte":(today-timedelta(days=15)).isoformat(),
-            "$lt":(today+timedelta(days=1)).isoformat(),
-        })
+        self.assertEqual(set(collection.query), {"$or"})
+        self.assertEqual(len(collection.query["$or"]), 3)
+        for branch in collection.query["$or"]:
+            self.assertEqual(branch["user_id"],"synthetic-owner")
+            self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists":True})
+            self.assertEqual(branch["order_date"],{
+                "$gte":(today-timedelta(days=15)).isoformat(),
+                "$lt":(today+timedelta(days=1)).isoformat(),
+            })
         self.assertEqual(collection.projection,{"_id":0,"order_number":1})
         self.assertEqual(collection.cursor.limited,MAX_CANDIDATES)
         self.assertEqual(collection.cursor.max_duration_ms,1500)
@@ -319,8 +323,8 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
             def find(self,query,projection):
                 self.query=query
                 self.projection=projection
-                low=query["order_date"]["$gte"]
-                high=query["order_date"]["$lt"]
+                low=query["$or"][0]["order_date"]["$gte"]
+                high=query["$or"][0]["order_date"]["$lt"]
                 rows=[{"order_number":row["order_number"]}
                       for row in self.rows
                       if low<=row["order_date"]<high]
@@ -336,9 +340,10 @@ class BoundedSenderLookupTests(unittest.IsolatedAsyncioTestCase):
             db,now_fn=lambda:NOW
         )(user_id="synthetic-owner",normalized_mobile=PHONE)
         self.assertEqual(result,["301153282","301153283"])
-        self.assertEqual(db.query["order_date"]["$gte"],boundary)
-        self.assertEqual(db.query["order_date"]["$lt"],
-                         (today+timedelta(days=1)).isoformat())
+        for branch in db.query["$or"]:
+            self.assertEqual(branch["order_date"]["$gte"],boundary)
+            self.assertEqual(branch["order_date"]["$lt"],
+                             (today+timedelta(days=1)).isoformat())
 
     async def test_invalid_clock_never_scans_orders(self):
         db=FakeCollection([])

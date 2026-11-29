@@ -24,7 +24,8 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 
 from .customer_history import normalize_saudi_mobile
-from .customer_history_store import _mobile_exact_values, _MOBILE_FIELDS
+from .customer_history_store import _mobile_exact_values
+from whatsapp_sender_query import sender_recent_filter
 from .service import get_order, OrderNotFoundError
 from .whatsapp_stage_projection import stage_fact, StageNotVerified
 from .whatsapp_stage_service_auth import (
@@ -102,12 +103,9 @@ class MongoSenderOrderNumbers:
         oldest=(today-timedelta(days=RECENT_DAYS)).isoformat()
         tomorrow=(today+timedelta(days=1)).isoformat()
         exact = _mobile_exact_values(normalized_mobile)
-        query = {
-            "user_id":user_id,
-            "order_date":{"$gte":oldest,"$lt":tomorrow},
-            "raw_by_source.salla_direct":{"$exists":True},
-            "$or":[{field:{"$in":exact}} for field in _MOBILE_FIELDS],
-        }
+        query = sender_recent_filter(
+            user_id=user_id, exact_values=exact, oldest=oldest, tomorrow=tomorrow,
+        )
         # Only the order ref is read from the candidate index query;
         # canonical fresh stages are reloaded individually afterwards.
         cursor = self._collection.find(
