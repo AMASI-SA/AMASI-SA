@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "BLOCKED",
+  "status": "IN_PROGRESS",
   "scope": "First supported internal production sender-index metadata proof; no index creation or activation",
   "owner_authorization_received": true,
   "same_release_authorization_must_not_be_requested_again": true,
@@ -37,7 +37,13 @@
       "intent_b_nonapplicable_skips": 6,
       "failed": 0,
       "pending": 0,
-      "neutral": 0
+      "neutral": 0,
+      "fresh_premerge_rollup": {
+        "success": 46,
+        "nonapplicable_skips": 10,
+        "failed": 0,
+        "pending": 0
+      }
     },
     "ci_invocation_correction": "Run all eight stdlib metadata cases with unittest before the existing unchanged pytest boundary suite; no test skipped or unrelated dependency added",
     "new_reviewed_intent": {
@@ -59,10 +65,11 @@
     "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead",
     "host20_actual_adapter": "PASS",
     "host24_actual_adapter": "PASS",
-    "intent_only_git_history": "PASS"
+    "intent_only_git_history": "PASS",
+    "merge_tree_exactly_frozen_b": true
   },
   "new_candidate": {
-    "merged": false,
+    "merged": true,
     "emergent_workspace_updated": false,
     "adapter_rehearsal": "pending",
     "lease_created": false,
@@ -71,15 +78,18 @@
     "audit_flag_enabled": false,
     "production_metadata_read": false,
     "source_pr_ready": true,
-    "blocked_on_foreign_lease": true
+    "blocked_on_foreign_lease": false,
+    "deployment_git_sha": "2bd47afe3811f510fdcaac2901482e491bf0b7b4"
   },
   "existing_csa": {
-    "accepted_deployed_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
-    "checks_passed": 17,
-    "workflows_passed": 14,
-    "independently_verified": true,
+    "historical_accepted_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
+    "current_accepted_source_owner_report": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "owner_proof": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/blob/d87206fbd4299ce13ed45153de3df745fda56bd8/docs/AMASI_FUR_REPLY_RELEASE_20261129.md",
+    "current_private_order_modules_independently_byte_equal": true,
+    "current_runtime_independently_reverified_by_this_task": false,
     "lookup_enabled": false,
-    "repeat_apply": false
+    "repeat_apply": false,
+    "continuity_branch_sha": "e36bbbb785c4b7e76262a6622c13754d6d929c19"
   },
   "production_changed_by_this_candidate": false,
   "no_financial_ad_order_shipping_bulk_writes": true,
@@ -87,12 +97,11 @@
   "temporary_private_scratch_cleanup_complete": false,
   "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "next": [
-    "Wait for the exact existing lease owner2208 to finish its already-running official verifier; newer platform success and supplemental exact identity reads alone do not close its lease",
-    "Fresh actual /app guard status must report inactive; fetch origin and reconcile any new governed source without amending/rebasing frozen A/B",
-    "Merge PR2214 only after stable reviewed base and normal checks; actual workspace rehearsal, explicit audit-only settings with all order lookup modes OFF, prepare/prepublish",
-    "Newer explicit Deployment Succeeded plus official exact verify3 and inactive own guard; then inspect only the production index-metadata report",
-    "Review indexes, complete approved tenant/HMAC/index/planner/CPU gates and owner handset UAT before enabling customer lookup",
-    "Protected temporary connection/key cleanup remains pending after prior Windows approval-review rejection and editor access restrictions"
+    "Fresh actual /app guard inactive and fresh canonical M; preserve all unrelated/untracked files, ff-only actual workspace to M",
+    "Run configured actual frontend yarn build adapter without a lease; require exact frozen intent/source/runtime identity",
+    "Controlled audit-only Production setting with all lookup modes OFF, own prepare/immediate prepublish/publish once, newer explicit success and official verify3/inactive",
+    "Inspect sanitized production index-metadata report; then finish separately gated approved indexes/tenant/HMAC/plans/CPU and handset UAT",
+    "Protected temporary connection/key cleanup remains pending prior Windows approval-review rejection; no bypass or cleanup claim"
   ],
   "intent_b": "6db5b9f2370cc9eb91b122f7e838dec013518a01",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
@@ -102,7 +111,7 @@
   "pr": 2214,
   "pr_ready_for_review": true,
   "foreign_release_lease": {
-    "last_confirmed_active": true,
+    "last_confirmed_active": false,
     "actor": "codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59",
     "prepared_at": "2026-11-29T15:44:12.882210+00:00",
     "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
@@ -112,15 +121,17 @@
     "owner_pr": 2212,
     "owner_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2208#issuecomment-7260026130",
     "owner_confirmation_at": "2026-11-29T17:52:07Z",
-    "independent_guard_status_executed_by_this_task": false,
+    "independent_guard_status_executed_by_this_task": true,
     "cleared_or_reused_by_this_task": false,
     "owner_reported_newer_platform_success": true,
-    "owner_reported_verifier_running": true,
+    "owner_reported_verifier_running": false,
     "owner_verifier_started_at": "2026-11-29T18:10:47Z",
     "owner_latest_progress": "https://github.com/AMASI-SA/AMASI-SA/issues/2208#issuecomment-7260384460",
     "owner_progress_updated_at": "2026-11-29T18:18:57Z",
-    "official_completion_not_yet_verified": true,
-    "duplicate_verifier_started_by_this_task": false
+    "official_completion_not_yet_verified": false,
+    "duplicate_verifier_started_by_this_task": false,
+    "official_verifier_exit_zero_observed": true,
+    "actual_inactive_status_observed": true
   },
   "production_ui_read_only": {
     "legacy_stage_live_disabled_confirmed": true,
@@ -131,8 +142,8 @@
     "first_failed_load": "Proxy/extension/content-filter script error; no protection changed",
     "user_restored_editor": true,
     "shared_terminal_displays_foreign_release_prepublication": "Observed matching owner metadata",
-    "own_readonly_guard_command_attempt": "No successful command result; no Enter sent after clipboard attempt; do not treat old output as fresh own status proof",
+    "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": false
   },
-  "updated_at_utc": "2026-11-29T18:24:22.979979+00:00"
+  "updated_at_utc": "2026-11-29T18:31:25.558869+00:00"
 }
