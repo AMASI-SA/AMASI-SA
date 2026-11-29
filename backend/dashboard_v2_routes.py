@@ -42,7 +42,7 @@ from dashboard_v2_ad_costs import (
 )
 from dashboard_v2_ads_executive import build_salla_ads_executive_breakdown_cooperative
 from dashboard_ads_account_results import build_dashboard_ads_account_results
-from dashboard_tiktok_coverage import verified_tiktok_reporting_rows
+from dashboard_tiktok_coverage import costed_tiktok_reporting_rows, verified_tiktok_reporting_rows
 from operational_tiktok_reporting import build_tiktok_reported_account_rows
 from dashboard_ads_costs import DashboardAdsCostCollector
 from dashboard_payment_fees import (
@@ -1598,13 +1598,7 @@ async def build_mezan_v2_ads(
     tiktok_coverage, raw_platform_rows["tiktok"] = verified_tiktok_reporting_rows(
         tiktok_accounts, start, end, raw_platform_rows["tiktok"]
     )
-    # Coverage is derived from the verified account/day source rows, not
-    # from the existence of a numeric cost subtotal after FX conversion.
-    tiktok_verified_by_day: dict[str, set[str]] = defaultdict(set)
-    for row in raw_platform_rows["tiktok"]:
-        tiktok_verified_by_day[str(row["date"])].add(str(row["ad_account_id"]))
-    tiktok_expected_ids = set(tiktok_accounts)
-    tiktok_incomplete = not tiktok_coverage["coverage_complete"]
+    # Cost proof is required in addition to verified account/day source proof.
     account_costs = await apply_mezan_v2_ad_account_costs(
         db,
         user_id,
@@ -1613,6 +1607,14 @@ async def build_mezan_v2_ads(
     base_cost_coverage = account_costs.get("coverage") or {}
     base_cost_complete = base_cost_coverage.get("complete") is True
     platform_rows = account_costs["platform_rows"]
+    tiktok_coverage, platform_rows["tiktok"] = costed_tiktok_reporting_rows(
+        tiktok_accounts, start, end, tiktok_coverage, platform_rows["tiktok"]
+    )
+    tiktok_verified_by_day: dict[str, set[str]] = defaultdict(set)
+    for row in platform_rows["tiktok"]:
+        tiktok_verified_by_day[str(row["date"])].add(str(row["ad_account_id"]))
+    tiktok_expected_ids = set(tiktok_accounts)
+    tiktok_incomplete = not tiktok_coverage["coverage_complete"]
     platform_rows["snapchat"] = list(snapchat.get("rows") or [])
     breakdown = {
         provider: round(sum(_float(
@@ -1934,7 +1936,10 @@ async def build_provider_summary(db: Any, user_id: str, provider: str) -> dict[s
             coverage, _ = verified_tiktok_reporting_rows(
                 account_ids, start, end, raw_rows
             )
-            metrics = _aggregate_provider_rows(rows, start, end)
+            coverage, period_rows = costed_tiktok_reporting_rows(
+                account_ids, start, end, coverage, rows
+            )
+            metrics = _aggregate_provider_rows(period_rows, start, end)
             known = metrics["spend"] if coverage["covered_account_days"] else None
             complete = bool(account_ids) and coverage["coverage_complete"]
             if not complete:
