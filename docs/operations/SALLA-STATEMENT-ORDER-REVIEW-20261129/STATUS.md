@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-MERGED-2216 -->
+## Current checkpoint: Merged green B2 with exact reviewed tree
+
+PR2216 merged normally at2026-11-29T19:17:01Z. Canonical Production M e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f, parents exactJ2 and B2; tree35f0ec08ec556d2af613e64c4f4e6f912364cd77 equals verifiedB2. A2 ancestor/M changes only intent, no squash/rebase. Fresh premerge canonicalJ2/headB2 and all32 applicable checks SUCCESS/6 conditional workflow skips verified. Exact-B2 artifacts source/tree matched:8273 Backend testcase records/8424 suite tests incl151 subtests,0 errors/failures/skips; core29/consumer22/approval13 collected. Demand111 and Frontend1866/115 all pass. Both pinned isolated adapters and independent review pass. Source and evidence branches remotely recoverable. No sharedsource update or ownlease/publish yet; Production RUNTIME changed by this task:no. Next read actual inactive guard, require current shared HEADJ2/trackedclean, preserve all455 untracked paths, fast-forward to exactM and run configured frontend yarn build with reviewed origin and retained sanitized logs. Prepare no lease until it matches intent.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-B2-ISOLATED -->
 ## Current checkpoint: B2 isolated adapters and independent review passed
 
