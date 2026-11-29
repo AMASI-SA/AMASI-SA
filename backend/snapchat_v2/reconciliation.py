@@ -107,6 +107,8 @@ async def calculate_cost_components(
     user_id: str,
     account: dict[str, Any],
     spend_native: float,
+    report_date: date | None = None,
+    daily_spend: list[tuple[str, float]] | None = None,
 ) -> dict[str, Any]:
     integration_accounts, settings = await _cost_context(
         db,
@@ -126,8 +128,14 @@ async def calculate_cost_components(
                     "ad_account_id": account_id,
                     "currency": account.get("currency"),
                     "currency_native": account.get("currency"),
-                    "spend_native": max(float(spend_native), 0.0),
+                    "date": day,
+                    "spend_native": max(float(amount), 0.0),
                 }
+                for day, amount in (
+                    daily_spend if daily_spend else [
+                        (report_date.isoformat() if report_date else None, spend_native)
+                    ]
+                )
             ],
             "meta": [],
             "tiktok": [],
@@ -140,10 +148,8 @@ async def calculate_cost_components(
         raise ValueError("Snapchat cost settings could not be resolved uniquely")
     resolved = accounts[0]
     base_spend_sar = round(float(resolved.get("spend_sar") or 0), 2)
-    commission_sar = round(
-        float(resolved.get("bank_commission_fee_sar") or 0),
-        2,
-    )
+    fee = resolved.get("bank_commission_fee_sar")
+    commission_sar = round(float(fee), 2) if fee is not None else None
     return {
         "native_currency": resolved.get("native_currency"),
         "exchange_rate_to_sar": resolved.get("exchange_rate_to_sar"),
@@ -152,8 +158,13 @@ async def calculate_cost_components(
         "apply_bank_commission": resolved.get("apply_bank_commission") is True,
         "base_spend_sar": base_spend_sar,
         "commission_sar": commission_sar,
-        "final_cost_sar": round(base_spend_sar + commission_sar, 2),
+        "final_cost_sar": (
+            round(base_spend_sar + commission_sar, 2) if commission_sar is not None else None
+        ),
+        "fee_subject_spend_sar": result.get("fee_subject_spend_sar"),
         "cost_coverage": result.get("coverage") or {},
+        **({"recognized_commission": dict(resolved["recognized_commission"])}
+           if isinstance(resolved.get("recognized_commission"), dict) else {}),
     }
 
 
@@ -261,6 +272,7 @@ async def reconcile_day(
         user_id=str(user_id),
         account=account,
         spend_native=dashboard_spend_native,
+        report_date=report_date,
     )
     exchange_rate = float(costs.get("exchange_rate_to_sar") or 0)
     page_difference_sar = round(page_difference_native * exchange_rate, 2)

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
+from tests.dashboard_card_fee_fixture import card_bank_fees
 import pytest_asyncio
 from fastapi import FastAPI
 from mongomock_motor import AsyncMongoMockClient
@@ -200,7 +201,7 @@ async def report_app(monkeypatch):
 
     async def ads(*args, **kwargs):
         return {
-            "total": 4, "breakdown": {}, "bank_commissions": {"total_fee_sar": 0},
+            "total": 4, "breakdown": {}, "bank_commissions": card_bank_fees(4),
             "spend_quality": {"status": "complete", "amount_available": True, "amount_complete": True},
             "source_contract": {},
             "providers": {provider: {"spend": 4 if provider == "snapchat" else 0,
