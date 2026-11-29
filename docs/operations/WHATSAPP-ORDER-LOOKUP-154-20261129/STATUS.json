@@ -114,7 +114,7 @@
     "current_runtime_independently_reverified_by_this_task": true,
     "lookup_enabled": false,
     "repeat_apply": false,
-    "continuity_branch_sha": "42e3e14d93bd40412e2b38298184f102382055eb",
+    "continuity_branch_sha": "2f9b96dcf59d75b85be094c0be5f57e453f38c63",
     "current_verification_scope": "Six reviewed runtime/template file hashes, process/cwd/current source, both accepted images, service/health/scope and optional feature defaults; no fresh55-file receipt replay",
     "current_verification_at": "2026-11-29T18:53:39.966147+00:00",
     "current_feature_modes_off": true,
@@ -181,7 +181,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T19:08:19.155401+00:00",
+  "updated_at_utc": "2026-11-29T19:12:12.118594+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -257,7 +257,10 @@
       "control_runtime_summary_omits_full_arrays_as_designed": true,
       "scope": "Git/content and deterministic intent identity only; Linux adapter/frontend artifact and actual runtime acceptance remain owner2216 gates",
       "identity_review_completed_at": "2026-11-29T19:03:33.535492+00:00"
-    }
+    },
+    "both_new_clean_clone_host_adapters_success": true,
+    "host20_adapter_job": 141457035654,
+    "host24_adapter_job": 141457035671
   },
   "production_log_ui_preflight": {
     "view_logs_available": true,
@@ -283,5 +286,29 @@
     "clipboard_restored": true,
     "new_secret_scratch_files_created": false,
     "mounted_enabled_runtime_parity_verified": false
+  },
+  "offline_actual_host_ocr_probe": {
+    "checked_at": "2026-11-29T19:10:21.580253+00:00",
+    "source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "actual_service_interpreter": true,
+    "decoder_dependencies_available": true,
+    "test_font_available": true,
+    "no_customer_image": true,
+    "no_model_or_remote_ocr_call": true,
+    "no_service_or_configuration_change": true,
+    "synthetic_memory_and_private_temporary_files_only": true,
+    "pillow_not_required_by_reviewed_runtime_path": true,
+    "cases": [
+      {
+        "language": "english",
+        "status": "matched",
+        "recognized_expected_synthetic_number": true
+      },
+      {
+        "language": "arabic",
+        "status": "matched",
+        "recognized_expected_synthetic_number": true
+      }
+    ]
   }
 }
