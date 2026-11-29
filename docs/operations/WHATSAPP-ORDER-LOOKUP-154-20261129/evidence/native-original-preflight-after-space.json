@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-29T21:04:13.884749+00:00",
+  "original_updater_hash_and_receipt_verified": true,
+  "exit": 0,
+  "report": {
+    "source_sha": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "image_id": "sha256:1e3679b6814f25e5939960c93ecc3f7c6beefa057e5943a3213236cb5cc8c8af",
+    "compiled_ui_artifact_verified": true,
+    "runtime_window_active": true,
+    "runtime_active": true,
+    "public_sources": {
+      "catalog": true,
+      "policy": true,
+      "product": true
+    },
+    "disk_headroom": true,
+    "native_attempts": {
+      "uncertain": 1,
+      "working": 0
+    },
+    "attempt_counts_available": true,
+    "ready_to_apply": true,
+    "deployment_performed": false
+  },
+  "read_only_no_apply_or_prepare_config": true,
+  "stage_enabled_projection_still_pending": true
+}

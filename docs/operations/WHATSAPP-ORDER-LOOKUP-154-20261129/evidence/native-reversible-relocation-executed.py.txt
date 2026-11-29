@@ -1,0 +1,54 @@
+
+import fcntl,hashlib,json,os,pathlib,shutil,stat,subprocess,time
+from datetime import datetime,timezone
+phase='precheck';work=None;moved=0
+try:
+ root=pathlib.Path('/srv/mezan-data');assert root.is_mount() and not root.is_symlink() and root.stat().st_uid==0 and not root.stat().st_mode&0o022
+ assert root.stat().st_dev!=pathlib.Path('/root').stat().st_dev and shutil.disk_usage(root).free>3*1024**3
+ zip_path=pathlib.Path('/root/csa-transfer-4cb406780cdc5b73b30d3f9de38d47550795096e-f027f97c.zip')
+ apt=pathlib.Path('/var/cache/apt/archives');lock_fd=os.open(apt/'lock',os.O_RDWR|os.O_NOFOLLOW);ls=os.fstat(lock_fd);assert stat.S_ISREG(ls.st_mode) and ls.st_uid==0
+ fcntl.lockf(lock_fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ phase='bounded_selection';free_before=shutil.disk_usage('/root').free;wanted=8*1024**3+128*1024**2
+ candidates=sorted(apt.glob('*.deb'),key=lambda p:p.stat().st_size,reverse=True);assert len(candidates)==435
+ selected=[];cache_bytes=0
+ for p in candidates:
+  if free_before+zip_path.stat().st_size+cache_bytes>=wanted:break
+  selected.append(p);cache_bytes+=p.stat().st_size
+ files=[zip_path]+selected;assert 1<len(files)<=128 and sum(p.stat().st_size for p in files)<2*1024**3
+ assert free_before+sum(p.stat().st_size for p in files)>=wanted
+ parent=root/'agentbot-release-artifacts';pst=parent.lstat();assert not parent.is_symlink() and stat.S_ISDIR(pst.st_mode) and pst.st_uid==0 and stat.S_IMODE(pst.st_mode)==0o700
+ work=parent/('wa154-disk-'+str(time.time_ns()));work.mkdir(mode=0o700)
+ cfg=pathlib.Path('/etc/mezan-csa-agentbot/runtime.json');cfg_before=hashlib.sha256(cfg.read_bytes()).digest()
+ def containers():
+  ids=subprocess.check_output(['docker','ps','-aq','--no-trunc'],text=True).splitlines()
+  return sorted(subprocess.check_output(['docker','inspect','--format','{{.Id}} {{.Image}}',*ids],text=True).splitlines())
+ before=containers();assert len(before)==11
+ def digest(p):
+  h=hashlib.sha256()
+  with p.open('rb') as f:
+   for data in iter(lambda:f.read(1024*1024),b''):h.update(data)
+  return h.hexdigest()
+ def identity(p):
+  s=p.lstat();return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns)
+ records=[];phase='verified_copy'
+ for p in files:
+  assert (p==zip_path or (p.parent==apt and p.suffix=='.deb')) and not p.is_symlink()
+  s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1
+  previous=identity(p);sha=digest(p)
+  if p==zip_path:assert s.st_size==759080434 and sha=='b2ca6f2c173106dca73e00c88eea19fa618aee7c693720a539a03424db2b18a8'
+  dest=work/p.name;assert not dest.exists();shutil.copy2(p,dest,follow_symlinks=False);os.chown(dest,s.st_uid,s.st_gid)
+  with dest.open('rb') as f:os.fsync(f.fileno())
+  assert identity(p)==previous and dest.stat().st_size==s.st_size and stat.S_IMODE(dest.stat().st_mode)==stat.S_IMODE(s.st_mode) and digest(dest)==sha
+  records.append({'source':str(p),'destination':str(dest),'bytes':s.st_size,'sha256':sha,'source_identity':list(previous)})
+ phase='journal';fd=os.open(work/'relocations.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ with os.fdopen(fd,'w',encoding='utf-8') as f:json.dump({'schema':'wa154-reversible-artifact-relocation-v1','files':records},f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+ phase='release_verified_original_space'
+ for record in records:
+  p=pathlib.Path(record['source']);assert identity(p)==tuple(record['source_identity']);p.unlink();moved+=1
+ os.close(lock_fd);phase='postcheck'
+ assert containers()==before and hashlib.sha256(cfg.read_bytes()).digest()==cfg_before
+ free_after=shutil.disk_usage('/root').free;assert free_after>=8*1024**3
+ print(json.dumps({'checked_at':datetime.now(timezone.utc).isoformat(),'status':'complete','private_relocation_directory':str(work),'related_transfer_zip_retained_and_verified':True,'cached_installer_files_retained_and_verified':len(records)-1,'total_bytes_retained':sum(r['bytes'] for r in records),'free_before':free_before,'free_after':free_after,'required_free':8*1024**3,'all11_container_ids_and_images_unchanged':True,'protected_runtime_configuration_unchanged':True,'accepted_bundle_images_volumes_backups_credentials_ledgers_or_services_modified':False,'all_relocations_reversible_from_verified_copies':True}))
+except Exception as e:
+ print(json.dumps({'status':'incomplete','phase':phase,'error_type':type(e).__name__,'private_relocation_directory':str(work) if work else None,'verified_originals_relocated':moved,'inspect_before_retry':True}))
+ raise SystemExit(2)

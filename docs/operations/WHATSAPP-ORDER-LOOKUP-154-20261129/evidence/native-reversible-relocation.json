@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-29T21:01:23.204653+00:00",
+  "status": "complete",
+  "private_relocation_directory": "/srv/mezan-data/agentbot-release-artifacts/wa154-disk-1795986074893023943",
+  "related_transfer_zip_retained_and_verified": true,
+  "cached_installer_files_retained_and_verified": 13,
+  "total_bytes_retained": 995293708,
+  "free_before": 7735644160,
+  "free_after": 8730963968,
+  "required_free": 8589934592,
+  "all11_container_ids_and_images_unchanged": true,
+  "protected_runtime_configuration_unchanged": true,
+  "accepted_bundle_images_volumes_backups_credentials_ledgers_or_services_modified": false,
+  "all_relocations_reversible_from_verified_copies": true
+}

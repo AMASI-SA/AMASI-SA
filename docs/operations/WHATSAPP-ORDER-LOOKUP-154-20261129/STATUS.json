@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "IN_PROGRESS_FROZEN_PREFLIGHT_B_CI_PENDING",
-  "updated_at": "2026-11-29T20:52:52.186682+00:00",
+  "status": "WAITING_FOREIGN_RELEASE_LEASE_AFTER_READY_B",
+  "updated_at": "2026-11-29T21:17:42.495104+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-db-preflight-0259-20261129",
@@ -46,8 +46,16 @@
     "head": "d91bf720c7665777e7179e9480f7f277dbd1f64d",
     "release_readiness_run": 46308830130,
     "whatsapp_run": 46308830309,
-    "status": "PENDING",
-    "both_host20_24_actual_adapters": "PENDING"
+    "status": "COMPLETE",
+    "both_host20_24_actual_adapters": "SUCCESS",
+    "success": 44,
+    "conditional_skips": 6,
+    "known_optional_baseline_failures": 1,
+    "all_four_required_contexts_success": true,
+    "whatsapp_success": true,
+    "host20_job": 141490964445,
+    "host24_job": 141490964433,
+    "no_other_failed_or_pending_checks": true
   },
   "baseline_failure": {
     "name": "frozen-reference-and-runtime",
@@ -102,7 +110,68 @@
     "uncertain_retained": 1,
     "existing_encrypted_recovery_components_reverified": 5,
     "new_backup_or_restore_claimed": false,
-    "service_configuration_or_ledgers_changed": false
+    "service_configuration_or_ledgers_changed": false,
+    "disk_preflight_recovery": {
+      "initial_original_preflight_exit": 2,
+      "initial_only_failed_gate": "disk_headroom",
+      "first_copy_attempt": "435 cached installers exceeded self-imposed128-file cap; read-only inspection proved empty target/no files moved",
+      "bounded_revised_selection": "original transfer ZIP plus13largest cached installers; all bytes/modes verified before releasing originals",
+      "operation_script_sha256": "e44cb46c7a1a0f2396b37f71f44aa80634a1b7f96e83084ff88efebd1701e52d",
+      "result": {
+        "checked_at": "2026-11-29T21:01:23.204653+00:00",
+        "status": "complete",
+        "private_relocation_directory": "/srv/mezan-data/agentbot-release-artifacts/wa154-disk-1795986074893023943",
+        "related_transfer_zip_retained_and_verified": true,
+        "cached_installer_files_retained_and_verified": 13,
+        "total_bytes_retained": 995293708,
+        "free_before": 7735644160,
+        "free_after": 8730963968,
+        "required_free": 8589934592,
+        "all11_container_ids_and_images_unchanged": true,
+        "protected_runtime_configuration_unchanged": true,
+        "accepted_bundle_images_volumes_backups_credentials_ledgers_or_services_modified": false,
+        "all_relocations_reversible_from_verified_copies": true
+      },
+      "original_preflight_after_space": {
+        "checked_at": "2026-11-29T21:04:13.884749+00:00",
+        "original_updater_hash_and_receipt_verified": true,
+        "exit": 0,
+        "report": {
+          "source_sha": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+          "image_id": "sha256:1e3679b6814f25e5939960c93ecc3f7c6beefa057e5943a3213236cb5cc8c8af",
+          "compiled_ui_artifact_verified": true,
+          "runtime_window_active": true,
+          "runtime_active": true,
+          "public_sources": {
+            "catalog": true,
+            "policy": true,
+            "product": true
+          },
+          "disk_headroom": true,
+          "native_attempts": {
+            "uncertain": 1,
+            "working": 0
+          },
+          "attempt_counts_available": true,
+          "ready_to_apply": true,
+          "deployment_performed": false
+        },
+        "read_only_no_apply_or_prepare_config": true,
+        "stage_enabled_projection_still_pending": true
+      },
+      "candidate_only_dry_run": {
+        "checked_at": "2026-11-29T21:12:22.607106+00:00",
+        "accepted_original_updater_helper_used": true,
+        "candidate_stage_flag_only_semantic_difference": true,
+        "candidate_config_parse_valid": true,
+        "both_source_credential_protections_and_formats_valid": true,
+        "current_runtime_config_unchanged": true,
+        "credentials_projected": false,
+        "service_restarted": false,
+        "backend_request_or_customer_message_sent": false,
+        "stage_still_disabled": true
+      }
+    }
   },
   "authorization": "Prior same-scope merge/publish and exact three missing partial indexes approval persists; do not ask again",
   "final_activation_modes": {
@@ -114,7 +183,37 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Await exact B CI including both real Node20/24 clean-clone adapters. Preserve all frozen pairs. Fresh actual guard inactive before merging or changing /app; then guarded publish, controlled actual tenant/index/plan/cost proof, final Mezan mode rollout, accepted CSA stage credential/worker-only activation and owner handset UAT.",
+  "next_safe_action": "Wait on peer thread01a222fa with compact cursor21522407-f6a6-4f88-a960-5bfcf53001ff:2 for official verify/inactive. No duplicate guard while its operation lock is held. Then fresh actual inactive status; merge ready PR2221 exact head d91bf without admin bypass, and execute normal source/adapter/prepare/prepublish/platform-success/verify3 gates. Actual DB and final-mode/native credential/UAT gates remain.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
-  "ledger": "Issue #1006 comment cap; owned paired fallback retained"
+  "ledger": "Issue #1006 comment cap; owned paired fallback retained",
+  "candidate_review_ready": true,
+  "foreign_active_lease": {
+    "actor": "codex-SALLA-OPTIONS-READINESS-2149",
+    "deployment_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+    "runtime_release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+    "actual_app_branch": "hotfix/prod-snap-meta-final",
+    "actual_app_tracked_clean": true,
+    "owner_thread_id": "01a222fa-d344-75b0-8dc2-2a52be5bc1c3",
+    "owner_thread_title": "\u0627\u0633\u062a\u0643\u0645\u0644 \u0631\u0628\u0637 \u0630\u0643\u0627\u0621 \u0648\u0627\u062a\u0633\u0627\u0628 \u0628\u0645\u064a\u0632\u0627\u0646 \u0648\u0633\u0644\u0629",
+    "owner_reports_official_verify_running": true,
+    "do_not_run_duplicate_status_during_verify_or_verify_or_abort": true,
+    "merge_and_app_mutation_wait": true
+  },
+  "foreign_current_publication": {
+    "platform_publish_number": 100,
+    "platform_label": "58989e6",
+    "platform_number_is_not_completion_proof": true,
+    "live_source": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+    "live_runtime": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+    "live_boot": "2026-11-29T21:07:29.059493+00:00",
+    "live_health_http": 200,
+    "live_identity_critical_frontend_proof": true,
+    "foreign_official_verify3_and_inactive_pending": true
+  },
+  "production_change_summary": {
+    "mezan_source_runtime_or_flags_by_this_candidate": false,
+    "csa_runtime_config_service_images_or_customer_data": false,
+    "csa_nonruntime_transfer_archive_and_installer_cache_storage": true,
+    "all_relocated_files_retained_byte_identical_and_reversible": true
+  }
 }

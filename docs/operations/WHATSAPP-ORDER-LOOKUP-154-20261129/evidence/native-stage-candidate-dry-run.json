@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-29T21:12:22.607106+00:00",
+  "accepted_original_updater_helper_used": true,
+  "candidate_stage_flag_only_semantic_difference": true,
+  "candidate_config_parse_valid": true,
+  "both_source_credential_protections_and_formats_valid": true,
+  "current_runtime_config_unchanged": true,
+  "credentials_projected": false,
+  "service_restarted": false,
+  "backend_request_or_customer_message_sent": false,
+  "stage_still_disabled": true
+}
