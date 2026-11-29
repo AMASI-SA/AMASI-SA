@@ -115,10 +115,16 @@ async def test_native_google_agrees_across_surfaces_with_provisional_snapchat(
         await db[collection].insert_one({
             "user_id": OWNER, "provider": provider + "_ads", "ad_account_id": account,
             "date": DAY, "spend_native": amount, "spend_sar": amount, "currency_native": "SAR",
-            **({"account_timezone": "Asia/Riyadh", "source_close_proof": {
-                "complete": True, "complete_response": True, "explicit_spend_present": True,
-                "account_id": account, "business_date": DAY, "zero_confirmed": amount == 0,
-            }} if provider == "tiktok" else {}),
+            **({"account_timezone": "Asia/Riyadh",
+                "source_mode": "tiktok_marketing_reporting_v2",
+                "observed_at": DAY + "T12:00:00+00:00",
+                "source_close_proof": close_proof(
+                    account_id=account, business_date=DAY, timezone="Asia/Riyadh", currency="SAR",
+                    spend=amount, provider_row_count=1, complete_response=True,
+                    explicit_spend_present=True, identity_proven=True,
+                    source_mode="tiktok_marketing_reporting_v2",
+                    observed_at=DAY + "T12:00:00+00:00",
+                )} if provider == "tiktok" else {}),
         })
     hour = local_hour_start_utc(date.fromisoformat(DAY), 1, "Asia/Riyadh").isoformat(timespec="seconds")
     await db.mezan_ads_platform_hourly_v2.insert_many([
