@@ -150,3 +150,88 @@ async def test_persist_and_reload_commission_revisions_on_riyadh_day(monkeypatch
     assert [report([reloaded], day)["total_fee_sar"]
             for day in ("2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01")] == [0, 2, 3, 3]
     assert report([reloaded], "2026-11-28", "2026-11-29", "2026-11-30")["total_fee_sar"] == 5
+
+
+def _tiktok_setting(account_id, currency, rate, pct):
+    return {
+        "provider": "tiktok_ads", "external_account_id": account_id,
+        "mezan_integration_account_id": "binding-" + account_id,
+        "native_currency": currency, "exchange_rate_to_sar": rate,
+        "bank_commission_pct": pct, "apply_bank_commission": pct > 0,
+    }
+
+
+def _tiktok_save(previous, new, day):
+    return {**new, **commission_history_on_save(previous, "tiktok_ads", new, day)}
+
+
+def _tiktok_fact(account_id, currency, day, amount=100):
+    return {
+        "ad_account_id": account_id, "mezan_integration_account_id": "binding-" + account_id,
+        "date": day, "currency_native": currency, "spend_native": amount,
+        "account_timezone": "Asia/Riyadh",
+        "source_close_proof": {
+            "complete": True, "complete_response": True, "explicit_spend_present": True,
+            "account_id": account_id, "business_date": day, "zero_confirmed": amount == 0,
+        },
+    }
+
+
+def _tiktok_accounts():
+    return [
+        {**_tiktok_setting("sar", "SAR", 1, 0), "currency": "SAR"},
+        {**_tiktok_setting("usd", "USD", 3.75, 0), "currency": "USD"},
+    ]
+
+
+def test_tiktok_multi_account_commission_history_spanning_resave_reopen():
+    days = ("2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01")
+    sar_first = _tiktok_save(None, _tiktok_setting("sar", "SAR", 1, 2), days[1])
+    sar_changed = _tiktok_save(sar_first, _tiktok_setting("sar", "SAR", 1, 3), days[2])
+    usd_old = _tiktok_setting("usd", "USD", 3.75, 1)
+    usd_changed = _tiktok_save(usd_old, _tiktok_setting("usd", "USD", 3.75, 2), days[2])
+    sar_saved = _tiktok_save(sar_changed, _tiktok_setting("sar", "SAR", 1, 3), days[3])
+    usd_saved = _tiktok_save(usd_changed, _tiktok_setting("usd", "USD", 3.75, 2), days[3])
+    assert sar_saved == sar_changed
+    assert usd_saved == usd_changed
+
+    def run(selected_days, settings):
+        rows = [_tiktok_fact(account_id, currency, day)
+                for day in selected_days
+                for account_id, currency in (("sar", "SAR"), ("usd", "USD"))]
+        snapshot = deepcopy(rows)
+        result = apply_cost_settings_to_fact_rows({"tiktok": rows}, _tiktok_accounts(), settings)
+        assert rows == snapshot
+        assert result["coverage"]["bank_commission_complete"]
+        assert not result["coverage"]["accounting_write_reached"]
+        return result
+
+    assert run(days[:1], [usd_old])["total_fee_sar"] == 3.75
+    assert run(days[:1], [sar_saved, usd_saved])["total_fee_sar"] == 3.75
+    assert [run([day], [sar_saved, usd_saved])["total_fee_sar"] for day in days] == [
+        3.75, 5.75, 10.5, 10.5,
+    ]
+    total = run(days, [sar_saved, usd_saved])
+    by_account = {row["external_account_id"]: row for row in total["accounts"]}
+    assert by_account["sar"]["bank_commission_fee_sar"] == 8
+    assert by_account["usd"]["bank_commission_fee_sar"] == 22.5
+    assert total["total_fee_sar"] == 30.5
+    assert total["total_effective_spend_sar"] == 1900
+    assert run(days, [sar_changed, usd_changed])["total_fee_sar"] == total["total_fee_sar"]
+
+
+@pytest.mark.parametrize("issue", ["missing_day", "ambiguous_binding"])
+def test_tiktok_dated_commission_incomplete_evidence_never_certifies_zero(issue):
+    day = "2026-11-29"
+    sar = _tiktok_save(None, _tiktok_setting("sar", "SAR", 1, 2), day)
+    usd = _tiktok_save(None, _tiktok_setting("usd", "USD", 3.75, 2), day)
+    settings = [sar, usd]
+    rows = [_tiktok_fact("sar", "SAR", None if issue == "missing_day" else day),
+            _tiktok_fact("usd", "USD", day)]
+    if issue == "ambiguous_binding":
+        settings.append({**sar, "mezan_integration_account_id": "other-sar-binding"})
+    result = apply_cost_settings_to_fact_rows({"tiktok": rows}, _tiktok_accounts(), settings)
+    assert result["total_fee_sar"] is None
+    assert not result["coverage"]["bank_commission_complete"]
+    assert result["known_fee_sar"] == 7.5
+    assert not result["coverage"]["accounting_write_reached"]
