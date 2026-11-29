@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T18:51:23.855168+00:00",
+  "recorded_at_utc": "2026-11-29T19:06:24.071796+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-options-readiness-2149-20261129",
   "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
@@ -12,7 +12,7 @@
   "observations": {
     "production_connection_ui": "Connected/active. Stored claims include orders.read_write and products.read_write, omit payments.read, shipping.read/write and metadata.read. This alone is not proof of a live provider403.",
     "shipping_scope_correction": "Existing _scope accepts read/read_write alternatives; a broader shipping write grant is not required by the local reader. Estimate endpoint is distinct from active company listing; no scope widening or reader rewrite performed.",
-    "partner_portal": "Normal portal opened at /login; owner-local sign-in requested. No credential read, scope change or OAuth reconnect."
+    "partner_portal": "Owner signed in locally and explicitly approved exactly payments.read and metadata.read at action time. Update Scopes clicked once; after deliberate page reload the same six prior selections plus those two reads persisted (8/24). No new write selection."
   },
   "invariants": [
     "No source changes in shared /app or other release lease",
@@ -28,12 +28,13 @@
   ],
   "verification": {
     "json_parse": "passed",
-    "diff_check": "passed",
-    "runtime_tests": "not run yet",
-    "partner_ui": "Read actual rendered form state, prepared two reversible unchecked-to-read-only choices; no submit/apply."
+    "diff_check": "exit0",
+    "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
+    "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
+    "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)"
   },
-  "production_changed": false,
-  "next_safe_action": "Obtain browser action-time confirmation for the concrete two-read-scope proposal, save it once, then verify persisted app state and actual connected-token scopes via normal owner flow. Continue bounded owner GET readiness source/UI implementation and tests independently. Shipping permission remains platform-disabled; no grant or creation activation assumed.",
+  "production_changed": true,
+  "next_safe_action": "Complete manual Salla settings UI and contract tests, include diagnostic in existing assisted CI, review and checkpoint. Separately inspect normal owner reauthorization and verify real GET results. No real order, send, sync or disabled shipping-control bypass. Finish standard governed review before any Mezan publication.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -46,8 +47,27 @@
     "metadata_purpose": "Existing private address resolver reads official countries/cities; docs require metadata.read. No extra write grant requested.",
     "shipping_state": "Both shipping read/read_write controls are unchecked AND disabled by the actual Partners UI. No disabled-control bypass, guessed grant or shipping setting change.",
     "existing_scope_selections_preserved": true,
-    "update_scopes_clicked": false,
-    "applied": false,
-    "next_ui_action": "Only click Update Scopes after the required browser action-time confirmation for these exact two read grants. Then verify persisted state and inspect published-app approval/reconnect requirements; do not claim the installed merchant token changed merely from a portal form."
+    "update_scopes_clicked": true,
+    "applied": true,
+    "next_ui_action": "Inspect normal Mezan reconnect flow and actual merchant consent. Scope saving does not prove merchant-token grant or published-app review completion. Shipping controls remain platform-disabled; never bypass them.",
+    "persisted_after_reload": true,
+    "installed_token_updated": "unverified"
+  },
+  "checkpoint_kind": "WIP: verified backend diagnostic; frontend, real-token proof and release remain incomplete",
+  "changed_files": [
+    "backend/salla_integration/readiness.py",
+    "backend/salla_integration/routes.py",
+    "backend/tests/test_salla_order_creation_option_readiness.py",
+    "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json"
+  ],
+  "completed_behavior": "New owner-only GET /api/salla/options-readiness uses the existing Mezan OAuth client for three fixed list reads. Returns only bounded count/verdict/claims, no raw records, private no-store. Never enables order creation or treats stored claims/empty lists as proof of eligible options.",
+  "production_change_kind": "Salla Partners application read-scope configuration only, observed persisted after reload. No Mezan source/runtime deployment, live merchant-token grant proof, order, customer send or financial mutation.",
+  "mezan_production_changed": false,
+  "salla_partner_configuration_changed": true,
+  "pr_ci_release": {
+    "pr": "not created",
+    "source_ci": "not yet run",
+    "release_guard": "not accessed; no lease or shared /app change",
+    "deployment": "none for this task"
   }
 }
