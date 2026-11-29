@@ -1,6 +1,6 @@
 # Salla statement source proof — issue2208
 
-Source baseline: `5fb3a2f646c74126a86354d22ca6f26cb7fec93a`.
+Reproduction baseline: `5fb3a2f646c74126a86354d22ca6f26cb7fec93a`.
 The affected modules are unchanged from the previously verified Production8fc;
 public build metadata still reported source2ad during read-only investigation.
 
@@ -47,4 +47,15 @@ is unchanged from source checkpointb355; that checkpoint's initial CI did not
 select the previous test filename. Fresh latest-head CI remains required.
 
 Focused command and current broader/CI/release state are recorded in STATUS.json.
-No lease, shared `/app` mutation, sync, approval or Production change occurred.
+No lease, shared `/app` mutation, sync, approval or Production change occurred
+through this task.
+
+Production advanced separately through PR2211 to
+`a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4` during final preflight. The merge
+stopped before its API call. The old frozen source2cb/intent93d and PR2209
+remain preserved and superseded. The fresh task branch starts at a5de and
+carries only the same source correction and tests, retaining all courier,
+automation, webhook and frontend changes from PR2211. Their files and the
+base intent have no diff from a5de; the affected correction and regression
+are byte-identical to old source2cb. Fresh integrated verification and a new
+V5 source-A/intent-only-B build are required before release.

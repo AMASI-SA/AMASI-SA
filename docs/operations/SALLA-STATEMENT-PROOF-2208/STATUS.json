@@ -1,12 +1,21 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
   "status": "REVIEW",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2209",
+  "pull_request": "pending fresh PR; previous PR2209 is superseded Draft",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
-  "branch": "codex/salla-statement-proof-2208-20261129",
-  "base_commit": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
+  "branch": "codex/salla-statement-proof-2208-a5de-20261129",
+  "base_commit": "a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4",
   "scope": "Retain canonical routing and remaining-payment proof in the existing read-only statement source projection. No financial matching relaxation.",
-  "authorization": "Owner requested investigation of unmatched Salla statement orders within the same period. Prepare a narrow demonstrated code correction and reviewable evidence; no live confirmation, sync, financial action or automatic publication.",
+  "authorization": "Owner's statement report steers the ongoing task previously authorized to continue, merge and publish. Continue this demonstrated correction through reviewed V5 release. No live statement confirmation, provider sync or financial action is authorized.",
+  "superseded_candidate": {
+    "source_a": "2cb0c467d89335a842ac3bc44b0e4e5d8eda717c",
+    "intent_b": "93d365ceda96c57940103af282462b4c6b5d17cb",
+    "source_branch": "codex/salla-statement-proof-2208-20261129",
+    "evidence_checkpoint": "0e625f08dabcd1b0609af41e2fa32bd15e0f8842",
+    "reason": "Production advanced through PR2211 during final preflight. Merge stopped before API call. Preserve old frozen A/B unchanged and never deploy that superseded candidate.",
+    "previous_ci": "24 successful checks and6 conditional skips; exact old-B artifact proved8169 backend and111 demand-read cases, including10 new regressions. Historical evidence only."
+  },
+  "new_base_preservation": "Fresh branch from canonical a5de carries only source commits b355 and2cb as new commits53e54cc3ee68a390615c4c80d38ad5139d6cf147 and341730f3f4073e912a5f62ce6234e33627ff6058. Runtime correction/tests are byte-identical to old A. PR2211 courier/automation/webhook/frontend changes and its base intent are unchanged. A new governed intent must be frozen after fresh validation.",
   "observations": {
     "live_ui": "Read existing statement review and one corresponding order only. Foreign-order currency can differ from statement settlement currency. Some missing rows show generic native duplicate review; source freshness also reports failed inputs. No original customer identifiers or amounts retained here.",
     "deployed_build_source_observed": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
@@ -46,12 +55,12 @@
       "initial_environment_failure": "First run323pass/1missingfitz. Installed only repo-pinned PyMuPDF/qrcode/Arabic PDF dependencies into owned local test venv; failed permission test independently1pass, then all324pass. No requirement or host/package change."
     },
     "independent_review": "Immutableb355 source reviewed read-only: no material finding, independent focused10pass/exit0. No claim all live unmatched rows fixed.",
-    "ci": "Public Mezan CI is running; at b355 checkpoint19success/6conditional-skipped/2pending, no failure. Private CSA remains separately blocked. New regression renamed to match existing test_operational_balance*.py CI glob; latest exact head still requires CI."
+    "ci": "Old candidate CI is historical only. Fresh a5de-based source and its future intent-only B require exact-head CI, including standard-glob projected-read regressions and both clean-clone hosts. Private CSA remains separately blocked."
   },
   "production_changed": false,
   "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
-  "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated",
+  "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated. Fresh replacement PR must reference both2208 and1006.",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
-  "release_state": "Source correction is locally verified; reviewed V5 intent has not been frozen for it. No merge or deployment. Existing intent belongs to the base release and is not authorization to deploy this source.",
-  "next_safe_action": "Finish exact latest-head GitHub CI including the new standard-glob regression, record final evidence and keep a reviewable PR. Any release must satisfy reviewed V5 A/B intent/rehearsal and separately authorized publication; no live statement confirmation or financial mutation."
+  "release_state": "Fresh integrated source requires repeated affected tests and new candidate A freeze. No merge or deployment by this task. Existing intent belongs to canonical a5de and must remain unchanged until the new intent-only B.",
+  "next_safe_action": "Push this new source checkpoint and create replacement Draft PR. Repeat affected suites, freeze a NEW reviewed intent from exact source A, verify all exact-B CI and unchanged canonical base, then use governed merge, actual inactive-guard rehearsal and authorized publication. Recheck shared guard and preserve any other owner's active lease. No live statement confirmation or financial mutation."
 }
