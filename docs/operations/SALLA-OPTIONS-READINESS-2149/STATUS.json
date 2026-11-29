@@ -29,8 +29,25 @@
   "verification": {
     "json_parse": "passed",
     "diff_check": "passed",
-    "runtime_tests": "not run yet"
+    "runtime_tests": "not run yet",
+    "partner_ui": "Read actual rendered form state, prepared two reversible unchecked-to-read-only choices; no submit/apply."
   },
   "production_changed": false,
-  "next_safe_action": "Inspect existing owner auth and settings UI/tests; implement bounded live GET probe and focused regressions. Continue normal Partner sign-in when owner completes it. Do not reconnect or request new scopes until exact app/grants are reviewable."
+  "next_safe_action": "Obtain browser action-time confirmation for the concrete two-read-scope proposal, save it once, then verify persisted app state and actual connected-token scopes via normal owner flow. Continue bounded owner GET readiness source/UI implementation and tests independently. Shipping permission remains platform-disabled; no grant or creation activation assumed.",
+  "partner_proposal": {
+    "owner_login_observed": true,
+    "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
+    "persisted_scope_count_before": 6,
+    "pending_scope_count_after": 8,
+    "pending_additions": [
+      "payments.read",
+      "metadata.read"
+    ],
+    "metadata_purpose": "Existing private address resolver reads official countries/cities; docs require metadata.read. No extra write grant requested.",
+    "shipping_state": "Both shipping read/read_write controls are unchecked AND disabled by the actual Partners UI. No disabled-control bypass, guessed grant or shipping setting change.",
+    "existing_scope_selections_preserved": true,
+    "update_scopes_clicked": false,
+    "applied": false,
+    "next_ui_action": "Only click Update Scopes after the required browser action-time confirmation for these exact two read grants. Then verify persisted state and inspect published-app approval/reconnect requirements; do not claim the installed merchant token changed merely from a portal form."
+  }
 }
