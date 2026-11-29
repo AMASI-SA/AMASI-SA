@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-ISOLATED -->
+## Current checkpoint: Both exact-B isolated adapters and retained release artifacts verified
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, Draft PR2222. Remote source branch codex/salla-statement-source-approval-20261129 is immutable Bda362aabff18901baa286572cfa658c86999c034 above sourceA22dd6e8b66b7dca4269472f8b86132da061800d5 and reviewed base0259a8174632e807fa41e4b7f576669f29629790. No governed source or frozen intent change; five source paths and stable document authority approval behavior remain as previously reviewed. Backup intent branch and evidence branch are remotely recoverable.
+
+Exact-B release readiness46312721494 succeeded. Both HostNode20.20.2/job141502889549 and24.19.0/job141502889589 clean-clone adapters/routes passed, including isolated Backend health and canonical/cache-busted JSON metadata runtime. Retrieved generated archives and sanitized logs to D; all four downloaded ZIPs match GitHub artifact SHA256 digests. Supplemental retained-content verification passed: all383 public artifact records plus both non-public header files match reviewed records/immutable source; exact intent bytes; proof file bytes/hash and normalized proof summary; deterministic runtime identity and identical cross-host package proofs. Backend1456 files, Frontend1839 files; no Git or sibling Frontend required by isolated Backend. Source/runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc exact. Artifact acceptance JSON and full logs retained on D. This supplements unchanged Linux verification; it does not claim Windows POSIX filesystem acceptance.
+
+Adjacent checks are green. Operational Backend job141502559913 is still in Run operational contracts; raw Backend/demand artifact and complete exact-B acceptance remain pending. No test rerun or assertion weakening. First2216 release remains verified3/closed; actual shared pre-B guard inactive was observed21:29:40UTC. Read-only shared snapshot21:34:36UTC shows expected0259/production branch, tracked clean and466 existing untracked paths, preserved privately. No /app change/rehearsal, new lease, merge, follow-up publish, further source approval or refresh. Production changed YES by completed phase1 only; follow-up changed NO. Authorized WhatsApp coordination agreed2222 release order and preserves its separate2221.
+
+Next safe action: await Backend completion and inspect raw exact-B source/tree XML and demand/Frontend results. Require all applicable exact-B checks; fresh base/head checks before normal merge, then verify merge tree equals frozenB and A->M intent-only. Actual inactive guard precedes shared fast-forward/rehearsal; matching rehearsal precedes new own lease/prepublish/one authorized publication/verify3/inactive. Preserve all unrelated paths and foreign leases. Live source approvals/report recalculation acceptance is still required after the new verified deployment.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-CI -->
 ## Current checkpoint: Frozen intent B advanced normally after actual inactive guard; exact-head gates running
 
