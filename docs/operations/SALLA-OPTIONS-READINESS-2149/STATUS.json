@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T20:58:31.198388+00:00",
+  "recorded_at_utc": "2026-11-29T21:13:04.267226+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -145,22 +145,20 @@
       "evidence": "Actual own Terminal5 guard output; full prepare.json preserved in server rehearsal evidence directory. No secrets/customer/environment values."
     },
     "deployment": {
-      "observed_at_utc": "2026-11-29T20:58:31.198388+00:00",
-      "origin": "Emergent existing salla-analytics project, canonical mezansalla.com",
+      "observed_at_utc": "2026-11-29T21:13:04.267226+00:00",
+      "deployment_id": "97330a03-1a3e-5175-8542-fe88cd9a0c65",
       "final_publish_clicks": 1,
-      "prepublish": {
-        "ready_to_publish": true,
-        "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
-        "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
-        "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
-        "protocol_version": 5
+      "platform_signal": {
+        "exact_label": "Deployment finished",
+        "color": "green",
+        "timestamp": "Nov30 12:08AM",
+        "newer_than_own_prepare": true,
+        "new_published_snapshot": "58989e6",
+        "snapshot_is_not_GitHub_source_sha": true
       },
-      "new_visible_event": "Deployment Started, Nov29 11:57PM",
-      "phase": "Packaging your latest changes; Workspace ready; Taking a snapshot of your latest code",
-      "result": "IN_PROGRESS",
-      "publication_success": false,
-      "official_live_verification": "not yet run",
-      "cloud_build_transcript": "not exposed by the observed progress panel; exact outer argv/snapshot order remains unproved"
+      "literal_Deployment_Succeeded_text_observed": false,
+      "result": "platform publication completed; official live verification pending",
+      "available_logs": "View Logs exposes runtime backend logs, not complete Cloud Build adapter/install/build transcript. Raw runtime logs not exported or committed. Outer argv and snapshot ordering remain unproved."
     }
   },
   "operator_helper": {
@@ -205,7 +203,7 @@
     "host_yarn_observed": "1.22.22",
     "local_adapter_exit": 0,
     "local_identity": "Exact reviewed runtime identity materialized; frontend metadata matches reviewed hash",
-    "public_production_published": "in progress, final click once",
+    "public_production_published": true,
     "own_lease_created": true
   },
   "partner_proposal": {
@@ -235,8 +233,8 @@
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
   "historical_payment_activation": "NOT YET RUN in live Mezan; after verified publication use owner UI preview, explicit active-method approval and read-back. No provider/order mutation.",
-  "production_runtime_changed": "verification_pending",
-  "mezan_production_changed": "publication_in_progress",
+  "production_runtime_changed": "official_verification_pending",
+  "mezan_production_changed": "publication_completed_verification_pending",
   "canonical_source_changed": true,
   "salla_partner_configuration_changed": true,
   "incomplete_and_risks": [
@@ -246,5 +244,5 @@
     "Broader shipping/address and private receipt component remain separate unfinished work."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "Observe this single in-progress publication to newer explicit Deployment Succeeded; never click Publish again while it runs. Preserve Cloud evidence if exposed. Run official matching-lease verify3 and require inactive status before live owner history approval."
+  "next_safe_action": "In own Terminal5 validate the exact active owned lease, run python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com ONCE, preserve complete JSON and exit status. On success require status active:false. Do not repeat publication. Then live owner history preview/approve/read-back; report exact current platform signal wording without fabricating an unobserved label."
 }

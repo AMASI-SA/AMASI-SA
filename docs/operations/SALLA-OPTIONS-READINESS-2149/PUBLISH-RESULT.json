@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-11-29T21:13:04.267226+00:00",
+  "deployment_id": "97330a03-1a3e-5175-8542-fe88cd9a0c65",
+  "final_publish_clicks": 1,
+  "platform_signal": {
+    "exact_label": "Deployment finished",
+    "color": "green",
+    "timestamp": "Nov30 12:08AM",
+    "newer_than_own_prepare": true,
+    "new_published_snapshot": "58989e6",
+    "snapshot_is_not_GitHub_source_sha": true
+  },
+  "literal_Deployment_Succeeded_text_observed": false,
+  "result": "platform publication completed; official live verification pending",
+  "available_logs": "View Logs exposes runtime backend logs, not complete Cloud Build adapter/install/build transcript. Raw runtime logs not exported or committed. Outer argv and snapshot ordering remain unproved."
+}
