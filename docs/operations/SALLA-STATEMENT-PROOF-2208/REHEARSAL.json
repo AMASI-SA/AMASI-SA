@@ -1,0 +1,60 @@
+{
+  "scope": "Observed actual shared /app rehearsal; not an actual Emergent Cloud Build transcript or proof of platform snapshot order",
+  "command": [
+    "yarn",
+    "build"
+  ],
+  "cwd": "/app/frontend",
+  "exit_code": 0,
+  "elapsed_seconds": 93.537,
+  "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+  "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+  "runtime_release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+  "identity_matches_reviewed_intent": true,
+  "tracked_clean": true,
+  "guard_active": false,
+  "log_path": "/app/.release-preserved/SALLA-STATEMENT-PROOF-2208/adapter-12ef59-attempt1.log",
+  "log_bytes": 217524,
+  "log_sha256": "a8dbfdc0da96a71e232ac34173ce7e7037e2a316d0498902e979ab7d2b4cd74a",
+  "website_published": false,
+  "observed_dispatch_environment": {
+    "architecture": "aarch64",
+    "system": "Linux",
+    "host_node": "v24.19.0",
+    "host_yarn": "1.22.22",
+    "host_python": "3.11.18",
+    "git_directory_present": true,
+    "source_roots_declared_co_parented": true,
+    "outer_build_command_observed": false,
+    "outer_install_command_observed": false,
+    "platform_snapshot_workspace_shared_observed": false
+  },
+  "package_boundary": {
+    "backend": {
+      "file_count": 1449,
+      "git_directory_present": false,
+      "health_verified": true,
+      "isolated_verified": true,
+      "sibling_frontend_present": false,
+      "package_tree_sha256": "4b9ae740e13a45a1932b7e74a66019052f887a67a16fb12f542dcd3dae2a6941",
+      "identity": {
+        "bytes": 529473,
+        "path": "release_identity.json",
+        "sha256": "2eda8a181bf612cea725d3c9219f5c00b1d599cddbe28ee350271f8d888e7ab5"
+      }
+    },
+    "frontend": {
+      "file_count": 1837,
+      "isolated_runtime_artifact_verified": true,
+      "artifact_tree_sha256": "905d954e998f562474d19f586098878a6070ff3f2ec483e4a9dc97306558e30f",
+      "package_tree_sha256": "f8b525fcb229d527a5df4d92c7be41a3f3df4610087bc710b87557398e667442",
+      "content_type_contract": "application/json",
+      "build_meta": {
+        "bytes": 593129,
+        "path": "build/build-meta.json",
+        "sha256": "f6486f06db167ec3666ecae9f80c5a05f1c6e0f7a150031efc0b67d2c05ada06"
+      }
+    }
+  },
+  "limits": "Required candidate contents verified at adapter time only; actual Cloud Build handoff still needs newer success and deployed probes."
+}
