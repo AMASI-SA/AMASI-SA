@@ -74,7 +74,7 @@
     }
   },
   "production_changed": false,
-  "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
+  "release_guard": "Actual /app source fast-forwarded only after inactive guard and tracked-clean/canonical checks; guard remains active:false. No lease, rehearsal, prepare/prepublish or publication yet.",
   "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated. Fresh replacement PR must reference both2208 and1006.",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
   "release_state": {
@@ -89,10 +89,19 @@
     "candidate_archive_bytes": 454665,
     "candidate_archive_sha256": "af3c8675130de58de8c6ac38fe9b46a211b1f8967d0565d2e0d6848926e84879",
     "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
-    "shared_guard_read_only": "After reconnect, actual /app HEAD5fb3a2f646c74126a86354d22ca6f26cb7fec93a, canonical branch, tracked clean and active:false. No /app source change or lease created. Recheck immediately before eventual shared change.",
+    "shared_guard_read_only": "Actual /app guard inactive before and after fast-forward5fb to reviewed M12ef59c513eab74c0efdb2aafb6a456171ad392b. Canonical branch and tracked clean; unrelated files preserved; official Linux Git J/A/M relation passed.",
     "merge": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
     "publication": "not started; no lease or shared source mutation by this task",
-    "merge_proof": "PR2212 merged normally with expected B head after clean canonical-base and30check preflight. M tree equals tested B and official Git J/A/M proof passed. No source changes after A except tracked intent."
+    "merge_proof": "PR2212 merged normally with expected B head after clean canonical-base and30check preflight. M tree equals tested B and official Git J/A/M proof passed. No source changes after A except tracked intent.",
+    "shared_preflight": {
+      "head": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+      "guard_active": false,
+      "tracked_clean": true,
+      "unrelated_files_preserved": true,
+      "adapter_started": false,
+      "website_published": false
+    },
+    "merge_push_ci": "Exact M Production-push Mezan Release Readiness46277190955, Security Gate46277191014 and CodeQL46277190960 all SUCCESS. M is tree-equivalent to fully tested B."
   },
-  "next_safe_action": "Recheck actual /app guard inactive and tracked clean/canonical branch. Fetch and fast-forward only to exact reviewed M12ef59, preserving unrelated files. Run actual cd frontend && yarn build adapter with caches outside /app, preserving sanitized log; no lease until successful intent/package proof. Then prepare own actor, immediate prepublish, one authorized publish, explicit newer success and three-probe verify closes own lease. Never deploy evidence or superseded branches; no financial/provider/statement write."
+  "next_safe_action": "Actual /app/frontend governed yarn build rehearsal, after rechecking inactive guard/exact M. Use task-specific external XDG cache and /tmp temporary space, preserve sanitized adapter log and exact result; no lease during build. On success preserve checkpoint, then prepare own actor, immediate prepublish, one authorized publish, explicit newer success and three-probe verify/closed own lease. No financial/provider/statement writes."
 }
