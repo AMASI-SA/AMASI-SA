@@ -156,6 +156,7 @@ def apply_cost_settings_to_fact_rows(
         "unresolved_rows": 0,
         "tiktok_fx_unresolved_rows": 0,
         "tiktok_binding_unresolved_rows": 0,
+        "meta_numeric_unresolved_rows": 0,
         "configured_accounts": 0,
         "defaulted_accounts": 0,
     }
@@ -223,6 +224,26 @@ def apply_cost_settings_to_fact_rows(
 
             spend_native_value = source_row.get("spend_native")
             has_native_spend = spend_native_value is not None and native_currency in {"SAR", "USD"}
+            if provider_id == "meta_ads":
+                # A present malformed source amount must not become a confirmed
+                # zero or be silently replaced by a different source amount.
+                issue = None
+                if spend_native_value is not None and not valid_spend(spend_native_value):
+                    issue = "invalid_native_amount"
+                elif not has_native_spend and not valid_spend(source_row.get("spend_sar")):
+                    issue = "missing_or_invalid_stored_sar"
+                elif has_native_spend and not isfinite(float(spend_native_value) * exchange_rate):
+                    issue = "invalid_effective_spend"
+                if issue:
+                    coverage["unresolved_rows"] += 1
+                    coverage["meta_numeric_unresolved_rows"] += 1
+                    output_rows.append({
+                        **source_row,
+                        "effective_spend_sar": None,
+                        "effective_cost_unresolved": True,
+                        "effective_cost_issue": issue,
+                    })
+                    continue
             if has_native_spend:
                 spend_native = max(0.0, _number(spend_native_value))
                 effective_spend_sar = spend_native * exchange_rate
