@@ -19,6 +19,7 @@ from ads_manager.account_cost_settings import (
     DEFAULT_BANK_COMMISSION,
     DEFAULT_USD_TO_SAR,
     PROVIDER_LABELS,
+    commission_policy_for_day,
 )
 
 
@@ -266,8 +267,9 @@ def apply_cost_settings_to_fact_rows(
                 commission_pct = default_pct
                 apply_fee = default_pct > 0
             else:
-                apply_fee = setting.get("apply_bank_commission")
-                raw_pct = setting.get("bank_commission_pct")
+                day_policy = commission_policy_for_day(setting, provider_id, source_row.get("date"))
+                apply_fee = day_policy.get("apply_bank_commission")
+                raw_pct = day_policy.get("bank_commission_pct")
                 if apply_fee is False:
                     # Explicitly disabled spend-based commission proves zero fee.
                     commission_pct = (
@@ -309,20 +311,23 @@ def apply_cost_settings_to_fact_rows(
                     round(commission_pct, 4) if commission_pct is not None else None
                 ),
                 "apply_bank_commission": apply_fee if isinstance(apply_fee, bool) else None,
-                "bank_commission_policy_complete": commission_policy_complete,
+                "bank_commission_policy_complete": True,
+                "_commission_spend": defaultdict(float),
+                "_fee_subject_spend": 0.0,
                 "configured": setting is not None,
                 "native_spend_complete": True,
                 "source_rows": 0,
             })
             current["source_rows"] += 1
-            current["bank_commission_policy_complete"] = (
-                current["bank_commission_policy_complete"]
-                and commission_policy_complete
-                and current["apply_bank_commission"] == apply_fee
-                and current["bank_commission_pct"] == (
-                    round(commission_pct, 4) if commission_pct is not None else None
+            if effective_spend_sar != 0:
+                current["bank_commission_policy_complete"] = (
+                    current["bank_commission_policy_complete"] and commission_policy_complete
                 )
-            )
+            if commission_policy_complete:
+                pct = round(commission_pct, 4)
+                current["_commission_spend"][(apply_fee, pct)] += effective_spend_sar
+                if apply_fee:
+                    current["_fee_subject_spend"] += effective_spend_sar
             current["spend_sar"] += effective_spend_sar
             if spend_native is None:
                 current["native_spend_complete"] = False
@@ -337,12 +342,18 @@ def apply_cost_settings_to_fact_rows(
             current["spend_sar"] == 0
             or current["bank_commission_policy_complete"]
         )
+        policy_spend = current.pop("_commission_spend")
+        fee_subject = round(current.pop("_fee_subject_spend"), 2)
+        # Keep the established per-rate rounding; do not reprice older days.
         fee = (
-            None if not fee_complete else
-            round(spend_sar * _number(current.get("bank_commission_pct")) / 100, 2)
-            if current.get("apply_bank_commission") is True
-            else 0.0
+            round(sum(round(round(amount, 2) * pct / 100, 2)
+                      for (enabled, pct), amount in policy_spend.items() if enabled), 2)
+            if fee_complete else None
         )
+        if len(policy_spend) > 1:
+            current["bank_commission_pct"] = None
+            current["apply_bank_commission"] = any(enabled for enabled, _ in policy_spend)
+        current["fee_subject_spend_sar"] = fee_subject
         accounts.append({
             **current,
             "spend_native": (
@@ -385,9 +396,8 @@ def apply_cost_settings_to_fact_rows(
     known_fee = round(sum(_number(row.get("bank_commission_fee_sar")) for row in accounts), 2)
     total_fee = known_fee if coverage["bank_commission_complete"] else None
     fee_subject_spend = round(sum(
-        _number(row.get("spend_sar"))
+        _number(row.get("fee_subject_spend_sar"))
         for row in accounts
-        if row.get("apply_bank_commission")
     ), 2)
     return {
         "platform_rows": adjusted,
