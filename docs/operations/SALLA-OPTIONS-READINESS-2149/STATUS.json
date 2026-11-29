@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T19:16:33.787305+00:00",
+  "recorded_at_utc": "2026-11-29T19:25:09.422168+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-options-readiness-2149-20261129",
   "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
@@ -33,10 +33,11 @@
     "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
     "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
     "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)",
-    "frontend_tests": "Not run yet; frontend source preserved as explicit WIP. Backend15+15 remains the latest actual local test; no UI runtime pass or production readiness claimed."
+    "frontend_tests": "Standard frozen Yarn install completed with unchanged manifest/lock. Local Jest on the hidden Arabic Windows checkout reports No tests found (exit1); no UI execution pass claimed. Use actual Linux CI or a source-hashed Latin-path snapshot, not --passWithNoTests.",
+    "history_tests": "Initial gap: missing module collection error. Before writer/dispatch integration, two targeted tests failed as expected (unrecognized history source; revocation not enforced). Integrated focused source/writer/dispatch/readers108 passed +14 subtests, exit0. New history+owner HTTP slice15 passed +21 subtests, exit0."
   },
   "production_changed": true,
-  "next_safe_action": "Implement and verify owner-approved historical payment discovery/selection without relying on payments.read, preserving exact tenant and new unpaid order semantics. Resolve diagnostic cancellation risk; run focused and affected tests, checkpoint and normal review. Keep WIP out of Production; do not repeat successful Partners submission or earlier statement deployment.",
+  "next_safe_action": "Add explicit owner historical-method preview/selection/approval/revocation UI; verify its contract. Resolve timeout cancellation of the refresh-capable diagnostic before shipping; run broader assisted/API/UI CI, review, and the existing governed release process. Do not resubmit the successful Partners review or assume its grant is active. Mezan live history approval/order creation remain untouched.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -63,16 +64,22 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "WIP: Partners update submitted; manual diagnostic UI source not yet verified; owner-approved historical payment source newly authorized",
+  "checkpoint_kind": "WIP: verified owner-confirmed historical payment backend; local config UI and diagnostic cancellation remain incomplete",
   "changed_files": [
+    ".github/workflows/salla-assisted-order-synthetic.yml",
+    "backend/salla_integration/payment_history_routes.py",
     "backend/salla_integration/readiness.py",
     "backend/salla_integration/routes.py",
+    "backend/salla_order_creation/intent_writer.py",
+    "backend/salla_order_creation/payment_history.py",
+    "backend/salla_order_creation/readers.py",
+    "backend/salla_order_creation/service.py",
     "backend/tests/test_salla_order_creation_option_readiness.py",
+    "backend/tests/test_salla_order_creation_payment_history.py",
     "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json",
     "frontend/src/components/SallaOptionReadiness.jsx",
     "frontend/src/components/SallaOptionReadiness.test.jsx",
-    "frontend/src/pages/SallaIntegration.jsx",
-    ".github/workflows/salla-assisted-order-synthetic.yml"
+    "frontend/src/pages/SallaIntegration.jsx"
   ],
   "completed_behavior": "New owner-only GET /api/salla/options-readiness uses the existing Mezan OAuth client for three fixed list reads. Returns only bounded count/verdict/claims, no raw records, private no-store. Never enables order creation or treats stored claims/empty lists as proof of eligible options.",
   "production_change_kind": "Salla Partners application read-scope configuration only, observed persisted after reload. No Mezan source/runtime deployment, live merchant-token grant proof, order, customer send or financial mutation.",
@@ -88,13 +95,15 @@
     "authorized": true,
     "owner_statement": "Owner explicitly confirmed methods used on prior store orders are currently active and requested using that history.",
     "existing_behavior": "Order mapper/sync already retain payment_method and payment.method. Official POST orders requires orders.read_write; payments.read lists current methods and is not a separate creation prerequisite.",
-    "implementation": "not yet changed",
+    "implementation": "Implemented native tenant-scoped 500-order sample; canonical payment codes only. Authenticated owner preview/approve/revoke routes freeze an explicitly confirmed observed subset to the current store. History cannot grow that set. Reader uses this approval without payments.read; a current provider catalog takes precedence once that read grant exists.",
     "requirements": [
       "Read only authenticated owner merchant history; no cross-owner fallback or guessed gateway mapping.",
       "Record owner-confirmed method provenance distinctly from current Salla list verification.",
       "Never reuse prior payment status, paid amount or checkout link for a new order.",
       "Preserve customer confirmation, one-attempt creation and bank receipt/staff review rules."
-    ]
+    ],
+    "quote_and_dispatch": "Real quote writer validates current stored owner approval and records distinct provenance. Dispatch rechecks approval before reserving or POSTing; revocation/store change/fabricated/superseded facts deny creation. Existing new unpaid order/customer confirmation/bank receipt and active receiving-account checks retained.",
+    "production_activation": "Not deployed or approved in the live Mezan integration; all approvals/mutations so far are synthetic test database only."
   },
   "incomplete_and_risks": [
     "Pending Salla approval and normal merchant reauthorization for the two added reads.",

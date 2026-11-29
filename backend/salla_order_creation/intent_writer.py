@@ -28,6 +28,9 @@ from .readers import (
 )
 from .bank_source import read_active_salla_payment_bank
 from .bank_receipt_source import bank_receipt_source_kind
+from .payment_history import (
+    PaymentHistoryDenied, SOURCE as HISTORY_SOURCE, require_current_history_approval,
+)
 from .service import intent_storage_id, order_digest, quote_pricing_mode
 from .shipping_selection import (
     ShippingSelectionUnverified, validate_shipping_selection,
@@ -132,6 +135,7 @@ async def prepare_salla_unpaid_order_intent(
         if expiry <= timestamp:
             raise PrepareDenied("bank_receipt_appearance_expired")
 
+    payment_method_evidence = None
     # Product options and shipping are never declared verified by AI text.
     # Every product is looked up by the existing merchant Salla OAuth client.
     product_ids = set()
@@ -166,9 +170,13 @@ async def prepare_salla_unpaid_order_intent(
         # timestamp for both source and verification time.
         timestamp = now or datetime.now(timezone.utc)
         if (not isinstance(methods, dict) or
-                methods.get("source") != "salla_payment_methods" or
+                methods.get("source") not in {"salla_payment_methods", HISTORY_SOURCE} or
                 methods.get("can_create_order") is not False):
             raise PrepareDenied("payment_method_source_unverified")
+        if methods["source"] == HISTORY_SOURCE:
+            # A model-supplied source label is insufficient: re-read the
+            # authenticated owner's fixed approval for this exact store.
+            payment_method_evidence = await require_current_history_approval(db, user_id, methods)
         allowed = methods.get("eligible_create_order_method_candidates")
         if (not isinstance(allowed, list) or
                 not all(type(value) is str for value in allowed) or
@@ -189,6 +197,8 @@ async def prepare_salla_unpaid_order_intent(
                 shipping_evidence.get("shipping_company_id") !=
                 int(order.courier_id)):
             raise PrepareDenied("provider_cart_selection_unverified")
+    except PaymentHistoryDenied:
+        raise PrepareDenied("current_owner_payment_approval_required") from None
     except (SourceUnavailable, CartUnverified,
             ShippingSelectionUnverified) as exc:
         # No provider payload/PII is returned to the chat client.
@@ -244,6 +254,8 @@ async def prepare_salla_unpaid_order_intent(
         "products_verified": True,
         "carrier_eligibility_verified": True,
         "payment_methods_verified": True,
+        **({"payment_method_evidence": payment_method_evidence}
+           if payment_method_evidence is not None else {}),
         "verified_at": timestamp,
         "expires_at": timestamp + QUOTE_MAX_AGE,
         "purge_after": timestamp + QUOTE_RETENTION,

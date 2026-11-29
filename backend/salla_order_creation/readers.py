@@ -232,6 +232,12 @@ async def read_checkout_payment_methods(
     as unsupported values in that Create Order field.
     """
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    record = await integration_reader(db, user_id)
+    if not ({"payments.read", "payments.read_write"} & scope_claims((record or {}).get("scope"))):
+        from .payment_history import read_approved_payment_history
+        confirmed = read_approved_payment_history(record, user_id)
+        if confirmed is not None:
+            return confirmed
     await _scope(db, user_id, "payments.read", integration_reader)
     response = await request(db, user_id, "GET", "/payment/methods")
     rows = _reply_data(response, expected_list=True)

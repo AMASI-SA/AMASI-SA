@@ -203,6 +203,20 @@ async def create_confirmed_salla_order(
     # Post-create Salla pricing is allowed ONLY for electronically payable
     # unpaid orders. COD/bank require a separately verified financial flow.
     pricing_mode = quote_pricing_mode(quote)
+    if "payment_method_evidence" in quote:
+        from .payment_history import (
+            PaymentHistoryDenied, SOURCE as HISTORY_SOURCE, require_current_history_approval,
+        )
+        evidence = quote["payment_method_evidence"]
+        if (pricing_mode not in {"salla_post_create", "salla_bank_review"}
+                or not isinstance(evidence, dict) or evidence.get("source") != HISTORY_SOURCE):
+            raise CreationDenied("current_owner_payment_approval_required", 409)
+        try:
+            current_methods = await require_current_history_approval(db, user_id, evidence)
+        except PaymentHistoryDenied:
+            raise CreationDenied("current_owner_payment_approval_required", 409) from None
+        if not set(order.accepted_methods).issubset(current_methods["eligible_create_order_method_candidates"]):
+            raise CreationDenied("current_owner_payment_approval_required", 409)
     if (pricing_mode == "salla_post_create"
             and not set(order.accepted_methods).issubset(
                 {"mada", "credit_card"}
