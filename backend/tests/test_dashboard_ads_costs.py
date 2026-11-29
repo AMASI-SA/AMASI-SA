@@ -18,6 +18,19 @@ from tests.test_dashboard_ads_account_results import Db, campaign, rows_by_id
 from tests.test_dashboard_bundle_cost_authority import (
     OWNER, ReadOnlyDB, db as bundle_db, freeze, sale, sale_line,
 )
+# The four-platform contract CI names this file explicitly. Collect the
+# prospective commission cases there as well as in their focused test module.
+from tests.test_combined_commission_effective_date_review import (
+    test_tiktok_multi_account_commission_history_spanning_resave_reopen,
+    test_tiktok_dated_commission_incomplete_evidence_never_certifies_zero,
+    test_first_addition_preserves_confirmed_zero_and_spanning_report,
+    test_change_resave_and_reopen_keep_old_days,
+    test_disable_and_same_day_replacement_preserve_prior_days,
+    test_commission_history_does_not_change_fx,
+    test_missing_date_with_history_is_unresolved_not_zero,
+    test_snapchat_spanning_rate_preserves_provider_default,
+    test_persist_and_reload_commission_revisions_on_riyadh_day,
+)
 from tests.test_dashboard_runtime_source_contract import (
     RemoveCheckpoints, SelectDefaultAuthorityReads, SelectDefaultCostCollector, SelectDefaultProductRows,
     RemoveProductRefreshStages,

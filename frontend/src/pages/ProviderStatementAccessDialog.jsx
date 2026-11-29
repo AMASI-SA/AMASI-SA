@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useOptionalAuth } from '../context/AuthContext';
 import { getProviderStatementAccess, saveProviderStatementAccess } from '../services/providerStatementAccess';
 
-const platforms = new Set(['tabby', 'tamara', 'salla']);
+const platforms = new Set(['tabby', 'tamara', 'salla', 'emkan', 'paypal']);
 const uniqueProviders = rows => Array.isArray(rows) && rows.length <= platforms.size
     && rows.every(id => platforms.has(id)) && new Set(rows).size === rows.length;
 const sameProviders = (a, b) => a.length === b.length && a.every(id => b.includes(id));

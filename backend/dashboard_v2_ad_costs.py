@@ -8,7 +8,10 @@ bank fee are derived for the requested dashboard period.
 from __future__ import annotations
 
 from collections import defaultdict
+from math import isfinite
 from typing import Any
+
+from dashboard_tiktok_coverage import valid_spend
 
 from ads_manager.account_cost_settings import (
     ACCOUNT_COLLECTION,
@@ -16,6 +19,7 @@ from ads_manager.account_cost_settings import (
     DEFAULT_BANK_COMMISSION,
     DEFAULT_USD_TO_SAR,
     PROVIDER_LABELS,
+    commission_policy_for_day,
 )
 
 
@@ -23,6 +27,7 @@ PROVIDER_IDS = {
     "snapchat": "snapchat_ads",
     "meta": "meta_ads",
     "tiktok": "tiktok_ads",
+    "google": "google_ads",
 }
 PROVIDER_ORDER = {provider: index for index, provider in enumerate(PROVIDER_IDS)}
 
@@ -44,6 +49,65 @@ def _number(value: Any, fallback: float = 0.0) -> float:
 def _currency(value: Any) -> str:
     normalized = _text(value).upper()
     return normalized if normalized in {"SAR", "USD"} else ""
+
+
+def _tiktok_fx_evidence_issue(
+    source_row: dict[str, Any], account: dict[str, Any], setting: dict[str, Any] | None
+) -> str | None:
+    """Refuse ambiguous TikTok native units; retain existing approved rate policy."""
+    native = _currency(source_row.get("currency_native"))
+    if not native or not valid_spend(source_row.get("spend_native")):
+        return "invalid_native_amount_or_currency"
+    for reported in (source_row.get("currency"), account.get("currency")):
+        if _text(reported) and _currency(reported) != native:
+            return "native_currency_conflict"
+    if setting is not None:
+        if _currency(setting.get("native_currency")) != native:
+            return "configured_currency_conflict"
+        rate = setting.get("exchange_rate_to_sar")
+        if not valid_spend(rate) or not 0 < float(rate) <= 20:
+            return "invalid_configured_fx"
+        if native == "SAR" and abs(float(rate) - 1.0) > 0.000001:
+            return "invalid_configured_fx"
+    return None
+
+
+def _binding_indexes(rows: list[dict[str, Any]]) -> tuple[dict, dict]:
+    """Keep multiplicity rather than silently choosing the last matching row."""
+    by_identity = defaultdict(list)
+    by_external = defaultdict(list)
+    for row in rows:
+        identity = _text(row.get("mezan_integration_account_id"))
+        provider = _text(row.get("provider"))
+        external = _text(row.get("external_account_id") or row.get("ad_account_id"))
+        if identity:
+            by_identity[identity].append(row)
+        if provider and external:
+            by_external[(provider, external)].append(row)
+    return by_identity, by_external
+
+
+def _tiktok_binding_issue(indexes: tuple[dict, dict], identity: str, external: str) -> str | None:
+    """Check both lookup paths before accepting FX or fee settings."""
+    by_identity, by_external = indexes
+    ids = by_identity.get(identity, []) if identity else []
+    externals = by_external.get(("tiktok_ads", external), []) if external else []
+    if len(ids) > 1 or len(externals) > 1:
+        return "ambiguous_binding"
+    if ids and externals and ids[0] is not externals[0]:
+        return "conflicting_binding"
+    row = (ids or externals or [None])[0]
+    if row is None:
+        return None
+    row_identity = _text(row.get("mezan_integration_account_id"))
+    row_external = _text(row.get("external_account_id") or row.get("ad_account_id"))
+    if (
+        _text(row.get("provider")) != "tiktok_ads"
+        or row_external != external
+        or (identity and row_identity and row_identity != identity)
+    ):
+        return "conflicting_binding"
+    return None
 
 
 async def _to_list(cursor: Any, length: int = 1000) -> list[dict[str, Any]]:
@@ -82,6 +146,9 @@ def apply_cost_settings_to_fact_rows(
         if provider and external_id:
             settings_by_external[(provider, external_id)] = setting
 
+    account_binding_indexes = _binding_indexes(integration_accounts)
+    setting_binding_indexes = _binding_indexes(settings_rows)
+
     adjusted: dict[str, list[dict[str, Any]]] = {}
     account_totals: dict[tuple[str, str], dict[str, Any]] = {}
     coverage = {
@@ -89,6 +156,9 @@ def apply_cost_settings_to_fact_rows(
         "native_spend_rows": 0,
         "stored_sar_fallback_rows": 0,
         "unresolved_rows": 0,
+        "tiktok_fx_unresolved_rows": 0,
+        "tiktok_binding_unresolved_rows": 0,
+        "meta_numeric_unresolved_rows": 0,
         "configured_accounts": 0,
         "defaulted_accounts": 0,
     }
@@ -114,6 +184,28 @@ def apply_cost_settings_to_fact_rows(
                 else None
             ) or settings_by_external.get((provider_id, external_id))
 
+            if provider_id == "tiktok_ads":
+                binding_issue = (
+                    _tiktok_binding_issue(account_binding_indexes, identity, external_id)
+                    or _tiktok_binding_issue(setting_binding_indexes, identity, external_id)
+                )
+                issue = binding_issue or _tiktok_fx_evidence_issue(source_row, account, setting)
+                if issue:
+                    coverage["unresolved_rows"] += 1
+                    if binding_issue:
+                        coverage["tiktok_binding_unresolved_rows"] += 1
+                    else:
+                        coverage["tiktok_fx_unresolved_rows"] += 1
+                    # Keep original evidence and its identity for coverage/duplicate
+                    # checks, but do not put an unvalued row in account subtotals.
+                    output_rows.append({
+                        **source_row,
+                        "effective_spend_sar": None,
+                        "effective_cost_unresolved": True,
+                        "effective_cost_issue": issue,
+                    })
+                    continue
+
             native_currency = _currency((setting or {}).get("native_currency"))
             if not native_currency:
                 native_currency = _currency(
@@ -134,6 +226,26 @@ def apply_cost_settings_to_fact_rows(
 
             spend_native_value = source_row.get("spend_native")
             has_native_spend = spend_native_value is not None and native_currency in {"SAR", "USD"}
+            if provider_id == "meta_ads":
+                # A present malformed source amount must not become a confirmed
+                # zero or be silently replaced by a different source amount.
+                issue = None
+                if spend_native_value is not None and not valid_spend(spend_native_value):
+                    issue = "invalid_native_amount"
+                elif not has_native_spend and not valid_spend(source_row.get("spend_sar")):
+                    issue = "missing_or_invalid_stored_sar"
+                elif has_native_spend and not isfinite(float(spend_native_value) * exchange_rate):
+                    issue = "invalid_effective_spend"
+                if issue:
+                    coverage["unresolved_rows"] += 1
+                    coverage["meta_numeric_unresolved_rows"] += 1
+                    output_rows.append({
+                        **source_row,
+                        "effective_spend_sar": None,
+                        "effective_cost_unresolved": True,
+                        "effective_cost_issue": issue,
+                    })
+                    continue
             if has_native_spend:
                 spend_native = max(0.0, _number(spend_native_value))
                 effective_spend_sar = spend_native * exchange_rate
@@ -149,13 +261,26 @@ def apply_cost_settings_to_fact_rows(
                     coverage["stored_sar_fallback_rows"] += 1
 
             default_pct = _number(DEFAULT_BANK_COMMISSION.get(provider_id), 0.0)
-            commission_pct = max(
-                0.0,
-                _number((setting or {}).get("bank_commission_pct"), default_pct),
-            )
-            apply_fee = (setting or {}).get("apply_bank_commission")
-            if not isinstance(apply_fee, bool):
+            # An absent settings document may use the established provider default.
+            # An existing document with ambiguous fee policy is not evidence of zero.
+            commission_policy_complete = True
+            if setting is None:
+                commission_pct = default_pct
                 apply_fee = default_pct > 0
+            else:
+                day_policy = commission_policy_for_day(setting, provider_id, source_row.get("date"))
+                apply_fee = day_policy.get("apply_bank_commission")
+                raw_pct = day_policy.get("bank_commission_pct")
+                if apply_fee is False:
+                    # Explicitly disabled spend-based commission proves zero fee.
+                    commission_pct = (
+                        float(raw_pct) if valid_spend(raw_pct) and float(raw_pct) <= 20 else 0.0
+                    )
+                elif apply_fee is True and valid_spend(raw_pct) and float(raw_pct) <= 20:
+                    commission_pct = float(raw_pct)
+                else:
+                    commission_pct = None
+                    commission_policy_complete = False
 
             row = {
                 **source_row,
@@ -183,13 +308,27 @@ def apply_cost_settings_to_fact_rows(
                 "exchange_rate_to_sar": round(exchange_rate, 6),
                 "spend_native": 0.0,
                 "spend_sar": 0.0,
-                "bank_commission_pct": round(commission_pct, 4),
-                "apply_bank_commission": bool(apply_fee),
+                "bank_commission_pct": (
+                    round(commission_pct, 4) if commission_pct is not None else None
+                ),
+                "apply_bank_commission": apply_fee if isinstance(apply_fee, bool) else None,
+                "bank_commission_policy_complete": True,
+                "_commission_spend": defaultdict(float),
+                "_fee_subject_spend": 0.0,
                 "configured": setting is not None,
                 "native_spend_complete": True,
                 "source_rows": 0,
             })
             current["source_rows"] += 1
+            if effective_spend_sar != 0:
+                current["bank_commission_policy_complete"] = (
+                    current["bank_commission_policy_complete"] and commission_policy_complete
+                )
+            if commission_policy_complete:
+                pct = round(commission_pct, 4)
+                current["_commission_spend"][(apply_fee, pct)] += effective_spend_sar
+                if apply_fee:
+                    current["_fee_subject_spend"] += effective_spend_sar
             current["spend_sar"] += effective_spend_sar
             if spend_native is None:
                 current["native_spend_complete"] = False
@@ -200,11 +339,22 @@ def apply_cost_settings_to_fact_rows(
     accounts: list[dict[str, Any]] = []
     for current in account_totals.values():
         spend_sar = round(_number(current.get("spend_sar")), 2)
-        fee = (
-            round(spend_sar * _number(current.get("bank_commission_pct")) / 100, 2)
-            if current.get("apply_bank_commission")
-            else 0.0
+        fee_complete = (
+            current["spend_sar"] == 0
+            or current["bank_commission_policy_complete"]
         )
+        policy_spend = current.pop("_commission_spend")
+        fee_subject = round(current.pop("_fee_subject_spend"), 2)
+        # Keep the established per-rate rounding; do not reprice older days.
+        fee = (
+            round(sum(round(round(amount, 2) * pct / 100, 2)
+                      for (enabled, pct), amount in policy_spend.items() if enabled), 2)
+            if fee_complete else None
+        )
+        if len(policy_spend) > 1:
+            current["bank_commission_pct"] = None
+            current["apply_bank_commission"] = any(enabled for enabled, _ in policy_spend)
+        current["fee_subject_spend_sar"] = fee_subject
         accounts.append({
             **current,
             "spend_native": (
@@ -214,6 +364,7 @@ def apply_cost_settings_to_fact_rows(
             ),
             "spend_sar": spend_sar,
             "bank_commission_fee_sar": fee,
+            "bank_commission_complete": fee_complete,
             "source_mode": "mezan2_ad_account_cost_settings_v1",
         })
 
@@ -238,16 +389,22 @@ def apply_cost_settings_to_fact_rows(
         "qoyod_write_reached": False,
     })
 
-    total_fee = round(sum(_number(row.get("bank_commission_fee_sar")) for row in accounts), 2)
+    unresolved_fee_accounts = sum(not row["bank_commission_complete"] for row in accounts)
+    coverage["unresolved_bank_commission_accounts"] = unresolved_fee_accounts
+    coverage["bank_commission_complete"] = (
+        coverage["complete"] and unresolved_fee_accounts == 0
+    )
+    known_fee = round(sum(_number(row.get("bank_commission_fee_sar")) for row in accounts), 2)
+    total_fee = known_fee if coverage["bank_commission_complete"] else None
     fee_subject_spend = round(sum(
-        _number(row.get("spend_sar"))
+        _number(row.get("fee_subject_spend_sar"))
         for row in accounts
-        if row.get("apply_bank_commission")
     ), 2)
     return {
         "platform_rows": adjusted,
         "accounts": accounts,
         "total_fee_sar": total_fee,
+        "known_fee_sar": known_fee,
         "fee_subject_spend_sar": fee_subject_spend,
         "total_effective_spend_sar": round(sum(
             _number(row.get("spend_sar")) for row in accounts
@@ -262,20 +419,43 @@ async def apply_mezan_v2_ad_account_costs(
     platform_rows: dict[str, list[dict[str, Any]]],
 ) -> dict[str, Any]:
     """Load Mezan 2 account settings and apply them to report facts."""
-    provider_ids = list(PROVIDER_IDS.values())
+    providers = [provider for slug, provider in PROVIDER_IDS.items() if slug != "google"]
+    scope = {"user_id": user_id, "provider": {"$in": providers}}
+    google_ids = sorted({row["ad_account_id"] for row in platform_rows.get("google", [])})
+    if google_ids:
+        scope = {"user_id": user_id, "$or": [
+            {"provider": {"$in": providers}},
+            {"provider": "google_ads", "external_account_id": {"$in": google_ids}},
+            {"provider": "google_ads", "ad_account_id": {"$in": google_ids}},
+        ]}
     accounts = await _to_list(db[ACCOUNT_COLLECTION].find(
-        {
-            "user_id": user_id,
-            "provider": {"$in": provider_ids},
-            "connection_provenance": "api_connection",
-        },
-        {"_id": 0},
-    ), 500)
-    settings = await _to_list(db[COST_SETTINGS_COLLECTION].find(
-        {"user_id": user_id, "provider": {"$in": provider_ids}},
-        {"_id": 0},
-    ), 500)
-    return apply_cost_settings_to_fact_rows(platform_rows, accounts, settings)
+        {**scope, "connection_provenance": "api_connection"}, {"_id": 0},
+    ), 501)
+    settings = await _to_list(db[COST_SETTINGS_COLLECTION].find(scope, {"_id": 0}), 501)
+    result = apply_cost_settings_to_fact_rows(platform_rows, accounts, settings)
+    if len(accounts) > 500 or len(settings) > 500:
+        result["coverage"]["complete"] = False
+        result["coverage"]["bank_commission_complete"] = False
+        result["total_fee_sar"] = None
+    return result
+
+
+def bank_commission_amount_available(value: Any) -> bool:
+    """A numeric subtotal alone does not prove commission coverage."""
+    if not isinstance(value, dict):
+        return False
+    coverage = value.get("coverage")
+    if not isinstance(coverage, dict) or coverage.get("complete") is not True:
+        return False
+    if coverage.get("bank_commission_complete") is False:
+        return False
+    amount = value.get("total_fee_sar")
+    if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+        return False
+    try:
+        return isfinite(amount) and amount >= 0
+    except OverflowError:
+        return False
 
 
 def bank_commission_payment_breakdown(
@@ -341,10 +521,11 @@ def merge_ad_bank_fees_into_dashboard(
     previous_payment_total = _number(totals.get("total_payment_fees"))
     totals["ad_bank_commission_fees"] = bank_fee
     totals["total_payment_fees"] = round(previous_payment_total + bank_fee, 2)
-    totals["net_profit"] = round(_number(totals.get("net_profit")) - bank_fee, 2)
+    if totals.get("net_profit") is not None:
+        totals["net_profit"] = round(_number(totals["net_profit"]) - bank_fee, 2)
     config = response.get("net_sales_config") or {}
-    if config.get("deduct_payment_fees", True):
-        totals["net_sales"] = round(_number(totals.get("net_sales")) - bank_fee, 2)
+    if config.get("deduct_payment_fees", True) and totals.get("net_sales") is not None:
+        totals["net_sales"] = round(_number(totals["net_sales"]) - bank_fee, 2)
 
     existing = [
         row for row in (response.get("payment_breakdown") or [])
@@ -359,6 +540,7 @@ __all__ = [
     "PROVIDER_IDS",
     "apply_cost_settings_to_fact_rows",
     "apply_mezan_v2_ad_account_costs",
+    "bank_commission_amount_available",
     "bank_commission_payment_breakdown",
     "merge_ad_bank_fees_into_dashboard",
 ]
