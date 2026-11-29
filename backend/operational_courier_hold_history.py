@@ -4,11 +4,10 @@ The state stays unchanged for the lifetime of a lookup. Only ordinary container
 and identity shapes are indexed; unusual input retains the original reader.
 Amounts are never interpreted while building or selecting history.
 """
-from decimal import Decimal
 from heapq import merge
 from bson.int64 import Int64
 
-from operational_shipping_fee_review import amount, hold_prior_courier_event
+from operational_shipping_fee_review import amount, hold_prior_courier_event, payment_holds_delivery
 
 
 def _checkpoint():
@@ -83,13 +82,7 @@ class _HoldHistory:
                 return True
             movement = self.state['movements'][position]
             allocations = movement.get('allocations') or []
-            try:
-                if (movement.get('kind') != 'payment' or not allocations
-                        or sum((amount(row['amount']) for row in _checked(allocations)), Decimal(0))
-                        != amount(movement['amount'])
-                        or any(row.get('obligation_id') not in payable for row in _checked(allocations))):
-                    return True
-            except (ValueError, ArithmeticError, TypeError, KeyError):
+            if payment_holds_delivery(event, carrier, movement, allocations, payable, _checked):
                 return True
         return False
 

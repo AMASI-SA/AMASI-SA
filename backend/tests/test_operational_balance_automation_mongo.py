@@ -119,3 +119,33 @@ async def test_real_mongo_quarantines_only_exact_malformed_config(automation_db)
     assert row['last_error_code'] == 'operational_automation_configuration_invalid'
     assert await automatic.tick(db) == {'outcome': 'idle'}
     assert await db[STATES].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_courier_delivery_coalesces_and_survives_an_inflight_refresh(automation_db):
+    import operational_balance_automation as automatic
+    stamp = datetime.now(timezone.utc)
+    owner = "owner"
+    settings = automation_db[automatic.SETTINGS]
+    shipping = {"company_code": "imile"}
+    due = stamp + timedelta(hours=2)
+    base = {"_id": owner, "owner_id": owner, "enabled": True, "generation": "g",
+            "next_due_at": due, "consecutive_failures": 0, "run_token": "run"}
+    await automatic.notify_courier_delivery(automation_db, owner, shipping, "delivered")
+    assert await settings.count_documents({}) == 0
+    await settings.insert_one(base)
+    for company, status in [("imile", "shipped"), ("mandoob", "delivered")]:
+        await automatic.notify_courier_delivery(automation_db, owner, {"company_code": company}, status)
+    assert "delivery_pending" not in await settings.find_one({"_id": owner})
+    await automatic.notify_courier_delivery(automation_db, owner, shipping, "delivered")
+    signal = await settings.find_one({"_id": owner})
+    assert signal["delivery_pending"] and signal["next_due_at"].replace(tzinfo=timezone.utc) < due
+    await automatic.notify_courier_delivery(automation_db, owner, shipping, "delivered")
+    assert await settings.find_one({"_id": owner}) == signal
+    await automatic._finish_setting(automation_db, owner, "g", "run", base,
+        result={"status": "refreshed", "revision": 1, "as_of": stamp.isoformat()})
+    finished = await settings.find_one({"_id": owner})
+    assert (finished["next_due_at"] - finished["last_finished_at"]).total_seconds() == automatic.DELIVERY_BATCH_SECONDS
+    await settings.update_one({"_id": owner}, {"$set": {"delivery_pending": False, "consecutive_failures": 1}})
+    await automatic.notify_courier_delivery(automation_db, owner, shipping, "delivered")
+    assert (await settings.find_one({"_id": owner}))["delivery_pending"] is False

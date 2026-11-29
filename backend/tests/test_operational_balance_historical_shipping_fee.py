@@ -176,3 +176,24 @@ def test_unapproved_poststart_fee_checks_native_postings_and_recovers_once(kind)
         assert again['engine']['obligations'] == current['engine']['obligations']
         assert again['engine']['facts'] == current['engine']['facts']
     run(scenario)
+
+
+@pytest.mark.parametrize("collection,entry", [
+    ("mz2_shipping_native_events_v2", {"kind": "settlement", "action": "pay_fee",
+                                      "party_type": "courier", "party_id": "carrier"}),
+    ("mz2_shipping_accounting_events", {"kind": "shipping_settlement", "facts": {
+        "settlement_type": "fee_payment", "counterparty_type": "courier", "counterparty_id": "carrier"}}),
+])
+@pytest.mark.parametrize("linked", [True, False])
+def test_native_courier_payment_requires_a_shipment_link_to_hold_accrual(collection, entry, linked):
+    async def scenario(db):
+        before = await prepare(db, "courier")
+        posted = deepcopy(entry)
+        if linked:
+            posted.get("facts", posted)["order_number"] = "10"
+        await db[collection].insert_one({**posted, "user_id": "owner"})
+        state = await refreshed(db, before)
+        assert fee_total(state) == (0 if linked else 12)
+        assert state["movements"] == before["movements"]
+        assert await refreshed(db, state) == state
+    run(scenario)

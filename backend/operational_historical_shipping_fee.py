@@ -102,14 +102,17 @@ async def native_conflicts(db, owner, candidates, *, max_rows):
     for offset in range(0, len(candidates), 250):
         batch = candidates[offset:offset + 250]
         numbers, parties, waybills, assignments = defaultdict(set), defaultdict(set), defaultdict(set), defaultdict(set)
+        account_independent, historical = set(), set()
         for p in batch:
             n = p["order_number"]
+            (account_independent if p.get("contract_delivery_accrual") is True else historical).add(n)
             numbers[n].add(n)
             parties[(p["party_type"], p["party_id"])].add(n)
             if p.get("waybill"):
                 waybills[p["waybill"]].add(n)
             if p.get("assignment_id"):
                 assignments[p["assignment_id"]].add(n)
+        account_independent.difference_update(historical)
         refs = [{"facts.order_number": {"$in": sorted(numbers)}}]
         if waybills:
             refs.append({"facts.waybill": {"$in": sorted(waybills)}})
@@ -118,7 +121,8 @@ async def native_conflicts(db, owner, candidates, *, max_rows):
         query = {"user_id": owner, "$or": [
             {"kind": {"$in": ["courier_fee", "store_driver_cod"]}, "$or": refs},
             {"kind": "shipping_settlement", "facts.counterparty_id": {"$in": sorted({i for _, i in parties})}}]}
-        fields = ("order_number", "waybill", "assignment_id", "counterparty_type", "counterparty_id",
+        shipment_refs = ("order_id", "order_number", "waybill", "shipment_id", "assignment_id", "obligation_id", "allocations")
+        fields = (*shipment_refs, "counterparty_type", "counterparty_id",
                   "settlement_type", "offset_amount")
         projection = {"_id": 0, "user_id": 1, "kind": 1, **{"facts." + f: 1 for f in fields}}
         events = await db[NATIVE_EVENTS].find(query, projection).to_list(max_rows + 1)
@@ -135,6 +139,8 @@ async def native_conflicts(db, owner, candidates, *, max_rows):
                 if f.get("settlement_type") == "cod_remittance" and f.get("offset_amount") == "0.00":
                     continue
                 matched = parties.get((f.get("counterparty_type"), f.get("counterparty_id")), set())
+                if f.get("settlement_type") == "fee_payment" and not any(f.get(key) for key in shipment_refs):
+                    matched = matched - account_independent
                 reason = "توجد تسوية شحن أو مقاصة أصلية لهذه الجهة؛ طابق الأجرة مع التسوية قبل اعتمادها."
             else:
                 matched = (numbers.get(str(f.get("order_number")), set()) | waybills.get(f.get("waybill"), set())
@@ -144,7 +150,8 @@ async def native_conflicts(db, owner, candidates, *, max_rows):
         v2 = await db[NATIVE_V2].find({"user_id": owner, "$or": [
             {"kind": "fee", "order_number": {"$in": sorted(numbers)}},
             {"kind": "settlement", "party_id": {"$in": sorted({i for _, i in parties})}}
-        ]}, {"_id": 0, "user_id": 1, "kind": 1, "order_number": 1, "party_type": 1, "party_id": 1, "action": 1}).to_list(max_rows + 1)
+        ]}, {"_id": 0, "user_id": 1, "kind": 1, **dict.fromkeys(shipment_refs, 1),
+             "party_type": 1, "party_id": 1, "action": 1}).to_list(max_rows + 1)
         if len(v2) > max_rows:
             conflicts.update({n: "يلزم حصر جميع قيود الشحن الأصلية قبل الاعتماد." for n in numbers})
             continue
@@ -157,6 +164,8 @@ async def native_conflicts(db, owner, candidates, *, max_rows):
                 matched = numbers.get(str(event.get("order_number")), set())
             elif event.get("action") != "receive_cod":
                 matched = parties.get((event.get("party_type"), event.get("party_id")), set())
+                if event.get("action") == "pay_fee" and not any(event.get(key) for key in shipment_refs):
+                    matched = matched - account_independent
             else:
                 continue
             conflicts.update({n: "يوجد قيد أجرة أو سداد سابق في محاسبة الشحن الأصلية." for n in matched})

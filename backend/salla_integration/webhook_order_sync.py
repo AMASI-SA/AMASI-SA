@@ -471,6 +471,9 @@ async def sync_order_from_verified_webhook(
         )
         if result.get("blocked"):
             return {"attempted": True, "synced": False, "order_number": order_number, **result}
+        if event_name in {"order.created", "order.updated", "order.status.updated"} and not result.get("stale"):
+            from operational_balance_automation import notify_courier_delivery
+            await notify_courier_delivery(db, user_id, shipping_snapshot, payload.get("status"))
         if event_name == "order.created":
             # Initial electronically paid orders can arrive already awaiting
             # review. The signed order.created event is a payment-evidence
@@ -722,4 +725,8 @@ async def sync_shipment_payload_from_verified_webhook(
                 "reason": "synced_from_webhook", "shipping_company_from_webhook": bool(accepted.get("company_name")),
                 "address_from_webhook": bool(_address_candidate(payload))}
 
-    return await operational_owner(db, user_id, persist)
+    receipt = await operational_owner(db, user_id, persist)
+    if receipt.get("order_modified") and observation:
+        from operational_balance_automation import notify_courier_delivery
+        await notify_courier_delivery(db, user_id, observation, observation.get("status"))
+    return receipt

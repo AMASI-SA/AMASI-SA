@@ -71,3 +71,24 @@ Remaining: reconcile the full operational cohort against stored obligations and 
 identities, prove the scope of prior payout holds with allocation evidence, verify legacy orders
 delivered after opening separately, and run integration and Release Guard V5 checks on an
 approved base before publishing. Issue #1006 is at its comment limit.
+
+### 2026-11-29 — Courier account payments and delivery notifications
+
+Source PR #2210 follows the shipment-bound identity fix. A reproduced account
+payment held an independently evidenced delivery fee. The first patch separates
+pooled payments from fee recognition in both operational readers and the native
+overlap check. Exact allocations, existing fee entries, invalid allocations and
+prepaid evidence retain their guards.
+
+The Salla order and shipment handlers now signal the existing owner-enabled
+scheduler after accepted delivery evidence. A three-minute batching window and
+the existing serial lease protect the order path. Repeated signals coalesce,
+signals during refresh schedule another pass, failed attempts retain backoff,
+and the existing periodic reconciliation continues to catch missed notifications.
+The signal does not post a movement or enable automation.
+
+Release and acceptance are pending the current GitHub gates, V5 intent for the
+final source SHA, shipment-level production dry run, and checks of the deployed
+register, balances and allocations. The Emergent development database did not
+match the production sample. Use authenticated production evidence for the
+reconciliation. Production cash postings are outside the scope of this change.
