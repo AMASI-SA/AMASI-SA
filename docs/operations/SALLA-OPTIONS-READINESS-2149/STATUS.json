@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T21:38:12.231363+00:00",
+  "recorded_at_utc": "2026-11-29T22:02:12.261127+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -285,13 +285,70 @@
   "incomplete_and_risks": [
     "Salla Partners read-scope request remains under review; merchant reconnect deferred until actual approval.",
     "Shipping/address availability and transaction activation remain separate gates; no real order/customer send or financial mutation performed.",
-    "Private receipt component159 is now reconciled atad9adc4b060885fdd7be0ed7d6a681d5e712a0e1, Draft offline success only; full native/root/OCR/export/install remains pending.",
-    "Current platform UI exposes newer green Deployment finished, not literal Deployment Succeeded. View Logs exposes runtime logs, not a complete Cloud Build transcript; no invented argv/snapshot-order evidence."
+    "Current platform UI exposes newer green Deployment finished, not literal Deployment Succeeded. View Logs exposes runtime logs, not a complete Cloud Build transcript; no invented argv/snapshot-order evidence.",
+    "Private receipt159 native accepted at691; final compiled gate and merge/component-only installation pending. Staging only, existing4cb worker/config unchanged."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "Completed payment phase: DO NOT republish, recreate lease or repeat approval. Resume private receipt159 from remotead9adc4, review complete component/installer and current-main compatibility, then ready-source native acceptance/export before component-only installation. Keep shipping/address review and real-customer/financial activation separately gated. Broader2149 remains open; frozenA/B and source branchB remain unchanged/recoverable.",
+  "next_safe_action": "Wait for exact691 full gates, recheck head/base/merge state, normal tested PR160 merge, fresh original no-apply preflight then authorized component-only --apply. No base-worker update, flag enablement, real customer or financial action. Completed Mezan payment phase must not be republished or reapproved.",
   "completed_phase": "VERIFIED_AND_APPROVED_PAYMENT_HISTORY",
   "phase_complete": true,
   "broader_issue_remains_open": "Salla review/shipping/address and independent private receipt work are not closed by this completed payment phase.",
-  "production_change_evidence": "One platform publication97330a03, newer green Deployment finished Nov30 12:08AM; official matching source/runtime/frontend verify3 then active:false; owner-only local four-method approval and fresh server readback. Current UI literal wording/Cloud transcript limitations remain recorded in PUBLISH-RESULT.json."
+  "production_change_evidence": "One platform publication97330a03, newer green Deployment finished Nov30 12:08AM; official matching source/runtime/frontend verify3 then active:false; owner-only local four-method approval and fresh server readback. Current UI literal wording/Cloud transcript limitations remain recorded in PUBLISH-RESULT.json.",
+  "private_receipt_continuation": {
+    "task": "CSA-PRIVATE-BANK-IMAGE-159",
+    "recorded_at_utc": "2026-11-29T22:02:12.261127+00:00",
+    "source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
+    "branch": "codex/private-bank-image-159-20261129",
+    "pr": 160,
+    "native_workflow": {
+      "run_id": 46314072224,
+      "job_id": 141506804176,
+      "conclusion": "success",
+      "native_cases_passed": 9,
+      "component_artifact_id": 15330719568
+    },
+    "independent_ci_pins": {
+      "archive_sha256": "64c4178197bcca80a066ad3be1c174f531b46222146a12de193f6c95fcfd67db",
+      "installer_sha256": "a7d9beb60db67a3fe8046f6fbd9b52e9fd19c8d78d9806fc8520ea80fde71be9",
+      "receipt_sha256": "de65e0fc536bedad3c0dcd8cac1e39c33f22c93a2924e7d7e0b11ce520fdb89d",
+      "source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
+      "workflow_run_id": 46314072224,
+      "job_id": 141506804176,
+      "artifact_id": 15330719568
+    },
+    "portable_artifact_verification": "Original CLI verify passed; all5 component members byte-match reviewed Git source.",
+    "durable_private_release": {
+      "tag": "private-bank-image-691e9f123605",
+      "draft": true,
+      "target": "691e9f123605314d6511eaca650df201803c8557",
+      "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/releases/tag/untagged-a2d21c906d834c124145"
+    },
+    "host": {
+      "authenticated_expected_host": true,
+      "strict_existing_host_key_trust": true,
+      "worker_source_before": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+      "service_active_before": true,
+      "engine_pins_match_tested": true,
+      "container_count_before": 11,
+      "private_staging_path": "/root/mezan-private-bank-image-releases/691e9f123605314d6511eaca650df201803c8557",
+      "host_storage_staged": true,
+      "runtime_or_worker_config_changed": false,
+      "component_installed": false,
+      "purpose_key_created": false,
+      "no_apply_result": {
+        "host_changed": false,
+        "purpose_key_will_be_created": true,
+        "ready_to_install": true,
+        "source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
+        "worker_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+        "staging_only": true,
+        "worker_and_config_unchanged": true,
+        "component_installed": false
+      }
+    },
+    "ci_limits": "Final ordinary compiled build-and-accept gate is still running at the last snapshot; no merge/install before every required current-head gate passes.",
+    "source_freeze": "Do not commit source/docs onto accepted691 while CI/receipt binding is in use. Current source STATUS records REVIEW; live progress is in issue159/2200 and this evidence branch. Final documentation follows without relabeling artifacts.",
+    "next": "Wait for exact691 full gates, recheck head/base/merge state, normal tested PR160 merge, fresh original no-apply preflight then authorized component-only --apply. No base-worker update, flag enablement, real customer or financial action.",
+    "mezan_phase": "Payment-history phase already published/verify3/closed and four methods approved; never republish it."
+  }
 }
