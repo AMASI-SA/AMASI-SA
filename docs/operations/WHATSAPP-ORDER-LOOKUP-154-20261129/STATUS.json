@@ -1,8 +1,8 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "IN_PROGRESS_INDEXED_QUERY_FIX_CI_PENDING",
-  "updated_at": "2026-11-29T20:35:56.583256+00:00",
-  "branch": "codex/whatsapp-db-preflight-e144-20261129",
+  "status": "IN_PROGRESS_VALID_LINEAGE_EXACT_HEAD_CI_PENDING",
+  "updated_at": "2026-11-29T20:40:39.837317+00:00",
+  "branch": "codex/whatsapp-db-preflight-0259-20261129",
   "source_base_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
   "current_source_sha": "recorded by this commit and Draft PR; not self-embedded",
   "authorization": {
@@ -113,7 +113,26 @@
       "same_extra_reads": "find42 versus41 and operational_balance_states_v1",
       "order_feature_changes_present": false,
       "no_gate_waived_or_dashboard_source_modified": true
-    }
+    },
+    "prior_exact_linux_sender_ci": {
+      "head": "0be11c656399480a153f8e08044dac4e8e468092",
+      "run": 46307451744,
+      "job": 141485947165,
+      "status": "SUCCESS",
+      "unit_cases": 20,
+      "real_mongo_cases": 3,
+      "signed_boundary_cases": 63,
+      "signed_subtests": 66,
+      "warning_count": 1,
+      "new_source_identity_ci_still_required": true
+    },
+    "required_branch_contexts": [
+      "Backend preflight",
+      "Backend security contracts",
+      "Frontend build",
+      "Frontend dependency and CSP checks"
+    ],
+    "dashboard_gate_is_required_branch_context": false
   },
   "candidate_release": {
     "draft": true,
@@ -146,7 +165,7 @@
   "production_changed_by_this_candidate": false,
   "prohibited_writes_performed": false,
   "protected_scratch": "outside source; Windows cleanup review rejection unresolved, do not retry through another mechanism",
-  "next_safe_action": "Integrate fresh origin production into task branch, run focused checks and exact-head Linux CI including three real Mongo cases. Keep unrelated dashboard baseline failure explicit. Freeze a fresh v5 A/B only after material gates are satisfied.",
+  "next_safe_action": "Run exact-head Linux source/build CI on this clean-lineage branch, freeze a fresh v5 A/B from its reviewed intent artifact, verify all required contexts and affected checks, and disclose the separately reproduced optional dashboard baseline failure. No /app action until fresh inactive guard.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "repository_ledger": "Issue #1006 (new-comment cap reached; owned paired checkpoint cross-reference)",
   "source_changes": [
@@ -160,5 +179,16 @@
     ".github/workflows/whatsapp-order-stage-boundary.yml",
     "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
     "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
-  ]
+  ],
+  "superseded_draft_pr": 2219,
+  "lineage_repair": {
+    "prior_source": "0be11c656399480a153f8e08044dac4e8e468092",
+    "guard_failure": "The ordinary upstream merge appeared in full-history intent paths, so candidate classification correctly rejected it",
+    "replacement_base": "0259a8174632e807fa41e4b7f576669f29629790",
+    "method": "new task branch from J; cherry-pick only the three unfrozen own source commits; preserve old branch/PR and all frozen pairs",
+    "source_tree_exact_match_before_documentary_update": true,
+    "full_history_intent_paths_empty": true,
+    "no_guard_change": true,
+    "no_force_push_reset_rebase_or_amend": true
+  }
 }
