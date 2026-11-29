@@ -1,5 +1,13 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-PUBLISHED-VERIFYING-2216 -->
+## Current checkpoint: New green platform finish; official three-round verifier running
+
+The single authorized publication has a NEW green platform event: deployment125b6349-1e53-5c1c-9496-2779cdd56519, exact visible wording Deployment finished Nov29 10:34PM (Riyadh), newer than previousd4575d38 finish21:05. New platform internal8a8a109 replaces165e2cc. Retained native screenshot/AX on D. Published-version ordinal remains100 in UI; do not invent101. Runtime log view shows current health200 and0errors/0warnings; only runtime logs are exposed, not a complete Cloud Build transcript, so outer argv/cwd/snapshot order remain unproved. No second publish click. Production changed:yes, platform event and version evidence above; exact live source/artifact acceptance pending. Unchanged official python -B scripts/production_release_guard.py verify --url https://mezansalla.com started2026-11-29T19:44:21.450309UTC, PID114792, own Terminal2 wrapper waiting. Before launch actual status validated active own actor2216/deploymentM/sourceA2, captured server-side. Own lease remains active until verifier succeeds and closes it. stdout/stderr/exit/summary will be retained separately; do not send another command to running Terminal2, queue status lock, repeat publication or prepare another lease. Verification can take16minutes. Next await exact verify3 outcome; on success save full stdout/hash and actual inactive status, then normal live report/statement checks and final handoff. No financial confirmation/source refresh/backfill performed by this task.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-release-2bd47-20261129; immutable source b0874248289d766cc83be14090ae0b4aae8dc8ad; intent B 9aca4d38cd518f3abb7b36c59a4084570fb949b5; PR #2216. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-PUBLISHING-2216 -->
 ## Current checkpoint: Single authorized publication in progress
 
