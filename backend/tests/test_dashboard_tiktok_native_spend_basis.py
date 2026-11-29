@@ -360,3 +360,61 @@ async def test_tiktok_zero_requires_verified_unambiguous_coverage(facts, subtota
     assert metrics["amount_complete"] is complete
     assert canonical["history"][0]["tiktok"] == daily
     assert canonical["tiktok_daily_known_subtotals_sar"][DAY] == subtotal
+
+
+@pytest.mark.asyncio
+async def test_standalone_tiktok_summary_preserves_partial_and_confirmed_zero(monkeypatch):
+    monkeypatch.setattr(executive, "_today_riyadh", lambda: date.fromisoformat(NEXT_DAY))
+    db = database(
+        accounts=[account(), account("second-native")],
+        facts=[fact(25.0), fact(0.0, day=NEXT_DAY),
+               fact(0.0, day=NEXT_DAY, account_id="second-native")],
+    )
+    before = deepcopy({name: collection.rows for name, collection in db.collections.items()})
+    summary = await executive.build_provider_summary(db, OWNER, "tiktok")
+    assert summary["today"]["spend"] == 0.0
+    assert summary["today"]["amount_complete"] is True
+    assert summary["month"]["spend"] is None
+    assert summary["last_30d"]["spend"] is None
+    assert summary["month"]["known_subtotal_sar"] == 25.0
+    history = {row["date"]: row for row in summary["history"]}
+    assert history[DAY]["spend"] is None
+    assert history[DAY]["known_subtotal_sar"] == 25.0
+    assert history[NEXT_DAY]["spend"] == 0.0
+    assert history["2026-11-13"]["known_subtotal_sar"] is None
+    assert summary["source_only"] is True
+    assert {name: db[name].rows for name in before} == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("facts,accounts", [
+    ([fact(25.0), fact(25.0)], [account()]),
+    ([fact(25.0, source_close_proof=None)], [account()]),
+    ([], [account()]),
+    ([], []),
+])
+async def test_standalone_tiktok_summary_missing_or_ambiguous_is_not_zero(
+    monkeypatch, facts, accounts,
+):
+    monkeypatch.setattr(executive, "_today_riyadh", lambda: date.fromisoformat(DAY))
+    summary = await executive.build_provider_summary(
+        database(facts=facts, accounts=accounts), OWNER, "tiktok"
+    )
+    for period in ("today", "month", "last_30d"):
+        assert summary[period]["spend"] is None
+        assert summary[period]["known_subtotal_sar"] is None
+        assert summary[period]["amount_complete"] is False
+    assert summary["history"][-1]["spend"] is None
+
+
+@pytest.mark.asyncio
+async def test_standalone_tiktok_summary_includes_month_start_on_day_31(monkeypatch):
+    monkeypatch.setattr(executive, "_today_riyadh", lambda: date(2026, 10, 31))
+    facts = [fact(1.0, day=date(2026, 10, day).isoformat()) for day in range(1, 32)]
+    summary = await executive.build_provider_summary(
+        database(facts=facts), OWNER, "tiktok"
+    )
+    assert summary["month"]["spend"] == 31.0
+    assert summary["month"]["amount_complete"] is True
+    assert summary["last_30d"]["spend"] == 30.0
+    assert summary["history"][0]["date"] == "2026-10-02"
