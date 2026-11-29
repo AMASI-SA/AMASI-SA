@@ -206,10 +206,13 @@ async def _external_evidence(db, owner, document, state):
         from operational_read_runtime import load_collections, read_source_cursor
         projection = fields
         if collection == 'unified_orders':
+            # Revalidation needs the same routing and remaining-amount proof
+            # as normalize_payment; dropping either can change its decision.
             projection = {'_id': 0, 'user_id': 1, 'order_number': 1,
                 **{'raw_by_source.salla_direct.' + key: 1 for key in (
                     'id', 'reference_id', 'order_number', 'currency', 'date', 'created_at', 'updated_at',
-                    'status', 'payment', 'payment_methods', 'payment_actions.refund_action',
+                    'status', 'payment', 'payment_method', 'payment_methods',
+                    'payment_actions.refund_action', 'payment_actions.remaining_action',
                     'refunded_amount', 'is_pending_payment')}}
         async def reader(_db, _owner, _name):
             return await read_source_cursor(_db[_name].find(query, projection), 2001)
