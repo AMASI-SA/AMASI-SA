@@ -1,8 +1,20 @@
 import { paymentFeeEstimateLabel } from "./paymentFeeRows";
 
 /** An explicit incomplete fee total must never become a zero-fee profit. */
-export function paymentFeeCompleteness(totals = {}) {
-    const complete = totals.payment_fees_complete !== false;
+export function paymentFeeCompleteness(totals = {}, { legacySummary = false } = {}) {
+    // The original summary can send null alongside its itemized fee amounts.
+    // Modern summaries use null as an explicit refusal to certify the total.
+    const components = ["other_payment_fees", "tamara_fees", "tabby_fees",
+        "emkan_fees", "bank_fees", "ad_bank_commission_fees"]
+        .filter(key => Object.prototype.hasOwnProperty.call(totals, key));
+    const itemizedLegacyTotal = legacySummary && totals.total_payment_fees_complete === undefined
+        && components.length > 0 && components.every(key => Number.isFinite(totals[key]));
+    // Merchant fee authority can be complete while the combined total (including
+    // ad-bank fees) is explicitly unavailable. Omitted legacy fields retain
+    // their prior behavior; an observed zero remains a valid total.
+    const complete = totals.payment_fees_complete !== false
+        && totals.total_payment_fees_complete !== false
+        && (totals.total_payment_fees !== null || itemizedLegacyTotal);
     const reasons = Array.isArray(totals.payment_fee_review_reasons)
         ? totals.payment_fee_review_reasons : [];
     const awaitingCollection = reasons.includes("payment_awaiting_collection");

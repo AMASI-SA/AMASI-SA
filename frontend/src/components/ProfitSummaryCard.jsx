@@ -197,9 +197,16 @@ export default function ProfitSummaryCard({
     adsExecutiveBreakdown = null,
 }) {
     const t = totals || {};
-    const paymentFeesState = paymentFeeCompleteness(t);
+    const paymentFeesState = paymentFeeCompleteness(t, {
+        legacySummary: adsBreakdownEndpoint === "/dashboard/ads-cost-breakdown",
+    });
     const cohortState = financialCohortCompleteness(t, financialCohort);
-    const finalProfitComplete = paymentFeesState.complete && cohortState.complete;
+    // An explicit null is incomplete ad evidence, not an observed zero.
+    // Retain the older omitted-field fallback only for the legacy endpoint.
+    const adsSpendComplete = t.total_ads_cost !== null && (
+        t.total_ads_cost !== undefined || adsBreakdownEndpoint !== "/dashboard-v2/ads-cost-breakdown"
+    );
+    const finalProfitComplete = paymentFeesState.complete && cohortState.complete && adsSpendComplete;
     const [excludedOpen, setExcludedOpen] = useState(false);
     const [adsBreakdownOpen, setAdsBreakdownOpen] = useState(false);
     const [adsExpanded, setAdsExpanded] = useState(false);
@@ -214,7 +221,7 @@ export default function ProfitSummaryCard({
     // matches the description on the KPI tooltips above.
     const sales            = Number(t.total_sales        || 0);
     const productCost      = Number(t.total_product_cost || 0);
-    const adsCost          = Number(t.total_ads_cost     || 0);
+    const adsCost          = adsSpendComplete ? Number(t.total_ads_cost || 0) : null;
     // Total shipping = both upfront (cash) AND deferred (post-paid) — the
     // merchant asked for "المقدم والآجل" together. `total_shipping_cost`
     // from the backend already includes both because it sums across all
@@ -595,12 +602,13 @@ export default function ProfitSummaryCard({
             <div className="p-3 space-y-0">
                 <Line icon={Coins}      label="المبيعات"                      value={fmtSar(sales)}          color="green"  isFirst />
                 <Line icon={Package}    label="− تكاليف المنتجات"             value={fmtSar(productCost)}    share={sharePct(productCost, sales)}     color="amber"  onClick={() => setProductCostOpen(true)} testid="profit-line-product-cost" />
-                <Line icon={Megaphone}  label="− إجمالي تكاليف الإعلانات"      value={fmtSar(adsCost)}        share={sharePct(adsCost, sales)}         color="rose"   tooltip={adsExecutiveTooltip} expandable={hasAdsExecutiveBreakdown} expanded={adsExpanded} onClick={() => hasAdsExecutiveBreakdown ? setAdsExpanded((value) => !value) : setAdsBreakdownOpen(true)} testid="profit-line-ads-cost" />
+                <Line icon={Megaphone}  label="− إجمالي تكاليف الإعلانات"      value={adsSpendComplete ? fmtSar(adsCost) : "غير مكتمل"} share={adsSpendComplete ? sharePct(adsCost, sales) : null}         color="rose"   tooltip={adsExecutiveTooltip} expandable={hasAdsExecutiveBreakdown} expanded={adsExpanded} onClick={() => hasAdsExecutiveBreakdown ? setAdsExpanded((value) => !value) : setAdsBreakdownOpen(true)} testid="profit-line-ads-cost" />
                 <Line icon={Truck}      label="− إجمالي تكاليف الشحن (مقدم + آجل)" value={fmtSar(shippingTotal)}  share={sharePct(shippingTotal, sales)}   color="sky"    tooltip={shippingTooltip} testid="profit-line-shipping" expandable expanded={shippingExpanded} onClick={() => setShippingExpanded(v => !v)} />
                 <Line icon={Receipt}    label="− إجمالي رسوم جميع طرق الدفع"    value={paymentFeesState.complete ? fmtSar(allPaymentFees) : "غير مكتمل"} share={paymentFeesState.complete ? sharePct(allPaymentFees, sales) : null} color="violet" tooltip={paymentFeesTooltip} testid="profit-line-payment-fees" expandable expanded={paymentFeesExpanded} onClick={() => setPaymentFeesExpanded((value) => !value)} estimateLabel={paymentFeesState.complete ? paymentFeesState.estimateLabel : null} />
                 {cohortState.excludedOrders > 0 && <p data-testid="profit-financial-cohort-excluded-note" className="mx-3 my-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">طلبات بانتظار الدفع: {fmtInt(cohortState.excludedOrders)} مستبعدة من المجاميع المالية، وتبقى ضمن عدد الطلبات.</p>}
                 {!cohortState.complete && <p data-testid="profit-financial-cohort-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">{cohortState.hint}؛ لم يُحسم صافي الربح بعد.</p>}
                 {!paymentFeesState.complete && <p data-testid="profit-payment-fees-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">{paymentFeesState.hint}؛ لم يُحسم صافي الربح بعد.</p>}
+                {!adsSpendComplete && <p data-testid="profit-ads-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">بيانات تكاليف الإعلانات غير مكتملة؛ لم يُحسم صافي الربح بعد.</p>}
                 {operatingExpenses > 0 && (
                     <Line icon={Briefcase} label="− المصروفات التشغيلية (رواتب وإيجارات وغيرها)" value={fmtSar(operatingExpenses)} share={sharePct(operatingExpenses, sales)} color="amber" tooltip={opTooltip} testid="profit-line-operating" expandable expanded={opExpanded} onClick={() => setOpExpanded(v => !v)} />
                 )}

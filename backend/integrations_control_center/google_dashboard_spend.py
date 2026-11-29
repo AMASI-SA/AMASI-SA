@@ -160,6 +160,7 @@ async def load_google_dashboard_spend(
     daily, sources, reasons, observed = {}, {}, set(), []
     if selection["reason"]:
         reasons.add(selection["reason"])
+    fee_rows = []
     known_total = 0
     coverage_complete = scope_complete
     amount_complete = scope_complete
@@ -213,6 +214,12 @@ async def load_google_dashboard_spend(
                     known_total += sum(amounts)
                 continue
             daily[day], sources[day] = round(sum(amounts), 2), "native"
+            for row in rows:
+                account = by_account[google_account_id(row["ad_account_id"])]
+                fee_rows.append({
+                    "date": day, "spend_sar": row["spend_sar"],
+                    "ad_account_id": account.get("external_account_id") or account["ad_account_id"],
+                })
             known_total += daily[day]
             coverage_complete = coverage_complete and proven
             # A frozen intraday observation does not become a completed daily
@@ -262,7 +269,7 @@ async def load_google_dashboard_spend(
     return {
         "total_sar": round(known_total, 2) if available else None,
         "known_total_sar": round(known_total, 2), "daily_sar": daily, "daily_sources": sources,
-        "account_ids": sorted(by_account), "source_contract": SOURCE_CONTRACT,
+        "fee_rows": fee_rows, "account_ids": sorted(by_account), "source_contract": SOURCE_CONTRACT,
         "quality": {
             "status": "not_required" if not_required else "complete" if amount_complete else "provisional" if provisional else "incomplete",
             "data_state": "not_required" if not_required else "confirmed_data" if amount_complete else "provisional_data" if provisional else "unknown_incomplete",
