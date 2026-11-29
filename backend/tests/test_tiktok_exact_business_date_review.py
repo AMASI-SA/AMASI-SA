@@ -2,6 +2,7 @@
 import pytest
 
 from dashboard_tiktok_coverage import verified_tiktok_reporting_rows
+from integrations_control_center.ad_daily_close_proof import close_proof
 
 
 def fact(day, amount=0, account="a"):
@@ -12,11 +13,13 @@ def fact(day, amount=0, account="a"):
         "spend_sar": amount,
         "currency_native": "SAR",
         "account_timezone": "Asia/Riyadh",
-        "source_close_proof": {
-            "complete": True, "complete_response": True,
-            "explicit_spend_present": True, "account_id": account,
-            "business_date": day, "zero_confirmed": amount == 0,
-        },
+        "source_mode": "tiktok_marketing_reporting_v2", "observed_at": "2026-11-16T12:00:00+03:00",
+        "source_close_proof": close_proof(
+            account_id=account, business_date=day, timezone="Asia/Riyadh", currency="SAR",
+            spend=amount, provider_row_count=1, complete_response=True,
+            explicit_spend_present=True, identity_proven=True,
+            source_mode="tiktok_marketing_reporting_v2", observed_at="2026-11-16T12:00:00+03:00",
+        ),
     }
 
 

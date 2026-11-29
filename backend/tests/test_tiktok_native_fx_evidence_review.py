@@ -3,6 +3,7 @@ import pytest
 
 from dashboard_v2_ad_costs import apply_cost_settings_to_fact_rows
 from dashboard_tiktok_coverage import costed_tiktok_reporting_rows, verified_tiktok_reporting_rows
+from integrations_control_center.ad_daily_close_proof import close_proof
 
 DAY = "2026-11-15"
 
@@ -11,10 +12,14 @@ def fact(account_id="a", currency="USD", amount=2):
         "ad_account_id": account_id, "date": DAY,
         "currency_native": currency, "spend_native": amount, "spend_sar": amount * 3.7544,
         "account_timezone": "Asia/Riyadh",
-        "source_close_proof": {
-            "complete": True, "complete_response": True, "explicit_spend_present": True,
-            "account_id": account_id, "business_date": DAY, "zero_confirmed": amount == 0,
-        },
+        "source_mode": "tiktok_marketing_reporting_v2",
+        "observed_at": DAY + "T12:00:00+03:00",
+        "source_close_proof": close_proof(
+            account_id=account_id, business_date=DAY, timezone="Asia/Riyadh", currency=currency,
+            spend=amount, provider_row_count=1, complete_response=True,
+            explicit_spend_present=True, identity_proven=True,
+            source_mode="tiktok_marketing_reporting_v2", observed_at=DAY + "T12:00:00+03:00",
+        ),
     }
 
 def setting(account_id="a", currency="USD", rate=3.7544):

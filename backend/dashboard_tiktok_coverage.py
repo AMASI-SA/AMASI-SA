@@ -1,9 +1,10 @@
 """Pure TikTok advertiser/day coverage; missing accounts are not zero spend."""
 from __future__ import annotations
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from math import isfinite
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 def valid_spend(value: Any) -> bool:
@@ -14,6 +15,76 @@ def valid_spend(value: Any) -> bool:
         return isfinite(number) and number >= 0
     except (ValueError, TypeError, OverflowError):
         return False
+
+
+def _source_proof_matches_row(row: dict[str, Any], account: str, report_day: str) -> bool:
+    """Validate the canonical observation proof against this exact saved fact.
+
+    A self-consistent hash alone cannot bind a proof to a different row. Bind
+    the saved amount to the producer's exact storage conversion, then rebuild
+    the v1 schema from the original decimal proof and saved identity. This
+    proves a source observation, including one from today; it does not grant
+    ledger day-close/finality.
+    """
+    # The integration package exports the reporting routes, which themselves
+    # import this coverage reader. Resolve its pure proof builder only after
+    # this module has initialized.
+    from integrations_control_center.ad_daily_close_proof import close_proof, native_number
+
+    proof = row.get("source_close_proof")
+    if not isinstance(proof, dict):
+        return False
+    saved_amount = row.get("spend_native")
+    amount = native_number(saved_amount)
+    proof_amount = native_number(proof.get("spend_native"))
+    count = proof.get("provider_row_count")
+    if (
+        type(proof.get("version")) is not int or proof["version"] != 1
+        or type(count) is not int or count <= 0
+        or proof.get("complete") is not True
+        or proof.get("complete_response") is not True
+        or proof.get("explicit_spend_present") is not True
+        or amount is None or proof_amount is None
+        or proof.get("zero_confirmed") is not (proof_amount == 0)
+    ):
+        return False
+    if isinstance(saved_amount, float):
+        # _fetch_day stores float(provider_spend), while close_proof retains
+        # the provider decimal text. Require that exact conversion, not an
+        # epsilon comparison or a new fingerprint over the rounded float.
+        try:
+            projected = float(proof_amount)
+        except (ValueError, OverflowError):
+            return False
+        if (not isfinite(projected) or projected != saved_amount
+                or (proof_amount > 0 and projected == 0)):
+            return False
+    elif amount != proof_amount:
+        # A string/decimal/integer representation has not lost float precision.
+        return False
+    observed_at = row.get("observed_at")
+    account_timezone = row.get("account_timezone")
+    currency = row.get("currency_native")
+    source_mode = row.get("source_mode")
+    if not all(isinstance(value, str) and value for value in (
+        observed_at, account_timezone, currency, source_mode,
+    )):
+        return False
+    try:
+        ZoneInfo(account_timezone)
+        observed = datetime.fromisoformat(observed_at)
+        if observed.tzinfo is None or observed.utcoffset() is None:
+            return False
+    except (ValueError, TypeError, ZoneInfoNotFoundError):
+        return False
+    expected = close_proof(
+        account_id=account, business_date=report_day,
+        timezone=account_timezone, currency=currency, spend=proof_amount,
+        provider_row_count=count, complete_response=True,
+        explicit_spend_present=True, identity_proven=True,
+        source_mode=source_mode, observed_at=observed_at,
+    )
+    return expected["complete"] is True and proof == expected
 
 
 def verified_tiktok_reporting_rows(
@@ -44,24 +115,11 @@ def verified_tiktok_reporting_rows(
             continue
         if pair in observed_pairs or pair in invalid_pairs:
             duplicate_pairs.add(pair)
-        proof = row.get("source_close_proof")
-        if not isinstance(proof, dict):
-            proof = {}
         has_source = (
             row.get("effective_cost_unresolved") is not True
             and valid_spend(row.get("spend_native"))
             and valid_spend(row.get("spend_sar"))
-            and bool(row.get("currency_native"))
-            and bool(row.get("account_timezone"))
-            and proof.get("complete") is True
-            and proof.get("complete_response") is True
-            and proof.get("explicit_spend_present") is True
-            and proof.get("account_id") == account
-            and proof.get("business_date") == report_day
-            and (
-                float(row["spend_native"]) != 0
-                or proof.get("zero_confirmed") is True
-            )
+            and _source_proof_matches_row(row, account, report_day)
         )
         if has_source:
             observed_pairs.add(pair)

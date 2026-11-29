@@ -433,7 +433,10 @@ async def apply_mezan_v2_ad_account_costs(
     ), 501)
     settings = await _to_list(db[COST_SETTINGS_COLLECTION].find(scope, {"_id": 0}), 501)
     result = apply_cost_settings_to_fact_rows(platform_rows, accounts, settings)
-    if len(accounts) > 500 or len(settings) > 500:
+    # Internal read authority is separate from per-row valuation failures.
+    # Both can occur together; a numeric fallback cannot disprove truncation.
+    result["configuration_read_complete"] = len(accounts) <= 500 and len(settings) <= 500
+    if not result["configuration_read_complete"]:
         result["coverage"]["complete"] = False
         result["coverage"]["bank_commission_complete"] = False
         result["total_fee_sar"] = None

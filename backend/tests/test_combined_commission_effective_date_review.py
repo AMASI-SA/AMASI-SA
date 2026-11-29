@@ -166,14 +166,20 @@ def _tiktok_save(previous, new, day):
 
 
 def _tiktok_fact(account_id, currency, day, amount=100):
+    from integrations_control_center.ad_daily_close_proof import close_proof
+
+    observed_at = (day or "2026-12-01") + "T12:00:00+03:00"
     return {
         "ad_account_id": account_id, "mezan_integration_account_id": "binding-" + account_id,
         "date": day, "currency_native": currency, "spend_native": amount,
         "account_timezone": "Asia/Riyadh",
-        "source_close_proof": {
-            "complete": True, "complete_response": True, "explicit_spend_present": True,
-            "account_id": account_id, "business_date": day, "zero_confirmed": amount == 0,
-        },
+        "source_mode": "tiktok_marketing_reporting_v2", "observed_at": observed_at,
+        "source_close_proof": close_proof(
+            account_id=account_id, business_date=day, timezone="Asia/Riyadh", currency=currency,
+            spend=amount, provider_row_count=1, complete_response=True,
+            explicit_spend_present=True, identity_proven=True,
+            source_mode="tiktok_marketing_reporting_v2", observed_at=observed_at,
+        ),
     }
 
 

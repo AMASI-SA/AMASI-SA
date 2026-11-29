@@ -9,6 +9,7 @@ import pytest
 import dashboard_v2_routes as executive
 from integrations_control_center import dashboard_ads_platform_spend_routes as display
 from integrations_control_center.ads_platform_hourly import local_hour_start_utc
+from integrations_control_center.ad_daily_close_proof import close_proof
 from tests.test_dashboard_four_platform_spend_v1 import FakeDB
 
 
@@ -31,7 +32,7 @@ def account(account_id=ACCOUNT, **extra):
 
 
 def fact(amount, *, day=DAY, account_id=ACCOUNT, **extra):
-    return {
+    row = {
         "user_id": OWNER,
         "provider": "tiktok_ads",
         "ad_account_id": account_id,
@@ -40,13 +41,19 @@ def fact(amount, *, day=DAY, account_id=ACCOUNT, **extra):
         "spend_sar": amount,
         "currency_native": "SAR",
         "account_timezone": "Asia/Riyadh",
-        "source_close_proof": {
-            "complete": True, "complete_response": True,
-            "explicit_spend_present": True, "account_id": account_id,
-            "business_date": day, "zero_confirmed": amount == 0,
-        },
+        "observed_at": day + "T12:00:00+03:00",
+        "source_mode": "tiktok_marketing_reporting_v2",
         **extra,
     }
+    if "source_close_proof" not in extra:
+        row["source_close_proof"] = close_proof(
+            account_id=row["ad_account_id"], business_date=row["date"],
+            timezone=row["account_timezone"], currency=row["currency_native"],
+            spend=row["spend_native"], provider_row_count=1,
+            complete_response=True, explicit_spend_present=True, identity_proven=True,
+            source_mode=row["source_mode"], observed_at=row["observed_at"],
+        )
+    return row
 
 
 def database(*, facts=(), accounts=None, ledger_amount=1.25, extra=None):

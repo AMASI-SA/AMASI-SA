@@ -1650,7 +1650,7 @@ async def build_mezan_v2_ads(
     if amount_available:
         base_bank = {
             key: value for key, value in account_costs.items()
-            if key != "platform_rows"
+            if key not in {"platform_rows", "configuration_read_complete"}
         }
         snap_bank = snapchat.get("bank_commissions") or {}
         base_fee_available = bank_commission_amount_available(base_bank)
@@ -2984,24 +2984,31 @@ def make_dashboard_v2_router(
                  "platform_account_id": 1, "confirmed_by": 1, "confirmed_at": 1,
                  "funding_mode": 1, "status": 1},
             ),
-            300,
+            301,
         )
+        if len(bindings) > 300:
+            raise HTTPException(status_code=409, detail="tiktok_reporting_binding_limit_exceeded")
         # Wallet-first funding lives in the independent operational state,
         # not always in mz2_ad_account_bindings_v2. Use the exact same source
         # projection as the real operational balance engine; this is read-only.
         from operational_balance_store import read as read_operational_state
-        from operational_ad_funding import bindings as project_funding_bindings
+        from operational_tiktok_reporting import project_tiktok_reporting_bindings
         state = await read_operational_state(db, user_id)
         try:
-            funding_bindings, conflicts = project_funding_bindings(
-                state, user_id, bindings
+            funding_bindings, conflicts = project_tiktok_reporting_bindings(
+                account_rows, state, user_id, bindings
             )
         except (ValueError, KeyError, TypeError):
             raise HTTPException(
                 status_code=409, detail="tiktok_operational_funding_setup_incomplete"
             ) from None
         result = build_tiktok_reported_account_rows(
-            account_rows, dashboard_basis_facts, funding_bindings, start, end
+            account_rows, dashboard_basis_facts, funding_bindings, start, end,
+            binding_conflicts=conflicts,
+            cost_settings_coverage={
+                **(costed.get("coverage") or {}),
+                "configuration_read_complete": costed.get("configuration_read_complete") is True,
+            },
         )
         result["financial_binding_conflicts"] = len(conflicts)
         return result

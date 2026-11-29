@@ -8,7 +8,24 @@ import pytest
 
 from integrations_control_center import tiktok_account_refresh as discovery
 from integrations_control_center import tiktok_native_reporting as reporting
+from integrations_control_center.ad_daily_close_proof import close_proof
 from operational_ad_selection import choices
+
+
+def proven_source_row(row):
+    row = {
+        "source_mode": reporting.TIKTOK_REPORTING_SOURCE_MODE,
+        "observed_at": row["date"] + "T12:00:00+03:00",
+        **row,
+    }
+    row["source_close_proof"] = close_proof(
+        account_id=row["ad_account_id"], business_date=row["date"],
+        timezone=row["account_timezone"], currency=row["currency_native"],
+        spend=row["spend_native"], provider_row_count=1,
+        complete_response=True, explicit_spend_present=True, identity_proven=True,
+        source_mode=row["source_mode"], observed_at=row["observed_at"],
+    )
+    return row
 
 
 def match(row, query):
@@ -208,20 +225,12 @@ def test_operational_catalog_auto_includes_new_tiktok_but_respects_saved_exclusi
 async def test_dashboard_reports_missing_advertiser_days_without_inventing_zero(monkeypatch):
     from dashboard_tiktok_coverage import tiktok_reporting_coverage
     rows = [
-        {"ad_account_id": "100", "date": "2026-11-27",
+        proven_source_row({"ad_account_id": "100", "date": "2026-11-27",
          "spend_native": 10.0, "spend_sar": 37.5,
-         "currency_native": "USD", "account_timezone": "Asia/Riyadh",
-         "source_close_proof": {
-             "complete": True, "complete_response": True,
-             "explicit_spend_present": True, "account_id": "100",
-             "business_date": "2026-11-27"}},
-        {"ad_account_id": "200", "date": "2026-11-27",
+         "currency_native": "USD", "account_timezone": "Asia/Riyadh"}),
+        proven_source_row({"ad_account_id": "200", "date": "2026-11-27",
          "spend_native": 20.0, "spend_sar": 20.0,
-         "currency_native": "SAR", "account_timezone": "Asia/Riyadh",
-         "source_close_proof": {
-             "complete": True, "complete_response": True,
-             "explicit_spend_present": True, "account_id": "200",
-             "business_date": "2026-11-27"}},
+         "currency_native": "SAR", "account_timezone": "Asia/Riyadh"}),
     ]
     complete = tiktok_reporting_coverage(["100", "200"],
                                                "2026-11-27", "2026-11-27", rows)
@@ -235,9 +244,7 @@ async def test_dashboard_reports_missing_advertiser_days_without_inventing_zero(
     # An account with one valid day but another missing day is incomplete.
     span = tiktok_reporting_coverage(
         ["100", "200"], "2026-11-26", "2026-11-27",
-        [{**row, "date": "2026-11-26",
-          "source_close_proof": {
-              **row["source_close_proof"], "business_date": "2026-11-26"}}
+        [proven_source_row({**row, "date": "2026-11-26"})
          for row in rows] + [rows[0]],
     )
     assert span["missing_account_ids"] == ["200"]
@@ -352,18 +359,13 @@ def test_operational_read_only_tiktok_spend_keeps_financial_binding_separate():
     ]
 
     def fact(account, value):
-        return {
+        return proven_source_row({
             "ad_account_id": account, "date": "2026-11-27",
             "currency_native": "USD" if account == "100" else "SAR",
             "account_timezone": "Asia/Riyadh",
             "spend_native": value,
             "spend_sar": value,
-            "source_close_proof": {
-                "account_id": account, "business_date": "2026-11-27",
-                "complete": True, "complete_response": True,
-                "explicit_spend_present": True,
-            },
-        }
+        })
 
     facts = [fact("100", 35.0), fact("200", 20.0)]
     binds = [{"platform": "tiktok", "integration_account_id": "int-100",
@@ -595,7 +597,7 @@ def test_operational_tiktok_source_matches_dashboard_account_fx_not_raw_fx():
 
     accounts = [{"ad_account_id": "100", "mezan_integration_account_id": "int-100",
                  "display_name": "USD account", "currency": "USD"}]
-    fact = {
+    fact = proven_source_row({
         "ad_account_id": "100",
         "date": "2026-11-27",
         "spend_native": 10.0,
@@ -603,12 +605,7 @@ def test_operational_tiktok_source_matches_dashboard_account_fx_not_raw_fx():
         "effective_spend_sar": 37.40,
         "currency_native": "USD",
         "account_timezone": "Asia/Riyadh",
-        "source_close_proof": {
-            "complete": True, "complete_response": True,
-            "explicit_spend_present": True, "account_id": "100",
-            "business_date": "2026-11-27",
-        },
-    }
+    })
     result = build_tiktok_reported_account_rows(
         accounts, [fact], [], "2026-11-27", "2026-11-27"
     )
@@ -624,14 +621,13 @@ def test_operational_tiktok_combined_group_preserves_partial_verified_days_and_e
         {"ad_account_id": "200", "mezan_integration_account_id": "i200", "currency": "SAR"},
     ]
     def fact(account, day, native, sar, zero=False):
-        return {
+        row = proven_source_row({
             "ad_account_id": account, "date": day,
             "currency_native": "USD" if account == "100" else "SAR",
             "account_timezone": "Asia/Riyadh", "spend_native": native, "spend_sar": sar,
-            "source_close_proof": {"complete": True, "complete_response": True,
-                "explicit_spend_present": True, "account_id": account,
-                "business_date": day, "zero_confirmed": zero},
-        }
+        })
+        assert row["source_close_proof"]["zero_confirmed"] is zero
+        return row
     facts = [fact("100", "2026-11-26", 10, 37.5),
              fact("200", "2026-11-26", 0, 0, True),
              fact("200", "2026-11-27", 12, 12)]
