@@ -67,6 +67,8 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -q
           backend/tests/test_operational_balance*.py
+          backend/tests/test_operational_statement_payment.py
+          backend/tests/test_operational_statement_payment_consumers.py
           backend/tests/test_operational_source_freshness.py
           backend/tests/test_inventory_option_configuration.py
           backend/tests/test_inventory_option_policy.py
@@ -147,6 +149,11 @@ jobs:
           import xml.etree.ElementTree as ET
           cases = ET.parse('operational-backend.xml').findall('.//testcase')
           assert len(cases) >= 3500, 'Operational test collection incomplete'
+          for suite, minimum in (('test_operational_statement_payment', 18),
+                                 ('test_operational_statement_payment_consumers', 22)):
+              selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
+              assert len(selected) >= minimum, suite + ' statement-proof acceptance missing'
+              assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
           for suite in ('test_operational_balance_freshness', 'test_operational_balance_freshness_routes',
                         'test_operational_source_freshness'):
               selected = [c for c in cases if suite in c.get('classname', '')]

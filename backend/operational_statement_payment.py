@@ -67,8 +67,7 @@ def statement_records(value):
                     or record.get('proof_hash') != proof_hash(record)):
                 continue
             if (min(cash(record.get(field)) for field in ('fee_net', 'fee_vat', 'fee_total')) < 0
-                    or cash(record['fee_net']) + cash(record['fee_vat']) != cash(record['fee_total'])
-                    or cash(record['fee_total']) > cash(record['amount'])):
+                    or cash(record['fee_net']) + cash(record['fee_vat']) != cash(record['fee_total'])):
                 continue
             if any(not all(isinstance(source.get(field), str) and re.fullmatch(r'[a-f0-9]{64}', source[field])
                            for field in ('file_hash', 'row_fingerprint', 'statement_id'))
@@ -131,7 +130,7 @@ def statement_index(documents, owner, as_of):
             if not isinstance(currency, str) or len(currency) != 3 or not currency.isascii() or currency.upper() != currency:
                 continue
             fee_net, fee_vat, fee_total = (cash(row.get(k)) for k in ('fee_net', 'fee_vat', 'fee_total'))
-            if min(fee_net, fee_vat, fee_total) < 0 or fee_net + fee_vat != fee_total or fee_total > principal:
+            if min(fee_net, fee_vat, fee_total) < 0 or fee_net + fee_vat != fee_total:
                 continue
             source = {key: deepcopy(row.get(key)) for key in (
                 'row_fingerprint', 'event_reference', 'event_date', 'payment_method', 'plan_id',
@@ -176,10 +175,21 @@ def with_statement_payments(state, sources, as_of):
     """Attach exact per-provider proof without altering caller-owned inputs."""
     documents = sources.get('provider_statements') or []
     retained = list(statement_records(state))
+    raw_proofs = {key: value for key, value in state.get('engine', {}).get('facts', {}).items()
+                  if isinstance(key, str) and key.startswith(PREFIX)}
+    valid_keys = {PREFIX + record['order_id'] + ':' + record['provider'] for record in retained}
+    invalid_orders = set()
+    for key, value in raw_proofs.items():
+        if key not in valid_keys:
+            invalid_orders.add(key[len(PREFIX):].rsplit(':', 1)[0])
+            if isinstance(value, dict) and value.get('order_id'):
+                invalid_orders.add(str(value['order_id']))
     retained_by_number = defaultdict(list)
+    retained_by_identity = defaultdict(list)
     for record in retained:
         retained_by_number[record['order_number']].append(record)
-    if not documents and not retained:
+        retained_by_identity[record['order_id']].append(record)
+    if not documents and not raw_proofs:
         return sources
     indexed = statement_index(documents, state['owner_id'], as_of)
     # A frozen accepted proof cannot disappear merely because a later source
@@ -197,6 +207,24 @@ def with_statement_payments(state, sources, as_of):
         numbers[str(order.get('order_number'))] += 1
     for source in sources.get('orders', []):
         number = str(source.get('order_number'))
+        saved_bindings = [*retained_by_number.get(number, []), *retained_by_identity.get(str(source.get('id')), [])]
+        identity_problem = 'provider_statement_proof_invalid' if str(source.get('id')) in invalid_orders else None
+        try:
+            if not identity_problem and any(record['order_id'] != str(source.get('id'))
+                    or record['order_number'] != number or record['currency'] != source.get('currency')
+                    or stamp(record['order_created_at']) != stamp(source.get('created_at')) for record in saved_bindings):
+                identity_problem = 'provider_statement_identity_conflict'
+        except (ValueError, TypeError):
+            identity_problem = 'provider_statement_identity_conflict'
+        if identity_problem:
+            order = deepcopy(source)
+            payment = deepcopy(order.get('payment') or {})
+            payment['statement_basis'] = {'schema': SCHEMA, 'owner_id': state['owner_id'],
+                'order_id': str(order['id']), 'order_number': number, 'currency': order.get('currency'),
+                'shares': [], 'review_code': identity_problem}
+            order['payment'] = payment
+            orders.append(order)
+            continue
         shares = indexed.get(number)
         if not shares or numbers[number] != 1:
             orders.append(source)
@@ -224,6 +252,18 @@ def with_statement_payments(state, sources, as_of):
             wallet_amount = cash(wallet['amount']) if wallet.get('source') == 'canonical_customer_wallet' else Decimal(0)
             if wallet_amount < 0 or sum((cash(s['principal_amount']) for s in shares), wallet_amount) > total:
                 raise ValueError('provider_statement_order_total_conflict')
+            if order.get('bank_credit'):
+                raise ValueError('provider_statement_nonplatform_overlap')
+            if order.get('cod_required'):
+                cod = state.get('engine', {}).get('facts', {}).get('cod_collection:' + str(order['id'])) or {}
+                claim = state.get('engine', {}).get('obligations', {}).get('cod:' + str(order['id'])) or {}
+                if (sum((cash(s['principal_amount']) for s in shares), wallet_amount) != total
+                        or cash(cod.get('amount', '0')) > 0 or cash(claim.get('confirmed', '0')) > 0):
+                    raise ValueError('provider_statement_nonplatform_overlap')
+                # An uncollected COD expectation is not customer cash. A full
+                # statement/wallet proof supersedes that stale payment label.
+                order['cod_required'], order['cod_amount'] = False, '0.00'
+                order.pop('cod', None)
             if any(stamp(row['file_received_at']) < stamp(order['created_at']) for s in shares for row in s['sources']):
                 raise ValueError('provider_statement_date_invalid')
             payment = deepcopy(order.get('payment') or {})
@@ -237,7 +277,16 @@ def with_statement_payments(state, sources, as_of):
         except (ValueError, TypeError, KeyError) as exc:
             issues.append({'code': str(exc), 'source_id': str(order['id']), 'order_number': number,
                            'scope': 'provider_payment'})
-            orders.append(source)
+            if shares:
+                # Rejected new files cannot reopen a native route beside an
+                # already accepted statement obligation.
+                held = deepcopy(source)
+                held['payment'] = {**deepcopy(source.get('payment') or {}), 'statement_basis': {
+                    'schema': SCHEMA, 'owner_id': state['owner_id'], 'order_id': str(source['id']),
+                    'order_number': number, 'currency': source.get('currency'), 'shares': [], 'review_code': str(exc)}}
+                orders.append(held)
+            else:
+                orders.append(source)
     # Statement proof replaces only the payment normalizer's admission gaps
     # for that exact order. Other orders/source families stay untouched.
     resolved = {'provider_original_capture_date_unproven', 'provider_capture_evidence_incomplete',

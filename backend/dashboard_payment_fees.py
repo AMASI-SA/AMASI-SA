@@ -79,10 +79,14 @@ def _provider(method):
     return provider_for(method) or ("salla" if fee_rail(method) else None)
 
 
-async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_context=None):
+async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_context=None,
+                                     resolve_statement_actuals=False):
     from payment_method_fee_status import load_fee_setup_context
     supplied = fee_context if fee_context is not None else await load_fee_setup_context(db, owner)
     request_reads = supplied.get("_request_fee_reads")
+    # Canonical pricing opts in; its executive collector reuses the same
+    # request lookup. Hydrating orders alone must not add a financial read.
+    resolve_statement_actuals = resolve_statement_actuals or request_reads is not None
     # The optional memo is owned by one compute request. Tasks never enter the
     # copied fee context, collector, API response, or persistent card cache.
     context = deepcopy({key: value for key, value in supplied.items() if key != "_request_fee_reads"})
@@ -119,6 +123,7 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
         currencies = sorted({currency_code(order.get("original_currency") or order.get("currency"), default="SAR")
                              for order in candidates if order.get("payment_fee_status") != "actual"})
         if candidates:
+            resolve_statement_actuals = True
             evidence_as_of = context.setdefault("evidence_as_of", datetime.now(timezone.utc))
             if "weekly_fee_source_state" not in context and not context.get("weekly_fee_source_error"):
                 try:
@@ -137,7 +142,7 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
     # the saved statement principal has already resolved.
     numbers = tuple(sorted({str(order['order_number']) for order in orders
         if order.get('order_number') is not None and order.get('payment_fee_status') != 'actual'}))
-    if numbers:
+    if numbers and resolve_statement_actuals:
         evidence_as_of = context.setdefault('evidence_as_of', datetime.now(timezone.utc))
         source_state = None if context.get('weekly_fee_source_error') else context.get('weekly_fee_source_state')
         scope = (owner, str(context['as_of']), str(evidence_as_of), (source_state or {}).get('revision'))

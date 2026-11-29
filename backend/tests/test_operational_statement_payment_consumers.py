@@ -213,4 +213,3 @@ def test_foreign_statement_remains_in_its_native_payment_summary():
     _, totals = provider_customer_payments(projection(snapshot))
     assert "SAR" not in totals
     assert totals["USD"][0]["paid"] == "60.00"
-

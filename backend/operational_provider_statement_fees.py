@@ -409,8 +409,9 @@ def prepare_statement_fee_context(state):
 
 def _native_totals(context, oid, provider):
     captured = sum(context["captures"][oid, provider].values(), ZERO)
+    proof = context.get('statement_payments', {}).get((oid, provider)) or {}
     return (max(captured, context["pages"].get((oid, provider), ZERO)),
-            sum(context["refunds"][oid, provider].values(), ZERO))
+            max(sum(context["refunds"][oid, provider].values(), ZERO), _cash(proof.get('refunded_amount', '0'))))
 
 
 def _movement_fee(movement, identity, principal):

@@ -24,7 +24,7 @@ def state():
     return value
 
 
-def statement(provider='salla', principal='100.00', fee='3.45', *, owner='owner'):
+def statement(provider='salla', principal='100.00', fee='3.45', *, owner='owner', reference=None):
     principal, fee = Decimal(principal), Decimal(fee)
     if provider == 'salla':
         rows = [['1001', float(principal), 'مدى', float(fee), float(principal-fee), 0, float(principal-fee)]]
@@ -33,7 +33,13 @@ def statement(provider='salla', principal='100.00', fee='3.45', *, owner='owner'
             'Refundable Commission': float(fee), 'Non Refundable Commission': 0, 'Fixed Fee': 0,
             'Total Fee': float(fee), 'VAT Amount': 0, 'VAT Rate': 0,
             'Total Deduction': float(fee), 'Transferred amount': float(principal-fee)})]
-    normalized = normalize_statement(content(workbook(provider, rows)))
+    book = workbook(provider, rows)
+    if reference:
+        if provider == 'salla':
+            book.active.title = 'Invoice # ' + reference
+        else:
+            book.active['B1'] = reference
+    normalized = normalize_statement(content(book))
     return statement_document(owner, owner, 'synthetic.xlsx', normalized, FILE_AT)
 
 
@@ -65,6 +71,7 @@ def calculate(original, inputs):
 
 @pytest.mark.parametrize('shares,wallet,total', [
     ([('salla', '100.00', '3.45')], None, '100.00'),
+    ([('salla', '1.00', '3.45')], None, '1.00'),
     ([('salla', '60.00', '2.00'), ('tabby', '40.00', '4.00')], None, '100.00'),
     ([('salla', '60.00', '2.00')], '40.00', '100.00'),
     ([('salla', '50.00', '2.00'), ('tabby', '30.00', '3.00')], '20.00', '100.00'),
@@ -147,6 +154,57 @@ def test_native_capture_for_another_provider_cannot_be_silently_discarded():
     assert any(row['code'] == 'provider_statement_native_tender_review' for row in result['engine']['issues'])
 
 
+def test_invalid_frozen_proof_cannot_disappear_into_native_duplicate_fallback():
+    from operational_statement_payment import PREFIX
+    first = calculate(state(), sources([statement()]))
+    first['engine']['facts'][PREFIX + 'order-one:salla']['proof_hash'] = 'invalid'
+    later = sources([])
+    later['orders'][0]['payment'] = {'provider': 'salla', 'gross': '100.00',
+        'captures': [{'id': 'native-capture', 'amount': '100.00', 'captured_at': '2026-11-03T12:00:00+00:00'}]}
+    second = calculate(first, later)
+    assert set(second['engine']['obligations']) == {'provider:order-one:salla'}
+    assert any(row['code'] == 'provider_statement_proof_invalid' for row in second['engine']['issues'])
+
+
+def test_retained_order_number_cannot_create_a_new_claim_for_a_replaced_order_identity():
+    first = calculate(state(), sources([statement()]))
+    later = sources([])
+    later['orders'][0]['id'] = 'replacement-order'
+    second = calculate(first, later)
+    assert set(second['engine']['obligations']) == {'provider:order-one:salla'}
+    assert any(row['code'] == 'provider_statement_identity_conflict' for row in second['engine']['issues'])
+
+
+def test_conflicting_new_invoices_cannot_reopen_native_posting_beside_saved_statement_claim():
+    first = calculate(state(), sources([statement()]))
+    different = statement(principal='80.00', fee='2.00', reference='9002')
+    later = sources([statement(), different])
+    later['orders'][0]['payment'] = {'provider': 'salla', 'gross': '100.00',
+        'captures': [{'id': 'native-capture', 'amount': '100.00', 'captured_at': '2026-11-03T12:00:00+00:00'}]}
+    second = calculate(first, later)
+    assert set(second['engine']['obligations']) == {'provider:order-one:salla'}
+    assert any(row['code'] == 'provider_statement_overlap_ambiguous' for row in second['engine']['issues'])
+
+
+def test_missing_refund_fact_cannot_resurrect_a_previously_refunded_claim():
+    inputs = sources([statement()])
+    inputs['orders'][0]['payment']['refunds'] = [{'id': 'refund-one', 'amount': '20.00', 'status': 'executed'}]
+    first = calculate(state(), inputs)
+    assert provider_claims(first)['salla']['confirmed'] == '80.00'
+    first['engine']['facts'].pop('refund:salla:refund-one')
+    second = calculate(first, sources([]))
+    assert provider_claims(second)['salla']['confirmed'] == '80.00'
+    assert any(row['code'] == 'provider_statement_existing_principal_conflict' for row in second['engine']['issues'])
+
+
+def test_known_other_provider_capture_counts_toward_cap_even_without_a_claim():
+    original = state()
+    original['engine'] = {'facts': {'capture:orphan': {'order_id': 'order-one', 'provider': 'salla', 'amount': '100.00'}}}
+    result = calculate(original, sources([statement('tabby', '40.00', '3.00')]))
+    assert provider_claims(result) == {}
+    assert any(row['code'] == 'provider_statement_order_total_conflict' for row in result['engine']['issues'])
+
+
 @pytest.mark.parametrize('shares,wallet', [
     ([('salla', '100.00', '3.45')], None),
     ([('salla', '60.00', '2.00'), ('tabby', '40.00', '4.00')], None),
@@ -164,7 +222,12 @@ def test_opening_the_statement_review_after_calculation_shows_proved_rows(shares
         assert row['can_confirm'] is False and row['allowed_actions'] == []
 
 
-def test_saved_owner_statement_source_reaches_the_real_source_engine_and_report_chain():
+@pytest.mark.parametrize('shares,wallet', [
+    ([('salla', '100.00', '3.45')], None),
+    ([('salla', '60.00', '2.00'), ('tabby', '40.00', '4.00')], None),
+    ([('salla', '50.00', '2.00'), ('tabby', '30.00', '3.00')], '20.00'),
+])
+def test_saved_owner_statement_source_reaches_the_real_source_engine_and_report_chain(shares, wallet):
     import asyncio
     from mongomock_motor import AsyncMongoMockClient
     from operational_balance_sources import collect_sources
@@ -173,20 +236,57 @@ def test_saved_owner_statement_source_reaches_the_real_source_engine_and_report_
 
     async def scenario():
         db = AsyncMongoMockClient()['statement_source_test']
-        document = statement()
-        await db[COLLECTION].insert_many([document, statement(owner='other-owner')])
+        documents = [statement(*share) for share in shares]
+        await db[COLLECTION].insert_many([*documents, statement(owner='other-owner')])
         native = order_document('mada', '100.00', None, created=CREATED, number='1001')
         native['raw_by_source']['salla_direct']['amounts'] = {'total': {'amount': '100.00', 'currency': 'SAR'}}
+        if wallet:
+            native['raw_by_source']['salla_direct']['payment_methods'] = [
+                {'payment_method': 'mada', 'amount': str(100-Decimal(wallet)), 'transaction_reference': 'native-primary'},
+                {'payment_method': 'customer_wallet', 'amount': wallet, 'transaction_reference': 'native-wallet'}]
         await db.unified_orders.insert_one(native)
         original = state()
         inputs = await collect_sources(db, 'owner', START, NOW, operational_state=original)
-        assert len(inputs['provider_statements']) == 1
+        assert len(inputs['provider_statements']) == len(documents)
         assert 'uploaded_by' not in inputs['provider_statements'][0]
         result = calculate(original, inputs)
-        assert provider_claims(result)['salla']['confirmed'] == '100.00'
-        row = next(row for row in report(result, provider_balances_net=True)['details']['provider_balances']['SAR']
-                   if row['provider'] == 'salla')
-        assert Decimal(row['actual_statement_fees']) == Decimal('3.45')
-        assert await db[COLLECTION].count_documents({}) == 2
+        assert {provider: row['confirmed'] for provider, row in provider_claims(result).items()} == {
+            provider: principal for provider, principal, _ in shares}
+        for provider, principal, fee in shares:
+            row = next(row for row in report(result, provider_balances_net=True)['details']['provider_balances']['SAR']
+                       if row['provider'] == provider)
+            assert Decimal(row['actual_statement_fees']) == Decimal(fee)
+            assert Decimal(row['known_gross']) == Decimal(principal)
+            assert row['pending_orders'] == 0
+        assert await db[COLLECTION].count_documents({}) == len(documents)+1
         assert await db.unified_orders.count_documents({}) == 1
     asyncio.run(scenario())
+
+
+def test_real_mongo_refresh_persists_reloads_and_reviews_statement_proof_once():
+    from operational_balance_service import refresh
+    from operational_balance_store import STATES, read
+    from operational_provider_statement_reconciliation import STATEMENTS, review
+    from test_operational_balance_integration import run
+    from test_operational_balance_order_page_payment_flow import order_document
+
+    async def scenario(db):
+        document = statement()
+        original = state()
+        await db[STATES].insert_one(original)
+        await db[STATEMENTS].insert_one(document)
+        native = order_document('mada', '100.00', None, created=CREATED, number='1001')
+        native['raw_by_source']['salla_direct']['amounts'] = {'total': {'amount': '100.00', 'currency': 'SAR'}}
+        await db.unified_orders.insert_one(native)
+        first = await refresh(db, 'owner', clock=NOW)
+        loaded = await read(db, 'owner')
+        assert provider_claims(loaded)['salla']['confirmed'] == '100.00'
+        assert loaded['engine']['facts'] == first['engine']['facts']
+        inspected = await review(db, 'owner', 'owner', document['id'])
+        assert inspected['rows'][0]['reason_code'] == 'statement_payment_proved'
+        second = await refresh(db, 'owner', clock='2026-11-12T13:00:00+00:00')
+        assert second['engine']['facts'] == first['engine']['facts']
+        assert second['movements'] == [] and second['openings'] == original['openings']
+        raw = await db[STATES].find_one({'_id': 'owner'})
+        assert raw['engine']['statement_payment_fee_event_count'] == 1
+    run(scenario)

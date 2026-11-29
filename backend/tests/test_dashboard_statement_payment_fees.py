@@ -169,7 +169,8 @@ async def test_dashboard_loads_actual_all_platform_shares_even_when_estimates_ar
     before = deepcopy(order)
     readonly = ReadOnlyDB(db)
     context = await load_dashboard_fee_context(readonly, 'owner', [order], as_of=NOW,
-        fee_context={'policies': [], 'source_mode': 'mz2_policies', 'complete': False, 'evidence_as_of': NOW})
+        fee_context={'policies': [], 'source_mode': 'mz2_policies', 'complete': False, 'evidence_as_of': NOW},
+        resolve_statement_actuals=True)
     assert context['operational_statement_fees']['1001']['available'] is True
     result = await dashboard_fee_breakdown([order], [], context)
     assert result['payment_fees_complete'] is True, result['fee_review_reasons']
@@ -302,3 +303,48 @@ async def test_cold_native_refresh_retains_the_explicit_saved_wallet_and_actual_
     result = await dashboard_fee_breakdown([order], [], context)
     assert result['payment_fees_complete'] is True
     assert result['total_payment_fees'] == 2.00 and result['internal_wallet_paid_sar'] == 40.00
+
+
+@pytest.mark.asyncio
+async def test_actual_pricing_owns_the_statement_read_and_shared_collector_reuses_it():
+    import asyncio
+    db = AsyncMongoMockClient().statement_pricing_read_budget
+    snapshot = calculate(state(), sources([statement()]))
+    await db[STATES].insert_one(deepcopy(snapshot))
+    order = dashboard_order([('salla', '100.00', '3.45')])
+    base = {'policies': [], 'source_mode': 'legacy_settings', 'complete': True, 'evidence_as_of': NOW}
+    hydration_db = ReadOnlyDB(db)
+    hydrated = await load_dashboard_fee_context(hydration_db, 'owner', [order], as_of=NOW, fee_context=base)
+    assert hydration_db.reads == []
+    assert 'operational_statement_fees' not in hydrated
+    solo_db, shared_db = ReadOnlyDB(db), ReadOnlyDB(db)
+    solo = await load_dashboard_fee_context(solo_db, 'owner', [order], as_of=NOW, fee_context=base,
+        resolve_statement_actuals=True)
+    shared = {**base, '_request_fee_reads': {}}
+    priced, collected = await asyncio.gather(
+        load_dashboard_fee_context(shared_db, 'owner', [order], as_of=NOW, fee_context=shared,
+            resolve_statement_actuals=True),
+        load_dashboard_fee_context(shared_db, 'owner', [order], as_of=NOW, fee_context=shared),
+    )
+    assert solo == priced == collected
+    assert shared_db.reads == solo_db.reads
+    assert collected['operational_statement_fees']['1001']['fee_total'] == '3.45'
+
+
+@pytest.mark.asyncio
+async def test_actual_fixed_fee_can_exceed_a_small_proved_payment_without_losing_coverage():
+    snapshot = calculate(state(), sources([statement('salla', '0.50', '1.00')], total='0.50'))
+    actual = project(snapshot)['1001']
+    assert actual['available'] is True and actual['fee_total'] == '1.00'
+    order = dashboard_order([('salla', '0.50', '1.00')])
+    order['total_amount'] = .50
+    raw = order['raw_by_source']['salla_direct']
+    raw['amounts']['total']['amount'] = '0.50'
+    for action in raw['payment_actions'].values():
+        action['paid_amount'] = '0.50'
+    context = {'owner_id': 'owner', 'as_of': NOW, 'complete': False, 'source_mode': 'mz2_policies',
+        'policies': [], 'operational_statement_fees': {'1001': actual}}
+    result = await dashboard_fee_breakdown([order], [], context)
+    assert result['payment_fees_complete'] is True
+    assert result['total_payment_fees'] == 1.00
+    assert result['payment_breakdown'][0]['net_amount'] == -.50

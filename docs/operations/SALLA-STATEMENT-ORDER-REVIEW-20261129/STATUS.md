@@ -83,3 +83,26 @@ Next safe actions: finish adversarial/manual/refund/packed-state checks,
 verify dedicated real Mongo and frontend constraints, integrate newer reviewed
 Production source, then review CI. Do not publish or perform a live financial
 operation from this WIP checkpoint.
+
+
+## WIP02 refinement
+
+Prior remotely recoverable source: e26ce809b75c13f8d9d6a64f3f50602489022c36,
+Draft PR #2213. Additional work protects frozen identities against malformed
+or rejected statement/native re-observations; preserves known refunds;
+includes other-provider captures in gross caps; keeps prior financial dates;
+and preserves transactional order rollback. Full statement proof can replace
+an uncollected COD label; competing proved non-platform receipts stay held.
+
+Fresh verification before the final guard refinements: 453 operational/source/
+fee/integration cases passed on dedicated loopback Mongo (447.65s, exit 0).
+The original GitHub hydration read-budget regression was reproduced and fixed
+without changing its assertion: exact workflow plus adjacent selection620
+passed, 27 subtests passed, exit0 (324.45s). New combined core/consumer/dashboard
+selection89 passed, exit0; three real source-to-engine-to-report cases cover
+single platform, two platforms, and two platforms plus explicit wallet.
+
+New regression files are now explicitly included in the operational and
+dashboard CI workflows. The latest defensive refinements still require fresh
+integrated validation and review. WIP remains Draft; do not merge or publish.
+Production changed: no. No release lease or live financial action.

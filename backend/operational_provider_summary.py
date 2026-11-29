@@ -19,6 +19,15 @@ ZERO = Decimal(0)
 PENDING_SAMPLE_LIMIT = 20
 _REPORT_PROFILE_SCOPE_LIMIT = 256
 PENDING_MESSAGES = {
+    'provider_statement_overlap_ambiguous': 'تتعارض مبالغ الطلب بين الكشوف دون مراجع تميز الدفعات؛ يلزم مطابقة الملفين قبل إضافة مبلغ آخر.',
+    'provider_statement_identity_conflict': 'رقم الطلب أو هويته يختلف عن دليل الكشف المحفوظ؛ يلزم تصحيح الربط قبل إضافة مبلغ جديد.',
+    'provider_statement_proof_invalid': 'الدليل المحفوظ لهذا الطلب غير سليم؛ يلزم مطابقة أصل الكشف قبل إضافة مبلغ جديد.',
+    'provider_statement_currency_conflict': 'عملة سطر الكشف تختلف عن عملة الطلب؛ يلزم تصحيح العملة أو إثبات التحويل.',
+    'provider_statement_order_total_conflict': 'مجموع حصص المنصات والمحفظة يتجاوز قيمة الطلب؛ راجع تداخل الكشوف ومبالغ الدفعات.',
+    'provider_statement_existing_principal_conflict': 'مبلغ الكشف يتعارض مع تحصيل أو استرجاع أو تسوية مثبتة؛ حُفظ القيد السابق حتى مطابقة الدليل.',
+    'provider_statement_native_tender_review': 'يوجد تحصيل مستقل لا يطابق توزيع حصص المنصات في الكشوف؛ يلزم ربطه قبل إضافة مبلغ آخر.',
+    'provider_statement_manual_collection_conflict': 'تتداخل التحصيلات اليدوية لهذا الطلب؛ يلزم تحديد الدفعة التي يشملها الكشف دون تكرارها.',
+    'provider_statement_nonplatform_overlap': 'يتداخل كشف المنصة مع دفع بنكي أو عند الاستلام؛ يلزم مطابقة مصدر المبلغ قبل إثبات مستحق آخر.',
     "customer_collection_fee_unavailable": "التحصيل الإضافي مؤكد؛ عمولته تحتاج استكمالًا، وأصل المبلغ ظاهر مستقلًا.",
     "customer_collection_fee_match_required": "وصل أصل التحصيل الإضافي؛ يلزم ربط رسوم عمليته بكشف المنصة، وصافي التحصيل الأصلي محفوظ.",
     "customer_collection_source_overlap": "ظهر تحصيل تراكمي قد يشمل المبلغ المسجل؛ حُفظ المبلغ المثبت دون جمعه مرتين، وتحتاج المراجع إلى مطابقة.",
@@ -131,10 +140,15 @@ def _records(state, obligations, valuations):
         # A page's complete order total is not a provider-specific share.
         # The engine has already fenced incompatible individual captures.
         captured[pair] = Decimal(proof['amount'])
+        refunds[pair] = max(refunds[pair], Decimal(proof.get('refunded_amount', '0')))
     claims = {row["id"]: row for row in obligations
               if row.get("kind") == "provider" and not row.get("derived_credit")}
     for oid, source in inputs.items():
         payment = source.get("payment") or {}
+        if (payment.get('statement_basis') or {}).get('review_code'):
+            # A rejected re-observation must not create an unclaimed native
+            # reporting alias beside its retained financial obligation.
+            continue
         proved = statement_by_order.get(oid, [])
         if proved:
             for proof in proved:

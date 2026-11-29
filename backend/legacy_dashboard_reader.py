@@ -312,7 +312,8 @@ async def dashboard(user=None, from_date=None, to_date=None, payment_methods=Non
         [],  # Payment fees are resolved by the shared authority below.
         settings.get("shipping_companies", DEFAULT_SHIPPING_COMPANIES),
     )
-    fee_context = await load_dashboard_fee_context(source_db, owner_id, all_orders, as_of=to_date, fee_context=fee_context)
+    fee_context = await load_dashboard_fee_context(source_db, owner_id, all_orders, as_of=to_date,
+        fee_context=fee_context, resolve_statement_actuals=True)
     fee_result = await dashboard_fee_breakdown(
         all_orders, settings.get("payment_methods", DEFAULT_PAYMENT_METHODS), fee_context)
     matched_all.update(payment_breakdown=fee_result["payment_breakdown"],
