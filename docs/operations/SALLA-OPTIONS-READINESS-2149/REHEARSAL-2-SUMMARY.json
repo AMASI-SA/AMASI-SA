@@ -1,0 +1,31 @@
+{
+  "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+  "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+  "intent_git_sha": "7ae09ee5884b3e4065fc4d5b1fee936e24c508c0",
+  "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+  "lease_created": false,
+  "published": false,
+  "stage": "passed",
+  "guard_before_active": false,
+  "previous_head": "0259a8174632e807fa41e4b7f576669f29629790",
+  "previous_branch": "hotfix/prod-snap-meta-final",
+  "preserved_untracked_count": 457,
+  "evidence_directory": "/app/.release-preserved/SALLA-OPTIONS-READINESS-2149/rehearsal-7ae-20261129T204933533088Z",
+  "preserved_generated_bytecode": {
+    "original": "backend/__pycache__",
+    "backup": "/app/.release-preserved/SALLA-OPTIONS-READINESS-2149/rehearsal-7ae-20261129T204933533088Z/preserved-generated-bytecode/backend/__pycache__",
+    "files": 2,
+    "bytes": 120563,
+    "tree_sha256": "ab3f9fb8a8b7986cc2682e2c1ecbc0568b27f99735ef31314dbc1e935fb08a3e",
+    "deleted": false
+  },
+  "host_node": "v24.19.0",
+  "host_yarn": "1.22.22",
+  "adapter_exit_code": 0,
+  "adapter_log_bytes": 217462,
+  "adapter_log_sha256": "bb91b4d9415b8447ca723bc169f818e5e18739cba27ee3376d4ed8e08e616fbc",
+  "intent_bytes_match": true,
+  "runtime_identity_matches": true,
+  "frontend_metadata_matches": true,
+  "tracked_source_clean": true
+}
