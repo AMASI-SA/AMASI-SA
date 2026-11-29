@@ -70,6 +70,44 @@ def _tiktok_fx_evidence_issue(
     return None
 
 
+def _binding_indexes(rows: list[dict[str, Any]]) -> tuple[dict, dict]:
+    """Keep multiplicity rather than silently choosing the last matching row."""
+    by_identity = defaultdict(list)
+    by_external = defaultdict(list)
+    for row in rows:
+        identity = _text(row.get("mezan_integration_account_id"))
+        provider = _text(row.get("provider"))
+        external = _text(row.get("external_account_id") or row.get("ad_account_id"))
+        if identity:
+            by_identity[identity].append(row)
+        if provider and external:
+            by_external[(provider, external)].append(row)
+    return by_identity, by_external
+
+
+def _tiktok_binding_issue(indexes: tuple[dict, dict], identity: str, external: str) -> str | None:
+    """Check both lookup paths before accepting FX or fee settings."""
+    by_identity, by_external = indexes
+    ids = by_identity.get(identity, []) if identity else []
+    externals = by_external.get(("tiktok_ads", external), []) if external else []
+    if len(ids) > 1 or len(externals) > 1:
+        return "ambiguous_binding"
+    if ids and externals and ids[0] is not externals[0]:
+        return "conflicting_binding"
+    row = (ids or externals or [None])[0]
+    if row is None:
+        return None
+    row_identity = _text(row.get("mezan_integration_account_id"))
+    row_external = _text(row.get("external_account_id") or row.get("ad_account_id"))
+    if (
+        _text(row.get("provider")) != "tiktok_ads"
+        or row_external != external
+        or (identity and row_identity and row_identity != identity)
+    ):
+        return "conflicting_binding"
+    return None
+
+
 async def _to_list(cursor: Any, length: int = 1000) -> list[dict[str, Any]]:
     if hasattr(cursor, "to_list"):
         return await cursor.to_list(length=length)
@@ -106,6 +144,9 @@ def apply_cost_settings_to_fact_rows(
         if provider and external_id:
             settings_by_external[(provider, external_id)] = setting
 
+    account_binding_indexes = _binding_indexes(integration_accounts)
+    setting_binding_indexes = _binding_indexes(settings_rows)
+
     adjusted: dict[str, list[dict[str, Any]]] = {}
     account_totals: dict[tuple[str, str], dict[str, Any]] = {}
     coverage = {
@@ -114,6 +155,7 @@ def apply_cost_settings_to_fact_rows(
         "stored_sar_fallback_rows": 0,
         "unresolved_rows": 0,
         "tiktok_fx_unresolved_rows": 0,
+        "tiktok_binding_unresolved_rows": 0,
         "configured_accounts": 0,
         "defaulted_accounts": 0,
     }
@@ -140,10 +182,17 @@ def apply_cost_settings_to_fact_rows(
             ) or settings_by_external.get((provider_id, external_id))
 
             if provider_id == "tiktok_ads":
-                issue = _tiktok_fx_evidence_issue(source_row, account, setting)
+                binding_issue = (
+                    _tiktok_binding_issue(account_binding_indexes, source_identity, external_id)
+                    or _tiktok_binding_issue(setting_binding_indexes, identity, external_id)
+                )
+                issue = binding_issue or _tiktok_fx_evidence_issue(source_row, account, setting)
                 if issue:
                     coverage["unresolved_rows"] += 1
-                    coverage["tiktok_fx_unresolved_rows"] += 1
+                    if binding_issue:
+                        coverage["tiktok_binding_unresolved_rows"] += 1
+                    else:
+                        coverage["tiktok_fx_unresolved_rows"] += 1
                     # Keep original evidence and its identity for coverage/duplicate
                     # checks, but do not put an unvalued row in account subtotals.
                     output_rows.append({
