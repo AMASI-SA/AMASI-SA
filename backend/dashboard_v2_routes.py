@@ -2260,7 +2260,15 @@ async def _compute_dashboard_v2(
     response["recurring_obligations_v2"] = recurring
     if not financial_cohort["complete"]:
         totals["net_profit"] = None
-    return enforce_dashboard_fee_completeness(response)
+    response = enforce_dashboard_fee_completeness(response)
+    # The merchant-payment authority does not certify ad-bank fees or FX.
+    # Keep its existing flag intact for merchant-only consumers, and expose
+    # separate completeness for the final combined amount after all gates.
+    totals["total_payment_fees_complete"] = (
+        totals.get("payment_fees_complete") is not False
+        and totals.get("total_payment_fees") is not None
+    )
+    return response
 
 
 
