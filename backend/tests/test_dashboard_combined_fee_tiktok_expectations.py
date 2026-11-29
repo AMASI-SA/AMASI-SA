@@ -247,14 +247,14 @@ def test_permission_response_is_unchanged_and_cannot_gain_financial_data():
         extend_combined_fee_tiktok_contract(historical_fee_response(), fixture_case=fixture_key("permission_denied"))
 
 
-def statement_pair(case="current_month_mixed"):
+def statement_pair(case="current_month_mixed", family=MIXED, request=0, owner="fixture-owner"):
     # Explicit expectations are independent of the expected-command builder.
     audit = {
-        "owner_id": "fixture-owner", "database": "dashboard_b_statement_contract",
+        "owner_id": owner, "database": "dashboard_b_statement_contract",
         "statement_fee_commands": [{
             "operation": "find", "collection": "operational_balance_states_v1",
             "database": "dashboard_b_statement_contract", "command_database": "dashboard_b_statement_contract",
-            "filter": {"_id": "fixture-owner", "owner_id": "fixture-owner"},
+            "filter": {"_id": owner, "owner_id": owner},
             "projection": {"_id": 1, "owner_id": 1, "revision": 1, "status": 1,
                            "started_at": 1, "engine.as_of": 1},
             "limit": 1, "single_batch": True, "unreviewed_fields": [],
@@ -263,38 +263,96 @@ def statement_pair(case="current_month_mixed"):
     baseline = {"collections": {"unified_orders": 1}}
     runtime = {"collections": {"unified_orders": 1, STATEMENT_STATES: 0}}
     historical = {"product_cost_v2": {}, "payment_breakdown": []}
-    return audit, baseline, runtime, historical, fixture_key(case)
+    return audit, baseline, runtime, historical, fixture_key(case, family, request)
 
 
-@pytest.mark.parametrize("case", [
-    "current_month_mixed", "overlapping_period", "no_dates", "from_only", "to_only",
-    "hide_inferred", "include_inferred", "bnpl_and_cod", "shipping_substring",
-    "all_statuses", "electronic_no_exclusions",
+@pytest.mark.parametrize("case,family,owner", [
+    ("current_month_mixed", MIXED, "fixture-owner"),
+    ("overlapping_period", MIXED, "fixture-owner"),
+    ("prior_month", MIXED, "fixture-owner"),
+    ("first_day_inclusive", MIXED, "fixture-owner"),
+    ("last_day_inclusive", MIXED, "fixture-owner"),
+    ("no_dates", MIXED, "fixture-owner"),
+    ("from_only", MIXED, "fixture-owner"),
+    ("to_only", MIXED, "fixture-owner"),
+    ("hide_inferred", MIXED, "fixture-owner"),
+    ("include_inferred", MIXED, "fixture-owner"),
+    ("payment_substring_case", MIXED, "fixture-owner"),
+    ("bnpl_and_cod", MIXED, "fixture-owner"),
+    ("shipping_substring", MIXED, "fixture-owner"),
+    ("combined_filters", MIXED, "fixture-owner"),
+    ("no_matching_filter", MIXED, "fixture-owner"),
+    ("all_statuses", MIXED, "fixture-owner"),
+    ("completed_status", MIXED, "fixture-owner"),
+    ("arabic_status_normalization", MIXED, "fixture-owner"),
+    ("returns_only", MIXED, "fixture-owner"),
+    ("electronic_no_exclusions", MIXED, "fixture-owner"),
+    ("rounding_and_known_fx", MIXED, "fixture-owner"),
+    ("other_owner", MIXED, "fixture-other"),
+    ("status", MUTATIONS, "fixture-owner"),
+    ("payment_status", MUTATIONS, "fixture-owner"),
+    ("shipping_status", MUTATIONS, "fixture-owner"),
+    ("payment_only", MUTATIONS, "fixture-owner"),
+    ("shipping_only", MUTATIONS, "fixture-owner"),
+    ("product_profile_cost", MUTATIONS, "fixture-owner"),
+    ("embedded_order_cost", MUTATIONS, "fixture-owner"),
+    ("advertising_google", MUTATIONS, "fixture-owner"),
+    ("date_universe", MUTATIONS, "fixture-owner"),
+    ("irrelevant_note", MUTATIONS, "fixture-owner"),
+    ("catalog", INDEX, "fixture-owner"),
+    ("profile", INDEX, "fixture-owner"),
+    ("product_binding", INDEX, "fixture-owner"),
+    ("option_binding", INDEX, "fixture-owner"),
+    ("resource", INDEX, "fixture-owner"),
+    ("policy", INDEX, "fixture-owner"),
 ])
-def test_exactly_the_frozen_unknown_fx_bnpl_cohorts_allow_one_empty_owner_header_read(case):
-    args = statement_pair(case)
+@pytest.mark.parametrize("request_index", range(4))
+def test_every_captured_pricing_cohort_allows_exactly_one_empty_owner_header(case, family, owner, request_index):
+    # The immutable first pricing read survives the later mutation schedules;
+    # do not use the runtime financial cohort or totals to decide this scope.
+    args = statement_pair(case, family, request_index, owner)
     before = deepcopy(args)
     assert assert_statement_header_read_contract(*args) == args[0]["statement_fee_commands"]
     assert args == before
 
 
-@pytest.mark.parametrize("case,family", [
-    ("prior_month", MIXED), ("first_day_inclusive", MIXED), ("last_day_inclusive", MIXED),
-    ("empty_period", MIXED), ("other_owner", MIXED), ("payment_substring_case", MIXED),
-    ("combined_filters", MIXED), ("no_matching_filter", MIXED), ("completed_status", MIXED),
-    ("arabic_status_normalization", MIXED), ("returns_only", MIXED), ("rounding_and_known_fx", MIXED),
-    ("status", MUTATIONS), ("advertising_google", MUTATIONS), ("catalog", INDEX), ("profile", INDEX),
-])
-def test_other_frozen_cohorts_allow_no_operational_state_read(case, family):
-    audit, baseline, runtime, historical, _ = statement_pair()
+@pytest.mark.parametrize("request_index", range(4, 8))
+def test_fresh_catalog_requests_retain_the_same_exact_header_contract(request_index):
+    args = statement_pair("catalog", INDEX, request_index)
+    assert assert_statement_header_read_contract(*args) == args[0]["statement_fee_commands"]
+
+
+@pytest.mark.parametrize("case", ["empty_period", "permission_denied"])
+@pytest.mark.parametrize("request_index", range(4))
+def test_empty_and_permission_denied_fixtures_allow_no_operational_state_read(case, request_index):
+    audit, baseline, runtime, historical, key = statement_pair(case, request=request_index)
+    if case == "permission_denied":
+        historical = {"http_error": 403, "detail": "permission"}
+    forbidden = deepcopy(audit["statement_fee_commands"])
     audit["statement_fee_commands"] = []
     del runtime["collections"][STATEMENT_STATES]
-    assert assert_statement_header_read_contract(audit, baseline, runtime, historical,
-                                                fixture_key(case, family)) == []
+    assert assert_statement_header_read_contract(audit, baseline, runtime, historical, key) == []
+    audit["statement_fee_commands"] = forbidden
+    runtime["collections"][STATEMENT_STATES] = 0
+    with pytest.raises(AssertionError, match="Unexpected statement fee header"):
+        assert_statement_header_read_contract(audit, baseline, runtime, historical, key)
+
+
+@pytest.mark.parametrize("case,foreign", [
+    ("current_month_mixed", "fixture-other"),
+    ("other_owner", "fixture-owner"),
+    ("other_owner", "foreign"),
+])
+def test_matching_audit_and_command_cannot_swap_the_frozen_owner(case, foreign):
+    args = statement_pair(case, owner=foreign)
+    with pytest.raises(AssertionError, match="Statement header owner differs from frozen cohort"):
+        assert_statement_header_read_contract(*args)
 
 
 @pytest.mark.parametrize("defect", [
     "owner", "cohort_owner", "id", "projection", "limit", "single_batch", "extra_field",
+    "missing_projection_field", "owner_operator", "provider_filter", "uploader_filter",
+    "approval_filter", "revision_filter",
     "collection", "operation", "database", "command_database", "extra_read", "missing_read",
     "missing_instrumentation", "nonempty_state", "missing_empty_collection", "historical_state_read",
 ])
@@ -310,6 +368,18 @@ def test_header_contract_rejects_every_unreviewed_read_dimension(defect):
         del command["filter"]["_id"]
     elif defect == "projection":
         command["projection"]["provider_statement_reconciliation"] = 1
+    elif defect == "missing_projection_field":
+        del command["projection"]["owner_id"]
+    elif defect == "owner_operator":
+        command["filter"]["owner_id"] = {"$in": ["fixture-owner", "fixture-other"]}
+    elif defect == "provider_filter":
+        command["filter"]["provider"] = "salla"
+    elif defect == "uploader_filter":
+        command["filter"]["uploaded_by"] = "fixture-owner"
+    elif defect == "approval_filter":
+        command["filter"]["approved_statement_ids"] = {"$in": ["unreviewed"]}
+    elif defect == "revision_filter":
+        command["filter"]["revision"] = 1
     elif defect == "limit":
         command["limit"] = 2
     elif defect == "single_batch":

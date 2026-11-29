@@ -14,8 +14,7 @@ import json
 import re
 
 from dashboard_runtime_fee_contract import (
-    INDEX_CASES, MIXED_CASES, MUTATION_CASES,
-    MIXED_WITH_UNVERIFIED_FEE_BASIS, _fixture_contract,
+    INDEX_CASES, MIXED_CASES, MUTATION_CASES, _fixture_contract,
 )
 
 
@@ -58,19 +57,26 @@ def _insert_after(mapping, boundary, fields):
 def expected_statement_header_commands(audit, historical_response, fixture_case):
     """Only the empty, exact-owner header existence read may be added.
 
-    In the pinned fee fixture, the only unresolved BNPL input with retained
-    owner identity is the KWD Tamara order 1000010. The existing independent
-    fee oracle enumerates exactly which legacy fee cohorts contain it. The
-    seed never creates operational state: no event/full-snapshot read follows.
+    Production e144d6d extends actual statement-fee precedence to every
+    selected platform, not only unresolved BNPL tariffs. In immutable 05b159dc,
+    every allowed case has a captured, non-actual pricing order except the
+    empty-period and permission-denied cases. The no-matching-filter case
+    retains its blank-method order; mutation schedules retain their first
+    pricing order even when a later financial cohort becomes empty. The six
+    index schedules retain two orders (including each fresh catalog request).
+
+    These fixture facts require exactly 156 headers across 164 requests:
+    152 for fixture-owner and four for fixture-other. The seed creates no
+    operational state, so no event/full-snapshot/approval read may follow.
     Partial focused read-guard unit fixtures do not contain this source.
     """
     if "product_cost_v2" not in historical_response or "payment_breakdown" not in historical_response:
         return []
     family, case = frozen_case(fixture_case)
-    if family != MIXED or case not in MIXED_WITH_UNVERIFIED_FEE_BASIS:
+    owner = "fixture-other" if family == MIXED and case == "other_owner" else "fixture-owner"
+    assert audit["owner_id"] == owner, "Statement header owner differs from frozen cohort"
+    if family == MIXED and case in {"empty_period", "permission_denied"}:
         return []
-    owner = audit["owner_id"]
-    assert owner == "fixture-owner", "Statement header owner differs from frozen cohort"
     return [{
         "operation": "find", "collection": STATEMENT_STATES,
         "database": audit["database"], "command_database": audit["database"],
