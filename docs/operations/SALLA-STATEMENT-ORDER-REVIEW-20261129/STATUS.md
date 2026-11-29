@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-ACCEPTED -->
+## Current checkpoint: Exact immutable B full acceptance passed and PR marked ready
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, branch codex/salla-statement-source-approval-20261129 at immutableBda362aabff18901baa286572cfa658c86999c034. SourceA22dd6e8b66b7dca4269472f8b86132da061800d5, base0259a8174632e807fa41e4b7f576669f29629790 and intent/runtime remain unchanged. Source paths and behavior are those already independently reviewed; no financial confirmation policy relaxation or source edits after freeze.
+
+Exact-B raw artifact acceptance passed exit0:25 applicable checks SUCCESS,6 conditional workflow skips, zero pending/failure at capture. Operational Backend8451 suite tests including151 subtests/8300 testcase records, zero failures/errors/skips; core29/consumers22/source-approval40 present. Demand111 and Frontend1873/115 suites pass with no failed/pending cases. All ZIP artifact digests match GitHub metadata and exact-B source/tree markers. Both readiness46312721494 isolated Host20/24 adapters/routes and retained artifact/package/intent/proof/identity checks passed as previously recorded. Acceptance report source-approval-b-ci-artifacts/artifact-acceptance.json is durable on D. Independent review found no material blocker. Earlier supplemental verifier representation assumptions were corrected to validate the normalized proof-file hash record and separately source-bound non-public header files; unchanged CI validators and production code were never weakened.
+
+PR2222 description carries this fresh evidence and was marked ready. Fresh pre-ready canonical0259, exact PRheadB, clean local worktree and mergeStateCLEAN confirmed; reviewDecision empty. Ready-specific scope workflows may run and must be checked again immediately before merge. No merge, shared /app change/rehearsal, new lease or follow-up publish yet. First2216 remains published/verify3/closed; foreign2218 closed its own lease and actual pre-B inactive observed. All unrelated source and466 shared untracked paths preserved. Production changed YES by completed phase1 only, follow-up NO. No further source approval or refresh.
+
+Next safe action: fresh exact-head check set including ready-triggered scopes and fresh unchanged canonical0259/headB; normal merge2222 with match-head B. Verify M tree equals frozenB, A ancestor and A->M only intent, preserve source/backup branches. Then actual official inactive guard before shared fast-forward/rehearsal. Matching configured adapter only permits new own lease/prepublish and one authorized publication, officialverify3/inactive, followed by live source approvals and recalculated report acceptance. Never deploy status-only evidence branch or reuse foreign/prior lease.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-ISOLATED -->
 ## Current checkpoint: Both exact-B isolated adapters and retained release artifacts verified
 
