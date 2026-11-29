@@ -7,6 +7,7 @@ on:
       - 'backend/order_engine/test_whatsapp_sender_orders_route.py'
       - 'backend/order_engine/test_whatsapp_stage_*.py'
       - 'backend/whatsapp_sender_index_audit.py'
+      - 'backend/whatsapp_sender_query.py'
       - 'backend/tests/test_whatsapp_sender_index_audit.py'
       - 'backend/tests/test_whatsapp_sender_preflight*.py'
       - 'backend/server.py'

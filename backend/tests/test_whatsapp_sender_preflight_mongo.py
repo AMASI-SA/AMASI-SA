@@ -4,6 +4,7 @@ Only a credential-free loopback MongoDB is accepted. The random test database
 is created and removed by this suite; no production connection is imported.
 """
 import asyncio
+import copy
 import os
 import unittest
 import uuid
@@ -97,6 +98,44 @@ class SenderPreflightMongoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(report["preflight"]["setup"], "conflicting", report)
         self.assertEqual(report["preflight"]["plan"], "not_checked")
         self.assertEqual(await self.db.unified_orders.index_information(), before)
+
+    async def test_branch_local_filter_preserves_tenant_dates_sources_duplicates_and_sort(self):
+        report, _ = await self.check()
+        self.assertEqual(report["preflight"]["status"], "passed", report)
+        today = datetime.now(timezone(timedelta(hours=3))).date()
+        base = {"user_id": OWNER, "order_date": today.isoformat(),
+                "raw_by_source": {"salla_direct": {"customer": {}}}}
+        rows = []
+        for number in ("900001", "900002", "900003", "900004", "999999", "999998", "999997", "999996"):
+            row = copy.deepcopy(base)
+            row["order_number"] = number
+            row["customer_mobile"] = "__WA_PLAN_A__"
+            rows.append(row)
+        del rows[1]["customer_mobile"]
+        rows[1]["raw_by_source"]["salla_direct"]["customer"]["mobile"] = -101
+        del rows[2]["customer_mobile"]
+        rows[2]["raw_by_source"]["salla_direct"]["customer"]["phone"] = "__WA_PLAN_E__"
+        rows[3]["raw_by_source"]["salla_direct"]["customer"]["phone"] = "__WA_PLAN_E__"
+        rows[4]["user_id"] = "synthetic-wrong-tenant"
+        rows[5]["order_date"] = (today - timedelta(days=16)).isoformat()
+        del rows[6]["raw_by_source"]
+        rows[7]["order_date"] = (today + timedelta(days=1)).isoformat()
+        await self.db.unified_orders.insert_many(rows)
+        find = audit._probe_find(OWNER)
+        new_filter = find["filter"]
+        first = new_filter["$or"][0]
+        old_filter = {key: first[key] for key in ("user_id", "order_date", "raw_by_source.salla_direct")}
+        old_filter["$or"] = [{field: branch[field]}
+                             for branch in new_filter["$or"]
+                             for field in ("customer_mobile", "raw_by_source.salla_direct.customer.mobile",
+                                           "raw_by_source.salla_direct.customer.phone") if field in branch]
+        expected = ["900004", "900003", "900002", "900001"]
+        for query in (old_filter, new_filter):
+            cursor = self.db.unified_orders.find(query, {"_id": 0, "order_number": 1}).sort(
+                [("order_date", -1), ("order_number", -1)]).limit(4).max_time_ms(1500)
+            self.assertEqual([row["order_number"] async for row in cursor], expected)
+        plan = await self.db.command({"explain": find, "verbosity": "queryPlanner"})
+        self.assertEqual(audit._plan_verdict(plan), "matching")
 
 
 if __name__ == "__main__":

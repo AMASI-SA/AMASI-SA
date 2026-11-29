@@ -92,6 +92,26 @@ class PreflightDatabase(Database):
 
 
 class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
+    async def test_every_indexable_or_branch_carries_the_same_tenant_date_and_source_bounds(self):
+        from backend.whatsapp_sender_query import sender_recent_filter
+        values = ["__SYNTHETIC_PHONE__", -101]
+        query = sender_recent_filter(
+            user_id=OWNER, exact_values=values, oldest="2026-11-14", tomorrow="2026-11-30")
+        self.assertEqual(set(query), {"$or"})
+        self.assertEqual(len(query["$or"]), 3)
+        fields = {"customer_mobile", "raw_by_source.salla_direct.customer.mobile",
+                  "raw_by_source.salla_direct.customer.phone"}
+        found = set()
+        for branch in query["$or"]:
+            self.assertEqual(branch["user_id"], OWNER)
+            self.assertEqual(branch["order_date"], {"$gte": "2026-11-14", "$lt": "2026-11-30"})
+            self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists": True})
+            field, = fields.intersection(branch)
+            self.assertEqual(set(branch), {field, "user_id", "order_date", "raw_by_source.salla_direct"})
+            self.assertEqual(branch[field], {"$in": values})
+            found.add(field)
+        self.assertEqual(found, fields)
+
     async def run_audit(self, db, env=None):
         app, log = SimpleNamespace(state=SimpleNamespace()), Log()
         task = audit.start_sender_index_audit(
@@ -205,9 +225,13 @@ class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
             find = command["explain"]
             self.assertEqual(find["projection"], {"_id": 0, "order_number": 1})
             self.assertEqual((find["limit"], find["maxTimeMS"]), (4, 1500))
-            self.assertEqual(find["filter"]["user_id"], OWNER)
             for branch in find["filter"]["$or"]:
-                values = next(iter(branch.values()))["$in"]
+                self.assertEqual(branch["user_id"], OWNER)
+                self.assertIn("$gte", branch["order_date"])
+                self.assertIn("$lt", branch["order_date"])
+                self.assertEqual(branch["raw_by_source.salla_direct"], {"$exists": True})
+                field, = {f for _, f in audit.EXPECTED_INDEXES}.intersection(branch)
+                values = branch[field]["$in"]
                 self.assertEqual(len(values), 8)
                 self.assertTrue(all((type(v) is int and v < 0) or
                                     (type(v) is str and v.startswith("__WA_PLAN_")) for v in values))

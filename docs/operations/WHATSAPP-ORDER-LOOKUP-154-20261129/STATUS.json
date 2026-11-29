@@ -1,9 +1,9 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "WIP_DB_PREFLIGHT_CI_PENDING",
-  "updated_at": "2026-11-29T20:14:38.734979+00:00",
+  "status": "IN_PROGRESS_INDEXED_QUERY_FIX_CI_PENDING",
+  "updated_at": "2026-11-29T20:35:56.583256+00:00",
   "branch": "codex/whatsapp-db-preflight-e144-20261129",
-  "source_base_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+  "source_base_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
   "current_source_sha": "recorded by this commit and Draft PR; not self-embedded",
   "authorization": {
     "merge_publish_previously_approved": true,
@@ -52,11 +52,12 @@
     "ddl": "Only approved missing partial definitions, no existing index drop/alter/rename or document write",
     "probe": "No plausible phone; queryPlanner must prove all three index paths and no COLLSCAN/blocking SORT before bounded executionStats",
     "health_privacy": "No identifiers, keys, connection strings, raw metadata/plans/predicates or documents",
-    "diagnosis": "Fixed plan rejection reasons only; post-DDL metadata projection is refreshed before health/log output"
+    "diagnosis": "Fixed plan rejection reasons only; post-DDL metadata projection is refreshed before health/log output",
+    "indexed_query_fix": "Distribute identical tenant/date/source predicates into each OR branch; pure shared builder used by actual reader and synthetic preflight, one query and same projection/limit/time bound"
   },
   "verification": {
     "focused_local_tests": {
-      "passed": 19,
+      "passed": 20,
       "failed": 0,
       "skipped": 0
     },
@@ -84,6 +85,34 @@
       "result": "38failed2passed",
       "reason": "one extra settings find and operational_balance_states_v1 read against immutable baseline; causal attribution pending",
       "baseline_dispatch_required": true
+    },
+    "query_regression": {
+      "linux_run": 46306683437,
+      "job": 141483528322,
+      "prior_reason": "blocking_sort",
+      "local_mongo_version": "7.0.14",
+      "legacy_stages": "SORT/FETCH/OR/3 IXSCAN",
+      "corrected_stages": "SUBPLAN/LIMIT/PROJECTION_DEFAULT/SORT_MERGE/24 IXSCAN",
+      "corrected_synthetic_cost": {
+        "nReturned": 0,
+        "totalDocsExamined": 0,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 2
+      },
+      "local_driver_caveat": "Windows command metadata InvalidBSON required explicit replacement codec for diagnostics only; this is NOT exact-driver acceptance; no production code codec change",
+      "exact_linux_driver_acceptance": "pending"
+    },
+    "actual_sender_route_local": "not collected: local pydantic unavailable; exact Linux boundary suite required",
+    "dashboard_baseline": {
+      "run": 46306680760,
+      "job": 141483522945,
+      "head": "0259a8174632e807fa41e4b7f576669f29629790",
+      "result": "FAIL",
+      "passed": 2,
+      "failed": 38,
+      "same_extra_reads": "find42 versus41 and operational_balance_states_v1",
+      "order_feature_changes_present": false,
+      "no_gate_waived_or_dashboard_source_modified": true
     }
   },
   "candidate_release": {
@@ -117,7 +146,19 @@
   "production_changed_by_this_candidate": false,
   "prohibited_writes_performed": false,
   "protected_scratch": "outside source; Windows cleanup review rejection unresolved, do not retry through another mechanism",
-  "next_safe_action": "Run exact-head CI including isolated real MongoDB; fix any failure before freezing a fresh v5 A/B pair. Before touching /app, require actual release status active=false.",
+  "next_safe_action": "Integrate fresh origin production into task branch, run focused checks and exact-head Linux CI including three real Mongo cases. Keep unrelated dashboard baseline failure explicit. Freeze a fresh v5 A/B only after material gates are satisfied.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
-  "repository_ledger": "Issue #1006 (new-comment cap reached; owned paired checkpoint cross-reference)"
+  "repository_ledger": "Issue #1006 (new-comment cap reached; owned paired checkpoint cross-reference)",
+  "source_changes": [
+    "backend/whatsapp_sender_query.py",
+    "backend/whatsapp_sender_index_audit.py",
+    "backend/server.py",
+    "backend/order_engine/whatsapp_sender_orders_route.py",
+    "backend/order_engine/test_whatsapp_sender_orders_route.py",
+    "backend/tests/test_whatsapp_sender_preflight.py",
+    "backend/tests/test_whatsapp_sender_preflight_mongo.py",
+    ".github/workflows/whatsapp-order-stage-boundary.yml",
+    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
+    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
+  ]
 }
