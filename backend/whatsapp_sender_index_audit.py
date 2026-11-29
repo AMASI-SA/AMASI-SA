@@ -127,12 +127,12 @@ def _probe_find(owner: str) -> dict[str, Any]:
     }
 
 
-def _plan_coverage(response: Any) -> bool:
+def _plan_verdict(response: Any) -> str:
     if type(response) is not dict or response.get("ok") != 1:
-        return False
+        return "invalid_plan"
     planner = response.get("queryPlanner")
     if type(planner) is not dict or type(planner.get("winningPlan")) is not dict:
-        return False
+        return "invalid_plan"
     pending = [planner["winningPlan"]]
     covered = set()
     visited = 0
@@ -140,10 +140,12 @@ def _plan_coverage(response: Any) -> bool:
         value = pending.pop()
         visited += 1
         if visited > 8192:
-            return False
+            return "plan_too_large"
         if type(value) is dict:
-            if value.get("stage") in ("COLLSCAN", "SORT"):
-                return False
+            if value.get("stage") == "COLLSCAN":
+                return "collection_scan"
+            if value.get("stage") == "SORT":
+                return "blocking_sort"
             if value.get("stage") in ("IXSCAN", "EXPRESS_IXSCAN"):
                 keys = value.get("keyPattern")
                 if type(keys) is dict:
@@ -155,7 +157,7 @@ def _plan_coverage(response: Any) -> bool:
             pending.extend(value.values())
         elif type(value) is list:
             pending.extend(value)
-    return len(covered) == len(EXPECTED_INDEXES)
+    return "matching" if len(covered) == len(EXPECTED_INDEXES) else "incomplete_index_paths"
 
 
 async def _run_preflight(db: Any, metadata: dict[str, Any],
@@ -204,6 +206,7 @@ async def _run_preflight(db: Any, metadata: dict[str, Any],
             return result
         coverage = _coverage(metadata)
         result["setup"] = "created"
+        result["refreshed_metadata_projection"] = _project(metadata)
     else:
         result["setup"] = "not_needed"
     result["definition_matches"] = sum(v in ("matching", "matching_alias") for v in coverage.values())
@@ -213,8 +216,10 @@ async def _run_preflight(db: Any, metadata: dict[str, Any],
     planner = await asyncio.wait_for(db.command({
         "explain": find, "verbosity": "queryPlanner",
     }), timeout=READ_TIMEOUT_SECONDS)
-    if not _plan_coverage(planner):
+    verdict = _plan_verdict(planner)
+    if verdict != "matching":
         result["plan"] = "blocked"
+        result["plan_reason"] = verdict
         return result
     result["plan"] = "matching"
     if not _lookups_off(env):
@@ -225,7 +230,7 @@ async def _run_preflight(db: Any, metadata: dict[str, Any],
         "explain": find, "verbosity": "executionStats",
     }), timeout=READ_TIMEOUT_SECONDS)
     stats = statistics.get("executionStats") if type(statistics) is dict else None
-    if (not _plan_coverage(statistics) or type(stats) is not dict
+    if (_plan_verdict(statistics) != "matching" or type(stats) is not dict
             or stats.get("executionSuccess") is not True):
         result["plan"] = "unavailable"
         return result
@@ -351,6 +356,9 @@ def start_sender_index_audit(
                     report["preflight"] = await asyncio.wait_for(
                         _run_preflight(db, metadata, env), timeout=PREFLIGHT_TIMEOUT_SECONDS,
                     )
+                    refreshed = report["preflight"].pop("refreshed_metadata_projection", None)
+                    if refreshed is not None:
+                        report.update(refreshed)
                 except TimeoutError:
                     report["preflight"] = {"status": "timeout"}
                 except asyncio.CancelledError:
@@ -432,6 +440,8 @@ def sender_readiness_snapshot(
                        "ambiguous", "invalid_metadata", "store_mismatch", "owner_mismatch", "matching"),
             "setup": ("disabled", "conflicting", "missing", "unavailable", "created", "not_needed"),
             "plan": ("not_checked", "blocked", "matching", "unavailable", "cost_exceeded"),
+            "plan_reason": ("invalid_plan", "plan_too_large", "collection_scan",
+                            "blocking_sort", "incomplete_index_paths"),
         }
         for key, choices in vocabulary.items():
             value = preflight.get(key)

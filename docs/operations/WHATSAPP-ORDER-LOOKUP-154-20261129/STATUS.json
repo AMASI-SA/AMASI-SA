@@ -28,7 +28,15 @@
     },
     "owner_reported_lease_active": false,
     "owner_status_at": "2026-11-29T20:02:07Z",
-    "do_not_repeat_publish_or_verify": true
+    "do_not_repeat_publish_or_verify": true,
+    "independent_current_health": {
+      "http_status": 200,
+      "exact_source_runtime_match": true,
+      "critical_file_hashes_match": true,
+      "frontend_build_verified": true,
+      "boot_started_at": "2026-11-29T19:34:14.792293+00:00"
+    },
+    "independent_actual_status_active": false
   },
   "observed_gap": {
     "production_log_window": 100,
@@ -43,7 +51,8 @@
     "tenant": "Unique connected integration for independently observed Amasi store ID; exact configured owner parity; optional domain must match",
     "ddl": "Only approved missing partial definitions, no existing index drop/alter/rename or document write",
     "probe": "No plausible phone; queryPlanner must prove all three index paths and no COLLSCAN/blocking SORT before bounded executionStats",
-    "health_privacy": "No identifiers, keys, connection strings, raw metadata/plans/predicates or documents"
+    "health_privacy": "No identifiers, keys, connection strings, raw metadata/plans/predicates or documents",
+    "diagnosis": "Fixed plan rejection reasons only; post-DDL metadata projection is refreshed before health/log output"
   },
   "verification": {
     "focused_local_tests": {
@@ -51,13 +60,30 @@
       "failed": 0,
       "skipped": 0
     },
-    "real_mongo_7_ci": "NOT_RUN_PENDING",
+    "real_mongo_7_ci": {
+      "source": "0cf196cfd2aa48638aa7e05fde226f42a0c3711b",
+      "run": 46305464677,
+      "job": 141479671251,
+      "result": "FAIL",
+      "approved_index_creation": "PASS",
+      "conflicting_index_preservation": "PASS",
+      "planner": "REJECTED_BEFORE_EXECUTION_STATS",
+      "fix_or_diagnosis_pending": true
+    },
     "source_ast": "PASS",
     "diff_check": "PASS",
     "actionlint": {
       "version": "1.7.12",
       "exit": 0,
       "shellcheck_pyflakes": "unavailable and disabled"
+    },
+    "additional_ci_failure": {
+      "run": 46305464878,
+      "job": 141479672075,
+      "check": "frozen-reference-and-runtime",
+      "result": "38failed2passed",
+      "reason": "one extra settings find and operational_balance_states_v1 read against immutable baseline; causal attribution pending",
+      "baseline_dispatch_required": true
     }
   },
   "candidate_release": {
