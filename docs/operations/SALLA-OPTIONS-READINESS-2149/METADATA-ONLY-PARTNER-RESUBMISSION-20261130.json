@@ -1,0 +1,79 @@
+{
+  "task_id": "SALLA-OPTIONS-READINESS-2149",
+  "recorded_at_utc": "2026-11-29T23:00:22.742547+00:00",
+  "operation": "Owner-directed metadata-only Partner review resubmission",
+  "owner_instruction": "Withdraw current publication-review request, remove unnecessary requested payment scope, save, and request publication again from Salla Partners first. Do not pursue shipping or payment scopes.",
+  "app_id": "945168084",
+  "observed_origin": "https://portal.salla.partners/apps/945168084",
+  "withdrawal": {
+    "clicked_once": "سحب طلب النشر",
+    "observed_after": "Previous review banner disappeared and Send for review became available. Existing published app label remained منشور; no live app unpublish/delete action."
+  },
+  "saved_scope_configuration": {
+    "previous_pending_scope_count": 8,
+    "current_pending_scope_count": 7,
+    "previous_six_preserved": [
+      "settings.read",
+      "orders.read_write",
+      "carts.read",
+      "categories.read",
+      "products.read_write",
+      "webhooks.read_write"
+    ],
+    "current_selected": [
+      "settings.read",
+      "orders.read_write",
+      "carts.read",
+      "categories.read",
+      "products.read_write",
+      "webhooks.read_write",
+      "metadata.read"
+    ],
+    "only_new_addition": [
+      "metadata.read"
+    ],
+    "removed_pending_addition": [
+      "payments.read"
+    ],
+    "shipping_read_and_read_write": "Both remain unchecked/disabled; no bypass or new request.",
+    "save_clicked_once": true,
+    "fresh_reload_verified_exact_seven": true
+  },
+  "new_review": {
+    "submission_clicked_once": true,
+    "status": "تطبيقك تحت المراجعة",
+    "withdraw_review_button_visible_again": true,
+    "arabic_description": "إضافة صلاحية قراءة البيانات الوصفية metadata.read لجلب الدول والمدن ومعرّفاتها عند إنشاء الطلبات من نظام أماسي المحاسبي في سلة، مع الحفاظ على الصلاحيات السابقة.",
+    "english_description": "Add metadata.read to retrieve country and city IDs for orders created from Amasi Accounting in Salla. Existing approved permissions are preserved.",
+    "description_character_counts": {
+      "ar": 160,
+      "en": 146
+    },
+    "only_metadata_scope_in_descriptions": true,
+    "no_ai_or_whatsapp_reference": true,
+    "terms_context": "Existing same application-submission statement; owner previously explicitly approved it and now explicitly instructed this exact narrowed resubmission."
+  },
+  "support_message": {
+    "already_sent_once": "Metadata-only email to owner-specified Salla Partners recipient, independently confirmed SENT at2026-11-29T22:47:22Z.",
+    "additional_email_sent_by_resubmission_step": false
+  },
+  "evidence": {
+    "ui_record": "Sanitized selected-scope/status/description evidence retained here; original local proof images shown to owner.",
+    "local_screenshots": [
+      "metadata-only-payment-removed.png",
+      "metadata-only-scopes-saved.png",
+      "metadata-only-review-resubmitted.png"
+    ],
+    "actual_scope_grant_or_salla_approval": false,
+    "merchant_reconnect_or_token_update": false
+  },
+  "production_change_kind": "Salla Partners requested scope configuration and review-request state changed. Existing published application, Mezan runtime, WhatsApp baseworker/component/flags and merchant tokens unchanged.",
+  "mezan_or_whatsapp_runtime_changed": false,
+  "actual_new_merchant_grants_verified": false,
+  "financial_order_or_customer_action": false,
+  "incomplete": [
+    "External Salla approval and any subsequent merchant grant/reconnect remain unverified.",
+    "Existing shipping and active-bank-beneficiary source dependencies still need a verified alternative under the owner no-new-shipping/no-payments direction; selecting method codes from history is already complete."
+  ],
+  "next_safe_action": "Wait for external metadata-only review/support result. Do not resubmit again, restore/request shipping or payments scopes, send another support message, repeat completed Mezan publication/history approval, reinstall691 or activate optional transaction flags."
+}

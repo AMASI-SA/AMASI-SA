@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T22:48:51.147585+00:00",
+  "recorded_at_utc": "2026-11-29T23:00:22.742547+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -234,9 +234,8 @@
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
     "persisted_scope_count_before": 6,
-    "pending_scope_count_after": 8,
+    "pending_scope_count_after": 7,
     "pending_additions": [
-      "payments.read",
       "metadata.read"
     ],
     "metadata_purpose": "Existing private address resolver reads official countries/cities; docs require metadata.read. No extra write grant requested.",
@@ -244,22 +243,30 @@
     "existing_scope_selections_preserved": true,
     "update_scopes_clicked": true,
     "applied": true,
-    "next_ui_action": "Await metadata-only clarification result from Partners support. Do not request shipping/payments additions, resubmit/revoke the review, or claim the pending submitted2scopes have already changed.",
+    "next_ui_action": "Wait for external metadata-only review/support result. Do not resubmit again, restore/request shipping or payments scopes, send another support message, repeat completed Mezan publication/history approval, reinstall691 or activate optional transaction flags.",
     "persisted_after_reload": true,
-    "installed_token_updated": "unverified",
+    "installed_token_updated": "unverified; no merchant reconnect or new grant proved",
     "review_submission": "confirmed successful",
     "review_submission_origin": "Salla Partners Portal accounting application, not merchant dashboard",
-    "review_submission_description": "Arabic and English descriptions restricted to adding payments.read and metadata.read, preserving existing scopes and requesting no additional write access.",
+    "review_submission_description": "إضافة صلاحية قراءة البيانات الوصفية metadata.read لجلب الدول والمدن ومعرّفاتها عند إنشاء الطلبات من نظام أماسي المحاسبي في سلة، مع الحفاظ على الصلاحيات السابقة.",
     "review_result_observed": [
-      "Request sent successfully",
-      "Application under review; Salla team will notify the owner by email"
+      "تطبيقك تحت المراجعة",
+      "سحب طلب النشر"
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms.",
     "owner_requested_additions_now": [
       "metadata.read"
     ],
     "payments_addition_withdrawal_requested_by_email": true,
-    "portal_scope_settings_changed_after_email": false
+    "portal_scope_settings_changed_after_email": true,
+    "historical_submitted_additions_before_narrowing": [
+      "payments.read",
+      "metadata.read"
+    ],
+    "historical_pending_scope_count_before_narrowing": 8,
+    "payments_addition_removed_and_reload_verified": true,
+    "previous_review_withdrawn": true,
+    "metadata_only_review_resubmission": "confirmed under review"
   },
   "historical_payment_activation": {
     "observed_at_utc": "2026-11-29T21:38:12.231363+00:00",
@@ -291,11 +298,11 @@
     "Shipping/address availability and transaction activation remain separate gates; no real order/customer send or financial mutation performed.",
     "Current platform UI exposes newer green Deployment finished, not literal Deployment Succeeded. View Logs exposes runtime logs, not a complete Cloud Build transcript; no invented argv/snapshot-order evidence.",
     "Private receipt component159 is installed/verified locally; WhatsApp bank-intake/transaction flags remain OFF. General bank-layout/real-receipt accuracy and owner UAT remain unverified.",
-    "Owner now wants metadata.read only; original submitted review still historically contains2additions. Metadata-only adjustment was requested by support email; actual acceptance/grant/portal change is unverified.",
-    "Existing shipping and active-bank beneficiary readers still have unresolved permission dependencies under the owner no-new-shipping/no-payments.read direction. No source bypass, flag activation or broad order-flow readiness claim."
+    "Existing shipping and active-bank beneficiary readers still have unresolved permission dependencies under the owner no-new-shipping/no-payments.read direction. No source bypass, flag activation or broad order-flow readiness claim.",
+    "Previous2-addition review withdrawn; exact7scope configuration saved/reload-verified and metadata-only update resubmitted from Partners. Actual Salla approval/new merchant grant is pending/unverified. Do not request shipping/payments additions."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "Wait for the owner-authorized metadata-only support clarification result; do not email another permission request or resubmit/revoke the portal review. Resume existing approved-data alternatives for remaining shipping/active-bank dependencies under the owner scope constraint before any flag activation. Do not republish Mezan, repeat payment-history approval or reinstall component691.",
+  "next_safe_action": "Wait for external metadata-only review/support result. Do not resubmit again, restore/request shipping or payments scopes, send another support message, repeat completed Mezan publication/history approval, reinstall691 or activate optional transaction flags.",
   "completed_phase": "VERIFIED_AND_APPROVED_PAYMENT_HISTORY",
   "phase_complete": true,
   "broader_issue_remains_open": "Salla shipping/address, remaining private integration/transaction activation and owner UAT remain open; standalone receipt component159 is installed/verified.",
@@ -475,5 +482,6 @@
     "outbound_message_constraint": "Purpose described only as creating orders from Amasi accounting system in Salla; no AI or WhatsApp reference.",
     "scope": "Support clarification and additional permission policy; no app-settings/token/runtime/flag change authorized by this email step."
   },
-  "support_clarification": "OWNER-SCOPE-DIRECTION-20261130.json"
+  "support_clarification": "OWNER-SCOPE-DIRECTION-20261130.json",
+  "partner_metadata_only_resubmission": "METADATA-ONLY-PARTNER-RESUBMISSION-20261130.json"
 }
