@@ -1,6 +1,6 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
-  "status": "REVIEW",
+  "status": "IN_PROGRESS",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2212",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
   "branch": "codex/salla-statement-proof-2208-a5de-evidence",
@@ -60,7 +60,18 @@
     "independent_review": "Immutableb355 source reviewed read-only: no material finding, independent focused10pass/exit0. No claim all live unmatched rows fixed.",
     "fresh_integrated_suites": "Exact new source A a5b17adf26b57f099d864f13a9dfa700de382f9b:324 passed exit0 in177.81s across the same eight affected suites.",
     "fresh_independent_review": "Read-only J a5de to A a5b17: no material finding. Four scoped paths, all14 PR2211 paths and base intent unchanged, runtime/tests identical to previously reviewed source; no intent history J..A. No tests repeated by reviewer.",
-    "ci": "All exact new-A workflows SUCCESS, including readiness46273776508 governed A/B build, official Linux candidate validation and clean worktree. New B4cf checks started; full exact-B checks and both20/24 clean clones pending. Private CSA remains separately blocked."
+    "ci": "Exact B4cf passed24checks with6conditional skips, no pending/failure, including ready-event checks and both Host20.20.2/24.19.0 clean-clone adapter/package/runtime rehearsals. CodeQL aggregate and both languages succeeded. Exact-B readiness46275387976 and operational backend46275387769 SUCCESS.",
+    "backend_ci_artifact": {
+      "artifact_id": 15316630931,
+      "archive_sha256": "04aef5bab1ebeddda36e1e53d214fda5ae8568377e5e8c8bb39ed9d03becbdbe",
+      "source_b": "4cf1115840ee3cabd59d33af4a86f0f2c84545fe",
+      "source_tree": "58db4e88feecba413f48d5718f4663c11600d027",
+      "backend_cases": 8175,
+      "demand_read_cases": 111,
+      "new_projected_read_cases": 10,
+      "failures_or_skips": 0,
+      "proof": "Archive digest, exact source/tree stamps and actual XML cases independently parsed."
+    }
   },
   "production_changed": false,
   "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
@@ -79,8 +90,9 @@
     "candidate_archive_sha256": "af3c8675130de58de8c6ac38fe9b46a211b1f8967d0565d2e0d6848926e84879",
     "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
     "shared_guard_read_only": "After reconnect, actual /app HEAD5fb3a2f646c74126a86354d22ca6f26cb7fec93a, canonical branch, tracked clean and active:false. No /app source change or lease created. Recheck immediately before eventual shared change.",
-    "merge": "not performed",
-    "publication": "not started"
+    "merge": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+    "publication": "not started; no lease or shared source mutation by this task",
+    "merge_proof": "PR2212 merged normally with expected B head after clean canonical-base and30check preflight. M tree equals tested B and official Git J/A/M proof passed. No source changes after A except tracked intent."
   },
-  "next_safe_action": "Keep A/B immutable and source branch recoverable. Finish complete exact-B checks and both20/24 clean-clone package/runtime rehearsals. Recheck actual canonical J and actual inactive shared guard, then governed merge/rehearsal/prepare/immediate-prepublish/authorized publish/three-probe verify. Preserve any other owner's active lease. Never deploy evidence branch or superseded old A/B. No live statement confirmation or financial mutation."
+  "next_safe_action": "Recheck actual /app guard inactive and tracked clean/canonical branch. Fetch and fast-forward only to exact reviewed M12ef59, preserving unrelated files. Run actual cd frontend && yarn build adapter with caches outside /app, preserving sanitized log; no lease until successful intent/package proof. Then prepare own actor, immediate prepublish, one authorized publish, explicit newer success and three-probe verify closes own lease. Never deploy evidence or superseded branches; no financial/provider/statement write."
 }
