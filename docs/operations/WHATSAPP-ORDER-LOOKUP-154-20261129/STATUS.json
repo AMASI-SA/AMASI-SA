@@ -1,0 +1,75 @@
+{
+  "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
+  "status": "IN_PROGRESS",
+  "scope": "First supported internal production sender-index metadata proof; no index creation or activation",
+  "owner_authorization_received": true,
+  "same_release_authorization_must_not_be_requested_again": true,
+  "support_request_authorized_and_sent": true,
+  "support_reply_received": true,
+  "provider_reply_is_not_authorization": true,
+  "source_base_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+  "branch": "codex/whatsapp-verified-sender-orders-20261128",
+  "current_source_sha": "recorded in Git commit and Draft PR metadata; not self-embedded",
+  "historical_frozen_source_a": "4d2362341979adfca104a9b4fd931f964f2beb07",
+  "historical_frozen_intent_b": "7b368b01e1e60fa7140914a22afba25580a2cb98",
+  "historical_merge": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
+  "frozen_pair_unchanged": true,
+  "source_changes": [
+    "backend/whatsapp_sender_index_audit.py",
+    "backend/server.py",
+    "backend/tests/test_whatsapp_sender_index_audit.py",
+    ".github/workflows/whatsapp-order-stage-boundary.yml",
+    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
+    "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
+  ],
+  "verification": {
+    "focused_synthetic_unit_tests": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "initial_correct_failure": "ImportError for absent audit module after isolating the stdlib-only boundary from unavailable unrelated package dependencies",
+    "broader_release_checks": "Windows attempt:98 tests,7 failures,76 errors including unsafe POSIX0777 modes and WinError1314; not acceptance. Exact-source Linux CI required.",
+    "new_exact_head_ci": "pending",
+    "new_reviewed_intent": "pending",
+    "source_ast": "PASS",
+    "status_json": "PASS",
+    "diff_check": "PASS",
+    "actionlint": {
+      "version": "1.7.12",
+      "exit": 0,
+      "shellcheck_pyflakes": "unavailable and disabled"
+    },
+    "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead"
+  },
+  "new_candidate": {
+    "merged": false,
+    "emergent_workspace_updated": false,
+    "adapter_rehearsal": "pending",
+    "lease_created": false,
+    "republish_clicked": false,
+    "runtime_verified": false,
+    "audit_flag_enabled": false,
+    "production_metadata_read": false
+  },
+  "existing_csa": {
+    "accepted_deployed_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
+    "checks_passed": 17,
+    "workflows_passed": 14,
+    "independently_verified": true,
+    "lookup_enabled": false,
+    "repeat_apply": false
+  },
+  "production_changed_by_this_candidate": false,
+  "no_financial_ad_order_shipping_bulk_writes": true,
+  "no_task_initiated_customer_or_model_test_sends": true,
+  "temporary_private_scratch_cleanup_complete": false,
+  "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
+  "next": [
+    "Complete proportional source/release checks and preserve this source as a pushed Draft candidate",
+    "Freeze a NEW intent-only B from the actual exact-source CI artifact; preserve historical A/B",
+    "Recover actual Emergent editor/publish controls; fresh guard status and fresh origin comparison before workspace changes",
+    "Use official rehearsal/prepare/prepublish/deployment-success/verify3 for a staged metadata-only release",
+    "Review production index definitions, then finish separately gated approved index setup, tenant/key parity, bounded plans/CPU and owner handset UAT"
+  ]
+}

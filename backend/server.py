@@ -4453,6 +4453,8 @@ async def _local_startup() -> None:
     start_background_process(app)
     from salla_integration.webhook_monitor_routes import start_monitor_index_initialization
     app.state.salla_monitor_index_task = start_monitor_index_initialization(db)
+    from whatsapp_sender_index_audit import start_sender_index_audit
+    start_sender_index_audit(app, db)
     app.state.startup_phase = "ready"
     app.state.readiness = "ready"
     process_local_readiness_event.set()
@@ -4517,6 +4519,8 @@ async def on_startup():
 @app.on_event("shutdown")
 async def on_shutdown():
     process_local_readiness_event.clear()
+    from whatsapp_sender_index_audit import stop_sender_index_audit
+    await stop_sender_index_audit(app)
     monitor_index_task = getattr(app.state, "salla_monitor_index_task", None)
     if monitor_index_task is not None:
         monitor_index_task.cancel()
