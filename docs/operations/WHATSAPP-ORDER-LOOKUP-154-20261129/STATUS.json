@@ -121,7 +121,9 @@
     "credential_source_permissions_and_format_valid": true,
     "credential_parity_with_mezan_unverified": true,
     "current_native_working_count": 0,
-    "current_native_uncertain_count": 1
+    "current_native_uncertain_count": 1,
+    "stored_live_vs_vps_source_key_and_id_parity_verified": true,
+    "actual_enabled_runtime_credential_projection_unverified": true
   },
   "production_changed_by_this_candidate": false,
   "no_financial_ad_order_shipping_bulk_writes": true,
@@ -179,7 +181,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T19:03:33.537792+00:00",
+  "updated_at_utc": "2026-11-29T19:08:19.155401+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -222,10 +224,9 @@
     "all_six_own_files_exact_blob_equal": true,
     "new_source_includes_production_2bd47": true,
     "latest_ci_observation": {
-      "successful": 26,
-      "in_progress": 3,
+      "successful": 30,
+      "in_progress": 2,
       "nonapplicable_skipped": 6,
-      "neutral": 1,
       "release_acceptance": false
     },
     "intent_b2": "9aca4d38cd518f3abb7b36c59a4084570fb949b5",
@@ -266,5 +267,21 @@
     "no_absent_index_conclusion_from_missing_old_log": true,
     "no_copy_or_share_logs_action": true,
     "next": "Read only marker-matching lines from the combined Production deployment promptly after boot; correlate later official exact identity acceptance before operational action"
+  },
+  "protected_stored_hmac_comparison": {
+    "checked_at": "2026-11-29T19:07:07.662280+00:00",
+    "scope": "Existing Mezan Live stored key/key-id versus protected VPS source files only; active runtime projection still unverified while feature OFF",
+    "stored_hmac_key_match": true,
+    "stored_key_id_match": true,
+    "both_formats_valid": true,
+    "vps_source_root_only": true,
+    "comparison_used_domain_separated_fingerprints": true,
+    "synthetic_hash_vectors_passed": 4,
+    "raw_key_or_id_returned": false,
+    "fingerprints_in_checkpoint": false,
+    "credentials_edited_or_rotated": false,
+    "clipboard_restored": true,
+    "new_secret_scratch_files_created": false,
+    "mounted_enabled_runtime_parity_verified": false
   }
 }
