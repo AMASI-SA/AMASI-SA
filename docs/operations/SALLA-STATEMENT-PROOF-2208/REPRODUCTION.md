@@ -44,11 +44,11 @@ The regression file is named
 `test_operational_balance_statement_source_projection.py` so the existing
 `test_operational_balance*.py` CI selection includes it. The runtime correction
 is unchanged from source checkpointb355; that checkpoint's initial CI did not
-select the previous test filename. Fresh latest-head CI remains required.
+select the previous test filename. Exact new frozen-B CI subsequently passed, including all10 new projected-read cases; STATUS.json records fresh evidence.
 
 Focused command and current broader/CI/release state are recorded in STATUS.json.
-No lease, shared `/app` mutation, sync, approval or Production change occurred
-through this task.
+At the reproduction checkpoint there was no lease, shared `/app` mutation, sync,
+approval or Production change. The later separately authorized release is recorded below.
 
 Production advanced separately through PR2211 to
 `a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4` during final preflight. The merge
@@ -57,5 +57,23 @@ remain preserved and superseded. The fresh task branch starts at a5de and
 carries only the same source correction and tests, retaining all courier,
 automation, webhook and frontend changes from PR2211. Their files and the
 base intent have no diff from a5de; the affected correction and regression
-are byte-identical to old source2cb. Fresh integrated verification and a new
-V5 source-A/intent-only-B build are required before release.
+are byte-identical to old source2cb. At that handoff fresh integrated verification and a new
+V5 source-A/intent-only-B build were required before release.
+
+
+The replacement candidate subsequently passed324 integrated cases and exact-B
+CI (8175 backend and111 demand-read cases, no failures/skips). Source A
+`a5b17adf26b57f099d864f13a9dfa700de382f9b` and intent-only B
+`4cf1115840ee3cabd59d33af4a86f0f2c84545fe` were merged normally in PR2212 to
+`12ef59c513eab74c0efdb2aafb6a456171ad392b`, whose tree equals tested B.
+Actual shared adapter rehearsal passed before the matching owner lease and
+fresh prepublish. The owner-authorized single publication finished on Nov29
+at21:05 Riyadh. Official Production verification then passed3 consecutive
+rounds (772 Frontend requests per round), exact reviewed identity/source,
+Backend/control hashes, Frontend artifacts, metadata JSON bytes/MIME, cache
+and service-worker contracts. The matching lease closed; actual status was
+inactive. Unchanged generated result bytes and final evidence are preserved
+in OFFICIAL-VERIFY.json and PRODUCTION.json on the evidence branch only.
+No statement confirmation, provider sync, backfill or financial write occurred.
+The UI exposes runtime logs rather than a complete Cloud Build transcript;
+that platform evidence limitation is retained without inventing Cloud details.

@@ -1,6 +1,6 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
-  "status": "IN_PROGRESS",
+  "status": "VERIFIED",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2212",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
   "branch": "codex/salla-statement-proof-2208-a5de-evidence",
@@ -75,17 +75,21 @@
   },
   "production_changed": true,
   "release_guard": {
-    "active": true,
-    "actor": "codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59",
-    "prepared_at": "2026-11-29T15:44:12.882210+00:00",
-    "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
-    "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
-    "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
-    "ownership_rule": "Only this owner may continue or explicitly abort the matching lease. Other conversations must stop; never clear/reuse it.",
-    "observation_status": "Same owned active lease freshly confirmed; official prepublish PASS twice including immediately before final Publish changes. Lease retained while rollout is in progress; official verify not run yet."
+    "active": false,
+    "closed_lease": {
+      "actor": "codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59",
+      "prepared_at": "2026-11-29T15:44:12.882210+00:00",
+      "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+      "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+      "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5"
+    },
+    "verification_exit_code": 0,
+    "verification_checks": 3,
+    "observation_status": "Official three-round verification succeeded and closed only the matching owned lease; immediate actual status active:false observed.",
+    "final_proof": "docs/operations/SALLA-STATEMENT-PROOF-2208/PRODUCTION.json"
   },
   "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated. Fresh replacement PR must reference both2208 and1006.",
-  "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
+  "preserved_unrelated_work": "Superseded old candidate A/B and PR2211 courier changes preserved. Private CSA receipt PR160 remains Draft at eff4e2643e03d09c350b3092e40fb8cd107e058e; latest existing private CI startup_failure has0jobs/0artifacts. No receipt component installation, feature flag, credential, billing or customer/financial action.",
   "release_state": {
     "protocol_version": 5,
     "source_a": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
@@ -101,7 +105,7 @@
     "shared_guard_read_only": "Actual /app guard inactive before and after fast-forward5fb to reviewed M12ef59c513eab74c0efdb2aafb6a456171ad392b. Canonical branch and tracked clean; unrelated files preserved; official Linux Git J/A/M relation passed.",
     "merge": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
     "publication": {
-      "status": "PLATFORM_SUCCEEDED_VERIFICATION_PENDING",
+      "status": "VERIFIED",
       "observed_at_utc": "2026-11-29T17:55:32.145785+00:00",
       "actual_publish_clicks": 1,
       "ui_observed": "Publishing... disabled; final confirmation modal closed",
@@ -112,7 +116,7 @@
       "fresh_prepublish_before_final_click": "prepublish-12ef59-final-20261129T175438838629.json",
       "prepublish_ready": true,
       "newer_deployment_success_observed": true,
-      "runtime_verified": false,
+      "runtime_verified": true,
       "actual_cloud_build_transcript": "not observed; do not substitute shared rehearsal for cloud snapshot evidence",
       "platform_deployment_id": "d4575d38-1c38-50c9-90d5-49cd64164992",
       "observed_success_wording": [
@@ -121,7 +125,8 @@
       ],
       "observed_ui_timezone": "Asia/Riyadh",
       "platform_snapshot_label": "165e2cc",
-      "available_logs": "View Logs exposes All logs100/Error logs0/Warning logs0. No governed Cloud adapter command/environment/package proof or complete Cloud Build transcript is visible in that runtime log view. These counts do not prove historic Cloud argv/cwd or snapshot timing."
+      "available_logs": "View Logs exposes All logs100/Error logs0/Warning logs0. No governed Cloud adapter command/environment/package proof or complete Cloud Build transcript is visible in that runtime log view. These counts do not prove historic Cloud argv/cwd or snapshot timing.",
+      "verification_recorded_at_utc": "2026-11-29T18:31:30.803370+00:00"
     },
     "merge_proof": "PR2212 merged normally with expected B head after clean canonical-base and30check preflight. M tree equals tested B and official Git J/A/M proof passed. No source changes after A except tracked intent.",
     "shared_preflight": {
@@ -136,13 +141,22 @@
     "rehearsal_evidence": "docs/operations/SALLA-STATEMENT-PROOF-2208/REHEARSAL.json",
     "rehearsal": "Actual /app/frontend yarn build exit0 in93.537s; exact reviewed identity/source/artifacts and isolated package boundaries verified, tracked clean, guard inactive. Outputs remain ignored/untracked. Shared rehearsal host observed Node24.19.0; historic/actual Cloud Build host is not inferred from this.",
     "official_verification": {
-      "state": "RUNNING",
+      "state": "PASSED",
       "command": "python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
       "started_at_utc": "2026-11-29T18:10:47.805011+00:00",
       "proof_file": "/app/.release-preserved/SALLA-STATEMENT-PROOF-2208/verify-12ef59-20261129T181047805011.json",
       "ownership_precheck": "Actual /app matching active own actor and exact M checked immediately before verifier; HEAD unchanged. No new prepare or publish.",
       "public_files_per_round": 382,
-      "acceptance": "Pending complete official three-round result. Do not interrupt or run another verify/status against its operation lock."
+      "acceptance": "Pending complete official three-round result. Do not interrupt or run another verify/status against its operation lock.",
+      "exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "elapsed_seconds": 971.048,
+      "frontend_requests_per_round": 772,
+      "result_bytes": 43235,
+      "result_sha256": "ab4b663abd48c9bc40a835aa564af601adb0b91ed7fae23cabc6540e631adc71",
+      "preserved_result": "docs/operations/SALLA-STATEMENT-PROOF-2208/OFFICIAL-VERIFY.json",
+      "guard_active_after": false
     },
     "read_only_statement_smoke": {
       "result": "Authenticated Production statement history and existing review loaded successfully after deployment.",
@@ -153,9 +167,10 @@
       "limits": "History is saved prior matching metadata. This smoke is not proof all unmatched rows were corrected or that every live row shares the demonstrated projection bug. No original customer/order/payment identifiers or monetary values retained.",
       "actions": "GET history/review and local pagination only. No upload, confirm, sync, backfill, bank posting or financial write."
     },
-    "supplemental_public_observation": "docs/operations/SALLA-STATEMENT-PROOF-2208/PUBLIC-OBSERVATION.json"
+    "supplemental_public_observation": "docs/operations/SALLA-STATEMENT-PROOF-2208/PUBLIC-OBSERVATION.json",
+    "production_evidence": "docs/operations/SALLA-STATEMENT-PROOF-2208/PRODUCTION.json"
   },
-  "next_safe_action": "Official verify is already running on actual /app, started18:10:47UTC. Read its eventual result; do not republish, prepare again or duplicate verifier. Require exact A/M/runtime, verified:true/checks3 and final guard active:false; preserve result then final durable handoff. Review UI smoke already passed read-only; limits remain documented.",
+  "next_safe_action": "This scoped source correction is merged, published and officially verified. Do not recreate a lease or republish this release. Existing unmatched rows require ordinary owner review of current payment/currency/source proof; no financial action was performed or authorized here. Continue separate private receipt task only after exact-source CI can actually run and acceptance gates pass; keep host unchanged until then. Retain the documented unavailable Cloud transcript limitation.",
   "resume_observation": {
     "observed_at_utc": "2026-11-29T17:41:23.844162+00:00",
     "canonical_remote_verified": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
@@ -183,5 +198,7 @@
     "lease_recreated": false,
     "publication_clicked": false
   },
-  "production_change_evidence": "Newer explicit green Deployment successful toast observed, same deployment d457 changed from Started08:54PM to finished09:05PM; latest platform snapshot165e2cc and Republish re-enabled. Actual intended source/identity/artifacts still require official verify."
+  "production_change_evidence": "Same single newer explicit platform deployment d457 finished21:05Riyadh. Actual official verifier exit0/verified:true/checks3 proved exact intended A/M/runtime, critical/backend/control/frontend artifacts and canonical/cache-busted JSON metadata; matching lease closed and actual status inactive. Exact raw result preserved.",
+  "previous_evidence_checkpoint": "4351312d362866da99e5d4eb2fa90b44e39e9411",
+  "checkpoint_identity": "Enclosing evidence commit is authoritative; its exact pushed full SHA is recorded in issue2208, linked from canonical saturated ledger1006."
 }

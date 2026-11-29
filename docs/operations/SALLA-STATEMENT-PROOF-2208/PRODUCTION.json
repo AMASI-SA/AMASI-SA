@@ -1,0 +1,66 @@
+{
+  "task_id": "SALLA-STATEMENT-PROOF-2208",
+  "state": "VERIFIED",
+  "recorded_at_utc": "2026-11-29T18:31:30.803370+00:00",
+  "reviewed_source_a": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+  "reviewed_intent_b": "4cf1115840ee3cabd59d33af4a86f0f2c84545fe",
+  "deployment_m": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+  "runtime_release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+  "publication": {
+    "platform_deployment_id": "d4575d38-1c38-50c9-90d5-49cd64164992",
+    "final_publish_clicks": 1,
+    "explicit_success_observed": true,
+    "literal_ui_success": [
+      "Deployment successful",
+      "Deployment finished Nov29,09:05PM"
+    ],
+    "ui_timezone": "Asia/Riyadh",
+    "platform_snapshot_label": "165e2cc",
+    "snapshot_label_is_not_git_identity": true
+  },
+  "official_verification": {
+    "command": "python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "exit_code": 0,
+    "elapsed_seconds": 971.048,
+    "stderr_bytes": 0,
+    "verified": true,
+    "checks": 3,
+    "public_files_per_round": 382,
+    "frontend_requests_per_round": 772,
+    "total_frontend_requests": 2316,
+    "result_file": "OFFICIAL-VERIFY.json",
+    "result_bytes": 43235,
+    "result_sha256": "ab4b663abd48c9bc40a835aa564af601adb0b91ed7fae23cabc6540e631adc71",
+    "shared_result_file": "/app/.release-preserved/SALLA-STATEMENT-PROOF-2208/verify-12ef59-20261129T181047805011.json",
+    "preservation": "Recovered through visible IDE output; serialized bytes independently matched exact original result byte count and SHA256. Raw bytes preserved unchanged."
+  },
+  "guard_status_after": {
+    "active": false
+  },
+  "per_probe_contract_enforced": {
+    "health_ok": true,
+    "verified_identity_available": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "backend_runtime_source_verified": true,
+    "release_control_source_bound": true,
+    "exact_reviewed_source_identity_and_artifacts": true,
+    "canonical_and_cache_busted_metadata_bytes_and_json_mime": true
+  },
+  "contract_evidence_note": "These per-probe conditions are enforced by the reviewed official verifier before it can return verified:true/checks3 and close the matching lease. They are not additional raw per-probe fields returned by OFFICIAL-VERIFY.json.",
+  "metadata": {
+    "bytes": 593129,
+    "sha256": "f6486f06db167ec3666ecae9f80c5a05f1c6e0f7a150031efc0b67d2c05ada06",
+    "canonical_and_cache_busted_content_type": "application/json; charset=utf-8",
+    "supplemental_observation": "PUBLIC-OBSERVATION.json"
+  },
+  "boot_started_at_observations": [
+    "2026-11-29T18:04:29.021418+00:00",
+    "2026-11-29T18:04:30.290853+00:00"
+  ],
+  "frontend_artifact_tree_sha256": "905d954e998f562474d19f586098878a6070ff3f2ec483e4a9dc97306558e30f",
+  "statement_ui_smoke": "Authenticated history and existing review loaded; local pagination only. Saved history is previous matching metadata. Generic payment/currency mismatch and independent-payment review reasons remain. No claim all live unmatched rows share the fixed projection bug.",
+  "financial_or_provider_writes": false,
+  "cloud_build_evidence_limit": "The visible new deployment View Logs exposes runtime logs, not a complete Cloud Build transcript. Exact historic/cloud argv, cwd, package snapshot order and actual cloud dispatch environment remain unobserved. Shared rehearsal and deployed acceptance are separately recorded; no inferred Cloud transcript claim.",
+  "preserved_unrelated_work": "Superseded old candidate A/B and PR2211 courier changes preserved. Private CSA receipt PR160 remains Draft at eff4e2643e03d09c350b3092e40fb8cd107e058e; latest existing private CI startup_failure has0jobs/0artifacts. No receipt component installation, feature flag, credential, billing or customer/financial action."
+}
