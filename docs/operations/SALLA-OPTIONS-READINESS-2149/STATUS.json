@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T20:04:24.172741+00:00",
+  "recorded_at_utc": "2026-11-29T20:13:25.743409+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "base_commit": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
@@ -125,7 +125,8 @@
     "source_ci": "Exactd94 source readiness success; source assisted676+23/mapper91/auth27/UI70 passed. Two unrelated repository checks were still running at last source snapshot; use exactB checks before merge.",
     "release_guard": "Actual compact status returned active:false after other owner verification ended. No own lease or /app changes. Recheck before rehearsal/prepare.",
     "deployment": "not started",
-    "exact_b_ci": "started by push7ae; results pending"
+    "exact_b_ci": "started by push7ae; results pending",
+    "exact_b_release_readiness": "Run46304285905 at7ae completed success: frontend build, Backend preflight, host20/24 contracts, both clean-clone adapters; manual redeploy conditional-skipped. Inspect other required repository checks before merge."
   },
   "historical_payment_direction": {
     "authorized": true,
@@ -168,5 +169,13 @@
   "not_deployment_input": true,
   "intent_git_sha": "7ae09ee5884b3e4065fc4d5b1fee936e24c508c0",
   "runtime_release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
-  "frozen_pair": "Never squash/rebase/rewrite d94 source A or7ae intent-only B. If source/canonical tree must change, create fresh source and rebuild/freeze a new pair."
+  "frozen_pair": "Never squash/rebase/rewrite d94 source A or7ae intent-only B. If source/canonical tree must change, create fresh source and rebuild/freeze a new pair.",
+  "operator_helper": {
+    "file": "REHEARSE_FROZEN_INTENT.py",
+    "sha256": "2c612a6232b01ed11e640221daa09334d3023e7cb5b7ea4bf1198947f2165578",
+    "bytes": 7239,
+    "syntax": "passed",
+    "executed": false,
+    "purpose": "Only after reviewed exactB checks and normal canonical merge: fresh inactive guard, refuse tracked changes/canonical mismatch, normal checkout+ff preserving unrelated files, run actual governed adapter and compare exact identity/meta. No own lease or publish."
+  }
 }
