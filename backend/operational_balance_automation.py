@@ -32,6 +32,7 @@ SETTINGS = 'operational_balance_automation_v1'
 SERIAL_LEASES = 'operational_balance_automation_leases_v1'
 INTERVAL_SECONDS = 7200
 POLL_SECONDS = 60
+DELIVERY_BATCH_SECONDS = 180
 METADATA_SECONDS = 3
 _LOG = logging.getLogger(__name__)
 _HEADER = {'_id': 0, 'status': 1, 'revision': 1, 'engine.as_of': 1}
@@ -140,12 +141,35 @@ async def set_enabled(db, owner, enabled, verify):
     stamp = _now()
     values = {'schema_version': 1, 'owner_id': owner, 'actor_id': owner,
         'enabled': enabled, 'generation': uuid4().hex, 'session_scope': digest([owner, owner]),
-        'updated_at': stamp, 'next_due_at': stamp if enabled else None,
+        'updated_at': stamp, 'next_due_at': stamp if enabled else None, 'delivery_pending': False,
         'consecutive_failures': 0, 'last_error_code': None}
     with pymongo.timeout(METADATA_SECONDS):
         async with asyncio.timeout(METADATA_SECONDS):
             await db[SETTINGS].update_one({'_id': owner, 'owner_id': owner}, {'$set': values}, upsert=True)
     return await read_status(db, owner)
+
+
+async def notify_courier_delivery(db, owner, shipping, status):
+    """Schedule one bounded, coalesced refresh after committed Salla evidence."""
+    from operational_delivery_register import order_status
+    from shipping_companies import normalize_shipping_company
+    try:
+        if not isinstance(shipping, dict) or order_status({"status": status})[0] != "delivered":
+            return
+        carriers = {normalize_shipping_company(shipping.get(key))[0] for key in ("company_code", "company_name")}
+        if not carriers.intersection({"imile", "smsa", "aramex"}):
+            return
+        due = _now() + timedelta(seconds=DELIVERY_BATCH_SECONDS)
+        # Do not create a setting, override retry backoff, or run the balance
+        # engine from the webhook. A signal during a read needs another pass.
+        async with asyncio.timeout(1):
+            await db[SETTINGS].update_one(
+                {"_id": owner, "owner_id": owner, "enabled": True,
+                 "consecutive_failures": 0, "delivery_pending": {"$ne": True}},
+                {"$set": {"delivery_pending": True}, "$min": {"next_due_at": due}},
+            )
+    except Exception:
+        _LOG.warning("Could not advance courier refresh; scheduled catch-up remains due")
 
 
 async def _current_owner(db, owner):
@@ -181,8 +205,15 @@ async def _finish_setting(db, owner, generation, run_token, previous, *, result=
     # Diagnostics never overwrite a newer enable/disable generation or attempt.
     with pymongo.timeout(METADATA_SECONDS):
         async with asyncio.timeout(METADATA_SECONDS):
-            await db[SETTINGS].update_one({'_id': owner, 'owner_id': owner, 'generation': generation,
-                'run_token': run_token}, {'$set': values})
+            selector = {'_id': owner, 'owner_id': owner, 'generation': generation, 'run_token': run_token}
+            if success:
+                normal = await db[SETTINGS].update_one(
+                    {**selector, 'delivery_pending': {'$ne': True}}, {'$set': values})
+                if normal.matched_count:
+                    return
+                values['next_due_at'] = stamp + timedelta(seconds=DELIVERY_BATCH_SECONDS)
+                selector['delivery_pending'] = True
+            await db[SETTINGS].update_one(selector, {'$set': values})
 
 
 async def run_owner(db, row, serial_verify, *, stop_event=None, cpu_priority_lowered=False):
@@ -215,7 +246,7 @@ async def run_owner(db, row, serial_verify, *, stop_event=None, cpu_priority_low
         stamp = _now()
         changed = await db[SETTINGS].update_one({'_id': owner, 'owner_id': owner,
             'enabled': True, 'generation': generation}, {'$set': {
-                'run_token': run_token, 'last_attempt_at': stamp, 'last_outcome': 'running',
+                'run_token': run_token, 'last_attempt_at': stamp, 'last_outcome': 'running', 'delivery_pending': False,
                 'next_due_at': stamp + timedelta(seconds=LEASE_SECONDS)}})
         if changed.matched_count != 1:
             fail('operational_automation_disabled', 'أوقف المالك الاحتساب التلقائي', 403)

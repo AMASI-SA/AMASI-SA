@@ -548,8 +548,12 @@ async def test_verified_delivered_transition_preserved_on_matching_order_waybill
                                     "tracking_number":"single-waybill","status":"delivered"}])
     event = {"event":"order.status.updated", "merchant":"merchant", "created_at":timestamp,
              "data":{"status":"تم التوصيل","order":raw}}
+    from operational_balance_automation import SETTINGS
+    await db[SETTINGS].insert_one({"_id": "u1", "owner_id": "u1", "enabled": True, "consecutive_failures": 0})
     for _ in range(2):
         assert (await sync_order_from_verified_webhook(db,event))["synced"]
+    setting = await db[SETTINGS].find_one({"_id": "u1"})
+    assert setting.get("delivery_pending") is True
     row = await db.unified_orders.find_one({"user_id":"u1","order_number":"3001"})
     assert row[CURRENT_SHIPPING]["verified_order_delivery_transition"] == {
         "source":"verified_order_status_update","owner":"u1","order_id":"9001","order_number":"3001",
