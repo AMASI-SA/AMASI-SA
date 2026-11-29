@@ -17,12 +17,18 @@ from operational_fee_methods import fee_rail, order_fee_rail
 from operational_payment_evidence import provider_for, _method_rows, _instant, normalize_payment
 from order_currency import order_total_sar, order_amount_to_sar, currency_code, money_decimal, _stored_original_total
 from orders_db import orders_to_parsed_cooperative
-from payment_methods import is_unselected_payment_method, normalize_payment_method, KNOWN_PAYMENT_SUB_KEYS
+from payment_methods import (
+    is_unselected_payment_method, normalize_payment_method, KNOWN_PAYMENT_SUB_KEYS,
+    SALLA, SALLA_WALLET, TABBY, TAMARA, EMKAN,
+)
 from provider_fee_sources import bind_statement_plan, load_statement_plans
 from operational_provider_statement_fees import statement_average_projection
 from provider_fee_weekly_sources import load_weekly_statement_averages, load_weekly_fee_source_state
 from provider_fee_statement_actual_sources import load_operational_statement_fee_index
-from dashboard_split_payment_fees import estimate_split_fees, split_reference_conflicts, internal_wallet_paid_sar
+from dashboard_split_payment_fees import (
+    estimate_split_fees, split_reference_conflicts, internal_wallet_paid_sar, statement_payment_basis,
+)
+from operational_statement_payment import BASIS as STATEMENT_PAYMENT_BASIS
 
 BASIS = "actual_statement_then_dated_provider_policy_then_legacy_settings"
 AVERAGE_BASIS = "actual_statement_then_dated_provider_policy_then_weekly_statement_average_then_operational_balance_average_then_legacy_settings"
@@ -126,10 +132,18 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
                     ("weekly", *scope, tuple(currencies)), lambda: load_weekly_statement_averages(
                         db, owner, as_of=context["as_of"], currencies=currencies,
                         source_state=source_state, evidence_as_of=evidence_as_of)))
-            numbers = tuple(sorted({str(order["order_number"]) for order in candidates if order.get("order_number") is not None}))
-            context["operational_statement_fees"] = await read_once(
-                ("actual", *scope, numbers), lambda: load_operational_statement_fee_index(
-                    db, owner, numbers, source_state=source_state, accepted_as_of=evidence_as_of))
+    # Accepted money is independent of whether an estimated tariff is usable.
+    # Read every selected platform, including an unresolved native method that
+    # the saved statement principal has already resolved.
+    numbers = tuple(sorted({str(order['order_number']) for order in orders
+        if order.get('order_number') is not None and order.get('payment_fee_status') != 'actual'}))
+    if numbers:
+        evidence_as_of = context.setdefault('evidence_as_of', datetime.now(timezone.utc))
+        source_state = None if context.get('weekly_fee_source_error') else context.get('weekly_fee_source_state')
+        scope = (owner, str(context['as_of']), str(evidence_as_of), (source_state or {}).get('revision'))
+        context['operational_statement_fees'] = await read_once(
+            ('actual', *scope, numbers), lambda: load_operational_statement_fee_index(
+                db, owner, numbers, source_state=source_state, accepted_as_of=evidence_as_of))
     return context
 
 
@@ -350,15 +364,27 @@ def _override(order, context):
     provider = _provider(method)
     if order_total_sar(order) is None:
         raise ValueError("payment_sales_currency_unverified")
+    conflicts = frozenset((context or {}).get('split_fee_reference_conflicts') or [])
+    if conflicts:
+        raw = order.get('_dashboard_fee_source')
+        if raw is None:
+            raw = (order.get('raw_by_source') or {}).get('salla_direct') or {}
+        if isinstance(raw, dict) and isinstance(raw.get('payment_methods'), list) and any(
+                isinstance(row, dict) and str(row.get('transaction_reference') or '').strip() in conflicts
+                for row in raw['payment_methods']):
+            raise ValueError('provider_payment_reference_conflict')
     accepted = (context or {}).get("operational_statement_fees", {}).get(str(order.get("order_number")))
     if accepted and accepted.get("available"):
         native_currency = currency_code(order.get("original_currency") or order.get("currency"), default="SAR")
-        if accepted.get("provider") != provider or accepted.get("native_currency") != native_currency:
-            raise ValueError("provider_statement_fee_order_conflict")
-        principal = _decimal(accepted.get("principal_amount"))
-        if principal != _stored_original_total(order):
-            raise ValueError("provider_statement_fee_amount_conflict")
-        _check_accepted_current_basis(order, accepted, native_currency)
+        if accepted.get('recognition_basis') == STATEMENT_PAYMENT_BASIS:
+            statement_payment_basis(order, accepted, context or {}, require_complete=False)
+        else:
+            if accepted.get("provider") != provider or accepted.get("native_currency") != native_currency:
+                raise ValueError("provider_statement_fee_order_conflict")
+            principal = _decimal(accepted.get("principal_amount"))
+            if principal != _stored_original_total(order):
+                raise ValueError("provider_statement_fee_amount_conflict")
+            _check_accepted_current_basis(order, accepted, native_currency)
         native_net, native_vat = _decimal(accepted.get("fee_net")), _decimal(accepted.get("fee_vat"))
         if native_net + native_vat != _decimal(accepted.get("fee_total")):
             raise ValueError("provider_statement_fee_amount_conflict")
@@ -604,6 +630,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             await split_reference_conflicts(priced, context.get("owner_id")))}
     parsed = await orders_to_parsed_cooperative(priced)
     legacy, overrides, errors, term_validity, wallet_principal = [], {}, {}, {}, {}
+    statement_orders = []
     budget = CPUWorkBudget(COST_PROFIT_BUDGET_MS)
     for order in priced:
         await budget.checkpoint()
@@ -627,16 +654,65 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             else:
                 errors.setdefault(name, set()).add("payment_method_unconfigured")
         else:
-            overrides.setdefault(name, []).append(result)
+            accepted = (context or {}).get('operational_statement_fees', {}).get(str(order.get('order_number'))) or {}
+            if accepted.get('recognition_basis') == STATEMENT_PAYMENT_BASIS and accepted.get('available'):
+                statement_orders.append((order, accepted, wallet))
+            else:
+                overrides.setdefault(name, []).append(result)
+    groups = {group['name']: dict(group) for group in parsed['payment_methods']}
+    labels = {'salla': SALLA, 'tabby': TABBY, 'tamara': TAMARA, 'emkan': EMKAN, 'paypal': 'PayPal'}
+    for order, accepted, wallet in statement_orders:
+        await budget.checkpoint()
+        name = order['payment_method']
+        original = groups[name]
+        original['total_sales'] = round(original['total_sales'] - order_total_sar(order), 2)
+        original['orders_count'] -= 1
+        if wallet_principal.get(name) is not None and wallet is not None:
+            wallet_principal[name] = round(wallet_principal[name] - wallet, 2)
+        wallet_name = None
+        for part in accepted['components']:
+            provider = part['provider']
+            destination = name if _provider(name) == provider else labels[provider]
+            group = groups.setdefault(destination, {'name': destination, 'orders_count': 0, 'total_sales': 0.0})
+            group['orders_count'] += 1
+            group['total_sales'] = round(group['total_sales'] + order_amount_to_sar(_decimal(part['principal_amount']), order), 2)
+            group['statement_payment_component'] = True
+            net = Decimal(str(order_amount_to_sar(_decimal(part['fee_net']), order)))
+            fee = Decimal(str(order_amount_to_sar(_decimal(part['fee_total']), order)))
+            overrides.setdefault(destination, []).append((net, fee - net, 'actual_statement'))
+            if provider == 'salla':
+                wallet_name = destination
+        if wallet:
+            # Keep internal wallet revenue visible without assigning it to a
+            # provider receivable or charging a second payment commission.
+            if wallet_name is None:
+                wallet_name = SALLA_WALLET
+                groups.setdefault(wallet_name, {'name': wallet_name, 'orders_count': 0, 'total_sales': 0.0})['orders_count'] += 1
+                overrides.setdefault(wallet_name, []).append((Decimal(0), Decimal(0), 'actual_statement'))
+            groups[wallet_name]['total_sales'] = round(groups[wallet_name]['total_sales'] + wallet, 2)
+            groups[wallet_name]['statement_payment_component'] = True
+            prior = wallet_principal.get(wallet_name, 0.0)
+            wallet_principal[wallet_name] = round(prior + wallet, 2) if prior is not None else None
+        if not accepted.get('payment_coverage_complete'):
+            known = sum((_decimal(part['principal_amount']) for part in accepted['components']), Decimal(0))
+            remaining = _decimal(accepted['order_total']) - known - _decimal(accepted['wallet_amount'])
+            review_name = 'دفعة غير مثبتة'
+            group = groups.setdefault(review_name, {'name': review_name, 'orders_count': 0, 'total_sales': 0.0})
+            group['orders_count'] += 1
+            group['total_sales'] = round(group['total_sales'] + order_amount_to_sar(remaining, order), 2)
+            errors.setdefault(review_name, set()).add('provider_statement_fee_coverage_incomplete')
+            wallet_principal[review_name] = None
     legacy_parsed = await orders_to_parsed_cooperative(legacy)
     # Invalid unused legacy rows cannot poison a complete actual/dated scope.
     safe_settings = [row for row in settings if isinstance(row, dict) and isinstance(row.get("name"), str)
                      and _legacy_terms_valid(row["name"], [row])]
     legacy_rows = {row["name"]: row for row in match_settings(legacy_parsed, safe_settings, [])["payment_breakdown"]}
     output = []
-    for group in parsed["payment_methods"]:
+    for group in sorted(groups.values(), key=lambda row: -row['total_sales']):
         await budget.checkpoint()
         name = group["name"]
+        if not group['orders_count'] and not group['total_sales']:
+            continue
         row = deepcopy(legacy_rows.get(name) or {})
         net = Decimal(str(row.get("base_commission", 0)))
         vat = Decimal(str(row.get("vat_amount", 0)))

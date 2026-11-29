@@ -1,0 +1,85 @@
+# SALLA-STATEMENT-ORDER-REVIEW-20261129
+
+State: implementation in progress; not reviewed or deployed.
+
+Task branch: `codex/salla-statement-review-20261129`.
+Verified source base: `5fb3a2f646c74126a86354d22ca6f26cb7fec93a`.
+
+## Controlling user decision
+
+An order's presence in an owner-uploaded payment-platform statement proves
+the principal listed for that platform. An independent capture timestamp is
+not required for this statement basis. Use the order creation date for its
+operational recognition and retain the statement/file date as separate source
+provenance; never describe either as an observed capture time.
+
+An order can be paid through multiple platforms and a customer-wallet share.
+Each platform statement proves its own share, which can be less than the order
+total. Wallet money must not become a platform receivable. Re-uploaded or
+overlapping evidence must not duplicate principal or fees.
+
+## Evidence and scope
+
+- Read-only authenticated statement reviews and saved order/payment previews
+  confirmed that the existing original-capture-date gate prevents statement
+  principal from resolving some pending orders.
+- Existing statement acceptance is primarily fee-only and requires an already
+  recognized financial effect. This circular dependency is incompatible with
+  the revised statement-first business rule.
+- Private merchant evidence is retained outside Git under the user's D drive;
+  customer data, order identifiers and amounts must not be copied into commits,
+  issues, test fixtures or public logs.
+- Preserve unmerged PR #2176 and current Production WhatsApp work. The broader
+  dashboard fee work is not silently imported or overwritten.
+
+## Acceptance criteria
+
+1. A valid, unambiguous owner/order/currency-bound statement row can recognize
+   its provider share without an original capture timestamp.
+2. Two platform shares and a platform-plus-wallet order are reconciled without
+   requiring either platform row to equal the complete order value.
+3. Native financial facts, prior settlements, openings and manual records are
+   preserved and matched as the same economic principal, never added twice.
+4. Actual statement fees are applied only to their proved provider principal.
+5. Conflicting identity, currency, overpayment, ambiguous overlap and refund
+   evidence remain explicit exceptions rather than invented zeroes or payments.
+6. The calculation and its replay remain bounded and deterministic. Ordinary
+   report reads do not introduce source refresh or financial writes.
+7. Focused regressions and adjacent financial/source/statement checks pass.
+
+## Release and continuity
+
+Production changed: no. No lease, release rehearsal, publish, financial
+confirmation, source sync or backfill has been executed for this task.
+
+WIP01 source checkpoint prepared. This is not merge or release acceptance.
+
+Implemented: bounded saved-statement source reader; statement-backed principal
+using order-creation recognition; per-provider split/wallet amounts; stable
+claim identities and replay; actual fee cover and statement review state;
+report/coverage/recovery/manual overlap/native guards; executive fee components.
+Native capture timestamps are neither invented nor required by this new basis.
+
+Fresh evidence:
+- Baseline synthetic statement test failed because no claim was admitted.
+- Core/source/review/statement fees/original-date/source-boundary checks:
+  223 passed, exit 0 (96.64s).
+- Combined new core/consumer/dashboard checks: 79 passed, exit 0 (23.31s).
+- Additional dashboard neighbor run: 249 passed, exit 0; final expanded run
+  remains to be integrated and rerun by the integration owner.
+- No complete real-Mongo or frontend/deployment acceptance claimed yet.
+
+Upstream advanced independently to
+`a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4` (courier accrual/notifications,
+PR #2211). Its changed paths do not overlap this patch. Preserve and integrate
+that reviewed source before release planning. PR #2176 remains an open Draft
+at `5efcb1726c30b4650335a2c9fe2b0d356d255b79`; do not rewrite it.
+
+Private WIP patch and test/download evidence are retained on D. The exact
+remote checkpoint SHA, PR and CI state are recorded in Issue #1006 and the
+private WORKLOG after pushing. Production changed: no.
+
+Next safe actions: finish adversarial/manual/refund/packed-state checks,
+verify dedicated real Mongo and frontend constraints, integrate newer reviewed
+Production source, then review CI. Do not publish or perform a live financial
+operation from this WIP checkpoint.

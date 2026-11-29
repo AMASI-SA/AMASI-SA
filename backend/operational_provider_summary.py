@@ -122,10 +122,32 @@ def _records(state, obligations, valuations):
                     captured[oid, leg["provider"]] += Decimal(leg["amount"])
     for pair, paid in pages.items():
         captured[pair] = max(captured[pair], paid)
+    from operational_statement_payment import statement_records
+    statement_proofs = {(proof['order_id'], proof['provider']): proof for proof in statement_records(state)}
+    statement_by_order = defaultdict(list)
+    for proof in statement_proofs.values():
+        statement_by_order[proof['order_id']].append(proof)
+    for pair, proof in statement_proofs.items():
+        # A page's complete order total is not a provider-specific share.
+        # The engine has already fenced incompatible individual captures.
+        captured[pair] = Decimal(proof['amount'])
     claims = {row["id"]: row for row in obligations
               if row.get("kind") == "provider" and not row.get("derived_credit")}
     for oid, source in inputs.items():
         payment = source.get("payment") or {}
+        proved = statement_by_order.get(oid, [])
+        if proved:
+            for proof in proved:
+                identity = proof['obligation_id']
+                method = proof['sources'][0].get('payment_method') if len(proof['sources']) == 1 else None
+                records[identity] = {'order_id': oid, 'provider': proof['provider'], 'currency': proof['currency'],
+                    'order_number': source.get('order_number'), 'gross': Decimal(proof['amount']),
+                    'source_gross': Decimal(proof['amount']), 'method': method, 'paid_proven': True,
+                    'payment': {'provider': proof['provider'], 'payment_method': method},
+                    'created_at': source.get('created_at'), 'observed_at': source.get('updated_at'), 'fx': source.get('customer_payment_sar') or {},
+                    'split_payment': len(proved) > 1, 'unresolved_split_fees': False,
+                    'recognition_basis': proof['recognition_basis'], 'statement_sources': proof['sources']}
+            continue
         fx = source.get("customer_payment_sar") or {}
         native = {key: Decimal(value) for key, value in fx.get("native", {}).items() if key in PLATFORMS}
         split = payment.get("split")

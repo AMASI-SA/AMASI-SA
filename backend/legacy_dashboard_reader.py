@@ -448,7 +448,12 @@ async def dashboard(user=None, from_date=None, to_date=None, payment_methods=Non
     electronic_orders_included: list[dict] = []
     electronic_orders_excluded: list[dict] = []
     for o in all_orders:
-        if not _is_electronic_method(dashboard_payment_method(o)):
+        accepted = fee_context.get('operational_statement_fees', {}).get(str(o.get('order_number'))) or {}
+        if accepted.get('available') and accepted.get('recognition_basis') == 'statement_order_created_at':
+            electronic = any(part.get('provider') == 'salla' for part in accepted.get('components') or [])
+        else:
+            electronic = _is_electronic_method(dashboard_payment_method(o))
+        if not electronic:
             continue
         if _is_excluded_for_electronic_net(o.get("order_status", ""), elec_excluded_terms):
             electronic_orders_excluded.append(o)
@@ -477,6 +482,8 @@ async def dashboard(user=None, from_date=None, to_date=None, payment_methods=Non
         filtered_elec_fees = 0.0
         filtered_elec_cash_complete = True
         for p in matched_elec.get("payment_breakdown", []):
+            if p.get('statement_payment_component') and not _is_electronic_method(p.get('name')):
+                continue
             wallet_paid = p.get("internal_wallet_paid_sar", 0)
             if wallet_paid is None:
                 filtered_elec_cash_complete = False

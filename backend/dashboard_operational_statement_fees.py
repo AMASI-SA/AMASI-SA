@@ -1,4 +1,4 @@
-"""Read-only dashboard projection of already accepted operational fee evidence.
+"""Read-only dashboard projection of validated operational fee evidence.
 
 An immutable report state supplies the same order, claim and covered-event
 checks used by operational balances. Raw statement rows never authorize an
@@ -9,8 +9,9 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from operational_provider_statement_fees import (
-    _check_event, prepare_statement_fee_context,
+    _cash, _check_event, prepare_statement_fee_context, statement_evidence_fingerprint,
 )
+from operational_statement_payment import BASIS, PREFIX
 from provider_fee_weekly_average import RIYADH, _instant, _report_boundary
 
 MAX_COHORT_ORDERS = 20000
@@ -50,7 +51,7 @@ def _snapshot_references(context, order_id, provider):
     """
     captures = context["captures"][order_id, provider]
     capture_refs = {_native_reference(key[len("capture:"):]) for key in captures}
-    if not captures:
+    if not captures and (order_id, provider) not in context.get('statement_payments', {}):
         page = context["facts"].get("provider_order_balance:" + order_id) or {}
         if page.get("provider") == provider and str(page.get("order_id")) == order_id:
             capture_refs.add(_native_reference(page.get("transaction_reference")))
@@ -75,14 +76,14 @@ def _plan(checked):
     return (next(iter(values)), None) if values else (None, None)
 
 
-def _project_order(state, order_id, order, events, context):
+def _project_order(state, order_id, order, events, context, *, statement_proof=None):
     checked, validated, by_key, by_cover = [], [], {}, {}
     try:
         payment = order.get("payment") or {}
-        if payment.get("split"):
+        if payment.get("split") and statement_proof is None:
             return _unavailable("provider_split_payment_review_required")
         providers = {event.get("provider") for event in events}
-        if len(providers) != 1 or payment.get("provider") not in providers:
+        if len(providers) != 1 or (statement_proof is None and payment.get("provider") not in providers):
             return _unavailable("provider_statement_fee_provider_conflict")
         provider = next(iter(providers))
         for issue in state.get("engine", {}).get("issues", []):
@@ -131,6 +132,8 @@ def _project_order(state, order_id, order, events, context):
             "source_event_keys": sorted(by_key), "source_event_count": len(checked),
             "evidence_as_of": max((item["event"]["accepted_at"] for item in checked), key=_instant),
             "snapshot_as_of": state["engine"]["as_of"], "started_at": state["started_at"]}
+        if statement_proof is not None:
+            details.update(recognition_basis=BASIS, statement_payment_proof=statement_proof['proof_hash'])
         if captured <= ZERO or capture_amount != captured or refund_amount != refunded:
             # A proved plan remains useful to the existing dated calculator;
             # a partial actual amount is never presented as the full order fee.
@@ -144,10 +147,95 @@ def _project_order(state, order_id, order, events, context):
         return _unavailable(code if code.startswith("provider_statement_fee_") else REVIEW)
 
 
+def _statement_authority(state, key, event, context):
+    """Bind a calculated fee event to its validated immutable principal proof.
+
+    This is the sole additional source authority. The ordinary financial and
+    covered-event checks still run in _project_order for every selected event.
+    """
+    oid, provider = str(event.get('order_id') or ''), event.get('provider')
+    proof = context['statement_payments'].get((oid, provider))
+    order = context['orders'].get(oid) or {}
+    source, cover = event.get('source') or {}, event.get('covered_event') or {}
+    if (proof is None or key != event.get('event_key') or event.get('kind') != 'capture'
+            or proof['order_number'] != str(order.get('order_number'))
+            or proof['currency'] != order.get('currency')
+            or _instant(proof['order_created_at']) != _instant(order.get('created_at'))
+            or not _instant(state['started_at']) < _instant(proof['order_created_at']) <= _instant(state['engine']['as_of'])
+            or not isinstance(source, dict) or source.get('statement_payment_proof') != proof['proof_hash']
+            or not isinstance(cover, dict) or cover.get('kind') != 'fact'
+            or cover.get('id') != PREFIX + oid + ':' + provider
+            or cover.get('fingerprint') != statement_evidence_fingerprint(proof)
+            or event.get('native_currency') != proof['currency']
+            or event.get('date_precision') != 'snapshot_interval' or event.get('event_date') is not None
+            or _cash(event.get('principal_amount')) != _cash(proof['amount'])
+            or any(_cash(event.get(field)) != _cash(proof.get(field))
+                   for field in ('fee_net', 'fee_vat', 'fee_total'))):
+        raise ValueError('provider_statement_fee_evidence_changed')
+    sources = proof['sources']
+    if (_instant(event.get('accepted_at')) != max(_instant(row.get('file_received_at')) for row in sources)
+            or source.get('file_hash') != sources[0].get('file_hash')
+            or source.get('row_fingerprint') != (sources[0].get('row_fingerprint') if len(sources) == 1
+                                                else statement_evidence_fingerprint(sources))):
+        raise ValueError('provider_statement_fee_evidence_changed')
+    return proof
+
+
+def _project_statement_order(state, oid, order, events, context):
+    groups = defaultdict(list)
+    for event in events:
+        groups[event.get('provider')].append(event)
+    components = []
+    for provider, scoped in sorted(groups.items()):
+        proof = context['statement_payments'].get((oid, provider))
+        if proof is None:
+            return _unavailable('provider_statement_fee_provider_conflict')
+        part = _project_order(state, oid, order, scoped, context, statement_proof=proof)
+        if not part.get('available'):
+            return part
+        components.append(part)
+    if not components:
+        return _unavailable(REVIEW)
+    payment = order.get('payment') or {}
+    basis = payment.get('statement_basis') or {}
+    try:
+        proofs = [context['statement_payments'][oid, part['provider']] for part in components]
+        terms = {field: proofs[0].get(field, basis.get(field, default)) for field, default in (
+            ('order_total', payment.get('gross')), ('wallet_amount', '0.00'), ('wallet_proven', False))}
+        if (any(field in proof and proof[field] != terms[field] for proof in proofs for field in terms)
+                or any(field in basis and basis[field] != terms[field] for field in terms)):
+            return _unavailable('provider_statement_fee_evidence_changed')
+        total, wallet = _cash(terms['order_total']), _cash(terms['wallet_amount'])
+        principal = sum((_cash(part['principal_amount']) for part in components), ZERO)
+        if (min(total, wallet) < ZERO or principal + wallet > total
+                or wallet and not terms['wallet_proven']):
+            return _unavailable('provider_statement_fee_amount_conflict')
+        result = dict(components[0])
+        for field in ('principal_amount', 'refunded_amount', 'covered_principal_amount',
+                      'covered_refunded_amount', 'fee_net', 'fee_vat', 'fee_total'):
+            result[field] = _money(sum((_cash(part[field]) for part in components), ZERO))
+        result.update(components=components, recognition_basis=BASIS, owner_id=state['owner_id'],
+            provider=components[0]['provider'] if len(components) == 1 else None,
+            statement_payment_proofs={part['provider']: part['statement_payment_proof'] for part in components},
+            order_total=_money(total), wallet_amount=_money(wallet), wallet_proven=bool(terms['wallet_proven']),
+            order_created_at=order['created_at'], payment_coverage_complete=principal + wallet == total,
+            source_event_keys=sorted({key for part in components for key in part['source_event_keys']}),
+            source_event_count=sum(part['source_event_count'] for part in components),
+            capture_references=sorted({ref for part in components for ref in part['capture_references']}),
+            refund_references=sorted({ref for part in components for ref in part['refund_references']}),
+            evidence_as_of=max((part['evidence_as_of'] for part in components), key=_instant))
+        if len(components) > 1:
+            result.update(plan_id=None, plan_issue=None, merchant_account=None)
+        return result
+    except (ValueError, TypeError, KeyError, InvalidOperation):
+        return _unavailable(REVIEW)
+
+
 def build_operational_statement_fee_index(owner, state, order_numbers, *, accepted_as_of):
     """Project the selected cohort from a validated, unpacked report state.
 
-    Canonical accepted events must exactly match the report's frozen copies.
+    Canonical accepted events or validated statement-principal proofs must
+    exactly match the report's frozen fee copies.
     Later acceptance may restate an older dashboard cohort; evidence beyond
     ``accepted_as_of`` never contributes. A missing key means no accepted fee
     proof; an unavailable key is a known validation or coverage issue.
@@ -170,10 +258,11 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
         inputs = engine.get("provider_fee_inputs") or {}
         orders = inputs.get("orders") or {}
         canonical = (state.get("provider_statement_reconciliation") or {}).get("events") or {}
+        proved = inputs.get('statement_payment_events') or {}
         frozen = inputs.get("statement_events") or []
-        if (not isinstance(orders, dict) or not isinstance(canonical, dict)
+        if (not isinstance(orders, dict) or not isinstance(canonical, dict) or not isinstance(proved, dict)
                 or not isinstance(frozen, list) or len(canonical) > MAX_ACCEPTED_EVENTS
-                or len(frozen) > MAX_ACCEPTED_EVENTS):
+                or len(proved) > MAX_ACCEPTED_EVENTS or len(frozen) > MAX_ACCEPTED_EVENTS):
             return rejected("provider_statement_fee_source_invalid")
         by_number = defaultdict(list)
         for identity, order in orders.items():
@@ -184,12 +273,32 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
         for event in frozen:
             if isinstance(event, dict) and str(event.get("order_id")) in wanted_ids:
                 frozen_by_key[event.get("event_key")].append(event)
-        events, failures = defaultdict(list), {}
+        context = prepare_statement_fee_context(state)
+        events, failures, proof_pairs = defaultdict(list), {}, set()
+        for key, event in proved.items():
+            if not isinstance(event, dict) or str(event.get('order_id')) not in wanted_ids:
+                continue
+            oid = str(event['order_id'])
+            if _instant(event.get('accepted_at')) > acceptance_limit:
+                continue
+            try:
+                _statement_authority(state, key, event, context)
+                if frozen_by_key.get(key) != [event]:
+                    raise ValueError('provider_statement_fee_evidence_changed')
+            except (ValueError, TypeError, KeyError, InvalidOperation):
+                failures[oid] = 'provider_statement_fee_evidence_changed'
+                continue
+            proof_pairs.add((oid, event['provider']))
+            events[oid].append(event)
         for key, event in canonical.items():
             if not isinstance(event, dict) or str(event.get("order_id")) not in wanted_ids:
                 continue
             oid = str(event["order_id"])
             if _instant(event.get("accepted_at")) > acceptance_limit:
+                continue
+            if event.get('kind') == 'capture' and (oid, event.get('provider')) in proof_pairs:
+                # The accepted audit stays intact; this complete provider
+                # proof already covers the same economic capture fees once.
                 continue
             if key != event.get("event_key") or frozen_by_key.get(key) != [event]:
                 failures[oid] = "provider_statement_fee_evidence_changed"
@@ -204,12 +313,12 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
                     failures[oid] = "provider_statement_fee_source_future"
                     continue
             events[oid].append(event)
-        # A frozen event without its canonical acceptance cannot be trusted.
+        # Every frozen event needs its original accepted or statement authority.
         for key, copies in frozen_by_key.items():
             for event in copies:
-                if _instant(event.get("accepted_at")) <= acceptance_limit and canonical.get(key) != event:
+                if (_instant(event.get("accepted_at")) <= acceptance_limit
+                        and canonical.get(key) != event and proved.get(key) != event):
                     failures[str(event["order_id"])] = "provider_statement_fee_evidence_changed"
-        context = prepare_statement_fee_context(state)
         result = {}
         for number, identities in sorted(by_number.items()):
             if not any(identity in events or identity in failures for identity in identities):
@@ -218,8 +327,10 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
                 result[number] = _unavailable("provider_statement_fee_order_ambiguous")
                 continue
             oid = identities[0]
+            statement_backed = any((oid, event.get('provider')) in proof_pairs for event in events[oid])
+            projection = _project_statement_order if statement_backed else _project_order
             result[number] = (_unavailable(failures[oid]) if oid in failures else
-                              _project_order(state, oid, orders[oid], events[oid], context))
+                              projection(state, oid, orders[oid], events[oid], context))
         return result
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
         return rejected("provider_statement_fee_source_invalid")

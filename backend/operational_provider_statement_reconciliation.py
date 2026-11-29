@@ -36,6 +36,7 @@ SAVED_FILE_FIELDS = {'_id': 0, **{key: 1 for key in ('id', 'user_id', 'provider'
 ORIGINAL_METADATA_FIELDS = {'_id': 1, 'user_id': 1, 'file_id': 1, 'sha256': 1, 'size': 1}
 
 MESSAGES = {
+    'statement_payment_proved': 'أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة؛ لا يشترط تاريخ التحصيل ولا مساواة حصة المنصة بكامل الطلب.',
     'statement_row_incomplete': 'بيانات السطر أو العملة أو العمولة غير مكتملة؛ راجع أصل الكشف.',
     'statement_non_order_event': 'هذا رسم تحويل أو خصم مستقل؛ لا يثبت دفعة عميل أو استرجاعًا ولا يُحوّل للبنك تلقائيًا.',
     'statement_order_missing': 'الطلب غير موجود في لقطة الأرصدة المحفوظة؛ راجع الطلب وإثبات دفعه ثم حدّث الأرصدة من الصفحة الرئيسية.',
@@ -831,6 +832,7 @@ def _review(state, document, actor, external=None):
     proposals, rows = {}, []
     from operational_provider_statement_fees import prepare_statement_fee_context, statement_event_issue
     fee_context = prepare_statement_fee_context(state)
+    statement_proofs = fee_context.get('statement_payments', {})
     quota = {'remaining': MAX_MISSING_PREVIEWS}
 
     def offer_missing(source, row, oid):
@@ -867,8 +869,26 @@ def _review(state, document, actor, external=None):
         payment = order.get('payment') or {}
         providers = {payment.get('provider')}
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
+        providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
         if source['provider'] not in providers or source['native_currency'] != order.get('currency'):
             _action(row, 'statement_provider_or_currency_conflict'); continue
+        proof = statement_proofs.get((oid, source['provider']))
+        if proof and kind == 'capture':
+            member = any(item.get('file_hash') == data['file_hash']
+                and item.get('row_fingerprint') == source['row_fingerprint'] for item in proof['sources'])
+            equivalent = all(_amount(source.get(field)) == _amount(proof.get(target))
+                for field, target in (('principal_amount', 'amount'), ('fee_net', 'fee_net'),
+                                      ('fee_vat', 'fee_vat'), ('fee_total', 'fee_total')))
+            event = next((event for event in state.get('engine', {}).get('provider_fee_inputs', {}).get('statement_events', [])
+                          if event.get('source', {}).get('statement_payment_proof') == proof['proof_hash']), None)
+            if (member or equivalent) and event and statement_event_issue(state, event, context=fee_context) is None:
+                row.update(status='matched', can_confirm=False, allowed_actions=[], fee_evidence_applied=True,
+                    recognition_basis=proof['recognition_basis'], recognized_business_date=proof['business_date'],
+                    statement_sources=[{key: item.get(key) for key in ('statement_id', 'statement_date', 'event_date', 'file_received_at')}
+                                       for item in proof['sources']],
+                    existing=[{'kind': 'fact', 'id': 'provider_statement_payment:' + oid + ':' + source['provider'],
+                        'amount': proof['amount'], 'reference': None, 'financial_effect': 'already_recorded'}])
+                _action(row, 'statement_payment_proved'); continue
         existing = indexed.get((oid, source['provider'], kind), [])
         row['existing'] = [{key: item.get(key) for key in ('kind', 'id', 'amount', 'reference', 'financial_effect')}
                            for item in existing]

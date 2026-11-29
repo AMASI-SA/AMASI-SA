@@ -315,8 +315,20 @@ def freeze_statement_fee_events(state, *, accepted_at=None):
     canonical = state.get("provider_statement_reconciliation", {}).get("events", {})
     if not isinstance(canonical, dict):
         raise ValueError(REVIEW)
-    events = [deepcopy(canonical[key]) for key in sorted(canonical)]
     inputs = state.setdefault("engine", {}).setdefault("provider_fee_inputs", {})
+    from operational_statement_payment import statement_record
+    proved = inputs.get('statement_payment_events', {})
+    current = [deepcopy(event) for event in proved.values() if isinstance(event, dict)
+        and statement_record(state, event.get('order_id'), event.get('provider')) is not None]
+    pairs = {(event['order_id'], event['provider']) for event in current}
+    state['engine']['statement_payment_fee_event_count'] = len(current)
+    # Historical accepted rows remain untouched in the reconciliation audit.
+    # A complete statement-group proof prices that principal once, replacing
+    # its earlier partial capture-fee coverage in this calculated view only.
+    events = [deepcopy(canonical[key]) for key in sorted(canonical)
+              if not (canonical[key].get('kind') == 'capture'
+                      and (canonical[key].get('order_id'), canonical[key].get('provider')) in pairs)]
+    events.extend(sorted(current, key=lambda event: event['event_key']))
     inputs["statement_events"] = events
     stamps = [event.get("accepted_at") for event in events if isinstance(event, dict)]
     if stamps:
@@ -353,6 +365,10 @@ def prepare_statement_fee_context(state):
                 context["pages"][oid, fact["provider"]] = _positive(fact.get("paid"))
         except ValueError:
             continue
+    from operational_statement_payment import statement_records
+    context['statement_payments'] = {(row['order_id'], row['provider']): row for row in statement_records(state)}
+    for (oid, provider), row in context['statement_payments'].items():
+        context['pages'][oid, provider] = _positive(row['amount'])
     for event in inputs.get("statement_events", []):
         if isinstance(event, dict):
             pair = str(event.get("order_id") or ""), event.get("provider")
@@ -451,7 +467,9 @@ def _check_event(state, event, context):
     paid, refunded = _native_totals(context, oid, provider)
     payment = order.get("payment") or {}
     suffix = ":" + provider if payment.get("split") else ""
-    claim = state.get("engine", {}).get("obligations", {}).get("provider:" + oid + suffix, {})
+    statement_proof = context.get('statement_payments', {}).get((oid, provider))
+    claim_id = statement_proof['obligation_id'] if statement_proof else 'provider:' + oid + suffix
+    claim = state.get("engine", {}).get("obligations", {}).get(claim_id, {})
     native_claim = claim.get("native_balance") or claim
     if (not claim or claim.get("incomplete") or claim.get("party_id") != provider
             or native_claim.get("currency") != currency
@@ -459,7 +477,7 @@ def _check_event(state, event, context):
         raise ValueError("provider_statement_fee_principal_unconfirmed")
     if principal > (paid if kind == "capture" else refunded):
         raise ValueError("provider_statement_fee_principal_unconfirmed")
-    allocation = context["allocations"]["provider:" + oid + suffix, currency, provider]
+    allocation = context["allocations"][claim_id, currency, provider]
     if ((currency, provider) in context["unallocated_fee_scopes"] or allocation["gross"] and (
             kind != "capture" or refunded or principal != paid or allocation["gross"] != paid
             or allocation["fees"] != fee)):
@@ -469,7 +487,9 @@ def _check_event(state, event, context):
             or _positive(cover.get("amount")) != principal):
         raise ValueError(REVIEW)
     cover_kind, identity = cover.get("kind"), str(cover.get("id") or "")
-    if interval and (kind != "capture" or cover_kind != "fact"
+    statement_cover = bool(statement_proof and identity == 'provider_statement_payment:' + oid + ':' + provider
+                           and source.get('statement_payment_proof') == statement_proof['proof_hash'])
+    if interval and not statement_cover and (kind != "capture" or cover_kind != "fact"
                      or identity != "provider_order_balance:" + oid
                      or context["captures"][oid, provider] or principal != paid):
         raise ValueError(REVIEW)
@@ -483,6 +503,8 @@ def _check_event(state, event, context):
                 raise ValueError(REVIEW)
             if identity.startswith("capture:"):
                 value = _positive(saved.get("amount"))
+            elif statement_cover and saved == statement_proof and saved.get('currency') == currency:
+                value = _positive(saved['amount'])
             elif identity == "provider_order_balance:" + oid and saved.get("currency") == currency:
                 value = _positive(saved.get("paid"))
             else:
