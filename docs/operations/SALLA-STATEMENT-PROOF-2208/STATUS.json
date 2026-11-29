@@ -3,10 +3,13 @@
   "status": "REVIEW",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2209",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
-  "branch": "codex/salla-statement-proof-2208-20261129",
+  "branch": "codex/salla-statement-proof-2208-evidence-20261129",
+  "source_branch": "codex/salla-statement-proof-2208-20261129",
+  "evidence_only": true,
+  "do_not_deploy_evidence_branch": "This branch updates operational evidence after frozen A/B. Deploy only reviewed B or its verified tree-equivalent Production merge, never this evidence branch.",
   "base_commit": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
   "scope": "Retain canonical routing and remaining-payment proof in the existing read-only statement source projection. No financial matching relaxation.",
-  "authorization": "Owner requested investigation of unmatched Salla statement orders within the same period. Prepare a narrow demonstrated code correction and reviewable evidence; no live confirmation, sync, financial action or automatic publication.",
+  "authorization": "Owner requested investigation of unmatched Salla statement orders within the same period, steering the ongoing work previously explicitly authorized to continue, merge and publish. Continue the narrow software correction through governed v5 release; this does not authorize live statement confirmation, financial action or provider sync.",
   "observations": {
     "live_ui": "Read existing statement review and one corresponding order only. Foreign-order currency can differ from statement settlement currency. Some missing rows show generic native duplicate review; source freshness also reports failed inputs. No original customer identifiers or amounts retained here.",
     "deployed_build_source_observed": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
@@ -46,12 +49,27 @@
       "initial_environment_failure": "First run323pass/1missingfitz. Installed only repo-pinned PyMuPDF/qrcode/Arabic PDF dependencies into owned local test venv; failed permission test independently1pass, then all324pass. No requirement or host/package change."
     },
     "independent_review": "Immutableb355 source reviewed read-only: no material finding, independent focused10pass/exit0. No claim all live unmatched rows fixed.",
-    "ci": "Public Mezan CI is running; at b355 checkpoint19success/6conditional-skipped/2pending, no failure. Private CSA remains separately blocked. New regression renamed to match existing test_operational_balance*.py CI glob; latest exact head still requires CI."
+    "ci": "Source A2cb release readiness46268445537 succeeded, including double-clean build and official Linux candidate validation. Full A CI was superseded by intent B with no observed failure; B requires complete fresh checks and both host20/24 clean-clone rehearsals. Private CSA remains separately blocked. New regression is included by the standard operational-balance glob."
   },
   "production_changed": false,
   "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
   "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
-  "release_state": "Source correction is locally verified; reviewed V5 intent has not been frozen for it. No merge or deployment. Existing intent belongs to the base release and is not authorization to deploy this source.",
-  "next_safe_action": "Finish exact latest-head GitHub CI including the new standard-glob regression, record final evidence and keep a reviewable PR. Any release must satisfy reviewed V5 A/B intent/rehearsal and separately authorized publication; no live statement confirmation or financial mutation."
+  "release_state": {
+    "protocol_version": 5,
+    "source_a": "2cb0c467d89335a842ac3bc44b0e4e5d8eda717c",
+    "source_base_j": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
+    "intent_b": "93d365ceda96c57940103af282462b4c6b5d17cb",
+    "intent_only_b_verified_by_official_git_helper": true,
+    "intent_sha256": "758e55eddaf7535497bf1a356b98c979319397f0943dddc918170e42f353673f",
+    "runtime_release_id": "rg5-891783556131e01b512c39219118ff3bca7eddf639469e30d18e97646e8f0d8e",
+    "candidate_artifact": 15313600661,
+    "candidate_archive_bytes": 454687,
+    "candidate_archive_sha256": "779d9caa9aafe4ea3566a1d18bd3f11f9d2fe5f08b34856f0738f65184de3ece",
+    "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
+    "shared_guard_read_only": "After restoring existing IDE connection, actual /app HEAD5fb3a2f646c74126a86354d22ca6f26cb7fec93a, tracked clean and active:false. No /app source change or lease created.",
+    "merge": "pending exact B CI",
+    "publication": "not started"
+  },
+  "next_safe_action": "Finish B93d exact-head normal CI and both clean-clone host rehearsals. Before a normal merge verify canonical Production has not introduced another governed source change; preserve immutable A/B. Then actual /app status inactive, reviewed fast-forward only, governed package rehearsal, prepare, immediate prepublish, one authorized publication and exact three-probe official verification closing own lease. No live statement approval or financial mutation."
 }
