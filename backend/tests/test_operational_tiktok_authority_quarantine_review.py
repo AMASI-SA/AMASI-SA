@@ -6,6 +6,7 @@ import json
 import pytest
 
 from operational_balance_sources import _advertising, _tiktok_conflicted_binding_indexes
+from integrations_control_center.ad_daily_close_proof import close_proof
 
 
 def binding(identity, advertiser, integration, **extra):
@@ -23,14 +24,14 @@ def account(advertiser, integration):
 
 def fact(advertiser, identity, amount, **extra):
     observed = '2026-11-25T04:00:00+00:00'
-    proof = {'version': 1, 'complete': True, 'complete_response': True,
-             'explicit_spend_present': True, 'account_id': advertiser,
-             'business_date': '2026-11-24', 'timezone': 'Asia/Riyadh', 'currency': 'SAR',
-             'spend_native': amount, 'observed_at': observed, 'zero_confirmed': amount == '0'}
-    proof['fingerprint'] = sha256(json.dumps(proof, sort_keys=True, ensure_ascii=False,
-                                             separators=(',', ':')).encode()).hexdigest()
+    proof = close_proof(account_id=advertiser, business_date='2026-11-24',
+                        timezone='Asia/Riyadh', currency='SAR', spend=amount,
+                        provider_row_count=1, complete_response=True,
+                        explicit_spend_present=True, identity_proven=True,
+                        source_mode='daily_api', observed_at=observed)
     return {'_id': identity, 'provider': 'tiktok_ads', 'ad_account_id': advertiser,
             'date': '2026-11-24', 'spend_native': amount, 'currency_native': 'SAR',
+            'spend_sar': amount, 'source_mode': 'daily_api',
             'observed_at': observed, 'account_timezone': 'Asia/Riyadh',
             'source_close_proof': proof, **extra}
 
@@ -93,3 +94,26 @@ def test_binding_id_and_integration_collisions_do_not_alias_two_advertisers():
         binding('b3', 'a3', 'i3'), binding('b4', 'a4', 'i3'),
         binding('b5', 'a5', 'i5'), binding('other', 'a5', 'i5', platform='meta'),
     ]) == {0, 1, 2, 3}
+
+
+@pytest.mark.parametrize('change', ['row_count', 'source_mode', 'version', 'non_dict'])
+def test_invalid_canonical_proof_cannot_close_a_tiktok_day(change):
+    row = fact('a1', 'f1', '100')
+    proof = row['source_close_proof']
+    if change == 'non_dict':
+        row['source_close_proof'] = ['invalid']
+    else:
+        if change == 'row_count':
+            proof['provider_row_count'] = 0
+        elif change == 'source_mode':
+            proof['source_mode'] = 'different_source'
+        elif change == 'version':
+            proof['version'] = True
+        proof['fingerprint'] = sha256(json.dumps(
+            {key: value for key, value in proof.items() if key != 'fingerprint'},
+            sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    out = project([binding('b1', 'a1', 'i1')], [account('a1', 'i1')], [row])
+    assert len(out['ad_snapshots']) == 1
+    assert out['ad_snapshots'][0]['closed'] is False
+    assert out['ad_snapshots'][0]['complete'] is False
+    assert any(issue['code'] == 'ad_daily_close_evidence_incomplete' for issue in out['issues'])

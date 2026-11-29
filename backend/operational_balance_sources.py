@@ -2337,6 +2337,8 @@ def _advertising(data, out, start, now, baselines=None):
                 if currency != account.get('currency') or source_zone != account['timezone'] or observed > now:
                     raise ValueError('ad_currency_timezone_or_timestamp_conflict')
                 proof = row.get('source_close_proof') or {}
+                if platform == 'tiktok' and not isinstance(proof, dict):
+                    proof = {}
                 complete = all(proof.get(k) is True for k in ('complete', 'complete_response', 'explicit_spend_present'))
                 digest = hashlib.sha256(json.dumps({k: v for k, v in proof.items() if k != 'fingerprint'},
                     sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
@@ -2347,6 +2349,9 @@ def _advertising(data, out, start, now, baselines=None):
                 complete = complete and proof.get('observed_at') is not None and instant(proof['observed_at']) == observed
                 if amount == 0 and proof.get('zero_confirmed') is not True:
                     complete = False
+                if platform == 'tiktok':
+                    from dashboard_tiktok_coverage import _source_proof_matches_row
+                    complete = complete and _source_proof_matches_row(row, account['external_account_id'], day.isoformat())
                 if platform == 'snapchat':
                     complete = complete and row.get('amount_complete') is True and row.get('data_state') in {'confirmed_data', 'confirmed_zero'}
                 closed = now >= end + timedelta(hours=2) and observed >= end and complete
