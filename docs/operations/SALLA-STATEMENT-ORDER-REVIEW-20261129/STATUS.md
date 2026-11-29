@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-OFFICIAL-VERIFIED-2222 -->
+## Current checkpoint: Official three probes passed and matching own lease closed
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, branch codex/salla-statement-source-approval-20261129 at immutable B da362aabff18901baa286572cfa658c86999c034. Source A22dd6e8b66b7dca4269472f8b86132da061800d5, merged deployment M e1dd2ea636df92e8b525662fcf19e4dab50107dd, runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc. Five reviewed source paths/behavior unchanged. Exact-B CI27SUCCESS/10conditional skips at merge, raw8451Backend/111demand/1873Frontend115suites zero failures/errors/skips; both isolated adapters/routes, artifact/package/proof checks, independent review and actual69.329s build passed. Source, backup and evidence branches remain recoverable.
+
+The one publication7222228c-ae08-567c-92be-60df6f910303 has new explicit Deployment successful and finishNov30 01:11AM Riyadh, snapshot9e0cc4d. Unchanged official verify PID238569 exited0 after910.628seconds, ended22:31:28.651533UTC. Result verified=true/checks3, intended A/M/runtime/protocol5, new boot22:10:30.220677UTC. Each round checked772 public requests, including exact canonical/cache-busted build metadata JSON bytes/MIME, all artifacts, shells/cache and worker contracts. Successful unchanged verifier enforces all identity/critical/Frontend/Backend/control flags. Full43195-byte stdout is byte-exact on D, SHA25615d68a51096cc50f46d2da6e50e92842d22ec48a3f10fe8b73c852b6d651de77; stderr0. Full result/summary/start and official final status are saved on D. Actual official status after successful verification is active=false; matching own lease closed. Never prepare/publish/verify this completed pair again. Unknown Cloud outer argv/snapshot ordering remains unproved; actual adapter log and deployed probes are preserved without invented Cloud facts.
+
+Production changed YES and this follow-up release is officially verified. All466 shared untracked paths and unrelated source/settings preserved; no foreign lease touched. No additional source approval or refresh has been performed yet. Complete current comparison cohort saved privately:459 unique Salla-review orders across58 pages, same as_of21:34:16.800077UTC. Earlier554/509 cohorts are different snapshots and must not be used for unsupported direct attribution. A visible-number-only intersection finds188 of459 in the11 saved Salla statement row sets; aliases, other provider shares and remaining reasons still need live acceptance, so do not claim271 definitively uncovered. Customer/order data and amounts stay private on D.
+
+Next safe action: fresh owner UI, current selected unapproved Salla statement review is prepared with the new stable source token. Preserve the two previously confirmed legacy approvals, approve only the remaining existing Salla source files through the guarded source-only button, confirm receipts/readback, then one explicit normal refresh. Compare the same stored orders and exact acceptance case, explain genuine remaining conflicts and leave no invented payments/fees/FX. Do not use financial transaction/refund/bank confirmation. Keep authorized WhatsApp coordination informed and release its shared-source window after this brief acceptance; no more /app source change by this task.
+
+Repository AMASI-SA/AMASI-SA; frozen task branch codex/salla-statement-source-approval-20261129, source22dd6e8b66b7dca4269472f8b86132da061800d5/intentda362aabff18901baa286572cfa658c86999c034. This status-only evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-OFFICIAL-VERIFYING-2222 -->
 ## Current checkpoint: Own official verifier running after exact new live health confirmation
 
