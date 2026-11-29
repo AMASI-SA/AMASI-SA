@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T20:13:25.743409+00:00",
+  "recorded_at_utc": "2026-11-29T20:28:26.184246+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "base_commit": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
@@ -69,7 +69,7 @@
     "source_release_readiness": "Actual run46303156649 at exactd94 completed success, including production A/B candidate build/validation, Backend preflight and host20/24 dispatcher contracts. Candidate adapter rehearsals correctly conditional-skipped until reviewed B."
   },
   "production_changed": true,
-  "next_safe_action": "Work ONLY on frozen source branch at exact7ae for release; do not commit status to it. Inspect exactB full required checks and Node20/24 isolated adapter rehearsals. Re-fetch canonical e144 and actual guard inactive immediately before operational rehearsal. Merge normally with no squash/rebase only after checks/review; reproduce governed adapter in shared project under matching own prepare/prepublish and one authorized publish, then official verify3/inactive. Apply authorized owner historical method setting after deployment; no real order/customer test.",
+  "next_safe_action": "Run preserved operator helper with --deployment-sha0259a8174632e807fa41e4b7f576669f29629790 in own Emergent terminal. It must freshly see inactive guard/clean tracked source/current canonical0259, then normal checkout+ff and actual governed adapter must match rg5-a938.../metadata3192... . Preserve full sanitized adapter output and summary remotely before own prepare/prepublish. Recheck canonical and guard before one authorized publish; require newer explicit deployment success plus official verify3/inactive. Never deploy evidence branch, reset/clean files or reuse another actor lease.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -96,7 +96,7 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "Frozen v5 intent-only B; exact-B verification and operational rehearsal/publish remain pending",
+  "checkpoint_kind": "Reviewed frozen pair merged normally; operational adapter rehearsal not yet started",
   "changed_files": [
     ".github/workflows/salla-assisted-order-synthetic.yml",
     "backend/salla_integration/payment_history_routes.py",
@@ -121,12 +121,13 @@
   "salla_partner_configuration_changed": true,
   "pr_ci_release": {
     "previous_pr": "2217 closed/superseded; archive8401 preserved",
-    "new_pr": 2218,
+    "new_pr": "2218 MERGED 2026-11-29T20:24:57Z",
     "source_ci": "Exactd94 source readiness success; source assisted676+23/mapper91/auth27/UI70 passed. Two unrelated repository checks were still running at last source snapshot; use exactB checks before merge.",
-    "release_guard": "Actual compact status returned active:false after other owner verification ended. No own lease or /app changes. Recheck before rehearsal/prepare.",
-    "deployment": "not started",
+    "release_guard": "Actual fresh status exit0 active:false immediately before merge. Recheck inside operator before touching /app.",
+    "deployment": "not started; no own lease, /app tracked source update or local method approval yet",
     "exact_b_ci": "started by push7ae; results pending",
-    "exact_b_release_readiness": "Run46304285905 at7ae completed success: frontend build, Backend preflight, host20/24 contracts, both clean-clone adapters; manual redeploy conditional-skipped. Inspect other required repository checks before merge."
+    "exact_b_release_readiness": "Run46304285905 at7ae completed success: frontend build, Backend preflight, host20/24 contracts, both clean-clone adapters; manual redeploy conditional-skipped. Inspect other required repository checks before merge.",
+    "merge": "Normal two-parent0259; exact tree equivalent to reviewed7ae and pure Git contract passed0. All26 checks success,6 conditional skipped,0 pending/failure immediately before merge."
   },
   "historical_payment_direction": {
     "authorized": true,
@@ -177,5 +178,8 @@
     "syntax": "passed",
     "executed": false,
     "purpose": "Only after reviewed exactB checks and normal canonical merge: fresh inactive guard, refuse tracked changes/canonical mismatch, normal checkout+ff preserving unrelated files, run actual governed adapter and compare exact identity/meta. No own lease or publish."
-  }
+  },
+  "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+  "canonical_source_changed": true,
+  "production_runtime_changed": false
 }

@@ -1,0 +1,21 @@
+{
+  "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+  "intent_git_sha": "7ae09ee5884b3e4065fc4d5b1fee936e24c508c0",
+  "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+  "runtime_release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+  "merge_tree_equivalent_to_B": true,
+  "git_contract": "passed",
+  "pr": 2218,
+  "merged_at_utc": "2026-11-29T20:24:57Z",
+  "exact_B_ci": {
+    "successful": 26,
+    "conditional_skipped": 6,
+    "failures": 0,
+    "pending": 0
+  },
+  "guard_before_merge_active": false,
+  "public_runtime_changed": false,
+  "shared_app_changed": false,
+  "lease_created": false,
+  "publish_started": false
+}
