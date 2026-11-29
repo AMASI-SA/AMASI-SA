@@ -32,7 +32,8 @@ const snapshot = result => ({ session_scope: result.session_scope, active: resul
     started_at: result.started_at, as_of: result.as_of, permissions: result.permissions });
 const canApprovePaymentProof = review => review?.payment_proof_approval?.required === true
     && review.payment_proof_approval.approved === false && review.payment_proof_approval.allowed === true
-    && typeof review.payment_proof_approval.document_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.document_hash);
+    && typeof review.payment_proof_approval.document_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.document_hash)
+    && typeof review.payment_proof_approval.approval_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.approval_hash);
 
 function ProposedEffect({ row }) {
     if (statementConfirmationAction(row) === "link_native_refund") return <div className="op-statement-effect">
@@ -250,7 +251,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
             if (!owner || !canApprovePaymentProof(reviewed) || !inProvider(reviewed.statement)
                 || reviewed.statement.id !== command.id || reviewed.session_scope !== current.session_scope
                 || reviewed.started_at !== current.started_at || command.body.expected_started_at !== current.started_at
-                || command.body.preview_hash !== reviewed.preview_hash
+                || command.body.preview_hash !== reviewed.payment_proof_approval.approval_hash
                 || command.documentHash !== reviewed.payment_proof_approval.document_hash) return;
         } else if (current.permissions[intake(command.kind) ? "upload" : "confirm"] !== true) return;
         if (intake(command.kind) && (!current.started_at || command.body.expected_started_at !== current.started_at)) return;
@@ -269,7 +270,8 @@ function StatementWorkspace({ writable, providerId, owner }) {
             if (!stillCurrent()) return;
             if (proofApproval && (result?.payment_proof_approval?.approved !== true
                 || typeof result.payment_proof_approval.required !== "boolean"
-                || result.payment_proof_approval.document_hash !== command.documentHash)) {
+                || result.payment_proof_approval.document_hash !== command.documentHash
+                || result.payment_proof_approval.approval_hash !== command.body.preview_hash)) {
                 throw new Error("unconfirmed_statement_payment_approval");
             }
             if (command.kind === "confirm" && (!Array.isArray(result?.applied_row_ids)
@@ -367,7 +369,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
         send({ kind: "payment_proof", id: reviewed.statement.id, startedAt: reviewed.started_at,
             documentHash: reviewed.payment_proof_approval.document_hash, body: { request_id: requestId(),
                 expected_session_scope: reviewed.session_scope, expected_started_at: reviewed.started_at,
-                preview_hash: reviewed.preview_hash } });
+                preview_hash: reviewed.payment_proof_approval.approval_hash } });
     }
 
     const selected = detail?.rows.filter(row => Object.hasOwn(choices, row.id)) || [];
