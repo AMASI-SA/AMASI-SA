@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-11-29T21:38:12.231363+00:00",
+  "source": "owner_confirmed_salla_order_history",
+  "approved_methods": [
+    "bank",
+    "cod",
+    "credit_card",
+    "mada"
+  ],
+  "owner_explicit_confirmation": "Owner said prior-order methods are guaranteed currently active and requested using them.",
+  "configuration_only": true,
+  "final_approval_posts": 1,
+  "fresh_preview_immediately_before_approval": true,
+  "success_notice_observed": true,
+  "fresh_authenticated_server_GET_readback": true,
+  "all_four_methods_marked_owner_approved": true,
+  "store_and_owner_binding": "Existing authenticated owner/store only; no identity selectors or provider token substitution.",
+  "privacy": "No raw order/customer/store identity, amounts, history digest, approval UUID, session or credential retained in this record.",
+  "no_old_paid_state_or_checkout_link_reuse": true,
+  "transaction_or_rollout_activation": false,
+  "proof_screenshot": "Local owner-facing screenshot; not uploaded to GitHub because it includes business counts."
+}

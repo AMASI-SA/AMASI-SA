@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T21:13:04.267226+00:00",
+  "recorded_at_utc": "2026-11-29T21:38:12.231363+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -125,7 +125,26 @@
       "transfer": "Code-server editor clipboard export, original LF restored; exact server SHA and bytes verified",
       "sensitive_pattern_scan": "No credential URLs, bearer credentials, GitHub tokens, private keys or Mongo connection URIs detected"
     },
-    "evidence_limits": "This is actual shared /app rehearsal evidence, not the later Cloud Build transcript. Do not infer actual platform snapshot order or outer install/build argv."
+    "evidence_limits": "This is actual shared /app rehearsal evidence, not the later Cloud Build transcript. Do not infer actual platform snapshot order or outer install/build argv.",
+    "official_live": {
+      "verified": true,
+      "checks": 3,
+      "exit": 0,
+      "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+      "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+      "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+      "full_json_file": "OFFICIAL-VERIFY.json",
+      "bytes": 43235,
+      "sha256": "23475c9e5f785a24a0c5af8a1ca4b43f0aa8f2e91a31203318f88ecb37747424",
+      "frontend_requests_per_probe": 772,
+      "frontend_artifact_tree_sha256": "d913bcd249ec46ab887ee04b43084e272c37fbed64c1ad351ecca55c09ca7636",
+      "boot_started_at": "2026-11-29T21:07:33.000319+00:00",
+      "contract": "Official guard passed all required runtime/source/critical-hash/frontend-proof checks for each probe, exact public bytes/MIME on canonical/cache-busted requests, then closed matching lease.",
+      "guard_after": {
+        "file": "STATUS-AFTER-VERIFY.json",
+        "active": false
+      }
+    }
   },
   "pr_ci_release": {
     "pr": 2218,
@@ -142,7 +161,9 @@
       "protocol_version": 5,
       "full_payload_bytes": 696930,
       "full_payload_sha256": "a0c4c3f0ee466c3f23b155969f12ff5cb9ae337e9ffacb5fcddecf6ca84c9874",
-      "evidence": "Actual own Terminal5 guard output; full prepare.json preserved in server rehearsal evidence directory. No secrets/customer/environment values."
+      "evidence": "Actual own Terminal5 guard output; full prepare.json preserved in server rehearsal evidence directory. No secrets/customer/environment values.",
+      "active": false,
+      "closed_by": "Official verify3 success, not abort/manual clearing"
     },
     "deployment": {
       "observed_at_utc": "2026-11-29T21:13:04.267226+00:00",
@@ -158,7 +179,9 @@
       },
       "literal_Deployment_Succeeded_text_observed": false,
       "result": "platform publication completed; official live verification pending",
-      "available_logs": "View Logs exposes runtime backend logs, not complete Cloud Build adapter/install/build transcript. Raw runtime logs not exported or committed. Outer argv and snapshot ordering remain unproved."
+      "available_logs": "View Logs exposes runtime backend logs, not complete Cloud Build adapter/install/build transcript. Raw runtime logs not exported or committed. Outer argv and snapshot ordering remain unproved.",
+      "official_verified": true,
+      "official_result": "OFFICIAL-VERIFY.json"
     }
   },
   "operator_helper": {
@@ -204,7 +227,8 @@
     "local_adapter_exit": 0,
     "local_identity": "Exact reviewed runtime identity materialized; frontend metadata matches reviewed hash",
     "public_production_published": true,
-    "own_lease_created": true
+    "own_lease_created": true,
+    "own_lease_closed": true
   },
   "partner_proposal": {
     "owner_login_observed": true,
@@ -232,17 +256,42 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "historical_payment_activation": "NOT YET RUN in live Mezan; after verified publication use owner UI preview, explicit active-method approval and read-back. No provider/order mutation.",
-  "production_runtime_changed": "official_verification_pending",
-  "mezan_production_changed": "publication_completed_verification_pending",
+  "historical_payment_activation": {
+    "observed_at_utc": "2026-11-29T21:38:12.231363+00:00",
+    "source": "owner_confirmed_salla_order_history",
+    "approved_methods": [
+      "bank",
+      "cod",
+      "credit_card",
+      "mada"
+    ],
+    "owner_explicit_confirmation": "Owner said prior-order methods are guaranteed currently active and requested using them.",
+    "configuration_only": true,
+    "final_approval_posts": 1,
+    "fresh_preview_immediately_before_approval": true,
+    "success_notice_observed": true,
+    "fresh_authenticated_server_GET_readback": true,
+    "all_four_methods_marked_owner_approved": true,
+    "store_and_owner_binding": "Existing authenticated owner/store only; no identity selectors or provider token substitution.",
+    "privacy": "No raw order/customer/store identity, amounts, history digest, approval UUID, session or credential retained in this record.",
+    "no_old_paid_state_or_checkout_link_reuse": true,
+    "transaction_or_rollout_activation": false,
+    "proof_screenshot": "Local owner-facing screenshot; not uploaded to GitHub because it includes business counts."
+  },
+  "production_runtime_changed": true,
+  "mezan_production_changed": true,
   "canonical_source_changed": true,
   "salla_partner_configuration_changed": true,
   "incomplete_and_risks": [
-    "Actual platform publish and official3-probe verification pending.",
-    "Live owner historical-method approval pending.",
-    "Salla read-scope review pending; merchant reconnect deferred.",
-    "Broader shipping/address and private receipt component remain separate unfinished work."
+    "Salla Partners read-scope request remains under review; merchant reconnect deferred until actual approval.",
+    "Shipping/address availability and transaction activation remain separate gates; no real order/customer send or financial mutation performed.",
+    "Private receipt component159 is now reconciled atad9adc4b060885fdd7be0ed7d6a681d5e712a0e1, Draft offline success only; full native/root/OCR/export/install remains pending.",
+    "Current platform UI exposes newer green Deployment finished, not literal Deployment Succeeded. View Logs exposes runtime logs, not a complete Cloud Build transcript; no invented argv/snapshot-order evidence."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "In own Terminal5 validate the exact active owned lease, run python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com ONCE, preserve complete JSON and exit status. On success require status active:false. Do not repeat publication. Then live owner history preview/approve/read-back; report exact current platform signal wording without fabricating an unobserved label."
+  "next_safe_action": "Completed payment phase: DO NOT republish, recreate lease or repeat approval. Resume private receipt159 from remotead9adc4, review complete component/installer and current-main compatibility, then ready-source native acceptance/export before component-only installation. Keep shipping/address review and real-customer/financial activation separately gated. Broader2149 remains open; frozenA/B and source branchB remain unchanged/recoverable.",
+  "completed_phase": "VERIFIED_AND_APPROVED_PAYMENT_HISTORY",
+  "phase_complete": true,
+  "broader_issue_remains_open": "Salla review/shipping/address and independent private receipt work are not closed by this completed payment phase.",
+  "production_change_evidence": "One platform publication97330a03, newer green Deployment finished Nov30 12:08AM; official matching source/runtime/frontend verify3 then active:false; owner-only local four-method approval and fresh server readback. Current UI literal wording/Cloud transcript limitations remain recorded in PUBLISH-RESULT.json."
 }
