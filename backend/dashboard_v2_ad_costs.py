@@ -8,6 +8,7 @@ bank fee are derived for the requested dashboard period.
 from __future__ import annotations
 
 from collections import defaultdict
+from math import isfinite
 from typing import Any
 
 from ads_manager.account_cost_settings import (
@@ -278,6 +279,22 @@ async def apply_mezan_v2_ad_account_costs(
     return apply_cost_settings_to_fact_rows(platform_rows, accounts, settings)
 
 
+def bank_commission_amount_available(value: Any) -> bool:
+    """A numeric subtotal alone does not prove commission coverage."""
+    if not isinstance(value, dict):
+        return False
+    coverage = value.get("coverage")
+    if not isinstance(coverage, dict) or coverage.get("complete") is not True:
+        return False
+    amount = value.get("total_fee_sar")
+    if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+        return False
+    try:
+        return isfinite(amount) and amount >= 0
+    except OverflowError:
+        return False
+
+
 def bank_commission_payment_breakdown(
     bank_commissions: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -359,6 +376,7 @@ __all__ = [
     "PROVIDER_IDS",
     "apply_cost_settings_to_fact_rows",
     "apply_mezan_v2_ad_account_costs",
+    "bank_commission_amount_available",
     "bank_commission_payment_breakdown",
     "merge_ad_bank_fees_into_dashboard",
 ]
