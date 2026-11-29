@@ -81,7 +81,8 @@ def saved_only_shared_providers(monkeypatch):
             "total_sar": 10.0 * len(dates), "known_total_sar": 10.0 * len(dates),
             "rows": [{"date": day, "spend_sar": 10.0} for day in dates],
             "daily_sar": {day: 10.0 for day in dates}, "hourly_sar": {},
-            "bank_commissions": {"accounts": [], "total_fee_sar": 0.0},
+            "bank_commissions": {"accounts": [], "total_fee_sar": 0.0,
+                                 "coverage": {"complete": True}},
             "quality": {
                 "status": "provisional", "amount_available": True, "amount_complete": False,
                 "provisional": True, "connected": True,
@@ -418,3 +419,64 @@ async def test_standalone_tiktok_summary_includes_month_start_on_day_31(monkeypa
     assert summary["month"]["amount_complete"] is True
     assert summary["last_30d"]["spend"] == 30.0
     assert summary["history"][0]["date"] == "2026-10-02"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("meta_amount,expected_available", [(None, False), (0.0, True)])
+async def test_combined_ad_cost_coverage_does_not_certify_missing_meta_amount(
+    monkeypatch, meta_amount, expected_available,
+):
+    original = executive._provider_rows
+
+    async def provider_rows(db, user_id, provider, *args, **kwargs):
+        if provider == "meta":
+            return [{"ad_account_id": "meta-test-account", "date": DAY,
+                     "currency_native": "SAR", "spend_native": meta_amount,
+                     "spend_sar": meta_amount}]
+        return await original(db, user_id, provider, *args, **kwargs)
+
+    monkeypatch.setattr(executive, "_provider_rows", provider_rows)
+    canonical = await executive.build_mezan_v2_ads(
+        database(facts=[fact(0.0)]), OWNER, from_date=DAY, to_date=DAY,
+    )
+    assert canonical["spend_quality"]["amount_available"] is expected_available
+    assert canonical["spend_quality"]["meta_tiktok_cost_coverage"]["complete"] is expected_available
+    assert canonical["bank_commissions"]["coverage"]["complete"] is expected_available
+    assert canonical["total"] == (10.0 if expected_available else None)
+    assert canonical["bank_commissions"]["total_fee_sar"] == (0.0 if expected_available else None)
+
+
+@pytest.mark.asyncio
+async def test_spend_availability_does_not_prove_snapchat_commission_coverage(monkeypatch):
+    original = executive.load_unified_marketing_dashboard_spend
+
+    async def without_fee_evidence(*args, **kwargs):
+        result = await original(*args, **kwargs)
+        result["bank_commissions"] = {"accounts": [], "total_fee_sar": 0.0}
+        return result
+
+    monkeypatch.setattr(executive, "load_unified_marketing_dashboard_spend", without_fee_evidence)
+    canonical = await executive.build_mezan_v2_ads(
+        database(facts=[fact(0.0)]), OWNER, from_date=DAY, to_date=DAY,
+    )
+    assert canonical["total"] == 10.0
+    assert canonical["spend_quality"]["amount_available"] is True
+    assert canonical["bank_commissions"]["coverage"]["snapchat_fee_available"] is False
+    assert canonical["bank_commissions"]["coverage"]["complete"] is False
+    assert canonical["bank_commissions"]["total_fee_sar"] is None
+
+
+@pytest.mark.parametrize("value,expected", [
+    (None, False), ({"total_fee_sar": 0}, False),
+    ({"total_fee_sar": 0, "coverage": {"complete": False}}, False),
+    ({"total_fee_sar": None, "coverage": {"complete": True}}, False),
+    ({"total_fee_sar": True, "coverage": {"complete": True}}, False),
+    ({"total_fee_sar": float("nan"), "coverage": {"complete": True}}, False),
+    ({"total_fee_sar": float("inf"), "coverage": {"complete": True}}, False),
+    ({"total_fee_sar": -1, "coverage": {"complete": True}}, False),
+    ({"total_fee_sar": 0, "coverage": {"complete": True}}, True),
+    ({"total_fee_sar": 2.5, "coverage": {"complete": True}}, True),
+])
+def test_bank_fee_amount_requires_explicit_valid_coverage(value, expected):
+    from dashboard_v2_ad_costs import bank_commission_amount_available
+    assert bank_commission_amount_available(value) is expected
