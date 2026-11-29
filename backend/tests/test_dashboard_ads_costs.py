@@ -21,6 +21,8 @@ from tests.test_dashboard_bundle_cost_authority import (
 # The four-platform contract CI names this file explicitly. Collect the
 # prospective commission cases there as well as in their focused test module.
 from tests.test_combined_commission_effective_date_review import (
+    test_tiktok_multi_account_commission_history_spanning_resave_reopen,
+    test_tiktok_dated_commission_incomplete_evidence_never_certifies_zero,
     test_first_addition_preserves_confirmed_zero_and_spanning_report,
     test_change_resave_and_reopen_keep_old_days,
     test_disable_and_same_day_replacement_preserve_prior_days,
