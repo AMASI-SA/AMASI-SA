@@ -1,0 +1,20 @@
+{
+  "deployment_git_sha": "0259a8174632e807fa41e4b7f576669f29629790",
+  "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+  "intent_git_sha": "7ae09ee5884b3e4065fc4d5b1fee936e24c508c0",
+  "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+  "lease_created": false,
+  "published": false,
+  "stage": "failed",
+  "guard_before_active": false,
+  "previous_head": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+  "previous_branch": "hotfix/prod-snap-meta-final",
+  "preserved_untracked_count": 455,
+  "evidence_directory": "/app/.release-preserved/SALLA-OPTIONS-READINESS-2149/rehearsal-7ae-20261129T203015345858Z",
+  "host_node": "v24.19.0",
+  "host_yarn": "1.22.22",
+  "adapter_exit_code": 1,
+  "adapter_log_bytes": 1652,
+  "adapter_log_sha256": "b01acf21321581020a16d13fe30ca619813ffaf7789b70e6c98fb51310524a11",
+  "reason": "governed_adapter_failed"
+}

@@ -1,0 +1,15 @@
+{
+  "observed_read_only": true,
+  "python_bytecode_disabled_for_inventory": true,
+  "cache_inventory": [
+    {
+      "path": "backend/__pycache__",
+      "files": 2,
+      "bytes": 120563,
+      "generated_only": true,
+      "tracked": false,
+      "ignored": true
+    }
+  ],
+  "preservation": "not yet executed; two compiled cache files must stay on approved server, no raw bytecode upload"
+}

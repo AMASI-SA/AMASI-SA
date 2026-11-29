@@ -15,6 +15,11 @@ import re
 import subprocess
 import sys
 
+# Match the reviewed CI environment, including Python children started by
+# Node/Yarn. Operator/status imports must never become package inputs.
+sys.dont_write_bytecode = True
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+
 APP = Path("/app")
 BRANCH = "hotfix/prod-snap-meta-final"
 SOURCE = "d94d6a4ec238696b2d9e4124669e0ac2541786bd"
@@ -52,7 +57,7 @@ def main():
         return result.stdout
 
     try:
-        status = subprocess.run([sys.executable, "scripts/production_release_guard.py", "status"],
+        status = subprocess.run([sys.executable, "-B", "scripts/production_release_guard.py", "status"],
                                 cwd=APP, capture_output=True, timeout=35)
         if status.returncode or json.loads(status.stdout).get("active") is not False:
             emit("refused", reason="guard_not_inactive")
@@ -91,10 +96,52 @@ def main():
         git("merge", "--ff-only", "origin/" + BRANCH)
         if git("rev-parse", "HEAD").decode().strip() != canonical:
             raise RuntimeError("checkout_head_mismatch")
-        log_root = APP / ".release-preserved" / "SALLA-OPTIONS-READINESS-2149" / (
+        candidate_log_root = APP / ".release-preserved" / "SALLA-OPTIONS-READINESS-2149" / (
             "rehearsal-7ae-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-        log_root.mkdir(parents=True, exist_ok=False)
+        if not candidate_log_root.resolve().is_relative_to(APP.resolve()):
+            raise RuntimeError("evidence_path_escaped_app")
+        candidate_log_root.mkdir(parents=True, exist_ok=False)
+        log_root = candidate_log_root
         report["evidence_directory"] = str(log_root)
+        # The first attempt identified exactly this ignored generated cache.
+        # Preserve its bytes outside the governed package; never remove source
+        # files, unknown contents, links or another task's material.
+        cache = APP / "backend/__pycache__"
+        if cache.exists() or cache.is_symlink():
+            if (cache.is_symlink() or not cache.is_dir()
+                    or not cache.resolve().is_relative_to(APP.resolve())):
+                raise RuntimeError("cache_path_not_safe")
+            files = sorted(cache.iterdir(), key=lambda path: path.name)
+            if any(path.is_symlink() or not path.is_file() or path.suffix not in {".pyc", ".pyo"}
+                   for path in files):
+                raise RuntimeError("cache_contains_non_generated_files")
+            relative = str(cache.relative_to(APP))
+            if git("ls-files", "--", relative).strip():
+                raise RuntimeError("cache_contains_tracked_files")
+            ignored = subprocess.run(["git", "check-ignore", "-q", "--", relative],
+                                     cwd=APP, capture_output=True)
+            if ignored.returncode != 0:
+                raise RuntimeError("cache_is_not_ignored")
+            digest = hashlib.sha256()
+            total = 0
+            for path in files:
+                data = path.read_bytes()
+                total += len(data)
+                digest.update(path.name.encode() + b"\0" + hashlib.sha256(data).digest())
+            backup = log_root / "preserved-generated-bytecode/backend/__pycache__"
+            if not backup.resolve().is_relative_to(log_root.resolve()) or backup.exists():
+                raise RuntimeError("cache_backup_path_not_safe")
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            cache.rename(backup)
+            preserved = hashlib.sha256()
+            for path in sorted(backup.iterdir(), key=lambda item: item.name):
+                preserved.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+            if preserved.hexdigest() != digest.hexdigest():
+                raise RuntimeError("cache_changed_during_preservation")
+            report["preserved_generated_bytecode"] = {
+                "original": relative, "backup": str(backup), "files": len(files),
+                "bytes": total, "tree_sha256": digest.hexdigest(), "deleted": False,
+            }
         report["host_node"] = subprocess.check_output(["node", "--version"], text=True).strip()
         report["host_yarn"] = subprocess.check_output(["yarn", "--version"], text=True).strip()
         if report["host_yarn"] != "1.22.22":
