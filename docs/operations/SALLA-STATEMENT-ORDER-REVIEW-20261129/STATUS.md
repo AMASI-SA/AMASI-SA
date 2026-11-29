@@ -1,5 +1,21 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-ACCEPTANCE-CAPACITY-FOLLOWUP -->
+## Current checkpoint: Refresh ended at application capacity guard; source approvals safe, capacity investigation continues
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. Source/intent branch codex/salla-statement-source-approval-20261129 remains immutable Bda362aabff18901baa286572cfa658c86999c034 above A22dd6e8b66b7dca4269472f8b86132da061800d5. PR2222/M e1dd2ea636df92e8b525662fcf19e4dab50107dd was published once and officially verified3/exit0 with matching lease closed. All source/CI/adapter/artifact evidence remains accepted and remotely recoverable. No release step is to be repeated.
+
+All11 existing Salla source authorities are confirmed (two previous, nine further), with private receipts and explicit approved=true readbacks on D and no repeated uncertain POST. The single normal source/balance refresh started22:57:18.461UTC and ended in the typed operational_capacity_requires_archive error. UI returned to enabled refresh and explicitly retained old saved as_of21:34:16.800077UTC. No successful recalculation or new matched/fee/count result was saved or accepted. The complete459-order/58-page prior cohort is private on D. Refresh failure DOM, screenshot and outcome are durable there; exact customer/source references and amounts never enter GitHub. No refresh is now running and it was not repeated.
+
+Source inspection and independent read-only reviews establish an APPLICATION packing guard: owner head12MiB, diagnostics and current financial-snapshot BSON each64MiB, or an audit event/page capacity path. Existing store collapses these CapacityError subtypes to the same409 message. The exact failing subtype/byte sizes are NOT yet measured; this is not proof of Mongo quota/no-space. Statement fields are already covered by current snapshot compression, stable keys replace rather than append without bounds, and source authority records are small. Do not blame a particular map, raise limits, truncate history or add speculative archive fields. A refresh is not a read-only probe: native acquisition/claim_movement can write before packing.
+
+Production changed YES by verified2222 and source authority records; live matching acceptance remains INCOMPLETE. No financial transaction/refund/bank confirmation, manual history archive, deletion or limit change was performed. The authorized WhatsApp chat was explicitly released the shared source/publication window AFTER refresh ended. It normally merged2223 into new canonical M a067cdbc09dea7bc4d87e4446635d2e04df304da and owns its two-phase publication window; this expected source advance preserves all Salla files. Do not touch /app, Secrets, flags, Production or its lease during that window. Requested only a static CapacityError reason from any already-available runtime log, without customer/environment data.
+
+Next safe action: fetch/read the new canonical base and applicable instructions before creating a D-only dedicated capacity follow-up branch. Continue read-only root-cause investigation and narrowly test safe, fixed-stage scalar capacity diagnostics at the existing pure prepare failure boundary. Actual sizing must precede storage-format or limit decisions. Existing source and frozen intents remain untouched. Any eventual production source change needs a new source A, clean reproducible candidate, intent-only B, exact CI/review, fresh inactive guard and V5 release after the current owner finishes. Keep this task active through genuine recalculation/same-case/cohort acceptance; publication identity alone is not task completion.
+
+Repository AMASI-SA/AMASI-SA; frozen2222 task branch codex/salla-statement-source-approval-20261129. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-REFRESH-IN-PROGRESS -->
 ## Current checkpoint: One normal source and balance refresh running after all eleven source approvals
 
