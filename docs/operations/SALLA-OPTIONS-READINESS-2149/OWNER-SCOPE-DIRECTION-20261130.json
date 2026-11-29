@@ -1,0 +1,67 @@
+{
+  "task_id": "SALLA-OPTIONS-READINESS-2149",
+  "recorded_at_utc": "2026-11-29T22:48:51.147585+00:00",
+  "owner_scope_direction_20261130": {
+    "pursue_new_additions": [
+      "metadata.read"
+    ],
+    "do_not_pursue": [
+      "shipping.read",
+      "shipping.read_write",
+      "payments.read"
+    ],
+    "preserve_previously_approved_scopes": true,
+    "payment_method_selection": "Use the already owner-confirmed historical methods bank/cod/credit_card/mada. The approval is already published and stored; do not repeat it.",
+    "outbound_message_constraint": "Purpose described only as creating orders from Amasi accounting system in Salla; no AI or WhatsApp reference.",
+    "scope": "Support clarification and additional permission policy; no app-settings/token/runtime/flag change authorized by this email step."
+  },
+  "support_email": {
+    "destination_role": "Salla Partners support, owner-specified recipient",
+    "sent_at_utc": "2026-11-29T22:47:22Z",
+    "sent_once": true,
+    "independent_provider_readback": "SENT label, exact recipient/subject/HTML body verified",
+    "requested_addition": "metadata.read for countries/cities and provider IDs used in order destination",
+    "payments_read_addition": "Asked to dispense with its addition and rely on existing order payment methods",
+    "shipping_permission_requested": false,
+    "ai_or_whatsapp_mentioned": false,
+    "attachments": false,
+    "original_message_retained": "Authenticated owner Gmail Sent; private mail IDs/headers/content not copied into GitHub"
+  },
+  "partner_review_state": {
+    "fresh_visible_status": "Application under review",
+    "portal_scope_settings_changed_this_step": false,
+    "historical_submitted_additions": [
+      "payments.read",
+      "metadata.read"
+    ],
+    "requested_review_adjustment": [
+      "metadata.read"
+    ],
+    "support_acceptance_or_portal_adjustment_verified": false,
+    "do_not_claim_actual_scopes_already_removed_or_granted": true
+  },
+  "implementation_boundary": {
+    "payment_history_methods": "Already implemented, published and owner-approved.",
+    "shipping_reader": "Current source still checks shipping read/read_write; no grant or source bypass performed. Existing-order alternatives need separate verified design under the owner no-new-shipping-scope direction.",
+    "bank_receipt_beneficiary": "Current source still reads active store payment-bank details via payments.read. Method-code history does not prove an active receiving beneficiary/IBAN. This remaining dependency is unresolved under the new no-payments.read direction; do not claim the entire bank-intake route is ready or activate it.",
+    "private_image_processor": "Installed691 and independently verified; no reinstall or source/artifact relabeling."
+  },
+  "verification": [
+    "Inspected current scoped calls in capabilities.py, order_options.py, readers.py and bank_source.py.",
+    "Official Salla docs confirm create orders:orders.read_write, products:products.read, countries:metadata.read, payment methods/banks:payments.read, company list:shipping.read; estimate-rate page declares no explicit scope.",
+    "Authenticated sender checked, recent matching Sent search empty before send, new email sent once and independent full readback verified."
+  ],
+  "official_sources": [
+    "https://docs.salla.dev/5394145e0",
+    "https://docs.salla.dev/product/product-details",
+    "https://docs.salla.dev/api-5394228",
+    "https://docs.salla.dev/payments/available-methods",
+    "https://docs.salla.dev/5394165e0",
+    "https://docs.salla.dev/shipping-companies/list",
+    "https://docs.salla.dev/6899590e0"
+  ],
+  "production_changed": false,
+  "app_permissions_or_token_or_config_or_flags_changed": false,
+  "no_financial_order_customer_action": true,
+  "next_safe_action": "Wait for the owner-authorized metadata-only support clarification result; do not email another permission request or resubmit/revoke the portal review. Resume existing approved-data alternatives for remaining shipping/active-bank dependencies under the owner scope constraint before any flag activation. Do not republish Mezan, repeat payment-history approval or reinstall component691."
+}
