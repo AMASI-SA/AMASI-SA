@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-ACTUAL-PREPARED -->
+## Current checkpoint: Actual configured adapter matches reviewed intent; new own V5 lease prepared
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, merged PR2222. Current source branch remains frozenBda362aabff18901baa286572cfa658c86999c034; sourceA22dd6e8b66b7dca4269472f8b86132da061800d5; canonicalM e1dd2ea636df92e8b525662fcf19e4dab50107dd/treefccf92f84ec3bf7164341061da6508767f0be231. Reviewed implementation and five paths unchanged; no source edits after freeze. Exact-B full CI/artifact/independent-review acceptance passed, fresh premerge27SUCCESS/10conditional workflowSKIP.
+
+Actual shared gate returned inactive before mutation. Shared HEAD0259/production branch/trackedclean and remoteM/tree/ancestry/intent-only relation were asserted. Normal fast-forward updated /app to exactM. All466 preexisting untracked paths were saved privately and preserved, count466 afterward/trackedclean. Configured cd frontend && yarn build with exact public origin and no bytecode passed exit0 in69.329s,21:53:42.903014 ->21:54:52.231901UTC. Full217462-byte sanitized actual adapter log recovered byte-exactly to D, SHA2563aef5e81d4c1a56b40ace4d1d1e2f943865ecbfd30cdd7ca584491241bfbaae7. Exact reviewed runtime identity, reproducibility proof-file hash/summary and metadata verified; intent SHA25634552a2ecdbb374bebba04037ede4011b0bd248f942e7598a9c9b51b28fde18d. Both actual package boundaries passed. This shared rehearsal does not prove unknown Cloud outer argv/snapshot ordering; actual Cloud/deployed evidence still required.
+
+Only after successful rehearsal, official prepare returned exit0/stderr0 at21:58:06.376762UTC, actor codex-SALLA-STATEMENT-SOURCE-APPROVAL-2222-20261130. Own new protocol5 lease binds sourceA22dd/deploymentM e1dd/runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc. Full prepare stdout696947bytes SHA256d8152b78bf91b186d2c15b20656ddb05821295dde1f5c43153b64aaffb794e88 retained server-side; summary on D. No prior/foreign lease reused or cleared. No follow-up publication started, further source approval or refresh. Production runtime changed by follow-up NO; phase1 remains completed/verified3/closed. Unrelated source/files/settings preserved; authorized WhatsApp chat knows M and shared release window.
+
+Next safe action: fresh own prepublish immediately before one authorized Republish action; if UI presents a final Publish changes modal, run fresh prepublish again immediately before that final action. Observe newer explicit green platform finish and preserve screenshot/deployment ID. Run unchanged official verify3 once for this own lease, retain full output/exit/hash and require actual inactive. Then use guarded owner UI for remaining existing Salla source approvals and explicit normal report refresh; compare the same acceptance case and fresh report cohort. Never repeat completed2216/foreign2218 publishes or financial confirmation/refund/bank actions.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-MERGED-2222 -->
 ## Current checkpoint: PR2222 merged normally with exact frozen B tree
 
