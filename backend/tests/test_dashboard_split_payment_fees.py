@@ -80,21 +80,23 @@ async def test_verified_split_prices_external_transactions_without_changing_sale
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("rail", ["mada", "credit_card", "stc_pay"])
-async def test_wallet_prices_only_the_external_rail_using_its_saved_tariff(rail):
+@pytest.mark.parametrize("rail", ["mada", "credit_card", "stc_pay", "tabby", "tamara"])
+@pytest.mark.parametrize("mode", ["legacy_settings", "mz2_policies"])
+async def test_wallet_prices_only_the_external_rail_using_its_saved_tariff(rail, mode):
     order = split_order("wallet")
     raw = order["raw_by_source"]["salla_direct"]
     order["payment_method"] = raw["payment_method"] = rail
     raw["payment_methods"][0].update(payment_method=rail, provider=None)
-    context = fee_context()
+    provider = rail if rail in {"tabby", "tamara"} else "salla"
+    context = fee_context(source_mode=mode)
     context["policies"] = [policy(
-        id="dated-" + rail, provider="salla", payment_method=rail, event_type="capture",
+        id="dated-" + rail, provider=provider, payment_method=rail, event_type="capture",
         components=[{"id": "processing", "percentage": "2", "fixed_amount": "1",
                      "vat_treatment": "exclusive", "vat_rate": "15",
                      "refund_fee_treatment": "retain"}],
-    )]
-
-    result = await dashboard_fee_breakdown([order], [], context)
+    )] if mode == "mz2_policies" else []
+    settings = [{"name": rail, "commission_percent": 2, "fixed_fee": 1, "vat_percent": 15}]
+    result = await dashboard_fee_breakdown([order], settings, context)
     assert result["payment_fees_complete"], result["fee_review_reasons"]
     row, = result["payment_breakdown"]
     # Apply the tariff to the external 145.86 SAR and charge one fixed fee.

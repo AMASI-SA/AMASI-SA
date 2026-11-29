@@ -22,7 +22,7 @@ from provider_fee_sources import bind_statement_plan, load_statement_plans
 from operational_provider_statement_fees import statement_average_projection
 from provider_fee_weekly_sources import load_weekly_statement_averages, load_weekly_fee_source_state
 from provider_fee_statement_actual_sources import load_operational_statement_fee_index
-from dashboard_split_payment_fees import estimate_split_fees, split_reference_conflicts, internal_wallet_paid_sar
+from dashboard_split_payment_fees import estimate_split_fees, external_wallet_tenders, split_reference_conflicts, internal_wallet_paid_sar
 
 BASIS = "actual_statement_then_dated_provider_policy_then_legacy_settings"
 AVERAGE_BASIS = "actual_statement_then_dated_provider_policy_then_weekly_statement_average_then_operational_balance_average_then_legacy_settings"
@@ -744,6 +744,27 @@ def _legacy_terms_valid(method, settings):
     return 0 <= rate <= 100 and 0 <= vat <= 100 and fixed >= 0 and fixed == fixed.quantize(Decimal(".01"))
 
 
+def _saved_wallet_fees(order, context, settings):
+    legs = external_wallet_tenders(order, context)
+    if legs is None:
+        return None
+    net = vat = Decimal(0)
+    for leg in legs:
+        method = leg["method"]
+        if not _legacy_terms_valid(method, settings):
+            raise ValueError("payment_method_unconfigured")
+        amount = float(leg["amount"])
+        parsed = {
+            "payment_methods": [{"name": method, "orders_count": 1, "total_sales": amount}],
+            "orders_individual": [{"payment_method": method, "total_amount": amount}],
+            "shipping_companies": [],
+        }
+        row, = match_settings(parsed, settings, [])["payment_breakdown"]
+        net += Decimal(str(row["base_commission"]))
+        vat += Decimal(str(row["vat_amount"]))
+    return net, vat, "legacy_settings_split_tenders"
+
+
 async def dashboard_fee_breakdown(orders, settings, context=None):
     """Numeric known amounts plus explicit completeness; consumers mask unknowns."""
     priced = [{**order, "payment_method": _method(order)} for order in orders]
@@ -783,6 +804,9 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
                 "reason_code": reason, "evidence_state": "review_required"})
 
     budget = CPUWorkBudget(COST_PROFIT_BUDGET_MS)
+    # Invalid unused legacy rows cannot poison a complete actual/dated scope.
+    safe_settings = [row for row in settings if isinstance(row, dict) and isinstance(row.get("name"), str)
+                     and _legacy_terms_valid(row["name"], [row])]
     for order in priced:
         await budget.checkpoint()
         name = order["payment_method"]
@@ -792,6 +816,8 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             round(prior_wallet + wallet, 2) if prior_wallet is not None and wallet is not None else None)
         try:
             result = _override(order, context)
+            if result is None:
+                result = _saved_wallet_fees(order, context, safe_settings)
         except (ValueError, TypeError, KeyError, ArithmeticError) as error:
             reason = str(error)
             reason = reason if isinstance(error, ValueError) and reason.replace("_", "").isalnum() and reason.isascii() else "provider_fee_source_incomplete"
@@ -812,9 +838,6 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
     for item in legacy:
         legacy_by_method.setdefault(item["payment_method"], []).append(item)
     legacy_parsed = await orders_to_parsed_cooperative(legacy)
-    # Invalid unused legacy rows cannot poison a complete actual/dated scope.
-    safe_settings = [row for row in settings if isinstance(row, dict) and isinstance(row.get("name"), str)
-                     and _legacy_terms_valid(row["name"], [row])]
     legacy_rows = {row["name"]: row for row in match_settings(legacy_parsed, safe_settings, [])["payment_breakdown"]}
     output = []
     for group in parsed["payment_methods"]:

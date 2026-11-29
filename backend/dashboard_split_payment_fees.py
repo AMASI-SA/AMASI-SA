@@ -234,6 +234,18 @@ fees remain valid, while the caller can withhold only transfer/cash totals.
                       if leg["method"] == "customer_wallet"), Decimal(0)))
 
 
+def external_wallet_tenders(order, context):
+    """Supply verified chargeable legs to the saved-settings calculator."""
+    raw = _raw(order)
+    methods = raw.get("payment_methods")
+    if not isinstance(methods, list) or len(methods) < 2 or not any(_is_wallet(row) for row in methods):
+        return None
+    basis = _split_basis(order, raw, context or {})
+    if basis is None:
+        raise ValueError("provider_split_payment_review_required")
+    return [leg for leg in basis[0] if leg["method"] != "customer_wallet"]
+
+
 def estimate_split_fees(order, raw, context):
     """Price each external transaction with its saved, unchanged capture tariff."""
     basis = _split_basis(order, raw, context)
