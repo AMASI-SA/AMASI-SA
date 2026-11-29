@@ -38,6 +38,19 @@ test("confirmation forwards only the exact reviewed decision body and never refr
     expect(http.get).not.toHaveBeenCalled();
 });
 
+test("payment-proof approval posts the scoped JSON once without refreshing balances or posting a ledger confirmation", async () => {
+    const body = { request_id: "synthetic-request", expected_session_scope: "owner-period",
+        expected_started_at: "2026-11-01T00:00:00Z", preview_hash: "synthetic-preview" };
+    const config = { signal: new AbortController().signal };
+    const review = { payment_proof_approval: { approved: true, required: true } };
+    http.post.mockResolvedValue({ data: review });
+    await expect(api.approveProviderStatementPaymentProof("statement/one", body, config)).resolves.toBe(review);
+    expect(http.post).toHaveBeenCalledTimes(1);
+    expect(http.post).toHaveBeenCalledWith("/operational-balances/provider-statements/statement%2Fone/approve-payment-proof",
+        body, { timeout: 30000, ...config });
+    expect(http.get).not.toHaveBeenCalled();
+});
+
 test("saved original list uses one bounded cancellable GET", async () => {
     const config = { signal: new AbortController().signal };
     await api.providerStatementSavedFiles(config);

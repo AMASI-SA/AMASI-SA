@@ -26,6 +26,8 @@ on:
       - "backend/tests/test_dashboard_split_payment_fees.py"
       - "backend/tests/test_dashboard_split_payment_cash_basis.py"
       - "backend/tests/test_dashboard_operational_statement_fees.py"
+      - "backend/tests/test_dashboard_statement_payment_fees.py"
+      - "backend/operational_statement_payment*.py"
       - "backend/tests/test_provider_fee_statement_actual_sources.py"
       - "backend/tests/test_provider_fee_weekly_average.py"
       - "backend/tests/test_provider_fee_weekly_sources.py"
@@ -98,6 +100,7 @@ jobs:
           python -m pytest --noconftest
           tests/test_dashboard_weekly_payment_fees.py
           tests/test_dashboard_operational_statement_fees.py
+          tests/test_dashboard_statement_payment_fees.py
           tests/test_provider_fee_statement_actual_sources.py
           tests/test_provider_fee_weekly_average.py
           tests/test_provider_fee_weekly_sources.py

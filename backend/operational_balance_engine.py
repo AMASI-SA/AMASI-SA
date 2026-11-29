@@ -244,6 +244,8 @@ def reconcile(state, sources, as_of):
     now, start = instant(as_of), instant(state["started_at"])
     if now < start:
         raise ValueError("as_of_before_start")
+    from operational_statement_payment import with_statement_payments
+    sources = with_statement_payments(result, sources, as_of)
     engine = result.setdefault("engine", {})
     if sources.get("supplier_invoice_actors"):
         engine.setdefault("supplier_invoice_actors", {}).update(sources["supplier_invoice_actors"])
@@ -527,6 +529,9 @@ def reconcile(state, sources, as_of):
         if key.startswith('receipt:'):
             receipts_by_item.setdefault((value['order_id'], value['item_id']), {})[key] = value
     reference_owners = split_reference_owners(facts)
+    from operational_statement_payment_engine import apply_statement_payment, context as statement_payment_context
+    statement_context = statement_payment_context(result) if any(
+        (order.get('payment') or {}).get('statement_basis') for order in sources.get('orders', [])) else None
     # Recognize the base before projecting a later delivery. That delivery owns
     # COD and its commission; it must not create a second base-shipping fact.
     from operational_completed_shipping import apply_deferred_events
@@ -835,6 +840,10 @@ def reconcile(state, sources, as_of):
                             and (key == service_key or key.startswith(service_key + ":"))) or key == "cod:" + oid:
                         obligations[key] = {**obligation, "expected": "0.00"}
             provider_date_held = False
+            if (not delivery_only and statement_context is not None
+                    and apply_statement_payment(result, order, now, put, issue, statement_context)):
+                versions[oid] = updated.isoformat()
+                continue
             if (not delivery_only and order.get("payment") and
                     apply_split_payment(result, order, now, put, issue, sources.get("fee_policies", []), reference_owners)):
                 versions[oid] = updated.isoformat()
@@ -1004,6 +1013,10 @@ def reconcile(state, sources, as_of):
     for name, mapping in order_maps.items():
         engine[name] = dict(mapping)
     obligations, facts = engine["obligations"], engine["facts"]
+
+    if engine.get('provider_fee_inputs', {}).get('statement_payment_events'):
+        from operational_provider_statement_fees import freeze_statement_fee_events
+        freeze_statement_fee_events(result)
 
     from operational_salary_projection import candidates as salary_candidates, legacy_salary_day_matches
     from operational_salary_start import select_first_day

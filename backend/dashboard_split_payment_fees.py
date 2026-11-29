@@ -11,9 +11,10 @@ from zoneinfo import ZoneInfo
 
 from dashboard_cpu_budget import CPUWorkBudget, COST_PROFIT_BUDGET_MS
 from operational_fee_methods import fee_rail
-from operational_payment_evidence import _instant
+from operational_payment_evidence import _instant, provider_for
 from operational_provider_fees import provider_projection
-from order_currency import _stored_original_total, currency_code, order_total_sar, money_decimal
+from operational_statement_payment import BASIS as STATEMENT_PAYMENT_BASIS, cash as statement_cash
+from order_currency import _stored_original_total, currency_code, order_total_sar, money_decimal, order_amount_to_sar
 
 
 SOURCE = "dated_provider_policy_split_tenders"
@@ -168,6 +169,13 @@ def internal_wallet_paid_sar(order, context):
 Unknown native wallet evidence must not become zero cash. Actual statement
 fees remain valid, while the caller can withhold only transfer/cash totals.
 """
+    accepted = (context or {}).get('operational_statement_fees', {}).get(str(order.get('order_number')))
+    if accepted and accepted.get('available') and accepted.get('recognition_basis') == STATEMENT_PAYMENT_BASIS:
+        try:
+            amount = order_amount_to_sar(statement_payment_basis(order, accepted, context or {}, require_complete=False), order)
+            return float(amount) if amount is not None else None
+        except (ValueError, TypeError, KeyError, ArithmeticError):
+            return None
     raw = _raw(order)
     methods = raw.get("payment_methods")
     if not isinstance(methods, list) or not any(_is_wallet(row) for row in methods):
@@ -180,6 +188,155 @@ fees remain valid, while the caller can withhold only transfer/cash totals.
         return None
     return float(sum((Decimal(leg["amount"]) for leg in basis[0]
                       if leg["method"] == "customer_wallet"), Decimal(0)))
+
+
+def statement_payment_basis(order, accepted, context, *, require_complete=True):
+    """Check actual statement shares against the selected current order.
+
+    No tariff or capture timestamp is required. The frozen owner/order proof
+    supplies provider amounts; only an explicit saved wallet share covers its
+    part of the order, and a changed native monetary tender remains a conflict.
+    """
+    raw = _raw(order)
+    owner, oid = context.get('owner_id'), str(order.get('order_id') or order.get('salla_order_id') or '')
+    number = str(order.get('order_number') or '')
+    currency = currency_code(order.get('original_currency') or order.get('currency'), default='SAR')
+    parts = accepted.get('components')
+    if (not owner or order.get('user_id') != owner or accepted.get('owner_id') != owner
+            or not oid or str(accepted.get('order_id')) != oid or str(raw.get('id') or '') != oid
+            or str(raw.get('reference_id') or raw.get('order_number') or '') != number
+            or accepted.get('native_currency') != currency or not isinstance(parts, list) or not 0 < len(parts) <= 5):
+        raise ValueError('provider_statement_fee_order_conflict')
+    total, wallet = statement_cash(accepted.get('order_total')), statement_cash(accepted.get('wallet_amount'))
+    if total != _stored_original_total(order) or wallet < 0 or wallet and not accepted.get('wallet_proven'):
+        raise ValueError('provider_statement_fee_amount_conflict')
+    providers, refunded = {}, Decimal(0)
+    for part in parts:
+        provider = part.get('provider')
+        if (not part.get('available') or provider in providers or not provider
+                or part.get('native_currency') != currency or str(part.get('order_id')) != oid
+                or part.get('recognition_basis') != STATEMENT_PAYMENT_BASIS
+                or not part.get('statement_payment_proof')
+                or (accepted.get('statement_payment_proofs') or {}).get(provider) != part['statement_payment_proof']):
+            raise ValueError('provider_statement_fee_order_conflict')
+        providers[provider] = statement_cash(part.get('principal_amount'))
+        refunded += statement_cash(part.get('refunded_amount'))
+        if providers[provider] <= 0:
+            raise ValueError('provider_statement_fee_amount_conflict')
+    principal = sum(providers.values(), Decimal(0))
+    if (principal != statement_cash(accepted.get('principal_amount')) or principal + wallet > total
+            or refunded != statement_cash(accepted.get('refunded_amount'))):
+        raise ValueError('provider_statement_fee_amount_conflict')
+    complete = principal + wallet == total
+    if require_complete and not complete:
+        raise ValueError('provider_statement_fee_coverage_incomplete')
+    for field in ('fee_net', 'fee_vat', 'fee_total'):
+        if sum((statement_cash(part.get(field)) for part in parts), Decimal(0)) != statement_cash(accepted.get(field)):
+            raise ValueError('provider_statement_fee_amount_conflict')
+    created = raw.get('created_at') or raw.get('date')
+    if not created or _instant(created) != _instant(accepted.get('order_created_at')):
+        raise ValueError('provider_statement_fee_order_conflict')
+    if _instant(created) > _cutoff(context.get('as_of')):
+        raise ValueError('provider_statement_fee_source_future')
+    payment, actions = raw.get('payment') or {}, raw.get('payment_actions') or {}
+    if not isinstance(payment, dict) or not isinstance(actions, dict):
+        raise ValueError('provider_statement_fee_order_conflict')
+
+    def amount(value):
+        if isinstance(value, dict) and currency_code(value.get('currency'), default=currency) != currency:
+            raise ValueError('provider_statement_fee_currency_conflict')
+        value = money_decimal(value)
+        if value is None or value < 0:
+            raise ValueError('provider_statement_fee_amount_conflict')
+        return statement_cash(value)
+
+    for container in (raw, payment):
+        if container.get('currency') is not None and currency_code(container['currency']) != currency:
+            raise ValueError('provider_statement_fee_currency_conflict')
+    for value in ((raw.get('amounts') or {}).get('total') if isinstance(raw.get('amounts'), dict) else None,
+                  raw.get('total'), raw.get('total_amount')):
+        if value is not None and amount(value) != total:
+            raise ValueError('provider_statement_fee_amount_conflict')
+    methods = raw.get('payment_methods') or []
+    if not isinstance(methods, list) or len(methods) > 100 or any(not isinstance(row, dict) for row in methods):
+        raise ValueError('provider_statement_fee_order_conflict')
+    tenders, references, current = {}, {}, {}
+    for row in methods:
+        if row.get('amount') is None:
+            continue
+        route = 'customer_wallet' if _is_wallet(row) else provider_for(row.get('payment_method')) or (
+            'salla' if fee_rail(row.get('payment_method')) else None)
+        if route not in {*providers, 'customer_wallet'} and complete:
+            raise ValueError('provider_statement_fee_provider_conflict')
+        value = amount(row['amount'])
+        if row.get('currency') is not None and currency_code(row['currency']) != currency:
+            raise ValueError('provider_statement_fee_currency_conflict')
+        reference = row.get('transaction_reference')
+        reference = str(reference) if reference not in (None, '') else None
+        identity = reference or ('unreferenced:' + str(len(tenders)))
+        if identity in tenders and tenders[identity] != (route, value):
+            raise ValueError('provider_statement_fee_amount_conflict')
+        tenders[identity] = route, value
+        if reference:
+            references[reference] = route
+    for route, value in tenders.values():
+        current[route] = current.get(route, Decimal(0)) + value
+    expected = {**providers, **({'customer_wallet': wallet} if wallet else {})}
+    if current and (current != expected if complete else any(
+            route in current and current[route] != value for route, value in expected.items())):
+        raise ValueError('provider_statement_fee_amount_conflict')
+    if sum(current.values(), Decimal(0)) > total:
+        raise ValueError('provider_statement_fee_amount_conflict')
+    captures = payment.get('captures') or []
+    if not isinstance(captures, list) or len(captures) > 100:
+        raise ValueError('provider_statement_fee_capture_basis_changed')
+    observed = {}
+    for row in captures:
+        if not isinstance(row, dict) or not row.get('id'):
+            raise ValueError('provider_statement_fee_capture_basis_changed')
+        reference = str(row['id'])
+        route = row.get('provider') or references.get(reference) or (next(iter(providers)) if len(providers) == 1 else None)
+        value = amount(row.get('amount'))
+        if (route not in providers and complete
+                or reference in observed and observed[reference] != (route, value)):
+            raise ValueError('provider_statement_fee_capture_basis_changed')
+        observed[reference] = route, value
+    if observed and any(sum((value for route, value in observed.values() if route == provider), Decimal(0)) > value
+                        for provider, value in providers.items()):
+        raise ValueError('provider_statement_fee_capture_basis_changed')
+    refund_action = actions.get('refund_action') or {}
+    if not isinstance(refund_action, dict):
+        raise ValueError('provider_statement_fee_refund_basis_changed')
+    observations = [amount(order.get('actual_refund_amount', 0)) + amount(order.get('actual_partial_refund_amount', 0))]
+    observations.extend(amount(value) for value in (payment.get('refunded'), payment.get('refunded_amount'),
+        raw.get('refunded_amount'), refund_action.get('refund_amount')) if value is not None)
+    executed = {}
+    native = refund_action.get('refunded_transactions') or []
+    refunds = payment.get('refunds') or []
+    if not isinstance(native, list) or not isinstance(refunds, list) or len(native) + len(refunds) > 200:
+        raise ValueError('provider_statement_fee_refund_basis_changed')
+    for row in [*native, *refunds]:
+        if (not isinstance(row, dict) or not row.get('id')
+                or row.get('status') not in {'executed', 'settled', 'Refund Executed', 'Settled'}):
+            raise ValueError('provider_statement_fee_refund_basis_changed')
+        reference, value = str(row['id']), amount(row.get('amount'))
+        if row.get('currency') is not None and currency_code(row['currency']) != currency:
+            raise ValueError('provider_statement_fee_currency_conflict')
+        if reference in executed and executed[reference] != value:
+            raise ValueError('provider_statement_fee_refund_basis_changed')
+        executed[reference] = value
+    if executed:
+        if set(executed) != set(accepted.get('refund_references') or []):
+            raise ValueError('provider_statement_fee_refund_basis_changed')
+        observations.append(sum(executed.values(), Decimal(0)))
+    if any(value > 0 and value != refunded for value in observations):
+        raise ValueError('provider_statement_fee_refund_basis_changed')
+    status = raw.get('status') or order.get('order_status')
+    status = status.get('slug') or status.get('name') if isinstance(status, dict) else status
+    cancelled = amount(order.get('actual_canceled_amount', 0)) or amount(payment.get('cancelled', 0)) or payment.get('cancellations')
+    if (cancelled or status in {'cancelled', 'canceled', 'ملغي', 'ملغى', 'refunded', 'restored', 'مسترجع'}) and refunded != principal:
+        raise ValueError('provider_statement_fee_refund_basis_changed')
+    return wallet
 
 
 def estimate_split_fees(order, raw, context):

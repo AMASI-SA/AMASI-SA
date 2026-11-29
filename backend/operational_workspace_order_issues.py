@@ -102,6 +102,10 @@ def known_evidence(state, kind, party, oid):
         if (delivery.get("party_type"), delivery.get("party_id"), delivery.get("order_id")) == (kind, party, oid):
             return "سبق أن ثبت توصيل الطلب مع هذه الجهة في سجل التوصيل."
     if kind == "provider":
+        from operational_statement_payment import statement_record
+        proof = statement_record(state, oid, party)
+        if proof:
+            return 'أصل المدفوع المثبت بكشف المنصة: ' + proof['amount'] + ' ' + proof['currency']
         fact = (engine.get("facts") or {}).get("provider_order_balance:" + oid) or {}
         if ((fact.get("provider"), str(fact.get("order_id")), fact.get("owner_id")) == (party, oid, state["owner_id"])
                 and fact.get("paid") is not None and fact.get("currency")):

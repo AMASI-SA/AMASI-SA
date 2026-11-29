@@ -6,6 +6,8 @@ manual projection only when its source, reference, order and amount agree.
 """
 from decimal import Decimal, InvalidOperation
 
+from operational_statement_payment import PREFIX as STATEMENT_PREFIX, statement_record
+
 
 ZERO = Decimal("0.00")
 
@@ -63,6 +65,15 @@ principal covering this immutable receipt's non-overlapping paid boundary.
                     order_id, identity, amount):
                 raise ValueError("customer_collection_evidence_conflict")
             return key
+        statement = statement_record(state, order_id, identity)
+        if (statement is not None and statement.get("currency") == case["currency"]
+                and case.get("id") is not None
+                and case["id"] in statement.get("matched_customer_collection_ids", [])):
+            # The statement reconciliation approved this existing receipt's
+            # interval. Its case ID is an alias to proved principal, never a
+            # fabricated provider transaction reference. collection_match
+            # still verifies the recognized claim and cumulative boundary.
+            return STATEMENT_PREFIX + order_id + ":" + identity
         page_key = "provider_order_balance:" + order_id
         page = facts.get(page_key) or {}
         original = case.get("original_reference")
@@ -107,16 +118,29 @@ def provider_recognition(state, order_id, provider, currency="SAR"):
     if provider in split_fact.get("booked_providers", []) and split.get("currency") == currency:
         split_paid = sum((_amount(leg["amount"]) for leg in split.get("tenders", [])
                           if leg.get("provider") == provider), ZERO)
-    gross = max(capture_total, page_paid, split_paid)
+    statement = statement_record(state, order_id, provider)
+    if statement is not None and statement.get("currency") != currency:
+        statement = None
+    # Statement principal is an explicit provider share. A cumulative page
+    # may attribute the whole order to that provider; it cannot inflate the
+    # share or absorb another provider's/customer-wallet money.
+    gross = (max(capture_total, split_paid, _amount(statement["amount"])) if statement
+             else max(capture_total, page_paid, split_paid))
     refunded = sum((_amount(fact["amount"]) for key, fact in facts.items()
         if key.startswith("refund:" + provider + ":") and isinstance(fact, dict)
         and str(fact.get("order_id")) == order_id), ZERO)
+    if statement:
+        refunded = max(refunded, _amount(statement.get("refunded_amount", "0.00")))
     keys = {"provider:" + order_id, "provider:" + order_id + ":" + provider}
-    claims = [claim for key, claim in engine.get("obligations", {}).items() if key in keys
+    if statement:
+        keys.add(statement["obligation_id"])
+    claims = [(key, claim) for key, claim in engine.get("obligations", {}).items() if key in keys
               and (claim.get("party_type"), claim.get("party_id"), claim.get("currency")) == ("provider", provider, currency)]
     if len(claims) != 1 or gross <= ZERO or refunded > gross:
         return None
-    claim = claims[0]
+    identity, claim = claims[0]
+    if statement and identity != statement["obligation_id"]:
+        return None
     if (claim.get("incomplete") or claim.get("direction") != "receivable"
             or _amount(claim.get("confirmed")) != gross - refunded):
         return None
