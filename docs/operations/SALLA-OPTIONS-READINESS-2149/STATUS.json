@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T22:02:12.261127+00:00",
+  "recorded_at_utc": "2026-11-29T22:31:26.035812+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "not_deployment_input": true,
@@ -286,26 +286,83 @@
     "Salla Partners read-scope request remains under review; merchant reconnect deferred until actual approval.",
     "Shipping/address availability and transaction activation remain separate gates; no real order/customer send or financial mutation performed.",
     "Current platform UI exposes newer green Deployment finished, not literal Deployment Succeeded. View Logs exposes runtime logs, not a complete Cloud Build transcript; no invented argv/snapshot-order evidence.",
-    "Private receipt159 native accepted at691; final compiled gate and merge/component-only installation pending. Staging only, existing4cb worker/config unchanged."
+    "Private receipt component159 is installed/verified locally; WhatsApp bank-intake/transaction flags remain OFF. General bank-layout/real-receipt accuracy and owner UAT remain unverified."
   ],
   "unrelated_preserved": "457 existing untracked paths at rehearsal start.2 ignored bytecode files/120563bytes preserved on server only by bounded rename; no deletion/raw bytecode export. No other lease touched.",
-  "next_safe_action": "Wait for exact691 full gates, recheck head/base/merge state, normal tested PR160 merge, fresh original no-apply preflight then authorized component-only --apply. No base-worker update, flag enablement, real customer or financial action. Completed Mezan payment phase must not be republished or reapproved.",
+  "next_safe_action": "Do not rerun component first-install or completed Mezan payment publication. Resume broader2149 read-only credential/TTL/OAuth/shipping/address/native-overlay readiness before optional transaction/bank activation or controlled owner UAT.",
   "completed_phase": "VERIFIED_AND_APPROVED_PAYMENT_HISTORY",
   "phase_complete": true,
-  "broader_issue_remains_open": "Salla review/shipping/address and independent private receipt work are not closed by this completed payment phase.",
+  "broader_issue_remains_open": "Salla shipping/address, remaining private integration/transaction activation and owner UAT remain open; standalone receipt component159 is installed/verified.",
   "production_change_evidence": "One platform publication97330a03, newer green Deployment finished Nov30 12:08AM; official matching source/runtime/frontend verify3 then active:false; owner-only local four-method approval and fresh server readback. Current UI literal wording/Cloud transcript limitations remain recorded in PUBLISH-RESULT.json.",
   "private_receipt_continuation": {
-    "task": "CSA-PRIVATE-BANK-IMAGE-159",
-    "recorded_at_utc": "2026-11-29T22:02:12.261127+00:00",
-    "source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
-    "branch": "codex/private-bank-image-159-20261129",
-    "pr": 160,
-    "native_workflow": {
-      "run_id": 46314072224,
-      "job_id": 141506804176,
-      "conclusion": "success",
-      "native_cases_passed": 9,
-      "component_artifact_id": 15330719568
+    "task_id": "CSA-PRIVATE-BANK-IMAGE-159",
+    "status": "VERIFIED",
+    "recorded_at_utc": "2026-11-29T22:31:26.029464+00:00",
+    "component_source_branch": "codex/private-bank-image-159-20261129",
+    "accepted_component_source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
+    "source_pr": 160,
+    "source_merge_git_sha": "b7aa7e281555a532156b17e714538f43afb171f1",
+    "all11_actual_ready_event_workflows_passed": true,
+    "native_workflow_run": 46314072224,
+    "compiled_workflow_run": 46314072159,
+    "proof_branch": "codex/private-bank-image-proof-169-20261130",
+    "proof_checkpoint_sha": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+    "proof_pr": 170,
+    "proof_pr_merge": {
+      "headRefOid": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+      "mergeCommit": {
+        "oid": "87ca7c110c8082aba7f9458c7ceea5761e4b20a9"
+      },
+      "mergedAt": "2026-11-29T22:30:08Z",
+      "number": 170,
+      "state": "MERGED",
+      "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/170",
+      "merged_tree_equals_proof_head": true,
+      "docs_only_changed_paths": 22,
+      "accepted_component_source_preserved": "691e9f123605314d6511eaca650df201803c8557",
+      "current_base_worker_preserved": "4cb406780cdc5b73b30d3f9de38d47550795096e"
+    },
+    "proof_current_head_ci": {
+      "docs_proof_source": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+      "actual_ready_event_workflows": [
+        {
+          "conclusion": "success",
+          "createdAt": "2026-11-29T22:28:51Z",
+          "databaseId": 46317999833,
+          "headSha": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+          "status": "completed",
+          "workflowName": "Persistent Preview audit unit checks"
+        },
+        {
+          "conclusion": "success",
+          "createdAt": "2026-11-29T22:28:51Z",
+          "databaseId": 46317999792,
+          "headSha": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+          "status": "completed",
+          "workflowName": "Preview configuration checks"
+        },
+        {
+          "conclusion": "success",
+          "createdAt": "2026-11-29T22:28:51Z",
+          "databaseId": 46317999791,
+          "headSha": "e96372fa88b594598e1b725fdfd3f93d0ecbbbfe",
+          "status": "completed",
+          "workflowName": "Synthetic local intent routing"
+        }
+      ],
+      "offline_log_summary": [
+        "router\tRun complete offline contracts including dialogue and Linux runtime\t2026-11-29T22:29:33.3591208Z Ran 1055 tests in 4.110s",
+        "router\tRun complete offline contracts including dialogue and Linux runtime\t2026-11-29T22:29:33.3591411Z OK",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:35.3051901Z Ran 115 tests in 1.697s",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:35.3052120Z OK (skipped=5)",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:36.4390119Z Ran 12 tests in 0.931s",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:36.4590393Z OK",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:36.6751036Z Ran 14 tests in 0.219s",
+        "router\tCheck independent deployment and localization unit contracts\t2026-11-29T22:29:36.6751840Z OK (skipped=1)"
+      ],
+      "component_runtime_source_remains": "691e9f123605314d6511eaca650df201803c8557",
+      "all_current_docs_gates_success": true,
+      "native_component_not_reexported": true
     },
     "independent_ci_pins": {
       "archive_sha256": "64c4178197bcca80a066ad3be1c174f531b46222146a12de193f6c95fcfd67db",
@@ -316,39 +373,86 @@
       "job_id": 141506804176,
       "artifact_id": 15330719568
     },
-    "portable_artifact_verification": "Original CLI verify passed; all5 component members byte-match reviewed Git source.",
     "durable_private_release": {
       "tag": "private-bank-image-691e9f123605",
-      "draft": true,
       "target": "691e9f123605314d6511eaca650df201803c8557",
-      "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/releases/tag/untagged-a2d21c906d834c124145"
+      "draft": false,
+      "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/releases/tag/private-bank-image-691e9f123605",
+      "assets": 13,
+      "original_assets_preserved": true,
+      "new_verified_operational_assets": [
+        "all-current-head-ci-passed.json",
+        "merge-160-proof.json",
+        "fresh-host-before-apply.json",
+        "component-install-original-cli.json",
+        "independent-host-install-verification.json"
+      ],
+      "base_worker_latest_not_changed": true
     },
-    "host": {
-      "authenticated_expected_host": true,
-      "strict_existing_host_key_trust": true,
-      "worker_source_before": "4cb406780cdc5b73b30d3f9de38d47550795096e",
-      "service_active_before": true,
-      "engine_pins_match_tested": true,
-      "container_count_before": 11,
-      "private_staging_path": "/root/mezan-private-bank-image-releases/691e9f123605314d6511eaca650df201803c8557",
-      "host_storage_staged": true,
-      "runtime_or_worker_config_changed": false,
-      "component_installed": false,
-      "purpose_key_created": false,
-      "no_apply_result": {
-        "host_changed": false,
-        "purpose_key_will_be_created": true,
-        "ready_to_install": true,
+    "single_original_cli_install": {
+      "apply_exit": 0,
+      "independent_post_install_readback_pending": true,
+      "new_component_and_absent_purpose_key_created": true,
+      "original_installer_result": {
+        "accepted_archive_sha256": "64c4178197bcca80a066ad3be1c174f531b46222146a12de193f6c95fcfd67db",
+        "accepted_receipt_sha256": "de65e0fc536bedad3c0dcd8cac1e39c33f22c93a2924e7d7e0b11ce520fdb89d",
+        "customer_or_financial_action": false,
+        "feature_flags_changed": false,
+        "private_network": true,
+        "schema": "private_bank_image_component_v1",
         "source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
-        "worker_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
-        "staging_only": true,
-        "worker_and_config_unchanged": true,
-        "component_installed": false
-      }
+        "state": "ready",
+        "synthetic_probe_passed": true,
+        "worker_unchanged": true
+      },
+      "recorded_at_utc": "2026-11-29T22:24:49.052046+00:00"
     },
-    "ci_limits": "Final ordinary compiled build-and-accept gate is still running at the last snapshot; no merge/install before every required current-head gate passes.",
-    "source_freeze": "Do not commit source/docs onto accepted691 while CI/receipt binding is in use. Current source STATUS records REVIEW; live progress is in issue159/2200 and this evidence branch. Final documentation follows without relabeling artifacts.",
-    "next": "Wait for exact691 full gates, recheck head/base/merge state, normal tested PR160 merge, fresh original no-apply preflight then authorized component-only --apply. No base-worker update, flag enablement, real customer or financial action.",
-    "mezan_phase": "Payment-history phase already published/verify3/closed and four methods approved; never republish it."
+    "independent_host_readback": {
+      "accepted_receipt_sha256": "de65e0fc536bedad3c0dcd8cac1e39c33f22c93a2924e7d7e0b11ce520fdb89d",
+      "all11_existing_container_identities_unchanged": true,
+      "base_worker_or_config_or_flags_changed": false,
+      "component_runtime_changed": true,
+      "component_source_git_sha": "691e9f123605314d6511eaca650df201803c8557",
+      "config_sha256": "387ead9273a9a1e5055c704ce942b363f7a719758d385cc0cb45f41e26c5abeb",
+      "container_identity_sha256": "a2570dba6c4620aa191105a5e0566477b4b87431ccf2d9ee720836fd315e888b",
+      "cpu_quota_percent": 50,
+      "current_worker_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+      "dynamic_user": true,
+      "independent_signed_synthetic_probe_passed": true,
+      "installation_journal_state": "ready",
+      "installed_runtime_members": {
+        "ai/private_bank_image_processor.py": "f5d8d62e166864585bdd342b1987d76dec84d8fc1d31bd78336bfa7f45b5f2a8",
+        "deploy/persistent/mezan-private-bank-image.service": "67e39908f1ff4a97e5de7eb3c6e420b8efda2ab76abcec31c842ec5e5b2bfea0",
+        "deploy/persistent/mezan-private-bank-image.socket": "9ca5cfa0bea603b61298807319e21e27941d7b3bbc2859b3caa36c0bbf637f24"
+      },
+      "ipv4_egress_routes_absent": true,
+      "live_whatsapp_bank_intake_activated": false,
+      "memory_max_bytes": 536870912,
+      "memory_swap_max_bytes": 0,
+      "network_namespace_isolated": true,
+      "new_purpose_key_permissions_verified": true,
+      "real_bank_layout_accuracy_or_owner_uat_certified": false,
+      "real_receipt_or_customer_or_model_or_provider_or_financial_action": false,
+      "recorded_at_utc": "2026-11-29T22:25:51.169460+00:00",
+      "runtime_logs_disabled": true,
+      "runtime_overrides_absent": true,
+      "service_active": true,
+      "socket_enabled_active_loopback_only": true,
+      "synthetic_observation_sha256": "2624cda2c604a3bc998cb79567bceeb1b3e4dfe889dce8b1234cbefab2b91eaa",
+      "task_id": "CSA-PRIVATE-BANK-IMAGE-159",
+      "tasks_max": 16,
+      "tested_engine_pins_match": true,
+      "transaction_flags_effectively_off": true,
+      "verified": true,
+      "worker_pid_unchanged": true,
+      "worker_unit_sha256": "af06476d134f87281aae0b877b1a02163cf71452bfc00dfd455d91ff0c7219dd"
+    },
+    "host_runtime_changed": "yes, standalone component and previously absent purpose key only; baseworker/config/flags/11container identities unchanged",
+    "mezan_runtime_changed_by_this_component_step": false,
+    "live_whatsapp_bank_intake_activated": false,
+    "general_bank_layout_real_receipt_or_owner_uat_certified": false,
+    "source_and_original_artifacts_relabelled": false,
+    "next_safe_action": "Do not rerun component first-install or completed Mezan payment publication. Resume broader2149 read-only credential/TTL/OAuth/shipping/address/native-overlay readiness before optional transaction/bank activation or controlled owner UAT.",
+    "superseded_cli_rollup_correction": "Prior2skips were superseded Draft rows; all11 fresh Ready workflows including inbox/audit actually succeeded."
   }
 }
