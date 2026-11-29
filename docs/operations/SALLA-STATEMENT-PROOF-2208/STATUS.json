@@ -1,9 +1,12 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
   "status": "REVIEW",
-  "pull_request": "pending fresh PR; previous PR2209 is superseded Draft",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2212",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
-  "branch": "codex/salla-statement-proof-2208-a5de-20261129",
+  "branch": "codex/salla-statement-proof-2208-a5de-evidence",
+  "source_branch": "codex/salla-statement-proof-2208-a5de-20261129",
+  "evidence_only": true,
+  "do_not_deploy_evidence_branch": "This branch updates operational evidence after frozen A/B. Deploy only reviewed B or its verified tree-equivalent Production merge, never this evidence branch.",
   "base_commit": "a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4",
   "scope": "Retain canonical routing and remaining-payment proof in the existing read-only statement source projection. No financial matching relaxation.",
   "authorization": "Owner's statement report steers the ongoing task previously authorized to continue, merge and publish. Continue this demonstrated correction through reviewed V5 release. No live statement confirmation, provider sync or financial action is authorized.",
@@ -12,7 +15,7 @@
     "intent_b": "93d365ceda96c57940103af282462b4c6b5d17cb",
     "source_branch": "codex/salla-statement-proof-2208-20261129",
     "evidence_checkpoint": "0e625f08dabcd1b0609af41e2fa32bd15e0f8842",
-    "reason": "Production advanced through PR2211 during final preflight. Merge stopped before API call. Preserve old frozen A/B unchanged and never deploy that superseded candidate.",
+    "reason": "Production advanced through PR2211 during final preflight. Merge stopped before API call. Preserve old frozen A/B unchanged and never deploy that superseded candidate. PR2209 is closed unmerged, replaced by2212.",
     "previous_ci": "24 successful checks and6 conditional skips; exact old-B artifact proved8169 backend and111 demand-read cases, including10 new regressions. Historical evidence only."
   },
   "new_base_preservation": "Fresh branch from canonical a5de carries only source commits b355 and2cb as new commits53e54cc3ee68a390615c4c80d38ad5139d6cf147 and341730f3f4073e912a5f62ce6234e33627ff6058. Runtime correction/tests are byte-identical to old A. PR2211 courier/automation/webhook/frontend changes and its base intent are unchanged. A new governed intent must be frozen after fresh validation.",
@@ -55,12 +58,29 @@
       "initial_environment_failure": "First run323pass/1missingfitz. Installed only repo-pinned PyMuPDF/qrcode/Arabic PDF dependencies into owned local test venv; failed permission test independently1pass, then all324pass. No requirement or host/package change."
     },
     "independent_review": "Immutableb355 source reviewed read-only: no material finding, independent focused10pass/exit0. No claim all live unmatched rows fixed.",
-    "ci": "Old candidate CI is historical only. Fresh a5de-based source and its future intent-only B require exact-head CI, including standard-glob projected-read regressions and both clean-clone hosts. Private CSA remains separately blocked."
+    "fresh_integrated_suites": "Exact new source A a5b17adf26b57f099d864f13a9dfa700de382f9b:324 passed exit0 in177.81s across the same eight affected suites.",
+    "fresh_independent_review": "Read-only J a5de to A a5b17: no material finding. Four scoped paths, all14 PR2211 paths and base intent unchanged, runtime/tests identical to previously reviewed source; no intent history J..A. No tests repeated by reviewer.",
+    "ci": "All exact new-A workflows SUCCESS, including readiness46273776508 governed A/B build, official Linux candidate validation and clean worktree. New B4cf checks started; full exact-B checks and both20/24 clean clones pending. Private CSA remains separately blocked."
   },
   "production_changed": false,
   "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
   "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated. Fresh replacement PR must reference both2208 and1006.",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
-  "release_state": "Fresh integrated source requires repeated affected tests and new candidate A freeze. No merge or deployment by this task. Existing intent belongs to canonical a5de and must remain unchanged until the new intent-only B.",
-  "next_safe_action": "Push this new source checkpoint and create replacement Draft PR. Repeat affected suites, freeze a NEW reviewed intent from exact source A, verify all exact-B CI and unchanged canonical base, then use governed merge, actual inactive-guard rehearsal and authorized publication. Recheck shared guard and preserve any other owner's active lease. No live statement confirmation or financial mutation."
+  "release_state": {
+    "protocol_version": 5,
+    "source_a": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+    "source_base_j": "a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4",
+    "intent_b": "4cf1115840ee3cabd59d33af4a86f0f2c84545fe",
+    "intent_only_b_verified_by_official_git_helper": true,
+    "intent_sha256": "cd748fa7f50d43b628020d6bec0c5f414b68b3b11048c1f009678382529fe68d",
+    "runtime_release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+    "candidate_artifact": 15314794338,
+    "candidate_archive_bytes": 454665,
+    "candidate_archive_sha256": "af3c8675130de58de8c6ac38fe9b46a211b1f8967d0565d2e0d6848926e84879",
+    "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
+    "shared_guard_read_only": "After reconnect, actual /app HEAD5fb3a2f646c74126a86354d22ca6f26cb7fec93a, canonical branch, tracked clean and active:false. No /app source change or lease created. Recheck immediately before eventual shared change.",
+    "merge": "not performed",
+    "publication": "not started"
+  },
+  "next_safe_action": "Keep A/B immutable and source branch recoverable. Finish complete exact-B checks and both20/24 clean-clone package/runtime rehearsals. Recheck actual canonical J and actual inactive shared guard, then governed merge/rehearsal/prepare/immediate-prepublish/authorized publish/three-probe verify. Preserve any other owner's active lease. Never deploy evidence branch or superseded old A/B. No live statement confirmation or financial mutation."
 }
