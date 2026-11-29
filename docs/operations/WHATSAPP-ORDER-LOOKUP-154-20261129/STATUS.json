@@ -71,7 +71,7 @@
   "new_candidate": {
     "merged": true,
     "emergent_workspace_updated": true,
-    "adapter_rehearsal": "next; no lease prepared",
+    "adapter_rehearsal": "PASS",
     "lease_created": false,
     "republish_clicked": false,
     "runtime_verified": false,
@@ -82,7 +82,16 @@
     "deployment_git_sha": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
     "actual_app_head": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
     "unrelated_untracked_files_preserved": 453,
-    "untracked_preservation_proof": "/tmp/wa154-preserve-1795977138822013285.json"
+    "untracked_preservation_proof": "/tmp/wa154-preserve-1795977138822013285.json",
+    "adapter_exit": 0,
+    "adapter_seconds": 96.943,
+    "adapter_log": "/tmp/wa154-audit-adapter-1795977330185095128.log",
+    "adapter_log_sha256": "65043b933ef3da5454083308ba302aae0c03f69e87ca22f7a38db63a2a529f85",
+    "materialized_source_exact": true,
+    "materialized_runtime_exact": true,
+    "audit_live_setting_saved_pending_republish": true,
+    "all_three_lookup_live_modes_confirmed_off": true,
+    "preview_task_flags_all_off": true
   },
   "existing_csa": {
     "historical_accepted_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
@@ -100,11 +109,11 @@
   "temporary_private_scratch_cleanup_complete": false,
   "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "next": [
-    "Fresh actual /app guard inactive and fresh canonical M; preserve all unrelated/untracked files, ff-only actual workspace to M",
-    "Run configured actual frontend yarn build adapter without a lease; require exact frozen intent/source/runtime identity",
-    "Controlled audit-only Production setting with all lookup modes OFF, own prepare/immediate prepublish/publish once, newer explicit success and official verify3/inactive",
-    "Inspect sanitized production index-metadata report; then finish separately gated approved indexes/tenant/HMAC/plans/CPU and handset UAT",
-    "Protected temporary connection/key cleanup remains pending prior Windows approval-review rejection; no bypass or cleanup claim"
+    "Fresh actual guard inactive/HEAD/canonical M and final required merge checks; own prepare using actor codex-WHATSAPP-ORDER-LOOKUP-154-20261129-audit-2bd47",
+    "Immediate official prepublish before Republish and any final publish modal; one click, newer explicit platform success, official verify3 then own status inactive",
+    "Inspect only fixed sanitized Production metadata report; audit-only is not tenant/index-readiness/query-plan/CPU proof",
+    "Complete approved tenant/HMAC/index/planner/CPU gates and owner handset UAT before enabling customer lookup",
+    "Never deploy evidence branch, reapply superseded CSA image, clear foreign lease, or bypass prior Windows protected-scratch cleanup review rejection"
   ],
   "intent_b": "6db5b9f2370cc9eb91b122f7e838dec013518a01",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
@@ -137,9 +146,11 @@
     "actual_inactive_status_observed": true
   },
   "production_ui_read_only": {
-    "legacy_stage_live_disabled_confirmed": true,
-    "no_secret_or_flag_saved": true,
-    "actual_attested_sender_and_fixed_owner_parity": "unverified"
+    "historical_legacy_stage_live_disabled_confirmed": true,
+    "audit_only_setting_saved_live_pending_republish": true,
+    "all_three_lookup_modes_live_off_confirmed": true,
+    "actual_attested_sender_and_fixed_owner_parity": "unverified",
+    "no_hmac_or_owner_value_exposed": true
   },
   "editor_recovery": {
     "first_failed_load": "Proxy/extension/content-filter script error; no protection changed",
@@ -148,5 +159,26 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T18:32:48.690867+00:00"
+  "updated_at_utc": "2026-11-29T18:42:44.334733+00:00",
+  "rehearsal_environment_recovery": {
+    "initial_adapter_refused_generated_bytecode": true,
+    "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
+    "first_exit": 1,
+    "first_seconds": 2.604,
+    "cross_device_rename_attempt_failed_before_first_move": true,
+    "preserved_cache_directories": 1,
+    "preserved_bytecode_files": 2,
+    "private_preserved_directory": "/app/.release-preserved/WA154-bytecode-1795977330185095128",
+    "bytes_and_modes_preserved": true,
+    "guard_unchanged": true
+  },
+  "preview_flag_setup": {
+    "all_four_task_flags_off": true,
+    "three_missing_names_added": true,
+    "unrelated_configuration_preserved": true,
+    "protected_before_file_directory": "/app/.release-preserved/WA154-preview-flags-1795977453855307282",
+    "platform_secrets_ui_discovered_new_names": true
+  },
+  "production_runtime_changed_by_this_candidate": false,
+  "staged_live_configuration_changed": true
 }
