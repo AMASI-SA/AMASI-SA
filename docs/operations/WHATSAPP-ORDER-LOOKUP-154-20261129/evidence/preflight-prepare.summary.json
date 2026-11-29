@@ -1,0 +1,34 @@
+{
+  "task": "WA154-PR2223",
+  "rollout": "preflight",
+  "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+  "exit": 0,
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "status": "PASS",
+  "actual_status_active": true,
+  "operation": "prepare",
+  "started_at": "2026-11-29T23:51:16.688988+00:00",
+  "completed_at": "2026-11-29T23:51:19.603684+00:00",
+  "seconds": 2.915,
+  "prepared_at": "2026-11-29T23:51:18.425367+00:00",
+  "stdout": {
+    "name": "prepare.1795996276688965452.stdout.json",
+    "bytes": 697220,
+    "sha256": "9b20715e0d2370faa5d67ff014525e1b6d490152baa2b7ff99f9bcf97aed41d4"
+  },
+  "stderr": {
+    "name": "prepare.1795996276688965452.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "critical_file_hashes": {
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+    "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175"
+  }
+}

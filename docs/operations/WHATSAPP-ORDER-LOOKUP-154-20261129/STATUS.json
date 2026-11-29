@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "ACTUAL_REHEARSAL_PASS_LIVE_PREFLIGHT_SETTINGS_SAVED_GUARD_PREPARE_PENDING",
-  "updated_at": "2026-11-29T23:50:26.791397+00:00",
+  "status": "PREFLIGHT_PUBLICATION_STARTED_WAIT_EXPLICIT_SUCCESS_AND_OFFICIAL_VERIFY3",
+  "updated_at": "2026-11-29T23:55:52.242203+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -90,13 +90,15 @@
   "new_candidate": {
     "merged": true,
     "app_updated": true,
-    "lease_created": false,
+    "lease_created": true,
     "published": false,
     "live_flags_changed": true,
     "production_indexes_created": false,
     "lookup_activated": false,
     "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
-    "live_flags_saved_not_published": true
+    "live_flags_saved_not_published": true,
+    "publish_clicked": true,
+    "published_success": false
   },
   "csa": {
     "continuity_branch": "codex/private-order-image-ocr-154-20261128",
@@ -214,7 +216,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Run hash-pinned evidence/guard-app-a067cdb.py.txt preflight prepare from actual/app, open normal publish dialog, run unchanged prepublish immediately before final Re-publish changes. Require newer explicit Deployment Succeeded, official verify three rounds and actual inactive; then fixed readiness preflight proof. Separate final lookup-mode rollout and native activation remain pending.",
+  "next_safe_action": "Wait for newer explicit Deployment Succeeded for own first rollout, then run unchanged official verify three rounds using hash-pinned guard wrapper; do not duplicate a running verifier or abort. Actual inactive and fixed sender readiness preflight proof required before final flags.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -417,7 +419,7 @@
   "actual_rehearsal": {
     "status": "PASS",
     "observed_at": "2026-11-29T23:50:26.791397+00:00",
-    "completed_at": "recorded in actual private rehearsal.summary.json; not transcribed from narrow terminal",
+    "completed_at": "2026-11-29T23:23:00.794357+00:00",
     "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
     "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
     "runtime_release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
@@ -465,6 +467,66 @@
     "owner": "WHATSAPP-ORDER-LOOKUP-154-20261129",
     "peer2222_explicit_release": true,
     "both_preflight_and_final_rollouts_reserved": true,
-    "own_guard_lease_prepared": false
+    "own_guard_lease_prepared": true
+  },
+  "own_preflight_prepare": {
+    "task": "WA154-PR2223",
+    "rollout": "preflight",
+    "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+    "exit": 0,
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "status": "PASS",
+    "actual_status_active": true,
+    "operation": "prepare",
+    "started_at": "2026-11-29T23:51:16.688988+00:00",
+    "completed_at": "2026-11-29T23:51:19.603684+00:00",
+    "seconds": 2.915,
+    "prepared_at": "2026-11-29T23:51:18.425367+00:00",
+    "stdout": {
+      "name": "prepare.1795996276688965452.stdout.json",
+      "bytes": 697220,
+      "sha256": "9b20715e0d2370faa5d67ff014525e1b6d490152baa2b7ff99f9bcf97aed41d4"
+    },
+    "stderr": {
+      "name": "prepare.1795996276688965452.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "critical_file_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+      "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175"
+    }
+  },
+  "own_preflight_prepublish": {
+    "task": "WA154-PR2223",
+    "rollout": "preflight",
+    "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+    "exit": 0,
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "status": "PASS",
+    "actual_status_active": true,
+    "operation": "prepublish",
+    "started_at": "2026-11-29T23:51:43.889591+00:00",
+    "completed_at": "2026-11-29T23:51:47.635673+00:00",
+    "seconds": 3.746,
+    "ready_to_publish": true,
+    "stdout": {
+      "name": "prepublish.1795996303889562888.stdout.json",
+      "bytes": 333,
+      "sha256": "9edec80cdd51bc0be75b16b587d6b42aa37ab2a23a57ee34df0e2455e6a8e1df"
+    },
+    "stderr": {
+      "name": "prepublish.1795996303889562888.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
   }
 }

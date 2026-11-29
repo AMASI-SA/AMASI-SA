@@ -1,0 +1,26 @@
+{
+  "task": "WA154-PR2223",
+  "rollout": "preflight",
+  "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+  "exit": 0,
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "status": "PASS",
+  "actual_status_active": true,
+  "operation": "prepublish",
+  "started_at": "2026-11-29T23:51:43.889591+00:00",
+  "completed_at": "2026-11-29T23:51:47.635673+00:00",
+  "seconds": 3.746,
+  "ready_to_publish": true,
+  "stdout": {
+    "name": "prepublish.1795996303889562888.stdout.json",
+    "bytes": 333,
+    "sha256": "9edec80cdd51bc0be75b16b587d6b42aa37ab2a23a57ee34df0e2455e6a8e1df"
+  },
+  "stderr": {
+    "name": "prepublish.1795996303889562888.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
