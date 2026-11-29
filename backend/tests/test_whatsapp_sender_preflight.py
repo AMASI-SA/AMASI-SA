@@ -102,6 +102,7 @@ class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
     async def test_retained_health_result_never_reads_database_or_exposes_private_values(self):
         app, report, log = await self.run_audit(PreflightDatabase())
         self.assertEqual(report["preflight"]["status"], "passed")
+        self.assertEqual(report["matching_index_count"], 3)
         snapshot = audit.sender_readiness_snapshot(app, environment=environment())
         self.assertEqual(snapshot["audit"], "complete")
         self.assertEqual(snapshot["mode"], "off")
@@ -141,6 +142,9 @@ class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
         db = PreflightDatabase(result=data)
         _, report, _ = await self.run_audit(db, environment(**{audit.SETUP_FLAG: "1"}))
         self.assertEqual(report["preflight"]["status"], "passed")
+        self.assertEqual(report["matching_index_count"], 3)
+        self.assertTrue(all(i["state"] == "matching" for i in report["indexes"]))
+        self.assertNotIn("refreshed_metadata_projection", report["preflight"])
         writes = [c for c in db.calls if "createIndexes" in c]
         self.assertEqual(len(writes), 1)
         self.assertEqual(writes[0]["createIndexes"], "unified_orders")
@@ -178,6 +182,8 @@ class SenderPreflightTests(unittest.IsolatedAsyncioTestCase):
             db = PreflightDatabase(plan=plan)
             _, report, _ = await self.run_audit(db)
             self.assertEqual(report["preflight"]["plan"], "blocked")
+            self.assertEqual(report["preflight"]["plan_reason"],
+                             "collection_scan" if stage == "COLLSCAN" else "blocking_sort")
             self.assertEqual([c["verbosity"] for c in db.calls if "explain" in c], ["queryPlanner"])
         db = PreflightDatabase(cost={"executionSuccess": True, "nReturned": 0,
                                     "totalDocsExamined": 257, "totalKeysExamined": 1,
