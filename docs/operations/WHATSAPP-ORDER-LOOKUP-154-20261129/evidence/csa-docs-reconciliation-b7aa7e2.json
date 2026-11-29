@@ -1,0 +1,80 @@
+{
+  "merge_commit": "f25a3dfcee2ea5165257b4b398cd9d84027b5954",
+  "incoming_main": "b7aa7e281555a532156b17e714538f43afb171f1",
+  "all_ten_ours_and_incoming_conflicting_sections_preserved_exactly": true,
+  "all_non_document_source_bytes_match_main": true,
+  "diff_check": "PASS",
+  "worktree_clean": true,
+  "docs": [
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "c89a5671f16cd833dd73eede4c5a0cd549b0b0602d8e5e0e4b1744ae530d0e99",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "4e4d660f583366f882788df999668488dac8d8de840f7d6b1ef8da759212a4c2",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "c3372f70fe817136628c3452b2373ff7c621420014b11cd72424ee56076cb8d6",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "15f324a35578e73e10048041c407fc72405a14662fe7bde7c8321da07ba58cfd",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/HANDOVER.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "6c229232d6cf8a8a350d2593aad51a98a9e437d8d28b1e5cda894e5c978173ab",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/KNOWN_ISSUES.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "c72c9ff803dd616dceaf13644d4c0c99983a3c0ab19d8bf2afe22eb964bbee07",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "292ef8bc925a293574f36855c49b01a927e5c1b488e71632941e4d37d411e9e4",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "9a3fe9ca626beeb2a4b2baf9ddbba895abd39db4e9c007c87329409823aa638f",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "74a07b410a13dd696cdfcc898b022d3ac3fbd6c99af88890dc739656a5e0f50c",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    },
+    {
+      "path": "docs/TEST_REPORT.md",
+      "ours_two_conflicting_sections_preserved_exactly": true,
+      "ours_block_sha256": "3198711c58e40ea60efc35140f86940660c99792e6d7133637cc6c2074426511",
+      "incoming_two_conflicting_sections_preserved_exactly": true,
+      "incoming_block_sha256": "177a109aaee1722523c8453ac2bb0f097832e37a06d6da9e1f5e5d0cc5a48757"
+    }
+  ]
+}
