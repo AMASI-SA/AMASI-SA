@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-11-29T18:14:57.053098+00:00",
+  "acceptance": "Supplemental read-only observations, not official three-probe acceptance. Guard still running on actual /app. Initial Windows requests without repository guard User-Agent got HTTP403; all independent outcomes below retained.",
+  "requests": [
+    {
+      "name": "health",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 104661,
+      "sha256": "573978f436ac93b28f973e821943dede4985b3be366cfe0a2575c9a1da3ca185",
+      "redirected": false,
+      "ok": true,
+      "release": {
+        "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+        "git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+        "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "critical_file_hashes_match": true,
+        "frontend_build_verified": true,
+        "backend_runtime_source_verified": true,
+        "release_control_source_bound": true,
+        "boot_started_at": "2026-11-29T18:04:30.290853+00:00"
+      }
+    },
+    {
+      "name": "metadata_canonical",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 593129,
+      "sha256": "f6486f06db167ec3666ecae9f80c5a05f1c6e0f7a150031efc0b67d2c05ada06",
+      "redirected": false
+    },
+    {
+      "name": "metadata_cache_busted",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 593129,
+      "sha256": "f6486f06db167ec3666ecae9f80c5a05f1c6e0f7a150031efc0b67d2c05ada06",
+      "redirected": false
+    }
+  ]
+}

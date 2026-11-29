@@ -152,7 +152,8 @@
       ],
       "limits": "History is saved prior matching metadata. This smoke is not proof all unmatched rows were corrected or that every live row shares the demonstrated projection bug. No original customer/order/payment identifiers or monetary values retained.",
       "actions": "GET history/review and local pagination only. No upload, confirm, sync, backfill, bank posting or financial write."
-    }
+    },
+    "supplemental_public_observation": "docs/operations/SALLA-STATEMENT-PROOF-2208/PUBLIC-OBSERVATION.json"
   },
   "next_safe_action": "Official verify is already running on actual /app, started18:10:47UTC. Read its eventual result; do not republish, prepare again or duplicate verifier. Require exact A/M/runtime, verified:true/checks3 and final guard active:false; preserve result then final durable handoff. Review UI smoke already passed read-only; limits remain documented.",
   "resume_observation": {
