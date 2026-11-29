@@ -48,7 +48,8 @@ def verified_tiktok_reporting_rows(
         if not isinstance(proof, dict):
             proof = {}
         has_source = (
-            valid_spend(row.get("spend_native"))
+            row.get("effective_cost_unresolved") is not True
+            and valid_spend(row.get("spend_native"))
             and valid_spend(row.get("spend_sar"))
             and bool(row.get("currency_native"))
             and bool(row.get("account_timezone"))
@@ -102,3 +103,23 @@ def tiktok_reporting_coverage(
     return verified_tiktok_reporting_rows(account_ids, start, end, rows)[0]
 
 
+
+
+def costed_tiktok_reporting_rows(
+    account_ids: list[str], start: str, end: str,
+    raw_coverage: dict[str, Any], costed_rows: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Combine source and valuation proof; never erase a raw-source exception."""
+    coverage, rows = verified_tiktok_reporting_rows(account_ids, start, end, costed_rows)
+    coverage["source_coverage_complete"] = raw_coverage["coverage_complete"]
+    coverage["cost_unresolved_account_days"] = max(
+        0, raw_coverage["covered_account_days"] - coverage["covered_account_days"]
+    )
+    coverage["duplicate_account_days"] = max(
+        coverage["duplicate_account_days"], raw_coverage["duplicate_account_days"]
+    )
+    coverage["coverage_complete"] = (
+        coverage["coverage_complete"] and raw_coverage["coverage_complete"]
+    )
+    coverage["data_state"] = "complete" if coverage["coverage_complete"] else "incomplete"
+    return coverage, rows
