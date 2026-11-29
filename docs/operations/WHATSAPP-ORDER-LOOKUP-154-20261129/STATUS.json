@@ -1,76 +1,185 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "IN_PROGRESS",
-  "scope": "First supported internal production sender-index metadata proof; no index creation or activation",
-  "owner_authorization_received": true,
-  "same_release_authorization_must_not_be_requested_again": true,
-  "support_request_authorized_and_sent": true,
-  "support_reply_received": true,
-  "provider_reply_is_not_authorization": true,
-  "source_base_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
-  "branch": "codex/whatsapp-verified-sender-orders-20261128",
-  "current_source_sha": "recorded in Git commit and Draft PR metadata; not self-embedded",
-  "historical_frozen_source_a": "4d2362341979adfca104a9b4fd931f964f2beb07",
-  "historical_frozen_intent_b": "7b368b01e1e60fa7140914a22afba25580a2cb98",
-  "historical_merge": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
-  "frozen_pair_unchanged": true,
+  "status": "IN_PROGRESS_FRESH_SOURCE_CI_PENDING",
+  "updated_at": "2026-11-29T21:53:41.027731+00:00",
+  "branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
+  "source_base_git_sha": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+  "current_source_sha": "Recorded externally by Git and canonical checkpoint; not self-embedded",
+  "authorization": {
+    "merge_publish_previously_approved": true,
+    "same_scope_do_not_request_again": true,
+    "exact_three_missing_indexes_previously_approved": true
+  },
   "source_changes": [
+    "backend/whatsapp_sender_query.py",
     "backend/whatsapp_sender_index_audit.py",
     "backend/server.py",
-    "backend/tests/test_whatsapp_sender_index_audit.py",
+    "backend/order_engine/whatsapp_sender_orders_route.py",
+    "backend/order_engine/test_whatsapp_sender_orders_route.py",
+    "backend/tests/test_whatsapp_sender_preflight.py",
+    "backend/tests/test_whatsapp_sender_preflight_mongo.py",
     ".github/workflows/whatsapp-order-stage-boundary.yml",
     "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/README.md",
     "docs/operations/WHATSAPP-ORDER-LOOKUP-154-20261129/STATUS.json"
   ],
-  "verification": {
-    "focused_synthetic_unit_tests": {
-      "passed": 8,
-      "failed": 0,
-      "skipped": 0
-    },
-    "initial_correct_failure": "ImportError for absent audit module after isolating the stdlib-only boundary from unavailable unrelated package dependencies",
-    "broader_release_checks": "Windows attempt:98 tests,7 failures,76 errors including unsafe POSIX0777 modes and WinError1314; not acceptance. Exact-source Linux CI required.",
-    "new_exact_head_ci": "pending on corrected source; first candidate Linux Backend preflight passed but WhatsApp pytest invocation loaded unrelated openpyxl fixtures before collection",
-    "ci_invocation_correction": "Run all eight stdlib metadata cases with unittest before the existing unchanged pytest boundary suite; no test skipped or unrelated dependency added",
-    "new_reviewed_intent": "pending",
-    "source_ast": "PASS",
-    "status_json": "PASS",
-    "diff_check": "PASS",
-    "actionlint": {
-      "version": "1.7.12",
+  "candidate_behavior": {
+    "existing_health_only": "Fixed vocabulary from retained task; no request-time DB calls or new route",
+    "preflight_default_off": true,
+    "setup_separate_default_off": true,
+    "all_three_lookup_flags_must_be_off": true,
+    "tenant": "Unique connected integration for independently observed Amasi store ID; exact configured owner parity; optional domain must match",
+    "ddl": "Only approved missing partial definitions, no existing index drop/alter/rename or document write",
+    "probe": "No plausible phone; queryPlanner must prove all three index paths and no COLLSCAN/blocking SORT before bounded executionStats",
+    "health_privacy": "No identifiers, keys, connection strings, raw metadata/plans/predicates or documents",
+    "diagnosis": "Fixed plan rejection reasons only; post-DDL metadata projection is refreshed before health/log output",
+    "indexed_query_fix": "Distribute identical tenant/date/source predicates into each OR branch; pure shared builder used by actual reader and synthetic preflight, one query and same projection/limit/time bound"
+  },
+  "completed_shared_release": {
+    "pr": 2216,
+    "deployment_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "source_git_sha": "b0874248289d766cc83be14090ae0b4aae8dc8ad",
+    "runtime_release_id": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
+    "independent_source_manifest_records_verified": 3241,
+    "deployment_id": "125b6349-1e53-5c1c-9496-2779cdd56519",
+    "newer_platform_success": "2026-11-29T19:34:00Z",
+    "owner_reported_official_verify": {
       "exit": 0,
-      "shellcheck_pyflakes": "unavailable and disabled"
+      "consecutive_checks": 3,
+      "duration_seconds": 984.051,
+      "requests_per_round": 772,
+      "stdout_sha256": "0835f673e395cebe0c8e4d70f72949f133c035b8bdf9a9305a1cd6423bd5b898",
+      "stderr_bytes": 0
     },
-    "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead"
+    "owner_reported_lease_active": false,
+    "owner_status_at": "2026-11-29T20:02:07Z",
+    "do_not_repeat_publish_or_verify": true,
+    "independent_current_health": {
+      "http_status": 200,
+      "exact_source_runtime_match": true,
+      "critical_file_hashes_match": true,
+      "frontend_build_verified": true,
+      "boot_started_at": "2026-11-29T19:34:14.792293+00:00"
+    },
+    "independent_actual_status_active": false
   },
-  "new_candidate": {
+  "queue": {
+    "human_coordination_authorization_message": "01a2289d-7eac-72f3-9e9c-19a34075912d",
+    "predecessor_pr": 2222,
+    "predecessor_merged_m": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+    "predecessor_published_and_verify3": "pending owner confirmation",
+    "app_secrets_flags_and_production_held_until_predecessor_complete": true,
+    "fresh_actual_inactive_status_required_before_own_shared_changes": true
+  },
+  "source_lineage": {
+    "method": "New branch directly at M; exact retained ten-file source-only patch, then task docs update",
+    "retained_patch_bytes": 78499,
+    "retained_patch_sha256": "97b88ab4f785981a4ffbd89bc143a6a6a45143c5cba2d5aa316ea8928227ff91",
+    "eight_executable_workflow_test_git_blobs_and_modes_equal_previous_tested_a": true,
+    "all_predecessor_files_preserved": true,
+    "base_intent_unchanged": true,
+    "no_reset_rebase_amend_force_or_old_intent_reuse": true
+  },
+  "verification": {
+    "current_local": {
+      "metadata_lifecycle_tests": 8,
+      "preflight_privacy_tenant_ddl_planner_cost_health_tests": 12,
+      "failed": 0,
+      "skipped": 0,
+      "python_ast_files": 7,
+      "diff_check": "PASS",
+      "actionlint_1_7_12": "PASS; optional shellcheck and pyflakes unavailable and disabled"
+    },
+    "current_exact_source_ci": "PENDING",
+    "planned_source_only_workflows": [
+      "mezan-production-release.yml",
+      "whatsapp-order-stage-boundary.yml"
+    ],
+    "required_branch_contexts": [
+      "Backend preflight",
+      "Backend security contracts",
+      "Frontend build",
+      "Frontend dependency and CSP checks"
+    ],
+    "actual_host20_and_host24_clean_clone_adapters_required_on_new_b": true,
+    "dashboard_baseline": {
+      "run": 46306680760,
+      "job": 141483522945,
+      "head": "0259a8174632e807fa41e4b7f576669f29629790",
+      "result": "FAIL",
+      "passed": 2,
+      "failed": 38,
+      "same_extra_reads": "find42 versus41 and operational_balance_states_v1",
+      "order_feature_changes_present": false,
+      "no_gate_waived_or_dashboard_source_modified": true
+    },
+    "dashboard_gate_is_required_branch_context": false,
+    "no_required_check_waived_or_dashboard_source_or_oracle_modified": true
+  },
+  "preserved_previous_pair": {
+    "pr": 2221,
+    "draft_do_not_merge": true,
+    "source_base_j": "0259a8174632e807fa41e4b7f576669f29629790",
+    "source_a": "8b5500df9e94bb91f2317da04e85a3ed2395944c",
+    "intent_b": "d91bf720c7665777e7179e9480f7f277dbd1f64d",
+    "runtime": "rg5-d22fca1c2951841f9369c985a9b1249554416cbb6a230856cf0830e45d3ec1bf",
+    "all_3246_git_records_and_six_critical_hashes_rederived": true,
+    "whatsapp_linux_run": 46308830309,
+    "release_run": 46308830130,
+    "linux_unit_cases": 20,
+    "real_mongo_cases": 3,
+    "signed_boundary_tests": 63,
+    "signed_subtests": 66,
+    "actual_host20_job": 141490964445,
+    "actual_host24_job": 141490964433,
+    "final_checks": {
+      "success": 44,
+      "conditional_skip": 6,
+      "known_optional_baseline_failure": 1
+    },
+    "not_acceptance_for_new_source_identity": true
+  },
+  "candidate_release": {
+    "new_A_B_intent_frozen": false,
     "merged": false,
-    "emergent_workspace_updated": false,
-    "adapter_rehearsal": "pending",
+    "app_workspace_changed": false,
     "lease_created": false,
-    "republish_clicked": false,
-    "runtime_verified": false,
-    "audit_flag_enabled": false,
-    "production_metadata_read": false
+    "published": false
   },
-  "existing_csa": {
-    "accepted_deployed_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
-    "checks_passed": 17,
-    "workflows_passed": 14,
-    "independently_verified": true,
-    "lookup_enabled": false,
-    "repeat_apply": false
+  "csa": {
+    "main": "d87206fbd4299ce13ed45153de3df745fda56bd8",
+    "accepted_executable_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "original_receipt_ci_run": 46274093140,
+    "all_55_installed_and_bundled_files_verified": true,
+    "image_archive_and_updater_verified": true,
+    "offline_arabic_and_english_ocr": "PASS",
+    "stored_hmac_parity": "MATCH_ONLY_NO_VALUES_RECORDED",
+    "lookup_flag": false,
+    "assist_and_bank_flags": false,
+    "do_not_reapply_older_source": true,
+    "last_native_candidate_dry_run_at": "2026-11-29T21:12:22Z",
+    "original_readonly_preflight_after_space_exit": 0,
+    "candidate_only_stage_config_valid_without_mutation": true,
+    "fresh_accepted_source_receipt_config_and_disk_recheck_required_before_activation": true
   },
+  "reversible_native_disk_prerequisite": {
+    "runtime_configuration_changed": false,
+    "transfer_archive_and_13_apt_installers_retained_on_existing_data_mount": true,
+    "bytes_retained": 995293708,
+    "original_accepted_updater_readonly_preflight_ready": true,
+    "proof_reference": "evidence branch2ae55f0c4091d2668ad361f33c14268d9ba940a5"
+  },
+  "activation_pending": [
+    "actual Production tenant and index metadata",
+    "queryPlanner then bounded synthetic executionStats",
+    "runtime credential projection",
+    "Mezan legacy OFF / attested ON / sender ON rollout",
+    "accepted CSA worker-only protected stage activation and readiness",
+    "owner handset UAT without OTP or identity questions"
+  ],
   "production_changed_by_this_candidate": false,
-  "no_financial_ad_order_shipping_bulk_writes": true,
-  "no_task_initiated_customer_or_model_test_sends": true,
-  "temporary_private_scratch_cleanup_complete": false,
-  "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
-  "next": [
-    "Complete proportional source/release checks and preserve this source as a pushed Draft candidate",
-    "Freeze a NEW intent-only B from the actual exact-source CI artifact; preserve historical A/B",
-    "Recover actual Emergent editor/publish controls; fresh guard status and fresh origin comparison before workspace changes",
-    "Use official rehearsal/prepare/prepublish/deployment-success/verify3 for a staged metadata-only release",
-    "Review production index definitions, then finish separately gated approved index setup, tenant/key parity, bounded plans/CPU and owner handset UAT"
-  ]
+  "prohibited_writes_performed": false,
+  "protected_scratch": "outside source; Windows cleanup review rejection unresolved, do not retry through another mechanism",
+  "next_safe_action": "Commit/push source A, dispatch only exact-source release build with candidate_source_base_git_sha=M and WhatsApp boundary workflow; independently review original CI artifact, create intent-only direct child B and replacement PR. No shared production action until predecessor official verify3/inactive and own fresh actual inactive status.",
+  "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
+  "repository_ledger": "Issue #1006 (new-comment cap reached; owned paired checkpoint cross-reference)"
 }

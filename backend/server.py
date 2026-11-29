@@ -232,7 +232,10 @@ async def health_check(response: Response):
     """Deployment health probe; no database or external API calls."""
     response.status_code = 200 if is_ready(app) else 503
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
-    return release_health_payload()
+    from whatsapp_sender_index_audit import sender_readiness_snapshot
+    payload = dict(release_health_payload())
+    payload["whatsapp_sender_readiness"] = sender_readiness_snapshot(app)
+    return payload
 
 
 @app.get("/live", include_in_schema=False)
@@ -3709,7 +3712,7 @@ from operational_instruction_comments import make_instruction_comments_router
 api.include_router(make_instruction_comments_router(db, current_user))
 # Explicit opt-in, signed read-only Mezan→WhatsApp bridge; default OFF.
 from order_engine.whatsapp_stage_mount import mount_if_enabled as mount_whatsapp_stage_if_enabled
-mount_whatsapp_stage_if_enabled(api, db)
+app.state.whatsapp_readonly_routes_mounted = mount_whatsapp_stage_if_enabled(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.
