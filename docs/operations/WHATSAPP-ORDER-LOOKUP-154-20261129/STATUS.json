@@ -179,7 +179,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T18:57:29.563121+00:00",
+  "updated_at_utc": "2026-11-29T19:03:33.537792+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -227,6 +227,35 @@
       "nonapplicable_skipped": 6,
       "neutral": 1,
       "release_acceptance": false
+    },
+    "intent_b2": "9aca4d38cd518f3abb7b36c59a4084570fb949b5",
+    "runtime_b2": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
+    "new_frozen_pair_independent_git_intent_review": {
+      "checked_at": "2026-11-29T18:59:03.421948+00:00",
+      "combined_pr": 2216,
+      "source_a2": "b0874248289d766cc83be14090ae0b4aae8dc8ad",
+      "intent_b2": "9aca4d38cd518f3abb7b36c59a4084570fb949b5",
+      "runtime_expected_owner_report": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
+      "base_m": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
+      "intent_only_direct_child": true,
+      "all_six_own_files_exact_blob_equal": true,
+      "intent_raw_bytes": 1587949,
+      "intent_raw_sha256": "0aa268766ef75d7346e74f07ab4ad6fb8b43cf322317d2e7d4d1fa8b69daee00",
+      "runtime_acceptance": false,
+      "own_prepare_publish": false,
+      "full_frozen_source_record_count": 3241,
+      "record_scopes": {
+        "backend_runtime_source": 1453,
+        "frontend_source": 1452,
+        "release_control_source": 336
+      },
+      "all_mode_blob_byte_sha256_records_match": true,
+      "critical_hashes_match_source_git": true,
+      "deterministic_runtime_id_independently_derived": "rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83",
+      "root_nested_identity_contract_matches": true,
+      "control_runtime_summary_omits_full_arrays_as_designed": true,
+      "scope": "Git/content and deterministic intent identity only; Linux adapter/frontend artifact and actual runtime acceptance remain owner2216 gates",
+      "identity_review_completed_at": "2026-11-29T19:03:33.535492+00:00"
     }
   },
   "production_log_ui_preflight": {
