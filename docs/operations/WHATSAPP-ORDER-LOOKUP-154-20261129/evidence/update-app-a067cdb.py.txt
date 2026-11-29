@@ -1,0 +1,140 @@
+"""Finite workspace update. No lease, publish, customer or database operation."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+
+APP = Path('/app')
+J = 'e1dd2ea636df92e8b525662fcf19e4dab50107dd'
+M = 'a067cdbc09dea7bc4d87e4446635d2e04df304da'
+BRANCH = 'hotfix/prod-snap-meta-final'
+OWN = '.release-preserved/WA154-PR2223-a067cdb-preflight'
+phase = 'guard'
+
+
+class Stop(Exception):
+    pass
+
+
+def require(condition, code):
+    if not condition:
+        raise Stop(code)
+
+
+def git(*args):
+    p = subprocess.run(['git', '-c', 'gc.auto=0', *args], cwd=APP,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    require(p.returncode == 0, 'git_operation_failed')
+    return p.stdout
+
+
+def private_write(path, data):
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def inventory():
+    result = {}
+    for item in git('ls-files', '--others', '--exclude-standard', '-z').split(b'\0'):
+        if not item:
+            continue
+        name = item.decode('utf-8')
+        if name == OWN or name.startswith(OWN + '/'):
+            continue
+        path = APP / name
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            value = {'kind': 'symlink', 'target': os.readlink(path)}
+        else:
+            require(stat.S_ISREG(info.st_mode), 'untracked_special_file')
+            digest = hashlib.sha256()
+            with path.open('rb') as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(block)
+            value = {'kind': 'regular', 'sha256': digest.hexdigest(), 'size': info.st_size}
+        value.update(mode=stat.S_IMODE(info.st_mode), uid=info.st_uid, gid=info.st_gid)
+        result[name] = value
+    return result
+
+
+try:
+    os.chdir(APP)
+    p = subprocess.run(['python3', '-B', 'scripts/production_release_guard.py', 'status'],
+                       capture_output=True, text=True)
+    require(p.returncode == 0, 'guard_status_failed')
+    state = json.loads(p.stdout)
+    require(state.get('active') is False and not state.get('incomplete_lease_directory'), 'release_not_inactive')
+    require(git('branch', '--show-current').decode().strip() == BRANCH, 'wrong_branch')
+    require(git('rev-parse', 'HEAD').decode().strip() == J, 'workspace_changed')
+    require(not git('status', '--porcelain', '--untracked-files=no'), 'tracked_dirty')
+    git('fetch', 'origin', BRANCH)
+    require(git('rev-parse', 'origin/' + BRANCH).decode().strip() == M, 'origin_changed')
+    phase = 'preview_configuration'
+    env_path = APP / 'backend/.env'
+    info = env_path.lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and env_path.resolve(strict=True) == env_path, 'unsafe_preview_env')
+    require(subprocess.run(['git', 'check-ignore', '-q', 'backend/.env'], cwd=APP).returncode == 0,
+            'preview_env_not_ignored')
+    raw = env_path.read_bytes()
+    text = raw.decode('utf-8')
+    names = ('AMASI_WHATSAPP_ORDER_STAGE_ENABLED', 'AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED',
+             'AMASI_WHATSAPP_SENDER_ORDERS_ENABLED', 'AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED',
+             'AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED')
+    for name in names:
+        values = re.findall(r'^\s*(?:export\s+)?' + re.escape(name) + r'\s*=\s*([^\r\n]*)', text, re.M)
+        require(len(values) <= 1, 'duplicate_preview_flag')
+        if values:
+            value = values[0].strip().split(' #', 1)[0].strip().strip('\"\'')
+            require(value == '0', 'preview_lookup_or_setup_enabled')
+    before = inventory()
+    directory = APP / OWN
+    require(directory.parent.is_dir() and not directory.parent.is_symlink(), 'preservation_parent_missing')
+    directory.mkdir(mode=0o700)
+    private_write(directory / 'backend.env.before', raw)
+    private_write(directory / 'untracked.before.json', json.dumps(before, sort_keys=True).encode())
+    added = []
+    for name, value in (('AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED', '0'),
+                        ('AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED', '0'),
+                        ('AMASI_WHATSAPP_STAGE_OWNER_ID', '')):
+        if not re.search(r'^\s*(?:export\s+)?' + re.escape(name) + r'\s*=', text, re.M):
+            added.append(name)
+            raw += ('' if raw.endswith(b'\n') else '\n').encode() + (name + '=' + value + '\n').encode()
+    if added:
+        temporary = directory / 'backend.env.next'
+        private_write(temporary, raw)
+        os.chmod(temporary, stat.S_IMODE(info.st_mode))
+        os.chown(temporary, info.st_uid, info.st_gid)
+        os.replace(temporary, env_path)
+    phase = 'fast_forward'
+    git('merge', '--ff-only', 'origin/' + BRANCH)
+    require(git('rev-parse', 'HEAD').decode().strip() == M
+            and git('branch', '--show-current').decode().strip() == BRANCH
+            and not git('status', '--porcelain', '--untracked-files=no'), 'post_update_source')
+    require(hashlib.sha256(git('show', 'HEAD:release/release-intent-v5.json')).hexdigest()
+            == '94b6c575546c6e6ef54f06b4f4b1e35ca27b17f7024a610eb4d10b94fa6ec116', 'intent_bytes_changed')
+    require(inventory() == before, 'unrelated_untracked_changed')
+    result = {'task': 'WA154-PR2223', 'status': 'PASS', 'workspace_head': M,
+              'guard_inactive_before_update': True, 'tracked_clean': True,
+              'unrelated_untracked_preserved': len(before), 'untracked_bytes_modes_owners_equal': True,
+              'preview_env_lookup_preflight_setup_flags_off': True,
+              'secret_field_names_added_with_off_or_empty_preview_defaults': added,
+              'exact_reviewed_intent_bytes': True, 'lease_created': False,
+              'production_runtime_published': False, 'database_operation_performed': False}
+    private_write(directory / 'workspace.summary.json', (json.dumps(result, indent=2) + '\n').encode())
+    print('WA154_WORKSPACE_UPDATE ' + json.dumps(result, separators=(',', ':')), flush=True)
+except Stop as exc:
+    print(json.dumps({'task': 'WA154-PR2223', 'status': 'BLOCKED', 'phase': phase,
+                      'fixed_reason': str(exc)}), flush=True)
+    sys.exit(2)
+except Exception:
+    print(json.dumps({'task': 'WA154-PR2223', 'status': 'BLOCKED', 'phase': phase,
+                      'fixed_reason': 'workspace_update_requires_review'}), flush=True)
+    sys.exit(2)

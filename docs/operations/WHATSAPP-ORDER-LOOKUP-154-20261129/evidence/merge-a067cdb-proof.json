@@ -1,0 +1,16 @@
+{
+  "pr": 2223,
+  "base_j": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+  "source_a": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "intent_b": "87f6b31ffe27e70a9f1466060c647f58c3f87247",
+  "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "merge_tree": "1678560b191fcdf51587dd275185a7169fe0c7a0",
+  "merge_tree_exact_B": true,
+  "source_A_ancestor": true,
+  "A_to_M_intent_only": true,
+  "J_to_A_full_history_intent_empty": true,
+  "exact_original_intent_bytes_preserved": true,
+  "normal_merge_no_squash_rebase_admin_bypass": true,
+  "actual_app_at_J_inactive_tracked_clean_before_merge": true,
+  "app_source_runtime_flags_indexes_or_lease_not_changed_yet": true
+}

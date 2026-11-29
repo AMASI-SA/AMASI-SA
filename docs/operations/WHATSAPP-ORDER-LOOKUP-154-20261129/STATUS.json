@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "PR2223_READY_FINAL_CI_COMPLETE_WAIT_EXPLICIT_PEER_WINDOW_RELEASE",
-  "updated_at": "2026-11-29T22:51:53.119436+00:00",
+  "status": "PR2223_MERGED_ACTUAL_INACTIVE_GATE_PASSED_APP_UPDATE_PENDING",
+  "updated_at": "2026-11-29T23:17:03.280655+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -88,13 +88,14 @@
   },
   "production_audit_result_observed": false,
   "new_candidate": {
-    "merged": false,
+    "merged": true,
     "app_updated": false,
     "lease_created": false,
     "published": false,
     "live_flags_changed": false,
     "production_indexes_created": false,
-    "lookup_activated": false
+    "lookup_activated": false,
+    "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da"
   },
   "csa": {
     "continuity_branch": "codex/private-order-image-ocr-154-20261128",
@@ -212,7 +213,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Wait peer2222 actual official verify3/inactive and explicit window release after its short source acceptance/recalculation. Then fresh actual guard inactive/current origin/exact B and checks, ordinary merge2223 and guarded publication; actual tenant/index/plan/cost, separate final legacy0/attested1/sender1, latest accepted native protected stage activation and handset UAT.",
+  "next_safe_action": "Execute immutable reviewed finite workspace update after fresh actual inactive guard, preserve all untracked files/preview env, require exact a067cdb/clean; run actual configured adapter without lease, set normal Live preflight/owner values with lookupsOFF, prepare/prepublish/publish/newer success/official verify3. Then actual preflight proof and final mode rollout; native stage activation and handset UAT.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -254,7 +255,8 @@
       "checked_at": "2026-11-29T22:35:45.490603+00:00",
       "first_projection_schema_corrected_without_runtime_change": true
     },
-    "explicit_window_release_pending": true
+    "explicit_window_release_pending": false,
+    "owner_explicitly_released_window": true
   },
   "production_change_summary": {
     "mezan_source_runtime_or_flags_by_this_candidate": false,
@@ -381,7 +383,24 @@
     2221
   ],
   "current_pr_is_active_frozen_draft": false,
-  "csa_continuity_commit": "f25a3dfcee2ea5165257b4b398cd9d84027b5954",
+  "csa_continuity_commit": "54800fc04776050e56404af6e3811ca3b12bb256",
   "current_pr_ready_for_review": true,
-  "csa_main_reconciled": "b7aa7e281555a532156b17e714538f43afb171f1"
+  "csa_main_reconciled": "b7aa7e281555a532156b17e714538f43afb171f1",
+  "merge_proof": {
+    "pr": 2223,
+    "base_j": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+    "source_a": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "intent_b": "87f6b31ffe27e70a9f1466060c647f58c3f87247",
+    "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "merge_tree": "1678560b191fcdf51587dd275185a7169fe0c7a0",
+    "merge_tree_exact_B": true,
+    "source_A_ancestor": true,
+    "A_to_M_intent_only": true,
+    "J_to_A_full_history_intent_empty": true,
+    "exact_original_intent_bytes_preserved": true,
+    "normal_merge_no_squash_rebase_admin_bypass": true,
+    "actual_app_at_J_inactive_tracked_clean_before_merge": true,
+    "app_source_runtime_flags_indexes_or_lease_not_changed_yet": true
+  },
+  "workspace_update_script_sha256": "1b0a5e2b635cd04a423824a1fc4619bd5bbc267c357441fd1fcfc15165fa73af"
 }
