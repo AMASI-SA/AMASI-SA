@@ -9,6 +9,7 @@ import {
 import { toast } from "sonner";
 import api from "../lib/api";
 import { SallaWebhookRecoveryLink } from "./SallaWebhookRecovery";
+import SallaPaymentHistory from "../components/SallaPaymentHistory";
 import {
   isRecentServerDateTime,
   parseServerDateTime,
@@ -760,6 +761,8 @@ export default function SallaIntegration() {
                     </div>
                 </div>
             )}
+
+            {!loading && connected && <SallaPaymentHistory />}
 
             {/* Abandoned carts — historical import + live webhook coverage */}
             {!loading && connected && (
