@@ -3,10 +3,24 @@
 EVIDENCE BRANCH ONLY. Never merge or deploy this branch or its HEAD.
 Runtime source and intent remain immutable on their separate release branches.
 
-Current state: source A passed all30 applicable CI checks; intent-only B frozen
-and remotely recoverable. PR #2215 remains at A while the preceding release
-owner publishes. No shared source change, rehearsal, own lease or publication
-has been performed by this task.
+Current state: PR #2215 now points to the same immutable intent B
+37b4d64b6ab414c5141e0d91eccc4368550d954f. Exact-B CI and both isolated
+clean-clone adapter/route rehearsals are running; no failure at the retained
+initial18-successful-check observation. Source A already passed all30 checks.
+
+Actual official /app guard status completed with active=false before B was
+pushed to the PR branch. The observation and screenshot are retained on D.
+No foreign lease was reused or cleared. Canonical Production and prior PR head
+were freshly checked as exact J12ef59 and A before the normal fast-forward
+push, exit0. No shared source change, own rehearsal/lease or publication yet.
+
+Independent immutable-B review passed, exit0: rehashed1452 Backend/336 control/
+1452 Frontend Git records; all25 changed runtime/financial modules are bound;
+reconstructed384 artifact records and both build/meta passes; confirmed exact
+candidate bytes/deterministic identity and exact-A full Linux validation. The
+status-only evidence commit is independently rejected by the unchanged
+non-intent-only provenance gate. This review does not replace exact-B CI or
+actual Linux/package/deployment verification.
 
 ## Immutable source and intent
 
@@ -107,24 +121,23 @@ Customer records and all private evidence remain outside Git on D.
 
 ## Exact next safe actions
 
-1. Observe owner #2208 completion/official verify3 and read fresh actual /app
-   guard status. Continue shared/rehearsal work only when active=false.
-2. Fast-forward PR #2215 source branch from A to the already frozen B; this
-   triggers exact-B CI and both clean-clone adapter/route rehearsals. Do not
-   regenerate or change its bytes. Require all applicable current-B checks.
-3. Re-fetch Production and require it is still reviewed J12ef59. If it advanced
-   with governed source, stop before merge and make a new reviewed A/B preserving
-   both frozen snapshots. Never merge a different source into the frozen pair.
-4. Merge the green reviewed PR without squash/rebase; verify the merge is
-   tree-equivalent to B and A-to-merge differs only by the intent. Re-read actual
-   inactive guard before any /app update; preserve unrelated files and leases.
-5. Rehearse the unchanged configured V5 adapter against the reviewed merge,
-   pinned toolchain/public origin and exact intent. Preserve sanitized command
-   and package-boundary evidence; bootstrap/rehearsal must create no lease.
-6. Only after matching rehearsal prepare a unique own lease, then fresh
-   prepublish immediately before one already-authorized Publish changes click.
-   Require newer explicit deployment success, unchanged official verify3 with
-   exact identity/metadata bytes and JSON MIME, then actual active=false.
-7. Inspect the live reports read-only, including split/wallet actual fees and
-   any remaining genuine exceptions. Finish evidence-only STATUS/Issue #1006
-   handoff. This status branch must never become a deployment source.
+1. Require all applicable exact-B PR #2215 checks and both isolated adapter/
+   route rehearsals to pass; retain exact-B source/tree artifacts and outputs.
+2. Re-fetch Production immediately before merge and require reviewed J12ef59.
+   If governed source advanced, stop and create a new A/B pair preserving both
+   frozen snapshots. Never add another source change to A/B.
+3. Mark the green reviewed PR ready and merge without squash/rebase; verify
+   merge tree equals B and A-to-merge changes only the intent. Preserve branch.
+4. Read actual /app guard status again immediately before updating shared
+   source to the reviewed merge; require inactive and clean tracked source,
+   preserving all unrelated paths. Bootstrap/install/rehearsal create no lease.
+5. Run the unchanged configured V5 adapter against that reviewed merge and
+   exact intent, pinned toolchain and public origin; retain sanitized output
+   and package-boundary proof. Only after a matching actual rehearsal prepare
+   a unique own lease and record it before publication.
+6. Fresh prepublish immediately before one already-authorized Publish changes
+   click; newer explicit platform success; unchanged official verify3 with
+   exact identity/JSON bytes/MIME, then actual own guard inactive.
+7. Inspect live reports read-only, compare the retained existing SAR statement
+   case, and report actual remaining exceptions. Finish evidence-only STATUS
+   and Issue #1006 handoff. Never merge or deploy this status branch.
