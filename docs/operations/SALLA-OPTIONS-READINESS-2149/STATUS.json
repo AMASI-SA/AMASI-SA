@@ -1,0 +1,36 @@
+{
+  "task_id": "SALLA-OPTIONS-READINESS-2149",
+  "status": "IN_PROGRESS",
+  "recorded_at_utc": "2026-11-29T18:51:23.855168+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/salla-options-readiness-2149-20261129",
+  "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2149",
+  "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
+  "scope": "Owner-authorized payment/shipping choices integration. Add bounded owner-only live GET readiness to existing Mezan Salla connection, clear per-operation results and source/UI tests. Creation remains orders.read_write; these list/read gates do not claim the POST itself requires payment/shipping scopes.",
+  "authorization": "Owner replied tam am ibda after explicit payment-list payments.read and active-carrier-list shipping.read explanation. Prior continue/merge/publish authorization persists, but no live order/customer send, financial mutation or unreviewed OAuth access expansion.",
+  "observations": {
+    "production_connection_ui": "Connected/active. Stored claims include orders.read_write and products.read_write, omit payments.read, shipping.read/write and metadata.read. This alone is not proof of a live provider403.",
+    "shipping_scope_correction": "Existing _scope accepts read/read_write alternatives; a broader shipping write grant is not required by the local reader. Estimate endpoint is distinct from active company listing; no scope widening or reader rewrite performed.",
+    "partner_portal": "Normal portal opened at /login; owner-local sign-in requested. No credential read, scope change or OAuth reconnect."
+  },
+  "invariants": [
+    "No source changes in shared /app or other release lease",
+    "No orders, bank, payment, shipping, billing, customer sends or provider configuration writes",
+    "No access token, secret, customer data, provider raw errors or environment values retained",
+    "Preserve confirmation, duplicate prevention, private vault and same-order checkout guards",
+    "Never substitute a separate Salla connector token for Mezan OAuth"
+  ],
+  "planned_surface": [
+    "backend/salla_integration/readiness.py",
+    "backend/salla_integration/routes.py",
+    "existing Salla settings page and focused contract/UI tests"
+  ],
+  "verification": {
+    "json_parse": "passed",
+    "diff_check": "passed",
+    "runtime_tests": "not run yet"
+  },
+  "production_changed": false,
+  "next_safe_action": "Inspect existing owner auth and settings UI/tests; implement bounded live GET probe and focused regressions. Continue normal Partner sign-in when owner completes it. Do not reconnect or request new scopes until exact app/grants are reviewable."
+}
