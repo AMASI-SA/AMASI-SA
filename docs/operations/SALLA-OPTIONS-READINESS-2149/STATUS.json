@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T20:00:18.586632+00:00",
+  "recorded_at_utc": "2026-11-29T20:04:24.172741+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-payment-history-2149-evidence",
   "base_commit": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
@@ -64,10 +64,12 @@
       "git_manifest_comparison": "all Backend and release-control Git records match",
       "deterministic_identity": "passed",
       "windows_posix_runtime_validation": "not attempted; Linux source candidate build performed complete validation"
-    }
+    },
+    "frozen_intent": "A ancestor of B; B changes only tracked intent; Backend/control manifests re-derived from Git and candidate bytes preserved exactly; exit0",
+    "source_release_readiness": "Actual run46303156649 at exactd94 completed success, including production A/B candidate build/validation, Backend preflight and host20/24 dispatcher contracts. Candidate adapter rehearsals correctly conditional-skipped until reviewed B."
   },
   "production_changed": true,
-  "next_safe_action": "Stay on source branch codex/salla-payment-history-2217-e144 at exactd94 for release work; NEVER deploy or merge this evidence branch. Inspect remaining exactd94 checks and actual shared guard status. Only after inactive and source review/checks may intent-only B be frozen from artifact15327075911 (metadata SHA bound here), then exact-B clean-clone checks/rehearsal and authorized governed publish/verify3/inactive. Apply authorized owner history configuration only after successful deployment. No real order/customer send.",
+  "next_safe_action": "Work ONLY on frozen source branch at exact7ae for release; do not commit status to it. Inspect exactB full required checks and Node20/24 isolated adapter rehearsals. Re-fetch canonical e144 and actual guard inactive immediately before operational rehearsal. Merge normally with no squash/rebase only after checks/review; reproduce governed adapter in shared project under matching own prepare/prepublish and one authorized publish, then official verify3/inactive. Apply authorized owner historical method setting after deployment; no real order/customer test.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -94,7 +96,7 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "Source verification evidence only; source candidate d94 remains unchanged and remotely recoverable",
+  "checkpoint_kind": "Frozen v5 intent-only B; exact-B verification and operational rehearsal/publish remain pending",
   "changed_files": [
     ".github/workflows/salla-assisted-order-synthetic.yml",
     "backend/salla_integration/payment_history_routes.py",
@@ -120,9 +122,10 @@
   "pr_ci_release": {
     "previous_pr": "2217 closed/superseded; archive8401 preserved",
     "new_pr": 2218,
-    "source_ci": "Exactd94 assisted/auth/UI complete success; source candidate build exported independently validated artifact. Other repository checks in SOURCE-EVIDENCE snapshot may still run.",
-    "release_guard": "Read-only status in own terminal: first full lease record observed for other reviewed statement release; compact status is pending behind operation lock. No inactive state claimed. No shared mutations/rehearsal/own lease.",
-    "deployment": "none for this task; no B or own lease"
+    "source_ci": "Exactd94 source readiness success; source assisted676+23/mapper91/auth27/UI70 passed. Two unrelated repository checks were still running at last source snapshot; use exactB checks before merge.",
+    "release_guard": "Actual compact status returned active:false after other owner verification ended. No own lease or /app changes. Recheck before rehearsal/prepare.",
+    "deployment": "not started",
+    "exact_b_ci": "started by push7ae; results pending"
   },
   "historical_payment_direction": {
     "authorized": true,
@@ -162,5 +165,8 @@
   "source_branch": "codex/salla-payment-history-2217-e144",
   "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
   "source_base_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
-  "not_deployment_input": true
+  "not_deployment_input": true,
+  "intent_git_sha": "7ae09ee5884b3e4065fc4d5b1fee936e24c508c0",
+  "runtime_release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+  "frozen_pair": "Never squash/rebase/rewrite d94 source A or7ae intent-only B. If source/canonical tree must change, create fresh source and rebuild/freeze a new pair."
 }
