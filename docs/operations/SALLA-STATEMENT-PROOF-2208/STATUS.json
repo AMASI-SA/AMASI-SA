@@ -1,0 +1,38 @@
+{
+  "task_id": "SALLA-STATEMENT-PROOF-2208",
+  "status": "IN_PROGRESS",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
+  "branch": "codex/salla-statement-proof-2208-20261129",
+  "base_commit": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
+  "scope": "Retain canonical routing and remaining-payment proof in the existing read-only statement source projection. No financial matching relaxation.",
+  "authorization": "Owner requested investigation of unmatched Salla statement orders within the same period. Prepare a narrow demonstrated code correction and reviewable evidence; no live confirmation, sync, financial action or automatic publication.",
+  "observations": {
+    "live_ui": "Read existing statement review and one corresponding order only. Foreign-order currency can differ from statement settlement currency. Some missing rows show generic native duplicate review; source freshness also reports failed inputs. No original customer identifiers or amounts retained here.",
+    "deployed_build_source_observed": "2ad578d8aa30c0bb1f3dd2efe4c06731a3c8aca4",
+    "canonical_relevant_source_matches_previous_deployment": true,
+    "limits": "Source reproduction is not proof that every live unmatched row has the same cause. Foreign-currency and unavailable payment proof must stay blocked."
+  },
+  "root_cause": "_external_evidence omitted raw payment_method and payment_actions.remaining_action before normalize_payment revalidated the saved capture. Actual projected synthetic reads reproduced rejection of valid root routing and omission of current routing/paid/remaining contradictions.",
+  "change": "Retain exactly those two existing canonical proof fields in the owner/order-scoped projection; all match/confirmation/duplicate/currency/date logic remains unchanged.",
+  "acceptance": [
+    "Reproduce valid root-only routing rejection through actual projected source reads",
+    "Reproduce hidden route or remaining-amount contradiction through that same read",
+    "Preserve owner, order, currency, capture amount/date, native duplicate and confirmation safeguards",
+    "GET review remains read-only and no bank posting is permitted",
+    "Fresh focused regression and affected statement/payment suites pass"
+  ],
+  "verification": {
+    "regression_file": "backend/tests/test_operational_statement_canonical_projection.py",
+    "baseline": "5 failed and5 passed on unmodified canonical5fb, exit1, failures prove dropped root routing/remaining proof rather than environment errors",
+    "focused_after_fix": "10 passed, exit0, actual Mongo-style projected reads plus build_review, no confirmation invoked; source DB and input state unchanged",
+    "command": "python -B -c 'import sys,pytest; sys.path[:0]=[\"backend\",\"backend/tests\"]; raise SystemExit(pytest.main([\"--noconftest\",\"-q\",\"backend/tests/test_operational_statement_canonical_projection.py\"]))'",
+    "diff_check": "passed",
+    "affected_suites": "pending",
+    "ci": "pending; GitHub account payment authorization blocked fresh CSA component run earlier this continuation"
+  },
+  "production_changed": false,
+  "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
+  "continuation_ledger": "Issue1006 cross-referenced by task issue2208; task checkpoints are recorded in2208 because canonical issue is saturated",
+  "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
+  "next_safe_action": "Push source checkpoint and open Draft PR, then run affected statement intake/reconciliation/payment/access tests. Require fresh CI and reviewed V5 A/B release before any separately authorized deployment; no live statement confirmation or financial mutation."
+}
