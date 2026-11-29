@@ -1,5 +1,43 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+## Current source-approval follow-up (WIP)
+
+Detailed continuation: https://github.com/AMASI-SA/AMASI-SA/issues/2220.
+Branch codex/salla-statement-source-approval-20261129, reviewed base
+0259a8174632e807fa41e4b7f576669f29629790 (PR2218,28 successful checks,
+10 conditional workflow skips). Preserve its13 changed paths and all prior
+statement/payment/WhatsApp work. This follow-up is NOT ready to merge/deploy.
+
+Phase1 PR2216 is ALREADY published and verified. SourceA2 b0874248289d766cc83be14090ae0b4aae8dc8ad,
+intentB2 9aca4d38cd518f3abb7b36c59a4084570fb949b5, mergedM e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f.
+Runtime rg5-76f4e7c2d74ab85dd7350e6974e526d1ffd1712cd017f23420e40f78f9812f83;
+single deployment125b6349-1e53-5c1c-9496-2779cdd56519 finished22:34Riyadh.
+Official verify exit0/984.051s, verified=true/checks3/772 requests per round;
+actual guard inactive20:02:07UTC. Never repeat that completed publish/verify.
+Full stdout43236bytes SHA2560835f673e395cebe0c8e4d70f72949f133c035b8bdf9a9305a1cd6423bd5b898
+is retained in durable server evidence; D holds summaries/hash/screenshots and
+exact actual-adapter log. Full stdout transfer to D remains pending.
+
+Live acceptance identified staff/legacy source approvals as prerequisite.
+Two owner source approvals were confirmed; a further source remains unapproved
+after safely reading an indeterminate retry. No bank/refund/financial
+confirmation or refresh by this task. Merchant identifiers/amounts stay on D.
+A pure synthetic reproduction proves updated_at-only order churn invalidates
+the shared financial preview while all rows/counts/authority stay identical.
+The source-only approval must use its own document/owner/actor/session/period
+hash. Strict financial confirmation must keep its existing full preview.
+
+WIP Frontend sends/validates the separate approval_hash, rejects missing or
+malformed source tokens and binds the successful response to that same token.
+Backend source/negative/replay/CAS tests:40 passed,0 failures/errors/skips,
+exit0 (84.86s). New UI source-token/negative/response cases are included; local
+UI validation and exact-head Linux CI remain pending. No new release intent, shared /app mutation/rehearsal,
+lease or publication for this follow-up. Production changed:yes by the completed
+phase1 only; no follow-up deployment. Next finish focused tests/complete source
+checkpoint and exact-head CI before a NEW immutableA/B protocol if required.
+
+## Historical implementation checkpoints
+
 State: release source candidate; exact-head CI and new V5 intent pending.
 
 Release source branch: `codex/salla-statement-release-2bd47-20261129`.

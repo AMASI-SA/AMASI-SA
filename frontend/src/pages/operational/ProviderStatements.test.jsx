@@ -41,7 +41,7 @@ const confirmation = (ids = ["missing"], patch = {}) => {
     return { ...result, revision: 8, preview_hash: "q".repeat(64), applied_row_ids: ids, replayed: false, ...patch };
 };
 const paymentProofReview = (patch = {}) => ({ ...fixture(), payment_proof_approval: {
-    required: true, approved: false, allowed: true, document_hash: 'd'.repeat(64), ...patch,
+    required: true, approved: false, allowed: true, document_hash: 'd'.repeat(64), approval_hash: 'a'.repeat(64), ...patch,
 } });
 const paymentProofApproved = (patch = {}) => ({ ...paymentProofReview({ approved: true }),
     revision: 8, preview_hash: 'q'.repeat(64), ...patch });
@@ -794,7 +794,7 @@ test('owner approves a staff statement once with the reviewed scope and no ledge
     expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
     expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledWith('statement-one', {
         request_id: 'intent-1', expected_session_scope: scope, expected_started_at: snapshot.started_at,
-        preview_hash: 'p'.repeat(64),
+        preview_hash: 'a'.repeat(64),
     }, { signal: expect.any(AbortSignal) });
     expect(requestId).toHaveBeenCalledTimes(1);
     expect(button('جارٍ اعتماد الكشف كإثبات دفع…').disabled).toBe(true);
@@ -802,6 +802,7 @@ test('owner approves a staff statement once with the reviewed scope and no ledge
     expect(button('اعتماد الكشف كإثبات دفع')).toBeUndefined();
     expect(host.textContent).toContain('حُفظ اعتماد الكشف كإثبات دفع');
     expect(host.textContent).not.toContain('d'.repeat(64));
+    expect(host.textContent).not.toContain('a'.repeat(64));
     expect(host.textContent).not.toContain('p'.repeat(64));
     expect(api.confirmProviderStatement).not.toHaveBeenCalled();
     expect(api.providerStatements).toHaveBeenCalledTimes(1); expect(api.providerStatementReview).toHaveBeenCalledTimes(1);
@@ -861,24 +862,53 @@ test('uncertain payment-proof approval reuses the exact request only after an ex
     expect(host.textContent).toContain('هذا الكشف معتمد مسبقًا كإثبات دفع');
 });
 
+test('owner source approval keeps its document token when a fresh financial preview changes', async () => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview());
+    await render(); await review();
+    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview(), revision: 8,
+        preview_hash: 'q'.repeat(64), as_of: '2026-11-03T00:00:00Z' });
+    await click('إعادة قراءة مطابقة هذا الكشف');
+    await click('اعتماد الكشف كإثبات دفع');
+    expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledWith('statement-one', {
+        request_id: 'intent-1', expected_session_scope: scope, expected_started_at: snapshot.started_at,
+        preview_hash: 'a'.repeat(64),
+    }, { signal: expect.any(AbortSignal) });
+    expect(host.textContent).toContain('حُفظ اعتماد الكشف كإثبات دفع');
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+});
+
+test.each([undefined, null, '', 'bad-token', 'A'.repeat(64)])('invalid source approval token %j cannot submit an owner action', async approvalHash => {
+    api.providerStatementReview.mockResolvedValue(paymentProofReview({ approval_hash: approvalHash }));
+    await render(); await review();
+    expect(button('اعتماد الكشف كإثبات دفع').disabled).toBe(true);
+    await act(async () => button('اعتماد الكشف كإثبات دفع').click());
+    expect(api.approveProviderStatementPaymentProof).not.toHaveBeenCalled();
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+});
+
 test('stale payment-proof approval needs a fresh review and a new deliberate approval', async () => {
     api.providerStatementReview.mockResolvedValue(paymentProofReview());
     api.approveProviderStatementPaymentProof.mockRejectedValueOnce({ response: { status: 409,
         data: { detail: { code: 'statement_preview_stale' } } } });
     await render(); await review(); await click('اعتماد الكشف كإثبات دفع');
     expect(host.textContent).toContain('تغيرت المطابقة');
-    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview(), preview_hash: 'new-preview' });
+    api.providerStatementReview.mockResolvedValue({ ...paymentProofReview({ approval_hash: 'b'.repeat(64) }), preview_hash: 'new-preview' });
+    api.approveProviderStatementPaymentProof.mockResolvedValue(paymentProofApproved({
+        payment_proof_approval: { ...paymentProofReview({ approval_hash: 'b'.repeat(64) }).payment_proof_approval, approved: true },
+    }));
     await click('قراءة المطابقة مجددًا');
     expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
     await click('اعتماد الكشف كإثبات دفع');
     expect(api.approveProviderStatementPaymentProof.mock.calls[1][1]).toEqual({ request_id: 'intent-2',
-        expected_session_scope: scope, expected_started_at: snapshot.started_at, preview_hash: 'new-preview' });
+        expected_session_scope: scope, expected_started_at: snapshot.started_at, preview_hash: 'b'.repeat(64) });
+    expect(host.textContent).toContain('حُفظ اعتماد الكشف كإثبات دفع');
 });
 
 test.each([
     value => ({ ...value, session_scope: 'another-owner' }),
     value => ({ ...value, started_at: '2026-11-10T00:00:00Z' }),
     value => ({ ...value, payment_proof_approval: { ...value.payment_proof_approval, document_hash: 'e'.repeat(64) } }),
+    value => ({ ...value, payment_proof_approval: { ...value.payment_proof_approval, approval_hash: 'b'.repeat(64) } }),
     value => ({ ...value, payment_proof_approval: { ...value.payment_proof_approval, approved: false } }),
 ])('unbound or unapproved payment-proof responses never report approval success', async change => {
     api.providerStatementReview.mockResolvedValue(paymentProofReview());
