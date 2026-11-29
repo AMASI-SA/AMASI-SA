@@ -87,7 +87,7 @@
   "temporary_private_scratch_cleanup_complete": false,
   "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "next": [
-    "Wait for exact existing lease owner in Issue2208 to complete or abort its own release; do not merge Production or change /app while its release is pending",
+    "Wait for the exact existing lease owner2208 to finish its already-running official verifier; newer platform success and supplemental exact identity reads alone do not close its lease",
     "Fresh actual /app guard status must report inactive; fetch origin and reconcile any new governed source without amending/rebasing frozen A/B",
     "Merge PR2214 only after stable reviewed base and normal checks; actual workspace rehearsal, explicit audit-only settings with all order lookup modes OFF, prepare/prepublish",
     "Newer explicit Deployment Succeeded plus official exact verify3 and inactive own guard; then inspect only the production index-metadata report",
@@ -113,7 +113,14 @@
     "owner_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2208#issuecomment-7260026130",
     "owner_confirmation_at": "2026-11-29T17:52:07Z",
     "independent_guard_status_executed_by_this_task": false,
-    "cleared_or_reused_by_this_task": false
+    "cleared_or_reused_by_this_task": false,
+    "owner_reported_newer_platform_success": true,
+    "owner_reported_verifier_running": true,
+    "owner_verifier_started_at": "2026-11-29T18:10:47Z",
+    "owner_latest_progress": "https://github.com/AMASI-SA/AMASI-SA/issues/2208#issuecomment-7260384460",
+    "owner_progress_updated_at": "2026-11-29T18:18:57Z",
+    "official_completion_not_yet_verified": true,
+    "duplicate_verifier_started_by_this_task": false
   },
   "production_ui_read_only": {
     "legacy_stage_live_disabled_confirmed": true,
@@ -127,5 +134,5 @@
     "own_readonly_guard_command_attempt": "No successful command result; no Enter sent after clipboard attempt; do not treat old output as fresh own status proof",
     "shared_app_written": false
   },
-  "updated_at_utc": "2026-11-29T18:01:35.067278+00:00"
+  "updated_at_utc": "2026-11-29T18:24:22.979979+00:00"
 }
