@@ -35,5 +35,16 @@ event date/FX binding. Order creation cohorts, unavailable source refreshes,
 independent transactions and genuine currency differences still require their
 existing evidence. The fix preserves those checks.
 
+Broader local verification passed324 cases across eight statement, payment,
+access and confirmation suites after installing the repository-pinned missing
+PDF dependencies into the owned test environment. An independent review found
+no material issue and separately passed the10 focused cases.
+
+The regression file is named
+`test_operational_balance_statement_source_projection.py` so the existing
+`test_operational_balance*.py` CI selection includes it. The runtime correction
+is unchanged from source checkpointb355; that checkpoint's initial CI did not
+select the previous test filename. Fresh latest-head CI remains required.
+
 Focused command and current broader/CI/release state are recorded in STATUS.json.
 No lease, shared `/app` mutation, sync, approval or Production change occurred.

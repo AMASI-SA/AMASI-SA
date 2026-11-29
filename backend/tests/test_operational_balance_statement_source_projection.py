@@ -1,5 +1,7 @@
 """Actual projected canonical reads must preserve payment proof, without writes.
 
+Included by the standard operational-balance CI test glob.
+
 All identities, amounts and XLSX rows are existing synthetic fixture values.
 No production orders, API calls or match confirmations are involved.
 """
