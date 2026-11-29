@@ -8,6 +8,7 @@ from operational_statement_payment import PROVIDERS
 
 APPROVALS = 'payment_proof_approvals'
 RECONCILIATION = 'provider_statement_reconciliation'
+APPROVAL_HASH_SCHEMA = 'operational_statement_payment_approval_v1'
 
 
 def _instant(value):
@@ -31,6 +32,17 @@ def _document_binding(state, document):
             'content_hash': document['content_hash'], 'file_hash': data['file_hash']}
 
 
+def _approval_hash(state, document, actor, binding):
+    """Bind source consent without depending on a financial review snapshot."""
+    if (binding is None or not isinstance(actor, str) or not actor
+            or _instant(state.get('started_at')) is None):
+        return None
+    return digest({'schema': APPROVAL_HASH_SCHEMA, 'document': binding,
+        'uploaded_by': document.get('uploaded_by'), 'uploaded_at': document['uploaded_at'],
+        'actor_id': actor, 'session_scope': digest([binding['owner_id'], actor]),
+        'started_at': state['started_at']})
+
+
 def payment_proof_approval(state, document, actor):
     """Validate source authority for the current owner and operational period.
 
@@ -39,6 +51,7 @@ def payment_proof_approval(state, document, actor):
     """
     owner = state.get('owner_id')
     binding = _document_binding(state, document)
+    approval_hash = _approval_hash(state, document, actor, binding)
     required = not isinstance(document, dict) or document.get('uploaded_by') != owner
     approved = False
     if binding is not None:
@@ -52,10 +65,15 @@ def payment_proof_approval(state, document, actor):
             approved = (all(record.get(key) == value for key, value in binding.items())
                 and record.get('approved_by') == owner
                 and bool(state.get('started_at')) and record.get('started_at') == state['started_at']
-                and started is not None and at is not None and at >= max(started, _instant(document['uploaded_at'])))
+                and started is not None and at is not None and at >= max(started, _instant(document['uploaded_at']))
+                # Existing approvals predate the source token. New approvals
+                # also retain it so later uploader/date changes cannot replay.
+                and ('approval_hash' not in record
+                     or record['approval_hash'] == _approval_hash(state, document, owner, binding)))
     return {'required': required, 'approved': bool(approved),
             'allowed': bool(binding is not None and actor == owner),
-            'document_hash': binding['content_hash'] if binding is not None else None}
+            'document_hash': binding['content_hash'] if binding is not None else None,
+            'approval_hash': approval_hash}
 
 
 async def _owner_access(db, owner, actor):
@@ -74,9 +92,8 @@ async def approve_payment_proof(db, owner, actor, statement_id, payload, *, cloc
     """Save the owner's source approval in the ordinary CAS, never calculate balances."""
     from operational_balance_service import active_gate
     from operational_balance_store import audit, fail, mutate, now, remember, replay
-    from operational_financial_activity_runtime import prepare_in_thread
     from operational_provider_statement_reconciliation import (
-        _bind_provider, _document, _external_evidence, build_review, review,
+        _bind_provider, _document, review,
     )
 
     confirmable = await _owner_access(db, owner, actor)
@@ -98,23 +115,23 @@ async def approve_payment_proof(db, owner, actor, statement_id, payload, *, cloc
         binding = _document_binding(current, fresh)
         if binding is None:
             fail('provider_statement_evidence_invalid', 'تعذر التحقق من أصل الكشف المحفوظ', 409)
+        authority = payment_proof_approval(current, fresh, actor)
         prior = replay(current, action, request)
         if prior is not None:
             if (any(prior.get(key) != value for key, value in binding.items())
                     or prior.get('started_at') != current['started_at']
-                    or not payment_proof_approval(current, fresh, actor)['approved']):
+                    or ('approval_hash' in prior and prior['approval_hash'] != authority['approval_hash'])
+                    or not authority['approved']):
                 fail('provider_statement_payment_proof_changed', 'تغير الكشف أو اعتماده؛ أعد قراءة المطابقة', 409)
             return {**prior, 'replayed': True}
-        external = await _external_evidence(db, owner, fresh, current)
-        view = await prepare_in_thread(build_review, current, fresh, actor, external)
-        if view['preview_hash'] != payload.get('preview_hash'):
-            fail('provider_statement_preview_stale', 'تغير الكشف أو العملية أو الأرصدة؛ أعد قراءة المطابقة', 409)
+        if authority['approval_hash'] is None or authority['approval_hash'] != payload.get('preview_hash'):
+            fail('provider_statement_preview_stale', 'تغير أصل الكشف أو جلسة اعتماده؛ أعد قراءة الكشف', 409)
         approved_at = _instant(stamp)
         if approved_at is None or approved_at < _instant(fresh['uploaded_at']):
             fail('provider_statement_payment_proof_date_invalid', 'تاريخ اعتماد الكشف غير صالح', 422)
-        expected.update(binding=binding)
+        expected.update(binding=binding, approval_hash=authority['approval_hash'])
         record = {**binding, 'approved_by': actor, 'approved_at': stamp,
-                  'started_at': current['started_at']}
+                  'started_at': current['started_at'], 'approval_hash': authority['approval_hash']}
         current.setdefault(RECONCILIATION, {}).setdefault(APPROVALS, {})[statement_id] = record
         audit(current, actor, 'provider_statement_payment_proof_approved', None, record,
             'اعتماد أصل الكشف لإثبات حصة المنصة في احتساب لاحق؛ لا قيد دفع أو تحويل بنكي',
@@ -125,12 +142,9 @@ async def approve_payment_proof(db, owner, actor, statement_id, payload, *, cloc
     async def verify_sources(before, after):
         allowed = await _owner_access(db, owner, actor)
         fresh = await _document(db, owner, statement_id, allowed)
-        if _document_binding(before, fresh) != expected.get('binding'):
+        if (_document_binding(before, fresh) != expected.get('binding')
+                or payment_proof_approval(before, fresh, actor)['approval_hash'] != expected.get('approval_hash')):
             fail('provider_statement_payment_proof_changed', 'تغير أصل الكشف قبل الاعتماد؛ أعد المراجعة', 409)
-        external = await _external_evidence(db, owner, fresh, before)
-        view = await prepare_in_thread(build_review, before, fresh, actor, external)
-        if view['preview_hash'] != payload.get('preview_hash'):
-            fail('provider_statement_preview_stale', 'تغيرت أدلة المطابقة قبل الاعتماد؛ أعد القراءة', 409)
 
     receipt = await mutate(db, owner, apply, before_commit=verify_sources)
     result = await review(db, owner, actor, statement_id)

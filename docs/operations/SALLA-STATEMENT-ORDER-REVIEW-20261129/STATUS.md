@@ -29,8 +29,9 @@ hash. Strict financial confirmation must keep its existing full preview.
 
 WIP Frontend sends/validates the separate approval_hash, rejects missing or
 malformed source tokens and binds the successful response to that same token.
-Backend integration/focused validation is in progress, source/negative/replay
-and UI tests pending. No new release intent, shared /app mutation/rehearsal,
+Backend source/negative/replay/CAS tests:40 passed,0 failures/errors/skips,
+exit0 (84.86s). New UI source-token/negative/response cases are included; local
+UI validation and exact-head Linux CI remain pending. No new release intent, shared /app mutation/rehearsal,
 lease or publication for this follow-up. Production changed:yes by the completed
 phase1 only; no follow-up deployment. Next finish focused tests/complete source
 checkpoint and exact-head CI before a NEW immutableA/B protocol if required.
