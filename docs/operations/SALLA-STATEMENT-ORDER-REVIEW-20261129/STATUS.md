@@ -1,6 +1,59 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
-## Current source-approval follow-up (WIP)
+## Current capacity follow-up (WIP, not a release candidate)
+
+Branch: `codex/salla-statement-capacity-20261130`.
+Reviewed base: `a067cdbc09dea7bc4d87e4446635d2e04df304da` (merged PR2223).
+Its source/intent tree was independently checked; preserve all WhatsApp work.
+Detailed continuation: https://github.com/AMASI-SA/AMASI-SA/issues/2220 and
+the bounded current entry in repository ledger Issue1006.
+
+PR2222 is already published and officially verified. Source
+`22dd6e8b66b7dca4269472f8b86132da061800d5`, intent
+`da362aabff18901baa286572cfa658c86999c034`, deployment
+`e1dd2ea636df92e8b525662fcf19e4dab50107dd`, runtime
+`rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc`.
+Official verify exited0/verified3 after910.628seconds; actual own lease closed.
+Full43195-byte stdout SHA256
+`15d68a51096cc50f46d2da6e50e92842d22ec48a3f10fe8b73c852b6d651de77`
+is byte-exact in durable private D evidence. Never repeat this release.
+
+All11 existing saved Salla sources have confirmed owner authority, including
+two previous approvals and nine further guarded source-only approvals. No
+uncertain POST was repeated. Some UI responses exceeded their30-second budget;
+explicit fresh approved=true readbacks confirmed their saves. No bank, refund
+or financial transaction confirmation was performed. Customer/order/source
+identifiers, amounts and private readbacks stay outside GitHub.
+
+The one normal refresh started2026-11-29T22:57:18.461UTC and ended with
+`operational_capacity_requires_archive`. It did not save a new financial
+snapshot. The prior as_of21:34:16.800077UTC/459-order cohort remains in use;
+the full stable cohort is retained privately. Do not claim matching or fee
+acceptance, or that all original509 orders have resolved.
+
+The source has multiple capacity rejection paths:12MiB owner head,64MiB raw
+diagnostics,64MiB raw financial snapshot, and audit page/event capacity. The
+store currently collapses them into the same409. The failing live branch and
+byte sizes are not measured. Statement data is already in the packed maps;
+there is no evidence for adding arbitrary fields or raising limits. A refresh
+is not a write-free diagnostic: acquisition and claim_movement precede packing.
+
+This follow-up first adds bounded, sanitized fixed-stage scalar diagnostics
+at the existing pure packing failure boundary, preserving limits, codecs,
+history, monetary behavior and failure admission. Synthetic tests and an
+independent review must establish those invariants. Exact live measurements
+must precede any storage-format decision. No new source A/intent B is frozen,
+and this WIP is not merge or deployment acceptance.
+
+The authorized WhatsApp chat owns the next two-phase release window. This
+task does not change `/app`, Secrets, flags, Production or another lease during
+that window. Continue locally on D; preserve the verified source branches.
+Next: finish the narrow diagnostic patch and focused tests, push a verified
+WIP/source checkpoint, then exact-head CI/review and a new V5 pair only when
+ready. Final completion still requires a successful normal recalculation and
+same-case/cohort acceptance.
+
+## Published source-approval follow-up (historical source note)
 
 Detailed continuation: https://github.com/AMASI-SA/AMASI-SA/issues/2220.
 Branch codex/salla-statement-source-approval-20261129, reviewed base
