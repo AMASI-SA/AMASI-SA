@@ -37,10 +37,13 @@ from awaiting_payment_history import defer_financial_cohort_history
 from customer_identity import CUSTOMER_IDENTITY_COLLECTION, decrypt_private_payload
 from dashboard_v2_ad_costs import (
     apply_mezan_v2_ad_account_costs,
+    bank_commission_amount_available,
     merge_ad_bank_fees_into_dashboard,
 )
 from dashboard_v2_ads_executive import build_salla_ads_executive_breakdown_cooperative
 from dashboard_ads_account_results import build_dashboard_ads_account_results
+from dashboard_tiktok_coverage import costed_tiktok_reporting_rows, verified_tiktok_reporting_rows
+from operational_tiktok_reporting import build_tiktok_reported_account_rows
 from dashboard_ads_costs import DashboardAdsCostCollector
 from dashboard_payment_fees import (
     BASIS as PAYMENT_FEE_BASIS, FEE_SOURCE_PROJECTION, attach_fee_source_evidence,
@@ -1412,7 +1415,7 @@ async def _selected_account_ids(db: Any, user_id: str, provider: str) -> list[st
             query,
             {"_id": 0, "ad_account_id": 1, "external_account_id": 1, "display_name": 1},
         ),
-        100,
+        200,
     )
     return [
         str(row.get("ad_account_id") or row.get("external_account_id"))
@@ -1427,9 +1430,11 @@ async def _provider_rows(
     provider: str,
     start: str,
     end: str,
+    *, account_ids: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     collections = {"snapchat": SNAP_FACTS, "meta": META_FACTS, "tiktok": TIKTOK_FACTS}
-    account_ids = await _selected_account_ids(db, user_id, provider)
+    if account_ids is None:
+        account_ids = await _selected_account_ids(db, user_id, provider)
     if not account_ids:
         return []
     query: dict[str, Any] = {
@@ -1584,17 +1589,32 @@ async def build_mezan_v2_ads(
         date_to=end_date,
         timezone_name="Asia/Riyadh",
     )
+    tiktok_accounts = await _selected_account_ids(db, user_id, "tiktok")
     raw_platform_rows = {
-        provider: await _provider_rows(db, user_id, provider, start, end)
-        for provider in ("meta", "tiktok")
+        "meta": await _provider_rows(db, user_id, "meta", start, end),
+        "tiktok": await _provider_rows(db, user_id, "tiktok", start, end, account_ids=tiktok_accounts),
+        "snapchat": [],
     }
-    raw_platform_rows["snapchat"] = []
+    tiktok_coverage, raw_platform_rows["tiktok"] = verified_tiktok_reporting_rows(
+        tiktok_accounts, start, end, raw_platform_rows["tiktok"]
+    )
+    # Cost proof is required in addition to verified account/day source proof.
     account_costs = await apply_mezan_v2_ad_account_costs(
         db,
         user_id,
         raw_platform_rows,
     )
+    base_cost_coverage = account_costs.get("coverage") or {}
+    base_cost_complete = base_cost_coverage.get("complete") is True
     platform_rows = account_costs["platform_rows"]
+    tiktok_coverage, platform_rows["tiktok"] = costed_tiktok_reporting_rows(
+        tiktok_accounts, start, end, tiktok_coverage, platform_rows["tiktok"]
+    )
+    tiktok_verified_by_day: dict[str, set[str]] = defaultdict(set)
+    for row in platform_rows["tiktok"]:
+        tiktok_verified_by_day[str(row["date"])].add(str(row["ad_account_id"]))
+    tiktok_expected_ids = set(tiktok_accounts)
+    tiktok_incomplete = not tiktok_coverage["coverage_complete"]
     platform_rows["snapchat"] = list(snapchat.get("rows") or [])
     breakdown = {
         provider: round(sum(_float(
@@ -1630,15 +1650,28 @@ async def build_mezan_v2_ads(
             if key != "platform_rows"
         }
         snap_bank = snapchat.get("bank_commissions") or {}
+        base_fee_available = bank_commission_amount_available(base_bank)
+        snap_fee_available = bank_commission_amount_available(snap_bank)
+        # Google is transitional and has no per-account commission allocation.
+        # Only an out-of-scope provider or a confirmed zero spend proves no
+        # spend-based commission; a positive subtotal is not a zero fee.
+        google_fee_covered = (
+            google_quality.get("data_state") == "not_required"
+            or (google_quality.get("amount_complete") is True
+                and google["total_sar"] == 0)
+        )
+        fee_coverage_complete = (
+            base_fee_available and snap_fee_available and not tiktok_incomplete
+            and google_fee_covered
+        )
         base_accounts = list(base_bank.get("accounts") or [])
         snap_accounts = list(snap_bank.get("accounts") or [])
         bank_commissions = {
             **base_bank,
             "accounts": base_accounts + snap_accounts,
-            "total_fee_sar": round(
-                _float(base_bank.get("total_fee_sar"))
-                + _float(snap_bank.get("total_fee_sar")),
-                2,
+            "total_fee_sar": (
+                round(float(base_bank["total_fee_sar"]) + float(snap_bank["total_fee_sar"]), 2)
+                if fee_coverage_complete else None
             ),
             "fee_subject_spend_sar": round(
                 _float(base_bank.get("fee_subject_spend_sar"))
@@ -1653,7 +1686,12 @@ async def build_mezan_v2_ads(
             "coverage": {
                 "meta_tiktok": base_bank.get("coverage") or {},
                 "snapchat": snap_bank.get("coverage") or {},
-                "complete": True,
+                "complete": fee_coverage_complete,
+                "tiktok_reporting_complete": not tiktok_incomplete,
+                "meta_tiktok_fee_available": base_fee_available,
+                "snapchat_fee_available": snap_fee_available,
+                "google_fee_covered": google_fee_covered,
+                "provisional": provisional_amount,
             },
             "google_transitional_spend_sar": breakdown["google_transitional"],
             "google_account_allocation": (
@@ -1683,6 +1721,16 @@ async def build_mezan_v2_ads(
                 if row.get("effective_spend_sar") is not None
                 else row.get("spend_sar")
             )
+    tiktok_daily_known_subtotals_sar: dict[str, float | None] = {}
+    if tiktok_expected_ids:
+        for row_date, values in history_by_date.items():
+            verified_ids = tiktok_verified_by_day.get(row_date, set())
+            tiktok_daily_known_subtotals_sar[row_date] = (
+                round(_float(values["tiktok"]), 2) if verified_ids else None
+            )
+            if (verified_ids != tiktok_expected_ids
+                    or len(tiktok_expected_ids) != len(tiktok_accounts)):
+                values["tiktok"] = None
     history = [
         {
             "date": row_date,
@@ -1699,6 +1747,21 @@ async def build_mezan_v2_ads(
         if provider != "snapchat"
     }
     provider_metrics["google"] = {"spend": google["total_sar"], **google_quality}
+    if tiktok_coverage["accounts_expected"]:
+        # Keep the legacy breakdown as a known subtotal for existing readers.
+        # The provider KPI surface must not present it as a full amount.
+        tiktok_metrics = provider_metrics["tiktok"]
+        tiktok_metrics.update(tiktok_coverage)
+        tiktok_metrics["known_subtotal_sar"] = (
+            breakdown["tiktok"] if tiktok_coverage["covered_account_days"] else None
+        )
+        tiktok_metrics["amount_complete"] = not tiktok_incomplete
+        tiktok_metrics["amount_available"] = not tiktok_incomplete
+        if tiktok_incomplete:
+            tiktok_metrics.update({key: None for key in (
+                "spend", "orders", "revenue", "impressions", "clicks",
+                "roas", "cpa", "cost_per_order", "cpc", "cpm", "ctr",
+            )})
     if amount_available:
         provider_metrics["snapchat"] = _aggregate_provider_rows(
             platform_rows["snapchat"], start, end
@@ -1738,8 +1801,14 @@ async def build_mezan_v2_ads(
         for provider, value in breakdown.items()
         if provider not in {"snapchat", "google_transitional"} and value is not None
     ), 2)
-    overall_available = amount_available and google_quality["amount_available"]
-    overall_complete = amount_complete and google_quality["amount_complete"]
+    overall_available = (
+        amount_available and google_quality["amount_available"]
+        and tiktok_coverage["coverage_complete"] and base_cost_complete
+    )
+    overall_complete = (
+        amount_complete and google_quality["amount_complete"]
+        and tiktok_coverage["coverage_complete"] and base_cost_complete
+    )
     overall_provisional = (
         overall_available and not overall_complete
         and (provisional_amount or google_quality["provisional"])
@@ -1755,6 +1824,7 @@ async def build_mezan_v2_ads(
         "breakdown": breakdown,
         "history": history,
         "providers": provider_metrics,
+        "tiktok_daily_known_subtotals_sar": tiktok_daily_known_subtotals_sar,
         "spend_quality": {
             "status": (
                 "complete"
@@ -1769,6 +1839,8 @@ async def build_mezan_v2_ads(
             "known_subtotal_sar": known_subtotal,
             "snapchat": snap_quality,
             "google": google_quality,
+            "meta_tiktok_cost_coverage": base_cost_coverage,
+            **({"tiktok": tiktok_coverage} if tiktok_coverage["accounts_expected"] else {}),
         },
         "bank_commissions": bank_commissions,
         "source_contract": {
@@ -1844,6 +1916,68 @@ async def build_provider_summary(db: Any, user_id: str, provider: str) -> dict[s
     today_s = today.isoformat()
     month_start = today.replace(day=1).isoformat()
     d30_start = (today - timedelta(days=29)).isoformat()
+    if provider == "tiktok":
+        # The standalone provider summary must use the same verified account/day
+        # authority as the executive reader, not raw analytics or fabricated zeros.
+        account_ids = await _selected_account_ids(db, user_id, provider)
+        read_start = min(month_start, d30_start)
+        raw_rows = await _provider_rows(
+            db, user_id, provider, read_start, today_s, account_ids=account_ids
+        )
+        _, verified_rows = verified_tiktok_reporting_rows(
+            account_ids, read_start, today_s, raw_rows
+        )
+        costed = await apply_mezan_v2_ad_account_costs(
+            db, user_id, {"snapchat": [], "meta": [], "tiktok": verified_rows}
+        )
+        rows = costed["platform_rows"].get(provider, [])
+
+        def period(start: str, end: str) -> dict[str, Any]:
+            coverage, _ = verified_tiktok_reporting_rows(
+                account_ids, start, end, raw_rows
+            )
+            coverage, period_rows = costed_tiktok_reporting_rows(
+                account_ids, start, end, coverage, rows
+            )
+            metrics = _aggregate_provider_rows(period_rows, start, end)
+            known = metrics["spend"] if coverage["covered_account_days"] else None
+            complete = bool(account_ids) and coverage["coverage_complete"]
+            if not complete:
+                metrics = {key: None for key in metrics}
+            return {
+                **metrics,
+                **coverage,
+                "coverage_complete": complete,
+                "data_state": "complete" if complete else "incomplete",
+                "amount_complete": complete,
+                "amount_available": complete,
+                "known_subtotal_sar": known,
+            }
+
+        history = []
+        for offset in range(29, -1, -1):
+            day = (today - timedelta(days=offset)).isoformat()
+            daily = period(day, day)
+            history.append({
+                "date": day,
+                "spend": daily["spend"],
+                "known_subtotal_sar": daily["known_subtotal_sar"],
+                "amount_complete": daily["amount_complete"],
+            })
+        return {
+            "today": {"date": today_s, **period(today_s, today_s)},
+            "month": {"start": month_start, **period(month_start, today_s)},
+            "last_30d": {"start": d30_start, **period(d30_start, today_s)},
+            "history": history,
+            "source": "mezan_v2_tiktok_native_with_account_fx",
+            "cost_settings_coverage": costed.get("coverage") or {},
+            "has_data": bool(rows),
+            "connection_status": "ok" if account_ids else "unavailable",
+            "source_only": True,
+            "accounting_write_reached": False,
+            "qoyod_write_reached": False,
+        }
+
     raw_rows = await _provider_rows(db, user_id, provider, d30_start, today_s)
     costed = await apply_mezan_v2_ad_account_costs(
         db,
@@ -2155,7 +2289,7 @@ async def _compute_dashboard_v2(
         "legacy_analyses_count": 0,
         "analyses_count": 0,
     })
-    if ads_amount_available and ads.get("bank_commissions") is not None:
+    if ads_amount_available and bank_commission_amount_available(ads.get("bank_commissions")):
         merge_ad_bank_fees_into_dashboard(response, ads)
     else:
         totals["ad_bank_commission_fees"] = None
@@ -2211,7 +2345,15 @@ async def _compute_dashboard_v2(
     response["recurring_obligations_v2"] = recurring
     if not financial_cohort["complete"]:
         totals["net_profit"] = None
-    return enforce_dashboard_fee_completeness(response)
+    response = enforce_dashboard_fee_completeness(response)
+    # The merchant-payment authority does not certify ad-bank fees or FX.
+    # Keep its existing flag intact for merchant-only consumers, and expose
+    # separate completeness for the final combined amount after all gates.
+    totals["total_payment_fees_complete"] = (
+        totals.get("payment_fees_complete") is not False
+        and totals.get("total_payment_fees") is not None
+    )
+    return response
 
 
 
@@ -2779,6 +2921,78 @@ def make_dashboard_v2_router(
             "totals": summarize(rows),
             "source": "unified_orders.quantity + received_supplier_invoice_cost_and_current_unreceived_cost_with_preserved_bundle_and_correction_authority",
         }
+
+    @router.get("/dashboard-v2/tiktok-accounts-reporting-summary")
+    async def tiktok_accounts_reporting_summary(
+        from_date: str | None = Query(default=None),
+        to_date: str | None = Query(default=None),
+        user: dict = Depends(current_user),
+    ) -> dict[str, Any]:
+        # Source-only information in Operational Balances. The approved
+        # financial posting engine remains the sole accounting authority.
+        current = owner(user)
+        user_id = str(current["id"])
+        today = _today_riyadh()
+        start = from_date or today.replace(day=1).isoformat()
+        end = to_date or today.isoformat()
+        try:
+            first, last = date.fromisoformat(start), date.fromisoformat(end)
+        except (ValueError, TypeError) as exc:
+            raise HTTPException(status_code=422, detail="invalid_date_range") from exc
+        if first > last or (last - first).days > 30:
+            raise HTTPException(status_code=422, detail="invalid_date_range")
+        account_rows = await _to_list(
+            db.mezan_integration_accounts_v2.find(
+                {
+                    "user_id": user_id,
+                    "provider": TIKTOK_PROVIDER_ID,
+                    "connection_status": "connected",
+                    "connection_provenance": "api_connection",
+                },
+                {
+                    "_id": 0, "ad_account_id": 1, "external_account_id": 1,
+                    "mezan_integration_account_id": 1, "display_name": 1,
+                    "currency": 1, "timezone": 1, "last_sync_at": 1,
+                },
+            ),
+            201,
+        )
+        if len(account_rows) > 200:
+            raise HTTPException(status_code=409, detail="tiktok_reporting_account_limit_exceeded")
+        facts = await _provider_rows(db, user_id, "tiktok", start, end)
+        # Use the same per-account FX settings as the executive dashboard.
+        costed = await apply_mezan_v2_ad_account_costs(
+            db, user_id, {"snapchat": [], "meta": [], "tiktok": facts}
+        )
+        dashboard_basis_facts = costed["platform_rows"]["tiktok"]
+        bindings = await _to_list(
+            db.mz2_ad_account_bindings_v2.find(
+                {"user_id": user_id, "platform": "tiktok"},
+                {"_id": 0, "platform": 1, "integration_account_id": 1,
+                 "platform_account_id": 1, "confirmed_by": 1, "confirmed_at": 1,
+                 "funding_mode": 1, "status": 1},
+            ),
+            300,
+        )
+        # Wallet-first funding lives in the independent operational state,
+        # not always in mz2_ad_account_bindings_v2. Use the exact same source
+        # projection as the real operational balance engine; this is read-only.
+        from operational_balance_store import read as read_operational_state
+        from operational_ad_funding import bindings as project_funding_bindings
+        state = await read_operational_state(db, user_id)
+        try:
+            funding_bindings, conflicts = project_funding_bindings(
+                state, user_id, bindings
+            )
+        except (ValueError, KeyError, TypeError):
+            raise HTTPException(
+                status_code=409, detail="tiktok_operational_funding_setup_incomplete"
+            ) from None
+        result = build_tiktok_reported_account_rows(
+            account_rows, dashboard_basis_facts, funding_bindings, start, end
+        )
+        result["financial_binding_conflicts"] = len(conflicts)
+        return result
 
     @router.get("/dashboard-v2/snapchat-accounts-summary")
     async def snapchat_accounts_summary(user: dict = Depends(current_user)) -> dict[str, Any]:

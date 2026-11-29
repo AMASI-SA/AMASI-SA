@@ -12,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from mongomock_motor import AsyncMongoMockClient
 
 import dashboard_v2_routes as dashboard
+from dashboard_v2_ad_costs import apply_cost_settings_to_fact_rows
 from auth import DEFAULT_PAYMENT_METHODS, PAYMENT_FEE_DEFAULTS_VERSION
 from product_cost_revision import bump_product_cost_revision
 from product_v2_details_routes import COST_PROFILES
@@ -106,11 +107,22 @@ async def card_app(monkeypatch):
     async def ads(*args, **kwargs):
         calls["ads"] += 1
         spend = state["ads_spend"]
+        # Exercise the fee producer consumed by the card. A bare zero has no
+        # coverage evidence and must not authorize a final financial value.
+        bank = apply_cost_settings_to_fact_rows(
+            {"snapchat": [{"ad_account_id": "snap-test", "date": "2026-11-11",
+                           "currency_native": "SAR", "spend_native": spend}]},
+            [],
+            [{"provider": "snapchat_ads", "external_account_id": "snap-test",
+              "native_currency": "SAR", "exchange_rate_to_sar": 1,
+              **state.get("commission_policy", {"apply_bank_commission": False})}],
+        )
         return {
             "total": spend,
             "breakdown": {"snapchat": spend, "meta": 0, "tiktok": 0, "google_transitional": 0},
             "spend_quality": {"amount_available": True, "amount_complete": True},
-            "bank_commissions": {"total_fee_sar": 0}, "source_contract": {},
+            "bank_commissions": {key: value for key, value in bank.items() if key != "platform_rows"},
+            "source_contract": {},
             "providers": {
                 provider: {"spend": spend if provider == "snapchat" else 0, "orders": 2,
                            "revenue": 0, "roas": 0}
@@ -262,6 +274,21 @@ async def test_date_and_explicit_status_have_distinct_actual_card_cohorts(card_a
     else:
         assert rows[0]["total_sales"] == expected_sales
     assert len(env.costs) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("policy,fee,profit", [
+    ({"apply_bank_commission": True, "bank_commission_pct": 5}, 0.20, 85.80),
+    ({"apply_bank_commission": True}, None, None),
+])
+async def test_card_charges_verified_bank_fee_once_and_withholds_unpriced_fee(card_app, policy, fee, profit):
+    card_app.state["commission_policy"] = policy
+    for path in ("/dashboard-v2/cards/executive", "/dashboard-v2"):
+        response = await card_app.client.get(path, params=PARAMS)
+        assert response.status_code == 200
+        totals = response.json()["totals"]
+        assert totals["total_payment_fees"] == fee
+        assert totals["net_profit"] == profit
 
 
 @pytest.mark.asyncio

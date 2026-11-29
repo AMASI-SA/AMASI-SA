@@ -2,7 +2,12 @@ import { paymentFeeEstimateLabel } from "./paymentFeeRows";
 
 /** An explicit incomplete fee total must never become a zero-fee profit. */
 export function paymentFeeCompleteness(totals = {}) {
-    const complete = totals.payment_fees_complete !== false;
+    // Merchant fee authority can be complete while the combined total (including
+    // ad-bank fees) is explicitly unavailable. Omitted legacy fields retain
+    // their prior behavior; an observed zero remains a valid total.
+    const complete = totals.payment_fees_complete !== false
+        && totals.total_payment_fees_complete !== false
+        && totals.total_payment_fees !== null;
     const reasons = Array.isArray(totals.payment_fee_review_reasons)
         ? totals.payment_fee_review_reasons : [];
     const awaitingCollection = reasons.includes("payment_awaiting_collection");
