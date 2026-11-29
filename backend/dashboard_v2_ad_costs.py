@@ -189,13 +189,23 @@ def apply_cost_settings_to_fact_rows(
                     coverage["stored_sar_fallback_rows"] += 1
 
             default_pct = _number(DEFAULT_BANK_COMMISSION.get(provider_id), 0.0)
-            commission_pct = max(
-                0.0,
-                _number((setting or {}).get("bank_commission_pct"), default_pct),
-            )
-            apply_fee = (setting or {}).get("apply_bank_commission")
-            if not isinstance(apply_fee, bool):
+            # An absent settings document may use the established provider default.
+            # An existing document with ambiguous fee policy is not evidence of zero.
+            commission_policy_complete = True
+            if setting is None:
+                commission_pct = default_pct
                 apply_fee = default_pct > 0
+            else:
+                apply_fee = setting.get("apply_bank_commission")
+                raw_pct = setting.get("bank_commission_pct")
+                if apply_fee is False:
+                    # Explicitly disabled spend-based commission proves zero fee.
+                    commission_pct = 0.0 if not valid_spend(raw_pct) else float(raw_pct)
+                elif apply_fee is True and valid_spend(raw_pct) and float(raw_pct) <= 20:
+                    commission_pct = float(raw_pct)
+                else:
+                    commission_pct = None
+                    commission_policy_complete = False
 
             row = {
                 **source_row,
@@ -223,13 +233,24 @@ def apply_cost_settings_to_fact_rows(
                 "exchange_rate_to_sar": round(exchange_rate, 6),
                 "spend_native": 0.0,
                 "spend_sar": 0.0,
-                "bank_commission_pct": round(commission_pct, 4),
-                "apply_bank_commission": bool(apply_fee),
+                "bank_commission_pct": (
+                    round(commission_pct, 4) if commission_pct is not None else None
+                ),
+                "apply_bank_commission": apply_fee if isinstance(apply_fee, bool) else None,
+                "bank_commission_policy_complete": commission_policy_complete,
                 "configured": setting is not None,
                 "native_spend_complete": True,
                 "source_rows": 0,
             })
             current["source_rows"] += 1
+            current["bank_commission_policy_complete"] = (
+                current["bank_commission_policy_complete"]
+                and commission_policy_complete
+                and current["apply_bank_commission"] == apply_fee
+                and current["bank_commission_pct"] == (
+                    round(commission_pct, 4) if commission_pct is not None else None
+                )
+            )
             current["spend_sar"] += effective_spend_sar
             if spend_native is None:
                 current["native_spend_complete"] = False
@@ -240,9 +261,14 @@ def apply_cost_settings_to_fact_rows(
     accounts: list[dict[str, Any]] = []
     for current in account_totals.values():
         spend_sar = round(_number(current.get("spend_sar")), 2)
+        fee_complete = (
+            current["spend_sar"] == 0
+            or current["bank_commission_policy_complete"]
+        )
         fee = (
+            None if not fee_complete else
             round(spend_sar * _number(current.get("bank_commission_pct")) / 100, 2)
-            if current.get("apply_bank_commission")
+            if current.get("apply_bank_commission") is True
             else 0.0
         )
         accounts.append({
@@ -254,6 +280,7 @@ def apply_cost_settings_to_fact_rows(
             ),
             "spend_sar": spend_sar,
             "bank_commission_fee_sar": fee,
+            "bank_commission_complete": fee_complete,
             "source_mode": "mezan2_ad_account_cost_settings_v1",
         })
 
@@ -278,7 +305,13 @@ def apply_cost_settings_to_fact_rows(
         "qoyod_write_reached": False,
     })
 
-    total_fee = round(sum(_number(row.get("bank_commission_fee_sar")) for row in accounts), 2)
+    unresolved_fee_accounts = sum(not row["bank_commission_complete"] for row in accounts)
+    coverage["unresolved_bank_commission_accounts"] = unresolved_fee_accounts
+    coverage["bank_commission_complete"] = (
+        coverage["complete"] and unresolved_fee_accounts == 0
+    )
+    known_fee = round(sum(_number(row.get("bank_commission_fee_sar")) for row in accounts), 2)
+    total_fee = known_fee if coverage["bank_commission_complete"] else None
     fee_subject_spend = round(sum(
         _number(row.get("spend_sar"))
         for row in accounts
@@ -288,6 +321,7 @@ def apply_cost_settings_to_fact_rows(
         "platform_rows": adjusted,
         "accounts": accounts,
         "total_fee_sar": total_fee,
+        "known_fee_sar": known_fee,
         "fee_subject_spend_sar": fee_subject_spend,
         "total_effective_spend_sar": round(sum(
             _number(row.get("spend_sar")) for row in accounts
@@ -324,6 +358,8 @@ def bank_commission_amount_available(value: Any) -> bool:
         return False
     coverage = value.get("coverage")
     if not isinstance(coverage, dict) or coverage.get("complete") is not True:
+        return False
+    if coverage.get("bank_commission_complete") is False:
         return False
     amount = value.get("total_fee_sar")
     if isinstance(amount, bool) or not isinstance(amount, (int, float)):
