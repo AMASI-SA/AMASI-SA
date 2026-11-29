@@ -1,0 +1,531 @@
+{
+  "checked_at": "2026-11-29T22:17:36.707341+00:00",
+  "pr": 2223,
+  "base_j": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+  "source_a": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "intent_b": "87f6b31ffe27e70a9f1466060c647f58c3f87247",
+  "pr_is_draft_at_capture": true,
+  "counts": {
+    "FAILURE": 1,
+    "SKIPPED": 6,
+    "SUCCESS": 44
+  },
+  "pending": 0,
+  "all_four_actual_required_branch_contexts_success": true,
+  "required_contexts": [
+    "Backend preflight",
+    "Backend security contracts",
+    "Frontend build",
+    "Frontend dependency and CSP checks"
+  ],
+  "release_run": 46315214148,
+  "whatsapp_run": 46315214129,
+  "exact_B_whatsapp_success": true,
+  "adapters": [
+    {
+      "job_id": 141510783237,
+      "host_node": "20.20.2",
+      "conclusion": "SUCCESS",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Select an isolated release toolchain cache",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable the runtime-observed Host Yarn version",
+          "conclusion": "success"
+        },
+        {
+          "name": "Create a clean tracked-source clone",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove generated release inputs are absent",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record sanitized Host adapter evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rehearse a conservative outer Host frozen install",
+          "conclusion": "success"
+        },
+        {
+          "name": "Emulate a Cloud Build checkout without Git metadata",
+          "conclusion": "success"
+        },
+        {
+          "name": "Invoke the Emergent package adapter under the selected Host Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify artifact, proof, identity, and package boundaries",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove the governed runtime returns build metadata as JSON",
+          "conclusion": "success"
+        },
+        {
+          "name": "Archive verified generated release outputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain verified generated release outputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain sanitized rehearsal evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "job_id": 141510783209,
+      "host_node": "24.19.0",
+      "conclusion": "SUCCESS",
+      "all_steps_success": true,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Select an isolated release toolchain cache",
+          "conclusion": "success"
+        },
+        {
+          "name": "Enable the runtime-observed Host Yarn version",
+          "conclusion": "success"
+        },
+        {
+          "name": "Create a clean tracked-source clone",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove generated release inputs are absent",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record sanitized Host adapter evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rehearse a conservative outer Host frozen install",
+          "conclusion": "success"
+        },
+        {
+          "name": "Emulate a Cloud Build checkout without Git metadata",
+          "conclusion": "success"
+        },
+        {
+          "name": "Invoke the Emergent package adapter under the selected Host Node",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify artifact, proof, identity, and package boundaries",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove the governed runtime returns build metadata as JSON",
+          "conclusion": "success"
+        },
+        {
+          "name": "Archive verified generated release outputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain verified generated release outputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain sanitized rehearsal evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "known_optional_dashboard_failure": {
+    "run": 46315214050,
+    "job": 141510457594,
+    "original_bounded_log_observed_failed": 38,
+    "passed": 2,
+    "same_upstream_find42_vs41_and_operational_balance_states_v1": true,
+    "independent_upstream_baseline_run": 46306680760,
+    "no_dashboard_source_or_oracle_change_no_required_check_waiver": true
+  },
+  "checks": [
+    {
+      "name": "frozen-reference-and-runtime",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214050/job/141510457594"
+    },
+    {
+      "name": "reviewed-candidate",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214106/job/141510505372"
+    },
+    {
+      "name": "isolated-real-mongo",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214072/job/141510458005"
+    },
+    {
+      "name": "CodeQL (python)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214114/job/141510457709"
+    },
+    {
+      "name": "backend-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214029/job/141510457616"
+    },
+    {
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214038/job/141510458317"
+    },
+    {
+      "name": "native-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214188/job/141510458294"
+    },
+    {
+      "name": "native-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214043/job/141510457559"
+    },
+    {
+      "name": "read-only-boundary",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214117/job/141510457834"
+    },
+    {
+      "name": "Backend preflight",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510458506"
+    },
+    {
+      "name": "real-mongo-tracking",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214221/job/141510458458"
+    },
+    {
+      "name": "linux-acceptance",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214081/job/141510457759"
+    },
+    {
+      "name": "Operational Balance Backend",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214146/job/141510458276"
+    },
+    {
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214206/job/141510458558"
+    },
+    {
+      "name": "worker-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214138/job/141510457905"
+    },
+    {
+      "name": "backend-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214170/job/141510458551"
+    },
+    {
+      "name": "backend-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214137/job/141510457943"
+    },
+    {
+      "name": "backend-unit",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214027/job/141510457742"
+    },
+    {
+      "name": "real-mongo-review",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214116/job/141510458049"
+    },
+    {
+      "name": "backend-runtime-contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214141/job/141510458121"
+    },
+    {
+      "name": "local-contracts",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214065/job/141510457933"
+    },
+    {
+      "name": "replica-set-acceptance",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214115/job/141510457956"
+    },
+    {
+      "name": "Offline payload + consent + replay tests",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214147/job/141510458030"
+    },
+    {
+      "name": "Backend security contracts",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214110/job/141510458062"
+    },
+    {
+      "name": "scope",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214159/job/141510458247"
+    },
+    {
+      "name": "Fail-closed settings and multi-account scope guard",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214175/job/141510458675"
+    },
+    {
+      "name": "receipt-heavy-monthly-reports",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214032/job/141510457585"
+    },
+    {
+      "name": "verify",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214129/job/141510458090"
+    },
+    {
+      "name": "CodeQL (javascript-typescript)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214114/job/141510457883"
+    },
+    {
+      "name": "Publication backend and existing write guards",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214159/job/141511056525"
+    },
+    {
+      "name": "Backend settings and zero-write regressions",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214175/job/141511276564"
+    },
+    {
+      "name": "manual-job-ui",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214072/job/141510457772"
+    },
+    {
+      "name": "frontend-test-and-build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214029/job/141510457443"
+    },
+    {
+      "name": "G47 purchase and receiving UI tests and build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214038/job/141510457992"
+    },
+    {
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510458552"
+    },
+    {
+      "name": "Operational Balance Frontend",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214146/job/141510458491"
+    },
+    {
+      "name": "frontend-test-and-build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214170/job/141510458338"
+    },
+    {
+      "name": "frontend-test-and-build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214137/job/141510458131"
+    },
+    {
+      "name": "frontend-auth-recovery",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214141/job/141510457990"
+    },
+    {
+      "name": "Production bank review and navigation",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214147/job/141510458345"
+    },
+    {
+      "name": "Frontend dependency and CSP checks",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214110/job/141510458339"
+    },
+    {
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510458455"
+    },
+    {
+      "name": "Publication frontend and existing media flow",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214159/job/141511056117"
+    },
+    {
+      "name": "Frontend Snapchat settings tests and build",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214175/job/141511276909"
+    },
+    {
+      "name": "Frontend build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510458185"
+    },
+    {
+      "name": "Canonical worker excludes operational balance jobs",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214146/job/141510458464"
+    },
+    {
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510783237"
+    },
+    {
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214146/job/141510458576"
+    },
+    {
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141510783209"
+    },
+    {
+      "name": "Emergent manual redeploy required",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46315214148/job/141511939512"
+    },
+    {
+      "name": "CodeQL",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/AMASI-SA/AMASI-SA/runs/141510940102"
+    }
+  ],
+  "tracked_intent_bytes_and_direct_child_pair_rechecked": true,
+  "production_or_shared_app_configuration_changed": false,
+  "peer2222_publication_window_still_reserved": true,
+  "merge_and_runtime_acceptance": false
+}
