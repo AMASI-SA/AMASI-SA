@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "PR2223_MERGED_ACTUAL_INACTIVE_GATE_PASSED_APP_UPDATE_PENDING",
-  "updated_at": "2026-11-29T23:17:03.280655+00:00",
+  "status": "ACTUAL_APP_A067CDB_UPDATED_CLEAN_REHEARSAL_PENDING",
+  "updated_at": "2026-11-29T23:21:40.735250+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -89,7 +89,7 @@
   "production_audit_result_observed": false,
   "new_candidate": {
     "merged": true,
-    "app_updated": false,
+    "app_updated": true,
     "lease_created": false,
     "published": false,
     "live_flags_changed": false,
@@ -402,5 +402,26 @@
     "actual_app_at_J_inactive_tracked_clean_before_merge": true,
     "app_source_runtime_flags_indexes_or_lease_not_changed_yet": true
   },
-  "workspace_update_script_sha256": "1b0a5e2b635cd04a423824a1fc4619bd5bbc267c357441fd1fcfc15165fa73af"
+  "workspace_update_script_sha256": "1b0a5e2b635cd04a423824a1fc4619bd5bbc267c357441fd1fcfc15165fa73af",
+  "actual_workspace_update": {
+    "task": "WA154-PR2223",
+    "status": "PASS",
+    "workspace_head": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "guard_inactive_before_update": true,
+    "tracked_clean": true,
+    "unrelated_untracked_preserved": 466,
+    "untracked_bytes_modes_owners_equal": true,
+    "preview_env_lookup_preflight_setup_flags_off": true,
+    "secret_field_names_added_with_off_or_empty_preview_defaults": [
+      "AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED",
+      "AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED",
+      "AMASI_WHATSAPP_STAGE_OWNER_ID"
+    ],
+    "exact_reviewed_intent_bytes": true,
+    "lease_created": false,
+    "production_runtime_published": false,
+    "database_operation_performed": false,
+    "evidence": "actual Terminal4 WA154_WORKSPACE_UPDATE summary visibly observed; private full inventory/env recovery stays in /app/.release-preserved/WA154-PR2223-a067cdb-preflight"
+  },
+  "configured_rehearsal_script_sha256": "2cd5acc6ffa6197ea419ef5cf422803e9388e62359134cd7bb519bd401221695"
 }

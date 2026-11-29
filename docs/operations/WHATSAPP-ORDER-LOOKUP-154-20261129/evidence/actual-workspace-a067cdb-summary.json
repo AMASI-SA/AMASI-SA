@@ -1,0 +1,20 @@
+{
+  "task": "WA154-PR2223",
+  "status": "PASS",
+  "workspace_head": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "guard_inactive_before_update": true,
+  "tracked_clean": true,
+  "unrelated_untracked_preserved": 466,
+  "untracked_bytes_modes_owners_equal": true,
+  "preview_env_lookup_preflight_setup_flags_off": true,
+  "secret_field_names_added_with_off_or_empty_preview_defaults": [
+    "AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED",
+    "AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED",
+    "AMASI_WHATSAPP_STAGE_OWNER_ID"
+  ],
+  "exact_reviewed_intent_bytes": true,
+  "lease_created": false,
+  "production_runtime_published": false,
+  "database_operation_performed": false,
+  "evidence": "actual Terminal4 WA154_WORKSPACE_UPDATE summary visibly observed; private full inventory/env recovery stays in /app/.release-preserved/WA154-PR2223-a067cdb-preflight"
+}

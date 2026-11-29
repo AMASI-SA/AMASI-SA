@@ -1,0 +1,95 @@
+"""Invoke the existing configured package adapter; never prepare or publish."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+APP = Path('/app')
+M = 'a067cdbc09dea7bc4d87e4446635d2e04df304da'
+A = '7e6b5e2995fef28f155bab135b8f544d8a15e9f8'
+RUNTIME = 'rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e'
+DIRECTORY = APP / '.release-preserved/WA154-PR2223-a067cdb-preflight'
+phase = 'inactive_guard'
+
+
+class Stop(Exception):
+    pass
+
+
+def require(condition, code):
+    if not condition:
+        raise Stop(code)
+
+
+def command(*args, cwd=APP):
+    p = subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+    require(p.returncode == 0, 'read_command_failed')
+    return p.stdout.strip()
+
+
+def private_stream(name):
+    fd = os.open(DIRECTORY / name, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    return os.fdopen(fd, 'wb')
+
+
+def inactive():
+    value = json.loads(command('python3', '-B', 'scripts/production_release_guard.py', 'status'))
+    require(value.get('active') is False and not value.get('incomplete_lease_directory'), 'lease_not_inactive')
+
+
+try:
+    os.chdir(APP)
+    inactive()
+    require(command('git', 'rev-parse', 'HEAD') == M
+            and command('git', 'branch', '--show-current') == 'hotfix/prod-snap-meta-final'
+            and not command('git', 'status', '--porcelain', '--untracked-files=no'), 'workspace_source_changed')
+    require(json.loads((DIRECTORY / 'workspace.summary.json').read_bytes())['status'] == 'PASS', 'workspace_proof_missing')
+    intent_raw = (APP / 'release/release-intent-v5.json').read_bytes()
+    require(hashlib.sha256(intent_raw).hexdigest() == '94b6c575546c6e6ef54f06b4f4b1e35ca27b17f7024a610eb4d10b94fa6ec116', 'intent_changed')
+    intent = json.loads(intent_raw)
+    require(intent['source_git_sha'] == A and intent['runtime_identity']['release_id'] == RUNTIME, 'wrong_reviewed_identity')
+    host_node = command('node', '--version')
+    host_yarn = command('yarn', '--version')
+    environment = dict(os.environ)
+    environment['REACT_APP_BACKEND_URL'] = 'https://mezansalla.com'
+    phase = 'configured_yarn_build'
+    started = time.monotonic()
+    print('WA154_REHEARSAL_STARTED configured=yarn-build no-lease', flush=True)
+    with private_stream('rehearsal.stdout.log') as out, private_stream('rehearsal.stderr.log') as err:
+        result = subprocess.run(['yarn', 'build'], cwd=APP / 'frontend', env=environment, stdout=out, stderr=err)
+    require(result.returncode == 0, 'configured_adapter_failed')
+    phase = 'reviewed_artifact_verification'
+    with private_stream('frontend-verify.stdout.log') as out, private_stream('frontend-verify.stderr.log') as err:
+        result = subprocess.run(['python3', '-B', 'scripts/verify_frontend_build.py',
+                                 '--expected-git-sha', A, '--reviewed-intent-v5'],
+                                cwd=APP, env=environment, stdout=out, stderr=err)
+    require(result.returncode == 0, 'frontend_verifier_failed')
+    identity = json.loads((APP / 'backend/release_identity.json').read_bytes())
+    require(identity == intent['runtime_identity'], 'materialized_identity_differs_from_reviewed')
+    require(command('git', 'rev-parse', 'HEAD') == M
+            and not command('git', 'status', '--porcelain', '--untracked-files=no'), 'source_changed_during_build')
+    inactive()
+    summary = {'task': 'WA154-PR2223', 'status': 'PASS', 'deployment_git_sha': M,
+               'source_git_sha': A, 'runtime_release_id': RUNTIME,
+               'configured_command': ['yarn', 'build'], 'cwd': '/app/frontend',
+               'host_node': host_node, 'host_yarn': host_yarn,
+               'seconds': round(time.monotonic() - started, 3),
+               'actual_configured_adapter_exit': 0, 'reviewed_frontend_verifier_exit': 0,
+               'materialized_identity_exact_reviewed': True, 'tracked_source_clean': True,
+               'lease_created': False, 'published': False,
+               'completed_at': datetime.now(timezone.utc).isoformat()}
+    with private_stream('rehearsal.summary.json') as out:
+        out.write((json.dumps(summary, indent=2) + '\n').encode())
+    print('WA154_REHEARSAL_RESULT ' + json.dumps(summary, separators=(',', ':')), flush=True)
+except Stop as exc:
+    print(json.dumps({'task': 'WA154-PR2223', 'status': 'BLOCKED', 'phase': phase,
+                      'fixed_reason': str(exc)}), flush=True)
+    sys.exit(2)
+except Exception:
+    print(json.dumps({'task': 'WA154-PR2223', 'status': 'BLOCKED', 'phase': phase,
+                      'fixed_reason': 'rehearsal_requires_private_log_review'}), flush=True)
+    sys.exit(2)
