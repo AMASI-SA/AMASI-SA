@@ -1,215 +1,130 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
-State: release source candidate; exact-head CI and new V5 intent pending.
+EVIDENCE BRANCH ONLY. Never merge or deploy this branch or its HEAD.
+Runtime source and intent remain immutable on their separate release branches.
 
-Release source branch: `codex/salla-statement-release-20261129`.
-Preserved WIP branch: `codex/salla-statement-review-20261129`, Draft PR #2213.
-Verified current Production base J: `12ef59c513eab74c0efdb2aafb6a456171ad392b`.
-The sections below record historical WIP evidence; the final source-candidate
-section is the current continuation state.
+Current state: source A passed all30 applicable CI checks; intent-only B frozen
+and remotely recoverable. PR #2215 remains at A while the preceding release
+owner publishes. No shared source change, rehearsal, own lease or publication
+has been performed by this task.
 
-## Controlling user decision
+## Immutable source and intent
 
-An order's presence in an owner-uploaded payment-platform statement proves
-the principal listed for that platform. An independent capture timestamp is
-not required for this statement basis. Use the order creation date for its
-operational recognition and retain the statement/file date as separate source
-provenance; never describe either as an observed capture time.
+- Repository: AMASI-SA/AMASI-SA.
+- Reviewed Production base J: 12ef59c513eab74c0efdb2aafb6a456171ad392b.
+- Source A: ed638c653c85994718a158b9457a4ca47f824259.
+- Source A tree: 50bd476b142c4c40b2e24605e4b5eb4b874effca.
+- Intent-only B: 37b4d64b6ab414c5141e0d91eccc4368550d954f.
+- B tree: 8235cc9abc6d9e9a262eba4222e9f7c13ca2e32a.
+- Runtime: rg5-234fd1b94ad4abda9f7c848a875e995d86549258de27f216c875d4b3c48c8d70.
+- Intent SHA256: bc0851a1116cdddf61911462ee0894e565686efaba35e5113863efff049ed43b.
+- Source/review branch: codex/salla-statement-release-20261129, PR #2215.
+- B backup branch: codex/salla-statement-intent-checkpoint-20261129; no PR.
+- Status-only branch: codex/salla-statement-release-evidence-20261129.
+- WIP branch codex/salla-statement-review-20261129 remains at
+  9a2d5bfc33a25ae3c77b62fe12d891a0df4d4eee; PR #2213 closed as superseded.
 
-An order can be paid through multiple platforms and a customer-wallet share.
-Each platform statement proves its own share, which can be less than the order
-total. Wallet money must not become a platform receivable. Re-uploaded or
-overlapping evidence must not duplicate principal or fees.
+The adopted39-file source diff is content-equivalent to the verified task
+worktree and preserves reviewed PR #2211 courier work and #2212 canonical
+statement proof projection. Broader Draft #2176 and combined #2206 remain
+separate and were neither imported nor overwritten. J-to-A carries the prior
+intent unchanged and has no intent transition in full history. B changes only
+release/release-intent-v5.json. The unchanged Git verifier passed for A/B.
+Never squash/rebase/rewrite either frozen commit or alter its source tree.
 
-## Evidence and scope
+## Completed behavior
 
-- Read-only authenticated statement reviews and saved order/payment previews
-  confirmed that the existing original-capture-date gate prevents statement
-  principal from resolving some pending orders.
-- Existing statement acceptance is primarily fee-only and requires an already
-  recognized financial effect. This circular dependency is incompatible with
-  the revised statement-first business rule.
-- Private merchant evidence is retained outside Git under the user's D drive;
-  customer data, order identifiers and amounts must not be copied into commits,
-  issues, test fixtures or public logs.
-- Preserve unmerged PR #2176 and current Production WhatsApp work. The broader
-  dashboard fee work is not silently imported or overwritten.
+A valid, owner-authorized platform statement proves its own order principal
+without an original capture timestamp. Recognize on order creation and retain
+statement/file/authorization dates separately. Two platforms and an explicitly
+proved customer-wallet share remain separate. Wallet money never becomes a
+platform receivable. Native/manual/settlement facts, known refunds, prior dates
+and claim identities are preserved without duplicate principal or commissions.
 
-## Acceptance criteria
+Actual platform fees flow through operational and executive reports with the
+same proof. Delayed owner approval of a staff upload is date-bound correctly.
+Staff upload/read permission never grants principal posting authority: a
+separate owner-only session/period/content/CAS approval is required. Approval
+itself posts no balances. Dedicated source and supplier snapshot reads retain
+strict ownership, projection, budget and no-write capabilities.
 
-1. A valid, unambiguous owner/order/currency-bound statement row can recognize
-   its provider share without an original capture timestamp.
-2. Two platform shares and a platform-plus-wallet order are reconciled without
-   requiring either platform row to equal the complete order value.
-3. Native financial facts, prior settlements, openings and manual records are
-   preserved and matched as the same economic principal, never added twice.
-4. Actual statement fees are applied only to their proved provider principal.
-5. Conflicting identity, currency, overpayment, ambiguous overlap and refund
-   evidence remain explicit exceptions rather than invented zeroes or payments.
-6. The calculation and its replay remain bounded and deterministic. Ordinary
-   report reads do not introduce source refresh or financial writes.
-7. Focused regressions and adjacent financial/source/statement checks pass.
+Financial importer scope remains Salla, Tabby and Tamara. Conflicting order
+identity, currency, overpayment, ambiguous overlapping financial terms, actual
+refund contradictions or missing fees remain explicit exceptions; no payment,
+conversion, capture time, wallet remainder or zero commission is fabricated.
+Live merchant acceptance remains pending and no all-orders guarantee is made.
 
-## Release and continuity
+## Verification
 
-Production changed: no. No lease, release rehearsal, publish, financial
-confirmation, source sync or backfill has been executed for this task.
+Exact-A PR #2215:30 successful checks and6 conditional workflow skips, no failed
+or pending check at the retained snapshot. Linux readiness run46291389499/job
+141435557372 performed both clean builds with Node22.23.2/Yarn1.22.22, full
+candidate validation/freeze, artifact retention and clean-worktree verification.
+Both artifacts and exact metadata hashes matched. Artifact15321704517 was
+retained independently on D. All1452 Frontend Git blob records, both complete
+Backend/control source manifests, critical hashes and deterministic identity
+were rechecked against immutable Git objects and the public-origin allowlist.
+Windows NTFS cannot represent the full POSIX permission validation; that full
+unchanged loader passed in exact-A Linux CI, not claimed locally on Windows.
 
-WIP01 source checkpoint prepared. This is not merge or release acceptance.
+Exact-A operational run46291389483 retained source SHA and tree files matching
+A. Backend XML has8273 testcase records,8424 tests including151 subtests; all
+failures/errors/skips zero. All29 new core,22 consumer and13 approval cases are
+collected. Separate demand-read111 passed with no skips. Frontend1866 tests in
+115 suites passed, no failures/pending tests. Exact artifact files and parsed
+summary are retained on D. Counts from overlapping local selections are not
+added to these CI totals.
 
-Implemented: bounded saved-statement source reader; statement-backed principal
-using order-creation recognition; per-provider split/wallet amounts; stable
-claim identities and replay; actual fee cover and statement review state;
-report/coverage/recovery/manual overlap/native guards; executive fee components.
-Native capture timestamps are neither invented nor required by this new basis.
+Local adjacent evidence additionally includes558 strict source/shipping/capture/
+open-cost cases;76 true replica-set supplier/historical/native-purchase snapshot
+cases;173 delayed-approval fee neighbors;249 lightweight policy tests across28
+stdlib-only commands;310 exact fee workflow cases;267 owner approval/frontend
+cases. All passed. Independent reviews found no remaining material finding in
+the checked source boundaries and five dashboard consumers. Existing financial,
+read-budget and no-write assertions were not weakened and no skips were added.
 
-Fresh evidence:
-- Baseline synthetic statement test failed because no claim was admitted.
-- Core/source/review/statement fees/original-date/source-boundary checks:
-  223 passed, exit 0 (96.64s).
-- Combined new core/consumer/dashboard checks: 79 passed, exit 0 (23.31s).
-- Additional dashboard neighbor run: 249 passed, exit 0; final expanded run
-  remains to be integrated and rerun by the integration owner.
-- No complete real-Mongo or frontend/deployment acceptance claimed yet.
+## Prior owner and publication boundary
 
-Upstream advanced independently to
-`a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4` (courier accrual/notifications,
-PR #2211). Its changed paths do not overlap this patch. Preserve and integrate
-that reviewed source before release planning. PR #2176 remains an open Draft
-at `5efcb1726c30b4650335a2c9fe2b0d356d255b79`; do not rewrite it.
+Actual /app guard status was read in a newly created independent terminal:
+active=true, actor codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59, prepared_at
+2026-11-29T15:44:12.882210+00:00, deployment J12ef59, source
+ a5b17adf26b57f099d864f13a9dfa700de382f9b, runtime
+rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5.
+Owner Issue #2208 records one actual Publish changes click after fresh
+prepublish17:54:38UTC and publishing state. Its rollout/official verification
+was pending at this checkpoint. Never repeat that publish, use that identity,
+run its lease-closing verifier or clear its lease.
 
-Private WIP patch and test/download evidence are retained on D. The exact
-remote checkpoint SHA, PR and CI state are recorded in Issue #1006 and the
-private WORKLOG after pushing. Production changed: no.
+User explicitly authorized our merge/publish. Existing authorization to contact
+chat "اعتماد V5 والتحقق النهائي" was used for a read-only ownership follow-up;
+it confirmed it owns combined #2206, not the #2208 lease, and left /app untouched.
+The actual #2208 owner is independently publishing; no further intervention is
+needed while it progresses. Do not infer inactive state from a historical note.
 
-Next safe actions: finish adversarial/manual/refund/packed-state checks,
-verify dedicated real Mongo and frontend constraints, integrate newer reviewed
-Production source, then review CI. Do not publish or perform a live financial
-operation from this WIP checkpoint.
+Production changed by this task: NO. The preceding owner's publish is separate.
+No live financial/statement confirmation, source sync or backfill was performed.
+Customer records and all private evidence remain outside Git on D.
 
+## Exact next safe actions
 
-## WIP02 refinement
-
-Prior remotely recoverable source: e26ce809b75c13f8d9d6a64f3f50602489022c36,
-Draft PR #2213. Additional work protects frozen identities against malformed
-or rejected statement/native re-observations; preserves known refunds;
-includes other-provider captures in gross caps; keeps prior financial dates;
-and preserves transactional order rollback. Full statement proof can replace
-an uncollected COD label; competing proved non-platform receipts stay held.
-
-Fresh verification before the final guard refinements: 453 operational/source/
-fee/integration cases passed on dedicated loopback Mongo (447.65s, exit 0).
-The original GitHub hydration read-budget regression was reproduced and fixed
-without changing its assertion: exact workflow plus adjacent selection620
-passed, 27 subtests passed, exit0 (324.45s). New combined core/consumer/dashboard
-selection89 passed, exit0; three real source-to-engine-to-report cases cover
-single platform, two platforms, and two platforms plus explicit wallet.
-
-New regression files are now explicitly included in the operational and
-dashboard CI workflows. The latest defensive refinements still require fresh
-integrated validation and review. WIP remains Draft; do not merge or publish.
-Production changed: no. No release lease or live financial action.
-
-## WIP03 owner approval and CI compatibility
-
-User explicitly authorized completing the merge and publication. This source
-checkpoint remains WIP until the current CI failures and governed V5 release
-checks pass; authorization does not make a failed check acceptable.
-
-Latest verified remote checkpoint before these changes:
-`c968ad0f002fae9ecebc630196992ff8aef15860`, Draft PR #2213. It preserves reviewed
-Production `12ef59c513eab74c0efdb2aafb6a456171ad392b`, including the complementary
-PR #2212 canonical payment-source projection correction and PR #2211 courier
-work. Broader Draft PR #2176 and unrelated Emergent files remain preserved.
-
-Added an owner-only, session/period/content-bound CAS approval for statements
-uploaded by employees. Upload/read permission never becomes permission to post
-principal. Owner-uploaded statements retain their existing authority. Source
-approval itself never refreshes or posts balances. Frontend offers the owner
-the explicit approval action with stale-session and idempotent retry guards.
-Financial source scope remains Salla, Tabby and Tamara; review-only importers
-remain outside principal recognition. Existing bank/COD receipts cannot be
-duplicated by statement proof.
-
-Fresh evidence: core/approval/source-projection/employee/consumer/dashboard
-selection146 passed, exit0 (98.83s); the four final importer/COD/bank boundary
-cases passed separately. Frontend267 tests in5 suites passed, exit0 (21.516s).
-Owner approval plus prior employee access45 passed, exit0. These selections
-overlap and are not additive.
-
-Exact-c968 CI exposed missing sibling-test imports, a newly introduced eager
-web dependency in a pure payment helper, strict fixture adapters which did not
-model the new owner-scoped collection, and a real owner-field mismatch in the
-supplier snapshot read capability. These are corrected without weakening
-financial ownership, no-write or read-budget assertions. The lightweight
-stdlib-only payment policy commands now pass249 tests across28 commands with
-no web/DB dependency added. Fresh full integrated checks remain in progress.
-The Frontend release check still requires a new reviewed A/B intent for this
-new source; the previous Production intent is not reused.
-
-No shared /app source mutation, rehearsal, lease or publication by this task.
-The other release owner's latest Issue #2208 entry records an active owned
-lease for12ef59; only actual shared guard status can authorize a later rehearsal.
-The code-server connection currently times out; no guard state is guessed.
-Production changed by this task: no. Private merchant evidence and test logs
-remain on D, outside Git.
-
-Next safe actions: complete fixture/source-boundary regressions and exact-head
-CI; review the final source; freeze a new source A / intent-only B using the
-pinned Linux toolchain; merge only green reviewed source; inspect actual guard
-inactive before any shared source change or rehearsal; then perform the already
-authorized publish and official three-probe verification. Never reuse or close
-another owner's lease.
-
-## Final source candidate above reviewed Production J
-
-Current source adopts the complete reviewed task diff directly above exact
-J12ef59, rather than importing the WIP merge's historic intent-file transition.
-The WIP history remains remotely recoverable at9a2d5bfc33a25ae3c77b62fe12d891a0df4d4eee.
-No release protocol or prior intent is weakened, reused, squashed or rebased.
-The new candidate commit will be recorded by full SHA in Issue #1006 and its
-release PR; a later B must change only release/release-intent-v5.json.
-
-Final corrections also bind dashboard actual-fee acceptance to a staff file's
-later owner authorization, with receipt/snapshot time bounds. Two synthetic
-delayed-approval cases failed before the correction; the corrected selection
-passed173 tests, exit0 (29.94s), including split/wallet and invalid authorization
-metadata. Order recognition dates and exact source hashes remain unchanged.
-
-Current verification before adoption: core/approval/employee/consumer/dashboard
-150 passed, exit0 (171.73s); strict source/shipping/capture/open-cost fixtures558
-passed without skips, exit0 (54.07s); exact lightweight policy28 commands/249
-tests passed without web/DB dependencies; exact fee workflow310 passed without
-sibling PYTHONPATH injection; frontend267/5 suites passed, exit0 (30.317s) with
-durable output; supplier capability/negative no-write selection7 passed. Counts
-overlap. The dedicated local synthetic Mongo is now a one-node replica set;
-three previously environment-blocked snapshot families are running against it.
-
-Final independent dashboard review covered owner/revision/currency/claim/
-coverage checks, canonical-proof deduplication, financial importer scope,
-wallet exclusion, per-provider actual fees and incomplete-profit masking.
-The shared production snapshot owner-field issue was corrected; no second
-conflicting snapshot wrapper was found. Existing financial and read-budget
-assertions were preserved. New strict fixtures validate the exact three-platform
-owner/uploader-or-approved-ID query and bounded projection/cursor.
-
-Exact9a2d CI remains historical WIP evidence: one employee test retained an
-obsolete five-provider fixture literal, now corrected and verified; the old
-WIP merge history correctly fails the unchanged V5 source/intent transition.
-New release-branch CI is required, including pinned Linux clean A/B builds and
-retained candidate intent. Local cached frontend tests are not release builds.
-
-User merge/publish authorization remains explicit. No Production runtime,
-shared /app source, release lease, financial confirmation or source sync has
-changed by this task. The Code IDE currently fails to load; user assistance
-was requested to restore access while CI preparation continues. Actual guard
-status has not been re-observed and must precede any shared source update or
-rehearsal. Do not infer inactivity or touch another owner's lease.
-
-Next safe action: push/adopt this exact source on the release branch and open
-its review; require current CI and candidate-intent artifact with exact source
-and reviewed base hashes. Freeze intent-only B without changing source A, verify
-the reviewed B and isolated adapter routes, merge green reviewed source, then
-complete the separately authorized publish with official verify3/inactive.
-After freezing A/B, later status-only updates belong on a clearly identified
-evidence branch that is never merged or deployed.
+1. Observe owner #2208 completion/official verify3 and read fresh actual /app
+   guard status. Continue shared/rehearsal work only when active=false.
+2. Fast-forward PR #2215 source branch from A to the already frozen B; this
+   triggers exact-B CI and both clean-clone adapter/route rehearsals. Do not
+   regenerate or change its bytes. Require all applicable current-B checks.
+3. Re-fetch Production and require it is still reviewed J12ef59. If it advanced
+   with governed source, stop before merge and make a new reviewed A/B preserving
+   both frozen snapshots. Never merge a different source into the frozen pair.
+4. Merge the green reviewed PR without squash/rebase; verify the merge is
+   tree-equivalent to B and A-to-merge differs only by the intent. Re-read actual
+   inactive guard before any /app update; preserve unrelated files and leases.
+5. Rehearse the unchanged configured V5 adapter against the reviewed merge,
+   pinned toolchain/public origin and exact intent. Preserve sanitized command
+   and package-boundary evidence; bootstrap/rehearsal must create no lease.
+6. Only after matching rehearsal prepare a unique own lease, then fresh
+   prepublish immediately before one already-authorized Publish changes click.
+   Require newer explicit deployment success, unchanged official verify3 with
+   exact identity/metadata bytes and JSON MIME, then actual active=false.
+7. Inspect the live reports read-only, including split/wallet actual fees and
+   any remaining genuine exceptions. Finish evidence-only STATUS/Issue #1006
+   handoff. This status branch must never become a deployment source.
