@@ -183,7 +183,7 @@ def apply_cost_settings_to_fact_rows(
 
             if provider_id == "tiktok_ads":
                 binding_issue = (
-                    _tiktok_binding_issue(account_binding_indexes, source_identity, external_id)
+                    _tiktok_binding_issue(account_binding_indexes, identity, external_id)
                     or _tiktok_binding_issue(setting_binding_indexes, identity, external_id)
                 )
                 issue = binding_issue or _tiktok_fx_evidence_issue(source_row, account, setting)
