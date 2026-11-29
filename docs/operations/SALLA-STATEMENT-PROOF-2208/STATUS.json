@@ -1,6 +1,8 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
-  "status": "REVIEW",
+  "status": "IN_PROGRESS",
+  "current_production_base": "a5de96f14c5fbd6d63e43aeac351ff23a04c2bb4",
+  "concurrent_production_change": "PR2211 merged courier accrual/delivery notifications during final preflight. Merge stopped before API call. Old frozen candidate is preserved and superseded; new source must retain the new canonical changes.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2209",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
   "branch": "codex/salla-statement-proof-2208-evidence-20261129",
@@ -68,8 +70,9 @@
     "candidate_archive_sha256": "779d9caa9aafe4ea3566a1d18bd3f11f9d2fe5f08b34856f0738f65184de3ece",
     "candidate_validation": "Official POSIX validator passed in exact A Linux run. Windows copied raw verified bytes and official Git relation passed; Windows full POSIX loader is not claimed and no permissions check was weakened.",
     "shared_guard_read_only": "After restoring existing IDE connection, actual /app HEAD5fb3a2f646c74126a86354d22ca6f26cb7fec93a, tracked clean and active:false. No /app source change or lease created.",
-    "merge": "pending exact B CI",
-    "publication": "not started"
+    "merge": "not performed; superseded by new canonical Production a5de",
+    "publication": "not started; never publish this superseded candidate",
+    "old_b_ci": "24success/6conditional-skipped, including both clean-clone hosts. Backend artifact15313818367 pins B93d and proves8169backend+111demand cases, no skips/failures, including10new regressions."
   },
-  "next_safe_action": "Finish B93d exact-head normal CI and both clean-clone host rehearsals. Before a normal merge verify canonical Production has not introduced another governed source change; preserve immutable A/B. Then actual /app status inactive, reviewed fast-forward only, governed package rehearsal, prepare, immediate prepublish, one authorized publication and exact three-probe official verification closing own lease. No live statement approval or financial mutation."
+  "next_safe_action": "Preserve old A2cb/B93d and PR2209 Draft. Create fresh source branch above canonical a5de, carry only source correction/tests/docs and preserve courier/automation changes; rebuild and freeze a NEW intent-only B. Recheck current owner's guard before any shared /app change, then require latest exact CI and governed publication. No financial or statement approval action."
 }
