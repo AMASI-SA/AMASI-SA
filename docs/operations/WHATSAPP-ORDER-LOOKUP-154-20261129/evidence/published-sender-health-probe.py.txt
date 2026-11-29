@@ -1,0 +1,99 @@
+"""One bounded public health read; no order, customer, auth or database request.
+
+This supplementary readiness proof never replaces Release Guard verification.
+"""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+import urllib.request
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--phase", required=True, choices=("preflight", "active"))
+parser.add_argument("--output", required=True)
+parser.add_argument("--previous-boot")
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
+repo = root / "mezan-orders"
+source = "7e6b5e2995fef28f155bab135b8f544d8a15e9f8"
+intent_b = "87f6b31ffe27e70a9f1466060c647f58c3f87247"
+
+
+class Stop(Exception):
+    pass
+
+
+def require(condition, code):
+    if not condition:
+        raise Stop(code)
+
+
+try:
+    expected = json.loads(subprocess.check_output(
+        ["git", "show", intent_b + ":release/release-intent-v5.json"], cwd=repo))
+    require(expected["source_git_sha"] == source, "wrong_local_expected_source")
+    with urllib.request.urlopen("https://mezansalla.com/api/health", timeout=25) as response:
+        status = response.status
+        mime = response.headers.get_content_type()
+        cache = response.headers.get("Cache-Control", "")
+        raw = response.read(2 * 1024 * 1024 + 1)
+    require(status == 200 and mime == "application/json" and len(raw) <= 2 * 1024 * 1024,
+            "health_http_or_format")
+    require("no-store" in cache, "health_cache_policy")
+    payload = json.loads(raw)
+    require(payload.get("ok") is True and payload.get("service") == "backend", "health_schema")
+    release = payload.get("release")
+    require(type(release) is dict, "release_missing")
+    require(release.get("source_git_sha") == source
+            and release.get("release_id") == expected["runtime_identity"]["release_id"]
+            and release.get("protocol_version") == 5, "wrong_published_identity")
+    for key in ("verified_identity_available", "critical_file_hashes_match", "frontend_build_verified"):
+        require(release.get(key) is True, "release_proof_false")
+    boot = release.get("boot_started_at")
+    require(type(boot) is str, "boot_missing")
+    parsed_boot = datetime.fromisoformat(boot)
+    require(parsed_boot.utcoffset() is not None and parsed_boot <= datetime.now(timezone.utc) + timedelta(minutes=5),
+            "boot_clock")
+    if args.previous_boot:
+        require(boot != args.previous_boot, "previous_boot_still_serving")
+    snapshot = payload.get("whatsapp_sender_readiness")
+    require(type(snapshot) is dict and snapshot.get("schema") == "amasi_wa_sender_readiness_v1",
+            "sender_snapshot_missing")
+    safe = {key: snapshot[key] for key in ("schema", "mode", "routes_mounted", "audit", "matching_indexes", "total_indexes") if key in snapshot}
+    if args.phase == "preflight":
+        require(snapshot.get("mode") == "off" and snapshot.get("audit") == "complete",
+                "lookup_or_audit_mode")
+        require(snapshot.get("matching_indexes") == 3, "approved_index_coverage")
+        preflight = snapshot.get("preflight")
+        require(type(preflight) is dict, "preflight_missing")
+        require(preflight.get("status") == "passed" and preflight.get("tenant") == "matching"
+                and preflight.get("definition_matches") == 3 and preflight.get("plan") == "matching"
+                and preflight.get("setup") in ("created", "not_needed"), "preflight_not_passed")
+        cost = preflight.get("probe_cost")
+        limits = {"nReturned": 4, "totalDocsExamined": 256, "totalKeysExamined": 512, "executionTimeMillis": 1500}
+        require(type(cost) is dict and set(cost) == set(limits)
+                and all(type(cost[k]) is int and 0 <= cost[k] <= limit for k, limit in limits.items()),
+                "preflight_cost")
+        safe["preflight"] = {key: preflight[key] for key in ("status", "tenant", "definition_matches", "plan", "setup")}
+        safe["preflight"]["probe_cost"] = {key: cost[key] for key in limits}
+    else:
+        require(snapshot.get("mode") == "attested_with_sender" and snapshot.get("routes_mounted") is True
+                and snapshot.get("audit") == "disabled", "final_lookup_or_diagnostic_mode")
+    result = {"phase": args.phase, "http_status": status, "checked_at": datetime.now(timezone.utc).isoformat(),
+              "source_git_sha": source, "release_id": release["release_id"], "boot_started_at": boot,
+              "verified_identity_available": True, "critical_file_hashes_match": True,
+              "frontend_build_verified": True, "whatsapp_sender_readiness": safe,
+              "read_only": True, "no_order_phone_customer_or_model_request": True,
+              "official_release_guard_not_replaced": True}
+    output = Path(args.output).resolve()
+    require(output.parent == root, "output_outside_task_root")
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+except Stop as exc:
+    print(json.dumps({"probe": "BLOCKED", "phase": args.phase, "fixed_reason": str(exc)}))
+    sys.exit(2)
+except Exception:
+    print(json.dumps({"probe": "UNAVAILABLE", "phase": args.phase, "fixed_reason": "bounded_health_read_failed"}))
+    sys.exit(2)

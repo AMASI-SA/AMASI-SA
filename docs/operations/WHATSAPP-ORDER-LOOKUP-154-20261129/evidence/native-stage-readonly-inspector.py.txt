@@ -1,0 +1,144 @@
+"""Root-private inputs stay in memory; no service/config/source/ledger write."""
+import copy
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import stat
+import subprocess
+import sys
+import urllib.request
+
+sys.dont_write_bytecode = True
+SOURCE = "4cb406780cdc5b73b30d3f9de38d47550795096e"
+BUNDLE = Path("/root/csa-accepted-" + SOURCE)
+RECEIPT_SHA = "62fd13bdf61433017f25aa94a426db7bc3a802320780f1cbb84c0845ec7600a5"
+CURRENT = Path("/opt/mezan-csa-agentbot/current")
+CONFIG = Path("/etc/mezan-csa-agentbot/runtime.json")
+LOCK = Path("/run/lock/mezan-csa-update.lock")
+phase = "host"
+
+
+class Stop(Exception):
+    pass
+
+
+def require(ok, code):
+    if not ok:
+        raise Stop(code)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def protected(path, private=False):
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_nlink == 1
+            and not info.st_mode & 0o022 and path.resolve(strict=True) == path.absolute(), "protected_file")
+    if private:
+        require(stat.S_IMODE(info.st_mode) == 0o600, "private_mode")
+    return info
+
+
+def update_locked():
+    info = protected(LOCK, True)
+    expected = (os.major(info.st_dev), os.minor(info.st_dev), info.st_ino)
+    for line in Path("/proc/locks").read_text().splitlines():
+        fields = line.split()
+        if len(fields) > 1 and fields[1] == "->":
+            continue
+        if len(fields) >= 6 and fields[1:4] == ["FLOCK", "ADVISORY", "WRITE"]:
+            a, b, inode = fields[5].split(":")
+            if (int(a, 16), int(b, 16), int(inode)) == expected:
+                return True
+    return False
+
+
+try:
+    require(os.geteuid() == 0 and socket.gethostname().split(".")[0] == "fkktxuxd"
+            and Path("/srv/mezan-data").is_mount(), "wrong_host")
+    require(not update_locked(), "shared_update_in_progress")
+    phase = "trusted_receipt"
+    receipt_path = BUNDLE / "release-receipt.json"
+    protected(receipt_path)
+    require(digest(receipt_path) == RECEIPT_SHA, "receipt_hash")
+    receipt = json.loads(receipt_path.read_bytes())
+    updater_path = BUNDLE / "agentbot_update.py"
+    protected(updater_path)
+    require(digest(updater_path) == receipt["updater_sha256"] and receipt["source_sha"] == SOURCE,
+            "updater_or_source_hash")
+    spec = importlib.util.spec_from_file_location("wa_accepted_updater_readonly", updater_path)
+    updater = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(updater)
+    value = updater.receipt(BUNDLE, RECEIPT_SHA)
+    require(CURRENT.is_symlink(), "current_link")
+    current = CURRENT.resolve(strict=True)
+    require(current == Path("/opt/mezan-csa-agentbot/releases") / SOURCE, "accepted_worker_changed")
+    for name, expected in value["runtime_files"].items():
+        protected(current / name)
+        require(digest(current / name) == expected, "installed_worker_hash")
+    phase = "configuration"
+    protected(CONFIG, True)
+    raw = CONFIG.read_bytes()
+    require(len(raw) <= 65536, "config_size")
+    sys.path.insert(0, str(BUNDLE / "worker"))
+    from ai.agentbot_runtime import Config, validate_mezan_stage_credentials
+    config = Config.parse(raw)
+    require(config.mode == "owner_test" and config.account == 1 and config.inbox == 2 and config.bot == 1
+            and config.active_until == 0 and config.active(int(datetime.now(timezone.utc).timestamp())), "owner_scope")
+    require(config.order_stage_enabled is False and config.assisted_order_enabled is False
+            and config.assisted_bank_receipts_enabled is False, "private_feature_state_changed")
+    candidate = json.loads(raw)
+    previous = copy.deepcopy(candidate)
+    candidate["order_stage_enabled"] = True
+    require({k: v for k, v in candidate.items() if k != "order_stage_enabled"}
+            == {k: v for k, v in previous.items() if k != "order_stage_enabled"}, "candidate_changed_other_fields")
+    proposed = Config.parse(json.dumps(candidate).encode())
+    require(bool(updater.stage_credential_sources(proposed, validate_mezan_stage_credentials)), "stage_sources")
+    unit = updater.unit_state()
+    updater.reviewed_unit_files(config, value, unit)
+    require(unit["ActiveState"] == "active" and unit["MainPID"].isdecimal(), "worker_inactive")
+    pid = int(unit["MainPID"])
+    require(pid > 0 and Path("/proc/" + str(pid) + "/cwd").resolve(strict=True) == current, "worker_cwd")
+    phase = "runtime_health"
+    health = updater.health()
+    require(health["ready"] and health["working"] == 0, "worker_not_idle_ready")
+    containers = {name: updater.container(name) for name in ("rails", "sidekiq")}
+    require(all(v["image"] == value["image_id"] for v in containers.values()), "app_image_changed")
+    require(CONFIG.read_bytes() == raw and updater.unit_state()["MainPID"] == str(pid)
+            and CURRENT.resolve(strict=True) == current, "state_drift")
+    require(not update_locked(), "shared_update_started_during_read")
+    result = {"kind": "wa_native_stage_readonly_v3", "status": "PASS", "read_only": True,
+              "checked_at": datetime.now(timezone.utc).isoformat(), "source": SOURCE,
+              "receipt_sha256": RECEIPT_SHA, "original_archive_and_updater_verified": True,
+              "installed_and_bundled_runtime_files_match": len(value["runtime_files"]),
+              "active_process_cwd_matches_current": True, "main_pid": pid,
+              "owner_test_scope_and_existing_expiry_preserved": True,
+              "stage_assist_bank_all_off": True, "candidate_only_stage_flag_valid": True,
+              "protected_stage_sources_valid_using_original_updater_helper": True,
+              "unit_and_app_images_match_accepted_receipt": True,
+              "ready": health["ready"], "working": health["working"], "uncertain": health["uncertain"],
+              "root_free_bytes": shutil.disk_usage("/").free,
+              "minimum_root_eight_gib": shutil.disk_usage("/").free >= 8 * 1024**3,
+              "no_service_config_ledger_or_credential_write": True,
+              "no_order_customer_model_or_provider_request": True,
+              "fresh_full_original_preflight_required_before_activation": True}
+    print(json.dumps(result, sort_keys=True))
+except Stop as exc:
+    print(json.dumps({"kind": "wa_native_stage_readonly_v3", "status": "DEFERRED_OR_BLOCKED",
+                      "read_only": True, "phase": phase, "fixed_reason": str(exc)}))
+    sys.exit(2)
+except Exception:
+    print(json.dumps({"kind": "wa_native_stage_readonly_v3", "status": "UNAVAILABLE", "read_only": True,
+                      "phase": phase, "fixed_reason": "bounded_readonly_inspection_failed"}))
+    sys.exit(2)

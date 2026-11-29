@@ -31,3 +31,7 @@ On any failure, restore only this operation's exact config/unit state and health
 ## Owner handset acceptance
 
 After technical gates pass, the owner sends a normal own-order text/photo message in WhatsApp, then a same-chat follow-up. Obtain only the outcome, not the actual phone/order/photo in Codex. Current ID or remembered same-chat ID must be reused; otherwise verified sender15-day search; empty recent search asks for possibly older ID. No OTP, identity document or extra routine verification question. Broader customer/live scope and assist/bank remain unchanged.
+
+## Fresh read-only preparation at22:50:41UTC
+
+Accepted core4cb remains active/ready at PID2521749, all55 installed/bundled receipt-bound files and the full original archive/updater match, and both application images/base unit match. Stage/assist/bank remainOFF, owner_test scope/no expiry is preserved, working0/uncertain1. The original updater helper again validates stage-only source credentials against an in-memory candidate with no config write. Root free8731344896 exceeds the8GiB minimum; full original preflight is still required immediately before actual activation. The separate private receipt component uses the same updater lock and does not replace this worker closure. No service, config, unit, credential or ledger write, no order/customer/model/provider request. Exact read-only inspector and filtered result are retained in evidence. Recheck current state after Mezan rollout; this is preparation, not activation.

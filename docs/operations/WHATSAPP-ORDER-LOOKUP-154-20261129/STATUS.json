@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
   "status": "PR2223_READY_FINAL_CI_COMPLETE_WAIT_EXPLICIT_PEER_WINDOW_RELEASE",
-  "updated_at": "2026-11-29T22:27:47.697450+00:00",
+  "updated_at": "2026-11-29T22:51:53.119436+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -175,6 +175,31 @@
         "backend_request_or_customer_message_sent": false,
         "stage_still_disabled": true
       }
+    },
+    "fresh_readonly_v3": {
+      "active_process_cwd_matches_current": true,
+      "candidate_only_stage_flag_valid": true,
+      "checked_at": "2026-11-29T22:50:41.695164+00:00",
+      "fresh_full_original_preflight_required_before_activation": true,
+      "installed_and_bundled_runtime_files_match": 55,
+      "kind": "wa_native_stage_readonly_v3",
+      "main_pid": 2521749,
+      "minimum_root_eight_gib": true,
+      "no_order_customer_model_or_provider_request": true,
+      "no_service_config_ledger_or_credential_write": true,
+      "original_archive_and_updater_verified": true,
+      "owner_test_scope_and_existing_expiry_preserved": true,
+      "protected_stage_sources_valid_using_original_updater_helper": true,
+      "read_only": true,
+      "ready": true,
+      "receipt_sha256": "62fd13bdf61433017f25aa94a426db7bc3a802320780f1cbb84c0845ec7600a5",
+      "root_free_bytes": 8731344896,
+      "source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+      "stage_assist_bank_all_off": true,
+      "status": "PASS",
+      "uncertain": 1,
+      "unit_and_app_images_match_accepted_receipt": true,
+      "working": 0
     }
   },
   "authorization": "Prior same-scope merge/publish and exact three missing partial indexes approval persists; do not ask again",
@@ -207,7 +232,29 @@
     "pr": 2222,
     "deployment_m": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
     "official_verify3_and_inactive_pending": true,
-    "newer_success_owner_reported": true
+    "newer_success_owner_reported": true,
+    "owner_reported_official_verify_exit": 0,
+    "owner_reported_official_verify_checks": 3,
+    "owner_reported_verify_duration_seconds": 910.628,
+    "owner_reported_stdout_sha256": "15d68a51096cc50f46d2da6e50e92842d22ec48a3f10fe8b73c852b6d651de77",
+    "owner_reported_actual_status_active": false,
+    "independent_current_health": {
+      "git_sha": "22dd6e8b66b7dca4269472f8b86132da061800d5",
+      "source_git_sha": "22dd6e8b66b7dca4269472f8b86132da061800d5",
+      "release_id": "rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc",
+      "boot_started_at": "2026-11-29T22:10:30.220677+00:00",
+      "verified_identity_available": true,
+      "critical_file_hashes_match": true,
+      "frontend_build_verified": true,
+      "protocol_version": 5,
+      "http_status": 200,
+      "expected_j": "e1dd2ea636df92e8b525662fcf19e4dab50107dd",
+      "exact_source_match": true,
+      "exact_runtime_match": true,
+      "checked_at": "2026-11-29T22:35:45.490603+00:00",
+      "first_projection_schema_corrected_without_runtime_change": true
+    },
+    "explicit_window_release_pending": true
   },
   "production_change_summary": {
     "mezan_source_runtime_or_flags_by_this_candidate": false,
