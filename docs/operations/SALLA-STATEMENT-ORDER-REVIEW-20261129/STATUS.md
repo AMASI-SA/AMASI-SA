@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-B-CI -->
+## Current checkpoint: Frozen intent B advanced normally after actual inactive guard; exact-head gates running
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, repository AMASI-SA/AMASI-SA. Fresh actual /app official status returned active=false, exit0/stderr0, at2026-11-29T21:29:40.510604UTC. Foreign2218 owner independently reports successful official three-probe verification; its publish/verify were not repeated or modified. Authorized WhatsApp coordination agreed to hold canonical0259 and all shared source/settings through our2222 release window; its unrelated PR2221 remains separate and will adopt our eventual merged base.
+
+Fresh fetch confirmed canonical0259a8174632e807fa41e4b7f576669f29629790, clean local source and primary PRheadA22dd6e8b66b7dca4269472f8b86132da061800d5. Normal fast-forward push advanced codex/salla-statement-source-approval-20261129 to immutable intent-onlyBda362aabff18901baa286572cfa658c86999c034; GitHub head readback exact, Draft2222 open. Backup branch also retained. A->B changes only release/release-intent-v5.json, treefccf92f84ec3bf7164341061da6508767f0be231. Runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc; intent SHA25634552a2ecdbb374bebba04037ede4011b0bd248f942e7598a9c9b51b28fde18d. Five governed source paths and behavior unchanged: stable source approval authority token, strict financial confirmation preserved, legacy/replay/CAS/access fences and reduced native reads. Independent review no material blocker; A/local test evidence remains green as previously recorded.
+
+Exact-B CI started: release readiness46312721494, operational46312721495 and adjacent workflows. Both isolated Node20/24 adapter jobs and raw test artifact acceptance remain pending. PR description now carries the frozen contract and current gate state. No merge, shared source mutation/rehearsal, new lease, additional source approval/refresh or follow-up publication. Production changed YES by completed2216 only for this task; follow-up runtime changed NO. Full first-release stdout is now durable byte-exact on D. All unrelated Production source, files and foreign leases preserved.
+
+Next safe action: require every applicable exact-B check, both isolated adapters/routes and retained artifact hashes; fresh unchanged canonical0259/headB, normal merge2222 and tree/ancestry/intent-only verification. Then fresh actual inactive guard before shared /app fast-forward and configured adapter rehearsal. Only a matching rehearsal allows a new own prepare/prepublish and one separately authorized publish, officialverify3/inactive, followed by live owner source approvals and normal refresh acceptance. Never deploy the evidence branch or reuse any prior lease/intent.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-REVIEW-HELD -->
 ## Current checkpoint: Independent review passed; immutable follow-up waits for current publisher verification
 
