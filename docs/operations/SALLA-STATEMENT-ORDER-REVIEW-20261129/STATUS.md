@@ -1,5 +1,21 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-OFFICIAL-VERIFYING-2222 -->
+## Current checkpoint: Own official verifier running after exact new live health confirmation
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. PR2222 merged and published once. Branch codex/salla-statement-source-approval-20261129 remains B da362aabff18901baa286572cfa658c86999c034; source A22dd6e8b66b7dca4269472f8b86132da061800d5; deployment M e1dd2ea636df92e8b525662fcf19e4dab50107dd. The five source paths and reviewed implementation are unchanged; all exact-B raw tests, isolated adapters/routes/artifacts, independent review and actual configured rehearsal passed. Source, backup and evidence branches remain recoverable.
+
+New platform deployment7222228c-ae08-567c-92be-60df6f910303 finished Nov30 01:11AM Riyadh with explicit Deployment successful, snapshot9e0cc4d. Screenshot and AX on D. Independent visible GET /api/health now matches source A and runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc, with all identity/critical/Frontend/Backend/control flags true; new boot22:10:30.220677UTC. Full snapshot on D.
+
+Exact official status validated active own actor codex-SALLA-STATEMENT-SOURCE-APPROVAL-2222-20261130/source A/M/runtime/protocol5. Unchanged official verify started22:16:18.023457UTC, childPID238569/wrapper238567 in own Terminal4. Files /root/release-evidence/SALLA-STATEMENT-ORDER-REVIEW-20261129/source-approval-own-verify-1.* retain start, stdout, stderr and eventual summary; launch receipt is also on D. The wrapper waits. Do not send another command to this running terminal, repeat publication/prepare/verifier or queue status against its shared lock.
+
+Production changed YES; exact live health observed, official three-probe acceptance still PENDING. Own lease remains active legitimately. No additional source approval, report refresh or unrelated source/settings action. All466 shared untracked paths preserved. Full sanitized actual/prepare/prepublish records are byte-exact on D.
+
+Next safe action: wait this same PID/result; after exit0 require verified=true/checks3/intended A/runtime/M and actual inactive, recover full output/hash to D and update the ledger. On reconnect inspect existing process/result before considering another command. Then finish remaining guarded owner source approvals, normal refresh and same-case/current-cohort acceptance. Never repeat prior completed releases or touch another lease.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-PLATFORM-FINISHED-2222 -->
 ## Current checkpoint: New explicit successful platform finish observed; own official verification next
 
