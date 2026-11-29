@@ -1,0 +1,214 @@
+{
+  "task_id": "SALLA-OPTIONS-READINESS-2149",
+  "captured_at_utc": "2026-11-29T20:00:18.586632+00:00",
+  "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+  "source_base_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+  "source_branch": "codex/salla-payment-history-2217-e144",
+  "evidence_branch": "codex/salla-payment-history-2149-evidence",
+  "pr": 2218,
+  "deployment_input": false,
+  "candidate": {
+    "bytes": 1589631,
+    "sha256": "3d9a965d10be751a55ab42a548c0b32fc494fecb0684a8e8aacc947c389c1e00",
+    "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+    "source_base_git_sha": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "release_id": "rg5-a938fc7776e0ac29e8bd234a4765a058828a42ed8729ddf9576de71cdec414a9",
+    "backend_files": 1455,
+    "control_files": 336,
+    "frontend_meta_sha": "3192d7c3cf17db5b2b1676807e602d58ff3aa9ec02d4158aaa919845930c81bd",
+    "artifact_id": 15327075911,
+    "workflow_run_id": 46303156649,
+    "git_manifest_comparison": "all Backend and release-control Git records match",
+    "deterministic_identity": "passed",
+    "windows_posix_runtime_validation": "not attempted; Linux source candidate build performed complete validation"
+  },
+  "assisted_ci": {
+    "run_id": 46303156631,
+    "head_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+    "conclusion": "success",
+    "canonical_mapper_passed": 91,
+    "assisted_passed": 676,
+    "assisted_subtests_passed": 23,
+    "real_auth_and_merchant_isolation_passed": 27,
+    "frontend_tests_passed": 70,
+    "frontend_suites_passed": 4
+  },
+  "current_check_snapshot": [
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141473288873",
+      "name": "Emergent manual redeploy required",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141472423731",
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/runs/141473171782",
+      "name": "CodeQL",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141472423681",
+      "name": "Backend preflight",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141473138202",
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141472423556",
+      "name": "Frontend build",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156752/job/141472423382",
+      "name": "Operational Balance Backend",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156649/job/141472423639",
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156752/job/141472423284",
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156752/job/141472423356",
+      "name": "Canonical worker excludes operational balance jobs",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156669/job/141472491869",
+      "name": "Publication backend and existing write guards",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156616/job/141472490701",
+      "name": "Frontend Snapchat settings tests and build",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156669/job/141472491530",
+      "name": "Publication frontend and existing media flow",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156616/job/141472490879",
+      "name": "Backend settings and zero-write regressions",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156575/job/141472422326",
+      "name": "durable-ingress",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156616/job/141472422682",
+      "name": "Fail-closed settings and multi-account scope guard",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156631/job/141472422749",
+      "name": "Offline payload + consent + replay tests",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156694/job/141472423024",
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156752/job/141472423097",
+      "name": "Operational Balance Frontend",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156631/job/141472422488",
+      "name": "Production bank review and navigation",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156701/job/141472422535",
+      "name": "Isolated cart webhook contract",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156694/job/141472423306",
+      "name": "G47 purchase and receiving UI tests and build",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156669/job/141472422793",
+      "name": "scope",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156597/job/141472421865",
+      "name": "backend-unit",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156624/job/141472422637",
+      "name": "Frontend dependency and CSP checks",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156624/job/141472422419",
+      "name": "Backend security contracts",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156723/job/141472422608",
+      "name": "native-contract",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156586/job/141472422495",
+      "name": "CodeQL (javascript-typescript)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156586/job/141472422233",
+      "name": "CodeQL (python)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46303156633/job/141472422522",
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "state": "IN_PROGRESS"
+    }
+  ],
+  "positive_dispatch_acceptance": {
+    "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+    "result": "passed",
+    "network": "none",
+    "payment_list_scope": "absent",
+    "history_method": "mada",
+    "owner_confirmation": "stored and rechecked",
+    "native_customer_contact_binding": "matched",
+    "provider_post_calls": 1,
+    "intent_reservations": 1,
+    "replay": "reused original result",
+    "new_payment_status": "pending_payment",
+    "amount_confirmed": false,
+    "checkout_released": false,
+    "old_paid_state_or_link_transferred": false,
+    "financial_collections_or_customer_sends": false,
+    "storage": "isolated synthetic Mongo-compatible storage; no production data"
+  },
+  "release_state": {
+    "intent_b_frozen": false,
+    "shared_guard": "compact status waiting on operation lock; earlier full lease belongs to another statement release",
+    "shared_source_changed": false,
+    "own_lease_created": false,
+    "mezan_published": false,
+    "history_config_activated_live": false
+  }
+}

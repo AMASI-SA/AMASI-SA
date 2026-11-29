@@ -1,0 +1,18 @@
+{
+  "source_git_sha": "d94d6a4ec238696b2d9e4124669e0ac2541786bd",
+  "result": "passed",
+  "network": "none",
+  "payment_list_scope": "absent",
+  "history_method": "mada",
+  "owner_confirmation": "stored and rechecked",
+  "native_customer_contact_binding": "matched",
+  "provider_post_calls": 1,
+  "intent_reservations": 1,
+  "replay": "reused original result",
+  "new_payment_status": "pending_payment",
+  "amount_confirmed": false,
+  "checkout_released": false,
+  "old_paid_state_or_link_transferred": false,
+  "financial_collections_or_customer_sends": false,
+  "storage": "isolated synthetic Mongo-compatible storage; no production data"
+}
