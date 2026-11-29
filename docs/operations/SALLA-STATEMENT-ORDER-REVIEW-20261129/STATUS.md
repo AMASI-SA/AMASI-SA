@@ -1,5 +1,19 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-PUBLISHING-2222 -->
+## Current checkpoint: Single authorized follow-up publication started after own ready prepublish
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA, merged PR2222. Source/intent branch remains frozenBda362aabff18901baa286572cfa658c86999c034, sourceA22dd6e8b66b7dca4269472f8b86132da061800d5, deploymentM e1dd2ea636df92e8b525662fcf19e4dab50107dd/treefccf92. Reviewed behavior/paths unchanged. Fresh exact-B CI and raw tests, both isolated adapters/routes/artifacts/packages, independent review and actual69.329s configured adapter all passed; full217462-byte actual log is byte-exact on D, all466 existing untracked paths preserved.
+
+Official own prepublish returned exit0/stderr0/ready_to_publish=true at2026-11-29T22:00:17.476504UTC, protocol5, exact sourceA/deploymentM/runtime rg5-22f2955c6db59c4408f4fb59e4108bf8a54312a23e4764eef555a31824e3eacc. Immediately afterward clicked the existing Republish exactly ONCE in the Emergent project. No final confirmation modal appeared; UI changed to disabled Publishing. A new explicit event now exists: deployment7222228c-ae08-567c-92be-60df6f910303, exact label Deployment Started Nov30 01:00AM Riyadh. Current status Building Package. Native screenshot and AX retained privately on D. Prior version100/internal58989e6 and previous green finish00:08AM are baseline only. No credits purchase, terms, account setting, Preview or second publish action.
+
+Own matching lease remains active legitimately, actor codex-SALLA-STATEMENT-SOURCE-APPROVAL-2222-20261130, prepared21:58:06UTC. New explicit platform finish and live identity verification are still pending; do not claim successful follow-up runtime change. Production changed YES by completed phase1; follow-up publish IN PROGRESS. No additional source approvals, report refresh, financial/bank/refund actions or unrelated source/settings changes. Prior2216 and foreign2218 successful releases must never be repeated. Source/backup/evidence branches remotely recoverable.
+
+Next safe action: follow this one deployment to a newer explicit green platform finish, capture ID/time/screenshot and available sanitized Cloud evidence without inventing outer argv/snapshot facts. Then validate the same own lease and run unchanged official verify --url https://mezansalla.com once, retain full output/exit/hash, require all3 probes and actual inactive. Do not queue repeated status during the long verifier lock or publish again. After verified closure, finish guarded owner source approvals and normal recalculation; compare same case/current cohort and preserve truthful exceptions.
+
+Repository AMASI-SA/AMASI-SA; release branch codex/salla-statement-source-approval-20261129; source candidate 22dd6e8b66b7dca4269472f8b86132da061800d5; intent B da362aabff18901baa286572cfa658c86999c034; PR #2222. This evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-APPROVAL-ACTUAL-PREPARED -->
 ## Current checkpoint: Actual configured adapter matches reviewed intent; new own V5 lease prepared
 
