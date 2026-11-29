@@ -1,0 +1,135 @@
+{
+  "task_id": "SALLA-OPTIONS-READINESS-2149",
+  "status": "IN_PROGRESS",
+  "recorded_at_utc": "2026-11-29T19:50:09.821948+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/salla-payment-history-2217-e144",
+  "base_commit": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2149",
+  "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2200",
+  "scope": "Use owned native Salla order history for owner-confirmed currently enabled payment method choices without waiting for payments.read. Preserve same-new-order unpaid/payment-link/confirmation and independent bank review contracts. Partners read-scope update remains under Salla review.",
+  "authorization": "Owner replied tam am ibda after explicit payment-list payments.read and active-carrier-list shipping.read explanation. Prior continue/merge/publish authorization persists, but no live order/customer send, financial mutation or unreviewed OAuth access expansion.",
+  "observations": {
+    "production_connection_ui": "Connected/active. Stored claims include orders.read_write and products.read_write, omit payments.read, shipping.read/write and metadata.read. This alone is not proof of a live provider403.",
+    "shipping_scope_correction": "Existing _scope accepts read/read_write alternatives; a broader shipping write grant is not required by the local reader. Estimate endpoint is distinct from active company listing; no scope widening or reader rewrite performed.",
+    "partner_portal": "Owner signed in locally and explicitly approved exactly payments.read and metadata.read at action time. Update Scopes clicked once; after deliberate page reload the same six prior selections plus those two reads persisted (8/24). No new write selection.",
+    "earlier_review_note": "Prior notes asked the owner to contact developer support directly. No support email was sent. The newly submitted update now shows successful submission and the current under-review banner."
+  },
+  "invariants": [
+    "No source changes in shared /app or other release lease",
+    "No orders, bank, payment, shipping, billing, customer sends or provider configuration writes",
+    "No access token, secret, customer data, provider raw errors or environment values retained",
+    "Preserve confirmation, duplicate prevention, private vault and same-order checkout guards",
+    "Never substitute a separate Salla connector token for Mezan OAuth"
+  ],
+  "planned_surface": [
+    "backend/salla_integration/readiness.py",
+    "backend/salla_integration/routes.py",
+    "existing Salla settings page and focused contract/UI tests"
+  ],
+  "verification": {
+    "json_parse": "passed",
+    "diff_check": "exit0",
+    "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
+    "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
+    "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)",
+    "frontend_tests": "Exact8401 Git-archive Latin-path snapshot: new historical-method UI plus existing source-window UI35 tests/2suites passed0. Snapshot1454 files, tree_sha256 aad7a2aa543b2470dd28957967ac2df4a1817b8a5a16cce0d300992bd674fae3. Source code carried byte-identically to this candidate; actual new Linux CI still required.",
+    "history_tests": "108 focused source/writer/service/readers tests+14subtests passed0; history and owner HTTP15+21subtests passed0. Full test_salla_order_creation_*.py run started and remains in progress; no result claimed.",
+    "syntax": "All five changed history/reader/writer/service/router Python modules parse; exit0.",
+    "full_assisted_tests": "At source936d997600bea930d729f5641d1a189f97b2e7ef: 675 passed+21subtests, exit0 (145.24s).",
+    "latest_affected_tests": "Exact CI-style backend path without backend/tests injection: new history HTTP/writer/dispatch slice16 passed+23subtests, exit0. Corrected3 helper imports after actual Linux CI found2 import failures (674 other tests passed)."
+  },
+  "production_changed": true,
+  "next_safe_action": "Push this clean-history source candidate and open replacement Draft PR; close old2217 as superseded only after replacement exists. Require current exact-SHA Linux source/UI/build checks. Wait for actual shared status active:false before adapter rehearsal or /app edits; do not clear other owner lease. Freeze a new intent-only B only after source candidate validation and review; no live history approval or order/customer mutation.",
+  "partner_proposal": {
+    "owner_login_observed": true,
+    "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
+    "persisted_scope_count_before": 6,
+    "pending_scope_count_after": 8,
+    "pending_additions": [
+      "payments.read",
+      "metadata.read"
+    ],
+    "metadata_purpose": "Existing private address resolver reads official countries/cities; docs require metadata.read. No extra write grant requested.",
+    "shipping_state": "Both shipping read/read_write controls are unchecked AND disabled by the actual Partners UI. No disabled-control bypass, guessed grant or shipping setting change.",
+    "existing_scope_selections_preserved": true,
+    "update_scopes_clicked": true,
+    "applied": true,
+    "next_ui_action": "Wait for actual Salla approval; do not resubmit or revoke the submitted request. Merchant reconnect was deferred at owner direction; no merchant token grant proved.",
+    "persisted_after_reload": true,
+    "installed_token_updated": "unverified",
+    "review_submission": "confirmed successful",
+    "review_submission_origin": "Salla Partners Portal accounting application, not merchant dashboard",
+    "review_submission_description": "Arabic and English descriptions restricted to adding payments.read and metadata.read, preserving existing scopes and requesting no additional write access.",
+    "review_result_observed": [
+      "Request sent successfully",
+      "Application under review; Salla team will notify the owner by email"
+    ],
+    "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
+  },
+  "checkpoint_kind": "Unfrozen source candidate above reviewed canonical J; no intent change",
+  "changed_files": [
+    ".github/workflows/salla-assisted-order-synthetic.yml",
+    "backend/salla_integration/payment_history_routes.py",
+    "backend/salla_integration/readiness.py",
+    "backend/salla_integration/routes.py",
+    "backend/salla_order_creation/intent_writer.py",
+    "backend/salla_order_creation/payment_history.py",
+    "backend/salla_order_creation/readers.py",
+    "backend/salla_order_creation/service.py",
+    "backend/tests/test_salla_order_creation_option_readiness.py",
+    "backend/tests/test_salla_order_creation_payment_history.py",
+    "docs/operations/SALLA-OPTIONS-READINESS-2149/STATUS.json",
+    "frontend/src/components/SallaOptionReadiness.jsx",
+    "frontend/src/components/SallaOptionReadiness.test.jsx",
+    "frontend/src/components/SallaPaymentHistory.jsx",
+    "frontend/src/components/SallaPaymentHistory.test.jsx",
+    "frontend/src/pages/SallaIntegration.jsx"
+  ],
+  "completed_behavior": "New owner-only GET /api/salla/options-readiness uses the existing Mezan OAuth client for three fixed list reads. Returns only bounded count/verdict/claims, no raw records, private no-store. Never enables order creation or treats stored claims/empty lists as proof of eligible options.",
+  "production_change_kind": "Salla Partners application read-scope configuration only, observed persisted after reload. No Mezan source/runtime deployment, live merchant-token grant proof, order, customer send or financial mutation.",
+  "mezan_production_changed": false,
+  "salla_partner_configuration_changed": true,
+  "pr_ci_release": {
+    "previous_pr": "2217 Draft; to be superseded after replacement PR exists",
+    "new_pr": "pending creation",
+    "source_ci": "New clean-history source candidate pending Linux checks",
+    "release_guard": "Read-only status in own terminal: first full lease record observed for other reviewed statement release; compact status is pending behind operation lock. No inactive state claimed. No shared mutations/rehearsal/own lease.",
+    "deployment": "none for this task"
+  },
+  "historical_payment_direction": {
+    "authorized": true,
+    "owner_statement": "Owner explicitly confirmed methods used on prior store orders are currently active and requested using that history.",
+    "existing_behavior": "Order mapper/sync already retain payment_method and payment.method. Official POST orders requires orders.read_write; payments.read lists current methods and is not a separate creation prerequisite.",
+    "implementation": "Implemented native tenant-scoped 500-order sample; canonical payment codes only. Authenticated owner preview/approve/revoke routes freeze an explicitly confirmed observed subset to the current store. History cannot grow that set. Reader uses this approval without payments.read; a current provider catalog takes precedence once that read grant exists.",
+    "requirements": [
+      "Read only authenticated owner merchant history; no cross-owner fallback or guessed gateway mapping.",
+      "Record owner-confirmed method provenance distinctly from current Salla list verification.",
+      "Never reuse prior payment status, paid amount or checkout link for a new order.",
+      "Preserve customer confirmation, one-attempt creation and bank receipt/staff review rules."
+    ],
+    "quote_and_dispatch": "Real quote writer validates current stored owner approval and records distinct provenance. Dispatch rechecks approval before reserving or POSTing; revocation/store change/fabricated/superseded facts deny creation. Existing new unpaid order/customer confirmation/bank receipt and active receiving-account checks retained.",
+    "production_activation": "Not deployed or approved in the live Mezan integration; all approvals/mutations so far are synthetic test database only."
+  },
+  "incomplete_and_risks": [
+    "Salla review pending; merchant reconnect deferred.",
+    "Owner history UI has not run yet. Full assisted regression and actual Linux CI pending.",
+    "Historical configuration has not been activated in live Mezan; no real order or customer send is authorized by test fixtures.",
+    "No PR/rehearsal/lease/Mezan deployment for this task yet."
+  ],
+  "prototype_retirement": "Removed the never-deployed three-endpoint live diagnostic and its prototype UI/tests. Owner chose confirmed historical payment methods, so the extra probe is unnecessary. This also removes the new cancellation-around-OAuth-refresh risk; existing OAuth refresh code is unchanged.",
+  "concurrent_canonical_update": {
+    "observed_head": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "pr": 2216,
+    "description": "Other owner merged reviewed statement payment/fee changes above previous2bd base. All40 paths retained; no overlap with historical-method implementation. Merge this current canonical base before source freeze, never drop it or infer its deployment state."
+  },
+  "source_history_repair": {
+    "previous_branch": "codex/salla-options-readiness-2149-20261129",
+    "previous_full_sha": "8401e20371980b2092d4126476a501ffcf17b3f2",
+    "previous_pr": 2217,
+    "reason": "v5 correctly rejected older intent-changing merge ancestry in the task history, even with unchanged final intent bytes. Source imported as exact12-path content patch onto reviewed e144; no reset, rebase, force push or protocol relaxation.",
+    "patch_sha256": "d91551babe46a4b194abe2c6aec88154cf635d4ea7416f420fd51973edc9258f",
+    "patch_bytes": 69367,
+    "runtime_frontend_control_source": "Byte-identical to8401; only test-helper imports are corrected to relative package imports and this status updated."
+  }
+}

@@ -7,6 +7,8 @@ on:
       - hotfix/prod-snap-meta-final
     paths:
       - 'backend/salla_order_creation/**'
+      - 'backend/salla_integration/payment_history_routes.py'
+      - 'backend/salla_integration/routes.py'
       - 'backend/tests/test_salla_order_creation_*.py'
       - 'backend/tests/test_order_engine_mapper.py'
       - 'backend/tests/run_assisted_salla_mapper_tests.py'
@@ -17,6 +19,9 @@ on:
       - 'backend/tests/test_web_assisted_bank_review_access.py'
       - 'frontend/src/pages/WhatsAppBankReview.jsx'
       - 'frontend/src/pages/WhatsAppBankReview.test.js'
+      - 'frontend/src/pages/SallaIntegration.jsx'
+      - 'frontend/src/pages/SallaSourceWindow.test.jsx'
+      - 'frontend/src/components/SallaPaymentHistory*'
       - 'frontend/src/App.js'
       - 'frontend/src/components/Sidebar.jsx'
       - 'frontend/src/components/Layout.jsx'
@@ -111,3 +116,5 @@ jobs:
           yarn test --watchAll=false --runInBand --runTestsByPath
           src/pages/WhatsAppBankReview.test.js
           src/components/MezanV2NavigationShell.test.jsx
+          src/pages/SallaSourceWindow.test.jsx
+          src/components/SallaPaymentHistory.test.jsx
