@@ -104,6 +104,7 @@ export default function SallaPaymentHistory() {
                 {message && <p role="status" className="text-sm text-emerald-700">{message}</p>}
             </div>
             {preview && <>
+                {!!preview.approved.length && <p className="text-sm text-emerald-800">المعتمدة حاليًا: {preview.approved.map(method => LABELS[method]).join("، ")}</p>}
                 <p className="text-xs text-slate-500">قُرئت {preview.sampled} طلبًا{preview.truncated ? " من أحدث الطلبات" : ""}. هذه طرق ظهرت في السجل، وقد توجد طرق أخرى.</p>
                 {!preview.methods.length ? <p className="text-sm text-slate-600">لم تظهر طرق معروفة في العينة المقروءة.</p> : (
                     <fieldset disabled={!!pending} className="space-y-2">

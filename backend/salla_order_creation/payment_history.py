@@ -43,14 +43,14 @@ def _method(value):
         value = value.strip().lower()
         return value if value in METHODS else None
     if isinstance(value, dict):
-        codes = {_method(value.get(key)) for key in ("code", "slug")}
-        codes.discard(None)
+        codes = {value[key].strip().lower() for key in ("code", "slug")
+                 if type(value.get(key)) is str and value[key].strip().lower() in METHODS}
         return next(iter(codes)) if len(codes) == 1 else None
     return None
 
 
 def _native_methods(raw):
-    if not isinstance(raw, dict) or type(raw.get("id")) is not int or raw["id"] <= 0:
+    if not isinstance(raw, dict) or type(raw.get("id")) is not int or not 0 < raw["id"] < 2**63:
         return set()
     payment = raw.get("payment") if isinstance(raw.get("payment"), dict) else {}
     codes = {_method(raw.get("payment_method")), _method(payment.get("method"))}
@@ -147,10 +147,13 @@ async def approve_payment_history(db, owner, *, methods, history_digest, confirm
                 "store_id": _store(integration, owner), "confirmed_active": True,
                 "methods": sorted(methods), "history_digest": history_digest,
                 "approval_id": uuid4().hex, "approved_at": datetime.now(timezone.utc)}
-    result = await db.salla_integrations.update_one(
-        {"user_id": owner, "store_id": integration["store_id"], "status": "connected"},
-        {"$set": {APPROVAL_FIELD: approval}},
-    )
+    try:
+        result = await db.salla_integrations.update_one(
+            {"user_id": owner, "store_id": integration["store_id"], "status": "connected"},
+            {"$set": {APPROVAL_FIELD: approval}},
+        )
+    except Exception:
+        raise PaymentHistoryDenied("payment_history_approval_unavailable") from None
     if result.matched_count != 1:
         raise PaymentHistoryDenied("salla_connection_changed")
     return {"source": SOURCE, "configuration_only": True, "can_create_order": False,
@@ -158,7 +161,10 @@ async def approve_payment_history(db, owner, *, methods, history_digest, confirm
 
 
 async def revoke_payment_history(db, owner):
-    result = await db.salla_integrations.update_one({"user_id": owner}, {"$unset": {APPROVAL_FIELD: ""}})
+    try:
+        result = await db.salla_integrations.update_one({"user_id": owner}, {"$unset": {APPROVAL_FIELD: ""}})
+    except Exception:
+        raise PaymentHistoryDenied("payment_history_approval_unavailable") from None
     return {"revoked": result.matched_count == 1, "configuration_only": True, "can_create_order": False}
 
 
@@ -172,6 +178,7 @@ async def require_current_history_approval(db, owner, facts):
         raise PaymentHistoryDenied("payment_history_approval_unavailable") from None
     current = read_approved_payment_history(integration, owner)
     if (current is None or not isinstance(facts, dict)
-            or any(facts.get(key) != current[key] for key in current)):
+            or any(type(facts.get(key)) is not type(value) or facts[key] != value
+                   for key, value in current.items())):
         raise PaymentHistoryDenied("current_owner_payment_approval_required")
     return current

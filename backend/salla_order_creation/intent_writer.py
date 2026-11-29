@@ -70,7 +70,8 @@ async def prepare_salla_unpaid_order_intent(
     """Read authenticated Salla facts; store an immutable provider-priced intent.
 
     Never accepts input claiming that a total or eligibility was verified.
-    The quote writer constructs these booleans only from provider validation.
+    Products/rates require provider validation; historical payment methods
+    require the current store owner's explicit, rechecked active approval.
     It does not charge the customer or create any Salla order.
     """
     if not enabled:

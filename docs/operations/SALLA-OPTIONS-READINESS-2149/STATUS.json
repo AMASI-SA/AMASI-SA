@@ -1,7 +1,7 @@
 {
   "task_id": "SALLA-OPTIONS-READINESS-2149",
   "status": "IN_PROGRESS",
-  "recorded_at_utc": "2026-11-29T19:28:29.538296+00:00",
+  "recorded_at_utc": "2026-11-29T19:39:51.278184+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/salla-options-readiness-2149-20261129",
   "base_commit": "2bd47afe3811f510fdcaac2901482e491bf0b7b4",
@@ -33,12 +33,14 @@
     "runtime_tests": "Focused owner HTTP contract: 15 passed and 15 subtests passed, exit0; real tenant lookup + ASGI response + provider-boundary substitute only. Covers owner/disabled/tenant, missing claims vs actual access, unavailable/403/401, malformed/empty/bounded results, provider and initial-lookup deadlines, no raw values or data writes.",
     "partner_ui": "Saved once after exact action-time approval; refreshed real Partners page and observed 8 selected scopes including only the approved two additions.",
     "command": "PYTHONPATH=backend:backend/tests python -B -m pytest --noconftest -q backend/tests/test_salla_order_creation_option_readiness.py (equivalent Windows sys.path launcher)",
-    "frontend_tests": "New owner history UI/contract tests prepared. Direct local Jest still cannot discover tests under hidden Arabic Windows checkout; next test an exact committed Latin-path snapshot with source hashes, then Linux CI. No --passWithNoTests.",
+    "frontend_tests": "Exact committed936d snapshot: both new owner history UI and existing SallaSourceWindow passed, 34 tests/2suites, exit0. Standard frozen install; Node24.19.0/Yarn1.22.22 local test only. Snapshot1454 tracked frontend files, tree fingerprint41703237296a161c545634acd494bcbab94fa3a0034003c54dcc0906391bd684. Direct hidden Arabic Windows path discovery failure resolved by exact Git archive to Latin Temp path; no --passWithNoTests. Subsequent visible-approved-summary line+test await updated UI/CI execution.",
     "history_tests": "108 focused source/writer/service/readers tests+14subtests passed0; history and owner HTTP15+21subtests passed0. Full test_salla_order_creation_*.py run started and remains in progress; no result claimed.",
-    "syntax": "All five changed history/reader/writer/service/router Python modules parse; exit0."
+    "syntax": "All five changed history/reader/writer/service/router Python modules parse; exit0.",
+    "full_assisted_tests": "At source936d997600bea930d729f5641d1a189f97b2e7ef: 675 passed+21subtests, exit0 (145.24s).",
+    "latest_affected_tests": "After stricter canonical shape/boolean facts and storage-error normalization: 112 passed+23subtests, exit0 (20.48s)."
   },
   "production_changed": true,
-  "next_safe_action": "Run exact-checkpoint UI tests in a Latin-path validation snapshot and inspect in-progress assisted suite. Resolve actual failures, checkpoint evidence and create a reviewable PR. Follow governed v5 release only after checks/review. Then owner-authorized live local history approval can be applied without payments.read. Do not repeat the submitted Partners review or prior statement deployment.",
+  "next_safe_action": "Normal-merge current reviewed canonical e144 into the clean task branch, push and record exact SHA; create Draft PR and run actual Linux source/UI checks plus updated local UI snapshot. Inspect actual shared Release Guard before any rehearsal, and respect any other owner lease. Freeze fresh v5 A/B intent only after combined source review and successful checks. No history approval live until governed deployment succeeds.",
   "partner_proposal": {
     "owner_login_observed": true,
     "app_identity": "Matched normal Production install URL with the accounting app in the Partners Portal; webhook destination matches canonical Mezan origin. No credential values retained.",
@@ -65,7 +67,7 @@
     ],
     "review_terms": "Owner explicitly approved submit from Partners including displayed application terms."
   },
-  "checkpoint_kind": "WIP: owner historical payment approval UI prepared; final UI and broader assisted verification pending",
+  "checkpoint_kind": "WIP: source ready for combined-base CI/review; no live deployment or activation",
   "changed_files": [
     ".github/workflows/salla-assisted-order-synthetic.yml",
     "backend/salla_integration/payment_history_routes.py",
@@ -114,5 +116,10 @@
     "Historical configuration has not been activated in live Mezan; no real order or customer send is authorized by test fixtures.",
     "No PR/rehearsal/lease/Mezan deployment for this task yet."
   ],
-  "prototype_retirement": "Removed the never-deployed three-endpoint live diagnostic and its prototype UI/tests. Owner chose confirmed historical payment methods, so the extra probe is unnecessary. This also removes the new cancellation-around-OAuth-refresh risk; existing OAuth refresh code is unchanged."
+  "prototype_retirement": "Removed the never-deployed three-endpoint live diagnostic and its prototype UI/tests. Owner chose confirmed historical payment methods, so the extra probe is unnecessary. This also removes the new cancellation-around-OAuth-refresh risk; existing OAuth refresh code is unchanged.",
+  "concurrent_canonical_update": {
+    "observed_head": "e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f",
+    "pr": 2216,
+    "description": "Other owner merged reviewed statement payment/fee changes above previous2bd base. All40 paths retained; no overlap with historical-method implementation. Merge this current canonical base before source freeze, never drop it or infer its deployment state."
+  }
 }

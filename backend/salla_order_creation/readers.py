@@ -224,9 +224,13 @@ async def read_checkout_payment_methods(
     *, request: Callable[..., Awaitable[dict]] | None = None,
     integration_reader: Callable[..., Awaitable[dict]] | None = None,
 ) -> dict:
-    """Read methods enabled on the merchant; not proof of carrier eligibility.
+    """Read current methods, or the owner's confirmed fixed historical subset.
 
-    Salla's Create Order currently accepts only card/mada/bank/cod for
+    Without payments.read, only an explicit stored owner approval for this
+    merchant may supply historical codes. History alone never claims current
+    provider enablement. A granted current catalog always takes precedence.
+
+    The reviewed Create Order builder accepts only card/mada/bank/cod for
     `payment.accepted_methods`. The Payment Methods API exposes additional
     gateway slugs (Apple Pay, STC Pay, BNPL), but the latter cannot be sent
     as unsupported values in that Create Order field.

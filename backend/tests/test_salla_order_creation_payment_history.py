@@ -58,6 +58,7 @@ class PaymentHistoryTests(unittest.IsolatedAsyncioTestCase):
     async def test_unknown_names_and_root_edits_are_not_guessed(self):
         await self.add_order("owner", "تمارا", 5)
         await self.add_order("owner", {"name": "mada"}, 6)
+        await self.add_order("owner", {"code": {"slug": "bank"}}, 9)
         await self.db.unified_orders.insert_one({"user_id": "owner", "payment_method": "bank"})
         preview = await payment_history_preview(self.db, "owner")
         self.assertEqual([row["method"] for row in preview["method_candidates"]], ["credit_card", "mada"])
@@ -134,12 +135,20 @@ class PaymentHistoryTests(unittest.IsolatedAsyncioTestCase):
         current = await self.integration_reader(self.db, "owner")
         facts = read_approved_payment_history(current, "owner")
         for change in ({"owner_confirmed_active": False}, {"owner_approval_id": "fabricated"},
-                       {"eligible_create_order_method_candidates": ["bank"]}, {"can_create_order": True}):
+                       {"eligible_create_order_method_candidates": ["bank"]}, {"can_create_order": True},
+                       {"owner_confirmed_active": 1}, {"can_create_order": 0}):
             with self.subTest(change=change), self.assertRaises(PaymentHistoryDenied):
                 await require_current_history_approval(self.db, "owner", {**facts, **change})
         await self.approve(["credit_card"])
         with self.assertRaises(PaymentHistoryDenied):
             await require_current_history_approval(self.db, "owner", facts)
+
+    async def test_configuration_storage_failure_returns_only_a_safe_code(self):
+        with patch.object(type(self.db.salla_integrations), "update_one", side_effect=RuntimeError(PRIVATE)):
+            with self.assertRaisesRegex(PaymentHistoryDenied, "payment_history_approval_unavailable"):
+                await self.approve()
+            with self.assertRaisesRegex(PaymentHistoryDenied, "payment_history_approval_unavailable"):
+                await revoke_payment_history(self.db, "owner")
 
     async def test_current_provider_catalog_takes_precedence_when_scope_exists(self):
         await self.approve()

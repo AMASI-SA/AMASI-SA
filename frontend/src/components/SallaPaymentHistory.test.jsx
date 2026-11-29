@@ -59,6 +59,13 @@ test("existing approval never silently expands to a newly observed method", asyn
     expect(host.textContent).toContain("معتمدة من المالك"); expect(api.post).not.toHaveBeenCalled();
 });
 
+test("approved methods outside the recent sample remain visible until explicitly changed", async () => {
+    api.get.mockResolvedValue({ data: { ...preview(), approved_methods: ["bank"] } });
+    await read(); expect(host.textContent).toContain("المعتمدة حاليًا: التحويل البنكي");
+    expect(get("mada").checked).toBe(false); expect(get("credit_card").checked).toBe(false);
+    expect(get("revoke")).not.toBeNull(); expect(api.post).not.toHaveBeenCalled();
+});
+
 test("explicit revocation changes only the history approval", async () => {
     api.get.mockResolvedValue({ data: { ...preview(), approved_methods: ["mada"] } });
     api.post.mockResolvedValue({ data: { revoked: true, configuration_only: true, can_create_order: false } });
