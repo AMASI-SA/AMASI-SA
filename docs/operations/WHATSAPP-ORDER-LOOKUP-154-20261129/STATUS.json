@@ -66,7 +66,15 @@
     "host20_actual_adapter": "PASS",
     "host24_actual_adapter": "PASS",
     "intent_only_git_history": "PASS",
-    "merge_tree_exactly_frozen_b": true
+    "merge_tree_exactly_frozen_b": true,
+    "customer_rule_source_reinspection": {
+      "previous_typed_and_ocr_photo_references_reused": true,
+      "newer_customer_reference_has_priority": true,
+      "fifteen_day_window_only_for_sender_discovery": true,
+      "empty_recent_search_asks_for_possible_older_id": true,
+      "existing_synthetic_cases_present": true,
+      "new_tests_or_model_calls_run_for_this_readonly_check": false
+    }
   },
   "new_candidate": {
     "merged": true,
@@ -103,10 +111,17 @@
     "current_accepted_source_owner_report": "4cb406780cdc5b73b30d3f9de38d47550795096e",
     "owner_proof": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/blob/d87206fbd4299ce13ed45153de3df745fda56bd8/docs/AMASI_FUR_REPLY_RELEASE_20261129.md",
     "current_private_order_modules_independently_byte_equal": true,
-    "current_runtime_independently_reverified_by_this_task": false,
+    "current_runtime_independently_reverified_by_this_task": true,
     "lookup_enabled": false,
     "repeat_apply": false,
-    "continuity_branch_sha": "e36bbbb785c4b7e76262a6622c13754d6d929c19"
+    "continuity_branch_sha": "42e3e14d93bd40412e2b38298184f102382055eb",
+    "current_verification_scope": "Six reviewed runtime/template file hashes, process/cwd/current source, both accepted images, service/health/scope and optional feature defaults; no fresh55-file receipt replay",
+    "current_verification_at": "2026-11-29T18:53:39.966147+00:00",
+    "current_feature_modes_off": true,
+    "credential_source_permissions_and_format_valid": true,
+    "credential_parity_with_mezan_unverified": true,
+    "current_native_working_count": 0,
+    "current_native_uncertain_count": 1
   },
   "production_changed_by_this_candidate": false,
   "no_financial_ad_order_shipping_bulk_writes": true,
@@ -164,7 +179,7 @@
     "own_readonly_guard_command_attempt": "Actual independent Terminal3 command returned active:false after owner verifier exit0; no foreign verify/abort invoked",
     "shared_app_written": true
   },
-  "updated_at_utc": "2026-11-29T18:46:21.899956+00:00",
+  "updated_at_utc": "2026-11-29T18:57:29.563121+00:00",
   "rehearsal_environment_recovery": {
     "initial_adapter_refused_generated_bytecode": true,
     "first_log": "/tmp/wa154-audit-adapter-1795977208357860878.log",
@@ -201,6 +216,26 @@
     "actual_guard_after_cancel": "inactive",
     "no_own_lease_or_prepare_directory": true,
     "no_foreign_lease_clear_or_abort": true,
-    "next": "Wait for other owner reviewed A2/B2/CI/rehearsal/prepare/prepublish/newer platform success/verify3/inactive; independently verify own module retained; then inspect sanitized Production metadata report"
+    "next": "Wait for other owner reviewed A2/B2/CI/rehearsal/prepare/prepublish/newer platform success/verify3/inactive; independently verify own module retained; then inspect sanitized Production metadata report",
+    "pr": 2216,
+    "checked_head": "b0874248289d766cc83be14090ae0b4aae8dc8ad",
+    "all_six_own_files_exact_blob_equal": true,
+    "new_source_includes_production_2bd47": true,
+    "latest_ci_observation": {
+      "successful": 26,
+      "in_progress": 3,
+      "nonapplicable_skipped": 6,
+      "neutral": 1,
+      "release_acceptance": false
+    }
+  },
+  "production_log_ui_preflight": {
+    "view_logs_available": true,
+    "all_logs_count_observed": 100,
+    "search_filter_exposed": false,
+    "historical_pre_audit_release_marker_matches": 0,
+    "no_absent_index_conclusion_from_missing_old_log": true,
+    "no_copy_or_share_logs_action": true,
+    "next": "Read only marker-matching lines from the combined Production deployment promptly after boot; correlate later official exact identity acceptance before operational action"
   }
 }
