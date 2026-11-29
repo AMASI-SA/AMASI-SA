@@ -14,8 +14,8 @@ from operational_provider_statement_intake import normalize_statement
 from operational_provider_statement_reconciliation import statement_document
 from operational_provider_statement_fees import freeze_statement_fee_events
 from operational_statement_payment import PREFIX
-from test_operational_balance_statement_intake import content, sale, workbook
-from test_operational_statement_payment import CREATED, FILE_AT, NOW, calculate, sources, state, statement
+from tests.test_operational_balance_statement_intake import content, sale, workbook
+from tests.test_operational_statement_payment import CREATED, FILE_AT, NOW, calculate, sources, state, statement
 from tests.test_provider_fee_weekly_sources import ReadOnlyDB
 
 

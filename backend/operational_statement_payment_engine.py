@@ -81,7 +81,7 @@ def _event(record):
             'statement_ref': source.get('statement_reference') or 'file:' + source['file_hash'],
             'statement_payment_proof': record['proof_hash']},
         'confirmation': 'exact_match',
-        'accepted_at': max((row['file_received_at'] for row in record['sources']), key=stamp)}
+        'accepted_at': max((row.get('principal_authorized_at', row['file_received_at']) for row in record['sources']), key=stamp)}
 
 
 def apply_statement_payment(state, order, now, put, issue, indexed):

@@ -106,3 +106,54 @@ New regression files are now explicitly included in the operational and
 dashboard CI workflows. The latest defensive refinements still require fresh
 integrated validation and review. WIP remains Draft; do not merge or publish.
 Production changed: no. No release lease or live financial action.
+
+## WIP03 owner approval and CI compatibility
+
+User explicitly authorized completing the merge and publication. This source
+checkpoint remains WIP until the current CI failures and governed V5 release
+checks pass; authorization does not make a failed check acceptable.
+
+Latest verified remote checkpoint before these changes:
+`c968ad0f002fae9ecebc630196992ff8aef15860`, Draft PR #2213. It preserves reviewed
+Production `12ef59c513eab74c0efdb2aafb6a456171ad392b`, including the complementary
+PR #2212 canonical payment-source projection correction and PR #2211 courier
+work. Broader Draft PR #2176 and unrelated Emergent files remain preserved.
+
+Added an owner-only, session/period/content-bound CAS approval for statements
+uploaded by employees. Upload/read permission never becomes permission to post
+principal. Owner-uploaded statements retain their existing authority. Source
+approval itself never refreshes or posts balances. Frontend offers the owner
+the explicit approval action with stale-session and idempotent retry guards.
+Financial source scope remains Salla, Tabby and Tamara; review-only importers
+remain outside principal recognition. Existing bank/COD receipts cannot be
+duplicated by statement proof.
+
+Fresh evidence: core/approval/source-projection/employee/consumer/dashboard
+selection146 passed, exit0 (98.83s); the four final importer/COD/bank boundary
+cases passed separately. Frontend267 tests in5 suites passed, exit0 (21.516s).
+Owner approval plus prior employee access45 passed, exit0. These selections
+overlap and are not additive.
+
+Exact-c968 CI exposed missing sibling-test imports, a newly introduced eager
+web dependency in a pure payment helper, strict fixture adapters which did not
+model the new owner-scoped collection, and a real owner-field mismatch in the
+supplier snapshot read capability. These are corrected without weakening
+financial ownership, no-write or read-budget assertions. The lightweight
+stdlib-only payment policy commands now pass249 tests across28 commands with
+no web/DB dependency added. Fresh full integrated checks remain in progress.
+The Frontend release check still requires a new reviewed A/B intent for this
+new source; the previous Production intent is not reused.
+
+No shared /app source mutation, rehearsal, lease or publication by this task.
+The other release owner's latest Issue #2208 entry records an active owned
+lease for12ef59; only actual shared guard status can authorize a later rehearsal.
+The code-server connection currently times out; no guard state is guessed.
+Production changed by this task: no. Private merchant evidence and test logs
+remain on D, outside Git.
+
+Next safe actions: complete fixture/source-boundary regressions and exact-head
+CI; review the final source; freeze a new source A / intent-only B using the
+pinned Linux toolchain; merge only green reviewed source; inspect actual guard
+inactive before any shared source change or rehearsal; then perform the already
+authorized publish and official three-probe verification. Never reuse or close
+another owner's lease.

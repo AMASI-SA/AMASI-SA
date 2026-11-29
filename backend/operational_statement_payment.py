@@ -7,14 +7,21 @@ from collections import defaultdict
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+import json
 import re
 
-from operational_balance_store import digest
+
+def digest(value):
+    """Keep the canonical store identity contract without its web/DB imports."""
+    return sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":"), default=str).encode()).hexdigest()
 
 SCHEMA = 'operational_statement_payment_v1'
 PREFIX = 'provider_statement_payment:'
 BASIS = 'statement_order_created_at'
-PROVIDERS = frozenset({'salla', 'tabby', 'tamara', 'emkan', 'paypal'})
+# Keep the existing financial statement scope; other importers are review-only.
+PROVIDERS = frozenset({'salla', 'tabby', 'tamara'})
 MAX_DOCUMENTS = 128
 MAX_ROWS = 20000
 RIYADH = timezone(timedelta(hours=3))
@@ -92,10 +99,12 @@ def statement_record(value, order_id, provider):
     return next(statement_records(scoped), None)
 
 
-def statement_index(documents, owner, as_of):
+def statement_index(documents, owner, as_of, *, state=None):
     """Deduplicate complete file groups; never sum ambiguous weekly overlap."""
     from operational_demand_refresh import calculation_checkpoint
     from operational_provider_statement_reconciliation import _validate_document
+    from operational_statement_payment_approval import payment_proof_approval
+    authority = state or {'owner_id': owner}
     if not isinstance(documents, list) or len(documents) > MAX_DOCUMENTS:
         raise ValueError('provider_statement_source_limit')
     groups = defaultdict(list)
@@ -105,6 +114,17 @@ def statement_index(documents, owner, as_of):
         if not isinstance(document, dict) or document.get('owner_id') != owner:
             continue  # A foreign file is never evidence for this owner.
         data = _validate_document(document, owner)
+        if data.get('provider') not in PROVIDERS or data.get('schema_version') != 'operational_statement_v1':
+            continue
+        approval = payment_proof_approval(authority, document, owner)
+        if not approval['approved']:
+            continue
+        approved_at = document['uploaded_at']
+        if document.get('uploaded_by') != owner:
+            record = authority.get('provider_statement_reconciliation', {}).get('payment_proof_approvals', {}).get(document['id'], {})
+            approved_at = record.get('approved_at')
+        if stamp(approved_at) > stamp(as_of):
+            continue
         if document['id'] in seen:
             if seen[document['id']] != document['content_hash']:
                 raise ValueError('provider_statement_identity_conflict')
@@ -137,7 +157,8 @@ def statement_index(documents, owner, as_of):
                 'principal_amount', 'fee_net', 'fee_vat', 'fee_total')}
             source.update(statement_id=document['id'], file_hash=data['file_hash'],
                 statement_reference=data.get('statement_reference'), statement_date=data.get('statement_date'),
-                file_received_at=document['uploaded_at'])
+                file_received_at=document['uploaded_at'], principal_authorized_by=owner,
+                principal_authorized_at=approved_at)
             file_groups[str(row['order_number']), row['provider'], currency].append(source)
         for pair, rows in file_groups.items():
             # Intakes already flag indistinguishable repeated rows. Reject them
@@ -191,7 +212,7 @@ def with_statement_payments(state, sources, as_of):
         retained_by_identity[record['order_id']].append(record)
     if not documents and not raw_proofs:
         return sources
-    indexed = statement_index(documents, state['owner_id'], as_of)
+    indexed = statement_index(documents, state['owner_id'], as_of, state=state)
     # A frozen accepted proof cannot disappear merely because a later source
     # batch has no documents. Route native re-observation through the same
     # obligation identity; never create a second parent claim.

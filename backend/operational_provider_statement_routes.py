@@ -11,6 +11,7 @@ from operational_balance_store import fail
 from operational_provider_statement_intake import MAX_FILE_BYTES, MAX_ROWS
 from operational_visible_report_read import run_visible_report_read
 from operational_provider_statement_reconciliation import upload, history, review, confirm, saved_files, use_saved_file
+from operational_statement_payment_approval import approve_payment_proof
 
 
 class StatementDecision(BaseModel):
@@ -36,6 +37,14 @@ class SavedStatementUse(BaseModel):
     expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
     expected_started_at: str = Field(min_length=16, max_length=40)
     expected_file_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+
+class StatementPaymentProofApproval(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    request_id: str = Field(min_length=8, max_length=160)
+    expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_started_at: str = Field(min_length=16, max_length=40)
+    preview_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
 
 
 async def _read_provider_statement_file(file: UploadFile, *, max_bytes: int) -> bytes:
@@ -165,3 +174,10 @@ def attach_provider_statement_routes(router, db, current_user, scope, guarded):
     async def statement_confirm(statement_id: str, payload: StatementConfirmation, user=Depends(guarded('provider_statements'))):
         actor, owner, _ = await scope(db, user, 'provider_statements')
         return await confirm(db, owner, actor['id'], statement_id, payload.model_dump())
+
+    @router.post('/provider-statements/{statement_id}/approve-payment-proof')
+    async def statement_approve_payment_proof(payload: StatementPaymentProofApproval,
+                                             statement_id: str = Path(pattern=r'^[a-f0-9]{64}$'),
+                                             user=Depends(guarded('provider_statements'))):
+        actor, owner, _ = await scope(db, user, 'provider_statements')
+        return await approve_payment_proof(db, owner, actor['id'], statement_id, payload.model_dump())

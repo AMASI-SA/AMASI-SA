@@ -1007,6 +1007,8 @@ def _review(state, document, actor, external=None):
         'preview_hash': digest(binding), 'rows': rows, 'counts': counts, 'bank_posting_allowed': False,
         'permissions': {'upload': state.get('status') == 'active', 'confirm': state.get('status') == 'active'}}
     result['statement_average'] = state.get(RECONCILIATION, {}).get('statement_summaries', {}).get(document['id'], {}).get('statement_average')
+    from operational_statement_payment_approval import payment_proof_approval
+    result['payment_proof_approval'] = payment_proof_approval(state, document, actor)
     return result, proposals
 
 
@@ -1032,6 +1034,9 @@ async def _apply_permissions(db, owner, actor, result):
     provider = result["statement"]["provider"]
     result["permissions"] = {"upload": result["active"] and provider in uploadable,
                              "confirm": result["active"] and provider in confirmable}
+    if result.get('payment_proof_approval'):
+        result['payment_proof_approval']['allowed'] = bool(result['payment_proof_approval']['allowed']
+            and result['active'] and provider in confirmable)
     return result
 
 

@@ -19,6 +19,8 @@ ZERO = Decimal(0)
 PENDING_SAMPLE_LIMIT = 20
 _REPORT_PROFILE_SCOPE_LIMIT = 256
 PENDING_MESSAGES = {
+    'provider_original_capture_date_unproven': 'دفع الطلب ظاهر؛ لم يُعتمد بعد دليل يحدد حصة المنصة. طابقه بكشف منصة معتمد لإثباته دون اشتراط تاريخ التحصيل.',
+    'provider_capture_multiple_business_dates': 'دفع الطلب موزع على أكثر من تاريخ؛ يمكن حسم حصة المنصة بكشف معتمد يطابق دفعاتها.',
     'provider_statement_overlap_ambiguous': 'تتعارض مبالغ الطلب بين الكشوف دون مراجع تميز الدفعات؛ يلزم مطابقة الملفين قبل إضافة مبلغ آخر.',
     'provider_statement_identity_conflict': 'رقم الطلب أو هويته يختلف عن دليل الكشف المحفوظ؛ يلزم تصحيح الربط قبل إضافة مبلغ جديد.',
     'provider_statement_proof_invalid': 'الدليل المحفوظ لهذا الطلب غير سليم؛ يلزم مطابقة أصل الكشف قبل إضافة مبلغ جديد.',

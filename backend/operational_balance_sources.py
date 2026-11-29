@@ -1442,7 +1442,7 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
         raw_orders = [r for r in raw_orders if isinstance(r, dict)]
     with refresh_stage('source_statements'):
         if operational_state and operational_state.get('status') in {'active', 'ACTIVE'}:
-            out['provider_statements'] = await load_statement_documents(db, owner)
+            out['provider_statements'] = await load_statement_documents(db, owner, operational_state)
         from operational_payment_evidence import provider_for
         plan_providers = {policy.get('provider') for document in data['mz2_provider_fee_policies_v2']
             for policy in document.get('policies', []) if policy.get('status') == 'active'

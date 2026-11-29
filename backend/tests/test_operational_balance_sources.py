@@ -35,9 +35,38 @@ class Cursor:
     def __init__(self, values): self.values = values
     async def to_list(self, count=None, *, length=None): return deepcopy(self.values[:length if length is not None else count])
 
+
+class EmptyStatementCursor(Cursor):
+    async def to_list(self, count=None, *, length=None):
+        assert (length if length is not None else count) == 129
+        return []
+
+
+def check_statement_query(query, projection):
+    # This saved-evidence collection uses owner_id, never the generic user_id
+    # source adapter. Candidate staff files still need the owner's exact IDs.
+    assert set(query) == {'owner_id', 'statement.provider', '$or'}
+    assert query['owner_id'] == 'owner'
+    assert query['statement.provider'] == {'$in': ['emkan', 'paypal', 'salla', 'tabby', 'tamara']}
+    assert isinstance(query['$or'], list) and len(query['$or']) == 2
+    own, approved = query['$or']
+    assert own == {'uploaded_by': 'owner'}
+    assert set(approved) == {'id'} and set(approved['id']) == {'$in'}
+    identities = approved['id']['$in']
+    assert isinstance(identities, list) and len(identities) <= 128
+    assert all(isinstance(value, str) and len(value) == 64 and set(value) <= set('0123456789abcdef')
+               for value in identities)
+    assert projection == {key: 1 for key in ('_id', 'id', 'owner_id', 'statement', 'content_hash', 'uploaded_at', 'uploaded_by')}
+
+
 class Collection:
     def __init__(self, db, name): self.db, self.name = db, name
     def find(self, query, projection=None):
+        if self.name == 'operational_provider_statements_v1':
+            check_statement_query(query, projection)
+            assert not self.db.data.get(self.name), 'Use a statement-source fixture for populated saved evidence'
+            self.db.reads.append(self.name)
+            return EmptyStatementCursor([])
         if self.name in {'mz2_shipping_accounting_events', 'mz2_shipping_native_events_v2'}:
             assert set(query) == {'user_id', '$or'} and query['user_id'] == 'owner' and len(query['$or']) == 2
             assert projection and projection['_id'] == 0 and projection['user_id'] == 1
@@ -448,10 +477,11 @@ HARD_SOURCE_ALLOWLIST = frozenset({'mz2_bank_transfer_bindings',
 
 HARD_SCOPED_TXN_READS = {"order_payment_transactions_v2", "order_activity_events_v2",
                          "mz2_shipping_accounting_events", "mz2_shipping_native_events_v2"}
+HARD_SCOPED_STATEMENT_READS = frozenset({'operational_provider_statements_v1'})
 
 class HardBoundaryDB(DB):
     def __getitem__(self, name):
-        assert name in HARD_SOURCE_ALLOWLIST | HARD_BUNDLE_READ_ALLOWLIST | HARD_SCOPED_TXN_READS, f'Forbidden runtime source access: {name}'
+        assert name in HARD_SOURCE_ALLOWLIST | HARD_BUNDLE_READ_ALLOWLIST | HARD_SCOPED_TXN_READS | HARD_SCOPED_STATEMENT_READS, f'Forbidden runtime source access: {name}'
         return Collection(self, name)
 
 
@@ -475,6 +505,29 @@ def test_runtime_collection_gate_exercises_every_reader_and_traps_legacy():
         with pytest.raises(AssertionError, match='Forbidden runtime'):
             db[name].find({'user_id': 'owner'})
     assert not (set(db.reads) & set(forbidden))
+
+
+def test_active_refresh_reads_saved_statements_through_its_dedicated_owner_boundary():
+    db = HardBoundaryDB()
+    state = {'owner_id': 'owner', 'status': 'active', 'started_at': START, 'engine': {}}
+    result = run(src.collect_sources(db, 'owner', START, NOW, operational_state=state))
+    assert result['provider_statements'] == []
+    assert db.reads.count('operational_provider_statements_v1') == 1
+    assert set(db.reads) == HARD_SOURCE_ALLOWLIST | HARD_SCOPED_STATEMENT_READS
+    query = {'owner_id': 'owner', 'statement.provider': {'$in': ['emkan', 'paypal', 'salla', 'tabby', 'tamara']},
+             '$or': [{'uploaded_by': 'owner'}, {'id': {'$in': []}}]}
+    projection = {key: 1 for key in ('_id', 'id', 'owner_id', 'statement', 'content_hash', 'uploaded_at', 'uploaded_by')}
+    collection = db['operational_provider_statements_v1']
+    with pytest.raises(AssertionError):
+        collection.find({**query, 'owner_id': 'foreign'}, projection)
+    with pytest.raises(AssertionError):
+        collection.find({'user_id': 'owner'}, projection)
+    with pytest.raises(AssertionError):
+        collection.find(query, {**projection, 'original_bytes': 1})
+    with pytest.raises(AssertionError, match='Write or unsupported operation'):
+        collection.insert_one({})
+    with pytest.raises(AssertionError):
+        run(EmptyStatementCursor([]).to_list(20001))
 
 
 def test_native_fee_policy_effective_dates_and_financial_parity_without_fallback():

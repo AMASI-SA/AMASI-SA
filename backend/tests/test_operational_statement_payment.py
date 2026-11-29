@@ -9,7 +9,7 @@ from operational_balance_service import report
 from operational_balance_store import initial
 from operational_provider_statement_intake import normalize_statement
 from operational_provider_statement_reconciliation import statement_document
-from test_operational_balance_statement_intake import content, workbook, sale
+from tests.test_operational_balance_statement_intake import content, workbook, sale
 
 
 START = '2026-11-01T00:00:00+00:00'
@@ -205,6 +205,36 @@ def test_known_other_provider_capture_counts_toward_cap_even_without_a_claim():
     assert any(row['code'] == 'provider_statement_order_total_conflict' for row in result['engine']['issues'])
 
 
+@pytest.mark.parametrize('provider', ['emkan', 'paypal'])
+def test_review_only_platform_import_cannot_create_statement_principal(provider):
+    parsed = deepcopy(statement()['statement'])
+    parsed['provider'] = provider
+    for row in parsed['rows']:
+        row['provider'] = provider
+    document = statement_document('owner', 'owner', 'review-only.xlsx', parsed, FILE_AT)
+    result = calculate(state(), sources([document]))
+    assert provider_claims(result) == {}
+
+
+def test_complete_statement_supersedes_an_uncollected_cod_label_without_creating_cash():
+    from operational_statement_payment import with_statement_payments
+    inputs = sources([statement()])
+    inputs['orders'][0].update(cod_required=True, cod_amount='100.00', cod={'customer_paid': False})
+    prepared = with_statement_payments(state(), inputs, NOW)
+    assert prepared['orders'][0]['cod_required'] is False
+    assert prepared['orders'][0]['payment']['statement_basis']['shares'][0]['principal_amount'] == '100.00'
+    assert inputs['orders'][0]['cod_required'] is True
+
+
+def test_competing_bank_receipt_is_held_instead_of_an_additional_platform_claim():
+    from operational_statement_payment import with_statement_payments
+    inputs = sources([statement()])
+    inputs['orders'][0]['bank_credit'] = {'amount': '100.00', 'bank_id': 'bank'}
+    prepared = with_statement_payments(state(), inputs, NOW)
+    assert prepared['orders'][0]['payment']['statement_basis']['review_code'] == 'provider_statement_nonplatform_overlap'
+    assert prepared['orders'][0]['bank_credit'] == inputs['orders'][0]['bank_credit']
+
+
 @pytest.mark.parametrize('shares,wallet', [
     ([('salla', '100.00', '3.45')], None),
     ([('salla', '60.00', '2.00'), ('tabby', '40.00', '4.00')], None),
@@ -232,7 +262,7 @@ def test_saved_owner_statement_source_reaches_the_real_source_engine_and_report_
     from mongomock_motor import AsyncMongoMockClient
     from operational_balance_sources import collect_sources
     from operational_statement_payment_sources import COLLECTION
-    from test_operational_balance_order_page_payment_flow import order_document
+    from tests.test_operational_balance_order_page_payment_flow import order_document
 
     async def scenario():
         db = AsyncMongoMockClient()['statement_source_test']
@@ -248,7 +278,8 @@ def test_saved_owner_statement_source_reaches_the_real_source_engine_and_report_
         original = state()
         inputs = await collect_sources(db, 'owner', START, NOW, operational_state=original)
         assert len(inputs['provider_statements']) == len(documents)
-        assert 'uploaded_by' not in inputs['provider_statements'][0]
+        assert inputs['provider_statements'][0]['uploaded_by'] == 'owner'
+        assert 'content' not in inputs['provider_statements'][0]
         result = calculate(original, inputs)
         assert {provider: row['confirmed'] for provider, row in provider_claims(result).items()} == {
             provider: principal for provider, principal, _ in shares}
@@ -267,8 +298,8 @@ def test_real_mongo_refresh_persists_reloads_and_reviews_statement_proof_once():
     from operational_balance_service import refresh
     from operational_balance_store import STATES, read
     from operational_provider_statement_reconciliation import STATEMENTS, review
-    from test_operational_balance_integration import run
-    from test_operational_balance_order_page_payment_flow import order_document
+    from tests.test_operational_balance_integration import run
+    from tests.test_operational_balance_order_page_payment_flow import order_document
 
     async def scenario(db):
         document = statement()

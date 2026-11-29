@@ -1,16 +1,25 @@
 """Bounded read of normalized, owner-uploaded operational statements only."""
-from operational_statement_payment import MAX_DOCUMENTS, MAX_ROWS, cash
+from operational_statement_payment import MAX_DOCUMENTS, MAX_ROWS, PROVIDERS, cash
 
 COLLECTION = 'operational_provider_statements_v1'
 
 
-async def load_statement_documents(db, owner):
+async def load_statement_documents(db, owner, operational_state=None):
     from operational_read_runtime import load_collections, read_source_cursor
 
     async def read(_db, _owner, _name):
+        state = operational_state or {}
+        approvals = state.get('provider_statement_reconciliation', {}).get('payment_proof_approvals', {})
+        approved = [key for key, record in approvals.items() if isinstance(record, dict)
+                    and record.get('owner_id') == record.get('approved_by') == _owner
+                    and record.get('started_at') == state.get('started_at')]
+        if len(approved) > MAX_DOCUMENTS:
+            raise ValueError('provider_statement_source_limit')
+        query = {'owner_id': _owner, 'statement.provider': {'$in': sorted(PROVIDERS)},
+                 '$or': [{'uploaded_by': _owner}, {'id': {'$in': approved}}]}
         # No source bytes, customer fields, external network or write method.
-        documents = await read_source_cursor(_db[_name].find({'owner_id': _owner},
-            {key: 1 for key in ('_id', 'id', 'owner_id', 'statement', 'content_hash', 'uploaded_at')}), MAX_DOCUMENTS + 1)
+        documents = await read_source_cursor(_db[_name].find(query,
+            {key: 1 for key in ('_id', 'id', 'owner_id', 'statement', 'content_hash', 'uploaded_at', 'uploaded_by')}), MAX_DOCUMENTS + 1)
         if (len(documents) > MAX_DOCUMENTS or any(doc.get('owner_id') != _owner for doc in documents)
                 or sum(len((doc.get('statement') or {}).get('rows', [])) for doc in documents) > MAX_ROWS):
             raise ValueError('provider_statement_source_limit')
