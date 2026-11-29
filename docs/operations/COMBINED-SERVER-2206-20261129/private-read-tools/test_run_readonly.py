@@ -194,6 +194,87 @@ class BoundaryTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.gather(*(db.other_financial_rows.find_one({"user_id": "owner"}) for _ in range(4)))
         self.assertEqual(self.raw.collection.peak, 1)
 
+    async def test_valid_empty_is_success_but_swallowed_reads_fail_with_type_only(self):
+        empty = Database([])
+        audit = h.Audit()
+        db = h.readonly_database(empty, "owner", audit)
+        self.assertIsNone(await db.mz2_provider_fee_policies_v2.find_one({"user_id": "owner"}))
+        self.assertEqual(await db.mz2_provider_fee_policies_v2.find({"user_id": "owner"}).to_list(10), [])
+        self.assertEqual([row async for row in db.mz2_provider_fee_policies_v2.find({"user_id": "owner"})], [])
+        self.assertTrue(all(record["outcome"] == "succeeded" for record in audit.reads))
+        self.assertEqual(audit.read_error_types, {})
+        db.mz2_provider_fee_policies_v2.find({"user_id": "owner"})
+        self.assertEqual(audit.reads[-1]["outcome"], "pending")
+
+        class BrokenCollection(Collection):
+            async def find_one(self, *args, **kwargs):
+                raise TimeoutError("mongodb://secret:secret@private.invalid")
+            async def count_documents(self, *args, **kwargs):
+                raise TimeoutError("private source fields")
+            async def distinct(self, *args, **kwargs):
+                raise TimeoutError("private contact")
+        empty.collection = BrokenCollection([])
+        for method in ("find_one", "count_documents", "distinct"):
+            try:
+                result = (getattr(db.mz2_provider_fee_policies_v2, method)("name", {"user_id": "owner"})
+                          if method == "distinct" else getattr(db.mz2_provider_fee_policies_v2, method)({"user_id": "owner"}))
+                await result
+            except TimeoutError:
+                pass  # Match canonical availability handlers that recover.
+            self.assertEqual(audit.reads[-1]["outcome"], "failed")
+            self.assertEqual(audit.reads[-1]["error_type"], "TimeoutError")
+            self.assertEqual(audit.reads[-1]["returned_rows"], 0)
+        self.assertEqual(audit.read_error_types, {"TimeoutError": 3})
+        self.assertNotIn("secret", json.dumps(audit.reads))
+        self.assertNotIn("private", json.dumps(audit.reads))
+
+    async def test_cursor_and_constructor_errors_are_sticky_failure(self):
+        class FlakyCursor(Cursor):
+            attempts = 0
+            async def to_list(self, length=None):
+                self.attempts += 1
+                if self.attempts == 2:
+                    raise TimeoutError("private source")
+                return await super().to_list(length)
+            async def __anext__(self):
+                raise TimeoutError("private source")
+        class FlakyCollection(Collection):
+            def find(self, *args, **kwargs):
+                return FlakyCursor([{"user_id": "owner", "total_amount": 10}], self.calls)
+            def aggregate(self, *args, **kwargs):
+                raise RuntimeError("private source")
+        self.raw.collection = FlakyCollection([])
+        db = h.readonly_database(self.raw, "owner", self.audit)
+        cursor = db.unified_orders.find({"user_id": "owner"})
+        await cursor.to_list(1)
+        self.assertEqual(self.audit.reads[-1]["outcome"], "succeeded")
+        with self.assertRaises(TimeoutError):
+            await cursor.to_list(1)
+        await cursor.to_list(1)
+        self.assertEqual(self.audit.reads[-1]["outcome"], "failed")
+        self.assertEqual(self.audit.reads[-1]["returned_rows"], 1)
+        with self.assertRaises(TimeoutError):
+            await db.unified_orders.find({"user_id": "owner"}).__anext__()
+        self.assertEqual(self.audit.reads[-1]["outcome"], "failed")
+        with self.assertRaises(RuntimeError):
+            db.unified_orders.aggregate([{"$match": {"user_id": "owner"}}])
+        self.assertEqual(self.audit.reads[-1]["outcome"], "failed")
+        self.assertEqual(self.audit.reads[-1]["error_type"], "RuntimeError")
+
+    async def test_provider_scope_contains_only_unambiguous_approved_literal(self):
+        for extra, expected in (
+            ({"provider": "google_ads"}, "google_ads"),
+            ({"provider_id": "tiktok_ads"}, "tiktok_ads"),
+            ({"provider": "meta_ads", "provider_id": "meta_ads"}, "meta_ads"),
+            ({"provider": "google_ads", "provider_id": "meta_ads"}, None),
+            ({"provider": {"$in": ["google_ads"]}}, None),
+            ({"provider": "private-owner-id"}, None),
+            ({"$or": [{"provider": "google_ads"}, {"provider": "meta_ads"}]}, None),
+        ):
+            await self.db.mezan_integration_accounts_v2.find({"user_id": "owner", **extra}).to_list(10)
+            self.assertEqual(self.audit.reads[-1]["provider_scope"], expected)
+        self.assertNotIn("private-owner-id", json.dumps([{k: v for k, v in row.items() if k != "rows"} for row in self.audit.reads]))
+
 
 class FileTests(unittest.TestCase):
     def test_existing_eligibility_and_currency_projection_roots_are_preserved(self):

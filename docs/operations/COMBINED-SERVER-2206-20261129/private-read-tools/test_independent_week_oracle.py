@@ -16,7 +16,8 @@ NOW = datetime(2026, 11, 29, 18, tzinfo=timezone.utc)
 def read(collection, rows, **extra):
     return {"collection": collection, "operation": "find", "filter_fields": ["user_id"],
             "projection_fields": [], "returned_rows": len(rows), "rows": deepcopy(rows),
-            "length_cap_hits": [False], **extra}
+            "length_cap_hits": [False], "outcome": "succeeded", "provider_scope": None,
+            "requested_lengths": [1000], **extra}
 
 
 def settings():
@@ -45,25 +46,50 @@ def payment(orders, policies=None, states=None):
 def split():
     return {"id": "synthetic-native", "reference_id": "synthetic-order", "currency": "SAR",
         "created_at": "2026-11-25T05:00:00+03:00", "updated_at": "2026-11-25T18:00:00+03:00",
+        "payment_method": "mada", "amounts": {"total": {"amount": "100", "currency": "SAR"}},
+        "payment": {"method": "mada", "paid_amount": "100", "remaining_amount": "0", "status": "paid"},
         "payment_methods": [
             {"payment_method": "customer_wallet", "amount": "40", "currency": "SAR", "transaction_reference": "wallet-fixture"},
             {"payment_method": "mada", "amount": "60", "currency": "SAR", "transaction_reference": "external-fixture"}]}
 
 
-def ad_fixture(amount="100", day="2026-11-25", provider="google_ads"):
-    account = {"mezan_integration_account_id": "internal-fixture", "external_account_id": "external-fixture",
-        "provider": provider, "currency": "SAR", "mezan_selected": True, "timezone": "Asia/Riyadh"}
-    row = {"ad_account_id": "external-fixture", "date": day, "currency_native": "SAR",
-        "spend_native": float(amount), "spend_sar": "75", "account_timezone": "Asia/Riyadh",
-        "source_mode": "synthetic_native_v1", "observed_at": "2026-11-29T12:00:00+00:00"}
-    proof = {"version": 1, "complete": True, "account_id": "external-fixture", "business_date": day,
-        "timezone": "Asia/Riyadh", "currency": "SAR", "spend_native": format(Decimal(amount).normalize(), "f"),
+def ad_fixture(amount="100", day="2026-11-25", provider="google_ads", currency="SAR", fx="1"):
+    account = {"mezan_integration_account_id": "internal-fixture", "external_account_id": "1234567890",
+        "provider": provider, "currency": currency, "mezan_selected": True, "timezone": "Asia/Riyadh",
+        "connection_status": "connected", "connection_provenance": "api_connection"}
+    row = {"ad_account_id": "1234567890", "date": day, "currency_native": currency,
+        "spend_native": float(amount), "spend_sar": str(round(float(amount)*float(fx), 2)),
+        "fx_rate_to_sar": fx, "account_timezone": "Asia/Riyadh",
+        "source_mode": "google_ads_reporting_v1" if provider == "google_ads" else "synthetic_native_v1",
+        "observed_at": "2026-11-29T12:00:00+00:00"}
+    proof = {"version": 1, "complete": True, "account_id": "1234567890", "business_date": day,
+        "timezone": "Asia/Riyadh", "currency": currency, "spend_native": format(Decimal(amount).normalize(), "f"),
         "provider_row_count": 1, "explicit_spend_present": True, "complete_response": True,
         "zero_confirmed": Decimal(amount) == 0, "observed_at": row["observed_at"],
         "source_mode": row["source_mode"], "reason": None}
     proof["fingerprint"] = hashlib.sha256(json.dumps(proof, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
     row["source_close_proof"] = proof
     return account, row
+
+
+def ads_source(accounts, facts=None, settings_rows=None, integrations=None):
+    """Prove all four selector reads, including valid empty responses."""
+    facts = facts or {}
+    rows = [read("mezan_integration_accounts_v2", accounts),
+            read("mezan_ad_account_cost_settings_v2", settings_rows or []),
+            read("mezan_integrations_v2", integrations or [], provider_scope="google_ads", filter_fields=["user_id", "provider"]),
+            read("daily_costs", [])]
+    for party, collection in oracle.AD_COLLECTIONS.items():
+        fields = ["user_id", "provider", "connection_status", "connection_provenance"]
+        selected = [a for a in accounts if a.get("provider") == party]
+        if party in {"meta_ads", "snapchat_ads"}:
+            fields.append("mezan_selected")
+            selected = [a for a in selected if a.get("mezan_selected") is True]
+        projection = [{k: a[k] for k in ("ad_account_id", "external_account_id", "mezan_selected", "currency", "timezone") if k in a}
+                      for a in selected]
+        rows.append(read("mezan_integration_accounts_v2", projection, provider_scope=party, filter_fields=fields))
+        rows.append(read(collection, facts.get(party, []), provider_scope=party))
+    return oracle.Sources({"source_reads": rows})
 
 
 class TestAmountsAndSources(unittest.TestCase):
@@ -96,6 +122,41 @@ class TestAmountsAndSources(unittest.TestCase):
     def test_real_scope_cap_is_not_known_complete(self):
         source = oracle.Sources({"source_reads": [read("unified_orders", [order()], length_cap_hits=[True])]})
         with self.assertRaisesRegex(oracle.Unproved, "cap_reached"):
+            source.rows("unified_orders")
+
+    def test_identity_field_does_not_excuse_unproved_cap(self):
+        source = oracle.Sources({"source_reads": [read("unified_orders", [order()], length_cap_hits=[True], filter_fields=["user_id", "order_number"])]})
+        with self.assertRaisesRegex(oracle.Unproved, "cap_reached"):
+            source.rows("unified_orders")
+
+    def test_failed_pending_and_missing_outcomes_do_not_prove_empty(self):
+        for outcome in ("failed", "pending", None):
+            source = oracle.Sources({"source_reads": [read("unified_orders", [], outcome=outcome)]})
+            with self.subTest(outcome=outcome), self.assertRaises(oracle.Unproved):
+                source.rows("unified_orders")
+
+    def test_valid_empty_succeeded_read_is_empty(self):
+        self.assertEqual(oracle.Sources({"source_reads": [read("unified_orders", [])]}).rows("unified_orders"), [])
+
+    def test_count_distinct_aggregate_cannot_prove_row_absence(self):
+        for operation in ("count_documents", "distinct", "aggregate"):
+            source = oracle.Sources({"source_reads": [read("unified_orders", [], operation=operation, count=10)]})
+            with self.subTest(operation=operation), self.assertRaisesRegex(oracle.Unproved, "read_missing"):
+                source.rows("unified_orders")
+
+    def test_partial_iteration_and_zero_length_do_not_prove_absence(self):
+        for requests in ([], [0]):
+            source = oracle.Sources({"source_reads": [read("unified_orders", [], requested_lengths=requests)]})
+            with self.subTest(requests=requests), self.assertRaisesRegex(oracle.Unproved, "completion_unproved"):
+                source.rows("unified_orders")
+
+    def test_exhausted_empty_iteration_proves_empty(self):
+        source = oracle.Sources({"source_reads": [read("unified_orders", [], requested_lengths=[], cursor_exhausted=True)]})
+        self.assertEqual(source.rows("unified_orders"), [])
+
+    def test_failed_read_is_not_erased_by_successful_repeat(self):
+        source = oracle.Sources({"source_reads": [read("unified_orders", [], outcome="failed"), read("unified_orders", [])]})
+        with self.assertRaisesRegex(oracle.Unproved, "read_failed"):
             source.rows("unified_orders")
 
     def test_saved_status_filter_and_date_apply(self):
@@ -145,6 +206,45 @@ class TestOrderFees(unittest.TestCase):
         self.assertFalse(result["complete"])
         self.assertIn("mixed_tender_principal_conflict", result["reasons"])
 
+    def test_missing_or_explicitly_unpaid_native_balance_is_unknown(self):
+        for payment_fields in ({"method": "mada"}, {"method": "mada", "paid_amount": 0, "remaining_amount": 100, "status": "unpaid"}):
+            raw = split()
+            raw["payment"] = payment_fields
+            result = payment([order(raw_by_source={"salla_direct": raw})])
+            self.assertFalse(result["complete"])
+            self.assertIn("mixed_tender_fully_paid_native_balance_unproved", result["reasons"])
+
+    def test_missing_primary_native_method_is_unknown(self):
+        raw = split()
+        raw.pop("payment_method")
+        raw["payment"].pop("method")
+        result = payment([order(raw_by_source={"salla_direct": raw})])
+        self.assertIn("mixed_tender_primary_method_unproved", result["reasons"])
+
+    def test_native_pending_state_cannot_be_priced_as_fully_paid(self):
+        raw = split()
+        raw["status"] = {"slug": "awaiting_payment"}
+        result = payment([order(raw_by_source={"salla_direct": raw})])
+        self.assertIn("mixed_tender_payment_state_unproved", result["reasons"])
+
+    def test_conflicting_second_order_identity_is_unknown(self):
+        result = payment([order(salla_order_id="different-native", raw_by_source={"salla_direct": split()})])
+        self.assertIn("mixed_tender_order_binding_conflict", result["reasons"])
+
+    def test_stale_or_refresh_required_native_page_is_unknown(self):
+        for watermark in ({"source_updated_at": "2026-11-24T18:00:00+03:00"}, {"requires_authoritative_refresh": True}):
+            result = payment([order(g47_salla_snapshot=watermark, raw_by_source={"salla_direct": split()})])
+            self.assertIn("mixed_tender_current_page_unproved", result["reasons"])
+
+    def test_wallet_reference_cross_order_collision_is_unknown(self):
+        raw = split()
+        raw.update(id="second-native", reference_id="second-order")
+        raw["payment_methods"][1]["transaction_reference"] = "second-external"
+        result = payment([order(raw_by_source={"salla_direct": split()}),
+            order(order_id="second-native", order_number="second-order", raw_by_source={"salla_direct": raw})])
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["reasons"]["mixed_tender_cross_order_reference_conflict"], 2)
+
     def test_accepted_state_not_silently_priced_with_legacy(self):
         state = {"engine": {"provider_fee_inputs": {"orders": {"native": {"order_number": "synthetic-order"}}}},
             "provider_statement_reconciliation": {"events": {"event": {"order_id": "native"}}}}
@@ -184,8 +284,30 @@ class TestAdEvidenceAndBank(unittest.TestCase):
         self.assertEqual(oracle.bank_policy(None, "google_ads", date(2026,11,25))[:2], (Decimal(0), False))
 
     def test_google_uses_saved_sar_not_native_or_current_fx(self):
-        account, row = ad_fixture()
+        account, row = ad_fixture("20", currency="USD", fx="3.75")
         self.assertEqual(oracle.source_spend(row, account, {"exchange_rate_to_sar": 4}, "google_ads", NOW), Decimal(75))
+
+    def test_google_missing_or_invalid_saved_fx_is_unknown(self):
+        for value in (None, 0, "NaN", "Infinity", -1):
+            account, row = ad_fixture("20", currency="USD", fx="3.75")
+            row["fx_rate_to_sar"] = value
+            with self.subTest(value=value), self.assertRaises(oracle.Unproved):
+                oracle.source_spend(row, account, None, "google_ads", NOW)
+
+    def test_google_sar_rate_must_be_one_and_saved_money_consistent(self):
+        account, row = ad_fixture()
+        row["fx_rate_to_sar"] = 3.75
+        with self.assertRaisesRegex(oracle.Unproved, "saved_fx"):
+            oracle.source_spend(row, account, None, "google_ads", NOW)
+        row["fx_rate_to_sar"] = 1
+        row["spend_sar"] = 75
+        with self.assertRaisesRegex(oracle.Unproved, "sar_consistency"):
+            oracle.source_spend(row, account, None, "google_ads", NOW)
+
+    def test_google_unsupported_native_quantization_does_not_use_tiktok_rule(self):
+        account, row = ad_fixture("20.1234567")
+        with self.assertRaisesRegex(oracle.Unproved, "quantization"):
+            oracle.source_spend(row, account, None, "google_ads", NOW)
 
     def test_tiktok_exact_float_projection_and_changed_native(self):
         account, row = ad_fixture("0.123456789012345678", provider="tiktok_ads")
@@ -220,8 +342,7 @@ class TestAdEvidenceAndBank(unittest.TestCase):
 
     def test_missing_account_day_preserves_known_subtotal(self):
         account, row = ad_fixture(provider="tiktok_ads")
-        source = oracle.Sources({"source_reads": [read("mezan_integration_accounts_v2", [account]),
-            read("mezan_ad_account_cost_settings_v2", []), read("mezan_tiktok_performance_daily_v2", [row])]})
+        source = ads_source([account], {"tiktok_ads": [row]})
         result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,26), NOW)
         self.assertEqual(result["known"], Decimal(100))
         self.assertFalse(result["complete"])
@@ -229,18 +350,80 @@ class TestAdEvidenceAndBank(unittest.TestCase):
         self.assertEqual(result["expected_account_days"], 2)
 
     def test_google_dated_fee_uses_saved_sar_each_day_rounds_account_once(self):
-        account, row = ad_fixture()
-        _, second = ad_fixture(day="2026-11-26")
+        account, row = ad_fixture("20", currency="USD", fx="3.75")
+        _, second = ad_fixture("20", day="2026-11-26", currency="USD", fx="3.75")
         setting = {"mezan_integration_account_id": "internal-fixture", "provider": "google_ads",
             "bank_commission_pct": "3", "apply_bank_commission": True,
             "bank_commission_baseline": {"bank_commission_pct": "1", "apply_bank_commission": True},
             "bank_commission_revisions": [{"effective_date": "2026-11-26", "bank_commission_pct": "3", "apply_bank_commission": True}]}
-        source = oracle.Sources({"source_reads": [read("mezan_integration_accounts_v2", [account]),
-            read("mezan_ad_account_cost_settings_v2", [setting]), read("mezan_google_ads_performance_daily_v2", [row, second])]})
+        source = ads_source([account], {"google_ads": [row, second]}, [setting])
         result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,26), NOW)
         self.assertTrue(result["complete"])
         self.assertEqual(result["known"], Decimal(150))
         self.assertEqual(result["bank_known"], Decimal(3))
+
+    def test_providerless_account_without_recorded_scope_is_not_known_zero(self):
+        source = ads_source([])
+        source.reads.append(read("mezan_integration_accounts_v2", [{"ad_account_id": "1234567890", "mezan_selected": True}]))
+        result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,25), NOW)
+        self.assertFalse(result["complete"])
+        self.assertFalse(result["bank_complete"])
+        self.assertIn("ad_account_provider_scope_unproved", result["spend_reasons"])
+
+    def test_google_partial_projection_and_connected_integration_not_known_zero(self):
+        partial = {"ad_account_id": "1234567890", "mezan_selected": True, "currency": "SAR", "timezone": "Asia/Riyadh"}
+        source = ads_source([], integrations=[{"connection_status": "connected", "account_selection_configured": True, "selected_account_ids": ["1234567890"]}])
+        source.reads = [r for r in source.reads if not (r["collection"] == "mezan_integration_accounts_v2" and r.get("provider_scope") == "google_ads")]
+        source.reads.append(read("mezan_integration_accounts_v2", [partial], provider_scope="google_ads",
+            filter_fields=["user_id", "provider", "connection_status", "connection_provenance"]))
+        result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,25), NOW)
+        self.assertFalse(result["complete"])
+        self.assertFalse(result["bank_complete"])
+        self.assertIn("google_integration_selection_requires_independent_review", result["spend_reasons"])
+
+    def test_missing_conditional_selection_reads_not_known_absence(self):
+        source = oracle.Sources({"source_reads": [read("mezan_integration_accounts_v2", []), read("mezan_ad_account_cost_settings_v2", [])]})
+        result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,25), NOW)
+        self.assertFalse(result["complete"])
+        self.assertIn("ad_provider_selection_scope_unproved", result["spend_reasons"])
+
+    def test_connected_tiktok_false_flag_is_still_expected_and_missing_is_unknown(self):
+        account, _ = ad_fixture(provider="tiktok_ads")
+        account["mezan_selected"] = False
+        result = oracle.advertising_totals(ads_source([account]), date(2026,11,25), date(2026,11,25), NOW)
+        self.assertEqual(result["expected_account_days"], 1)
+        self.assertFalse(result["complete"])
+        self.assertIn("ad_selected_account_day_missing", result["spend_reasons"])
+
+    def test_connected_tiktok_false_flag_observation_is_counted(self):
+        account, row = ad_fixture(provider="tiktok_ads")
+        account["mezan_selected"] = False
+        result = oracle.advertising_totals(ads_source([account], {"tiktok_ads": [row]}), date(2026,11,25), date(2026,11,25), NOW)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["known"], Decimal(100))
+
+    def test_failed_google_native_read_cannot_be_empty_zero(self):
+        source = ads_source([])
+        for record in source.reads:
+            if record["collection"] == oracle.AD_COLLECTIONS["google_ads"]:
+                record["outcome"] = "failed"
+        result = oracle.advertising_totals(source, date(2026,11,25), date(2026,11,25), NOW)
+        self.assertFalse(result["complete"])
+        self.assertFalse(result["bank_complete"])
+
+    def test_missing_google_settings_scope_does_not_invent_default_zero_fee(self):
+        account, row = ad_fixture()
+        result = oracle.advertising_totals(ads_source([account], {"google_ads": [row]}), date(2026,11,25), date(2026,11,25), NOW)
+        self.assertTrue(result["complete"])
+        self.assertFalse(result["bank_complete"])
+        self.assertIn("ad_bank_default_source_scope_unproved", result["bank_reasons"])
+
+    def test_missing_cost_setting_identity_is_unknown(self):
+        account, row = ad_fixture()
+        result = oracle.advertising_totals(ads_source([account], {"google_ads": [row]}, [{"bank_commission_pct": 0, "apply_bank_commission": False}]), date(2026,11,25), date(2026,11,25), NOW)
+        self.assertFalse(result["complete"])
+        self.assertFalse(result["bank_complete"])
+        self.assertIn("ad_cost_setting_identity_missing", result["bank_reasons"])
 
 
 class TestProfitAndReport(unittest.TestCase):
@@ -273,7 +456,7 @@ class TestProfitAndReport(unittest.TestCase):
 
     def test_full_report_remains_nonaccepting_for_unpriced_cost_authority(self):
         reads = source_for_orders([order(payment_fee_status="actual", actual_payment_fee=2, actual_payment_vat=".30")]).reads
-        reads += [read("mezan_integration_accounts_v2", []), read("mezan_ad_account_cost_settings_v2", [])]
+        reads += ads_source([]).reads
         capture = {"metadata": {"source_sha": SHA, "from_date": "2026-11-23", "to_date": "2026-11-29",
             "timezone": "Asia/Riyadh", "snapshot_read_concern": True, "completed_at": NOW.isoformat(), "filters": {}},
             "source_reads": reads, "audit": {"blocked_operations": {}}, "candidate": {"totals": {

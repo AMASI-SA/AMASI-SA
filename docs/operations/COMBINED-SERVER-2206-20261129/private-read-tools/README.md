@@ -3,31 +3,36 @@
 This branch is a transfer and continuity checkpoint for generic reviewed tools.
 It must never be merged into the release candidate or deployed. It contains no
 production connection string, credential, merchant owner identifier, actual
-order/statement record or monetary result.
+order/statement record or monetary result. These tools stay outside deployable
+source; private exports always stay outside every Git checkout.
 
-The release candidate remains source 93aeb3787464c580bc62b33616cb13bb99e7430d.
-The tools are extracted by immutable Git object into a separate /tmp directory
-through the actual Emergent terminal; the candidate checkout remains clean.
+The candidate is being rebuilt above Production e144d6d7276bb90c57024a0b6d12b6b92e1f8f6f.
+Only the final exact clean source may be used for financial acceptance. Extract
+tools by immutable Git object into a separate /tmp directory through the actual
+Emergent terminal; never check out this branch as the release source.
 
-The capture helper was independently reviewed and passed 15 synthetic tests.
-It verifies an exact clean source, accepts the URI only through a non-echoing
-TTY prompt, blocks environment/server bootstrap and all database writes, and
-uses an owner-scoped serialized snapshot read session. Financial source rows
-are kept only in a private0700 directory and0600 file outside any Git checkout;
-terminal output is aggregate-only. No live database result has been accepted.
+The capture helper passed 18 independently rerun synthetic tests. It requires a
+non-echoing TTY prompt, denies environment/server bootstrap and database writes,
+and uses an owner-scoped serialized snapshot session. Financial rows stay in a
+private0700 directory and0600 file. Failed/pending reads remain distinct from
+successful empty reads. Provider metadata is restricted to a fixed safe enum.
+No live Mongo query or financial result has yet been accepted by this task.
 
-The bounded independent arithmetic helper passed33 synthetic tests. Its scope
-document explicitly records unsupported evidence and incomplete full-profit
-verification. It is diagnostic and cannot grant release approval by itself.
+The independent arithmetic helper passed 57 independently rerun synthetic tests.
+It rejects failed/pending/count-only/partial/capped evidence as proof of absence,
+avoids provider-selection false zeroes, validates saved Google FX/SAR evidence,
+and requires native fully-paid wallet proof. Its scope document explicitly lists
+unsupported financial authorities. Full net-profit verification is unsupported:
+this diagnostic checkpoint cannot approve B or publication.
 
 File SHA256 values:
-- run_readonly.py: 736fa199b1972f8a0b63368e17dc4789a308a1c52a9477fcafa493242b919786
-- test_run_readonly.py: 59f286b41529f39b6ac7f7b57815ed03e0b95b78538c6a4e58682a8ef16b7a90
-- independent_week_oracle.py: 1e0b08062b253fc37b6fdcc8edf5a6abedd87adccd35c333c457856a343f59bc
-- test_independent_week_oracle.py: cf8f23ace90f551155ec7256ddcfc265f694023b50407db10b9013c4517b5fef
-- INDEPENDENT_ORACLE_SCOPE.md: c166e0eb26e1bf4f489e5815127c4dc2a7ab6091d405408ae83d99a3b6e32fb9
+- run_readonly.py: 1c94bb0c67a0489f8f9f2a8eaf7fd27ad89c7bc40f6d133cd32ebb0130e071f6
+- test_run_readonly.py: f9442952c8cdd68f3bcee4459e27da6ecb3d98d2337f2c415247be77192f1b5c
+- independent_week_oracle.py: 8700e1c31f011026e26dff36d445b933bdd29653e3848166727faad5cfa68ebd
+- test_independent_week_oracle.py: 1bbe1db16ca8b1250fa689254f168ae373c7d546868a7c150b56e58bf6a3f7d5
+- INDEPENDENT_ORACLE_SCOPE.md: a1ac5af50767bdd5bfe7920105ab039b5d54367e72f7c8d410773c03727f8994
 
-All actual data, runtime arguments and exports remain outside GitHub. The
-latest source, Production base, other operator lease, complete private weekly
-match, matching final V5 artifact and protected normal merge must still be
-checked before this task's single authorized publish and official verification.
+Actual data, runtime arguments and exports remain outside GitHub. Final source
+and Production base, other operator lease, complete private weekly match,
+matching V5 artifact, intent-only B and protected normal merge must be checked
+before this task's single authorized publish and official verify3/inactive.

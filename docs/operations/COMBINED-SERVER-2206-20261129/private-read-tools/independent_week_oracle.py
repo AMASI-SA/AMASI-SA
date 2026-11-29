@@ -191,6 +191,10 @@ class Sources:
         self._cache = {}
         self.observed = {r.get("collection") for r in self.reads}
         for read in self.reads:
+            if read.get("outcome") == "failed":
+                self.reasons["source_read_failed"] += 1
+            elif read.get("outcome") != "succeeded":
+                self.reasons["source_read_outcome_unproved"] += 1
             if read.get("returned_rows") != len(read.get("rows") or []):
                 # Non-exported collections are not financial input. Required
                 # collections are checked independently by rows().
@@ -201,26 +205,44 @@ class Sources:
     def rows(self, collection, *, required=True):
         if collection in self._cache:
             return self._cache[collection]
-        matching = [r for r in self.reads if r.get("collection") == collection and r.get("operation") != "aggregate"]
+        matching = [r for r in self.reads if r.get("collection") == collection
+                    and r.get("operation") in {"find", "find_one"}]
         if not matching:
             if required:
                 raise Unproved("required_source_read_missing")
             return []
         by_key = {}
         for read in matching:
+            if read.get("outcome") == "failed":
+                raise Unproved("source_document_read_failed")
+            if read.get("outcome") != "succeeded":
+                raise Unproved("source_document_read_outcome_unproved")
             rows = read.get("rows")
             if not isinstance(rows, list) or len(rows) != read.get("returned_rows"):
                 raise Unproved("required_source_export_incomplete")
-            # Exact identity-bounded reads may legitimately return their cap.
-            # General scope caps cannot prove absence of omitted records.
+            if read.get("operation") == "find":
+                requests = read.get("requested_lengths") or []
+                if not any(v is None or type(v) is int and v > 0 for v in requests) and read.get("cursor_exhausted") is not True:
+                    raise Unproved("source_cursor_completion_unproved")
+            if any(read.get("cursor_skips") or []):
+                raise Unproved("source_cursor_skip_requires_scope_review")
+            # Field names alone do not prove the query operator, cardinality,
+            # or uniqueness. A cap is unknown even on an identity-named field.
             capped = read.get("length_cap_hits") or []
-            if any(capped) and not any(name in read.get("filter_fields", []) for name in (
-                    "id", "salla_product_id", "resource_id", "order_number", "mezan_integration_account_id")):
+            if any(capped) or any(type(v) is int and v > 0 and len(rows) >= v for v in read.get("cursor_limits") or []):
                 raise Unproved("source_read_cap_reached")
             seen_in_read = set()
             for row in rows:
                 if not isinstance(row, dict):
                     raise Unproved("source_row_shape_unsupported")
+                row = deepcopy(row)
+                scope = read.get("provider_scope")
+                if scope in AD_COLLECTIONS:
+                    if row.get("provider") not in (None, scope):
+                        raise Unproved("source_recorded_provider_scope_conflict")
+                    # The capturer records only an exact allowlisted provider
+                    # literal from the query; no provider is guessed from IDs.
+                    row["provider"] = scope
                 key = self.identity(collection, row)
                 if key in seen_in_read:
                     raise Unproved("source_duplicate_identity_within_one_read")
@@ -229,6 +251,13 @@ class Sources:
         result = list(by_key.values())
         self._cache[collection] = result
         return result
+
+    def scoped_reads(self, collection, provider_name, required_fields):
+        """Exact, completed selector queries; conditional ID queries excluded."""
+        self.rows(collection)
+        return [r for r in self.reads if r.get("collection") == collection
+                and r.get("operation") == "find" and r.get("provider_scope") == provider_name
+                and set(r.get("filter_fields") or []) == set(required_fields)]
 
     @staticmethod
     def identity(collection, row):
@@ -244,12 +273,28 @@ class Sources:
                 raise Unproved("ad_source_account_day_identity_missing")
             return (str(account_id), str(business_date))
         if collection == "mezan_ad_account_cost_settings_v2":
-            return (str(row.get("mezan_integration_account_id") or ""),)
+            if not row.get("mezan_integration_account_id"):
+                raise Unproved("ad_cost_setting_identity_missing")
+            return (str(row["mezan_integration_account_id"]),)
+        if collection == "mezan_integration_accounts_v2" and row.get("provider") in AD_COLLECTIONS:
+            identity = ad_account_id(row, row["provider"])
+            if identity:
+                return (row["provider"], identity)
         for field in ("_id", "id", "mezan_integration_account_id"):
             if row.get(field) is not None:
                 return (field, str(row[field]))
         # Repeated identical projection batches are not new transactions.
         return ("exact_document", json.dumps(row, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+
+
+def ad_account_id(row, provider_name):
+    values = [str(row[field]).strip() for field in ("ad_account_id", "external_account_id")
+              if row.get(field) not in (None, "")]
+    if provider_name == "google_ads":
+        values = [value.replace("-", "") for value in values]
+    if len(set(values)) > 1:
+        raise Unproved("ad_account_external_identity_conflict")
+    return values[0] if values else ""
 
 
 def settings_and_orders(sources, metadata):
@@ -415,6 +460,15 @@ def no_return_signals(order):
                 raise Unproved("refund_or_cancellation_basis_requires_independent_review")
 
 
+def native_sar_amount(value):
+    if isinstance(value, dict) and value.get("currency") != "SAR":
+        raise Unproved("mixed_tender_currency_conflict")
+    amount = number(value, nonnegative=True)
+    if amount != cash(amount):
+        raise Unproved("mixed_tender_principal_precision_invalid")
+    return amount
+
+
 def tenders(order, as_of):
     raw = native(order)
     rows = raw.get("payment_methods") or []
@@ -429,21 +483,78 @@ def tenders(order, as_of):
         raise Unproved("mixed_tender_identity_or_currency_invalid")
     if str(raw.get("id")) != str(order.get("order_id") or order.get("salla_order_id")) or str(raw.get("reference_id") or raw.get("order_number")) != str(order.get("order_number")):
         raise Unproved("mixed_tender_order_binding_conflict")
+    if any(str(order[field]) != str(raw["id"]) for field in ("order_id", "salla_order_id") if order.get(field) is not None):
+        raise Unproved("mixed_tender_order_binding_conflict")
     no_return_signals(order)
     start = instant(raw.get("created_at") or raw.get("date"))
     stop = instant(raw.get("updated_at") or raw.get("date_updated"))
     if not start <= stop <= as_of:
         raise Unproved("mixed_tender_source_time_invalid")
+    payment = raw.get("payment") or {}
+    if not isinstance(payment, dict) or payment.get("captures") or payment.get("split"):
+        raise Unproved("mixed_tender_payment_contract_unsupported")
+    primary_methods = [value for value in (raw.get("payment_method"), payment.get("method")) if value is not None]
+    primary = provider(order.get("payment_method"))
+    if not primary_methods or any(provider(value) != primary for value in primary_methods):
+        raise Unproved("mixed_tender_primary_method_unproved")
+    if raw.get("currency") != "SAR" or payment.get("currency", "SAR") != "SAR":
+        raise Unproved("mixed_tender_currency_conflict")
+    actions = raw.get("payment_actions") or {}
+    if not isinstance(actions, dict) or not isinstance(actions.get("remaining_action") or {}, dict):
+        raise Unproved("mixed_tender_payment_contract_unsupported")
+    remaining_action = actions.get("remaining_action") or {}
+    containers = (raw, payment, remaining_action)
+    paid_values = {native_sar_amount(row["paid_amount"]) for row in containers if row.get("paid_amount") is not None}
+    due_values = {native_sar_amount(row["remaining_amount"]) for row in containers if row.get("remaining_amount") is not None}
+    if paid_values != {original_total(order)} or due_values != {ZERO}:
+        # Native clear/superseded-root variants require separate independent
+        # source validation. Do not silently manufacture a fully paid balance.
+        raise Unproved("mixed_tender_fully_paid_native_balance_unproved")
+    if any(row.get("has_remaining_amount") is not None and row.get("has_remaining_amount") is not False for row in containers):
+        raise Unproved("mixed_tender_remaining_flag_conflict")
+    states = [payment.get("status"), payment.get("collection_status"), raw.get("payment_status"), raw.get("payment_collection_status")]
+    if any(normalized(value) not in {"paid", "captured", "مدفوع", "تم الدفع"} for value in states if value is not None):
+        raise Unproved("mixed_tender_payment_state_unproved")
+    if raw.get("is_pending_payment") is True:
+        raise Unproved("mixed_tender_payment_state_unproved")
+    order_state = raw.get("status")
+    state_values = list(order_state.values()) if isinstance(order_state, dict) else [order_state]
+    state_values.append(order.get("order_status_slug"))
+    forbidden_states = {"awaiting_payment", "pending_payment", "waiting_payment", "بانتظار الدفع", "بإنتظار الدفع",
+                        "refunded", "restored", "مسترجع", "cancelled", "canceled", "ملغي", "ملغى"}
+    if any(normalized(value) in {normalized(v) for v in forbidden_states} for value in state_values if value is not None):
+        raise Unproved("mixed_tender_payment_state_unproved")
+    refund_action = actions.get("refund_action") or {}
+    if not isinstance(refund_action, dict) or refund_action.get("refunded_transactions") or any(
+            native_sar_amount(row[key]) > 0 for row in (raw, payment, refund_action)
+            for key in ("pending_refund_amount", "refund_amount", "refunded_amount", "cancelled") if row.get(key) is not None):
+        raise Unproved("refund_or_cancellation_basis_requires_independent_review")
+    amounts = raw.get("amounts") or {}
+    if not isinstance(amounts, dict) or amounts.get("currency", "SAR") != "SAR":
+        raise Unproved("mixed_tender_currency_conflict")
+    if any(native_sar_amount(value) != original_total(order) for value in (
+            amounts.get("total"), raw.get("total"), raw.get("total_amount")) if value is not None):
+        raise Unproved("mixed_tender_principal_conflict")
+    watermark = order.get("g47_salla_snapshot") or {}
+    if not isinstance(watermark, dict) or any(watermark.get(flag) for flag in (
+            "cancelled", "requires_authoritative_refresh", "component_pending")):
+        raise Unproved("mixed_tender_current_page_unproved")
+    if watermark.get("source_updated_at") is not None and instant(watermark["source_updated_at"]) != stop:
+        raise Unproved("mixed_tender_current_page_unproved")
+    if order.get("last_salla_direct_status_source_updated_at") is not None and instant(order["last_salla_direct_status_source_updated_at"]) > stop:
+        raise Unproved("mixed_tender_current_page_unproved")
     refs, external, wallet_total = set(), [], ZERO
     expected_provider = provider(order.get("payment_method"))
     for r in rows:
         if not isinstance(r, dict):
             raise Unproved("mixed_tender_shape_invalid")
         reference = r.get("transaction_reference")
-        if isinstance(reference, bool) or not isinstance(reference, (str, int)) or not str(reference).strip() or str(reference) in refs:
+        if (isinstance(reference, bool) or not isinstance(reference, (str, int)) or not str(reference).strip()
+                or str(reference) != str(reference).strip() or len(str(reference)) > 256
+                or any(ord(c) < 32 or ord(c) == 127 for c in str(reference)) or str(reference) in refs):
             raise Unproved("mixed_tender_reference_invalid")
         refs.add(str(reference))
-        amount = number(r.get("amount"), nonnegative=True)
+        amount = native_sar_amount(r.get("amount"))
         if amount <= 0:
             raise Unproved("mixed_tender_principal_invalid")
         if r.get("currency", "SAR") != "SAR":
@@ -507,7 +618,8 @@ def payment_totals(sources, settings, orders, as_of):
             if normalized(method) in {normalized(v) for v in PLACEHOLDERS}:
                 raise Unproved("payment_method_unselected_or_unknown")
             legs, wallet = tenders(order, as_of)
-            if legs and any(len(references[str(r[0]["transaction_reference"])]) != 1 for r in legs):
+            if legs and any(len(references[str(r["transaction_reference"])]) != 1
+                            for r in native(order).get("payment_methods") or []):
                 raise Unproved("mixed_tender_cross_order_reference_conflict")
             party = provider(method)
             governed = party and (mode == "mz2_policies" and party != "paypal" or any(p.get("provider") == party and p.get("status") == "active" and p.get("event_type", "capture") == "capture" for p in policies))
@@ -565,7 +677,13 @@ def source_spend(row, account, setting, provider_name, as_of):
         raise Unproved("ad_source_proof_flags_invalid")
     amount = number(proof.get("spend_native"), nonnegative=True)
     saved = row.get("spend_native")
-    if isinstance(saved, float):
+    if provider_name == "google_ads":
+        # Google sums provider micros, then stores native to six decimals.
+        # Ambiguous writer float accumulation/tie cases are unsupported here;
+        # TikTok's exact float-storage contract must not be reused for Google.
+        if amount != amount.quantize(Decimal(".000001")) or number(saved, nonnegative=True) != amount:
+            raise Unproved("google_native_quantization_requires_independent_review")
+    elif isinstance(saved, float):
         projected = float(amount)
         if not math.isfinite(projected) or projected != saved or amount > 0 and projected == 0:
             raise Unproved("ad_native_storage_projection_conflict")
@@ -581,6 +699,8 @@ def source_spend(row, account, setting, provider_name, as_of):
         raise Unproved("ad_timezone_unknown") from None
     if zone != "Asia/Riyadh":
         raise Unproved("ad_account_day_not_riyadh_exact_boundaries_unproved")
+    if account.get("timezone") not in (None, zone):
+        raise Unproved("ad_account_timezone_conflict")
     count = proof.get("provider_row_count")
     if type(count) is not int or count <= 0:
         raise Unproved("ad_source_row_count_invalid")
@@ -604,7 +724,18 @@ def source_spend(row, account, setting, provider_name, as_of):
     if proof != expected:
         raise Unproved("ad_source_canonical_proof_conflict")
     if provider_name == "google_ads":
-        return number(row.get("spend_sar"), nonnegative=True)
+        if row.get("source_mode") != "google_ads_reporting_v1":
+            raise Unproved("google_native_source_mode_unproved")
+        saved_sar = number(row.get("spend_sar"), nonnegative=True)
+        saved_fx = number(row.get("fx_rate_to_sar"), nonnegative=True)
+        if not 0 < saved_fx <= 20 or denomination == "SAR" and saved_fx != 1:
+            raise Unproved("google_saved_fx_unproved")
+        if saved_sar != cash(saved_sar):
+            raise Unproved("google_saved_sar_precision_invalid")
+        projected_sar = Decimal(str(round(float(amount) * float(saved_fx), 2)))
+        if saved_sar != projected_sar:
+            raise Unproved("google_saved_sar_consistency_requires_independent_review")
+        return saved_sar
     effective_currency = (setting or {}).get("native_currency", denomination)
     if effective_currency != denomination:
         raise Unproved("ad_cost_setting_currency_conflict")
@@ -626,13 +757,78 @@ def advertising_totals(sources, start, end, as_of):
                 "spend_reasons": Counter({str(e): 1}), "bank_reasons": Counter({str(e): 1}), "bases": bases,
                 "expected_account_days": 0, "covered_account_days": 0, "explicit_zero_days": 0}
     settings_index = {r.get("mezan_integration_account_id"): r for r in settings}
-    selected = [a for a in accounts if a.get("provider") in AD_COLLECTIONS and a.get("mezan_selected") is True]
-    if any(a.get("provider") in AD_COLLECTIONS and type(a.get("mezan_selected")) is not bool for a in accounts):
-        spend_reasons["ad_account_selection_unproved"] += 1
-        bank_reasons["ad_account_selection_unproved"] += 1
+    selector_fields = {"user_id", "provider", "connection_status", "connection_provenance"}
+    scoped_ids = {}
+    for party in AD_COLLECTIONS:
+        fields = selector_fields | ({"mezan_selected"} if party in {"snapchat_ads", "meta_ads"} else set())
+        selectors = sources.scoped_reads("mezan_integration_accounts_v2", party, fields)
+        if not selectors:
+            spend_reasons["ad_provider_selection_scope_unproved"] += 1
+            bank_reasons["ad_provider_selection_scope_unproved"] += 1
+        scoped_ids[party] = {ad_account_id(row, party) for read in selectors for row in read.get("rows") or []}
+    if any(a.get("provider") not in AD_COLLECTIONS and (a.get("ad_account_id") or a.get("external_account_id")) for a in accounts):
+        spend_reasons["ad_account_provider_scope_unproved"] += 1
+        bank_reasons["ad_account_provider_scope_unproved"] += 1
+    google_policy_unproved = False
+    try:
+        integrations = sources.rows("mezan_integrations_v2")
+        if not sources.scoped_reads("mezan_integrations_v2", "google_ads", {"user_id", "provider"}):
+            raise Unproved("google_integration_scope_read_missing")
+        if any(row.get("provider") in (None, "google_ads") for row in integrations):
+            # The explicit parent selection is authoritative over account
+            # flags. Until independently evaluated, it blocks using the flags
+            # to manufacture an empty scope or a subtotal for the wrong set.
+            raise Unproved("google_integration_selection_requires_independent_review")
+        native_google = sources.rows(AD_COLLECTIONS["google_ads"])
+        manual_google = sources.rows("daily_costs")
+        if not scoped_ids["google_ads"] and native_google:
+            raise Unproved("google_observations_without_account_scope")
+        if any(row.get("google_ads") is not None and number(row["google_ads"]) != 0 for row in manual_google):
+            raise Unproved("google_manual_spend_requires_independent_review")
+    except Unproved as e:
+        google_policy_unproved = True
+        spend_reasons[str(e)] += 1
+        bank_reasons[str(e)] += 1
+    selected = []
+    for a in accounts:
+        party = a.get("provider")
+        if party not in AD_COLLECTIONS:
+            continue
+        identity = ad_account_id(a, party)
+        if party == "google_ads" and google_policy_unproved:
+            continue
+        if identity not in scoped_ids[party]:
+            # A full cost-metadata read is conditional on observed fee rows;
+            # it cannot prove absence of a reporting-selected account.
+            continue
+        if party == "tiktok_ads":
+            # The audited native selector includes every connected API account
+            # and deliberately has no mezan_selected predicate.
+            selected.append(a)
+        elif party in {"snapchat_ads", "meta_ads"}:
+            if a.get("mezan_selected") is False:
+                spend_reasons["ad_account_selection_binding_conflict"] += 1
+                bank_reasons["ad_account_selection_binding_conflict"] += 1
+            else:
+                selected.append(a)
+        elif a.get("mezan_selected") is True:
+            selected.append(a)
+        elif "mezan_selected" not in a:
+            # Legacy unconfigured Google uses all connected accounts only
+            # when none of those account records has a selection flag.
+            google_accounts = [r for r in accounts if r.get("provider") == "google_ads" and ad_account_id(r, "google_ads") in scoped_ids["google_ads"]]
+            if not any("mezan_selected" in r for r in google_accounts):
+                selected.append(a)
+        elif type(a.get("mezan_selected")) is not bool:
+            spend_reasons["ad_account_selection_unproved"] += 1
+            bank_reasons["ad_account_selection_unproved"] += 1
+    if scoped_ids["google_ads"] and not any(a.get("provider") == "google_ads" for a in selected) and not google_policy_unproved:
+        spend_reasons["google_connected_accounts_without_selected_scope"] += 1
+        bank_reasons["google_connected_accounts_without_selected_scope"] += 1
     ids = [a.get("mezan_integration_account_id") for a in selected]
     if len(set(ids)) != len(ids) or None in ids:
         spend_reasons["ad_selected_account_identity_conflict"] += 1
+        bank_reasons["ad_selected_account_identity_conflict"] += 1
     by_provider = {}
     for party in AD_COLLECTIONS:
         try:
@@ -668,6 +864,8 @@ def advertising_totals(sources, start, end, as_of):
                 bank_reasons["ad_spend_basis_unproved"] += 1
                 continue
             try:
+                if setting is None and not sources.scoped_reads("mezan_ad_account_cost_settings_v2", party, {"user_id", "provider"}):
+                    raise Unproved("ad_bank_default_source_scope_unproved")
                 rate, enabled, basis = bank_policy(setting, party, d)
                 account_bank_unrounded += amount * rate / 100 if enabled else ZERO
                 bases[basis] += 1

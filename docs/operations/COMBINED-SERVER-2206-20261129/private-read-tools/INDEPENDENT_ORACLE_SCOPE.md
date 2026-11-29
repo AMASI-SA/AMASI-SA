@@ -21,6 +21,10 @@ parameter and must equal the capture identity.
 * Match the saved date, report-status, payment-method and shipping filters.
   Explicit report-status slug overrides and unpaid-placeholder history require
   additional independent review; neither is silently treated as eligible.
+* Require explicit `outcome=succeeded` on document reads. Failed, pending or
+  missing outcomes cannot prove absence. Count/distinct/aggregate operations
+  cannot substitute for a document export. Iteration must be exhausted;
+  `to_list(0)` and any cap hit cannot establish a complete source.
 * Merge repeated projections of the same source snapshot without treating
   repeated query batches as new orders or ad transactions. A conflicting
   projection, duplicate identity within one read, missing required export or
@@ -29,8 +33,10 @@ parameter and must equal the capture identity.
   `actual_payment_vat`, including zero and signed rebates. Missing VAT is
   unknown. This source overrides current settings and mixed-wallet estimates.
 * A proved native SAR split exempts the customer-wallet amount and prices each
-  external leg once. Principal, order identity, native reference, owner cohort,
-  provider, date interval and cross-order reference collisions are checked.
+  external leg once. It requires native fully-paid and zero-remaining evidence,
+  consistent primary method and current page version. Principal, order identity,
+  native reference, owner cohort, provider, date interval and cross-order
+  reference collisions are checked, including the wallet reference itself.
 * Legacy card fees round commission and VAT separately per external payment.
   Other legacy methods retain their aggregate net-then-VAT rounding.
 * Dated v1 provider terms require one applicable policy throughout the possible
@@ -40,10 +46,20 @@ parameter and must equal the capture identity.
   Provider-decimal to saved-float conversion is exact, with no epsilon. Missing
   account/day observations and explicit zero remain distinct. Provider days in
   another timezone do not establish exact Riyadh week boundaries.
+* Exact allowlisted `provider_scope` query metadata is required to prove which
+  account selector was read. Provider-less projections cannot create a known
+  zero. Connected TikTok API accounts remain in scope even when their legacy
+  `mezan_selected` flag is false. Explicit Google integration selection remains
+  unsupported pending independent evaluation; it is never replaced with stale
+  account flags. Conditional cost-metadata queries cannot prove account absence
+  or missing-setting default commission.
 * Bank commission history uses the frozen baseline before the first revision
   and the revision from its inclusive effective date. Each account's unrounded
   daily commissions are summed before the account is rounded. Google uses its
-  saved `spend_sar`, not a new conversion of native spend.
+  saved `spend_sar`, not a new conversion of native spend. Google must first
+  prove saved row FX/currency and cent consistency. The current account FX is
+  never substituted. Ambiguous native six-decimal/float rounding cases remain
+  unsupported rather than borrowing TikTok's storage contract.
 * The pure profit primitive subtracts known payment fees and known ad bank
   commissions once. Unknown ad bank commission alone does not mask profit;
   unknown order fee or ad spend amount does. The captured candidate's product,

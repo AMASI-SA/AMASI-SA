@@ -48,6 +48,7 @@ MUTATORS = frozenset({"insert", "insert_one", "insert_many", "update", "update_o
                      "drop_collection", "map_reduce", "inline_map_reduce", "watch"})
 SAFE_COMMANDS = frozenset({"find", "aggregate", "count", "distinct", "getMore", "killCursors",
                             "ping", "endSessions", "hello", "isMaster", "ismaster"})
+PROVIDER_SCOPES = frozenset({"google_ads", "tiktok_ads", "meta_ads", "snapchat_ads"})
 SECRET_TEXT = re.compile(r"(?i)(?:mongodb(?:\+srv)?://|\bbearer\s+|\beyJ[\w-]+\."
                          r"[\w-]+\.|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b)")
 CONTACT_TEXT = re.compile(r"(?<!\d)(?:(?:\+|00)?966[ -]?)?0?5(?:[ -]?\d){8}(?!\d)")
@@ -243,6 +244,7 @@ class Audit:
         self.writes_blocked = 0
         self.reads = []
         self.capture_error_types = Counter()
+        self.read_error_types = Counter()
 
     def blocked(self, operation, *, write=False, scope=False):
         self.blocked_operations[operation] += 1
@@ -251,13 +253,29 @@ class Audit:
 
     def begin(self, collection, operation, query, projection=None, stages=None):
         self.operations[f"{collection}.{operation}"] += 1
+        provider_values = [query[field] for field in ("provider", "provider_id") if field in query] if isinstance(query, dict) else []
+        provider_scope = (provider_values[0] if provider_values
+                          and all(isinstance(value, str) and value in PROVIDER_SCOPES for value in provider_values)
+                          and len(set(provider_values)) == 1 else None)
         record = {"collection": collection, "operation": operation,
                   "filter_fields": sorted(query) if isinstance(query, dict) else [],
                   "projection_fields": sorted(projection) if isinstance(projection, dict) else [],
                   "pipeline_stages": stages or [], "returned_rows": 0, "rows": [],
-                  "requested_lengths": [], "cursor_limits": [], "cursor_skips": []}
+                  "requested_lengths": [], "cursor_limits": [], "cursor_skips": [],
+                  "outcome": "pending", "provider_scope": provider_scope}
         self.reads.append(record)
         return record
+
+    def succeeded(self, record):
+        # Partial-read failures remain visible even if a caller retries the
+        # cursor or catches an availability exception and continues computing.
+        if record["outcome"] != "failed":
+            record["outcome"] = "succeeded"
+
+    def failed(self, record, error):
+        record["outcome"] = "failed"
+        record["error_type"] = type(error).__name__
+        self.read_error_types[type(error).__name__] += 1
 
     def capture(self, record, rows):
         record["returned_rows"] += len(rows)
@@ -345,8 +363,13 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                 if length is not None and (type(length) is not int or length < 0):
                     audit.blocked("cursor_to_list")
                 record["requested_lengths"].append(length)
-                async with lock:
-                    rows = await raw_cursor.to_list(length=length)
+                try:
+                    async with lock:
+                        rows = await raw_cursor.to_list(length=length)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                audit.succeeded(record)
                 record.setdefault("length_cap_hits", []).append(length is not None and length > 0 and len(rows) == length)
                 audit.capture(record, rows)
                 return rows
@@ -355,8 +378,17 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                 return self
 
             async def __anext__(self):
-                async with lock:
-                    row = await raw_cursor.__anext__()
+                try:
+                    async with lock:
+                        row = await raw_cursor.__anext__()
+                except StopAsyncIteration:
+                    audit.succeeded(record)
+                    record["cursor_exhausted"] = True
+                    raise
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                audit.succeeded(record)
                 audit.capture(record, [row])
                 return row
 
@@ -392,7 +424,12 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                     record["cursor_limits"].append(kwargs["limit"])
                 if "skip" in kwargs:
                     record["cursor_skips"].append(kwargs["skip"])
-                return cursor_wrapper(raw_collection.find(filter, projection, **opts), record)
+                try:
+                    cursor = raw_collection.find(filter, projection, **opts)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                return cursor_wrapper(cursor, record)
 
             async def find_one(self, filter=None, projection=None, **kwargs):
                 check_scope(name, filter)
@@ -400,8 +437,13 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                     audit.blocked("projection")
                 opts = options(kwargs, {"sort", "skip", "max_time_ms", "hint", "collation"})
                 record = audit.begin(name, "find_one", filter, projection)
-                async with lock:
-                    row = await raw_collection.find_one(filter, projection, **opts)
+                try:
+                    async with lock:
+                        row = await raw_collection.find_one(filter, projection, **opts)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                audit.succeeded(record)
                 audit.capture(record, [] if row is None else [row])
                 return row
 
@@ -409,8 +451,13 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                 check_scope(name, filter)
                 opts = options(kwargs, {"limit", "skip", "maxTimeMS", "hint", "collation"})
                 record = audit.begin(name, "count_documents", filter)
-                async with lock:
-                    count = await raw_collection.count_documents(filter, **opts)
+                try:
+                    async with lock:
+                        count = await raw_collection.count_documents(filter, **opts)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                audit.succeeded(record)
                 record["count"] = count
                 return count
 
@@ -418,8 +465,13 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                 check_scope(name, filter)
                 opts = options(kwargs, {"maxTimeMS", "collation"})
                 record = audit.begin(name, "distinct", filter)
-                async with lock:
-                    rows = await raw_collection.distinct(key, filter, **opts)
+                try:
+                    async with lock:
+                        rows = await raw_collection.distinct(key, filter, **opts)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                audit.succeeded(record)
                 record["returned_rows"] = len(rows)
                 return rows
 
@@ -432,7 +484,12 @@ def readonly_database(raw_database, owner, audit, *, session=None):
                     audit.blocked("aggregate_disk_write", write=True)
                 opts["allowDiskUse"] = False
                 record = audit.begin(name, "aggregate", pipeline[0]["$match"], stages=[next(iter(s)) for s in pipeline])
-                return cursor_wrapper(raw_collection.aggregate(pipeline, **opts), record)
+                try:
+                    cursor = raw_collection.aggregate(pipeline, **opts)
+                except BaseException as error:
+                    audit.failed(record, error)
+                    raise
+                return cursor_wrapper(cursor, record)
 
         return Collection()
 
@@ -652,7 +709,8 @@ def main(argv=None):
                     "timezone_evidence": timezones, "timezone_mismatch_rows": private_timezone_rows,
                     "audit": {"writes_blocked": audit.writes_blocked,
                               "blocked_operations": dict(audit.blocked_operations),
-                              "command_types": dict(audit.command_types), "operations": dict(audit.operations)}}
+                              "command_types": dict(audit.command_types), "operations": dict(audit.operations),
+                              "read_error_types": dict(audit.read_error_types)}}
         path, digest = write_private_export(output, evidence)
         print(json.dumps({"ok": True, **metadata, **compact,
                           "audit": evidence["audit"], "timezone_evidence": timezones, "private_export": str(path),
@@ -665,6 +723,7 @@ def main(argv=None):
                           "writes_blocked": audit.writes_blocked,
                           "blocked_operations": dict(audit.blocked_operations),
                           "command_types": dict(audit.command_types),
+                          "read_error_types": dict(audit.read_error_types),
                           "capture_error_types": dict(audit.capture_error_types)}))
         return 1
 
