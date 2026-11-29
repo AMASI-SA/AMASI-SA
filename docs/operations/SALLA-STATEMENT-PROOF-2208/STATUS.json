@@ -1,6 +1,7 @@
 {
   "task_id": "SALLA-STATEMENT-PROOF-2208",
-  "status": "IN_PROGRESS",
+  "status": "REVIEW",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2209",
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2208",
   "branch": "codex/salla-statement-proof-2208-20261129",
   "base_commit": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
@@ -22,17 +23,35 @@
     "Fresh focused regression and affected statement/payment suites pass"
   ],
   "verification": {
-    "regression_file": "backend/tests/test_operational_statement_canonical_projection.py",
+    "regression_file": "backend/tests/test_operational_balance_statement_source_projection.py",
     "baseline": "5 failed and5 passed on unmodified canonical5fb, exit1, failures prove dropped root routing/remaining proof rather than environment errors",
     "focused_after_fix": "10 passed, exit0, actual Mongo-style projected reads plus build_review, no confirmation invoked; source DB and input state unchanged",
-    "command": "python -B -c 'import sys,pytest; sys.path[:0]=[\"backend\",\"backend/tests\"]; raise SystemExit(pytest.main([\"--noconftest\",\"-q\",\"backend/tests/test_operational_statement_canonical_projection.py\"]))'",
+    "command": "python -B -c 'import sys,pytest; sys.path[:0]=[\"backend\",\"backend/tests\"]; raise SystemExit(pytest.main([\"--noconftest\",\"-q\",\"backend/tests/test_operational_balance_statement_source_projection.py\"]))'",
     "diff_check": "passed",
-    "affected_suites": "pending",
-    "ci": "pending; GitHub account payment authorization blocked fresh CSA component run earlier this continuation"
+    "affected_suites": {
+      "runtime_source": "b355c9eb8b4e4f11f1ed843d9e11ecfda52eb2c7",
+      "passed": 324,
+      "exit_code": 0,
+      "elapsed_seconds": 112.95,
+      "files": [
+        "test_operational_balance_statement_source_projection.py",
+        "test_operational_balance_statement_reconciliation.py",
+        "test_operational_balance_statement_intake.py",
+        "test_operational_balance_statement_fees.py",
+        "test_operational_balance_native_payment_evidence.py",
+        "test_provider_statement_employee_access.py",
+        "test_operational_balance_provider_statement_review.py",
+        "test_operational_statement_auto_confirmation.py"
+      ],
+      "initial_environment_failure": "First run323pass/1missingfitz. Installed only repo-pinned PyMuPDF/qrcode/Arabic PDF dependencies into owned local test venv; failed permission test independently1pass, then all324pass. No requirement or host/package change."
+    },
+    "independent_review": "Immutableb355 source reviewed read-only: no material finding, independent focused10pass/exit0. No claim all live unmatched rows fixed.",
+    "ci": "Public Mezan CI is running; at b355 checkpoint19success/6conditional-skipped/2pending, no failure. Private CSA remains separately blocked. New regression renamed to match existing test_operational_balance*.py CI glob; latest exact head still requires CI."
   },
   "production_changed": false,
   "release_guard": "No lease, rehearsal, prepare, prepublish, shared /app change or publication",
-  "continuation_ledger": "Issue1006 cross-referenced by task issue2208; task checkpoints are recorded in2208 because canonical issue is saturated",
+  "continuation_ledger": "Native cross-references from issue2208 and PR2209 verified in issue1006 timeline; task checkpoints recorded in2208 because canonical issue is saturated",
   "preserved_unrelated_work": "WhatsApp/receipt task branches remain remotely recoverable; CSA private reader eff4e2643e03d09c350b3092e40fb8cd107e058e is separately blocked on account payment authorization. No files from those evidence branches are deployment inputs here.",
-  "next_safe_action": "Push source checkpoint and open Draft PR, then run affected statement intake/reconciliation/payment/access tests. Require fresh CI and reviewed V5 A/B release before any separately authorized deployment; no live statement confirmation or financial mutation."
+  "release_state": "Source correction is locally verified; reviewed V5 intent has not been frozen for it. No merge or deployment. Existing intent belongs to the base release and is not authorization to deploy this source.",
+  "next_safe_action": "Finish exact latest-head GitHub CI including the new standard-glob regression, record final evidence and keep a reviewable PR. Any release must satisfy reviewed V5 A/B intent/rehearsal and separately authorized publication; no live statement confirmation or financial mutation."
 }
