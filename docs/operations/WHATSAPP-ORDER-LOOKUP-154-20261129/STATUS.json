@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "IN_PROGRESS",
+  "status": "BLOCKED",
   "scope": "First supported internal production sender-index metadata proof; no index creation or activation",
   "owner_authorization_received": true,
   "same_release_authorization_must_not_be_requested_again": true,
@@ -9,7 +9,7 @@
   "provider_reply_is_not_authorization": true,
   "source_base_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
   "branch": "codex/whatsapp-verified-sender-orders-20261128",
-  "current_source_sha": "recorded in Git commit and Draft PR metadata; not self-embedded",
+  "current_source_sha": "3b1c0b47b2ca029cd4cd3bb06dece29027b7f991",
   "historical_frozen_source_a": "4d2362341979adfca104a9b4fd931f964f2beb07",
   "historical_frozen_intent_b": "7b368b01e1e60fa7140914a22afba25580a2cb98",
   "historical_merge": "5fb3a2f646c74126a86354d22ca6f26cb7fec93a",
@@ -30,9 +30,24 @@
     },
     "initial_correct_failure": "ImportError for absent audit module after isolating the stdlib-only boundary from unavailable unrelated package dependencies",
     "broader_release_checks": "Windows attempt:98 tests,7 failures,76 errors including unsafe POSIX0777 modes and WinError1314; not acceptance. Exact-source Linux CI required.",
-    "new_exact_head_ci": "pending on corrected source; first candidate Linux Backend preflight passed but WhatsApp pytest invocation loaded unrelated openpyxl fixtures before collection",
+    "new_exact_head_ci": {
+      "source_a_success": 42,
+      "source_a_nonapplicable_skips": 6,
+      "intent_b_success": 44,
+      "intent_b_nonapplicable_skips": 6,
+      "failed": 0,
+      "pending": 0,
+      "neutral": 0
+    },
     "ci_invocation_correction": "Run all eight stdlib metadata cases with unittest before the existing unchanged pytest boundary suite; no test skipped or unrelated dependency added",
-    "new_reviewed_intent": "pending",
+    "new_reviewed_intent": {
+      "artifact": 15317870916,
+      "zip_bytes": 454923,
+      "zip_sha256": "28f2729daf98983d024c5c6800cce7faf90c8dbb59263b72c65732bd69f8909c",
+      "raw_intent_sha256": "f2d44c532e3be7e27820656692c475c7c255f6088d89dec6dbb3007bdb1b77ef",
+      "git_mode_blob_byte_hash_records": 3237,
+      "all_records_match": true
+    },
     "source_ast": "PASS",
     "status_json": "PASS",
     "diff_check": "PASS",
@@ -41,7 +56,10 @@
       "exit": 0,
       "shellcheck_pyflakes": "unavailable and disabled"
     },
-    "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead"
+    "driver_api_review": "index_information accepts no maxTimeMS; fixed bounded listIndexes command used instead",
+    "host20_actual_adapter": "PASS",
+    "host24_actual_adapter": "PASS",
+    "intent_only_git_history": "PASS"
   },
   "new_candidate": {
     "merged": false,
@@ -51,7 +69,9 @@
     "republish_clicked": false,
     "runtime_verified": false,
     "audit_flag_enabled": false,
-    "production_metadata_read": false
+    "production_metadata_read": false,
+    "source_pr_ready": true,
+    "blocked_on_foreign_lease": true
   },
   "existing_csa": {
     "accepted_deployed_source": "ffe83b1a1dc3c885b27961e956fd34788649ba1d",
@@ -67,10 +87,45 @@
   "temporary_private_scratch_cleanup_complete": false,
   "durable_paired_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "next": [
-    "Complete proportional source/release checks and preserve this source as a pushed Draft candidate",
-    "Freeze a NEW intent-only B from the actual exact-source CI artifact; preserve historical A/B",
-    "Recover actual Emergent editor/publish controls; fresh guard status and fresh origin comparison before workspace changes",
-    "Use official rehearsal/prepare/prepublish/deployment-success/verify3 for a staged metadata-only release",
-    "Review production index definitions, then finish separately gated approved index setup, tenant/key parity, bounded plans/CPU and owner handset UAT"
-  ]
+    "Wait for exact existing lease owner in Issue2208 to complete or abort its own release; do not merge Production or change /app while its release is pending",
+    "Fresh actual /app guard status must report inactive; fetch origin and reconcile any new governed source without amending/rebasing frozen A/B",
+    "Merge PR2214 only after stable reviewed base and normal checks; actual workspace rehearsal, explicit audit-only settings with all order lookup modes OFF, prepare/prepublish",
+    "Newer explicit Deployment Succeeded plus official exact verify3 and inactive own guard; then inspect only the production index-metadata report",
+    "Review indexes, complete approved tenant/HMAC/index/planner/CPU gates and owner handset UAT before enabling customer lookup",
+    "Protected temporary connection/key cleanup remains pending after prior Windows approval-review rejection and editor access restrictions"
+  ],
+  "intent_b": "6db5b9f2370cc9eb91b122f7e838dec013518a01",
+  "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
+  "evidence_only_do_not_deploy": true,
+  "source_checkpoint_phase": "This evidence-only status supersedes the pre-CI status frozen in source A; never publish this branch",
+  "candidate_runtime_id": "rg5-0e364132a733d7110ecc82fee2f97368b4923292300c3cf41a7830804635f3ea",
+  "pr": 2214,
+  "pr_ready_for_review": true,
+  "foreign_release_lease": {
+    "last_confirmed_active": true,
+    "actor": "codex-SALLA-STATEMENT-PROOF-2208-20261129-12ef59",
+    "prepared_at": "2026-11-29T15:44:12.882210+00:00",
+    "deployment_git_sha": "12ef59c513eab74c0efdb2aafb6a456171ad392b",
+    "source_git_sha": "a5b17adf26b57f099d864f13a9dfa700de382f9b",
+    "release_id": "rg5-6ef2ae1b4843ff70a6114da9969fc0292ce3f37181215e31c0bdf54d7e6257a5",
+    "owner_issue": 2208,
+    "owner_pr": 2212,
+    "owner_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2208#issuecomment-7260026130",
+    "owner_confirmation_at": "2026-11-29T17:52:07Z",
+    "independent_guard_status_executed_by_this_task": false,
+    "cleared_or_reused_by_this_task": false
+  },
+  "production_ui_read_only": {
+    "legacy_stage_live_disabled_confirmed": true,
+    "no_secret_or_flag_saved": true,
+    "actual_attested_sender_and_fixed_owner_parity": "unverified"
+  },
+  "editor_recovery": {
+    "first_failed_load": "Proxy/extension/content-filter script error; no protection changed",
+    "user_restored_editor": true,
+    "shared_terminal_displays_foreign_release_prepublication": "Observed matching owner metadata",
+    "own_readonly_guard_command_attempt": "No successful command result; no Enter sent after clipboard attempt; do not treat old output as fresh own status proof",
+    "shared_app_written": false
+  },
+  "updated_at_utc": "2026-11-29T18:01:35.067278+00:00"
 }
