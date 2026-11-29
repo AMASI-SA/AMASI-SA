@@ -1597,6 +1597,13 @@ async def build_mezan_v2_ads(
     tiktok_coverage, raw_platform_rows["tiktok"] = verified_tiktok_reporting_rows(
         tiktok_accounts, start, end, raw_platform_rows["tiktok"]
     )
+    # Coverage is derived from the verified account/day source rows, not
+    # from the existence of a numeric cost subtotal after FX conversion.
+    tiktok_verified_by_day: dict[str, set[str]] = defaultdict(set)
+    for row in raw_platform_rows["tiktok"]:
+        tiktok_verified_by_day[str(row["date"])].add(str(row["ad_account_id"]))
+    tiktok_expected_ids = set(tiktok_accounts)
+    tiktok_incomplete = not tiktok_coverage["coverage_complete"]
     account_costs = await apply_mezan_v2_ad_account_costs(
         db,
         user_id,
@@ -1661,7 +1668,8 @@ async def build_mezan_v2_ads(
             "coverage": {
                 "meta_tiktok": base_bank.get("coverage") or {},
                 "snapchat": snap_bank.get("coverage") or {},
-                "complete": True,
+                "complete": not tiktok_incomplete,
+                "tiktok_reporting_complete": not tiktok_incomplete,
             },
             "google_transitional_spend_sar": breakdown["google_transitional"],
             "google_account_allocation": (
@@ -1691,6 +1699,16 @@ async def build_mezan_v2_ads(
                 if row.get("effective_spend_sar") is not None
                 else row.get("spend_sar")
             )
+    tiktok_daily_known_subtotals_sar: dict[str, float | None] = {}
+    if tiktok_expected_ids:
+        for row_date, values in history_by_date.items():
+            verified_ids = tiktok_verified_by_day.get(row_date, set())
+            tiktok_daily_known_subtotals_sar[row_date] = (
+                round(_float(values["tiktok"]), 2) if verified_ids else None
+            )
+            if (verified_ids != tiktok_expected_ids
+                    or len(tiktok_expected_ids) != len(tiktok_accounts)):
+                values["tiktok"] = None
     history = [
         {
             "date": row_date,
@@ -1708,7 +1726,20 @@ async def build_mezan_v2_ads(
     }
     provider_metrics["google"] = {"spend": google["total_sar"], **google_quality}
     if tiktok_coverage["accounts_expected"]:
-        provider_metrics["tiktok"].update(tiktok_coverage)
+        # Keep the legacy breakdown as a known subtotal for existing readers.
+        # The provider KPI surface must not present it as a full amount.
+        tiktok_metrics = provider_metrics["tiktok"]
+        tiktok_metrics.update(tiktok_coverage)
+        tiktok_metrics["known_subtotal_sar"] = (
+            breakdown["tiktok"] if tiktok_coverage["covered_account_days"] else None
+        )
+        tiktok_metrics["amount_complete"] = not tiktok_incomplete
+        tiktok_metrics["amount_available"] = not tiktok_incomplete
+        if tiktok_incomplete:
+            tiktok_metrics.update({key: None for key in (
+                "spend", "orders", "revenue", "impressions", "clicks",
+                "roas", "cpa", "cost_per_order", "cpc", "cpm", "ctr",
+            )})
     if amount_available:
         provider_metrics["snapchat"] = _aggregate_provider_rows(
             platform_rows["snapchat"], start, end
@@ -1771,6 +1802,7 @@ async def build_mezan_v2_ads(
         "breakdown": breakdown,
         "history": history,
         "providers": provider_metrics,
+        "tiktok_daily_known_subtotals_sar": tiktok_daily_known_subtotals_sar,
         "spend_quality": {
             "status": (
                 "complete"
