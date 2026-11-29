@@ -10,6 +10,10 @@ import unittest
 
 import dashboard_cpu_budget as cpu
 
+# These behavior tests must also run in the existing CI jobs which explicitly
+# select this source-contract file instead of discovering the entire test tree.
+from tests.test_dashboard_tiktok_executive_contract_review import TikTokExecutiveContractReview
+
 BASE = '0abf4517afd10e9e331fc10dbbca1c60b981c505'
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = [
@@ -23,6 +27,40 @@ PAIRS = [
 
 def function(text, name):
     return next(n for n in ast.parse(text).body if getattr(n, 'name', None) == name)
+
+
+def remove_reviewed_tiktok_coverage_guard(source):
+    """Undo only the three reviewed TikTok edits, retaining the original pin.
+
+    The producer preserves a compatibility subtotal in ``breakdown`` when an
+    advertiser/day is missing. The owner-approved consumer change withholds
+    the full portfolio spend and its ratios in that case. Exact replacement
+    plus the existing historical hash leaves every other reducer byte pinned;
+    the cooperative reducer is still compared against the unmodified current
+    function below. No read, budget, oracle, or financial policy is normalized.
+    """
+    guarded_spend = '''        provider_metrics = (ads.get("providers") or {}).get(provider) or {}
+        # TikTok breakdown is the verified *known subtotal*, not a full
+        # portfolio amount when an advertiser/day lacks source evidence.
+        # Do not turn missing coverage into zero, CPA or ROAS.
+        tiktok_unknown = (
+            provider == "tiktok" and provider_metrics.get("coverage_complete") is False
+        )
+        raw_spend = None if tiktok_unknown else (ads.get("breakdown") or {}).get(spend_key)'''
+    assert source.count(guarded_spend) == 1
+    source = source.replace(guarded_spend,
+        '        raw_spend = (ads.get("breakdown") or {}).get(spend_key)')
+    original_metrics_position = '''            total_cpa_complete = False
+        snapchat_metrics_unknown ='''
+    assert source.count(original_metrics_position) == 1
+    source = source.replace(original_metrics_position,
+        '''            total_cpa_complete = False
+        provider_metrics = (ads.get("providers") or {}).get(provider) or {}
+        snapchat_metrics_unknown =''')
+    guarded_completeness = '"amount_complete": False if tiktok_unknown else provider_metrics.get("amount_complete"),'
+    assert source.count(guarded_completeness) == 1
+    return source.replace(guarded_completeness,
+        '"amount_complete": provider_metrics.get("amount_complete"),')
 
 
 class RemoveCheckpoints(ast.NodeTransformer):
@@ -199,6 +237,9 @@ class SourceContract(unittest.TestCase):
                     # reducers/oracles/read limits/budgets remain frozen.
                     # Source-segment bytes avoid Python AST-version hash drift.
                     reviewed = ast.get_source_segment(current, current_function)
+                    # PR2206: only independently tested incomplete-TikTok
+                    # masking is permitted; keep PR1527's original hash.
+                    reviewed = remove_reviewed_tiktok_coverage_guard(reviewed)
                     self.assertEqual(hashlib.sha256(reviewed.encode('utf8')).hexdigest(),
                         'f5cee5a805a89be37057afd1f573b62b7500c884e73f1fa11123dfbcfe1302e3')
                     before = current_function
@@ -257,6 +298,44 @@ class SourceContract(unittest.TestCase):
                 if isinstance(before, ast.FunctionDef):
                     adopted = ast.FunctionDef(**vars(adopted))
                 self.assertEqual(ast.dump(before), ast.dump(adopted))
+
+    def test_tiktok_guard_normalizer_rejects_unreviewed_semantics(self):
+        current = (ROOT/'backend/dashboard_v2_ads_executive.py').read_text(encoding='utf8')
+        reviewed = ast.get_source_segment(current, function(current, 'build_salla_ads_executive_breakdown'))
+        mutations = {
+            'other_provider': ('provider == "tiktok"', 'provider == "meta"'),
+            'wrong_coverage': ('provider_metrics.get("coverage_complete") is False',
+                               'provider_metrics.get("coverage_complete") is True'),
+            'missing_as_zero': ('raw_spend = None if tiktok_unknown',
+                                'raw_spend = 0 if tiktok_unknown'),
+            'false_completeness': ('"amount_complete": False if tiktok_unknown',
+                                   '"amount_complete": True if tiktok_unknown'),
+            'extra_guard_effect': ('        tiktok_unknown = (',
+                                   '        unexpected_side_effect()\n        tiktok_unknown = ('),
+        }
+        for label, (before, after) in mutations.items():
+            with self.subTest(mutation=label):
+                self.assertEqual(reviewed.count(before), 1)
+                with self.assertRaises(AssertionError):
+                    remove_reviewed_tiktok_coverage_guard(reviewed.replace(before, after))
+
+    def test_tiktok_guard_normalizer_preserves_other_policy_and_side_effect_changes(self):
+        current = (ROOT/'backend/dashboard_v2_ads_executive.py').read_text(encoding='utf8')
+        reviewed = ast.get_source_segment(current, function(current, 'build_salla_ads_executive_breakdown'))
+        mutations = {
+            'cpa_rounding': ('round(spend / platform_orders, 2)', 'round(spend / platform_orders, 1)'),
+            'sales_policy': ('round(salla_sales / spend, 2)', 'round(salla_sales / spend, 1)'),
+            'write': ('    salla = {', '    unexpected_financial_write()\n    salla = {'),
+            'shadow_coverage': ('        parsed_spend = _optional_nonnegative(raw_spend)',
+                               '        raw_spend = 0\n        parsed_spend = _optional_nonnegative(raw_spend)'),
+        }
+        for label, (before, after) in mutations.items():
+            with self.subTest(mutation=label):
+                self.assertEqual(reviewed.count(before), 1)
+                changed = remove_reviewed_tiktok_coverage_guard(reviewed.replace(before, after))
+                self.assertIn(after, changed)
+                self.assertNotEqual(hashlib.sha256(changed.encode('utf8')).hexdigest(),
+                    'f5cee5a805a89be37057afd1f573b62b7500c884e73f1fa11123dfbcfe1302e3')
 
     def test_catalog_cohort_loading_preserves_existing_cost_reducer_and_companion_reads(self):
         baseline = subprocess.check_output([
