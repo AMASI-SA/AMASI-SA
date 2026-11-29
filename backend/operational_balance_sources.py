@@ -2233,10 +2233,51 @@ def _employees(data, out):
             issue(out, 'employee_salary_contract_incomplete', identity)
 
 
+def _tiktok_conflicted_binding_indexes(bindings):
+    """Quarantine ambiguous new TikTok authority; never rewrite old obligations."""
+    claims = {}
+    for index, binding in enumerate(bindings):
+        calculation_checkpoint()
+        if (binding.get('platform') != 'tiktok' or not usable(binding)
+                or not binding.get('confirmed_by') or not binding.get('confirmed_at')):
+            continue
+        for field in ('integration_account_id', 'platform_account_id', '_id'):
+            value = binding.get(field)
+            if field == '_id' and value is not None:
+                value = str(value)
+            if isinstance(value, str) and value.strip():
+                claims.setdefault((field, value), []).append(index)
+    return {index for indexes in claims.values() if len(indexes) > 1 for index in indexes}
+
+
+def _tiktok_fact_day_counts(rows):
+    """Count all competing observations, including unverified or alias-date rows."""
+    counts = Counter()
+    for row in rows:
+        calculation_checkpoint()
+        if row.get('provider') != 'tiktok_ads':
+            continue
+        account = row.get('ad_account_id')
+        if not isinstance(account, str) or not account:
+            continue
+        try:
+            day = date.fromisoformat(row.get('date')).isoformat()
+        except (TypeError, ValueError):
+            continue
+        counts[account, day] += 1
+    return counts
+
+
 def _advertising(data, out, start, now, baselines=None):
     calculation_checkpoint()
-    for binding in data['mz2_ad_account_bindings_v2']:
+    bindings = data['mz2_ad_account_bindings_v2']
+    conflicts = _tiktok_conflicted_binding_indexes(bindings)
+    tiktok_counts = None
+    for index, binding in enumerate(bindings):
         calculation_checkpoint()
+        if index in conflicts:
+            issue(out, 'tiktok_ad_binding_authority_conflict', binding.get('_id'))
+            continue
         if not usable(binding) or not binding.get('confirmed_by') or not binding.get('confirmed_at'):
             continue
         platform = binding.get('platform')
@@ -2254,6 +2295,8 @@ def _advertising(data, out, start, now, baselines=None):
             issue(out, 'ad_account_incomplete', binding.get('_id'))
             continue
         account = accounts[0]
+        if platform == 'tiktok' and tiktok_counts is None:
+            tiktok_counts = _tiktok_fact_day_counts(data[collection])
         if account.get('currency') == 'USD':
             from operational_ad_balance_sar import saved_basis
             basis = saved_basis(binding, account, data['mezan_ad_account_cost_settings_v2'], now)
@@ -2265,6 +2308,10 @@ def _advertising(data, out, start, now, baselines=None):
                 continue
             try:
                 day = date.fromisoformat(row.get('report_date') if platform == 'snapchat' else row.get('date'))
+                if platform == 'tiktok' and (row.get('date') != day.isoformat()
+                        or tiktok_counts[account['external_account_id'], day.isoformat()] != 1):
+                    issue(out, 'tiktok_ad_daily_source_ambiguous', row.get('_id'))
+                    continue
                 split = ({'funding_policy': 'wallet_first'} if binding.get('funding_policy') == 'wallet_first' else
                          hybrid_policy(binding, data['mz2_ad_automation_policies_v2'], binding['user_id'], day.isoformat()) if binding['funding_mode'] == 'hybrid' else {})
                 zone = ZoneInfo(account['timezone'])
@@ -2354,7 +2401,11 @@ async def start_baselines(db, owner, started_at, operational_state=None):
     for identity in conflicts:
         issue(result, 'operational_ad_funding_authority_conflict', identity)
     accounts = await rows(db, owner, 'mezan_integration_accounts_v2')
-    for binding in bindings:
+    tiktok_conflicts = _tiktok_conflicted_binding_indexes(bindings)
+    for index, binding in enumerate(bindings):
+        if index in tiktok_conflicts:
+            issue(result, 'tiktok_ad_binding_authority_conflict', binding.get('_id'))
+            continue
         platform = binding.get('platform')
         if platform not in AD_SOURCES or not usable(binding) or not binding.get('confirmed_by') or not binding.get('confirmed_at'):
             continue
