@@ -24,8 +24,9 @@ KINDS = frozenset({"state_leaf_v1", "state_index_v1"})
 LEGACY_CLAIM = "legacy_movement_scope_v1"
 _PATH = re.compile(r"(?:engine\.)?[A-Za-z_][A-Za-z0-9_]*\Z")
 _KEY = re.compile(r"[0-9a-f]{64}\Z")
-_IDENTITY = frozenset({"_id", "owner_id", "revision", "status", "started_at",
-                       "salary_contract_revision", "employee_finance_notification_pending_active"})
+_INLINE_FIELDS = frozenset({"_id", "owner_id", "revision", "status", "started_at",
+                           "salary_contract_revision", "employee_finance_notification_pending_active",
+                           "ad_funding"})  # Bounded funding configuration remains server-projectable.
 
 
 def writes_enabled():
@@ -114,7 +115,7 @@ def metadata(owner, stored):
     if (not isinstance(meta, dict) or type(meta.get("version")) is not int or meta["version"] != 1
             or not isinstance(meta.get("fields"), dict) or not meta["fields"]
             or any(not isinstance(path, str) or not _PATH.fullmatch(path)
-                   or path in _IDENTITY or not _valid_reference(ref)
+                   or path in _INLINE_FIELDS or not _valid_reference(ref)
                    for path, ref in meta["fields"].items())
             or meta != _metadata(owner, meta["fields"])):
         raise ArchiveError("invalid immutable state manifest")
@@ -182,19 +183,21 @@ def _encode(owner, path, value, limit):
 
 def prepare(owner, raw, before, after, limit):
     """Pure fallback: move values to bounded pages, never raise existing limits."""
-    from operational_balance_archive import SNAPSHOT
+    from operational_balance_archive import MARKER, SNAPSHOT
     _checkpoint()
     if after.get("owner_id") != owner or before.get("owner_id") != owner:
         raise ArchiveError("immutable state owner mismatch")
     old = metadata(owner, raw)["fields"] if PAGED in raw else {}
-    if "engine.audit" in old:
+    if PAGED in raw or MARKER in raw:
         prefix = before.get("engine", {}).get("audit", [])
+        if MARKER in raw and PAGED not in raw:
+            prefix = prefix[:raw[MARKER]['count']]
         if after.get("engine", {}).get("audit", [])[:len(prefix)] != prefix:
             raise ArchiveError("immutable reconciliation audit changed")
     head = {**after, "engine": dict(after.get("engine", {}))}
     fields, pages = {}, []
     candidates = {key: value for key, value in after.items()
-                  if key not in _IDENTITY | {"engine", PAGED, SNAPSHOT} and _PATH.fullmatch(key)}
+                  if key not in _INLINE_FIELDS | {"engine", PAGED, SNAPSHOT} and _PATH.fullmatch(key)}
     candidates.update({"engine." + key: value for key, value in after.get("engine", {}).items()
                        if key != "as_of" and _PATH.fullmatch("engine." + key)})
     # Small revision fences, activity flags and configuration scalars remain
@@ -208,7 +211,10 @@ def prepare(owner, raw, before, after, limit):
             break
         ref, staged = _encode(owner, path, candidates[path], limit)
         fields[path] = ref
-        pages.extend(staged)
+        # The old root already proves durability of an identical immutable
+        # tree. A new payment must not restage an unchanged financial snapshot.
+        if ref != old.get(path):
+            pages.extend(staged)
         _put(head, path, dict(VALUE_MARK))
         head[PAGED] = _metadata(owner, fields)
         head[SNAPSHOT] = dict(OLD_READER_GUARD)
@@ -306,6 +312,9 @@ async def hydrate(db, owner, stored, *, selected=None, require_markers=()):
         raise ArchiveError("immutable state owner mismatch")
     meta = metadata(owner, stored)
     result = {**stored, "engine": dict(stored.get("engine", {}))}
+    for path in require_markers:
+        if path in meta['fields'] and not _marked(_get(stored, path)):
+            raise ArchiveError("immutable state marker mismatch")
     for path, ref in meta["fields"].items():
         wanted = selected is None or any(path == key or path.startswith(key + ".")
                                          or key.startswith(path + ".") for key in selected)
@@ -411,7 +420,7 @@ async def _read_view(db, query, projection=None, **kwargs):
     # projection and avoid acquiring any financial storage capability.
     if (projection and all(rule == 1 or key == "_id" and rule == 0
                            for key, rule in projection.items())
-            and set(projection) <= _IDENTITY | {"engine.as_of"}):
+            and set(projection) <= (_INLINE_FIELDS - {'ad_funding'}) | {"engine.as_of"}):
         return await collection.find_one(query, projection, **kwargs)
     columns = None if projection is None else dict(projection)
     inclusion = columns is not None and any(k != "_id" and v != 0 for k, v in columns.items())
@@ -443,6 +452,15 @@ async def _read_view(db, query, projection=None, **kwargs):
 async def read_view(db, query, projection=None, **kwargs):
     try:
         return await _read_view(db, query, projection, **kwargs)
+    except ArchiveError:
+        from operational_balance_store import fail
+        fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)
+
+
+async def hydrate_view(db, owner, stored, *, selected):
+    """Restore a previously bounded API cursor projection with fixed errors."""
+    try:
+        return await hydrate(db, owner, stored, selected=selected)
     except ArchiveError:
         from operational_balance_store import fail
         fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)

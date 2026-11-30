@@ -2,6 +2,34 @@
 
 Status: WIP integrated storage checkpoint, not a release candidate.
 
+## Narrow-reader follow-up checkpoint
+
+Fresh latest format/scoped-reader acceptance: 135 passed and 61 subtests
+passed, exit 0, 158.72 seconds (final-narrow-read-contracts.log outside Git).
+This adds distinct concurrent commands (1000 - 48 - 1 - 2 = 949), committed
+receipt replay without re-entering mutation, readers completing an old root,
+exact provider fee evidence/absence, supplier own-scope inventory pagination,
+real self-only/revocable employee statements and mobile statement review counts.
+The report reader validates the immutable audit root without fetching audit
+history, matching the previous narrow financial-report boundary. Full store
+reads still validate every history page before any financial callback.
+
+Existing immutable engine audit protection survives conversion even when that
+audit stays inline. Identical committed page roots are reused without repeated
+staging. Bounded ad_funding configuration stays inline for the existing
+server-projected, fifty-binding source-freshness reader. A first mock-only
+read test setup hit mongomock-motor.with_options returning a synchronous
+collection; read fixtures now seed pages directly. Actual durable staging
+continues to use the real Mongo integration tests, unchanged.
+
+The large existing 336-file affected regression run is in progress; it has
+reported two failures so far. Diagnose those before release. This milestone
+is WIP, not final A, and no release intent is frozen. The shared official
+guard has now returned active:false after the other owner finished; recheck
+freshly before any shared mutation. No shared source/flag/lease or Production
+action by this task. Next: finish this regression, resolve its actual failures,
+then source A, one governed candidate build, reviewed B and exact-B CI.
+
 ## Integrated storage and bounded readers
 
 The lossless immutable page tree is integrated with owner/revision CAS,

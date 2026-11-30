@@ -5,7 +5,7 @@ reader. Financial packets retain their full owner/hash/length/marker checks.
 Audit metadata is checked here, but historical audit contents are deliberately
 left to the unchanged full store reader.
 """
-from operational_state_pages import read_view
+from operational_state_pages import PAGED, hydrate, metadata, read_view
 from operational_balance_archive import (
     ArchiveError, MARKER, _audit_metadata, unpack_financial_snapshot, unpack_issues,
 )
@@ -51,8 +51,18 @@ async def read_financial_position_state(db, owner):
     # These two write-only histories were discarded by _report_state. Keep
     # engine.audit and its manifest for the existing integrity checks.
     with read_diagnostics.phase("state_read"), demand_diagnostics.phase("state_read_ms"):
-        stored = await read_view(db, {"_id": owner, "owner_id": owner}, {"requests": 0, "audit": 0})
+        stored = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {"requests": 0, "audit": 0})
     try:
+        if stored is not None and PAGED in stored:
+            fields = set(metadata(owner, stored)['fields'])
+            selected = fields - {'requests', 'audit', 'engine.audit'}
+            stored = await hydrate(db, owner, stored, selected=selected,
+                                   require_markers=fields - {'requests', 'audit'})
+            if 'engine.audit' in fields:
+                # Like legacy audit pages, the sealed root is validated here;
+                # history contents belong only to the full store reader. This
+                # private report input omits audit rather than inventing rows.
+                stored['engine'].pop('audit', None)
         with demand_diagnostics.phase("state_decode_ms"):
             return await prepare_in_thread(demand_diagnostics.thread_call("state_decode_cpu_ms",
                 read_diagnostics.thread_call("state_decode", _report_state)),

@@ -50,6 +50,24 @@ def test_repeated_growth_replays_once_and_preserves_bank_and_projected_reports(m
             {"id": "bank", "currency": "SAR", "access": {"balance": True}}])
         assert cash[("bank", "bank", "SAR")]["actual"] == expected
         assert await db.general_ledger.count_documents({}) == 0
+        # Distinct writers race on the same paged revision: neither payment
+        # may be lost, and a committed replay must use its stored receipt.
+        other = [dict(movement(), request_id='distinct-' + str(i), amount=amount)
+                 for i, amount in enumerate(('1.00', '2.00'))]
+        await asyncio.gather(*(create_movement(db, 'owner', 'owner', command, clock=NOW)
+                              for command in other))
+        after = await store.read(db, 'owner')
+        assert len(after['movements']) == 50
+        assert report(after)['summary']['actual_liquidity'] == '949.00'
+        import operational_balance_service as service
+        async def must_replay(*args, **kwargs):
+            pytest.fail('A committed paged receipt must not enter the money callback')
+        with monkeypatch.context() as patch:
+            patch.setattr(service, 'mutate', must_replay)
+            await create_movement(db, 'owner', 'owner', other[0], clock=NOW)
+        # A reader which already obtained the previous root can still finish.
+        from operational_balance_archive import unpack
+        assert await unpack(db, 'owner', raw) == before
 
     run(scenario)
 
@@ -108,6 +126,27 @@ def test_corrupt_page_blocks_reports_and_writers_before_a_financial_commit(monke
             await store.mutate(db, "owner", must_not_run)
         assert await db[store.STATES].find_one({"_id": "owner"}) == original
 
+    run(scenario)
+
+
+def test_financial_report_checks_audit_root_without_fetching_full_history(monkeypatch):
+    monkeypatch.setattr(store, 'MAX_STATE_BYTES', 8000)
+    async def scenario(db):
+        await started(db)
+        async def fill(state):
+            state['engine']['audit'] = [{'id': 'old-event', 'proof': ''.join(noise(24))}]
+        await store.mutate(db, 'owner', fill)
+        raw = await db[store.STATES].find_one({'_id': 'owner'})
+        assert 'engine.audit' in raw[PAGED]['fields']
+        page = await db[AUDIT_PAGES].find_one({'path': 'engine.audit', 'kind': 'state_leaf_v1'})
+        await db[AUDIT_PAGES].update_one({'_id': page['_id']}, {'$set': {'data': b'unreadable audit history'}})
+        financial = await read_financial_position_state(db, 'owner')
+        assert report(financial)['summary']['actual_liquidity'] == '1000.00'
+        assert 'audit' not in financial['engine']
+        with pytest.raises(HTTPException) as rejected:
+            await store.read(db, 'owner')
+        assert rejected.value.status_code == 503
+        assert await db[store.STATES].find_one({'_id': 'owner'}) == raw
     run(scenario)
 
 

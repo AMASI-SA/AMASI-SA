@@ -159,6 +159,22 @@ def test_existing_paged_states_stay_readable_and_writable_when_new_adoption_is_o
     asyncio.run(scenario())
 
 
+def test_paged_updates_retain_immutable_engine_history_even_when_it_stays_inline():
+    state, _ = paged_fixture()
+    state['engine']['audit'] = [{'id': 'previous', 'action': 'retain'}]
+    stored, _ = archive.prepare('owner', initial('owner'), initial('owner'), state, 8000)
+    from operational_state_pages import PAGED
+    assert 'engine.audit' not in stored[PAGED]['fields']
+    changed = deepcopy(state)
+    changed['engine']['audit'][0]['action'] = 'rewritten'
+    with pytest.raises(archive.ArchiveError):
+        archive.prepare('owner', stored, state, changed, 8000)
+    changed = deepcopy(state)
+    changed['audit'].append({'id': 'new', 'action': 'retain'})
+    _, pages = archive.prepare('owner', stored, state, changed, 8000)
+    assert pages == []  # The committed, unchanged financial tree is reused.
+
+
 @pytest.mark.parametrize("case", ["receipt_only", "foreign", "unsealed"])
 def test_review_storage_capability_does_not_grant_foreign_or_receipt_financial_writes(case):
     from fastapi import HTTPException
