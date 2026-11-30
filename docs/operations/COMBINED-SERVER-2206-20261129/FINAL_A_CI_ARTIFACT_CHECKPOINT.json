@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "purpose": "Evidence-only current source CI and artifact checkpoint; NEVER DEPLOY THIS BRANCH",
+  "source_git_sha": "f7cf9227cebbfb8d17d38d88d5a38994b304272f",
+  "source_tree": "a327fd83406cbc068025bddf15ee0ab0d9e3ad7a",
+  "source_parent": "a3490a5955df0c1053ee8ee119f5372da4517fd9",
+  "protected_base": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "ci": {
+    "checked_at_utc": "2026-11-30T02:05:26Z",
+    "all_event_total": 35,
+    "success": 34,
+    "intentional_creator_skip": 1,
+    "failure": 0,
+    "running": 0,
+    "all_runs_match_source": true,
+    "readiness_run_id": 46335498253,
+    "stock_run_id": 46335498174,
+    "web_run_id": 46335498225,
+    "historical_adoption_run_id": 46335498133,
+    "card_run_id": 46335498265,
+    "four_platform_run_id": 46335498200
+  },
+  "artifact": {
+    "id": 15339364621,
+    "zip_sha256": "69c153481c8013962ba43adb5efbe1965d7b231b69705d93817dd9b7b520155b",
+    "intent_sha256": "cc45073cdce45bbc8ec0d09666608f09e335b5495c5684297225de107bd119b6",
+    "runtime_release_id": "rg5-e5252a1bbe8969125fd76cf471584d3487ec9bc5b244de86891edbb8d0d9f79d",
+    "official_loader_exit": 0,
+    "independent_review": "GO_ARTIFACT_SOURCE_IDENTITY_ONLY",
+    "backend_members": 1459,
+    "control_members": 336,
+    "frontend_members": 1458,
+    "unique_git_blobs_rehashed": 3277,
+    "critical_hashes_verified": 6,
+    "two_build_metadata_passes_identical": true,
+    "A_intent_unchanged": true,
+    "initial_own_pycache_rejected_and_removed": true
+  },
+  "operational_tests": {
+    "stock_testcase_elements": 6893,
+    "stock_suite_tests_including_subtests": 6990,
+    "web_backend_testcase_elements": 8343,
+    "web_backend_suite_tests_including_subtests": 8494,
+    "web_demand_read_cases": 111,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "all_42_authority_cases_passed_both": true,
+    "former_real_mongo_tiktok_case_passed_both": true
+  },
+  "coordination": {
+    "peer_final_window_released": true,
+    "peer_record": 7246177725,
+    "peer_record_updated_at": "2026-11-30T01:46:19Z",
+    "own_actual_guard_read_at": "2026-11-30T02:07:17.112733+00:00",
+    "status_exit": 0,
+    "active": false,
+    "prepare_executed": false,
+    "publish_executed": false
+  },
+  "private_financial_acceptance": {
+    "week": "2026-11-23/2026-11-29",
+    "timezone": "Asia/Riyadh",
+    "official_production_connection_confirmed": true,
+    "complete_authority_evidence": false,
+    "verified": false,
+    "blocker": "Official Database Manager selection operational_balance_states_v1 returns previous write-coordination document shape (user_id/fence/version), not owner/revision/financial engine. Zero or stale results are not financial zero.",
+    "merchant_data_included": false
+  },
+  "release_state": {
+    "pr": 2206,
+    "draft": true,
+    "merged": false,
+    "matching_B_created": false,
+    "own_rehearsal": false,
+    "production_changed_by_this_task": false
+  }
+}
