@@ -43,6 +43,7 @@ def main():
         "test_whatsapp_catalog_source_readiness",
         "test_whatsapp_catalog_paging",
         "test_whatsapp_catalog_scope_route",
+        "test_whatsapp_catalog_discovery",
     )
     def deny_network(*_args, **_kwargs):
         raise RuntimeError("offline_catalog_checks_network_denied")

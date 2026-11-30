@@ -16,13 +16,15 @@ from fastapi import APIRouter, HTTPException, Request
 
 from salla_integration.service import call_salla
 from .whatsapp_stage_service_auth import (
-    verify_stage_service_request, StageServiceUnauthorized, CATALOG_PATH
+    verify_stage_service_request, StageServiceUnauthorized, CATALOG_PATH,
+    CATALOG_MAX_BODY_BYTES,
 )
 from .whatsapp_salla_catalog_projection import project, InvalidProduct, amount
 from .whatsapp_catalog_paging import CatalogPager, CatalogPageError
+from .whatsapp_catalog_discovery import CatalogDiscoveryPager
 from .whatsapp_catalog_scope import read_scoped_catalog, CatalogScopeError
 
-MAX_BODY=2048
+MAX_BODY=CATALOG_MAX_BODY_BYTES
 
 
 def _provider_payload(response, *, list_expected):
@@ -133,6 +135,7 @@ def make_whatsapp_catalog_router(*, db: Any, fixed_owner_id: str,
     # Construction performs no database access. Historical v1 calls never use
     # this pager or its separate, bounded snapshot collection.
     pager=CatalogPager(db,fixed_owner_id,active_keys,now_fn)
+    discovery=CatalogDiscoveryPager(db,fixed_owner_id,active_keys,now_fn)
 
     @router.post("/read")
     async def read_catalog(request: Request):
@@ -168,11 +171,15 @@ def make_whatsapp_catalog_router(*, db: Any, fixed_owner_id: str,
             raise HTTPException(status_code=400,detail="invalid_catalog_query") from None
 
         if type(payload) is dict and payload.get("action") in (
-                "search_page","search_categories","product_in_category"):
+                "search_page","search_categories","product_in_category","search_candidates"):
             async def read_source(url):
                 return await call_salla(db,fixed_owner_id,"GET",url)
 
             try:
+                if payload["action"]=="search_candidates":
+                    return await discovery.read(
+                        payload,key_id=request.headers.get("x-amasi-key-id",""),
+                        read_source=read_source,project_product=public_salla_product)
                 if payload["action"]=="search_page":
                     return await pager.read(
                         payload,key_id=request.headers.get("x-amasi-key-id",""),
