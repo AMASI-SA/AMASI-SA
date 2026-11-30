@@ -23,7 +23,12 @@ def test_advanced_dashboard_refreshes_summary_from_live_orders_without_fake_zero
     # network responses run. Behavioral race/failure coverage lives in the
     # AdvancedDashboard.cardRefresh and useDashboardCardSnapshot UI suites.
     assert 'const visibleData = dataKey === filterKey ? data : null' in source
-    assert '<ProfitCard data={visibleData}' in source
+    # A scoped retained snapshot must carry its paired platform-spend evidence.
+    assert 'executiveRead.key === filterKey ? executiveRead : null' in source
+    assert 'const profitData = retainedExecutive?.data || visibleData' in source
+    assert 'const profitPlatformSpend = retainedExecutive ? retainedExecutive.platformSpend : visiblePlatformSpend' in source
+    assert '<ProfitCard data={profitData}' in source
+    assert 'platformSpend={profitPlatformSpend}' in source
     assert 'endpoint: "/dashboard-v2/cards/executive"' in source
 
 

@@ -82,10 +82,22 @@ authentication and card-hook tests. Component counts above overlap this combined
 run and must not be added together. `VERIFICATION.json` retains file hashes,
 commands, red/green summaries and review scope. `git diff --check` passed.
 
+Fresh CI on checkpoint b1c7a7a2 exposed two inherited source-structure tests that
+still required the literal old JSX binding `ProfitCard data={visibleData}`.
+The new rendered refresh suite passed in that run. The two structural assertions
+now require the scoped retained-data expression and its paired platform-spend
+binding, while preserving every other prior assertion. No financial reference
+or digest is changed. Independent review accepted this bounded adaptation.
+The complete affected frontend cadence command then passed20suites/283tests
+without failures or skips; the three backend source-contract tests passed.
+These selections overlap prior coverage and are not added to the458total.
+A new exact-source CI run is required; the b1c7 readiness artifact is not an
+accepted release intent for the updated checkpoint.
+
 One writer owns the executive lifecycle and its rendered tests; another owns
 TikTok normalization, provider-row rendering and their existing tests. Root
 owns integration, independent review, remote checkpoints and PR coordination.
-No backend, commission policy, account selection, dependency, immutable oracle,
+No backend production code, commission policy, account selection, dependency, immutable oracle,
 read bound, release intent, production setting or financial record is changed.
 
 The exact live request failure code and the actual missing TikTok account/day

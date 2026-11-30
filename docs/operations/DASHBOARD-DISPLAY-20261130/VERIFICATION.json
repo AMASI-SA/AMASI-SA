@@ -9,7 +9,9 @@
     "frontend/src/components/DashboardAdsSpendCard.jsx": "f0adc0f7f6b946c58d258ec11ac469ca779a75d5a261b2c25d3d7115fa75975a",
     "frontend/src/components/DashboardAdsSpendCard.test.jsx": "c6a0ebf51715470e1e9ce7ab8ccdd62ee4f369d146d9871f6e4f31e76c700f48",
     "frontend/src/pages/AdvancedDashboard.jsx": "1207b5c94e29320c5c09b821704adf263b81309953afefa5c8664298390a2dfd",
-    "frontend/src/pages/AdvancedDashboard.cardRefresh.test.jsx": "f46ba0979b3b0031e9e3261652e11df78f7f8d148668f3ace1cb43959b18f655"
+    "frontend/src/pages/AdvancedDashboard.cardRefresh.test.jsx": "f46ba0979b3b0031e9e3261652e11df78f7f8d148668f3ace1cb43959b18f655",
+    "frontend/src/components/DashboardAnalyticsPlacement.test.js": "95c7d01058234ee897d3d2acb07d22e3d9595946a8aa5113c14c6a7b93421ad4",
+    "backend/tests/test_dashboard_v2_live_refresh_contract.py": "eed53d67ed7aeb79b16874d6b2c681c20d3de85f5d6e8cb67e899e29ec4959e8"
   },
   "combined_verification": {
     "exit_code": 0,
@@ -50,7 +52,7 @@
     "scope": "display state, complete/partial/unknown semantics, date/filter/auth/request fences; no financial arithmetic change"
   },
   "unchanged": [
-    "backend",
+    "backend production code",
     "release/release-intent-v5.json",
     "dependencies",
     "financial eligibility helpers",
@@ -72,5 +74,49 @@
     "private weekly reconciliation",
     "live employee statement dialog"
   ],
-  "privacy": "All fixtures synthetic; no merchant screenshots, credentials, customer records or actual monetary values."
+  "privacy": "All fixtures synthetic; no merchant screenshots, credentials, customer records or actual monetary values.",
+  "structural_contract_adaptation": {
+    "superseded_ci_source": "b1c7a7a2f2c079020799909bcaf8045bf70b0bbe",
+    "cause": "Two inherited assertions pinned the old visibleData JSX argument instead of the new scoped retained data/spend pair. Rendered refresh behavior passed.",
+    "change": "Replace only that obsolete binding assertion, retain all others, and require same-filter retention plus paired platform-spend binding.",
+    "independent_review": "GO at the two exact hashes",
+    "frontend_cadence": {
+      "exit_code": 0,
+      "suites": 20,
+      "passed": 283,
+      "failed": 0,
+      "skipped": 0,
+      "suites_executed": [
+        "src/hooks/useDashboardCardSnapshot.test.jsx",
+        "src/services/dashboardCardSnapshot.test.js",
+        "src/pages/AdvancedDashboard.latestOrders.test.jsx",
+        "src/pages/AdvancedDashboard.cardRefresh.test.jsx",
+        "src/components/integrationsV2/GoogleAccountSelectionControl.test.jsx",
+        "src/pages/MezanProductsAutoSync.cadence.test.jsx",
+        "src/services/snapchatManualSpendRefresh.test.js",
+        "src/components/DashboardAnalyticsPlacement.test.js",
+        "src/services/googleIntegrationsV2.test.js",
+        "src/lib/orderCityLabel.test.js",
+        "src/components/integrationsV2/IntegrationCardV2GoogleSelection.test.jsx",
+        "src/pages/AdvancedDashboard.cartFreeze.test.jsx",
+        "src/pages/AdvancedDashboard.mobile.test.jsx",
+        "src/pages/AdvancedDashboard.campaignJobs.test.jsx",
+        "src/services/mezanProductsV2.recentSync.test.js",
+        "src/components/DashboardPanel.test.jsx",
+        "src/campaignProfitabilityProductNavigation.test.js",
+        "src/components/DashboardAdsSpendCard.manualRefresh.test.jsx",
+        "src/lib/dashboardPlatformSpendMerge.test.js",
+        "src/lib/dashboardLatestResponseBroker.test.js"
+      ]
+    },
+    "backend_source_contract": {
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "counts_overlap": true,
+    "fresh_exact_source_ci_required": true,
+    "old_readiness_artifact_accepted": false
+  }
 }
