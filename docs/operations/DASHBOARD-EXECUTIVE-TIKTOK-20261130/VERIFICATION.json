@@ -1,0 +1,149 @@
+{
+  "task": "DASHBOARD-EXECUTIVE-TIKTOK-20261130",
+  "base_sha": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+  "branch": "fix/dashboard-executive-tiktok-partial-20261130",
+  "scope": "Source-only executive table display correction; no new publication",
+  "runtime": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "version": "v24.22.3"
+  },
+  "pretest_launcher": {
+    "exit_code": 127,
+    "tests_started": false,
+    "reason": "Previously supplied Node22 cache path does not exist in the current environment; no installation or product failure."
+  },
+  "environment": {
+    "NODE_ENV": "test",
+    "BABEL_ENV": "test",
+    "CI": "true"
+  },
+  "cwd": "/workspace/scratch/c790e1604339/mezan-executive-tiktok-followup/frontend",
+  "runner_configuration": "CRA createJestConfig with this worktree rootDir and repository jest-package-exports resolver; existing ignored dependencies reused",
+  "runner_configuration_sha256": "7e9311c9d66d3ee69141513cbfc9c6054c1587e18dc595875fb03484b6da54d6",
+  "red": {
+    "numPassedTests": 0,
+    "numFailedTests": 2,
+    "numPendingTests": 106,
+    "numPassedTestSuites": 0,
+    "numFailedTestSuites": 2,
+    "numRuntimeErrorTestSuites": 0,
+    "exit_code": 1,
+    "test_name_filter": "executive TikTok partial display retains|expanded profit table shows the same TikTok partial"
+  },
+  "author_green": {
+    "numPassedTests": 108,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 0,
+    "numRuntimeErrorTestSuites": 0,
+    "exit_code": 0,
+    "test_name_filter": null
+  },
+  "independent_review": {
+    "reviewed_at": "2026-11-30T18:51:59.121515+00:00",
+    "verdict": "GO: bounded executive TikTok partial display repair",
+    "base_sha": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "file_sha256": {
+      "frontend/src/components/AdsExecutiveBreakdownTable.jsx": "ab4abeb1328f77bcc4fd144df002f3dd2d85f39ed589a603e030faf549fefc7e",
+      "frontend/src/components/ProfitSummaryCard.adsExecutive.test.jsx": "573755943d3bac428a3d63c08043d04f9ffed2632d2ee82d1bc48a2aebafb128",
+      "frontend/src/pages/AdvancedDashboard.latestOrders.test.jsx": "5aed4a671f9d31d43857546a87418bd0231c9682f843d3cd0931b16b0d1e387f"
+    },
+    "hashes_unchanged_after_independent_tests": true,
+    "node_version": "v24.22.3",
+    "independent_execution": {
+      "exit_code": 0,
+      "suites_passed": 2,
+      "selected_tests_passed": 13,
+      "tests_not_selected_by_name_pattern": 95,
+      "runtime_seconds": 2.258,
+      "test_name_pattern": "executive TikTok|expanded profit table shows the same TikTok partial",
+      "snapshot_tests": 0
+    },
+    "author_evidence_independently_read": {
+      "red_failed_tests": 2,
+      "red_runtime_errors": 0,
+      "green_passed_tests": 108,
+      "green_failed_tests": 0,
+      "green_skipped_tests": 0,
+      "green_runtime_errors": 0
+    },
+    "diff_check": "PASS",
+    "reviewed_contract": [
+      "Only one production component imports/reuses the existing strict TikTok display-evidence helper; normalizer and financial helpers remain unchanged.",
+      "TikTok partial is taken only from an exact requested-period snapshot, rendered only for spend with an unknown full amount and positive supported known subtotal.",
+      "Confirmed full zero and positive amounts retain precedence; zero/missing/malformed partial authority cannot become observed spend.",
+      "No payload mutation; global totals, payment fees, final net, CPA and ROAS remain unchanged or unresolved.",
+      "Normalized-input component tests and actual expanded ProfitCard integration cover positive partial, explicit-null proof preservation, unbound dates and complete-value precedence."
+    ],
+    "limitations": [
+      "Only the 13 added cases were independently executed; the author full 108-test green JSON was independently inspected.",
+      "Source tests used the existing supported Node24.22.3, approved by root after the local governed22 cache was unavailable. No release build/toolchain/dependency installation occurred.",
+      "No source edits, backend/account-selection/financial changes, remote writes, browser, production deployment, actual merchant data or live account-day diagnosis occurred."
+    ]
+  },
+  "root_integrated": {
+    "exit_code": 0,
+    "suites_passed": 6,
+    "tests_passed": 359,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "runtime_error_suites": 0,
+    "command": "NODE_ENV=test BABEL_ENV=test CI=true /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/jest/bin/jest.js --config /workspace/scratch/c790e1604339/ci-executive-tiktok-followup/jest-config.json --runInBand --watchAll=false --runTestsByPath src/components/ProfitSummaryCard.adsExecutive.test.jsx src/pages/AdvancedDashboard.latestOrders.test.jsx src/components/DashboardAdsSpendCard.test.jsx src/services/dashboardAdsSpend.test.js src/lib/dashboardExecutiveProfit.test.js src/lib/paymentFeeCompleteness.combined.test.js --json --outputFile=/workspace/scratch/c790e1604339/ci-executive-tiktok-followup/root-integrated.json",
+    "suites": [
+      {
+        "file": "AdvancedDashboard.latestOrders.test.jsx",
+        "status": "passed",
+        "tests": 59
+      },
+      {
+        "file": "ProfitSummaryCard.adsExecutive.test.jsx",
+        "status": "passed",
+        "tests": 49
+      },
+      {
+        "file": "DashboardAdsSpendCard.test.jsx",
+        "status": "passed",
+        "tests": 108
+      },
+      {
+        "file": "dashboardAdsSpend.test.js",
+        "status": "passed",
+        "tests": 76
+      },
+      {
+        "file": "dashboardExecutiveProfit.test.js",
+        "status": "passed",
+        "tests": 61
+      },
+      {
+        "file": "paymentFeeCompleteness.combined.test.js",
+        "status": "passed",
+        "tests": 6
+      }
+    ]
+  },
+  "counts_overlap": true,
+  "source_sha256": {
+    "frontend/src/components/AdsExecutiveBreakdownTable.jsx": "ab4abeb1328f77bcc4fd144df002f3dd2d85f39ed589a603e030faf549fefc7e",
+    "frontend/src/components/ProfitSummaryCard.adsExecutive.test.jsx": "573755943d3bac428a3d63c08043d04f9ffed2632d2ee82d1bc48a2aebafb128",
+    "frontend/src/pages/AdvancedDashboard.latestOrders.test.jsx": "5aed4a671f9d31d43857546a87418bd0231c9682f843d3cd0931b16b0d1e387f"
+  },
+  "diff_check": "PASS",
+  "actual_browser_acceptance": "unverified; browser runtime unavailable",
+  "actual_missing_tiktok_account_day": "unverified",
+  "financial_reconciliation": "not established by display tests",
+  "source_ci": "pending observation",
+  "matching_new_v5_intent": false,
+  "protected_branch_changed": false,
+  "new_publication": false,
+  "prior_PR2230_publication": {
+    "deployment_id": "7064f4c",
+    "verified": true,
+    "checks": 3,
+    "active": false,
+    "attribution": "owner-supplied actual Emergent terminal output",
+    "verified_at": "2026-11-30T18:48:20.341492+00:00",
+    "receipt_commit": "f69165b0e4eb1452b5c902a64b91ca6f96d32ce0"
+  }
+}

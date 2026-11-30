@@ -1,0 +1,91 @@
+# Executive TikTok subtotal display — 30 November 2026
+
+## Scope and source
+
+The owner reports that a positive incomplete TikTok subtotal appears in the
+advertising card and contributes to the known portfolio and commission
+subtotals, while the expanded executive advertising table shows a dash.
+No customer records, account identifiers, screenshots or actual amounts are
+included in this checkpoint.
+
+This isolated follow-up is based on protected merge
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c`, tree
+`f02ecfe2e0d15fbaf8d02d8e3cc2ca528bec9238`. The task branch is
+`fix/dashboard-executive-tiktok-partial-20261130`.
+
+## Confirmed rendering defect
+
+`AdvancedDashboard` passes its period-matched platform snapshot into
+`AdsExecutiveBreakdownTable`. The table already displays a supported Google
+known subtotal, but lacks the corresponding TikTok branch. It reads the null
+full TikTok total and renders a dash, although the existing normalizer retains
+the supported known TikTok subtotal. Its separate portfolio total can therefore
+correctly include TikTok while the provider cell hides that same evidence.
+
+The correction reuses `tiktokKnownIncompleteAmount` against the matched
+snapshot. It displays a supported positive subtotal as available and incomplete.
+It does not complete the full total, derive daily spend from hourly values,
+calculate a replacement net, or change CPA/ROAS. Unknown or unsupported zero
+stays unknown; a confirmed full zero remains numeric. Evidence from another
+period must not enter the selected period's table.
+
+## Financial distinctions and remaining live diagnosis
+
+No backend financial calculation is changed. Missing full TikTok account/day
+coverage can make the full advertising-bank fee total unavailable even when
+the rates on observed account rows are known. Recognized fees remain included
+once. Unknown advertising-bank fees alone do not reject an otherwise eligible
+server-reported net; unknown full advertising spend still withholds final net.
+
+An operational-balance Tabby estimate is distinct from an actual settlement
+fee and from completeness. Its estimate label does not alone prove either
+complete or incomplete merchant fees. The accepted per-order estimate rounds
+each order's fee and VAT before aggregation, so a calculation using the displayed
+percentage and aggregate principal is not an exact settlement reconciliation.
+
+The browser runtime is unavailable. Actual TikTok missing account/day, source
+proof, duplicate or valuation details have not been observed. Read-only live
+diagnosis should inspect the same-period executive coverage and reason fields,
+and, if needed, existing authorized saved sync-run errors. Do not replace missing
+facts with zeros or run synchronization as a diagnostic read.
+
+## Release boundary
+
+PR2230 is merged and its owner-supplied actual Emergent terminal verification
+is complete: deployment `7064f4c`, platform success
+`2026-11-30T21:23:00+03:00` (minute precision), official verifier completion
+`2026-11-30T18:48:20.341492+00:00`, `verified=true`, `checks=3`, `active=false`.
+Source `0e36a8eb6191471b2cff0f98a53b2e13ac5761c1`, merge
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c`, and runtime
+`rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f`
+match the reviewed release. Independent receipt-consistency review is GO.
+This is owner-terminal evidence, not a direct agent browser observation.
+
+This source correction does not modify shared `/app`, the protected branch,
+the prior frozen source/intent, release leases or production records. No new
+publication of this correction has been performed. The prior PR2230 publication
+is complete and must not be repeated. Any later release still requires a fresh
+guard check and its own reviewed source/intent and publication scope. The
+inherited intent is not a reviewed intent for this new source change.
+
+## Verification and continuation
+
+Two rendered regressions first reproduced the exact missing TikTok label, with
+no runtime error. After the correction, both complete modified suites passed
+108 tests without failures or skips. An independent reviewer ran all 13 added
+cases and approved the frozen three-file patch. Root then ran the integrated
+selection of six suites: 359 tests passed, zero failures, skips or runtime
+errors, exit 0. These counts overlap and must not be added together.
+
+The selection covers the executive table, actual expanded profit card,
+advertising card, normalization, final-profit eligibility and fee-completeness
+contracts. `git diff --check` passes. `VERIFICATION.json` retains the exact
+command, tested file hashes and evidence attribution. Tests used the existing
+supported Node v24.22.3; the old Node22 cache path was absent, and its initial
+pre-test launcher failure is recorded separately. No dependency installation or
+release rehearsal was performed. A source-only Draft PR is a recoverable review
+checkpoint, not a merged or deployed fix; CI remains to be observed.
+
+Private November 23–29 fee/net reconciliation and live employee statement
+permission acceptance remain unverified from the original handoff. This display
+correction does not certify them.
