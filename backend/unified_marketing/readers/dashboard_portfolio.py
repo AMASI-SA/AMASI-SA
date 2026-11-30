@@ -59,11 +59,13 @@ def combine_dashboard_spend(reports, accounts, date_from, date_to, timezone_name
                                 "spend_sar": value, "status": state})
     commissions = [r.get("bank_commissions") for r in reports]
     commission_summary = None
-    if all(isinstance(c, dict) for c in commissions):
-        commission_summary = {"accounts": [a for c in commissions for a in c.get("accounts", [])],
-                              "coverage": {"complete": all((c.get("coverage") or {}).get("complete") is True for c in commissions)}}
+    known_commissions = [c for c in commissions if isinstance(c, dict)]
+    if len(known_commissions) == len(commissions) or any(c.get("accounts") for c in known_commissions):
+        commission_summary = {"accounts": [a for c in known_commissions for a in c.get("accounts", [])],
+                              "coverage": {"complete": len(known_commissions) == len(commissions)
+                                  and all((c.get("coverage") or {}).get("complete") is True for c in known_commissions)}}
         for key in ("total_fee_sar", "fee_subject_spend_sar", "total_effective_spend_sar"):
-            commission_summary[key] = _sum_known([c.get(key) for c in commissions])
+            commission_summary[key] = _sum_known([c.get(key) if isinstance(c, dict) else None for c in commissions])
     return {
         "accounts": accounts, "rows": [row for r in reports for row in r.get("rows", [])] if available else [],
         "total_sar": total, "daily_sar": daily, "daily_state": states, "hourly_sar": hourly,

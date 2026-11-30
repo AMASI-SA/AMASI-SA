@@ -364,3 +364,127 @@ async def test_all_native_provider_shapes_and_operational_wallet_bindings_apply_
         repeated = await client.post(BASE + "/refresh", json=body(reviewed))
         assert repeated.status_code == 200 and repeated.json()["replayed"] is True
         assert len(calls) == 1 and await read(read_db, OWNER) == state
+
+
+@pytest.mark.parametrize("alias", ["20300402", "2030-W14-2", "2030W142"])
+@pytest.mark.parametrize("boundary", ["preview", "approval", "commit"])
+async def test_tiktok_iso_date_competitor_blocks_correction_without_financial_writes(
+        read_db, monkeypatch, alias, boundary):
+    import operational_balance_store as store
+
+    client, before, params, _ = await setup(read_db, monkeypatch, platform="tiktok")
+    collection = read_db.mezan_tiktok_performance_daily_v2
+    competing = await collection.find_one({"_id": "synthetic-source", "user_id": OWNER})
+    competing.update(_id="synthetic-date-alias", date=alias)
+
+    async with client:
+        if boundary == "preview":
+            await collection.insert_one(deepcopy(competing))
+            response = await client.get(BASE + "/ad-spend-corrections/preview", params=params)
+            assert response.status_code == 200, response.text
+            reviewed = response.json()
+            assert reviewed["can_approve"] is False
+            assert reviewed["items"][0]["issues"] == ["ad_correction_native_day_missing_or_duplicated"]
+        else:
+            reviewed = await preview(client, params)
+            if boundary == "approval":
+                await collection.insert_one(deepcopy(competing))
+            else:
+                original = store.stage_pages
+
+                async def staged(db, pages):
+                    await original(db, pages)
+                    await collection.insert_one(deepcopy(competing))
+
+                monkeypatch.setattr(store, "stage_pages", staged)
+            response = await client.post(BASE + "/refresh", json=body(reviewed))
+            assert response.status_code == 409, response.text
+            assert response.json()["detail"]["code"] in {
+                "ad_correction_preview_stale", "ad_correction_source_changed"}
+        assert await read(read_db, OWNER) == before
+        assert await collection.count_documents({"user_id": OWNER}) == 2
+        assert await read_db.general_ledger.count_documents({}) == 0
+
+
+async def test_tiktok_correction_date_alias_query_keeps_owner_account_provider_and_day_scope(read_db, monkeypatch):
+    client, before, params, _ = await setup(read_db, monkeypatch, platform="tiktok")
+    collection = read_db.mezan_tiktok_performance_daily_v2
+    canonical = await collection.find_one({"_id": "synthetic-source", "user_id": OWNER})
+    rows = []
+    for index, changes in enumerate((
+            {"user_id": "synthetic-other-owner", "date": "20300402"},
+            {"ad_account_id": "synthetic-other-advertiser", "date": "20300402"},
+            {"provider": "meta_ads", "date": "20300402"},
+            {"date": "20300403"})):
+        rows.append({**deepcopy(canonical), "_id": "unrelated-" + str(index), **changes})
+    await collection.insert_many(rows)
+    async with client:
+        reviewed = await preview(client, params)
+        assert reviewed["items"][0]["can_approve"] is True
+        assert await read(read_db, OWNER) == before
+        assert await collection.count_documents({}) == 5
+
+
+@pytest.mark.parametrize("damage", [None, "date_alias", "missing_page", "corrupt_page"])
+async def test_tiktok_correction_preserves_paged_authority_and_saved_receipts(read_db, monkeypatch, damage):
+    import operational_balance_archive as archive
+    from operational_state_pages import PAGED
+    from test_operational_balance_overflow_roundtrip import noise
+
+    client, before, params, calls = await setup(read_db, monkeypatch, platform="tiktok")
+    monkeypatch.setenv("OPERATIONAL_STATE_PAGES_WRITE_ENABLED", "true")
+    before["requests"]["old-synthetic"]["result"]["padding"] = "".join(noise(24))
+    before["engine"]["obligations"][KEY]["padding"] = "".join(noise(25))
+    stored, pages = archive.prepare(OWNER, {}, before, before, 8000)
+    assert {"requests", "engine.obligations"} <= set(stored[PAGED]["fields"])
+    await archive.stage_pages(read_db, pages)
+    await read_db[STATES].replace_one({"_id": OWNER}, deepcopy(stored))
+    assert await read(read_db, OWNER) == before
+    collection = read_db.mezan_tiktok_performance_daily_v2
+
+    if damage == "date_alias":
+        row = await collection.find_one({"_id": "synthetic-source", "user_id": OWNER})
+        row.update(_id="synthetic-date-alias", date="20300402")
+        await collection.insert_one(row)
+    elif damage in {"missing_page", "corrupt_page"}:
+        leaf = next(row for row in pages
+                    if row["kind"] == "state_leaf_v1" and row["path"] == "engine.obligations")
+        if damage == "missing_page":
+            await read_db[archive.AUDIT_PAGES].delete_one({"_id": leaf["_id"]})
+        else:
+            await read_db[archive.AUDIT_PAGES].update_one({"_id": leaf["_id"]}, {"$set": {"data": b"damaged"}})
+
+    async with client:
+        response = await client.get(BASE + "/ad-spend-corrections/preview", params=params)
+        if damage in {"missing_page", "corrupt_page"}:
+            assert response.status_code == 503, response.text
+            assert response.json()["detail"]["code"] == "operational_financial_snapshot_invalid"
+        elif damage == "date_alias":
+            assert response.status_code == 200, response.text
+            assert response.json()["can_approve"] is False
+            assert response.json()["items"][0]["issues"] == ["ad_correction_native_day_missing_or_duplicated"]
+            assert await read(read_db, OWNER) == before
+        else:
+            assert response.status_code == 200 and response.json()["can_approve"] is True, response.text
+            reviewed = response.json()
+            applied = await client.post(BASE + "/refresh", json=body(reviewed))
+            assert applied.status_code == 200, applied.text
+            receipt = applied.json()["ad_correction"]
+            saved = await read(read_db, OWNER)
+            assert saved["engine"]["obligations"][KEY]["confirmed"] == "24.56"
+            assert saved["revision"] == 8
+            assert saved["requests"]["old-synthetic"] == before["requests"]["old-synthetic"]
+            assert saved["movements"] == before["movements"] and saved["openings"] == before["openings"]
+            raw = await read_db[STATES].find_one({"_id": OWNER})
+            assert "requests" in raw[PAGED]["fields"]
+            fetched = await client.get(BASE + "/ad-spend-corrections/receipts/" + receipt["request_id"], params={
+                "expected_session_scope": params["expected_session_scope"], "expected_preview_hash": reviewed["preview_hash"]})
+            assert fetched.status_code == 200 and fetched.json()["receipt"] == receipt, fetched.text
+            repeated = await client.post(BASE + "/refresh", json=body(reviewed))
+            assert repeated.status_code == 200 and repeated.json()["replayed"] is True, repeated.text
+            assert repeated.json()["ad_correction"] == receipt
+            assert len(calls) == 1 and await read(read_db, OWNER) == saved
+        if damage is not None:
+            assert not calls
+            assert await read_db[STATES].find_one({"_id": OWNER}) == stored
+        assert await read_db.general_ledger.count_documents({}) == 0

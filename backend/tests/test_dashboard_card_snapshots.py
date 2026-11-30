@@ -12,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from mongomock_motor import AsyncMongoMockClient
 
 import dashboard_v2_routes as dashboard
+from tests.dashboard_card_fee_fixture import card_bank_fees
 from auth import DEFAULT_PAYMENT_METHODS, PAYMENT_FEE_DEFAULTS_VERSION
 from product_cost_revision import bump_product_cost_revision
 from product_v2_details_routes import COST_PROFILES
@@ -106,11 +107,14 @@ async def card_app(monkeypatch):
     async def ads(*args, **kwargs):
         calls["ads"] += 1
         spend = state["ads_spend"]
+        # Exercise the fee producer consumed by the card. A bare zero has no
+        # coverage evidence and must not authorize a final financial value.
         return {
             "total": spend,
             "breakdown": {"snapchat": spend, "meta": 0, "tiktok": 0, "google_transitional": 0},
             "spend_quality": {"amount_available": True, "amount_complete": True},
-            "bank_commissions": {"total_fee_sar": 0}, "source_contract": {},
+            "bank_commissions": card_bank_fees(spend, state.get("commission_policy")),
+            "source_contract": {},
             "providers": {
                 provider: {"spend": spend if provider == "snapchat" else 0, "orders": 2,
                            "revenue": 0, "roas": 0}
@@ -127,10 +131,12 @@ async def card_app(monkeypatch):
         assert kwargs["allow_self_heal"] is False
         if kwargs.get("fee_context") is not None:
             state.setdefault("fee_contexts", []).append(("legacy", kwargs["fee_context"]))
+        merchant_fee = state.get("merchant_fee", 0)
         return {
             "totals": {"total_orders": 1, "total_sales": 100, "total_product_cost": 0,
                        "total_ads_cost": 0, "operating_expenses_total": 0, "operating_salaries_total": 0,
-                       "total_payment_fees": 0, "net_profit": 100, "net_sales": 100},
+                       "total_payment_fees": merchant_fee, "net_profit": 100 - merchant_fee,
+                       "net_sales": 100 - merchant_fee},
             "payment_breakdown": [], "net_sales_config": {}, "recent_analyses": ["must_be_hidden"],
             **({"payment_fee_authority": state["fee_authority"]} if state.get("fee_authority") else {}),
         }
@@ -262,6 +268,321 @@ async def test_date_and_explicit_status_have_distinct_actual_card_cohorts(card_a
     else:
         assert rows[0]["total_sales"] == expected_sales
     assert len(env.costs) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("policy,ad_fee,fees_charged,profit", [
+    ({"apply_bank_commission": True, "bank_commission_pct": 5}, 0.20, 0.20, 85.80),
+    ({"apply_bank_commission": True, "bank_commission_pct": 0}, 0, 0, 86),
+    ({"apply_bank_commission": True}, None, 0, 86),
+])
+async def test_card_charges_verified_bank_fee_once_and_withholds_unpriced_fee(card_app, policy, ad_fee, fees_charged, profit):
+    card_app.state["commission_policy"] = policy
+    for path in ("/dashboard-v2/cards/executive", "/dashboard-v2"):
+        response = await card_app.client.get(path, params=PARAMS)
+        assert response.status_code == 200
+        totals = response.json()["totals"]
+        assert totals["ad_bank_commission_fees"] == ad_fee
+        assert totals["total_payment_fees"] == fees_charged
+        assert totals["net_profit"] == profit
+        assert totals["total_payment_fees_complete"] is (ad_fee is not None)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("spend_available", [True, False])
+async def test_known_order_and_ad_fees_survive_incomplete_bank_coverage_once(card_app, monkeypatch, spend_available):
+    from dashboard_v2_ad_costs import apply_cost_settings_to_fact_rows, recognized_bank_commission_summary
+
+    card_app.state["merchant_fee"] = 3
+    card_app.state["fee_authority"] = {"complete": True, "reason_codes": [], "incomplete_buckets": []}
+    bank = apply_cost_settings_to_fact_rows({"snapchat": [
+        {"ad_account_id": account, "date": "2026-11-11", "currency_native": "SAR", "spend_native": 2}
+        for account in ("known", "unknown")
+    ]}, [], [{"provider": "snapchat_ads", "external_account_id": account,
+              "native_currency": "SAR", "exchange_rate_to_sar": 1, "apply_bank_commission": True,
+              **({"bank_commission_pct": 2} if account == "known" else {})}
+             for account in ("known", "unknown")])
+    bank["recognized_commissions"] = recognized_bank_commission_summary(bank)
+    ads = dashboard.build_mezan_v2_ads
+
+    async def partial_bank(*args, **kwargs):
+        result = await ads(*args, **kwargs)
+        result["bank_commissions"] = bank
+        if not spend_available:
+            result["total"] = None
+            result["spend_quality"] = {"amount_available": False, "amount_complete": False}
+        return result
+
+    monkeypatch.setattr(dashboard, "build_mezan_v2_ads", partial_bank)
+    for path in ("/dashboard-v2/cards/executive", "/dashboard-v2"):
+        response = await card_app.client.get(path, params=PARAMS)
+        assert response.status_code == 200, response.text
+        totals = response.json()["totals"]
+        assert totals["payment_fees_complete"] is True
+        assert totals["total_payment_fees_complete"] is False
+        assert totals["ad_bank_commission_fees"] is None
+        assert totals["total_payment_fees"] == 3.04
+        assert totals["net_profit"] == (82.96 if spend_available else None)
+
+
+@pytest_asyncio.fixture
+async def dated_commission(card_app, monkeypatch):
+    from ads_manager import account_cost_settings as settings
+
+    await card_app.db[settings.ACCOUNT_COLLECTION].insert_one({
+        "user_id": "a", "provider": "snapchat_ads", "connection_provenance": "api_connection",
+        "mezan_integration_account_id": "a-bank", "external_account_id": "a-external", "currency": "USD",
+    })
+
+    async def save(rate, stamp):
+        monkeypatch.setattr(settings, "_now", lambda: stamp)
+        await settings.save_account_cost_settings(card_app.db, "a", "a-bank", settings.AccountCostSettingsInput(
+            native_currency="USD", exchange_rate_to_sar=3.75,
+            bank_commission_pct=rate, apply_bank_commission=True,
+        ))
+        card_app.state["commission_policy"] = {"bank_commission_pct": rate, "apply_bank_commission": True}
+
+    await save(2, "2026-11-10T09:00:00+00:00")
+    return save
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+async def test_dated_commission_save_invalidates_financial_cards_without_repricing_history(card_app, dated_commission, section):
+    from ads_manager import account_cost_settings as settings
+    from dashboard_card_builder import prepare_dashboard_card
+    from read_demand_actor import digest
+
+    async def binding(card=section):
+        return await prepare_dashboard_card(card_app.db, owner_id="a", section=card, **PARAMS)
+
+    before, products = await binding(), await binding("top-products")
+    path = "/dashboard-v2/cards/" + section
+    warm = await card_app.client.get(path, params=PARAMS)
+    assert warm.status_code == 200, warm.text
+    builds = card_app.calls["ads"]
+    assert (await card_app.client.get(path, params=PARAMS)).json() == warm.json()
+    assert card_app.calls["ads"] == builds
+
+    await dated_commission(3, "2026-11-11T09:00:00+00:00")
+    changed = await binding()
+    assert changed["key"] != before["key"]
+    # Persistent demand cards derive their source revision from this same key.
+    assert digest(changed["key"]) != digest(before["key"])
+    assert (await binding("top-products"))["key"] == products["key"]
+    updated = await card_app.client.get(path, params=PARAMS)
+    assert updated.status_code == 200, updated.text
+    assert card_app.calls["ads"] == builds + 1
+    if section == "executive":
+        assert warm.json()["totals"]["ad_bank_commission_fees"] == .08
+        assert updated.json()["totals"]["ad_bank_commission_fees"] == .12
+
+    await dated_commission(3, "2026-11-11T09:01:00+00:00")
+    assert (await binding())["key"] == changed["key"]
+    stored = await card_app.db[settings.COLLECTION].find_one({"user_id": "a"})
+    # Same-day A -> B -> A must fence a calculation crossing either save,
+    # even when the final effective history equals the original history.
+    await dated_commission(4, "2026-11-11T09:02:00+00:00")
+    await dated_commission(3, "2026-11-11T09:03:00+00:00")
+    restored = await binding()
+    assert restored["key"] != changed["key"]
+    after = await card_app.db[settings.COLLECTION].find_one({"user_id": "a"})
+    for field in ("bank_commission_baseline", "bank_commission_revisions", "exchange_rate_to_sar"):
+        assert after[field] == stored[field]
+    assert settings.commission_policy_for_day(after, "snapchat_ads", "2026-11-10")["bank_commission_pct"] == 2
+    assert settings.commission_policy_for_day(after, "snapchat_ads", "2026-11-11")["bank_commission_pct"] == 3
+    assert after["exchange_rate_to_sar"] == 3.75
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+async def test_warm_financial_card_rechecks_commission_after_prepared_binding(card_app, dated_commission, monkeypatch, section):
+    import dashboard_card_builder as cards
+
+    path = "/dashboard-v2/cards/" + section
+    assert (await card_app.client.get(path, params=PARAMS)).status_code == 200
+    builds = card_app.calls["ads"]
+    prepare = cards.prepare_dashboard_card
+    changed = False
+
+    async def save_after_prepare(*args, **kwargs):
+        nonlocal changed
+        result = await prepare(*args, **kwargs)
+        if not changed:
+            changed = True
+            await dated_commission(3, "2026-11-11T09:00:00+00:00")
+        return result
+
+    monkeypatch.setattr(cards, "prepare_dashboard_card", save_after_prepare)
+    stale = await card_app.client.get(path, params=PARAMS)
+    assert stale.status_code == 409, stale.text
+    assert stale.json()["detail"]["code"] == "read_source_changed"
+    assert card_app.calls["ads"] == builds  # the stale response was a warm hit
+    fresh = await card_app.client.get(path, params=PARAMS)
+    assert fresh.status_code == 200, fresh.text
+    assert card_app.calls["ads"] == builds + 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+async def test_cold_and_joined_card_builds_reject_mid_compute_commission_change(card_app, dated_commission, monkeypatch, section):
+    import dashboard_card_builder as cards
+
+    prepare, ads = cards.prepare_dashboard_card, dashboard.build_mezan_v2_ads
+    old_binding = await prepare(card_app.db, owner_id="a", section=section, **PARAMS)
+    entered, release, both_prepared = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    prepared = 0
+
+    async def count_prepare(*args, **kwargs):
+        nonlocal prepared
+        result = await prepare(*args, **kwargs)
+        prepared += 1
+        if prepared == 2:
+            both_prepared.set()
+        return result
+
+    async def paused_ads(*args, **kwargs):
+        result = await ads(*args, **kwargs)
+        entered.set()
+        await release.wait()
+        return result
+
+    monkeypatch.setattr(cards, "prepare_dashboard_card", count_prepare)
+    monkeypatch.setattr(dashboard, "build_mezan_v2_ads", paused_ads)
+    path = "/dashboard-v2/cards/" + section
+    first = asyncio.create_task(card_app.client.get(path, params=PARAMS))
+    await asyncio.wait_for(entered.wait(), 5)
+    second = asyncio.create_task(card_app.client.get(path, params=PARAMS))
+    try:
+        await asyncio.wait_for(both_prepared.wait(), 5)
+        await dated_commission(3, "2026-11-11T09:00:00+00:00")
+    finally:
+        release.set()
+    responses = await asyncio.gather(first, second)
+    assert [response.status_code for response in responses] == [409, 409]
+    assert all(response.json()["detail"]["code"] == "read_source_changed" for response in responses)
+    assert card_app.calls["ads"] == 1
+
+    async def forbidden_legacy(**kwargs):
+        raise AssertionError("a stale binding must be rejected before computation")
+
+    with pytest.raises(HTTPException) as error:
+        await cards.build_dashboard_card(card_app.db, forbidden_legacy, owner_id="a", section=section, binding=old_binding)
+    assert error.value.status_code == 409
+    assert card_app.calls["ads"] == 1
+    fresh = await card_app.client.get(path, params=PARAMS)
+    assert fresh.status_code == 200, fresh.text
+    assert card_app.calls["ads"] == 2
+
+
+@pytest.mark.asyncio
+async def test_commission_revision_is_owner_scoped_and_refuses_a_truncated_read(card_app, dated_commission):
+    from ads_manager import account_cost_settings as settings
+    from dashboard_card_builder import prepare_dashboard_card
+
+    revision = await settings.commission_policy_revision(card_app.db, "a")
+    await card_app.db[settings.COLLECTION].insert_many([
+        {"user_id": "b", "provider": "snapchat_ads", "mezan_integration_account_id": str(index),
+         "bank_commission_pct": 9, "apply_bank_commission": True}
+        for index in range(501)
+    ])
+    assert await settings.commission_policy_revision(card_app.db, "a") == revision
+    await card_app.db[settings.COLLECTION].insert_many([
+        {"user_id": "a", "provider": "snapchat_ads", "mezan_integration_account_id": str(index),
+         "bank_commission_pct": 2, "apply_bank_commission": True}
+        for index in range(499)
+    ])
+    assert await settings.commission_policy_revision(card_app.db, "a") != revision
+    await card_app.db[settings.COLLECTION].insert_one({
+        "user_id": "a", "provider": "snapchat_ads", "mezan_integration_account_id": "overflow",
+    })
+    for section in ("executive", "period-summary"):
+        with pytest.raises(HTTPException) as error:
+            await prepare_dashboard_card(card_app.db, owner_id="a", section=section, **PARAMS)
+        assert error.value.status_code == 503
+        assert error.value.detail["code"] == "commission_policy_revision_unavailable"
+    # This policy is not an input to the product-only card.
+    await prepare_dashboard_card(card_app.db, owner_id="a", section="top-products", **PARAMS)
+    assert card_app.calls["ads"] == 0
+
+
+@pytest.mark.asyncio
+async def test_commission_revision_sets_driver_and_server_deadlines_on_real_motor_cursor(monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorCursor
+    from pymongo import _csot
+    from ads_manager import account_cost_settings as settings
+    from review_acceptance_config_guard import AcceptanceConfigDatabase
+
+    # No query is sent: preserve the actual production database/cursor wrappers
+    # and intercept only network materialization after checking both deadlines.
+    client = AsyncIOMotorClient("mongodb://127.0.0.1:1", connect=False)
+    observed = []
+    original_max_time = AsyncIOMotorCursor.max_time_ms
+
+    def max_time(cursor, milliseconds):
+        observed.append(milliseconds)
+        return original_max_time(cursor, milliseconds)
+
+    async def to_list(cursor, length):
+        assert length == 501
+        assert observed == [3000]
+        assert 0 < _csot.remaining() <= 3
+        return []
+
+    monkeypatch.setattr(AsyncIOMotorCursor, "max_time_ms", max_time)
+    monkeypatch.setattr(AsyncIOMotorCursor, "to_list", to_list)
+    try:
+        result = await settings.commission_policy_revision(AcceptanceConfigDatabase(client.synthetic), "a")
+        assert len(result) == 64
+        assert _csot.remaining() is None  # the read budget cannot leak to other work
+    finally:
+        client.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+@pytest.mark.parametrize("outcome", ["query_timeout", "network_timeout", "selection_timeout", "cancelled"])
+async def test_warm_card_never_returns_financial_value_after_revision_timeout(card_app, monkeypatch, section, outcome):
+    import dashboard_card_builder as cards
+    from pymongo.errors import ExecutionTimeout, NetworkTimeout, ServerSelectionTimeoutError
+
+    path = "/dashboard-v2/cards/" + section
+    assert (await card_app.client.get(path, params=PARAMS)).status_code == 200
+    builds = card_app.calls["ads"]
+    revision, reads = cards.commission_policy_revision, 0
+    errors = {"query_timeout": ExecutionTimeout, "network_timeout": NetworkTimeout,
+              "selection_timeout": ServerSelectionTimeoutError, "cancelled": asyncio.CancelledError}
+
+    async def interrupted_revision(*args):
+        nonlocal reads
+        reads += 1
+        if reads == 2:  # preparation succeeded; the warm-return fence fails
+            raise errors[outcome]("synthetic")
+        return await revision(*args)
+
+    monkeypatch.setattr(cards, "commission_policy_revision", interrupted_revision)
+    if outcome == "cancelled":
+        with pytest.raises(asyncio.CancelledError):
+            await card_app.client.get(path, params=PARAMS)
+    else:
+        response = await card_app.client.get(path, params=PARAMS)
+        assert response.status_code == 503, response.text
+        assert response.json() == {"detail": {"code": "commission_policy_revision_unavailable",
+                                              "retryable": True, "data_complete": False}}
+    assert reads == 2 and card_app.calls["ads"] == builds
+
+
+@pytest.mark.asyncio
+async def test_product_only_card_never_enters_commission_deadline_reader(card_app, monkeypatch):
+    import dashboard_card_builder as cards
+
+    async def forbidden(*args):
+        raise AssertionError("the product-only card must not read advertising policy")
+
+    monkeypatch.setattr(cards, "commission_policy_revision", forbidden)
+    for _ in range(2):
+        response = await card_app.client.get("/dashboard-v2/cards/top-products", params=PARAMS)
+        assert response.status_code == 200, response.text
 
 
 @pytest.mark.asyncio

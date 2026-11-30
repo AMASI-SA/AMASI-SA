@@ -272,6 +272,10 @@ async def test_canonical_dashboard_keeps_partial_actual_fee_known_and_masks_prof
     assert result['totals']['payment_fees_complete'] is False
     assert result['totals']['total_payment_fees'] is None and result['totals']['net_profit'] is None
     assert result['payment_fee_authority']['known_payment_fees_sar'] == 2.00
+    assert result['payment_fee_authority']['review_order_count'] == 1
+    assert result['payment_fee_authority']['review_orders'] == [{
+        'order_number': '1001', 'payment_method': 'mada',
+        'reason_code': 'provider_statement_fee_coverage_incomplete', 'evidence_state': 'review_required'}]
     assert sum(row['total_sales'] for row in result['payment_breakdown']) == 100.00
     salla = next(row for row in result['payment_breakdown'] if row['key'] == 'salla')
     unknown = next(row for row in result['payment_breakdown'] if row['key'] != 'salla')

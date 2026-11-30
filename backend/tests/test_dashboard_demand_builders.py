@@ -12,7 +12,7 @@ import dashboard_card_builder as builders
 import dashboard_v2_routes as dashboard
 import demand_read_store as store
 import legacy_dashboard_reader
-from tests.test_dashboard_card_snapshots import card_app, PARAMS
+from tests.test_dashboard_card_snapshots import card_app, dated_commission, PARAMS
 from tests.test_dashboard_bundle_cost_authority import ReadOnlyDB
 
 
@@ -120,6 +120,29 @@ async def test_live_fee_edit_or_page_revocation_rejects_previously_queued_card(c
     with pytest.raises(HTTPException) as denied:
         await models.authorize_spec(db, current)
     assert denied.value.status_code == 403
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+async def test_ready_demand_card_rechecks_dated_commission_before_return(card_app, dated_commission, monkeypatch, section):
+    await seed_owner(card_app.db)
+    before = await models.make_spec(card_app.db, user={"id": "a"}, section=section, filters=PARAMS)
+
+    async def demand(db, spec, consumer_id, **options):
+        assert spec["source_revision"] == before["source_revision"]
+        return {"status": "ready", "key": store.projection_key(spec)}
+
+    async def read_ready(db, spec):
+        await dated_commission(3, "2026-11-11T09:00:00+00:00")
+        return {"header": {"stale_financial_card": True}, "generated_at": datetime.now(timezone.utc)}
+
+    monkeypatch.setattr(store, "demand", demand)
+    monkeypatch.setattr(store, "read_ready", read_ready)
+    response = await card_app.client.get("/dashboard-v2/cards/" + section,
+        params={**PARAMS, "demand": "true"}, headers={"X-Mezan-Read-Consumer": "test-consumer-123"})
+    assert response.status_code == 409, response.text
+    assert response.json()["detail"]["code"] == "read_source_changed"
+    assert card_app.calls == {}
 
 
 @pytest.mark.asyncio

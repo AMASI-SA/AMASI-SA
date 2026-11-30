@@ -7,7 +7,13 @@ This module is deliberately isolated from the legacy ``counterparties`` and
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from hashlib import sha256
+import json
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+import pymongo
+from pymongo.errors import DuplicateKeyError
 from typing import Any, Callable, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -52,6 +58,123 @@ def _number(value: Any, fallback: float = 0.0) -> float:
     except (TypeError, ValueError, OverflowError):
         return fallback
     return parsed if parsed == parsed and abs(parsed) != float("inf") else fallback
+
+
+def _commission_policy(setting: dict[str, Any] | None, provider: str) -> dict[str, Any]:
+    """Snapshot the current calculation policy, not an invented past rate."""
+    default = DEFAULT_BANK_COMMISSION.get(provider, 0.0)
+    if setting is None:
+        return {"bank_commission_pct": default, "apply_bank_commission": default > 0}
+    return {key: setting.get(key) for key in ("bank_commission_pct", "apply_bank_commission")}
+
+
+def _canonical_day(value: Any) -> str:
+    if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+        raise ValueError("invalid commission business day")
+    return value
+
+
+def _validated_history(setting: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    baseline = setting.get("bank_commission_baseline")
+    revisions = setting.get("bank_commission_revisions")
+    if not isinstance(baseline, dict) or not isinstance(revisions, list) or not revisions:
+        raise ValueError("invalid commission history")
+    last_day = ""
+    for revision in revisions:
+        if not isinstance(revision, dict):
+            raise ValueError("invalid commission revision")
+        day = _canonical_day(revision.get("effective_date"))
+        if day <= last_day:
+            raise ValueError("commission history is not strictly ordered")
+        last_day = day
+    if _commission_policy(revisions[-1], "") != _commission_policy(setting, ""):
+        raise ValueError("commission history does not match current settings")
+    return baseline, revisions
+
+
+def commission_policy_for_day(
+    setting: dict[str, Any] | None, provider: str, report_day: Any,
+) -> dict[str, Any]:
+    """The existing FX policy is intentionally independent of commission history."""
+    if setting is None or not (
+        "bank_commission_baseline" in setting or "bank_commission_revisions" in setting
+    ):
+        return _commission_policy(setting, provider)
+    try:
+        baseline, revisions = _validated_history(setting)
+        day = _canonical_day(report_day)
+        selected = baseline
+        for revision in revisions:
+            if revision["effective_date"] > day:
+                break
+            selected = revision
+        return _commission_policy(selected, provider)
+    except (TypeError, ValueError):
+        return {"bank_commission_pct": None, "apply_bank_commission": None}
+
+
+def commission_history_on_save(
+    previous: dict[str, Any] | None, provider: str, new_policy: dict[str, Any], effective_date: str,
+) -> dict[str, Any]:
+    """Preserve the prior calculator semantics at the first prospective change.
+
+    This does not reconstruct already-lost legacy revisions or change FX.
+    A second change on the same Riyadh business day replaces that day's entry.
+    """
+    day = _canonical_day(effective_date)
+    prior_policy = _commission_policy(previous, provider)
+    new_policy = _commission_policy(new_policy, provider)
+    if previous is not None and (
+        "bank_commission_baseline" in previous or "bank_commission_revisions" in previous
+    ):
+        baseline, revisions = _validated_history(previous)
+        if day < revisions[-1]["effective_date"]:
+            raise ValueError("commission effective date regressed")
+        revisions = [dict(row) for row in revisions]
+    else:
+        baseline, revisions = prior_policy, []
+    if prior_policy != new_policy:
+        revision = {"effective_date": day, **new_policy}
+        if revisions and revisions[-1]["effective_date"] == day:
+            revisions[-1] = revision
+        else:
+            revisions.append(revision)
+    if not revisions:
+        return {}
+    return {"bank_commission_baseline": baseline, "bank_commission_revisions": revisions}
+
+
+async def commission_policy_revision(db: Any, user_id: str) -> str:
+    """Bind financial cards to the owner's complete dated commission policy."""
+    fields = (
+        "mezan_integration_account_id", "provider", "external_account_id", "ad_account_id",
+        "bank_commission_pct", "apply_bank_commission", "bank_commission_baseline",
+        "bank_commission_revisions", "bank_commission_revision_token",
+    )
+    # This read also runs outside the cold-card build timeout, on warm hits.
+    # CSOT bounds Motor's actual socket/getMore work, not only its waiter.
+    with pymongo.timeout(3):
+        cursor = db[COLLECTION].find(
+            {"user_id": user_id, "provider": {"$in": list(ADVERTISING_PROVIDERS)}},
+            {"_id": 0, **dict.fromkeys(fields, 1)},
+        )
+        if hasattr(cursor, "max_time_ms"):
+            cursor = cursor.max_time_ms(3000)
+        if hasattr(cursor, "to_list"):
+            rows = await cursor.to_list(length=501)
+        else:
+            rows = []
+            async for row in cursor:
+                rows.append(row)
+                if len(rows) > 500:
+                    break
+    if len(rows) > 500:
+        raise ValueError("commission revision read exceeds bound")
+    # Preserve multiplicity while ignoring cursor order and unrelated save/FX
+    # metadata. A truncated or non-JSON policy must not certify a warm card.
+    encoded = sorted(json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                     for row in rows)
+    return sha256(json.dumps(encoded, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 class AccountCostSettingsInput(BaseModel):
@@ -237,11 +360,33 @@ async def save_account_cost_settings(
         "source_mode": "mezan2_ad_account_cost_settings_v1",
         "updated_at": now_iso,
     }
-    await db[COLLECTION].update_one(
-        {"user_id": user_id, "mezan_integration_account_id": mezan_integration_account_id},
-        {"$set": document, "$setOnInsert": {"created_at": now_iso}},
-        upsert=True,
-    )
+    identity_query = {"user_id": user_id, "mezan_integration_account_id": mezan_integration_account_id}
+    previous = await db[COLLECTION].find_one(identity_query, {"_id": 0})
+    day = datetime.fromisoformat(now_iso).astimezone(ZoneInfo("Asia/Riyadh")).date().isoformat()
+    try:
+        document.update(commission_history_on_save(previous, str(account.get("provider")), document, day))
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=409, detail="Invalid existing bank commission history")
+    # A same-day A -> B -> A changes the read fence even when its final dated
+    # policy is identical. Unchanged resaves retain the prior token in storage.
+    provider = str(account.get("provider"))
+    if _commission_policy(previous, provider) != _commission_policy(document, provider):
+        document["bank_commission_revision_token"] = uuid4().hex
+    # A concurrent save must not overwrite an earlier commission revision.
+    cas = {
+        **identity_query,
+        "updated_at": previous["updated_at"] if previous and "updated_at" in previous else {"$exists": False},
+    }
+    try:
+        result = await db[COLLECTION].update_one(
+            cas,
+            {"$set": document, "$setOnInsert": {"created_at": now_iso}},
+            upsert=previous is None,
+        )
+    except DuplicateKeyError:
+        raise HTTPException(status_code=409, detail="Account cost settings changed; reload before saving")
+    if previous is not None and result.matched_count != 1:
+        raise HTTPException(status_code=409, detail="Account cost settings changed; reload before saving")
     return _effective_item(
         {**account, "external_account_id": external_id},
         document,

@@ -210,3 +210,66 @@ test("weekly coverage cannot turn an incomplete total into an estimated profit",
     expect(hero.textContent).not.toContain("متوسط أسبوعي");
     expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
 });
+
+function renderKnownFeeSubtotal(changes = {}) {
+    const totals = { payment_fees_complete: true, total_payment_fees_complete: false,
+        total_payment_fees: 12, ad_bank_commission_fees: null, net_profit: 838, ...changes };
+    renderTotals(totals, [{ key: "card", name: "بطاقة", orders_count: 1,
+        total_sales: 1000, fee_amount: totals.total_payment_fees }]);
+}
+
+test("bank-only unknown coverage displays the known subtotal and authoritative profit", () => {
+    renderKnownFeeSubtotal();
+    const fee = container.querySelector('[data-testid="advanced-profit-row-payment"]');
+    expect(fee.textContent).toContain("12.00");
+    expect(fee.textContent).toContain("الرسوم المثبتة");
+    expect(fee.textContent).toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("838.00");
+    expect(container.querySelector('[data-testid="advanced-profit-payment-fees-incomplete-hint"]').textContent)
+        .not.toContain("لم يُحسم صافي الربح");
+    act(() => fee.click());
+    const last = container.querySelector('[data-testid="advanced-profit-payment-details"] tbody tr:last-child');
+    expect(last.textContent).toContain("المجموع المثبت");
+    expect(last.textContent).toContain("12.00");
+    expect(last.textContent).toContain("غير مكتمل");
+});
+
+test("unknown ad spend preserves known fees and withholds final profit", () => {
+    renderKnownFeeSubtotal({ total_ads_cost: null, ads_spend_amount_available: false, net_profit: null });
+    expect(container.querySelector('[data-testid="advanced-profit-row-payment"]').textContent).toContain("12.00");
+    expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
+});
+
+test("unknown order fees remain a profit blocker with incomplete ad bank coverage", () => {
+    renderKnownFeeSubtotal({ payment_fees_complete: false, total_payment_fees: null, net_profit: 838 });
+    expect(container.querySelector('[data-testid="advanced-profit-row-payment"]').textContent).toContain("غير مكتمل");
+    const hero = container.querySelector('[data-testid="advanced-profit-net-hero"]');
+    expect(hero.textContent).toContain("غير مكتمل");
+    expect(hero.textContent).not.toContain("838.00");
+});
+
+test.each([false, true])("explicit null server net never becomes a client calculation with full bank coverage %s", (complete) => {
+    renderKnownFeeSubtotal({ total_payment_fees_complete: complete,
+        ad_bank_commission_fees: complete ? 0 : null, net_profit: null });
+    const hero = container.querySelector('[data-testid="advanced-profit-net-hero"]');
+    expect(hero.textContent).not.toContain("838.00");
+    expect(hero.textContent).not.toContain("830.00");
+    expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
+});
+
+test("complete confirmed zero fees and zero profit stay numeric", () => {
+    renderKnownFeeSubtotal({ total_payment_fees_complete: true, total_payment_fees: 0,
+        ad_bank_commission_fees: 0, net_profit: 0 });
+    const fee = container.querySelector('[data-testid="advanced-profit-row-payment"]');
+    expect(fee.textContent).toContain("0.00");
+    expect(fee.textContent).not.toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("0.00");
+});
+
+test.each(["product_cost_complete", "sales_currency_conversion_complete", "financial_cohort_complete",
+    "ads_spend_amount_available"])("partial bank coverage cannot bypass %s", (field) => {
+    renderKnownFeeSubtotal({ [field]: false });
+    expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).not.toContain("838.00");
+    expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
+});

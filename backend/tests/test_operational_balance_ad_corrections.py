@@ -133,10 +133,24 @@ def native_context(spend="24.56", *, platform="meta", currency="SAR", timezone_n
     proof = {"version": 1, "complete": True, "complete_response": True, "explicit_spend_present": True,
         "account_id": "synthetic-external", "business_date": DAY, "timezone": timezone_name, "currency": currency,
         "spend_native": spend, "observed_at": STAMP, "zero_confirmed": spend == "0", **(proof_changes or {})}
+    if platform == "tiktok":
+        from integrations_control_center.ad_daily_close_proof import close_proof, tiktok_evidence
+        evidence = tiktok_evidence({
+            "list": [{"metrics": {"spend": spend}, "dimensions": {"advertiser_id": "synthetic-external"}}],
+            "page_info": {"page": 1, "total_page": 1, "total_number": 1},
+        }, "synthetic-external")
+        proof = close_proof(account_id="synthetic-external", business_date=DAY,
+            timezone=timezone_name, currency=currency, observed_at=STAMP,
+            source_mode="tiktok_marketing_reporting_v2", **evidence)
+        # Preserve deliberately malformed overrides after building native evidence.
+        proof.pop("fingerprint")
+        proof.update(proof_changes or {})
     proof["fingerprint"] = sha256(json.dumps(proof, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
     row = {"_id": "synthetic-source", "user_id": OWNER, "provider": provider, "ad_account_id": "synthetic-external",
         "date": DAY, "spend_native": spend, "currency_native": currency, "account_timezone": timezone_name,
         "observed_at": STAMP, "source_close_proof": proof, **(source_changes or {})}
+    if platform == "tiktok":
+        row = {"source_mode": "tiktok_marketing_reporting_v2", **row}
     if platform == "snapchat":
         row = {"_id": "synthetic-source", "user_id": OWNER, "provider": provider, "ad_account_id": "synthetic-external",
             "report_date": DAY, "base_spend_native": spend, "currency": currency, "projection_timezone": timezone_name,

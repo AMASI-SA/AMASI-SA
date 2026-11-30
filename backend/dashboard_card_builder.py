@@ -2,8 +2,10 @@
 from datetime import date
 import asyncio
 from fastapi import HTTPException
+from pymongo.errors import PyMongoError
 
 import dashboard_v2_routes as dashboard
+from ads_manager.account_cost_settings import commission_policy_revision
 
 CARD_TTLS = {"executive": 60, "top-products": 1800, "period-summary": 18000}
 
@@ -59,6 +61,8 @@ async def prepare_dashboard_card(db, *, owner_id, section, from_date=None, to_da
             calculation_fee_context = {**fee_context, "weekly_fee_source_state": source_state}
             weekly_fee_revision = weekly_fee_source_revision(source_state)
 
+    commission_revision = await _commission_revision(db, user_id, section)
+
     def filter_key(value: str | None) -> tuple[str, ...]:
         return tuple(sorted({part.strip().casefold() for part in (value or "").split(",") if part.strip()}))
 
@@ -73,6 +77,7 @@ async def prepare_dashboard_card(db, *, owner_id, section, from_date=None, to_da
         dashboard.payment_settings_revision(settings) if section == "executive" else None,
         dashboard.fee_setup_revision(fee_context) if section == "executive" else None,
         weekly_fee_revision,
+        commission_revision,
     )
     filters = {
         "from_date": from_date, "to_date": to_date,
@@ -82,11 +87,37 @@ async def prepare_dashboard_card(db, *, owner_id, section, from_date=None, to_da
 
     return {"key": key, "filters": filters, "settings": settings,
             "fee_context": fee_context, "calculation_fee_context": calculation_fee_context,
-            "today": today}
+            "commission_revision": commission_revision, "today": today}
+
+
+async def _commission_revision(db, owner_id, section):
+    if section == "top-products":
+        return None
+    try:
+        return await commission_policy_revision(db, owner_id)
+    except (TypeError, ValueError, PyMongoError) as exc:
+        if isinstance(exc, PyMongoError) and not exc.timeout:
+            raise
+        raise HTTPException(503, detail={
+            "code": "commission_policy_revision_unavailable", "retryable": True, "data_complete": False,
+        }) from exc
+
+
+async def check_commission_revision(db, owner_id, section, binding):
+    if await _commission_revision(db, str(owner_id), section) != binding.get("commission_revision"):
+        raise HTTPException(409, detail={"code": "read_source_changed"})
 
 
 async def build_dashboard_card(db, legacy_dashboard, *, owner_id, section, binding, read_only=True):
     """Return the existing financial response; callers own authorization and scheduling."""
+    await check_commission_revision(db, owner_id, section, binding)
+    result = await _build_dashboard_card(db, legacy_dashboard, owner_id=owner_id,
+                                        section=section, binding=binding, read_only=read_only)
+    await check_commission_revision(db, owner_id, section, binding)
+    return result
+
+
+async def _build_dashboard_card(db, legacy_dashboard, *, owner_id, section, binding, read_only):
     user_id = str(owner_id)
     filters, settings, fee_context, today = (binding[name] for name in ("filters", "settings", "fee_context", "today"))
     from_date, to_date = filters.get("from_date"), filters.get("to_date")
