@@ -42,7 +42,7 @@ TYPE_KEY = re.compile(r"[a-z][a-z0-9_]{1,31}\Z", re.ASCII)
 KEY_ID = re.compile(r"[A-Za-z0-9_-]{1,64}\Z", re.ASCII)
 SNAPSHOT_ID = re.compile(r"[0-9]{3}-[a-f0-9]{32}\Z", re.ASCII)
 HEX = re.compile(r"[a-f0-9]{64}\Z", re.ASCII)
-BASE64 = re.compile(r"[A-Za-z0-9_-]+\Z", re.ASCII)
+BASE64_ALPHABET = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
 AUDIENCES = frozenset({"men", "women", "children", "unisex", "unspecified"})
 PUBLIC_PRODUCT_FIELDS = frozenset({
     "source", "source_fetched_at", "product_id", "name", "url", "sku",
@@ -255,7 +255,11 @@ class CatalogPager:
 
     @classmethod
     def _decode(cls, text: str) -> bytes:
-        _require(BASE64.fullmatch(text), "catalog_cursor_invalid")
+        # Validate each bounded segment without a backtracking regex. Keep the
+        # bound here as well as at the complete authenticated-cursor boundary.
+        _require(type(text) is str and 0 < len(text) <= MAX_CURSOR_BYTES
+                 and all(char in BASE64_ALPHABET for char in text),
+                 "catalog_cursor_invalid")
         try:
             raw = base64.b64decode(text + "=" * (-len(text) % 4), altchars=b"-_", validate=True)
         except (ValueError, TypeError):

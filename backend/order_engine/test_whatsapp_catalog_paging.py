@@ -383,6 +383,31 @@ class CatalogPagingTests(unittest.IsolatedAsyncioTestCase):
                       self.signed_cursor(cursor, {"o": -1}), "private." + PRIVATE):
             await self.error(self.read(value), "catalog_cursor_invalid", 400)
 
+    def test_decoder_rejects_oversized_and_non_url_segments_before_base64(self):
+        for value in ("-" * (paging.MAX_CURSOR_BYTES + 4),
+                      "_" * (paging.MAX_CURSOR_BYTES + 4),
+                      "-" * (paging.MAX_CURSOR_BYTES - 1) + "!",
+                      "", "-_8=", "+/8", "-_8\n", "فروة"):
+            with self.subTest(value_length=len(value)):
+                with patch.object(paging.base64, "b64decode", side_effect=AssertionError(
+                        "invalid_segment_reached_decoder")) as decode:
+                    with self.assertRaises(paging.CatalogPageError) as caught:
+                        self.pager._decode(value)
+                self.assertEqual(caught.exception.code, "catalog_cursor_invalid")
+                decode.assert_not_called()
+
+    def test_decoder_keeps_bounded_url_alphabet_and_canonical_encoding(self):
+        self.assertEqual(self.pager._decode("-_8"), b"\xfb\xff")
+        self.assertEqual(self.pager._decode("-" * paging.MAX_CURSOR_BYTES),
+                         b"\xfb\xef\xbe" * (paging.MAX_CURSOR_BYTES // 4))
+        self.assertEqual(self.pager._decode("_" * paging.MAX_CURSOR_BYTES),
+                         b"\xff" * (paging.MAX_CURSOR_BYTES * 3 // 4))
+        for value in ("-_9", "A"):
+            with self.subTest(value=value):
+                with self.assertRaises(paging.CatalogPageError) as caught:
+                    self.pager._decode(value)
+                self.assertEqual(caught.exception.code, "catalog_cursor_invalid")
+
     async def test_other_owner_category_type_audience_or_key_cannot_use_cursor(self):
         cursor = (await self.read())["paging"]["next_cursor"]
         before_reads = self.db.collection.reads
