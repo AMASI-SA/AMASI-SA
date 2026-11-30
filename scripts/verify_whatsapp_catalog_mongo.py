@@ -40,7 +40,7 @@ def main():
         suite = unittest.defaultTestLoader.loadTestsFromName(
             "backend.order_engine.test_whatsapp_catalog_mongo")
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if result.wasSuccessful() and not result.skipped and result.testsRun == 5:
+    if result.wasSuccessful() and not result.skipped and result.testsRun == 6:
         print("WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS")
         return 0
     return 1

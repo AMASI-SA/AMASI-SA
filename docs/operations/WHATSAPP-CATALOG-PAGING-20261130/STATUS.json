@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-catalog-paging-20261130",
   "source_base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
-  "phase": "candidate_producer_verified_creation_data_and_consumer_blocked",
+  "phase": "semantic_candidate_producer_locally_verified_remote_ci_pending",
   "production_changed": false,
   "endpoint_implemented": true,
   "endpoint_mounted": false,
@@ -13,22 +13,31 @@
     "backend/order_engine/whatsapp_catalog_source_readiness.py",
     "backend/order_engine/whatsapp_catalog_paging.py",
     "backend/order_engine/whatsapp_catalog_scope.py",
-    "backend/order_engine/whatsapp_catalog_route.py"
+    "backend/order_engine/whatsapp_catalog_route.py",
+    "backend/order_engine/whatsapp_catalog_discovery.py",
+    "backend/order_engine/whatsapp_stage_service_auth.py"
   ],
   "consumer_source_sha": "c71bb9154161cf44c91ad27695273b7b16afef5d",
   "tests": {
-    "state": "passed",
+    "state": "local_focused_passed_remote_pending",
     "command": "python -B scripts/verify_whatsapp_catalog.py",
     "exit_code": 0,
-    "passed": 86,
+    "passed": 111,
     "skipped": 0,
+    "new_discovery_tests": 25,
+    "legacy_and_previous_tests": 86,
     "source_readiness_exit_code": 2,
     "source_readiness_exit_expected": true,
     "source_complete": true,
     "category_scope_valid": true,
-    "ordering_ready": false,
+    "strict_chronological_ordering_ready": false,
+    "source_order_mode_requires_creation_dates": false,
+    "sales_only_requires_creation_dates": false,
     "model_or_whatsapp_e2e": "not_run",
     "remote_ci": {
+      "state": "pending_new_exact_source"
+    },
+    "historical_remote_ci": {
       "state": "passed",
       "source_git_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
       "run_id": 46460796373,
@@ -38,19 +47,18 @@
     },
     "real_mongo": {
       "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
-      "tests_authored": 5,
+      "tests_authored": 6,
       "local_state": "not_run_no_mongo_service",
       "syntax_checked": true,
-      "remote_state": "passed",
-      "remote_passed": 5,
-      "remote_skipped": 0,
-      "remote_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996147234"
-    }
+      "remote_state": "pending_new_exact_source"
+    },
+    "proposed_consumer_cases": 43,
+    "executed_consumer_cases": 0
   },
   "blockers": [
-    "No verified original creation dates in all 40 observed mens category rows; no substitute from update/import/pin time or ID. Ordered pages fail with 409 catalog_order_evidence_missing.",
-    "Bot owner must adopt new schemas, semantic category/type/audience scope, retain unused candidates, remember all displayed IDs, and implement protected five-image delivery. c71 remains unchanged.",
-    "Live signed producer acceptance, model/native-image/paired consumer acceptance and governed release gates remain unexecuted."
+    "Original creation dates absent from all 40 audited rows. Only newest_then_bestselling_v1 requires those dates; source_catalog_order_v1 and bestselling_v1 are separate modes, with no silent or claimed chronological fallback.",
+    "Other bot conversation must adopt search_candidates and model-led interpretation, trusted product URL direct reads, visual matching beyond first five, retained pending candidates, complete displayed-ID history, and guarded native image batches. Bot source unchanged here.",
+    "Exact-source Linux and isolated-Mongo CI for this new revision pending; live signed producer, complete-store latency/coverage, model/native-image and paired consumer acceptance not run. Governed publication and activation remain pending."
   ],
   "preserved": [
     "Existing catalog search/product v1",
@@ -60,19 +68,40 @@
     "CSA operator pack #174",
     "Mezan release #2206 and Release Guard v5"
   ],
-  "next_safe_action": "Obtain public-safe original creation timestamp provenance and complete coverage for the current category universe before live ordered activation. Bot conversation may adopt the documented candidate schemas and implement semantic scope, complete displayed-ID history, retained pending candidates, and protected five-image delivery; then paired/live acceptance and Release Guard v5 publication remain required. Do not repeat existing releases or change production on this evidence alone.",
+  "next_safe_action": "Publish this candidate to the existing Draft PR2229 and run exact-source Linux/isolated-Mongo CI. After verified readback, hand off documented search_candidates/direct-product/visual-continuation contracts to the bot owner, then bounded live/paired/model/image acceptance and Release Guard v5 gates. Do not repeat prior releases or claim live adoption.",
   "source_audit_tool_implemented": true,
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2229",
-  "last_verified_remote_checkpoint": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
+  "last_verified_remote_checkpoint": "a7b94b7ad4bedbe42263b6a68488fde0e2bda31b",
   "new_actions_wired_in_candidate_source": true,
   "production_deployed": false,
   "consumer_adopted": false,
   "runtime_file_sha256": {
     "backend/order_engine/whatsapp_catalog_source_readiness.py": "606b8c783c5c583f84e3b4a2d69d55639513175ae24b63562253d5aa984c2deb",
-    "backend/order_engine/whatsapp_catalog_paging.py": "d67ce7b8b9f58fc48d9a51fe5455b92b24d207b9c410cf01e337d87497c8a5ea",
+    "backend/order_engine/whatsapp_catalog_paging.py": "60d0e5e5b94a3bf59437419100b8dab2167be0a2da5c4edeb74fa6dce0366425",
     "backend/order_engine/whatsapp_catalog_scope.py": "6d00bb915af357e124d9d63ded6e6740d0a7e0c85f2079fa3860614ff7b3c501",
-    "backend/order_engine/whatsapp_catalog_route.py": "1465cc3277b647e257d29f2542654639152038386ab975c1395cf1e22b3c2725"
+    "backend/order_engine/whatsapp_catalog_route.py": "c8b3be65d0f141f24adbac454a2e70ea9cc1c229c2f767886fe59deded7d43c3",
+    "backend/order_engine/whatsapp_catalog_discovery.py": "939315d2ba2cd4e914aae3241c961009b5dcec24610808639803c74ce4b77c86",
+    "backend/order_engine/whatsapp_stage_service_auth.py": "2b92499cafb8762e3852934682cf34ddd782844fb6246c0a2e91fc55d0fa8a43"
   },
   "mount_note": "New actions are wired and tested in a minimal candidate FastAPI app; no live deployment/mount was performed.",
-  "verified_runtime_source_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea"
+  "verified_runtime_source_sha": null,
+  "discovery_contract": {
+    "action": "search_candidates",
+    "category_required": false,
+    "free_intent": true,
+    "literal_keyword_filter": false,
+    "producer_verifies_semantic_match": false,
+    "modes": [
+      "source_catalog_order_v1",
+      "bestselling_v1",
+      "newest_then_bestselling_v1"
+    ],
+    "five_is_candidate_batch_not_search_universe": true,
+    "direct_product_action_works_outside_first_five": true,
+    "image_recognition_implemented_here": false,
+    "catalog_wire_limit_bytes": 4096,
+    "all_order_wire_limits_bytes": 2048,
+    "category_name_requires_explicit_active_status": true,
+    "known_hidden_categories_omitted": true
+  }
 }

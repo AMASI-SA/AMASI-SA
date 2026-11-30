@@ -20,6 +20,7 @@ import uuid
 from motor.motor_asyncio import AsyncIOMotorClient
 
 from backend.order_engine import whatsapp_catalog_paging as paging
+from backend.order_engine.whatsapp_catalog_discovery import CatalogDiscoveryPager, SNAPSHOT_SCHEMA as DISCOVERY_SCHEMA
 from backend.order_engine.whatsapp_catalog_route import public_salla_product
 
 
@@ -49,7 +50,8 @@ def template(now, *, owner=OWNER):
 class SyntheticSource:
     """Exact GET allowlist; returns full public product inputs to the real projector."""
 
-    def __init__(self):
+    def __init__(self, *, scoped=True):
+        self.scoped = scoped
         self.calls = []
         self.rows = []
         for number in range(1, 13):
@@ -73,14 +75,16 @@ class SyntheticSource:
 
     async def __call__(self, url):
         self.calls.append(url)
-        if url == "/categories/" + CATEGORY:
+        if self.scoped and url == "/categories/" + CATEGORY:
             return {"status": 200, "success": True, "data": {
                 "id": int(CATEGORY), "name": "قسم اصطناعي", "status": "active", "parent_id": None,
             }}
         parsed = urlsplit(url)
         if parsed.path == "/products":
-            if parse_qs(parsed.query) != {
-                    "page": ["1"], "per_page": ["50"], "category": [CATEGORY], "status": ["sale"]}:
+            expected = {"page": ["1"], "per_page": ["50"], "status": ["sale"]}
+            if self.scoped:
+                expected["category"] = [CATEGORY]
+            if parse_qs(parsed.query) != expected:
                 raise AssertionError("unexpected_synthetic_product_query")
             return {"status": 200, "success": True, "data": copy.deepcopy(self.rows),
                     "pagination": {"count": 12, "total": 12, "perPage": 50,
@@ -242,6 +246,51 @@ class RealMongoCatalogTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.db[paging.COLLECTION].count_documents({}), 1)
         self.assertNotIn("SYNTHETIC_PRIVATE", json.dumps([*pages, replay], ensure_ascii=False))
         self.assertEqual(sum(url.startswith("/products?") for url in source.calls), 1)
+
+    async def test_discovery_null_category_survives_new_reader_and_shares_bounded_store(self):
+        source = SyntheticSource(scoped=False)
+        for row in [*source.rows, *source.details.values()]:
+            row.pop("created_at")
+            row.pop("sold_quantity")
+            row.pop("categories")
+        intent = "هدية شتوية للوالد synthetic-intent-not-stored"
+        payload = {"action": "search_candidates", "scope": {"kind": "catalog"},
+                   "intent": intent, "order": "source_catalog_order_v1", "cursor": None}
+
+        async def discover(cursor=None):
+            # Every call has a fresh reader/repository, so continuation must use
+            # actual persisted Mongo metadata rather than instance-local state.
+            reader = CatalogDiscoveryPager(self.db, OWNER, KEYS, lambda: self.clock)
+            return await reader.read({**payload, "cursor": cursor}, key_id=KEY_ID,
+                                     read_source=source, project_product=public_salla_product)
+
+        first = await discover()
+        stored = await self.db[paging.COLLECTION].find_one({"snapshot_id": first["paging"]["snapshot_id"]})
+        self.assertEqual(set(stored), paging.SNAPSHOT_FIELDS)
+        self.assertEqual(stored["schema"], DISCOVERY_SCHEMA)
+        self.assertIsNone(stored["category_id"])
+        self.assertIsNone(stored["category_name"])
+        self.assertEqual(stored["expires_at"], datetime.fromtimestamp(self.clock + 900, timezone.utc))
+        self.assertNotIn(intent, json.dumps(stored, ensure_ascii=False, default=str))
+        self.assertNotIn("SYNTHETIC_PRIVATE", json.dumps(stored, default=str))
+        second = await discover(first["paging"]["next_cursor"])
+        last = await discover(second["paging"]["next_cursor"])
+        pages = (first, second, last)
+        self.assertEqual([len(page["candidates"]) for page in pages], [5, 5, 2])
+        self.assertEqual([row["product"]["product_id"] for page in pages for row in page["candidates"]],
+                         [str(number) for number in range(900000001, 900000013)])
+        self.assertTrue(last["paging"]["exhausted"])
+        self.assertIsNone(last["paging"]["next_cursor"])
+        self.assertTrue(all(row["categories"] == [] for page in pages for row in page["candidates"]))
+        before = len(source.calls)
+        with self.assertRaises(paging.CatalogPageError) as incompatible:
+            await self.read(self.pager(), source, first["paging"]["next_cursor"])
+        self.assertEqual(incompatible.exception.code, "catalog_cursor_scope_mismatch")
+        self.assertEqual(len(source.calls), before)
+        await self.read(self.pager(), SyntheticSource())
+        self.assertEqual(await self.db[paging.COLLECTION].count_documents({}), 2)
+        self.assertEqual({row["schema"] async for row in self.db[paging.COLLECTION].find({})},
+                         {DISCOVERY_SCHEMA, paging.SNAPSHOT_SCHEMA})
 
 
 if __name__ == "__main__":

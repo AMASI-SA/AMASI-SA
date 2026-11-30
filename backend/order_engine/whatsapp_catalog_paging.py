@@ -200,6 +200,8 @@ class MongoSnapshotRepository:
 
 
 class CatalogPager:
+    snapshot_schema = SNAPSHOT_SCHEMA
+
     def __init__(self, db, owner_id: str, active_keys, now_fn, *, repository=None):
         self.db = db
         self.owner_id = owner_id
@@ -301,7 +303,7 @@ class CatalogPager:
     def _snapshot(self, document, scope, scope_hash, *, snapshot_id=None):
         _require(document is not None, "catalog_snapshot_missing")
         _require(type(document) is dict and set(document) == SNAPSHOT_FIELDS
-                 and document.get("schema") == SNAPSHOT_SCHEMA
+                 and document.get("schema") == self.snapshot_schema
                  and document.get("owner_id") == self.owner_id
                  and document.get("scope_hash") == scope_hash
                  and document.get("category_id") == scope["category_id"],
@@ -310,10 +312,16 @@ class CatalogPager:
         slot = _slot(sid)
         _require(document["_id"] == _slot_key(self.owner_id, slot)
                  and (snapshot_id is None or sid == snapshot_id), "catalog_snapshot_missing")
-        try:
-            name = label(document["category_name"])
-        except InvalidProduct:
-            raise CatalogPageError("catalog_snapshot_unavailable") from None
+        if scope["category_id"] is None:
+            # Only the explicit catalog-discovery action accepts no category.
+            # Historical search_page validation still requires an exact ID.
+            _require(document["category_name"] is None, "catalog_snapshot_unavailable")
+            name = ""
+        else:
+            try:
+                name = label(document["category_name"])
+            except InvalidProduct:
+                raise CatalogPageError("catalog_snapshot_unavailable") from None
         identifiers = document["ranked_ids"]
         ranked_at = document["ranked_at"]
         expiry = document["expires_at"]
@@ -414,9 +422,12 @@ class CatalogPager:
                      and claims["o"] < len(document["ranked_ids"]), "catalog_cursor_invalid")
             # Rank membership is stable, but a category can become hidden or
             # be renamed. Do not claim current verification from old metadata.
-            information = validate_category(await self._source(
-                read_source, "/categories/" + scope["category_id"]), scope["category_id"])
-            category_name = information["category_name"]
+            if scope["category_id"] is None:
+                category_name = None
+            else:
+                information = validate_category(await self._source(
+                    read_source, "/categories/" + scope["category_id"]), scope["category_id"])
+                category_name = information["category_name"]
             position = claims["o"]
         identifiers = document["ranked_ids"]
         products = []
@@ -433,7 +444,7 @@ class CatalogPager:
             _require(actual_id == identifier, "catalog_source_incomplete")
             reads += 1
             position += 1
-            if not product_in_category(row, scope["category_id"]):
+            if scope["category_id"] is not None and not product_in_category(row, scope["category_id"]):
                 continue
             _require(row.get("status") in ("sale", "out", "hidden"), "catalog_source_incomplete")
             if row["status"] != "sale":
@@ -466,7 +477,8 @@ class CatalogPager:
         response = {"schema": SCHEMA, "source_checked_at_utc": _utc(now),
                     "products": products, "quote_required": True,
                     "scope": {**scope, "category_name": category_name,
-                              "category_verified": True, "type_match_required": True},
+                              "category_verified": scope["category_id"] is not None,
+                              "type_match_required": True},
                     "paging": {"order": "newest_then_bestselling_v1",
                                "snapshot_id": document["snapshot_id"],
                                "ranked_at_utc": _utc(document["ranked_at"]), "source_complete": True,

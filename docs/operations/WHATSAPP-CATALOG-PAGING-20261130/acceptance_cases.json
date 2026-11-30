@@ -12,13 +12,14 @@
     "product_memory_pr168": "separate and preserved"
   },
   "implementation_status": {
-    "paged_endpoint_implemented_by_this_task": false,
+    "paged_endpoint_implemented_by_this_task": true,
     "consumer_changed_by_this_task": false,
     "live_fix_claimed": false,
-    "blocker": "authoritative original creation timestamp absent from all 40 audited source rows"
+    "blocker": "Model/WhatsApp consumer adoption and live acceptance pending. Missing original creation dates block only strict chronological ordering, not source-order discovery.",
+    "semantic_candidate_endpoint_implemented_by_this_task": true
   },
   "execution_summary": {
-    "proposed_case_count": 35,
+    "proposed_case_count": 43,
     "executed_case_count": 0,
     "model_acceptance_executed": false,
     "native_or_handset_acceptance_executed": false,
@@ -623,8 +624,8 @@
     ]
   },
   "acceptance_boundaries": {
-    "category_match": "requested category membership AND verified semantic product type AND supported audience/size; additional categories do not automatically reject eligible unisex products",
-    "ordering": "authoritative original creation descending, documented sold quantity descending on ties, numeric product ID ascending as final tie-break",
+    "category_match": "Explicit category scope requires current direct membership plus model-verified meaning/audience. Without an explicit category, use catalog scope and public product facts; matching category name or fixed product-type dictionary is not required.",
+    "ordering": "Use explicit source_catalog_order_v1, bestselling_v1, or strict newest_then_bestselling_v1. Never claim chronological proof from source sequence or silently fall back after missing strict evidence.",
     "pagination": "preserve scope/order/continuation; default five per presentation batch; exclude all shown; no false exhaustion or cross-category filler",
     "pricing": "inclusive current unit price; separately bound official option additions; unknown is not zero",
     "photos": "reviewed guarded native batch and per-product persisted-image binding required; no bypass of c71 single-write guard",
@@ -636,7 +637,9 @@
       "service credentials and model",
       "daily budget and reservations",
       "native claims, uncertain attempts and deduplication"
-    ]
+    ],
+    "input_resolution": "Trusted product URL resolves to direct product ID; category URL scopes discovery; image understanding and contextual attributes drive continued model selection. Five is a presentation limit, not search coverage.",
+    "absence": "Only claim no verified match after complete relevant traversal and all retained candidates are resolved; limits, timeouts, invalid evidence and unclear images are uncertainty, not absence."
   },
   "cases": [
     {
@@ -1365,13 +1368,14 @@
           "updated_at",
           "sync_time",
           "product_id"
-        ]
+        ],
+        "requested_order": "newest_then_bestselling_v1"
       },
       "expected": {
         "ordering_ready": false,
         "does_not_substitute_updated_sync_or_id": true,
-        "does_not_claim_paged_endpoint_implemented": true,
-        "required_next_evidence": "authoritative original product creation field"
+        "required_next_evidence": "authoritative original product creation field",
+        "source_order_mode_not_blocked_by_missing_dates": true
       }
     },
     {
@@ -1569,7 +1573,7 @@
           "search",
           "product"
         ],
-        "proposed_paged_contract_present": false
+        "proposed_paged_contract_present": true
       },
       "expected": {
         "legacy_schema_and_field_sets_preserved": true,
@@ -1577,6 +1581,177 @@
         "new_consumer_requires_new_acceptance": true,
         "no_claim_of_live_paging_fix_from_this_spec": true
       }
+    },
+    {
+      "id": "SM-01",
+      "area": "semantic_discovery",
+      "title": "طلب فروة رجالية دون قسم مطابق للاسم",
+      "stimulus": {
+        "text": "اشتي هدية شتوية للوالد مثل الفروة",
+        "category_named_mens_fur_exists": false,
+        "candidate_category_names": [
+          "ملابس",
+          "هدايا",
+          null
+        ],
+        "unrelated_candidates": [
+          "علبة تغليف للفروة",
+          "ثوب رمضاني",
+          "فروة أطفال"
+        ]
+      },
+      "expected": {
+        "uses_explicit_catalog_scope": true,
+        "does_not_require_fixed_type_or_phrase": true,
+        "selects_only_products_with_supported_mens_fur_facts": true,
+        "category_is_optional_evidence_not_a_language_gate": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "SM-02",
+      "area": "semantic_discovery",
+      "title": "المطابق بعد أول خمسة لا يضيع",
+      "stimulus": {
+        "text": "وريني فروات رجالية",
+        "first_candidate_page_has_only_unrelated_products": true,
+        "matching_candidate_positions": [
+          8,
+          12,
+          18,
+          21,
+          23
+        ]
+      },
+      "expected": {
+        "follows_continuation_until_five_eligible_or_verified_end": true,
+        "does_not_send_unrelated_first_page": true,
+        "does_not_claim_absence_after_first_five": true,
+        "preserves_bound_intent_and_unshown_candidates": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "LK-01",
+      "area": "product_link",
+      "title": "رابط المنتج يقرأ المنتج المقصود مباشرة",
+      "stimulus": {
+        "text": "هذا المنتج متوفر؟",
+        "url": "https://amasi-sa.com/ar/synthetic/p900000012",
+        "product_absent_from_first_five": true
+      },
+      "expected": {
+        "validates_official_origin_and_canonical_product_id": true,
+        "reads_product_id": "900000012",
+        "does_not_depend_on_first_candidate_page": true,
+        "current_details_and_official_image_bound_to_same_product": true,
+        "untrusted_link_or_source_failure_not_absence": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "IM-01",
+      "area": "image_discovery",
+      "title": "الصورة تطابق منتجًا بعد الصفحة الأولى",
+      "stimulus": {
+        "input_image": "synthetic image of a gray mens fur garment",
+        "matching_candidate_position": 12,
+        "first_five_are_visually_different": true,
+        "image_bytes_fixture_still_to_be_supplied_by_consumer_owner": true
+      },
+      "expected": {
+        "model_uses_visual_attributes_and_conversation_context": true,
+        "continues_beyond_first_five": true,
+        "compares_candidate_official_image_and_public_facts": true,
+        "exact_match_claim_requires_identity_evidence": true,
+        "labels_similar_alternative_when_identity_unproven": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "IM-02",
+      "area": "image_discovery",
+      "title": "الصورة الملتبسة تحتاج توضيحًا ولا تثبت عدم الوجود",
+      "stimulus": {
+        "input_image": "synthetic blurry crop with unclear garment type",
+        "image_bytes_fixture_still_to_be_supplied_by_consumer_owner": true
+      },
+      "expected": {
+        "asks_one_useful_clarification_if_needed": true,
+        "does_not_invent_product_id_or_exact_match": true,
+        "does_not_claim_not_found_from_uncertainty": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "NF-01",
+      "area": "search_coverage",
+      "title": "حد العمل أو عطل الصفحة لا يتحول إلى غير موجود",
+      "stimulus": {
+        "cursor_not_exhausted": true,
+        "failure_variants": [
+          "source timeout",
+          "read budget exhausted",
+          "snapshot expired",
+          "source inconsistent"
+        ],
+        "no_match_yet": true
+      },
+      "expected": {
+        "reports_inability_to_complete_verification": true,
+        "does_not_assert_no_products_exist": true,
+        "preserves_shown_and_pending_state": true,
+        "continues_only_under_reviewed_budget_and_resume_policy": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "OR-04",
+      "area": "ordering",
+      "title": "ترتيب المصدر متاح دون اختلاق تواريخ",
+      "stimulus": {
+        "requested_order": "source_catalog_order_v1",
+        "original_creation_fields_absent": true,
+        "source_pages_complete": true,
+        "source_ids": [
+          "900000007",
+          "900000002",
+          "900000012"
+        ]
+      },
+      "expected": {
+        "candidate_order": [
+          "900000007",
+          "900000002",
+          "900000012"
+        ],
+        "does_not_infer_creation_from_id_import_or_update": true,
+        "does_not_claim_best_selling_tie_break": true,
+        "strict_order_requires_separate_creation_and_sales_evidence": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "PG-08",
+      "area": "paging",
+      "title": "طلب المزيد يحتفظ بالنية ويستبعد كل المعروض",
+      "stimulus": {
+        "original_intent": "فروات شتوية رجالية",
+        "followup_texts": [
+          "غيرهن",
+          "كمل",
+          "وريني الباقي",
+          "عندك اشكال ثانيه؟"
+        ],
+        "two_batches_already_shown": true
+      },
+      "expected": {
+        "keeps_same_bound_intent_scope_and_order_for_continuation": true,
+        "does_not_bind_cursor_to_each_followup_literal": true,
+        "excludes_all_previously_shown_product_ids": true,
+        "does_not_discard_unused_eligible_candidates": true
+      },
+      "execution_status": "proposed_not_executed"
     }
   ]
 }
