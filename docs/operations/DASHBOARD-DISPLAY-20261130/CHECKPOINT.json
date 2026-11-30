@@ -93,8 +93,8 @@
   ],
   "frozen": true,
   "merged": true,
-  "published": null,
-  "publication_lease_held": true,
+  "published": true,
+  "publication_lease_held": false,
   "second_publication_authorized": true,
   "original_release": {
     "deployment": "e1ca7dd",
@@ -119,7 +119,7 @@
     "activity_tab": "المزامنة والأخطاء",
     "activity_limit": "20 displayed mixed-provider rows; no visible error does not certify no error."
   },
-  "next": "Publish once through Emergent, or await the already-started new deployment if the owner has begun it. On the new Deployment Succeeded, use this exact helper/handoff for official verify with actual new ID and timezone-qualified success time. Require verified=true/checks=3/active=false. Do not rerun prepare/prepublish or repeat e1ca7dd.",
+  "next": "Preserve completed deployment7064f4c and its closed lease; do not repeat preparation/publication/verification. Investigate remaining live coverage with read-only evidence and review the separate source-only executive TikTok display correction. Any later release needs a new matching V5 source/intent and publication scope.",
   "draft": false,
   "ready_for_review": true,
   "browser_access": {
@@ -140,7 +140,7 @@
     "recorded_at": "2026-11-30T17:22:08Z"
   },
   "protected_branch_changed": true,
-  "production_runtime_changed_by_this_followup": null,
+  "production_runtime_changed_by_this_followup": true,
   "postmerge_CI": {
     "status": "PASS",
     "observed_at": "2026-11-30 17:33:39 UTC",
@@ -179,18 +179,40 @@
     "evidence_path": "docs/operations/DASHBOARD-DISPLAY-20261130/manual-handoff",
     "actual_Emergent_execution": true,
     "commit": "98897f928abfd9d1bc8c0801b9bb99b7a4382479",
-    "ready_for_actual_inactive_guard_check": true,
+    "ready_for_actual_inactive_guard_check": false,
     "owner_terminal_paths": {
       "helper": "/tmp/mezan-dashboard-2230.M3nAk7/dashboard_2230.sh",
       "handoff": "/tmp/dashboard-2230-bomiiwi9/handoff.json"
-    }
+    },
+    "completed": true
   },
-  "publication_lease_evidence": "Owner-supplied exact-helper final owned-status and ready_to_publish; current actor/time not separately observed",
+  "publication_lease_evidence": "Owner-supplied exact helper official guard verification and final status: verified=true,checks=3,active=false",
   "prepare_prepublish": {
     "ready_to_publish": true,
     "completed_labeled_commands": 39,
     "evidence_file": "PREPARE_PREPUBLISH_OWNER_RECEIPT.json"
   },
-  "publication_success_not_yet_reported": true,
-  "publication_confirmed": false
+  "publication_success_not_yet_reported": false,
+  "publication_confirmed": true,
+  "phase": "published_verified_closed",
+  "publication": {
+    "verified": true,
+    "checks": 3,
+    "active": false,
+    "source_git_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "source_base_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "deployment_git_sha": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "release_id": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+    "protocol_version": 5,
+    "repository": "AMASI-SA/AMASI-SA",
+    "pull_request": 2230,
+    "deployment_id": "7064f4c",
+    "deployment_succeeded_at": "2026-11-30T21:23:00+03:00",
+    "platform_status_evidence": "operator-observed Deployment Succeeded",
+    "verified_at": "2026-11-30T18:48:20.341492+00:00",
+    "handoff": "/tmp/dashboard-2230-bomiiwi9/handoff.json",
+    "evidence_file": "POST_DEPLOYMENT_VERIFY_7064F4C.json",
+    "evidence_attribution": "owner_supplied_actual_Emergent_terminal_output",
+    "independent_receipt_consistency_review": "GO"
+  }
 }

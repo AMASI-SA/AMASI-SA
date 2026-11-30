@@ -1,7 +1,7 @@
 {
   "task": "DASHBOARD-DISPLAY-20261130",
-  "recorded_at": "2026-11-30T18:00:15Z",
-  "phase": "prepared_and_prepublished_awaiting_new_deployment_success",
+  "recorded_at": "2026-11-30T18:55:11Z",
+  "phase": "published_verified_closed",
   "owner_authorization": {
     "instruction": "انشر وادمج",
     "scope": "PR2230 protected merge and one follow-up publication",
@@ -52,17 +52,24 @@
     "ci_handoff_publishes": false
   },
   "guard": {
-    "actual_current_status": "owner-reported helper verified active owned lease at preparation completion",
+    "actual_current_status": "owner-supplied official verify completed and final status inactive",
     "new_lease_created": true,
     "attribution": "owner_supplied_actual_Emergent_terminal_output",
     "actor": null,
     "prepared_at": null,
-    "direct_agent_query": false
+    "direct_agent_query": false,
+    "active": false,
+    "lease_closed": true,
+    "closed_at": "2026-11-30T18:48:20.341492+00:00"
   },
   "platform": {
-    "new_deployment_success_reported": false,
-    "new_deployment_id": null,
-    "verified": false
+    "new_deployment_success_reported": true,
+    "new_deployment_id": "7064f4c",
+    "verified": true,
+    "deployment_succeeded_at": "2026-11-30T21:23:00+03:00",
+    "checks": 3,
+    "verified_at": "2026-11-30T18:48:20.341492+00:00",
+    "platform_status_evidence": "operator-observed Deployment Succeeded"
   },
   "browser_blocker": "Browser runtime unavailable",
   "manual_handoff": {
@@ -76,11 +83,12 @@
     "evidence_path": "docs/operations/DASHBOARD-DISPLAY-20261130/manual-handoff",
     "actual_Emergent_execution": true,
     "commit": "98897f928abfd9d1bc8c0801b9bb99b7a4382479",
-    "ready_for_actual_inactive_guard_check": true,
+    "ready_for_actual_inactive_guard_check": false,
     "owner_terminal_paths": {
       "helper": "/tmp/mezan-dashboard-2230.M3nAk7/dashboard_2230.sh",
       "handoff": "/tmp/dashboard-2230-bomiiwi9/handoff.json"
-    }
+    },
+    "completed": true
   },
   "original_release": {
     "deployment_id": "e1ca7dd",
@@ -89,10 +97,14 @@
     "active": false,
     "will_not_be_repeated": true
   },
-  "next": "Publish once through Emergent, or await the already-started new deployment if the owner has begun it. On the new Deployment Succeeded, use this exact helper/handoff for official verify with actual new ID and timezone-qualified success time. Require verified=true/checks=3/active=false. Do not rerun prepare/prepublish or repeat e1ca7dd.",
+  "next": "Preserve completed deployment7064f4c and its closed lease; do not repeat preparation/publication/verification. Investigate remaining live coverage with read-only evidence and review the separate source-only executive TikTok display correction. Any later release needs a new matching V5 source/intent and publication scope.",
   "prepare_prepublish": {
     "ready_to_publish": true,
     "completed_labeled_commands": 39,
     "evidence_file": "PREPARE_PREPUBLISH_OWNER_RECEIPT.json"
-  }
+  },
+  "publication_complete": true,
+  "production_changed": true,
+  "publication_receipt": "POST_DEPLOYMENT_VERIFY_7064F4C.json",
+  "independent_receipt_consistency_review": "GO"
 }
