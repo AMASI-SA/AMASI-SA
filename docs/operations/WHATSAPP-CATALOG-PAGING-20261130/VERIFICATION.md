@@ -32,8 +32,12 @@ operator handoff is ready after independent review. Its25 focused synthetic
 tests passed in both author and independent runs; AST and bash syntax checks
 also passed. These are25 unique operator tests, not50, and are separate from
 the119 catalog tests. Exact frozen file hashes and scope are in
-`OPERATOR_REVIEW.json`. All actual generated-state backup, rehearsal and own
-prepare/prepublish/publish/verify gates remain.
+`OPERATOR_REVIEW.json`. The bootstrap also passed independent review and
+embedded-Python/bash syntax checks, including release-state path validation
+before original status. `PUBLISH_HANDOFF.md` contains the concrete next command,
+pinned to operator commit51e95d69bb2882a6737f05aea7b3c8ecf289ca88. All actual
+generated-state backup, rehearsal and own prepare/prepublish/publish/verify
+gates remain.
 
 This section supersedes older no-merge/prior-lease-blocker statements below.
 

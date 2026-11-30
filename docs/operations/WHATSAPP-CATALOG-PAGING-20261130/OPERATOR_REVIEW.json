@@ -65,5 +65,21 @@
   },
   "platform_success_evidence": "Must be a new actual Deployment Succeeded ID/time supplied by operator; helper records its origin and does not independently claim observing platform UI.",
   "evidence_only": true,
-  "deployment_input": false
+  "deployment_input": false,
+  "bootstrap": {
+    "path": "operators/bootstrap_catalog_2229.sh",
+    "bytes": 4053,
+    "sha256": "2b7953b33177c58dfcdcb19c281af6567e643d4d5fdbdfb340bdc7cb1515ea2b",
+    "independent_review": "GO",
+    "embedded_python_ast": "PASS",
+    "bash_n": "PASS",
+    "actual_execution_performed": false,
+    "pinned_helper_commit": "51e95d69bb2882a6737f05aea7b3c8ecf289ca88",
+    "checks_before_original_status": [
+      "real absolute Git directory",
+      "original tooling hashes",
+      "release-state no-symlink correct-kind single-link files"
+    ],
+    "evidence_branch_checked_out": false
+  }
 }
