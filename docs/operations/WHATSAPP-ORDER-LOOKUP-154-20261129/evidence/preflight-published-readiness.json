@@ -1,0 +1,35 @@
+{
+  "phase": "preflight",
+  "http_status": 200,
+  "checked_at": "2026-11-30T00:04:45.694565+00:00",
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "boot_started_at": "2026-11-30T00:01:46.011436+00:00",
+  "verified_identity_available": true,
+  "critical_file_hashes_match": true,
+  "frontend_build_verified": true,
+  "whatsapp_sender_readiness": {
+    "schema": "amasi_wa_sender_readiness_v1",
+    "mode": "off",
+    "routes_mounted": false,
+    "audit": "complete",
+    "matching_indexes": 3,
+    "total_indexes": 16,
+    "preflight": {
+      "status": "passed",
+      "tenant": "matching",
+      "definition_matches": 3,
+      "plan": "matching",
+      "setup": "created",
+      "probe_cost": {
+        "nReturned": 0,
+        "totalDocsExamined": 0,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 4
+      }
+    }
+  },
+  "read_only": true,
+  "no_order_phone_customer_or_model_request": true,
+  "official_release_guard_not_replaced": true
+}

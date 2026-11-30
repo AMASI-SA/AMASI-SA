@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "PREFLIGHT_PUBLICATION_STARTED_WAIT_EXPLICIT_SUCCESS_AND_OFFICIAL_VERIFY3",
-  "updated_at": "2026-11-29T23:55:52.242203+00:00",
+  "status": "PREFLIGHT_READINESS_PASS_OFFICIAL_VERIFY_RUNNING_PLATFORM_SUCCESS_TEXT_PENDING",
+  "updated_at": "2026-11-30T00:05:38.297786+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -86,14 +86,14 @@
     "independent_live_health_exact_match": true,
     "do_not_repeat_publish_or_verify": true
   },
-  "production_audit_result_observed": false,
+  "production_audit_result_observed": true,
   "new_candidate": {
     "merged": true,
     "app_updated": true,
     "lease_created": true,
-    "published": false,
+    "published": true,
     "live_flags_changed": true,
-    "production_indexes_created": false,
+    "production_indexes_created": true,
     "lookup_activated": false,
     "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
     "live_flags_saved_not_published": true,
@@ -216,7 +216,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Wait for newer explicit Deployment Succeeded for own first rollout, then run unchanged official verify three rounds using hash-pinned guard wrapper; do not duplicate a running verifier or abort. Actual inactive and fixed sender readiness preflight proof required before final flags.",
+  "next_safe_action": "Allow the single running official verifier to finish and require all3 rounds/exact identity and actual inactive. Platform shows newer green Deployment finished at03:02Riyadh and label6e1a0c6, but explicit Succeeded text still needs ordinary-UI proof; authorized peer asked location. Do not conflate finished/label with success. Readiness already proves matching tenant, all3 approved indexes, matching plan, bounded impossible-phone cost0returned/0docs/0keys/4ms. Do not change final flags until both completion gates are proven.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -250,7 +250,7 @@
     "owner_explicitly_released_window": true
   },
   "production_change_summary": {
-    "mezan_source_runtime_or_flags_by_this_candidate": false,
+    "mezan_source_runtime_or_flags_by_this_candidate": true,
     "csa_runtime_config_service_images_or_customer_data": false,
     "csa_nonruntime_transfer_archive_and_installer_cache_storage": true,
     "all_relocated_files_retained_byte_identical_and_reversible": true,
@@ -375,7 +375,7 @@
     2221
   ],
   "current_pr_is_active_frozen_draft": false,
-  "csa_continuity_commit": "54800fc04776050e56404af6e3811ca3b12bb256",
+  "csa_continuity_commit": "2e3e24a11907b77356c273015173885b313d4df6",
   "current_pr_ready_for_review": true,
   "csa_main_reconciled": "b7aa7e281555a532156b17e714538f43afb171f1",
   "merge_proof": {
@@ -528,5 +528,50 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
+  },
+  "published_preflight_readiness": {
+    "phase": "preflight",
+    "http_status": 200,
+    "checked_at": "2026-11-30T00:04:45.694565+00:00",
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "boot_started_at": "2026-11-30T00:01:46.011436+00:00",
+    "verified_identity_available": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "whatsapp_sender_readiness": {
+      "schema": "amasi_wa_sender_readiness_v1",
+      "mode": "off",
+      "routes_mounted": false,
+      "audit": "complete",
+      "matching_indexes": 3,
+      "total_indexes": 16,
+      "preflight": {
+        "status": "passed",
+        "tenant": "matching",
+        "definition_matches": 3,
+        "plan": "matching",
+        "setup": "created",
+        "probe_cost": {
+          "nReturned": 0,
+          "totalDocsExamined": 0,
+          "totalKeysExamined": 0,
+          "executionTimeMillis": 4
+        }
+      }
+    },
+    "read_only": true,
+    "no_order_phone_customer_or_model_request": true,
+    "official_release_guard_not_replaced": true
+  },
+  "own_preflight_publication": {
+    "platform_label": "6e1a0c6",
+    "new_green_Deployment_finished_at_Riyadh": "2026-11-30 03:02",
+    "newer_finished_visibly_observed": true,
+    "explicit_Deployment_Succeeded_text_observed": false,
+    "official_verify_started_at": "2026-11-30T00:04:37.005642+00:00",
+    "official_verify_in_progress": true,
+    "actual_inactive_after_verify_observed": false,
+    "do_not_duplicate_verifier": true
   }
 }
