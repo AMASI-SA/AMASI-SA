@@ -356,3 +356,55 @@ def test_new_baseline_ignores_duplicate_observations_from_another_day():
     assert result["issues"] == []
     assert [(item["date"], item["amount"], item["verified"])
             for item in result["ad_days"]] == [(DAY, "100", True)]
+
+@pytest.mark.parametrize("alias", [None, "20261124", "2026-W48-2", "2026W482"])
+def test_correction_read_keeps_competing_iso_date_aliases(monkeypatch, alias):
+    import operational_ad_corrections as corrections
+
+    before = reconcile(state(), project(data_for()), NOW.isoformat())
+    untouched = deepcopy(before)
+    facts = [fact(amount="120", observed=NOW.isoformat())]
+    if alias is not None:
+        facts.append(fact(identity="alias", amount="130", date=alias,
+                          observed=NOW.isoformat()))
+    data = data_for(facts=facts)
+
+    async def bounded_rows(scoped, owner, collection, query, fields, limit):
+        assert owner == OWNER
+        def matches(row):
+            for key, expected in query.items():
+                value = row.get(key)
+                if isinstance(expected, dict):
+                    if "$in" in expected:
+                        if value not in expected["$in"]:
+                            return False
+                    elif not expected["$gte"] <= value <= expected["$lte"]:
+                        return False
+                elif value != expected:
+                    return False
+            return row.get("user_id") == owner
+        selected = [deepcopy(row) for row in data[collection] if matches(row)]
+        assert len(selected) <= limit
+        return selected
+
+    monkeypatch.setattr(corrections, "_rows", bounded_rows)
+    selection = {"account_id": "b1", "date_from": DAY, "date_to": DAY}
+    context = asyncio.run(corrections._load_native(None, OWNER, before, selection))
+    assert len(context["data"][context["collection"]]) == (1 if alias is None else 2)
+    reviewed, _ = corrections.build_preview(before, context, selection, NOW.isoformat())
+    assert reviewed["can_approve"] is (alias is None)
+    assert before == untouched
+
+
+def test_correction_date_filter_week_year_boundary_and_non_tiktok_unchanged():
+    from operational_ad_corrections import _native_date_filter
+    from datetime import date
+
+    selection = {"account_id": "b1", "date_from": "2025-12-29", "date_to": "2025-12-29"}
+    aliases = _native_date_filter("tiktok", selection)["$in"]
+    assert set(aliases) == {"2025-12-29", "20251229", "2026-W01-1",
+                            "2026W011", "2026-W01", "2026W01"}
+    assert all(date.fromisoformat(value).isoformat() == "2025-12-29" for value in aliases)
+    for platform in ("snapchat", "meta", "google"):
+        assert _native_date_filter(platform, selection) == {"$gte": "2025-12-29", "$lte": "2025-12-29"}
+
