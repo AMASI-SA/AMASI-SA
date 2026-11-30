@@ -209,7 +209,9 @@ class EmployeeFinanceNotificationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(reads), 1)
         self.assertEqual(reads[0]["find"], STATES)
         self.assertEqual(reads[0]["projection"], {"_id": 1, "owner_id": 1, "revision": 1,
-                         notices.PAGED: 1, notices.PENDING: {"$slice": 11}})
+                         notices.PAGED: 1, notices.PENDING: {"$slice": 11},
+                         "packed_financial_snapshot_v1.version": 1,
+                         "packed_financial_snapshot_v1.paged_operational_state": 1})
         self.assertEqual(reads[0]["maxTimeMS"], 1500)
         self.assertFalse(any(name in {"aggregate", "createIndexes"} for name, _ in self.trace.commands))
         self.assertEqual(len((await read(self.db, self.owner))[notices.PENDING]), 2)

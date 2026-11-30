@@ -2,6 +2,56 @@
 
 Status: source candidate prepared; exact-source CI, reviewed intent B and both publications pending.
 
+## Exact-source CI follow-up — 2026-11-30
+
+Draft PR #2226 targets the unchanged Production base
+`a067cdbc09dea7bc4d87e4446635d2e04df304da`. The first source candidate was
+`28a377e881b99a9c220552aec66d040409ff4ed8` (tree
+`508f7617b524bf8c16004973d641d462a2325c08`). This follow-up changes one exact
+notification projection expectation and this status document only; its runtime
+source is identical. The new canonical source SHA will be recorded in Issue
+2220. Do not use the first candidate's intent artifact for the replacement A.
+
+The first candidate's local workflow-derived broad run finished with 7,290
+passed, 151 subtests passed, 1,124 real-Mongo cases deselected, zero skipped,
+one environment-specific failure and nine warnings, 624.90s. HEAD/tree and
+tracked checkout were unchanged throughout. The remaining case,
+`test_mobile_customer_refund_reads.py::test_status_enrichment_is_bounded_projected_and_conflict_is_explicit`,
+requires a real PyMongo CommandListener; its mock fixture emits no wire find
+event. Its source/helpers are unchanged from Production, and the real-Mongo
+CI explicitly includes and requires this case. Do not alter that test or
+production code to make a mock emit fake driver evidence. The initial local
+collection attempt failed only because its external launcher lacked the
+repository root on PYTHONPATH; the corrected run used
+`PYTHONPATH=.:backend:backend/tests`, with no repository/fixture changes.
+
+First-candidate CI: Operational Stock Eligibility passed 6,940 tests and 97
+subtests without skips (656.47s). Release Readiness and all four protected
+build/security contexts passed. Mobile Order Tracking had 353 passed, 68
+subtests and one failure: its exact bounded notification projection expected
+the old metadata fields. This follow-up adds only the two compact format
+fields to that expected dictionary. The single-find, slice-of-11, 1,500ms,
+no-aggregate/no-index-write, queue remainder and exactly-twelve-notices
+assertions remain intact. The earlier Mongo7 InvalidBSON failure did not recur
+on Mongo8.0.12. The final Operational Balance Backend group then passed 8,390
+tests and 151 subtests (986.00s), followed by 111 durable demand-read cases and
+16 shipping cases with 18 subtests. Its verified JUnit artifact contains zero
+failures/errors/skips and proves the named refund CommandListener case passed
+on real Mongo (all 13 refund-reader cases passed). All first-candidate
+workflows finished: 19 successful, one notification expectation failure.
+Replacement-A evidence will be recorded in Issue 2220; final source still
+requires its own CI.
+
+The Emergent UI obstacle has been resolved through the normal DOM controls
+and keyboard activation. Manage/Secrets/Overview are available; the new write
+flag is absent and remains default OFF. Baseline is the 100th publication,
+finished Nov30 03:47 in the UI. No setting, source, lease or deployment changed.
+No real financial retry was submitted. Production changed: NO.
+
+Next: run CI on the replacement A, validate only its generated candidate
+artifact, freeze intent-only B and require exact-B CI before normal merge and
+the two serial official publications. Keep all post-B evidence in Issue2220.
+
 ## Source candidate for exact-source CI — 2026-11-30
 
 All storage and reader repairs are integrated on the dedicated task branch.
