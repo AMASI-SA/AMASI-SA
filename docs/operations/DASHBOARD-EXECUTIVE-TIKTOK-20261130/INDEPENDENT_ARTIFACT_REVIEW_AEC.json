@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "kind": "independent_candidate_artifact_source_review",
+  "verdict": "GO_SOURCE_ARTIFACT_CONSISTENCY",
+  "observed_at": "2026-11-30T19:41:34.421939+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "pull_request": 2231,
+  "source_git_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+  "source_base_git_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "source_tree": "ec7374f6c90ee6abefa42dce3a48d37a9a1afdfa",
+  "source_parents": [
+    "e4dd3b1604cc80908788a8294bb1fb4b74369f32"
+  ],
+  "source_worktree_clean_before_and_after": true,
+  "base_prior_source": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "base_prior_source_diff_intent_only": true,
+  "source_full_history_intent_delta_empty": true,
+  "source_carries_base_intent_blob": "f30e17d4d6ac7ca2b5c447d75674107836aef83f",
+  "changed_paths": [
+    "docs/operations/DASHBOARD-EXECUTIVE-TIKTOK-20261130/STATUS.md",
+    "docs/operations/DASHBOARD-EXECUTIVE-TIKTOK-20261130/VERIFICATION.json",
+    "frontend/src/components/AdsExecutiveBreakdownTable.jsx",
+    "frontend/src/components/ProfitSummaryCard.adsExecutive.test.jsx",
+    "frontend/src/pages/AdvancedDashboard.latestOrders.test.jsx"
+  ],
+  "artifact": {
+    "run_id": 46492119416,
+    "artifact_id": 15412971990,
+    "zip_path": "/workspace/scratch/c790e1604339/ci-executive-tiktok-followup/pr2231-aec5bc-reviewed-intent.zip",
+    "zip_bytes": 458847,
+    "zip_sha256": "762c1c60013f4edf0d4dfba0a6eec9e040934575b708b3d6dc409dd56cae6ee1",
+    "sole_member": "release-intent-v5.json",
+    "intent_path": "/workspace/scratch/c790e1604339/ci-executive-tiktok-followup/candidate-release-intent-aec5bc.json",
+    "intent_bytes": 1601591,
+    "intent_sha256": "9dfd0b3ca3118bed59b669a693a879fb297ae5c5943f6168e972312339078865",
+    "zip_member_equals_extracted_raw_bytes": true
+  },
+  "source_manifests": {
+    "backend_runtime_source": {
+      "scope": "backend_runtime_package_v1",
+      "source_git_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "source_base_git_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "source_root_tree_oid": "ec7374f6c90ee6abefa42dce3a48d37a9a1afdfa",
+      "source_base_root_tree_oid": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+      "scope_tree_oid": "c1643e2a6a309b1fe47c0f0ebb60861d5da5d2b5",
+      "source_base_scope_tree_oid": "c1643e2a6a309b1fe47c0f0ebb60861d5da5d2b5",
+      "projection_tree_oid": "e2a7e8060d11c41eb373a1199daf956422913cfd",
+      "file_count": 1472,
+      "tree_sha256": "5f981e3d9924837ee24ef22be6d02080b01e7b48dfc1eb756b079a80f4d7715f",
+      "tombstone_count": 0,
+      "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "added_count": 0,
+      "modified_count": 0,
+      "deleted_count": 0,
+      "manifest_sha256": "7c61a9eeb24a8bacf58ec54bd3882877b5da11c4412b3fa706229fd2f56a7e70"
+    },
+    "release_control_source": {
+      "scope": "release_control_source_v1",
+      "source_git_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "source_base_git_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "source_root_tree_oid": "ec7374f6c90ee6abefa42dce3a48d37a9a1afdfa",
+      "source_base_root_tree_oid": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+      "scope_tree_oid": "3f1fd551cec9fcea707bb58afa418970c654307d",
+      "source_base_scope_tree_oid": "3f1fd551cec9fcea707bb58afa418970c654307d",
+      "projection_tree_oid": "3f1fd551cec9fcea707bb58afa418970c654307d",
+      "file_count": 340,
+      "tree_sha256": "81b01b2ae1fb24020f1b19565963d0b71a96fea0cb00b95691cd49d346ede7a2",
+      "tombstone_count": 0,
+      "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "added_count": 0,
+      "modified_count": 0,
+      "deleted_count": 0,
+      "manifest_sha256": "1f6a30c4e01da83f3988f05df8e29a474f5859e69b1bd2c822f6e8cebf8abf57"
+    }
+  },
+  "frontend_source": {
+    "scope": "git_head_frontend_tree_v1",
+    "git_tree_oid": "35f6746b607e93df1602e229471d1d8529aea54a",
+    "file_count": 1458,
+    "tree_sha256": "4fc1604acc1a583c6db11bdc4f00b0a79de8dea09432b259a9e4c562e0c66e3d"
+  },
+  "critical_file_count": 6,
+  "all_critical_hashes_match_tracked_bytes": true,
+  "frontend": {
+    "artifact_tree_sha256": "b6f81153df6e579e22ed4fd9e112327bc9928735cb657e99f6c3b558c59ee5ee",
+    "declared_file_count": 384,
+    "assets_count": 343,
+    "public_file_count": 382,
+    "static_public_records_checked_against_source": 38,
+    "build_metadata_independently_reconstructed": {
+      "bytes": 594831,
+      "path": "build-meta.json",
+      "sha256": "813b760d4ceb6c6b19fc89c67215d497dfb6271e25c246caa8123f1030075952"
+    },
+    "reproducibility_proof_independently_reconstructed": {
+      "bytes": 1521,
+      "path": "frontend/.release/reproducible-build.json",
+      "sha256": "0c4384166189454f61a79d1c4bcce415b2526d6aa77a6af1f601512692ed0967"
+    },
+    "both_declared_clean_build_passes_identical": true,
+    "toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22",
+      "vite": "8.2.4"
+    },
+    "client_origin": "https://mezansalla.com"
+  },
+  "deterministic_runtime_id": "rg5-3e5dba35577a8471ad083374d3d6bfe920d81195796702e8a2eac7e585f0c937",
+  "candidate_validator_imported_or_executed": false,
+  "build_or_test_rerun": false,
+  "raw_artifact_modified": false,
+  "release_intent_or_B_written": false,
+  "lease_or_publication_action": false,
+  "limitations": [
+    "Compiled asset bodies were not downloaded or rebuilt in this independent review; their declared records are consistently bound to the successful original CI artifact and independently reconstructed metadata/proof.",
+    "This is source-stage artifact consistency only. Actual reviewed-B host rehearsals, publication and deployment verification are not claimed."
+  ]
+}

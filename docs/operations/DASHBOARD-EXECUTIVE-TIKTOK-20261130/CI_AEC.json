@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "repository": "AMASI-SA/AMASI-SA",
+  "pull_request": 2231,
+  "source_git_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+  "source_base_git_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "read_at": "2026-11-30T19:35:11Z",
+  "counts": {
+    "successful_workflows": 17,
+    "successful_check_contexts": 34,
+    "conditionally_skipped_check_contexts": 6,
+    "failed": 0,
+    "pending": 0
+  },
+  "workflows": [
+    {
+      "id": 46492119520,
+      "name": "Security Gate",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119520"
+    },
+    {
+      "id": 46492119468,
+      "name": "G47 Focused Integration",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119468"
+    },
+    {
+      "id": 46492119395,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119395"
+    },
+    {
+      "id": 46492119418,
+      "name": "Google Ads full management",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119418"
+    },
+    {
+      "id": 46492119444,
+      "name": "CodeQL",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119444"
+    },
+    {
+      "id": 46492119414,
+      "name": "Snapchat Settings Management V2",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119414"
+    },
+    {
+      "id": 46492119094,
+      "name": "Qoyod Payment Freshness",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119094"
+    },
+    {
+      "id": 46492119492,
+      "name": "Snapchat Direct Active Publication",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119492"
+    },
+    {
+      "id": 46492119177,
+      "name": "Snapchat Reporting V2 Shadow",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119177"
+    },
+    {
+      "id": 46492119426,
+      "name": "Production Dashboard Ads Inline Breakdown",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119426"
+    },
+    {
+      "id": 46492119218,
+      "name": "Page and operational read performance",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119218"
+    },
+    {
+      "id": 46492119285,
+      "name": "Production Dashboard Executive Four Platform Date V1",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119285"
+    },
+    {
+      "id": 46492119202,
+      "name": "Dashboard card cadence and catalogue admission",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119202"
+    },
+    {
+      "id": 46492119408,
+      "name": "Production Dashboard V2 Salla Ads Executive",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119408"
+    },
+    {
+      "id": 46492119204,
+      "name": "Sold product cost details",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119204"
+    },
+    {
+      "id": 46492119416,
+      "name": "Mezan Release Readiness",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416"
+    },
+    {
+      "id": 46492119124,
+      "name": "Operational Balance Web",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119124"
+    }
+  ],
+  "check_contexts": [
+    {
+      "id": 142108928905,
+      "name": "CodeQL",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/runs/142108928905"
+    },
+    {
+      "id": 142108291742,
+      "name": "Emergent manual redeploy required",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142108291742"
+    },
+    {
+      "id": 142108288952,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142108288952"
+    },
+    {
+      "id": 142107402443,
+      "name": "G47 purchase and receiving UI tests and build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119468/job/142107402443"
+    },
+    {
+      "id": 142107401743,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119468/job/142107401743"
+    },
+    {
+      "id": 142107385200,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119124/job/142107385200"
+    },
+    {
+      "id": 142107385005,
+      "name": "Operational Balance Backend",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119124/job/142107385005"
+    },
+    {
+      "id": 142107384972,
+      "name": "Operational Balance Frontend",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119124/job/142107384972"
+    },
+    {
+      "id": 142107384726,
+      "name": "Canonical worker excludes operational balance jobs",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119124/job/142107384726"
+    },
+    {
+      "id": 142107383648,
+      "name": "Frontend Snapchat settings tests and build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119414/job/142107383648"
+    },
+    {
+      "id": 142107382474,
+      "name": "Backend settings and zero-write regressions",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119414/job/142107382474"
+    },
+    {
+      "id": 142107360793,
+      "name": "Publication backend and existing write guards",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119492/job/142107360793"
+    },
+    {
+      "id": 142107360192,
+      "name": "Publication frontend and existing media flow",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119492/job/142107360192"
+    },
+    {
+      "id": 142107196715,
+      "name": "Frontend dependency and CSP checks",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119520/job/142107196715"
+    },
+    {
+      "id": 142107196203,
+      "name": "Backend security contracts",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119520/job/142107196203"
+    },
+    {
+      "id": 142107178393,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142107178393"
+    },
+    {
+      "id": 142107178354,
+      "name": "Backend preflight",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142107178354"
+    },
+    {
+      "id": 142107178307,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142107178307"
+    },
+    {
+      "id": 142107177801,
+      "name": "Frontend build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119416/job/142107177801"
+    },
+    {
+      "id": 142107177216,
+      "name": "scope",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119492/job/142107177216"
+    },
+    {
+      "id": 142107177116,
+      "name": "frontend-test-and-build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119408/job/142107177116"
+    },
+    {
+      "id": 142107176851,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119414/job/142107176851"
+    },
+    {
+      "id": 142107176396,
+      "name": "backend-contract",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119408/job/142107176396"
+    },
+    {
+      "id": 142107176346,
+      "name": "backend-contract",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119426/job/142107176346"
+    },
+    {
+      "id": 142107176330,
+      "name": "CodeQL (javascript-typescript)",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119444/job/142107176330"
+    },
+    {
+      "id": 142107176292,
+      "name": "frontend",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119418/job/142107176292"
+    },
+    {
+      "id": 142107176278,
+      "name": "isolated-real-mongo",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119395/job/142107176278"
+    },
+    {
+      "id": 142107176230,
+      "name": "Independent automatic and manual card refresh",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119202/job/142107176230"
+    },
+    {
+      "id": 142107175967,
+      "name": "CodeQL (python)",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119444/job/142107175967"
+    },
+    {
+      "id": 142107175795,
+      "name": "frontend-test-and-build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119426/job/142107175795"
+    },
+    {
+      "id": 142107175651,
+      "name": "backend",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119418/job/142107175651"
+    },
+    {
+      "id": 142107175644,
+      "name": "frontend-test-and-build",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119285/job/142107175644"
+    },
+    {
+      "id": 142107175618,
+      "name": "backend-query-budgets",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119218/job/142107175618"
+    },
+    {
+      "id": 142107175506,
+      "name": "Saved card authority and real Mongo hourly admission",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119202/job/142107175506"
+    },
+    {
+      "id": 142107175469,
+      "name": "manual-job-ui",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119395/job/142107175469"
+    },
+    {
+      "id": 142107175315,
+      "name": "Snapchat reporting V2 foundation",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119177/job/142107175315"
+    },
+    {
+      "id": 142107175171,
+      "name": "details",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119204/job/142107175171"
+    },
+    {
+      "id": 142107175008,
+      "name": "Snapchat attribution details UI",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119177/job/142107175008"
+    },
+    {
+      "id": 142107174938,
+      "name": "frontend-route-loading",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119218/job/142107174938"
+    },
+    {
+      "id": 142107174875,
+      "name": "backend-unit",
+      "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46492119094/job/142107174875"
+    }
+  ],
+  "conditional_skip_explanation": "Reviewed-B actual-host rehearsal and push-only manual handoff do not run at source A; four Snapchat settings/publication contexts are outside this patch scope. Skipped contexts are not counted as passed execution.",
+  "branch_protection_configuration": "Not freshly observed; this receipt reports actual CI results, not a claim about configured required checks.",
+  "artifact": {
+    "id": 15412971990,
+    "name": "release-v5-reviewed-intent-candidate",
+    "run_id": 46492119416,
+    "head_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+    "zip_bytes": 458847,
+    "zip_digest": "sha256:762c1c60013f4edf0d4dfba0a6eec9e040934575b708b3d6dc409dd56cae6ee1",
+    "original_expires_at": "2026-12-02T19:11:04Z"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "source_candidate_checkpoint",
+  "repository": "AMASI-SA/AMASI-SA",
+  "pull_request": 2231,
+  "branch": "fix/dashboard-executive-tiktok-partial-20261130",
+  "recorded_at": "2026-11-30T19:45:11Z",
+  "status": "SOURCE_AND_CANDIDATE_ARTIFACT_VERIFIED_DRAFT_NOT_RELEASED",
+  "source_git_sha": "aec5bc2973707bed565131edc4560e06fd167a37",
+  "source_base_git_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "source_tree": "ec7374f6c90ee6abefa42dce3a48d37a9a1afdfa",
+  "sole_source_parent": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "reviewed_intent_commit": null,
+  "merged": false,
+  "published": false,
+  "private_live_acceptance": false,
+  "scope": "Reuse the existing positive known-incomplete TikTok spend renderer in the period-matched expanded executive advertising table. Do not change financial totals, final net eligibility, source coverage, account selection, backend policy or read bounds.",
+  "tests": {
+    "root_integrated": {
+      "suites": 6,
+      "passed": 359,
+      "failed": 0,
+      "skipped": 0,
+      "runtime_errors": 0
+    },
+    "author_modified_complete": {
+      "suites": 2,
+      "passed": 108
+    },
+    "independent_added_cases": {
+      "passed": 13
+    },
+    "counts_overlap": true,
+    "red_regressions": {
+      "expected_failures": 2,
+      "runtime_errors": 0
+    },
+    "unit_node": "24.22.3",
+    "github_workflows_success": 17,
+    "github_check_contexts_success": 34,
+    "github_check_contexts_conditionally_skipped": 6
+  },
+  "history": {
+    "protected_updates_preserved": true,
+    "upstream_changed_paths": 25,
+    "owned_changed_paths": 5,
+    "source_full_history_intent_delta_empty": true,
+    "source_intent_blob_unchanged": "f30e17d4d6ac7ca2b5c447d75674107836aef83f",
+    "prior_source": "3413ab929b778ba8e64107135ab95e7a2d4080c1",
+    "prior_source_archive": "archive/dashboard-executive-tiktok-3413-20261130",
+    "prior_source_rejection": "The original full-history intent classifier correctly rejected a normal merge ancestry that traversed an intent change. Reconstructed the same reviewed functional source as a direct child of E. No guard was weakened."
+  },
+  "candidate_artifact": {
+    "run_id": 46492119416,
+    "artifact_id": 15412971990,
+    "artifact_name": "release-v5-reviewed-intent-candidate",
+    "zip_bytes": 458847,
+    "zip_sha256": "762c1c60013f4edf0d4dfba0a6eec9e040934575b708b3d6dc409dd56cae6ee1",
+    "sole_zip_member": "release-intent-v5.json",
+    "archived_raw_file": "CANDIDATE_INTENT_AEC.json",
+    "raw_bytes": 1601591,
+    "raw_sha256": "9dfd0b3ca3118bed59b669a693a879fb297ae5c5943f6168e972312339078865",
+    "runtime": "rg5-3e5dba35577a8471ad083374d3d6bfe920d81195796702e8a2eac7e585f0c937",
+    "runtime_is_deployed": false,
+    "official_candidate_loader": "PASS",
+    "independent_review": "GO_SOURCE_ARTIFACT_CONSISTENCY",
+    "independent_receipt_file": "INDEPENDENT_ARTIFACT_REVIEW_AEC.json",
+    "independent_receipt_sha256": "450af914b53e884b38bb17dbc1aef516eccd4d22f7f61aa441295cb48bdbdc8b",
+    "independent_limit": "Compiled asset bodies were not redownloaded or rebuilt during independent source-artifact review; actual-host B rehearsal and deployment verification are not claimed."
+  },
+  "prior_closed_release": {
+    "pull_request": 2230,
+    "deployment_id": "7064f4c",
+    "source_git_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "deployment_git_sha": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "verified": true,
+    "checks": 3,
+    "active": false,
+    "evidence_commit": "f69165b0e4eb1452b5c902a64b91ca6f96d32ce0",
+    "receipt": "docs/operations/DASHBOARD-DISPLAY-20261130/POST_DEPLOYMENT_VERIFY_7064F4C.json",
+    "provenance": "Owner-supplied actual Emergent terminal evidence; no repeated publication."
+  },
+  "remaining": [
+    "Read-only actual TikTok account/day/source/valuation coverage diagnosis remains unverified because browser runtime is unavailable.",
+    "Private financial reconciliation and live employee settlement-permission acceptance remain unverified.",
+    "No reviewed B for this A exists. No PR2231 merge, actual-host release lease, rehearsal or publication occurred.",
+    "Before any release, recheck current protected/source heads and coordination, complete the applicable reviewed-B and actual-host gates. This evidence branch is never a deployment source."
+  ],
+  "privacy": "No customer records, real merchant financial amounts, credentials or database connection secrets are included."
+}
