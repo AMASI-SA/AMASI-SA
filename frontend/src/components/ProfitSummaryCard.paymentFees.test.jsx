@@ -160,10 +160,10 @@ test.each([
     expect(container.querySelector('[data-testid="profit-payment-fees-incomplete-hint"]').textContent).toContain(message);
 });
 
-test.each([undefined, true])("preserves fee and profit fallback for legacy or complete authority %s", (complete) => {
+test.each([undefined, true])("preserves fee and omitted-profit fallback for legacy or complete authority %s", (complete) => {
     act(() => root.render(<ProfitSummaryCard totals={{
         total_sales: 1000, total_product_cost: 100, other_payment_fees: 20,
-        payment_fees_complete: complete, total_payment_fees: null, net_profit: null,
+        payment_fees_complete: complete, total_payment_fees: null,
     }} />));
     expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("880.00 ر.س");
     expect(container.querySelector('[data-testid="profit-line-payment-fees"]').textContent).toContain("20.00");
@@ -197,7 +197,7 @@ test.each([null, 880])("cohort review prevents invented or stale final profit %s
 test.each([false, true, undefined])("totals-only cohort authority %s respects incomplete and legacy responses", (complete) => {
     act(() => root.render(<ProfitSummaryCard totals={{
         total_sales: 1000, total_product_cost: 100, total_payment_fees: 20,
-        financial_cohort_complete: complete, payment_fees_complete: true, net_profit: null,
+        financial_cohort_complete: complete, payment_fees_complete: true, net_profit: 880,
     }} />));
     expect(container.querySelector('[data-testid="profit-summary-net"]').textContent)
         .toBe(complete === false ? "غير مكتمل" : "880.00 ر.س");
@@ -298,4 +298,94 @@ test("aggregate weekly metadata does not mark actual sub-methods as estimated", 
     ] }]);
     expect(rows[0]).toMatchObject({ feesEstimated: false, estimatedOrdersCount: null, feeEstimateSources: [] });
     expect(rows[1]).toMatchObject({ feesEstimated: true, estimatedOrdersCount: 2, feeEstimateSources: [weeklySource] });
+});
+
+function renderKnownFeeSubtotal(changes = {}) {
+    const totals = {
+        total_sales: 1000, total_product_cost: 100, total_ads_cost: 50,
+        total_payment_fees: 12, payment_fees_complete: true,
+        total_payment_fees_complete: false, ad_bank_commission_fees: null,
+        product_cost_complete: true, sales_currency_conversion_complete: true,
+        ads_spend_amount_available: true, net_profit: 838, ...changes,
+    };
+    act(() => root.render(<ProfitSummaryCard totals={totals}
+        adsBreakdownEndpoint="/dashboard-v2/ads-cost-breakdown"
+        paymentBreakdown={[{ key: "card", name: "بطاقة", orders_count: 1,
+            total_sales: 1000, fee_amount: totals.total_payment_fees }]} />));
+}
+
+test("bank-only unknown coverage displays the known subtotal and authoritative profit", () => {
+    renderKnownFeeSubtotal();
+    const fee = container.querySelector('[data-testid="profit-line-payment-fees"]');
+    expect(fee.textContent).toContain("12.00");
+    expect(fee.textContent).toContain("الرسوم المثبتة");
+    expect(fee.textContent).toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("838.00 ر.س");
+    expect(container.querySelector('[data-testid="profit-payment-fees-incomplete-hint"]').textContent)
+        .not.toContain("لم يُحسم صافي الربح");
+    act(() => fee.click());
+    const last = container.querySelector('[data-testid="payment-fees-breakdown-table"] tbody tr:last-child');
+    expect(last.textContent).toContain("المجموع المثبت");
+    expect(last.textContent).toContain("12.00");
+    expect(last.textContent).toContain("غير مكتمل");
+});
+
+test("unknown ad spend preserves known fees and withholds final profit", () => {
+    renderKnownFeeSubtotal({ total_ads_cost: null, ads_spend_amount_available: false, net_profit: null });
+    expect(container.querySelector('[data-testid="profit-line-payment-fees"]').textContent).toContain("12.00");
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-margin"]')).toBeNull();
+});
+
+test("unknown order fees remain a profit blocker with incomplete ad bank coverage", () => {
+    renderKnownFeeSubtotal({ payment_fees_complete: false, total_payment_fees: null, net_profit: 838 });
+    expect(container.querySelector('[data-testid="profit-line-payment-fees"]').textContent).toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("غير مكتمل");
+});
+
+test.each([false, true])("explicit null server net never becomes a client calculation with full bank coverage %s", (complete) => {
+    renderKnownFeeSubtotal({ total_payment_fees_complete: complete,
+        ad_bank_commission_fees: complete ? 0 : null, net_profit: null });
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-margin"]')).toBeNull();
+});
+
+test("the modern response also requires a server net when the field is omitted", () => {
+    renderKnownFeeSubtotal({ total_payment_fees_complete: true,
+        ad_bank_commission_fees: 0, net_profit: undefined });
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-margin"]')).toBeNull();
+});
+
+test("complete confirmed zero fees and zero profit stay numeric", () => {
+    renderKnownFeeSubtotal({ total_payment_fees_complete: true, total_payment_fees: 0,
+        ad_bank_commission_fees: 0, net_profit: 0 });
+    const fee = container.querySelector('[data-testid="profit-line-payment-fees"]');
+    expect(fee.textContent).toContain("0.00");
+    expect(fee.textContent).not.toContain("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("0.00 ر.س");
+});
+
+test.each(["product_cost_complete", "sales_currency_conversion_complete", "financial_cohort_complete",
+    "ads_spend_amount_available"])("partial bank coverage cannot bypass %s", (field) => {
+    renderKnownFeeSubtotal({ [field]: false });
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("غير مكتمل");
+    expect(container.querySelector('[data-testid="profit-summary-margin"]')).toBeNull();
+});
+
+test("mixed dated ad-account rates do not inherit the portfolio percentage", () => {
+    const [mixed, fixed, zero] = buildPaymentFeeRows([{
+        key: "ad_bank_commissions", commission_percent: 3.1667,
+        sub_methods: [
+            { key: "ad:mixed", commission_percent: null, fee_amount: 5 },
+            { key: "ad:fixed", commission_percent: 3.5, fee_amount: 14 },
+            { key: "ad:zero", commission_percent: 0, fee_amount: 0 },
+        ],
+    }]);
+    expect(mixed).toMatchObject({ commissionPercent: null, feeAmount: 5 });
+    expect(fixed).toMatchObject({ commissionPercent: 3.5, feeAmount: 14 });
+    expect(zero).toMatchObject({ commissionPercent: 0, feeAmount: 0 });
+    const [customer] = buildPaymentFeeRows([{ key: "card", commission_percent: 2.3,
+        sub_methods: [{ key: "mada", commission_percent: null, fee_amount: 4.6 }] }]);
+    expect(customer).toMatchObject({ commissionPercent: 2.3, feeAmount: 4.6 });
 });

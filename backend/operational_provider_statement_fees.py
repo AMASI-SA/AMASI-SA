@@ -46,6 +46,86 @@ def _positive(value):
     return amount
 
 
+
+def verified_fee_only_wallet_split(state, order_id, provider=None):
+    """Recognize one booked external tender plus customer wallet, without capture insertion.
+
+    A frozen provider_split fact and its existing provider receivable establish
+    the external principal. They are NOT a dated capture or a new settlement.
+    Actual fees still require a separately accepted, reference-bound statement
+    event and the ordinary financial fingerprint/coverage checks.
+    """
+    try:
+        oid = str(order_id)
+        engine = state.get("engine") or {}
+        inputs = engine.get("provider_fee_inputs") or {}
+        order = (inputs.get("orders") or {}).get(oid)
+        facts = engine.get("facts") or {}
+        frozen = facts.get("provider_split:" + oid)
+        if not isinstance(order, dict) or not isinstance(frozen, dict):
+            return None
+        payment = order.get("payment") or {}
+        split = payment.get("split") if isinstance(payment, dict) else None
+        if (not isinstance(split, dict) or frozen.get("evidence") != split
+                or not state.get("owner_id") or split.get("owner_id") != state["owner_id"]
+                or split.get("order_id") != oid
+                or split.get("order_number") != order.get("order_number")
+                or split.get("currency") != "SAR" or order.get("currency") != "SAR"
+                or payment.get("refund_allocation_unresolved") or payment.get("refunds")
+                or payment.get("cancellations") or payment.get("cancelled")
+                or payment.get("refunded")):
+            return None
+        tenders = split.get("tenders")
+        if not isinstance(tenders, list) or len(tenders) != 2:
+            return None
+        wallet = external = None
+        references = set()
+        for leg in tenders:
+            if not isinstance(leg, dict):
+                return None
+            ref = leg.get("reference")
+            if (not isinstance(ref, str) or not ref or ref.strip() != ref
+                    or len(ref) > 256 or ref.startswith("statement:")
+                    or any(ord(ch) < 32 or ord(ch) == 127 for ch in ref)
+                    or ref in references):
+                return None
+            references.add(ref)
+            value = _positive(leg.get("amount"))
+            if leg.get("method") == "customer_wallet":
+                if wallet is not None or leg.get("provider") is not None:
+                    return None
+                wallet = (ref, value)
+            else:
+                party = leg.get("provider")
+                if (external is not None or party not in PROVIDERS
+                        or provider is not None and party != provider):
+                    return None
+                external = (party, ref, value)
+        if not wallet or not external or set(frozen.get("booked_providers") or []) != {external[0]}:
+            return None
+        party, reference, principal = external
+        if (principal + wallet[1] != _positive(split.get("gross"))
+                or payment.get("gross") is not None
+                and _positive(payment["gross"]) != principal + wallet[1]
+                or "capture:" + reference in facts
+                or "capture:" + wallet[0] in facts):
+            return None
+        claim = (engine.get("obligations") or {}).get("provider:" + oid + ":" + party)
+        native = (claim.get("native_balance") or claim) if isinstance(claim, dict) else {}
+        if (not isinstance(claim, dict) or claim.get("incomplete")
+                or claim.get("kind") != "provider" or claim.get("party_type") != "provider"
+                or claim.get("party_id") != party or claim.get("direction") != "receivable"
+                or native.get("currency") != "SAR"
+                or _cash(native.get("confirmed")) != principal):
+            return None
+        return {"provider": party, "order_id": oid, "reference": reference,
+                "principal": principal, "wallet": wallet[1],
+                "wallet_reference": wallet[0],
+                "fact_key": "provider_split:" + oid}
+    except (ValueError, TypeError, KeyError, AttributeError, InvalidOperation, OverflowError):
+        return None
+
+
 def _stamp(value):
     stamp = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
     if stamp.tzinfo is None:
@@ -349,7 +429,7 @@ def prepare_statement_fee_context(state):
                "movements": {str(row.get("id")): row for row in state.get("movements", [])},
                "returns": {str(row.get("id")): row for row in state.get("customer_returns", [])},
                "captures": defaultdict(dict), "refunds": defaultdict(dict), "pages": {},
-               "events": defaultdict(list), "latest": {},
+               "split_shares": {}, "events": defaultdict(list), "latest": {},
                "allocations": defaultdict(lambda: {"gross": ZERO, "fees": ZERO}),
                "unallocated_fee_scopes": set()}
     for key, fact in context["facts"].items():
@@ -369,6 +449,55 @@ def prepare_statement_fee_context(state):
     context['statement_payments'] = {(row['order_id'], row['provider']): row for row in statement_records(state)}
     for (oid, provider), row in context['statement_payments'].items():
         context['pages'][oid, provider] = _positive(row['amount'])
+    # Fee-only split source: use the provider receivable ALREADY booked by
+    # apply_split_payment. No capture fact, date or new principal is created.
+    for key in context["facts"]:
+        if not key.startswith("provider_split:"):
+            continue
+        oid = key.removeprefix("provider_split:")
+        share = verified_fee_only_wallet_split(state, oid)
+        if share is None:
+            continue
+        party = share["provider"]
+        if (context["captures"][oid, party] or context["refunds"][oid, party]
+                or (oid, party) in context["pages"]):
+            continue
+        context["split_shares"][oid, party] = share
+    # A cross-order reused native reference is not an independent economic
+    # identity. Quarantine all affected shares, including wallet references,
+    # without creating/clearing any financial fact or altering the snapshot.
+    owners_by_reference = defaultdict(set)
+    for key, fact in context["facts"].items():
+        if not key.startswith("provider_split:") or not isinstance(fact, dict):
+            continue
+        frozen = fact.get("evidence") or {}
+        tenders = frozen.get("tenders") if isinstance(frozen, dict) else None
+        if isinstance(tenders, list) and len(tenders) <= 100:
+            for leg in tenders:
+                if isinstance(leg, dict) and isinstance(leg.get("reference"), str):
+                    owners_by_reference[leg["reference"]].add(key.removeprefix("provider_split:"))
+    # Even a differently named capture/page fact for the SAME order could
+    # represent overlapping money. Do not infer it away or count a split fee
+    # until the principal identities have been reconciled independently.
+    other_order_payment_facts = {
+        str(fact["order_id"])
+        for key, fact in context["facts"].items()
+        if (key.startswith(("capture:", "provider_order_balance:"))
+            and isinstance(fact, dict) and fact.get("order_id") is not None)
+    }
+    # A separately recorded customer-return case may be newer than the
+    # frozen payment page. Do not treat its unallocated refund as proof of a
+    # complete provider fee. Review and allocate that refund first.
+    return_order_ids = {
+        str(row["order_id"]) for row in context["returns"].values()
+        if isinstance(row, dict) and row.get("order_id") is not None
+    }
+    for key, share in list(context["split_shares"].items()):
+        if (len(owners_by_reference[share["reference"]]) != 1
+                or len(owners_by_reference[share["wallet_reference"]]) != 1
+                or share["order_id"] in other_order_payment_facts
+                or share["order_id"] in return_order_ids):
+            context["split_shares"].pop(key)
     for event in inputs.get("statement_events", []):
         if isinstance(event, dict):
             pair = str(event.get("order_id") or ""), event.get("provider")
@@ -410,7 +539,9 @@ def prepare_statement_fee_context(state):
 def _native_totals(context, oid, provider):
     captured = sum(context["captures"][oid, provider].values(), ZERO)
     proof = context.get('statement_payments', {}).get((oid, provider)) or {}
-    return (max(captured, context["pages"].get((oid, provider), ZERO)),
+    share = context["split_shares"].get((oid, provider))
+    split_principal = share["principal"] if share else ZERO
+    return (max(captured, context["pages"].get((oid, provider), ZERO), split_principal),
             max(sum(context["refunds"][oid, provider].values(), ZERO), _cash(proof.get('refunded_amount', '0'))))
 
 
@@ -497,23 +628,39 @@ def _check_event(state, event, context):
     canonical = cover_kind, identity
     if cover_kind == "fact":
         saved = context["facts"].get(identity)
-        if not isinstance(saved, dict) or str(saved.get("order_id") or "") != oid:
+        if not isinstance(saved, dict):
             raise ValueError(REVIEW)
-        if kind == "capture":
-            if saved.get("provider") != provider:
+        if identity == "provider_split:" + oid:
+            # A source statement can price the already-booked external
+            # principal. It cannot make this undated snapshot a capture or
+            # charge the wallet leg; explicit source reference is mandatory.
+            share = context["split_shares"].get((oid, provider))
+            if (kind != "capture" or not share or currency != "SAR"
+                    or share["fact_key"] != identity or principal != share["principal"]
+                    or source.get("transaction_reference") != share["reference"]
+                    or interval
+                    or event_day < _stamp(order.get("created_at")).astimezone(RIYADH).date()
+                    or cover["financial_effect"] != "fee_only"):
+                raise ValueError("provider_statement_fee_split_reference_required")
+            value = share["principal"]
+        else:
+            if str(saved.get("order_id") or "") != oid:
                 raise ValueError(REVIEW)
-            if identity.startswith("capture:"):
+            if kind == "capture":
+                if saved.get("provider") != provider:
+                    raise ValueError(REVIEW)
+                if identity.startswith("capture:"):
+                    value = _positive(saved.get("amount"))
+                elif statement_cover and saved == statement_proof and saved.get('currency') == currency:
+                    value = _positive(saved['amount'])
+                elif identity == "provider_order_balance:" + oid and saved.get("currency") == currency:
+                    value = _positive(saved.get("paid"))
+                else:
+                    raise ValueError(REVIEW)
+            elif identity.startswith("refund:" + provider + ":"):
                 value = _positive(saved.get("amount"))
-            elif statement_cover and saved == statement_proof and saved.get('currency') == currency:
-                value = _positive(saved['amount'])
-            elif identity == "provider_order_balance:" + oid and saved.get("currency") == currency:
-                value = _positive(saved.get("paid"))
             else:
                 raise ValueError(REVIEW)
-        elif identity.startswith("refund:" + provider + ":"):
-            value = _positive(saved.get("amount"))
-        else:
-            raise ValueError(REVIEW)
         if value != principal or saved.get("currency", currency) != currency or cover["financial_effect"] != "fee_only":
             raise ValueError(REVIEW)
     elif cover_kind == "customer_return":

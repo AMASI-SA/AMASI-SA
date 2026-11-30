@@ -29,7 +29,7 @@ SOURCE_FIELDS = (
     "_id", "user_id", "provider", "ad_account_id", "date", "report_date",
     "base_spend_native", "spend_native", "currency", "currency_native",
     "source_latest_updated_at", "observed_at", "projection_timezone", "account_timezone",
-    "source_close_proof", "amount_complete", "data_state",
+    "source_close_proof", "source_mode", "amount_complete", "data_state",
 )
 BINDING_FIELDS = (
     "_id", "user_id", "platform", "integration_account_id", "platform_account_id",
@@ -70,6 +70,22 @@ async def _rows(scoped, owner, collection, query, fields, limit):
     return rows
 
 
+def _native_date_filter(platform, selection):
+    if platform != "tiktok":
+        return {"$gte": selection["date_from"], "$lte": selection["date_to"]}
+    # Keep the bounded read consistent with the projector's ISO-day parsing;
+    # a competing basic/week-date row must not disappear from correction review.
+    aliases = set()
+    for value in validate_selection(selection):
+        day = date.fromisoformat(value)
+        year, week, weekday = day.isocalendar()
+        aliases.update((value, f"{day.year:04d}{day.month:02d}{day.day:02d}",
+                        f"{year:04d}-W{week:02d}-{weekday}", f"{year:04d}W{week:02d}{weekday}"))
+        if weekday == 1:
+            aliases.update((f"{year:04d}-W{week:02d}", f"{year:04d}W{week:02d}"))
+    return {"$in": sorted(aliases)}
+
+
 async def _load_native(scoped, owner, state, selection):
     from operational_ad_funding import bindings, same_account
     from operational_balance_sources import AD_SOURCES, usable
@@ -96,7 +112,7 @@ async def _load_native(scoped, owner, state, selection):
     date_field = "report_date" if binding["platform"] == "snapchat" else "date"
     native_rows = await _rows(scoped, owner, collection, {
         "provider": provider, "ad_account_id": account["external_account_id"],
-        date_field: {"$gte": selection["date_from"], "$lte": selection["date_to"]},
+        date_field: _native_date_filter(binding["platform"], selection),
     }, SOURCE_FIELDS, MAX_DAYS * 2)
     policies = await _rows(scoped, owner, "mz2_ad_automation_policies_v2", {
         "platform": binding["platform"], "integration_account_id": binding["integration_account_id"],
