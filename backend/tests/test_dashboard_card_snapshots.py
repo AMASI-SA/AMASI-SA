@@ -791,3 +791,20 @@ async def test_saved_commission_history_changes_only_financial_card_bindings(car
     assert changed["executive"] != before["executive"]
     assert changed["period-summary"] != before["period-summary"]
     assert changed["top-products"] == before["top-products"]
+
+    # Same-day reversal recreates the prior history, but must not allow
+    # a computation started under that history to certify a newer event.
+    clock["now"] = "2026-11-11T11:00:00+00:00"
+    await save("a", 4)
+    clock["now"] = "2026-11-11T12:00:00+00:00"
+    await save("a", 3)
+    reverted = await keys()
+    assert reverted["executive"] != changed["executive"]
+    assert reverted["period-summary"] != changed["period-summary"]
+    assert reverted["top-products"] == changed["top-products"]
+    final = await env.db[costs.COLLECTION].find_one({
+        "user_id": "a", "mezan_integration_account_id": "a-bank",
+    })
+    assert final["bank_commission_revisions"] == row["bank_commission_revisions"]
+    assert final["bank_commission_baseline"] == row["bank_commission_baseline"]
+    assert final["exchange_rate_to_sar"] == 3.75
