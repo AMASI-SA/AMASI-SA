@@ -38,20 +38,38 @@ byte sizes are not measured. Statement data is already in the packed maps;
 there is no evidence for adding arbitrary fields or raising limits. A refresh
 is not a write-free diagnostic: acquisition and claim_movement precede packing.
 
-This follow-up first adds bounded, sanitized fixed-stage scalar diagnostics
+This follow-up adds bounded, sanitized fixed-stage scalar diagnostics
 at the existing pure packing failure boundary, preserving limits, codecs,
 history, monetary behavior and failure admission. Synthetic tests and an
 independent review must establish those invariants. Exact live measurements
-must precede any storage-format decision. No new source A/intent B is frozen,
-and this WIP is not merge or deployment acceptance.
+must precede any storage-format decision. The diagnostic implementation now
+preserves the seven existing rejection stages and optional byte-only details
+through the store failure, refresh health record and owner freshness reader.
+Additional BSON measurement runs only after rejection, over five fixed fields,
+with a16MiB aggregate encoding budget. Successful packing, packet bytes,
+limits, history, monetary behavior, cancellation and commit admission remain
+unchanged. Optional diagnostic failures preserve the original rejection.
 
-The authorized WhatsApp chat owns the next two-phase release window. This
-task does not change `/app`, Secrets, flags, Production or another lease during
-that window. Continue locally on D; preserve the verified source branches.
-Next: finish the narrow diagnostic patch and focused tests, push a verified
-WIP/source checkpoint, then exact-head CI/review and a new V5 pair only when
-ready. Final completion still requires a successful normal recalculation and
-same-case/cohort acceptance.
+Focused diagnostics/encoding/buffer tests:81 passed,0 skipped. Trace
+integration: red2 failed/2 passed before the change; final6 passed in1.33s.
+An independently identified optional-sanitizer error was reproduced red2
+failed/4 passed and corrected. Independent read-only review found no remaining
+material issue. The earlier combined run passed265 with10 explicit real-Mongo
+fixture skips; the final integrated run with the dedicated local fixture and
+exact-head Linux CI remain pending. The workflow now explicitly runs all three
+diagnostic suites and rejects absent/skipped cases. No source A/intent B is
+frozen; this diagnostic WIP is not storage-fix or release acceptance.
+
+The authorized WhatsApp chat reports both phases complete, official final
+verify exit0/verified3 and actual inactive at2026-11-30T01:14:13.705778UTC,
+and has released its publication window. Its source remains revieweda067;
+preserve all WhatsApp work and current live settings. This follow-up has made
+no shared workspace, lease or Production changes. Next: preserve this verified
+WIP on its task branch/Draft PR, run the final integrated local fixture and
+exact-head Linux CI, then freeze a new V5 pair only when ready. Fresh actual
+guard status remains mandatory before shared actions. Final completion still
+requires actual capacity measurements, a storage root fix if needed, a
+successful normal recalculation and same-case/cohort acceptance.
 
 ## Published source-approval follow-up (historical source note)
 

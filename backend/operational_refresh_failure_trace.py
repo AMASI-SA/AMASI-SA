@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 
+from operational_capacity_diagnostics import safe_capacity_diagnostic
+
 MAX_STAGES = 20
 MAX_READS = 4
 MAX_DURATION_MS = 300000
@@ -79,4 +81,10 @@ def safe_failure_trace(payload):
                 break
         if valid:
             result["primary_orders_reads"].append(row)
+    try:
+        capacity = safe_capacity_diagnostic(payload.get("capacity"))
+    except Exception:
+        capacity = None
+    if capacity is not None:
+        result["capacity"] = capacity
     return result

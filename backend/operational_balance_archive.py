@@ -13,6 +13,7 @@ from bson.errors import InvalidBSON
 from pymongo.errors import DuplicateKeyError
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
+from operational_capacity_diagnostics import safe_capacity_diagnostic
 
 AUDIT_PAGES = "operational_balance_audit_pages_v1"
 MARKER = "engine_audit_archive"
@@ -26,6 +27,13 @@ SNAPSHOT_FIELDS = frozenset({"facts", "delivery_register", "obligations", "provi
     "cod_reports", "order_versions", "profit_snapshot", "customer_tender_coverage"})
 MAX_SNAPSHOT_BSON = 64 * 1024 * 1024
 VISIBLE_AUDIT_GATE_PAGES = 8
+_CAPACITY_COMPONENT_BSON_BUDGET = 16 * 1024 * 1024
+_CAPACITY_HEAD_FIELDS = (
+    ('requests', 'requests_bson_bytes'), ('movements', 'movements_bson_bytes'),
+    ('audit', 'top_audit_bson_bytes'),
+    ('provider_statement_reconciliation', 'reconciliation_bson_bytes'),
+    ('engine', 'engine_bson_bytes'),
+)
 
 
 class ArchiveError(ValueError):
@@ -33,13 +41,72 @@ class ArchiveError(ValueError):
 
 
 class CapacityError(ValueError):
-    pass
+    def __init__(self, *args, capacity=None):
+        super().__init__(*args)
+        try:
+            self.capacity = safe_capacity_diagnostic(capacity)
+        except Exception:
+            # Optional observations can never replace the original domain error.
+            self.capacity = None
 
 
 def _checkpoint():
     # Import lazily: archive is also used while the store module initializes.
     from operational_demand_refresh import calculation_checkpoint
     calculation_checkpoint()
+
+
+def _capacity(message, stage, measured, limit, *, head=None):
+    payload = {'version': 1, 'stage': stage, 'measured_bytes': measured, 'limit_bytes': limit}
+    if head is not None:
+        try:
+            payload['components'] = _head_capacity_components(head, measured)
+        except Exception:
+            # Cancellation is BaseException and must still join the owned task.
+            # Other diagnostic failures leave the original capacity rejection.
+            pass
+    return CapacityError(message, capacity=payload)
+
+
+def _head_capacity_components(state, measured):
+    """Failure-only sizes, with at most 16 MiB of extra BSON across fixed fields.
+
+    Standalone component documents include their own five-byte BSON framing.
+    They are disjoint top-level fields, so their combined encodings cannot
+    exceed the already measured head plus five bytes per selected field.
+    Packet data lengths are already available and require no new encoding.
+    """
+    components, accounted = {}, 0
+    for field, prefix in ((ISSUES, 'issues'), (SNAPSHOT, 'snapshot')):
+        packet = state.get(field)
+        if type(packet) is not dict:
+            continue
+        size, data = packet.get('size'), packet.get('data')
+        if type(size) is int and size >= 0:
+            components[prefix + '_plain_bytes'] = size
+        if type(data) is bytes:
+            components[prefix + '_compressed_bytes'] = len(data)
+            accounted += len(data)
+    if measured + 5 * len(_CAPACITY_HEAD_FIELDS) <= _CAPACITY_COMPONENT_BSON_BUDGET:
+        spent = 0
+        for field, label in _CAPACITY_HEAD_FIELDS:
+            _checkpoint()
+            if field not in state:
+                continue
+            try:
+                size = len(BSON.encode({field: state[field]}))
+            except Exception:
+                continue
+            _checkpoint()
+            spent += size
+            if spent > _CAPACITY_COMPONENT_BSON_BUDGET:
+                break
+            components[label] = size
+            accounted += size - 5
+    # This remainder includes framing, packet metadata, and unmeasured fields;
+    # it is not an estimate obtained by inspecting arbitrary source keys.
+    components['unclassified_head_bytes'] = max(0, measured - accounted)
+    return components
 
 
 async def _prepare_read(function, *args):
@@ -108,16 +175,19 @@ def compact_issues(state, limit, *, allow_oversize=False):
     _checkpoint()
     engine = state.get("engine", {})
     if not engine.get("issues"):
-        raise CapacityError("operational state capacity")
+        raise _capacity("operational state capacity", "issues_selection", 0, limit)
     data = BSON.encode({"owner_id": state["owner_id"], "issues": engine["issues"]})
     if len(data) > MAX_ISSUE_BSON:
-        raise CapacityError("operational diagnostic capacity")
+        raise _capacity("operational diagnostic capacity", "issues_bson", len(data), MAX_ISSUE_BSON)
     result = {**state, ISSUES: {"size": len(data), "sha256": sha256(data).hexdigest(),
                                 "data": zlib.compress(data, level=1)},
               "engine": {**engine, "issues": [ISSUE_MARK]}}
     _checkpoint()
-    if not allow_oversize and len(BSON.encode(result)) > limit:
-        raise CapacityError("operational state capacity")
+    if not allow_oversize:
+        size = len(BSON.encode(result))
+        if size > limit:
+            raise _capacity("operational state capacity", "issues_head", size, limit,
+                            head=result)
     return result
 
 
@@ -132,17 +202,19 @@ def compact_financial_snapshot(state, limit):
     engine = state.get("engine", {})
     selected = {key: engine[key] for key in sorted(SNAPSHOT_FIELDS) if key in engine}
     if not selected or any(value == SNAPSHOT_MARK for value in selected.values()):
-        raise CapacityError("operational state capacity")
+        raise _capacity("operational state capacity", "snapshot_selection", 0, limit)
     data = BSON.encode({"owner_id": state["owner_id"], "fields": selected})
     if len(data) > MAX_SNAPSHOT_BSON:
-        raise CapacityError("operational financial snapshot capacity")
+        raise _capacity("operational financial snapshot capacity", "snapshot_bson", len(data), MAX_SNAPSHOT_BSON)
     packet = {"version": 1, "fields": list(selected), "size": len(data),
               "sha256": sha256(data).hexdigest(), "data": zlib.compress(data, level=1)}
     _checkpoint()
     result = {**state, SNAPSHOT: packet,
               "engine": {**engine, **{key: dict(SNAPSHOT_MARK) for key in selected}}}
-    if len(BSON.encode(result)) > limit:
-        raise CapacityError("operational state capacity")
+    size = len(BSON.encode(result))
+    if size > limit:
+        raise _capacity("operational state capacity", "snapshot_head", size, limit,
+                        head=result)
     return result
 
 
@@ -302,17 +374,19 @@ def prepare(owner, raw, before, after, limit):
         compact = head(tail)
         if len(BSON.encode(compact)) <= limit:
             return compact, []
-    pending = []
+    pending, oversized_page_bytes = [], 0
     for events in batches(tail):
         key = content_key(owner, count, events)
         doc = {"_id": key, "owner_id": owner, "start": count, "events": events}
-        if len(BSON.encode(doc)) > limit:
+        page_size = len(BSON.encode(doc))
+        if page_size > limit:
+            oversized_page_bytes = page_size
             break
         pending.append(doc)
         pages.append({"id": key, "count": len(events)})
         count += len(events)
     if count != len(audit):
-        raise CapacityError("operational state capacity")
+        raise _capacity("operational state capacity", "audit_page", oversized_page_bytes, limit)
     compact = head([]) if pages else after
     if len(BSON.encode(compact)) > limit:
         if compact.get("engine", {}).get("issues"):

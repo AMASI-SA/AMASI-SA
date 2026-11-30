@@ -67,6 +67,9 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -q
           backend/tests/test_operational_balance*.py
+          backend/tests/test_operational_capacity_diagnostics.py
+          backend/tests/test_operational_capacity_failure_trace.py
+          backend/tests/test_operational_refresh_failure_trace.py
           backend/tests/test_operational_statement_payment.py
           backend/tests/test_operational_statement_payment_consumers.py
           backend/tests/test_operational_statement_payment_approval.py
@@ -156,6 +159,12 @@ jobs:
                                  ('test_operational_statement_payment_approval', 12)):
               selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
               assert len(selected) >= minimum, suite + ' statement-proof acceptance missing'
+              assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
+          for suite, minimum in (('test_operational_capacity_diagnostics', 40),
+                                 ('test_operational_capacity_failure_trace', 6),
+                                 ('test_operational_refresh_failure_trace', 5)):
+              selected = [c for c in cases if suite in c.get('classname', '').split('.')]
+              assert len(selected) >= minimum, suite + ' capacity diagnostics acceptance missing'
               assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
           for suite in ('test_operational_balance_freshness', 'test_operational_balance_freshness_routes',
                         'test_operational_source_freshness'):

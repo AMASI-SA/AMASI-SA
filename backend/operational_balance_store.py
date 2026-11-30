@@ -14,6 +14,7 @@ from fastapi import HTTPException
 from pymongo.errors import DuplicateKeyError
 
 from operational_balance_archive import AUDIT_PAGES, ArchiveError, CapacityError, prepare, stage_pages, unpack
+from operational_capacity_diagnostics import safe_capacity_diagnostic
 
 STATES = "operational_balance_states_v1"
 RECEIPTS = "operational_balance_receipts_v1"
@@ -116,8 +117,16 @@ async def mutate(db, owner, operation, *, threaded_preparation=False, before_com
                 packed, pages = await prepare_change(prepare, owner, stored, before, after, MAX_STATE_BYTES)
         except ArchiveError:
             fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال سجل التدقيق التشغيلي", 503)
-        except CapacityError:
-            fail("operational_capacity_requires_archive", "بلغ السجل حد السعة؛ يلزم أرشفة معتمدة دون حذف التاريخ")
+        except CapacityError as error:
+            detail = {"code": "operational_capacity_requires_archive",
+                      "message": "بلغ السجل حد السعة؛ يلزم أرشفة معتمدة دون حذف التاريخ"}
+            try:
+                capacity = safe_capacity_diagnostic(getattr(error, 'capacity', None))
+            except Exception:
+                capacity = None
+            if capacity is not None:
+                detail['capacity'] = capacity
+            raise HTTPException(409, detail=detail) from None
 
         async def commit():
             try:
