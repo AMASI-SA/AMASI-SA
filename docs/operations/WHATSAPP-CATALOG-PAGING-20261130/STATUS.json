@@ -1,0 +1,43 @@
+{
+  "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/whatsapp-catalog-paging-20261130",
+  "source_base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "phase": "source_readiness_audit_and_draft_consumer_handoff",
+  "production_changed": false,
+  "endpoint_implemented": false,
+  "endpoint_mounted": false,
+  "bot_changed": false,
+  "runtime_files_changed": [],
+  "consumer_source_sha": "c71bb9154161cf44c91ad27695273b7b16afef5d",
+  "tests": {
+    "state": "passed",
+    "command": "python -B -m unittest discover -s backend/order_engine -p test_whatsapp_catalog_source_readiness.py -v",
+    "exit_code": 0,
+    "passed": 29,
+    "skipped": 0,
+    "source_readiness_exit_code": 2,
+    "source_readiness_exit_expected": true,
+    "source_complete": true,
+    "category_scope_valid": true,
+    "ordering_ready": false,
+    "model_or_whatsapp_e2e": "not_run",
+    "remote_ci": "pending_draft_pr"
+  },
+  "blockers": [
+    "No verified original product creation dates in all 40 observed men's category rows; do not replace with updated/import/pin time.",
+    "Paged/scoped producer and consumer schemas must be jointly finalized and implemented.",
+    "Current consumer has two-detail/one-image/one-send limits and incomplete conversational scope handling."
+  ],
+  "preserved": [
+    "Existing catalog search/product v1",
+    "orders and receipts/OCR",
+    "keys, budgets, ledgers",
+    "CSA Draft #168",
+    "CSA operator pack #174",
+    "Mezan release #2206 and Release Guard v5"
+  ],
+  "next_safe_action": "Save reviewed draft checkpoint and read CI. Obtain authoritative original creation evidence for the category universe before implementing/mounting the new ranking contract; bot owner can work on semantic scope and protected multi-product sending independently.",
+  "source_audit_tool_implemented": true
+}
