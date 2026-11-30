@@ -4,18 +4,23 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-catalog-paging-20261130",
   "source_base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
-  "phase": "source_readiness_audit_and_draft_consumer_handoff",
+  "phase": "candidate_producer_implemented_local_verified_remote_ci_pending",
   "production_changed": false,
-  "endpoint_implemented": false,
+  "endpoint_implemented": true,
   "endpoint_mounted": false,
   "bot_changed": false,
-  "runtime_files_changed": [],
+  "runtime_files_changed": [
+    "backend/order_engine/whatsapp_catalog_source_readiness.py",
+    "backend/order_engine/whatsapp_catalog_paging.py",
+    "backend/order_engine/whatsapp_catalog_scope.py",
+    "backend/order_engine/whatsapp_catalog_route.py"
+  ],
   "consumer_source_sha": "c71bb9154161cf44c91ad27695273b7b16afef5d",
   "tests": {
     "state": "passed",
-    "command": "python -B -m unittest discover -s backend/order_engine -p test_whatsapp_catalog_source_readiness.py -v",
+    "command": "python -B scripts/verify_whatsapp_catalog.py",
     "exit_code": 0,
-    "passed": 29,
+    "passed": 86,
     "skipped": 0,
     "source_readiness_exit_code": 2,
     "source_readiness_exit_expected": true,
@@ -23,12 +28,20 @@
     "category_scope_valid": true,
     "ordering_ready": false,
     "model_or_whatsapp_e2e": "not_run",
-    "remote_ci": "pending_draft_pr"
+    "remote_ci": "pending_new_source_checkpoint",
+    "real_mongo": {
+      "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
+      "tests_authored": 5,
+      "local_state": "not_run_no_mongo_service",
+      "syntax_checked": true,
+      "remote_state": "pending_new_source_checkpoint"
+    }
   },
   "blockers": [
-    "No verified original product creation dates in all 40 observed men's category rows; do not replace with updated/import/pin time.",
-    "Paged/scoped producer and consumer schemas must be jointly finalized and implemented.",
-    "Current consumer has two-detail/one-image/one-send limits and incomplete conversational scope handling."
+    "No verified original creation dates in all 40 observed mens category rows; no substitute from update/import/pin time or ID. Ordered pages fail with 409 catalog_order_evidence_missing.",
+    "Current new producer source requires exact-source remote CI and isolated real Mongo acceptance before merge/release.",
+    "Bot owner must adopt new schemas, semantic category/type/audience scope, retain unused candidates, remember all displayed IDs, and implement protected five-image delivery. c71 remains unchanged.",
+    "Live signed producer acceptance, model/native-image/paired consumer acceptance and governed release gates remain unexecuted."
   ],
   "preserved": [
     "Existing catalog search/product v1",
@@ -38,6 +51,18 @@
     "CSA operator pack #174",
     "Mezan release #2206 and Release Guard v5"
   ],
-  "next_safe_action": "Save reviewed draft checkpoint and read CI. Obtain authoritative original creation evidence for the category universe before implementing/mounting the new ranking contract; bot owner can work on semantic scope and protected multi-product sending independently.",
-  "source_audit_tool_implemented": true
+  "next_safe_action": "Persist candidate source to Draft PR #2229; inspect focused and isolated Mongo CI, fix concrete failures, then hand off exact schemas and source evidence. Obtain original creation-date provenance before live ordered activation. Bot conversation owns consumer changes and activation; no existing release is repeated.",
+  "source_audit_tool_implemented": true,
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2229",
+  "last_verified_remote_checkpoint": "b004caf6d67c5d3cca4b79ddbc3978f20b533a0d",
+  "new_actions_wired_in_candidate_source": true,
+  "production_deployed": false,
+  "consumer_adopted": false,
+  "runtime_file_sha256": {
+    "backend/order_engine/whatsapp_catalog_source_readiness.py": "606b8c783c5c583f84e3b4a2d69d55639513175ae24b63562253d5aa984c2deb",
+    "backend/order_engine/whatsapp_catalog_paging.py": "d67ce7b8b9f58fc48d9a51fe5455b92b24d207b9c410cf01e337d87497c8a5ea",
+    "backend/order_engine/whatsapp_catalog_scope.py": "6d00bb915af357e124d9d63ded6e6740d0a7e0c85f2079fa3860614ff7b3c501",
+    "backend/order_engine/whatsapp_catalog_route.py": "1465cc3277b647e257d29f2542654639152038386ab975c1395cf1e22b3c2725"
+  },
+  "mount_note": "New actions are wired and tested in a minimal candidate FastAPI app; no live deployment/mount was performed."
 }

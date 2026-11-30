@@ -12,8 +12,9 @@ from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts/verify_whatsapp_catalog_source.py"
 SPEC = importlib.util.spec_from_file_location("offline_catalog_source_readiness", SCRIPT)
-audit_tool = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(audit_tool)
+cli = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(cli)
+audit_tool = cli.readiness
 CATEGORY = "278136242"
 PRIVATE = "SYNTHETIC_PRIVATE_NAME_COST_CUSTOMER_TOKEN_MUST_NOT_LEAK"
 
@@ -287,15 +288,15 @@ class CatalogSourceReadinessTests(unittest.TestCase):
         stream = io.BytesIO(b" " * 80)
         output = io.StringIO()
         with patch.object(audit_tool, "MAX_INPUT_BYTES", 16):
-            code = audit_tool.main([], stdin=stream, stdout=output)
+            code = cli.main([], stdin=stream, stdout=output)
         self.assertEqual(code, 2)
         self.assertEqual(stream.tell(), 17)
         self.assert_blocked(json.loads(output.getvalue()), "input_size_limit_exceeded")
         output = io.StringIO()
-        self.assertEqual(audit_tool.main(["/nonexistent/" + PRIVATE], stdin=io.BytesIO(), stdout=output), 2)
+        self.assertEqual(cli.main(["/nonexistent/" + PRIVATE], stdin=io.BytesIO(), stdout=output), 2)
         self.assert_blocked(json.loads(output.getvalue()), "input_unreadable")
         output = io.StringIO()
-        self.assertEqual(audit_tool.main(["--" + PRIVATE], stdin=io.BytesIO(), stdout=output), 2)
+        self.assertEqual(cli.main(["--" + PRIVATE], stdin=io.BytesIO(), stdout=output), 2)
         self.assert_blocked(json.loads(output.getvalue()), "invalid_usage")
 
     def test_report_has_only_allowlisted_public_fields(self):

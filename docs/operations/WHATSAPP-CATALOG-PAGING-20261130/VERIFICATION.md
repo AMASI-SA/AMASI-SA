@@ -1,16 +1,28 @@
-# Verification — source preparation only
+# Verification — candidate producer, no production activation
 
 ## Executed on 2026-11-30
 
 ### Linux focused tests
 
 ```bash
-python -B -m unittest discover -s backend/order_engine -p test_whatsapp_catalog_source_readiness.py -v
+python -B scripts/verify_whatsapp_catalog.py
 ```
 
-**Exit 0; 29 tests passed; no skips.** Root independently reran the frozen agent implementation. Tests include a global twelve-product order across four source pages with five/five/two output batches, sales and numeric-ID tie breaks, malformed/ambiguous timestamps, missing source fields, category mismatch, duplicate identities, incomplete pagination, bounded parsing and public-only diagnostics.
+**Exit 0; 86 tests passed; no skips.** The root reran the final 86-test candidate after the continuation-category and unavailable-stock corrections (0.546 seconds); an independent reviewer also passed all 86 (0.543 seconds). The wrapper imports the real focused modules while skipping unrelated application router registration, and denies network connections. Tests mock provider responses and snapshot storage; they do not certify the full application mount or live source.
 
-These are synthetic offline source-audit tests. They do not execute a model, live Mezan endpoint, WhatsApp sending, or the proposed paged consumer.
+Coverage comprises 3 existing service-auth tests, 11 existing route/projection tests, 29 source-readiness tests, 26 pager tests and 17 new signed-route/scope tests. It includes global order across multiple source pages, 5+5+2 without duplicate IDs, complete/contradictory pagination, original timestamps and timezones, actual-shape missing-date rejection before the snapshot store, active category revalidation on continuation, membership drift, fresh prices, scoped public detail, hidden-category pagination, HMAC/nonce/rate gates, cursor owner/scope/key/tamper/expiry, bounded metadata storage, source errors versus exhaustion and v1 compatibility.
+
+The original audit-only checkpoint `b004caf6d67c5d3cca4b79ddbc3978f20b533a0d` had 29 local passes and its [offline CI job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46456633631/job/141981332810) passed. That older CI result does not certify the new producer code.
+
+### Real Mongo acceptance gate
+
+```bash
+python -B scripts/verify_whatsapp_catalog_mongo.py
+```
+
+Five tests are authored and syntax-checked; **not run locally**, because no Mongo daemon or container runtime is available in this workspace. The dedicated CI job provisions an isolated Mongo 8.0.12 service. The runner only permits `127.0.0.1:27017`, uses a fresh UUID-prefixed synthetic database per test, validates ownership before cleanup, and fails rather than skips when Mongo is absent. It exercises conditional-upsert contention, the three-slot/nine-request bound, lazy TTL index, expired-slot reuse without cursor aliasing, tenant isolation, and the actual pager/projector's 5+5+2 traversal with changed-price reread. An unrelated synthetic sentinel must remain unchanged.
+
+The TTL test verifies index configuration and application expiry/reuse gates, not the timing of Mongo's asynchronous TTL deletion cycle. Remote execution is pending the new source checkpoint and will be recorded separately.
 
 ### Actual source evidence audit
 
@@ -32,14 +44,14 @@ The capture supplied only IDs, category IDs, creation fields if present, sales c
 
 ### Review and scope
 
-- Root reviewed both audit and test implementation; an independent source-research agent reviewed CONTRACT.md, SOURCE_EVIDENCE.json and STATUS.json without actionable findings.
+- Root reviewed audit, route/scope, snapshot and Mongo-test implementation. Independent code review reported no remaining blocking findings after category continuation revalidation was added. The review explicitly distinguishes snapshot-store access from existing OAuth database reads performed by the source adapter.
 - A separate read-only consumer review exercised existing phrase-normalization functions and documented the results in BOT_HANDOFF.md.
 - Handoff JSON files parse successfully.
 - `git diff --check` passed before staging; will be repeated for the final staged patch.
-- A narrow Linux GitHub Actions workflow was added for the same offline tests and handoff JSON syntax. Its remote result is tracked in the PR, not inferred here.
+- A narrow Linux GitHub Actions workflow now checks focused modules and handoff JSON, plus a separate disposable Mongo job. Exact source CI results are tracked in the PR, not inferred from a previous commit.
 
 ## Not executed / not claimed
 
-No new runtime endpoint was implemented or mounted. No feature flag, provider credentials, bot runtime, host, database, order, receipt/OCR, budget or ledger was modified. No release lease or production publication was started. No new model acceptance, native-image batch acceptance, customer sending or paired paged producer/consumer acceptance ran.
+New actions are wired in candidate source only. No deployed feature flag, provider credentials, bot runtime, host, production database, order, receipt/OCR, budget or operational ledger was modified. No release lease or production publication was started. No live source request was made through the new actions. No new model acceptance, native-image batch acceptance, customer sending or paired paged producer/consumer acceptance ran. The 35 dialogue cases remain proposed, with zero executed.
 
 The source-date and consumer-contract blockers in STATUS.json remain open. A passing offline test suite is not release approval.
