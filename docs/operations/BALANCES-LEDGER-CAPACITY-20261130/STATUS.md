@@ -2,6 +2,61 @@
 
 Status: WIP integrated storage checkpoint, not a release candidate.
 
+## Resumed Linux verification checkpoint — 2026-11-30
+
+Resumed the exact remote handoff `28a4cae3cc0a9b3b21139ebc012272e153e31026`
+in an isolated Linux checkout. Production branch remains
+`a067cdbc09dea7bc4d87e4446635d2e04df304da`. This checkpoint changes only
+three existing test contracts and this status document; it is NOT source A.
+There is still no PR, frozen intent B, merge or deployment by this task.
+
+Fresh reruns reproduced seven stale projection expectations (six recovery
+proof cases and one context-directory diagnostic case). Their expected field
+sets now admit exactly the paged format metadata without changing response,
+ownership or financial-state assertions. The exchange read-capability test
+now admits only the three known actor/request immutable legacy-claim lookups;
+scans, writes and another actor's claim remain forbidden. The financial source
+allowlist is unchanged.
+
+Verification uses a separate pinned test environment, dotenv disabled,
+`python -B`, `--noconftest -p no:cacheprovider -q --tb=short --color=no`:
+
+- Five pure/mock failure-reproduction suites: 142 passed, exit 0, 13.28s
+  (previous fresh run: 135 passed, seven failed).
+- Overflow roundtrip and snapshot codec: 32 passed, exit 0, 1.42s.
+- Overflow, paged views, financial-position, employee/provider statement and
+  source-freshness group: 136 passed, one real-Mongo case deselected,
+  61 subtests passed, exit 0, 48.96s.
+- Exchange read-capability contract passed with a mock Mongo client; this
+  does not replace the real integration gate.
+- Shipment scan growth passes unchanged on both current source and baseline.
+  All five automation process cases pass on Linux; prior Windows priority
+  expectations are not justification to change production code.
+
+The Linux workspace cannot start Mongo under its process/filesystem controls.
+No test was weakened; require the actual GitHub Mongo 8.0.12 workflows,
+including the notification explain case, before release. Prior Windows broad
+results remain historical, not exact-source acceptance.
+
+Independent review found two real issues still being repaired: selected
+readers can miss a broken paged-manifest/format-guard pair, and raw freshness
+projection drops externalized automatic source coverage. Keep the release
+blocked until fail-closed projected reads and bounded freshness hydration have
+regressions and pass review. Preserve the scalar metadata fast path and scoped
+archive capability. New projection metadata may require the exact test field
+sets to be updated again as part of that repair.
+
+Fresh read-only Emergent inspection showed official guard `active:false`,
+the same Production source SHA and only unrelated untracked files. Those files
+and other terminals were preserved; no `/app` source, flag or lease was changed.
+Recheck the guard again before any later shared-workspace mutation/rehearsal.
+
+Next: finish the two confirmed defects, rerun affected contracts, checkpoint
+final source A, create a Draft PR and use its governed candidate artifact to
+freeze intent-only B. Require exact-B CI and normal ancestry-preserving merge,
+then the two serial V5 publications described below. Production changed: NO.
+The exact pushed checkpoint SHA is recorded in Issue 2220 (Issue 1006 is full).
+
 ## User-requested conversation handoff — 2026-11-30 04:42 Riyadh
 
 The user asked for a message to move continuation to another conversation.

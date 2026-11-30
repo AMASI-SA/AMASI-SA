@@ -205,8 +205,19 @@ def test_runtime_read_allowlist_and_no_source_or_accounting_writes():
     async def scenario(db):
         await seed(db)
         from test_operational_balance_sources import HARD_SOURCE_ALLOWLIST
-        from operational_balance_store import STATES, OPERATION_CLAIMS
+        from operational_balance_store import STATES, OPERATION_CLAIMS, AUDIT_PAGES
+        from operational_state_pages import legacy_claim_key
         touched=set()
+        claim_queries=[{'_id':legacy_claim_key('staff',request)} for request in (
+            'exchange-create-1','exchange-purchase-1','exchange-contribution-1')]
+        claims_read=[]
+        class ArchiveClaims:
+            async def find_one(self,query):
+                assert query in claim_queries,f'Forbidden archive claim query {query}'
+                claims_read.append(query)
+                return await db[AUDIT_PAGES].find_one(query)
+            def __getattr__(self,name):
+                raise AssertionError(f'Forbidden archive operation {name}')
         class Source:
             def __init__(self,collection):self.collection=collection
             def __getattr__(self,name):
@@ -216,12 +227,19 @@ def test_runtime_read_allowlist_and_no_source_or_accounting_writes():
             def __getitem__(self,name):
                 touched.add(name)
                 if name in {STATES,OPERATION_CLAIMS}:return db[name]
+                if name == AUDIT_PAGES:return ArchiveClaims()
                 assert name in HARD_SOURCE_ALLOWLIST|{'settings','mz2_atomic_owners'},f'Forbidden source {name}'
                 return Source(db[name])
         safe=Guard();case=await create(safe)
         await save_exchange(safe,'owner','staff',purchase(case),case_id=case['id'],clock=NOW)
         await save_exchange(safe,'owner','staff',action(case,'contribution',contribution={'bank_id':'bank','amount':'30','reference':'guard-ref','paid_at':NOW}),case_id=case['id'],clock=NOW)
         assert not any('journal' in n or 'ledger' in n for n in touched)
+        assert claims_read == claim_queries
+        for query in ({}, {'_id':legacy_claim_key('other','exchange-create-1')},
+                      {'_id':claim_queries[0]['_id'],'owner_id':'owner'}):
+            with pytest.raises(AssertionError):await safe[AUDIT_PAGES].find_one(query)
+        for operation in ('find','insert_one','update_one','replace_one','delete_one'):
+            with pytest.raises(AssertionError):getattr(safe[AUDIT_PAGES],operation)
     run(scenario)
 
 

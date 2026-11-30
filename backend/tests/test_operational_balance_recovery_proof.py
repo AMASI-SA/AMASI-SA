@@ -282,5 +282,6 @@ def test_read_projects_only_bound_metadata_and_fails_closed(fault):
         assert response["state"] == ("available" if fault is None else "unknown")
         query, projection = collection.find_one.call_args.args
         assert query == {"_id": "owner", "owner_id": "owner"}
-        assert set(projection) == {"_id", "owner_id", "revision", "engine.as_of", "engine." + proof.FIELD, "engine.automatic_source_coverage"}
+        assert set(projection) == {"_id", "owner_id", "revision", "engine.as_of", "engine." + proof.FIELD,
+                                   "engine.automatic_source_coverage", "paged_operational_state_v1"}
     asyncio.run(scenario())
