@@ -1,0 +1,42 @@
+{
+  "task": "WA154-PR2223",
+  "rollout": "preflight",
+  "operation": "verify",
+  "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+  "started_at": "2026-11-30T00:04:37.005642+00:00",
+  "completed_at": "2026-11-30T00:19:36.435908+00:00",
+  "seconds": 899.43,
+  "exit": 0,
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "stdout": {
+    "name": "verify.1795997077005611730.stdout.json",
+    "bytes": 43235,
+    "sha256": "884029c35f5032eafa0fa6a20f25bbc1ce6b2080ad55103412f38965741884f7"
+  },
+  "stderr": {
+    "name": "verify.1795997077005611730.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verified": true,
+  "checks": 3,
+  "boot_started_at": "2026-11-30T00:01:46.011436+00:00",
+  "boot_started_at_observations": [
+    "2026-11-30T00:01:46.011436+00:00",
+    "2026-11-30T00:01:45.417141+00:00"
+  ],
+  "frontend_artifact_tree_sha256": "60bb68f4b2670ab80d67b90f3b352b8ff3b552b3f7ff1a354ae60e8648e95da7",
+  "critical_file_hashes": {
+    "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+    "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0"
+  },
+  "status": "PASS",
+  "actual_status_active": false,
+  "frontend_checked_request_count": 772
+}

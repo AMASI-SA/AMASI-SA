@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "PREFLIGHT_READINESS_PASS_OFFICIAL_VERIFY_RUNNING_PLATFORM_SUCCESS_TEXT_PENDING",
-  "updated_at": "2026-11-30T00:05:38.297786+00:00",
+  "status": "LIVE_DB_PREFLIGHT_AND_OFFICIAL_VERIFY3_PASS_FINAL_MODE_ROLLOUT_PENDING",
+  "updated_at": "2026-11-30T00:22:59.644381+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -90,7 +90,7 @@
   "new_candidate": {
     "merged": true,
     "app_updated": true,
-    "lease_created": true,
+    "lease_created": false,
     "published": true,
     "live_flags_changed": true,
     "production_indexes_created": true,
@@ -98,7 +98,9 @@
     "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
     "live_flags_saved_not_published": true,
     "publish_clicked": true,
-    "published_success": false
+    "published_success": false,
+    "first_official_release_verified": true,
+    "final_mode_rollout_pending": true
   },
   "csa": {
     "continuity_branch": "codex/private-order-image-ocr-154-20261128",
@@ -216,7 +218,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Allow the single running official verifier to finish and require all3 rounds/exact identity and actual inactive. Platform shows newer green Deployment finished at03:02Riyadh and label6e1a0c6, but explicit Succeeded text still needs ordinary-UI proof; authorized peer asked location. Do not conflate finished/label with success. Readiness already proves matching tenant, all3 approved indexes, matching plan, bounded impossible-phone cost0returned/0docs/0keys/4ms. Do not change final flags until both completion gates are proven.",
+  "next_safe_action": "Normal Live Secrets only: legacyOFF, attestedON/senderON, audit/preflight/setupOFF; independently read back all six fixed flags, do not touch Test/owner/HMAC. Fresh unchanged guard active prepare, immediately preceding prepublish, normal Publish changes. Capture transient explicit Deployment successful before it disappears; newer label required. Then unchanged official verify3/inactive plus new-boot active readiness. Native remains OFF until final gates pass.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -375,7 +377,7 @@
     2221
   ],
   "current_pr_is_active_frozen_draft": false,
-  "csa_continuity_commit": "2e3e24a11907b77356c273015173885b313d4df6",
+  "csa_continuity_commit": "2f845a5374a7402119e7cc8872d3b17b27021bd0",
   "current_pr_ready_for_review": true,
   "csa_main_reconciled": "b7aa7e281555a532156b17e714538f43afb171f1",
   "merge_proof": {
@@ -448,7 +450,7 @@
     "stage_owner_copied_opaquely_from_existing_browser_owner_and_equal_on_readback": true,
     "hmac_keys_unchanged": true,
     "clipboard_restored": true,
-    "not_yet_published": true,
+    "not_yet_published": false,
     "raw_owner_or_key_recorded": false
   },
   "previous_2222_lease_history": {
@@ -467,7 +469,7 @@
     "owner": "WHATSAPP-ORDER-LOOKUP-154-20261129",
     "peer2222_explicit_release": true,
     "both_preflight_and_final_rollouts_reserved": true,
-    "own_guard_lease_prepared": true
+    "own_guard_lease_prepared": false
   },
   "own_preflight_prepare": {
     "task": "WA154-PR2223",
@@ -570,8 +572,54 @@
     "newer_finished_visibly_observed": true,
     "explicit_Deployment_Succeeded_text_observed": false,
     "official_verify_started_at": "2026-11-30T00:04:37.005642+00:00",
-    "official_verify_in_progress": true,
-    "actual_inactive_after_verify_observed": false,
-    "do_not_duplicate_verifier": true
-  }
+    "official_verify_in_progress": false,
+    "actual_inactive_after_verify_observed": true,
+    "do_not_duplicate_verifier": true,
+    "official_verify_exit": 0,
+    "official_verify_checks": 3,
+    "platform_success_toast_not_retained": true
+  },
+  "own_preflight_official_verify": {
+    "task": "WA154-PR2223",
+    "rollout": "preflight",
+    "operation": "verify",
+    "actor": "codex-WHATSAPP-ORDERS-154-PR2223-preflight-20261130",
+    "started_at": "2026-11-30T00:04:37.005642+00:00",
+    "completed_at": "2026-11-30T00:19:36.435908+00:00",
+    "seconds": 899.43,
+    "exit": 0,
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "stdout": {
+      "name": "verify.1795997077005611730.stdout.json",
+      "bytes": 43235,
+      "sha256": "884029c35f5032eafa0fa6a20f25bbc1ce6b2080ad55103412f38965741884f7"
+    },
+    "stderr": {
+      "name": "verify.1795997077005611730.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verified": true,
+    "checks": 3,
+    "boot_started_at": "2026-11-30T00:01:46.011436+00:00",
+    "boot_started_at_observations": [
+      "2026-11-30T00:01:46.011436+00:00",
+      "2026-11-30T00:01:45.417141+00:00"
+    ],
+    "frontend_artifact_tree_sha256": "60bb68f4b2670ab80d67b90f3b352b8ff3b552b3f7ff1a354ae60e8648e95da7",
+    "critical_file_hashes": {
+      "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+      "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0"
+    },
+    "status": "PASS",
+    "actual_status_active": false,
+    "frontend_checked_request_count": 772
+  },
+  "platform_completion_evidence_decision": "The first source rollout has exact runtime/critical/frontend/official verify3 and inactive plus successful finite DB preflight, but its transient explicit platform success was not observed. Retain this limitation rather than infer it from green finished/label. Continue the already separately required reversible final configuration publication; do not repeat the first source publication for a toast. Final publication must capture explicit success, then complete its own official verify3/inactive/new-boot active readiness before native activation or any irreversible operation."
 }
