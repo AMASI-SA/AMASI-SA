@@ -70,8 +70,27 @@ def test_approved_close_posting_and_service_linkage_are_unchanged():
                     actor_id=context["actor_id"], mongo_session=mongo_session,
                 )
 '''
+            # #2232 explicitly authorizes a prospective operational-only
+            # projection after invoice and physical bundle integrity checks,
+            # inside the very same finalize transaction. Pin its exact call
+            # and position; the pre-existing financial core hash stays intact.
+            # The real close endpoint tests exercise success, repeat close,
+            # missing evidence and a failure after the operational state CAS.
+            direct_hook = '''                # New invoices only. Reopening an already closed session never
+                # invokes this hook, and native accounting mode is not duplicated.
+                if not native_mode:
+                    from operational_new_supplier_posting import post_new_invoice, MARKER
+                    operational_posting = await post_new_invoice(
+                        db, owner=merchant_id, invoice=invoice, pieces=current_pieces,
+                        session=mongo_session,
+                    )
+                    if operational_posting is not None:
+                        invoice[MARKER] = operational_posting
+'''
             assert segment.count(bridge_hook) == 1
-            assert segment.count(verified_invoice + bridge_hook + "            return {") == 1
+            assert segment.count(direct_hook) == 1
+            assert segment.count(verified_invoice + bridge_hook + direct_hook + "            return {") == 1
+            segment = segment.replace(direct_hook, "", 1)
             segment = segment.replace(bridge_hook, "", 1)
         actual[node.name] = hashlib.sha256(segment.encode()).hexdigest()
     assert actual==FUNCTION_HASHES

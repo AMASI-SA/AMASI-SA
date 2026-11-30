@@ -500,3 +500,73 @@ async def test_mobile_ready_transition_is_atomic(env, missing):
                              (mobile.PREPARATION_UNIT_ALLOCATIONS, "committed")):
             row = await db[name].find_one({})
             assert row["status"] == status and "expires_at" not in row
+
+
+@pytest.mark.parametrize("failure", [None, "missing_order", "marker_write"])
+async def test_prospective_operational_posting_from_actual_employee_close(env, monkeypatch, failure):
+    """Exercise the real close route, not merely a standalone state writer."""
+    from datetime import timedelta
+    from operational_balance_store import STATES, initial, read
+    from operational_balance_service import report
+    from operational_new_supplier_posting import FLAG, MARKER
+
+    db, http, _ = env
+    monkeypatch.setenv(FLAG, "1")
+    session, payload = await seed(db, (7000,))
+    # Production materialization carries both the canonical ID and supplier.
+    pid = payload["invoice_lines"][0]["piece_ids"][0]
+    await db[r.PIECES].update_one({"user_id": "merchant", "piece_id": pid},
+        {"$set": {"id": pid, "supplier_id": "supplier"}})
+    stamp = datetime.now(timezone.utc)
+    state = initial("merchant")
+    state.update(status="active", started_at=(stamp-timedelta(days=2)).isoformat(), revision=9)
+    state["openings"] = {"opening": {"id": "opening", "party_type": "supplier",
+        "party_id": "supplier", "currency": "SAR", "direction": "against_us",
+        "name": "Synthetic supplier", "amount": "100.00"}}
+    state["engine"] = {"as_of": (stamp-timedelta(hours=1)).isoformat(),
+                       "facts": {}, "obligations": {}, "audit": []}
+    await db[STATES].insert_one(deepcopy(state))
+    before = await read(db, "merchant")
+    if failure != "missing_order":
+        await db.unified_orders.insert_one({"user_id": "merchant", "order_number": "123456789",
+            "raw_by_source": {"salla_direct": {"id": "old-order", "reference_id": "123456789",
+                "created_at": "2020-01-01T00:00:00+00:00"}}})
+    if failure == "marker_write":
+        original = AsyncIOMotorCollection.update_one
+
+        async def fail_marker(self, query, update, *args, **kwargs):
+            if self.name == r.SUPPLIER_INVOICES and MARKER in update.get("$set", {}):
+                assert kwargs.get("session") is not None
+                raise RuntimeError("synthetic failure after operational head CAS")
+            return await original(self, query, update, *args, **kwargs)
+
+        monkeypatch.setattr(AsyncIOMotorCollection, "update_one", fail_marker)
+    response = await close(http, session, payload)
+    if failure:
+        assert response.status_code == (409 if failure == "missing_order" else 503), response.text
+        if failure == "missing_order":
+            assert response.json()["detail"]["code"] == "supplier_direct_canonical_order_missing"
+        await unchanged(db, session)
+        assert await read(db, "merchant") == before
+        return
+    assert response.status_code == 200, response.text
+    invoice = response.json()["supplier_invoice"]
+    assert invoice[MARKER]["status"] == "posted" and invoice[MARKER]["revision"] == 10
+    assert invoice["approved_by"] == "employee"
+    final = await read(db, "merchant")
+    assert final["revision"] == 10 and final["openings"] == before["openings"]
+    assert final["movements"] == before["movements"]
+    assert final["engine"]["as_of"] == before["engine"]["as_of"]
+    rid = "receipt:" + invoice["id"] + ":" + pid + ":product"
+    assert set(final["engine"]["facts"]) == {rid}
+    key = "supplier:old-order:" + pid + ":" + rid
+    row = final["engine"]["obligations"][key]
+    assert row["confirmed"] == "70.00" and row["source_invoice_id"] == invoice["id"]
+    supplier = next(p for p in report(final)["parties"] if p["party_type"] == "supplier")
+    assert supplier["outstanding_payable"] == "170.00"
+    duplicate = await close(http, session, payload)
+    assert duplicate.status_code == 200 and duplicate.json()["idempotent"] is True, duplicate.text
+    assert duplicate.json()["supplier_invoice"][MARKER] == invoice[MARKER]
+    assert await read(db, "merchant") == final
+    assert await db[r.SUPPLIER_INVOICES].count_documents({}) == 1
+    assert await db.general_ledger.count_documents({}) == 2
