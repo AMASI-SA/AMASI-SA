@@ -2,6 +2,106 @@
 
 Status: WIP integrated storage checkpoint, not a release candidate.
 
+## User-requested conversation handoff — 2026-11-30 04:42 Riyadh
+
+The user asked for a message to move continuation to another conversation.
+Authorization remains: finish the root repair, merge and publish. Do not
+submit/resubmit real financial movements, approve sources, run financial
+syncs, delete history or stop unrelated user processes. No Production source,
+runtime flag, lease or deployment has been changed by this task.
+
+Latest verified runtime checkpoint is remotely pushed
+`1e43c242ec431f10cb7e8015d81d219c3af9e6cc`, branch
+`codex/balances-ledger-capacity-20261130`, repository AMASI-SA/AMASI-SA,
+base `a067cdbc09dea7bc4d87e4446635d2e04df304da`. The next checkpoint changes
+this STATUS only. Recover from the latest remote branch and compare Git status
+before editing. There is NO PR, final source A, intent-only B, merge, exact-head
+CI or release preparation for this task yet.
+
+Use the isolated checkout:
+`C:\Users\amasi\.codex\worktrees\balances-ledger-capacity-20261130\ميزان`.
+The original OneDrive checkout has unrelated dirty Qoyod work; preserve it.
+The other Salla capacity follow-up remains separate. Issue1006 is at2500
+comments; capacity continuation is Issue2220, checkpoint comments7265824868
+and7266090869, with the latest handoff comment added after this commit.
+
+Latest fresh narrow result: 135 passed +61 subtests, exit0,158.72s. Command
+from backend selects test_operational_balance_overflow_roundtrip.py,
+test_operational_balance_paged_views.py,test_operational_balance_paged_mongo.py,
+test_operational_financial_position_state.py,
+test_provider_statement_employee_access.py,test_operational_source_freshness.py,
+with --noconftest -p no:cacheprovider -q --tb=short --color=no.
+
+Python (read-only use of an existing venv; do not install into it):
+`C:\Users\amasi\.codex\worktrees\operational-balances-loading\ميزان\.venv\Scripts\python.exe`.
+Use PYTHONPATH=.;tests;D:\codex-artifacts\balances-capacity-20261130\test-dependencies-pinned,
+PYTHON_DOTENV_DISABLED=1, PYTHONUTF8=1, and both OPERATIONAL_TEST_MONGO_URI and
+MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection.
+Add DEMAND_READ_TEST_MONGO_URI with the same loopback URI for demand tests.
+Use python -B. Isolated dependencies are exact existing requests pins, not a
+new app dependency. Test Mongo is owned by this task, PID29192, port27305,
+data D:\codex-artifacts\balances-capacity-20261130\isolated-mongo-data;
+ownership record isolated-mongo-owned.json is in that artifact directory.
+
+The 336-file broad run started BEFORE the last narrow-reader changes and is
+therefore NOT exact-head acceptance. It has now FINISHED:8333 passed,26 failed,
+151 subtests passed,12 warnings, exit1,2233.29s. Its parentPython22684 and
+pytest36956 are finished; Mongo29192 remains available. Read
+affected-regression.log, affected-regression.xml and the extracted
+affected-failures.json in that same private artifact directory, then reproduce
+failed cases fresh on the latest source. Fourteen failures are ImportError for
+hydrate_view because the old module was cached before that helper was added;
+the later135-test fresh run already passed those provider paths. Remaining
+groups: six recovery-proof projection expectations, one context-diagnostics
+projection expectation, the exchanges read-allowlist, one shipment-scan growth
+check and two Windows child process priority expectations. Do not blindly
+broaden source authority or weaken checks; diagnose against current source and
+baseline where appropriate. The focused log is final-narrow-read-contracts.log. Earlier notification
+explain InvalidBSON was reproduced on ORIGINAL code against local Mongo7.0.16;
+keep strict decoding and require the Linux Mongo8.0.12 CI case to pass.
+
+First next action: collect those failures and fix/retest only genuine remaining
+regressions. Then checkpoint final source A, run a single governed candidate
+build, review/freeze intent-only B and run exact-B CI before normal merge.
+GitHub CLI C:\Program Files\GitHub CLI\gh.exe is authenticated as AMASI-SA;
+the connector lacks workflow dispatch. The existing release candidate workflow
+is mezan-production-release.yml, ID330739464, accepts workflow_dispatch input
+candidate_source_base_git_sha=<fresh reviewed Production J> on the task ref.
+Artifact name: release-v5-reviewed-intent-candidate. No workflow was dispatched
+by this task yet. Governed toolchain supports Linux only; Windows files use
+mixed CRLF/LF, so review candidate hashes against Git blob bytes and do the
+real configured adapter rehearsal in /app. Do not weaken validators.
+
+Emergent is accessible through the authenticated IN-APP browser, project
+Salla-Analytics. Retained tabs:4 app.emergent.sh/chat and6 Code IDE at
+https://vscode-f5e6b93a-68a2-4155-84ad-e55b4fa936d3.preview.emergentagent.com/?folder=/tmp.
+Use CUA only for UI and its terminal; no SSH session exists. Our terminals
+are2,4,6; avoid peer terminals1 and5. Terminal4 contains the official status
+result active:false after the WhatsApp owner finished; this is historical,
+not authorization to skip a FRESH status before /app mutation/rehearsal.
+Terminal6 is idle. Use paste then Enter and verify the next snapshot; typeText
+is too slow for long commands. Preview .env Mongo returned no active state,
+which is not a Production size measurement. Live overflow subtype remains
+unknown. A database viewer was opened and closed without entering credentials
+or accessing live financial rows. Secrets UI showed the new flag absent;
+no setting was changed. The latest OTHER task publication visible was03:47.
+
+Read root AGENTS.md: current protocol is V5, stricter than the old pasted V2.
+Use fresh official status, preserve unrelated /app files, never reset --hard
+or clear/borrow another lease. Production is origin/hotfix/prod-snap-meta-final
+only. Rehearse configured yarn build, own prepare, immediate prepublish, newer
+explicit visible deployment success, unchanged official verify --url
+https://mezansalla.com (three internal probes), then inactive status.
+
+New writes MUST remain OFF for the first read-support publication. Only after
+its full verification/inactive gate may OPERATIONAL_STATE_PAGES_WRITE_ENABLED
+be set to true in live runtime configuration and the same reviewed code
+republished under a second own prepare/prepublish/verify cycle. Existing paged
+states must stay readable even if adoption is later disabled. Never downgrade
+to an old reader after conversion. No real financial retry by the agent.
+
+## Earlier checkpoint details (historical; resume state above takes precedence)
+
 ## Narrow-reader follow-up checkpoint
 
 Fresh latest format/scoped-reader acceptance: 135 passed and 61 subtests
