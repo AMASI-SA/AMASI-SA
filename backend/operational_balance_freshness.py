@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import pymongo
 
 from operational_balance_store import STATES, digest
+from operational_state_pages import read_view
 from operational_source_diagnostics import source_failure_detail
 from operational_entity_freshness import FIELD as COVERAGE_FIELD, MAX_ENTITIES, coverage_rows
 
@@ -344,7 +345,8 @@ async def read_freshness(db, owner, actor, *, now=None):
 
     async def one(collection, query, projection):
         with pymongo.timeout(1.5):
-            result = await db[collection].find_one(query, projection, max_time_ms=1500)
+            result = (await read_view(db, query, projection, max_time_ms=1500) if collection == STATES
+                      else await db[collection].find_one(query, projection, max_time_ms=1500))
         if result is not None and type(result) is not dict:
             raise ValueError("invalid_freshness_metadata")
         return result or {}

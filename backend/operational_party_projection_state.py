@@ -67,7 +67,9 @@ async def directory_cash_positions(db, owner, kind, resources, *, funding_ids=()
     from operational_balance_store import STATES
     from operational_financial_activity import cash_positions
     from operational_financial_activity_runtime import prepare_in_thread
-    from operational_state_pages import PAGED, read_view
+    from operational_state_pages import FORMAT_PROJECTION, PAGED, SNAPSHOT, read_view, storage_fields
+    from operational_balance_archive import ArchiveError
+    from operational_balance_store import fail
     keys = {(kind, row["id"], row["currency"]) for row in resources if row["access"]["balance"] or row["id"] in funding_ids}
     if not keys:
         return {}
@@ -75,34 +77,39 @@ async def directory_cash_positions(db, owner, kind, resources, *, funding_ids=()
     def matches(field, id_field):
         return {"$and": [{"$eq": [field, kind]}, {"$in": [id_field, {"$literal": identities}]}]}
     def selected(array, condition):
-        return {"$cond": [{"$ifNull": ["$" + PAGED, False]}, [],
+        return {"$cond": [{"$or": [{"$ifNull": ["$" + PAGED, False]},
+                    {"$eq": ["$" + SNAPSHOT + ".version", 2]},
+                    {"$eq": ["$" + SNAPSHOT + ".paged_operational_state", True]}]}, [],
                 {"$filter": {"input": {"$ifNull": [array, []]}, "as": "r", "cond": condition}}]}
     openings = {"$objectToArray": {"$ifNull": ["$openings", {}]}}
     pipeline = [
         {"$match": {"_id": owner, "owner_id": owner}},
         {"$project": {
-            PAGED: 1, "owner_id": 1, "revision": 1,
+            **FORMAT_PROJECTION, "revision": 1,
             "openings": {"$arrayToObject": selected(openings, matches("$$r.v.party_type", "$$r.v.party_id"))},
             "movements": selected("$movements", {"$or": [matches("$$r.party_type", "$$r.party_id"),
                                                         matches("$$r.bank_kind", "$$r.bank_id")]}),
             "customer_returns": selected("$customer_returns", matches("$$r.refund_source_type", "$$r.refund_source_id")),
             "customer_collections": selected("$customer_collections", matches("$$r.destination_type", "$$r.destination_id")),
         }},
-        {"$project": {"_id": 0, PAGED: 1, "owner_id": 1, "revision": 1,
+        {"$project": {"_id": 0, **FORMAT_PROJECTION, "revision": 1,
                       "openings": 1, "customer_returns": 1, "customer_collections": 1,
                       **{"movements." + field: 1 for field in ("party_type", "party_id", "currency", "bank_kind",
                           "bank_id", "bank_currency", "bank_amount", "amount", "kind", "direction",
                           "id", "order_id", "reference", "bank_transaction_reference")}}},
     ]
     result = await db[STATES].aggregate(pipeline).to_list(1)
-    if result and PAGED in result[0]:
+    try:
+        fields = storage_fields(owner, result[0]) if result else {}
+    except ArchiveError:
+        fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)
+    if fields:
         fields = {"_id": 0, "openings": 1, "customer_returns": 1, "customer_collections": 1,
                   **{"movements." + field: 1 for field in ("party_type", "party_id", "currency", "bank_kind",
                       "bank_id", "bank_currency", "bank_amount", "amount", "kind", "direction",
                       "id", "order_id", "reference", "bank_transaction_reference")}}
         stored = await read_view(db, {"_id": owner, "owner_id": owner, "revision": result[0]["revision"]}, fields)
         if stored is None:
-            from operational_balance_store import fail
             fail("operational_concurrent_change", "تغيرت البيانات بالتزامن؛ أعد المحاولة")
         def from_paged():
             visible_ids = set(identities)

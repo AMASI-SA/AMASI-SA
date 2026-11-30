@@ -118,7 +118,7 @@ async def _snapchat(db, owner, start, end, split):
 async def _stock_rows(db, owner, actor, page_id, page):
     from operational_balance_access import load_access
     from operational_balance_store import STATES
-    from operational_state_pages import PAGED, metadata, read_view
+    from operational_state_pages import format_projection, storage_fields, read_view
     from operational_balance_archive import ArchiveError
     from standalone_inventory_entry import ENTRIES
 
@@ -149,9 +149,9 @@ async def _stock_rows(db, owner, actor, page_id, page):
                     clauses.append({"inventory_purchases.supplier_id": {"$in": ids},
                                     **({"inventory_purchases.actor_id": actor["id"]} if mode == "own" else {})})
             header = (await db[STATES].find_one({"_id": owner, "owner_id": owner},
-                      {"_id": 0, "owner_id": 1, "revision": 1, PAGED: 1})) if clauses else None
+                      format_projection({"_id": 0, "owner_id": 1, "revision": 1}))) if clauses else None
             try:
-                external = metadata(owner, header)['fields'] if header and PAGED in header else {}
+                external = storage_fields(owner, header) if header else {}
             except ArchiveError:
                 raise HTTPException(503, detail={"code": "operational_audit_archive_invalid"}) from None
             if 'inventory_purchases' in external:
@@ -166,12 +166,20 @@ async def _stock_rows(db, owner, actor, page_id, page):
                             row.get('supplier_id') in own and row.get('actor_id') == actor['id']]
                 selected.sort(key=lambda row: (row.get('recorded_at') or '', row.get('id') or ''), reverse=True)
                 rows = [{key: row.get(key) for key in labels} for row in selected[offset:offset + 9]]
-            else:
-                rows = [] if not clauses else await db[STATES].aggregate([
-                    {"$match": {"_id": owner, "owner_id": owner}}, {"$unwind": "$inventory_purchases"},
+            elif header is not None:
+                query = {"_id": owner, "owner_id": owner,
+                         "revision": header["revision"] if "revision" in header else {"$exists": False}}
+                rows = await db[STATES].aggregate([
+                    {"$match": query}, {"$unwind": "$inventory_purchases"},
                     {"$match": {"$or": clauses}}, {"$sort": {"inventory_purchases.recorded_at": -1, "inventory_purchases.id": -1}},
                     *stages, {"$project": {"_id": 0, **{key: f"$inventory_purchases.{key}" for key in labels}}},
                 ]).to_list(9)
+                # A concurrent first conversion must not look like empty
+                # history when the inline array becomes a storage marker.
+                if await db[STATES].find_one(query, {"_id": 0, "revision": 1}) is None:
+                    raise HTTPException(409, detail={"code": "operational_concurrent_change"})
+            else:
+                rows = []
         else:
             labels = {"name": "المورد المتاح للشراء", "currency": "العملة"}
             ids = [r["id"] for r in suppliers if r["use"]]

@@ -1,6 +1,69 @@
 # BALANCES-LEDGER-CAPACITY-20261130
 
-Status: WIP integrated storage checkpoint, not a release candidate.
+Status: source candidate prepared; exact-source CI, reviewed intent B and both publications pending.
+
+## Source candidate for exact-source CI — 2026-11-30
+
+All storage and reader repairs are integrated on the dedicated task branch.
+The exact canonical source commit is recorded in Issue 2220 after publishing
+this checkpoint. Reviewed Production base remains
+`a067cdbc09dea7bc4d87e4446635d2e04df304da`. The tracked V5 intent is unchanged
+from that base throughout this branch's history; no intent B exists yet.
+
+The resumed review corrected three demonstrated issues before release:
+
+1. Projected financial reads now validate the paged manifest and compact
+   compatibility header together. Missing or contradictory format metadata
+   fails with 503 before interpreting receipts, salary history, statement
+   acceptance, notification queues or inventory. Scalar status/revision
+   reads retain their original narrow capability. Legacy projection shapes
+   and packet bytes remain unchanged.
+2. Freshness metadata hydrates only its selected coverage field, retains the
+   row cap and existing deadline, and preserves saved gaps after externalizing
+   coverage. Unrelated financial and request history remains unread.
+3. Inline inventory reports bind their aggregation to the observed revision
+   and check the revision again before returning. Concurrent conversion or
+   removal returns 409 rather than an incorrect empty purchase history.
+   Supplier scope and pagination remain unchanged.
+
+New format regressions: 42 passed, zero skipped, exit 0, 4.89s. New inventory
+revision regressions: 12 passed; the eight race cases failed before the fix.
+Root's recovery-proof and context-diagnostics rerun: 49 passed, exit 0, 8.61s.
+The relevant existing/new local group finished 153 passed, 17 pre-existing
+environment skips (16 freshness-attempt and one employee Mongo case), zero
+failures. The inventory group finished 21 passed and one existing employee
+Mongo skip, exit 0, 6.79s. `git diff --check` is clean.
+
+Three new actual-Mongo cases compare raw inline projections with paged reads
+for valid, over-limit and malformed coverage, reject missing manifests, and
+prove unrelated corrupt request pages stay unread. They use the existing
+isolated replica-set fixture. This workspace cannot start Mongo: an attempted
+combined local group finished 220 passed, 17 skips and ten environment failures
+before the paged-Mongo scenarios. Those failures are NOT accepted or suppressed;
+all ten actual-Mongo cases and the strict notification explain case must pass
+on GitHub Mongo 8.0.12 before B/merge/release. No acceptance gate was weakened.
+
+Independent review checked immutable staging, owner/revision CAS, driver
+transaction claims/receipts, cross-owner replay proofs and scoped read paths.
+No additional financial write or idempotency defect was demonstrated. The
+full workflow-derived pure/mock run will run against this exact clean commit,
+alongside actual CI; subsequent results belong in Issue 2220 to keep A frozen.
+
+No PR, intent B, merge, own lease, flag change or publication exists at this
+checkpoint. Production changed: NO. Code IDE remains available. The Emergent
+Manage tab currently encounters a browser renderer crash after reopening and
+reloading; no deployment action was attempted. Preserve the current workspace
+and unrelated files, and resolve the official UI path before publication.
+
+Next safe actions: create a Draft PR targeting `hotfix/prod-snap-meta-final`,
+require exact-source CI and inspect the generated
+`release-v5-reviewed-intent-candidate` artifact. Validate its run/head/digest and
+external JSON against clean A with `load_candidate_release_intent`, then copy
+the exact candidate into the tracked intent and commit intent-only B. Require
+exact-B CI including both host clean-clone adapter jobs, then normal merge.
+Do not add a tracked status/doc change after B. Record later evidence in
+Issue 2220. Follow the unchanged two-phase OFF-then-true V5 protocol below,
+with fresh guard checks, own leases and official verification each time.
 
 ## Resumed Linux verification checkpoint — 2026-11-30
 

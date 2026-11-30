@@ -20,7 +20,7 @@ from mobile_app_permissions import mobile_app_access_for_user
 from operational_balance_access import POLICY_FIELD
 from operational_balance_store import STATES, MAX_STATE_BYTES, digest
 from operational_balance_archive import stage_pages
-from operational_state_pages import PAGED, hydrate, metadata, prepare_value_replacement
+from operational_state_pages import PAGED, format_projection, hydrate, storage_fields, prepare_value_replacement
 from review_session_fence import merchant_for_actor
 
 NOTICES = "employee_finance_notifications_v1"
@@ -180,9 +180,9 @@ async def ensure_financial_notification_indexes(db):
 
 
 async def _drain_committed_intents(db):
-    states = await db[STATES].find({PENDING_ACTIVE: True}, {
+    states = await db[STATES].find({PENDING_ACTIVE: True}, format_projection({
         "_id": 1, "owner_id": 1, "revision": 1, PAGED: 1, PENDING: {"$slice": BATCH_SIZE + 1},
-    }).sort("_id", 1).limit(1).max_time_ms(1500).to_list(1)
+    })).sort("_id", 1).limit(1).max_time_ms(1500).to_list(1)
     if not states:
         return 0
     state = states[0]
@@ -190,7 +190,7 @@ async def _drain_committed_intents(db):
     if state.get("_id") != owner or type(state.get("revision")) is not int:
         raise ValueError("financial_notice_owner_state_invalid")
     stored = state
-    paged_queue = PAGED in state and PENDING in metadata(owner, state)["fields"]
+    paged_queue = PENDING in storage_fields(owner, state)
     if paged_queue:
         state = await hydrate(db, owner, state, selected={PENDING}, require_markers={PENDING})
     pending = state.get(PENDING, [])

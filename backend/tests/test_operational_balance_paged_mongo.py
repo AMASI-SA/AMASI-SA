@@ -232,3 +232,53 @@ def test_driver_review_remains_transactional_and_replay_safe_on_paged_state(monk
         assert await db.general_ledger.count_documents({}) == 0
 
     driver_run(scenario)
+
+
+@pytest.mark.parametrize('coverage_rows', ['valid', 'oversized', 'malformed'])
+def test_actual_mongo_freshness_projection_keeps_inline_shape_and_rejects_missing_manifest(monkeypatch, coverage_rows):
+    import operational_balance_archive as archive
+    import operational_balance_freshness as health
+    import operational_source_freshness as source_health
+    from operational_entity_freshness import FIELD, MAX_ENTITIES
+    from test_operational_balance_paged_format import coverage_state, encode
+    from test_operational_balance_freshness import NOW as HEALTH_NOW, OWNER, sources
+
+    async def read_sources(*args, **kwargs):
+        return sources()
+    monkeypatch.setattr(source_health, 'read_source_freshness', read_sources)
+
+    async def scenario(db):
+        state = coverage_state()
+        if coverage_rows == 'oversized':
+            state['engine'][FIELD]['rows'] *= 20
+        elif coverage_rows == 'malformed':
+            state['engine'][FIELD]['rows'] = {'invalid': True}
+            state['engine'][FIELD]['untrusted_private_payload'] = ''.join(noise(15))
+        await db[store.STATES].insert_one(state)
+        expected_header = await db[store.STATES].find_one({'_id': OWNER, 'owner_id': OWNER}, health._HEADER)
+        expected = await health.read_freshness(db, OWNER, OWNER, now=HEALTH_NOW)
+        head, documents = encode(state)
+        assert 'engine.' + FIELD in head[PAGED]['fields'] and 'requests' in head[PAGED]['fields']
+        await archive.stage_pages(db, documents)
+        await db[store.STATES].replace_one({'_id': OWNER}, head)
+        # This unrelated historical tree is intentionally unreadable. A health
+        # metadata read must neither fetch it nor weaken its integrity checks.
+        unrelated = await db[AUDIT_PAGES].find_one({'owner_id': OWNER, 'path': 'requests', 'kind': 'state_leaf_v1'})
+        await db[AUDIT_PAGES].update_one({'_id': unrelated['_id']}, {'$set': {'data': b'unreadable unrelated history'}})
+        assert await read_view(db, {'_id': OWNER, 'owner_id': OWNER}, health._HEADER) == expected_header
+        assert await health.read_freshness(db, OWNER, OWNER, now=HEALTH_NOW) == expected
+        if coverage_rows == 'valid':
+            assert expected['freshness']['state'] == 'stale' and len(expected['entity_coverage']['rows']) == 20
+        elif coverage_rows == 'oversized':
+            assert len(expected_header['engine'][FIELD]['rows']) == MAX_ENTITIES + 1
+        else:
+            assert expected_header['engine'][FIELD]['rows'] == {'invalid': True}
+            assert expected['entity_coverage']['state'] == 'unknown'
+        await db[store.STATES].update_one({'_id': OWNER}, {'$unset': {PAGED: ''}})
+        for projection in (health._HEADER, {'_id': 0}, {'_id': 0, archive.SNAPSHOT: 0, 'owner_id': 0, 'revision': 0}):
+            with pytest.raises(HTTPException) as rejected:
+                await read_view(db, {'_id': OWNER, 'owner_id': OWNER}, projection)
+            assert rejected.value.status_code == 503
+        assert await db.general_ledger.count_documents({}) == 0
+
+    run(scenario)

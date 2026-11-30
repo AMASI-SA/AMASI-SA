@@ -1,5 +1,5 @@
 """Bounded employee statement pages over the canonical saved evidence."""
-from operational_state_pages import PAGED, hydrate_view, read_view
+from operational_state_pages import format_projection, hydrate_view, read_view
 from copy import deepcopy
 from datetime import datetime
 from math import ceil
@@ -15,7 +15,7 @@ from provider_statement_access import PROVIDER_NAMES
 
 PAGE_SIZE = 10
 STATE_PROJECTION = {"_id": 1, "owner_id": 1, "revision": 1, "status": 1,
-    "started_at": 1, "engine.as_of": 1, RECONCILIATION + ".statement_summaries": 1, PAGED: 1}
+    "started_at": 1, "engine.as_of": 1, RECONCILIATION + ".statement_summaries": 1}
 METADATA_PROJECTION = {"_id": 1, "id": 1, "owner_id": 1, "metadata": 1,
     "metadata_hash": 1, "uploaded_at": 1}
 
@@ -61,9 +61,10 @@ def _context(view):
 
 async def _history_identity(db, owner, actor, scopes):
     query = {"owner_id": owner, "metadata.provider": {"$in": sorted(scopes[0])}}
-    states = await read_source_cursor(db[STATES].find({"_id": owner, "owner_id": owner}, STATE_PROJECTION).limit(1), 1)
+    states = await read_source_cursor(db[STATES].find({"_id": owner, "owner_id": owner},
+        format_projection(STATE_PROJECTION)).limit(1), 1)
     state = states[0] if states else initial(owner)
-    state = await hydrate_view(db, owner, state, selected=set(STATE_PROJECTION))
+    state = await hydrate_view(db, owner, state, projection=STATE_PROJECTION)
     count = await db[STATEMENTS].count_documents(query, maxTimeMS=1500)
     latest = await read_source_cursor(db[STATEMENTS].find(query, {"_id": 1, "uploaded_at": 1})
         .sort([("uploaded_at", -1), ("_id", -1)]).limit(1), 1)

@@ -11,13 +11,15 @@ from hashlib import sha256
 from bson import BSON, decode as decode_bson
 from bson.errors import InvalidBSON
 
-from operational_balance_archive import ArchiveError, CapacityError, _checkpoint, _prepare_read
+from operational_balance_archive import ArchiveError, CapacityError, SNAPSHOT, _checkpoint, _prepare_read
 
 PAGED = "paged_operational_state_v1"
 VALUE_MARK = {"stored_in_paged_operational_state_v1": True}
 # Old financial readers reject this packet version instead of interpreting
 # an externally stored value as an empty ledger during a rolling publication.
 OLD_READER_GUARD = {"version": 2, "paged_operational_state": True}
+FORMAT_PROJECTION = {PAGED: 1, "owner_id": 1,
+                     SNAPSHOT + ".version": 1, SNAPSHOT + ".paged_operational_state": 1}
 CHUNK_BYTES = 256 * 1024
 FANOUT = 64
 KINDS = frozenset({"state_leaf_v1", "state_index_v1"})
@@ -42,6 +44,41 @@ def _reader_guard(value):
     return (isinstance(value, dict) and set(value) == set(OLD_READER_GUARD)
             and type(value.get("version")) is int and value["version"] == 2
             and value.get("paged_operational_state") is True)
+
+
+def storage_fields(owner, stored):
+    """Validate the compact format header before choosing a storage reader.
+
+    A projected external marker is not legacy financial data. Callers must
+    retain FORMAT_PROJECTION (or the full packet) so a missing manifest cannot
+    erase a receipt, salary guard, or saved statement acceptance.
+    """
+    packet = stored.get(SNAPSHOT)
+    if PAGED in stored:
+        if stored.get("owner_id") != owner or not _reader_guard(packet):
+            raise ArchiveError("immutable state compatibility guard missing")
+        return metadata(owner, stored)["fields"]
+    engine = stored.get("engine")
+    marked = any(_marked(value) for value in stored.values()) or (
+        isinstance(engine, dict) and any(_marked(value) for value in engine.values()))
+    if (marked or isinstance(packet, dict) and
+            (packet.get("version") == 2 or "paged_operational_state" in packet)):
+        raise ArchiveError("missing immutable state manifest")
+    return {}
+
+
+def format_projection(projection):
+    """Add only compact format fields without parent/child path collisions."""
+    columns = dict(projection)
+    for path in FORMAT_PROJECTION:
+        if any(rule != 0 and (path == key or path.startswith(key + "."))
+               for key, rule in columns.items()):
+            continue
+        # Fetch the complete manifest if the caller selected one of its
+        # children. The original projection is reapplied after validation.
+        columns = {key: rule for key, rule in columns.items() if not key.startswith(path + ".")}
+        columns[path] = 1
+    return columns
 
 
 def _key(document):
@@ -303,19 +340,14 @@ async def _read_value(db, owner, path, root):
 
 async def hydrate(db, owner, stored, *, selected=None, require_markers=()):
     """Restore full state or explicit projection roots before financial decoding."""
-    from operational_balance_archive import SNAPSHOT
+    fields = storage_fields(owner, stored)
     if PAGED not in stored:
-        if _reader_guard(stored.get(SNAPSHOT)):
-            raise ArchiveError("missing immutable state manifest")
         return stored
-    if stored.get("owner_id") != owner:
-        raise ArchiveError("immutable state owner mismatch")
-    meta = metadata(owner, stored)
     result = {**stored, "engine": dict(stored.get("engine", {}))}
     for path in require_markers:
-        if path in meta['fields'] and not _marked(_get(stored, path)):
+        if path in fields and not _marked(_get(stored, path)):
             raise ArchiveError("immutable state marker mismatch")
-    for path, ref in meta["fields"].items():
+    for path, ref in fields.items():
         wanted = selected is None or any(path == key or path.startswith(key + ".")
                                          or key.startswith(path + ".") for key in selected)
         if not wanted:
@@ -324,10 +356,7 @@ async def hydrate(db, owner, stored, *, selected=None, require_markers=()):
             raise ArchiveError("immutable state marker mismatch")
         _put(result, path, await _read_value(db, owner, path, ref))
     result.pop(PAGED, None)
-    if (selected is None or SNAPSHOT in result) and not _reader_guard(result.get(SNAPSHOT)):
-        raise ArchiveError("immutable state compatibility guard missing")
-    if _reader_guard(result.get(SNAPSHOT)):
-        del result[SNAPSHOT]
+    del result[SNAPSHOT]
     return result
 
 
@@ -342,7 +371,10 @@ def _project_path(value, parts):
                 (_project_path(item, parts) for item in value)]
     if not isinstance(value, dict) or parts[0] not in value:
         return _MISSING
-    child = _project_path(value[parts[0]], parts[1:])
+    original = value[parts[0]]
+    child = _project_path(original, parts[1:])
+    if child is _MISSING and isinstance(original, dict):
+        child = {}
     return {parts[0]: child} if child is not _MISSING else _MISSING
 
 
@@ -387,12 +419,16 @@ def _project_value(value, projection):
         if fragment is _MISSING:
             continue
         if isinstance(rule, dict):
-            # The state read boundary currently uses only root array matches
-            # and slices. Unsupported expressions fail closed.
-            items = value.get(key)
-            if not isinstance(items, list) or "." in key:
+            # Bounded metadata includes nested array slices. Only dictionary
+            # parents and the existing scalar root predicates are supported.
+            items = value
+            for part in key.split("."):
+                items = items.get(part, _MISSING) if isinstance(items, dict) else _MISSING
+            if items is _MISSING:
                 raise ArchiveError("unsupported immutable state projection")
             if set(rule) == {"$elemMatch"} and isinstance(rule["$elemMatch"], dict):
+                if "." in key or not isinstance(items, list):
+                    raise ArchiveError("unsupported immutable state projection")
                 query = rule["$elemMatch"]
                 if any(isinstance(v, dict) or k.startswith("$") for k, v in query.items()):
                     raise ArchiveError("unsupported immutable state array predicate")
@@ -403,37 +439,39 @@ def _project_value(value, projection):
                 fragment = {key: [found]}
             elif set(rule) == {"$slice"} and type(rule["$slice"]) is int:
                 n = rule["$slice"]
-                fragment = {key: items[:n] if n >= 0 else items[n:]}
+                # Mongo leaves a non-array field unchanged; its consumer then
+                # applies the existing schema validation instead of hiding it.
+                fragment = (items[:n] if n >= 0 else items[n:]) if isinstance(items, list) else items
+                for part in reversed(key.split(".")):
+                    fragment = {part: fragment}
             else:
                 raise ArchiveError("unsupported immutable state array projection")
         result = _merge_projection(result, fragment)
     return result
 
 
-async def _read_view(db, query, projection=None, **kwargs):
-    """Owner-bound read with the same projection for both storage versions."""
-    owner = query.get("owner_id") or query.get("_id")
-    if not isinstance(owner, str) or not owner or query.get("_id") != owner:
-        raise ArchiveError("immutable state view requires an exact owner")
-    collection = db["operational_balance_states_v1"]
-    # These fences are never externalized. Keep metadata-only callers' exact
-    # projection and avoid acquiring any financial storage capability.
-    if (projection and all(rule == 1 or key == "_id" and rule == 0
-                           for key, rule in projection.items())
-            and set(projection) <= (_INLINE_FIELDS - {'ad_funding'}) | {"engine.as_of"}):
-        return await collection.find_one(query, projection, **kwargs)
-    columns = None if projection is None else dict(projection)
-    inclusion = columns is not None and any(k != "_id" and v != 0 for k, v in columns.items())
-    if inclusion:
-        columns.update({PAGED: 1, "owner_id": 1})
-    stored = (await collection.find_one(query, **kwargs) if columns is None
-              else await collection.find_one(query, columns, **kwargs))
-    if stored is None or PAGED not in stored:
-        # Do not expand legacy projections merely to check format metadata.
-        if stored is not None and inclusion and not projection.get("owner_id"):
-            return {key: value for key, value in stored.items() if key != "owner_id"}
-        return stored
-    paths = metadata(owner, stored)["fields"]
+async def _restore_view(db, owner, stored, projection):
+    if stored is None:
+        return None
+    paths = storage_fields(owner, stored)
+    if PAGED not in stored:
+        # Mongo has already applied business predicates/slices, including its
+        # empty-parent behavior. Remove only injected format metadata rather
+        # than reinterpret a legacy projection or fetch its packet payload.
+        if projection is not None and any(k != "_id" and v != 0 for k, v in projection.items()):
+            result = dict(stored)
+            if not projection.get("owner_id"):
+                result.pop("owner_id", None)
+            if SNAPSHOT in result and not projection.get(SNAPSHOT):
+                packet_fields = {key[len(SNAPSHOT) + 1:]: rule for key, rule in projection.items()
+                                 if key.startswith(SNAPSHOT + ".") and rule != 0}
+                if packet_fields:
+                    result[SNAPSHOT] = _project_value(result[SNAPSHOT], {"_id": 0, **packet_fields})
+                else:
+                    result.pop(SNAPSHOT, None)
+            return result
+        return await _prepare_read(_project_value, stored, projection)
+    inclusion = projection is not None and any(k != "_id" and v != 0 for k, v in projection.items())
     if projection is None:
         selected = None
         required = set(paths)
@@ -449,6 +487,46 @@ async def _read_view(db, query, projection=None, **kwargs):
     return await _prepare_read(_project_value, restored, projection)
 
 
+async def _read_view(db, query, projection=None, **kwargs):
+    """Owner-bound read with the same projection for both storage versions."""
+    owner = query.get("owner_id") or query.get("_id")
+    if not isinstance(owner, str) or not owner or query.get("_id") != owner:
+        raise ArchiveError("immutable state view requires an exact owner")
+    collection = db["operational_balance_states_v1"]
+    # These fences are never externalized. Keep metadata-only callers' exact
+    # projection and avoid acquiring any financial storage capability.
+    if (projection and any(rule == 1 for rule in projection.values())
+            and all(rule == 1 or key == "_id" and rule == 0
+                           for key, rule in projection.items())
+            and set(projection) <= (_INLINE_FIELDS - {'ad_funding'}) | {"engine.as_of"}):
+        return await collection.find_one(query, projection, **kwargs)
+    columns = None if projection is None else dict(projection)
+    inclusion = columns is not None and any(k != "_id" and v != 0 for k, v in columns.items())
+    separate_header = False
+    if inclusion:
+        columns = format_projection(columns)
+    elif columns is not None:
+        # Exclusion projections already contain the format header unless the
+        # caller explicitly removes it. Do not convert them to mixed Mongo
+        # projections or fetch a full legacy packet just to obtain two flags.
+        columns.pop("owner_id", None)
+        separate_header = any(rule == 0 and any(path == key or path.startswith(key + ".")
+            for path in FORMAT_PROJECTION if path != "owner_id") for key, rule in columns.items())
+        if separate_header:
+            columns.pop("revision", None)
+    stored = (await collection.find_one(query, **kwargs) if columns is None
+              else await collection.find_one(query, columns, **kwargs))
+    if stored is not None and separate_header:
+        if type(stored.get("revision")) is not int:
+            raise ArchiveError("immutable state revision missing")
+        header = await collection.find_one({**query, "revision": stored["revision"]},
+            {"_id": 0, "revision": 1, **FORMAT_PROJECTION}, **kwargs)
+        if header is None:
+            raise ArchiveError("immutable state changed during format read")
+        stored = _merge_projection(stored, header)
+    return await _restore_view(db, owner, stored, projection)
+
+
 async def read_view(db, query, projection=None, **kwargs):
     try:
         return await _read_view(db, query, projection, **kwargs)
@@ -457,10 +535,10 @@ async def read_view(db, query, projection=None, **kwargs):
         fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)
 
 
-async def hydrate_view(db, owner, stored, *, selected):
+async def hydrate_view(db, owner, stored, *, projection):
     """Restore a previously bounded API cursor projection with fixed errors."""
     try:
-        return await hydrate(db, owner, stored, selected=selected)
+        return await _restore_view(db, owner, stored, projection)
     except ArchiveError:
         from operational_balance_store import fail
         fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)
