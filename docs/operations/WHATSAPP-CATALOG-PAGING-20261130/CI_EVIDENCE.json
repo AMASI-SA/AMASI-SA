@@ -1,0 +1,40 @@
+{
+  "schema": "amasi_catalog_ci_evidence_v1",
+  "source_git_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
+  "source_tree_sha": "4e677929209c23358a23d8dbe996e8200e719911",
+  "workflow_run_id": 46460796373,
+  "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373",
+  "workflow_conclusion": "success",
+  "python": "3.11",
+  "focused": {
+    "job_id": 141996146674,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996146674",
+    "command": "python -B scripts/verify_whatsapp_catalog.py",
+    "passed": 86,
+    "skipped": 0,
+    "seconds": 0.458,
+    "result": "OK",
+    "network": "socket connect/connect_ex/create_connection denied"
+  },
+  "mongo": {
+    "job_id": 141996147234,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996147234",
+    "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
+    "passed": 5,
+    "skipped": 0,
+    "seconds": 0.412,
+    "result": "WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS",
+    "service": "isolated Mongo 8.0.12",
+    "network": "127.0.0.1:27017 only",
+    "source": "synthetic provider; real Mongo repository and product projection",
+    "cleanup": "owned UUID-prefixed databases only",
+    "ttl_monitor_timing_tested": false
+  },
+  "live_source_new_actions_tested": false,
+  "model_or_whatsapp_acceptance_tested": false,
+  "production_changed": false,
+  "activation_blockers": [
+    "Original creation-time provenance for all source rows is absent in the observed source.",
+    "Consumer schemas, semantic eligibility and protected five-image delivery need paired acceptance."
+  ]
+}
