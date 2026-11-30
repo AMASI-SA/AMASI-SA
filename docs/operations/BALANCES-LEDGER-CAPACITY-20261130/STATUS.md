@@ -49,7 +49,7 @@ therefore NOT exact-head acceptance. It has now FINISHED:8333 passed,26 failed,
 pytest36956 are finished; Mongo29192 remains available. Read
 affected-regression.log, affected-regression.xml and the extracted
 affected-failures.json in that same private artifact directory, then reproduce
-failed cases fresh on the latest source. Fourteen failures are ImportError for
+failed cases fresh on the latest source. Fifteen failures are ImportError for
 hydrate_view because the old module was cached before that helper was added;
 the later135-test fresh run already passed those provider paths. Remaining
 groups: six recovery-proof projection expectations, one context-diagnostics
