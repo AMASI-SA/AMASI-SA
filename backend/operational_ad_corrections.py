@@ -28,7 +28,7 @@ SOURCE_FIELDS = (
     "_id", "user_id", "provider", "ad_account_id", "date", "report_date",
     "base_spend_native", "spend_native", "currency", "currency_native",
     "source_latest_updated_at", "observed_at", "projection_timezone", "account_timezone",
-    "source_close_proof", "amount_complete", "data_state",
+    "source_close_proof", "source_mode", "amount_complete", "data_state",
 )
 BINDING_FIELDS = (
     "_id", "user_id", "platform", "integration_account_id", "platform_account_id",
