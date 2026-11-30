@@ -8,6 +8,9 @@ This module is deliberately isolated from the legacy ``counterparties`` and
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
+from hashlib import sha256
+import json
+from uuid import uuid4
 from zoneinfo import ZoneInfo
 from pymongo.errors import DuplicateKeyError
 from typing import Any, Callable, Literal
@@ -138,6 +141,33 @@ def commission_history_on_save(
     if not revisions:
         return {}
     return {"bank_commission_baseline": baseline, "bank_commission_revisions": revisions}
+
+
+async def commission_policy_revision(db: Any, user_id: str) -> str:
+    """Bind owner financial cards to saved commission history, not FX or save noise."""
+    fields = (
+        "mezan_integration_account_id", "provider", "external_account_id",
+        "bank_commission_pct", "apply_bank_commission", "bank_commission_baseline",
+        "bank_commission_revisions", "bank_commission_revision_token",
+    )
+    cursor = db[COLLECTION].find(
+        {"user_id": user_id, "provider": {"$in": list(ADVERTISING_PROVIDERS)}},
+        {"_id": 0, **{field: 1 for field in fields}},
+    )
+    if hasattr(cursor, "to_list"):
+        rows = await cursor.to_list(length=501)
+    else:
+        rows = []
+        async for row in cursor:
+            rows.append(row)
+            if len(rows) > 500:
+                break
+    if len(rows) > 500:
+        raise ValueError("commission revision read exceeds bound")
+    # Preserve row multiplicity; never certify a truncated or invalid read.
+    encoded = sorted(json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                     for row in rows)
+    return sha256(json.dumps(encoded, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 class AccountCostSettingsInput(BaseModel):
@@ -330,6 +360,11 @@ async def save_account_cost_settings(
         document.update(commission_history_on_save(previous, str(account.get("provider")), document, day))
     except (TypeError, ValueError):
         raise HTTPException(status_code=409, detail="Invalid existing bank commission history")
+    # Fence A -> B -> A on the same business day without invalidating
+    # identical resaves or changing the existing FX policy.
+    provider = str(account.get("provider"))
+    if _commission_policy(previous, provider) != _commission_policy(document, provider):
+        document["bank_commission_revision_token"] = uuid4().hex
     # A concurrent save must not overwrite an earlier commission revision.
     cas = {
         **identity_query,
