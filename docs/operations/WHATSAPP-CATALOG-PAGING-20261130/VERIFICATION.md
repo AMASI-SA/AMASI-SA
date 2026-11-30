@@ -1,6 +1,6 @@
 # Verification — semantic catalog candidate producer
 
-## Current revision: local verification complete, remote CI pending
+## Current revision: focused Linux and real-Mongo gates passed
 
 This revision adds `search_candidates` without requiring a matching category name or fixed product-type dictionary. It does not run a language/vision model or send WhatsApp messages. Source-order, sales-only and proven chronological ordering are explicit, separate contracts.
 
@@ -32,7 +32,7 @@ The only local warning is the installed Starlette TestClient's deprecation notic
 python -B scripts/verify_whatsapp_catalog_mongo.py
 ```
 
-**Six tests authored and syntax-checked; remote execution pending for this revision.** No local Mongo service is available. The CI job provisions Mongo 8.0.12. Its runner permits only the disposable `127.0.0.1:27017` service, uses owned UUID databases with an unchanged unrelated sentinel, and fails rather than skips when the service is absent.
+**Six tests passed on real isolated Mongo in CI for this revision, zero skips.** No local Mongo service is available. The CI job provisions Mongo 8.0.12. Its runner permits only the disposable `127.0.0.1:27017` service, uses owned UUID databases with an unchanged unrelated sentinel, and fails rather than skips when the service is absent.
 
 The original five tests cover atomic bounded slots, TTL configuration, expiry/identity reuse, tenant isolation and actual pager/projector traversal with changed prices. The sixth exercises BSON null category fields in the new discovery schema, five + five + two continuation through freshly constructed readers, rejection of the new cursor by the legacy pager, and coexistence of both schemas in the shared bounded store. TTL cleanup timing itself is not asserted.
 
@@ -62,10 +62,20 @@ Every new initial request must finish the selected universe within 100 pages/5,0
 
 ## Historical exact-source CI — not the new revision
 
-Source `130bc0bd043c425bdefb3248cf62f250b7b308ea`, tree `4e677929209c23358a23d8dbe996e8200e719911`: [run 46460796373](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373) passed **86 focused checks + five real-Mongo tests**, zero skips. The later `a7b94b7ad4bedbe42263b6a68488fde0e2bda31b` changed evidence files only. These historical results do not certify discovery, the category-name policy or the catalog wire-cap change. `CI_EVIDENCE.json` retains their exact identities until new evidence is appended.
+Source `130bc0bd043c425bdefb3248cf62f250b7b308ea`, tree `4e677929209c23358a23d8dbe996e8200e719911`: [run 46460796373](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373) passed **86 focused checks + five real-Mongo tests**, zero skips. The later `a7b94b7ad4bedbe42263b6a68488fde0e2bda31b` changed evidence files only. These historical results do not certify discovery, the category-name policy or the catalog wire-cap change. `CI_EVIDENCE.json` retains these identities as historical evidence beside the new verified run.
 
 ## Not executed / not claimed
 
 No live request through `search_candidates`, production deployment, release lease/intent, bot source edit, model acceptance, visual-match acceptance, native image batch or customer message was performed. The 43 conversation cases remain **proposed, zero executed**, and are not added to passing test totals. Orders, receipt/OCR components, keys, budgets and production ledgers are preserved. CSA Draft #168 and operator pack #174 remain separate.
 
 Candidate source may be published to the existing Draft PR for CI. Live use still requires the other bot conversation's adoption, paired/live/model/image acceptance and governed publication. A passing producer suite does not prove the deployed WhatsApp assistant understands these requests.
+
+## Exact-source CI result for semantic discovery
+
+Source `16f89b7ce9856fb5d6eb01ca56b473df2bd46b21`, tree `271ebf12305fb9a8a0a05e914ac2bc687e991bb7`: [run 46472358618](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618) completed successfully. Root read the run head identity, job steps and decoded logs. GitHub checked out PR merge `67f5f298b1fca918fedeaa15146785fb27749bf5`; a separate Git-data read verified its complete tree equals the candidate source tree exactly.
+
+- [Focused Linux job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037317725): **111 tests**, 0.910 seconds, `OK`, zero skips.
+- [Real isolated Mongo job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037318166): **6 tests**, 0.179 seconds, `OK` and `WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS`, zero skips.
+- [Shared order-stage boundary workflow](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358192) also passed for the same source. Decoded job logs show 20 tests and three tests passing; these overlapping checks are not added to the unique 117 catalog/storage total.
+
+The subsequent evidence-only checkpoint changes only documentation; tested runtime, test and workflow bytes remain unchanged. This remains a Draft, not merge/release approval. Live producer/consumer, vision and WhatsApp delivery acceptance are still absent.
