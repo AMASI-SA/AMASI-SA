@@ -13,6 +13,10 @@ import time
 from typing import Callable, Mapping
 
 MAX_BODY_BYTES = 2048
+# Catalog discovery carries a bounded natural-language intent plus an opaque
+# continuation. JSON Unicode escaping must not make a valid intent impossible
+# to continue. Order reads retain their original, smaller wire limit.
+CATALOG_MAX_BODY_BYTES = 4096
 MAX_AGE_SECONDS = 300
 NONCE = re.compile(r"[A-Za-z0-9_-]{22,96}\Z", re.ASCII)
 KEY_ID = re.compile(r"[A-Za-z0-9_-]{1,64}\Z", re.ASCII)
@@ -58,7 +62,8 @@ def verify_stage_service_request(
     if (type(method) is not str or method != EXPECTED_METHOD
             or expected_path not in (EXPECTED_PATH, CATALOG_PATH, ATTESTED_PATH, SENDER_ORDERS_PATH, NUMBER_STAGE_PATH)
             or type(path) is not str or path != expected_path
-            or type(body) is not bytes or len(body) > MAX_BODY_BYTES
+            or type(body) is not bytes or len(body) > (
+                CATALOG_MAX_BODY_BYTES if expected_path == CATALOG_PATH else MAX_BODY_BYTES)
             or type(timestamp) is not str or not re.fullmatch(r"[0-9]{10,11}", timestamp)
             or type(nonce) is not str or NONCE.fullmatch(nonce) is None
             or type(key_id) is not str or KEY_ID.fullmatch(key_id) is None

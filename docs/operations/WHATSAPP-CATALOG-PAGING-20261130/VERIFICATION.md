@@ -1,0 +1,113 @@
+# Verification — semantic catalog candidate producer
+
+## Previously verified semantic source: focused Linux and real-Mongo gates passed
+
+This revision adds `search_candidates` without requiring a matching category name or fixed product-type dictionary. It does not run a language/vision model or send WhatsApp messages. Source-order, sales-only and proven chronological ordering are explicit, separate contracts.
+
+Before implementation, the signed minimal FastAPI route returned **400 `invalid_catalog_query`**, with **zero provider reads**, for the new catalog-wide request. That baseline establishes the previously missing producer action; it does not diagnose the screenshot's running bot.
+
+### Focused Linux check
+
+```bash
+python -B scripts/verify_whatsapp_catalog.py
+```
+
+**Root final run: exit 0, 111 tests passed, zero skipped, 0.949 seconds.** The test author independently ran the same final suite successfully (0.894 seconds). Python 3.12 is installed locally; remote CI uses Python 3.11. Socket connections are denied, provider responses and ordinary snapshot storage are synthetic, and actual focused route/projection/auth modules are imported without unrelated application bootstrap.
+
+The total is **86 existing checks plus 25 discovery regressions**. The 25 cover:
+
+- Free Arabic intent without a matching category, alternate/no supplied category facts, and no literal provider keyword filter.
+- Complete source traversal, source sequence, global sales order, strict creation/sales order and missing-evidence rejection before storage.
+- Five + five + two traversal with no repeated source IDs; an intended product at position twelve remains reachable after unrelated first pages. These are reachability assertions, not model matching assertions.
+- Direct `product` lookup outside the initial five performs only the requested product-detail read. Official URL parsing remains consumer work.
+- Intent/scope/order cursor binding, replay, trimming, current price/availability/membership rereads, empty/failed/oversized/inconsistent/stalled sources, and fixed diagnostics.
+- No raw intent/private provider data in snapshots, cursors or responses; hidden category facts omitted, unknown category visibility gives a null name, and active names remain available.
+- Escaped Arabic/emoji intent continuation. Independent review reproduced a valid initial request whose escaped continuation exceeded the old 2 KiB cap. The catalog cap is now 4 KiB, while all four order-service paths retain 2 KiB. Authenticated exact-limit/over-limit tests cover both; signing, keys, nonce and rate gates are unchanged.
+
+The only local warning is the installed Starlette TestClient's deprecation notice for httpx; the checks pass. This is not a dependency upgrade.
+
+### Real Mongo gate
+
+```bash
+python -B scripts/verify_whatsapp_catalog_mongo.py
+```
+
+**Six tests passed on real isolated Mongo in CI for this revision, zero skips.** No local Mongo service is available. The CI job provisions Mongo 8.0.12. Its runner permits only the disposable `127.0.0.1:27017` service, uses owned UUID databases with an unchanged unrelated sentinel, and fails rather than skips when the service is absent.
+
+The original five tests cover atomic bounded slots, TTL configuration, expiry/identity reuse, tenant isolation and actual pager/projector traversal with changed prices. The sixth exercises BSON null category fields in the new discovery schema, five + five + two continuation through freshly constructed readers, rejection of the new cursor by the legacy pager, and coexistence of both schemas in the shared bounded store. TTL cleanup timing itself is not asserted.
+
+### Independent review and corrections
+
+A read-only reviewer checked scope isolation, cursor/snapshot identity, price projection, complete-source limits and legacy behavior. Two concrete issues were reproduced and corrected: escaped-JSON continuation capacity and disclosure of names for hidden/unverified categories. The review also confirmed that one real-Mongo case for nullable discovery scope is the proportionate additional storage check. Final independent review found no remaining material issue. Five targeted checks were independently rerun with sockets denied: two transport checks and three category/privacy/scope checks, all passing with zero skips. These reruns are not additional unique tests in the 111 total. The reviewed discovery SHA-256 is `939315d2ba2cd4e914aae3241c961009b5dcec24610808639803c74ce4b77c86`.
+
+### Requirement evidence and remaining acceptance
+
+| Requirement | Evidence in this producer | Remaining acceptance |
+| --- | --- | --- |
+| No dedicated matching category required | Signed catalog-scope route tests, no type/phrase allowlist | Actual model chooses correct products from facts and context |
+| Search extends beyond the first five | Cursor reaches position twelve, no false exhausted/semantic-match flag | Consumer follows pages and retains pending eligible candidates |
+| Direct product link | Exact-ID detail lookup independent of first page | Trusted URL parsing and ID binding in bot |
+| Customer photo | Official images/public facts available with continuation | Vision inference, uncertainty handling and actual matching |
+| Correct scope and facts | Explicit category never widens, fresh inclusive prices/stock/images | Paired producer/consumer contract and bounded live source |
+| No repeat between customer batches | Stable candidate cursor; no duplicate source traversal | All-shown delivery history and partial-send recovery |
+| Deterministic order | Source sequence, documented sold count, strict original dates tested separately | Source chronology currently unproven; full-store latency not tested |
+
+## Source evidence and limits
+
+The retained authenticated, read-only category audit found forty structurally complete rows with integer sold counts and **no original creation timestamps in any row**. `verify_whatsapp_catalog_source.py` returned expected exit 2 with `source_complete=true`, `category_scope_valid=true`, `ordering_ready=false`, and `missing_creation_date`. See `SOURCE_EVIDENCE.json` and `SOURCE_READINESS_REPORT.json`.
+
+That report blocks **strict chronological ordering only**. It does not block the new source-sequence or sales-only modes. The source-sequence mode makes no original-date or best-selling tie-break claim. No date is inferred from import time, update time, pinning or numeric ID.
+
+Every new initial request must finish the selected universe within 100 pages/5,000 rows and a 15-second operation deadline. Complete-store performance and coverage on the live catalog have not been tested; a limit or failure cannot be presented as no matching products. Source pages are sequential, not an atomic provider transaction.
+
+## Historical exact-source CI — not the new revision
+
+Source `130bc0bd043c425bdefb3248cf62f250b7b308ea`, tree `4e677929209c23358a23d8dbe996e8200e719911`: [run 46460796373](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373) passed **86 focused checks + five real-Mongo tests**, zero skips. The later `a7b94b7ad4bedbe42263b6a68488fde0e2bda31b` changed evidence files only. These historical results do not certify discovery, the category-name policy or the catalog wire-cap change. `CI_EVIDENCE.json` retains these identities as historical evidence beside the new verified run.
+
+## Not executed / not claimed
+
+No live request through `search_candidates`, production deployment, release lease/intent, bot source edit, model acceptance, visual-match acceptance, native image batch or customer message was performed. The 43 conversation cases remain **proposed, zero executed**, and are not added to passing test totals. Orders, receipt/OCR components, keys, budgets and production ledgers are preserved. CSA Draft #168 and operator pack #174 remain separate.
+
+Candidate source may be published to the existing Draft PR for CI. Live use still requires the other bot conversation's adoption, paired/live/model/image acceptance and governed publication. A passing producer suite does not prove the deployed WhatsApp assistant understands these requests.
+
+## Exact-source CI result for semantic discovery
+
+Source `16f89b7ce9856fb5d6eb01ca56b473df2bd46b21`, tree `271ebf12305fb9a8a0a05e914ac2bc687e991bb7`: [run 46472358618](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618) completed successfully. Root read the run head identity, job steps and decoded logs. GitHub checked out PR merge `67f5f298b1fca918fedeaa15146785fb27749bf5`; a separate Git-data read verified its complete tree equals the candidate source tree exactly.
+
+- [Focused Linux job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037317725): **111 tests**, 0.910 seconds, `OK`, zero skips.
+- [Real isolated Mongo job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037318166): **6 tests**, 0.179 seconds, `OK` and `WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS`, zero skips.
+- [Shared order-stage boundary workflow](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358192) also passed for the same source. Decoded job logs show 20 tests and three tests passing; these overlapping checks are not added to the unique 117 catalog/storage total.
+
+The subsequent evidence-only checkpoint changes only documentation; tested runtime, test and workflow bytes remain unchanged. This remains a Draft, not merge/release approval. Live producer/consumer, vision and WhatsApp delivery acceptance are still absent.
+
+
+## Prepublication cursor validation — 30 November 2026
+
+Fresh premerge inspection of evidence head `da23f37e341a7d9bfc9f1d51651731f7071f9df4`
+found CodeQL alert98 on the cursor decoder, while the focused catalog/Mongo and
+order checks passed. The fix replaces the base64url regex with a fixed ASCII
+alphabet membership pass and enforces the1024-character segment limit at the
+decoder boundary itself. Strict base64 validation, canonical re-encoding,
+signature verification, owner/scope binding and public errors are retained.
+No CodeQL rule or gate is disabled.
+
+Two new regression tests cover oversized repeated dash/underscore segments,
+invalid alphabets/padding/Unicode, canonical boundary values and noncanonical
+encoding. The pre-fix negative test reached the decoder for1028-character
+segments; the fixed version rejects them before decoding. Root independently
+ran `python3 -B scripts/verify_whatsapp_catalog.py`: **113 tests passed, zero
+skips, exit0,0.959s**. The author independently obtained113/113 in0.947s.
+`git diff --check` passed. Fresh CodeQL and exact-source Linux/Mongo/release CI
+remain required; no closed-alert or publish result is claimed here.
+
+Production advanced to reviewed dashboard merge
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c` via PR2230. Its latest
+[owner-terminal receipt](https://github.com/AMASI-SA/AMASI-SA/issues/2230#issuecomment-7286229110)
+reports successful prepare/prepublish and an active matching lease, without a
+later closing verification receipt. This task preserves that publication
+window and will integrate the newer source only on its own task branch while
+preparing the next release. The cloud browser returned `Browser runtime
+unavailable`; no shared `/app` read/write, lease creation, protected merge or
+publication was performed. User authorization to merge and publish is already
+present; fresh inactive-lease evidence is still necessary before the shared
+release steps.

@@ -8,10 +8,19 @@ subtotals, while the expanded executive advertising table shows a dash.
 No customer records, account identifiers, screenshots or actual amounts are
 included in this checkpoint.
 
-This isolated follow-up is based on protected merge
-`5560fe3706ea78f8ae59b19565587abaf43ebe0c`, tree
-`f02ecfe2e0d15fbaf8d02d8e3cc2ca528bec9238`. The task branch is
+This isolated follow-up began on protected merge
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c`. Its first source checkpoint is
+`8dc171a53f4a00536c799e916a5ac5159a8bd491`, preserved in Draft PR2231 on
 `fix/dashboard-executive-tiktok-partial-20261130`.
+
+Production then advanced through the separate WhatsApp catalog PR2229 to
+`e4dd3b1604cc80908788a8294bb1fb4b74369f32`, tree
+`638a014f1bc59a1c3effc6ce211458f4ba9e5dc2`. All 25 upstream paths, including
+its inherited release intent, are preserved in the candidate through a normal
+source-branch merge. No path overlaps this five-path display correction; no
+upstream dashboard, financial, guard or AGENTS instruction changed. The current
+candidate must be assessed against this newer protected base, not the initial
+source checkpoint's base.
 
 ## Confirmed rendering defect
 
@@ -83,8 +92,12 @@ contracts. `git diff --check` passes. `VERIFICATION.json` retains the exact
 command, tested file hashes and evidence attribution. Tests used the existing
 supported Node v24.22.3; the old Node22 cache path was absent, and its initial
 pre-test launcher failure is recorded separately. No dependency installation or
-release rehearsal was performed. A source-only Draft PR is a recoverable review
-checkpoint, not a merged or deployed fix; CI remains to be observed.
+release rehearsal was performed. After integrating the new protected base,
+root repeated the six-suite selection: all 359 tests passed again without
+failures, skips or runtime errors. All three source/test hashes are unchanged;
+the 25 upstream paths and intent blob were verified intact. A source-only Draft
+PR is a recoverable review checkpoint, not a merged or deployed fix; fresh CI
+on the new combined source remains to be observed.
 
 Private November 23–29 fee/net reconciliation and live employee statement
 permission acceptance remain unverified from the original handoff. This display

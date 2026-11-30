@@ -1,0 +1,143 @@
+{
+  "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/whatsapp-catalog-paging-20261130",
+  "source_base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "phase": "prepublication_cursor_hardening_and_latest_base_integration",
+  "production_changed": false,
+  "endpoint_implemented": true,
+  "endpoint_mounted": false,
+  "bot_changed": false,
+  "runtime_files_changed": [
+    "backend/order_engine/whatsapp_catalog_source_readiness.py",
+    "backend/order_engine/whatsapp_catalog_paging.py",
+    "backend/order_engine/whatsapp_catalog_scope.py",
+    "backend/order_engine/whatsapp_catalog_route.py",
+    "backend/order_engine/whatsapp_catalog_discovery.py",
+    "backend/order_engine/whatsapp_stage_service_auth.py"
+  ],
+  "consumer_source_sha": "c71bb9154161cf44c91ad27695273b7b16afef5d",
+  "tests": {
+    "state": "passed",
+    "command": "python -B scripts/verify_whatsapp_catalog.py",
+    "exit_code": 0,
+    "passed": 113,
+    "skipped": 0,
+    "new_discovery_tests": 25,
+    "legacy_and_previous_tests": 88,
+    "source_readiness_exit_code": 2,
+    "source_readiness_exit_expected": true,
+    "source_complete": true,
+    "category_scope_valid": true,
+    "strict_chronological_ordering_ready": false,
+    "source_order_mode_requires_creation_dates": false,
+    "sales_only_requires_creation_dates": false,
+    "model_or_whatsapp_e2e": "not_run",
+    "remote_ci": {
+      "state": "pending_current_revision",
+      "reason": "Cursor validation changed after CodeQL finding 98; new exact-source CI is required."
+    },
+    "historical_remote_ci": {
+      "state": "passed",
+      "source_git_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
+      "run_id": 46460796373,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373",
+      "focused_passed": 86,
+      "mongo_passed": 5
+    },
+    "real_mongo": {
+      "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
+      "tests_authored": 6,
+      "local_state": "not_run_no_mongo_service",
+      "syntax_checked": true,
+      "remote_state": "pending_current_revision",
+      "remote_passed": 6,
+      "remote_skipped": 0,
+      "remote_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037318166",
+      "previous_remote_state": "passed"
+    },
+    "proposed_consumer_cases": 43,
+    "executed_consumer_cases": 0,
+    "shared_auth_order_boundary_gate": "passed_on_previous_source_new_revision_pending",
+    "previous_semantic_discovery_ci": {
+      "state": "passed",
+      "source_git_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
+      "source_tree_sha": "271ebf12305fb9a8a0a05e914ac2bc687e991bb7",
+      "checkout_sha": "67f5f298b1fca918fedeaa15146785fb27749bf5",
+      "checkout_tree_equal_to_source": true,
+      "run_id": 46472358618,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618",
+      "focused_passed": 111,
+      "mongo_passed": 6
+    },
+    "new_cursor_validation_tests": 2,
+    "local_duration_seconds": 0.959
+  },
+  "blockers": [
+    "Original creation dates absent from all 40 audited rows. Only newest_then_bestselling_v1 requires those dates; source_catalog_order_v1 and bestselling_v1 are separate modes, with no silent or claimed chronological fallback.",
+    "Other bot conversation must adopt search_candidates and model-led interpretation, trusted product URL direct reads, visual matching beyond first five, retained pending candidates, complete displayed-ID history, and guarded native image batches. Bot source unchanged here.",
+    "Live signed producer, complete-store latency/coverage, model/native-image and paired consumer acceptance not run. Governed publication and activation remain pending. Relevant exact-source Linux, isolated-Mongo and shared order-auth gates passed.",
+    "Protected production advanced with PR2230. Preserve its active prepared publication window until its owner closes the lease and a fresh /app guard status is inactive. Browser runtime is currently unavailable; no protected merge or deployment may overlap it."
+  ],
+  "preserved": [
+    "Existing catalog search/product v1",
+    "orders and receipts/OCR",
+    "keys, budgets, ledgers",
+    "CSA Draft #168",
+    "CSA operator pack #174",
+    "Mezan release #2206 and Release Guard v5"
+  ],
+  "next_safe_action": "Integrate reviewed production base into the task branch, run fresh exact-source security/catalog/order/release gates, freeze a new intent-only B after source A. Preserve PR2230 lease; obtain a fresh inactive shared /app guard before protected merge/rehearsal. No further owner publication approval is needed, but live deployment and consumer activation remain unverified.",
+  "source_audit_tool_implemented": true,
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2229",
+  "last_verified_remote_checkpoint": "da23f37e341a7d9bfc9f1d51651731f7071f9df4",
+  "new_actions_wired_in_candidate_source": true,
+  "production_deployed": false,
+  "consumer_adopted": false,
+  "runtime_file_sha256": {
+    "backend/order_engine/whatsapp_catalog_source_readiness.py": "606b8c783c5c583f84e3b4a2d69d55639513175ae24b63562253d5aa984c2deb",
+    "backend/order_engine/whatsapp_catalog_paging.py": "96d1e39d4080bc24b6c9a54f99e8c638a0adeb4b5deea2101744fb62558ad6eb",
+    "backend/order_engine/whatsapp_catalog_scope.py": "6d00bb915af357e124d9d63ded6e6740d0a7e0c85f2079fa3860614ff7b3c501",
+    "backend/order_engine/whatsapp_catalog_route.py": "c8b3be65d0f141f24adbac454a2e70ea9cc1c229c2f767886fe59deded7d43c3",
+    "backend/order_engine/whatsapp_catalog_discovery.py": "939315d2ba2cd4e914aae3241c961009b5dcec24610808639803c74ce4b77c86",
+    "backend/order_engine/whatsapp_stage_service_auth.py": "2b92499cafb8762e3852934682cf34ddd782844fb6246c0a2e91fc55d0fa8a43"
+  },
+  "mount_note": "New actions are wired and tested in a minimal candidate FastAPI app; no live deployment/mount was performed.",
+  "verified_runtime_source_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
+  "discovery_contract": {
+    "action": "search_candidates",
+    "category_required": false,
+    "free_intent": true,
+    "literal_keyword_filter": false,
+    "producer_verifies_semantic_match": false,
+    "modes": [
+      "source_catalog_order_v1",
+      "bestselling_v1",
+      "newest_then_bestselling_v1"
+    ],
+    "five_is_candidate_batch_not_search_universe": true,
+    "direct_product_action_works_outside_first_five": true,
+    "image_recognition_implemented_here": false,
+    "catalog_wire_limit_bytes": 4096,
+    "all_order_wire_limits_bytes": 2048,
+    "category_name_requires_explicit_active_status": true,
+    "known_hidden_categories_omitted": true
+  },
+  "release_preparation": {
+    "owner_authorized_merge_and_publish": true,
+    "protected_head_observed": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "protected_pr": 2230,
+    "foreign_release_state": "Owner-terminal prepare/prepublish receipt reports active matching lease; no closing Deployment Succeeded/verify/active=false receipt observed.",
+    "foreign_release_receipt": "https://github.com/AMASI-SA/AMASI-SA/issues/2230#issuecomment-7286229110",
+    "browser_state": "Browser runtime unavailable",
+    "production_merge_performed": false,
+    "shared_app_changed": false,
+    "lease_created": false,
+    "new_intent_frozen": false,
+    "publish_performed": false,
+    "codeql_finding": "https://github.com/AMASI-SA/AMASI-SA/security/code-scanning/98",
+    "codeql_fix": "Bounded linear base64url alphabet validation replaces regex; canonical decoder and signatures remain unchanged.",
+    "codeql_rescan": "pending"
+  }
+}
