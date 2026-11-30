@@ -1,7 +1,7 @@
 {
   "task": "DASHBOARD-DISPLAY-20261130",
-  "recorded_at": "2026-11-30T17:28:54Z",
-  "phase": "merged_manual_handoff_reviewed_waiting_postmerge_ci",
+  "recorded_at": "2026-11-30T17:38:06Z",
+  "phase": "merged_ci_passed_awaiting_actual_emergent_execution",
   "owner_authorization": {
     "instruction": "انشر وادمج",
     "scope": "PR2230 protected merge and one follow-up publication",
@@ -25,20 +25,31 @@
     "protected_ref_verified": true
   },
   "postmerge_CI": {
-    "status": "pending",
-    "readiness": {
-      "id": 46473109557,
-      "result": "success"
+    "status": "PASS",
+    "observed_at": "2026-11-30 17:33:39 UTC",
+    "workflows": {
+      "total": 3,
+      "success": 3,
+      "failure": 0,
+      "pending": 0,
+      "skipped": 0
     },
-    "security": {
-      "id": 46473109437,
-      "result": "success"
+    "check_contexts": {
+      "total": 11,
+      "success": 11,
+      "failure": 0,
+      "pending": 0,
+      "skipped": 0
     },
-    "codeql": {
-      "id": 46473109654,
-      "result": "in_progress"
-    },
-    "observed_at": "2026-11-30T17:32:45Z"
+    "readiness": 46473109557,
+    "security": 46473109437,
+    "codeql": 46473109654,
+    "actual_host_adapter_jobs": [
+      142040812126,
+      142040811680
+    ],
+    "independent_review_sha256": "2a240829149186596f8a8195ea613f5d39638e318326e15aeb5096290365414a",
+    "ci_handoff_publishes": false
   },
   "guard": {
     "actual_current_status": "not_observed",
@@ -59,7 +70,9 @@
     "author_and_reviewer_runs_overlap": true,
     "bash_syntax": "PASS",
     "evidence_path": "docs/operations/DASHBOARD-DISPLAY-20261130/manual-handoff",
-    "actual_Emergent_execution": false
+    "actual_Emergent_execution": false,
+    "commit": "98897f928abfd9d1bc8c0801b9bb99b7a4382479",
+    "ready_for_actual_inactive_guard_check": true
   },
   "original_release": {
     "deployment_id": "e1ca7dd",
@@ -68,5 +81,5 @@
     "active": false,
     "will_not_be_repeated": true
   },
-  "next": "Wait for exact-M CodeQL and independent final postmerge acceptance, then run the new pinned helper in actual Emergent terminal only. Owner already authorized merge/publication once. Actual guard must be inactive; prepare/prepublish success is required before one UI publish. No platform action has occurred."
+  "next": "In actual Emergent Salla Analytics terminal, download the two hash-pinned helper files from helper commit98897f928abfd9d1bc8c0801b9bb99b7a4382479 and run prepare. The helper must observe an inactive guard, exact refs/source/merge and successful official build/package checks before its own prepare/prepublish. Only after ready_to_publish=true publish once through Emergent UI. After a new operator-observed Deployment Succeeded, run the new helper verify with its own handoff path and new deployment ID/time; require verified=true, checks=3, active=false. Owner authorization is already granted; browser runtime is unavailable and no platform action has occurred."
 }
