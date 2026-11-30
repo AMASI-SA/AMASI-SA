@@ -1,6 +1,6 @@
 {
   "task": "COMBINED-SERVER-2206-20261129",
-  "recorded_utc": "2026-11-30 14:41:40 UTC",
+  "recorded_utc": "2026-11-30 14:50:20 UTC",
   "phase": "protected_merge_verified_postmerge_ci_green_actual_publication_pending_browser_access",
   "source_a": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
   "source_tree": "74dc192bb262b12aa18fff04a6f99bf28d800046",
@@ -232,8 +232,52 @@
   },
   "distinct_tiktok_limit": "Reporting aggregation is not proof of separate first-binding financial-party/ledger consolidation. No automatic posting or speculative remapping implemented.",
   "manual_terminal_fallback": {
-    "status": "under independent review",
+    "status": "source reviewed and synthetic tests accepted",
     "executed": false,
-    "source_a_b_m_immutable": true
+    "production_cli_actions": [
+      "prepare",
+      "verify"
+    ],
+    "source_a_b_m_immutable": true,
+    "files": {
+      "unified_2206.py": {
+        "bytes": 13588,
+        "sha256": "6b8cfe263b222e68b7fa29eda6aefaac4e6f764528a1fac8f2ab52ef335a853d",
+        "git_blob": "14adec5f44ae5e0c9b80a2e245d3c15472184c9e"
+      },
+      "unified_2206.sh": {
+        "bytes": 96,
+        "sha256": "f2360a8c445b91acd9566abccdc4953b1c600c07beb9cd0b30b2688f6215e6cc",
+        "git_blob": "387ac71f99c579a428e62178e68e79aa94496c36"
+      },
+      "test_unified_2206.py": {
+        "bytes": 12965,
+        "sha256": "e675e793d5410511a6a3d705b397bb10bcc047a5474fd5f5d2b4cedb96691384",
+        "git_blob": "4ecac8c64f1781f99c54070f1d0171325db800e6"
+      },
+      "README.md": {
+        "bytes": 3661,
+        "sha256": "f890fb70d35aad264ae646567b17e7372da3e03887bf5ccf5770213075757280",
+        "git_blob": "afdc2f0717375867bd5c8bd26505ce2c3f1efaeb"
+      },
+      "independent-review-receipt.json": {
+        "bytes": 3156,
+        "sha256": "9671ff93c929fdd2dad6060d00383b6f79196101ddbf9a12fb8672ea5b333fdb",
+        "git_blob": "d5fdd7fdd01ab36f50309787f88fc55be6ae69f6"
+      }
+    },
+    "validation": {
+      "bash_syntax": "PASS",
+      "synthetic_tests": 11,
+      "failed": 0,
+      "author_and_independent_reviewer_hashes_equal": true,
+      "reviewer_verdict": "GO"
+    },
+    "limits": [
+      "No actual app command, lease, build, publication or live verification has run",
+      "Platform success ID/time is explicitly operator-observed evidence",
+      "No database queries, credentials, financial writes, cleanup, reset, abort or publish command",
+      "Strict current candidate/protected refs apply before build/prepare/prepublish; later remote advancement does not block verifying exact owned already-published lease"
+    ]
   }
 }

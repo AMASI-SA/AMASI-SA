@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_frozen_manual_handoff_source_and_synthetic_test_review",
+  "verdict": "GO",
+  "file_sha256": {
+    "unified_2206.py": "6b8cfe263b222e68b7fa29eda6aefaac4e6f764528a1fac8f2ab52ef335a853d",
+    "test_unified_2206.py": "e675e793d5410511a6a3d705b397bb10bcc047a5474fd5f5d2b4cedb96691384",
+    "README.md": "f890fb70d35aad264ae646567b17e7372da3e03887bf5ccf5770213075757280",
+    "unified_2206.sh": "f2360a8c445b91acd9566abccdc4953b1c600c07beb9cd0b30b2688f6215e6cc"
+  },
+  "file_hashes_unchanged_after_tests": true,
+  "synthetic_results": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "unified_2206.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-q",
+        "test_unified_2206.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 11 tests in 0.051s\n\nOK\n"
+    }
+  ],
+  "source_pins": {
+    "A": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
+    "B": "eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958",
+    "M": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "runtime": "rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b"
+  },
+  "reviewed_contract": [
+    "Original guard status is first repository operation. Any active or incomplete lease stops prepare, including an existing own lease.",
+    "Dirty tracked files, wrong branch, changed or missing candidate/protected refs, non-fast-forward ancestry and identity mismatch stop preparation.",
+    "Fast-forward uses --ff-only and --no-overwrite-ignore, preserves untracked collision evidence, and never resets/cleans source.",
+    "Official yarn build adapter and frontend/package verification precede lease preparation; fresh refs and inactive lease are checked again after rehearsal.",
+    "Nonempty dispatcher markers are refused before repository operations, so the fixed env -u invocation does not mask inherited GitHub context.",
+    "Only original prepare/prepublish/verify/status are invoked. No publish, abort, retry, credential/config/database/financial action is implemented.",
+    "Verification requires operator-attested newer Deployment Succeeded ID/time, exact local M/intent and full owned actor/lease digest. It deliberately does not require remote refs to remain at M/B after publication.",
+    "Original verify makes three probes and closes its matching lease. Helper success additionally requires verified=true, checks=3 and final active=false."
+  ],
+  "limitations": [
+    "These tests mock production command execution and use one isolated temporary Git repository. They do not access /app or production.",
+    "No actual Emergent rehearsal, lease acquisition, publication, platform status observation, runtime verification, weekly reconciliation, chart or permission UI acceptance was performed.",
+    "Platform Deployment Succeeded evidence is supplied by the operator and explicitly labeled as such."
+  ]
+}

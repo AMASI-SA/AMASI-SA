@@ -241,3 +241,12 @@ Private Nov23–29Riyadh expected-versus-candidate fee/net comparison remains in
 Remaining actual-host boundary: fresh guard/ref/cleantracked/coordination checks; preserve unrelated files/configuration; ff-only exactM and official rehearsal; own prepare/prepublish; one platform publication; newer explicit DeploymentSucceeded; original verified=true/checks=3 and finalactive=false; live chart and existing employee-dialog acceptance.
 
 See FINAL_38CAB_MERGE_CHECKPOINT.json and INDEPENDENT_POSTMERGE_READINESS_38CAB.json. Protected Git branch changed:YES; actual Emergent runtime changed by this task:NO. Never deploy this evidence branch.
+
+
+## Reviewed manual terminal fallback — 2026-11-30 14:50:20 UTC
+
+The manual-handoff directory contains the reviewed shell/Python wrapper, instructions, synthetic tests and independent receipt for exactA3e04/Beb7/M38cab/runtime rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b. bash syntax and11synthetic tests pass for author and independent reviewer; exact file hashes match. Root reviewed final source and verified hashes. Python SHA2566b8cfe263b222e68b7fa29eda6aefaac4e6f764528a1fac8f2ab52ef335a853d; shell SHA256f2360a8c445b91acd9566abccdc4953b1c600c07beb9cd0b30b2688f6215e6cc.
+
+Prepare requires inactive originalguard, exact branches/refs, cleantracked and ancestor-only ff; preserves unrelated/untracked/ignored conflicts; official build+frontend/package verification precede ownlease/prepare/prepublish. Verify binds localM and exactownedlease/actor, records factual operator-observed newer DeploymentSucceeded ID/time, invokes originalverify once andstatus, accepts only verified=true/checks=3/active=false. No publish/abort/reset/clean/configuration/credential/database/financial operation; no production bypass flags. Later remote advancement does not stop verifying the already-published ownedlease.
+
+This is reviewed code, not actual-host execution. Browser runtime remains unavailable. No /app change, hostrehearsal, lease, prepare/prepublish, publication or liveacceptance has run throughthis task. Use only the pinned evidence helper files, never deploy the evidence branch; candidate/source/intent/merge remain untouched.
