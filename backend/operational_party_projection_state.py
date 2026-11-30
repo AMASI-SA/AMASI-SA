@@ -67,6 +67,7 @@ async def directory_cash_positions(db, owner, kind, resources, *, funding_ids=()
     from operational_balance_store import STATES
     from operational_financial_activity import cash_positions
     from operational_financial_activity_runtime import prepare_in_thread
+    from operational_state_pages import PAGED, read_view
     keys = {(kind, row["id"], row["currency"]) for row in resources if row["access"]["balance"] or row["id"] in funding_ids}
     if not keys:
         return {}
@@ -74,21 +75,49 @@ async def directory_cash_positions(db, owner, kind, resources, *, funding_ids=()
     def matches(field, id_field):
         return {"$and": [{"$eq": [field, kind]}, {"$in": [id_field, {"$literal": identities}]}]}
     def selected(array, condition):
-        return {"$filter": {"input": {"$ifNull": [array, []]}, "as": "r", "cond": condition}}
+        return {"$cond": [{"$ifNull": ["$" + PAGED, False]}, [],
+                {"$filter": {"input": {"$ifNull": [array, []]}, "as": "r", "cond": condition}}]}
     openings = {"$objectToArray": {"$ifNull": ["$openings", {}]}}
     pipeline = [
         {"$match": {"_id": owner, "owner_id": owner}},
         {"$project": {
+            PAGED: 1, "owner_id": 1, "revision": 1,
             "openings": {"$arrayToObject": selected(openings, matches("$$r.v.party_type", "$$r.v.party_id"))},
             "movements": selected("$movements", {"$or": [matches("$$r.party_type", "$$r.party_id"),
                                                         matches("$$r.bank_kind", "$$r.bank_id")]}),
             "customer_returns": selected("$customer_returns", matches("$$r.refund_source_type", "$$r.refund_source_id")),
             "customer_collections": selected("$customer_collections", matches("$$r.destination_type", "$$r.destination_id")),
         }},
-        {"$project": {"_id": 0, "openings": 1, "customer_returns": 1, "customer_collections": 1,
+        {"$project": {"_id": 0, PAGED: 1, "owner_id": 1, "revision": 1,
+                      "openings": 1, "customer_returns": 1, "customer_collections": 1,
                       **{"movements." + field: 1 for field in ("party_type", "party_id", "currency", "bank_kind",
                           "bank_id", "bank_currency", "bank_amount", "amount", "kind", "direction",
                           "id", "order_id", "reference", "bank_transaction_reference")}}},
     ]
     result = await db[STATES].aggregate(pipeline).to_list(1)
+    if result and PAGED in result[0]:
+        fields = {"_id": 0, "openings": 1, "customer_returns": 1, "customer_collections": 1,
+                  **{"movements." + field: 1 for field in ("party_type", "party_id", "currency", "bank_kind",
+                      "bank_id", "bank_currency", "bank_amount", "amount", "kind", "direction",
+                      "id", "order_id", "reference", "bank_transaction_reference")}}
+        stored = await read_view(db, {"_id": owner, "owner_id": owner, "revision": result[0]["revision"]}, fields)
+        if stored is None:
+            from operational_balance_store import fail
+            fail("operational_concurrent_change", "تغيرت البيانات بالتزامن؛ أعد المحاولة")
+        def from_paged():
+            visible_ids = set(identities)
+            def belongs(row, party_field, identity_field):
+                return isinstance(row, dict) and row.get(party_field) == kind and row.get(identity_field) in visible_ids
+            projected = {
+                "openings": {key: row for key, row in checked_rows(stored.get("openings", {}).items())
+                             if belongs(row, "party_type", "party_id")},
+                "movements": [row for row in checked_rows(stored.get("movements", []))
+                              if belongs(row, "party_type", "party_id") or belongs(row, "bank_kind", "bank_id")],
+                "customer_returns": [row for row in checked_rows(stored.get("customer_returns", []))
+                                     if belongs(row, "refund_source_type", "refund_source_id")],
+                "customer_collections": [row for row in checked_rows(stored.get("customer_collections", []))
+                                         if belongs(row, "destination_type", "destination_id")],
+            }
+            return cash_positions(projected, keys)
+        return await prepare_in_thread(from_paged)
     return await prepare_in_thread(cash_positions, result[0] if result else {}, keys)

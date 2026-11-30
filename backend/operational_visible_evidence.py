@@ -4,12 +4,13 @@ Only gaps in the last saved snapshot are inspected. The caller reconciles once
 after this stage; no scheduler, second calculation loop, or financial writer is
 introduced here. Source proof writes retain the adapters' version-bound CAS.
 """
+from operational_state_pages import read_view
 import asyncio
 
 import httpx
 
 from operational_balance_archive import ArchiveError, ISSUES, SNAPSHOT, unpack_financial_snapshot, unpack_issues
-from operational_balance_store import STATES, check_authorization, fail
+from operational_balance_store import AUDIT_PAGES, STATES, check_authorization, fail
 from operational_demand_refresh import calculation_checkpoint, checkpoint, demand_context, run_calculation
 
 
@@ -109,12 +110,32 @@ class _EvidenceDatabase:
         self._db = db
 
     def __getitem__(self, name):
+        if name == AUDIT_PAGES:
+            context = demand_context()
+            if context is None or context.db is not self._db:
+                raise AttributeError(name)
+            return _ImmutablePages(self._db[name], context.owner)
         if name not in _COLLECTIONS | _LOCAL_PROOF_READS:
             raise AttributeError(name)
         return _Collection(self._db[name], read_only=name in _LOCAL_PROOF_READS)
 
     def __getattr__(self, name):
         return self[name]
+
+
+class _ImmutablePages:
+    """Only the exact owner's hash-addressed storage; no source or write capability."""
+    def __init__(self, collection, owner):
+        self._collection, self._owner = collection, owner
+
+    async def find_one(self, query):
+        import re
+        if (not isinstance(query, dict) or set(query) != {"_id", "owner_id"}
+                or query["owner_id"] != self._owner or not isinstance(query["_id"], str)
+                or re.fullmatch(r"[0-9a-f]{64}", query["_id"]) is None):
+            raise AttributeError("invalid immutable owner page")
+        await check_authorization()
+        return await self._collection.find_one(query)
 
 
 async def _unconfirmed_courier_dates(db, owner, state, issues):
@@ -159,7 +180,7 @@ async def acquire_visible_evidence(db, owner, *, courier_order_id=None):
         fail("operational_visible_refresh_required", "جلب الأدلة متاح أثناء تحديث الصفحة المفتوحة فقط", 403)
     await checkpoint()
     guarded = _EvidenceDatabase(db)
-    stored = await guarded[STATES].find_one({"_id": owner, "owner_id": owner}, _PROJECTION)
+    stored = await read_view(guarded, {"_id": owner, "owner_id": owner}, _PROJECTION)
     if not stored or stored.get("owner_id") != owner or stored.get("status") != "active":
         fail("operational_not_active", "النظام التشغيلي غير متاح للتحديث", 409)
     try:

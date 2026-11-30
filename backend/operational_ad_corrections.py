@@ -3,6 +3,7 @@
 No source writer, approval queue, manual movement, or independently committed
 financial effect. Preview is a bounded owner-scoped source/state snapshot.
 """
+from operational_state_pages import read_view
 from copy import deepcopy
 from datetime import date, timedelta
 from decimal import Decimal
@@ -142,7 +143,7 @@ async def read_context(db, owner, selection, *, state=None):
                     if state is None:
                         state = await read_financial_position_state(scoped, owner)
                     else:
-                        header = await scoped[STATES].find_one({"_id": owner, "owner_id": owner}, {
+                        header = await read_view(scoped, {"_id": owner, "owner_id": owner}, {
                             "_id": 1, "owner_id": 1, "revision": 1, "status": 1, "started_at": 1, "engine.as_of": 1})
                         if header is None or not _same_header(header, state):
                             fail("ad_correction_preview_stale", "تغيرت الأرصدة؛ أعد معاينة التصحيح")
@@ -264,7 +265,7 @@ async def saved_approval(db, owner, actor, request_id, expected_preview_hash, *,
     if actor != owner:
         fail("ad_correction_owner_required", "إيصال التصحيح متاح للمالك الحالي فقط", 403)
     key = request_key(ACTION + actor, request_id)
-    stored = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {
+    stored = await read_view(db, {"_id": owner, "owner_id": owner}, {
         "_id": 1, "owner_id": 1, "revision": 1, "engine.as_of": 1, "requests." + key: 1})
     old = (stored or {}).get("requests", {}).get(key)
     result = {"schema": "operational_ad_correction_status_v1", "request_id": request_id,

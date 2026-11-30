@@ -5,6 +5,7 @@ rechecks its generation, current owner and accounting gate before every source
 write and aggregate CAS through the existing authorization guard. No setting
 or successful attempt claims completeness of the financial/source evidence.
 """
+from operational_state_pages import read_view
 import asyncio
 from contextlib import suppress
 from datetime import datetime, timedelta, timezone
@@ -135,7 +136,7 @@ async def set_enabled(db, owner, enabled, verify):
     await verify()
     if enabled:
         from operational_balance_service import active_gate
-        header = await db[STATES].find_one({'_id': owner, 'owner_id': owner}, _HEADER) or {'status': 'draft'}
+        header = await read_view(db, {'_id': owner, 'owner_id': owner}, _HEADER) or {'status': 'draft'}
         await active_gate(db, owner, header)
     await verify()
     stamp = _now()
@@ -233,7 +234,7 @@ async def run_owner(db, row, serial_verify, *, stop_event=None, cpu_priority_low
                     fail('operational_automation_disabled', 'أوقف المالك الاحتساب التلقائي أو غيّر إعداداته', 403)
                 await _current_owner(db, owner)
                 from operational_balance_service import active_gate
-                header = await db[STATES].find_one({'_id': owner, 'owner_id': owner}, _HEADER) or {'status': 'draft'}
+                header = await read_view(db, {'_id': owner, 'owner_id': owner}, _HEADER) or {'status': 'draft'}
                 await active_gate(db, owner, header)
 
     async def operation():

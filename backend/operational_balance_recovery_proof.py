@@ -5,6 +5,7 @@ undated/observation-based additions and changes to earlier obligations remain
 separate. A receipt verifies its enumeration, not completeness of all sources.
 Only aggregate amounts and hashed internal financial identities are retained.
 """
+from operational_state_pages import read_view
 import asyncio
 from collections import Counter, defaultdict
 from contextlib import nullcontext
@@ -556,7 +557,7 @@ async def read_proof(db, owner, *, now=None):
     try:
         with pymongo.timeout(READ_SECONDS):
             async with asyncio.timeout(READ_SECONDS):
-                row = await db[STATES].find_one({"_id": owner, "owner_id": owner},
+                row = await read_view(db, {"_id": owner, "owner_id": owner},
                     {"_id": 0, "owner_id": 1, "revision": 1, "engine.as_of": 1,
                      "engine." + FIELD: 1, "engine." + COVERAGE_FIELD: 1})
         proof = (row or {}).get("engine", {}).get(FIELD)

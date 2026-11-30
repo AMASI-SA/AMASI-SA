@@ -5,6 +5,7 @@ No sales, supplier cost, shipping fee, opening or native journal is replayed.
 """
 from copy import deepcopy
 from bson import BSON
+from fastapi import HTTPException
 from datetime import date
 from decimal import Decimal
 from hashlib import sha256
@@ -14,8 +15,9 @@ from pydantic import Field, StrictInt, model_validator
 from accounting_driver_payment_review import DriverReviewInput as NativeInput
 from operational_balance_store import STATES, MAX_STATE_BYTES, digest, fail, audit, logical_state, now, read
 from operational_balance_archive import (
-    SNAPSHOT, ArchiveError, CapacityError, compact_financial_snapshot, unpack_financial_snapshot,
+    SNAPSHOT, ArchiveError, CapacityError, compact_financial_snapshot, unpack_financial_snapshot, prepare,
 )
+from operational_state_pages import PAGED, prepare as prepare_paged, writes_enabled
 from operational_salary_start import instant, RIYADH
 from operational_driver_review_store import EVENTS, transact
 
@@ -341,11 +343,11 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         original_state = await single(scoped, STATES, {'_id': owner, 'owner_id': owner}, 'operational_not_active')
         # Check the history in this transaction, and retain its compact representation
         # for the revision update. This decision writes only present-day monetary fields.
-        await logical_state(scoped, owner, original_state)
+        before_logical = await logical_state(scoped, owner, original_state)
         # Work on actual monetary maps, not their storage markers. Audit pages
         # and diagnostic packets retain their already-validated representation;
         # this decision adds only a top-level review audit, never engine history.
-        state = unpack_financial_snapshot(original_state)
+        state = deepcopy(before_logical if PAGED in original_state else unpack_financial_snapshot(original_state))
         original_revision = state['revision']
         review, assignment, collection, order, event, value = await _evidence(scoped, owner, assignment_id, state, stamp)
         receipt = movement = None
@@ -469,7 +471,21 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         audit(state, actor, 'driver_payment_review_' + payload.decision, None, fact or result,
               payload.note or 'مطابقة تحصيل المندوب في النظام التشغيلي', 'operational_driver_review', stamp)
         state['revision'] = original_revision + 1
-        encoded = _encode_review_state(original_state, state)
+        if PAGED in original_state:
+            encoded, pages = prepare_paged(owner, original_state, before_logical, state, MAX_STATE_BYTES)
+            await scoped.stage_storage_pages(pages)
+        else:
+            try:
+                encoded = _encode_review_state(original_state, state)
+            except HTTPException as error:
+                if (not isinstance(error.detail, dict)
+                        or error.detail.get('code') != 'operational_capacity_requires_archive'):
+                    raise
+                if not writes_enabled():
+                    raise
+                after_logical = await logical_state(scoped, owner, state)
+                encoded, pages = prepare(owner, original_state, before_logical, after_logical, MAX_STATE_BYTES)
+                await scoped.stage_storage_pages(pages)
         changed = await scoped[STATES].replace_one({'_id': owner, 'owner_id': owner, 'revision': original_revision}, encoded)
         if changed.matched_count != 1:
             fail('operational_concurrent_change')

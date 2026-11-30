@@ -60,6 +60,46 @@ class ReviewDatabase:
         self.failed = True
         fail('operational_driver_review_capability_denied')
 
+    async def stage_storage_pages(self, pages):
+        """Stage only immutable storage before the transactional owner CAS.
+
+        Pages are majority durable outside the transaction, just as ordinary
+        operational writers stage them. A rejected transaction leaves only
+        unreferenced storage; it cannot publish money or a receipt twice.
+        """
+        from operational_balance_archive import ArchiveError, stage_pages, validated_events
+        from operational_state_pages import LEGACY_CLAIM, is_page, validate_document, validate_legacy_claim
+        if self.__operation != 'review' or not isinstance(pages, list):
+            self.reject()
+        for row in pages:
+            if not isinstance(row, dict) or row.get('owner_id') != self.__owner:
+                self.reject()
+            try:
+                if is_page(row):
+                    validate_document(row, self.__owner, row.get('path'))
+                elif row.get('kind') == LEGACY_CLAIM:
+                    validate_legacy_claim(row)
+                    # This global scope proof is allowed only for an already
+                    # committed legacy movement in this transaction snapshot.
+                    evidence = await self.__root[STATES].find_one({
+                        '_id': self.__owner, 'owner_id': self.__owner,
+                        'movements': {'$elemMatch': {'actor_id': row['actor_id'], 'request_id': row['request_id']}}},
+                        {'_id': 1}, session=self.__session)
+                    if evidence is None:
+                        self.reject()
+                else:
+                    if (set(row) != {'_id', 'owner_id', 'start', 'events'}
+                            or type(row.get('start')) is not int or row['start'] < 0
+                            or not isinstance(row.get('events'), list)):
+                        self.reject()
+                    validated_events(row, self.__owner, row.get('start'),
+                                     {'id': row.get('_id'), 'count': len(row.get('events', []))})
+                if len(BSON.encode(row)) > MAX_STATE_BYTES:
+                    self.reject()
+            except (ArchiveError, TypeError, KeyError):
+                self.reject()
+        await stage_pages(self.__root, pages)
+
     def __getitem__(self, name):
         if name not in READS:
             self.reject()

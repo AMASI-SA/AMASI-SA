@@ -5,6 +5,7 @@ Heavy builders run only in the dedicated demand-read child process. None of
 these values is an authorization or an input to a money mutation.
 """
 from __future__ import annotations
+from operational_state_pages import read_view
 
 from contextlib import contextmanager
 from collections import defaultdict
@@ -132,7 +133,7 @@ def validate_spec(spec):
 
 
 async def snapshot_header(db, owner):
-    value = await db[STATES].find_one({"_id": owner, "owner_id": owner}, HEADER_FIELDS)
+    value = await read_view(db, {"_id": owner, "owner_id": owner}, HEADER_FIELDS)
     value = value if value is not None else initial(owner)
     if (value.get("_id") != owner or value.get("owner_id") != owner
             or type(value.get("revision")) is not int or value["revision"] < 0):
@@ -143,7 +144,7 @@ async def snapshot_header(db, owner):
 async def directory_input(db, owner):
     fields = {**HEADER_FIELDS, **dict.fromkeys(("pos_receivable_binding", "ad_funding",
         "courier_tariffs.payment_mode", "courier_tariffs.cash_account.id", "engine.ad_balance_sar_basis"), 1)}
-    return await db[STATES].find_one({"_id": owner, "owner_id": owner}, fields) or initial(owner)
+    return await read_view(db, {"_id": owner, "owner_id": owner}, fields) or initial(owner)
 
 
 def source_revision(header):

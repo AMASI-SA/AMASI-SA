@@ -5,6 +5,7 @@ reader. Financial packets retain their full owner/hash/length/marker checks.
 Audit metadata is checked here, but historical audit contents are deliberately
 left to the unchanged full store reader.
 """
+from operational_state_pages import read_view
 from operational_balance_archive import (
     ArchiveError, MARKER, _audit_metadata, unpack_financial_snapshot, unpack_issues,
 )
@@ -50,7 +51,7 @@ async def read_financial_position_state(db, owner):
     # These two write-only histories were discarded by _report_state. Keep
     # engine.audit and its manifest for the existing integrity checks.
     with read_diagnostics.phase("state_read"), demand_diagnostics.phase("state_read_ms"):
-        stored = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {"requests": 0, "audit": 0})
+        stored = await read_view(db, {"_id": owner, "owner_id": owner}, {"requests": 0, "audit": 0})
     try:
         with demand_diagnostics.phase("state_decode_ms"):
             return await prepare_in_thread(demand_diagnostics.thread_call("state_decode_cpu_ms",
@@ -71,7 +72,7 @@ def require_snapshot_binding(state, *, revision, as_of, started_at):
 
 async def require_current_snapshot(db, owner, state):
     """Reject a forecast if the aggregate changes while its source reads run."""
-    current = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {
+    current = await read_view(db, {"_id": owner, "owner_id": owner}, {
         "_id": 1, "owner_id": 1, "revision": 1, "started_at": 1, "status": 1, "engine.as_of": 1,
     })
     if (current is None or current.get("owner_id") != owner or current.get("_id") != owner

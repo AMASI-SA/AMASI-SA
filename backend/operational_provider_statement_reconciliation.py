@@ -1083,14 +1083,16 @@ async def review(db, owner, actor, statement_id):
 
 
 async def history(db, owner, actor, *, limit=50):
+    from operational_state_pages import PAGED, hydrate
     readable, uploadable, confirmable = await _access(db, owner, actor)
     if type(limit) is not int or not 1 <= limit <= 100:
         fail('provider_statement_history_limit', 'حد قراءة الكشوف غير صالح', 422)
     from operational_read_runtime import read_source_cursor
     state_rows = await read_source_cursor(db[STATES].find({'_id': owner, 'owner_id': owner}, {
         '_id': 1, 'owner_id': 1, 'revision': 1, 'status': 1, 'started_at': 1, 'engine.as_of': 1,
-        RECONCILIATION + '.statement_summaries': 1}).limit(1), 1)
+        RECONCILIATION + '.statement_summaries': 1, PAGED: 1}).limit(1), 1)
     state = state_rows[0] if state_rows else initial(owner)
+    state = await hydrate(db, owner, state, selected={RECONCILIATION + '.statement_summaries'})
     record_filter = {'owner_id': owner}
     if readable != PROVIDERS:
         record_filter['metadata.provider'] = {'$in': sorted(readable)}

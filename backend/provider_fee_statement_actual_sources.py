@@ -14,6 +14,7 @@ from dashboard_operational_statement_fees import MAX_COHORT_ORDERS, build_operat
 from operational_balance_store import STATES
 from operational_financial_activity_runtime import prepare_in_thread
 from operational_financial_position_state import read_financial_position_state, require_current_snapshot
+from operational_state_pages import PAGED, read_view
 
 HEADER_PROJECTION = {
     "_id": 1, "owner_id": 1, "revision": 1, "status": 1, "started_at": 1, "engine.as_of": 1,
@@ -55,22 +56,23 @@ async def load_operational_statement_fee_index(db, owner, order_numbers, *, sour
     accepted_as_of = accepted_as_of if accepted_as_of is not None else datetime.now(timezone.utc)
     query = {"_id": owner, "owner_id": owner}
     try:
-        expected = source_state if source_state is not None else await db[STATES].find_one(query, HEADER_PROJECTION)
+        expected = source_state if source_state is not None else await read_view(db, query, HEADER_PROJECTION)
         if not expected:
             return {}
         if not _header_valid(expected, owner):
             return rejected("provider_statement_fee_source_invalid")
         if expected.get("status") != "active":
             return {}
-        present = await db[STATES].find_one({**query, "revision": expected["revision"], "$or": [
+        present = await read_view(db, {**query, "revision": expected["revision"], "$or": [
             {"provider_statement_reconciliation.events": {"$exists": True, "$ne": {}}},
             {"engine.provider_fee_inputs.statement_payment_events": {"$exists": True, "$ne": {}}},
             {"engine.statement_payment_fee_event_count": {"$gt": 0}},
+            {PAGED: {"$exists": True}},
         ]}, HEADER_PROJECTION)
         if present is None:
             # An empty event set and a concurrently changed revision are
             # different results. Check the latter before allowing estimates.
-            current = await db[STATES].find_one(query, HEADER_PROJECTION)
+            current = await read_view(db, query, HEADER_PROJECTION)
             if (current is None or not _header_valid(current, owner)
                     or _binding(current) != _binding(expected)):
                 return rejected("provider_statement_fee_source_changed")

@@ -18,7 +18,9 @@ from fastapi import HTTPException
 
 from mobile_app_permissions import mobile_app_access_for_user
 from operational_balance_access import POLICY_FIELD
-from operational_balance_store import STATES, digest
+from operational_balance_store import STATES, MAX_STATE_BYTES, digest
+from operational_balance_archive import stage_pages
+from operational_state_pages import PAGED, hydrate, metadata, prepare_value_replacement
 from review_session_fence import merchant_for_actor
 
 NOTICES = "employee_finance_notifications_v1"
@@ -179,7 +181,7 @@ async def ensure_financial_notification_indexes(db):
 
 async def _drain_committed_intents(db):
     states = await db[STATES].find({PENDING_ACTIVE: True}, {
-        "_id": 1, "owner_id": 1, "revision": 1, PENDING: {"$slice": BATCH_SIZE + 1},
+        "_id": 1, "owner_id": 1, "revision": 1, PAGED: 1, PENDING: {"$slice": BATCH_SIZE + 1},
     }).sort("_id", 1).limit(1).max_time_ms(1500).to_list(1)
     if not states:
         return 0
@@ -187,6 +189,10 @@ async def _drain_committed_intents(db):
     owner = state.get("owner_id")
     if state.get("_id") != owner or type(state.get("revision")) is not int:
         raise ValueError("financial_notice_owner_state_invalid")
+    stored = state
+    paged_queue = PAGED in state and PENDING in metadata(owner, state)["fields"]
+    if paged_queue:
+        state = await hydrate(db, owner, state, selected={PENDING}, require_markers={PENDING})
     pending = state.get(PENDING, [])
     rows = pending[:BATCH_SIZE]
     for row in rows:
@@ -197,10 +203,19 @@ async def _drain_committed_intents(db):
         }}, upsert=True)
     # Increment the SAME revision used by replace_one financial writers. A
     # concurrent save/drain cannot overwrite an append or resurrect pulled work.
-    await db[STATES].update_one({"_id": owner, "owner_id": owner, "revision": state["revision"]}, {
-        "$pull": {PENDING: {"id": {"$in": [row["id"] for row in rows]}}},
-        "$set": {PENDING_ACTIVE: len(pending) > BATCH_SIZE}, "$inc": {"revision": 1},
-    })
+    query = {"_id": owner, "owner_id": owner, "revision": state["revision"]}
+    if paged_queue:
+        consumed = {row["id"] for row in rows}
+        remaining = [row for row in pending if row["id"] not in consumed]
+        meta, pages = prepare_value_replacement(owner, stored, PENDING, remaining, MAX_STATE_BYTES)
+        await stage_pages(db, pages)
+        await db[STATES].update_one(query, {
+            "$set": {PAGED: meta, PENDING_ACTIVE: bool(remaining)}, "$inc": {"revision": 1}})
+    else:
+        await db[STATES].update_one(query, {
+            "$pull": {PENDING: {"id": {"$in": [row["id"] for row in rows]}}},
+            "$set": {PENDING_ACTIVE: len(pending) > BATCH_SIZE}, "$inc": {"revision": 1},
+        })
     return len(rows)
 
 

@@ -325,12 +325,14 @@ def _prepare_inline(owner, raw, before, after, limit):
 
 
 def prepare(owner, raw, before, after, limit):
-    from operational_state_pages import PAGED, prepare as prepare_pages
+    from operational_state_pages import PAGED, prepare as prepare_pages, writes_enabled
     if PAGED in raw:
         return prepare_pages(owner, raw, before, after, limit)
     try:
         return _prepare_inline(owner, raw, before, after, limit)
     except CapacityError:
+        if not writes_enabled():
+            raise
         return prepare_pages(owner, raw, before, after, limit)
 
 
@@ -341,10 +343,13 @@ async def stage_pages(db, pages):
     collection = db[AUDIT_PAGES].with_options(write_concern=WriteConcern("majority"),
                                               read_concern=ReadConcern("majority"))
     for doc in pages:
-        from operational_state_pages import is_page, validate_document
+        from operational_state_pages import LEGACY_CLAIM, is_page, validate_document, validate_legacy_claim
         paged = is_page(doc)
+        legacy = doc.get("kind") == LEGACY_CLAIM
         if paged:
             validate_document(doc, doc["owner_id"], doc["path"])
+        elif legacy:
+            validate_legacy_claim(doc)
         try:
             await collection.insert_one(doc)
         except DuplicateKeyError:
@@ -356,5 +361,9 @@ async def stage_pages(db, pages):
                 validate_document(existing, owner, doc["path"])
                 if BSON.encode(existing) != BSON.encode(doc):
                     raise ArchiveError("immutable state page conflict")
+            elif legacy:
+                validate_legacy_claim(existing)
+                if existing != doc:
+                    raise ArchiveError("legacy movement scope conflict")
             else:
                 validated_events(existing, owner, doc["start"], {"id": key, "count": len(doc["events"])})

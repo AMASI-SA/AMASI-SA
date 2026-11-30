@@ -194,6 +194,15 @@ async def claim_movement(db, owner, actor, payload):
         "actor_id": actor, "request_id": payload["request_id"]}}}, {"owner_id": 1})
     if historical and historical["owner_id"] != owner:
         fail("operational_request_scope_conflict", "العملية محفوظة في نطاق سابق؛ لا يمكن نقلها بإعادة الإرسال", 409)
+    from operational_state_pages import legacy_claim_key, validate_legacy_claim
+    historical_page = await db[AUDIT_PAGES].find_one({"_id": legacy_claim_key(actor, payload["request_id"])})
+    if historical_page:
+        try:
+            validate_legacy_claim(historical_page)
+        except ArchiveError:
+            fail("operational_audit_archive_invalid", "تعذر التحقق من نطاق العملية السابقة", 503)
+        if historical_page["owner_id"] != owner:
+            fail("operational_request_scope_conflict", "العملية محفوظة في نطاق سابق؛ لا يمكن نقلها بإعادة الإرسال", 409)
     identity = digest(["movement", actor, payload["request_id"]])
     intent = {key: value for key, value in payload.items() if key != "expected_session_scope"}
     claim = {"_id": identity, "owner_id": owner, "actor_id": actor, "payload_hash": digest(intent)}

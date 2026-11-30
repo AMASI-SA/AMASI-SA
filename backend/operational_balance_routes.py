@@ -1,4 +1,5 @@
 """Authenticated API shared by Mezan 2 and the employee application."""
+from operational_state_pages import read_view
 from starlette.requests import Request as HttpRequest
 from mobile_app_permissions import mobile_app_access_for_user, OPERATIONAL_APP_WRITE, OPERATIONAL_APP_READ
 from hashlib import sha256
@@ -1088,8 +1089,7 @@ def make_operational_balance_router(db, current_user):
         from operational_balance_service import movement_source, prepaid_shipping_cash
         operation = None
         if (payload.kind == "transfer" and payload.party_type == "cash"
-                and prepaid_shipping_cash(await db[STATES].find_one(
-                    {"_id": owner, "owner_id": owner}, {"courier_tariffs": 1}) or {}, payload.party_id)):
+                and prepaid_shipping_cash(await read_view(db, {"_id": owner, "owner_id": owner}, {"courier_tariffs": 1}) or {}, payload.party_id)):
             account = await movement_source(db, owner, data, payload.currency)
             if account:
                 operation = "accounts.transfer"

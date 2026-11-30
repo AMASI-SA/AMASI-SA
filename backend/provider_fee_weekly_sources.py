@@ -4,6 +4,7 @@ Only saved acceptance proofs identify eligible immutable statement documents.
 No legacy settlement scan, source refresh, index creation or financial write is
 part of this report reader. The same reader supplies dashboards and balances.
 """
+from operational_state_pages import read_view
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
@@ -40,7 +41,7 @@ async def load_weekly_fee_source_state(db, owner):
     if not isinstance(owner, str) or not owner.strip() or owner != owner.strip():
         raise ValueError("weekly_statement_source_owner_invalid")
     try:
-        state = await db[STATES].find_one({"_id": owner, "owner_id": owner}, STATE_PROJECTION)
+        state = await read_view(db, {"_id": owner, "owner_id": owner}, STATE_PROJECTION)
     except (PyMongoError, TimeoutError, HTTPException):
         raise ValueError("weekly_statement_source_unavailable") from None
     return state or {}

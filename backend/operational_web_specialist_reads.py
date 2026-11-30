@@ -1,4 +1,5 @@
 """Employee read projections for three operational workflows, restricted to assigned resources."""
+from operational_state_pages import read_view
 from operational_balance_store import STATES, fail
 from operational_financial_activity_runtime import checked_rows, prepare_in_thread
 
@@ -91,7 +92,7 @@ async def specialist_page(db, user, load, which, page):
         # Read only membership identifiers and case headers from the merchant state.
         field = "customer_returns" if which == "returns" else "customer_exchanges"
         fields = {field + "." + name: 1 for name in CASE_FIELDS}
-        state = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {"_id": 0, **fields})
+        state = await read_view(db, {"_id": owner, "owner_id": owner}, {"_id": 0, **fields})
         rows = await prepare_in_thread(_case_rows, (state or {}).get(field, []), which, policy)
     def page_result():
         rows.sort(key=lambda r: (r["date"] or "", r["id"]), reverse=True)
@@ -257,7 +258,7 @@ async def assigned_finance_page(db, user, load, which, group, page):
                 columns["salary_accrual_policy"] = 1
             elif group == "movements":
                 columns["movements"] = 1
-            state = await db[STATES].find_one({"_id": owner, "owner_id": owner}, columns) or {"owner_id": owner, "status": "draft"}
+            state = await read_view(db, {"_id": owner, "owner_id": owner}, columns) or {"owner_id": owner, "status": "draft"}
             resources = await _assigned_catalog(db, owner, policy, state)
             computed = {}
         if which == "access":

@@ -13,6 +13,7 @@ shadow_read_only
     contracts without rewriting legacy salary or ledger history.
 """
 from __future__ import annotations
+from operational_state_pages import read_view
 
 import calendar
 import hashlib
@@ -372,8 +373,7 @@ async def _assert_salary_history_mutable(db, owner_id, employee, contract, effec
         employee.get("id"), employee.get("financial_entity_id"), employee.get("legacy_employee_id"),
         (contract or {}).get("id"), (contract or {}).get("legacy_salary_id"),
     ) if value})
-    operational = await db.operational_balance_states_v1.find_one(
-        {"_id": owner_id, "owner_id": owner_id}, {"_id": 0, "engine.salary_days": 1},
+    operational = await read_view(db, {"_id": owner_id, "owner_id": owner_id}, {"_id": 0, "engine.salary_days": 1},
     )
     prefix = f"salary:{employee['id']}:"
     for key in ((operational or {}).get("engine") or {}).get("salary_days", {}):
@@ -427,8 +427,7 @@ async def _invalidate_operational_salary_snapshot(db, owner_id):
     history. A concurrent reducer must retry with the newly committed contract.
     No state is created: accounting activation owns its full initial document.
     """
-    state = await db.operational_balance_states_v1.find_one(
-        {"_id": owner_id, "owner_id": owner_id}, {"_id": 1, "revision": 1},
+    state = await read_view(db, {"_id": owner_id, "owner_id": owner_id}, {"_id": 1, "revision": 1},
     )
     if state is None:
         return

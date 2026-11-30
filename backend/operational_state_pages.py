@@ -4,6 +4,7 @@ Only the existing owner revision publishes references. Staging a page cannot
 apply a financial operation, and old revisions keep their immutable pages.
 """
 import re
+import os
 import zlib
 from hashlib import sha256
 
@@ -20,9 +21,26 @@ OLD_READER_GUARD = {"version": 2, "paged_operational_state": True}
 CHUNK_BYTES = 256 * 1024
 FANOUT = 64
 KINDS = frozenset({"state_leaf_v1", "state_index_v1"})
+LEGACY_CLAIM = "legacy_movement_scope_v1"
 _PATH = re.compile(r"(?:engine\.)?[A-Za-z_][A-Za-z0-9_]*\Z")
 _KEY = re.compile(r"[0-9a-f]{64}\Z")
-_IDENTITY = frozenset({"_id", "owner_id", "revision", "status", "started_at"})
+_IDENTITY = frozenset({"_id", "owner_id", "revision", "status", "started_at",
+                       "salary_contract_revision", "employee_finance_notification_pending_active"})
+
+
+def writes_enabled():
+    """Activate only after the read-compatible release has been verified."""
+    return os.environ.get("OPERATIONAL_STATE_PAGES_WRITE_ENABLED", "").strip().lower() == "true"
+
+
+def _marked(value):
+    return isinstance(value, dict) and set(value) == set(VALUE_MARK) and value[next(iter(VALUE_MARK))] is True
+
+
+def _reader_guard(value):
+    return (isinstance(value, dict) and set(value) == set(OLD_READER_GUARD)
+            and type(value.get("version")) is int and value["version"] == 2
+            and value.get("paged_operational_state") is True)
 
 
 def _key(document):
@@ -36,6 +54,19 @@ def _document(owner, path, **body):
 
 def is_page(document):
     return isinstance(document, dict) and document.get("kind") in KINDS
+
+
+def legacy_claim_key(actor, request):
+    return sha256(BSON.encode({"kind": LEGACY_CLAIM, "actor_id": actor, "request_id": request})).hexdigest()
+
+
+def validate_legacy_claim(row):
+    if (not isinstance(row, dict) or set(row) != {"_id", "kind", "owner_id", "actor_id", "request_id"}
+            or row["kind"] != LEGACY_CLAIM
+            or any(not isinstance(row[k], str) or not row[k] for k in ("owner_id", "actor_id", "request_id"))
+            or row["_id"] != legacy_claim_key(row["actor_id"], row["request_id"])):
+        raise ArchiveError("invalid legacy movement scope proof")
+    return row
 
 
 def validate_document(document, owner, path):
@@ -90,6 +121,18 @@ def metadata(owner, stored):
     return meta
 
 
+def prepare_value_replacement(owner, stored, path, value, limit):
+    """Pure revision-fenced storage plan for an already externalized slot."""
+    if stored.get("owner_id") != owner or stored.get("_id") != owner:
+        raise ArchiveError("immutable state replacement owner mismatch")
+    fields = dict(metadata(owner, stored)["fields"])
+    if path not in fields:
+        raise ArchiveError("immutable state replacement requires an existing slot")
+    ref, pages = _encode(owner, path, value, limit)
+    fields[path] = ref
+    return _metadata(owner, fields), pages
+
+
 def _get(state, path):
     if path.startswith("engine."):
         return state.get("engine", {}).get(path[7:])
@@ -141,6 +184,8 @@ def prepare(owner, raw, before, after, limit):
     """Pure fallback: move values to bounded pages, never raise existing limits."""
     from operational_balance_archive import SNAPSHOT
     _checkpoint()
+    if after.get("owner_id") != owner or before.get("owner_id") != owner:
+        raise ArchiveError("immutable state owner mismatch")
     old = metadata(owner, raw)["fields"] if PAGED in raw else {}
     if "engine.audit" in old:
         prefix = before.get("engine", {}).get("audit", [])
@@ -152,6 +197,10 @@ def prepare(owner, raw, before, after, limit):
                   if key not in _IDENTITY | {"engine", PAGED, SNAPSHOT} and _PATH.fullmatch(key)}
     candidates.update({"engine." + key: value for key, value in after.get("engine", {}).items()
                        if key != "as_of" and _PATH.fullmatch("engine." + key)})
+    # Small revision fences, activity flags and configuration scalars remain
+    # queryable/updateable by their existing narrowly authorized writers.
+    candidates = {path: value for path, value in candidates.items()
+                  if path in old or len(BSON.encode({"v": value})) >= 1024}
     ordered = sorted(candidates, key=lambda path: (path in old, len(BSON.encode({"v": candidates[path]}))), reverse=True)
     for path in ordered:
         _checkpoint()
@@ -165,6 +214,17 @@ def prepare(owner, raw, before, after, limit):
         head[SNAPSHOT] = dict(OLD_READER_GUARD)
     if not fields or len(BSON.encode(head)) > limit:
         raise CapacityError("operational state capacity")
+    if "movements" in fields and "movements" not in old:
+        seen = set()
+        for item in before.get("movements", []):
+            actor, request = item.get("actor_id"), item.get("request_id")
+            if not isinstance(actor, str) or not actor or not isinstance(request, str) or not request:
+                continue
+            key = legacy_claim_key(actor, request)
+            if key not in seen:
+                pages.append({"_id": key, "kind": LEGACY_CLAIM, "owner_id": owner,
+                              "actor_id": actor, "request_id": request})
+                seen.add(key)
     return head, pages
 
 
@@ -235,11 +295,11 @@ async def _read_value(db, owner, path, root):
     return await _prepare_read(decode)
 
 
-async def hydrate(db, owner, stored, *, selected=None):
+async def hydrate(db, owner, stored, *, selected=None, require_markers=()):
     """Restore full state or explicit projection roots before financial decoding."""
     from operational_balance_archive import SNAPSHOT
     if PAGED not in stored:
-        if stored.get(SNAPSHOT) == OLD_READER_GUARD:
+        if _reader_guard(stored.get(SNAPSHOT)):
             raise ArchiveError("missing immutable state manifest")
         return stored
     if stored.get("owner_id") != owner:
@@ -251,11 +311,138 @@ async def hydrate(db, owner, stored, *, selected=None):
                                          or key.startswith(path + ".") for key in selected)
         if not wanted:
             continue
-        if selected is None and _get(stored, path) != VALUE_MARK:
+        if (selected is None or path in require_markers) and not _marked(_get(stored, path)):
             raise ArchiveError("immutable state marker mismatch")
         _put(result, path, await _read_value(db, owner, path, ref))
     result.pop(PAGED, None)
-    if result.get(SNAPSHOT) != OLD_READER_GUARD:
+    if (selected is None or SNAPSHOT in result) and not _reader_guard(result.get(SNAPSHOT)):
         raise ArchiveError("immutable state compatibility guard missing")
-    del result[SNAPSHOT]
+    if _reader_guard(result.get(SNAPSHOT)):
+        del result[SNAPSHOT]
     return result
+
+
+_MISSING = object()
+
+
+def _project_path(value, parts):
+    if not parts:
+        return value
+    if isinstance(value, list):
+        return [r if r is not _MISSING else {} for r in
+                (_project_path(item, parts) for item in value)]
+    if not isinstance(value, dict) or parts[0] not in value:
+        return _MISSING
+    child = _project_path(value[parts[0]], parts[1:])
+    return {parts[0]: child} if child is not _MISSING else _MISSING
+
+
+def _merge_projection(left, right):
+    if isinstance(left, dict) and isinstance(right, dict):
+        result = dict(left)
+        for key, value in right.items():
+            result[key] = _merge_projection(result[key], value) if key in result else value
+        return result
+    if isinstance(left, list) and isinstance(right, list) and len(left) == len(right):
+        return [_merge_projection(a, b) for a, b in zip(left, right)]
+    return right
+
+
+def _remove_path(value, parts):
+    if isinstance(value, list):
+        return [_remove_path(item, parts) for item in value]
+    if not isinstance(value, dict) or parts[0] not in value:
+        return value
+    result = dict(value)
+    if len(parts) == 1:
+        result.pop(parts[0], None)
+    else:
+        result[parts[0]] = _remove_path(result[parts[0]], parts[1:])
+    return result
+
+
+def _project_value(value, projection):
+    """Preserve the existing read boundary after hydrating an external value."""
+    if projection is None:
+        return value
+    included = {key: rule for key, rule in projection.items() if key != "_id" and rule != 0}
+    if not included:
+        result = value
+        for key, rule in projection.items():
+            if rule == 0:
+                result = _remove_path(result, key.split("."))
+        return result
+    result = {"_id": value["_id"]} if projection.get("_id", 1) and "_id" in value else {}
+    for key, rule in included.items():
+        fragment = _project_path(value, key.split("."))
+        if fragment is _MISSING:
+            continue
+        if isinstance(rule, dict):
+            # The state read boundary currently uses only root array matches
+            # and slices. Unsupported expressions fail closed.
+            items = value.get(key)
+            if not isinstance(items, list) or "." in key:
+                raise ArchiveError("unsupported immutable state projection")
+            if set(rule) == {"$elemMatch"} and isinstance(rule["$elemMatch"], dict):
+                query = rule["$elemMatch"]
+                if any(isinstance(v, dict) or k.startswith("$") for k, v in query.items()):
+                    raise ArchiveError("unsupported immutable state array predicate")
+                found = next((row for row in items if isinstance(row, dict)
+                              and all(row.get(k) == v for k, v in query.items())), _MISSING)
+                if found is _MISSING:
+                    continue
+                fragment = {key: [found]}
+            elif set(rule) == {"$slice"} and type(rule["$slice"]) is int:
+                n = rule["$slice"]
+                fragment = {key: items[:n] if n >= 0 else items[n:]}
+            else:
+                raise ArchiveError("unsupported immutable state array projection")
+        result = _merge_projection(result, fragment)
+    return result
+
+
+async def _read_view(db, query, projection=None, **kwargs):
+    """Owner-bound read with the same projection for both storage versions."""
+    owner = query.get("owner_id") or query.get("_id")
+    if not isinstance(owner, str) or not owner or query.get("_id") != owner:
+        raise ArchiveError("immutable state view requires an exact owner")
+    collection = db["operational_balance_states_v1"]
+    # These fences are never externalized. Keep metadata-only callers' exact
+    # projection and avoid acquiring any financial storage capability.
+    if (projection and all(rule == 1 or key == "_id" and rule == 0
+                           for key, rule in projection.items())
+            and set(projection) <= _IDENTITY | {"engine.as_of"}):
+        return await collection.find_one(query, projection, **kwargs)
+    columns = None if projection is None else dict(projection)
+    inclusion = columns is not None and any(k != "_id" and v != 0 for k, v in columns.items())
+    if inclusion:
+        columns.update({PAGED: 1, "owner_id": 1})
+    stored = (await collection.find_one(query, **kwargs) if columns is None
+              else await collection.find_one(query, columns, **kwargs))
+    if stored is None or PAGED not in stored:
+        # Do not expand legacy projections merely to check format metadata.
+        if stored is not None and inclusion and not projection.get("owner_id"):
+            return {key: value for key, value in stored.items() if key != "owner_id"}
+        return stored
+    paths = metadata(owner, stored)["fields"]
+    if projection is None:
+        selected = None
+        required = set(paths)
+    elif inclusion:
+        selected = {key for key, rule in projection.items() if rule != 0}
+        required = {path for path in paths if any(rule == 1 and
+                    (path == key or path.startswith(key + ".")) for key, rule in projection.items())}
+    else:
+        excluded = {key for key, rule in projection.items() if rule == 0}
+        selected = {path for path in paths if not any(path == key or path.startswith(key + ".") for key in excluded)}
+        required = set(selected)
+    restored = await hydrate(db, owner, stored, selected=selected, require_markers=required)
+    return await _prepare_read(_project_value, restored, projection)
+
+
+async def read_view(db, query, projection=None, **kwargs):
+    try:
+        return await _read_view(db, query, projection, **kwargs)
+    except ArchiveError:
+        from operational_balance_store import fail
+        fail("operational_audit_archive_invalid", "تعذر التحقق من اكتمال السجل المالي المحفوظ", 503)

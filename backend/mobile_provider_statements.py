@@ -1,4 +1,5 @@
 """Bounded employee statement pages over the canonical saved evidence."""
+from operational_state_pages import read_view
 from copy import deepcopy
 from datetime import datetime
 from math import ceil
@@ -115,7 +116,7 @@ async def review_page(db, owner, actor, statement_id, *, page=1, preview_hash=No
         fail("provider_statement_preview_stale", "تغيرت بيانات الكشف؛ أعد القراءة من الصفحة الأولى", 409)
     pagination = _page(page, len(result["rows"]))
     active = await _authority(db, owner, state)
-    latest = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {"revision": 1, "started_at": 1})
+    latest = await read_view(db, {"_id": owner, "owner_id": owner}, {"revision": 1, "started_at": 1})
     if latest and (latest.get("revision"), latest.get("started_at")) != (state["revision"], state.get("started_at")):
         fail("provider_statement_preview_stale", "تغيرت بيانات الكشف؛ أعد القراءة من الصفحة الأولى", 409)
     if scopes != await _access(db, owner, actor):
