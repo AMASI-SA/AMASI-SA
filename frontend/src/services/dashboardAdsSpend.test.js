@@ -7,6 +7,7 @@ import {
     getDashboardAdsSpend,
     normalizeDashboardAdsHourlySpend,
     normalizeDashboardAdsSpend,
+    tiktokKnownIncompleteAmount,
 } from "./dashboardAdsSpend";
 
 jest.mock("../lib/dashboardPlatformSpendClient", () => ({
@@ -260,6 +261,68 @@ test("retains Google known zero as metadata without supplying a complete amount"
     expect(normalized.providers.google.known_total_sar).toBe(0);
     expect(normalized.provider_totals_sar.google).toBeNull();
     expect(normalized.total_sar).toBeNull();
+});
+
+test("retains TikTok native partial spend evidence without completing its amount or changing hourly observations", () => {
+    const payload = fourPlatformPayload({
+        date_from: "2026-11-30", date_to: "2026-11-30",
+        total_sar: null, known_total_sar: 100,
+        provider_totals_sar: { snapchat: 20, meta: 30, google: 40, tiktok: null },
+        providers: { tiktok: {
+            connected: true, connection_status: "connected", total_sar: null,
+            daily_available: false, hourly_available: true, hourly_source: "provider_native",
+            daily_source: "native_account_facts", data_quality: "incomplete",
+            amount_available: false, known_total_sar: 10,
+            reason_codes: ["tiktok_saved_account_days_incomplete"],
+        } },
+        hourly_spend: [{ date: "2026-11-30", hour_index: 12, hour: "12:00", tiktok: 10 }],
+        daily_spend: [{ date: "2026-11-30", tiktok: null }],
+        spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+    });
+    const before = JSON.parse(JSON.stringify(payload));
+    const normalized = normalizeDashboardAdsSpend(payload);
+    expect(normalized.providers.tiktok).toMatchObject(payload.providers.tiktok);
+    expect(normalized.providers.tiktok.full_total_explicitly_unknown).toBe(true);
+    expect(normalized.providers.tiktok.total_sar).toBeNull();
+    expect(normalized.provider_totals_sar.tiktok).toBeNull();
+    expect(normalized.total_sar).toBeNull();
+    expect(normalized.known_total_sar).toBe(100);
+    expect(normalized.daily_spend[0].tiktok).toBeNull();
+    expect(normalized.hourly_spend[0].tiktok).toBe(10);
+    expect(dashboardAvailableAmount(normalized, { fromDate: "2026-11-30", toDate: "2026-11-30" })).toBeNull();
+    expect(payload).toEqual(before);
+});
+
+test("TikTok normalization retains explicit incomplete coverage and filters reason metadata", () => {
+    const normalized = normalizeDashboardAdsSpend({
+        provider_totals_sar: { tiktok: null },
+        providers: { tiktok: {
+            connected: true, total_sar: null, daily_source: "native_account_facts",
+            amount_available: false, amount_complete: false, coverage_complete: false,
+            known_total_sar: "10.25", data_quality: "incomplete",
+            reason_codes: ["tiktok_saved_account_days_incomplete", { invalid: true }],
+        } },
+    });
+    expect(normalized.providers.tiktok).toMatchObject({
+        amount_available: false, amount_complete: false, coverage_complete: false,
+        known_total_sar: 10.25, full_total_explicitly_unknown: true,
+        reason_codes: ["tiktok_saved_account_days_incomplete"],
+    });
+    expect(tiktokKnownIncompleteAmount(normalized.providers.tiktok)).toBe(10.25);
+    expect(normalized.provider_totals_sar.tiktok).toBeNull();
+    expect(normalized.total_sar).toBeNull();
+});
+
+test("TikTok known zero remains metadata and cannot certify any observed spend", () => {
+    const normalized = normalizeDashboardAdsSpend({
+        provider_totals_sar: { tiktok: null },
+        providers: { tiktok: { connected: true, total_sar: null,
+            daily_source: "native_account_facts", data_quality: "incomplete",
+            amount_available: false, known_total_sar: 0 } },
+    });
+    expect(normalized.providers.tiktok.known_total_sar).toBe(0);
+    expect(tiktokKnownIncompleteAmount(normalized.providers.tiktok)).toBeNull();
+    expect(normalized.provider_totals_sar.tiktok).toBeNull();
 });
 
 

@@ -25,6 +25,7 @@ import {
     dashboardKnownIncompleteAmount,
     getDashboardAdsSpend,
     googleKnownIncompleteAmount,
+    tiktokKnownIncompleteAmount,
 } from "../services/dashboardAdsSpend";
 import { refreshSnapchatSpend, snapchatSpendReadbackMatches } from "../services/snapchatManualSpendRefresh";
 
@@ -99,15 +100,18 @@ function snapchatAmountIncomplete(state) {
     );
 }
 
-function providerValue(data, provider, googlePeriodMatches = false) {
+function providerValue(data, provider, periodMatches = false) {
     const state = data?.providers?.[provider] || {};
     const total = data?.provider_totals_sar?.[provider];
     if (provider === "snapchat" && snapchatAmountIncomplete(state)) {
         return incompleteSnapchatValue(state);
     }
-    const knownGoogle = provider === "google" && total === null && googlePeriodMatches
+    const knownGoogle = provider === "google" && total === null && periodMatches
         ? googleKnownIncompleteAmount(state) : null;
     if (knownGoogle !== null) return `المتاح ${money(knownGoogle)} · غير مكتمل`;
+    const knownTikTok = provider === "tiktok" && total === null && periodMatches
+        ? tiktokKnownIncompleteAmount(state) : null;
+    if (knownTikTok !== null) return `المتاح ${money(knownTikTok)} · غير مكتمل`;
     if (hasAmount(total)) {
         return `${money(total)}${provider === "snapchat" && state.provisional === true ? " · أولي" : ""}`;
     }

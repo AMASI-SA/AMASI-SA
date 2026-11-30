@@ -1,0 +1,86 @@
+# Dashboard display follow-up — 30 November 2026
+
+## Scope and production boundary
+
+This follow-up addresses two owner-reported display defects after the unified
+release: the executive summary disappearing or temporarily losing its displayed
+profit during recalculation, and TikTok hourly observations appearing while the
+provider row says no data despite a known partial daily subtotal.
+
+The isolated source branch is `fix/dashboard-refresh-tiktok-partial-20261130`,
+based on protected merge `38cab85bfa403a5e96939d0b918f2f53f6d07032`.
+Frozen unified source A, intent B and merge M remain unchanged.
+
+The original unified publication is complete: deployment `e1ca7dd`, source
+`3e04b1babd496bd50b97b86c0782ad1eb8adedf2`, runtime
+`rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b`.
+Owner-supplied actual Emergent terminal output confirms `verified=true`,
+`checks=3`, then `active=false`, completed at
+`2026-11-30T15:44:33.317875+00:00`. The sanitized receipt is preserved on the
+evidence branch at `0a4a22abe15ed8b461c559629944bac7527955a7`, in
+`docs/operations/COMBINED-SERVER-2206-20261129/POST_DEPLOYMENT_VERIFY_E1CA7DD.json`.
+The original once-only publication authorization has been consumed. This
+follow-up does not authorize another publication or a lease operation.
+
+## Source-proved causes
+
+The executive card previously mounted only while a successful matching payload
+or loading flag existed, so initial read failure removed the card. The saved
+platform-spend callback also arrives before the executive calculation and its
+canonical retry; combining that newer spend basis with an older executive
+snapshot can temporarily withhold the previously displayed server-owned net.
+
+The TikTok backend retains a known costed subtotal when full account/day coverage
+is incomplete, and includes it in the portfolio's known subtotal. The frontend
+normalizer drops TikTok's known-subtotal and availability metadata, and the row
+has no partial-subtotal display branch. Positive hourly observations do not
+establish complete daily account coverage.
+
+## Acceptance contract
+
+- Keep the executive card mounted through initial loading and read failure,
+  with explicit pending/error state instead of fabricated financial values.
+- During recalculation, retain a coherent last successful snapshot only for the
+  same date range, financial filters and authorization scope; mark it as
+  updating. Do not pair its profit with newer costs.
+- Replace it atomically on a successful current response. A completed response
+  that establishes unknown full spending or unknown payment fees must still
+  withhold final profit. Do not recompute net on the client.
+- Never retain another period, filter cohort or authorization scope's amounts.
+- Show a supported positive TikTok subtotal as available and incomplete for the
+  selected period, preserving null full totals and independent hourly values.
+- An unproved zero known subtotal must not be promoted to confirmed zero; a
+  confirmed full zero remains valid.
+
+## Verification and continuation
+
+TikTok normalization and row rendering are implemented and independently
+reviewed. Two focused tests first failed for the intended normalization and
+rendering defects. After the fix, the existing service, rendered-card and
+manual-refresh suites passed all 190 tests with zero failures or skips on
+governed Node 22.23.2. The full provider and portfolio totals remain null in the
+partial fixture, and the original hourly observation is unchanged. Negative
+cases cover absent/malformed/zero amounts, incompatible coverage, wrong dates
+and confirmed full zero. `git diff --check` passed.
+
+The executive lifecycle correction is in progress. Three deterministic
+rendered tests first reproduced early newer-spend leakage during recalculation,
+retention failure after a failed refresh, and disappearance after initial load
+failure. This checkpoint does not yet claim that correction is complete.
+
+One writer owns the executive lifecycle and its rendered tests; another owns
+TikTok normalization, provider-row rendering and their existing tests. Root
+owns integration, independent review, remote checkpoints and PR coordination.
+No backend, commission policy, account selection, dependency, immutable oracle,
+read bound, release intent, production setting or financial record is changed.
+
+The exact live request failure code and the actual missing TikTok account/day
+or valuation evidence have not been observed. Browser control is unavailable.
+The private 23–29 November reconciliation and live employee statement-permission
+acceptance also remain incomplete/unverified. These are separate from the
+confirmed display defects and the accepted release-integrity verification.
+
+Next safe action: finish the focused regressions, independently review and test
+the integrated diff, then preserve a remote source checkpoint and reviewable PR.
+No second deployment is implied. Customer records, screenshots, actual monetary
+amounts, account identifiers and credentials remain outside this repository.
