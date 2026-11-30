@@ -723,3 +723,71 @@ async def test_initial_read_failure_and_parent_cancellation_drain_all_siblings()
     with pytest.raises(asyncio.CancelledError):
         await parent
     assert cleanup.is_set()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("provider", ["snapchat_ads", "tiktok_ads", "meta_ads", "google_ads"])
+async def test_saved_commission_history_changes_only_financial_card_bindings(card_app, monkeypatch, provider):
+    """Use the real owner-scoped writer, dated selector and card binding."""
+    from ads_manager import account_cost_settings as costs
+    from dashboard_card_builder import prepare_dashboard_card
+
+    env = card_app
+    clock = {"now": "2026-11-10T09:00:00+00:00"}
+    monkeypatch.setattr(costs, "_now", lambda: clock["now"])
+    for owner in ("a", "b"):
+        await env.db[costs.ACCOUNT_COLLECTION].insert_one({
+            "user_id": owner, "provider": provider, "connection_provenance": "api_connection",
+            "mezan_integration_account_id": owner + "-bank", "external_account_id": owner + "-external",
+            "currency": "USD",
+        })
+
+    async def save(owner, pct):
+        return await costs.save_account_cost_settings(
+            env.db, owner, owner + "-bank",
+            costs.AccountCostSettingsInput(native_currency="USD", exchange_rate_to_sar=3.75,
+                                           bank_commission_pct=pct, apply_bank_commission=True),
+        )
+
+    async def keys():
+        result = {}
+        for section in ("executive", "period-summary", "top-products"):
+            binding = await prepare_dashboard_card(
+                env.db, owner_id="a", section=section,
+                from_date="2026-11-10", to_date="2026-11-11",
+            )
+            result[section] = binding["key"]
+        return result
+
+    await save("a", 2)
+    before = await keys()
+    clock["now"] = "2026-11-11T09:00:00+00:00"
+    await save("a", 3)
+    changed = await keys()
+    row = await env.db[costs.COLLECTION].find_one({
+        "user_id": "a", "mezan_integration_account_id": "a-bank",
+    })
+    assert costs.commission_policy_for_day(row, provider, "2026-11-10") == {
+        "bank_commission_pct": 2, "apply_bank_commission": True,
+    }
+    assert costs.commission_policy_for_day(row, provider, "2026-11-11") == {
+        "bank_commission_pct": 3, "apply_bank_commission": True,
+    }
+    assert row["exchange_rate_to_sar"] == 3.75
+
+    clock["now"] = "2026-11-11T10:00:00+00:00"
+    await save("a", 3)
+    reopened = await env.db[costs.COLLECTION].find_one({
+        "user_id": "a", "mezan_integration_account_id": "a-bank",
+    })
+    assert reopened["bank_commission_revisions"] == row["bank_commission_revisions"]
+    assert reopened["bank_commission_baseline"] == row["bank_commission_baseline"]
+    assert await keys() == changed
+    await save("b", 7)
+    assert await keys() == changed
+
+    # A valid dated save must change the same-period cache and demand binding
+    # without discarding unrelated product-only snapshots.
+    assert changed["executive"] != before["executive"]
+    assert changed["period-summary"] != before["period-summary"]
+    assert changed["top-products"] == before["top-products"]
