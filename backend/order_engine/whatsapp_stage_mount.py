@@ -16,6 +16,7 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 from .repository import MongoOrderRepository
 from .whatsapp_stage_route import make_whatsapp_stage_router
 from .whatsapp_stage_attested_route import make_whatsapp_attested_stage_router
+from .whatsapp_order_number_stage_route import make_whatsapp_order_number_stage_router
 from .whatsapp_sender_orders_route import make_whatsapp_sender_orders_router, MongoSenderOrderNumbers
 from .whatsapp_catalog_route import make_whatsapp_catalog_router
 from .whatsapp_sender_reader import ChatwootVerifiedSenderReader
@@ -154,6 +155,17 @@ def mount_if_enabled(api_router, db):
         )
         api_router.include_router(router)
     if attested_on:
+        # The owner permits minimal status by a supplied reference regardless
+        # of sender ownership. Keep this a separately versioned signed route;
+        # the existing buyer-attested and sender-discovery paths stay strict.
+        api_router.include_router(make_whatsapp_order_number_stage_router(
+            repository=MongoOrderRepository(db),
+            fixed_owner_id=fields["AMASI_WHATSAPP_STAGE_OWNER_ID"],
+            active_keys=active_keys,
+            claim_nonce=nonce,
+            rate_limit=limit,
+            source_freshness=_fresh_salla_source,
+        ))
         api_router.include_router(make_whatsapp_attested_stage_router(
             repository=MongoOrderRepository(db),
             fixed_owner_id=fields["AMASI_WHATSAPP_STAGE_OWNER_ID"],
