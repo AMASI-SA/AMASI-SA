@@ -1,4 +1,5 @@
 """Scoped, append-only reversal of a single posted manual operational movement."""
+from operational_state_pages import read_view
 from fastapi import Depends, Path
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -82,7 +83,7 @@ async def reverse_movement(db, owner, actor, source, identity, payload):
         fail("operational_actor_scope_changed", "تغير ارتباط الحساب؛ أعد فتح الصفحة", 409)
     policy = await load_access(db, actor, owner)
     policy.require_operation(OPERATION)
-    stored = await db[STATES].find_one({"_id": owner, "owner_id": owner},
+    stored = await read_view(db, {"_id": owner, "owner_id": owner},
         {"_id": 0, "movements": {"$elemMatch": {"id": identity}}})
     first = next(iter((stored or {}).get("movements", [])), {})
     resources = movement_resources(first)

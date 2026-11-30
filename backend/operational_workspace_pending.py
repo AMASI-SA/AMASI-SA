@@ -8,6 +8,7 @@ removes its payload and keeps a tombstone so a delayed registration cannot
 resurrect it.
 """
 from __future__ import annotations
+from operational_state_pages import read_view
 
 from contextlib import asynccontextmanager
 from copy import deepcopy
@@ -178,8 +179,8 @@ async def _payout_resolution(db, row, *, discard=False):
     key, fingerprint = identity
     path = "requests." + key
     owner_query = {"_id": row["owner_id"], "owner_id": row["owner_id"]}
-    # Requests stay inline even when the audit and snapshot are archived.
-    stored = await db[STATES].find_one(owner_query, {path: 1})
+    # Resolve the same receipt from either inline or immutable page storage.
+    stored = await read_view(db, owner_query, {path: 1})
     receipt = (stored or {}).get("requests", {}).get(key)
     if discard and receipt is None:
         # Use the same size-checked, authorized CAS as the money write. The

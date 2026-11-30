@@ -4,6 +4,7 @@ The workspace navigation only consumes existing counters. The first explicit
 review request projects the saved evidence, with one batched canonical order
 number lookup. Subsequent pages can reuse the same short-lived scoped index.
 """
+from operational_state_pages import read_view
 import asyncio
 from collections import OrderedDict, defaultdict
 from decimal import Decimal
@@ -251,7 +252,7 @@ async def read_order_issues(db, principal, load, cache, kind, identity, query, p
     if not names and not include_unassigned:
         return page_of({"orders": [], "as_of": None, "started_at": None, "unidentified": []}, query, page)
 
-    marker = await db[STATES].find_one({"_id": owner, "owner_id": owner},
+    marker = await read_view(db, {"_id": owner, "owner_id": owner},
                                       {"revision": 1, "engine.as_of": 1, "started_at": 1})
     cache_key = key(source_key(marker or {}))
     snapshot = cache.get(cache_key)

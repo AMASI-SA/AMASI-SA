@@ -193,6 +193,9 @@ def test_sampled_context_has_identical_response_queries_and_financial_state(monk
                 assert state_reads[0][3] == dict.fromkeys((
                     "owner_id", "status", "revision", "started_at", "pos_receivable_binding", "ad_funding",
                     "courier_tariffs.payment_mode", "courier_tariffs.cash_account.id", "engine.ad_balance_sar_basis",
+                    "paged_operational_state_v1",
+                    "packed_financial_snapshot_v1.version",
+                    "packed_financial_snapshot_v1.paged_operational_state",
                 ), 1)
             else:
                 assert all(pair in phases for pair in (

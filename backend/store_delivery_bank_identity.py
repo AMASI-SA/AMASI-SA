@@ -3,6 +3,7 @@
 Operational bank keys retain their namespace. Native consumers continue to use
 the strict canonical contract; this adapter never creates or activates accounts.
 """
+from operational_state_pages import read_view
 from fastapi import HTTPException
 
 from accounting_financial_identity import list_financial_accounts
@@ -20,7 +21,7 @@ async def collection_bank_accounts(db, owner, *, actor_id=None):
     canonical = await list_financial_accounts(db, owner, account_types=("bank",), currency="SAR")
     started_at = None
     if phase == "operational":
-        state = await db[STATES].find_one({"_id": owner, "owner_id": owner}) or {}
+        state = await read_view(db, {"_id": owner, "owner_id": owner}, {"started_at": 1}) or {}
         started_at = state.get("started_at")
         if not isinstance(started_at, str) or not started_at:
             raise HTTPException(409, detail={"code": "operational_driver_bank_context_invalid"})

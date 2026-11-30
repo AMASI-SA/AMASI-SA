@@ -1,4 +1,5 @@
 """One visible owner action; preview is read-only and confirmation is atomic."""
+from operational_state_pages import read_view
 from typing import Literal
 
 from fastapi import Depends
@@ -66,7 +67,7 @@ def attach_delivery_confirmation_routes(router, db, current_user, scope, guarded
             fresh, fresh_owner, _ = await scope(db, user, 'bank_manage')
             if (fresh_owner, fresh['id']) != (owner, actor_id):
                 fail('operational_actor_scope_changed', 'تغير ارتباط الحساب؛ أعد فتح الصفحة', 403)
-            state = await db[STATES].find_one({'_id': owner, 'owner_id': owner}, {'status': 1}) or {'status': 'draft'}
+            state = await read_view(db, {'_id': owner, 'owner_id': owner}, {'status': 1}) or {'status': 'draft'}
             await active_gate(db, owner, state)
 
         async def save():

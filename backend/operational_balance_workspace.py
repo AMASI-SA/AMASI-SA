@@ -5,6 +5,7 @@ payment is introduced here. Reads project the saved aggregate. Ordinary money
 uses create_movement; linked external payments use the same aggregate CAS.
 """
 from __future__ import annotations
+from operational_state_pages import read_view
 
 from collections import OrderedDict
 from datetime import date, datetime
@@ -1015,7 +1016,7 @@ def install_workspace_routes(router, db, current_user, scope):
         fields = dict.fromkeys(("owner_id", "status", "revision", "started_at", "pos_receivable_binding",
                                 "ad_funding", "courier_tariffs.payment_mode", "courier_tariffs.cash_account.id", "engine.ad_balance_sar_basis"), 1)
         with read_diagnostics.phase("directory_state_read"):
-            return await db[STATES].find_one({"_id": owner, "owner_id": owner}, fields) or initial(owner)
+            return await read_view(db, {"_id": owner, "owner_id": owner}, fields) or initial(owner)
 
     async def checked_read(user, callback, *, ad_bank_fx=False, selected_resource=None, invoice_headers=False, invoice_detail=None, directory_only=False, balance_only=False, forecast_only=False, provider_positions=False, provider_orders=False, selected_kind=None):
         from operational_financial_position_state import read_financial_position_state
@@ -1091,8 +1092,7 @@ def install_workspace_routes(router, db, current_user, scope):
         policy.require_operation("ads.fund")
         policy.require_use("ad_account", payload.party_id)
         # Prices and bindings are top-level live terms, independent of ledger history.
-        state = await db[STATES].find_one(
-            {"_id": owner, "owner_id": owner}, {"owner_id": 1, "ad_funding": 1, "engine.ad_balance_sar_basis": 1})
+        state = await read_view(db, {"_id": owner, "owner_id": owner}, {"owner_id": 1, "ad_funding": 1, "engine.ad_balance_sar_basis": 1})
         accounts = await entities(db, owner, "ad_account", operational_state=state)
         if not any(row["id"] == payload.party_id and row.get("currency") == "USD"
                    and row.get("ready") is not False and row.get("settings_complete") is not False for row in accounts):

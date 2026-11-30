@@ -4,6 +4,7 @@ Preview approved preparation invoices against the SAVED operational balance.
 Native purchase invoices remain a separate evidence inventory: an approved
 native invoice/stock receipt is not permission to create a second payable.
 """
+from operational_state_pages import read_view
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -239,7 +240,7 @@ async def _receiving_only(scoped, owner, observed_at):
     from operational_receiving_coverage import compare_receiving
     from operational_balance_archive import SNAPSHOT, ArchiveError, unpack_financial_snapshot
     await accounting_inactive(scoped, owner)
-    state = await scoped[STATES].find_one({"_id": owner, "owner_id": owner},
+    state = await read_view(scoped, {"_id": owner, "owner_id": owner},
         {"_id": 0, "owner_id": 1, "status": 1, "started_at": 1, "revision": 1,
          "engine.as_of": 1, "engine.obligations": 1, "engine.facts": 1, SNAPSHOT: 1})
     if state:

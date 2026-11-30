@@ -3,6 +3,7 @@
 Intake preserves evidence and never records money. An accountant's later review
 consumes one proved incoming row inside the operational review transaction.
 """
+from operational_state_pages import read_view
 from datetime import date
 from hashlib import sha256
 from io import BytesIO
@@ -94,7 +95,7 @@ async def _context(db, owner, actor, *, started_at=None, session_scope=None, aut
         await authorize_read(db)
     if await financial_source(db, owner) != "operational":
         fail("operational_driver_review_phase_changed")
-    state = await db[STATES].find_one({"_id": owner, "owner_id": owner}) or {}
+    state = await read_view(db, {"_id": owner, "owner_id": owner}, {"status": 1, "started_at": 1}) or {}
     if not isinstance(state.get("started_at"), str) or not state["started_at"]:
         fail("operational_driver_bank_context_invalid")
     if ((started_at is not None and started_at != state["started_at"])

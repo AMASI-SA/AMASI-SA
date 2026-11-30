@@ -3,6 +3,7 @@
 This module intentionally imports no accounting service. Confirmed obligations
 are not bank cash. Bank statements are optional later matching evidence.
 """
+from operational_state_pages import read_view
 import asyncio
 import logging
 from copy import deepcopy
@@ -106,7 +107,7 @@ async def entity(db, owner, kind, identity, currency):
     try:
         options = {}
         if kind == "ad_account" and identity.startswith("operational-ad:"):
-            binding_state = await db[STATES].find_one({"_id": owner, "owner_id": owner},
+            binding_state = await read_view(db, {"_id": owner, "owner_id": owner},
                                                      {"owner_id": 1, "ad_funding": 1})
             options["operational_state"] = binding_state or {"owner_id": owner}
         rows = [r for r in await entities(db, owner, kind, **options) if r["id"] == identity]
@@ -581,7 +582,7 @@ async def create_movement(db, owner, actor, payload, *, source="mezan2", clock=N
     # is never a confirmation. Older receipts still take the full replay path.
     from operational_balance_store import check_authorization, request_key
     key = request_key(replay_action, payload["request_id"])
-    stored = await db[STATES].find_one({"_id": owner, "owner_id": owner, f"requests.{key}": {"$exists": True}},
+    stored = await read_view(db, {"_id": owner, "owner_id": owner},
                                        {"_id": 0, f"requests.{key}": 1})
     result = replay(stored, replay_action, payload) if stored else None
     if result is None:

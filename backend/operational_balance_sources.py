@@ -4,6 +4,7 @@ Only ALLOWED_COLLECTIONS may be read. No accounting service, writer, fallback,
 source mutation or root-level unified-order financial value is used here.
 Unsupported or ambiguous evidence is reported as incomplete, never as zero.
 """
+from operational_state_pages import read_view
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
@@ -652,7 +653,7 @@ async def entities(db, owner, kind, *, include_unready=False, operational_state=
         source = pos_candidates(await rows(db, owner, 'mz2_opening_facts_v2'), owner)
         state = operational_state
         if state is None:
-            state = await db[STATES].find_one({'_id': owner, 'owner_id': owner}, {'pos_receivable_binding': 1})
+            state = await read_view(db, {'_id': owner, 'owner_id': owner}, {'pos_receivable_binding': 1})
         binding = bound_identity(state or {}, owner)
         if binding and binding['source'] == 'operational':
             source.append({'id': binding['id'], 'name': binding['name'], 'currency': 'SAR', 'status': 'active'})

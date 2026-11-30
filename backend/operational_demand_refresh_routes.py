@@ -1,4 +1,5 @@
 """Explicit visible-page refresh; report GETs remain snapshot readers."""
+from operational_state_pages import read_view
 import asyncio
 from typing import Literal
 
@@ -107,8 +108,7 @@ def attach_demand_refresh_routes(router, db, current_user, scope):
             if ad_correction is not None:
                 require_correction_owner(fresh_actor, fresh_owner)
             # Authorization needs status metadata, not repeated archive decode.
-            return await db[STATES].find_one(
-                {"_id": owner, "owner_id": owner},
+            return await read_view(db, {"_id": owner, "owner_id": owner},
                 {"status": 1, "revision": 1, "engine.as_of": 1}) or {"status": "draft", "revision": 0}
 
         async def verify():

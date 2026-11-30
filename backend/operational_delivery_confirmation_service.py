@@ -1,4 +1,5 @@
 """Owner-only preview/CAS for evidence; no fee, cash or opening writer."""
+from operational_state_pages import read_view
 import asyncio
 
 from pymongo.errors import PyMongoError
@@ -42,7 +43,7 @@ async def _snapshot(db, owner, actor, payload, stamp):
         async with session.start_transaction(read_concern=ReadConcern('snapshot')):
             scoped = SnapshotReads(db, owner, session)
             # No audit-page scan or all-source refresh is needed to review one date gap.
-            stored = await scoped[STATES].find_one({'_id': owner, 'owner_id': owner},
+            stored = await read_view(scoped, {'_id': owner, 'owner_id': owner},
                 {'owner_id': 1, 'revision': 1, 'status': 1, 'started_at': 1,
                  'engine.facts': 1, 'courier_tariffs': 1, SNAPSHOT: 1}) or initial(owner)
             state = await prepare_in_thread(unpack_financial_snapshot, stored, selected={'facts'})

@@ -6,6 +6,7 @@ change a claim, or recompute old counterparties from their present obligations.
 Amounts are decimal strings. Counterparty debt is receivable minus payable:
 positive is owed to the merchant; negative is owed by the merchant.
 """
+from operational_state_pages import read_view
 from copy import deepcopy
 from collections import OrderedDict
 import asyncio
@@ -854,7 +855,7 @@ def _remember_page(key, db, result, *, size=None):
 
 
 async def _state_header(db, owner):
-    return await db[STATES].find_one({"_id": owner, "owner_id": owner},
+    return await read_view(db, {"_id": owner, "owner_id": owner},
         {"_id": 0, "owner_id": 1, "revision": 1, "status": 1}) or {
             "owner_id": owner, "revision": 0, "status": "draft"}
 
@@ -862,8 +863,7 @@ async def _state_header(db, owner):
 async def _activity_state(db, owner, header):
     if not header["revision"]:
         return {"owner_id": owner, "status": header["status"], "revision": 0}
-    state = await db[STATES].find_one(
-        {"_id": owner, "owner_id": owner, "revision": header["revision"]}, ACTIVITY_FIELDS)
+    state = await read_view(db, {"_id": owner, "owner_id": owner, "revision": header["revision"]}, ACTIVITY_FIELDS)
     if state is None:
         fail("financial_movements_cursor_changed", "تغيرت الحركات؛ أعد تحميل الصفحة الأولى", 409)
     try:

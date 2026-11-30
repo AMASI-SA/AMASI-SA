@@ -6,6 +6,7 @@ financial writer. The ordinary Mezan report and statement projection remain
 the authority for current and running balances.
 """
 from __future__ import annotations
+from operational_state_pages import read_view
 
 import asyncio
 from datetime import datetime
@@ -165,7 +166,7 @@ async def employee_balance_read(db, user, *, page=1, snapshot=None, identity=Non
     if identity is not None and not ENTRY_ID.fullmatch(identity):
         fail("employee_balance_movement_not_found", "القيد غير متاح", 404)
     bound = await financial_actor_context(db, user, required_permission=EMPLOYEE_BALANCE_PERMISSION)
-    stored = await db[STATES].find_one({"_id": bound["merchant_id"], "owner_id": bound["merchant_id"]},
+    stored = await read_view(db, {"_id": bound["merchant_id"], "owner_id": bound["merchant_id"]},
         READ_FIELDS, max_time_ms=4000)
     if stored is None or stored.get("status") not in {"active", "frozen"}:
         fail("employee_balance_ledger_unavailable", "لم يُفعّل السجل المالي للموظف بعد", 409)

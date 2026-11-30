@@ -1,5 +1,6 @@
 """Owner-managed, versioned workspace access; never exposes balances."""
 from __future__ import annotations
+from operational_state_pages import read_view
 
 from collections import defaultdict
 from copy import deepcopy
@@ -71,7 +72,7 @@ def _access_view(user, owner):
 async def _resource_rows(db, owner, kind):
     try:
         if kind == "ad_account":
-            state = await db[STATES].find_one({"_id": owner, "owner_id": owner}, {"owner_id": 1, "ad_funding": 1})
+            state = await read_view(db, {"_id": owner, "owner_id": owner}, {"owner_id": 1, "ad_funding": 1})
             return [row for row in await entities(db, owner, kind, operational_state=state)
                     if row.get("ready") is not False and row.get("settings_complete") is not False]
         return await entities(db, owner, kind)

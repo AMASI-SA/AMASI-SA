@@ -10,6 +10,7 @@ from decimal import Decimal, InvalidOperation
 
 from awaiting_payment_eligibility import ELIGIBILITY_FIELD
 from operational_balance_archive import SNAPSHOT, _prepare_read, unpack_financial_snapshot
+from operational_state_pages import PAGED, hydrate
 
 
 MAX_CANDIDATES = 250
@@ -227,14 +228,15 @@ async def _read_state(db, owner):
     # bounded packet is hydrated for facts/obligations only; audit pages and
     # unrelated owner records are never loaded.
     projection = {"_id": 0, "owner_id": 1, "engine.facts": 1, "engine.obligations": 1,
-                  "movements": 1, SNAPSHOT: 1}
+                  "movements": 1, SNAPSHOT: 1, PAGED: 1}
     specs = {STATES: ({"owner_id": owner}, projection)}
     rows = (await _load(db, owner, specs))[STATES]
     if len(rows) > 1:
         raise ValueError("awaiting_payment_history_duplicate_state")
     if not rows:
         return None
-    return await _prepare_read(partial(unpack_financial_snapshot, selected={"facts", "obligations"}), rows[0])
+    state = await hydrate(db, owner, rows[0], selected=set(projection))
+    return await _prepare_read(partial(unpack_financial_snapshot, selected={"facts", "obligations"}), state)
 
 
 async def _guard_batch(db, owner, orders, *, state=None, protected_orders=None):
@@ -271,6 +273,8 @@ async def _guard_batch(db, owner, orders, *, state=None, protected_orders=None):
                 if state is None:
                     current_state = await _read_state(db, owner)
                 else:
+                    state = await hydrate(db, owner, state,
+                        selected={"engine.facts", "engine.obligations", "movements"})
                     current_state = await _prepare_read(partial(unpack_financial_snapshot, selected={"facts", "obligations"}), state) if SNAPSHOT in state else state
                 protected = (await _prepare_read(partial(known_financial_history, owner=owner), current_state, candidates)
                              if current_state is not None else set())
@@ -351,6 +355,8 @@ async def guard_financial_cohort_history(db, owner, orders, *, state=None):
             shared = state if state is not None else await _read_state(db, owner)
             if shared is None:
                 shared = {"owner_id": owner, "engine": {"facts": {}, "obligations": {}}, "movements": []}
+            shared = await hydrate(db, owner, shared,
+                selected={"engine.facts", "engine.obligations", "movements"})
             if SNAPSHOT in shared:
                 shared = await _prepare_read(partial(unpack_financial_snapshot, selected={"facts", "obligations"}), shared)
             protected = await _prepare_read(partial(known_financial_history, owner=owner), shared, proposed)

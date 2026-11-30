@@ -208,7 +208,10 @@ class EmployeeFinanceNotificationTests(unittest.IsolatedAsyncioTestCase):
         reads = [command for name, command in self.trace.commands if name == "find"]
         self.assertEqual(len(reads), 1)
         self.assertEqual(reads[0]["find"], STATES)
-        self.assertEqual(reads[0]["projection"], {"_id": 1, "owner_id": 1, "revision": 1, notices.PENDING: {"$slice": 11}})
+        self.assertEqual(reads[0]["projection"], {"_id": 1, "owner_id": 1, "revision": 1,
+                         notices.PAGED: 1, notices.PENDING: {"$slice": 11},
+                         "packed_financial_snapshot_v1.version": 1,
+                         "packed_financial_snapshot_v1.paged_operational_state": 1})
         self.assertEqual(reads[0]["maxTimeMS"], 1500)
         self.assertFalse(any(name in {"aggregate", "createIndexes"} for name, _ in self.trace.commands))
         self.assertEqual(len((await read(self.db, self.owner))[notices.PENDING]), 2)
@@ -222,7 +225,8 @@ class EmployeeFinanceNotificationTests(unittest.IsolatedAsyncioTestCase):
         await notices.ensure_financial_notification_indexes(self.db)
         await self.db[STATES].insert_many([{"_id": f"unused-{n}", "owner_id": f"unused-{n}", "revision": 0} for n in range(1000)])
         explain = await self.db.command("explain", {"find": STATES, "filter": {notices.PENDING_ACTIVE: True},
-            "projection": {"_id": 1, "owner_id": 1, "revision": 1, notices.PENDING: {"$slice": 11}}, "limit": 1,
+            "projection": {"_id": 1, "owner_id": 1, "revision": 1, notices.PAGED: 1,
+                           notices.PENDING: {"$slice": 11}}, "limit": 1,
             "sort": {"_id": 1}}, verbosity="executionStats")
         self.assertIn("employee_finance_notice_pending", str(explain["queryPlanner"]))
         self.assertLessEqual(explain["executionStats"]["totalDocsExamined"], 2)
