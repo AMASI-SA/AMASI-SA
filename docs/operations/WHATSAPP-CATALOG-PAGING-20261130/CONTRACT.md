@@ -3,7 +3,7 @@
 **Task:** [Mezan #2228](https://github.com/AMASI-SA/AMASI-SA/issues/2228)
 **Source inspected:** `38cab85bfa403a5e96939d0b918f2f53f6d07032`
 **Draft PR:** [#2229](https://github.com/AMASI-SA/AMASI-SA/pull/2229)
-**State:** candidate producer work includes `search_candidates` with optional category scope and three explicit ordering modes. It is **not deployed or adopted by the bot**. The fresh focused suite passed 111 tests with zero skips; new exact-source CI, six isolated-Mongo tests and paired consumer/live acceptance are tracked separately in VERIFICATION.md. Historical CI verifies the previous source, not this new action. The exact candidate API is in [API.md](API.md).
+**State:** candidate producer work includes `search_candidates` with optional category scope and three explicit ordering modes. It is **not deployed or adopted by the bot**. The exact-source CI passed 111 focused tests and six real-Mongo tests with zero skips. Paired consumer/live/model acceptance is still pending; see VERIFICATION.md. Historical CI verifies the previous source, not this new action. The exact candidate API is in [API.md](API.md).
 
 ## Customer behavior required by the owner
 
@@ -115,7 +115,7 @@ The strict audit reports missing evidence instead of inventing a date. Its `orde
 
 ## Required next work
 
-1. Verify this discovery revision with source-order and sales-only success, strict-mode missing-date rejection, intent/scope/order cursor binding, existing-contract regressions and isolated-Mongo/remote CI evidence. The previous 91 passes cannot stand in for it.
+1. Producer verification is complete for source `16f89b7ce9856fb5d6eb01ca56b473df2bd46b21`: 111 focused plus six real-Mongo tests. Preserve this exact source/evidence relationship; the older 91 passes are historical.
 2. Have the bot conversation adopt the new schema and use meaning plus context to select products. Preserve order, complete displayed-ID history, undisplayed eligible candidates, and a protected five-product/image batch with partial-send recovery and human takeover. Keep separate draft #168 and operator pack #174 intact.
 3. Run paired Linux contracts, bounded live-source acceptance and model/native-image acceptance before activation. Include a request with no matching category, arbitrary paraphrases, contextual “more”, wrong-audience/type candidates, direct product URLs and photo matches beyond the first five. All 43 dialogue cases remain proposed and unexecuted; benchmark suggestions are not executed evidence.
 4. Establish original-creation provenance and full coverage before enabling strict chronological promises. An authentic `product.created` archive or export can help only with verified original timestamps and coverage. Export-log or receipt time does not qualify. This work is unnecessary for source-sequence or valid sales-only ordering.
