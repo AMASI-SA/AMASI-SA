@@ -63,10 +63,24 @@ partial fixture, and the original hourly observation is unchanged. Negative
 cases cover absent/malformed/zero amounts, incompatible coverage, wrong dates
 and confirmed full zero. `git diff --check` passed.
 
-The executive lifecycle correction is in progress. Three deterministic
-rendered tests first reproduced early newer-spend leakage during recalculation,
-retention failure after a failed refresh, and disappearance after initial load
-failure. This checkpoint does not yet claim that correction is complete.
+The executive lifecycle correction is implemented and independently reviewed.
+Three deterministic rendered tests first reproduced early newer-spend leakage
+during recalculation, retention failure after a failed refresh, and disappearance
+after initial load failure. Additional red regressions identified late platform
+evidence after the loader's bounded wait and an obsolete foreground error during
+a background retry; both are fixed. A completed unknown result replaces an old
+numeric profit. Authority denial and account/permission changes discard prior
+amounts. Visibility cancellation is identified as paused rather than a failed
+calculation.
+
+The root independently ran the combined affected selection on the final frozen
+files: **16 suites / 458 tests passed, zero failures or skips, exit0**, using
+governed Node22.23.2 and the repository CRA/Jest resolver. This includes all eight
+AdvancedDashboard suites, TikTok normalization/render/manual-refresh suites,
+the unchanged financial eligibility and spend-merge helpers, transport cache,
+authentication and card-hook tests. Component counts above overlap this combined
+run and must not be added together. `VERIFICATION.json` retains file hashes,
+commands, red/green summaries and review scope. `git diff --check` passed.
 
 One writer owns the executive lifecycle and its rendered tests; another owns
 TikTok normalization, provider-row rendering and their existing tests. Root
@@ -80,7 +94,9 @@ The private 23–29 November reconciliation and live employee statement-permissi
 acceptance also remain incomplete/unverified. These are separate from the
 confirmed display defects and the accepted release-integrity verification.
 
-Next safe action: finish the focused regressions, independently review and test
-the integrated diff, then preserve a remote source checkpoint and reviewable PR.
-No second deployment is implied. Customer records, screenshots, actual monetary
-amounts, account identifiers and credentials remain outside this repository.
+Next safe action: preserve the final source checkpoint, open the reviewable
+follow-up PR and inspect its fresh CI. A later release requires a new matching
+V5 source/intent pair and separately authorized publication; the existing intent
+is deliberately unchanged. No second deployment is implied. Customer records,
+screenshots, actual monetary amounts, account identifiers and credentials remain
+outside this repository.

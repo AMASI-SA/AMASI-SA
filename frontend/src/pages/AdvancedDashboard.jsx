@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
     AlertTriangle, ArrowRight, BarChart3, BriefcaseBusiness, ChevronDown, ChevronLeft,
@@ -8,6 +8,8 @@ import {
 import { User } from "@phosphor-icons/react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import api from "../lib/api";
+import { useOptionalAuth } from "../context/AuthContext";
+import { clearDashboardPlatformSpendCache } from "../lib/dashboardPlatformSpendClient";
 import { demandRead } from "../lib/demandRead";
 import MezanLiveSourcesCard from "../components/MezanLiveSourcesCard";
 import ProductTrafficSources from "../components/ProductTrafficSources";
@@ -676,7 +678,8 @@ function OperatingProfitDetails({ totals = {}, total = 0 }) {
     return <ProfitDetailBox testid="advanced-profit-operating-details"><DetailTitle title="💼 تفاصيل المصروفات التشغيلية" count={`${integer(rows.length)} بند`} tone="text-orange-900" />{rows.length === 0 ? <EmptyDetails text="لا توجد مصروفات تشغيلية في هذه الفترة" /> : <div className="text-xs">{rows.map(([name, value]) => <div key={name} className="flex justify-between border-b py-2"><b>{name}</b><span className="num font-black text-orange-700">{money(value)}</span></div>)}<div className="flex justify-between border-t-2 border-orange-200 py-2"><b>الإجمالي</b><span className="num font-black text-orange-800">{money(total)}</span></div></div>}</ProfitDetailBox>;
 }
 
-export function ProfitCard({ data, loading = false, fromDate, toDate, platformSpend }) {
+export function ProfitCard({ data, loading = false, fromDate, toDate, platformSpend,
+    refreshing = false, refreshError = false, refreshPaused = false, onRefresh }) {
     const [expanded, setExpanded] = useState(null);
     const t = data?.totals || {};
     const paymentFeesState = paymentFeeCompleteness(t);
@@ -722,14 +725,20 @@ export function ProfitCard({ data, loading = false, fromDate, toDate, platformSp
         payment: <PaymentProfitDetails rows={data?.payment_breakdown} total={fees} complete={paymentFeesState.complete} partial={paymentFeesState.partial} hint={paymentFeesState.hint} estimated={paymentFeesState.estimated} estimateSources={paymentFeesState.estimateSources} />,
         operating: <OperatingProfitDetails totals={t} total={t.operating_expenses_total} />,
     };
-    const initialLoading = loading && !data;
-    return <Panel className="border-emerald-200" testid="advanced-profit-summary" title="الملخص التنفيذي للأرباح"><div className="flex h-14 items-center justify-between border-b border-emerald-800 bg-emerald-700 px-4 text-white"><h2 className="flex items-center gap-2 font-extrabold"><TrendingUp className="h-5 w-5" />الملخص التنفيذي للأرباح</h2><span className="text-[9px] font-bold text-emerald-100">{initialLoading ? "جارٍ مزامنة الفترة…" : !salesConversionComplete ? "تحويل العملات غير مكتمل" : adsSpendProvisional ? "الفترة المحددة · مؤقت" : "الفترة المحددة"}</span></div>
+    // An unavailable first read remains a mounted placeholder, never a zero snapshot.
+    const initialLoading = !data;
+    return <Panel className="border-emerald-200" testid="advanced-profit-summary" title="الملخص التنفيذي للأرباح"><div className="flex h-14 items-center justify-between border-b border-emerald-800 bg-emerald-700 px-4 text-white"><h2 className="flex items-center gap-2 font-extrabold"><TrendingUp className="h-5 w-5" />الملخص التنفيذي للأرباح</h2><span className="text-[9px] font-bold text-emerald-100">{initialLoading ? refreshError ? "تعذر تحميل الفترة" : refreshPaused ? "التحديث متوقف مؤقتًا" : "جارٍ مزامنة الفترة…" : !salesConversionComplete ? "تحويل العملات غير مكتمل" : adsSpendProvisional ? "الفترة المحددة · مؤقت" : "الفترة المحددة"}</span></div>
+        {(refreshing || refreshError || refreshPaused) && <div data-testid="advanced-profit-refresh-status" role={refreshError ? "alert" : "status"} className="border-b border-amber-100 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900">
+            {refreshError ? "تعذر تحديث الملخص" : refreshPaused ? "توقف تحديث الملخص مؤقتًا" : "جارٍ تحديث الملخص"}
+            {data ? "؛ تُعرض آخر قراءة ناجحة للفترة والفلاتر نفسها." : "؛ لم تتوفر قراءة لهذه الفترة بعد."}
+            {(refreshError || refreshPaused) && onRefresh && <button type="button" onClick={onRefresh} disabled={loading || refreshing} className="mr-2 underline" aria-label="إعادة تحميل الملخص التنفيذي">إعادة المحاولة</button>}
+        </div>}
         {operationalNoActivityObserved && <p className="border-b border-amber-100 bg-amber-50 px-4 py-2 text-[10px] font-semibold text-amber-800" data-testid="advanced-profit-no-activity-hint">لم يُرصد نشاط في أحد الحسابات حتى آخر فحص. الأرقام أولية وقد تتأخر تقارير سناب.</p>}
         {!initialLoading && cohortState.excludedOrders > 0 && <p data-testid="advanced-profit-financial-cohort-excluded-note" className="border-b border-slate-100 bg-slate-50 px-4 py-2 text-[10px] font-semibold text-slate-600">طلبات بانتظار الدفع: {integer(cohortState.excludedOrders)} مستبعدة من المجاميع المالية، وتبقى ضمن عدد الطلبات.</p>}
         {!initialLoading && !cohortState.complete && <p className="border-b border-amber-100 bg-amber-50 px-4 py-2 text-[10px] font-semibold text-amber-800" data-testid="advanced-profit-financial-cohort-incomplete-hint">{cohortState.hint}؛ لم يُحسم صافي الربح بعد.</p>}
         {!initialLoading && !paymentFeesState.complete && <p className="border-b border-amber-100 bg-amber-50 px-4 py-2 text-[10px] font-semibold text-amber-800" data-testid="advanced-profit-payment-fees-incomplete-hint">{paymentFeesState.hint}{netProfit === null && "؛ لم يُحسم صافي الربح بعد."}</p>}
         {!initialLoading && !adsSpendAvailable && <p className="border-b border-amber-100 bg-amber-50 px-4 py-2 text-[10px] font-semibold text-amber-800" data-testid="advanced-profit-ads-incomplete-hint">{summarySpendPending ? "تم تحديث الصرف؛ تكلفة الطلب والعائد بانتظار تحديث الملخص" : <>{knownAdsTotal !== null && "المتاح لا يشمل الصرف غير المتوفر، وليس إجماليًا نهائيًا. "}تكلفة الطلب والعائد بانتظار اكتمال الصرف</>}</p>}
-        <div data-testid="advanced-profit-kpis" className="grid grid-cols-2 gap-2 border-b border-emerald-100 bg-emerald-50/40 p-3 sm:grid-cols-4"><Metric label="تكلفة الطلب" value={initialLoading || !adsSpendAvailable || t.avg_cost_per_order == null ? "—" : `${money(t.avg_cost_per_order)} ر.س`} Icon={ShoppingBag} tone="bg-blue-50 text-blue-700" /><Metric label="عدد الطلبات" value={initialLoading ? "—" : integer(orderCount)} Icon={ShoppingCart} tone="bg-emerald-50 text-emerald-700" /><Metric label="العائد" value={initialLoading || !salesConversionComplete || !adsSpendAvailable || t.overall_roas == null ? "—" : `${Number(t.overall_roas).toFixed(2)}×`} Icon={TrendingUp} tone="bg-violet-50 text-violet-700" /><Metric label="متوسط قيمة سلة المشتريات" value={initialLoading || averageBasket == null ? "—" : `${money(averageBasket)} ر.س`} Icon={ShoppingBag} tone="bg-rose-50 text-rose-600" /></div><div data-testid="advanced-profit-expenses" className="px-4 py-2">{rows.map((row, index) => { const rowValue = finiteFinancialValue(row.value); const rowIncomplete = (row.key === "ads" && !adsSpendAvailable) || (row.key === "sales" && !salesConversionComplete) || (row.key === "payment" && !paymentFeesState.complete); const rowPartial = row.key === "ads" && knownAdsTotal !== null; const paymentPartial = row.key === "payment" && paymentFeesState.partial; const rowShared = row.key === "ads" && sharedAdsTotal !== null; const percentage = index > 0 && sales > 0 && rowValue !== null && !rowIncomplete ? (rowValue / sales * 100).toFixed(2) : null; return <div key={row.key}><button type="button" disabled={!row.expandable} onClick={() => row.expandable && setExpanded((value) => value === row.key ? null : row.key)} aria-expanded={row.expandable ? expanded === row.key : undefined} data-testid={`advanced-profit-row-${row.key}`} dir="rtl" className={`flex min-h-[56px] w-full items-center gap-3 border-b text-right last:border-0 ${row.expandable ? "cursor-pointer rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-200" : "cursor-default"}`}><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ${row.color}`}><row.Icon className="h-4 w-4" /></span><p className="flex min-w-0 flex-1 items-center gap-1 text-right text-xs font-extrabold text-slate-700">{row.label}{row.expandable && <ChevronDown className={`h-3 w-3 shrink-0 transition-transform ${expanded === row.key ? "rotate-180" : ""}`} />}</p><div dir="ltr" className={`num flex shrink-0 items-baseline gap-1 text-left text-base font-black ${row.color}`}><span>{initialLoading ? "—" : rowPartial ? money(knownAdsTotal) : paymentPartial ? optionalMoney(row.value) : rowShared ? money(sharedAdsTotal) : rowIncomplete ? "غير مكتمل" : optionalMoney(row.value)}</span>{!initialLoading && (rowPartial || paymentPartial || rowShared || !rowIncomplete && rowValue !== null) && <span className="text-[11px] font-extrabold">ر.س</span>}{!initialLoading && (rowPartial || paymentPartial) && <span className="rounded bg-amber-50 px-1 py-0.5 text-[9px] font-bold text-amber-800">غير مكتمل</span>}{percentage && <span className="ml-1 rounded-md bg-current/10 px-1.5 py-0.5 text-[9px] opacity-80">{percentage}%</span>}</div></button>{row.expandable && expanded === row.key && details[row.key]}</div>; })}</div><div data-testid="advanced-profit-net-hero" dir="ltr" className="m-4 flex min-h-[64px] items-center justify-between rounded-xl bg-emerald-600 px-5 text-white"><p className="num flex items-baseline gap-1 text-xl font-black">{!initialLoading && productCostComplete && netMargin && <span data-testid="advanced-profit-net-margin" title="هامش صافي الأرباح">{netMargin}%</span>}<span>{initialLoading ? "—" : !productCostComplete ? "ناقص التكلفة" : !salesConversionComplete || !adsSpendAvailable || !finalProfitComplete || netProfit === null ? "غير مكتمل" : optionalMoney(netProfit)}</span>{!initialLoading && productCostComplete && salesConversionComplete && adsSpendAvailable && netProfit !== null && <span className="text-sm">ر.س</span>}</p><div dir="rtl"><p className="font-black">صافي الأرباح{!initialLoading && finalProfitComplete && productCostComplete && salesConversionComplete && adsSpendAvailable && netProfit !== null && paymentFeesState.estimated && <span className="block text-[10px] font-semibold text-emerald-100" data-testid="advanced-profit-net-estimate">{paymentFeesState.estimateLabel}</span>}</p><p className="text-[9px] text-emerald-100">{!initialLoading && !cohortState.complete ? cohortState.hint : !initialLoading && !paymentFeesState.complete && !paymentFeesState.partial ? paymentFeesState.hint : !initialLoading && !productCostComplete ? "بانتظار حسم خيارات المنتجات وتكاليفها" : !initialLoading && !salesConversionComplete ? "بانتظار سعر صرف موثّق من طلب سلة" : !initialLoading && profitState.sharedSpendPeriodPending ? "بانتظار بيانات صرف الإعلانات للفترة المحددة" : !initialLoading && summarySpendPending ? "بانتظار تحديث الملخص وفق الصرف الحالي" : !initialLoading && !adsSpendAvailable ? "بانتظار اكتمال بيانات الإعلانات" : !initialLoading && netProfit === null ? "بانتظار اكتمال احتساب صافي الربح" : adsSpendProvisional ? "تقديري حتى آخر مزامنة للإعلانات" : paymentFeesState.partial ? "بعد خصم الرسوم المثبتة؛ بعض العمولات البنكية غير مكتملة" : "بعد جميع التكاليف والمصروفات"}</p></div></div></Panel>;
+        <div data-testid="advanced-profit-kpis" className="grid grid-cols-2 gap-2 border-b border-emerald-100 bg-emerald-50/40 p-3 sm:grid-cols-4"><Metric label="تكلفة الطلب" value={initialLoading || !adsSpendAvailable || t.avg_cost_per_order == null ? "—" : `${money(t.avg_cost_per_order)} ر.س`} Icon={ShoppingBag} tone="bg-blue-50 text-blue-700" /><Metric label="عدد الطلبات" value={initialLoading ? "—" : integer(orderCount)} Icon={ShoppingCart} tone="bg-emerald-50 text-emerald-700" /><Metric label="العائد" value={initialLoading || !salesConversionComplete || !adsSpendAvailable || t.overall_roas == null ? "—" : `${Number(t.overall_roas).toFixed(2)}×`} Icon={TrendingUp} tone="bg-violet-50 text-violet-700" /><Metric label="متوسط قيمة سلة المشتريات" value={initialLoading || averageBasket == null ? "—" : `${money(averageBasket)} ر.س`} Icon={ShoppingBag} tone="bg-rose-50 text-rose-600" /></div><div data-testid="advanced-profit-expenses" className="px-4 py-2">{rows.map((row, index) => { const rowValue = finiteFinancialValue(row.value); const rowIncomplete = (row.key === "ads" && !adsSpendAvailable) || (row.key === "sales" && !salesConversionComplete) || (row.key === "payment" && !paymentFeesState.complete); const rowPartial = row.key === "ads" && knownAdsTotal !== null; const paymentPartial = row.key === "payment" && paymentFeesState.partial; const rowShared = row.key === "ads" && sharedAdsTotal !== null; const percentage = index > 0 && sales > 0 && rowValue !== null && !rowIncomplete ? (rowValue / sales * 100).toFixed(2) : null; return <div key={row.key}><button type="button" disabled={!row.expandable || initialLoading} onClick={() => row.expandable && setExpanded((value) => value === row.key ? null : row.key)} aria-expanded={row.expandable ? expanded === row.key : undefined} data-testid={`advanced-profit-row-${row.key}`} dir="rtl" className={`flex min-h-[56px] w-full items-center gap-3 border-b text-right last:border-0 ${row.expandable ? "cursor-pointer rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-200" : "cursor-default"}`}><span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 ${row.color}`}><row.Icon className="h-4 w-4" /></span><p className="flex min-w-0 flex-1 items-center gap-1 text-right text-xs font-extrabold text-slate-700">{row.label}{row.expandable && <ChevronDown className={`h-3 w-3 shrink-0 transition-transform ${expanded === row.key ? "rotate-180" : ""}`} />}</p><div dir="ltr" className={`num flex shrink-0 items-baseline gap-1 text-left text-base font-black ${row.color}`}><span>{initialLoading ? "—" : rowPartial ? money(knownAdsTotal) : paymentPartial ? optionalMoney(row.value) : rowShared ? money(sharedAdsTotal) : rowIncomplete ? "غير مكتمل" : optionalMoney(row.value)}</span>{!initialLoading && (rowPartial || paymentPartial || rowShared || !rowIncomplete && rowValue !== null) && <span className="text-[11px] font-extrabold">ر.س</span>}{!initialLoading && (rowPartial || paymentPartial) && <span className="rounded bg-amber-50 px-1 py-0.5 text-[9px] font-bold text-amber-800">غير مكتمل</span>}{percentage && <span className="ml-1 rounded-md bg-current/10 px-1.5 py-0.5 text-[9px] opacity-80">{percentage}%</span>}</div></button>{row.expandable && !initialLoading && expanded === row.key && details[row.key]}</div>; })}</div><div data-testid="advanced-profit-net-hero" dir="ltr" className="m-4 flex min-h-[64px] items-center justify-between rounded-xl bg-emerald-600 px-5 text-white"><p className="num flex items-baseline gap-1 text-xl font-black">{!initialLoading && productCostComplete && netMargin && <span data-testid="advanced-profit-net-margin" title="هامش صافي الأرباح">{netMargin}%</span>}<span>{initialLoading ? "—" : !productCostComplete ? "ناقص التكلفة" : !salesConversionComplete || !adsSpendAvailable || !finalProfitComplete || netProfit === null ? "غير مكتمل" : optionalMoney(netProfit)}</span>{!initialLoading && productCostComplete && salesConversionComplete && adsSpendAvailable && netProfit !== null && <span className="text-sm">ر.س</span>}</p><div dir="rtl"><p className="font-black">صافي الأرباح{!initialLoading && finalProfitComplete && productCostComplete && salesConversionComplete && adsSpendAvailable && netProfit !== null && paymentFeesState.estimated && <span className="block text-[10px] font-semibold text-emerald-100" data-testid="advanced-profit-net-estimate">{paymentFeesState.estimateLabel}</span>}</p><p className="text-[9px] text-emerald-100">{!initialLoading && !cohortState.complete ? cohortState.hint : !initialLoading && !paymentFeesState.complete && !paymentFeesState.partial ? paymentFeesState.hint : !initialLoading && !productCostComplete ? "بانتظار حسم خيارات المنتجات وتكاليفها" : !initialLoading && !salesConversionComplete ? "بانتظار سعر صرف موثّق من طلب سلة" : !initialLoading && profitState.sharedSpendPeriodPending ? "بانتظار بيانات صرف الإعلانات للفترة المحددة" : !initialLoading && summarySpendPending ? "بانتظار تحديث الملخص وفق الصرف الحالي" : !initialLoading && !adsSpendAvailable ? "بانتظار اكتمال بيانات الإعلانات" : !initialLoading && netProfit === null ? "بانتظار اكتمال احتساب صافي الربح" : adsSpendProvisional ? "تقديري حتى آخر مزامنة للإعلانات" : paymentFeesState.partial ? "بعد خصم الرسوم المثبتة؛ بعض العمولات البنكية غير مكتملة" : "بعد جميع التكاليف والمصروفات"}</p></div></div></Panel>;
 }
 
 function orderSource(order) {
@@ -855,6 +864,7 @@ export async function loadDashboardPeriodSnapshot({
     setLoadError,
     platformSpendLoader = null,
     onPlatformSpend,
+    onReadError,
     platformSpendTimeoutMs = 12000,
     now = Date.now,
     endpoint = "/dashboard-v2",
@@ -939,19 +949,45 @@ export async function loadDashboardPeriodSnapshot({
             setLoadError(null);
             return periodData;
         }
-    } catch {
-        if (!background && isLatest(requestSequence)) {
-            setLoadError("تعذر تحميل بيانات الفترة المحددة");
+    } catch (error) {
+        if (isLatest(requestSequence)) {
+            onReadError?.(error);
+            if (!background && !dashboardReadCancelled(error)) setLoadError("تعذر تحميل بيانات الفترة المحددة");
         }
     } finally {
         if (isLatest(requestSequence)) setLoading(false);
     }
 }
 
+function dashboardReadCancelled(error) {
+    return error?.name === "AbortError" || error?.name === "CanceledError" || error?.code === "ERR_CANCELED";
+}
+
+function dashboardAuthorityRejected(error) {
+    const detail = error?.response?.data?.detail;
+    const code = typeof detail === "string" ? detail : detail?.code;
+    return [401, 403].includes(error?.response?.status)
+        || ["read_owner_changed", "read_permission_changed", "read_source_changed", "read_authorization_changed"].includes(code);
+}
+
 export default function AdvancedDashboard() {
+    const auth = useOptionalAuth();
+    const user = auth?.user;
+    const authorityKey = JSON.stringify([auth?.authStatus, user?.id, user?.created_by,
+        user?.role, user?.is_owner, user?.web_page_access]);
+    // Before the new principal's passive reads, discard the date-only transport
+    // cache and in-flight join registry. Old mounted callbacks are fenced below.
+    useLayoutEffect(() => { clearDashboardPlatformSpendCache(); }, [authorityKey]);
+    if (auth && auth.authStatus !== "authenticated") return null;
+    return <AdvancedDashboardContent key={authorityKey} />;
+}
+
+function AdvancedDashboardContent() {
     const [filters, setFilters] = useState(() => defaultFilters("today"));
     const [data, setData] = useState(null); const [carts, setCarts] = useState([]); const [cartSummary, setCartSummary] = useState({ abandoned_count: 0, recovered_count: 0 }); const [ga, setGa] = useState(null); const [loading, setLoading] = useState(true); const [loadError, setLoadError] = useState(null);
     const [dataKey, setDataKey] = useState(null);
+    const [executiveRead, setExecutiveRead] = useState({ key: null, pending: false, error: false, paused: false, retained: null });
+    const displayedExecutiveSnapshot = useRef(null);
     const [platformSpend, setPlatformSpend] = useState({ value: null, version: 0 });
     const platformReadSequence = useRef(0);
     const selectedPlatformRange = useRef(null);
@@ -967,6 +1003,16 @@ export default function AdvancedDashboard() {
         && platformSpend.value?.date_to === (filters.to || filters.from) ? platformSpend.value : null;
     const filterKey = dashboardCardQuery(filters);
     const visibleData = dataKey === filterKey ? data : null;
+    const currentExecutiveRead = executiveRead.key === filterKey ? executiveRead : null;
+    const retainedExecutive = currentExecutiveRead?.retained;
+    const profitData = retainedExecutive?.data || visibleData;
+    const profitPlatformSpend = retainedExecutive ? retainedExecutive.platformSpend : visiblePlatformSpend;
+    // Preserve the pair actually displayed, including matching spend that arrived
+    // after the loader's bounded wait. Never resurrect an older numeric result.
+    useLayoutEffect(() => {
+        displayedExecutiveSnapshot.current = profitData
+            ? { key: filterKey, data: profitData, platformSpend: profitPlatformSpend } : null;
+    }, [filterKey, profitData, profitPlatformSpend]);
     const topProducts = useDashboardCardSnapshot({
         endpoint: "/dashboard-v2/cards/top-products",
         filters,
@@ -1000,6 +1046,10 @@ export default function AdvancedDashboard() {
         executiveControllerRef.current = controller;
         const requestSequence = ++requestSequenceRef.current;
         const platformVersion = beginPlatformRead();
+        const retained = displayedExecutiveSnapshot.current?.key === nextKey ? displayedExecutiveSnapshot.current : null;
+        setLoadError(null);
+        setExecutiveRead({ key: nextKey, pending: true, error: false, paused: false, retained });
+        let readError = null;
         try {
             const result = await loadDashboardPeriodSnapshot({
                 next,
@@ -1011,13 +1061,27 @@ export default function AdvancedDashboard() {
                 isLatest: (sequence) => sequence === requestSequenceRef.current,
                 setData: (value) => {
                     setData(value); setDataKey(nextKey);
+                    // A completed unknown result is authoritative too: commit it,
+                    // rather than retaining an older numeric profit indefinitely.
+                    setExecutiveRead({ key: nextKey, pending: false, error: false, paused: false, retained: null });
                 },
                 setLoading,
                 setLoadError,
                 platformSpendLoader: getDashboardAdsSpend,
                 onPlatformSpend: (value) => receivePlatformSpend(value, platformVersion),
+                onReadError: (error) => { readError = error; },
             });
             if (requestSequence === requestSequenceRef.current) {
+                if (!result) {
+                    const rejected = dashboardAuthorityRejected(readError);
+                    const paused = !rejected && dashboardReadCancelled(readError);
+                    if (rejected) {
+                        displayedExecutiveSnapshot.current = null;
+                        setDataKey(null);
+                    }
+                    setExecutiveRead({ key: nextKey, pending: false, error: !paused, paused,
+                        retained: rejected ? null : retained });
+                }
                 executiveDueRef.current = { key: nextKey, at: document.hidden || navigator.onLine === false
                     ? 0 : nextDashboardCardReadAt(result, EXECUTIVE_REFRESH_MS) };
             }
@@ -1136,7 +1200,10 @@ export default function AdvancedDashboard() {
             <main dir="rtl" className="min-w-0">
                 <div dir="ltr" className="dashboard-columns grid min-w-0 grid-cols-1 items-start gap-4 min-[1120px]:grid-cols-[minmax(0,2fr)_minmax(280px,.92fr)]">
                     <div dir="rtl" className="min-w-0 space-y-4">
-                        {(Boolean(visibleData) || loading) && <ProfitCard data={visibleData} loading={loading} fromDate={filters.from} toDate={filters.to} platformSpend={visiblePlatformSpend} />}
+                        <ProfitCard data={profitData} loading={loading} fromDate={filters.from} toDate={filters.to}
+                            platformSpend={profitPlatformSpend} refreshing={Boolean(currentExecutiveRead?.pending)}
+                            refreshError={Boolean(currentExecutiveRead?.error)} refreshPaused={Boolean(currentExecutiveRead?.paused)}
+                            onRefresh={() => { void loadPeriod(filters, { refresh: true }); }} />
                         <LatestOrders orders={orders} totals={visibleData?.totals} operatingContext={visibleData ? filters : null} />
                     </div>
                     <div dir="rtl" className="min-w-0 space-y-4"><GaLive data={ga} /><LatestSoldProductsCard collapsible /></div>

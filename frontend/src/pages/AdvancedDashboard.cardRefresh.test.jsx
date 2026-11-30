@@ -4,9 +4,13 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import AdvancedDashboard, { loadDashboardPeriodSnapshot } from "./AdvancedDashboard";
 import api from "../lib/api";
+import axios from "axios";
 import { getDashboardAdsSpend } from "../services/dashboardAdsSpend";
 
 jest.mock("../lib/api", () => ({ get: jest.fn(), post: jest.fn() }));
+jest.mock("axios", () => ({ get: jest.fn(), post: jest.fn() }));
+let mockAuth = null;
+jest.mock("../context/AuthContext", () => ({ useOptionalAuth: () => mockAuth }));
 jest.mock("react-router-dom", () => ({ Link: ({ children, to, ...props }) => <a href={to} {...props}>{children}</a> }));
 let mockOrders = [];
 jest.mock("../hooks/useOrders", () => ({ useOrders: () => ({ orders: mockOrders, hasMore: false }) }));
@@ -59,6 +63,7 @@ beforeEach(() => {
     global.IS_REACT_ACT_ENVIRONMENT = true;
     jest.useFakeTimers(); jest.setSystemTime(START); jest.clearAllMocks();
     mockOrders = [];
+    mockAuth = null;
     mockRenderRealSpendCard = false;
     mockSpendCardProps = null;
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
@@ -84,6 +89,214 @@ function sharedSpend(amount, { day = "2026-11-11", complete = false } = {}) {
         daily_spend: [], hourly_spend: [],
     };
 }
+
+const deferred = () => {
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    return { promise, resolve, reject };
+};
+function coherentExecutive(amount, { day = "2026-11-11", totals = {}, quality = {} } = {}) {
+    return { data: {
+        range: { from_date: day, to_date: day },
+        totals: { total_sales: 1000, total_orders: 10, total_product_cost: 100,
+            total_shipping_cost: 50, total_payment_fees: 10, payment_fees_complete: true,
+            total_payment_fees_complete: true, ad_bank_commission_fees: 0,
+            operating_expenses_total: 40, product_cost_complete: true,
+            total_ads_cost: amount, ads_spend_data_complete: true, ads_spend_amount_available: true,
+            avg_cost_per_order: amount / 10, overall_roas: 1000 / amount,
+            net_profit: 800 - amount, ...totals },
+        ads_v2: { spend_quality: { status: "complete", amount_available: true, amount_complete: true, ...quality },
+            breakdown: { snapchat: 0, meta: 0, tiktok: 0, google_transitional: amount } },
+        snapshot: snapshot("executive"),
+    } };
+}
+async function renderCoherentExecutive() {
+    getDashboardAdsSpend.mockResolvedValue(sharedSpend(100, { complete: true }));
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive)
+        ? coherentExecutive(100) : responseFor(url));
+    await render();
+    expect(host.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+}
+
+test("executive refresh retains its coherent snapshot when platform spend arrives before the canonical retry", async () => {
+    await renderCoherentExecutive();
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    const platform = deferred(), executive = deferred(), retry = deferred();
+    getDashboardAdsSpend.mockReturnValueOnce(platform.promise);
+    let executiveReads = 0;
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? (++executiveReads === 1 ? executive.promise : retry.promise) : Promise.resolve(responseFor(url)));
+    await tick(60_000);
+    await act(async () => platform.resolve(sharedSpend(200, { complete: true })));
+    expect(mockSpendCardProps.snapshot.total_sar).toBe(200);
+    expect(host.querySelector('[data-testid="advanced-profit-summary"]')).toBe(panel);
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    expect(panel.querySelector('[role="status"]').textContent).toContain("جارٍ تحديث الملخص");
+    expect(panel.querySelector('[role="status"]').textContent).toContain("آخر قراءة ناجحة");
+    await act(async () => executive.resolve(coherentExecutive(100)));
+    expect(executiveReads).toBe(2);
+    expect(calls("executive").at(-1)[0]).toContain("refresh=true");
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    await act(async () => retry.resolve(coherentExecutive(200)));
+    expect(host.querySelector('[data-testid="advanced-profit-summary"]')).toBe(panel);
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("200.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("600.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-refresh-status"]')).toBeNull();
+});
+
+test("failed same-scope executive refresh retains paired costs and profit with an error then recovers", async () => {
+    await renderCoherentExecutive();
+    getDashboardAdsSpend.mockResolvedValue(sharedSpend(200, { complete: true }));
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? Promise.reject(new Error("unavailable")) : Promise.resolve(responseFor(url)));
+    await click("تحديث بيانات الفترة");
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    expect(panel.querySelector('[role="alert"]').textContent).toContain("تعذر تحديث الملخص");
+    expect(panel.querySelector('[role="alert"]').textContent).toContain("آخر قراءة ناجحة");
+    expect(host.querySelector('[aria-label="تحديث بيانات الفترة"]').disabled).toBe(false);
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive)
+        ? coherentExecutive(200) : responseFor(url));
+    await click("تحديث بيانات الفترة");
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("200.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("600.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-refresh-status"]')).toBeNull();
+});
+
+test.each(["net", "spend", "merchant fees"])("a completed unknown %s response replaces retained numeric profit", async (reason) => {
+    await renderCoherentExecutive();
+    getDashboardAdsSpend.mockResolvedValue(sharedSpend(200, { complete: reason !== "spend" }));
+    const totals = { net_profit: null,
+        ...(reason === "spend" && { total_ads_cost: null, ads_spend_amount_available: false, ads_spend_data_complete: false }),
+        ...(reason === "merchant fees" && { total_payment_fees: null, payment_fees_complete: false, total_payment_fees_complete: false }),
+    };
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive)
+        ? coherentExecutive(200, { totals,
+            quality: reason === "spend" ? { status: "incomplete", amount_available: false, amount_complete: false } : {} })
+        : responseFor(url));
+    await click("تحديث بيانات الفترة");
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).not.toContain("700.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("غير مكتمل");
+    expect(panel.querySelector('[data-testid="advanced-profit-refresh-status"]')).toBeNull();
+});
+
+test.each(["change period", "change cohort"])("retained executive snapshot cannot cross %s or win a later response race", async (change) => {
+    await renderCoherentExecutive();
+    const oldRead = deferred(), newRead = deferred();
+    let reads = 0;
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? (++reads === 1 ? oldRead.promise : newRead.promise) : Promise.resolve(responseFor(url)));
+    getDashboardAdsSpend.mockImplementation(async ({ dateFrom }) => sharedSpend(200, { day: dateFrom, complete: true }));
+    await click("تحديث بيانات الفترة");
+    await act(async () => [...host.querySelectorAll("button")].find((button) => button.textContent === change).click());
+    const hero = () => host.querySelector('[data-testid="advanced-profit-net-hero"]').textContent;
+    expect(hero()).not.toContain("700.00");
+    await act(async () => newRead.resolve(coherentExecutive(200, { day: change === "change period" ? "2026-11-10" : "2026-11-11" })));
+    expect(hero()).toContain("600.00");
+    await act(async () => oldRead.resolve(coherentExecutive(100)));
+    expect(hero()).toContain("600.00");
+    expect(hero()).not.toContain("700.00");
+});
+
+test.each([401, 403])("authority rejection %s hides a retained executive snapshot instead of keeping prior profit", async (status) => {
+    await renderCoherentExecutive();
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? Promise.reject({ response: { status, data: { detail: "permission_denied" } } })
+        : Promise.resolve(responseFor(url)));
+    await click("تحديث بيانات الفترة");
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(panel).not.toBeNull();
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).not.toContain("700.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-row-sales"]').textContent).not.toContain("1,000.00");
+    expect(panel.querySelector('[role="alert"]')).not.toBeNull();
+});
+
+test("auth scope change cannot join prior-owner platform work or accept its late executive response", async () => {
+    mockAuth = { authStatus: "authenticated", user: { id: "owner-one", role: "owner", is_owner: true } };
+    getDashboardAdsSpend.mockImplementation(jest.requireActual("../services/dashboardAdsSpend").getDashboardAdsSpend);
+    axios.get.mockResolvedValue({ data: sharedSpend(100, { complete: true }) });
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive) ? coherentExecutive(100) : responseFor(url));
+    await render();
+    await tick(1); // Leave the transport's same-millisecond cache window.
+    const oldPlatform = deferred(), newPlatform = deferred(), oldRead = deferred(), newRead = deferred();
+    axios.get.mockImplementationOnce(() => oldPlatform.promise).mockImplementationOnce(() => newPlatform.promise);
+    let reads = 0;
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? (++reads === 1 ? oldRead.promise : newRead.promise) : Promise.resolve(responseFor(url)));
+    await click("تحديث بيانات الفترة");
+    mockAuth = { authStatus: "authenticated", user: { id: "owner-two", role: "owner", is_owner: true } };
+    await render();
+    expect(axios.get).toHaveBeenCalledTimes(3);
+    const hero = () => host.querySelector('[data-testid="advanced-profit-net-hero"]').textContent;
+    expect(hero()).not.toContain("700.00");
+    await act(async () => { oldPlatform.resolve({ data: sharedSpend(999, { complete: true }) }); oldRead.resolve(coherentExecutive(999)); });
+    expect(hero()).not.toContain("-199.00");
+    expect(mockSpendCardProps.snapshot).toBeNull();
+    await act(async () => { newPlatform.resolve({ data: sharedSpend(200, { complete: true }) }); newRead.resolve(coherentExecutive(200)); });
+    expect(hero()).toContain("600.00");
+    expect(mockSpendCardProps.snapshot.total_sar).toBe(200);
+    const networkReads = api.get.mock.calls.length;
+    mockAuth = { ...mockAuth, authStatus: "checking" };
+    await render();
+    expect(host.textContent).not.toContain("600.00");
+    expect(api.get).toHaveBeenCalledTimes(networkReads);
+});
+
+test("a late matching platform response can be retained with the executive read it completed", async () => {
+    const latePlatform = deferred();
+    getDashboardAdsSpend.mockReturnValueOnce(latePlatform.promise);
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive) ? coherentExecutive(100) : responseFor(url));
+    await render();
+    await tick(12_000);
+    await act(async () => latePlatform.resolve(sharedSpend(100, { complete: true })));
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    const nextExecutive = deferred();
+    getDashboardAdsSpend.mockResolvedValue(sharedSpend(200, { complete: true }));
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? nextExecutive.promise : Promise.resolve(responseFor(url)));
+    await click("تحديث بيانات الفترة");
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    await act(async () => nextExecutive.reject(new Error("unavailable")));
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    expect(panel.querySelector('[role="alert"]').textContent).toContain("آخر قراءة ناجحة");
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive) ? coherentExecutive(200) : responseFor(url));
+    await click("إعادة تحميل الملخص التنفيذي");
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("600.00");
+});
+
+test("visibility cancellation keeps the coherent snapshot with a paused status instead of a failed-calculation alert", async () => {
+    await renderCoherentExecutive();
+    getDashboardAdsSpend.mockResolvedValue(sharedSpend(200, { complete: true }));
+    api.get.mockImplementation((url) => url.startsWith(paths.executive)
+        ? Promise.reject(new Error("unavailable")) : Promise.resolve(responseFor(url)));
+    await click("تحديث بيانات الفترة");
+    expect(host.textContent).toContain("تعذر تحميل بيانات الفترة المحددة");
+    api.get.mockImplementation((url, config) => url.startsWith(paths.executive)
+        ? new Promise((resolve, reject) => config.signal.addEventListener("abort", () => reject(new DOMException("hidden", "AbortError")), { once: true }))
+        : Promise.resolve(responseFor(url)));
+    await tick(60_000);
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+    await act(async () => document.dispatchEvent(new Event("visibilitychange")));
+    const panel = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("700.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+    expect(panel.querySelector('[role="status"]').textContent).toContain("توقف تحديث الملخص مؤقتًا");
+    expect(host.querySelector('[role="alert"]')).toBeNull();
+    api.get.mockImplementation(async (url) => url.startsWith(paths.executive) ? coherentExecutive(200) : responseFor(url));
+    Object.defineProperty(document, "hidden", { configurable: true, value: false });
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+    await act(async () => document.dispatchEvent(new Event("visibilitychange")));
+    expect(panel.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("600.00");
+    expect(panel.querySelector('[data-testid="advanced-profit-refresh-status"]')).toBeNull();
+});
 
 test("new payment method notice uses executive reads and clears on the existing refresh", async () => {
     let needsCommission = true;
@@ -464,12 +677,19 @@ test("initial executive/card failures leave both card refresh controls visible a
     expect(host.querySelector('[data-testid="advanced-top-products"]').textContent).toContain("تعذر تحديث المنتجات");
     expect(host.querySelector('[data-testid="advanced-period-summary"]').textContent).toContain("تعذر تحديث ملخص الفترة");
     expect(host.querySelector('[data-testid="advanced-period-summary"]').textContent).not.toContain("0 منتجًا");
-    expect(host.querySelector('[data-testid="advanced-profit-summary"]')).toBeNull();
+    const executive = host.querySelector('[data-testid="advanced-profit-summary"]');
+    expect(executive).not.toBeNull();
+    expect(executive.querySelector('[role="alert"]').textContent).toContain("تعذر تحديث الملخص");
+    expect(executive.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("—");
+    expect(executive.querySelector('[data-testid="advanced-profit-row-payment"]').textContent).not.toContain("0.00");
     api.get.mockImplementation(async (url) => responseFor(url));
     await click("تحديث المنتجات الأكثر مبيعًا");
     await click("تحديث ملخص الفترة");
     expect(host.querySelector('[data-testid="advanced-top-products"]').textContent).toContain("900.00");
     expect(host.querySelector('[data-testid="advanced-period-summary"]').textContent).toContain("4,567.00");
+    await click("إعادة تحميل الملخص التنفيذي");
+    expect(host.querySelector('[data-testid="advanced-profit-summary"]')).toBe(executive);
+    expect(executive.querySelector('[data-testid="advanced-profit-row-sales"]').textContent).toContain("1,000.00");
 });
 
 test("malformed successful summary responses preserve known figures and never replace them with zero", async () => {
