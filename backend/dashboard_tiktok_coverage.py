@@ -40,7 +40,9 @@ def _source_proof_matches_row(row: dict[str, Any], account: str, report_day: str
     count = proof.get("provider_row_count")
     if (
         type(proof.get("version")) is not int or proof["version"] != 1
-        or type(count) is not int or count <= 0
+        # tiktok_evidence proves an exhausted single advertiser/day response
+        # only when total_number == len(rows) == 1.
+        or type(count) is not int or count != 1
         or proof.get("complete") is not True
         or proof.get("complete_response") is not True
         or proof.get("explicit_spend_present") is not True
@@ -66,6 +68,8 @@ def _source_proof_matches_row(row: dict[str, Any], account: str, report_day: str
     account_timezone = row.get("account_timezone")
     currency = row.get("currency_native")
     source_mode = row.get("source_mode")
+    if source_mode != "tiktok_marketing_reporting_v2":
+        return False
     if not all(isinstance(value, str) and value for value in (
         observed_at, account_timezone, currency, source_mode,
     )):

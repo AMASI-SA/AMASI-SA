@@ -2233,9 +2233,47 @@ def _employees(data, out):
             issue(out, 'employee_salary_contract_incomplete', identity)
 
 
+def _tiktok_conflicted_binding_indexes(bindings):
+    """Quarantine competing authority without choosing or merging accounts."""
+    claims = {}
+    for index, binding in enumerate(bindings):
+        calculation_checkpoint()
+        if (binding.get('platform') != 'tiktok' or not usable(binding)
+                or not binding.get('confirmed_by') or not binding.get('confirmed_at')):
+            continue
+        for field in ('integration_account_id', 'platform_account_id', '_id'):
+            value = binding.get(field)
+            if field == '_id' and value is not None:
+                value = str(value)
+            if isinstance(value, str) and value.strip():
+                claims.setdefault((field, value), []).append(index)
+    return {index for indexes in claims.values() if len(indexes) > 1 for index in indexes}
+
+
+def _tiktok_fact_day_counts(rows):
+    """Count competing observations, including noncanonical date aliases."""
+    counts = Counter()
+    for row in rows:
+        calculation_checkpoint()
+        if row.get('provider') != 'tiktok_ads':
+            continue
+        account = row.get('ad_account_id')
+        if not isinstance(account, str) or not account:
+            continue
+        try:
+            day = date.fromisoformat(row.get('date')).isoformat()
+        except (TypeError, ValueError):
+            continue
+        counts[account, day] += 1
+    return counts
+
+
 def _advertising(data, out, start, now, baselines=None):
     calculation_checkpoint()
-    for binding in data['mz2_ad_account_bindings_v2']:
+    bindings = data['mz2_ad_account_bindings_v2']
+    tiktok_conflicts = _tiktok_conflicted_binding_indexes(bindings)
+    tiktok_counts = None
+    for index, binding in enumerate(bindings):
         calculation_checkpoint()
         if not usable(binding) or not binding.get('confirmed_by') or not binding.get('confirmed_at'):
             continue
@@ -2254,7 +2292,9 @@ def _advertising(data, out, start, now, baselines=None):
             issue(out, 'ad_account_incomplete', binding.get('_id'))
             continue
         account = accounts[0]
-        if account.get('currency') == 'USD':
+        if platform == 'tiktok' and tiktok_counts is None:
+            tiktok_counts = _tiktok_fact_day_counts(data[collection])
+        if account.get('currency') == 'USD' and index not in tiktok_conflicts:
             from operational_ad_balance_sar import saved_basis
             basis = saved_basis(binding, account, data['mezan_ad_account_cost_settings_v2'], now)
             if basis:
@@ -2283,25 +2323,46 @@ def _advertising(data, out, start, now, baselines=None):
                         issue(out, 'ad_start_day_baseline_evidence_invalid', binding.get('_id'))
                         continue
                     baseline_amount = number(baseline['amount'])
+                # Preserve the existing period/baseline exclusions before
+                # reporting new ambiguity. Old duplicate facts cannot make
+                # an otherwise complete current period incomplete.
+                if platform == 'tiktok':
+                    if index in tiktok_conflicts:
+                        issue(out, 'tiktok_ad_binding_authority_conflict', binding.get('_id'))
+                        continue
+                    if (row.get('date') != day.isoformat()
+                            or tiktok_counts[account['external_account_id'], day.isoformat()] != 1):
+                        issue(out, 'tiktok_ad_daily_source_ambiguous', row.get('_id'))
+                        continue
                 amount = number(row.get('base_spend_native') if platform == 'snapchat' else row.get('spend_native'))
                 currency = row.get('currency') if platform == 'snapchat' else row.get('currency_native')
                 observed = instant(row.get('source_latest_updated_at') if platform == 'snapchat' else row.get('observed_at'))
                 source_zone = row.get('projection_timezone') if platform == 'snapchat' else row.get('account_timezone')
                 if currency != account.get('currency') or source_zone != account['timezone'] or observed > now:
                     raise ValueError('ad_currency_timezone_or_timestamp_conflict')
-                proof = row.get('source_close_proof') or {}
-                complete = all(proof.get(k) is True for k in ('complete', 'complete_response', 'explicit_spend_present'))
-                digest = hashlib.sha256(json.dumps({k: v for k, v in proof.items() if k != 'fingerprint'},
-                    sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
-                complete = complete and proof.get('version') == 1 and proof.get('fingerprint') == digest
-                complete = complete and proof.get('account_id') == account['external_account_id'] and proof.get('business_date') == day.isoformat()
-                complete = complete and proof.get('timezone') == account['timezone'] and proof.get('currency') == currency
-                complete = complete and proof.get('spend_native') is not None and number(proof.get('spend_native')) == amount
-                complete = complete and proof.get('observed_at') is not None and instant(proof['observed_at']) == observed
-                if amount == 0 and proof.get('zero_confirmed') is not True:
-                    complete = False
-                if platform == 'snapchat':
-                    complete = complete and row.get('amount_complete') is True and row.get('data_state') in {'confirmed_data', 'confirmed_zero'}
+                if platform == 'tiktok':
+                    from dashboard_tiktok_coverage import _source_proof_matches_row
+                    complete = _source_proof_matches_row(row, account['external_account_id'], day.isoformat())
+                    if not complete:
+                        # Incomplete snapshots create expected obligations in
+                        # the reducer. Unproved source authority must create
+                        # neither expected nor confirmed financial amounts.
+                        issue(out, 'ad_daily_close_evidence_incomplete', binding.get('_id'))
+                        continue
+                else:
+                    proof = row.get('source_close_proof') or {}
+                    complete = all(proof.get(k) is True for k in ('complete', 'complete_response', 'explicit_spend_present'))
+                    digest = hashlib.sha256(json.dumps({k: v for k, v in proof.items() if k != 'fingerprint'},
+                        sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+                    complete = complete and proof.get('version') == 1 and proof.get('fingerprint') == digest
+                    complete = complete and proof.get('account_id') == account['external_account_id'] and proof.get('business_date') == day.isoformat()
+                    complete = complete and proof.get('timezone') == account['timezone'] and proof.get('currency') == currency
+                    complete = complete and proof.get('spend_native') is not None and number(proof.get('spend_native')) == amount
+                    complete = complete and proof.get('observed_at') is not None and instant(proof['observed_at']) == observed
+                    if amount == 0 and proof.get('zero_confirmed') is not True:
+                        complete = False
+                    if platform == 'snapchat':
+                        complete = complete and row.get('amount_complete') is True and row.get('data_state') in {'confirmed_data', 'confirmed_zero'}
                 closed = now >= end + timedelta(hours=2) and observed >= end and complete
                 if amount < baseline_amount:
                     raise ValueError('ad_cumulative_below_baseline')
@@ -2354,7 +2415,11 @@ async def start_baselines(db, owner, started_at, operational_state=None):
     for identity in conflicts:
         issue(result, 'operational_ad_funding_authority_conflict', identity)
     accounts = await rows(db, owner, 'mezan_integration_accounts_v2')
-    for binding in bindings:
+    tiktok_conflicts = _tiktok_conflicted_binding_indexes(bindings)
+    for index, binding in enumerate(bindings):
+        if index in tiktok_conflicts:
+            issue(result, 'tiktok_ad_binding_authority_conflict', binding.get('_id'))
+            continue
         platform = binding.get('platform')
         if platform not in AD_SOURCES or not usable(binding) or not binding.get('confirmed_by') or not binding.get('confirmed_at'):
             continue
@@ -2369,11 +2434,18 @@ async def start_baselines(db, owner, started_at, operational_state=None):
         account = matches[0]
         try:
             day = start.astimezone(ZoneInfo(account['timezone'])).date().isoformat()
-            facts = [r for r in await rows(db, owner, collection) if r.get('ad_account_id') == account['external_account_id']
+            source_rows = await rows(db, owner, collection)
+            facts = [r for r in source_rows if r.get('ad_account_id') == account['external_account_id']
                      and r.get('provider') == provider and (r.get('report_date') if platform == 'snapchat' else r.get('date')) == day]
             if len(facts) != 1:
                 raise ValueError('ad_start_snapshot_missing_or_ambiguous')
             fact = facts[0]
+            if platform == 'tiktok':
+                from dashboard_tiktok_coverage import _source_proof_matches_row
+                if (fact.get('account_timezone') != account['timezone']
+                        or _tiktok_fact_day_counts(source_rows)[account['external_account_id'], day] != 1
+                        or not _source_proof_matches_row(fact, account['external_account_id'], day)):
+                    raise ValueError('ad_start_snapshot_missing_or_ambiguous')
             currency = fact.get('currency') if platform == 'snapchat' else fact.get('currency_native')
             observed = instant(fact.get('source_latest_updated_at') if platform == 'snapchat' else fact.get('observed_at'))
             amount = number(fact.get('base_spend_native') if platform == 'snapchat' else fact.get('spend_native'))

@@ -63,7 +63,7 @@ def assert_unknown(row):
     ("currency", "SAR"), ("timezone", "UTC"),
     ("observed_at", DAY + "T13:00:00+03:00"),
     ("source_mode", "unrelated-source"), ("reason", "unexpected"),
-    ("provider_row_count", 0), ("provider_row_count", True),
+    ("provider_row_count", 0), ("provider_row_count", 2), ("provider_row_count", True),
     ("provider_row_count", 1.5), ("provider_row_count", "1"),
     ("complete", 1), ("complete_response", 1),
     ("explicit_spend_present", 1), ("zero_confirmed", True),
@@ -85,6 +85,11 @@ def test_changed_saved_row_cannot_borrow_old_native_source_proof(field, value):
     row = reporting_fact()
     row[field] = value
     assert_unknown(row)
+
+
+@pytest.mark.parametrize("mode", ["daily_api", "tiktok_marketing_reporting_v1"])
+def test_self_consistent_proof_cannot_certify_an_unapproved_tiktok_source_mode(mode):
+    assert_unknown(reporting_fact(source_mode=mode))
 
 
 @pytest.mark.parametrize("field", [
