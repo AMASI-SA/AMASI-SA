@@ -42,7 +42,7 @@ def read_mongo_uri(tmp_path_factory, request):
     yield from demand_read_mongo_uri.__wrapped__(tmp_path_factory, request)
 
 
-async def setup(db, monkeypatch, *, platform="meta", currency="SAR", wallet_first=False):
+async def setup(db, monkeypatch, *, platform="meta", currency="SAR", wallet_first=False, legacy_tiktok_proof=False):
     import operational_ad_corrections as corrections
     import operational_balance_service as service
     import operational_balance_sources as sources
@@ -59,6 +59,25 @@ async def setup(db, monkeypatch, *, platform="meta", currency="SAR", wallet_firs
     from operational_ad_funding import party_id
     native = native_context(platform=platform, currency=currency,
         timezone_name="America/Los_Angeles" if currency == "USD" else "Asia/Riyadh")
+    # The positive TikTok case must carry the exact producer proof, not the
+    # older generic self-hashed fixture. Preserve the old input for the
+    # explicit fail-closed regression below.
+    if platform == "tiktok" and not legacy_tiktok_proof:
+        from integrations_control_center.ad_daily_close_proof import close_proof, tiktok_evidence
+        row = native["data"][native["collection"]][0]
+        source_mode = "tiktok_marketing_reporting_v2"
+        evidence = tiktok_evidence({
+            "list": [{"dimensions": {"advertiser_id": row["ad_account_id"]},
+                      "metrics": {"spend": row["spend_native"]}}],
+            "page_info": {"page": 1, "total_page": 1, "total_number": 1},
+        }, row["ad_account_id"])
+        row["source_close_proof"] = close_proof(
+            account_id=row["ad_account_id"], business_date=DAY,
+            timezone=row["account_timezone"], currency=row["currency_native"],
+            source_mode=source_mode, observed_at=row["observed_at"], **evidence,
+        )
+        row["source_mode"] = source_mode
+        row["spend_native"] = float(row["spend_native"])
     identity = party_id(OWNER, "synthetic-integration") if wallet_first else ACCOUNT
     selection = {**SELECTION, "account_id": identity}
     funding = None
@@ -364,3 +383,16 @@ async def test_all_native_provider_shapes_and_operational_wallet_bindings_apply_
         repeated = await client.post(BASE + "/refresh", json=body(reviewed))
         assert repeated.status_code == 200 and repeated.json()["replayed"] is True
         assert len(calls) == 1 and await read(read_db, OWNER) == state
+
+async def test_tiktok_correction_rejects_legacy_generic_proof_without_financial_mutation(read_db, monkeypatch):
+    client, before, params, calls = await setup(
+        read_db, monkeypatch, platform="tiktok", legacy_tiktok_proof=True,
+    )
+    async with client:
+        response = await client.get(BASE + "/ad-spend-corrections/preview", params=params)
+        assert response.status_code == 200, response.text
+        reviewed = response.json()
+        assert reviewed["can_approve"] is False
+        assert reviewed["posting_allowed"] is False
+        assert all(item["can_approve"] is False for item in reviewed["items"])
+        assert not calls and await read(read_db, OWNER) == before
