@@ -14,15 +14,15 @@
   "helper_sha256": {
     "typed_snapshot_capture.py": "7c25fb8d6ea1ab4a4945f8f69457dd915bb989cb55b429f03b0b6eac49f182ec",
     "test_typed_snapshot_capture.py": "f6195b1b80da4feaae05090da36a1bf3f95370e602fe6709aaa449d58a8f5400",
-    "private_snapshot_form.py": "9d5d8558afadecaf0619fbd1b055a356468eedc3f26cec26280a6befebe92cbc",
-    "test_private_snapshot_form.py": "c203a837d70e4a8976c616bf483755754180c71cabdd25e13397c4be88e3db55",
+    "private_snapshot_form.py": "06210acf829e90dde1cf10b5a333ae0ccee75b61a45f0dc17605ef3bc2ebc6d3",
+    "test_private_snapshot_form.py": "1f0d2ef29b5072e27e89faa4356a3699338ffec125ebc84ece4a843c9baa3031",
     "independent_non_snap_ads.py": "f7e2945a93906ad8d959477d9415b49be44d5839e6381e27550d9269a2afdd22",
     "test_independent_non_snap_ads.py": "90cf24aed97a34f231c5b5c7e9a7124bec5e16580340d85768ea90549df009bf",
     "independent_snapchat.py": "1cec154e04be1a949ee3f3b9503559f206b6a0ef9d8b914dbfede13dcd7c0ac9",
     "test_independent_snapchat.py": "91070af5a06323f530e4c520bf262b67db45f2fad0a096a1b5c7e931b932dab1"
   },
   "worker_tests": 28,
-  "form_tests": 14,
+  "form_tests": 17,
   "ad_oracle_tests": 55,
   "actual_capture_completed": false,
   "weekly_financial_acceptance": false,
@@ -30,5 +30,11 @@
   "merged": false,
   "publish_count": 0,
   "production_changed_by_this_task": false,
-  "created_at": "2026-11-30T00:05:40.051706+00:00"
+  "created_at": "2026-11-30T00:05:40.051706+00:00",
+  "source_checks": {
+    "success": 35,
+    "intentional_skip": 1,
+    "running": 0,
+    "failure": 0
+  }
 }

@@ -41,6 +41,7 @@ class FormConfig:
     unauthenticated_proxy_status: int
     same_origin_login_redirect: bool
     auth_checked_at: float
+    proxy_host: str | None = None
 
     def validate(self, *, now: float | None = None) -> None:
         u = urlsplit(self.public_origin)
@@ -49,6 +50,16 @@ class FormConfig:
             raise ValueError("invalid_public_origin")
         if type(self.port) is not int or not 1024 <= self.port <= 65535:
             raise ValueError("invalid_loopback_port")
+        if self.proxy_host is not None:
+            # The authenticated project proxy can replace Host with its own
+            # same-project cluster hostname. Accept only the measured value
+            # supplied in private configuration, never arbitrary forwarded
+            # headers, a different project, or a whole trusted domain.
+            public = re.fullmatch(r"(vscode-[a-z0-9-]+)\.preview\.emergentagent\.com", u.hostname)
+            if (not isinstance(self.proxy_host, str) or public is None
+                    or re.fullmatch(re.escape(public.group(1))
+                        + r"\.cluster-[0-9]+\.preview\.emergentcf\.cloud", self.proxy_host) is None):
+                raise ValueError("invalid_same_project_proxy_host")
         if (self.auth_mode != "password" or self.unauthenticated_proxy_status != 302
                 or self.same_origin_login_redirect is not True):
             raise ValueError("private_proxy_not_proved")
@@ -58,7 +69,10 @@ class FormConfig:
 
     @property
     def allowed_hosts(self) -> set[str]:
-        return {urlsplit(self.public_origin).netloc, f"127.0.0.1:{self.port}", f"localhost:{self.port}"}
+        hosts = {urlsplit(self.public_origin).netloc, f"127.0.0.1:{self.port}", f"localhost:{self.port}"}
+        if self.proxy_host is not None:
+            hosts.add(self.proxy_host)
+        return hosts
 
 
 def safe_receipt(value: Any) -> dict[str, Any]:

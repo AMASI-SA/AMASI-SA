@@ -140,6 +140,54 @@ class FormTests(unittest.TestCase):
             self.assertEqual(code, 404)
             self.assertNotIn("NOT_A_REAL_SECRET", body)
 
+    def test_measured_same_project_proxy_host_preserves_public_origin(self):
+        self.start()
+        public = "https://vscode-synthetic.preview.emergentagent.com"
+        internal = "vscode-synthetic.cluster-9.preview.emergentcf.cloud"
+        self.server.form = replace(self.server.form, public_origin=public, proxy_host=internal)
+        code, _, body = self.request("GET", "/", headers={"Host": internal})
+        self.assertEqual(code, 200)
+        nonce = re.search(r'name="nonce" value="([^"]+)"', body).group(1)
+        code, _, _ = self.request("POST", "/capture",
+            urlencode({"nonce": nonce, "mongo_uri": SYNTHETIC_URI}),
+            {"Host": internal, "Origin": public,
+             "Content-Type": "application/x-www-form-urlencoded"})
+        self.assertEqual(code, 303)
+        self.assertEqual(self.server.state, "running")
+        self.assertEqual(self.request("GET", "/", headers={
+            "Host": "vscode-synthetic.cluster-8.preview.emergentcf.cloud"})[0], 404)
+
+    def test_proxy_host_never_authorizes_internal_or_cross_origin_submission(self):
+        self.start()
+        public = "https://vscode-synthetic.preview.emergentagent.com"
+        internal = "vscode-synthetic.cluster-9.preview.emergentcf.cloud"
+        self.server.form = replace(self.server.form, public_origin=public, proxy_host=internal)
+        payload = urlencode({"nonce": self.server.nonce, "mongo_uri": SYNTHETIC_URI})
+        for origin in ("https://" + internal, "https://attacker.example.invalid", None):
+            headers = {"Host": internal, "Content-Type": "application/x-www-form-urlencoded"}
+            if origin is not None:
+                headers["Origin"] = origin
+            self.assertEqual(self.request("POST", "/capture", payload, headers)[0], 403)
+        self.assertIsNone(self.server.worker)
+        self.assertEqual(self.server.state, "waiting")
+
+    def test_proxy_host_configuration_requires_exact_same_project_label(self):
+        self.start()
+        public = "https://vscode-synthetic.preview.emergentagent.com"
+        for internal in (
+            "vscode-other.cluster-9.preview.emergentcf.cloud",
+            "vscode-synthetic.cluster-9.preview.emergentcf.cloud.attacker.invalid",
+            "vscode-synthetic.cluster-9.preview.emergentcf.cloud:443",
+            "*.preview.emergentcf.cloud", "localhost", "", 123,
+        ):
+            with self.assertRaises(ValueError):
+                replace(self.server.form, public_origin=public, proxy_host=internal).validate()
+        with self.assertRaises(ValueError):
+            replace(self.server.form,
+                proxy_host="vscode-synthetic.cluster-9.preview.emergentcf.cloud").validate()
+        self.assertEqual(self.request("GET", "/", headers={
+            "Host": "vscode-synthetic.cluster-9.preview.emergentcf.cloud"})[0], 404)
+
     def test_extra_scope_override_and_duplicate_fields_rejected(self):
         self.start()
         nonce = self.nonce()

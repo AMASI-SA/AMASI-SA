@@ -1,0 +1,23 @@
+{
+  "kind": "WIP_evidence_only_never_deploy",
+  "source_git_sha": "bb4fefc0302cc3a91acd34651377f30ad33fa3e9",
+  "source_checks": {
+    "success": 35,
+    "intentional_skip": 1,
+    "running": 0,
+    "failure": 0
+  },
+  "form_sha256": {
+    "private_snapshot_form.py": "06210acf829e90dde1cf10b5a333ae0ccee75b61a45f0dc17605ef3bc2ebc6d3",
+    "test_private_snapshot_form.py": "1f0d2ef29b5072e27e89faa4356a3699338ffec125ebc84ece4a843c9baa3031"
+  },
+  "form_tests": 17,
+  "actual_credentials_entered": false,
+  "actual_snapshot_captured": false,
+  "week_acceptance": false,
+  "B_created": false,
+  "publish_count": 0,
+  "compatibility_reason": "Measured authenticated project proxy replaces Host with its same-project internal cluster hostname; preserve exact public Origin and nonce; accept only the explicitly configured same-project hostname. No environment values are included.",
+  "independent_review": "GO",
+  "independent_tests_passed": 17
+}
