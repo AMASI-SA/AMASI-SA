@@ -92,6 +92,32 @@ function inspectTikTokHistory(input) {
     day.push({binding_id:b._id,ad_day_id:key,closed:marker.closed===true,parts:parts.map(p=>({party_id:p.party_id,currency:p.currency,confirmed:p.confirmed??null,expected:p.expected??null,sar_amount:p.sar_amount??null,fx_snapshot_id:p.fx_snapshot_id??null,funding_type:p.funding_type??null}))});
     g.days.set(m[2],day);
   }
+  // A consolidated financial party can be linked to several advertisers. Party-level
+  // funds must be inventoried once, never attributed independently to each source.
+  const partySources=new Map();
+  for (const g of groups.values()) {
+    const ids=new Set(g.bindings.map(b=>b.binding_id));
+    for(const rows of g.days.values()) for(const row of rows) for(const p of row.parts) if(id(p.party_id)) ids.add(p.party_id);
+    for(const party of ids) {
+      const sources=partySources.get(party)||new Set();
+      sources.add(g.external_account_id); partySources.set(party,sources);
+    }
+  }
+  const financialParties=[];
+  const references=new Map();
+  for(const [party,sources] of partySources) {
+    const crossPlatform=byId.has(party)&&byId.get(party).platform!=="tiktok";
+    if(crossPlatform) blockers.add("tiktok_financial_party_cross_platform");
+    if(sources.size>1) blockers.add("shared_tiktok_party_funding_requires_reconciliation");
+    const openings=Object.values(state.openings).filter(p=>record(p)&&p.party_type==="ad_account"&&p.party_id===party);
+    const movements=state.movements.filter(p=>record(p)&&p.party_type==="ad_account"&&p.party_id===party);
+    const refs={opening_refs:openings.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null})),
+      movement_refs:movements.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null,occurred_at:p.occurred_at??null}))};
+    // Conflicting cross-platform identity is not TikTok funding evidence.
+    const safeRefs=crossPlatform?{opening_refs:[],movement_refs:[]}:refs;
+    financialParties.push({party_id:party,external_account_ids:[...sources].sort(),shared:sources.size>1,cross_platform_conflict:crossPlatform,...safeRefs});
+    if(sources.size===1&&!crossPlatform) references.set(party,safeRefs);
+  }
   const result=[];
   for (const g of groups.values()) {
     if (g.bindings.filter(b=>b.active).length!==1) blockers.add("active_tiktok_binding_ambiguous");
@@ -99,15 +125,16 @@ function inspectTikTokHistory(input) {
     const days=[...g.days].sort((a,b)=>a[0].localeCompare(b[0])).map(([business_date,rows])=>({business_date,rows}));
     if (days.some(d=>d.rows.length>1)) blockers.add("duplicate_native_advertiser_day_keys");
     const parties=new Set(g.bindings.map(b=>b.binding_id));
-    for(const d of days) for(const row of d.rows) for(const p of row.parts) parties.add(p.party_id);
-    const openings=Object.values(state.openings).filter(p=>record(p)&&p.party_type==="ad_account"&&parties.has(p.party_id));
-    const movements=state.movements.filter(p=>record(p)&&p.party_type==="ad_account"&&parties.has(p.party_id));
+    for(const d of days) for(const row of d.rows) for(const p of row.parts) if(id(p.party_id)) parties.add(p.party_id);
+    // For source-level views only return unambiguous party references.
+    // All party references (including shared parties) appear once in financial_parties.
     result.push({external_account_id:g.external_account_id,bindings:g.bindings,days,
-      opening_refs:openings.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null})),
-      movement_refs:movements.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null,occurred_at:p.occurred_at??null}))});
+      financial_party_ids:[...parties].sort(),
+      opening_refs:[...parties].flatMap(p=>references.get(p)?.opening_refs??[]),
+      movement_refs:[...parties].flatMap(p=>references.get(p)?.movement_refs??[])});
   }
   return {read_only:true,revision:state.revision,financial_acceptance:false,posting_authorized:false,
-    blockers:[...blockers].sort(),advertisers:result};
+    blockers:[...blockers].sort(),advertisers:result,financial_parties:financialParties};
 }
 
 function selfTest() {
@@ -147,7 +174,23 @@ function selfTest() {
   x.state.engine.obligations[k+":credit"].currency="SAR";r=inspectTikTokHistory(x);assert(r.blockers.length===0);
   x.state.engine.obligations[k]={...pp,superseded:true};r=inspectTikTokHistory(x);assert(r.blockers.includes("superseded_tiktok_part_nonzero_or_unproved"));
   x=fixture([a],["A"]);x.accounts=[null];refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="account_owner_invalid"}assert(refused);
-  return 26;
+  x=fixture([a,b],["A","B"]);
+  x.state.engine.obligations["advertising:B:2026-11-23"].party_id="A";
+  x.state.openings.O={id:"O",party_type:"ad_account",party_id:"A",currency:"SAR"};
+  x.state.movements=[{id:"M",party_type:"ad_account",party_id:"A",currency:"SAR"}];
+  r=inspectTikTokHistory(x);
+  assert(r.blockers.includes("shared_tiktok_party_funding_requires_reconciliation"));
+  assert(r.financial_parties.find(p=>p.party_id==="A").opening_refs.length===1&&r.financial_parties.find(p=>p.party_id==="A").movement_refs.length===1);
+  assert(r.advertisers.every(g=>g.opening_refs.length===0&&g.movement_refs.length===0));
+  assert(r.financial_parties.find(p=>p.party_id==="A").external_account_ids.join(",")==="X,Y");
+  x=fixture([a,b],["A","B"]);x.state.openings.O={id:"O",party_type:"ad_account",party_id:"B",currency:"SAR"};
+  r=inspectTikTokHistory(x);assert(r.advertisers[1].opening_refs.length===1&&r.advertisers[0].opening_refs.length===0&&!r.blockers.includes("shared_tiktok_party_funding_requires_reconciliation"));
+  const meta={...binding("META","Z"),platform:"meta"};
+  x=fixture([a,meta],["A"]);x.state.engine.obligations[k].party_id="META";
+  x.state.openings.O={id:"O",party_type:"ad_account",party_id:"META",currency:"SAR"};
+  r=inspectTikTokHistory(x);
+  assert(r.blockers.includes("tiktok_financial_party_cross_platform")&&r.financial_parties.find(p=>p.party_id==="META").opening_refs.length===0&&r.advertisers[0].opening_refs.length===0);
+  return 32;
 }
 
 export { inspectTikTokHistory, selfTest };
