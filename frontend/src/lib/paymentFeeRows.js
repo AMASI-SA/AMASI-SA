@@ -63,7 +63,10 @@ export function buildPaymentFeeRows(paymentBreakdown = [], { preserveUnknown = f
                 kind,
                 ordersCount: optionalNumber(child?.orders_count ?? group?.orders_count),
                 baseAmount: optionalNumber(child?.total_sales ?? group?.total_sales) ?? (preserveUnknown ? null : 0),
-                commissionPercent: optionalNumber(child?.commission_percent ?? group?.commission_percent),
+                // Dated ad-account policies can intentionally have no single rate.
+                // Do not borrow another account's portfolio-weighted percentage.
+                commissionPercent: optionalNumber(kind === "ad_bank_commission"
+                    ? child?.commission_percent : child?.commission_percent ?? group?.commission_percent),
                 fixedFee: optionalNumber(child?.fixed_fee ?? group?.fixed_fee),
                 vatPercent: optionalNumber(child?.vat_percent ?? group?.vat_percent),
                 vatAmount: optionalNumber(child?.vat_amount),
