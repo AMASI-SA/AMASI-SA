@@ -1,0 +1,69 @@
+{
+  "schema": "amasi_catalog_operator_review_v1",
+  "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
+  "observed_at_utc": "2026-11-30 19:14:36 UTC",
+  "repository": "AMASI-SA/AMASI-SA",
+  "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "intent_b": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+  "source_base_j": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+  "result": "GO_for_manual_operator_handoff_only",
+  "files": [
+    {
+      "path": "operators/catalog_2229.py",
+      "bytes": 32806,
+      "sha256": "a446f7347216b0f679bce9873ed178f27a912289bd18d5924f5791bd126c3b88"
+    },
+    {
+      "path": "operators/catalog_2229.sh",
+      "bytes": 237,
+      "sha256": "ef27803ae5610c17f5ba380f571ef021bd759c5ee60cc0980df713a6f107d3e4"
+    },
+    {
+      "path": "operators/test_catalog_2229.py",
+      "bytes": 22420,
+      "sha256": "142bd4d1d4bb531dc46b8b801ed526357fc92043397a06b52405f1c214813bbc"
+    }
+  ],
+  "validation": {
+    "command": "python3 -B -m unittest discover -s docs/operations/WHATSAPP-CATALOG-PAGING-20261130/operators -p test_catalog_2229.py -v",
+    "unique_tests": 25,
+    "skips": 0,
+    "author": {
+      "result": "PASS",
+      "seconds": 0.446
+    },
+    "independent_reviewer": {
+      "result": "PASS",
+      "seconds": 0.395
+    },
+    "python_ast": "PASS",
+    "bash_n": "PASS",
+    "root_file_digests_match": true,
+    "root_reviewed_original_guard_dependency_digests": true,
+    "independent_review_findings": [],
+    "not_added_to_119_catalog_test_total": true
+  },
+  "reviewed_guarantees": [
+    "Fixed A/B/J/M/tree/runtime/intent/guard/origin pins; real /app and clean tracked source.",
+    "Four actual generated-target backups outside /app before cleanup; regular bytes, modes, link text, absent targets, space, races and source/destination equality checks.",
+    "Full frontend/.release preservation; backend/.env is excluded from reading/hashing/copying/logging.",
+    "Only J-to-M fast-forward with no-overwrite-ignore; unrelated metadata preserved.",
+    "Original operation lock covers rehearsal and own prepare/prepublish; no nested public guard calls.",
+    "Full unchanged official three-probe verifier runs under original lock after exact saved-own-lease check.",
+    "A failed verify retains verification_pending and the same operator-supplied deployment ID/time; no duplicate publication.",
+    "No automatic publish/reset/clean/stash/abort/foreign-lease clear/rollback."
+  ],
+  "not_executed": {
+    "actual_shared_host_access": true,
+    "actual_backup": true,
+    "actual_rehearsal": true,
+    "actual_prepare": true,
+    "actual_prepublish": true,
+    "platform_publication": true,
+    "production_verify": true
+  },
+  "platform_success_evidence": "Must be a new actual Deployment Succeeded ID/time supplied by operator; helper records its origin and does not independently claim observing platform UI.",
+  "evidence_only": true,
+  "deployment_input": false
+}

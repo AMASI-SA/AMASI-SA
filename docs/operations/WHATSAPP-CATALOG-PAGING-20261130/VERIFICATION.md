@@ -16,18 +16,29 @@ and B `1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba`; tree
 squashed, amended or rewritten. See `OWNER_HOST_STATUS.json` and
 `MERGE_RECEIPT.json` for attribution and exact identities.
 
-Original postmerge PUSH CI is running on M: readiness46490121701,
-Security46490121711 and CodeQL46490121702. No retry or failed gate has been
-bypassed. Protected source has changed; Production runtime has not been changed
-by this task. No shared-host access/mutation, lease or publication occurred.
-The cloud browser still returns runtime unavailable, so a reviewed manual
-operator handoff is being prepared while CI finishes. All generated-state
-backup, actual rehearsal and own prepare/prepublish/publish/verify gates remain.
+All original postmerge PUSH CI is successful on exact M: [readiness46490121701](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701),
+[Security46490121711](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121711) and [CodeQL46490121702](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121702). All11 checks and3 workflows succeeded, attempt1,
+with zero pending, failed or skipped. Root independently read both original
+adapter logs (jobs142100839730 and142100839598), parsed their complete
+frontend_build, frontend_reproducibility and package_boundary objects and
+confirmed equality. Original artifact metadata is tied to M. See
+`POSTMERGE_CI.json` for exact checks, jobs, digests and scope. No retry or failed
+gate was bypassed. This does not claim the repository has no historical alerts.
+
+Protected source has changed; Production runtime has not been changed by this
+task. No shared-host access/mutation, lease or publication occurred. The cloud
+browser still returns runtime unavailable, so an independently reviewed manual
+operator handoff is ready after independent review. Its25 focused synthetic
+tests passed in both author and independent runs; AST and bash syntax checks
+also passed. These are25 unique operator tests, not50, and are separate from
+the119 catalog tests. Exact frozen file hashes and scope are in
+`OPERATOR_REVIEW.json`. All actual generated-state backup, rehearsal and own
+prepare/prepublish/publish/verify gates remain.
 
 This section supersedes older no-merge/prior-lease-blocker statements below.
 
 
-## Current release checkpoint — 30 November 2026, 18:43:16 UTC
+## Historical premerge checkpoint — 30 November 2026, 18:43:16 UTC
 
 **The frozen A/B candidate has passed CI and is ready for review. It is not merged or deployed.**
 Source A is `de23783f6b250bc6121e1139f6a895801f142acd`, intent-only B is

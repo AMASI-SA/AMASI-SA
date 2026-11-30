@@ -1,7 +1,7 @@
 {
   "schema": "amasi_catalog_release_preparation_v1",
   "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
-  "observed_at_utc": "2026-11-30T18:43:16Z",
+  "observed_at_utc": "2026-11-30 19:09:59 UTC",
   "evidence_only_branch": "codex/whatsapp-catalog-publish-evidence-20261130",
   "evidence_branch_is_release_input": false,
   "release_branch": "codex/whatsapp-catalog-paging-20261130",
@@ -204,7 +204,7 @@
     ],
     "not_a_database_backup": true
   },
-  "next_action": "Finish original exact-M postmerge CI. Prepare a reviewed evidence-only manual handoff because browser runtime is unavailable. Before any shared-host change, recheck actual guard inactive, exact remote/local pins and clean tracked source; preserve all generated/untracked state with verified backup. Run canonical adapter rehearsal and official checks, create own matching lease, prepublish immediately before one authorized platform publish. Observe new Deployment Succeeded then run original three-check guard verify and require active=false. Do not deploy this evidence branch.",
+  "next_action": "Original exact-M postmerge CI is complete. Independent review of the evidence-only operator handoff passed. Cloud browser is unavailable, so owner execution is required for the concrete actual-host steps. Before any shared-host change, recheck actual guard inactive, exact remote/local pins and clean tracked source; preserve all four generated targets and foreign files with verified backup. Run canonical adapter rehearsal and official checks, create own matching lease, prepublish immediately before one authorized platform publish. Observe new Deployment Succeeded then run original three-check guard verify and require active=false. Do not deploy this evidence branch.",
   "consumer_activation_in_this_task": false,
   "paired_live_model_image_acceptance_performed": false,
   "exact_b_catalog_ci": {
@@ -326,9 +326,49 @@
   "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
   "merged_at_utc": "2026-11-30T18:58:28Z",
   "postmerge_ci": {
-    "state": "in_progress",
+    "state": "success",
+    "observed_at_utc": "2026-11-30 19:09:59 UTC",
+    "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
     "readiness_run_id": 46490121701,
     "security_run_id": 46490121711,
-    "codeql_run_id": 46490121702
+    "codeql_run_id": 46490121702,
+    "check_total": 11,
+    "checks_success": 11,
+    "workflow_total": 3,
+    "workflows_success": 3,
+    "pending_failed_or_skipped": 0,
+    "original_host_job_ids": [
+      142100839730,
+      142100839598
+    ],
+    "complete_build_proof_objects_match": true,
+    "receipt_file": "POSTMERGE_CI.json",
+    "receipt_sha256": "0906af17c452698e94c187b2023420c66cf96786b9c3bf4486c2bd0789f4b070",
+    "is_production_evidence": false
+  },
+  "operator_handoff": {
+    "result": "GO_for_manual_operator_handoff_only",
+    "receipt_file": "OPERATOR_REVIEW.json",
+    "focused_synthetic_tests": 25,
+    "skips": 0,
+    "author_and_independent_reviewer_passed": true,
+    "is_actual_host_or_production_evidence": false,
+    "helper_files": [
+      {
+        "path": "operators/catalog_2229.py",
+        "bytes": 32806,
+        "sha256": "a446f7347216b0f679bce9873ed178f27a912289bd18d5924f5791bd126c3b88"
+      },
+      {
+        "path": "operators/catalog_2229.sh",
+        "bytes": 237,
+        "sha256": "ef27803ae5610c17f5ba380f571ef021bd759c5ee60cc0980df713a6f107d3e4"
+      },
+      {
+        "path": "operators/test_catalog_2229.py",
+        "bytes": 22420,
+        "sha256": "142bd4d1d4bb531dc46b8b801ed526357fc92043397a06b52405f1c214813bbc"
+      }
+    ]
   }
 }

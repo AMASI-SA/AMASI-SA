@@ -1,0 +1,308 @@
+{
+  "schema": "amasi_catalog_postmerge_ci_v1",
+  "observed_at_utc": "2026-11-30 19:09:59 UTC",
+  "repository": "AMASI-SA/AMASI-SA",
+  "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "intent_b": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+  "source_base_j": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+  "tree_m_equals_b": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+  "result": "success",
+  "total_checks": 11,
+  "total_runs": 3,
+  "conditional_skips": 0,
+  "incomplete_or_failed": 0,
+  "raw_push_api_used": true,
+  "checks": [
+    {
+      "id": 142102689983,
+      "name": "Emergent manual redeploy required",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T19:02:32Z",
+      "completed_at": "2026-11-30T19:02:34Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142102689983"
+    },
+    {
+      "id": 142100839730,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T19:00:38Z",
+      "completed_at": "2026-11-30T19:02:30Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100839730"
+    },
+    {
+      "id": 142100839598,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:59:46Z",
+      "completed_at": "2026-11-30T19:01:52Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100839598"
+    },
+    {
+      "id": 142100156649,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T18:58:48Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100156649"
+    },
+    {
+      "id": 142100156318,
+      "name": "Frontend build",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T18:59:37Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100156318"
+    },
+    {
+      "id": 142100156145,
+      "name": "Backend security contracts",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T18:59:50Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121711/job/142100156145"
+    },
+    {
+      "id": 142100155955,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:34Z",
+      "completed_at": "2026-11-30T18:58:49Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100155955"
+    },
+    {
+      "id": 142100155514,
+      "name": "CodeQL (python)",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T19:06:33Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121702/job/142100155514"
+    },
+    {
+      "id": 142100155421,
+      "name": "Backend preflight",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T18:58:51Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701/job/142100155421"
+    },
+    {
+      "id": 142100155405,
+      "name": "Frontend dependency and CSP checks",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:33Z",
+      "completed_at": "2026-11-30T19:02:05Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121711/job/142100155405"
+    },
+    {
+      "id": 142100154879,
+      "name": "CodeQL (javascript-typescript)",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T18:58:34Z",
+      "completed_at": "2026-11-30T19:01:14Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121702/job/142100154879"
+    }
+  ],
+  "runs": [
+    {
+      "id": 46490121711,
+      "name": "Security Gate",
+      "event": "push",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "updated_at": "2026-11-30T19:02:05Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121711"
+    },
+    {
+      "id": 46490121701,
+      "name": "Mezan Release Readiness",
+      "event": "push",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "updated_at": "2026-11-30T19:02:35Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121701"
+    },
+    {
+      "id": 46490121702,
+      "name": "CodeQL",
+      "event": "push",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "updated_at": "2026-11-30T19:06:34Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46490121702"
+    }
+  ],
+  "clean_clone_original_jobs": {
+    "host20": 142100839730,
+    "host24": 142100839598,
+    "root_read_original_decoded_logs": true,
+    "complete_frontend_build_objects_equal": true,
+    "complete_reproducibility_objects_equal": true,
+    "complete_package_boundary_objects_equal": true,
+    "toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22",
+      "vite": "8.2.4"
+    },
+    "package_boundary": {
+      "backend": {
+        "file_count": 1473,
+        "git_directory_present": false,
+        "health_verified": true,
+        "identity": {
+          "bytes": 536116,
+          "path": "release_identity.json",
+          "sha256": "bbada1c39b93420a6552eaef0456977a392108a5c89bb0dbadbb247fe6455863"
+        },
+        "isolated_verified": true,
+        "package_tree_sha256": "8be9b0cde5ffba918bb2f72daf9cad3088d90f9f603568a2bab594ddb589851c",
+        "runtime_root": "backend",
+        "sibling_frontend_present": false
+      },
+      "frontend": {
+        "artifact_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6",
+        "build_meta": {
+          "bytes": 594831,
+          "path": "build/build-meta.json",
+          "sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1"
+        },
+        "content_type_contract": "application/json",
+        "file_count": 1843,
+        "isolated_runtime_artifact_verified": true,
+        "package_tree_sha256": "86bbefd150c3059f70468246d9060ecc2552063755284fe049d480bd887f9676",
+        "runtime_root": "frontend",
+        "static_root": "frontend/build"
+      },
+      "kind": "mezan_release_package_boundary_proof_v1",
+      "release_id": "rg5-d00e42b7d769b7bbfe8393850b00686560604c5c4b953b4bb81336010697f6e8",
+      "schema_version": 1,
+      "source_git_sha": "de23783f6b250bc6121e1139f6a895801f142acd"
+    },
+    "frontend_reproducibility": {
+      "schema_version": 1,
+      "kind": "frontend_two_clean_builds_v1",
+      "git_sha": "de23783f6b250bc6121e1139f6a895801f142acd",
+      "source": {
+        "scope": "git_head_frontend_tree_v1",
+        "git_tree_oid": "95d4c83da97ccfeac4ebbc7dbee176933927d2c7",
+        "file_count": 1458,
+        "tree_sha256": "81a84c0303005148af47368e2472b19dea76a2afb3793f86cd2f1aa0edd827f0"
+      },
+      "toolchain": {
+        "node": "22.23.2",
+        "yarn": "1.22.22",
+        "vite": "8.2.4"
+      },
+      "environment": {
+        "mode": "production",
+        "effective": {
+          "NODE_ENV": "production",
+          "VITE_USER_NODE_ENV_present": false,
+          "VITE_prefixed_keys": []
+        },
+        "allowed_client_keys": [
+          "REACT_APP_BACKEND_URL"
+        ],
+        "values": {
+          "REACT_APP_BACKEND_URL": {
+            "present": true,
+            "sha256": "d2e055b74392bfdfcf1d64af1e88a91ab7029a49729a7ac53870bf48bfe4e5ff"
+          }
+        }
+      },
+      "passes": [
+        {
+          "ordinal": 1,
+          "build_meta": {
+            "path": "build-meta.json",
+            "bytes": 594831,
+            "sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1"
+          },
+          "artifact_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6"
+        },
+        {
+          "ordinal": 2,
+          "build_meta": {
+            "path": "build-meta.json",
+            "bytes": 594831,
+            "sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1"
+          },
+          "artifact_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6"
+        }
+      ],
+      "retained_pass": 2,
+      "proof_file": {
+        "path": "frontend/.release/reproducible-build.json",
+        "bytes": 1521,
+        "sha256": "ef08a23e6f23615221cc66d363f1c66abbb554640a2fee1940f6eea7e9b8b49e"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15411747440,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "expired": false,
+      "created_at": "2026-11-30T19:02:23Z",
+      "expires_at": "2026-12-14T19:02:21Z",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32"
+    },
+    {
+      "id": 15411707563,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "expired": false,
+      "created_at": "2026-11-30T19:02:25Z",
+      "expires_at": "2026-12-14T19:02:23Z",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32"
+    },
+    {
+      "id": 15411073628,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "expired": false,
+      "created_at": "2026-11-30T19:01:43Z",
+      "expires_at": "2026-12-14T19:01:43Z",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32"
+    },
+    {
+      "id": 15409809804,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "expired": false,
+      "created_at": "2026-11-30T19:01:42Z",
+      "expires_at": "2026-12-14T19:01:42Z",
+      "head_sha": "e4dd3b1604cc80908788a8294bb1fb4b74369f32"
+    }
+  ],
+  "codeql_scope": "Both original language jobs succeeded. No separate aggregate alert-count check is exposed for push. The previous PR gate on the identical tree reported no new alerts in changed code; no whole-repository clean claim.",
+  "production_deployed": false,
+  "shared_app_changed": false,
+  "lease_created": false,
+  "limitation": "CI and source verification only. Actual host generated-state backup, canonical rehearsal, owned prepare/prepublish, one authorized platform publication and original three-check verification remain."
+}

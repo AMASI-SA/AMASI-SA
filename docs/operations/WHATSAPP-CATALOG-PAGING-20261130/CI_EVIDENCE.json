@@ -331,9 +331,24 @@
     "is_production_or_shared_host_evidence": false
   },
   "postmerge_ci": {
-    "state": "in_progress",
+    "state": "success",
+    "observed_at_utc": "2026-11-30 19:09:59 UTC",
+    "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
     "readiness_run_id": 46490121701,
     "security_run_id": 46490121711,
-    "codeql_run_id": 46490121702
+    "codeql_run_id": 46490121702,
+    "check_total": 11,
+    "checks_success": 11,
+    "workflow_total": 3,
+    "workflows_success": 3,
+    "pending_failed_or_skipped": 0,
+    "original_host_job_ids": [
+      142100839730,
+      142100839598
+    ],
+    "complete_build_proof_objects_match": true,
+    "receipt_file": "POSTMERGE_CI.json",
+    "receipt_sha256": "0906af17c452698e94c187b2023420c66cf96786b9c3bf4486c2bd0789f4b070",
+    "is_production_evidence": false
   }
 }
