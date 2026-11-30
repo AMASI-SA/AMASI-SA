@@ -2539,7 +2539,9 @@ def make_dashboard_v2_router(
         payment_methods: str | None, shipping_companies: str | None,
         report_statuses: str | None, refresh: bool, demand_mode=False, request=None,
     ) -> dict[str, Any]:
-        from dashboard_card_builder import CARD_TTLS, prepare_dashboard_card, build_dashboard_card
+        from dashboard_card_builder import (
+            CARD_TTLS, prepare_dashboard_card, build_dashboard_card, _check_commission_revision,
+        )
         current = owner(user)
         binding = await prepare_dashboard_card(
             db, owner_id=current["id"], section=section, from_date=from_date, to_date=to_date,
@@ -2560,7 +2562,11 @@ def make_dashboard_v2_router(
                                               section=section, binding=binding, read_only=False)
 
         try:
-            return await snapshots.get(binding["key"], ttl_seconds=CARD_TTLS[section], build=build, refresh=refresh)
+            result = await snapshots.get(binding["key"], ttl_seconds=CARD_TTLS[section], build=build, refresh=refresh)
+            # A warm hit (or a joined build) can bypass the builder fence.
+            # Recheck after the awaited cache read before serving financial data.
+            await _check_commission_revision(db, current["id"], section, binding)
+            return result
         except DashboardSnapshotBusy as exc:
             raise HTTPException(status_code=503, detail={
                 "code": "resource_pressure", "retryable": True, "data_complete": False,
