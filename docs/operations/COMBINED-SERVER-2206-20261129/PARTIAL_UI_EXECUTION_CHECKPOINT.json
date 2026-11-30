@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "COMBINED-SERVER-2206-20261129",
+  "recorded_at_utc": "2026-11-30T02:26:56Z",
+  "purpose": "Evidence-only receipt for a limited private observation calculation; not release financial acceptance",
+  "candidate_source": "f7cf9227cebbfb8d17d38d88d5a38994b304272f",
+  "generic_tools_commit": "6cd1c862ce55bfb08ba85732ee214076f1dbe72f",
+  "driver_sha256": "f0485b40b9dac35fa98c991873cda8fbed994f08631cc49a48080f5a27f6a680",
+  "test_sha256": "b6144ceed3caf5b6292d5a6f24d1fb46f360e3cfc9c448ce485802bb9300a462",
+  "review": {
+    "author_focused_tests_passed": 4,
+    "independent_focused_tests_passed": 4,
+    "independent_verdict": "GO_FOR_OBSERVED_SUBSET_ONLY"
+  },
+  "actual_execution": {
+    "surface": "Salla Analytics Emergent Terminal2",
+    "exit_code": 0,
+    "stderr_empty": true,
+    "generic_downloads_hash_verified": true,
+    "explicit_capture_files_hash_bound": true,
+    "read_only_files": true,
+    "production_database_connected_by_runner": false,
+    "database_writes": false,
+    "merchant_report_retained_private": true
+  },
+  "result_contract": {
+    "partial": true,
+    "whole_week_complete": false,
+    "atomic_snapshot": false,
+    "bson_type_fidelity_verified": false,
+    "candidate_executed": false,
+    "independent_acceptance": false,
+    "order_payment_fees_computed": false,
+    "net_profit_computed": false
+  },
+  "privacy": {
+    "merchant_identifiers_included": false,
+    "merchant_counts_included": false,
+    "actual_amounts_included": false,
+    "credentials_included": false
+  },
+  "blocker": "Official manager selected-collection/query result remains the write-coordination schema rather than a trustworthy owned operational financial state. No accepted settlement authority or complete weekly candidate comparison is established.",
+  "release": {
+    "matching_B_created": false,
+    "protected_merge": false,
+    "own_lease": false,
+    "own_publication": false,
+    "production_changed_by_task": false
+  }
+}
