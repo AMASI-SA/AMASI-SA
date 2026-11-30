@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "LIVE_DB_PREFLIGHT_AND_OFFICIAL_VERIFY3_PASS_FINAL_MODE_ROLLOUT_PENDING",
-  "updated_at": "2026-11-30T00:22:59.644381+00:00",
+  "status": "FINAL_GUARD_PREPARED_SERIAL_LIVE_UPDATES_IN_PROGRESS",
+  "updated_at": "2026-11-30T00:31:23.074579+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -90,7 +90,7 @@
   "new_candidate": {
     "merged": true,
     "app_updated": true,
-    "lease_created": false,
+    "lease_created": true,
     "published": true,
     "live_flags_changed": true,
     "production_indexes_created": true,
@@ -218,7 +218,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Normal Live Secrets only: legacyOFF, attestedON/senderON, audit/preflight/setupOFF; independently read back all six fixed flags, do not touch Test/owner/HMAC. Fresh unchanged guard active prepare, immediately preceding prepublish, normal Publish changes. Capture transient explicit Deployment successful before it disappears; newer label required. Then unchanged official verify3/inactive plus new-boot active readiness. Native remains OFF until final gates pass.",
+  "next_safe_action": "Wait for current normal Live production update to finish. Under own active phase guard lease, set preflightOFF then auditOFF through normal Update and save, serializing each production update. Do not click Save again after a hidden-wait timeout: fresh dialog/UI state proves submission. Independently read back all six fixed flags; owner/HMAC/Test untouched. Then normal final full publication requires unchanged prepublish immediately before Publish changes, captured explicit success, official verify3/inactive/new-boot active readiness. Keep native OFF.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -469,7 +469,7 @@
     "owner": "WHATSAPP-ORDER-LOOKUP-154-20261129",
     "peer2222_explicit_release": true,
     "both_preflight_and_final_rollouts_reserved": true,
-    "own_guard_lease_prepared": false
+    "own_guard_lease_prepared": true
   },
   "own_preflight_prepare": {
     "task": "WA154-PR2223",
@@ -621,5 +621,61 @@
     "actual_status_active": false,
     "frontend_checked_request_count": 772
   },
-  "platform_completion_evidence_decision": "The first source rollout has exact runtime/critical/frontend/official verify3 and inactive plus successful finite DB preflight, but its transient explicit platform success was not observed. Retain this limitation rather than infer it from green finished/label. Continue the already separately required reversible final configuration publication; do not repeat the first source publication for a toast. Final publication must capture explicit success, then complete its own official verify3/inactive/new-boot active readiness before native activation or any irreversible operation."
+  "platform_completion_evidence_decision": "The first source rollout has exact runtime/critical/frontend/official verify3 and inactive plus successful finite DB preflight, but its transient explicit platform success was not observed. Retain this limitation rather than infer it from green finished/label. Continue the already separately required reversible final configuration publication; do not repeat the first source publication for a toast. Final publication must capture explicit success, then complete its own official verify3/inactive/new-boot active readiness before native activation or any irreversible operation.",
+  "own_active_prepare": {
+    "task": "WA154-PR2223",
+    "rollout": "active",
+    "operation": "prepare",
+    "actor": "codex-WHATSAPP-ORDERS-154-PR2223-active-20261130",
+    "started_at": "2026-11-30T00:27:01.334774+00:00",
+    "completed_at": "2026-11-30T00:27:04.239125+00:00",
+    "seconds": 2.904,
+    "exit": 0,
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "stdout": {
+      "name": "prepare.1795998421334757186.stdout.json",
+      "bytes": 697217,
+      "sha256": "c04a2fb14443c326d43b2cb7073f8cfbf92632c76c27de0c9ad929d53f4ee469"
+    },
+    "stderr": {
+      "name": "prepare.1795998421334757186.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepared_at": "2026-11-30T00:27:03.039260+00:00",
+    "critical_file_hashes": {
+      "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+      "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0"
+    },
+    "status": "PASS",
+    "actual_status_active": true
+  },
+  "live_edit_behavior": {
+    "observed_at": "2026-11-30T00:31:22.477242+00:00",
+    "existing_Live_Update_and_save_applies_directly_and_restarts_production": true,
+    "new_or_missing_Live_Save_changes_was_staged_before_first_publication": true,
+    "first_attested_flag_update_completed_before_final_prepare_due_to_previously_unobserved_UI_behavior": true,
+    "current_source_unchanged_and_native_stage_remains_off": true,
+    "remaining_Live_edits_halted_then_final_guard_prepared_before_sender_and_diagnostics_edits": true,
+    "sender_update_completed_UI_unlocked_then_setup_OFF_submitted": true,
+    "preflight_OFF_and_audit_OFF_pending": true,
+    "Test_owner_HMAC_untouched": true,
+    "full_final_prepublish_publication_explicit_success_verify3_still_required": true
+  },
+  "final_live_flags": {
+    "legacy_off_unchanged": true,
+    "attested_on_save_applied": true,
+    "sender_on_save_applied_UI_unlocked": true,
+    "setup_off_save_submitted_UI_updating": true,
+    "preflight_off_pending": true,
+    "audit_off_pending": true,
+    "six_independent_copy_readbacks_pending": true,
+    "native_stage_enabled": false
+  }
 }

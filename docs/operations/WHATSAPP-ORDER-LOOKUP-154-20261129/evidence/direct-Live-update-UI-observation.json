@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-11-30T00:31:22.477242+00:00",
+  "existing_Live_Update_and_save_applies_directly_and_restarts_production": true,
+  "new_or_missing_Live_Save_changes_was_staged_before_first_publication": true,
+  "first_attested_flag_update_completed_before_final_prepare_due_to_previously_unobserved_UI_behavior": true,
+  "current_source_unchanged_and_native_stage_remains_off": true,
+  "remaining_Live_edits_halted_then_final_guard_prepared_before_sender_and_diagnostics_edits": true,
+  "sender_update_completed_UI_unlocked_then_setup_OFF_submitted": true,
+  "preflight_OFF_and_audit_OFF_pending": true,
+  "Test_owner_HMAC_untouched": true,
+  "full_final_prepublish_publication_explicit_success_verify3_still_required": true
+}
