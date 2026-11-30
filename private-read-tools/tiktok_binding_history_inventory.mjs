@@ -7,6 +7,13 @@ function inspectTikTokHistory(input) {
   const record = x => x !== null && typeof x === "object" && !Array.isArray(x);
   const id = x => typeof x === "string" && x.length > 0 && x === x.trim();
   const date = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
+  const currency = x => typeof x==="string" && /^[A-Z]{3}$/.test(x);
+  const zone = x => { if(!id(x))return false;try{new Intl.DateTimeFormat("en",{timeZone:x});return true;}catch{return false;} };
+  const instant = x => typeof x==="string" && /T.*(?:Z|[+-]\d{2}:\d{2})$/.test(x) && Number.isFinite(Date.parse(x));
+  const positiveRate = x => (typeof x==="string" || typeof x==="number") && /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(String(x)) && Number.isFinite(Number(x)) && Number(x)>0;
+  const nonempty = x => record(x)?Object.keys(x).length>0:Array.isArray(x)?x.length>0:!!x;
+  const stable = x => Array.isArray(x)?x.map(stable):record(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+  const fxFields = ["fx_rate","fx_source","fx_at","fx_date","fx_snapshot_id","fx_evidence"];
   const active = b => !["inactive","archived","deleted","hidden","suspended"].includes(b.status) && b.active !== false && b.is_active !== false && !["archived","deleted","is_archived","is_deleted"].some(k=>b[k]);
   const fail = code => { throw new Error(code); };
   // Engine money fields are persisted as nonnegative decimal strings with two places.
@@ -88,8 +95,19 @@ function inspectTikTokHistory(input) {
     }
     if(!valid || total!==markerAmount) blockers.add("saved_tiktok_day_amount_unproved");
     if(new Set(parts.map(p=>p.currency)).size>1) blockers.add("saved_tiktok_part_currency_conflict");
+    // Preserve the historical currency, native day zone and FX basis as saved;
+    // never infer a closed day's conversion from today's connected account.
+    if(!zone(marker.timezone) || parts.some(p=>!currency(p.currency) || p.original_currency!==p.currency || p.timezone!==marker.timezone))
+      blockers.add("saved_tiktok_native_identity_unproved");
+    const foreign=parts.filter(p=>currency(p.currency)&&p.currency!=="SAR");
+    if(foreign.some(p=>!positiveRate(p.fx_rate) || !id(p.fx_source) || !id(p.fx_snapshot_id) ||
+        !nonempty(p.fx_evidence) || p.fx_date!==m[2] || !instant(p.fx_at) ||
+        !instant(marker.observed_at) || Date.parse(p.fx_at)>Date.parse(marker.observed_at) || cents(p.sar_amount)===null))
+      blockers.add("saved_tiktok_fx_basis_unproved");
+    const fxVectors=new Set(foreign.map(p=>JSON.stringify(stable(Object.fromEntries(fxFields.map(k=>[k,p[k]??null]))))));
+    if(fxVectors.size>1) blockers.add("saved_tiktok_fx_basis_conflict");
     const day = g.days.get(m[2]) || [];
-    day.push({binding_id:b._id,ad_day_id:key,closed:marker.closed===true,parts:parts.map(p=>({party_id:p.party_id,currency:p.currency,confirmed:p.confirmed??null,expected:p.expected??null,sar_amount:p.sar_amount??null,fx_snapshot_id:p.fx_snapshot_id??null,funding_type:p.funding_type??null}))});
+    day.push({binding_id:b._id,ad_day_id:key,closed:marker.closed===true,timezone:marker.timezone??null,parts:parts.map(p=>({party_id:p.party_id,currency:p.currency,original_currency:p.original_currency??null,timezone:p.timezone??null,confirmed:p.confirmed??null,expected:p.expected??null,sar_amount:p.sar_amount??null,fx_snapshot_id:p.fx_snapshot_id??null,funding_type:p.funding_type??null}))});
     g.days.set(m[2],day);
   }
   // A consolidated financial party can be linked to several advertisers. Party-level
@@ -142,7 +160,7 @@ function selfTest() {
   const binding=(key,external,enabled=true)=>({_id:key,user_id:"synthetic-owner",platform:"tiktok",platform_account_id:external,integration_account_id:"i-"+key,confirmed_by:"synthetic-owner",confirmed_at:"2026-11-01T00:00:00Z",active:enabled,funding_mode:"postpaid"});
   const account=b=>({user_id:b.user_id,mezan_integration_account_id:b.integration_account_id,provider:"tiktok_ads",external_account_id:b.platform_account_id,currency:"SAR",timezone:"Asia/Riyadh",connection_status:"connected"});
   const fixture=(bs, keys)=>{const state={owner_id:"synthetic-owner",revision:1,status:"active",engine:{ad_days:{},obligations:{}},openings:{},movements:[]};
-    for(const k of keys){const day="2026-11-23",key="advertising:"+k+":"+day;state.engine.ad_days[key]={closed:true,funding_type:"postpaid",amount:"100.00"};state.engine.obligations[key]={ad_day_id:key,business_date:day,party_type:"ad_account",party_id:k,currency:"SAR",confirmed:"100.00",expected:"0.00",funding_type:"postpaid"};}
+    for(const k of keys){const day="2026-11-23",key="advertising:"+k+":"+day;state.engine.ad_days[key]={closed:true,funding_type:"postpaid",amount:"100.00",timezone:"Asia/Riyadh",observed_at:"2026-11-24T03:00:00Z"};state.engine.obligations[key]={ad_day_id:key,business_date:day,party_type:"ad_account",party_id:k,currency:"SAR",original_currency:"SAR",timezone:"Asia/Riyadh",confirmed:"100.00",expected:"0.00",funding_type:"postpaid"};}
     return {owner:state.owner_id,state,bindings:bs,accounts:bs.map(account),complete:true};};
   const a=binding("A","X"), b=binding("B","Y"), old=binding("OLD","X",false);
   let x=fixture([a,b],["A","B"]), before=JSON.stringify(x), r=inspectTikTokHistory(x);
@@ -190,7 +208,18 @@ function selfTest() {
   x.state.openings.O={id:"O",party_type:"ad_account",party_id:"META",currency:"SAR"};
   r=inspectTikTokHistory(x);
   assert(r.blockers.includes("tiktok_financial_party_cross_platform")&&r.financial_parties.find(p=>p.party_id==="META").opening_refs.length===0&&r.advertisers[0].opening_refs.length===0);
-  return 32;
+  const foreignFixture=()=>{const q=fixture([a],[ "A" ]);Object.assign(q.state.engine.obligations[k],{currency:"USD",original_currency:"USD",fx_rate:"3.75",fx_source:"synthetic",fx_at:"2026-11-23T03:00:00Z",fx_date:"2026-11-23",fx_snapshot_id:"synthetic-fx",fx_evidence:{approved:true},sar_amount:"375.00"});return q;};
+  x=foreignFixture();r=inspectTikTokHistory(x);assert(r.blockers.length===0); // historical USD preserved despite today's SAR connection
+  x=foreignFixture();delete x.state.engine.obligations[k].sar_amount;r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_unproved"));
+  x=foreignFixture();x.state.engine.obligations[k].fx_date="2026-11-24";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_unproved"));
+  x=foreignFixture();x.state.engine.obligations[k].fx_at="2026-11-25T00:00:00Z";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_unproved"));
+  x=foreignFixture();x.state.engine.obligations[k].fx_evidence={};r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_unproved"));
+  x=foreignFixture();x.state.engine.obligations[k].original_currency="SAR";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_native_identity_unproved"));
+  x=foreignFixture();x.state.engine.obligations[k].timezone="America/Los_Angeles";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_native_identity_unproved"));
+  x=foreignFixture();x.state.engine.ad_days[k].funding_type="hybrid";const fxp=x.state.engine.obligations[k];delete x.state.engine.obligations[k];x.state.engine.obligations[k+":wallet"]={...fxp,funding_type:"prepaid",confirmed:"40.00",sar_amount:"150.00"};x.state.engine.obligations[k+":credit"]={...fxp,funding_type:"postpaid",confirmed:"60.00",sar_amount:"225.00"};r=inspectTikTokHistory(x);assert(r.blockers.length===0);
+  x.state.engine.obligations[k+":credit"].fx_snapshot_id="different";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_conflict"));
+  x=foreignFixture();x.state.engine.obligations[k].fx_rate="0";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_fx_basis_unproved"));
+  return 42;
 }
 
 export { inspectTikTokHistory, selfTest };
