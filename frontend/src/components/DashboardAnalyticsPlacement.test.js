@@ -108,7 +108,12 @@ test("the advanced dashboard retains governed date refresh and latest-snapshot b
     expect(advancedDashboardSource).toContain(
         "const visibleData = dataKey === filterKey ? data : null",
     );
-    expect(advancedDashboardSource).toContain("<ProfitCard data={visibleData}");
+    // Retention is still synchronously scoped, and keeps data with its own spend.
+    expect(advancedDashboardSource).toContain("executiveRead.key === filterKey ? executiveRead : null");
+    expect(advancedDashboardSource).toContain("const profitData = retainedExecutive?.data || visibleData");
+    expect(advancedDashboardSource).toContain("const profitPlatformSpend = retainedExecutive ? retainedExecutive.platformSpend : visiblePlatformSpend");
+    expect(advancedDashboardSource).toContain("<ProfitCard data={profitData}");
+    expect(advancedDashboardSource).toContain("platformSpend={profitPlatformSpend}");
     expect(advancedDashboardSource).toContain("isLatest(requestSequence)");
     expect(advancedDashboardSource).not.toContain("setData(null)");
     expect(advancedDashboardSource).toContain("requestSequenceRef");

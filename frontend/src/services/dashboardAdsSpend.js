@@ -28,6 +28,18 @@ export function googleKnownIncompleteAmount(evidence) {
         && known !== null && known > 0 ? known : null;
 }
 
+// Native TikTok can prove a positive subset without covering every account/day.
+// This is display evidence only; no full spend, profit or ratio uses this value.
+export function tiktokKnownIncompleteAmount(evidence) {
+    const known = knownAmount(evidence?.known_total_sar);
+    const fullCoverageUnknown = [evidence?.amount_complete, evidence?.coverage_complete]
+        .every((flag) => flag === undefined || flag === false);
+    return evidence?.connected === true && evidence?.full_total_explicitly_unknown === true
+        && evidence?.total_sar === null && evidence?.daily_source === "native_account_facts"
+        && evidence?.data_quality === "incomplete" && evidence?.amount_available === false
+        && fullCoverageUnknown && known !== null && known > 0 ? known : null;
+}
+
 // Both dashboard cards display this saved subtotal. It never supplies a full
 // expense, profit, CPA or ROAS, and must belong to the selected period.
 export function dashboardSpendPeriodMatches(snapshot, { fromDate, toDate } = {}) {
@@ -125,7 +137,7 @@ function normalizePoint(point = {}, hourly = false) {
     };
 }
 
-function normalizeProvider(provider, value = {}) {
+function normalizeProvider(provider, value = {}, providerTotal) {
     const row = value && typeof value === "object" ? value : {};
     return {
         provider,
@@ -162,6 +174,20 @@ function normalizeProvider(provider, value = {}) {
             account_count: accountCount(row.account_count),
             observed_days: accountCount(row.observed_days),
             requested_days: accountCount(row.requested_days),
+            reason_codes: Array.isArray(row.reason_codes)
+                ? row.reason_codes.filter((code) => typeof code === "string").slice(0, 20)
+                : [],
+        } : {}),
+        ...(provider === "tiktok" ? {
+            daily_source: typeof row.daily_source === "string" ? row.daily_source : null,
+            amount_available: typeof row.amount_available === "boolean" ? row.amount_available : null,
+            known_total_sar: knownAmount(row.known_total_sar),
+            // Preserve raw explicit-null evidence through generic normalization.
+            // An omitted/malformed full value must not authorize a partial label.
+            full_total_explicitly_unknown: providerTotal === null && row.total_sar === null,
+            ...Object.fromEntries(["amount_complete", "coverage_complete"]
+                .filter((key) => Object.prototype.hasOwnProperty.call(row, key))
+                .map((key) => [key, typeof row[key] === "boolean" ? row[key] : null])),
             reason_codes: Array.isArray(row.reason_codes)
                 ? row.reason_codes.filter((code) => typeof code === "string").slice(0, 20)
                 : [],
@@ -246,7 +272,7 @@ export function normalizeDashboardAdsSpend(payload = {}) {
     const providers = Object.fromEntries(
         DASHBOARD_ADS_PROVIDERS.map((provider) => [
             provider,
-            normalizeProvider(provider, value?.providers?.[provider]),
+            normalizeProvider(provider, value?.providers?.[provider], value?.provider_totals_sar?.[provider]),
         ]),
     );
     if (Array.isArray(value?.providers?.snapchat?.accounts)) {

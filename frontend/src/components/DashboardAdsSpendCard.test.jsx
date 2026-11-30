@@ -347,6 +347,117 @@ test("complete Google zero uses the ordinary numeric path despite stale known me
     expect(google.textContent).not.toContain("96.48");
 });
 
+function tiktokPartialCard({ state = {}, snapshot = {}, fromDate = "2026-11-30", toDate = fromDate } = {}) {
+    const data = normalizeDashboardAdsSpend({
+        date_from: "2026-11-30", date_to: "2026-11-30", timezone: "Asia/Riyadh",
+        total_sar: null, known_total_sar: 100,
+        provider_totals_sar: { snapchat: 20, meta: 30, google: 40, tiktok: null },
+        providers: { tiktok: {
+            connected: true, connection_status: "connected", total_sar: null,
+            daily_source: "native_account_facts", data_quality: "incomplete",
+            amount_available: false, known_total_sar: 10,
+            daily_available: false, hourly_available: true, hourly_source: "provider_native",
+            reason_codes: ["tiktok_saved_account_days_incomplete"], ...state,
+        } },
+        daily_spend: [{ date: "2026-11-30", tiktok: null }],
+        hourly_spend: [{ date: "2026-11-30", hour_index: 12, hour: "12:00", tiktok: 10 }],
+        spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+        ...snapshot,
+    });
+    const before = JSON.parse(JSON.stringify(data));
+    const host = document.createElement("div");
+    host.innerHTML = renderToStaticMarkup(<DashboardAdsSpendCardContent data={data}
+        fromDate={fromDate} toDate={toDate} />);
+    expect(data).toEqual(before);
+    return { data, host, tiktok: host.querySelector('[data-testid="dashboard-ads-provider-tiktok"]') };
+}
+
+test("shows certified positive TikTok partial spend alongside its hourly point without completing provider or portfolio totals", () => {
+    const { data, host, tiktok } = tiktokPartialCard();
+    expect(tiktok.textContent).toContain("المتاح 10.00 ر.س · غير مكتمل");
+    expect(tiktok.textContent).not.toContain("لا بيانات");
+    expect(host.querySelector('[data-testid="dashboard-ads-spend-total"]').textContent)
+        .toBe("غير مكتمل، المتاح 100.00 ر.س");
+    expect(data.provider_totals_sar.tiktok).toBeNull();
+    expect(data.providers.tiktok.total_sar).toBeNull();
+    expect(data.total_sar).toBeNull();
+    expect(data.spend_quality.amount_available).toBe(false);
+    expect(data.daily_spend[0].tiktok).toBeNull();
+    expect(data.hourly_spend[0].tiktok).toBe(10);
+    expect(host.textContent).toContain("line:تيك توك");
+});
+
+test.each([0, null, undefined, false, true, "", " ", -1, NaN, Infinity, {}, []])(
+    "TikTok partial row rejects unknown or malformed known amount %p without using its hourly point", (known_total_sar) => {
+        const { data, tiktok } = tiktokPartialCard({ state: { known_total_sar } });
+        expect(tiktok.textContent).not.toContain("المتاح");
+        expect(tiktok.textContent).toContain("لا بيانات");
+        expect(tiktok.textContent).not.toContain("0.00 ر.س");
+        expect(data.hourly_spend[0].tiktok).toBe(10);
+        expect(data.provider_totals_sar.tiktok).toBeNull();
+    },
+);
+
+test.each([
+    { connected: false }, { connected: "true" },
+    { daily_source: undefined }, { daily_source: "make_daily_total_marker" },
+    { data_quality: undefined }, { data_quality: "complete" },
+    { amount_available: undefined }, { amount_available: null },
+    { amount_available: true }, { amount_available: "false" },
+    { amount_complete: true }, { amount_complete: null }, { amount_complete: "false" },
+    { coverage_complete: true }, { coverage_complete: null }, { coverage_complete: "false" },
+])("TikTok partial row requires compatible native source and coverage evidence %p", (state) => {
+    const { data, tiktok } = tiktokPartialCard({ state });
+    expect(tiktok.textContent).not.toContain("المتاح");
+    expect(data.provider_totals_sar.tiktok).toBeNull();
+    expect(data.total_sar).toBeNull();
+});
+
+test.each([undefined, "invalid", false, -1, Infinity])(
+    "TikTok partial row rejects a non-null raw provider total %p after normalization", (total_sar) => {
+        const { data, tiktok } = tiktokPartialCard({ state: {
+            total_sar, full_total_explicitly_unknown: true,
+        } });
+        expect(data.providers.tiktok.full_total_explicitly_unknown).toBe(false);
+        expect(tiktok.textContent).not.toContain("المتاح");
+    },
+);
+
+test.each([undefined, "invalid", false, -1, Infinity])(
+    "TikTok partial row rejects a non-null raw portfolio provider total %p after normalization", (total) => {
+        const { data, tiktok } = tiktokPartialCard({ snapshot: {
+            provider_totals_sar: { tiktok: total },
+        } });
+        expect(data.providers.tiktok.full_total_explicitly_unknown).toBe(false);
+        expect(tiktok.textContent).not.toContain("المتاح");
+    },
+);
+
+test.each([
+    { fromDate: "2026-11-29" }, { toDate: "2026-12-01" },
+    { fromDate: null, toDate: null },
+    { snapshot: { date_from: undefined } }, { snapshot: { date_to: undefined } },
+    { snapshot: { date_from: "2026-11-29" } },
+    { snapshot: { date_to: "2026-12-01" } },
+])("TikTok partial row requires evidence for the selected period %p", (options) => {
+    const { tiktok } = tiktokPartialCard(options);
+    expect(tiktok.textContent).not.toContain("المتاح");
+    expect(tiktok.textContent).not.toContain("10.00 ر.س");
+});
+
+test("complete TikTok zero remains numeric despite stale partial metadata", () => {
+    const { data, tiktok } = tiktokPartialCard({
+        state: { total_sar: 0, amount_available: true, amount_complete: true,
+            coverage_complete: true, data_quality: "complete" },
+        snapshot: { provider_totals_sar: { tiktok: 0 } },
+    });
+    expect(tiktok.textContent).toContain("0.00 ر.س");
+    expect(tiktok.textContent).not.toContain("المتاح");
+    expect(tiktok.textContent).not.toContain("10.00 ر.س");
+    expect(data.providers.tiktok.known_total_sar).toBe(10);
+    expect(data.provider_totals_sar.tiktok).toBe(0);
+});
+
 test("available portfolio total uses the saved subtotal once across all providers", () => {
     // Synthetic accounts: two Snapchat amounts plus Meta, TikTok and known Google.
     expect((1100.11 + 44.44 + 222.22 + 33.33 + 5.55).toFixed(2)).toBe("1405.65");
