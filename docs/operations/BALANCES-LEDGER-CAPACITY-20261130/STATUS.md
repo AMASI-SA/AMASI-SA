@@ -2,6 +2,23 @@
 
 Status: WIP regression checkpoint, not a release candidate.
 
+## Core overflow prototype (not integrated for publication)
+
+An immutable owner/path-scoped BSON page tree now passes all six overflow
+roundtrips and twelve existing snapshot codec checks: 18 passed, exit 0,
+3.77 seconds. Small legacy states keep their original representation. The
+prototype stages hash-bound pages before the existing revision CAS, keeps
+bounded leaf/index documents, validates ordered complete reads, and uses a
+new packet version to fail closed in an old financial reader.
+
+This is deliberately WIP. Narrow financial readers, the driver transaction
+writer, cross-owner legacy movement claims, real Mongo interrupted/concurrent
+commit evidence, corruption/cancellation tests and affected CI remain required.
+Do not merge or publish this checkpoint. No existing stored state has been
+converted. The actual remote status command is still awaiting its response;
+another release operation may hold its operation lock. No lease was cleared
+or borrowed, and no shared source was changed.
+
 Repository: AMASI-SA/AMASI-SA. Branch: codex/balances-ledger-capacity-20261130.
 Reviewed base: a067cdbc09dea7bc4d87e4446635d2e04df304da.
 User explicitly authorized root repair, merge and publication, preserving financial history.

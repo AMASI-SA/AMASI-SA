@@ -222,6 +222,8 @@ async def unpack(db, owner, state):
     _checkpoint()
     if state.get("owner_id") != owner:
         raise ArchiveError("financial snapshot owner mismatch")
+    from operational_state_pages import hydrate
+    state = await hydrate(db, owner, state)
     # Ordinary small inline states need no thread. Packed states still undergo
     # the exact owner, hash, length and marker validation before being exposed.
     if SNAPSHOT in state or ISSUES in state:
@@ -282,7 +284,7 @@ def batches(events):
         yield batch
 
 
-def prepare(owner, raw, before, after, limit):
+def _prepare_inline(owner, raw, before, after, limit):
     """Build a storage plan without touching Mongo, including on overflow."""
     _checkpoint()
     previous = raw.get(MARKER)
@@ -322,6 +324,16 @@ def prepare(owner, raw, before, after, limit):
     return compact, pending
 
 
+def prepare(owner, raw, before, after, limit):
+    from operational_state_pages import PAGED, prepare as prepare_pages
+    if PAGED in raw:
+        return prepare_pages(owner, raw, before, after, limit)
+    try:
+        return _prepare_inline(owner, raw, before, after, limit)
+    except CapacityError:
+        return prepare_pages(owner, raw, before, after, limit)
+
+
 async def stage_pages(db, pages):
     if not pages:
         return
@@ -329,6 +341,10 @@ async def stage_pages(db, pages):
     collection = db[AUDIT_PAGES].with_options(write_concern=WriteConcern("majority"),
                                               read_concern=ReadConcern("majority"))
     for doc in pages:
+        from operational_state_pages import is_page, validate_document
+        paged = is_page(doc)
+        if paged:
+            validate_document(doc, doc["owner_id"], doc["path"])
         try:
             await collection.insert_one(doc)
         except DuplicateKeyError:
@@ -336,4 +352,9 @@ async def stage_pages(db, pages):
             # immutable prefix. Never publish a reference to different bytes.
             owner, key = doc["owner_id"], doc["_id"]
             existing = await collection.find_one({"_id": key, "owner_id": owner})
-            validated_events(existing, owner, doc["start"], {"id": key, "count": len(doc["events"])})
+            if paged:
+                validate_document(existing, owner, doc["path"])
+                if BSON.encode(existing) != BSON.encode(doc):
+                    raise ArchiveError("immutable state page conflict")
+            else:
+                validated_events(existing, owner, doc["start"], {"id": key, "count": len(doc["events"])})
