@@ -1,6 +1,6 @@
 # Verification — semantic catalog candidate producer
 
-## Current revision: focused Linux and real-Mongo gates passed
+## Previously verified semantic source: focused Linux and real-Mongo gates passed
 
 This revision adds `search_candidates` without requiring a matching category name or fixed product-type dictionary. It does not run a language/vision model or send WhatsApp messages. Source-order, sales-only and proven chronological ordering are explicit, separate contracts.
 
@@ -79,3 +79,35 @@ Source `16f89b7ce9856fb5d6eb01ca56b473df2bd46b21`, tree `271ebf12305fb9a8a0a05e9
 - [Shared order-stage boundary workflow](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358192) also passed for the same source. Decoded job logs show 20 tests and three tests passing; these overlapping checks are not added to the unique 117 catalog/storage total.
 
 The subsequent evidence-only checkpoint changes only documentation; tested runtime, test and workflow bytes remain unchanged. This remains a Draft, not merge/release approval. Live producer/consumer, vision and WhatsApp delivery acceptance are still absent.
+
+
+## Prepublication cursor validation — 30 November 2026
+
+Fresh premerge inspection of evidence head `da23f37e341a7d9bfc9f1d51651731f7071f9df4`
+found CodeQL alert98 on the cursor decoder, while the focused catalog/Mongo and
+order checks passed. The fix replaces the base64url regex with a fixed ASCII
+alphabet membership pass and enforces the1024-character segment limit at the
+decoder boundary itself. Strict base64 validation, canonical re-encoding,
+signature verification, owner/scope binding and public errors are retained.
+No CodeQL rule or gate is disabled.
+
+Two new regression tests cover oversized repeated dash/underscore segments,
+invalid alphabets/padding/Unicode, canonical boundary values and noncanonical
+encoding. The pre-fix negative test reached the decoder for1028-character
+segments; the fixed version rejects them before decoding. Root independently
+ran `python3 -B scripts/verify_whatsapp_catalog.py`: **113 tests passed, zero
+skips, exit0,0.959s**. The author independently obtained113/113 in0.947s.
+`git diff --check` passed. Fresh CodeQL and exact-source Linux/Mongo/release CI
+remain required; no closed-alert or publish result is claimed here.
+
+Production advanced to reviewed dashboard merge
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c` via PR2230. Its latest
+[owner-terminal receipt](https://github.com/AMASI-SA/AMASI-SA/issues/2230#issuecomment-7286229110)
+reports successful prepare/prepublish and an active matching lease, without a
+later closing verification receipt. This task preserves that publication
+window and will integrate the newer source only on its own task branch while
+preparing the next release. The cloud browser returned `Browser runtime
+unavailable`; no shared `/app` read/write, lease creation, protected merge or
+publication was performed. User authorization to merge and publish is already
+present; fresh inactive-lease evidence is still necessary before the shared
+release steps.
