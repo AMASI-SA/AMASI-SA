@@ -9,6 +9,9 @@ function inspectTikTokHistory(input) {
   const date = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
   const active = b => !["inactive","archived","deleted","hidden","suspended"].includes(b.status) && b.active !== false && b.is_active !== false && !["archived","deleted","is_archived","is_deleted"].some(k=>b[k]);
   const fail = code => { throw new Error(code); };
+  // Engine money fields are persisted as nonnegative decimal strings with two places.
+  // Never coerce a missing value to zero or sum binary floats.
+  const cents = x => typeof x==="string" && /^\d+\.\d{2}$/.test(x) ? BigInt(x.replace(".","")) : null;
   if (!record(input) || !id(input.owner) || !record(input.state) || input.state.owner_id !== input.owner ||
       !Number.isInteger(input.state.revision) || input.state.status !== "active" ||
       !record(input.state.engine) || !record(input.state.engine.ad_days) || !record(input.state.engine.obligations) ||
@@ -18,6 +21,7 @@ function inspectTikTokHistory(input) {
   // Require a complete, owner-verified, normalized read; this is not a capture tool.
   if (input.complete !== true) fail("input_completeness_unproved");
   const byId = new Map(), groups = new Map(), blockers = new Set();
+  for (const a of accounts) if (!record(a) || a.user_id!==owner) fail("account_owner_invalid");
   for (const b of bindings) {
     if (!record(b) || b.user_id !== owner || !id(b._id) || !id(b.platform)) fail("binding_owner_or_identity_invalid");
     if (byId.has(b._id)) fail("duplicate_binding_identity");
@@ -35,17 +39,21 @@ function inspectTikTokHistory(input) {
       funding_policy:b.funding_policy??null,confirmed_at:b.confirmed_at});
     groups.set(b.platform_account_id,g);
   }
-  for (const a of accounts) if (!record(a) || a.user_id!==owner) fail("account_owner_invalid");
   // Index live advertising parts independently of the day marker. An orphan must never disappear from inventory.
   const indexedParts = new Map();
   for (const [partKey,p] of Object.entries(state.engine.obligations)) {
-    if (!record(p) || p.superseded || p.derived_credit) continue;
+    if (!record(p)) { if (partKey.startsWith("advertising:")) blockers.add("saved_ad_part_identity_invalid"); continue; }
+    if (p.derived_credit) continue;
     if (p.kind!=="advertising" && !partKey.startsWith("advertising:")) continue;
     const m=/^advertising:(.+):(\d{4}-\d{2}-\d{2})(?::(wallet|credit))?$/.exec(partKey);
     if (!m || !date(m[2])) { blockers.add("saved_ad_part_identity_invalid"); continue; }
     const b=byId.get(m[1]);
     if (!b) { blockers.add("saved_ad_part_binding_unresolved"); continue; }
     if (b.platform!=="tiktok") continue;
+    if (p.superseded) {
+      if (cents(p.confirmed)!==0n || cents(p.expected)!==0n) blockers.add("superseded_tiktok_part_nonzero_or_unproved");
+      continue;
+    }
     const key="advertising:"+m[1]+":"+m[2];
     if (!Object.hasOwn(state.engine.ad_days,key)) blockers.add("orphan_tiktok_obligation");
     const rows=indexedParts.get(key)||[];
@@ -67,6 +75,19 @@ function inspectTikTokHistory(input) {
     if (!["prepaid","postpaid","hybrid"].includes(marker.funding_type) ||
         (split ? keys.size!==2 || !keys.has(key+":wallet") || !keys.has(key+":credit") : keys.size!==1 || !keys.has(key))) blockers.add("saved_tiktok_part_topology_unproved");
     if (!parts.length || parts.some(p=>p.ad_day_id!==key || p.business_date!==m[2] || p.party_type!=="ad_account" || !id(p.party_id) || !id(p.currency))) blockers.add("saved_tiktok_parts_unproved");
+    // Validate the saved day marker against its actual active parts. This is
+    // internal consistency only, not proof of the original external spend.
+    const markerAmount=cents(marker.amount);
+    const typesOK=entries.every(([k,p])=>p.funding_type===(split ? (k.endsWith(":wallet")?"prepaid":"postpaid") : (marker.funding_policy==="wallet_first"?"wallet_first":marker.funding_type)));
+    if (!typesOK || (marker.funding_policy==="wallet_first" && marker.funding_type!=="hybrid")) blockers.add("saved_tiktok_funding_side_unproved");
+    let total=0n, valid=markerAmount!==null && typeof marker.closed==="boolean" && parts.length>0;
+    for(const p of parts) {
+      const confirmed=cents(p.confirmed), expected=cents(p.expected);
+      if(confirmed===null || expected===null || (marker.closed===true ? expected!==0n : confirmed!==0n)) valid=false;
+      else total+=marker.closed===true?confirmed:expected;
+    }
+    if(!valid || total!==markerAmount) blockers.add("saved_tiktok_day_amount_unproved");
+    if(new Set(parts.map(p=>p.currency)).size>1) blockers.add("saved_tiktok_part_currency_conflict");
     const day = g.days.get(m[2]) || [];
     day.push({binding_id:b._id,ad_day_id:key,closed:marker.closed===true,parts:parts.map(p=>({party_id:p.party_id,currency:p.currency,confirmed:p.confirmed??null,expected:p.expected??null,sar_amount:p.sar_amount??null,fx_snapshot_id:p.fx_snapshot_id??null,funding_type:p.funding_type??null}))});
     g.days.set(m[2],day);
@@ -94,7 +115,7 @@ function selfTest() {
   const binding=(key,external,enabled=true)=>({_id:key,user_id:"synthetic-owner",platform:"tiktok",platform_account_id:external,integration_account_id:"i-"+key,confirmed_by:"synthetic-owner",confirmed_at:"2026-11-01T00:00:00Z",active:enabled,funding_mode:"postpaid"});
   const account=b=>({user_id:b.user_id,mezan_integration_account_id:b.integration_account_id,provider:"tiktok_ads",external_account_id:b.platform_account_id,currency:"SAR",timezone:"Asia/Riyadh",connection_status:"connected"});
   const fixture=(bs, keys)=>{const state={owner_id:"synthetic-owner",revision:1,status:"active",engine:{ad_days:{},obligations:{}},openings:{},movements:[]};
-    for(const k of keys){const day="2026-11-23",key="advertising:"+k+":"+day;state.engine.ad_days[key]={closed:true,funding_type:"postpaid"};state.engine.obligations[key]={ad_day_id:key,business_date:day,party_type:"ad_account",party_id:k,currency:"SAR",confirmed:"100.00",expected:"0.00"};}
+    for(const k of keys){const day="2026-11-23",key="advertising:"+k+":"+day;state.engine.ad_days[key]={closed:true,funding_type:"postpaid",amount:"100.00"};state.engine.obligations[key]={ad_day_id:key,business_date:day,party_type:"ad_account",party_id:k,currency:"SAR",confirmed:"100.00",expected:"0.00",funding_type:"postpaid"};}
     return {owner:state.owner_id,state,bindings:bs,accounts:bs.map(account),complete:true};};
   const a=binding("A","X"), b=binding("B","Y"), old=binding("OLD","X",false);
   let x=fixture([a,b],["A","B"]), before=JSON.stringify(x), r=inspectTikTokHistory(x);
@@ -111,11 +132,22 @@ function selfTest() {
   x=fixture([a,a],["A"]);refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="duplicate_binding_identity"}assert(refused);
   x=fixture([a],["A"]);delete x.state.engine.ad_days["advertising:A:2026-11-23"];r=inspectTikTokHistory(x);assert(r.blockers.includes("orphan_tiktok_obligation"));
   x=fixture([a],["A"]);let k="advertising:A:2026-11-23";x.state.engine.ad_days[k].funding_type="hybrid";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_part_topology_unproved"));
-  const p=x.state.engine.obligations[k];delete x.state.engine.obligations[k];x.state.engine.obligations[k+":wallet"]={...p,funding_type:"prepaid"};x.state.engine.obligations[k+":credit"]={...p,funding_type:"postpaid"};r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_part_topology_unproved"));
-  x.state.engine.obligations[k]={...p,superseded:true};r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_part_topology_unproved"));
+  const p=x.state.engine.obligations[k];delete x.state.engine.obligations[k];x.state.engine.obligations[k+":wallet"]={...p,funding_type:"prepaid",confirmed:"40.00"};x.state.engine.obligations[k+":credit"]={...p,funding_type:"postpaid",confirmed:"60.00"};r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_part_topology_unproved"));
+  x.state.engine.obligations[k]={...p,superseded:true,confirmed:"0.00"};r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_part_topology_unproved"));
   x.state.engine.obligations[k].superseded=false;r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_part_topology_unproved"));
   x=fixture([a],["A"]);x.state.engine.ad_days[k].funding_type="hybrid";x.state.engine.ad_days[k].funding_policy="wallet_first";r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_part_topology_unproved"));
-  return 15;
+  x=fixture([a],["A"]);x.state.engine.obligations[k].confirmed="99.99";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x=fixture([a],["A"]);delete x.state.engine.ad_days[k].amount;r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x=fixture([a],["A"]);x.state.engine.ad_days[k].closed=false;x.state.engine.obligations[k].confirmed="0.00";x.state.engine.obligations[k].expected="100.00";r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x.state.engine.obligations[k].confirmed="0.01";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x=fixture([a],["A"]);x.state.engine.ad_days[k].amount="0.00";x.state.engine.obligations[k].confirmed="0.00";r=inspectTikTokHistory(x);assert(!r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x.state.engine.obligations[k].confirmed=null;r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x=fixture([a],["A"]);x.state.engine.obligations[k].funding_type="prepaid";r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_funding_side_unproved"));
+  x=fixture([a],["A"]);x.state.engine.ad_days[k].funding_type="hybrid";const pp=x.state.engine.obligations[k];delete x.state.engine.obligations[k];x.state.engine.obligations[k+":wallet"]={...pp,funding_type:"prepaid",confirmed:"40.00"};x.state.engine.obligations[k+":credit"]={...pp,funding_type:"postpaid",confirmed:"60.00",currency:"USD"};r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_part_currency_conflict")&&!r.blockers.includes("saved_tiktok_day_amount_unproved"));
+  x.state.engine.obligations[k+":credit"].currency="SAR";r=inspectTikTokHistory(x);assert(r.blockers.length===0);
+  x.state.engine.obligations[k]={...pp,superseded:true};r=inspectTikTokHistory(x);assert(r.blockers.includes("superseded_tiktok_part_nonzero_or_unproved"));
+  x=fixture([a],["A"]);x.accounts=[null];refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="account_owner_invalid"}assert(refused);
+  return 26;
 }
 
 export { inspectTikTokHistory, selfTest };
