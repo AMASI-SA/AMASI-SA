@@ -2336,22 +2336,24 @@ def _advertising(data, out, start, now, baselines=None):
                 source_zone = row.get('projection_timezone') if platform == 'snapchat' else row.get('account_timezone')
                 if currency != account.get('currency') or source_zone != account['timezone'] or observed > now:
                     raise ValueError('ad_currency_timezone_or_timestamp_conflict')
-                proof = row.get('source_close_proof') or {}
-                if platform == 'tiktok' and not isinstance(proof, dict):
-                    proof = {}
-                complete = all(proof.get(k) is True for k in ('complete', 'complete_response', 'explicit_spend_present'))
-                digest = hashlib.sha256(json.dumps({k: v for k, v in proof.items() if k != 'fingerprint'},
-                    sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
-                complete = complete and proof.get('version') == 1 and proof.get('fingerprint') == digest
-                complete = complete and proof.get('account_id') == account['external_account_id'] and proof.get('business_date') == day.isoformat()
-                complete = complete and proof.get('timezone') == account['timezone'] and proof.get('currency') == currency
-                complete = complete and proof.get('spend_native') is not None and number(proof.get('spend_native')) == amount
-                complete = complete and proof.get('observed_at') is not None and instant(proof['observed_at']) == observed
-                if amount == 0 and proof.get('zero_confirmed') is not True:
-                    complete = False
                 if platform == 'tiktok':
+                    # The producer stores a float but fingerprints the original decimal.
+                    # Use the canonical exact round-trip validator, not a second decimal
+                    # equality test on the stored float. Keep existing ledger amounts.
                     from dashboard_tiktok_coverage import _source_proof_matches_row
-                    complete = complete and _source_proof_matches_row(row, account['external_account_id'], day.isoformat())
+                    complete = _source_proof_matches_row(row, account['external_account_id'], day.isoformat())
+                else:
+                    proof = row.get('source_close_proof') or {}
+                    complete = all(proof.get(k) is True for k in ('complete', 'complete_response', 'explicit_spend_present'))
+                    digest = hashlib.sha256(json.dumps({k: v for k, v in proof.items() if k != 'fingerprint'},
+                        sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+                    complete = complete and proof.get('version') == 1 and proof.get('fingerprint') == digest
+                    complete = complete and proof.get('account_id') == account['external_account_id'] and proof.get('business_date') == day.isoformat()
+                    complete = complete and proof.get('timezone') == account['timezone'] and proof.get('currency') == currency
+                    complete = complete and proof.get('spend_native') is not None and number(proof.get('spend_native')) == amount
+                    complete = complete and proof.get('observed_at') is not None and instant(proof['observed_at']) == observed
+                    if amount == 0 and proof.get('zero_confirmed') is not True:
+                        complete = False
                 if platform == 'snapchat':
                     complete = complete and row.get('amount_complete') is True and row.get('data_state') in {'confirmed_data', 'confirmed_zero'}
                 closed = now >= end + timedelta(hours=2) and observed >= end and complete
