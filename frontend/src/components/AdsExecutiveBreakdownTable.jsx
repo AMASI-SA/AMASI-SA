@@ -1,6 +1,6 @@
 import DashboardTableScroll from "./DashboardTableScroll";
 import { dashboardAvailableAmount, dashboardKnownIncompleteAmount, dashboardSpendPeriodMatches,
-    googleKnownIncompleteAmount } from "../services/dashboardAdsSpend";
+    googleKnownIncompleteAmount, tiktokKnownIncompleteAmount } from "../services/dashboardAdsSpend";
 const PROVIDERS = [
     { key: "snapchat", label: "Snapchat" },
     { key: "tiktok", label: "TikTok" },
@@ -164,6 +164,7 @@ export default function AdsExecutiveBreakdownTable({ data, snapchatAccounts, goo
         ? platformSpendEvidence : null;
     const googleEvidence = snapshot?.providers?.google || googleSpendEvidence;
     const knownGoogle = googleEvidence ? googleKnownIncompleteAmount(googleEvidence) : null;
+    const knownTikTok = tiktokKnownIncompleteAmount(snapshot?.providers?.tiktok);
     const fullTotal = dashboardAvailableAmount(snapshot, { fromDate, toDate });
     const knownTotal = dashboardKnownIncompleteAmount(platformSpendEvidence, { fromDate, toDate });
     const hasSpendSnapshot = fullTotal !== null || snapshot?.spend_quality?.status === "incomplete"
@@ -179,6 +180,9 @@ export default function AdsExecutiveBreakdownTable({ data, snapchatAccounts, goo
         if (key === "google" && amount === null && knownGoogle !== null
             && (hasSpendSnapshot || data?.providers?.google?.spend_sar === null)) {
             return `المتاح ${fmtSar(knownGoogle)} ر.س · غير مكتمل`;
+        }
+        if (key === "tiktok" && amount === null && hasSpendSnapshot && knownTikTok !== null) {
+            return `المتاح ${fmtSar(knownTikTok)} ر.س · غير مكتمل`;
         }
         return formatValue(amount, row.format);
     };

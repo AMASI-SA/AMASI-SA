@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AdsExecutiveBreakdownTable, {
     buildAdsExecutiveMetricRows,
 } from "./AdsExecutiveBreakdownTable";
+import { normalizeDashboardAdsSpend } from "../services/dashboardAdsSpend";
 
 const data = {
     providers: {
@@ -151,6 +152,73 @@ test.each([
 test.each([0, 12.5])("canonical Google spend %s wins over partial known metadata", (spend) => {
     const { google } = googlePartialTable(incompleteGoogleEvidence, spend);
     expect(google[0]).toBe(spend.toFixed(2));
+});
+
+function tiktokPartialTable({ state = {}, snapshot = {}, selected = {} } = {}) {
+    const payload = {
+        providers: { tiktok: { spend_sar: null, salla_sales_sar: 200, salla_orders: 4, actual_roas: null } },
+        total: { spend_sar: null, salla_sales_sar: 200, salla_orders: 4, actual_roas: null },
+    };
+    const evidence = normalizeDashboardAdsSpend({
+        date_from: "2026-11-30", date_to: "2026-11-30", timezone: "Asia/Riyadh",
+        total_sar: null, known_total_sar: 100,
+        provider_totals_sar: { snapchat: 20, meta: 30, google: 40, tiktok: null },
+        providers: { tiktok: {
+            connected: true, total_sar: null, daily_source: "native_account_facts",
+            data_quality: "incomplete", amount_available: false, known_total_sar: 10,
+            amount_complete: false, coverage_complete: false, ...state,
+        } },
+        spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+        ...snapshot,
+    });
+    const before = JSON.parse(JSON.stringify({ payload, evidence }));
+    const host = document.createElement("div");
+    host.innerHTML = renderToStaticMarkup(<AdsExecutiveBreakdownTable data={payload}
+        platformSpendEvidence={evidence} fromDate="2026-11-30" toDate="2026-11-30" {...selected} />);
+    expect({ payload, evidence }).toEqual(before);
+    const table = host.querySelector('[data-testid="ads-executive-breakdown-table"]');
+    const column = Array.from(table.querySelectorAll("thead th")).findIndex((cell) => cell.textContent === "TikTok");
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+    return { payload, evidence, rows, tiktok: rows.map((row) => row.children[column].textContent) };
+}
+
+test("executive TikTok partial display retains known spend without completing totals or ratios", () => {
+    const { payload, evidence, rows, tiktok } = tiktokPartialTable();
+    expect(tiktok).toEqual(["المتاح 10.00 ر.س · غير مكتمل", "200.00", "4", "—", "—"]);
+    expect(rows[0].lastElementChild.textContent).toBe("المتاح 100.00 ر.س · غير مكتمل");
+    expect(payload.providers.tiktok.spend_sar).toBeNull();
+    expect(payload.total.spend_sar).toBeNull();
+    expect(payload.total.actual_roas).toBeNull();
+    expect(evidence.provider_totals_sar.tiktok).toBeNull();
+    expect(evidence.total_sar).toBeNull();
+    expect(evidence.spend_quality.amount_available).toBe(false);
+});
+
+test.each([
+    { fromDate: "2026-11-29", toDate: "2026-11-29" },
+    { fromDate: undefined, toDate: undefined },
+])("executive TikTok partial display rejects an unbound selected period %p", (selected) => {
+    const { rows, tiktok } = tiktokPartialTable({ selected });
+    expect(tiktok[0]).toBe("—");
+    expect(rows[0].lastElementChild.textContent).toBe("—");
+});
+
+test.each([
+    { known_total_sar: 0 }, { known_total_sar: undefined }, { known_total_sar: false },
+    { total_sar: undefined }, { amount_available: undefined },
+    { daily_source: "legacy" }, { coverage_complete: true },
+])("executive TikTok partial display requires the existing source authority %p", (state) => {
+    const { tiktok, evidence } = tiktokPartialTable({ state });
+    expect(tiktok[0]).toBe("—");
+    expect(evidence.provider_totals_sar.tiktok).toBeNull();
+});
+
+test.each([0, 12.5])("executive TikTok full amount %s wins over stale partial metadata", (amount) => {
+    const { tiktok } = tiktokPartialTable({
+        state: { total_sar: amount, amount_available: true, amount_complete: true, coverage_complete: true },
+        snapshot: { provider_totals_sar: { snapchat: 20, meta: 30, google: null, tiktok: amount } },
+    });
+    expect(tiktok[0]).toBe(amount.toFixed(2));
 });
 
 
