@@ -329,5 +329,11 @@
     "artifact_metadata_and_job_logs_read": true,
     "artifact_zip_contents_downloaded_here": false,
     "is_production_or_shared_host_evidence": false
+  },
+  "postmerge_ci": {
+    "state": "in_progress",
+    "readiness_run_id": 46490121701,
+    "security_run_id": 46490121711,
+    "codeql_run_id": 46490121702
   }
 }

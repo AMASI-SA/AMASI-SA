@@ -1,0 +1,32 @@
+{
+  "schema": "amasi_catalog_normal_merge_receipt_v1",
+  "recorded_at_utc": "2026-11-30 19:02:05 UTC",
+  "pr": 2229,
+  "repository": "AMASI-SA/AMASI-SA",
+  "production_branch": "hotfix/prod-snap-meta-final",
+  "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "intent_b": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+  "source_base_j": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+  "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "merged_at_utc": "2026-11-30T18:58:28Z",
+  "merge_method": "merge",
+  "tree": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+  "ordered_parents": [
+    "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba"
+  ],
+  "tree_equals_b": true,
+  "remote_protected_ref_verified": true,
+  "independent_premerge_review": "GO: exact A/B/J, intent history, complete terminal B CI, owner inactive status; no added historical-proof permission gate",
+  "owner_inactive_receipt": "OWNER_HOST_STATUS.json",
+  "postmerge_ci": {
+    "state": "in_progress",
+    "readiness_run_id": 46490121701,
+    "security_run_id": 46490121711,
+    "codeql_run_id": 46490121702
+  },
+  "shared_host_changed": false,
+  "lease_created": false,
+  "production_published": false,
+  "runtime_changed": false
+}

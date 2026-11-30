@@ -1,5 +1,32 @@
 # Verification — semantic catalog candidate producer
 
+## Normal protected merge completed — 30 November 2026
+
+The owner supplied fresh actual Emergent guard output `active=false`. This
+supersedes the earlier active observation. Historical PR2230 three-check
+verification remains unobserved provenance, but the repository does not impose
+it as an additional permission gate after fresh inactive host status.
+
+After an independent GO review and immediate J/B re-read, PR2229 merged normally
+at `2026-11-30T18:58:28Z` as
+`e4dd3b1604cc80908788a8294bb1fb4b74369f32`. Root fetched the protected ref and
+merge object: ordered parents are J `5560fe3706ea78f8ae59b19565587abaf43ebe0c`
+and B `1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba`; tree
+`638a014f1bc59a1c3effc6ce211458f4ba9e5dc2` equals B exactly. A/B were not rebased,
+squashed, amended or rewritten. See `OWNER_HOST_STATUS.json` and
+`MERGE_RECEIPT.json` for attribution and exact identities.
+
+Original postmerge PUSH CI is running on M: readiness46490121701,
+Security46490121711 and CodeQL46490121702. No retry or failed gate has been
+bypassed. Protected source has changed; Production runtime has not been changed
+by this task. No shared-host access/mutation, lease or publication occurred.
+The cloud browser still returns runtime unavailable, so a reviewed manual
+operator handoff is being prepared while CI finishes. All generated-state
+backup, actual rehearsal and own prepare/prepublish/publish/verify gates remain.
+
+This section supersedes older no-merge/prior-lease-blocker statements below.
+
+
 ## Current release checkpoint — 30 November 2026, 18:43:16 UTC
 
 **The frozen A/B candidate has passed CI and is ready for review. It is not merged or deployed.**

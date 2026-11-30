@@ -117,7 +117,7 @@
     "receipt_updated_at_utc": "2026-11-30T18:03:52Z",
     "receipt_reports_active_prepared_lease": true,
     "closing_receipt_observed": false,
-    "fresh_host_guard_observed": false,
+    "fresh_host_guard_observed": true,
     "base_publication_verified_here": false,
     "public_health_observation": {
       "recorded_at_utc": "2026-11-30T18:41:58Z",
@@ -137,17 +137,46 @@
       "lease_status_or_closure_observed": false,
       "limitation": "One public backend identity response. It does not establish platform Deployment Succeeded ID/time, canonical frontend JSON response headers, fresh host lease state, or official guard closeout."
     },
-    "public_base_runtime_observed": true
+    "public_base_runtime_observed": true,
+    "latest_owner_host_status": {
+      "schema": "amasi_catalog_owner_host_status_v1",
+      "recorded_at_utc": "2026-11-30 19:02:05 UTC",
+      "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
+      "repository": "AMASI-SA/AMASI-SA",
+      "command": "cd /app && python3 -B scripts/production_release_guard.py status",
+      "output": {
+        "active": false
+      },
+      "evidence_source": "Actual Emergent terminal output supplied by owner in the current conversation",
+      "agent_direct_host_observation": false,
+      "host_execution_timestamp_supplied": false,
+      "owner_authorization": "Continue, merge and publish; existing explicit authorization persists",
+      "supersedes_prior_active_lease_observation": true,
+      "previous_official_three_check_verification_claimed": false
+    },
+    "fresh_host_guard_evidence_source": "owner-supplied actual terminal output",
+    "currently_blocked_by_prior_lease": false,
+    "previous_official_verify_provenance_note": "No historical official receipt was found. Fresh actual active=false satisfies repository gate; no extra permission requirement was imposed."
   },
   "access": {
     "cloud_browser_attempts": 3,
     "result": "Browser runtime unavailable",
     "alternate_confirmed_signed_in_profile": false,
     "shared_app_accessed": false,
-    "session_reset_then_entrypoint_retry": "Browser runtime unavailable"
+    "session_reset_then_entrypoint_retry": "Browser runtime unavailable",
+    "current_turn_attempts": [
+      {
+        "operation": "cloud browser getState",
+        "result": "aborted before dispatch"
+      },
+      {
+        "operation": "cloud browser createBrowserTab for documented Emergent IDE",
+        "result": "Browser runtime unavailable"
+      }
+    ]
   },
   "deployment": {
-    "protected_merge_performed": false,
+    "protected_merge_performed": true,
     "shared_app_changed": false,
     "lease_created": false,
     "prepare_run": false,
@@ -155,7 +184,9 @@
     "publish_run": false,
     "deployment_succeeded_observed": false,
     "production_verify_run": false,
-    "production_changed": false
+    "production_changed": false,
+    "production_branch_changed": true,
+    "runtime_changed": false
   },
   "backup_gate": {
     "performed": false,
@@ -173,7 +204,7 @@
     ],
     "not_a_database_backup": true
   },
-  "next_action": "Prior owner must complete the official PR2230 verification/lease closeout; public health now reports the matching dashboard runtime, but it does not prove that closeout. Read fresh /app guard status and require active=false before protected merge or shared-host work. Recheck unchanged A/B/J, merge normally preserving ancestry, verify exact M tree/checks, complete verified generated-state backup and canonical adapter rehearsal, own prepare/prepublish, publish once, observe a new Deployment Succeeded, run official three-check verification and confirm active=false. Existing owner authorization is retained; no new permission is required.",
+  "next_action": "Finish original exact-M postmerge CI. Prepare a reviewed evidence-only manual handoff because browser runtime is unavailable. Before any shared-host change, recheck actual guard inactive, exact remote/local pins and clean tracked source; preserve all generated/untracked state with verified backup. Run canonical adapter rehearsal and official checks, create own matching lease, prepublish immediately before one authorized platform publish. Observe new Deployment Succeeded then run original three-check guard verify and require active=false. Do not deploy this evidence branch.",
   "consumer_activation_in_this_task": false,
   "paired_live_model_image_acceptance_performed": false,
   "exact_b_catalog_ci": {
@@ -290,5 +321,14 @@
     "is_production_or_shared_host_evidence": false
   },
   "pr_mergeable_state_observed": "clean",
-  "pr_ready": true
+  "pr_ready": true,
+  "merge_receipt_file": "MERGE_RECEIPT.json",
+  "merge_m": "e4dd3b1604cc80908788a8294bb1fb4b74369f32",
+  "merged_at_utc": "2026-11-30T18:58:28Z",
+  "postmerge_ci": {
+    "state": "in_progress",
+    "readiness_run_id": 46490121701,
+    "security_run_id": 46490121711,
+    "codeql_run_id": 46490121702
+  }
 }
