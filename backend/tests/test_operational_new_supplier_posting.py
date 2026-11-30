@@ -132,10 +132,13 @@ def test_transactional_writer_keeps_head_and_invoice_marker_in_same_session(monk
     from operational_balance_store import STATES
 
     state, invoice, pieces, _ = example()
+    from datetime import datetime, timezone, timedelta
+    invoice["approved_at"] = datetime.now(timezone.utc).isoformat()
+    state["started_at"] = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
     calls = []
     tx = SimpleNamespace(in_transaction=True)
     doc = {"user_id": OWNER, "order_number": "10", "raw_by_source": {"salla_direct": {
-        "id": "old-order", "reference_id": "10", "created_at": OLD}}}
+        "id": "old-order", "reference_id": "10", "created_at": "2020-01-01T00:00:00+00:00"}}}
 
     class Cursor:
         async def to_list(self, length):
@@ -197,3 +200,88 @@ def test_disabled_or_untransactional_writer_never_reads_database(monkeypatch):
         asyncio.run(post_new_invoice(None, owner=OWNER, invoice=invoice,
                                       pieces=pieces, session=None))
     assert error.value.detail["code"] == "supplier_direct_transaction_required"
+
+
+@pytest.mark.parametrize("abort", [False, True])
+def test_real_mongo_receiving_transaction_commit_or_rollback(abort, monkeypatch):
+    """The saved invoice and payable must become visible together, or neither."""
+    import asyncio
+    import os
+    from uuid import uuid4
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import urlsplit
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from operational_balance_store import STATES, initial, read
+    from operational_balance_service import report
+    from operational_new_supplier_posting import FLAG, INVOICES, MARKER, post_new_invoice
+
+    uri = os.environ.get("OPERATIONAL_TEST_MONGO_URI", "")
+    address = urlsplit(uri)
+    assert address.scheme == "mongodb" and address.hostname == "127.0.0.1"
+    assert address.port == 27305 and address.username is None and address.password is None
+    monkeypatch.setenv(FLAG, "1")
+
+    class DeliberateRollback(Exception):
+        pass
+
+    async def scenario():
+        client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=5000)
+        db = client["operational_new_supplier_test_" + uuid4().hex]
+        try:
+            await client.admin.command("ping")
+            _, invoice, pieces, _ = example()
+            stamp = datetime.now(timezone.utc)
+            invoice["approved_at"] = stamp
+            state = initial(OWNER)
+            state.update(status="active", started_at=(stamp-timedelta(days=2)).isoformat(),
+                         revision=9)
+            state["openings"] = {"opening-supplier": {"id": "opening-supplier",
+                "party_type": "supplier", "party_id": "supplier", "currency": "SAR",
+                "direction": "against_us", "name": "Supplier", "amount": "100.00"}}
+            state["engine"] = {"as_of": (stamp-timedelta(hours=1)).isoformat(),
+                "facts": {}, "obligations": {}, "audit": []}
+            await db[STATES].insert_one(deepcopy(state))
+            old = {**deepcopy(invoice), "id": "historical", "invoice_number": "SI-OLD",
+                   "approved_at": stamp-timedelta(days=1)}
+            await db[INVOICES].insert_one(deepcopy(old))
+            await db.unified_orders.insert_one({"user_id": OWNER, "order_number": "10",
+                "raw_by_source": {"salla_direct": {"id": "old-order", "reference_id": "10",
+                "created_at": "2020-01-01T00:00:00+00:00"}}})
+            original = await read(db, OWNER)
+
+            async def close(session):
+                await db[INVOICES].insert_one(deepcopy(invoice), session=session)
+                marker = await post_new_invoice(db, owner=OWNER, invoice=invoice,
+                                                pieces=pieces, session=session)
+                assert marker["status"] == "posted"
+                assert (await db[STATES].find_one({"_id": OWNER}))["revision"] == 9
+                assert await db[INVOICES].find_one({"id": invoice["id"]}) is None
+                if abort:
+                    raise DeliberateRollback()
+                return marker
+
+            async with await client.start_session() as session:
+                if abort:
+                    with pytest.raises(DeliberateRollback):
+                        await session.with_transaction(close)
+                else:
+                    assert (await session.with_transaction(close))["revision"] == 10
+            final = await read(db, OWNER)
+            saved = await db[INVOICES].find_one({"id": invoice["id"]})
+            if abort:
+                assert final == original and saved is None
+            else:
+                assert saved[MARKER]["status"] == "posted"
+                assert final["revision"] == 10
+                assert final["openings"] == original["openings"]
+                assert final["movements"] == original["movements"]
+                assert final["engine"]["as_of"] == original["engine"]["as_of"]
+                assert set(final["engine"]["facts"]) == {"receipt:new-invoice:p:product"}
+                supplier = next(p for p in report(final)["parties"] if p["party_type"] == "supplier")
+                assert supplier["outstanding_payable"] == "170.00"
+            assert await db[INVOICES].find_one({"id": "historical", MARKER: {"$exists": False}})
+        finally:
+            await client.drop_database(db.name)
+            client.close()
+
+    asyncio.run(scenario())
