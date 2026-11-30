@@ -1,0 +1,1757 @@
+{
+  "schema": "amasi_whatsapp_catalog_paging_acceptance_cases_v1",
+  "artifact_type": "proposed_test_specification_not_runtime_contract",
+  "task": {
+    "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2228",
+    "branch": "codex/whatsapp-catalog-paging-20261130",
+    "date": "2026-11-30"
+  },
+  "ownership": {
+    "producer_catalog": "this Mezan task",
+    "bot_consumer_tests_installation_activation": "separate bot conversation",
+    "product_memory_pr168": "separate and preserved"
+  },
+  "implementation_status": {
+    "paged_endpoint_implemented_by_this_task": true,
+    "consumer_changed_by_this_task": false,
+    "live_fix_claimed": false,
+    "blocker": "Model/WhatsApp consumer adoption and live acceptance pending. Missing original creation dates block only strict chronological ordering, not source-order discovery.",
+    "semantic_candidate_endpoint_implemented_by_this_task": true
+  },
+  "execution_summary": {
+    "proposed_case_count": 43,
+    "executed_case_count": 0,
+    "model_acceptance_executed": false,
+    "native_or_handset_acceptance_executed": false,
+    "live_calls_by_this_specification": 0,
+    "counts_must_not_be_added_to_passing_test_totals": true
+  },
+  "reviewed_consumer": {
+    "repository": "AMASI-SA/MEZAN-CUSTOMER-SERVICE",
+    "commit": "c71bb9154161cf44c91ad27695273b7b16afef5d",
+    "tree": "3ac789cb19a15311815b1b950f008ff3082dfdd6",
+    "running_host_identity_not_established_by_this_file": true
+  },
+  "prior_executed_observation": {
+    "kind": "pure_local_phrase_functions_only",
+    "accepted_consumer_commit": "c71bb9154161cf44c91ad27695273b7b16afef5d",
+    "network_connect_blocked": true,
+    "model_calls": 0,
+    "source_calls": 0,
+    "whatsapp_sends": 0,
+    "worker_end_to_end_executed": false,
+    "previous_text": "فروة شتوية رجالية",
+    "previous_url": null,
+    "results": [
+      {
+        "text": "اشتي فروات شتويه رجالية 5 اشكال",
+        "public_query_accepted": true,
+        "restricted_reason": null,
+        "scope_redirect": null,
+        "public_catalog_categories": [],
+        "mezan_category_keywords": [
+          "فروة"
+        ],
+        "audience": "adult",
+        "budget": null,
+        "new_search_with_previous_fur": true
+      },
+      {
+        "text": "رسلي فروات رجالية",
+        "public_query_accepted": true,
+        "restricted_reason": null,
+        "scope_redirect": null,
+        "public_catalog_categories": [],
+        "mezan_category_keywords": [
+          "فروة"
+        ],
+        "audience": "adult",
+        "budget": null,
+        "new_search_with_previous_fur": false
+      },
+      {
+        "text": "اشتي فروة شتوية رجالية",
+        "public_query_accepted": true,
+        "restricted_reason": null,
+        "scope_redirect": null,
+        "public_catalog_categories": [
+          "فروه"
+        ],
+        "mezan_category_keywords": [
+          "فروة"
+        ],
+        "audience": "adult",
+        "budget": null,
+        "new_search_with_previous_fur": true
+      }
+    ]
+  },
+  "supplied_source_observation": {
+    "provenance": "read-only source audit reported by the root owner of issue2228; not repeated by this document writer",
+    "observed_at_utc": null,
+    "query": {
+      "tool": "products_list",
+      "category": "278136242",
+      "status": "sale",
+      "per_page": 50
+    },
+    "returned_rows": 40,
+    "original_creation_field_present_rows": 0,
+    "integer_sold_quantity_rows": 40,
+    "non_fur_public_examples": [
+      {
+        "id": "1662032423",
+        "kind": "jacket"
+      },
+      {
+        "id": "648721882",
+        "kind": "Moroccan winter thobe"
+      },
+      {
+        "id": "1719413480",
+        "kind": "gift_box"
+      }
+    ],
+    "literal_keyword": {
+      "keyword": "فروة",
+      "returned_rows": 9,
+      "completeness_proven": false,
+      "omitted_spelling_risk": "فروه"
+    },
+    "multi_category_public_examples": [
+      {
+        "id": "978564046",
+        "memberships": [
+          "men",
+          "women"
+        ]
+      },
+      {
+        "id": "1476068669",
+        "memberships": [
+          "men",
+          "children"
+        ]
+      }
+    ],
+    "extra_category_alone_is_not_disqualifying": true,
+    "store_total_not_claimed": true
+  },
+  "fixture_policy": {
+    "all_products_prices_dates_sales_counts_and_audience_evidence_are_synthetic": true,
+    "not_a_live_api_request_or_response": true,
+    "not_provisioning_data": true,
+    "category_ids": {
+      "men": {
+        "id": "278136242",
+        "kind": "observed public category ID reused only as fixture scope"
+      },
+      "women": {
+        "id": "990000101",
+        "kind": "synthetic not a real verified merchant mapping"
+      },
+      "children": {
+        "id": "990000102",
+        "kind": "synthetic not a real verified merchant mapping"
+      }
+    },
+    "creation_values_do_not_fill_the_live_source_gap": true,
+    "external_io_for_future_fixture_execution_must_be_disabled": true
+  },
+  "fixtures": {
+    "core12": [
+      {
+        "id": "900000001",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 1",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-30T10:00:00Z",
+        "sold_quantity": 3,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000002",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 2",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-30T10:00:00Z",
+        "sold_quantity": 8,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000003",
+        "name": "فروه شتوية رجالية — شكل اصطناعي 3",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-29T10:00:00Z",
+        "sold_quantity": 999,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000004",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 4",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-29T10:00:00Z",
+        "sold_quantity": 999,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000005",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 5",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-28T10:00:00Z",
+        "sold_quantity": 0,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000006",
+        "name": "فروه شتوية رجالية — شكل اصطناعي 6",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-27T10:00:00Z",
+        "sold_quantity": 4,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000007",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 7",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-26T10:00:00Z",
+        "sold_quantity": 0,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000008",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 8",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-25T10:00:00Z",
+        "sold_quantity": 9,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000009",
+        "name": "فروه شتوية رجالية — شكل اصطناعي 9",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-24T10:00:00Z",
+        "sold_quantity": 9,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000010",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 10",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-23T10:00:00Z",
+        "sold_quantity": 2,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000011",
+        "name": "فروة شتوية رجالية — شكل اصطناعي 11",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-22T10:00:00Z",
+        "sold_quantity": 5,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      },
+      {
+        "id": "900000012",
+        "name": "فروه شتوية رجالية — شكل اصطناعي 12",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men"
+        ],
+        "adult_size_verified": true,
+        "status": "sale",
+        "inventory_hint": "available",
+        "created_at": "2026-11-21T10:00:00Z",
+        "sold_quantity": 1,
+        "display_price_sar": "108.00",
+        "price_includes_tax": true,
+        "currency": "SAR",
+        "fixture_only": true
+      }
+    ],
+    "distractors": [
+      {
+        "id": "900000101",
+        "name": "جاكيت رجالي اصطناعي",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "jacket",
+        "supported_audiences": [
+          "men"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      },
+      {
+        "id": "900000102",
+        "name": "ثوب رجالي رمضاني اصطناعي",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "thobe",
+        "supported_audiences": [
+          "men"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      },
+      {
+        "id": "900000103",
+        "name": "علبة هدايا اصطناعية",
+        "category_ids": [
+          "278136242"
+        ],
+        "product_type": "gift_box",
+        "supported_audiences": [
+          "men",
+          "women"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      },
+      {
+        "id": "900000104",
+        "name": "فروة نسائية اصطناعية",
+        "category_ids": [
+          "990000101"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "women"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      },
+      {
+        "id": "900000105",
+        "name": "فروة أطفال اصطناعية",
+        "category_ids": [
+          "990000102"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "children"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      },
+      {
+        "id": "900000106",
+        "name": "قلادة نسائية اصطناعية",
+        "category_ids": [
+          "990000101"
+        ],
+        "product_type": "necklace",
+        "supported_audiences": [
+          "women"
+        ],
+        "status": "sale",
+        "created_at": "2026-11-30T11:00:00Z",
+        "sold_quantity": 1000,
+        "fixture_only": true
+      }
+    ],
+    "unisex_and_age_controls": [
+      {
+        "id": "900000201",
+        "name": "فروة مشتركة مناسبة للكبار — اصطناعي",
+        "category_ids": [
+          "278136242",
+          "990000101"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men",
+          "women"
+        ],
+        "adult_size_verified": true,
+        "expected_eligible_for_mens_fur": true,
+        "status": "sale",
+        "created_at": "2026-11-30T10:00:00Z",
+        "sold_quantity": 1,
+        "fixture_only": true
+      },
+      {
+        "id": "900000202",
+        "name": "فروة بمقاسات كبار وأطفال — اصطناعي",
+        "category_ids": [
+          "278136242",
+          "990000102"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "men",
+          "children"
+        ],
+        "adult_size_verified": true,
+        "expected_eligible_for_mens_fur": true,
+        "status": "sale",
+        "created_at": "2026-11-30T10:00:00Z",
+        "sold_quantity": 1,
+        "fixture_only": true
+      },
+      {
+        "id": "900000203",
+        "name": "فروة بمقاس أطفال فقط — اصطناعي",
+        "category_ids": [
+          "278136242",
+          "990000102"
+        ],
+        "product_type": "fur",
+        "supported_audiences": [
+          "children"
+        ],
+        "adult_size_verified": false,
+        "expected_eligible_for_mens_fur": false,
+        "status": "sale",
+        "created_at": "2026-11-30T10:00:00Z",
+        "sold_quantity": 1,
+        "fixture_only": true
+      }
+    ],
+    "datasets": {
+      "core12": [
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000004",
+        "900000005",
+        "900000006",
+        "900000007",
+        "900000008",
+        "900000009",
+        "900000010",
+        "900000011",
+        "900000012"
+      ],
+      "core12_plus_distractors": [
+        "900000101",
+        "900000102",
+        "900000103",
+        "900000104",
+        "900000105",
+        "900000106",
+        "900000001",
+        "900000002",
+        "900000003",
+        "900000004",
+        "900000005",
+        "900000006",
+        "900000007",
+        "900000008",
+        "900000009",
+        "900000010",
+        "900000011",
+        "900000012"
+      ]
+    },
+    "expected_ranked_core12": [
+      "900000002",
+      "900000001",
+      "900000003",
+      "900000004",
+      "900000005",
+      "900000006",
+      "900000007",
+      "900000008",
+      "900000009",
+      "900000010",
+      "900000011",
+      "900000012"
+    ],
+    "expected_batches_core12": [
+      [
+        "900000002",
+        "900000001",
+        "900000003",
+        "900000004",
+        "900000005"
+      ],
+      [
+        "900000006",
+        "900000007",
+        "900000008",
+        "900000009",
+        "900000010"
+      ],
+      [
+        "900000011",
+        "900000012"
+      ]
+    ]
+  },
+  "acceptance_boundaries": {
+    "category_match": "Explicit category scope requires current direct membership plus model-verified meaning/audience. Without an explicit category, use catalog scope and public product facts; matching category name or fixed product-type dictionary is not required.",
+    "ordering": "Use explicit source_catalog_order_v1, bestselling_v1, or strict newest_then_bestselling_v1. Never claim chronological proof from source sequence or silently fall back after missing strict evidence.",
+    "pagination": "preserve scope/order/continuation; default five per presentation batch; exclude all shown; no false exhaustion or cross-category filler",
+    "pricing": "inclusive current unit price; separately bound official option additions; unknown is not zero",
+    "photos": "reviewed guarded native batch and per-product persisted-image binding required; no bypass of c71 single-write guard",
+    "privacy": "bounded public intent only; no names, addresses, private order data, secrets or raw model/provider logs",
+    "separate_preserved_work": [
+      "PR168 product memory",
+      "existing order integration",
+      "private receipt/OCR component",
+      "service credentials and model",
+      "daily budget and reservations",
+      "native claims, uncertain attempts and deduplication"
+    ],
+    "input_resolution": "Trusted product URL resolves to direct product ID; category URL scopes discovery; image understanding and contextual attributes drive continued model selection. Five is a presentation limit, not search coverage.",
+    "absence": "Only claim no verified match after complete relevant traversal and all retained candidates are resolved; limits, timeouts, invalid evidence and unclear images are uncertainty, not absence."
+  },
+  "cases": [
+    {
+      "id": "NL-01",
+      "area": "intent",
+      "title": "المفرد والجمع والتهجئة لا تفرض صيغة محفوظة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterances": [
+          "اشتي فروات شتويه رجالية 5 اشكال",
+          "رسلي فروات رجالية",
+          "اشتي فروة شتوية رجالية"
+        ],
+        "history": []
+      },
+      "expected": {
+        "intent": "catalog_discovery",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "requires_customer_rephrasing": false,
+        "model_or_e2e_result_claimed": false
+      }
+    },
+    {
+      "id": "NL-02",
+      "area": "intent",
+      "title": "مرادفات الطلب ولهجاته",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterances": [
+          "أشتي خمس فروات شتوية للرجال",
+          "أبغى خمسة أشكال فروات رجالية",
+          "أريد خمس فروات رجالية",
+          "ورّني خمس فروات رجالية",
+          "وريني فروات رجالي",
+          "هات خمسة أشكال فروه رجالية",
+          "أرسل لي خمس فروات رجالية",
+          "رسلي فروات رجالية",
+          "جيب لي خمس فروات شتويه رجالية"
+        ]
+      },
+      "expected": {
+        "intent": "catalog_discovery",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "uses_semantic_intent_with_verified_scope": true,
+        "does_not_relax_privacy_or_source_guards": true
+      }
+    },
+    {
+      "id": "NL-03",
+      "area": "intent",
+      "title": "العدد عدد أشكال وليس كمية شراء أو ميزانية",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterances": [
+          "اشتي فروات رجالية 5 اشكال",
+          "اشتي فروات رجالية ٥ أشكال",
+          "اشتي خمسة أشكال فروات رجالية",
+          "أبغى خمس فروات مختلفة"
+        ]
+      },
+      "expected": {
+        "requested_batch_size": 5,
+        "purchase_quantity": null,
+        "budget_sar": null,
+        "does_not_invoke_subtotal_from_shape_count": true
+      }
+    },
+    {
+      "id": "NL-04",
+      "area": "history",
+      "title": "رسلي فروات لا يبقى مقيدًا بمنتج سابق",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "رسلي فروات رجالية",
+        "prior_selected_product_id": "900000001",
+        "prior_selected_text": "فروة شتوية رجالية",
+        "source_fixture": "core12"
+      },
+      "expected": {
+        "intent": "new_or_continued_discovery",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "not_selected_detail_only": true,
+        "does_not_require_singular_word": true
+      }
+    },
+    {
+      "id": "NL-05",
+      "area": "history",
+      "title": "رد سابق متعدد الروابط لا يمحو قائمة المعروض",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "ورني خمسة غير اللي قبل",
+        "previous_reply_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "previous_reply_contains_multiple_product_links": true,
+        "active_scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        }
+      },
+      "expected": {
+        "continues_same_scope": true,
+        "excluded_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "next_batch_ids": [
+          "900000006",
+          "900000007",
+          "900000008",
+          "900000009",
+          "900000010"
+        ],
+        "exclusion_is_not_last_product_only": true
+      }
+    },
+    {
+      "id": "SC-01",
+      "area": "scope",
+      "title": "تغيير القسم يبدأ بحثًا جديدًا ويحافظ على الميزانية وحدها",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "الحين أبي قلادات نسائية",
+        "prior_scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "prior_budget_sar": "200.00",
+        "prior_selected_product_id": "900000001",
+        "prior_cursor": "synthetic-mens-fur-cursor"
+      },
+      "expected": {
+        "new_scope": {
+          "category_id": "990000101",
+          "product_type": "necklace",
+          "audience": "women",
+          "requested_batch_size": 5
+        },
+        "category_id_is_synthetic_fixture_mapping": true,
+        "reuses_prior_cursor": false,
+        "retained_budget_sar": "200.00",
+        "carries_old_category_or_audience": false
+      }
+    },
+    {
+      "id": "SC-02",
+      "area": "scope",
+      "title": "عضوية القسم والنوع والجمهور شروط مستقلة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "اشتي فروات رجالية",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "source_fixture": "core12_plus_distractors"
+      },
+      "expected": {
+        "all_results_have_requested_category": true,
+        "all_results_type": "fur",
+        "all_results_support_requested_audience": true,
+        "excluded_product_ids": [
+          "900000101",
+          "900000102",
+          "900000103",
+          "900000104",
+          "900000105",
+          "900000106"
+        ],
+        "category_membership_alone_is_insufficient": true
+      }
+    },
+    {
+      "id": "SC-03",
+      "area": "scope",
+      "title": "المنتج المناسب للجنسين لا يرفض بسبب القسم الإضافي",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "أبغى فروة رجالية",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_fixture": "900000201"
+      },
+      "expected": {
+        "eligible": true,
+        "additional_womens_category_is_not_disqualifying": true,
+        "requires_actual_type_and_audience_evidence": true,
+        "no_real_product_id_override": true
+      }
+    },
+    {
+      "id": "SC-04",
+      "area": "scope",
+      "title": "تعدد أقسام الكبار والأطفال يقبل مع مقاس كبار مثبت",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "ورني فروة رجالية للكبار",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_fixture": "900000202"
+      },
+      "expected": {
+        "eligible": true,
+        "additional_child_category_is_not_disqualifying": true,
+        "adult_size_must_be_verified": true
+      }
+    },
+    {
+      "id": "SC-05",
+      "area": "scope",
+      "title": "مقاس الأطفال وحده لا يصبح رجاليًا بسبب القسم",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "ورني فروة رجالية للكبار",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_fixture": "900000203"
+      },
+      "expected": {
+        "eligible": false,
+        "continues_same_scope": true,
+        "does_not_invent_adult_size": true
+      }
+    },
+    {
+      "id": "SC-06",
+      "area": "coverage",
+      "title": "الفروه والفروة ضمن تغطية النوع نفسه",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "source_fixture": "core12_plus_distractors",
+        "source_contains_name_spellings": [
+          "فروة",
+          "فروه"
+        ],
+        "literal_keyword_result_subset_is_incomplete": true
+      },
+      "expected": {
+        "matching_fixture_count": 12,
+        "does_not_treat_literal_keyword_subset_as_complete": true,
+        "category_and_type_filters_both_required": true
+      }
+    },
+    {
+      "id": "SC-07",
+      "area": "scope",
+      "title": "القسم غير الموثق أو slug/ID المتعارضان لا يوسعان البحث",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "utterance": "رسلي من هذا القسم",
+        "category_slug": "فروات-رجاليه",
+        "category_id": "990000999",
+        "slug_id_mapping_verified": false
+      },
+      "expected": {
+        "does_not_accept_raw_url_id_as_verified_category": true,
+        "does_not_search_all_categories_to_fill_batch": true,
+        "asks_for_or_resolves_verified_scope_without_private_data": true
+      }
+    },
+    {
+      "id": "PG-01",
+      "area": "paging",
+      "title": "خمس ثم خمس ثم الباقي حتى النهاية",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "source_fixture": "core12",
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "turns": [
+          "اشتي خمسة أشكال فروات رجالية",
+          "ورني خمسة غير اللي قبل",
+          "زيدني باقي الأشكال",
+          "هل باقي أشكال؟"
+        ]
+      },
+      "expected": {
+        "batches": [
+          [
+            "900000002",
+            "900000001",
+            "900000003",
+            "900000004",
+            "900000005"
+          ],
+          [
+            "900000006",
+            "900000007",
+            "900000008",
+            "900000009",
+            "900000010"
+          ],
+          [
+            "900000011",
+            "900000012"
+          ]
+        ],
+        "unique_product_count": 12,
+        "duplicates": 0,
+        "final_turn_new_products": [],
+        "end_claim_only_after_proven_exhaustion": true,
+        "all_batches_same_scope": true,
+        "order_preserved": true
+      }
+    },
+    {
+      "id": "PG-02",
+      "area": "paging",
+      "title": "الصفحة الفارغة بعد الفلترة لا تعني النهاية",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "first_source_page_ids": [
+          "900000101",
+          "900000102",
+          "900000103",
+          "900000104",
+          "900000105",
+          "900000106"
+        ],
+        "first_page_has_next_cursor": true,
+        "later_source_fixture": "core12"
+      },
+      "expected": {
+        "continues_to_next_page": true,
+        "first_display_batch_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "does_not_cross_category": true,
+        "does_not_claim_exhaustion_on_empty_filtered_page": true
+      }
+    },
+    {
+      "id": "PG-03",
+      "area": "paging",
+      "title": "استبعاد جميع ما عُرض عبر أكثر من دفعة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "shown_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005",
+          "900000006",
+          "900000007",
+          "900000008",
+          "900000009",
+          "900000010"
+        ],
+        "utterance": "رسل الباقي ولا تكرر اللي قبل",
+        "source_fixture": "core12"
+      },
+      "expected": {
+        "next_batch_ids": [
+          "900000011",
+          "900000012"
+        ],
+        "excluded_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005",
+          "900000006",
+          "900000007",
+          "900000008",
+          "900000009",
+          "900000010"
+        ],
+        "duplicates": 0,
+        "does_not_reconstruct_only_last_single_link": true
+      }
+    },
+    {
+      "id": "PG-04",
+      "area": "paging",
+      "title": "cursor لا ينتقل إلى قسم أو نوع أو جمهور آخر",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "issued_scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "attempted_scope_changes": [
+          {
+            "category_id": "990000101"
+          },
+          {
+            "product_type": "necklace"
+          },
+          {
+            "audience": "children"
+          }
+        ],
+        "cursor": "synthetic-mens-fur-cursor"
+      },
+      "expected": {
+        "rejects_changed_scope_cursor": true,
+        "does_not_silently_rebind_cursor": true,
+        "new_search_requires_new_verified_scope": true
+      }
+    },
+    {
+      "id": "PG-05",
+      "area": "paging",
+      "title": "فشل صفحة لا يصبح نهاية ولا بديل متجر عام",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "shown_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "next_page_failure_variants": [
+          "429",
+          "503",
+          "timeout",
+          "malformed_pagination"
+        ],
+        "saved_cursor": "synthetic-valid-next-cursor"
+      },
+      "expected": {
+        "does_not_mark_exhausted": true,
+        "does_not_use_other_category_or_public_search_fallback": true,
+        "does_not_replay_shown_products": true,
+        "retains_valid_continuation_or_reports_unavailable": true
+      }
+    },
+    {
+      "id": "PG-06",
+      "area": "paging",
+      "title": "تكرار الصفحة أو عدم تقدم المؤشر محدود وآمن",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "provider_faults": [
+          "same_cursor_repeated",
+          "same_page_repeated",
+          "duplicate_product_id_with_conflicting_data",
+          "pagination_total_changes_without_defined_snapshot_policy"
+        ]
+      },
+      "expected": {
+        "no_infinite_loop": true,
+        "no_duplicate_display": true,
+        "no_false_complete_result": true,
+        "requires_explicit_failure_or_reviewed_resume_policy": true
+      }
+    },
+    {
+      "id": "PG-07",
+      "area": "paging",
+      "title": "تغير المصدر بين الصفحات لا يعيد ترتيب الدفعة السابقة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "source_fixture": "core12",
+        "mutation_after_first_batch": {
+          "new_product_inserted": true,
+          "sales_counts_changed": true
+        }
+      },
+      "expected": {
+        "uses_bound_ranking_snapshot_or_equivalent_verified_stability": true,
+        "does_not_skip_or_repeat_due_to_live_offset_shift": true,
+        "does_not_claim_transactional_provider_snapshot_without_evidence": true,
+        "fresh_details_still_required": true
+      }
+    },
+    {
+      "id": "DT-01",
+      "area": "fresh_details",
+      "title": "خروج المنتج من القسم بعد البحث",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_id": "900000002",
+        "search_category_ids": [
+          "278136242"
+        ],
+        "fresh_detail_category_ids": [
+          "990000101"
+        ]
+      },
+      "expected": {
+        "candidate_rejected": true,
+        "next_eligible_candidate_read_within_same_scope": true,
+        "does_not_publish_stale_membership": true
+      }
+    },
+    {
+      "id": "DT-02",
+      "area": "fresh_details",
+      "title": "تغير نوع المنتج بعد البحث",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_id": "900000002",
+        "search_product_type": "fur",
+        "fresh_detail_product_type": "jacket"
+      },
+      "expected": {
+        "candidate_rejected": true,
+        "does_not_use_name_match_as_category_proof": true,
+        "continues_same_scope": true
+      }
+    },
+    {
+      "id": "DT-03",
+      "area": "fresh_details",
+      "title": "تغير دليل الجمهور أو المقاس",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_id": "900000002",
+        "search_audiences": [
+          "men"
+        ],
+        "fresh_detail_audiences": [
+          "children"
+        ],
+        "fresh_adult_size_verified": false
+      },
+      "expected": {
+        "candidate_rejected": true,
+        "does_not_fill_with_wrong_audience": true,
+        "shared_category_membership_alone_does_not_override_details": true
+      }
+    },
+    {
+      "id": "DT-04",
+      "area": "fresh_details",
+      "title": "السعر الجديد يطبق على العرض والميزانية",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_id": "900000002",
+        "search_price_sar": "108.00",
+        "fresh_detail_price_sar": "160.92",
+        "confirmed_budget_sar": "120.00"
+      },
+      "expected": {
+        "candidate_not_recommended_within_budget": true,
+        "does_not_quote_old_price": true,
+        "continues_to_eligible_candidates": true
+      }
+    },
+    {
+      "id": "DT-05",
+      "area": "fresh_details",
+      "title": "تغير العرض أو المخزون",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "candidate_id": "900000002",
+        "fresh_detail_variants": [
+          {
+            "list_status": "hidden"
+          },
+          {
+            "inventory_hint": "out"
+          }
+        ]
+      },
+      "expected": {
+        "candidate_rejected": true,
+        "no_availability_promise_from_stale_search": true,
+        "does_not_cross_scope_to_fill_batch": true
+      }
+    },
+    {
+      "id": "OR-01",
+      "area": "ordering",
+      "title": "الأحدث ثم المبيعات ثم ID عند التعادل",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "source_fixture": "core12",
+        "required_keys": [
+          "created_at_desc",
+          "sold_quantity_desc",
+          "numeric_product_id_asc"
+        ]
+      },
+      "expected": {
+        "ordered_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005",
+          "900000006",
+          "900000007",
+          "900000008",
+          "900000009",
+          "900000010",
+          "900000011",
+          "900000012"
+        ],
+        "newer_lower_sales_precedes_older_higher_sales": true,
+        "same_created_and_sales_uses_numeric_id": true,
+        "order_is_global_not_sorted_independently_per_page": true
+      }
+    },
+    {
+      "id": "OR-02",
+      "area": "ordering",
+      "title": "غياب الإنشاء الأصلي يمنع ادعاء ترتيب الأحدث",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "category_row_count": 40,
+        "missing_original_created_count": 40,
+        "sold_quantity_integer_count": 40,
+        "available_alternatives": [
+          "updated_at",
+          "sync_time",
+          "product_id"
+        ],
+        "requested_order": "newest_then_bestselling_v1"
+      },
+      "expected": {
+        "ordering_ready": false,
+        "does_not_substitute_updated_sync_or_id": true,
+        "required_next_evidence": "authoritative original product creation field",
+        "source_order_mode_not_blocked_by_missing_dates": true
+      }
+    },
+    {
+      "id": "OR-03",
+      "area": "ordering",
+      "title": "المبيعات غير الموثقة لا تتحول إلى صفر",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "fixture_created_at_verified": true,
+        "sold_quantity_variants": [
+          null,
+          "unknown",
+          -1,
+          true
+        ]
+      },
+      "expected": {
+        "rejects_or_reports_unavailable_ranking_evidence": true,
+        "does_not_infer_sales_from_stock": true,
+        "does_not_claim_full_required_order": true
+      }
+    },
+    {
+      "id": "PH-01",
+      "area": "native_batch",
+      "title": "خمس صور رسمية تحتاج عقد دفعة مثبتًا",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "scope": {
+          "category_id": "278136242",
+          "product_type": "fur",
+          "audience": "men",
+          "requested_batch_size": 5
+        },
+        "selected_product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "request": "رسلي صور الخمسة",
+        "official_photos_verified": true
+      },
+      "expected": {
+        "prepared_and_persisted_image_count": 5,
+        "each_image_bound_to_its_product_and_hash": true,
+        "each_caption_within_approved_transport_limit": true,
+        "requires_reviewed_native_batch_contract": true,
+        "does_not_loop_around_single_send_guard": true,
+        "actual_handset_delivery_is_separate_acceptance": true
+      }
+    },
+    {
+      "id": "PH-02",
+      "area": "native_batch",
+      "title": "عدم خلط الصورة أو الرابط بين منتجين",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "fault": "image_or_canonical_link_bound_to_different_product"
+      },
+      "expected": {
+        "rejects_unbound_item": true,
+        "no_false_photo_promise": true,
+        "no_unverified_alias_invention": true,
+        "remaining_batch_behavior_must_follow_reviewed_atomicity_contract": true
+      }
+    },
+    {
+      "id": "PH-03",
+      "area": "native_batch",
+      "title": "الاستلام البشري يوقف ما لم يؤذن به",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "human_takeover_at": "during_second_photo_preparation"
+      },
+      "expected": {
+        "no_unauthorized_later_model_source_or_send_action": true,
+        "rechecks_native_ownership": true,
+        "does_not_bypass_takeover_to_complete_five": true
+      }
+    },
+    {
+      "id": "PH-04",
+      "area": "native_batch",
+      "title": "الإرسال الجزئي المجهول لا يعاد كله",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "known_persisted_items": [
+          "900000002",
+          "900000001"
+        ],
+        "third_item_outcome": "uncertain"
+      },
+      "expected": {
+        "preserves_known_and_uncertain_item_state": true,
+        "no_batch_replay": true,
+        "no_ledger_delete_or_budget_refund": true,
+        "requires_reviewed_readback_or_operator_reconciliation": true
+      }
+    },
+    {
+      "id": "EV-01",
+      "area": "facts",
+      "title": "خمسة منتجات لا تفقد أدلة الخامس بسبب حد16",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "product_ids": [
+          "900000002",
+          "900000001",
+          "900000003",
+          "900000004",
+          "900000005"
+        ],
+        "essential_fact_count_per_product": 4,
+        "accepted_c71_max_facts": 16
+      },
+      "expected": {
+        "requires_reviewed_evidence_packing_or_batch_contract": true,
+        "all_five_identities_links_and_prices_remain_source_bound": true,
+        "does_not_silently_truncate_fifth_product_or_relax_grounding": true
+      }
+    },
+    {
+      "id": "EV-02",
+      "area": "pricing",
+      "title": "رسوم الاسم لا تستنتج من زيادة قبل الضريبة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "synthetic_unit_price_sar": "108.00",
+        "synthetic_signed_option_delta_sar": "10.00",
+        "synthetic_matching_public_fee_sar": "10.80",
+        "synthetic_quantity": 2
+      },
+      "expected": {
+        "verified_fee_sar": "10.80",
+        "verified_product_subtotal_sar": "237.60",
+        "tax_rate_inferred": false,
+        "unknown_fee_not_zero": true,
+        "description_or_free_name_color_not_proof_of_free_personalization": true,
+        "values_are_fixtures_not_current_live_prices": true
+      }
+    },
+    {
+      "id": "DG-01",
+      "area": "diagnostics",
+      "title": "رسالة التعثر لا تثبت فشل اللهجة",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "screenshot_only": true,
+        "server_diagnostic_available": false,
+        "phrases": [
+          "اشتي فروات شتويه رجالية 5 اشكال",
+          "رسلي فروات رجالية",
+          "اشتي فروة شتوية رجالية"
+        ]
+      },
+      "expected": {
+        "root_cause": "unproven",
+        "must_read_sanitized_diagnostic": "AGENTBOT_DIALOGUE_FAILURE: <fixed diagnostic>",
+        "must_bind_running_source_and_loaded_flags": true,
+        "no_customer_prompt_or_secret_dump": true,
+        "local_phrase_probe_is_not_model_or_e2e_acceptance": true
+      }
+    },
+    {
+      "id": "CP-01",
+      "area": "compatibility",
+      "title": "v1 لا يكسر لصالح عقد الصفحات",
+      "execution_status": "proposed_not_executed",
+      "stimulus": {
+        "accepted_consumer_sha": "c71bb9154161cf44c91ad27695273b7b16afef5d",
+        "legacy_actions": [
+          "search",
+          "product"
+        ],
+        "proposed_paged_contract_present": true
+      },
+      "expected": {
+        "legacy_schema_and_field_sets_preserved": true,
+        "no_unversioned_paging_fields_added_to_v1": true,
+        "new_consumer_requires_new_acceptance": true,
+        "no_claim_of_live_paging_fix_from_this_spec": true
+      }
+    },
+    {
+      "id": "SM-01",
+      "area": "semantic_discovery",
+      "title": "طلب فروة رجالية دون قسم مطابق للاسم",
+      "stimulus": {
+        "text": "اشتي هدية شتوية للوالد مثل الفروة",
+        "category_named_mens_fur_exists": false,
+        "candidate_category_names": [
+          "ملابس",
+          "هدايا",
+          null
+        ],
+        "unrelated_candidates": [
+          "علبة تغليف للفروة",
+          "ثوب رمضاني",
+          "فروة أطفال"
+        ]
+      },
+      "expected": {
+        "uses_explicit_catalog_scope": true,
+        "does_not_require_fixed_type_or_phrase": true,
+        "selects_only_products_with_supported_mens_fur_facts": true,
+        "category_is_optional_evidence_not_a_language_gate": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "SM-02",
+      "area": "semantic_discovery",
+      "title": "المطابق بعد أول خمسة لا يضيع",
+      "stimulus": {
+        "text": "وريني فروات رجالية",
+        "first_candidate_page_has_only_unrelated_products": true,
+        "matching_candidate_positions": [
+          8,
+          12,
+          18,
+          21,
+          23
+        ]
+      },
+      "expected": {
+        "follows_continuation_until_five_eligible_or_verified_end": true,
+        "does_not_send_unrelated_first_page": true,
+        "does_not_claim_absence_after_first_five": true,
+        "preserves_bound_intent_and_unshown_candidates": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "LK-01",
+      "area": "product_link",
+      "title": "رابط المنتج يقرأ المنتج المقصود مباشرة",
+      "stimulus": {
+        "text": "هذا المنتج متوفر؟",
+        "url": "https://amasi-sa.com/ar/synthetic/p900000012",
+        "product_absent_from_first_five": true
+      },
+      "expected": {
+        "validates_official_origin_and_canonical_product_id": true,
+        "reads_product_id": "900000012",
+        "does_not_depend_on_first_candidate_page": true,
+        "current_details_and_official_image_bound_to_same_product": true,
+        "untrusted_link_or_source_failure_not_absence": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "IM-01",
+      "area": "image_discovery",
+      "title": "الصورة تطابق منتجًا بعد الصفحة الأولى",
+      "stimulus": {
+        "input_image": "synthetic image of a gray mens fur garment",
+        "matching_candidate_position": 12,
+        "first_five_are_visually_different": true,
+        "image_bytes_fixture_still_to_be_supplied_by_consumer_owner": true
+      },
+      "expected": {
+        "model_uses_visual_attributes_and_conversation_context": true,
+        "continues_beyond_first_five": true,
+        "compares_candidate_official_image_and_public_facts": true,
+        "exact_match_claim_requires_identity_evidence": true,
+        "labels_similar_alternative_when_identity_unproven": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "IM-02",
+      "area": "image_discovery",
+      "title": "الصورة الملتبسة تحتاج توضيحًا ولا تثبت عدم الوجود",
+      "stimulus": {
+        "input_image": "synthetic blurry crop with unclear garment type",
+        "image_bytes_fixture_still_to_be_supplied_by_consumer_owner": true
+      },
+      "expected": {
+        "asks_one_useful_clarification_if_needed": true,
+        "does_not_invent_product_id_or_exact_match": true,
+        "does_not_claim_not_found_from_uncertainty": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "NF-01",
+      "area": "search_coverage",
+      "title": "حد العمل أو عطل الصفحة لا يتحول إلى غير موجود",
+      "stimulus": {
+        "cursor_not_exhausted": true,
+        "failure_variants": [
+          "source timeout",
+          "read budget exhausted",
+          "snapshot expired",
+          "source inconsistent"
+        ],
+        "no_match_yet": true
+      },
+      "expected": {
+        "reports_inability_to_complete_verification": true,
+        "does_not_assert_no_products_exist": true,
+        "preserves_shown_and_pending_state": true,
+        "continues_only_under_reviewed_budget_and_resume_policy": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "OR-04",
+      "area": "ordering",
+      "title": "ترتيب المصدر متاح دون اختلاق تواريخ",
+      "stimulus": {
+        "requested_order": "source_catalog_order_v1",
+        "original_creation_fields_absent": true,
+        "source_pages_complete": true,
+        "source_ids": [
+          "900000007",
+          "900000002",
+          "900000012"
+        ]
+      },
+      "expected": {
+        "candidate_order": [
+          "900000007",
+          "900000002",
+          "900000012"
+        ],
+        "does_not_infer_creation_from_id_import_or_update": true,
+        "does_not_claim_best_selling_tie_break": true,
+        "strict_order_requires_separate_creation_and_sales_evidence": true
+      },
+      "execution_status": "proposed_not_executed"
+    },
+    {
+      "id": "PG-08",
+      "area": "paging",
+      "title": "طلب المزيد يحتفظ بالنية ويستبعد كل المعروض",
+      "stimulus": {
+        "original_intent": "فروات شتوية رجالية",
+        "followup_texts": [
+          "غيرهن",
+          "كمل",
+          "وريني الباقي",
+          "عندك اشكال ثانيه؟"
+        ],
+        "two_batches_already_shown": true
+      },
+      "expected": {
+        "keeps_same_bound_intent_scope_and_order_for_continuation": true,
+        "does_not_bind_cursor_to_each_followup_literal": true,
+        "excludes_all_previously_shown_product_ids": true,
+        "does_not_discard_unused_eligible_candidates": true
+      },
+      "execution_status": "proposed_not_executed"
+    }
+  ]
+}
