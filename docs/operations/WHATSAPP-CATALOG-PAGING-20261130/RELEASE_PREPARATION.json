@@ -1,0 +1,162 @@
+{
+  "schema": "amasi_catalog_release_preparation_v1",
+  "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
+  "observed_at_utc": "2026-11-30T18:23:35Z",
+  "evidence_only_branch": "codex/whatsapp-catalog-publish-evidence-20261130",
+  "evidence_branch_is_release_input": false,
+  "release_branch": "codex/whatsapp-catalog-paging-20261130",
+  "pr": 2229,
+  "owner_authorized_merge_and_publish": true,
+  "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "source_a_tree": "6cf70cda999cb2249bca946173c1770233e17739",
+  "intent_b": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+  "intent_b_tree": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+  "source_base_j": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+  "candidate_runtime_id": "rg5-d00e42b7d769b7bbfe8393850b00686560604c5c4b953b4bb81336010697f6e8",
+  "candidate_intent_sha256": "9d501a7064c883d61842c5b91c829b936cf9d40c80cd743e1280cda9a94c7c6e",
+  "candidate_intent_git_blob": "f30e17d4d6ac7ca2b5c447d75674107836aef83f",
+  "b_changes_only": [
+    "release/release-intent-v5.json"
+  ],
+  "artifact": {
+    "run_id": 46482263495,
+    "job_id": 142072448914,
+    "artifact_id": 15408077331,
+    "zip_sha256": "37f44924c47a251ca34ad116b9b66527d5bdc6ea71db0d99210567b2967baa4e",
+    "json_bytes": 1601591,
+    "run_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263495"
+  },
+  "prebase_backup": {
+    "branch": "codex/whatsapp-catalog-prebase-5560-20261130",
+    "sha": "6bea23603ade51597deae18fd1de07bc36d02c2b",
+    "tree": "1a27d8e1be0fe58d3e51cfaa47edb4195f387201",
+    "prior_remote_ancestor": "da23f37e341a7d9bfc9f1d51651731f7071f9df4",
+    "verified_remote_ref": true
+  },
+  "source_transition": {
+    "replayed_catalog_commits": 6,
+    "intent_frozen_before_rebase": false,
+    "ordinary_merge_tree_equal": true,
+    "j_ancestor": true,
+    "j_intent_blob_unchanged": true,
+    "full_history_intent_delta_empty": true,
+    "task_ref_expected_old_head": "da23f37e341a7d9bfc9f1d51651731f7071f9df4",
+    "protected_ref_rewritten": false
+  },
+  "official_validation": {
+    "candidate_loader": "PASS",
+    "candidate_loader_independent_review": "PASS",
+    "tracked_b_loader": "PASS",
+    "verify_release_intent_git": "PASS",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "b_worktree_clean": true
+  },
+  "manifest_summary": {
+    "backend_runtime_source": {
+      "added_count": 9,
+      "deleted_count": 0,
+      "file_count": 1472,
+      "manifest_sha256": "5584926ef1f8343dbb458dde29835643d93608afba28995e827b4a80a022e266",
+      "modified_count": 2,
+      "projection_tree_oid": "e2a7e8060d11c41eb373a1199daf956422913cfd",
+      "tree_sha256": "5f981e3d9924837ee24ef22be6d02080b01e7b48dfc1eb756b079a80f4d7715f"
+    },
+    "release_control_source": {
+      "added_count": 4,
+      "deleted_count": 0,
+      "file_count": 340,
+      "manifest_sha256": "5d8996ed67032316443cecf2cf4f0fa537fbf05a63ddb27eab8872f12b6b74a2",
+      "modified_count": 0,
+      "projection_tree_oid": "3f1fd551cec9fcea707bb58afa418970c654307d",
+      "tree_sha256": "81b01b2ae1fb24020f1b19565963d0b71a96fea0cb00b95691cd49d346ede7a2"
+    },
+    "frontend_source": {
+      "file_count": 1458,
+      "tree_sha256": "81a84c0303005148af47368e2472b19dea76a2afb3793f86cd2f1aa0edd827f0"
+    }
+  },
+  "frontend_artifact_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6",
+  "frontend_proof_sha256": "ef08a23e6f23615221cc66d363f1c66abbb554640a2fee1940f6eea7e9b8b49e",
+  "frontend_build_meta_sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1",
+  "frontend_build_passes_match": true,
+  "final_b_ci": {
+    "state": "in_progress",
+    "readiness_run_id": 46483547451,
+    "readiness_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547451",
+    "codeql_run_id": 46483548096,
+    "catalog_run_id": 46483547538
+  },
+  "prior_release_gate": {
+    "pr": 2230,
+    "protected_head": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "receipt_url": "https://github.com/AMASI-SA/AMASI-SA/issues/2230#issuecomment-7286229110",
+    "receipt_updated_at_utc": "2026-11-30T18:03:52Z",
+    "receipt_reports_active_prepared_lease": true,
+    "closing_receipt_observed": false,
+    "fresh_host_guard_observed": false,
+    "base_publication_verified_here": false
+  },
+  "access": {
+    "cloud_browser_attempts": 2,
+    "result": "Browser runtime unavailable",
+    "alternate_confirmed_signed_in_profile": false,
+    "shared_app_accessed": false
+  },
+  "deployment": {
+    "protected_merge_performed": false,
+    "shared_app_changed": false,
+    "lease_created": false,
+    "prepare_run": false,
+    "prepublish_run": false,
+    "publish_run": false,
+    "deployment_succeeded_observed": false,
+    "production_verify_run": false,
+    "production_changed": false
+  },
+  "backup_gate": {
+    "performed": false,
+    "generated_targets": [
+      "frontend/build",
+      "frontend/.release",
+      "backend/release_identity.json",
+      "frontend/node_modules"
+    ],
+    "requirements": [
+      "verified byte/mode/symlink backup manifests outside /app",
+      "sufficient free space",
+      "foreign untracked files preserved",
+      "clean tracked source and exact remote/local pins"
+    ],
+    "not_a_database_backup": true
+  },
+  "next_action": "Finish exact-B gates. Prior owner must complete and verify PR2230; then read fresh /app guard status and require active=false before protected merge or shared-host work. Merge normally with A/B ancestry preserved, verify exact M tree/checks, complete backup and canonical adapter rehearsal, own prepare/prepublish, publish once, observe new Deployment Succeeded, run official three-check verification and confirm active=false. No new authorization is needed.",
+  "consumer_activation_in_this_task": false,
+  "paired_live_model_image_acceptance_performed": false,
+  "exact_b_catalog_ci": {
+    "state": "passed",
+    "head_sha": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+    "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+    "checkout_sha": "aed6ac1a01d5d0f620285a0780786b7c7a289b50",
+    "checkout_tree_sha": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+    "checkout_tree_equal_to_b": true,
+    "run_id": 46483547538,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547538",
+    "focused": {
+      "job_id": 142076969962,
+      "passed": 113,
+      "skipped": 0,
+      "seconds": 0.664
+    },
+    "mongo": {
+      "job_id": 142076970623,
+      "passed": 6,
+      "skipped": 0,
+      "seconds": 0.261
+    },
+    "order_boundary_run_id": 46483547545,
+    "not_production_evidence": true
+  }
+}

@@ -111,3 +111,39 @@ unavailable`; no shared `/app` read/write, lease creation, protected merge or
 publication was performed. User authorization to merge and publish is already
 present; fresh inactive-lease evidence is still necessary before the shared
 release steps.
+
+
+## Prepared next-release A/B — evidence branch only
+
+Exact source A is `de23783f6b250bc6121e1139f6a895801f142acd`; prospective
+intent-only B is `1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba`. The current reviewed
+base J is `5560fe3706ea78f8ae59b19565587abaf43ebe0c`; its actual publication and
+lease closure are not established here. These preparation records live on the
+separate evidence branch and must not be used as deployment source.
+
+The six catalog commits were replayed before intent freezing. Their final tree
+is byte-identical to the ordinary merge with J, while J ancestry, its unchanged
+intent and the empty full-history intent delta now pass. The prior checkpoint
+and cursor fix remain durable at prebase backup `6bea23603ade51597deae18fd1de07bc36d02c2b`.
+
+[Exact-A catalog CI](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263788)
+passed **113 focused tests and 6 real-Mongo tests, zero skips**. Root read the
+decoded logs: 0.777s and 0.409s, with the Mongo acceptance marker. Checkout
+`8f369b4211ab71208a2fa7c6a0a3f7dddd608489` has exactly A's root tree, verified by
+an independent Git-data read. The shared order boundary passed its overlapping
+20+3 checks; those are not additional unique catalog tests.
+
+[Readiness run46482263495](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263495)
+built the governed Frontend twice identically and produced artifact15408077331.
+Its ZIP digest and exact intent JSON digest were checked before use. An
+independent reviewer ran the official candidate loader and checked complete
+Backend/control manifests and the preserved order/mount/server files. Root
+then ran the normal tracked-B loader and `verify_release_intent_git`: PASS,
+exit0, clean worktree. The complete manifests contain 1472 Backend files,
+340 release-control files and1458 Frontend source files.
+
+Final B checks, including the two host clean-clone adapter rehearsals, are
+running at this checkpoint. See `RELEASE_PREPARATION.json` for exact identities,
+digests and the explicit foreign-lease/backup/publication barriers. No source
+identity or hash was edited by hand, and no generated identity was force-added.
+No protected merge, shared-host mutation, lease creation or publication occurred.

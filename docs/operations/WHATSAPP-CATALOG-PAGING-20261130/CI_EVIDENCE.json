@@ -1,31 +1,31 @@
 {
-  "schema": "amasi_catalog_ci_evidence_v2",
-  "source_git_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
-  "source_tree_sha": "271ebf12305fb9a8a0a05e914ac2bc687e991bb7",
-  "ci_checkout_sha": "67f5f298b1fca918fedeaa15146785fb27749bf5",
-  "ci_checkout_tree_sha": "271ebf12305fb9a8a0a05e914ac2bc687e991bb7",
+  "schema": "amasi_catalog_ci_evidence_v3",
+  "source_git_sha": "de23783f6b250bc6121e1139f6a895801f142acd",
+  "source_tree_sha": "6cf70cda999cb2249bca946173c1770233e17739",
+  "ci_checkout_sha": "8f369b4211ab71208a2fa7c6a0a3f7dddd608489",
+  "ci_checkout_tree_sha": "6cf70cda999cb2249bca946173c1770233e17739",
   "ci_checkout_tree_equal_to_source": true,
-  "workflow_run_id": 46472358618,
-  "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618",
+  "workflow_run_id": 46482263788,
+  "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263788",
   "workflow_conclusion": "success",
   "python": "3.11",
   "focused": {
-    "job_id": 142037317725,
-    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037317725",
+    "job_id": 142072447827,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263788/job/142072447827",
     "command": "python -B scripts/verify_whatsapp_catalog.py",
-    "passed": 111,
+    "passed": 113,
     "skipped": 0,
-    "seconds": 0.91,
+    "seconds": 0.777,
     "result": "OK",
     "network": "socket connect/connect_ex/create_connection denied"
   },
   "mongo": {
-    "job_id": 142037318166,
-    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037318166",
+    "job_id": 142072447852,
+    "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263788/job/142072447852",
     "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
     "passed": 6,
     "skipped": 0,
-    "seconds": 0.179,
+    "seconds": 0.409,
     "result": "WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS",
     "service": "isolated Mongo 8.0.12",
     "network": "127.0.0.1:27017 only",
@@ -34,14 +34,14 @@
     "ttl_monitor_timing_tested": false
   },
   "shared_auth_order_boundary_gate": {
-    "workflow_run_id": 46472358192,
-    "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358192",
-    "head_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
+    "workflow_run_id": 46482263647,
+    "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46482263647",
+    "head_sha": "de23783f6b250bc6121e1139f6a895801f142acd",
     "conclusion": "success",
-    "job_id": 142037315516,
+    "job_id": 142072447405,
     "decoded_log_summaries": [
-      "Ran 20 tests in 0.169s / OK",
-      "Ran 3 tests in 0.528s / OK"
+      "20 tests passed in0.164s",
+      "3 tests passed in0.329s"
     ],
     "not_added_to_unique_catalog_test_total": true
   },
@@ -93,5 +93,133 @@
       "Original creation-time provenance for all source rows is absent in the observed source.",
       "Consumer schemas, semantic eligibility and protected five-image delivery need paired acceptance."
     ]
+  },
+  "historical_semantic_checkpoint": {
+    "schema": "amasi_catalog_ci_evidence_v2",
+    "source_git_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
+    "source_tree_sha": "271ebf12305fb9a8a0a05e914ac2bc687e991bb7",
+    "ci_checkout_sha": "67f5f298b1fca918fedeaa15146785fb27749bf5",
+    "ci_checkout_tree_sha": "271ebf12305fb9a8a0a05e914ac2bc687e991bb7",
+    "ci_checkout_tree_equal_to_source": true,
+    "workflow_run_id": 46472358618,
+    "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618",
+    "workflow_conclusion": "success",
+    "python": "3.11",
+    "focused": {
+      "job_id": 142037317725,
+      "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037317725",
+      "command": "python -B scripts/verify_whatsapp_catalog.py",
+      "passed": 111,
+      "skipped": 0,
+      "seconds": 0.91,
+      "result": "OK",
+      "network": "socket connect/connect_ex/create_connection denied"
+    },
+    "mongo": {
+      "job_id": 142037318166,
+      "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358618/job/142037318166",
+      "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
+      "passed": 6,
+      "skipped": 0,
+      "seconds": 0.179,
+      "result": "WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS",
+      "service": "isolated Mongo 8.0.12",
+      "network": "127.0.0.1:27017 only",
+      "source": "synthetic provider; real Mongo repository and product projection",
+      "cleanup": "owned UUID-prefixed databases only",
+      "ttl_monitor_timing_tested": false
+    },
+    "shared_auth_order_boundary_gate": {
+      "workflow_run_id": 46472358192,
+      "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46472358192",
+      "head_sha": "16f89b7ce9856fb5d6eb01ca56b473df2bd46b21",
+      "conclusion": "success",
+      "job_id": 142037315516,
+      "decoded_log_summaries": [
+        "Ran 20 tests in 0.169s / OK",
+        "Ran 3 tests in 0.528s / OK"
+      ],
+      "not_added_to_unique_catalog_test_total": true
+    },
+    "live_source_new_actions_tested": false,
+    "model_or_whatsapp_acceptance_tested": false,
+    "production_changed": false,
+    "activation_blockers": [
+      "Bot consumer adoption, trusted-link and vision semantics, complete shown/pending history, and protected native five-image delivery still require paired/model acceptance.",
+      "Bounded live signed acceptance and complete-store source performance have not been run.",
+      "Original source creation dates are missing in all40 captured category rows: strict chronological mode remains blocked; separate source-sequence and sales-only modes do not require dates.",
+      "Governed publication and activation have not been performed."
+    ],
+    "historical_checkpoint": {
+      "schema": "amasi_catalog_ci_evidence_v1",
+      "source_git_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
+      "source_tree_sha": "4e677929209c23358a23d8dbe996e8200e719911",
+      "workflow_run_id": 46460796373,
+      "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373",
+      "workflow_conclusion": "success",
+      "python": "3.11",
+      "focused": {
+        "job_id": 141996146674,
+        "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996146674",
+        "command": "python -B scripts/verify_whatsapp_catalog.py",
+        "passed": 86,
+        "skipped": 0,
+        "seconds": 0.458,
+        "result": "OK",
+        "network": "socket connect/connect_ex/create_connection denied"
+      },
+      "mongo": {
+        "job_id": 141996147234,
+        "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996147234",
+        "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
+        "passed": 5,
+        "skipped": 0,
+        "seconds": 0.412,
+        "result": "WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS",
+        "service": "isolated Mongo 8.0.12",
+        "network": "127.0.0.1:27017 only",
+        "source": "synthetic provider; real Mongo repository and product projection",
+        "cleanup": "owned UUID-prefixed databases only",
+        "ttl_monitor_timing_tested": false
+      },
+      "live_source_new_actions_tested": false,
+      "model_or_whatsapp_acceptance_tested": false,
+      "production_changed": false,
+      "activation_blockers": [
+        "Original creation-time provenance for all source rows is absent in the observed source.",
+        "Consumer schemas, semantic eligibility and protected five-image delivery need paired acceptance."
+      ]
+    }
+  },
+  "final_b_ci": {
+    "state": "in_progress",
+    "readiness_run_id": 46483547451,
+    "readiness_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547451",
+    "codeql_run_id": 46483548096,
+    "catalog_run_id": 46483547538
+  },
+  "exact_b_catalog_ci": {
+    "state": "passed",
+    "head_sha": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+    "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+    "checkout_sha": "aed6ac1a01d5d0f620285a0780786b7c7a289b50",
+    "checkout_tree_sha": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+    "checkout_tree_equal_to_b": true,
+    "run_id": 46483547538,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547538",
+    "focused": {
+      "job_id": 142076969962,
+      "passed": 113,
+      "skipped": 0,
+      "seconds": 0.664
+    },
+    "mongo": {
+      "job_id": 142076970623,
+      "passed": 6,
+      "skipped": 0,
+      "seconds": 0.261
+    },
+    "order_boundary_run_id": 46483547545,
+    "not_production_evidence": true
   }
 }
