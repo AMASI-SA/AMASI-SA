@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task": "COMBINED-SERVER-2206-20261129",
+  "status": "published_verified_lease_closed",
+  "evidence_provenance": "Owner supplied complete actual Emergent terminal helper output in the active conversation; agent browser runtime unavailable.",
+  "protocol_version": 5,
+  "source_git_sha": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
+  "source_base_git_sha": "3854bc5009cc185f8fb6fb1da1a04fd060efa7e1",
+  "intent_git_sha": "eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958",
+  "deployment_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "release_id": "rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b",
+  "deployment_id": "e1ca7dd",
+  "deployment_succeeded_at": "2026-11-30T18:14:00+03:00",
+  "platform_status_evidence": "operator-observed Deployment Succeeded",
+  "platform_timestamp_precision": "minute; seconds normalized to00 from displayed Nov30,06:14PM",
+  "verified": true,
+  "checks": 3,
+  "active": false,
+  "verified_at": "2026-11-30T15:44:33.317875+00:00",
+  "verified_at_riyadh": "2026-11-30T18:44:33.317875+03:00",
+  "helper_source_commit": "c042d98bb8e3566340095ad222221510b76ded4a",
+  "helper_python_sha256": "6b8cfe263b222e68b7fa29eda6aefaac4e6f764528a1fac8f2ab52ef335a853d",
+  "helper_shell_sha256": "f2360a8c445b91acd9566abccdc4953b1c600c07beb9cd0b30b2688f6215e6cc",
+  "preparation": {
+    "ready_to_publish": true,
+    "runner_steps_completed": 37,
+    "official_build_completed": true,
+    "official_frontend_verification_completed": true,
+    "official_package_verification_completed": true,
+    "own_guard_prepare_completed": true,
+    "own_guard_prepublish_completed": true
+  },
+  "verification": {
+    "runner_steps_completed": 12,
+    "original_guard_verify_completed": true,
+    "final_guard_status_completed": true,
+    "helper_identity_assertions_passed": true
+  },
+  "publication": {
+    "original_once_only_authorization_consumed": true,
+    "additional_publication_authorized": false,
+    "production_changed": true,
+    "publication_window_closed": true
+  },
+  "limitations": {
+    "private_week_2026_11_23_to_29_reconciliation": "incomplete",
+    "live_employee_statement_permission_acceptance": "unverified",
+    "live_tiktok_display_acceptance": "user reported hourly data but missing known partial subtotal in table; frontend omission identified",
+    "executive_summary_refresh_acceptance": "user reported intermittent card disappearance; same-scope refresh display correction requested",
+    "underlying_live_request_failure_code": "not observed",
+    "underlying_live_tiktok_coverage_cause": "not established",
+    "financial_party_mapping": "separate follow-up not implemented or claimed"
+  },
+  "next_action": "Preserve verified runtime. Prepare isolated display corrections with regression evidence; obtain sanitized existing-request diagnostics through authorized Emergent surfaces. Do not repeat prepare/publish/verify or alter a closed lease.",
+  "privacy": "No credentials, customer records, private account identifiers, screenshots, or financial amounts included."
+}

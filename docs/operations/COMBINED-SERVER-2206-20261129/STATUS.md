@@ -1,3 +1,15 @@
+# Current status — unified publication verified and closed
+
+The original unified release is **published and verified**. Owner-supplied actual Emergent terminal output confirms `verified=true`, `checks=3`, then `active=false` at2026-11-30T15:44:33.317875Z (18:44:33Riyadh). Deployment `e1ca7dd` has operator-observed success at2026-11-30T18:14:00+03:00, with minute-level UI precision. SourceA `3e04b1babd496bd50b97b86c0782ad1eb8adedf2`, intentB `eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958`, deploymentM `38cab85bfa403a5e96939d0b918f2f53f6d07032`, and runtime `rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b` match the reviewed release. See POST_DEPLOYMENT_VERIFY_E1CA7DD.json for the sanitized provenance and result.
+
+Production changed:YES. The one authorized publication is complete and its window/lease is closed. No repeat preparation, publication or verification is needed. Browser access remains unavailable to this agent; the receipt is explicitly owner-supplied terminal evidence.
+
+Financial23–29Nov reconciliation and live employee statement-dialog acceptance remain incomplete/unverified. Newly reported TikTok partial-subtotal display and executive-summary refresh defects are separate follow-up source work; they do not reopen the completed publication or authorize another one. Preserve frozenA/B/M, genuine unknown amounts, and the final-profit completeness rules. No private financial data belongs in this record.
+
+Canonical coordination: Issue2200 comment7266248937 (Issue1006 is saturated). Prior entries below are historical checkpoints and their pending/no-publication wording is superseded by this current status.
+
+---
+
 # Unified server release #2206 — repair checkpoint
 
 ## Scope and immutable intake
