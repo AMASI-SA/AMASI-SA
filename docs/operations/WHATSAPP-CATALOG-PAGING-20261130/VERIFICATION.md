@@ -20,9 +20,9 @@ The original audit-only checkpoint `b004caf6d67c5d3cca4b79ddbc3978f20b533a0d` ha
 python -B scripts/verify_whatsapp_catalog_mongo.py
 ```
 
-Five tests are authored and syntax-checked; **not run locally**, because no Mongo daemon or container runtime is available in this workspace. The dedicated CI job provisions an isolated Mongo 8.0.12 service. The runner only permits `127.0.0.1:27017`, uses a fresh UUID-prefixed synthetic database per test, validates ownership before cleanup, and fails rather than skips when Mongo is absent. It exercises conditional-upsert contention, the three-slot/nine-request bound, lazy TTL index, expired-slot reuse without cursor aliasing, tenant isolation, and the actual pager/projector's 5+5+2 traversal with changed-price reread. An unrelated synthetic sentinel must remain unchanged.
+Five tests were authored and syntax-checked locally; **not run locally**, because no Mongo daemon or container runtime is available in this workspace. They subsequently **passed on real isolated Mongo in CI** as recorded below. The dedicated CI job provisions an isolated Mongo 8.0.12 service. The runner only permits `127.0.0.1:27017`, uses a fresh UUID-prefixed synthetic database per test, validates ownership before cleanup, and fails rather than skips when Mongo is absent. It exercises conditional-upsert contention, the three-slot/nine-request bound, lazy TTL index, expired-slot reuse without cursor aliasing, tenant isolation, and the actual pager/projector's 5+5+2 traversal with changed-price reread. An unrelated synthetic sentinel must remain unchanged.
 
-The TTL test verifies index configuration and application expiry/reuse gates, not the timing of Mongo's asynchronous TTL deletion cycle. Remote execution is pending the new source checkpoint and will be recorded separately.
+The TTL test verifies index configuration and application expiry/reuse gates, not the timing of Mongo's asynchronous TTL deletion cycle. Remote execution passed on the exact source checkpoint below.
 
 ### Actual source evidence audit
 
@@ -55,3 +55,12 @@ The capture supplied only IDs, category IDs, creation fields if present, sales c
 New actions are wired in candidate source only. No deployed feature flag, provider credentials, bot runtime, host, production database, order, receipt/OCR, budget or operational ledger was modified. No release lease or production publication was started. No live source request was made through the new actions. No new model acceptance, native-image batch acceptance, customer sending or paired paged producer/consumer acceptance ran. The 35 dialogue cases remain proposed, with zero executed.
 
 The source-date and consumer-contract blockers in STATUS.json remain open. A passing offline test suite is not release approval.
+
+## Exact-source remote result
+
+Source `130bc0bd043c425bdefb3248cf62f250b7b308ea`, tree `4e677929209c23358a23d8dbe996e8200e719911`: [workflow run 46460796373](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373) completed successfully. Root read back the workflow head SHA, both job steps, and decoded logs.
+
+- [Focused Linux job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996146674): **86 tests**, 0.458 seconds, `OK`; Python 3.11, network denied.
+- [Real isolated Mongo job](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996147234): **5 tests**, 0.412 seconds, `OK` and `WHATSAPP_CATALOG_REAL_MONGO_ACCEPTANCE_PASS`; only the disposable localhost service was allowed.
+
+See `CI_EVIDENCE.json` for exact IDs, scope and limits. This certifies the candidate producer's tested contracts, not production activation or language/image delivery acceptance. The subsequent evidence-only checkpoint leaves all tested runtime, test and workflow bytes unchanged.

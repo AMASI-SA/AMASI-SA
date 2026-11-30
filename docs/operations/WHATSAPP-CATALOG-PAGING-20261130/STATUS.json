@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-catalog-paging-20261130",
   "source_base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
-  "phase": "candidate_producer_implemented_local_verified_remote_ci_pending",
+  "phase": "candidate_producer_verified_creation_data_and_consumer_blocked",
   "production_changed": false,
   "endpoint_implemented": true,
   "endpoint_mounted": false,
@@ -28,18 +28,27 @@
     "category_scope_valid": true,
     "ordering_ready": false,
     "model_or_whatsapp_e2e": "not_run",
-    "remote_ci": "pending_new_source_checkpoint",
+    "remote_ci": {
+      "state": "passed",
+      "source_git_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
+      "run_id": 46460796373,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373",
+      "focused_passed": 86,
+      "mongo_passed": 5
+    },
     "real_mongo": {
       "command": "python -B scripts/verify_whatsapp_catalog_mongo.py",
       "tests_authored": 5,
       "local_state": "not_run_no_mongo_service",
       "syntax_checked": true,
-      "remote_state": "pending_new_source_checkpoint"
+      "remote_state": "passed",
+      "remote_passed": 5,
+      "remote_skipped": 0,
+      "remote_job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46460796373/job/141996147234"
     }
   },
   "blockers": [
     "No verified original creation dates in all 40 observed mens category rows; no substitute from update/import/pin time or ID. Ordered pages fail with 409 catalog_order_evidence_missing.",
-    "Current new producer source requires exact-source remote CI and isolated real Mongo acceptance before merge/release.",
     "Bot owner must adopt new schemas, semantic category/type/audience scope, retain unused candidates, remember all displayed IDs, and implement protected five-image delivery. c71 remains unchanged.",
     "Live signed producer acceptance, model/native-image/paired consumer acceptance and governed release gates remain unexecuted."
   ],
@@ -51,10 +60,10 @@
     "CSA operator pack #174",
     "Mezan release #2206 and Release Guard v5"
   ],
-  "next_safe_action": "Persist candidate source to Draft PR #2229; inspect focused and isolated Mongo CI, fix concrete failures, then hand off exact schemas and source evidence. Obtain original creation-date provenance before live ordered activation. Bot conversation owns consumer changes and activation; no existing release is repeated.",
+  "next_safe_action": "Obtain public-safe original creation timestamp provenance and complete coverage for the current category universe before live ordered activation. Bot conversation may adopt the documented candidate schemas and implement semantic scope, complete displayed-ID history, retained pending candidates, and protected five-image delivery; then paired/live acceptance and Release Guard v5 publication remain required. Do not repeat existing releases or change production on this evidence alone.",
   "source_audit_tool_implemented": true,
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2229",
-  "last_verified_remote_checkpoint": "b004caf6d67c5d3cca4b79ddbc3978f20b533a0d",
+  "last_verified_remote_checkpoint": "130bc0bd043c425bdefb3248cf62f250b7b308ea",
   "new_actions_wired_in_candidate_source": true,
   "production_deployed": false,
   "consumer_adopted": false,
@@ -64,5 +73,6 @@
     "backend/order_engine/whatsapp_catalog_scope.py": "6d00bb915af357e124d9d63ded6e6740d0a7e0c85f2079fa3860614ff7b3c501",
     "backend/order_engine/whatsapp_catalog_route.py": "1465cc3277b647e257d29f2542654639152038386ab975c1395cf1e22b3c2725"
   },
-  "mount_note": "New actions are wired and tested in a minimal candidate FastAPI app; no live deployment/mount was performed."
+  "mount_note": "New actions are wired and tested in a minimal candidate FastAPI app; no live deployment/mount was performed.",
+  "verified_runtime_source_sha": "130bc0bd043c425bdefb3248cf62f250b7b308ea"
 }
