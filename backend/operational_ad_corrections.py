@@ -96,7 +96,7 @@ async def _load_native(scoped, owner, state, selection):
     native_rows = await _rows(scoped, owner, collection, {
         "provider": provider, "ad_account_id": account["external_account_id"],
         date_field: {"$gte": selection["date_from"], "$lte": selection["date_to"]},
-    }, SOURCE_FIELDS, MAX_DAYS * 2)
+    }, SOURCE_FIELDS + ("source_mode",) if binding["platform"] == "tiktok" else SOURCE_FIELDS, MAX_DAYS * 2)
     policies = await _rows(scoped, owner, "mz2_ad_automation_policies_v2", {
         "platform": binding["platform"], "integration_account_id": binding["integration_account_id"],
     }, ("user_id", "id", "platform", "integration_account_id", "version", "binding_version", "status",
