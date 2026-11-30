@@ -117,3 +117,24 @@ def test_invalid_canonical_proof_cannot_close_a_tiktok_day(change):
     assert out['ad_snapshots'][0]['closed'] is False
     assert out['ad_snapshots'][0]['complete'] is False
     assert any(issue['code'] == 'ad_daily_close_evidence_incomplete' for issue in out['issues'])
+
+@pytest.mark.parametrize('saved,closed', [
+    (0.1, True),
+    ('0.10000000000000001', True),
+    ('0.1', False),
+    (0.10000000000000002, False),
+    (0.09999999999999999, False),
+])
+def test_native_float_roundtrip_agrees_with_reporting_without_changing_ledger_amount(saved, closed):
+    from dashboard_tiktok_coverage import _source_proof_matches_row
+    from decimal import Decimal
+
+    row = fact('a1', 'f1', '0.10000000000000001', spend_native=saved)
+    assert _source_proof_matches_row(row, 'a1', '2026-11-24') is closed
+    out = project([binding('b1', 'a1', 'i1')], [account('a1', 'i1')], [row])
+    assert len(out['ad_snapshots']) == 1
+    snapshot = out['ad_snapshots'][0]
+    assert snapshot['closed'] is closed and snapshot['complete'] is closed
+    assert Decimal(snapshot['amount']) == Decimal(str(saved))
+    assert Decimal(snapshot['sar_amount']) == Decimal(str(saved))
+    assert any(i['code'] == 'ad_daily_close_evidence_incomplete' for i in out['issues']) is (not closed)
