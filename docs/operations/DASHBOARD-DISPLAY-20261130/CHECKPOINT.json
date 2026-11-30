@@ -1,0 +1,86 @@
+{
+  "task": "DASHBOARD-DISPLAY-20261130",
+  "pr": 2230,
+  "branch": "fix/dashboard-refresh-tiktok-partial-20261130",
+  "source_A": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+  "source_tree": "f1b7fd64014823b085f9d81123c118df336b43d2",
+  "base": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "intent_B": "2accdbee964063c28edf71462ea1eb347c6426fc",
+  "B_tree": "f02ecfe2e0d15fbaf8d02d8e3cc2ca528bec9238",
+  "A_to_B_changed_paths": [
+    "release/release-intent-v5.json"
+  ],
+  "intent_blob": "1c0cecbee5ce7df249be7df014d916d7e7a9df08",
+  "intent_sha256": "9b3d23f37f802b9b0ad33abecb24b32df8b40ab8d12bcacb9a63b5c50e8c4da0",
+  "runtime": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+  "artifact": {
+    "run": 46462302452,
+    "attempt": 1,
+    "id": 15398369743,
+    "zip_sha256": "2cb257895de50fac55f44e4ffd41970ca58f1954685c45828e61c018c31df51b"
+  },
+  "verification": {
+    "root_combined_frontend": {
+      "suites": 16,
+      "passed": 458,
+      "failed": 0,
+      "skipped": 0
+    },
+    "updated_structural_contract": {
+      "frontend_suites": 20,
+      "frontend_passed": 283,
+      "backend_passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "counts_overlap": true,
+    "independent_source_and_artifact_review": "GO",
+    "official_candidate_and_reviewed_B_loaders": "PASS",
+    "A_CI": {
+      "total": 28,
+      "success": 28,
+      "failed": 0,
+      "skipped": 0,
+      "original_attempts_only": true
+    },
+    "B_CI": {
+      "status": "pending",
+      "readiness_run": 46466658407,
+      "actual_host_20_24_adapter_proofs": "pending"
+    }
+  },
+  "changes": [
+    "Same-scope coherent executive snapshot retention during recalculation/failure; mounted initial-error state; date/filter/auth/request fences.",
+    "TikTok known positive partial subtotal survives normalization and is displayed without completing full totals or deriving amounts from hours.",
+    "Two inherited structural assertions updated to verify retained data with its paired spend; other assertions and financial references retained."
+  ],
+  "frozen": true,
+  "merged": false,
+  "published": false,
+  "publication_lease_held": false,
+  "second_publication_authorized": false,
+  "original_release": {
+    "deployment": "e1ca7dd",
+    "source": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
+    "merge": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "verified": true,
+    "checks": 3,
+    "active": false,
+    "receipt_commit": "0a4a22abe15ed8b461c559629944bac7527955a7"
+  },
+  "limits": [
+    "Actual underlying request status/code unobserved.",
+    "Actual missing TikTok account/day/proof/valuation cause unobserved.",
+    "Private Nov23–29 fee/net reconciliation incomplete.",
+    "Live employee statement-dialog acceptance unverified.",
+    "Browser runtime unavailable; no production/DB/credential workaround used."
+  ],
+  "read_only_ui": {
+    "url": "https://mezansalla.com/integrations-v2?workspace=accounts&provider=tiktok_ads",
+    "control": "قراءة الإنفاق المحفوظ للفترة",
+    "meaning": "Numeric daily amounts for selected dates, not account-day/proof/FX coverage detail.",
+    "activity_tab": "المزامنة والأخطاء",
+    "activity_limit": "20 displayed mixed-provider rows; no visible error does not certify no error."
+  },
+  "next": "Finish exactB CI and actual Host20/24 adapter-proof review; preserve frozenA/B and current protected base. Obtain new publication authority before protected merge or any second publication. No app/guard/financial operation."
+}

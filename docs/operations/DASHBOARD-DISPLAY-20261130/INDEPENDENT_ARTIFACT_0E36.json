@@ -1,0 +1,111 @@
+{
+  "sanitized_from_sha256": "ce4ed785117e4bcf682a6425e157c55cd0b4021e61d9f3a844453a466d08fa4a",
+  "receipt": {
+    "reviewed_at": "2026-11-30T16:43:09.408570+00:00",
+    "verdict": "GO: immutable source and artifact identity binding only",
+    "source_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "base_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "source_tree": "f1b7fd64014823b085f9d81123c118df336b43d2",
+    "source_ancestry_verified": true,
+    "source_worktree_clean": true,
+    "intent_unchanged_from_base": true,
+    "run": {
+      "id": 46462302452,
+      "head_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+      "tree": "f1b7fd64014823b085f9d81123c118df336b43d2",
+      "base": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "event": "pull_request",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46462302452",
+      "updated_at": "2026-11-30T16:31:50Z"
+    },
+    "artifact": {
+      "id": 15398369743,
+      "name": "release-v5-reviewed-intent-candidate",
+      "bytes": 457272,
+      "sha256": "2cb257895de50fac55f44e4ffd41970ca58f1954685c45828e61c018c31df51b",
+      "only_member": "release-intent-v5.json",
+      "member_equals_extracted": true,
+      "intent_bytes": 1595297,
+      "intent_sha256": "9b3d23f37f802b9b0ad33abecb24b32df8b40ab8d12bcacb9a63b5c50e8c4da0"
+    },
+    "source_manifests": {
+      "backend_runtime_source": {
+        "file_count": 1463,
+        "tree_sha256": "9b4f02f8d3ed0b8bf8aea249e73f11c596c6f7d1925c014fe1cbfe6af4c096a4",
+        "manifest_sha256": "b95a949560c75a9feec0535887bff7777aa1964be7a767c1fbd2e853c6450ee6",
+        "projection_tree_oid": "3f356b1e963c97175281db5de608ce10612a5a22",
+        "added_count": 0,
+        "modified_count": 0,
+        "deleted_count": 0,
+        "tombstone_count": 0
+      },
+      "release_control_source": {
+        "file_count": 336,
+        "tree_sha256": "e68ae4aa95286807c4eb0ae5c7afc8f26ed4a66dfcd9a73aa199017d4f8e502e",
+        "manifest_sha256": "f2ab9380a0628abc2a86cbfdf6a6f8052ec750535655fadd388c7a58b18492c0",
+        "projection_tree_oid": "32f08e2bce13841ec8a783f5e57213aa0929ca30",
+        "added_count": 0,
+        "modified_count": 0,
+        "deleted_count": 0,
+        "tombstone_count": 0
+      }
+    },
+    "frontend_source": {
+      "file_count": 1458,
+      "git_tree_oid": "95d4c83da97ccfeac4ebbc7dbee176933927d2c7",
+      "scope": "git_head_frontend_tree_v1",
+      "tree_sha256": "81a84c0303005148af47368e2472b19dea76a2afb3793f86cd2f1aa0edd827f0"
+    },
+    "critical_file_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+      "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+      "server.py": "90fda41f0b9323974827fa454c19b45e0a5d0e4dc36a104c2a917d4e03c92175"
+    },
+    "frontend_build": {
+      "files": 384,
+      "assets": 343,
+      "public_files": 382,
+      "entrypoints": 2,
+      "artifact_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6",
+      "build_meta_bytes": 594831,
+      "build_meta_sha256": "d320f080af4cddc7160750ade7122aa64f662c723435290bc92e4444cbb09d78",
+      "proof_bytes": 1521,
+      "proof_sha256": "6e869f0cf7ef7d4626f650c9ea048649f0498cc64b7c6fe23b6fcd64d1619e7a",
+      "source_environment_toolchain_binding_verified": true,
+      "two_pass_proof_self_binding_verified": true
+    },
+    "runtime_release_id": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+    "completed_assertions": [
+      "ZIP digest/size and sole member bytes match extracted intent and supplied API artifact metadata",
+      "Original successful run attempt 1/source A/artifact 15398369743 match local API evidence",
+      "J is ancestor of A and source tree equals f1b7fd64014823b085f9d81123c118df336b43d2",
+      "All 1463 backend runtime, 336 control, and 1458 frontend records reconstructed from immutable Git mode/blob/content",
+      "Git blob SHA-1 and content SHA-256/length verified for all source records",
+      "Projected Git trees, source manifests, zero runtime/control deltas, and empty tombstones reconstructed exactly",
+      "All six critical hashes match immutable A Git bytes",
+      "Frontend 384-file declared inventory hash, 343 asset records, 382 public records and 2 entrypoints mutually consistent",
+      "Source/environment/toolchain proof bound to exact A and https://mezansalla.com",
+      "594831-byte build metadata reconstruction and 1521-byte two-pass proof reconstruction match exact recorded SHA-256",
+      "Runtime identity independently derived from full backend manifest and control summary as protocol specifies",
+      "Inherited release intent path unchanged J to A; worktree remains clean"
+    ],
+    "methods": [
+      "Direct immutable git ls-tree/cat-file records and Git blob hashes",
+      "Independent standard-library SHA-256 record streams and Git tree object construction",
+      "Independent source/base manifest delta reconstruction",
+      "Independent metadata/proof serialization and runtime identity derivation"
+    ],
+    "limitations": [
+      "No candidate loader was used by this independent reviewer.",
+      "Run/artifact provenance checked against supplied local API metadata; no fresh remote query in this task.",
+      "Archive contains only intent, not frontend artifact bytes. Build hashes and two-pass proof are self-binding; actual bundle bytes and clean build executions remain CI evidence, not independently reproduced here.",
+      "No tests, dependency installation, build, source/ref/B/merge/deploy mutation, browser, credentials or financial data access."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "sanitized_from_sha256": "48d9d377d41a04d21173addb57139ddce8bb4eb0bb8aeca79b4fdaa41c5dd486",
+  "receipt": {
+    "verdict": "GO-reviewed-B-identity-only",
+    "A": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "B": "2accdbee964063c28edf71462ea1eb347c6426fc",
+    "J": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "B_tree": "f02ecfe2e0d15fbaf8d02d8e3cc2ca528bec9238",
+    "parents": [
+      "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1"
+    ],
+    "changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_bytes": 1595297,
+    "intent_sha256": "9b3d23f37f802b9b0ad33abecb24b32df8b40ab8d12bcacb9a63b5c50e8c4da0",
+    "intent_git_blob": "1c0cecbee5ce7df249be7df014d916d7e7a9df08",
+    "artifact_bytes_equal": true,
+    "runtime_release_id": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+    "official_reviewed_B_loader": "PASS",
+    "official_loader_exit_code": 0,
+    "worktree_clean": true,
+    "remote_identity": "PASS",
+    "BCI": "not_evaluated_in_this_check",
+    "production_operations_performed": false,
+    "remote_observed_at_utc": "2026-11-30T16:53:10.750499+00:00",
+    "pr": {
+      "number": 2230,
+      "head": "2accdbee964063c28edf71462ea1eb347c6426fc",
+      "base": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+      "base_ref": "hotfix/prod-snap-meta-final",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable_state": "blocked",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2230"
+    },
+    "limits": [
+      "Reviewed-B source/artifact identity is accepted; B workflow completion is a separate required gate.",
+      "PR remains Draft/open/unmerged and protected production is unchanged J38cab.",
+      "No release guard, browser, deployment, financial query or remote mutation was performed."
+    ]
+  }
+}
