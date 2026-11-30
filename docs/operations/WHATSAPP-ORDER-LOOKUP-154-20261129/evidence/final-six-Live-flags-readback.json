@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-11-30T00:35:35.987Z",
+  "status": "PASS",
+  "scope": "Live only",
+  "flags": [
+    {
+      "name": "AMASI_WHATSAPP_ORDER_STAGE_ENABLED",
+      "live": "0",
+      "matched": true
+    },
+    {
+      "name": "AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED",
+      "live": "1",
+      "matched": true
+    },
+    {
+      "name": "AMASI_WHATSAPP_SENDER_ORDERS_ENABLED",
+      "live": "1",
+      "matched": true
+    },
+    {
+      "name": "AMASI_WHATSAPP_SENDER_INDEX_AUDIT_ENABLED",
+      "live": "0",
+      "matched": true
+    },
+    {
+      "name": "AMASI_WHATSAPP_SENDER_DB_PREFLIGHT_ENABLED",
+      "live": "0",
+      "matched": true
+    },
+    {
+      "name": "AMASI_WHATSAPP_SENDER_INDEX_SETUP_ENABLED",
+      "live": "0",
+      "matched": true
+    }
+  ],
+  "all_six_independent_copy_readbacks_match": true,
+  "Test_owner_and_HMAC_untouched": true,
+  "clipboard_restored": true
+}
