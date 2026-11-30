@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30T17:31:10.741208+00:00",
+  "review_kind": "independent_frozen_manual_handoff_source_and_synthetic_test_review",
+  "verdict": "GO",
+  "file_sha256": {
+    "dashboard_2230.py": "95b5e3adee16f64e32f68506e735b032f97013f1645d68a9c238fdf2a062b048",
+    "dashboard_2230.sh": "e9788658c65706eda3749b9018753a11a6622eeb6cf470da4201db34c667257f",
+    "test_dashboard_2230.py": "7b00b9b223ad8d1305cb7408404a7e5a916bd380e02ef3b074fa8e6cf8428ba4",
+    "README.md": "c2c04432cfa9fbf6e8ee9ab2cc189a642cc1c01dfff7bab4ad3b5efb6cca4405"
+  },
+  "file_hashes_unchanged_after_tests": true,
+  "baseline_python_sha256": "6b8cfe263b222e68b7fa29eda6aefaac4e6f764528a1fac8f2ab52ef335a853d",
+  "source_pins": {
+    "source_git_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "intent_commit": "2accdbee964063c28edf71462ea1eb347c6426fc",
+    "source_base_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "deployment_git_sha": "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+    "tree": "f02ecfe2e0d15fbaf8d02d8e3cc2ca528bec9238",
+    "intent_blob": "1c0cecbee5ce7df249be7df014d916d7e7a9df08",
+    "intent_sha256": "9b3d23f37f802b9b0ad33abecb24b32df8b40ab8d12bcacb9a63b5c50e8c4da0",
+    "runtime": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f"
+  },
+  "synthetic_results": [
+    {
+      "command": "python3 -B -m unittest -q test_dashboard_2230.py",
+      "exit_code": 0,
+      "tests": 13,
+      "duration_seconds": 0.055,
+      "result": "OK"
+    },
+    {
+      "command": "bash -n dashboard_2230.sh",
+      "exit_code": 0
+    }
+  ],
+  "independent_git_checks": [
+    "B sole parent A, exact B tree and intent blob/raw SHA256 match constants",
+    "J ancestor of A; A to B changes only release/release-intent-v5.json",
+    "AGENTS.md, production_release_guard.py, emergent_deployment_adapter.py and frontend build-entry.cjs unchanged from J to B"
+  ],
+  "reviewed_contract": [
+    "Original official status is first repository operation; any active or incomplete lease refuses before Git/build, without reuse or abort.",
+    "Clean tracked production branch and fresh exact remote protected/candidate pins required; FF-only/no-overwrite-ignore preserves local collision evidence without reset/clean.",
+    "Exact merge/candidate tree, parents, intent-only B, blob and raw bytes checked before official build; official frontend/package verification finishes before prepare.",
+    "Fresh pins and inactive lease checked after rehearsal; exact actor and complete owned lease digest fenced around official prepublish.",
+    "Only official prepare/prepublish/verify/status invoked; no publish, cleanup/abort/retry, credentials/database or financial actions.",
+    "New receipt namespace/repository/integer PR and actor binding reject the old handoff. Prior publication e1ca7dd is refused case-insensitively even with a new timestamp.",
+    "Platform success time must be aware, after current prepublish and not in future; platform ID/time remain explicitly operator-observed.",
+    "Verification intentionally ignores later remote advance so this exact already-published owned lease can close; local identity and complete lease binding remain required.",
+    "Official verify invoked once, then status; completion requires verified=true, integer checks=3, active=false and no incomplete lease directory."
+  ],
+  "limitations": [
+    "Synthetic commands are mocked and one isolated temporary Git repository tests ignored-file collision. No /app/shared worktree, real remote, official prepare/prepublish/verify, publication or financial data was touched.",
+    "Merge M identity is bound to the full value supplied by root; M object is not present in this review worktree, so independent local M ancestry verification was not repeated. The helper itself enforces M parents/tree before operational use.",
+    "The exact original c042d98 mapping was confirmed by implementer through the connector; this review directly verified the matching hash-bound local original and prior receipt.",
+    "No actual Emergent build/package rehearsal, lease, deployment success observation, runtime probes or live feature acceptance were performed by this review."
+  ]
+}

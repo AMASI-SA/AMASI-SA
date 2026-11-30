@@ -119,7 +119,7 @@
     "activity_tab": "المزامنة والأخطاء",
     "activity_limit": "20 displayed mixed-provider rows; no visible error does not certify no error."
   },
-  "next": "Finish exact-M postmerge CI and independently review the new exact-M manual Emergent handoff. Read actual /app guard before any shared operation; run official rehearsal/prepare/prepublish only if inactive and all pins match. Owner already authorized this one follow-up publication. Do not reuse the original #2206 helper or repeat e1ca7dd.",
+  "next": "Wait for exact-M CodeQL and independent final postmerge acceptance, then run the new pinned helper in actual Emergent terminal only. Owner already authorized merge/publication once. Actual guard must be inactive; prepare/prepublish success is required before one UI publish. No platform action has occurred.",
   "draft": false,
   "ready_for_review": true,
   "browser_access": {
@@ -143,8 +143,29 @@
   "production_runtime_changed_by_this_followup": false,
   "postmerge_CI": {
     "status": "pending",
-    "readiness": 46473109557,
-    "security": 46473109437,
-    "codeql": 46473109654
+    "readiness": {
+      "id": 46473109557,
+      "result": "success"
+    },
+    "security": {
+      "id": 46473109437,
+      "result": "success"
+    },
+    "codeql": {
+      "id": 46473109654,
+      "result": "in_progress"
+    },
+    "observed_at": "2026-11-30T17:32:45Z"
+  },
+  "manual_handoff": {
+    "status": "independent_review_GO",
+    "python_sha256": "95b5e3adee16f64e32f68506e735b032f97013f1645d68a9c238fdf2a062b048",
+    "shell_sha256": "e9788658c65706eda3749b9018753a11a6622eeb6cf470da4201db34c667257f",
+    "independent_review_sha256": "903579b5dcae325969824b016e98fa3129278d4a47eb6fd2d67a38628ea4e820",
+    "synthetic_tests": 13,
+    "author_and_reviewer_runs_overlap": true,
+    "bash_syntax": "PASS",
+    "evidence_path": "docs/operations/DASHBOARD-DISPLAY-20261130/manual-handoff",
+    "actual_Emergent_execution": false
   }
 }
