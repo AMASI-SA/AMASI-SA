@@ -1,5 +1,21 @@
 # SALLA-STATEMENT-ORDER-REVIEW-20261129
 
+<!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-CAPACITY-WIP-SETUP-3528 -->
+## Current checkpoint: Capacity follow-up branch remotely recoverable; diagnostic implementation pending
+
+Task SALLA-STATEMENT-ORDER-REVIEW-20261129, AMASI-SA/AMASI-SA. Dedicated follow-up branch codex/salla-statement-capacity-20261130 is remotely recoverable at3528a9d74ad79f13fe4abb0f8523835a64d70763, basea067cdbc09dea7bc4d87e4446635d2e04df304da. LocalD worktree/remote/head are exact and clean. This WIP changes only the existing task STATUS document; it is not a source A or release candidate, has no intent B or PR, and has not been deployed. Root AGENTS is unchanged, only applicable AGENTS exists at repository root. Canonical a067 is the expected independently verified normal2223 merge, tree equal to frozenB87f6b31ffe27e70a9f1466060c647f58c3f87247, source7e6b5e2995fef28f155bab135b8f544d8a15e9f8 ancestor and source-to-merge intent-only. Preserve all WhatsApp and Salla work.
+
+Earlier2216/2222 publications are complete, officially verified3 and closed; do not repeat. All11 Salla source authorities remain confirmed. The one recalculation failed at the application capacity guard and retained the21:34UTC/459-order snapshot. No later recalculation was attempted or accepted. Customer/source/order information and amounts stay in privateD receipts/cohort files. Independent read-only source reviews found no unbounded statement append or omitted large field in current snapshot packing; exact live capacity subtype remains unknown. Synthetic500-order proof exercised a final-head overflow and a separate raw-snapshot overflow while preserving all BSON values. Existing12 encoding cases passed on unchanged code; this is diagnostic evidence, not proof of live cause.
+
+Planned narrow patch: fixed-stage, scalar byte/component capacity metadata at the existing prepare rejection, preserved through authenticated freshness diagnostics. Limits, codec bytes, archive/history/owner/CAS checks, monetary behavior and rejection stay unchanged. Stages and component labels are closed vocabularies; no raw exceptions, identifiers, evidence hashes, amounts or row contents may be emitted. One existing implementation agent owns pure sanitizer/archive/store/tests; root owns failure-trace persistence and integration tests. Diagnostic code/tests have not yet been written or accepted after the interruption. No shared/production modification by this follow-up.
+
+Production changed YES by prior verified2222 and source approvals; this WIP changed Production NO. The other authorized publisher owns the two-phase2223 window: it reports a new first-phase green finish03:02Riyadh/snapshot6e1a0c6, official verification/remaining phase still pending. Do not access/change/app, Secrets, flags, Production or another lease. Historical2222 AX transition was recovered exactly toD: the transient label was Deployment successful, never the literal Deployment Succeeded; next full AX/screenshot only retained finished/version after the notice disappeared. No current UI action was used to recover that historical text.
+
+Next safe action: complete focused red/green diagnostic tests and persistence/privacy checks on the dedicated D branch, record a verified source checkpoint/DraftPR before long CI, independently review and obtain exact measurements before any storage-format decision. No new A/B freeze, rehearsal, lease or publication until ready and the current owner has fully released its window. Final task completion still requires successful normal recalculation and same-case/cohort acceptance.
+
+Repository AMASI-SA/AMASI-SA; current task branch codex/salla-statement-capacity-20261130 at 3528a9d74ad79f13fe4abb0f8523835a64d70763. This status-only evidence branch must NEVER be merged or deployed.
+
+
 <!-- SALLA-STATEMENT-ORDER-REVIEW-20261129-SOURCE-ACCEPTANCE-CAPACITY-FOLLOWUP -->
 ## Current checkpoint: Refresh ended at application capacity guard; source approvals safe, capacity investigation continues
 
