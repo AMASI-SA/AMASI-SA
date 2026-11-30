@@ -59,7 +59,8 @@ def test_direct_post_preserves_history_and_matches_full_reducer():
     full = reconcile(clean, source, APPROVED)
     assert full["engine"]["facts"][rid] == after["engine"]["facts"][rid]
     assert full["engine"]["obligations"][key] == row
-    replay = reconcile({**after, "openings": {}}, source, APPROVED)
+    replay = reconcile({**after, "openings": {},
+                        "engine": {**after["engine"], "provider_reports": {}}}, source, APPROVED)
     assert replay["engine"]["facts"][rid] == after["engine"]["facts"][rid]
     assert replay["engine"]["obligations"][key] == row
 
@@ -122,3 +123,77 @@ def test_feature_activation_is_explicit(monkeypatch):
     assert not enabled()
     monkeypatch.setenv("OPERATIONAL_NEW_SUPPLIER_POST_ENABLED", "1")
     assert enabled()
+
+
+def test_transactional_writer_keeps_head_and_invoice_marker_in_same_session(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    import operational_new_supplier_posting as posting
+    from operational_balance_store import STATES
+
+    state, invoice, pieces, _ = example()
+    calls = []
+    tx = SimpleNamespace(in_transaction=True)
+    doc = {"user_id": OWNER, "order_number": "10", "raw_by_source": {"salla_direct": {
+        "id": "old-order", "reference_id": "10", "created_at": OLD}}}
+
+    class Cursor:
+        async def to_list(self, length):
+            return [doc]
+
+    class Collection:
+        def __init__(self, name):
+            self.name = name
+
+        async def find_one(self, query, *args, **kwargs):
+            assert kwargs.get("session") is tx
+            if self.name == STATES:
+                assert query == {"_id": OWNER, "owner_id": OWNER}
+                return deepcopy(state)
+            assert self.name in {"settings", "mz2_atomic_owners"}
+            return None
+
+        def find(self, query, *args, **kwargs):
+            assert self.name == "unified_orders"
+            assert query["user_id"] == OWNER and kwargs.get("session") is tx
+            return Cursor()
+
+        async def replace_one(self, query, value, *, session):
+            assert self.name == STATES and session is tx
+            assert query == {"_id": OWNER, "owner_id": OWNER, "revision": 9}
+            assert value["revision"] == 10
+            assert value["engine"]["obligations"]["supplier:old-order:p:receipt:new-invoice:p:product"]["confirmed"] == "70.00"
+            calls.append("state_cas")
+            return SimpleNamespace(matched_count=1)
+
+        async def update_one(self, query, value, *, session):
+            assert self.name == posting.INVOICES and session is tx
+            assert query["user_id"] == OWNER and query["id"] == "new-invoice"
+            assert value["$set"][posting.MARKER]["revision"] == 10
+            calls.append("invoice_marker")
+            return SimpleNamespace(matched_count=1)
+
+    class DB:
+        def __getitem__(self, name):
+            return Collection(name)
+
+    monkeypatch.setenv(posting.FLAG, "1")
+    marker = asyncio.run(posting.post_new_invoice(DB(), owner=OWNER, invoice=invoice,
+                                                  pieces=pieces, session=tx))
+    assert marker["status"] == "posted" and calls == ["state_cas", "invoice_marker"]
+    assert state["revision"] == 9
+
+
+def test_disabled_or_untransactional_writer_never_reads_database(monkeypatch):
+    import asyncio
+    from fastapi import HTTPException
+    from operational_new_supplier_posting import post_new_invoice, FLAG
+    state, invoice, pieces, _ = example()
+    monkeypatch.delenv(FLAG, raising=False)
+    assert asyncio.run(post_new_invoice(None, owner=OWNER, invoice=invoice,
+                                       pieces=pieces, session=None)) is None
+    monkeypatch.setenv(FLAG, "1")
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(post_new_invoice(None, owner=OWNER, invoice=invoice,
+                                      pieces=pieces, session=None))
+    assert error.value.detail["code"] == "supplier_direct_transaction_required"
