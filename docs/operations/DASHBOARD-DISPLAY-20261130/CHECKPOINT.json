@@ -93,8 +93,8 @@
   ],
   "frozen": true,
   "merged": true,
-  "published": false,
-  "publication_lease_held": false,
+  "published": null,
+  "publication_lease_held": true,
   "second_publication_authorized": true,
   "original_release": {
     "deployment": "e1ca7dd",
@@ -119,7 +119,7 @@
     "activity_tab": "المزامنة والأخطاء",
     "activity_limit": "20 displayed mixed-provider rows; no visible error does not certify no error."
   },
-  "next": "In actual Emergent Salla Analytics terminal, download the two hash-pinned helper files from helper commit98897f928abfd9d1bc8c0801b9bb99b7a4382479 and run prepare. The helper must observe an inactive guard, exact refs/source/merge and successful official build/package checks before its own prepare/prepublish. Only after ready_to_publish=true publish once through Emergent UI. After a new operator-observed Deployment Succeeded, run the new helper verify with its own handoff path and new deployment ID/time; require verified=true, checks=3, active=false. Owner authorization is already granted; browser runtime is unavailable and no platform action has occurred.",
+  "next": "Publish once through Emergent, or await the already-started new deployment if the owner has begun it. On the new Deployment Succeeded, use this exact helper/handoff for official verify with actual new ID and timezone-qualified success time. Require verified=true/checks=3/active=false. Do not rerun prepare/prepublish or repeat e1ca7dd.",
   "draft": false,
   "ready_for_review": true,
   "browser_access": {
@@ -140,7 +140,7 @@
     "recorded_at": "2026-11-30T17:22:08Z"
   },
   "protected_branch_changed": true,
-  "production_runtime_changed_by_this_followup": false,
+  "production_runtime_changed_by_this_followup": null,
   "postmerge_CI": {
     "status": "PASS",
     "observed_at": "2026-11-30 17:33:39 UTC",
@@ -177,8 +177,20 @@
     "author_and_reviewer_runs_overlap": true,
     "bash_syntax": "PASS",
     "evidence_path": "docs/operations/DASHBOARD-DISPLAY-20261130/manual-handoff",
-    "actual_Emergent_execution": false,
+    "actual_Emergent_execution": true,
     "commit": "98897f928abfd9d1bc8c0801b9bb99b7a4382479",
-    "ready_for_actual_inactive_guard_check": true
-  }
+    "ready_for_actual_inactive_guard_check": true,
+    "owner_terminal_paths": {
+      "helper": "/tmp/mezan-dashboard-2230.M3nAk7/dashboard_2230.sh",
+      "handoff": "/tmp/dashboard-2230-bomiiwi9/handoff.json"
+    }
+  },
+  "publication_lease_evidence": "Owner-supplied exact-helper final owned-status and ready_to_publish; current actor/time not separately observed",
+  "prepare_prepublish": {
+    "ready_to_publish": true,
+    "completed_labeled_commands": 39,
+    "evidence_file": "PREPARE_PREPUBLISH_OWNER_RECEIPT.json"
+  },
+  "publication_success_not_yet_reported": true,
+  "publication_confirmed": false
 }
