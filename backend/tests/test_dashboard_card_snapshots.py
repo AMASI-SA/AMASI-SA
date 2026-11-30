@@ -834,3 +834,59 @@ async def test_saved_commission_history_changes_only_financial_card_bindings(car
         assert stale.value.status_code == 409
         assert stale.value.detail["code"] == "read_source_changed"
     assert build_calls == [True]
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("section", ["executive", "period-summary"])
+async def test_direct_financial_warm_hit_rechecks_commission(card_app, monkeypatch, section):
+    """A saved hit does not invoke the builder; fence the response itself."""
+    from ads_manager import account_cost_settings as costs
+    import dashboard_card_builder as builder
+
+    env = card_app
+    clock = {"now": "2026-11-10T09:00:00+00:00"}
+    monkeypatch.setattr(costs, "_now", lambda: clock["now"])
+    await env.db[costs.ACCOUNT_COLLECTION].insert_one({
+        "user_id": "a", "provider": "snapchat_ads", "connection_provenance": "api_connection",
+        "mezan_integration_account_id": "a-bank", "external_account_id": "a-external",
+        "currency": "USD",
+    })
+
+    async def save(pct):
+        await costs.save_account_cost_settings(
+            env.db, "a", "a-bank",
+            costs.AccountCostSettingsInput(native_currency="USD", exchange_rate_to_sar=3.75,
+                                           bank_commission_pct=pct, apply_bank_commission=True),
+        )
+
+    await save(2)
+    path = "/dashboard-v2/cards/" + section
+    params = {**PARAMS, "from_date": "2026-11-10"}
+    assert (await env.client.get(path, params=params)).status_code == 200
+    warmed_calls = env.calls["ads"]
+    assert (await env.client.get(path, params=params)).status_code == 200
+    assert env.calls["ads"] == warmed_calls
+
+    prepare = builder.prepare_dashboard_card
+    changed = False
+
+    async def prepare_then_save(*args, **kwargs):
+        nonlocal changed
+        binding = await prepare(*args, **kwargs)
+        if not changed:
+            changed = True
+            clock["now"] = "2026-11-11T09:00:00+00:00"
+            await save(3)
+        return binding
+
+    monkeypatch.setattr(builder, "prepare_dashboard_card", prepare_then_save)
+    stale = await env.client.get(path, params=params)
+    assert stale.status_code == 409
+    assert stale.json()["detail"]["code"] == "read_source_changed"
+    assert env.calls["ads"] == warmed_calls
+    assert (await env.client.get(path, params=params)).status_code == 200
+    assert env.calls["ads"] == warmed_calls + 1
+
+    row = await env.db[costs.COLLECTION].find_one({"user_id": "a", "mezan_integration_account_id": "a-bank"})
+    assert costs.commission_policy_for_day(row, "snapchat_ads", "2026-11-10")["bank_commission_pct"] == 2
+    assert costs.commission_policy_for_day(row, "snapchat_ads", "2026-11-11")["bank_commission_pct"] == 3
+    assert row["exchange_rate_to_sar"] == 3.75
