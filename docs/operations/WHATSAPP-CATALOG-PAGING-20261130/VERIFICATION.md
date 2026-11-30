@@ -1,5 +1,63 @@
 # Verification — semantic catalog candidate producer
 
+## Current release checkpoint — 30 November 2026, 18:43:16 UTC
+
+**The frozen A/B candidate has passed CI and is ready for review. It is not merged or deployed.**
+Source A is `de23783f6b250bc6121e1139f6a895801f142acd`, intent-only B is
+`1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba`, and reviewed base J is
+`5560fe3706ea78f8ae59b19565587abaf43ebe0c`. Root verified the current PR head,
+base, `draft=false`, `mergeable=true`, and `mergeable_state=clean`.
+
+All **37 returned check contexts are terminal: 27 success and 10 conditional
+skips**, with zero pending, failed or neutral results. All15 returned workflow
+runs are terminal:14 success and one conditional TikTok candidate skip. Every
+head is exactly B. Skipped jobs are not described as executed successes. The
+complete fresh API result summary is in `FINAL_B_CI.json`; the checks and run
+collections were complete, not truncated first pages.
+
+[Exact-B catalog CI](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547538)
+passed **113 focused tests +6 real-Mongo tests**, zero skips. The order boundary,
+security, stock eligibility and operational balance workflows also passed.
+Overlapping integration counts are retained separately and not added to119.
+[CodeQL](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483548096) passed for
+both languages; its aggregate says no new alerts in changed code. The security
+bot automatically resolved the now-outdated cursor thread. This is not a claim
+that the repository has no historical alerts.
+
+[Release readiness](https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547451)
+passed the actual Host20.20.2 and Host24.19.0 clean-clone adapter rehearsals. The
+complete build, reproducibility and package proof objects match, including
+isolated backend health and frontend runtime JSON probing. Official candidate
+and tracked-intent loaders passed. PR test merge
+`aed6ac1a01d5d0f620285a0780786b7c7a289b50` has parents J+B and tree
+`638a014f1bc59a1c3effc6ce211458f4ba9e5dc2`, exactly B's tree. All runtime/test/workflow
+bytes remain frozen at A; B changes only the accepted intent file.
+
+**The publication gate is still closed.** The latest
+[PR2230 owner receipt](https://github.com/AMASI-SA/AMASI-SA/issues/2230#issuecomment-7286229110)
+reports an active prepared lease, with no official closing receipt. At18:41:58
+UTC, a read-only public `/api/health` observation reported the matching dashboard
+runtime `rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f`
+and valid backend identity. That one response does not prove platform success
+ID/time, canonical frontend response headers, current host lease state, or
+three-check guard verification. Three cloud-browser entry attempts, including
+one after a session reset, returned `Browser runtime unavailable`.
+
+No protected merge, shared `/app` read/write, new lease, platform publish or
+consumer activation occurred here. Prior release closeout and fresh inactive
+host status are required before protected merge and actual backup/rehearsal.
+The four generated-state backup targets have not been backed up by this task;
+the source prebase branch is a separate preserved Git checkpoint. User merge and
+publication authorization remains valid. Source dates, live bounded source
+performance and the other conversation's43 unexecuted model/vision/delivery
+cases retain the limits documented below.
+
+`STATUS.json`, `CI_EVIDENCE.json`, `FINAL_B_CI.json` and
+`RELEASE_PREPARATION.json` are evidence-only records, not deployment source.
+The earlier checkpoints below are historical; this section supersedes their
+pending-CI, draft and no-intent wording without rewriting frozen A/B.
+
+
 ## Previously verified semantic source: focused Linux and real-Mongo gates passed
 
 This revision adds `search_candidates` without requiring a matching category name or fixed product-type dictionary. It does not run a language/vision model or send WhatsApp messages. Source-order, sales-only and proven chronological ordering are explicit, separate contracts.

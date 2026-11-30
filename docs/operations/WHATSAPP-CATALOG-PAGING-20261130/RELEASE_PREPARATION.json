@@ -1,7 +1,7 @@
 {
   "schema": "amasi_catalog_release_preparation_v1",
   "task_id": "WHATSAPP-CATALOG-PAGING-20261130",
-  "observed_at_utc": "2026-11-30T18:23:35Z",
+  "observed_at_utc": "2026-11-30T18:43:16Z",
   "evidence_only_branch": "codex/whatsapp-catalog-publish-evidence-20261130",
   "evidence_branch_is_release_input": false,
   "release_branch": "codex/whatsapp-catalog-paging-20261130",
@@ -83,11 +83,32 @@
   "frontend_build_meta_sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1",
   "frontend_build_passes_match": true,
   "final_b_ci": {
-    "state": "in_progress",
+    "state": "passed",
+    "observed_at_utc": "2026-11-30T18:43:16Z",
+    "intent_b": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+    "source_a": "de23783f6b250bc6121e1139f6a895801f142acd",
+    "receipt_file": "FINAL_B_CI.json",
+    "receipt_sha256": "583ee31885d8918abed26e98cee1232bae7a5bf9f9dbc9aeee0a4d894c065f18",
     "readiness_run_id": 46483547451,
     "readiness_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547451",
+    "readiness_state": "success",
     "codeql_run_id": 46483548096,
-    "catalog_run_id": 46483547538
+    "codeql_state": "success",
+    "catalog_run_id": 46483547538,
+    "stock_eligibility_run_id": 46483547406,
+    "stock_eligibility_state": "success",
+    "operational_balance_run_id": 46483547633,
+    "operational_balance_state": "success",
+    "check_total": 37,
+    "checks_success": 27,
+    "checks_conditional_skipped": 10,
+    "workflow_total": 15,
+    "workflows_success": 14,
+    "workflows_skipped": 1,
+    "remaining_workflow_ids": [],
+    "remaining_job_ids": [],
+    "pending_or_failed": 0,
+    "skipped_checks_are_not_executed_passes": true
   },
   "prior_release_gate": {
     "pr": 2230,
@@ -97,13 +118,33 @@
     "receipt_reports_active_prepared_lease": true,
     "closing_receipt_observed": false,
     "fresh_host_guard_observed": false,
-    "base_publication_verified_here": false
+    "base_publication_verified_here": false,
+    "public_health_observation": {
+      "recorded_at_utc": "2026-11-30T18:41:58Z",
+      "url": "https://mezansalla.com/api/health",
+      "access": "TinyFish read-only fetch_content, ttl=0, no authentication or browser-session action",
+      "ok": true,
+      "protocol_version": 5,
+      "release_id": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+      "source_git_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+      "source_base_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+      "backend_runtime_source_verified": true,
+      "critical_file_hashes_match": true,
+      "frontend_build_verified": true,
+      "matches_dashboard_2230_runtime": true,
+      "matches_catalog_2229_runtime": false,
+      "official_three_check_guard_verification": false,
+      "lease_status_or_closure_observed": false,
+      "limitation": "One public backend identity response. It does not establish platform Deployment Succeeded ID/time, canonical frontend JSON response headers, fresh host lease state, or official guard closeout."
+    },
+    "public_base_runtime_observed": true
   },
   "access": {
-    "cloud_browser_attempts": 2,
+    "cloud_browser_attempts": 3,
     "result": "Browser runtime unavailable",
     "alternate_confirmed_signed_in_profile": false,
-    "shared_app_accessed": false
+    "shared_app_accessed": false,
+    "session_reset_then_entrypoint_retry": "Browser runtime unavailable"
   },
   "deployment": {
     "protected_merge_performed": false,
@@ -132,7 +173,7 @@
     ],
     "not_a_database_backup": true
   },
-  "next_action": "Finish exact-B gates. Prior owner must complete and verify PR2230; then read fresh /app guard status and require active=false before protected merge or shared-host work. Merge normally with A/B ancestry preserved, verify exact M tree/checks, complete backup and canonical adapter rehearsal, own prepare/prepublish, publish once, observe new Deployment Succeeded, run official three-check verification and confirm active=false. No new authorization is needed.",
+  "next_action": "Prior owner must complete the official PR2230 verification/lease closeout; public health now reports the matching dashboard runtime, but it does not prove that closeout. Read fresh /app guard status and require active=false before protected merge or shared-host work. Recheck unchanged A/B/J, merge normally preserving ancestry, verify exact M tree/checks, complete verified generated-state backup and canonical adapter rehearsal, own prepare/prepublish, publish once, observe a new Deployment Succeeded, run official three-check verification and confirm active=false. Existing owner authorization is retained; no new permission is required.",
   "consumer_activation_in_this_task": false,
   "paired_live_model_image_acceptance_performed": false,
   "exact_b_catalog_ci": {
@@ -158,5 +199,96 @@
     },
     "order_boundary_run_id": 46483547545,
     "not_production_evidence": true
-  }
+  },
+  "review_ready": true,
+  "pull_request_draft": false,
+  "codeql": {
+    "state": "success",
+    "run_id": 46483548096,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483548096",
+    "python_job_id": 142076973299,
+    "python_completed_at_utc": "2026-11-30T18:28:25Z",
+    "javascript_job_id": 142076972622,
+    "aggregate_check_id": 142078162435,
+    "aggregate_title": "No new alerts in code changed by this pull request",
+    "aggregate_annotations_count": 0,
+    "fixed_thread_id": "PRRT_kwDOSoue_c69nhCG",
+    "thread_resolved": true,
+    "thread_outdated": true,
+    "resolved_by": "github-advanced-security[bot]",
+    "root_fresh_read_confirmed": true,
+    "not_a_claim_of_no_preexisting_repository_alerts": true
+  },
+  "clean_clone_rehearsals": {
+    "state": "success",
+    "run_id": 46483547451,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46483547451",
+    "head_sha": "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba",
+    "checkout_sha": "aed6ac1a01d5d0f620285a0780786b7c7a289b50",
+    "checkout_parents": [
+      "5560fe3706ea78f8ae59b19565587abaf43ebe0c",
+      "1dcf4bcdb4c3a84769f9948c0e2168ac849ebfba"
+    ],
+    "checkout_tree": "638a014f1bc59a1c3effc6ce211458f4ba9e5dc2",
+    "checkout_tree_matches_b": true,
+    "checkout_identity_root_git_data_read_confirmed": true,
+    "host_jobs": [
+      {
+        "host_node": "20.20.2",
+        "job_id": 142077646435,
+        "conclusion": "success"
+      },
+      {
+        "host_node": "24.19.0",
+        "job_id": 142077646428,
+        "conclusion": "success"
+      }
+    ],
+    "governed_toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22",
+      "vite": "8.2.4"
+    },
+    "frontend_source_file_count": 1458,
+    "frontend_source_tree_oid": "95d4c83da97ccfeac4ebbc7dbee176933927d2c7",
+    "frontend_artifact_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6",
+    "build_meta": {
+      "bytes": 594831,
+      "sha256": "a92e7d57078def20adddfed81960ceea7a1727ad9a7f1ab52df2a4d8336eb4c1"
+    },
+    "proof": {
+      "bytes": 1521,
+      "sha256": "ef08a23e6f23615221cc66d363f1c66abbb554640a2fee1940f6eea7e9b8b49e"
+    },
+    "generated_backend_identity": {
+      "bytes": 536116,
+      "sha256": "bbada1c39b93420a6552eaef0456977a392108a5c89bb0dbadbb247fe6455863"
+    },
+    "backend_package": {
+      "file_count": 1473,
+      "tree_sha256": "8be9b0cde5ffba918bb2f72daf9cad3088d90f9f603568a2bab594ddb589851c",
+      "health_verified": true,
+      "isolated_verified": true
+    },
+    "frontend_package": {
+      "file_count": 1843,
+      "tree_sha256": "86bbefd150c3059f70468246d9060ecc2552063755284fe049d480bd887f9676",
+      "isolated_runtime_artifact_verified": true,
+      "build_meta_content_type": "application/json"
+    },
+    "entire_build_reproducibility_package_log_objects_equal": true,
+    "comparison_attribution": "Independent reviewer parsed original job-log JSON; root previously read the readiness jobs and verified the exact checkout tree.",
+    "retained_artifact_ids": [
+      15408357190,
+      15409351659,
+      15407724913,
+      15408018099
+    ],
+    "artifacts_expire_on": "2026-12-14",
+    "artifact_metadata_and_job_logs_read": true,
+    "artifact_zip_contents_downloaded_here": false,
+    "is_production_or_shared_host_evidence": false
+  },
+  "pr_mergeable_state_observed": "clean",
+  "pr_ready": true
 }
