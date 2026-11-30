@@ -2,7 +2,8 @@
 
 **Task:** [Mezan #2228](https://github.com/AMASI-SA/AMASI-SA/issues/2228)
 **Source inspected:** `38cab85bfa403a5e96939d0b918f2f53f6d07032`
-**State:** source evidence and consumer handoff prepared; new runtime contract is **not implemented, mounted, enabled or deployed** by this checkpoint.
+**Draft PR:** [#2229](https://github.com/AMASI-SA/AMASI-SA/pull/2229)
+**State:** producer actions and focused tests are implemented in the candidate source. They are **not deployed or adopted by the bot**. Live ordered paging remains blocked on original creation-time evidence and paired consumer acceptance. The exact candidate API is in [API.md](API.md).
 
 ## Customer behavior required by the owner
 
@@ -47,14 +48,14 @@ The source-authority wrapper accepts possible source-created fields, but does no
 
 Retain existing `action=search` and `action=product` and their exact v1 schema. Do not add fields or more items to their envelope: c71 rejects them. A new consumer and acceptance artifact are necessary.
 
-A prospective new action is `search_page` on the same signed read-only catalog path. It must bind at least:
+A new `search_page` action is wired on the existing signed catalog path in this draft. It binds:
 
 - verified category ID;
-- canonical product type and its general search terms, with no customer identifiers;
-- ordering contract version;
+- canonical product type and audience, with no customer identifiers or raw customer text;
+- ordering contract version through the signed cursor protocol;
 - opaque continuation cursor, or null for a fresh search.
 
-The source/page schema and type ontology are **not frozen by this document**. Before code is mounted, both repositories must agree on exact fields, size limits, source evidence and error codes. Avoid deploying an endpoint whose only live outcome is an undocumented fallback.
+The producer candidate schema is specified in API.md. It does not claim that c71 accepts it. Both repositories must pass paired contract acceptance before adoption. The current real missing-date shape receives explicit `409 catalog_order_evidence_missing`; there is no fallback to misleading newest order.
 
 The new response must distinguish:
 
@@ -65,32 +66,37 @@ The new response must distinguish:
 - explicit continuation versus proven exhaustion;
 - unavailable/incomplete source or missing ordering evidence.
 
-Five final recommendations are a display contract, not a proof that the first five raw source candidates contain five eligible products. Internal traversal must continue across filtered candidates under a bounded work budget. Preserve continuation when the budget is exhausted.
+Five final recommendations are a display contract, not a proof that the first five raw source candidates contain five eligible products. Responses carry `type_match_required=true`. The consumer must continue across filtered candidates under a bounded work budget. It must retain eligible but not-yet-displayed candidates when completing a batch partway through a source page; discarding them would skip products. Preserve continuation when the budget is exhausted.
 
-A category-scoped modern detail action or equivalent attestation is also required: v1 product detail has no category proof. Fresh detail must revalidate scope, status, availability and inclusive price before display.
+The new `product_in_category` action revalidates the active category and direct product membership, status, availability and inclusive price. It does not replace independent semantic type/audience validation. `search_categories` supplies active category candidates and raw source-page metadata; the consumer must resolve the intended category rather than selecting the first row blindly.
 
 ## Stable traversal
 
 Collect the full necessary category universe before claiming a global local sort. Sorting each provider page independently is invalid. Validate pagination, reject repeats and contradictory totals, and establish the source's terminal page; never interpret a failed or truncated fetch as an empty catalog.
 
-A stable cursor should point into a fixed ranked list of IDs. Bind it to the owner/service identity, category, product type, ranking version and expiry, and authenticate it using the existing key material with domain separation. Each HTTP read still needs a fresh signed request and nonce.
+A stable cursor points into a fixed ranked list of IDs. It binds the owner/service identity, category, product type, audience, ranking protocol and expiry, authenticated using existing key material with domain separation. Each HTTP read still needs a fresh signed request and nonce. Continuations revalidate the category's current active status before details. Replaying a cursor preserves the starting position and order, not identical bytes when current prices or availability change.
 
 A fixed ID sequence prevents client-side pagination drift, but does not magically make sequential Salla page reads an atomic database snapshot. Preserve that limitation. Prices and availability must be freshly verified; never refresh timestamps on old values.
 
 ## Current deliverables
 
 - `scripts/verify_whatsapp_catalog_source.py`: bounded offline source-readiness audit; no provider, database, environment or production mutation.
+- `backend/order_engine/whatsapp_catalog_source_readiness.py`: pure audit core used by the CLI and runtime pager; no runtime import of repository scripts.
+- `backend/order_engine/whatsapp_catalog_paging.py`: complete source collection, proven global order, authenticated cursors, current category/detail checks and a bounded metadata-only snapshot repository.
+- `backend/order_engine/whatsapp_catalog_scope.py` and the route integration: category discovery and fresh scoped detail, with old v1 unchanged.
+- `scripts/verify_whatsapp_catalog.py`: focused real-module tests with network connections denied; synthetic source and snapshot seams.
+- `scripts/verify_whatsapp_catalog_mongo.py`: separate local-only Mongo acceptance, never a production URI.
 - `backend/order_engine/test_whatsapp_catalog_source_readiness.py`: synthetic tests of source completeness, category membership, date/sales evidence and global order.
 - `SOURCE_EVIDENCE.json`: sanitized evidence from the actual read-only source calls.
 - `BOT_HANDOFF.md` and `acceptance_cases.json`: consumer findings and proposed behavioral acceptance cases. These are not executed model/WhatsApp acceptance.
 - `STATUS.json`: task continuity and remaining release blockers.
 
-The audit reports missing evidence instead of inventing a date. Passing an offline audit is necessary evidence only; it does not implement the endpoint, prove language understanding, or certify the full messaging path.
+The audit reports missing evidence instead of inventing a date. Passing producer tests does not prove language understanding or certify the full messaging path. New snapshots are accessed only after source evidence passes; this does not claim that the existing source adapter avoids its own OAuth database reads.
 
 ## Required next work
 
 1. Establish a supported original-creation source with coverage for all candidates. An existing authentic `product.created` event archive could help only if its original event timestamp and coverage are proved. Any export source needs a verified product-created field; export-log time is unrelated.
-2. Finalize the new producer/consumer schema and implement category-scoped stable traversal.
+2. Verify the candidate producer on isolated Mongo and remote CI, then obtain paired consumer acceptance for the documented schemas.
 3. Have the bot conversation implement semantic scope/count/continuation, preserve source order, and accept a protected five-product/image batch with partial-send recovery and human takeover.
 4. Run paired Linux contract tests and end-to-end acceptance before activation.
 5. Use Release Guard v5 for any separately reviewed Mezan source publication; this task creates no lease or release intent.
@@ -99,6 +105,8 @@ The audit reports missing evidence instead of inventing a date. Passing an offli
 
 - [Salla List Products](https://docs.salla.dev/5394168e0): documented category/keyword/page parameters; no documented Admin creation sort.
 - [Salla Pagination](https://docs.salla.dev/pagination): pagination envelope.
+- [Salla Category Details](https://docs.salla.dev/categories/details): documented `GET /categories/{category}` with a single category object. This route was verified in documentation, not exercised against the live store in this task.
+- [Salla List Categories](https://docs.salla.dev/categories/list): active/hidden status and category hierarchy.
 - [Twilight product API](https://docs.salla.dev/twilight/react/api/modules/product): latest and other source modes, cursor paging.
 - [Twilight product data](https://docs.salla.dev/twilight/react/data/product): no documented original creation field.
 - [Salla export columns](https://docs.salla.dev/exports/columns): read-only column metadata; not proof of product creation values.
