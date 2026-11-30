@@ -222,6 +222,37 @@ class SnapchatTests(unittest.TestCase):
         self.assertEqual(result["known"], Decimal("288.00"))
         self.assertEqual(result["bank_known"], Decimal("4.80"))
 
+    def test_known_dated_bucket_survives_unknown_day_in_same_account(self):
+        for known_first in (False, True):
+            for zero_unknown_day in (False, True):
+                with self.subTest(known_first=known_first, zero_unknown_day=zero_unknown_day):
+                    data = fixture()
+                    known = {"bank_commission_pct": 2, "apply_bank_commission": True}
+                    unknown = {"bank_commission_pct": None, "apply_bank_commission": True}
+                    baseline, revised = (known, unknown) if known_first else (unknown, known)
+                    data[s.SETTINGS][0].update(**revised, bank_commission_baseline=deepcopy(baseline),
+                        bank_commission_revisions=[{"effective_date": END.isoformat(), **revised}])
+                    if zero_unknown_day:
+                        index, point = (1, END) if known_first else (0, START)
+                        projection, reconciliation, run = day_evidence(data[s.ACCOUNTS][0], point, 0)
+                        for collection, record in ((s.PROJECTIONS, projection), (s.RECONCILIATIONS, reconciliation), (s.RUNS, run)):
+                            data[collection][index] = record
+                    result = self.compute(data)
+                    self.assertTrue(result["complete"])
+                    self.assertTrue(result["amount_available"])
+                    self.assertTrue(result["evidence_complete"])
+                    self.assertEqual(result["bank_complete"], zero_unknown_day)
+                    # Known USD24 or USD48, configured rate4, known policy2%.
+                    self.assertEqual(result["bank_known"], Decimal("1.92" if known_first else "3.84"))
+                    self.assertEqual("snapchat_bank_policy_unknown" in result["bank_reasons"], not zero_unknown_day)
+                    # Losing actual spend proof still prevents an account fee
+                    # claim; this change only retains independently known terms.
+                    data[s.RECONCILIATIONS].pop()
+                    unproved = self.compute(data)
+                    self.assertFalse(unproved["amount_available"])
+                    self.assertFalse(unproved["bank_complete"])
+                    self.assertEqual(unproved["bank_known"], 0)
+
     def test_unknown_bank_policy_preserves_spend_and_proved_zero_needs_no_rate(self):
         for zero in (False, True):
             with self.subTest(zero=zero):

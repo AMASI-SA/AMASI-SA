@@ -442,8 +442,7 @@ def account_result(owner, account, legacy, settings, jobs, start, end, as_of, re
         if enabled:
             buckets[pct] += amount
     result["bank_complete"] = bank_complete
-    if bank_complete:
-        result["bank_known"] = rounded(sum((rounded(rounded(amount) * pct / 100) for pct, amount in buckets.items()), ZERO))
+    result["bank_known"] = rounded(sum((rounded(rounded(amount) * pct / 100) for pct, amount in buckets.items()), ZERO))
     if is_provisional:
         result["spend_reasons"]["snapchat_open_day_observation_provisional"] += 1
     return result
