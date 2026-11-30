@@ -93,8 +93,7 @@ async def test_received_excludes_ready_without_receipt_and_is_scoped(monkeypatch
         def __getitem__(self, name):
             assert name == cards.PIECES
             return Pieces()
-    monkeypatch.setattr(cards, "_supplier_receipt_awaiting_handoff",
-                        lambda row: row["piece_id"] == "received")
+    monkeypatch.setattr(cards, "received_stage_ids", AsyncMock(return_value={"received"}))
     assert await cards._received_ids(DB(), "owner", "e") == {"received"}
 
 
@@ -113,13 +112,16 @@ async def test_actual_mongo_received_badge_equals_piece_grain_received_details()
     db = client["stage_card_parity_" + uuid4().hex]
     base = {"user_id": "merchant-1", "responsible_employee_id": "khaled",
             "experiment_archived_at": None, "status": "processing",
-            "supplier_dispatch_status": "sent", "branch_handoff_at": None,
+            "supplier_dispatch_status": "received", "received_at": "2026-11-27", "branch_handoff_at": None,
             "order_number": "synthetic-order", "unit_index": 1}
     variants = [
         {"piece_id": "r1", "status": "received"},
         {"piece_id": "r2", "supplier_dispatch_status": "partial_received",
          "experiment_archived_at": ""},
-        {"piece_id": "sent"},
+        {"piece_id": "sent", "received_at": None},
+        {"piece_id": "services", "services": [{"status": "pending"}]},
+        {"piece_id": "assembled", "assembly_status": "ready"},
+        {"piece_id": "completed-order", "order_number": "completed"},
         {"piece_id": "ready", "supplier_dispatch_status": "ready"},
         {"piece_id": "handed", "status": "received",
          "branch_handoff_at": "2026-11-27T10:00:00+03:00"},
@@ -133,13 +135,19 @@ async def test_actual_mongo_received_badge_equals_piece_grain_received_details()
     ]
     try:
         await db[cards.PIECES].insert_many([{**base, **v} for v in variants])
+        for number, status in (("synthetic-order", "in_progress"), ("completed", "completed")):
+            await db["unified_orders"].insert_one({"user_id": "merchant-1", "order_number": number,
+                "raw_by_source": {"salla_direct": {"status": {"slug": status}}}})
         counted = await cards._received_ids(db, "merchant-1", "khaled")
-        assert counted == {"r1", "r2"}
+        assert counted == {"r1", "handed"}
         details = await db[cards.PIECES].find({
             "user_id": "merchant-1", "responsible_employee_id": "khaled",
             "experiment_archived_at": {"$in": [None, ""]},
             "status": {"$ne": "cancelled"},
         }, {"_id": 0}).to_list(20)
+        eligible = await cards.received_stage_ids(db, "merchant-1", "khaled", details)
+        for piece in details:
+            piece["employee_received_stage"] = piece["piece_id"] in eligible
         actual = {row["piece_id"] for row in _piece_products(details)
                   if row["supplier_received_quantity"] > 0}
         assert actual == counted
