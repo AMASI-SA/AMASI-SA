@@ -1,0 +1,22 @@
+{
+  "task": "WHATSAPP-ORDER-NUMBER-2224-20261130",
+  "status": "IN_PROGRESS_SOURCE_CHECKPOINT",
+  "issue": 2224,
+  "paired_csa_issue": 154,
+  "paired_csa_pr": 173,
+  "branch": "codex/whatsapp-order-number-stage-154-20261130",
+  "protected_base": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "owner_policy": "Supplied order reference permits minimal status regardless of sender ownership",
+  "sender_discovery_policy": "Trusted sender only, last 15 days, only without a current or prior reference",
+  "new_endpoint": "/api/internal/whatsapp/order-stage/by-number",
+  "local_boundary_tests": {"passed": 76, "subtests_passed": 111, "failed": 0},
+  "local_paired_tests": {"passed": 24, "failed": 0},
+  "fresh_hosted_ci": "PENDING",
+  "merged": false,
+  "production_changed": false,
+  "new_v5_intent_frozen": false,
+  "release_lease_created": false,
+  "actual_handset_acceptance": "PENDING",
+  "completed_mezan_2223_work_preserved": true,
+  "next": "Publish immutable source Draft, pin paired CSA CI, finish source acceptance, then reconcile the new required backend release with the earlier no-republication instruction before production changes"
+}

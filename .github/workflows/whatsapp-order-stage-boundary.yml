@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'backend/order_engine/whatsapp_stage_*.py'
+      - 'backend/order_engine/whatsapp_order_number_stage*.py'
+      - 'backend/order_engine/test_whatsapp_order_number_stage*.py'
       - 'backend/order_engine/whatsapp_sender_orders_route.py'
       - 'backend/order_engine/test_whatsapp_sender_orders_route.py'
       - 'backend/order_engine/test_whatsapp_stage_*.py'
@@ -48,6 +50,7 @@ jobs:
             backend/order_engine/test_whatsapp_stage_projection.py \
             backend/order_engine/test_whatsapp_stage_route.py \
             backend/order_engine/test_whatsapp_stage_attested_route.py \
+            backend/order_engine/test_whatsapp_order_number_stage_route.py \
             backend/order_engine/test_whatsapp_sender_orders_route.py \
             backend/order_engine/test_whatsapp_sender_reader.py \
             backend/order_engine/test_whatsapp_stage_mount.py \

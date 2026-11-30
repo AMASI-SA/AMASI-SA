@@ -20,6 +20,7 @@ EXPECTED_PATH = "/api/internal/whatsapp/order-stage/read"
 CATALOG_PATH = "/api/internal/whatsapp/catalog/read"
 ATTESTED_PATH = "/api/internal/whatsapp/order-stage/attested-read"
 SENDER_ORDERS_PATH = "/api/internal/whatsapp/order-stage/sender-orders"
+NUMBER_STAGE_PATH = "/api/internal/whatsapp/order-stage/by-number"
 EXPECTED_METHOD = "POST"
 
 
@@ -55,7 +56,7 @@ def verify_stage_service_request(
         raise StageServiceUnauthorized("service_unauthorized")
 
     if (type(method) is not str or method != EXPECTED_METHOD
-            or expected_path not in (EXPECTED_PATH, CATALOG_PATH, ATTESTED_PATH, SENDER_ORDERS_PATH)
+            or expected_path not in (EXPECTED_PATH, CATALOG_PATH, ATTESTED_PATH, SENDER_ORDERS_PATH, NUMBER_STAGE_PATH)
             or type(path) is not str or path != expected_path
             or type(body) is not bytes or len(body) > MAX_BODY_BYTES
             or type(timestamp) is not str or not re.fullmatch(r"[0-9]{10,11}", timestamp)
