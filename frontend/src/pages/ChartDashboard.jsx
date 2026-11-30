@@ -30,6 +30,7 @@ const PROVIDERS = [
 const SERIES = [
   { key: "sales", label: "المبيعات", color: "#059669", axis: "money" },
   { key: "spend", label: "صرف الإعلانات", color: "#9f1239", axis: "money" },
+  { key: "tiktokSpend", label: "صرف تيك توك", color: "#0f172a", axis: "money" },
   { key: "roas", label: "العائد ROAS", color: "#d4a017", axis: "ratio" },
   { key: "costPerOrder", label: "تكلفة الطلب", color: "#7c3aed", axis: "money" },
   { key: "orders", label: "عدد الطلبات", color: "#2563eb", axis: "ratio" },
@@ -85,11 +86,13 @@ function inferPreset(from, to, requested) {
   return "custom";
 }
 
-function datesInTwoDayChunks(from, to) {
+const MAX_SPEND_READ_DAYS = 90;
+
+function spendChunks(from, to) {
   const chunks = [];
   let cursor = from;
   while (cursor <= to) {
-    const chunkTo = shiftDay(cursor, 1) <= to ? shiftDay(cursor, 1) : to;
+    const chunkTo = shiftDay(cursor, MAX_SPEND_READ_DAYS - 1) <= to ? shiftDay(cursor, MAX_SPEND_READ_DAYS - 1) : to;
     chunks.push({ from: cursor, to: chunkTo });
     cursor = shiftDay(chunkTo, 1);
   }
@@ -99,17 +102,11 @@ function datesInTwoDayChunks(from, to) {
 function mergeAdsPayloads(payloads, from, to) {
   const providers = ["snapchat", "tiktok", "meta", "google"];
   const providerTotals = Object.fromEntries(providers.map((provider) => [provider, 0]));
-  const dailyMap = new Map();
   for (const payload of payloads) {
     for (const provider of providers) {
-      providerTotals[provider] += Number(payload?.provider_totals_sar?.[provider] || 0);
-    }
-    for (const row of payload?.daily_spend || []) {
-      const target = dailyMap.get(row.date) || { date: row.date };
-      for (const provider of providers) {
-        target[provider] = Number(target[provider] || 0) + Number(row?.[provider] || 0);
-      }
-      dailyMap.set(row.date, target);
+      const amount = payload.provider_totals_sar[provider];
+      providerTotals[provider] = amount === null || providerTotals[provider] === null
+        ? null : providerTotals[provider] + amount;
     }
   }
   const latest = payloads[payloads.length - 1] || {};
@@ -119,18 +116,19 @@ function mergeAdsPayloads(payloads, from, to) {
     date_to: to,
     chart_granularity: "day",
     hourly_spend: [],
-    daily_spend: Array.from(dailyMap.values()).sort((left, right) => left.date.localeCompare(right.date)),
+    daily_spend: payloads.flatMap((payload) => payload.daily_spend),
     provider_totals_sar: providerTotals,
-    total_sar: Object.values(providerTotals).reduce((total, value) => total + value, 0),
+    total_sar: payloads.every((payload) => Number.isFinite(payload.total_sar))
+      ? payloads.reduce((sum, payload) => sum + payload.total_sar, 0) : null,
   };
 }
 
 async function loadAdsRange(from, to) {
-  if (rangeDays(from, to) <= 2) {
+  if (rangeDays(from, to) <= MAX_SPEND_READ_DAYS) {
     return getDashboardAdsSpend({ dateFrom: from, dateTo: to });
   }
   const payloads = [];
-  for (const chunk of datesInTwoDayChunks(from, to)) {
+  for (const chunk of spendChunks(from, to)) {
     payloads.push(await getDashboardAdsSpend({ dateFrom: chunk.from, dateTo: chunk.to }));
   }
   return mergeAdsPayloads(payloads, from, to);
@@ -152,17 +150,19 @@ function trimOrdersToHour(payload, maxHour) {
 
 function trimAdsToHour(payload, maxHour) {
   const hourly = (payload?.hourly_spend || []).filter((row) => Number(row.hour_index) <= maxHour);
-  if (!hourly.length) return payload;
+  if (!payload) return payload;
   const providers = ["snapchat", "tiktok", "meta", "google"];
   const providerTotals = Object.fromEntries(providers.map((provider) => [
     provider,
-    hourly.reduce((total, row) => total + Number(row?.[provider] || 0), 0),
+    (provider === "tiktok" && payload.providers?.tiktok?.hourly_source === "make_daily_total_marker")
+      || !hourly.length || !hourly.every((row) => Number.isFinite(row[provider]))
+      ? null : hourly.reduce((total, row) => total + row[provider], 0),
   ]));
   return {
     ...payload,
     hourly_spend: hourly,
     provider_totals_sar: providerTotals,
-    total_sar: Object.values(providerTotals).reduce((total, value) => total + value, 0),
+    total_sar: adValue(providerTotals, "all", payload.providers),
   };
 }
 function previousRange(from, to, preset) {
@@ -201,25 +201,24 @@ function percentChange(current, previous) {
   return ((current - previous) / Math.abs(previous)) * 100;
 }
 
-function adValue(point, platform) {
-  if (!point) return 0;
-  if (platform !== "all") return Number(point[platform] || 0);
-  return ["snapchat", "tiktok", "meta", "google"].reduce(
-    (total, key) => total + Number(point[key] || 0),
-    0,
-  );
+function adValue(point, platform, providers) {
+  if (platform !== "all") return point?.[platform] ?? null;
+  const amounts = PROVIDERS.slice(1)
+    .filter(({ value }) => providers?.[value]?.connected !== false || Number.isFinite(point?.[value]))
+    .map(({ value }) => point?.[value]);
+  return amounts.length && amounts.every(Number.isFinite) ? amounts.reduce((sum, value) => sum + value, 0) : null;
 }
 
 function adTotal(payload, platform) {
-  if (platform === "all") return Number(payload?.total_sar || 0);
-  return Number(payload?.provider_totals_sar?.[platform] || 0);
+  if (platform === "all") return payload?.total_sar ?? null;
+  return payload?.provider_totals_sar?.[platform] ?? null;
 }
 
 function mergeSeries(orderPayload, adPayload, platform, dashboard) {
   const hourly = orderPayload?.granularity === "hour";
   const ads = hourly ? adPayload?.hourly_spend : adPayload?.daily_spend;
   const adMap = new Map(
-    (ads || []).map((row) => [hourly ? Number(row.hour_index) : row.date, adValue(row, platform)]),
+    (ads || []).map((row) => [hourly ? Number(row.hour_index) : row.date, row]),
   );
   const totals = dashboard?.totals || {};
   const totalSales = Number(orderPayload?.summary?.sales || 0);
@@ -229,17 +228,21 @@ function mergeSeries(orderPayload, adPayload, platform, dashboard) {
   );
   const nonAdCostRate = totalSales > 0 ? Math.min(1, (productCost + operatingCost) / totalSales) : 0;
   return (orderPayload?.series || []).map((row) => {
-    const spend = Number(adMap.get(hourly ? Number(row.hour_index) : row.date) || 0);
+    const point = adMap.get(hourly ? Number(row.hour_index) : row.date);
+    const dailyMarker = hourly && adPayload?.providers?.tiktok?.hourly_source === "make_daily_total_marker";
+    const spend = dailyMarker && ["all", "tiktok"].includes(platform) ? null : adValue(point, platform, adPayload?.providers);
+    const tiktokSpend = dailyMarker ? null : point?.tiktok ?? null;
     const sales = Number(row.sales || 0);
     const orders = Number(row.orders || 0);
     return {
       ...row,
+      tiktokSpend,
       sales,
       spend,
       orders,
       roas: spend > 0 && orders > 0 ? sales / spend : null,
-      costPerOrder: orders > 0 ? spend / orders : null,
-      netProfit: sales * (1 - nonAdCostRate) - spend,
+      costPerOrder: spend !== null && orders > 0 ? spend / orders : null,
+      netProfit: spend === null ? null : sales * (1 - nonAdCostRate) - spend,
     };
   });
 }
@@ -253,8 +256,8 @@ function summary(orderPayload, adPayload, platform) {
     spend,
     orders,
     roas: spend > 0 && orders > 0 ? sales / spend : null,
-    costPerOrder: orders > 0 ? spend / orders : null,
-    spendShare: sales > 0 ? (spend / sales) * 100 : null,
+    costPerOrder: spend !== null && orders > 0 ? spend / orders : null,
+    spendShare: spend !== null && sales > 0 ? (spend / sales) * 100 : null,
   };
 }
 
@@ -288,7 +291,7 @@ function MetricCard({ label, value, previous, color, suffix = "ر.س", inverse =
   );
 }
 
-function ChartTooltip({ active, payload, label }) {
+function ChartTooltip({ active, payload, label, platform }) {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
@@ -297,6 +300,7 @@ function ChartTooltip({ active, payload, label }) {
       <div className="space-y-1.5">
         <div className="flex justify-between gap-5"><span>المبيعات</span><b>{number(row.sales)} ر.س</b></div>
         <div className="flex justify-between gap-5"><span>صرف الإعلانات</span><b>{number(row.spend)} ر.س</b></div>
+        {platform === "all" && <div className="flex justify-between gap-5"><span>صرف تيك توك</span><b>{number(row.tiktokSpend)} ر.س</b></div>}
         <div className="flex justify-between gap-5"><span>عدد الطلبات</span><b>{number(row.orders, 0)}</b></div>
         <div className="flex justify-between gap-5"><span>تكلفة الطلب</span><b>{row.orders ? `${number(row.costPerOrder)} ر.س` : "—"}</b></div>
         <div className="flex justify-between gap-5"><span>العائد ROAS</span><b>{row.orders && row.roas !== null ? `${number(row.roas)}×` : "—"}</b></div>
@@ -370,6 +374,7 @@ export default function ChartDashboard() {
     () => mergeSeries(current?.orders, current?.ads, platform, current?.dashboard),
     [current, platform],
   );
+  const visibleSeries = SERIES.filter((item) => item.key !== "tiktokSpend" || platform === "all");
   const hourly = current?.orders?.granularity === "hour";
   const todaySelected = hourly && range.from === riyadhToday();
   const comparisonLabel = sameHourComparison
@@ -441,7 +446,7 @@ export default function ChartDashboard() {
             <p className="text-xs text-slate-500">{hourly ? "عرض 24 ساعة" : "عرض يومي"} — مرّر على أي نقطة لعرض التفاصيل</p>
           </div>
           <div className="flex flex-wrap gap-3 text-xs font-bold">
-            {SERIES.map((item) => <span key={item.key} className="flex items-center gap-1.5"><i className="h-2.5 w-5 rounded-full" style={{ backgroundColor: item.color }} />{item.label}</span>)}
+            {visibleSeries.map((item) => <span key={item.key} className="flex items-center gap-1.5"><i className="h-2.5 w-5 rounded-full" style={{ backgroundColor: item.color }} />{item.label}</span>)}
           </div>
         </div>
         <div className="h-[430px] w-full" dir="ltr">
@@ -454,10 +459,10 @@ export default function ChartDashboard() {
                 <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={hourly ? 1 : "preserveStartEnd"} />
                 <YAxis yAxisId="money" orientation="left" tick={{ fontSize: 11 }} width={72} />
                 <YAxis yAxisId="ratio" orientation="right" tick={{ fontSize: 11 }} width={48} />
-                <Tooltip content={<ChartTooltip />} />
+                <Tooltip content={<ChartTooltip platform={platform} />} />
                 {todaySelected ? <ReferenceLine x={`${String(currentHour).padStart(2, "0")}:00`} stroke="#f59e0b" strokeDasharray="5 5" label={{ value: "قيد التحديث", fill: "#b45309", fontSize: 11 }} /> : null}
-                {SERIES.map((item) => (
-                  <Line key={item.key} type="monotone" dataKey={item.key} yAxisId={item.axis} name={item.label} stroke={item.color} strokeWidth={2.5} dot={{ r: 2 }} activeDot={{ r: 5 }} connectNulls />
+                {visibleSeries.map((item) => (
+                  <Line key={item.key} type="monotone" dataKey={item.key} yAxisId={item.axis} name={item.label} stroke={item.color} strokeWidth={2.5} dot={{ r: 2 }} activeDot={{ r: 5 }} connectNulls={false} />
                 ))}
               </LineChart>
             </ResponsiveContainer>

@@ -18,6 +18,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from dashboard_runtime_fee_contract import extend_frozen_fee_contract
+from dashboard_combined_fee_tiktok_expectations import (
+    STATEMENT_STATES, assert_statement_header_read_contract,
+    extend_combined_fee_tiktok_contract,
+)
 
 ARM = os.environ.get('DASHBOARD_ADOPTION_ARM', '')
 GOLDEN = Path(os.environ.get('DASHBOARD_ADOPTION_GOLDEN', 'reference-responses.json'))
@@ -839,6 +843,7 @@ def expected_cost_completeness_json(historical_json, *, fixture_case=None):
     _extend_google_saved_contract(response)
     extend_frozen_fee_contract(response, fixture_case=fixture_case)
     _extend_financial_cohort_contract(response, fixture_case)
+    extend_combined_fee_tiktok_contract(response, fixture_case=fixture_case)
     return json.dumps(response, ensure_ascii=False, default=str)
 
 
@@ -860,6 +865,8 @@ def assert_runtime_read_contract(runtime, baseline, *, fixture_case=None):
     fee_expected = _expected_payment_fee_commands(audit, json.loads(baseline['json']))
     assert canonical(audit.get('payment_fee_commands', [])) == canonical(fee_expected), \
         'Unexpected payment fee query, owner, projection, operation or count'
+    statement_expected = assert_statement_header_read_contract(
+        audit, baseline, runtime, json.loads(baseline['json']), fixture_case)
     response = json.loads(runtime['json'])
     assert len(audit['cohorts']) == (0 if 'http_error' in response else 1)
     if fixture_case is not None and ('payment_breakdown' in response or 'http_error' in response):
@@ -895,7 +902,8 @@ def assert_runtime_read_contract(runtime, baseline, *, fixture_case=None):
     normalized = {key: copy.deepcopy(value) for key, value in runtime.items()
                   if key != 'cost_authority_audit'}
     normalized['json'] = baseline['json']  # Validated exact approved extension above.
-    for operation, count in Counter(row['operation'] for row in expected + traffic_expected + fee_expected).items():
+    for operation, count in Counter(row['operation'] for row in (
+            expected + traffic_expected + fee_expected + statement_expected)).items():
         assert normalized['commands'].get(operation, 0) >= count
         normalized['commands'][operation] -= count
         if normalized['commands'][operation] == 0:
@@ -908,7 +916,8 @@ def assert_runtime_read_contract(runtime, baseline, *, fixture_case=None):
             del normalized['commands']['find']
     normalized['collections'] = {key: value for key, value in normalized['collections'].items()
                                  if key not in AUTHORITY_COLLECTIONS
-                                 and key not in {TRAFFIC_LEDGER, GOOGLE_NATIVE_COLLECTION, PAYMENT_FEE_POLICIES}}
+                                 and key not in {TRAFFIC_LEDGER, GOOGLE_NATIVE_COLLECTION,
+                                                 PAYMENT_FEE_POLICIES, STATEMENT_STATES}}
     extra_documents = sum(len(cohort['numbers']) for cohort in audit['traffic_cohorts'])
     if extra_documents:
         normalized['documents'] -= extra_documents
@@ -980,6 +989,7 @@ def pytest_collection_modifyitems(session, config, items):
                      'traffic_cohorts': [], 'traffic_commands': [],
                      'google_cohorts': [], 'google_commands': [],
                      'payment_fee_cohorts': [], 'payment_fee_commands': [],
+                     'statement_fee_commands': [],
                      'catalog': {'version': 1, 'cohorts': [], 'loads': [],
                                  'commands': [], 'cost_commands': [], 'reads': []}}
             commands = args[1]
@@ -987,6 +997,10 @@ def pytest_collection_modifyitems(session, config, items):
 
             def started(event):
                 original_started(event)
+                if event.command.get(event.command_name) == STATEMENT_STATES:
+                    audit['statement_fee_commands'].append(_payment_fee_command(
+                        event.command_name, event.command, database_name=event.database_name))
+                    return
                 if active_cost_audit.get() is audit:
                     command = _catalog_command(event.command_name, event.command,
                                                database_name=event.database_name)

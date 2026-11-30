@@ -364,3 +364,62 @@ async def test_all_native_provider_shapes_and_operational_wallet_bindings_apply_
         repeated = await client.post(BASE + "/refresh", json=body(reviewed))
         assert repeated.status_code == 200 and repeated.json()["replayed"] is True
         assert len(calls) == 1 and await read(read_db, OWNER) == state
+
+
+@pytest.mark.parametrize("alias", ["20300402", "2030-W14-2", "2030W142"])
+@pytest.mark.parametrize("boundary", ["preview", "approval", "commit"])
+async def test_tiktok_iso_date_competitor_blocks_correction_without_financial_writes(
+        read_db, monkeypatch, alias, boundary):
+    import operational_balance_store as store
+
+    client, before, params, _ = await setup(read_db, monkeypatch, platform="tiktok")
+    collection = read_db.mezan_tiktok_performance_daily_v2
+    competing = await collection.find_one({"_id": "synthetic-source", "user_id": OWNER})
+    competing.update(_id="synthetic-date-alias", date=alias)
+
+    async with client:
+        if boundary == "preview":
+            await collection.insert_one(deepcopy(competing))
+            response = await client.get(BASE + "/ad-spend-corrections/preview", params=params)
+            assert response.status_code == 200, response.text
+            reviewed = response.json()
+            assert reviewed["can_approve"] is False
+            assert reviewed["items"][0]["issues"] == ["ad_correction_native_day_missing_or_duplicated"]
+        else:
+            reviewed = await preview(client, params)
+            if boundary == "approval":
+                await collection.insert_one(deepcopy(competing))
+            else:
+                original = store.stage_pages
+
+                async def staged(db, pages):
+                    await original(db, pages)
+                    await collection.insert_one(deepcopy(competing))
+
+                monkeypatch.setattr(store, "stage_pages", staged)
+            response = await client.post(BASE + "/refresh", json=body(reviewed))
+            assert response.status_code == 409, response.text
+            assert response.json()["detail"]["code"] in {
+                "ad_correction_preview_stale", "ad_correction_source_changed"}
+        assert await read(read_db, OWNER) == before
+        assert await collection.count_documents({"user_id": OWNER}) == 2
+        assert await read_db.general_ledger.count_documents({}) == 0
+
+
+async def test_tiktok_correction_date_alias_query_keeps_owner_account_provider_and_day_scope(read_db, monkeypatch):
+    client, before, params, _ = await setup(read_db, monkeypatch, platform="tiktok")
+    collection = read_db.mezan_tiktok_performance_daily_v2
+    canonical = await collection.find_one({"_id": "synthetic-source", "user_id": OWNER})
+    rows = []
+    for index, changes in enumerate((
+            {"user_id": "synthetic-other-owner", "date": "20300402"},
+            {"ad_account_id": "synthetic-other-advertiser", "date": "20300402"},
+            {"provider": "meta_ads", "date": "20300402"},
+            {"date": "20300403"})):
+        rows.append({**deepcopy(canonical), "_id": "unrelated-" + str(index), **changes})
+    await collection.insert_many(rows)
+    async with client:
+        reviewed = await preview(client, params)
+        assert reviewed["items"][0]["can_approve"] is True
+        assert await read(read_db, OWNER) == before
+        assert await collection.count_documents({}) == 5
