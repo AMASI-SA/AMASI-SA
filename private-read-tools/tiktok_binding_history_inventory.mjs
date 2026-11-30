@@ -1,0 +1,95 @@
+// Review-only offline inventory helper. No network, database, writes, totals, or posting.
+// Input must be a separately authorized, complete normalized typed capture: all owner bindings (including inactive),
+// owner integration accounts, and hydrated state. Do not infer completeness from empty arrays.
+// Returned details are PRIVATE; never log/commit real inputs or output. This helper is not an accepted capture route.
+// Historical bindings absent from capture remain unresolved. This does not authorize consolidation or replace typed-week comparison.
+function inspectTikTokHistory(input) {
+  const record = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const id = x => typeof x === "string" && x.length > 0 && x === x.trim();
+  const date = x => /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
+  const active = b => !["inactive","archived","deleted","hidden","suspended"].includes(b.status) && b.active !== false && b.is_active !== false && !["archived","deleted","is_archived","is_deleted"].some(k=>b[k]);
+  const fail = code => { throw new Error(code); };
+  if (!record(input) || !id(input.owner) || !record(input.state) || input.state.owner_id !== input.owner ||
+      !Number.isInteger(input.state.revision) || input.state.status !== "active" ||
+      !record(input.state.engine) || !record(input.state.engine.ad_days) || !record(input.state.engine.obligations) ||
+      !record(input.state.openings) || !Array.isArray(input.state.movements) || !Array.isArray(input.bindings) ||
+      !Array.isArray(input.accounts)) fail("typed_owner_state_required");
+  const {owner,state,bindings,accounts} = input;
+  // Require a complete, owner-verified, normalized read; this is not a capture tool.
+  if (input.complete !== true) fail("input_completeness_unproved");
+  const byId = new Map(), groups = new Map(), blockers = new Set();
+  for (const b of bindings) {
+    if (!record(b) || b.user_id !== owner || !id(b._id) || !id(b.platform)) fail("binding_owner_or_identity_invalid");
+    if (byId.has(b._id)) fail("duplicate_binding_identity");
+    byId.set(b._id,b);
+    if (b.platform !== "tiktok") continue;
+    if (!id(b.platform_account_id) || !id(b.integration_account_id) || !b.confirmed_by || !b.confirmed_at) {
+      blockers.add("tiktok_binding_authority_unproved"); continue;
+    }
+    const g = groups.get(b.platform_account_id) || {external_account_id:b.platform_account_id,bindings:[],days:new Map()};
+    const matches = accounts.filter(a=>a.mezan_integration_account_id===b.integration_account_id && a.provider==="tiktok_ads" && a.external_account_id===b.platform_account_id);
+    const a = matches.length===1?matches[0]:null;
+    if (active(b) && (!a || a.connection_status!=="connected" || !id(a.currency) || !id(a.timezone))) blockers.add("active_native_account_unproved");
+    g.bindings.push({binding_id:b._id,integration_account_id:b.integration_account_id,active:active(b),
+      native_currency:a?.currency??null,timezone:a?.timezone??null,funding_mode:b.funding_mode??null,
+      funding_policy:b.funding_policy??null,confirmed_at:b.confirmed_at});
+    groups.set(b.platform_account_id,g);
+  }
+  for (const a of accounts) if (!record(a) || a.user_id!==owner) fail("account_owner_invalid");
+  // Exact saved native-day keys are the authority, not the current destination party.
+  for (const [key,marker] of Object.entries(state.engine.ad_days)) {
+    const m = /^advertising:(.+):(\d{4}-\d{2}-\d{2})$/.exec(key);
+    if (!m || !date(m[2]) || !record(marker)) { blockers.add("saved_ad_day_identity_invalid"); continue; }
+    const b=byId.get(m[1]);
+    if (!b) { blockers.add("saved_ad_day_binding_unresolved"); continue; }
+    if (b.platform!=="tiktok") continue;
+    const g=groups.get(b.platform_account_id);
+    if (!g) { blockers.add("saved_tiktok_binding_unproved"); continue; }
+    const parts = [key,key+":wallet",key+":credit"].filter(k=>Object.hasOwn(state.engine.obligations,k)).map(k=>state.engine.obligations[k]).filter(p=>record(p)&&!p.superseded&&!p.derived_credit);
+    if (!parts.length || parts.some(p=>p.ad_day_id!==key || p.business_date!==m[2] || p.party_type!=="ad_account" || !id(p.party_id) || !id(p.currency))) blockers.add("saved_tiktok_parts_unproved");
+    const day = g.days.get(m[2]) || [];
+    day.push({binding_id:b._id,ad_day_id:key,closed:marker.closed===true,parts:parts.map(p=>({party_id:p.party_id,currency:p.currency,confirmed:p.confirmed??null,expected:p.expected??null,sar_amount:p.sar_amount??null,fx_snapshot_id:p.fx_snapshot_id??null,funding_type:p.funding_type??null}))});
+    g.days.set(m[2],day);
+  }
+  const result=[];
+  for (const g of groups.values()) {
+    if (g.bindings.filter(b=>b.active).length!==1) blockers.add("active_tiktok_binding_ambiguous");
+    if (g.bindings.length>1) blockers.add("historical_alias_requires_reconciliation");
+    const days=[...g.days].sort((a,b)=>a[0].localeCompare(b[0])).map(([business_date,rows])=>({business_date,rows}));
+    if (days.some(d=>d.rows.length>1)) blockers.add("duplicate_native_advertiser_day_keys");
+    const parties=new Set(g.bindings.map(b=>b.binding_id));
+    for(const d of days) for(const row of d.rows) for(const p of row.parts) parties.add(p.party_id);
+    const openings=Object.values(state.openings).filter(p=>record(p)&&p.party_type==="ad_account"&&parties.has(p.party_id));
+    const movements=state.movements.filter(p=>record(p)&&p.party_type==="ad_account"&&parties.has(p.party_id));
+    result.push({external_account_id:g.external_account_id,bindings:g.bindings,days,
+      opening_refs:openings.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null})),
+      movement_refs:movements.map(p=>({id:p.id??null,party_id:p.party_id,currency:p.currency??null,occurred_at:p.occurred_at??null}))});
+  }
+  return {read_only:true,revision:state.revision,financial_acceptance:false,posting_authorized:false,
+    blockers:[...blockers].sort(),advertisers:result};
+}
+
+function selfTest() {
+  const assert=(x)=>{if(!x)throw new Error("assertion failed")};
+  const binding=(key,external,enabled=true)=>({_id:key,user_id:"synthetic-owner",platform:"tiktok",platform_account_id:external,integration_account_id:"i-"+key,confirmed_by:"synthetic-owner",confirmed_at:"2026-11-01T00:00:00Z",active:enabled,funding_mode:"postpaid"});
+  const account=b=>({user_id:b.user_id,mezan_integration_account_id:b.integration_account_id,provider:"tiktok_ads",external_account_id:b.platform_account_id,currency:"SAR",timezone:"Asia/Riyadh",connection_status:"connected"});
+  const fixture=(bs, keys)=>{const state={owner_id:"synthetic-owner",revision:1,status:"active",engine:{ad_days:{},obligations:{}},openings:{},movements:[]};
+    for(const k of keys){const day="2026-11-23",key="advertising:"+k+":"+day;state.engine.ad_days[key]={closed:true};state.engine.obligations[key]={ad_day_id:key,business_date:day,party_type:"ad_account",party_id:k,currency:"SAR",confirmed:"100.00",expected:"0.00"};}
+    return {owner:state.owner_id,state,bindings:bs,accounts:bs.map(account),complete:true};};
+  const a=binding("A","X"), b=binding("B","Y"), old=binding("OLD","X",false);
+  let x=fixture([a,b],["A","B"]), before=JSON.stringify(x), r=inspectTikTokHistory(x);
+  assert(r.advertisers.length===2&&r.blockers.length===0); // separate same-day advertisers
+  assert(JSON.stringify(x)===before&&!r.posting_authorized&&!r.financial_acceptance); // pure
+  x=fixture([a,old],["A","OLD"]);r=inspectTikTokHistory(x);
+  assert(r.blockers.includes("duplicate_native_advertiser_day_keys")&&r.advertisers[0].days[0].rows.length===2);
+  x=fixture([a,old],["OLD"]);r=inspectTikTokHistory(x);
+  assert(r.blockers.includes("historical_alias_requires_reconciliation")&&!r.blockers.includes("duplicate_native_advertiser_day_keys"));
+  x=fixture([a],["UNKNOWN"]);r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_ad_day_binding_unresolved"));
+  x=fixture([a],["A"]); delete x.state.engine.obligations["advertising:A:2026-11-23"];r=inspectTikTokHistory(x);assert(r.blockers.includes("saved_tiktok_parts_unproved"));
+  x=fixture([a],["A"]);x.complete=false;let refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="input_completeness_unproved"}assert(refused);
+  x=fixture([a],["A"]);x.accounts[0].user_id="wrong";refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="account_owner_invalid"}assert(refused);
+  x=fixture([a,a],["A"]);refused=false;try{inspectTikTokHistory(x)}catch(e){refused=e.message==="duplicate_binding_identity"}assert(refused);
+  return 9;
+}
+
+export { inspectTikTokHistory, selfTest };
