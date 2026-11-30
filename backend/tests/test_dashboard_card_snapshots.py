@@ -808,3 +808,29 @@ async def test_saved_commission_history_changes_only_financial_card_bindings(car
     assert final["bank_commission_revisions"] == row["bank_commission_revisions"]
     assert final["bank_commission_baseline"] == row["bank_commission_baseline"]
     assert final["exchange_rate_to_sar"] == 3.75
+
+    # Simulate a meaningful save while the financial builder is in flight.
+    # The old result must not be admitted to either cache implementation.
+    import dashboard_card_builder as builder
+
+    binding = await builder.prepare_dashboard_card(
+        env.db, owner_id="a", section="executive",
+        from_date="2026-11-10", to_date="2026-11-11",
+    )
+    build_calls = []
+
+    async def save_during_build(*args, **kwargs):
+        build_calls.append(True)
+        clock["now"] = "2026-11-11T13:00:00+00:00"
+        await save("a", 5)
+        return {"totals": {"synthetic": True}}
+
+    monkeypatch.setattr(builder, "_build_dashboard_card", save_during_build)
+    for _ in range(2):
+        with pytest.raises(HTTPException) as stale:
+            await builder.build_dashboard_card(
+                env.db, None, owner_id="a", section="executive", binding=binding,
+            )
+        assert stale.value.status_code == 409
+        assert stale.value.detail["code"] == "read_source_changed"
+    assert build_calls == [True]
