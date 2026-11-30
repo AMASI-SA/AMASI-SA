@@ -1,5 +1,11 @@
 # Production sender-index metadata checkpoint
 
+## 2026-11-30 — final guard closed; owner requested handoff
+
+Mezan final official verify completed at01:14:13.705778UTC, exit0, verified=true/checks3, 772requests/round,897.209s and actual_status_active=false, exactM a067cdb/A7e6b5e299/runtime9de310. Our release window is closed and the authorized peer was notified. Owner reports platform publication complete; new2037b62/greenfinished03:47Riyadh observed, exact transient success toast not independently retained. Native stage activation/auth remains VERIFIED, but actual handset acceptance FAILED: ignored order queries/stale product responses and agent-bot error/admin assignment. Fresh bounded read-only diagnosis found3 buyer GET403, buyer overlay present, failed order-reference saved but no verified order, current bot scope alltrue and authoritativeContactInbox source numeric but outside optional-plus9665XXXXXXXX. Exact provider representation/normalization and historical denial conditions still need confirmation. No runtime fix, guard relaxation, live retry, credential/ledger mutation or customer data output.
+
+Read HANDOFF-20261130.md and evidence/handoff-current-state.json. Evidence-only branch: never deploy it.
+
 The owner approved the private order lookup, protected configuration/index
 setup, merge and guarded publication. CSA source
 `ffe83b1a1dc3c885b27961e956fd34788649ba1d` is already deployed and independently

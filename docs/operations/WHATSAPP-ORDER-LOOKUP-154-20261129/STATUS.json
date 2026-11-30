@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "NATIVE_ACTIVATION_AND_AUTH_VERIFIED_FINAL_OFFICIAL_VERIFY_RUNNING",
-  "updated_at": "2026-11-30T01:05:52.556058+00:00",
+  "status": "IN_PROGRESS",
+  "updated_at": "2026-11-30T01:45:02.090679+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -228,7 +228,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "Wait for the ONE running actual/app active verify, started00:59:16UTC after fresh readonly inspection found no verifier and exact own lease/M. Require exit0/verifiedtrue/checks3 and actual inactive, then save public summary and final screenshot. Native activation/auth already PASS; do not reinstall/restart or repeat it. Owner handset outcome pending; no phone/order/photo in Codex. Notify authorized peer of released window only after actual inactive.",
+  "next_safe_action": "Continue native buyer-boundary diagnosis: three real GETs returned403; source is digits but does not satisfy optional-plus9665XXXXXXXX. Determine its representation and trusted WhatsApp provider provenance with boolean-only metadata.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -272,7 +272,7 @@
   "coordination_authorization": {
     "source_thread": "01a22320-23e1-72e2-bbc5-dc78758f3e78",
     "human_user_message": "01a2289d-7eac-72f3-9e9c-19a34075912d",
-    "human_answer": "نعم، نسّق معها",
+    "human_answer": "\u0646\u0639\u0645\u060c \u0646\u0633\u0651\u0642 \u0645\u0639\u0647\u0627",
     "scope": "Merge/publication order and fixed-base coordination with this WhatsApp chat",
     "incoming_agent_message_alone_not_used_as_authorization": true
   },
@@ -364,7 +364,7 @@
       "actual_app_branch": "hotfix/prod-snap-meta-final",
       "actual_app_tracked_clean": true,
       "owner_thread_id": "01a222fa-d344-75b0-8dc2-2a52be5bc1c3",
-      "owner_thread_title": "استكمل ربط ذكاء واتساب بميزان وسلة",
+      "owner_thread_title": "\u0627\u0633\u062a\u0643\u0645\u0644 \u0631\u0628\u0637 \u0630\u0643\u0627\u0621 \u0648\u0627\u062a\u0633\u0627\u0628 \u0628\u0645\u064a\u0632\u0627\u0646 \u0648\u0633\u0644\u0629",
       "owner_reports_official_verify_running": true,
       "do_not_run_duplicate_status_during_verify_or_verify_or_abort": true,
       "merge_and_app_mutation_wait": true
@@ -799,7 +799,7 @@
   },
   "new_owner_parallel_direction": {
     "recorded_at": "2026-11-30T00:49:44.906874+00:00",
-    "human_request": "انشر الواتس بينما يكتمل نشر المنصه ونختبر الاتصال",
+    "human_request": "\u0627\u0646\u0634\u0631 \u0627\u0644\u0648\u0627\u062a\u0633 \u0628\u064a\u0646\u0645\u0627 \u064a\u0643\u062a\u0645\u0644 \u0646\u0634\u0631 \u0627\u0644\u0645\u0646\u0635\u0647 \u0648\u0646\u062e\u062a\u0628\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644",
     "explicit_parallel_native_activation": true,
     "same_approved_owner_test_scope_and_budget": true,
     "no_tool_customer_or_model_test_send": true,
@@ -816,5 +816,48 @@
     "official_verify_running": true,
     "actual_inactive_pending": true,
     "do_not_duplicate_or_abort": true
-  }
+  },
+  "updated_at_utc": "2026-11-30T01:45:02.090679+00:00",
+  "latest_handoff": {
+    "recorded_at": "2026-11-30T01:45:02.090679+00:00",
+    "status": "IN_PROGRESS",
+    "release_guard_verified": true,
+    "release_lease_closed": true,
+    "guard_exit": 0,
+    "guard_checks": 3,
+    "guard_seconds": 897.209,
+    "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "guard_completed_at": "2026-11-30T01:14:13.705778+00:00",
+    "guard_stdout_sha256": "fc9149ab06f50feba1978116bffa4e500b533265e3e562820201848a4d5627b0",
+    "platform_completion_owner_reported": true,
+    "platform_new_finished_version_observed": "2037b62",
+    "platform_exact_success_toast_independently_retained": false,
+    "native_activation_and_empty_service_auth_verified": true,
+    "native_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "handset_acceptance": "FAILED",
+    "symptom": "Order queries receive stale product context or no reply; Chatwoot reports agent-bot error and admin assignment.",
+    "native_buyer_read_http_status_counts": {
+      "403": 3
+    },
+    "buyer_overlay_present": true,
+    "current_bot_scope_conditions_all_true": true,
+    "authoritative_contact_inbox_source_is_numeric_noncanonical": true,
+    "root_cause_status": "The buyer guard rejects the current numeric sender representation. Its precise normalization/provider provenance and each historical denial condition still require confirmation; no fix has been applied.",
+    "privacy": "No order ID, phone, message text, contact name, access token, key, or real customer fixture retained.",
+    "peer_release_window_released_and_notified": true,
+    "production_changes_for_handoff": false,
+    "no_replay_or_quarantine_clear": true
+  },
+  "next": [
+    "Continue native buyer-boundary diagnosis: three real GETs returned403; source is digits but does not satisfy optional-plus9665XXXXXXXX. Determine its representation and trusted WhatsApp provider provenance with boolean-only metadata.",
+    "Preserve sender ownership checks and human takeover; do not disable the guard, use an arbitrary contact phone, query the pictured order, replay attempts, or force a live fixture.",
+    "Implement the smallest validated fix on the existing Draft task; run meaningful local regressions, then exact-source full compiled acceptance and original receipt-bound deployment gates before runtime changes.",
+    "After a concrete fix, owner handset acceptance must prove typed/photo ID, same-chat reuse, last15days fallback, older-order request wording, and sender mismatch privacy. Current end-to-end status remains FAILED.",
+    "Do not republish Mezan, rerun the completed verifier/activation, clear another lease, or touch shared app/Secrets. Coordinate the released production window with the authorized peer if a backend release becomes necessary."
+  ],
+  "final_official_verify_running": false,
+  "handset_acceptance": "FAILED",
+  "release_lease_closed": true
 }

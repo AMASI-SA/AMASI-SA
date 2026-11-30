@@ -1,0 +1,46 @@
+{
+  "kind": "wa_buyer_guard_metadata_v1",
+  "read_only": true,
+  "checked_at": "2026-11-30T01:41:27.639199+00:00",
+  "checks": {
+    "conversation_found": true,
+    "scope_conditions": {
+      "bot_account_matches": true,
+      "config_is_hash": true,
+      "history_enabled": true,
+      "configured_inbox_matches": true,
+      "link_active": true,
+      "link_account_matches": true,
+      "link_bot_matches": true,
+      "pending": true,
+      "human_unassigned": true,
+      "bot_matches": true,
+      "can_reply": true,
+      "not_muted": true,
+      "contact_not_blocked": true
+    },
+    "channel_type": "Channel::Whatsapp",
+    "contact_inbox": {
+      "exists": true,
+      "contact_matches": true,
+      "inbox_matches": true,
+      "source_present": true,
+      "source_canonical_saudi": false,
+      "source_is_uuid": false,
+      "source_is_whatsapp_jid": false,
+      "source_is_whatsapp_lid": false,
+      "source_is_digits_other_shape": true
+    },
+    "latest_message_checks": {
+      "exists": true,
+      "incoming": false,
+      "sender_is_contact": false,
+      "sender_matches_contact": true,
+      "source_present": true,
+      "fresh_now": false,
+      "not_deleted": true,
+      "supported": true
+    }
+  },
+  "customer_message_order_phone_and_request_identifiers_output": false
+}

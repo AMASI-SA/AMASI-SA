@@ -1,0 +1,15 @@
+{
+  "kind": "wa_buyer_route_static_log_v1",
+  "read_only": true,
+  "compiled_features": {
+    "buyer_method_present": true,
+    "buyer_dispatch_present": true,
+    "guarded_send_present": false
+  },
+  "buyer_request_trace_count": 3,
+  "buyer_http_status_counts": {
+    "403": 3
+  },
+  "buyer_fixed_exception_class_counts": {},
+  "body_or_request_identifiers_output": false
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "wa_handoff_metadata_v1",
+  "checked_at": "2026-11-30T01:33:51.335413+00:00",
+  "read_only": true,
+  "metadata": {
+    "conversation_found": true,
+    "bot_found": true,
+    "bot_link_active": true,
+    "bot_history_scope_matches": true,
+    "bot_guarded_handoff_enabled": true,
+    "bot_outgoing_url_approved": true,
+    "inbox_auto_assignment_enabled": true,
+    "status": "pending",
+    "human_assigned": false,
+    "bot_assigned": true,
+    "can_reply": true
+  },
+  "order_reference_schemas_match": {
+    "native_last_order_reference": true,
+    "native_last_verified_order": true
+  },
+  "failed_stage_path_markers": {
+    "failed_attempt_exists_in_owner_conversation": true,
+    "native_last_order_reference_recorded_for_failed_attempt": true,
+    "native_last_verified_order_recorded_for_failed_attempt": false,
+    "latest_incoming_has_attempt": true,
+    "latest_outcome": "handoff",
+    "latest_reason": "policy_handoff"
+  },
+  "fixed_sidekiq_error_class_counts": {},
+  "no_customer_order_phone_message_token_or_private_identifier_output": true
+}

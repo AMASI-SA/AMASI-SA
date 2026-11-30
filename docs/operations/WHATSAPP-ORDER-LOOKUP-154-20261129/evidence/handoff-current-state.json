@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-11-30T01:45:02.090679+00:00",
+  "status": "IN_PROGRESS",
+  "release_guard_verified": true,
+  "release_lease_closed": true,
+  "guard_exit": 0,
+  "guard_checks": 3,
+  "guard_seconds": 897.209,
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+  "guard_completed_at": "2026-11-30T01:14:13.705778+00:00",
+  "guard_stdout_sha256": "fc9149ab06f50feba1978116bffa4e500b533265e3e562820201848a4d5627b0",
+  "platform_completion_owner_reported": true,
+  "platform_new_finished_version_observed": "2037b62",
+  "platform_exact_success_toast_independently_retained": false,
+  "native_activation_and_empty_service_auth_verified": true,
+  "native_source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+  "handset_acceptance": "FAILED",
+  "symptom": "Order queries receive stale product context or no reply; Chatwoot reports agent-bot error and admin assignment.",
+  "native_buyer_read_http_status_counts": {
+    "403": 3
+  },
+  "buyer_overlay_present": true,
+  "current_bot_scope_conditions_all_true": true,
+  "authoritative_contact_inbox_source_is_numeric_noncanonical": true,
+  "root_cause_status": "The buyer guard rejects the current numeric sender representation. Its precise normalization/provider provenance and each historical denial condition still require confirmation; no fix has been applied.",
+  "privacy": "No order ID, phone, message text, contact name, access token, key, or real customer fixture retained.",
+  "peer_release_window_released_and_notified": true,
+  "production_changes_for_handoff": false,
+  "no_replay_or_quarantine_clear": true
+}
