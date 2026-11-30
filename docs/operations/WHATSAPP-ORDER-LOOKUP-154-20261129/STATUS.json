@@ -1,7 +1,7 @@
 {
   "task": "WHATSAPP-ORDER-LOOKUP-154-20261129",
-  "status": "FINAL_SIX_LIVE_FLAGS_AND_ACTIVE_MODE_PASS_FULL_PUBLICATION_PENDING",
-  "updated_at": "2026-11-30T00:36:25.342262+00:00",
+  "status": "NATIVE_ACTIVATION_AND_AUTH_VERIFIED_FINAL_OFFICIAL_VERIFY_RUNNING",
+  "updated_at": "2026-11-30T01:05:52.556058+00:00",
   "evidence_branch": "codex/whatsapp-orders-154-evidence-20261129",
   "do_not_deploy_evidence_branch": true,
   "source_branch": "codex/whatsapp-sender-preflight-e1dd2ea-20261130",
@@ -94,7 +94,7 @@
     "published": true,
     "live_flags_changed": true,
     "production_indexes_created": true,
-    "lookup_activated": false,
+    "lookup_activated": true,
     "merge_m": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
     "live_flags_saved_not_published": true,
     "publish_clicked": true,
@@ -102,8 +102,9 @@
     "first_official_release_verified": true,
     "final_mode_rollout_pending": true,
     "lookup_mode_on_in_Mezan": true,
-    "native_lookup_still_off": true,
-    "final_full_publication_started": false
+    "native_lookup_still_off": false,
+    "final_full_publication_started": true,
+    "scope": "existing owner_test only; budget unchanged"
   },
   "csa": {
     "continuity_branch": "codex/private-order-image-ocr-154-20261128",
@@ -117,13 +118,13 @@
     "all55_installed_and_bundled_files_verified": true,
     "original_updater_archive_receipt_provenance_verified": true,
     "stored_hmac_parity_matches": true,
-    "enabled_runtime_key_projection_pending": true,
+    "enabled_runtime_key_projection_pending": false,
     "offline_arabic_english_ocr": "PASS",
     "working": 0,
     "uncertain_retained": 1,
     "existing_encrypted_recovery_components_reverified": 5,
     "new_backup_or_restore_claimed": false,
-    "service_configuration_or_ledgers_changed": false,
+    "service_configuration_or_ledgers_changed": true,
     "disk_preflight_recovery": {
       "initial_original_preflight_exit": 2,
       "initial_only_failed_gate": "disk_headroom",
@@ -209,7 +210,13 @@
       "uncertain": 1,
       "unit_and_app_images_match_accepted_receipt": true,
       "working": 0
-    }
+    },
+    "stage_enabled": true,
+    "native_activation_verified_at": "2026-11-30T00:54:31.295667+00:00",
+    "new_main_pid": 2683493,
+    "owner_test_scope_and_budget_unchanged": true,
+    "only_stage_config_and_exact_dropin_service_restart_changed": true,
+    "ledgers_restored_or_replayed": false
   },
   "authorization": "Prior same-scope merge/publish and exact three missing partial indexes approval persists; do not ask again",
   "final_activation_modes": {
@@ -221,7 +228,7 @@
   },
   "protected_scratch_cleanup": "prior automatic Windows review rejection unresolved; do not bypass",
   "no_financial_ad_order_shipping_bulk_or_customer_message_write": true,
-  "next_safe_action": "All serial normal Live updates finished; independent six flags match and live source/identity/new boot/mode attested_with_sender/routesmounted/auditdisabled pass. Under existing own active lease prepared00:27:03UTC, open normal final publish dialog; run unchanged active prepublish immediately before Publish changes. Capture explicit success toast and newer platform label; then official verify3/inactive and post-publication active readiness. Native remainsOFF until final proof gates pass.",
+  "next_safe_action": "Wait for the ONE running actual/app active verify, started00:59:16UTC after fresh readonly inspection found no verifier and exact own lease/M. Require exit0/verifiedtrue/checks3 and actual inactive, then save public summary and final screenshot. Native activation/auth already PASS; do not reinstall/restart or repeat it. Owner handset outcome pending; no phone/order/photo in Codex. Notify authorized peer of released window only after actual inactive.",
   "canonical_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2199#issuecomment-7246177725",
   "ledger": "Issue #1006 comment cap; owned paired fallback retained",
   "candidate_review_ready": true,
@@ -265,7 +272,7 @@
   "coordination_authorization": {
     "source_thread": "01a22320-23e1-72e2-bbc5-dc78758f3e78",
     "human_user_message": "01a2289d-7eac-72f3-9e9c-19a34075912d",
-    "human_answer": "\u0646\u0639\u0645\u060c \u0646\u0633\u0651\u0642 \u0645\u0639\u0647\u0627",
+    "human_answer": "نعم، نسّق معها",
     "scope": "Merge/publication order and fixed-base coordination with this WhatsApp chat",
     "incoming_agent_message_alone_not_used_as_authorization": true
   },
@@ -357,7 +364,7 @@
       "actual_app_branch": "hotfix/prod-snap-meta-final",
       "actual_app_tracked_clean": true,
       "owner_thread_id": "01a222fa-d344-75b0-8dc2-2a52be5bc1c3",
-      "owner_thread_title": "\u0627\u0633\u062a\u0643\u0645\u0644 \u0631\u0628\u0637 \u0630\u0643\u0627\u0621 \u0648\u0627\u062a\u0633\u0627\u0628 \u0628\u0645\u064a\u0632\u0627\u0646 \u0648\u0633\u0644\u0629",
+      "owner_thread_title": "استكمل ربط ذكاء واتساب بميزان وسلة",
       "owner_reports_official_verify_running": true,
       "do_not_run_duplicate_status_during_verify_or_verify_or_abort": true,
       "merge_and_app_mutation_wait": true
@@ -380,7 +387,7 @@
     2221
   ],
   "current_pr_is_active_frozen_draft": false,
-  "csa_continuity_commit": "2f845a5374a7402119e7cc8872d3b17b27021bd0",
+  "csa_continuity_commit": "b0bb2f30d8d882e2b674e0d1e9a87876a903cd40",
   "current_pr_ready_for_review": true,
   "csa_main_reconciled": "b7aa7e281555a532156b17e714538f43afb171f1",
   "merge_proof": {
@@ -730,5 +737,84 @@
     "read_only": true,
     "no_order_phone_customer_or_model_request": true,
     "official_release_guard_not_replaced": true
+  },
+  "native_activation_verified": {
+    "kind": "wa_native_stage_activation_v1",
+    "status": "PASS",
+    "checked_at": "2026-11-30T00:54:31.295667+00:00",
+    "source": "4cb406780cdc5b73b30d3f9de38d47550795096e",
+    "receipt_sha256": "62fd13bdf61433017f25aa94a426db7bc3a802320780f1cbb84c0845ec7600a5",
+    "new_main_pid": 2683493,
+    "previous_main_pid": 2521749,
+    "mezan_source": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+    "mezan_release_id": "rg5-9de31023898d35bb9b80d1f1f05e6662240c11ba6c55b60bed4d3198994e7e0e",
+    "mezan_active_prepared_at": "2026-11-30T00:27:03.039260+00:00",
+    "mezan_active_boot_observations": [
+      "2026-11-30T00:48:56.016875+00:00",
+      "2026-11-30T00:48:56.016875+00:00"
+    ],
+    "mezan_previous_preflight_boot": "2026-11-30T00:01:46.011436+00:00",
+    "original_off_and_enabled_config_preflights_passed": true,
+    "installed_receipt_files_verified": 55,
+    "stage_only_config_delta": true,
+    "stage_enabled": true,
+    "assist_and_bank_still_disabled": true,
+    "owner_test_scope_and_budget_unchanged": true,
+    "exact_receipt_bound_dropin": true,
+    "dynamic_user_real_projection_matches": true,
+    "protected_source_credentials_unchanged": true,
+    "existing_encrypted_recovery_components_reverified": 5,
+    "private_config_unit_and_stopped_state_recovery_retained": true,
+    "working": 0,
+    "uncertain_retained": 1,
+    "ledger_restored_or_replayed": false,
+    "all11_container_ids_unchanged": true,
+    "separate_private_image_component_preserved": true,
+    "source_empty_service_auth": [
+      {
+        "path": "/api/internal/whatsapp/order-stage/attested-read",
+        "status": 404,
+        "verification_required": true
+      },
+      {
+        "path": "/api/internal/whatsapp/order-stage/sender-orders",
+        "status": 404,
+        "verification_required": true
+      }
+    ],
+    "projected_empty_service_auth": [
+      {
+        "path": "/api/internal/whatsapp/order-stage/attested-read",
+        "status": 404,
+        "verification_required": true
+      },
+      {
+        "path": "/api/internal/whatsapp/order-stage/sender-orders",
+        "status": 404,
+        "verification_required": true
+      }
+    ],
+    "customer_order_phone_or_model_probe_sent": false,
+    "private_journal": "/srv/mezan-data/agentbot-release-artifacts/wa154-stage-1796000045963407303"
+  },
+  "new_owner_parallel_direction": {
+    "recorded_at": "2026-11-30T00:49:44.906874+00:00",
+    "human_request": "انشر الواتس بينما يكتمل نشر المنصه ونختبر الاتصال",
+    "explicit_parallel_native_activation": true,
+    "same_approved_owner_test_scope_and_budget": true,
+    "no_tool_customer_or_model_test_send": true,
+    "purpose": "reversible stage-only activation of already accepted worker and empty purpose-bound service-auth test while same-source final Mezan publication finishes",
+    "final_Mezan_platform_success_and_second_official_verify_still_required": true,
+    "native_original_receipt_preflights_lock_recovery_and_projection_guards_unchanged": true
+  },
+  "own_active_publication": {
+    "unchanged_prepublish_pass_observed": true,
+    "publish_clicked_approx_UTC": "2026-11-30 00:37",
+    "owner_reports_final_publication_complete": true,
+    "explicit_success_toast_independently_retained": false,
+    "official_verify_started_at": "2026-11-30T00:59:16.497105+00:00",
+    "official_verify_running": true,
+    "actual_inactive_pending": true,
+    "do_not_duplicate_or_abort": true
   }
 }

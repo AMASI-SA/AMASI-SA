@@ -1,0 +1,19 @@
+{
+  "kind": "wa_native_stage_activation_launch_v1",
+  "mode": "explicit_owner_authorized_parallel_reversible_activation",
+  "operation_commit": "2f845a5374a7402119e7cc8872d3b17b27021bd0",
+  "operation_sha256": "95d656e21c4e050ccaa8b6d300ede5ec03c1f7d3f27e42728fb038189565163a",
+  "first_official_verify3_and_inactive": true,
+  "actual_final_live_mode_verified": true,
+  "final_platform_and_second_official_verify_still_pending": true,
+  "native_original_preflights_and_recovery_not_bypassed": true,
+  "proof_sha256": {
+    "wa-parallel-native-authorization.json": "10c15372fc7ab50b67c977ebb2bda090148a5b835673a1039734a4022b566772",
+    "mezan-a067-preflight-verify.json": "efc2f45edc3c623fd654d4a5f599396680dc6ab1380e0b8e82f9c77a783fc995",
+    "mezan-a067-active-prepare.json": "94fb88a117fff56a08ea0546faa8c5cb61a27d22177c8b43384fef6afb07f53a",
+    "mezan-a067-final-publication-started.json": "2ef2ff43222c386aff0251ea3acca393b86fdfd571b8d6ad19883f26c156561f",
+    "mezan-a067-preflight-readiness.json": "9baf4edef568c4cbee87fc6a744f58cffacddfc6d1e97c60b27e923561eebdcb",
+    "mezan-a067-active-readiness.json": "bd707c40a03b1665a4f227a2f850f716b758be131c2a939ceb5e92a55346a773",
+    "mezan-a067-final-live-flags.json": "17d2a0d72ca9147852bf8a752a69a7e6259412859a32d6e90caf4edad0218f7e"
+  }
+}

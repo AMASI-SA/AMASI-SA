@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-30T01:03:41.570592+00:00",
+  "executed_local_launcher_sha256": "dbecbca1e1dd6127221ada68484c983f84acb3afcbfb08f8fe0353a2a6f8cd0b",
+  "previous_checkpoint_launcher_sha256": "d6fc0d63730fce70bd518f318cc9e48b8df1b83cb16d32d61ed1ef51fcbca7ed",
+  "local_owner_literal_matches_human": true,
+  "previous_checkpoint_owner_literal_corrupted_by_implicit_Windows_text_decode": true,
+  "all_other_AST_nodes_independently_identical": true,
+  "remote_operation_immutable_Git_sha256": "95d656e21c4e050ccaa8b6d300ede5ec03c1f7d3f27e42728fb038189565163a",
+  "native_operation_and_original_updater_guards_not_changed": true,
+  "operator_ordering_error": "prelaunch artifact-byte assertion failed but the subsequent command was started; independent audit then identified only the checkpoint literal encoding difference",
+  "corrective_action": "retain exact executed UTF-8 launcher bytes and proof; never repeat the successful activation"
+}

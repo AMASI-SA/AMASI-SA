@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-30T00:49:44.906874+00:00",
+  "deployment_git_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+  "source_git_sha": "7e6b5e2995fef28f155bab135b8f544d8a15e9f8",
+  "unchanged_prepublish_pass_observed": true,
+  "publish_clicked": true,
+  "approximate_publish_minute_utc": "2026-11-30 00:37 UTC",
+  "server_public_report_path": "/app/.release-preserved/WA154-PR2223-a067cdb-active/prepublish.1795999023415243450.summary.json",
+  "final_platform_success_or_official_verify_claimed": false,
+  "browser_control_stopped_for_URL_confidence": true,
+  "no_more_browser_actions_this_turn": true
+}
