@@ -1,0 +1,114 @@
+{
+  "deployment_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "deployment_tree": "eeafcd66300cb6086ec7597be18f6115deb04a3c",
+  "expected_A_only_skipped_steps": [
+    "Freeze a candidate reviewed intent from the source commit",
+    "Retain the candidate reviewed intent"
+  ],
+  "failed_required_jobs": 0,
+  "intent_git_sha": "eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958",
+  "kind": "independent_postmerge_readiness_review",
+  "manual_redeploy_notice": "success",
+  "observed_at_utc": "2026-11-30 14:38:38 UTC",
+  "production_deployment_verified": false,
+  "protected_ref_verified": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "rehearsals": [
+    {
+      "adapter_built": true,
+      "backend_package": {
+        "file_count": 1464,
+        "health_verified": true,
+        "identity": {
+          "bytes": 533588,
+          "path": "release_identity.json",
+          "sha256": "0fbe8f529ca482ac42a7f61ee43f142667ea12e6c15896fef6cbf0b74288c734"
+        },
+        "isolated_verified": true,
+        "sibling_frontend_present": false,
+        "tree_sha256": "1d413b19b3d8ec7b6c5446acce963a148a68ef924808c1fc3849048c42a77053"
+      },
+      "conclusion": "success",
+      "deployment_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+      "frontend_artifact_tree_sha256": "62d31a1f1bd021213ab9a111e802df99f8f9590cb4c3715e1a2d311ce2a7ed07",
+      "frontend_package": {
+        "build_meta": {
+          "bytes": 594831,
+          "path": "build/build-meta.json",
+          "sha256": "d5cbb8c388dd1f5a755b99adfcb630b2c77d8a5146d47a1565d853ccdc72bbaa"
+        },
+        "file_count": 1843,
+        "isolated_runtime_artifact_verified": true,
+        "tree_sha256": "f8ab82477dc02dce7c0bac5459a6d68406e38cdb92d6db3e6896cb5cb4e6257c"
+      },
+      "git_absent_during_adapter": true,
+      "governed_toolchain": {
+        "cache_state": "cold_installed",
+        "node": "v22.23.2",
+        "yarn": "1.22.22"
+      },
+      "host_node": "20.20.2",
+      "job_id": 141920265244,
+      "json_runtime_step": "success",
+      "release_id": "rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b",
+      "reproducibility_proof_sha256": "dc67808b8d0d14e1565f815b95cdee99cdf2fb5d7d8e1e8fb3cc8f7226f06611",
+      "source_git_sha": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2"
+    },
+    {
+      "adapter_built": true,
+      "backend_package": {
+        "file_count": 1464,
+        "health_verified": true,
+        "identity": {
+          "bytes": 533588,
+          "path": "release_identity.json",
+          "sha256": "0fbe8f529ca482ac42a7f61ee43f142667ea12e6c15896fef6cbf0b74288c734"
+        },
+        "isolated_verified": true,
+        "sibling_frontend_present": false,
+        "tree_sha256": "1d413b19b3d8ec7b6c5446acce963a148a68ef924808c1fc3849048c42a77053"
+      },
+      "conclusion": "success",
+      "deployment_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+      "frontend_artifact_tree_sha256": "62d31a1f1bd021213ab9a111e802df99f8f9590cb4c3715e1a2d311ce2a7ed07",
+      "frontend_package": {
+        "build_meta": {
+          "bytes": 594831,
+          "path": "build/build-meta.json",
+          "sha256": "d5cbb8c388dd1f5a755b99adfcb630b2c77d8a5146d47a1565d853ccdc72bbaa"
+        },
+        "file_count": 1843,
+        "isolated_runtime_artifact_verified": true,
+        "tree_sha256": "f8ab82477dc02dce7c0bac5459a6d68406e38cdb92d6db3e6896cb5cb4e6257c"
+      },
+      "git_absent_during_adapter": true,
+      "governed_toolchain": {
+        "cache_state": "cold_installed",
+        "node": "v22.23.2",
+        "yarn": "1.22.22"
+      },
+      "host_node": "24.19.0",
+      "job_id": 141920265335,
+      "json_runtime_step": "success",
+      "release_id": "rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b",
+      "reproducibility_proof_sha256": "dc67808b8d0d14e1565f815b95cdee99cdf2fb5d7d8e1e8fb3cc8f7226f06611",
+      "source_git_sha": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2"
+    }
+  ],
+  "repository": "AMASI-SA/AMASI-SA",
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "id": 46439254206,
+    "status": "completed",
+    "updated_at": "2026-11-30T14:31:37Z"
+  },
+  "schema_version": 1,
+  "scope_note": "Read-only CI evidence. No tests, downloads, source edits, browser operations, release lease or publication were performed. Emergent publication and production probes are separate.",
+  "skipped_required_steps": 0,
+  "source_base_git_sha": "3854bc5009cc185f8fb6fb1da1a04fd060efa7e1",
+  "source_git_sha": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
+  "successful_jobs": 7,
+  "verdict": "GO_for_exact_M_Readiness"
+}

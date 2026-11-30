@@ -1,0 +1,239 @@
+{
+  "task": "COMBINED-SERVER-2206-20261129",
+  "recorded_utc": "2026-11-30 14:41:40 UTC",
+  "phase": "protected_merge_verified_postmerge_ci_green_actual_publication_pending_browser_access",
+  "source_a": "3e04b1babd496bd50b97b86c0782ad1eb8adedf2",
+  "source_tree": "74dc192bb262b12aa18fff04a6f99bf28d800046",
+  "protected_base_j": "3854bc5009cc185f8fb6fb1da1a04fd060efa7e1",
+  "intent_b": "eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958",
+  "intent_tree": "eeafcd66300cb6086ec7597be18f6115deb04a3c",
+  "candidate_branch": "release/combined-fees-tiktok-permissions-20261129",
+  "pr": 2206,
+  "pr_draft": false,
+  "merged": true,
+  "source_a_ci": {
+    "observed_utc": "2026-11-30 13:33:16 UTC",
+    "total": 35,
+    "success": 34,
+    "intentional_creator_skip": 1,
+    "failed": 0,
+    "pending": 0,
+    "readiness_run": 46425625536,
+    "attempt": 1,
+    "historical": 46425625913,
+    "cards": 46425625866,
+    "four_platform": 46425625610,
+    "stock": 46425625723,
+    "web": 46425625645
+  },
+  "intent": {
+    "artifact_id": 15381655810,
+    "archive_sha256": "a09c32951c691629cb696a4f40cc0b3fc6263e6e96139d432ac629a016bbdda8",
+    "sha256": "9badfaaae855ff786dc18060d8278cfc8d95babb286afe9ccffdb83e4162abab",
+    "git_blob": "9ebc04d8915adfd17bc466eb0e62ca3b8a66d635",
+    "bytes": 1595299,
+    "changed_paths_after_a": [
+      "release/release-intent-v5.json"
+    ],
+    "official_candidate_validation": "PASS",
+    "official_B_validation": "PASS",
+    "independent_git_and_proof_validation": "PASS",
+    "runtime_release_id": "rg5-693e60647a2f472b2b93f3c28b08a41c83f1335c57b3a635fded2e75b871907b"
+  },
+  "source_manifests": {
+    "backend_runtime": 1463,
+    "release_control": 336,
+    "frontend": 1458,
+    "critical_hashes_matched": 6
+  },
+  "local_integrated_verification": {
+    "backend_passed": 405,
+    "backend_failed": 0,
+    "backend_skipped": 0,
+    "frontend_passed": 176,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_suites": 6,
+    "counts_overlap_prior_reviews": true,
+    "launcher_attempt_note": "Initial react-scripts launcher exited before Jest JSON; cause unproven. Direct governed script passed after Mongo run ended."
+  },
+  "stock_raw_evidence": {
+    "artifact": 15381838049,
+    "job": 141871708559,
+    "zip_sha256": "e9684a21ef15d7af2dd898ce1bef4cc2eff5631402341cde6326375703f36b08",
+    "xml_sha256": "815684ece723ec1fb3831ed351691735c2142676333f7eb6e78a5e57a63062da",
+    "testcase_elements": 6998,
+    "suite_reported_including_subtests": 7095,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "all_new_alias_and_paged_cases": "PASS",
+    "previous_local_paged_employee_environment_skip": "PASS on real isolated Mongo8.0.12"
+  },
+  "scope_preserved": {
+    "new_production_paths": 10,
+    "candidate_paths": 83,
+    "overlap": 0,
+    "paged_readers": true,
+    "whatsapp_reference_endpoint": true,
+    "guard_and_protocol": true,
+    "original_monetary_oracle": true,
+    "approved_read_baselines": true
+  },
+  "authorization": "Owner renewed publish after private weekly gap was disclosed; one unified publication remains authorized. Missing financial acceptance is not represented as a pass.",
+  "private_weekly_reconciliation": {
+    "period": "2026-11-23/2026-11-29 Asia/Riyadh",
+    "complete": false,
+    "expected_vs_candidate_accepted": false,
+    "order_fees_calculated": false,
+    "net_profit_calculated": false,
+    "reason": "Official Database Manager selected-collection/grid mismatch; existing observed arithmetic only partial.",
+    "credentials_or_records_in_git": false,
+    "rejected_custom_credential_route": "STOPPED; must not bypass"
+  },
+  "coordination": {
+    "fees_comment": 7279695369,
+    "tiktok_comment": 7279695786,
+    "whatsapp_comment": 7279265112,
+    "peer_no_exclusive_cloud_window": [
+      7279149788,
+      7279170924
+    ],
+    "own_cloud_window": false,
+    "own_lease": false
+  },
+  "actual_guard_last_success": {
+    "utc": "2026-11-30T12:29:01.792095+00:00",
+    "active": false,
+    "exit_code": 0,
+    "app_head": "c0e96b54fcbf1caba4d8cfea613d944a4588a40c",
+    "preserved_status_entries": 13,
+    "not_current_reservation": true
+  },
+  "browser_blocker": {
+    "error": "Mcp error -32603: Browser runtime unavailable",
+    "fresh_retry_after_user_resume": true,
+    "documented_reset_and_entry_retry_failed": true,
+    "no_dispatched_terminal_command": true,
+    "no_takeover_pending": true
+  },
+  "deployed_by_this_task": false,
+  "shared_app_changed_by_this_task": false,
+  "financial_writes": false,
+  "pending": [
+    "actual Emergent access or reviewed owner-operated terminal fallback",
+    "fresh actual guard inactive, exact refs and clean tracked workspace, current coordination window",
+    "preserve unrelated untracked files/configuration; ff-only exact M",
+    "official governed actual-host rehearsal",
+    "own prepare/prepublish",
+    "exactly one platform publication",
+    "newer explicit Deployment Succeeded",
+    "original verified=true/checks=3 then active=false",
+    "live TikTok chart and existing employee permission-dialog acceptance",
+    "actual private weekly fee/net comparison remains incomplete"
+  ],
+  "prohibited": [
+    "Do not use f7cf or any older artifact for B",
+    "Do not deploy evidence branch or old build46068822107",
+    "Do not clear another task lease",
+    "Do not reset hard or delete unrelated app files",
+    "Do not fake private financial acceptance"
+  ],
+  "protected_merge": {
+    "sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "tree": "eeafcd66300cb6086ec7597be18f6115deb04a3c",
+    "parents": [
+      "3854bc5009cc185f8fb6fb1da1a04fd060efa7e1",
+      "eb7e2012d76efa82ad9c5c74d0fbaaf19e7bc958"
+    ],
+    "merged_at": "2026-11-30T14:27:57Z",
+    "method": "protected normal merge",
+    "b_to_m_changed_files": 0,
+    "a_to_m_changed_files": [
+      "release/release-intent-v5.json"
+    ],
+    "independent_verdict": "GO"
+  },
+  "b_ci": {
+    "all_event_runs": 38,
+    "success": 35,
+    "superseded_cancellations": 2,
+    "intentional_creator_skip": 1,
+    "failed": 0,
+    "pending": 0,
+    "unique_workflows": 35,
+    "unique_success": 34,
+    "required_four_contexts": "SUCCESS",
+    "readiness": {
+      "run": 46429643242,
+      "actual_host20_job": 141886526031,
+      "actual_host24_job": 141886525842,
+      "independent_verdict": "GO",
+      "complete_artifact_and_reproducibility_record_equality": true
+    },
+    "web": {
+      "run": 46429643507,
+      "jobs": 4,
+      "steps": 53,
+      "failed_steps": 0,
+      "skipped_steps": 0,
+      "conclusion": "success",
+      "updated_at": "2026-11-30T13:56:21Z"
+    },
+    "security": {
+      "run": 46429642946,
+      "conclusion": "success",
+      "full_frontend_suites": 497,
+      "full_frontend_tests": 5674,
+      "dialog_and_service_module_pass_observed": true,
+      "dialog_cases_from_source": 20,
+      "service_cases_from_source": 6
+    },
+    "supersession": {
+      "originals": [
+        46429643498,
+        46429643379
+      ],
+      "replacements": [
+        46429957560,
+        46429957334
+      ],
+      "independent_same_sha_concurrency_scope_review": "GO",
+      "watched_paths_intersection_empty": true,
+      "downstream_not_applicable_not_execution_claim": true
+    }
+  },
+  "postmerge_ci": {
+    "head_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "workflows": [
+      {
+        "id": 46439254206,
+        "name": "Mezan Release Readiness",
+        "conclusion": "success"
+      },
+      {
+        "id": 46439254222,
+        "name": "Security Gate",
+        "conclusion": "success"
+      },
+      {
+        "id": 46439254439,
+        "name": "CodeQL",
+        "conclusion": "success"
+      }
+    ],
+    "attempts": 1,
+    "all_jobs": 11,
+    "successful_jobs": 11,
+    "actual_host20_job": 141920265244,
+    "actual_host24_job": 141920265335,
+    "independent_readiness_receipt_sha256": "d0e866a8f7f87eaff08e8da58dbfe7a846b1f3ff173ad5ae836fd70df1c72c44",
+    "independent_readiness": "GO"
+  },
+  "distinct_tiktok_limit": "Reporting aggregation is not proof of separate first-binding financial-party/ledger consolidation. No automatic posting or speculative remapping implemented.",
+  "manual_terminal_fallback": {
+    "status": "under independent review",
+    "executed": false,
+    "source_a_b_m_immutable": true
+  }
+}

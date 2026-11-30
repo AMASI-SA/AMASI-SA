@@ -224,3 +224,20 @@ This closes the generic tooling review only. No actual snapshot or real-Mongo re
 - The owner's later publish instruction followed explicit disclosure that the private Nov23-29 comparison is incomplete. Single publication authorization persists, but actual order-fee/net expected-versus-candidate acceptance remains unproved. No private records, amounts or counts are in this checkpoint; the rejected custom credential route remains stopped. Do not represent earlier partial observation arithmetic as acceptance.
 - Fee/TikTok follow-ups are coordinated at7279695369/7279695786; no separate rollout. PR2227 ledger entries7279149788/7279170924 explicitly hold no exclusive Cloud window and report the same browser transport problem. This task also has no lease/window/app change. Last successful actual status remains12:29:01UTC active=false at/appc0e with13 entries preserved. Later input attempts timed out before dispatch; browser runtime subsequently became unavailable and reset did not restore it. A future actual fresh status and ref/worktree check are required, not a replay of that earlier observation.
 - Full structured continuation: FINAL_3E04_A_B_CHECKPOINT.json. This evidence-only commit is not a deployment source. Next: complete exact-B original/Ready-event checks and Host rehearsals; fresh refs/protected normal merge; recover browser, actual inactive guard, preserve unrelated files, exact rehearsal, own prepare/prepublish, one publication, newer explicit success, official verify3 then inactive and live TikTok/employee dialog checks. Production changed by this task:NO; no financial write.
+
+
+## Protected merge checkpoint — 2026-11-30 14:41:40 UTC
+
+PR2206 normal/protected merge complete at14:27:57UTC: M `38cab85bfa403a5e96939d0b918f2f53f6d07032`, ordered parents J3854+Beb7, exact reviewed B tree. A3e04→M changes only release/release-intent-v5.json; B→M has no changed files. Root and independent remote readback passed. Source/intent remain frozen.
+
+Exact B all38 runs terminal:35SUCCESS,2verified same-SHA Ready supersessions,1intentional Creator SKIP;35unique workflows34SUCCESS/1SKIP. Web46429643507:4jobs/53stepsSUCCESS; Security and all four protected contexts pass. Actual Host20/24 B clean-clone proof reviewed.
+
+All exact-M push workflows SUCCESS: Readiness46439254206, Security46439254222, CodeQL46439254439;11jobs allsuccessful. Independent postmerge Readiness receipt binds actual Host20job141920265244 and Host24job141920265335 to deployment M, source A3e04 and reviewed runtime/artifact/proof, including no-Git cold adapter, isolated packages and JSON runtime routes. CI readiness does not establish actual Emergent publication.
+
+Browser entry/reset/new-tab attempts continue returning Browser runtime unavailable. No new /app command was dispatched, no own host rehearsal/lease/prepare/prepublish/publication or financial write occurred. Old actual inactive guard observation is historical. An exact-M manual terminal fallback is under review, not executed, and will remain outside frozen source.
+
+Private Nov23–29Riyadh expected-versus-candidate fee/net comparison remains incomplete; no real customer data/counts/amounts/credentials are included. The separate TikTok first-binding financial-party/ledger mapping is not implemented or claimed by reporting aggregation. Owner renewed publication authorization after the disclosed gap; no numerical acceptance is inferred.
+
+Remaining actual-host boundary: fresh guard/ref/cleantracked/coordination checks; preserve unrelated files/configuration; ff-only exactM and official rehearsal; own prepare/prepublish; one platform publication; newer explicit DeploymentSucceeded; original verified=true/checks=3 and finalactive=false; live chart and existing employee-dialog acceptance.
+
+See FINAL_38CAB_MERGE_CHECKPOINT.json and INDEPENDENT_POSTMERGE_READINESS_38CAB.json. Protected Git branch changed:YES; actual Emergent runtime changed by this task:NO. Never deploy this evidence branch.
