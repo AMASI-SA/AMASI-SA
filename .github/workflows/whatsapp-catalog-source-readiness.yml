@@ -1,0 +1,35 @@
+name: WhatsApp catalog source readiness (offline only)
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify_whatsapp_catalog_source.py'
+      - 'backend/order_engine/test_whatsapp_catalog_source_readiness.py'
+      - 'docs/operations/WHATSAPP-CATALOG-PAGING-20261130/**'
+      - '.github/workflows/whatsapp-catalog-source-readiness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Synthetic source completeness, scope and ordering evidence
+        run: >-
+          python -B -m unittest discover -s backend/order_engine
+          -p test_whatsapp_catalog_source_readiness.py -v
+      - name: Validate handoff JSON syntax
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('docs/operations/WHATSAPP-CATALOG-PAGING-20261130').glob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          PY

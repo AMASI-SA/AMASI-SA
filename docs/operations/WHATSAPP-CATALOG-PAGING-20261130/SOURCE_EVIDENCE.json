@@ -1,0 +1,88 @@
+{
+  "schema": "whatsapp_catalog_source_evidence_v1",
+  "task_issue": "AMASI-SA/AMASI-SA#2228",
+  "observation_date_riyadh": "2026-11-30",
+  "source": "authenticated Salla merchant product/category read tools",
+  "production_mutated": false,
+  "live_mezan_signed_endpoint_executed": false,
+  "bot_or_model_executed": false,
+  "scope": {
+    "category_id": "278136242",
+    "category_name": "فروات رجالي",
+    "category_verified_from_source": true
+  },
+  "category_query": {
+    "status": "sale",
+    "per_page": 50,
+    "page": 1,
+    "pagination": {
+      "count": 40,
+      "total": 40,
+      "perPage": 50,
+      "currentPage": 1,
+      "totalPages": 1,
+      "links": []
+    },
+    "rows": 40,
+    "all_rows_have_requested_category": true,
+    "original_creation_field_present_count": 0,
+    "integer_sold_quantity_present_count": 40,
+    "row_count_is_not_garment_or_availability_count": true
+  },
+  "literal_keyword_query": {
+    "keyword": "فروة",
+    "category": "278136242",
+    "pagination": {
+      "count": 9,
+      "total": 9,
+      "perPage": 50,
+      "currentPage": 1,
+      "totalPages": 1,
+      "links": []
+    },
+    "limitation": "Literal spelling omits garments spelled فروه; not full semantic product-type coverage."
+  },
+  "category_examples": [
+    {
+      "id": "224447158",
+      "name": "فروات للاطفال",
+      "status": "active",
+      "product_sort_type": "unified"
+    },
+    {
+      "id": "363554550",
+      "name": "فروات نسائي",
+      "status": "active",
+      "product_sort_type": "unified"
+    },
+    {
+      "id": "278136242",
+      "name": "فروات رجالي",
+      "status": "active",
+      "product_sort_type": "unified"
+    }
+  ],
+  "product_type_counterexamples": [
+    {
+      "product_id": "1662032423",
+      "public_name": "جاكيت رجالي جديد سحاب",
+      "reason": "jacket, not a fur garment"
+    },
+    {
+      "product_id": "648721882",
+      "public_name": "ثوب مغربي شتوي فاخر",
+      "reason": "thobe, not a fur garment"
+    },
+    {
+      "product_id": "1719413480",
+      "public_name": "بوكس تغليف فروات",
+      "reason": "packaging, not a fur garment"
+    }
+  ],
+  "ordering_ready": false,
+  "reason_codes": [
+    "original_creation_evidence_missing",
+    "consumer_pagination_not_implemented",
+    "consumer_scope_and_batch_contract_not_implemented"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "batches": [],
+  "category_id": "278136242",
+  "category_scope_valid": true,
+  "counts": {
+    "category_membership_missing": 0,
+    "declared_total": 40,
+    "duplicate_product_ids": 0,
+    "invalid_creation_dates": 0,
+    "invalid_product_categories": 0,
+    "invalid_product_ids": 0,
+    "invalid_products": 0,
+    "invalid_sold_quantities": 0,
+    "missing_creation_dates": 40,
+    "missing_sold_quantities": 0,
+    "pages_provided": 1,
+    "products_checked": 40,
+    "unique_product_ids": 40
+  },
+  "diagnostics": [
+    "missing_creation_date"
+  ],
+  "ordering_ready": false,
+  "ranked_product_ids": [],
+  "ready": false,
+  "schema": "amasi_whatsapp_catalog_source_readiness_v1",
+  "source_complete": true
+}
