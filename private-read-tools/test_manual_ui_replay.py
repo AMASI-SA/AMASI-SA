@@ -245,6 +245,35 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(result["reason_counts"], {})
         self.assertEqual((result["operating_salaries_total"], result["operating_recurring_total"]), (3, 4))
 
+    def test_candidate_ad_subtotals_preserve_amount_null_absence_and_provider_scope(self):
+        value = {"ads_v2": {"total": None, "known_subtotal_sar": 7,
+            "breakdown": {"snapchat": 90},
+            "providers": {"tiktok": {"spend": None, "known_subtotal_sar": 3}}}}
+        result = r.comparison_aggregates(value)
+        self.assertEqual(result["known_non_snap_spend_sar"], Decimal(7))
+        self.assertEqual(result["known_tiktok_spend_sar"], Decimal(3))
+        self.assertTrue(result["known_tiktok_spend_field_present"])
+        for amount in (None, 0):
+            value["ads_v2"]["providers"]["tiktok"]["known_subtotal_sar"] = amount
+            result = r.comparison_aggregates(value)
+            self.assertEqual(result["known_tiktok_spend_sar"], None if amount is None else Decimal(0))
+            self.assertTrue(result["known_tiktok_spend_field_present"])
+        del value["ads_v2"]["providers"]["tiktok"]["known_subtotal_sar"]
+        result = r.comparison_aggregates(value)
+        self.assertIsNone(result["known_tiktok_spend_sar"])
+        self.assertFalse(result["known_tiktok_spend_field_present"])
+        self.assertEqual(result["reason_counts"], {})
+
+    def test_invalid_candidate_ad_subtotals_are_not_coerced_to_zero(self):
+        for amount in (True, float("inf")):
+            with self.subTest(amount=amount):
+                result = r.comparison_aggregates({"ads_v2": {"known_subtotal_sar": amount,
+                    "providers": {"tiktok": {"known_subtotal_sar": amount}}}})
+                self.assertIsNone(result["known_non_snap_spend_sar"])
+                self.assertIsNone(result["known_tiktok_spend_sar"])
+                self.assertTrue(result["known_tiktok_spend_field_present"])
+                self.assertEqual(result["reason_counts"], {"candidate_aggregate_number_invalid": 2})
+
     def test_independent_cost_seam_preserves_amounts_and_sticky_missing_scope(self):
         from independent_final_net import compute_cost_components
         orders = [{"user_id": OWNER, "order_number": "synthetic-order", "order_status": "completed",

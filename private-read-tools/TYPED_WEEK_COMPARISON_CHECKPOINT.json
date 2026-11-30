@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source_checkpoint": "bb4fefc0302cc3a91acd34651377f30ad33fa3e9",
+  "source_final": false,
+  "files": {
+    "manual_ui_replay.py": "ff1381675e0c767b7f1b1931edf4a7c69b0b85725cc7d945ff5e0f81f9a19394",
+    "test_manual_ui_replay.py": "e48e2c638c8df78095ab5e2f58040961f37efddb8596ae25234410a5d26f10ea",
+    "reconcile_typed_week.py": "9e2341513632cec2f3e4f26e054208389473b0584f840a7afb298137825758b9",
+    "test_reconcile_typed_week.py": "3c8e7d8524f069eb278daeb0b1646b537414468467d4fcfc7e4683211dfb3373"
+  },
+  "fee_helper_sha256": "7fd02b7bce33713c8618ea2e3af530f1a8ba4ac5adf0fb27487564a2788bf955",
+  "worker_sha256": "7c25fb8d6ea1ab4a4945f8f69457dd915bb989cb55b429f03b0b6eac49f182ec",
+  "verification": {
+    "independent_review": "GO at exact hashes",
+    "root_command": "python -B -m pytest -q test_manual_ui_replay.py test_independent_manual_fees.py test_reconcile_typed_week.py",
+    "exit": 0,
+    "passed": 84,
+    "subtests": 59,
+    "real_mongo_executed": false,
+    "actual_financial_data_executed": false
+  },
+  "behavior": [
+    "Derives cohort, fees, advertising, costs and net independently before observing candidate outputs",
+    "Separates known values, proved business unknowns and unsupported evidence",
+    "Compares recognized non-Snap/TikTok spend and bank fee group/detail subtotals",
+    "Requires exact file/receipt/source/worker/helper identities, reviewed read boundaries and real private Unix Mongo evaluator",
+    "Preserves production_equivalence_verified=false and typed-only provenance"
+  ],
+  "credential_boundary": "No URI or credential parameters, no source database connection, no daemon startup. The separately denied credential route remains blocked; this wrapper does not bypass it.",
+  "status": "Generic comparison tooling ready; actual evidence input and final source are not yet accepted. No B, protected merge, lease or publication."
+}

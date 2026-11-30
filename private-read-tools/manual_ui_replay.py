@@ -718,7 +718,9 @@ def comparison_aggregates(response):
     if not isinstance(response, dict):
         return None
     totals = response.get("totals") or {}
-    bank = (response.get("ads_v2") or {}).get("bank_commissions") or {}
+    ads = response.get("ads_v2") or {}
+    bank = ads.get("bank_commissions") or {}
+    tiktok = (ads.get("providers") or {}).get("tiktok") or {}
     recognized = bank.get("recognized_commissions")
     reasons = Counter()
     def money(value):
@@ -758,6 +760,12 @@ def comparison_aggregates(response):
         "operating_recurring_total": totals.get("operating_recurring_total"),
         "product_cost_complete": totals.get("product_cost_complete"),
         "computed_product_cost": totals.get("computed_product_cost"),
+        # These source fields are recognized subtotals, not portfolio totals.
+        # The non-Snap field intentionally excludes Snapchat. TikTok adds its
+        # field only when an account is expected, and null is not a proved zero.
+        "known_non_snap_spend_sar": money(ads.get("known_subtotal_sar")),
+        "known_tiktok_spend_sar": money(tiktok.get("known_subtotal_sar")),
+        "known_tiktok_spend_field_present": "known_subtotal_sar" in tiktok,
         "reason_counts": dict(reasons)}
 
 
