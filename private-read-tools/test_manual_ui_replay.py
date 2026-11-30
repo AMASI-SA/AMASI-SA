@@ -1,18 +1,20 @@
 """Synthetic-only replay boundary tests. No external clients or merchant data."""
 import asyncio
 from copy import deepcopy
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 import socket
 import stat
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-from bson import Decimal128, ObjectId, json_util
+from bson import BSON, Binary, Decimal128, Int64, ObjectId, Timestamp, json_util
 from bson.json_util import CANONICAL_JSON_OPTIONS
 import json
 
@@ -20,6 +22,7 @@ import manual_ui_replay as r
 
 SHA = "7" * 40
 OWNER = "synthetic-owner"
+WORKER = "b" * 64
 
 
 def record(value, key="ui-key-1", *, encoding="plain_json", unknown=()):
@@ -44,6 +47,38 @@ def fixture(collections=None):
     }, "collections": collections or {}}
 
 
+def snapshot_fixture(documents, *, scope=None):
+    def typed(value):
+        return json.loads(json_util.dumps(value, json_options=CANONICAL_JSON_OPTIONS))
+    value = fixture({"facts": [{"scope": typed(scope or {"user_id": OWNER}), "complete": True,
+        "exhausted": True, "expected_count": len(documents), "ordering": "source_query",
+        "documents": [{"source_record_key": r.hashlib.sha256(BSON.encode({"_id": row["_id"]})).hexdigest(),
+                       "encoding": "canonical_extended_json", "unknown_types": [], "value": typed(row)}
+                      for row in documents]}]})
+    manifest = [{"collection": name, "scope": slices[0]["scope"]} for name, slices in value["collections"].items()]
+    value["capture_manifest"] = manifest
+    value["metadata"].update(capture_kind=r.SNAPSHOT_KIND, atomic_snapshot=True, snapshot_evidence={
+        "session_mode": "snapshot", "snapshot_requested": True, "serialized_reads": True,
+        "session_count": 1, "read_methods": ["find"], "command_types": {"find": 1, "endSessions": 1},
+        "read_count": 1, "read_outcomes": {"succeeded": 1, "failed": 0}, "all_cursors_exhausted": True,
+        "manifest_sha256": r.hashlib.sha256(r.encoded_bytes(manifest, sort_keys=True)).hexdigest(),
+        "worker_sha256": WORKER, "selected_at_cluster_time": typed(Timestamp(1795996800, 1)),
+        "cluster_time_consistent": True})
+    return value
+
+
+@contextmanager
+def synthetic_socket_metadata(path):
+    """No socket creation: the host sandbox does not permit new AF_UNIX sockets."""
+    original = Path.stat
+    def metadata(item, *, follow_symlinks=True):
+        if item == path:
+            return SimpleNamespace(st_mode=stat.S_IFSOCK | 0o600, st_uid=r.os.getuid())
+        return original(item, follow_symlinks=follow_symlinks)
+    with patch.object(Path, "stat", metadata):
+        yield
+
+
 def candidate_fixture():
     checkout = Path(__file__).parent.parent / "mezan-release"
     names = set(r.guard.CAPTURE_COLLECTIONS) | {
@@ -62,6 +97,154 @@ def candidate_fixture():
 
 
 class BundleTests(unittest.TestCase):
+    def test_real_backend_requires_private_unix_seed_before_any_server_command(self):
+        value = snapshot_fixture([])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mongo.sock"
+            with synthetic_socket_metadata(path):
+                db = MagicMock(spec=r.MongoDatabase)
+                db.name = "private_replay_" + "a" * 32
+                db.client = SimpleNamespace(_topology_settings=SimpleNamespace(seeds={("127.0.0.1", 27017)}),
+                    options=SimpleNamespace(direct_connection=True, replica_set_name=None, load_balanced=False,
+                                            pool_options=SimpleNamespace(_credentials=None)),
+                    admin=SimpleNamespace(command=MagicMock()))
+                with self.assertRaisesRegex(r.EvidenceGap, "real_evaluator_endpoint_unproved"):
+                    r.Bundle(value, SHA, expected_worker_sha256=WORKER,
+                        evaluation_database=db, evaluation_socket_path=path)
+                db.client.admin.command.assert_not_called()
+
+    def test_real_backend_control_seam_seeds_only_after_validation_and_verifies_bson(self):
+        # A synthetic PyMongo-shaped object checks orchestration only; it is
+        # not evidence of a running Mongo server or financial acceptance.
+        row = {"_id": "id", "user_id": OWNER, "nested": {"z": Int64(2), "a": Binary(b"x", 0)}}
+        value = snapshot_fixture([row])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mongo.sock"
+            with synthetic_socket_metadata(path):
+                def database():
+                    db = MagicMock(spec=r.MongoDatabase)
+                    db.name = "private_replay_" + "a" * 32
+                    physical = r.mongomock.MongoClient().isolated
+                    db.__getitem__.side_effect = lambda name: physical[name]
+                    db.list_collection_names.return_value = []
+                    db.client = SimpleNamespace(_topology_settings=SimpleNamespace(seeds={(str(path), None)}),
+                        options=SimpleNamespace(direct_connection=True, replica_set_name=None, load_balanced=False,
+                                                pool_options=SimpleNamespace(_credentials=None)),
+                        address=(str(path), None), nodes={(str(path), None)},
+                        admin=SimpleNamespace(command=MagicMock(return_value={"ok": 1, "version": "7.0.48", "gitVersion": "f" * 40})))
+                    return db, physical
+                db, physical = database()
+                invalid = deepcopy(value); invalid["collections"]["facts"][0]["documents"][0]["unknown_types"] = ["nested"]
+                with self.assertRaises(r.EvidenceGap):
+                    r.Bundle(invalid, SHA, expected_worker_sha256=WORKER,
+                        evaluation_database=db, evaluation_socket_path=path)
+                self.assertEqual(physical.list_collection_names(), [])
+                db.client.admin.command.assert_not_called()
+                bundle = r.Bundle(value, SHA, expected_worker_sha256=WORKER,
+                    evaluation_database=db, evaluation_socket_path=path)
+                self.assertEqual(bundle.engine, "mongodb")
+                self.assertTrue(bundle.engine_provenance["seed_bson_verified"])
+                self.assertEqual(BSON.encode(bundle.read("facts", {"user_id": OWNER})[0]), BSON.encode(row))
+                self.assertEqual(bundle.engine_provenance["server_version"], "7.0.48")
+                occupied, _ = database(); occupied.list_collection_names.return_value = ["do_not_touch"]
+                with self.assertRaisesRegex(r.EvidenceGap, "real_evaluator_database_not_empty"):
+                    r.Bundle(value, SHA, expected_worker_sha256=WORKER,
+                        evaluation_database=occupied, evaluation_socket_path=path)
+                occupied.__getitem__.assert_not_called()
+
+    def test_typed_snapshot_preserves_bson_values_order_and_exact_integer_scope(self):
+        row = {"_id": ObjectId(), "user_id": OWNER, "order_number": Int64(9007199254740993),
+               "proof": {"z": Binary(b"synthetic", 0), "a": Int64(7)},
+               "amount": Decimal128("0.00"), "observed": datetime(2026, 11, 29)}
+        value = snapshot_fixture([row], scope={"user_id": OWNER, "order_number": {"$in": [row["order_number"]]}})
+        bundle = r.Bundle(value, SHA, expected_worker_sha256=WORKER)
+        found = bundle.read("facts", {"user_id": OWNER, "order_number": row["order_number"]})
+        self.assertEqual(BSON.encode(found[0]), BSON.encode(row))
+        self.assertEqual(list(found[0]["proof"]), ["z", "a"])
+        self.assertTrue(bundle.metadata["atomic_snapshot"])
+        with self.assertRaisesRegex(r.EvidenceGap, "query_scope_not_captured"):
+            bundle.read("facts", {"user_id": OWNER, "order_number": str(row["order_number"])})
+
+    def test_snapshot_requires_the_reviewed_worker_and_complete_server_audit(self):
+        valid = snapshot_fixture([])
+        mutations = [
+            lambda v: v["metadata"].update(atomic_snapshot=False),
+            lambda v: v["metadata"]["snapshot_evidence"].update(worker_sha256="c" * 64),
+            lambda v: v["metadata"]["snapshot_evidence"].update(manifest_sha256="0" * 64),
+            lambda v: v["metadata"]["snapshot_evidence"].update(serialized_reads=False),
+            lambda v: v["metadata"]["snapshot_evidence"].update(session_count=2),
+            lambda v: v["metadata"]["snapshot_evidence"].update(read_outcomes={"succeeded": 1, "failed": 1}),
+            lambda v: v["metadata"]["snapshot_evidence"].update(all_cursors_exhausted=False),
+            lambda v: v["metadata"]["snapshot_evidence"].update(command_types={"find": 1, "insert": 1}),
+            lambda v: v["metadata"]["snapshot_evidence"].update(selected_at_cluster_time={"$timestamp": {"t": True, "i": 1}}),
+            lambda v: v["collections"]["facts"][0].update(scope={"user_id": "another-owner"}),
+            lambda v: v["collections"]["facts"][0].update(exhausted=False),
+            lambda v: v["collections"]["facts"][0].update(ordering="captured"),
+        ]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                value = deepcopy(valid); mutate(value)
+                with self.assertRaises(r.EvidenceGap):
+                    r.Bundle(value, SHA, expected_worker_sha256=WORKER)
+        with self.assertRaises(r.EvidenceGap):
+            r.Bundle(valid, SHA)
+
+    def test_snapshot_rejects_unknown_or_unbound_physical_types(self):
+        original = snapshot_fixture([{"_id": "id", "user_id": OWNER, "amount": 1}])
+        for mutation in ("unknown", "id", "plain", "noncanonical", "no_id"):
+            with self.subTest(mutation=mutation):
+                value = deepcopy(original)
+                row = value["collections"]["facts"][0]["documents"][0]
+                if mutation == "unknown": row["unknown_types"] = ["amount"]
+                if mutation == "id": row["source_record_key"] = "a" * 64
+                if mutation == "plain": row["encoding"] = "plain_json"
+                if mutation == "noncanonical": row["value"]["amount"] = 1
+                if mutation == "no_id": del row["value"]["_id"]
+                with self.assertRaises(r.EvidenceGap):
+                    r.Bundle(value, SHA, expected_worker_sha256=WORKER)
+
+    def test_snapshot_manifest_scope_preserves_embedded_document_key_order(self):
+        value = snapshot_fixture([], scope={"user_id": OWNER, "proof": {"z": 1, "a": 2}})
+        value["collections"]["facts"][0]["scope"] = deepcopy(value["collections"]["facts"][0]["scope"])
+        proof = value["collections"]["facts"][0]["scope"]["proof"]
+        value["collections"]["facts"][0]["scope"]["proof"] = {"a": proof["a"], "z": proof["z"]}
+        with self.assertRaisesRegex(r.EvidenceGap, "snapshot_manifest_scope_mismatch"):
+            r.Bundle(value, SHA, expected_worker_sha256=WORKER)
+
+    def test_private_loader_binds_file_bytes_and_rejects_duplicate_json_keys(self):
+        value = snapshot_fixture([])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "snapshot.json"
+            raw = json.dumps(value, indent=2).encode()
+            path.write_bytes(raw); path.chmod(0o600)
+            bundle = r.load_private_bundle(path, SHA, expected_worker_sha256=WORKER,
+                                           expected_file_sha256=r.hashlib.sha256(raw).hexdigest())
+            self.assertEqual(bundle.input_file_sha256, r.hashlib.sha256(raw).hexdigest())
+            self.assertTrue(bundle.capture_receipt_bound)
+            self.assertEqual(bundle.bundle_content_sha256, r.hashlib.sha256(r.encoded_bytes(value)).hexdigest())
+            with self.assertRaisesRegex(r.EvidenceGap, "bundle_capture_receipt_digest_mismatch"):
+                r.load_private_bundle(path, SHA, expected_worker_sha256=WORKER, expected_file_sha256="0" * 64)
+            path.write_text('{"schema_version":1,"schema_version":1}')
+            with self.assertRaisesRegex(r.EvidenceGap, "bundle_duplicate_json_key"):
+                r.load_private_bundle(path, SHA, expected_worker_sha256=WORKER)
+
+    def test_candidate_comparison_aggregates_keep_partial_bank_and_its_single_detail(self):
+        value = {"totals": {"total_payment_fees": None, "operating_salaries_total": 3,
+                            "operating_recurring_total": 4, "product_cost_complete": True},
+            "ads_v2": {"bank_commissions": {"total_fee_sar": None, "coverage": {"complete": False},
+                "recognized_commissions": {"total_fee_sar": 2}}},
+            "payment_breakdown": [{"key": "ad_bank_commissions", "fee_amount": 2,
+                                   "sub_methods": [{"fee_amount": 2}]}]}
+        result = r.comparison_aggregates(value)
+        self.assertEqual(result["known_bank_fee_sar"], Decimal(2))
+        self.assertIsNone(result["full_bank_fee_sar"])
+        self.assertFalse(result["bank_coverage_complete"])
+        self.assertEqual(result["bank_fee_groups_sar"], Decimal(2))
+        self.assertEqual(result["bank_fee_details_sar"], Decimal(2))
+        self.assertEqual(result["bank_fee_group_count"], 1)
+        self.assertEqual(result["reason_counts"], {})
+        self.assertEqual((result["operating_salaries_total"], result["operating_recurring_total"]), (3, 4))
+
     def test_independent_cost_seam_preserves_amounts_and_sticky_missing_scope(self):
         from independent_final_net import compute_cost_components
         orders = [{"user_id": OWNER, "order_number": "synthetic-order", "order_status": "completed",
@@ -185,6 +368,15 @@ class BundleTests(unittest.TestCase):
         self.assertFalse(r.scope_covers({"provider": {"$in": ["one", "two"]}},
                                        {"$or": [{"provider": "one"}, {"provider": "two"}]}))
 
+    def test_embedded_document_order_is_not_erased_from_scope_identity(self):
+        captured = {"z": 1, "a": 2}
+        reordered = {"a": 2, "z": 1}
+        self.assertTrue(r.scope_covers({"proof": captured}, {"proof": deepcopy(captured)}))
+        self.assertFalse(r.scope_covers({"proof": captured}, {"proof": reordered}))
+        self.assertFalse(r.scope_covers({"proof": {"$in": [captured]}},
+                                       {"proof": {"$in": [reordered]}}))
+        self.assertNotEqual(r.canonical(captured), r.canonical(reordered))
+
     def test_extended_json_preserves_identity_decimal_and_date(self):
         oid = ObjectId("00112233445566778899aabb")
         row = {"_id": oid, "user_id": OWNER, "amount": Decimal128("9007199254740993.01"),
@@ -227,6 +419,50 @@ class BundleTests(unittest.TestCase):
 
 
 class ReplayTests(unittest.IsolatedAsyncioTestCase):
+    async def test_bounded_query_reports_matching_rows_omitted_without_relabeling_them_absent(self):
+        rows = [record({"_id": str(i), "user_id": OWNER, "amount": i}, str(i)) for i in range(3)]
+        for count in (1, 3):
+            with self.subTest(count=count):
+                bundle = r.Bundle(fixture({"facts": [slice_(rows)]}), SHA)
+                async def calculator(db):
+                    values = await db.facts.find({"user_id": OWNER}).limit(count).to_list(count)
+                    return {"totals": {"total_orders": len(values)}}
+                result = await r.replay(bundle, calculator=calculator)
+                self.assertTrue(result["candidate_execution_complete"])
+                self.assertEqual(result["query_limit_review_required"], count < 3)
+                evaluation = result["query_evaluations"][0]
+                self.assertEqual(evaluation["matched_count"], 3)
+                self.assertEqual(evaluation["matching_rows_omitted"], 3 - count)
+                self.assertTrue(evaluation["cursor_exhausted"])
+
+    async def test_network_guard_allows_only_the_exact_configured_unix_socket(self):
+        bundle = r.Bundle(fixture(), SHA)
+        bundle._network_socket_path = "/synthetic/private/mongo.sock"
+        for name in ("connect", "connect_ex"):
+            with patch.object(socket.socket, name, return_value=0) as underlying:
+                with r.no_network(bundle):
+                    local = SimpleNamespace(family=socket.AF_UNIX)
+                    self.assertEqual(getattr(socket.socket, name)(local, bundle._network_socket_path), 0)
+                    with self.assertRaises(r.EvidenceGap):
+                        getattr(socket.socket, name)(local, "/synthetic/unapproved.sock")
+                    with self.assertRaises(r.EvidenceGap):
+                        getattr(socket.socket, name)(SimpleNamespace(family=socket.AF_INET), ("127.0.0.1", 27017))
+                underlying.assert_called_once()
+
+    async def test_typed_capture_does_not_upgrade_synthetic_engine_or_financial_acceptance(self):
+        value = snapshot_fixture([{"_id": "id", "user_id": OWNER, "amount": 1}])
+        bundle = r.Bundle(value, SHA, expected_worker_sha256=WORKER)
+        async def calculator(db):
+            row = await db.facts.find_one({"user_id": OWNER})
+            return {"totals": {"total_sales": row["amount"]}}
+        result = await r.replay(bundle, calculator=calculator)
+        self.assertTrue(result["candidate_execution_complete"])
+        self.assertTrue(result["atomic_snapshot"])
+        self.assertEqual(result["bundle_content_sha256"], bundle.bundle_content_sha256)
+        self.assertEqual(result["engine"], "mongomock")
+        self.assertFalse(result["independent_acceptance"])
+        self.assertFalse(result["production_equivalence_verified"])
+
     async def test_read_only_query_projection_count_distinct_and_aggregation(self):
         rows = [record({"_id": str(index), "user_id": OWNER, "kind": kind, "amount": amount}, str(index))
                 for index, kind, amount in ((1, "fee", 10), (2, "fee", 15), (3, "other", 99))]

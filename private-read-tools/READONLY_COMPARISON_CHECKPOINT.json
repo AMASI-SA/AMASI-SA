@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-30 00:44:12 UTC",
+  "release": {
+    "source_sha": "bb4fefc0302cc3a91acd34651377f30ad33fa3e9",
+    "source_tree": "edab0f15d7705352e8e85524878cbdebac58c820",
+    "protected_sha": "a067cdbc09dea7bc4d87e4446635d2e04df304da",
+    "exact_source_workflows": {
+      "success": 35,
+      "skipped_intentional": 1,
+      "failed": 0
+    },
+    "final_source_reassessment": "new scoped TikTok operational authority issue under isolated review; no new source accepted",
+    "intent_B_created": false,
+    "merged": false,
+    "published": false
+  },
+  "files": {
+    "manual_ui_replay.py": "9c33824af559ef1915b47084f67395f689bf825c339d6e6c5623dd595cb69301",
+    "test_manual_ui_replay.py": "fd24bd7f58862d968191c63caa3b0c1569ee019c2e8692500663fb8368a07f5d",
+    "independent_manual_fees.py": "7fd02b7bce33713c8618ea2e3af530f1a8ba4ac5adf0fb27487564a2788bf955",
+    "test_independent_manual_fees.py": "64ca85d3757de86d750ca9094c3ce8a4dfac5bc0df7a8b38721528c84fa8bac9"
+  },
+  "verification": {
+    "independent_reviews": "GO at listed hashes",
+    "root_synthetic_command": "python -B -m pytest -q test_manual_ui_replay.py test_independent_manual_fees.py",
+    "exit": 0,
+    "passed": 62,
+    "subtests": 46,
+    "real_mongo_integration": false,
+    "actual_merchant_input_executed": false
+  },
+  "blockers": {
+    "browser_auth_custom_mongo_form": "Automatic approval review denied submission before creating a credential prompt: browser sign-in flow is inappropriate for collecting a production Mongo connection secret, and this application recipient was insufficiently established. Do not retry via alternate surfaces or indirect secret collection.",
+    "own_form_process": "stopped without any credential received; snapshot and failure files absent",
+    "existing_database_manager": "connected UI observed, but operational state collection/document identity and complete contents not reliably retrieved; empty or stale results cannot establish absence",
+    "financial_acceptance": false
+  },
+  "coordination": {
+    "other_publisher": "PR2223 final-mode release window remains reserved; first completed rollout does not release second phase",
+    "shared_app_modified": false,
+    "lease_created": false,
+    "rehearsal_started": false,
+    "financial_write": false
+  },
+  "next": "Finish isolated TikTok source review and preserve/test any accepted new A; preserve credentials policy. Use only an independently authorized materially safer evidence route with complete owner/week/type/authority provenance. Matching final-A artifact and B, protected merge, exact rehearsal and single publication remain gated.",
+  "provenance_note": "Atomic capture is one possible evidence route, not an intrinsic user requirement. A complete typed manual UI export may support a separately reviewed non-atomic comparison with capture times and stable dependency versions; never relabel old partial pages or manufacture snapshot provenance."
+}
