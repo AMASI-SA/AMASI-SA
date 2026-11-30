@@ -1,0 +1,53 @@
+{
+  "base": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+  "build_meta_sha256": "d320f080af4cddc7160750ade7122aa64f662c723435290bc92e4444cbb09d78",
+  "candidate_imports_used": false,
+  "frontend_tree_sha256": "14abfab4fc991b0389d9c1fac7e4fb08ff6155d7970c973146a40e446d2714e6",
+  "head": "2accdbee964063c28edf71462ea1eb347c6426fc",
+  "hosts": [
+    {
+      "actual_gitless_adapter_built": true,
+      "all_archive_members_verified": 388,
+      "build_meta_exact": true,
+      "evidence_artifact_id": 15402050667,
+      "evidence_zip_sha256": "98c73899abf31a7d122c16355e5e2e4eecdeef50ecfb3c1694317f698a1ec507",
+      "frontend_files_verified": 384,
+      "frontend_json_contract": true,
+      "host_node": "20.20.2",
+      "intent_raw_exact": true,
+      "isolated_backend_health": true,
+      "job_id": 142019088635,
+      "output_artifact_id": 15401188058,
+      "output_zip_sha256": "e27c89e3a2a13d5d5a5106acaf8a6aa55e9b68b9f6fcf5a28f034f92f33cef92",
+      "package_boundary_exact": true,
+      "proof_raw_and_json_exact": true,
+      "runtime_identity_exact": true,
+      "tar_sha256": "4cf86ff2d3c90ec8bea227e9bd0d3198c642f982a29858ffa9c63cb93cb22722"
+    },
+    {
+      "actual_gitless_adapter_built": true,
+      "all_archive_members_verified": 388,
+      "build_meta_exact": true,
+      "evidence_artifact_id": 15401142529,
+      "evidence_zip_sha256": "bc007ea8f42513e94ee7b3722284edff352879a6dbe1c6348a08a23a291a3c8e",
+      "frontend_files_verified": 384,
+      "frontend_json_contract": true,
+      "host_node": "24.19.0",
+      "intent_raw_exact": true,
+      "isolated_backend_health": true,
+      "job_id": 142019088039,
+      "output_artifact_id": 15400508569,
+      "output_zip_sha256": "5ed9acb4b6d70ca728f5501944c1d0767a707f2717639ac67958c960f3edb708",
+      "package_boundary_exact": true,
+      "proof_raw_and_json_exact": true,
+      "runtime_identity_exact": true,
+      "tar_sha256": "4cf86ff2d3c90ec8bea227e9bd0d3198c642f982a29858ffa9c63cb93cb22722"
+    }
+  ],
+  "intent_sha256": "9b3d23f37f802b9b0ad33abecb24b32df8b40ab8d12bcacb9a63b5c50e8c4da0",
+  "production_accessed": false,
+  "proof_sha256": "6e869f0cf7ef7d4626f650c9ea048649f0498cc64b7c6fe23b6fcd64d1619e7a",
+  "readiness_run": 46466658407,
+  "runtime": "rg5-8a226b7baeec44e425eedf72a7cd45ec7a2007fd5d55c5d41d25f3112d38847f",
+  "source": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1"
+}

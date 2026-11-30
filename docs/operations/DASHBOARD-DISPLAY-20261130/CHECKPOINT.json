@@ -44,9 +44,46 @@
       "original_attempts_only": true
     },
     "B_CI": {
-      "status": "pending",
+      "status": "PASS",
+      "event_runs": 32,
+      "success": 31,
+      "failed": 0,
+      "pending": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "unique_workflows": 29,
+      "unique_success": 28,
+      "unique_skipped": 1,
+      "original_attempts_only": true,
+      "intentional_skipped_workflow": {
+        "id": 46466658492,
+        "name": "TikTok Creator Release Candidate",
+        "reason": "Exact branch condition requires codex/tiktok-content-ci-20261011; this PR uses fix/dashboard-refresh-tiktok-partial-20261130."
+      },
       "readiness_run": 46466658407,
-      "actual_host_20_24_adapter_proofs": "pending"
+      "actual_host_20_24_adapter_proofs": "PASS",
+      "host_adapter_review_sha256": "bf5445d3847910eb22b894007283e19cfdee89a06bfde8d57fdf208176d977fc",
+      "host_jobs": [
+        142019088635,
+        142019088039
+      ],
+      "check_contexts": {
+        "total": 68,
+        "success": 58,
+        "skipped": 10,
+        "failed": 0,
+        "pending": 0
+      },
+      "skipped_context_explanation": "8 Snapchat owned-path test jobs across initial and ready events were scoped out by successful exact-B/base guards with no intersecting PR paths; 1 Creator branch exclusion; 1 push-only manual deployment handoff on a PR.",
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "independent_final_review_sha256": "8f69a3cda486a2baf6a92e546a6924ba54e0048a1412e315366df6c073b6261d",
+      "evidence_files": [
+        "B_CI_2ACCD.json",
+        "HOST_ADAPTER_2ACCD.json",
+        "INDEPENDENT_B_CI_2ACCD.json"
+      ],
+      "independent_review_completed_at": "2026-11-30T17:10:14.241Z"
     }
   },
   "changes": [
@@ -82,5 +119,12 @@
     "activity_tab": "المزامنة والأخطاء",
     "activity_limit": "20 displayed mixed-provider rows; no visible error does not certify no error."
   },
-  "next": "Finish exactB CI and actual Host20/24 adapter-proof review; preserve frozenA/B and current protected base. Obtain new publication authority before protected merge or any second publication. No app/guard/financial operation."
+  "next": "Obtain new owner authorization for this follow-up protected merge and one new publication; then refresh protected/head pins and follow the repository release protocol through Emergent. No second publication is authorized or started. Preserve frozen A/B. Actual financial reconciliation and live UI evidence remain outstanding.",
+  "draft": false,
+  "ready_for_review": true,
+  "browser_access": {
+    "last_attempt_result": "Browser runtime unavailable",
+    "production_ui_observed": false
+  },
+  "verified_at": "2026-11-30T17:07:35Z"
 }

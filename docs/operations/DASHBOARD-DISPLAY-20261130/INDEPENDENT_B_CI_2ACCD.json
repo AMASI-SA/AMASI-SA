@@ -1,0 +1,1032 @@
+{
+  "sanitized_from_sha256": "8f69a3cda486a2baf6a92e546a6924ba54e0048a1412e315366df6c073b6261d",
+  "review": {
+    "schema_version": 1,
+    "observed_at": "2026-11-30T17:07:22.280Z",
+    "review_completed_at": "2026-11-30T17:10:14.241Z",
+    "repository": "AMASI-SA/AMASI-SA",
+    "pull_request": 2230,
+    "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+    "source_git_sha": "0e36a8eb6191471b2cff0f98a53b2e13ac5761c1",
+    "source_base_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "protected_ref": "refs/heads/hotfix/prod-snap-meta-final",
+    "protected_git_sha": "38cab85bfa403a5e96939d0b918f2f53f6d07032",
+    "pr_state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "workflows": {
+      "total": 32,
+      "success": 31,
+      "skipped": 1,
+      "failed_or_pending": 0,
+      "all_exact_head": true,
+      "runs": [
+        {
+          "id": 46468154166,
+          "name": "Snapchat Settings Management V2",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46468154166"
+        },
+        {
+          "id": 46468154019,
+          "name": "Snapchat Reporting V2 Shadow",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46468154019"
+        },
+        {
+          "id": 46468154177,
+          "name": "Snapchat Direct Active Publication",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46468154177"
+        },
+        {
+          "id": 46466658397,
+          "name": "Qoyod Payment Freshness",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658397"
+        },
+        {
+          "id": 46466657975,
+          "name": "Snapchat Direct Active Publication",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657975"
+        },
+        {
+          "id": 46466658607,
+          "name": "Supplier embroidery and profit layout acceptance (PR only)",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658607"
+        },
+        {
+          "id": 46466658492,
+          "name": "TikTok Creator Release Candidate",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658492"
+        },
+        {
+          "id": 46466658022,
+          "name": "Production Campaign AI Decision Intelligence V3",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658022"
+        },
+        {
+          "id": 46466658525,
+          "name": "Production Dashboard Four Platform Spend V1",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658525"
+        },
+        {
+          "id": 46466658058,
+          "name": "Production Dashboard V2 Salla Ads Executive",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658058"
+        },
+        {
+          "id": 46466657937,
+          "name": "Dashboard Prune and Snapchat Purchases",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657937"
+        },
+        {
+          "id": 46466658487,
+          "name": "Snapchat Settings Management V2",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658487"
+        },
+        {
+          "id": 46466658855,
+          "name": "Production Campaign AI Decision V3 Extended",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658855"
+        },
+        {
+          "id": 46466658622,
+          "name": "Production Dashboard Profit Date Race V1",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658622"
+        },
+        {
+          "id": 46466658410,
+          "name": "Ads Auto Sync 5 Minutes V2",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658410"
+        },
+        {
+          "id": 46466657973,
+          "name": "Page and operational read performance",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657973"
+        },
+        {
+          "id": 46466657866,
+          "name": "Dashboard card cadence and catalogue admission",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657866"
+        },
+        {
+          "id": 46466658616,
+          "name": "Production Dashboard Executive Four Platform Date V1",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658616"
+        },
+        {
+          "id": 46466658810,
+          "name": "Sold product cost details",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658810"
+        },
+        {
+          "id": 46466658528,
+          "name": "Production Dashboard V2 Ad FX And Payment Fees",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658528"
+        },
+        {
+          "id": 46466658582,
+          "name": "Google Ads full management",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658582"
+        },
+        {
+          "id": 46466658671,
+          "name": "GA4 Realtime Dashboard",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658671"
+        },
+        {
+          "id": 46466657816,
+          "name": "Snapchat Reporting V2 Shadow",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657816"
+        },
+        {
+          "id": 46466658611,
+          "name": "Campaign hover source coverage",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658611"
+        },
+        {
+          "id": 46466659036,
+          "name": "Production Dashboard Platform Spend Hourly V1",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466659036"
+        },
+        {
+          "id": 46466658769,
+          "name": "Background workers and two-hour Qoyod cycles",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658769"
+        },
+        {
+          "id": 46466658558,
+          "name": "CodeQL",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658558"
+        },
+        {
+          "id": 46466658617,
+          "name": "G47 Focused Integration",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658617"
+        },
+        {
+          "id": 46466658568,
+          "name": "Security Gate",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658568"
+        },
+        {
+          "id": 46466658407,
+          "name": "Mezan Release Readiness",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658407"
+        },
+        {
+          "id": 46466657896,
+          "name": "Operational Stock Eligibility",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466657896"
+        },
+        {
+          "id": 46466658101,
+          "name": "Operational Balance Web",
+          "event": "pull_request",
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/46466658101"
+        }
+      ]
+    },
+    "check_runs": {
+      "total": 68,
+      "returned": 68,
+      "success": 58,
+      "skipped": 10,
+      "failed_or_pending": 0,
+      "contexts": [
+        {
+          "id": 142022602033,
+          "name": "Publication frontend and existing media flow",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154177,
+          "skip_reason": "unchanged_snapchat_publication_scope"
+        },
+        {
+          "id": 142022601669,
+          "name": "Publication backend and existing write guards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154177,
+          "skip_reason": "unchanged_snapchat_publication_scope"
+        },
+        {
+          "id": 142022598799,
+          "name": "Backend settings and zero-write regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154166,
+          "skip_reason": "unchanged_snapchat_settings_scope"
+        },
+        {
+          "id": 142022598346,
+          "name": "Frontend Snapchat settings tests and build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154166,
+          "skip_reason": "unchanged_snapchat_settings_scope"
+        },
+        {
+          "id": 142022444911,
+          "name": "scope",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154177
+        },
+        {
+          "id": 142022444110,
+          "name": "Fail-closed settings and multi-account scope guard",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154166
+        },
+        {
+          "id": 142022443760,
+          "name": "Snapchat reporting V2 foundation",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154019
+        },
+        {
+          "id": 142022443394,
+          "name": "Snapchat attribution details UI",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46468154019
+        },
+        {
+          "id": 142020301917,
+          "name": "Emergent manual redeploy required",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407,
+          "skip_reason": "push_only_handoff_on_pull_request"
+        },
+        {
+          "id": 142019088635,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142019088039,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142018949487,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": null
+        },
+        {
+          "id": 142017813852,
+          "name": "Frontend Snapchat settings tests and build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658487,
+          "skip_reason": "unchanged_snapchat_settings_scope"
+        },
+        {
+          "id": 142017812306,
+          "name": "Backend settings and zero-write regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658487,
+          "skip_reason": "unchanged_snapchat_settings_scope"
+        },
+        {
+          "id": 142017582265,
+          "name": "Publication backend and existing write guards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657975,
+          "skip_reason": "unchanged_snapchat_publication_scope"
+        },
+        {
+          "id": 142017581987,
+          "name": "Publication frontend and existing media flow",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657975,
+          "skip_reason": "unchanged_snapchat_publication_scope"
+        },
+        {
+          "id": 142017073343,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466659036
+        },
+        {
+          "id": 142017072577,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466659036
+        },
+        {
+          "id": 142017072309,
+          "name": "reviewed-candidate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658492,
+          "skip_reason": "creator_branch_exclusion"
+        },
+        {
+          "id": 142017071945,
+          "name": "frontend-route-loading",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657973
+        },
+        {
+          "id": 142017071769,
+          "name": "Snapchat attribution details UI",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657816
+        },
+        {
+          "id": 142017071208,
+          "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658617
+        },
+        {
+          "id": 142017071040,
+          "name": "Snapchat reporting V2 foundation",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657816
+        },
+        {
+          "id": 142017070603,
+          "name": "G47 purchase and receiving UI tests and build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658617
+        },
+        {
+          "id": 142017070470,
+          "name": "extended-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658855
+        },
+        {
+          "id": 142017070447,
+          "name": "CodeQL (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658558
+        },
+        {
+          "id": 142017070318,
+          "name": "Frontend dependency and CSP checks",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658568
+        },
+        {
+          "id": 142017070309,
+          "name": "isolated-real-mongo",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658769
+        },
+        {
+          "id": 142017070246,
+          "name": "backend-query-budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657973
+        },
+        {
+          "id": 142017070227,
+          "name": "Fail-closed settings and multi-account scope guard",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658487
+        },
+        {
+          "id": 142017070043,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658058
+        },
+        {
+          "id": 142017070029,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658671
+        },
+        {
+          "id": 142017069983,
+          "name": "source-coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658611
+        },
+        {
+          "id": 142017069928,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658525
+        },
+        {
+          "id": 142017069916,
+          "name": "Frontend build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142017069894,
+          "name": "manual-job-ui",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658769
+        },
+        {
+          "id": 142017069885,
+          "name": "details",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658810
+        },
+        {
+          "id": 142017069820,
+          "name": "Operational Balance Frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658101
+        },
+        {
+          "id": 142017069817,
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658582
+        },
+        {
+          "id": 142017069766,
+          "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657896
+        },
+        {
+          "id": 142017069736,
+          "name": "CodeQL (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658558
+        },
+        {
+          "id": 142017069669,
+          "name": "Canonical worker excludes operational balance jobs",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658101
+        },
+        {
+          "id": 142017069650,
+          "name": "Backend security contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658568
+        },
+        {
+          "id": 142017069619,
+          "name": "scope",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657975
+        },
+        {
+          "id": 142017069608,
+          "name": "Host Node 20.20.2 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142017069576,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658622
+        },
+        {
+          "id": 142017069546,
+          "name": "Host Node 24.19.0 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142017069479,
+          "name": "executive-layout",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658607
+        },
+        {
+          "id": 142017069450,
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658582
+        },
+        {
+          "id": 142017069432,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658671
+        },
+        {
+          "id": 142017069427,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658058
+        },
+        {
+          "id": 142017069401,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658616
+        },
+        {
+          "id": 142017069301,
+          "name": "frontend-coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658611
+        },
+        {
+          "id": 142017069255,
+          "name": "Operational balances browser, mobile and visibility acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658101
+        },
+        {
+          "id": 142017069247,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658528
+        },
+        {
+          "id": 142017069236,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658525
+        },
+        {
+          "id": 142017069080,
+          "name": "Backend preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658407
+        },
+        {
+          "id": 142017069039,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658410
+        },
+        {
+          "id": 142017068965,
+          "name": "backend-unit",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658397
+        },
+        {
+          "id": 142017068816,
+          "name": "supplier-first-scan",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658607
+        },
+        {
+          "id": 142017068803,
+          "name": "Operational Balance Backend",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658101
+        },
+        {
+          "id": 142017068684,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658528
+        },
+        {
+          "id": 142017068413,
+          "name": "frontend-manual-spend",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658410
+        },
+        {
+          "id": 142017068046,
+          "name": "Saved card authority and real Mongo hourly admission",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657866
+        },
+        {
+          "id": 142017067738,
+          "name": "frontend-test-and-build",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657937
+        },
+        {
+          "id": 142017067525,
+          "name": "decision-intelligence-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466658022
+        },
+        {
+          "id": 142017067400,
+          "name": "Independent automatic and manual card refresh",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657866
+        },
+        {
+          "id": 142017066782,
+          "name": "backend-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "head_git_sha": "2accdbee964063c28edf71462ea1eb347c6426fc",
+          "run_id": 46466657937
+        }
+      ]
+    },
+    "legacy_status_api": {
+      "reported_state": "pending",
+      "total_contexts": 0,
+      "contexts": [],
+      "interpretation": "Empty legacy status list reports pending; there is no observed legacy pending context."
+    },
+    "skip_evidence": {
+      "creator": {
+        "workflow_ref": "2accdbee964063c28edf71462ea1eb347c6426fc",
+        "workflow_path": ".github/workflows/tiktok-content-release-candidate.yml",
+        "condition": "github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository",
+        "actual_head_ref": "fix/dashboard-refresh-tiktok-partial-20261130",
+        "job_id": 142017072309,
+        "steps": 0
+      },
+      "manual_handoff": {
+        "workflow_path": ".github/workflows/mezan-production-release.yml",
+        "condition": "github.event_name == 'push'",
+        "actual_event": "pull_request",
+        "job_id": 142020301917
+      },
+      "snapchat": {
+        "scope": {
+          "fileCount": 11,
+          "files": [
+            "backend/tests/test_dashboard_v2_live_refresh_contract.py",
+            "docs/operations/DASHBOARD-DISPLAY-20261130/STATUS.md",
+            "docs/operations/DASHBOARD-DISPLAY-20261130/VERIFICATION.json",
+            "frontend/src/components/DashboardAdsSpendCard.jsx",
+            "frontend/src/components/DashboardAdsSpendCard.test.jsx",
+            "frontend/src/components/DashboardAnalyticsPlacement.test.js",
+            "frontend/src/pages/AdvancedDashboard.cardRefresh.test.jsx",
+            "frontend/src/pages/AdvancedDashboard.jsx",
+            "frontend/src/services/dashboardAdsSpend.js",
+            "frontend/src/services/dashboardAdsSpend.test.js",
+            "release/release-intent-v5.json"
+          ],
+          "settingsOwnedChanged": [],
+          "publicationWatchedChanged": []
+        },
+        "settings_scope_jobs": [
+          142022444110,
+          142017070227
+        ],
+        "publication_scope_jobs": [
+          142022444911,
+          142017069619
+        ],
+        "all_scope_jobs_success": true,
+        "exact_workflow_ref": "2accdbee964063c28edf71462ea1eb347c6426fc",
+        "settings_condition": "needs.scope-guard.outputs.run_tests == 'true'",
+        "publication_condition": "needs.scope.outputs.applicable == 'true'",
+        "all_skipped_test_jobs_had_zero_steps": true
+      }
+    },
+    "final_jobs": {
+      "stock": [
+        {
+          "id": 142017069766,
+          "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 13,
+          "all_steps_success": true
+        }
+      ],
+      "web": [
+        {
+          "id": 142017068803,
+          "name": "Operational Balance Backend",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 16,
+          "all_steps_success": true
+        },
+        {
+          "id": 142017069255,
+          "name": "Operational balances browser, mobile and visibility acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 15,
+          "all_steps_success": true
+        },
+        {
+          "id": 142017069669,
+          "name": "Canonical worker excludes operational balance jobs",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 11,
+          "all_steps_success": true
+        },
+        {
+          "id": 142017069820,
+          "name": "Operational Balance Frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": 11,
+          "all_steps_success": true
+        }
+      ]
+    },
+    "actual_adapter_proof": {
+      "review_path": "docs/operations/DASHBOARD-DISPLAY-20261130/HOST_ADAPTER_2ACCD.json",
+      "review_sha256": "bf5445d3847910eb22b894007283e19cfdee89a06bfde8d57fdf208176d977fc",
+      "readiness_run": 46466658407,
+      "jobs": [
+        142019088635,
+        142019088039
+      ],
+      "each_step_count": 21,
+      "all_steps_success": true
+    },
+    "scope_limits": {
+      "remote_mutations": false,
+      "tests_rerun": false,
+      "merge_performed": false,
+      "production_accessed": false,
+      "new_publication_performed": false,
+      "branch_administration_policy_not_queried": true
+    }
+  }
+}
