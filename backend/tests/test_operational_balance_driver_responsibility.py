@@ -341,3 +341,131 @@ def test_queued_review_cannot_overtake_responsibility_and_approval_releases_it(m
         noncash_writer.verify_marker(saved, event, event[noncash_writer.MARKER])
         assert await read(db, "owner") == saved
     run(scenario)
+
+
+from copy import deepcopy
+from datetime import timedelta
+from operational_balance_store import initial, MAX_STATE_BYTES
+from operational_balance_archive import compact_financial_snapshot
+from test_operational_balance_driver_fee_writer import prepare_city_courier_delivery
+from test_mz2_shipping_native import AT
+from accounting_shipping_native_contract import SETUP
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method,value", [("bank_transfer", "500.00"), ("card_terminal", "500.00"), (None, "0.00")])
+async def test_real_mobile_noncash_delivery_posts_via_durable_queue(cash, monkeypatch, method, value):
+    noncash_enabled(monkeypatch)
+    monkeypatch.setenv(noncash_inbox.CUTOFF, "2026-09-03T00:00:00+00:00")
+    db = cash.db
+    # Isolated fixtures ONLY: the independent operational phase is authoritative.
+    await db.mz2_atomic_owners.update_one({"_id": OWNER},
+        {"$set": {"ledger_backend_state": "v2_inactive"}})
+    await db.settings.update_one({"user_id": OWNER},
+        {"$set": {"mezan2_financial_cutover.status": "inactive"}})
+    await db[SETUP].update_one({"user_id": OWNER},
+        {"$pull": {"contracts": {"party_type": "store_driver"}}})
+    original = {**initial(OWNER), "status": "active",
+        "started_at": "2026-09-02T00:00:00+00:00",
+        "revision": 1, "engine": {"as_of": "2026-09-02T00:00:00+00:00"}}
+    await db[STATES].insert_one(deepcopy(original))
+    aid, payload = await prepare_city_courier_delivery(cash, value, method)
+    # The shared helper supplies cash fields even for noncash methods.
+    payload.pop("physical_cash_amount", None)
+    payload.pop("physical_cash_confirmed", None)
+    response = await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
+    assert response.status_code == 200, response.text
+    scope = {"user_id": OWNER, "assignment_id": aid, "event_type": "store_delivery_delivered"}
+    event = await db.store_delivery_events.find_one(scope)
+    assert event[noncash_inbox.JOB]["status"] == "pending"
+    assert noncash_writer.MARKER not in event
+    repeated = await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
+    assert repeated.status_code == 200, repeated.text
+    assert await db.store_delivery_events.count_documents(scope) == 1
+    await noncash_inbox.ensure_indexes(db)
+    counts = await noncash_inbox.run_once(db, clock=lambda: instant(AT))
+    completed = await db.store_delivery_events.find_one(scope)
+    assert counts["done"] == 1, (counts, completed.get(noncash_inbox.JOB))
+    saved = await read(db, OWNER)
+    assert saved["revision"] == original["revision"] + 1
+    rows = saved["engine"]["obligations"]
+    assert rows["shipping:salla-1:base_shipping"]["confirmed"] == "17.25"
+    key = "driver-review-responsibility:" + aid
+    if method is not None:
+        assert rows[key]["confirmed"] == value
+        assert rows[key]["allocation_mode"] == "accountant_review_only"
+    else:
+        assert key not in rows
+    assert rows.get("cod:salla-1", {}).get("confirmed", "0.00") == "0.00"
+    assert saved["movements"] == [] and saved["openings"] == {}
+    assert await db.store_delivery_driver_earnings.count_documents({"user_id": OWNER, "assignment_id": aid}) == 1
+    assert (await noncash_inbox.run_once(db, clock=lambda: instant(AT)))["claimed"] == 0
+    assert await read(db, OWNER) == saved
+
+
+@pytest.mark.parametrize("method", ["bank_transfer", None])
+def test_noncash_lease_loss_after_commit_recovers_without_second_effect(monkeypatch, method):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        original, _ = await queued_noncash(db, method)
+        await noncash_inbox.ensure_indexes(db)
+        settle = noncash_inbox._settle
+        async def lost(*args, **kwargs):
+            return "lease_lost"
+        monkeypatch.setattr(noncash_inbox, "_settle", lost)
+        assert (await noncash_inbox.run_once(db, clock=lambda: instant(NOW)))["lease_lost"] == 1
+        saved = await read(db, "owner")
+        event = await db.store_delivery_events.find_one({"id": "delivery-event"})
+        assert saved["revision"] == original["revision"] + 1
+        assert event[noncash_inbox.JOB]["status"] == "processing"
+        assert noncash_writer.MARKER in event
+        monkeypatch.setattr(noncash_inbox, "_settle", settle)
+        assert (await noncash_inbox.run_once(db, clock=lambda: instant(NOW)+timedelta(minutes=3)))["done"] == 1
+        assert await read(db, "owner") == saved
+        recovered = await db.store_delivery_events.find_one({"id": "delivery-event"})
+        assert recovered[noncash_inbox.JOB]["outcome"] == "already_posted"
+    run(scenario)
+
+
+def test_noncash_lost_marker_claim_aborts_balance_transaction(monkeypatch):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        original, _ = await queued_noncash(db, "card_terminal")
+        await noncash_inbox.ensure_indexes(db)
+        real = noncash_inbox.claim_filter
+        calls = 0
+        def lose_final(row, token, at):
+            nonlocal calls
+            calls += 1
+            query = real(row, token, at)
+            if calls == 2:
+                query[noncash_inbox.JOB + ".token"] = "lost-token"
+            return query
+        monkeypatch.setattr(noncash_inbox, "claim_filter", lose_final)
+        assert (await noncash_inbox.run_once(db, clock=lambda: instant(NOW)))["retry"] == 1
+        assert await read(db, "owner") == original
+        assert noncash_writer.MARKER not in await db.store_delivery_events.find_one({"id": "delivery-event"})
+        monkeypatch.setattr(noncash_inbox, "claim_filter", real)
+        assert (await noncash_inbox.run_once(db, clock=lambda: instant(NOW)+timedelta(minutes=3)))["done"] == 1
+        assert (await read(db, "owner"))["revision"] == original["revision"] + 1
+    run(scenario)
+
+
+def test_noncash_post_reads_packed_state_without_losing_unrelated_facts(monkeypatch):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        original, aid = await queued_noncash(db, "card_terminal")
+        packed = compact_financial_snapshot(original, MAX_STATE_BYTES)
+        await db[STATES].replace_one({"_id": "owner", "owner_id": "owner"}, packed)
+        assert await read(db, "owner") == original
+        await noncash_inbox.ensure_indexes(db)
+        counts = await noncash_inbox.run_once(db, clock=lambda: instant(NOW))
+        event = await db.store_delivery_events.find_one({"id": "delivery-event"})
+        assert counts["done"] == 1, event.get(noncash_inbox.JOB)
+        saved = await read(db, "owner")
+        assert saved["engine"]["facts"]["unrelated"] == original["engine"]["facts"]["unrelated"]
+        assert saved["engine"]["obligations"]["driver-review-responsibility:" + aid]["confirmed"] == "200.00"
+        assert saved["revision"] == original["revision"] + 1
+        assert saved["movements"] == original["movements"]
+        assert saved["openings"] == original["openings"]
+    run(scenario)
