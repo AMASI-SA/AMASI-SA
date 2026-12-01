@@ -6760,6 +6760,16 @@ def make_supplier_receiving_router(
                 if any(piece.get("bundle_supplier_reference") is not None for piece in current_pieces):
                     from bundle_supplier_pieces import finalize_supplier_leaf_receipts
                     await finalize_supplier_leaf_receipts(db, merchant_id, current_pieces, session=mongo_session)
+                # New invoices only. Reopening an already closed session never
+                # invokes this hook, and native accounting mode is not duplicated.
+                if not native_mode:
+                    from operational_new_supplier_posting import post_new_invoice, MARKER
+                    operational_posting = await post_new_invoice(
+                        db, owner=merchant_id, invoice=invoice, pieces=current_pieces,
+                        session=mongo_session,
+                    )
+                    if operational_posting is not None:
+                        invoice[MARKER] = operational_posting
             return {
                 "ok": True,
                 "financial_integrity_verified": not is_experiment,

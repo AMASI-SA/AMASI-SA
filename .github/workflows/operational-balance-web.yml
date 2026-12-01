@@ -119,6 +119,7 @@ jobs:
           backend/tests/test_operational_open_cost_exposure.py
           backend/tests/test_operational_bundle_cost_projection.py
           backend/tests/test_operational_supplier_invoice_cutover.py
+          backend/tests/test_operational_new_supplier_posting.py
           backend/tests/test_store_delivery_noncash_review.py
           backend/tests/test_operational_driver_review_mongo.py
           backend/tests/test_operational_driver_review_packed_state.py
@@ -260,6 +261,9 @@ jobs:
           ):
               found = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
               assert len(found) >= minimum, suite + ' demand-only/completeness coverage missing'
+          direct_supplier = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_new_supplier_posting']
+          assert len(direct_supplier) >= 16, 'New supplier direct-posting acceptance missing'
+          assert sum('test_real_mongo_receiving_transaction_commit_or_rollback' in c.get('name', '') for c in direct_supplier) == 2, 'Supplier atomic commit and rollback tests missing'
           assert not any(c.find(tag) is not None for c in cases for tag in ('skipped', 'failure', 'error'))
           PY
       - name: Reject missing, skipped or failed demand-read acceptance

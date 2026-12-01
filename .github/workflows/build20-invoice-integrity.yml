@@ -41,6 +41,7 @@ jobs:
           fastapi==0.110.1 pydantic==2.13.4 pymongo==4.5.0 motor==3.3.1
           httpx==0.28.1 openai==1.99.9 pytest==9.0.2 pytest-asyncio==1.3.0
           openpyxl cryptography reportlab python-multipart arabic-reshaper python-bidi Pillow PyMuPDF qrcode
+          bcrypt==4.1.3 PyJWT==2.15.0 python-dotenv==1.2.3
       - name: HTTP transaction, rollback, idempotence and persisted presentation-source contracts
         working-directory: backend
         shell: bash
@@ -62,6 +63,9 @@ jobs:
           cases = list(ET.parse(pathlib.Path(os.environ['RUNNER_TEMP']) / 'invoice-integrity-evidence/pytest.xml').iter('testcase'))
           new = [c for c in cases if 'test_supplier_invoice_financial_integrity' in c.attrib.get('classname','')]
           assert len(new) >= 28, 'Required transaction and presentation-source cases missing'
+          direct = [c for c in new if 'test_prospective_operational_posting_from_actual_employee_close' in c.get('name', '')]
+          assert len(direct) == 3, 'Prospective employee close contracts missing'
+          assert all(c.find(tag) is None for c in direct for tag in ('failure','error','skipped')), 'Prospective employee close contracts not successful'
           assert all(c.find('skipped') is None for c in cases), 'Skipped coverage is not success'
           PY
       - name: Stop disposable Mongo
