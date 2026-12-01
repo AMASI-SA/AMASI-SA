@@ -969,3 +969,73 @@ async def test_incomplete_tariff_does_not_read_other_merchant_statement(monkeypa
     await load_dashboard_fee_context(object(), OWNER, [source],
         as_of=DAY, fee_context=fee_context(complete=False, policies=[]))
     assert not calls
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("source_kind,expected", [("weekly", 12.21), ("operational", 17.93)])
+async def test_proved_tabby_wallet_without_plan_uses_dynamic_average_on_external_share(source_kind, expected):
+    from tests.test_dashboard_weekly_payment_fees import weekly_context
+    from tests.test_provider_fee_weekly_average import sale, source
+    from operational_provider_statement_fees import derive_statement_average_profile
+    order = synthetic_bnpl_wallet("tabby")
+    context = weekly_context(owner_id=OWNER, as_of=DAY)
+    if source_kind == "operational":
+        document = source("synthetic-operational-period",
+                          [sale("earlier", "2026-11-10", variable="10.00", vat="1.65")])
+        profile = derive_statement_average_profile(
+            {"owner_id": "owner"}, document["statement"], statement_id=document["id"],
+            accepted_at=document["uploaded_at"])
+        context["weekly_statement_averages"] = {"SAR": {"available": False, "operational_fallback": {
+            "available": True, "profile": profile,
+            "period_start": "2026-11-01T00:00:00+03:00", "period_end": "2026-11-22T08:00:00+03:00",
+        }}}
+    before = deepcopy((order, context))
+    result = await dashboard_fee_breakdown([order], [], context)
+    assert result["payment_fees_complete"] is True, result["fee_review_reasons"]
+    assert result["total_payment_fees"] == expected
+    assert result["internal_wallet_paid_sar"] == 33.01
+    assert result["estimated_orders_count"] == 1
+    row, = result["payment_breakdown"]
+    assert row["total_sales"] == 178.87
+    assert row["fee_sources"] == ["weekly_statement_average" if source_kind == "weekly" else "operational_balance_average"]
+    assert result["fee_review_order_count"] == 0
+    assert (order, context) == before
+    repeated = await dashboard_fee_breakdown([order], [], context)
+    assert repeated == result
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("defect", ["unpaid", "refund", "plan_conflict", "no_average", "bad_wallet"])
+async def test_tabby_split_average_never_admits_unverified_or_contradictory_tenders(defect):
+    from tests.test_dashboard_weekly_payment_fees import weekly_context
+    order = synthetic_bnpl_wallet("tabby")
+    raw = order["raw_by_source"]["salla_direct"]
+    context = weekly_context(owner_id=OWNER, as_of=DAY)
+    if defect == "unpaid":
+        raw["payment_actions"]["remaining_action"]["has_remaining_amount"] = True
+        raw["payment_actions"]["remaining_action"]["remaining_amount"] = {"amount": 33.01, "currency": "SAR"}
+        raw["payment_actions"]["remaining_action"]["paid_amount"]["amount"] = 145.86
+    elif defect == "refund":
+        order["actual_partial_refund_amount"] = 1
+    elif defect == "plan_conflict":
+        raw["payment"] = {"fee_plan_issue": "provider_payment_plan_conflict"}
+    elif defect == "no_average":
+        context["weekly_statement_averages"] = {}
+    else:
+        raw["payment_methods"][1]["amount"] = "32.00"
+    result = await dashboard_fee_breakdown([order], [], context)
+    assert not result["payment_fees_complete"]
+    assert not result.get("payment_fees_estimated")
+
+
+@pytest.mark.asyncio
+async def test_actual_tabby_fee_still_supersedes_dynamic_wallet_average():
+    from tests.test_dashboard_weekly_payment_fees import weekly_context
+    order = synthetic_bnpl_wallet("tabby")
+    context = weekly_context(owner_id=OWNER, as_of=DAY,
+        operational_statement_fees={order["order_number"]: accepted_wallet_provider_fee(order, "tabby")})
+    result = await dashboard_fee_breakdown([order], [], context)
+    assert result["payment_fees_complete"]
+    assert result["total_payment_fees"] == 2.30
+    assert not result.get("payment_fees_estimated")
+    assert result["internal_wallet_paid_sar"] == 33.01

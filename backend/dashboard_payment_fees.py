@@ -258,8 +258,13 @@ def merge_statement_estimate_metadata(target, source):
     target["fee_estimate_sources"] = [deepcopy(sources[key]) for key in sorted(sources)]
 
 
-def _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded):
-    """Price only a paid Tabby order whose sole missing qualifier is its plan."""
+def _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded,
+                                *, verified_split=None):
+    """Price a proved Tabby principal whose sole missing qualifier is its plan.
+
+    A split is admitted only through the existing owner-bound native split
+    validator. Its internal wallet is sale revenue, not a Tabby fee principal.
+    """
     average = context.get("weekly_statement_averages", {}).get(native_currency) or {}
     basis = "weekly_statement_average"
     if not average.get("available"):
@@ -278,29 +283,57 @@ def _statement_average_estimate(order, context, raw, payment, native_currency, c
     native_gross = _stored_original_total(order)
     if native_gross is None or native_gross <= 0:
         raise ValueError("provider_weekly_average_paid_evidence_required")
-    as_of = context["as_of"]
-    if isinstance(as_of, date) and not isinstance(as_of, datetime) or isinstance(as_of, str) and len(as_of) == 10:
-        as_of = datetime.combine(_policy_day(as_of), time.max, tzinfo=RIYADH)
-    normalized, diagnostics = normalize_payment(raw, native_currency, native_gross, created, as_of, page_balance=True)
-    # Salla's paid observation proves the order-page amount but need not supply
-    # a capture timestamp. This authorizes a fee estimate, never a ledger fact.
-    if not normalized or any(item["code"] != "provider_capture_evidence_incomplete" for item in diagnostics):
-        raise ValueError("provider_weekly_average_paid_evidence_required")
-    observed = (normalized.get("paid_observation") or {}).get("amount")
-    captures = payment.get("captures") or []  # Already identity/date/amount checked by _override.
-    if observed is not None and _decimal(observed) != native_gross:
-        raise ValueError("provider_weekly_average_paid_evidence_required")
-    if not captures and (observed is None or _decimal(observed) != native_gross):
-        raise ValueError("provider_weekly_average_paid_evidence_required")
+    observed_at = raw.get("updated_at")
+    if verified_split is None:
+        as_of = context["as_of"]
+        if isinstance(as_of, date) and not isinstance(as_of, datetime) or isinstance(as_of, str) and len(as_of) == 10:
+            as_of = datetime.combine(_policy_day(as_of), time.max, tzinfo=RIYADH)
+        normalized, diagnostics = normalize_payment(raw, native_currency, native_gross, created, as_of, page_balance=True)
+        # Salla's paid observation proves the order-page amount but need not supply
+        # a capture timestamp. This authorizes a fee estimate, never a ledger fact.
+        if not normalized or any(item["code"] != "provider_capture_evidence_incomplete" for item in diagnostics):
+            raise ValueError("provider_weekly_average_paid_evidence_required")
+        observed = (normalized.get("paid_observation") or {}).get("amount")
+        captures = payment.get("captures") or []  # Already identity/date/amount checked by _override.
+        if observed is not None and _decimal(observed) != native_gross:
+            raise ValueError("provider_weekly_average_paid_evidence_required")
+        if not captures and (observed is None or _decimal(observed) != native_gross):
+            raise ValueError("provider_weekly_average_paid_evidence_required")
+        operations_basis = "capture_facts" if captures else "one_provider_order_estimate"
+    else:
+        tenders, start, end, cutoff, dated = verified_split
+        external = [leg for leg in tenders if leg["method"] != "customer_wallet"]
+        wallet = [leg for leg in tenders if leg["method"] == "customer_wallet"]
+        if (native_currency != "SAR" or len(external) != 1 or not wallet
+                or external[0]["provider"] != "tabby" or external[0].get("plan_id")
+                or external[0].get("fee_plan_issue")):
+            raise ValueError("provider_payment_plan_required")
+        leg = external[0]
+        principal = _decimal(leg["amount"])
+        if (principal <= 0 or principal >= native_gross
+                or principal + sum((_decimal(row["amount"]) for row in wallet), Decimal(0)) != native_gross):
+            raise ValueError("provider_payment_amount_conflict")
+        if dated and set(dated) != {leg["reference"]}:
+            raise ValueError("provider_transaction_binding_conflict")
+        if not start <= end or end > cutoff and not dated:
+            raise ValueError("provider_fee_transaction_date_required")
+        # Dated captures are already independently bound by _split_basis.
+        # An undated tender retains the full observed tariff interval.
+        captures = ([{"id": leg["reference"], "amount": leg["amount"],
+                      "captured_at": dated[leg["reference"]].isoformat()}] if dated else [])
+        payment = {**payment, "captures": captures}
+        native_gross = principal
+        created, observed_at = start.isoformat(), end.isoformat()
+        operations_basis = "capture_facts" if captures else "verified_split_tender"
     arguments = {"policies": context["policies"], "currency": native_currency, "method": _method(order),
         "payment": payment, "refunds": refunds, "refunded": refunded, "created_at": created,
-        "observed_at": raw.get("updated_at"), "as_of": context["as_of"], "source_mode": context["source_mode"]}
+        "observed_at": observed_at, "as_of": context["as_of"], "source_mode": context["source_mode"]}
     allowed, vat, fixed, vat_conflict = _average_gap({}, "tabby", native_gross, arguments)
     if not allowed:
         raise ValueError("provider_weekly_average_policy_conflict")
     projection = statement_average_projection(profile, native_gross, operations=1,
         configured_vat_rate=vat, configured_fixed_fee=fixed, vat_conflict=vat_conflict,
-        operations_basis="capture_facts" if captures else "one_provider_order_estimate")
+        operations_basis=operations_basis)
     if projection.get("fee") is None or not projection.get("complete"):
         raise ValueError("provider_weekly_average_tax_incomplete")
     native_net = projection["variable"] + projection["fixed"]
@@ -588,7 +621,28 @@ def _override(order, context):
     if provider in {"salla", "tabby", "tamara", "emkan"}:
         # First prove every tender and its provider-specific policy; a customer
         # wallet leg has no new gateway fee. Actual statements won above.
-        split_fees = estimate_split_fees(order, raw, context)
+        try:
+            split_fees = estimate_split_fees(order, raw, context)
+        except ValueError as error:
+            # The split tariff runs before the ordinary single-payment average.
+            # Restore the same estimate only for an otherwise verified Tabby
+            # tender whose plan is genuinely unknown; do not price the wallet.
+            if (provider != "tabby" or str(error) != "provider_payment_plan_required"
+                    or payment.get("plan_id") or payment.get("fee_plan_issue")):
+                raise
+            native_currency = currency_code(order.get("original_currency") or order.get("currency"), default="SAR")
+            average = context.get("weekly_statement_averages", {}).get(native_currency) or {}
+            if not average.get("available") and not (average.get("operational_fallback") or {}).get("available"):
+                raise
+            from dashboard_split_payment_fees import _split_basis
+            verified_split = _split_basis(order, raw, context)
+            if verified_split is None:
+                raise
+            refunded = _decimal(order.get("actual_refund_amount", 0)) + _decimal(order.get("actual_partial_refund_amount", 0))
+            return _statement_average_estimate(
+                order, context, raw, payment, native_currency, None,
+                payment.get("refunds") or [], refunded, verified_split=verified_split,
+            )
         if split_fees is not None:
             return split_fees
     if payment.get("split"):
