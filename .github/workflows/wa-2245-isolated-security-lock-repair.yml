@@ -1,0 +1,55 @@
+name: WhatsApp 2245 isolated security lock repair
+on:
+  push:
+    branches:
+      - ops/wa-2245-security-lock-repair-20261201
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eee9e8f0229d6f6150d97184e11ce5ec257d565f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.2"
+      - name: Enable governed Yarn
+        run: corepack enable && corepack prepare yarn@1.22.22 --activate
+      - name: Regenerate exact dependency lock from reviewed source
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "eee9e8f0229d6f6150d97184e11ce5ec257d565f"
+          node <<'NODE'
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('package.json','utf8'));
+          if (p.dependencies['react-router-dom'] !== '^7.5.1' || p.resolutions.glob !== '14.0.3') throw new Error('unexpected source dependencies');
+          p.dependencies['react-router-dom'] = '7.18.5';
+          p.resolutions.glob = '14.0.6';
+          fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+          NODE
+          yarn install --ignore-scripts --non-interactive
+          yarn install --frozen-lockfile --ignore-scripts --non-interactive
+          node -e "for (const [n,v] of Object.entries({'react-router-dom':'7.18.5','react-router':'7.18.5',glob:'14.0.6'})) if(require(n+'/package.json').version!==v) throw Error(n+' wrong version')"
+          node scripts/verify-operational-dependency-compat.cjs
+          set +e
+          yarn audit --groups dependencies --json > /tmp/wa-security-audit.jsonl
+          audit_status=$?
+          set -e
+          node ../scripts/check_frontend_audit.cjs /tmp/wa-security-audit.jsonl "$audit_status"
+          cd ..
+          test "$(git diff --name-only | sort)" = "$(printf '%s\n' frontend/package.json frontend/yarn.lock)"
+          mkdir -p "$RUNNER_TEMP/wa-lock-repair"
+          cp frontend/package.json frontend/yarn.lock "$RUNNER_TEMP/wa-lock-repair/"
+          (cd "$RUNNER_TEMP/wa-lock-repair" && sha256sum package.json yarn.lock > SHA256SUMS)
+          echo ISOLATED_SECURITY_LOCK_REPAIR_PASS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wa-2245-security-lock-repair
+          path: ${{ runner.temp }}/wa-lock-repair/
+          if-no-files-found: error
+          retention-days: 3
