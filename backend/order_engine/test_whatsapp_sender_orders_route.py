@@ -65,7 +65,7 @@ def dto(n,phone="0550000001",state="قيد التنفيذ",created_ts=NOW-1000):
     )
 
 
-def setup(refs=None, rate=None, fresh=None):
+def setup(refs=None, rate=None, fresh=None, live_reader=None):
     calls=[]
     nonce_keys=set()
     async def numbers(*,user_id,normalized_mobile):
@@ -83,7 +83,7 @@ def setup(refs=None, rate=None, fresh=None):
         active_keys={KID:KEY},claim_nonce=claim,
         sender_order_numbers=numbers,source_freshness=source_freshness,
         rate_limit=rate or (lambda _:True),
-        now_fn=lambda:NOW,
+        now_fn=lambda:NOW, live_stage_reader=live_reader,
     ),prefix="/api")
     return TestClient(app),calls
 
@@ -114,6 +114,26 @@ class SignedSenderOrdersTests(unittest.TestCase):
         self.assertEqual(client.post(
             SENDER_ORDERS_PATH,content=raw,headers=headers(raw)
         ).status_code,401)
+
+    def test_stale_source_live_reader_preserves_sender_binding(self):
+        live = AsyncMock(return_value={"stage": "preparing",
+                                      "stage_description_ar": "الطلب قيد التجهيز."})
+        client, _ = setup(fresh=False, live_reader=live)
+        order = dto(ORDER)
+        raw = encode(payload())
+        with patch("backend.order_engine.whatsapp_sender_orders_route.get_order",
+                   new=AsyncMock(return_value=order)):
+            result = client.post(SENDER_ORDERS_PATH, content=raw, headers=headers(raw))
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json()["orders"][0]["order_number"], ORDER)
+        live.assert_awaited_once_with(order, order_number=ORDER, verified_sender=PHONE)
+        live.reset_mock()
+        client, _ = setup(fresh=False, live_reader=live)
+        with patch("backend.order_engine.whatsapp_sender_orders_route.get_order",
+                   new=AsyncMock(return_value=dto(ORDER, phone="0550000002"))):
+            result = client.post(SENDER_ORDERS_PATH, content=raw, headers=headers(raw))
+        self.assertEqual(result.status_code, 404)
+        live.assert_not_awaited()
 
     def test_no_orders_and_multiple_orders_are_bounded(self):
         client,calls=setup(refs=[])

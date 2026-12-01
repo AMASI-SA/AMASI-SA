@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import re
 import time
 from collections.abc import Callable, Mapping
@@ -32,6 +33,7 @@ ALLOWED_KEYS = frozenset({
     "conversation_id", "message_id", "requested_at",
 })
 NO_STORE = {"Cache-Control": "no-store"}
+LOG = logging.getLogger(__name__)
 
 
 def _unique_pairs(pairs):
@@ -54,10 +56,12 @@ def make_whatsapp_order_number_stage_router(
     source_freshness: Callable[[Any], Any],
     rate_limit: Callable[[str], bool],
     now_fn: Callable[[], int] = lambda: int(time.time()),
+    live_stage_reader: Callable[..., Any] | None = None,
 ) -> APIRouter:
     if (type(fixed_owner_id) is not str or not fixed_owner_id.strip()
             or not active_keys or not callable(claim_nonce)
-            or not callable(source_freshness) or not callable(rate_limit)):
+            or not callable(source_freshness) or not callable(rate_limit)
+            or (live_stage_reader is not None and not callable(live_stage_reader))):
         raise ValueError("unconfigured_number_stage_reader")
 
     router = APIRouter(
@@ -97,6 +101,7 @@ def make_whatsapp_order_number_stage_router(
         except HTTPException:
             raise
         except Exception:
+            LOG.warning("whatsapp_number_stage_unavailable reason=rate_limit_backend")
             raise failure(503, "status_unavailable") from None
 
         try:
@@ -121,18 +126,33 @@ def make_whatsapp_order_number_stage_router(
         try:
             dto = await get_order(repository, user_id=fixed_owner_id,
                                   order_number=data["order_number"])
-        except OrderNotFoundError:
+        except OrderNotFoundError as exc:
+            # The canonical service also raises this error when a stored
+            # provider record cannot be mapped. That is not an absent order.
+            if exc.__cause__ is not None:
+                LOG.warning("whatsapp_number_stage_unavailable reason=canonical_mapping_failed")
+                raise failure(503, "status_unavailable") from None
             raise failure(404, "order_not_found") from None
         except Exception:
+            LOG.warning("whatsapp_number_stage_unavailable reason=repository_read_failed")
             raise failure(503, "status_unavailable") from None
         try:
-            if await source_freshness(dto) is not True:
-                raise StageNotVerified("status_unavailable")
-            return number_stage_fact(
-                dto, order_number=data["order_number"],
-                source_checked_at=now, now=now,
-            )
+            try:
+                if await source_freshness(dto) is not True:
+                    raise StageNotVerified("status_unavailable")
+                return number_stage_fact(
+                    dto, order_number=data["order_number"],
+                    source_checked_at=now, now=now,
+                )
+            except StageNotVerified:
+                if live_stage_reader is None:
+                    raise
+                LOG.info("whatsapp_number_stage_live_check reason=cached_evidence_insufficient")
+                return await live_stage_reader(dto, order_number=data["order_number"])
         except Exception:
+            # Fixed codes only. Never emit an order ID, exception message,
+            # customer record, secret, request body, or provider response.
+            LOG.warning("whatsapp_number_stage_unavailable reason=stage_evidence_rejected")
             raise failure(503, "status_unavailable") from None
 
     return router
