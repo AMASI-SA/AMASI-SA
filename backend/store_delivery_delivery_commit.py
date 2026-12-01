@@ -138,12 +138,15 @@ async def commit_cash_delivery(db, *, owner, actor, driver, assignment, collecti
                 "store_courier_assignment_state": "delivered", "store_courier_delivered_at": confirmed_at,
                 "store_courier_delivered_by_id": actor["id"], "updated_at": confirmed_at},
                 "$unset": {k: "" for k in _DRIVER_CASH_UNSETS["order_review_workflows"]}})
+        from store_delivery_cash_post_inbox import JOB, initial_job
+        job = initial_job(confirmed_at)
         await scoped.store_delivery_events.insert_one({"id": event_id, "user_id": owner,
             "event_type": "store_delivery_delivered", "assignment_id": assignment["id"], "driver_id": driver["id"],
             "order_id": assignment["order_id"], "earning_amount": earning["amount"],
             "collection_amount": requirements["amount"], "payment_method": "cash", "amount_source": stored["amount_source"],
             "receipt_reference": None, "delivery_proof_reference": proof, "delivery_proof_url": stored["delivery_proof_url"],
-            "salla_status_slug": salla_slug, "occurred_at": confirmed_at, "physical_cash_evidence_id": stored["id"]})
+            "salla_status_slug": salla_slug, "occurred_at": confirmed_at, "physical_cash_evidence_id": stored["id"],
+            **({JOB: job} if job is not None else {})})
         return {**result, "earning_amount": earning["amount"], "collection": requirements,
             "authoritative_outstanding_amount": requirements["amount"], "physical_cash_evidence": stored["physical_cash_evidence"]}
 

@@ -49,6 +49,7 @@ DEFINITIVE_MOVEMENT_REJECTIONS = {
     "operational_over_settlement", "operational_allocation_exceeds_movement",
     "operational_employee_net_over_settlement", "operational_party_over_settlement",
     "operational_settlement_allocation_required", "operational_wallet_spend_not_payable",
+    "operational_driver_review_only_allocation",
 }
 
 KINDS = {"employee", "provider", "courier", "store_driver", "ad_account", "supplier", "pos_receivable",
@@ -200,6 +201,9 @@ def outstanding(state, obligation_id, *, used, advances, include_expected=False)
             fail("operational_obligation_missing", "الالتزام غير متاح")
         obligation = {**opening, "confirmed": opening["amount"],
                       "direction": "payable" if opening["direction"] == "for_party" else "receivable"}
+    from operational_driver_responsibility import KIND as DRIVER_REVIEW_RESPONSIBILITY
+    if obligation.get("kind") == DRIVER_REVIEW_RESPONSIBILITY:
+        fail("operational_driver_review_only_allocation", "تُسوّى عهدة الشبكة أو التحويل باعتماد إيصال الطلب فقط")
     if obligation.get("funding_type") == "prepaid":
         fail("operational_wallet_spend_not_payable", "الصرف يستهلك المحفظة المدفوعة مسبقًا ولا يُسدّد مرة أخرى")
     pending = Decimal(obligation.get("expected", "0")) if include_expected and obligation.get("kind") == "recurring" else Decimal(0)
@@ -435,6 +439,8 @@ async def create_movement(db, owner, actor, payload, *, source="mezan2", clock=N
                             and r["party_id"] == row["id"] and r["currency"] == currency), {})
             field = "outstanding_receivable" if payload["direction"] == "incoming" else "outstanding_payable"
             party_available = Decimal(balance.get(field, "0"))
+            if row["kind"] == "store_driver" and payload["direction"] == "incoming":
+                party_available = max(party_available - Decimal(balance.get("pending_noncash_receivable", "0")), Decimal(0))
         if pos_settlement and amount + fee > party_available:
             fail("operational_pos_insufficient", "صافي التحويل والرسوم يتجاوزان المتبقي المثبت لدى الشبكة")
         if (row["kind"] == "supplier" and payload["direction"] == "outgoing"
@@ -966,7 +972,11 @@ def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=Fa
                 "expense_paid", "owner_withdrawals", "ad_wallet_spent", "ad_wallet_balance", "ad_payable",
                 "customer_refunds_manual_debited")}}
         return parties[key]
-    obligations = copy_report_value([row for row in (state.get("engine", {}).get("obligations") or {}).values() if not row.get("superseded")])
+    from operational_driver_responsibility import KIND as DRIVER_REVIEW_RESPONSIBILITY, report_rows as responsibility_rows
+    raw_obligations = (state.get("engine", {}).get("obligations") or {}).values()
+    reserved = [row for row in raw_obligations if row.get("kind") == DRIVER_REVIEW_RESPONSIBILITY]
+    obligations = copy_report_value([row for row in raw_obligations if not row.get("superseded")
+                                     and row.get("kind") != DRIVER_REVIEW_RESPONSIBILITY])
     for opening in state["openings"].values():
         preparation_checkpoint()
         row = get(opening["party_type"], opening["party_id"], opening["currency"], opening["name"])
@@ -1217,6 +1227,17 @@ def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=Fa
             # Keep confirmed principal available even while that fee is unknown.
             account["confirmed_receivable"] += value
             account["outstanding_receivable"] += value
+    # Reserved responsibility is not physical cash and cannot be settled by
+    # ordinary account-level receipt or correction.
+    pending_rows, pending_issues = responsibility_rows(state, reserved, allocated)
+    valuation_issues.extend(pending_issues)
+    for obligation in pending_rows:
+        row = get("store_driver", obligation["party_id"], "SAR", obligation.get("name"))
+        value = Decimal(obligation["confirmed"])
+        row["confirmed_receivable"] += value
+        row["outstanding_receivable"] += value
+        row["pending_noncash_receivable"] = row.get("pending_noncash_receivable", Decimal(0)) + value
+        obligations.append(obligation)
     if ad_balances_sar:
         from operational_ad_balance_sar import project_parties
         project_parties(parties, state.get("engine", {}).get("ad_balance_sar_basis", {}), valuation_issues)
