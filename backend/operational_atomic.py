@@ -145,7 +145,8 @@ _DRIVER_NONCASH_INSERTS = {
         "order_id", "order_number", "amount", "amount_source", "payment_method", "receipt_reference", "receipt_url",
         "bank_account_id", "bank_name_snapshot", "status", "submitted_at"}) | _DRIVER_BANK_IDENTITY_FIELDS,
     "store_delivery_events": (_DRIVER_CASH_INSERTS["store_delivery_events"] - {"operational_cash_job"}) | {
-        "order_number", "target_status", "evidence_reference", "evidence_url", "actor_account_user_id"},
+        "order_number", "target_status", "evidence_reference", "evidence_url", "actor_account_user_id",
+        "operational_noncash_source"},
 }
 _DRIVER_NONCASH_SETS = {
     **_DRIVER_CASH_SETS,
@@ -184,6 +185,26 @@ def _valid_noncash_insert(name, doc):
                 or doc["bank_identity_version"] != 1 or doc.get("bank_operational_started_at") is not None):
             return False
     if name == "store_delivery_events":
+        if "operational_noncash_source" in doc:
+            source = doc["operational_noncash_source"]
+            method = doc.get("payment_method")
+            def valid_id(value):
+                return isinstance(value, str) and bool(value) and value == value.strip() and len(value) <= 256 and ":" not in value
+            if (doc.get("event_type") != "store_delivery_delivered"
+                    or method not in {None, "bank_transfer", "card_terminal"}
+                    or "physical_cash_evidence_id" in doc
+                    or not isinstance(source, dict)
+                    or set(source) != {"version", "collection_id", "earning_id", "review_id"}
+                    or type(source["version"]) is not int or source["version"] != 1
+                    or not valid_id(source["collection_id"]) or not valid_id(source["earning_id"])
+                    or source["collection_id"] == source["earning_id"]):
+                return False
+            if method is None:
+                if source["review_id"] is not None:
+                    return False
+            elif (not valid_id(source["review_id"])
+                    or source["review_id"] in {source["collection_id"], source["earning_id"]}):
+                return False
         return doc.get("event_type") in {"store_delivery_out_for_delivery", "store_delivery_delivered", "store_delivery_status_evidence"}
     if name == "store_delivery_payment_reviews":
         return doc.get("status") == "pending" and doc.get("payment_method") in {"bank_transfer", "card_terminal"}

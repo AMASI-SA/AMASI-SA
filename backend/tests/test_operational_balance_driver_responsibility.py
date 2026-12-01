@@ -130,3 +130,55 @@ def test_cash_remittance_does_not_reduce_reserved_claim():
         assert balance["outstanding_payable"] == "70.00"
         assert next(r for r in report(state)["obligations"] if r["id"] == key)["available_to_pay"] == "0.00"
     run(scenario)
+
+
+# The delivery producer records immutable local identities, without financial
+# posting. A future prospective consumer must read only these exact source rows.
+from test_mz2_driver_physical_cash import cash, prepare_delivery
+from test_mz2_driver_pos_manual_review import manual
+from test_mz2_shipping_native import OWNER
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method,value", [("card_terminal", "500.00"), ("bank_transfer", "500.00"), (None, "0.00")])
+async def test_real_noncash_delivery_binds_source_rows_once(cash, method, value):
+    aid, payload = await prepare_delivery(cash, expected=value, method=method)
+    result = await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
+    assert result.status_code == 200, result.text
+    scope = {"user_id": OWNER, "assignment_id": aid}
+    event_scope = {**scope, "event_type": "store_delivery_delivered"}
+    event = await cash.db.store_delivery_events.find_one(event_scope)
+    collection = await cash.db.store_delivery_collections.find_one(scope)
+    earning = await cash.db.store_delivery_driver_earnings.find_one(scope)
+    review = await cash.db.store_delivery_payment_reviews.find_one(scope)
+    assert event["operational_noncash_source"] == {"version": 1,
+        "collection_id": collection["id"], "earning_id": earning["id"],
+        "review_id": review["id"] if review else None}
+    assert bool(review) == (method is not None)
+    assert event["payment_method"] == method
+    assert collection["cod_custody_amount"] == 0
+    assert earning["status"] == "due"
+    assert event["occurred_at"] == collection["collected_at"] == earning["earned_at"]
+    replay = await cash.driver_http.post("/store-delivery/app/deliveries/status", json=payload)
+    assert replay.status_code == 200, replay.text
+    assert await cash.db.store_delivery_events.count_documents(event_scope) == 1
+    assert await cash.db.store_delivery_events.find_one(event_scope) == event
+
+
+@pytest.mark.parametrize("method,review_id", [(None, None), ("card_terminal", "review"), ("bank_transfer", "review")])
+def test_noncash_source_allowlist_accepts_only_bound_delivery(method, review_id):
+    from operational_atomic import _valid_noncash_insert
+    event = {"event_type": "store_delivery_delivered", "payment_method": method,
+        "operational_noncash_source": {"version": 1, "collection_id": "collection",
+            "earning_id": "earning", "review_id": review_id}}
+    assert _valid_noncash_insert("store_delivery_events", event)
+    for event_type in ("store_delivery_out_for_delivery", "store_delivery_status_evidence"):
+        assert not _valid_noncash_insert("store_delivery_events", {**event, "event_type": event_type})
+    assert not _valid_noncash_insert("store_delivery_events", {**event, "payment_method": "cash"})
+    for patch in ({"version": True}, {"earning_id": "collection"}, {"collection_id": ""},
+                  {"unexpected_financial_effect": "posted"}, {"review_id": "collection"}):
+        assert not _valid_noncash_insert("store_delivery_events", {**event,
+            "operational_noncash_source": {**event["operational_noncash_source"], **patch}})
+    wrong = None if review_id else "unexpected-review"
+    assert not _valid_noncash_insert("store_delivery_events", {**event,
+        "operational_noncash_source": {**event["operational_noncash_source"], "review_id": wrong}})
