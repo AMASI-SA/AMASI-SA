@@ -1432,3 +1432,110 @@ test.each(["unknown time", "future", "wrong boundary", "duplicate", "multi-day"]
         expect(result.unassigned.segments[1].profit.unassignedOrdersContributionAvailable).toBe(false);
     },
 );
+
+
+// Explicitly incomplete portfolio, with independent current provider authority.
+function independentProviderFixture(missing = "tiktok") {
+    const input = withBankFees(financialFixture(), { usd: [8.62, 2.3], sar: [1.15, 2.3], meta: [1, 1], tiktok: [1.5, 2] });
+    const { executiveSnapshot, spendSnapshot } = input;
+    const ads = executiveSnapshot.ads_v2;
+    Object.keys(spendSnapshot.provider_totals_sar).forEach((provider) => {
+        const value = spendSnapshot.provider_totals_sar[provider];
+        const state = spendSnapshot.providers[provider];
+        Object.assign(state, { connected: true, daily_available: true, amount_available: true,
+            amount_complete: true, coverage_complete: true, data_quality: "complete", total_sar: value });
+        if (provider === "tiktok") state.daily_source = "native_account_facts";
+        Object.assign(ads.executive_breakdown.providers[provider], { provider, spend_sar: value,
+            coverage_complete: true, amount_complete: true });
+    });
+    spendSnapshot.total_sar = null;
+    spendSnapshot.spend_quality = { status: "incomplete", amount_available: false, amount_complete: false };
+    spendSnapshot.provider_totals_sar[missing] = null;
+    Object.assign(spendSnapshot.providers[missing], { total_sar: null, daily_available: false,
+        amount_available: false, coverage_complete: false, amount_complete: false, data_quality: "incomplete" });
+    Object.assign(ads.executive_breakdown.providers[missing], { spend_sar: null, coverage_complete: false, amount_complete: false });
+    executiveSnapshot.totals.total_ads_cost = null;
+    ads.spend_quality = { status: "incomplete", amount_available: false, amount_complete: false };
+    ads.executive_breakdown.total.spend_sar = null;
+    const bank = ads.bank_commissions;
+    bank.coverage.complete = false;
+    bank.total_fee_sar = null;
+    bank.accounts.forEach((row) => Object.assign(row, { bank_commission_complete: true,
+        source_mode: "mezan2_ad_account_cost_settings_v1" }));
+    bank.recognized_commissions = { accounts: bank.accounts.map((row) => ({ ...row })) };
+    return input;
+}
+
+test("missing TikTok spend does not hide other independently reconciled provider metrics or profits", () => {
+    const input = independentProviderFixture();
+    const before = JSON.stringify(input);
+    const result = buildDashboardAdsTableMetrics(input);
+    expect(result.accounts.get("usd")).toMatchObject({ cpa: 75, profit: { roas: 4, bankFees: 8.62, netProfit: 691.38, complete: true } });
+    expect(result.accounts.get("sar").profit).toMatchObject({ bankFees: 1.15, netProfit: 265.85, complete: true });
+    expect(result.providers.meta).toMatchObject({ cpa: 25, profit: { roas: 12, bankFees: 1, netProfit: 573, complete: true } });
+    expect(result.providers.google).toMatchObject({ cpa: 25, profit: { roas: 8, netProfit: 83, complete: true } });
+    expect(result.providers.tiktok).toMatchObject({ cpa: null, profit: { roas: null, netProfit: null, complete: false } });
+    expect(result.total).toMatchObject({ cpa: null, profit: { bankFees: null, netProfit: null, roas: null, complete: false } });
+    expect(result.accounts.get("usd").segments[0].profit.netProfit).not.toBeNull();
+    expect(result.total.segments[0].profit.netProfit).toBeNull();
+    expect(JSON.stringify(input)).toBe(before);
+});
+
+test.each(["google", "meta", "snapchat"])("missing %s spend is isolated from other proved providers", (missing) => {
+    const input = independentProviderFixture(missing);
+    const result = buildDashboardAdsTableMetrics(input);
+    expect(result.providers.tiktok).toMatchObject({ cpa: 25, profit: { roas: 12, netProfit: 504.5, complete: true } });
+    expect(result.providers[missing].cpa).toBeNull();
+    expect(result.providers[missing].profit.netProfit).toBeNull();
+    expect(result.total.profit.netProfit).toBeNull();
+    expect(result.total.profit.roas).toBeNull();
+});
+
+test("confirmed zero account spend remains zero CPA, not undefined ROAS or a fabricated ratio", () => {
+    const input = independentProviderFixture();
+    const { spendSnapshot, executiveSnapshot } = input;
+    const account = input.snapchatAccounts[1];
+    Object.assign(account, { total_sar: 0, total_native: 0 });
+    spendSnapshot.provider_totals_sar.snapchat = 375;
+    spendSnapshot.providers.snapchat.total_sar = 375;
+    executiveSnapshot.ads_v2.executive_breakdown.providers.snapchat.spend_sar = 375;
+    const bank = executiveSnapshot.ads_v2.bank_commissions;
+    for (const rows of [bank.accounts, bank.recognized_commissions.accounts]) {
+        Object.assign(rows.find((row) => row.external_account_id === "sar"), {
+            spend_sar: 0, spend_native: 0, bank_commission_fee_sar: 0,
+        });
+    }
+    const result = buildDashboardAdsTableMetrics(input);
+    expect(result.accounts.get("sar")).toMatchObject({ cpa: 0, profit: { roas: null, bankFees: 0, netProfit: 317, complete: true } });
+    expect(result.total.profit.netProfit).toBeNull();
+});
+
+test.each(["own amount mismatch", "unproved zero", "wrong period", "missing fee proof", "partial fee row", "duplicate fee row"])(
+    "independent row admission stays fail closed for %s", (fault) => {
+        const input = independentProviderFixture();
+        const { spendSnapshot, executiveSnapshot } = input;
+        const bank = executiveSnapshot.ads_v2.bank_commissions;
+        if (fault === "own amount mismatch") spendSnapshot.providers.meta.total_sar = 101;
+        if (fault === "unproved zero") {
+            spendSnapshot.providers.meta.daily_available = false;
+            spendSnapshot.providers.meta.total_sar = 0;
+            spendSnapshot.provider_totals_sar.meta = 0;
+            executiveSnapshot.ads_v2.executive_breakdown.providers.meta.spend_sar = 0;
+        }
+        if (fault === "wrong period") spendSnapshot.date_from = "2026-11-14";
+        if (fault === "missing fee proof") delete bank.recognized_commissions;
+        if (fault === "partial fee row") bank.recognized_commissions.accounts.find((row) => row.provider === "meta_ads").bank_commission_complete = false;
+        if (fault === "duplicate fee row") bank.recognized_commissions.accounts.push({ ...bank.recognized_commissions.accounts.find((row) => row.provider === "meta_ads") });
+        const result = buildDashboardAdsTableMetrics(input);
+        expect(result.providers.meta.profit.netProfit).toBeNull();
+        expect(result.total.profit.netProfit).toBeNull();
+        if (["own amount mismatch", "unproved zero", "wrong period"].includes(fault)) {
+            expect(result.providers.meta.cpa).toBeNull();
+            expect(result.providers.meta.profit.roas).toBeNull();
+        } else {
+            expect(result.providers.meta.cpa).toBe(25);
+            expect(result.providers.meta.profit.roas).toBe(12);
+        }
+        if (fault !== "wrong period") expect(result.providers.google.profit.netProfit).toBe(83);
+    },
+);

@@ -1161,3 +1161,34 @@ test("top products sort every numeric column in both directions across hidden ro
     expect(rows[0].identity).toBe("0");
     await act(async () => root.unmount());
 });
+
+
+test("expanded executive table retains same-period independent provider ratios without certifying portfolio profit", () => {
+    const payload = accountProfitPayload(false);
+    payload.ads_v2.executive_breakdown.providers.meta = {
+        spend_sar: 30, salla_orders: 2, salla_sales_sar: 60, actual_roas: 2,
+    };
+    payload.ads_v2.executive_breakdown.providers.tiktok = {
+        spend_sar: null, salla_orders: 1, salla_sales_sar: 50, actual_roas: null,
+    };
+    const platformSpend = normalizeDashboardAdsSpend({
+        date_from: "2026-10-26", date_to: "2026-10-26", timezone: "Asia/Riyadh",
+        total_sar: null, known_total_sar: 40, provider_totals_sar: { meta: 30, tiktok: null },
+        providers: {
+            meta: { connected: true, daily_available: true, total_sar: 30, data_quality: "complete" },
+            tiktok: { connected: true, daily_available: false, total_sar: null,
+                daily_source: "native_account_facts", data_quality: "incomplete",
+                amount_available: false, known_total_sar: 10 },
+        },
+        spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+    });
+    inspectAccountProfit(payload, (container) => {
+        const table = container.querySelector('[data-testid="ads-executive-breakdown-table"]');
+        const columns = Array.from(table.querySelectorAll("thead th")).map((cell) => cell.textContent);
+        const rows = Array.from(table.querySelectorAll("tbody tr"));
+        expect(rows.slice(-2).map((row) => row.children[columns.indexOf("Meta")].textContent)).toEqual(["15.00", "2.00×"]);
+        expect(rows.slice(-2).map((row) => row.children[columns.indexOf("TikTok")].textContent)).toEqual(["—", "—"]);
+        expect(rows.slice(-2).map((row) => row.lastElementChild.textContent)).toEqual(["—", "—"]);
+        expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("غير مكتمل");
+    }, { platformSpend });
+});

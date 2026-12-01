@@ -36,7 +36,8 @@ import { dashboardRequestRangeKey } from "../lib/dashboardLatestResponseBroker";
 import { dashboardExecutiveProfitState } from "../lib/dashboardExecutiveProfit";
 import { financialCohortCompleteness, paymentFeeCompleteness } from "../lib/paymentFeeCompleteness";
 import { createDashboardFetchAdmission } from "../lib/dashboardFetchAdmission";
-import { dashboardAvailableAmount, dashboardCanonicalSpendMatches,
+import { DASHBOARD_ADS_PROVIDERS, dashboardAvailableAmount, dashboardCanonicalSpendMatches,
+    dashboardIndependentProviderAmount, dashboardIndependentProviderSpendMatches,
     getDashboardAdsSpend } from "../services/dashboardAdsSpend";
 import {
     DASHBOARD_CARD_REQUEST_TIMEOUT_MS,
@@ -720,7 +721,7 @@ export function ProfitCard({ data, loading = false, fromDate, toDate, platformSp
         : null;
     const netMargin = adsSpendAvailable && sales > 0 && netProfit !== null ? (netProfit / sales * 100).toFixed(2) : null;
     const details = {
-        ads: <ProfitDetailBox testid="advanced-profit-ads-details"><AdsExecutiveBreakdownTable data={data?.ads_v2?.executive_breakdown} snapchatAccounts={Array.isArray(snapchatAccounts) ? snapchatAccounts : null} googleSpendEvidence={googleSpendEvidence} platformSpendEvidence={platformSpend !== undefined || !adsSpendAvailable ? platformSnapshot : null} fromDate={fromDate} toDate={toDate} financialMetricsPending={Boolean(currentPlatformIncomplete || summarySpendPending)} /></ProfitDetailBox>,
+        ads: <ProfitDetailBox testid="advanced-profit-ads-details"><AdsExecutiveBreakdownTable data={data?.ads_v2?.executive_breakdown} snapchatAccounts={Array.isArray(snapchatAccounts) ? snapchatAccounts : null} googleSpendEvidence={googleSpendEvidence} platformSpendEvidence={platformSpend !== undefined || !adsSpendAvailable ? platformSnapshot : null} fromDate={fromDate} toDate={toDate} financialMetricsPending={Boolean(currentPlatformIncomplete || summarySpendPending)} executivePeriodMatches={profitState.periodMatches} /></ProfitDetailBox>,
         shipping: <ShippingProfitDetails rows={data?.shipping_breakdown} total={t.total_shipping_cost} />,
         payment: <PaymentProfitDetails rows={data?.payment_breakdown} total={fees} complete={paymentFeesState.complete} partial={paymentFeesState.partial} hint={paymentFeesState.hint} estimated={paymentFeesState.estimated} estimateSources={paymentFeesState.estimateSources} />,
         operating: <OperatingProfitDetails totals={t} total={t.operating_expenses_total} />,
@@ -920,10 +921,15 @@ export async function loadDashboardPeriodSnapshot({
         if (!isLatest(requestSequence) || !matchesRange(response)) return;
         const sameRangeSpend = platformSpend?.date_from === next.from
             && platformSpend?.date_to === (next.to || next.from) ? platformSpend : null;
+        const spendRange = { fromDate: next.from, toDate: next.to || next.from };
         const executiveBasisChanged = !refresh && endpoint === "/dashboard-v2/cards/executive"
-            && dashboardAvailableAmount(sameRangeSpend, {
-                fromDate: next.from, toDate: next.to || next.from,
-            }) !== null && !dashboardCanonicalSpendMatches(response.data, sameRangeSpend);
+            && (dashboardAvailableAmount(sameRangeSpend, spendRange) !== null
+                && !dashboardCanonicalSpendMatches(response.data, sameRangeSpend)
+                || DASHBOARD_ADS_PROVIDERS.some((provider) =>
+                    dashboardIndependentProviderAmount(sameRangeSpend, provider, spendRange) !== null
+                    && !dashboardIndependentProviderSpendMatches(
+                        response.data?.ads_v2?.executive_breakdown, sameRangeSpend, provider, spendRange,
+                    )));
         if (sameRangeSpend && (executiveBasisChanged
             || needsCanonicalDashboardSpendRefresh(response.data, sameRangeSpend))) {
             // Recompute profit and fees on the backend after saved spend proof
