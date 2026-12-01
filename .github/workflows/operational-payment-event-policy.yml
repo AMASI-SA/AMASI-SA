@@ -64,6 +64,8 @@ on:
       - "backend/operational_payment_full_refresh_parity.py"
       - "backend/tests/test_operational_payment_full_refresh_parity.py"
       - "backend/tests/test_operational_payment_real_reducer_parity.py"
+      - "backend/operational_payment_installment_proof.py"
+      - "backend/tests/test_operational_payment_installment_proof.py"
       - "backend/operational_payment_native_capture_routes.py"
       - "backend/tests/test_operational_payment_native_capture_read.py"
       - "backend/tests/test_operational_payment_native_capture_candidate.py"
@@ -140,3 +142,4 @@ jobs:
         working-directory: backend
         run: |
           python3 -m unittest discover -s tests -p 'test_operational_payment_real_reducer_parity.py' -v
+          python3 -m unittest discover -s tests -p 'test_operational_payment_installment_proof.py' -v
