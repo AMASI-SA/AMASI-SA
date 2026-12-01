@@ -157,6 +157,25 @@ class NumberStageRouteTest(unittest.TestCase):
         self.assertEqual(result.json(), {"detail": "order_not_found"})
         self.assertEqual(result.headers["cache-control"], "no-store")
 
+    def test_invalid_stored_order_mapping_is_not_reported_as_missing(self):
+        async def invalid_mapping(*args, **kwargs):
+            try:
+                raise ValueError("PRIVATE_SYNTHETIC_MAPPING_PAYLOAD")
+            except ValueError as cause:
+                raise OrderNotFoundError(ORDER) from cause
+
+        live = AsyncMock()
+        with patch(MODULE + ".get_order", new=invalid_mapping):
+            with self.assertLogs(MODULE, level="WARNING") as logs:
+                result = self.post(self.client(live_reader=live))
+        self.assertEqual(result.status_code, 503)
+        self.assertEqual(result.json(), {"detail": "status_unavailable"})
+        live.assert_not_awaited()
+        recorded = " ".join(logs.output)
+        self.assertIn("canonical_mapping_failed", recorded)
+        self.assertNotIn(ORDER, recorded)
+        self.assertNotIn("PRIVATE_SYNTHETIC", recorded)
+
     def test_source_outage_or_staleness_is_not_missing_order(self):
         for fresh in (False, None, RuntimeError("PRIVATE_FAKE_SOURCE")):
             with self.subTest(fresh=type(fresh).__name__), \
