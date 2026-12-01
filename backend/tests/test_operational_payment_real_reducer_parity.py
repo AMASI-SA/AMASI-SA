@@ -106,6 +106,29 @@ class RealReducerParityTests(unittest.TestCase):
         self.assertEqual(receipt["status"],"match")
         self.assertFalse(receipt["release_verified"])
 
+    def test_partial_first_capture_matches_actual_reducer_and_replay(self):
+        before = state()
+        payment = proof()
+        payment["captures"][0]["amount"] = "100.00"
+        payment["paid_observation"] = {"amount":"100.00", "source":"canonical_salla_order",
+                                       "is_capture":False}
+        direct = copy.deepcopy(before)
+        result = apply_first_provider_capture(
+            direct, order_id="order1", order_number="10001",
+            normalized=payment, as_of=AT, allow_native_partial=True)
+        self.assertEqual(result["status"], "posted")
+        independent = run_actual_reconcile(copy.deepcopy(before), source_snapshot(payment), AT)
+        receipt = compare_first_provider_capture(before, direct, independent,
+            order_id="order1", provider="tabby", reference="native1")
+        self.assertEqual(receipt["status"], "match", receipt)
+        self.assertEqual(direct["engine"]["obligations"]["provider:order1"]["confirmed"], "100.00")
+        repeated = run_actual_reconcile(copy.deepcopy(direct), source_snapshot(payment),
+                                        "2026-11-24T21:04:00+03:00")
+        self.assertEqual(repeated["engine"]["obligations"]["provider:order1"]["confirmed"], "100.00")
+        self.assertEqual(repeated["engine"]["facts"]["capture:native1"],
+                         direct["engine"]["facts"]["capture:native1"])
+        self.assertEqual(repeated["movements"], before["movements"])
+
     def test_direct_then_full_reducer_never_credits_same_capture_twice(self):
         before=state()
         payment=proof()

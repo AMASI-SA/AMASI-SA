@@ -123,9 +123,10 @@ async def stage_verified_payment_update(db, item):
             db, item["user_id"], order_id, normalized, diagnostics,
             source_ref=item["_id"],
         )
-        # A SECOND, independently disabled gate optionally posts only the
-        # FIRST, full native capture into the existing operational provider
-        # claim. Partial/additional payments retain the reviewed workflow.
+        # The existing second gate admits the first full native capture.
+        # The separately disabled partial gate additionally requires an exact
+        # independent transaction batch inside the writer. Multiple captures,
+        # later installments and refunds retain the reviewed workflow.
         from operational_payment_first_capture_writer import (
             enabled as first_capture_post_enabled, post_first_salla_capture, PARTIAL_FLAG,
         )
