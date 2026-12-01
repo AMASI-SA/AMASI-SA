@@ -208,3 +208,9 @@ def project_noncash(state, event, order, data, *, cutoff, as_of):
         "responsibility_id": key, "responsibility": format(value, ".2f"),
         "collection_id": c["id"], "assignment_id": aid, "order_id": oid, "delivered_at": at.isoformat()}
     return after, {**marker, "seal": digest(marker)}
+
+
+async def post_noncash_delivery_event(db, *, owner, event_id, job_token, clock=None):
+    from operational_new_driver_cash_posting import _post_delivery_event
+    return await _post_delivery_event(db, owner=owner, event_id=event_id, clock=clock,
+        job_token=job_token, noncash=True)

@@ -354,6 +354,15 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         review, assignment, collection, order, event, value = await _evidence(scoped, owner, assignment_id, state, stamp)
         from operational_driver_responsibility import pending_for_review, release_for_approval
         pending_id = pending_for_review(state, event, review, collection)
+        from store_delivery_noncash_post_inbox import JOB as DELIVERY_JOB, EVENTS as DELIVERY_EVENTS
+        from operational_new_driver_noncash_posting import MARKER as DELIVERY_MARKER
+        queued = await scoped[DELIVERY_EVENTS].find({"user_id": owner, "assignment_id": assignment_id,
+            "event_type": "store_delivery_delivered", DELIVERY_JOB: {"$exists": True}}).limit(2).to_list(2)
+        if queued:
+            if (len(queued) != 1 or not pending_id
+                    or queued[0].get(DELIVERY_MARKER, {}).get("responsibility_id") != pending_id
+                    or state["engine"]["obligations"][pending_id]["responsibility_source"]["delivery_event_id"] != queued[0].get("id")):
+                fail("operational_driver_responsibility_pending", "لم يكتمل تسجيل عهدة التسليم؛ أعد المحاولة بعد اكتمال التسجيل", 409)
         receipt = movement = None
         fact = None
         if payload.decision == 'approved':

@@ -221,11 +221,22 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
     No query enumerates historic delivery events. Source marker and financial
     effects commit together, and a failed write never loses the delivery itself.
     """
-    if os.environ.get(FLAG) != "1":
+    return await _post_delivery_event(db, owner=owner, event_id=event_id, clock=clock, job_token=job_token)
+
+
+async def _post_delivery_event(db, *, owner, event_id, clock=None, job_token=None, noncash=False):
+    flag, cutoff_var, marker_key, claim = FLAG, CUTOFF, MARKER, claim_filter
+    if noncash:
+        from store_delivery_noncash_post_inbox import FLAG as flag, CUTOFF as cutoff_var, claim_filter as claim
+        from operational_new_driver_noncash_posting import MARKER as marker_key, project_noncash, verify_marker
+    if os.environ.get(flag) != "1":
         return {"status": "disabled"}
     identity(owner)
     identity(event_id)
-    cutoff = instant(os.environ[CUTOFF])
+    try:
+        cutoff = instant(os.environ[cutoff_var])
+    except (ValueError, KeyError, TypeError, ArithmeticError):
+        return {"status": "held", "reason": "driver_direct_activation_invalid"}
     stamp = clock or now()
 
     async def commit(session):
@@ -237,8 +248,13 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
                                      session=session).to_list(2)
         require(len(events) == 1, "driver_direct_event_missing")
         event = events[0]
+        if noncash:
+            require(job_token is not None and event.get("payment_method") in {None, "card_terminal", "bank_transfer"}
+                    and event.get("event_type") == "store_delivery_delivered"
+                    and isinstance(event.get("operational_noncash_source"), dict),
+                    "driver_noncash_event_invalid")
         if job_token is not None:
-            query = claim_filter(event, job_token, instant(clock or now()))
+            query = claim(event, job_token, instant(clock or now()))
             if not await db[EVENTS].find_one(query, {"_id": 1}, session=session):
                 fail("driver_direct_job_claim_lost", status=503)
         if instant(event["occurred_at"]) < cutoff:
@@ -249,8 +265,11 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
             return {"status": "inactive"}
         await active_gate(scoped, owner, stored)
         before = await logical_state(scoped, owner, stored)
-        previous = event.get(MARKER)
+        previous = event.get(marker_key)
         if previous is not None:
+            if noncash:
+                verify_marker(before, event, previous)
+                return {**previous, "status": "already_posted"}
             require(isinstance(previous, dict) and previous.get("status") == "posted"
                     and previous.get("event_id") == event_id, "driver_direct_marker_conflict")
             rows = before.get("engine", {}).get("obligations", {})
@@ -275,12 +294,22 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
                             {"order_number": {"$in": _values(num)}},
                             {"assignment_id": aid}]}
         data = {}
-        for name in ("store_delivery_assignments", "store_delivery_collections",
-                     "store_delivery_driver_earnings"):
+        names = ("store_delivery_assignments", "store_delivery_collections", "store_delivery_driver_earnings")
+        if noncash:
+            names += ("store_delivery_payment_reviews",)
+        for name in names:
             query = deepcopy(related)
             if name == "store_delivery_assignments":
                 query["$or"].append({"id": aid})
-            if name == "store_delivery_collections":
+            if noncash:
+                binding = event["operational_noncash_source"]
+                if name != "store_delivery_assignments":
+                    field = {"store_delivery_collections": "collection_id",
+                             "store_delivery_driver_earnings": "earning_id",
+                             "store_delivery_payment_reviews": "review_id"}[name]
+                    if binding.get(field) is not None:
+                        query["$or"].append({"id": identity(binding[field])})
+            elif name == "store_delivery_collections":
                 query["$or"].append({"id": event.get("physical_cash_evidence_id")})
             data[name] = await _read(scoped, owner, name, query, {"_id": 0}, 100)
         data["store_delivery_driver_settlements"] = await _read(scoped, owner,
@@ -294,7 +323,8 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
             {"user_id": owner, "assignment_id": aid, "txn_group_id": {"$exists": True, "$ne": None}},
             {"_id": 1}, session=session)
         require(not duplicate, "driver_direct_native_overlap")
-        after, marker = await prepare_in_thread(lambda: project_cash(
+        project = project_noncash if noncash else project_cash
+        after, marker = await prepare_in_thread(lambda: project(
             before, event, sources[0], data, cutoff=cutoff, as_of=stamp))
         # Same serialization token used by native activation, driver review and
         # local delivery capture. Do not change any financial-control fields.
@@ -311,11 +341,11 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token
             fail("driver_direct_revision_changed", status=503)
         marker = {**marker, "event_id": event_id, "revision": after["revision"]}
         event_filter = {"_id": event["_id"], "user_id": owner, "id": event_id,
-                        MARKER: {"$exists": False}}
+                        marker_key: {"$exists": False}}
         if job_token is not None:
-            event_filter.update(claim_filter(event, job_token, instant(clock or now())))
+            event_filter.update(claim(event, job_token, instant(clock or now())))
         changed = await db[EVENTS].update_one(event_filter,
-            {"$set": {MARKER: marker}}, session=session)
+            {"$set": {marker_key: marker}}, session=session)
         if changed.matched_count != 1:
             fail("driver_direct_event_marker_conflict", status=503)
         return marker

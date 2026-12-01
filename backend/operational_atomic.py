@@ -146,7 +146,7 @@ _DRIVER_NONCASH_INSERTS = {
         "bank_account_id", "bank_name_snapshot", "status", "submitted_at"}) | _DRIVER_BANK_IDENTITY_FIELDS,
     "store_delivery_events": (_DRIVER_CASH_INSERTS["store_delivery_events"] - {"operational_cash_job"}) | {
         "order_number", "target_status", "evidence_reference", "evidence_url", "actor_account_user_id",
-        "operational_noncash_source"},
+        "operational_noncash_source", "operational_noncash_job"},
 }
 _DRIVER_NONCASH_SETS = {
     **_DRIVER_CASH_SETS,
@@ -185,6 +185,9 @@ def _valid_noncash_insert(name, doc):
                 or doc["bank_identity_version"] != 1 or doc.get("bank_operational_started_at") is not None):
             return False
     if name == "store_delivery_events":
+        from store_delivery_noncash_post_inbox import JOB, initial_job, enabled
+        if JOB in doc and "operational_noncash_source" not in doc:
+            return False
         if "operational_noncash_source" in doc:
             source = doc["operational_noncash_source"]
             method = doc.get("payment_method")
@@ -199,6 +202,12 @@ def _valid_noncash_insert(name, doc):
                     or not valid_id(source["collection_id"]) or not valid_id(source["earning_id"])
                     or source["collection_id"] == source["earning_id"]):
                 return False
+            if JOB in doc or enabled():
+                try:
+                    if doc.get(JOB) != initial_job(doc["occurred_at"]) or (JOB in doc and doc[JOB] is None):
+                        return False
+                except (KeyError, ValueError, TypeError, OverflowError):
+                    return False
             if method is None:
                 if source["review_id"] is not None:
                     return False

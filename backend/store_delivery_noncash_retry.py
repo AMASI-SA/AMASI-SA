@@ -499,6 +499,8 @@ async def _persist_delivery(scoped, *, owner, actor, driver, assignment, payload
             "$unset": {key: "" for key in _DRIVER_CASH_UNSETS["order_review_workflows"]}})
         if workflow_result.matched_count != 1:
             _conflict("driver_delivery_workflow_changed")
+    from store_delivery_noncash_post_inbox import JOB, initial_job
+    job = initial_job(now)
     await scoped.store_delivery_events.insert_one({"id": str(uuid4()), "user_id": owner,
         "event_type": "store_delivery_delivered", "assignment_id": current["id"], "driver_id": driver["id"],
         "order_id": current["order_id"], "earning_amount": earning["amount"], "collection_amount": requirements["amount"],
@@ -506,7 +508,8 @@ async def _persist_delivery(scoped, *, owner, actor, driver, assignment, payload
         "receipt_reference": receipt or None, "delivery_proof_reference": proof,
         "delivery_proof_url": collection.get("delivery_proof_url"), "salla_status_slug": "delivered", "occurred_at": now,
         "operational_noncash_source": {"version": 1, "collection_id": collection["id"],
-            "earning_id": earning["id"], "review_id": review_id}})
+            "earning_id": earning["id"], "review_id": review_id},
+        **({JOB: job} if job is not None else {})})
     return {**_public(result), "earning_amount": earning["amount"], "collection": requirements,
         "authoritative_outstanding_amount": requirements["amount"]}
 
