@@ -17,7 +17,7 @@ from operational_driver_bank_store import FILES as BANK_FILES, MOVEMENTS as BANK
 EVENTS = 'operational_driver_review_events_v1'
 READS = frozenset({STATES, AUDIT_PAGES, EVENTS, 'users', 'settings', 'mz2_atomic_owners',
     'store_delivery_payment_reviews', 'store_delivery_collections', 'store_delivery_receipts',
-    'store_delivery_assignments', 'unified_orders', 'store_drivers', 'mz2_financial_accounts',
+    'store_delivery_assignments', 'store_delivery_events', 'unified_orders', 'store_drivers', 'mz2_financial_accounts',
     'mz2_opening_facts_v2', 'mz2_daily_movements', 'mz2_daily_movement_files', 'accounting_source_files',
     'mz2_shipping_native_events_v2', 'mz2_courier_delivery_evidence_v1',
     'accounts', 'mz2_operational_bank_accounts', BANK_FILES, BANK_MOVEMENTS})
@@ -122,6 +122,12 @@ class _Collection:
             self.__db.reject()
         if name == 'users':
             valid = isinstance(query.get('id'), str) and bool(query['id'])
+        elif name == 'store_delivery_events':
+            valid = (self.__operation == 'review' and set(query) == {
+                'user_id', 'assignment_id', 'event_type', 'operational_noncash_job'}
+                and query['user_id'] == self.__owner and isinstance(query['assignment_id'], str)
+                and bool(query['assignment_id']) and query['event_type'] == 'store_delivery_delivered'
+                and query['operational_noncash_job'] == {'$exists': True})
         elif name == AUDIT_PAGES:
             valid = (set(query) == {'_id', 'owner_id'} and query['owner_id'] == self.__owner
                      and isinstance(query['_id'], str) and bool(query['_id']))

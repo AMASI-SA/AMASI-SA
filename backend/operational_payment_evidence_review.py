@@ -37,6 +37,7 @@ ALLOWED_REASONS = frozenset({
     "historical_capture_requires_reconciliation",
     "initial_capture_refund_requires_review",
     "initial_capture_partial_requires_review",
+    "partial_native_transaction_proof_required",
     "preexisting_order_financial_effect",
     "already_scanned_order_requires_refresh",
     "settled_provider_requires_review",
