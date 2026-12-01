@@ -2,8 +2,8 @@
 
 A sealed local delivery source is a durable fact, independent of financial
 posting. This writer never changes delivery status, driver responsibility,
-bank/POS approvals or native accounting. It is deliberately not connected to
-the mobile route/worker until exact-source and recovery acceptance are complete.
+bank/POS approvals or native accounting. The separately enabled durable inbox
+passes a claim token; only the new event is eligible for this writer.
 """
 from copy import deepcopy
 from decimal import Decimal
@@ -24,9 +24,7 @@ from operational_financial_activity_runtime import prepare_in_thread
 from operational_shipping_fee_review import DriverEarnings, amount
 from operational_supplier_invoice_preview import SnapshotReads
 
-FLAG = "OPERATIONAL_NEW_DRIVER_CASH_POST_ENABLED"
-CUTOFF = "OPERATIONAL_NEW_DRIVER_CASH_POST_FROM"
-EVENTS = "store_delivery_events"
+from store_delivery_cash_post_inbox import FLAG, CUTOFF, EVENTS, JOB, claim_filter
 MARKER = "operational_cash_posting"
 
 
@@ -217,7 +215,7 @@ def project_cash(state, event, order, data, *, cutoff, as_of):
                    "assignment_id": aid, "order_id": oid, "delivered_at": at.isoformat()}
 
 
-async def post_cash_delivery_event(db, *, owner, event_id, clock=None):
+async def post_cash_delivery_event(db, *, owner, event_id, clock=None, job_token=None):
     """Internal, exact event lookup; transaction with owner and aggregate fences.
 
     No query enumerates historic delivery events. Source marker and financial
@@ -239,6 +237,10 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None):
                                      session=session).to_list(2)
         require(len(events) == 1, "driver_direct_event_missing")
         event = events[0]
+        if job_token is not None:
+            query = claim_filter(event, job_token, instant(clock or now()))
+            if not await db[EVENTS].find_one(query, {"_id": 1}, session=session):
+                fail("driver_direct_job_claim_lost", status=503)
         if instant(event["occurred_at"]) < cutoff:
             return {"status": "outside_period"}
         scoped = SnapshotReads(db, owner, session)
@@ -308,8 +310,12 @@ async def post_cash_delivery_event(db, *, owner, event_id, clock=None):
         if changed.matched_count != 1:
             fail("driver_direct_revision_changed", status=503)
         marker = {**marker, "event_id": event_id, "revision": after["revision"]}
-        changed = await db[EVENTS].update_one({"_id": event["_id"], "user_id": owner, "id": event_id,
-            MARKER: {"$exists": False}}, {"$set": {MARKER: marker}}, session=session)
+        event_filter = {"_id": event["_id"], "user_id": owner, "id": event_id,
+                        MARKER: {"$exists": False}}
+        if job_token is not None:
+            event_filter.update(claim_filter(event, job_token, instant(clock or now())))
+        changed = await db[EVENTS].update_one(event_filter,
+            {"$set": {MARKER: marker}}, session=session)
         if changed.matched_count != 1:
             fail("driver_direct_event_marker_conflict", status=503)
         return marker
