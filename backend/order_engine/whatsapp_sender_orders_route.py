@@ -129,11 +129,13 @@ def make_whatsapp_sender_orders_router(
     source_freshness: Callable[[Any], Awaitable[bool]],
     rate_limit: Callable[[str], bool] | None = None,
     now_fn: Callable[[], int] = lambda: int(time.time()),
+    live_stage_reader: Callable[..., Awaitable[dict[str, Any]]] | None = None,
 ) -> APIRouter:
     if (type(fixed_owner_id) is not str or not fixed_owner_id.strip()
             or not active_keys or not callable(claim_nonce)
             or not callable(sender_order_numbers)
-            or not callable(source_freshness)):
+            or not callable(source_freshness)
+            or (live_stage_reader is not None and not callable(live_stage_reader))):
         raise ValueError("sender_orders_not_configured")
     router=APIRouter(
         prefix="/internal/whatsapp/order-stage",tags=["internal-whatsapp"]
@@ -229,12 +231,23 @@ def make_whatsapp_sender_orders_router(
                 created=order_created.astimezone(RIYADH)
                 if not current-timedelta(days=RECENT_DAYS)<=created<=current:
                     continue
-                if await source_freshness(dto) is not True:
-                    raise ValueError("source_not_fresh")
-                fact=stage_fact(
-                    dto,order_number=order_number,verified_sender=buyer,
-                    source_checked_at=now,now=now,
-                )
+                # Confirm the local buyer before any fallback provider read.
+                # The fresh reader independently corroborates the same buyer.
+                if normalize_saudi_mobile(getattr(getattr(dto, "customer", None), "mobile", None)) != buyer:
+                    raise ValueError("unverified_buyer")
+                try:
+                    if await source_freshness(dto) is not True:
+                        raise StageNotVerified("source_not_fresh")
+                    fact=stage_fact(
+                        dto,order_number=order_number,verified_sender=buyer,
+                        source_checked_at=now,now=now,
+                    )
+                except StageNotVerified:
+                    if live_stage_reader is None:
+                        raise
+                    fact=await live_stage_reader(
+                        dto, order_number=order_number, verified_sender=buyer,
+                    )
                 result.append({
                     "order_number":order_number,
                     "stage":fact["stage"],

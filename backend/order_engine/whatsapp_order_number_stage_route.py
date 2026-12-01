@@ -54,10 +54,12 @@ def make_whatsapp_order_number_stage_router(
     source_freshness: Callable[[Any], Any],
     rate_limit: Callable[[str], bool],
     now_fn: Callable[[], int] = lambda: int(time.time()),
+    live_stage_reader: Callable[..., Any] | None = None,
 ) -> APIRouter:
     if (type(fixed_owner_id) is not str or not fixed_owner_id.strip()
             or not active_keys or not callable(claim_nonce)
-            or not callable(source_freshness) or not callable(rate_limit)):
+            or not callable(source_freshness) or not callable(rate_limit)
+            or (live_stage_reader is not None and not callable(live_stage_reader))):
         raise ValueError("unconfigured_number_stage_reader")
 
     router = APIRouter(
@@ -126,12 +128,17 @@ def make_whatsapp_order_number_stage_router(
         except Exception:
             raise failure(503, "status_unavailable") from None
         try:
-            if await source_freshness(dto) is not True:
-                raise StageNotVerified("status_unavailable")
-            return number_stage_fact(
-                dto, order_number=data["order_number"],
-                source_checked_at=now, now=now,
-            )
+            try:
+                if await source_freshness(dto) is not True:
+                    raise StageNotVerified("status_unavailable")
+                return number_stage_fact(
+                    dto, order_number=data["order_number"],
+                    source_checked_at=now, now=now,
+                )
+            except StageNotVerified:
+                if live_stage_reader is None:
+                    raise
+                return await live_stage_reader(dto, order_number=data["order_number"])
         except Exception:
             raise failure(503, "status_unavailable") from None
 
