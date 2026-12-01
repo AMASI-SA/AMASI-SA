@@ -311,7 +311,15 @@ async def _post_delivery_event(db, *, owner, event_id, clock=None, job_token=Non
                         query["$or"].append({"id": identity(binding[field])})
             elif name == "store_delivery_collections":
                 query["$or"].append({"id": event.get("physical_cash_evidence_id")})
-            data[name] = await _read(scoped, owner, name, query, {"_id": 0}, 100)
+            if noncash and name == "store_delivery_payment_reviews":
+                # Do not broaden the unrelated supplier snapshot capability.
+                records = await db[name].find({"user_id": owner, **query}, {"_id": 0},
+                    session=session).limit(101).to_list(101)
+                require(len(records) <= 100 and all(row.get("user_id") == owner for row in records),
+                        "driver_noncash_review_scope_invalid")
+                data[name] = records
+            else:
+                data[name] = await _read(scoped, owner, name, query, {"_id": 0}, 100)
         data["store_delivery_driver_settlements"] = await _read(scoped, owner,
             "store_delivery_driver_settlements", {"driver_id": driver}, {"_id": 0}, 2000)
         data["mz2_shipping_setup_v2"] = await _read(scoped, owner,

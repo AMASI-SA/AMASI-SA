@@ -240,7 +240,7 @@ jobs:
               ('test_operational_balance_driver_cash_inbox', 8),
               ('test_operational_balance_provider_forecast_direct', 13),
               ('test_operational_balance_native_partial_direct', 12),
-              ('test_operational_balance_driver_responsibility', 15),
+              ('test_operational_balance_driver_responsibility', 25),
               ('test_operational_completed_shipping_expansion', 10),
               ('test_operational_completed_shipping_integration', 16),
               ('test_operational_completed_shipping_preview_lifetime', 1),

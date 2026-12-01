@@ -182,3 +182,162 @@ def test_noncash_source_allowlist_accepts_only_bound_delivery(method, review_id)
     wrong = None if review_id else "unexpected-review"
     assert not _valid_noncash_insert("store_delivery_events", {**event,
         "operational_noncash_source": {**event["operational_noncash_source"], "review_id": wrong}})
+
+
+import store_delivery_noncash_post_inbox as noncash_inbox
+import operational_new_driver_noncash_posting as noncash_writer
+from test_operational_balance_driver_direct_cash import seed as seed_cash, META
+from test_operational_balance_delivery_cutover import DELIVERED
+from operational_balance_sources import instant
+from operational_balance_engine import reconcile
+
+
+def noncash_enabled(monkeypatch):
+    monkeypatch.setenv(noncash_inbox.FLAG, "1")
+    monkeypatch.setenv(noncash_inbox.INBOX_FLAG, "1")
+    monkeypatch.setenv(noncash_inbox.CUTOFF, START)
+
+
+async def queued_noncash(db, method):
+    original = await seed_cash(db)
+    value = 0 if method is None else 200
+    collection = await db.store_delivery_collections.find_one({"user_id": "owner"})
+    aid = collection["assignment_id"]
+    common = {"user_id": "owner", "assignment_id": aid, "order_id": "100",
+        "order_number": "10", "driver_id": "driver"}
+    receipt = "synthetic-receipt" if method else None
+    await db.store_delivery_collections.update_one({"_id": collection["_id"]},
+        {"$set": {"amount": value, "cod_custody_amount": 0, "payment_method": method,
+            "receipt_reference": receipt, "delivery_proof_reference": "synthetic-proof"},
+         "$unset": {"physical_cash_evidence": ""}})
+    await db.store_delivery_assignments.update_one({"id": aid, "user_id": "owner"},
+        {"$set": {"collection_amount": value, "collection_method": method,
+            "delivery_proof_reference": "synthetic-proof"}})
+    if method:
+        await db.store_delivery_payment_reviews.insert_one({**common, "id": "review", "amount": value,
+            "payment_method": method, "receipt_reference": receipt, "status": "pending", "submitted_at": DELIVERED})
+    else:
+        await db.unified_orders.update_one({"user_id": "owner"}, {"$set": {
+            "raw_by_source.salla_direct.payment_method": "mada", "raw_by_source.salla_direct.payment.method": "mada",
+            "raw_by_source.salla_direct.paid_amount": "300", "raw_by_source.salla_direct.remaining_amount": "0"}})
+    await db.store_delivery_events.update_one({"id": "delivery-event", "user_id": "owner"},
+        {"$set": {"payment_method": method, "collection_amount": value,
+            "amount_source": "unified_orders.remaining_amount", "receipt_reference": receipt,
+            "delivery_proof_reference": "synthetic-proof",
+            "operational_noncash_source": {"version": 1, "collection_id": collection["id"],
+                "earning_id": "earning", "review_id": "review" if method else None},
+            noncash_inbox.JOB: noncash_inbox.initial_job(DELIVERED)},
+         "$unset": {"physical_cash_evidence_id": ""}})
+    return original, aid
+
+
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal", None])
+def test_queued_noncash_fee_and_responsibility_only(monkeypatch, method):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        original, aid = await queued_noncash(db, method)
+        await noncash_inbox.ensure_indexes(db)
+        counts = await noncash_inbox.run_once(db, clock=lambda: instant(NOW))
+        event = await db.store_delivery_events.find_one({"id": "delivery-event"})
+        assert counts["done"] == 1, event
+        saved = await read(db, "owner")
+        assert saved["revision"] == original["revision"] + 1
+        assert saved["engine"]["obligations"]["shipping:100:base_shipping"]["confirmed"] == "20.00"
+        key = "driver-review-responsibility:" + aid
+        if method:
+            assert saved["engine"]["obligations"][key]["confirmed"] == "200.00"
+        else:
+            assert key not in saved["engine"]["obligations"]
+        assert saved["engine"]["obligations"].get("cod:100", {}).get("confirmed", "0.00") == "0.00"
+        assert saved["movements"] == original["movements"] and saved["openings"] == original["openings"]
+        assert saved["engine"]["facts"]["unrelated"] == original["engine"]["facts"]["unrelated"]
+        assert event[noncash_writer.MARKER]["responsibility_id"] == (key if method else None)
+        assert (await noncash_inbox.run_once(db, clock=lambda: instant(NOW)))["claimed"] == 0
+        assert await read(db, "owner") == saved
+    run(scenario)
+
+
+def test_disabled_noncash_queue_has_no_effect(monkeypatch):
+    monkeypatch.delenv(noncash_inbox.FLAG, raising=False)
+    assert noncash_inbox.initial_job(DELIVERED) is None
+    async def scenario(db):
+        assert (await noncash_inbox.run_once(db))["claimed"] == 0
+    run(scenario)
+
+
+@pytest.mark.parametrize("mode", ["tampered_collection", "old_event", "native_overlap", "duplicate_review"])
+def test_noncash_event_holds_without_financial_change(monkeypatch, mode):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        original, aid = await queued_noncash(db, "card_terminal")
+        if mode == "tampered_collection":
+            await db.store_delivery_collections.update_one({"assignment_id": aid}, {"$set": {"id": "another"}})
+        elif mode == "old_event":
+            monkeypatch.setenv(noncash_inbox.CUTOFF, NOW)
+        elif mode == "native_overlap":
+            await db.mz2_shipping_native_events_v2.insert_one({"user_id": "owner", "kind": "fee", "order_number": "10"})
+        else:
+            row = await db.store_delivery_payment_reviews.find_one({"assignment_id": aid}, {"_id": 0})
+            await db.store_delivery_payment_reviews.insert_one({**row, "id": "another-review"})
+        await noncash_inbox.ensure_indexes(db)
+        counts = await noncash_inbox.run_once(db, clock=lambda: instant(NOW))
+        event = await db.store_delivery_events.find_one({"id": "delivery-event"})
+        assert counts["held"] == 1 and noncash_writer.MARKER not in event
+        assert await read(db, "owner") == original
+    run(scenario)
+
+
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
+def test_queued_review_cannot_overtake_responsibility_and_approval_releases_it(monkeypatch, method):
+    noncash_enabled(monkeypatch)
+    async def scenario(db):
+        aid, payload = await seed(db, method)
+        await db.unified_orders.update_one({"user_id": "owner", "order_number": "1"},
+            {"$set": {"raw_by_source.salla_direct.created_at": "2026-10-06T09:00:00+00:00",
+                "raw_by_source.salla_direct.paid_amount": "100.00"}})
+        await db.store_delivery_assignments.update_one({"user_id": "owner", "id": aid},
+            {"$set": {**META, "delivery_fee_snapshot": 20, "collection_amount": 200,
+                "collection_method": method, "delivery_proof_reference": "proof"}})
+        await db.store_delivery_collections.update_one({"user_id": "owner", "assignment_id": aid},
+            {"$set": {**META, "delivery_proof_reference": "proof"}})
+        review = await db.store_delivery_payment_reviews.find_one({"user_id": "owner", "assignment_id": aid})
+        collection = await db.store_delivery_collections.find_one({"user_id": "owner", "assignment_id": aid})
+        order_id = collection["order_id"]
+        delivered_at = collection["collected_at"]
+        await db.store_delivery_driver_earnings.insert_one({**META, "user_id": "owner", "id": "earning-new",
+            "assignment_id": aid, "driver_id": "driver", "order_id": order_id, "order_number": "1",
+            "amount": 20, "earned_at": delivered_at, "status": "due"})
+        before = await read(db, "owner")
+        # Replace only the synthetic fixture's unrelated manually seeded fee.
+        before["engine"]["obligations"].pop("shipping:order-1")
+        await db[STATES].replace_one({"_id": "owner", "owner_id": "owner"}, before)
+        await db.store_delivery_events.insert_one({"id": "new-noncash-event", "user_id": "owner",
+            "event_type": "store_delivery_delivered", "assignment_id": aid, "driver_id": "driver",
+            "order_id": order_id, "payment_method": method, "earning_amount": 20, "collection_amount": 200,
+            "amount_source": "unified_orders.remaining_amount", "delivery_proof_reference": "proof",
+            "receipt_reference": collection["receipt_reference"], "occurred_at": delivered_at,
+            "operational_noncash_source": {"version": 1, "collection_id": collection["id"],
+                "earning_id": "earning-new", "review_id": review["id"]},
+            noncash_inbox.JOB: noncash_inbox.initial_job(delivered_at)})
+        with pytest.raises(HTTPException) as error:
+            await service.review_payment(db, owner="owner", actor="owner", assignment_id=aid,
+                payload=payload, clock=NOW)
+        assert error.value.detail["code"] == "operational_driver_responsibility_pending"
+        assert await read(db, "owner") == before
+        await noncash_inbox.ensure_indexes(db)
+        counts = await noncash_inbox.run_once(db, clock=lambda: instant(NOW))
+        event = await db.store_delivery_events.find_one({"id": "new-noncash-event"})
+        assert counts["done"] == 1, event
+        recorded = await read(db, "owner")
+        assert driver(recorded)["pending_noncash_receivable"] == "200.00"
+        assert driver(recorded)["outstanding_payable"] == "20.00"
+        result = await service.review_payment(db, owner="owner", actor="owner", assignment_id=aid,
+            payload=payload, clock=NOW)
+        saved = await read(db, "owner")
+        assert driver(saved)["pending_noncash_receivable"] == "0.00"
+        assert driver(saved)["outstanding_payable"] == "20.00"
+        assert await service.review_payment(db, owner="owner", actor="owner", assignment_id=aid,
+            payload=payload, clock=NOW) == result
+        noncash_writer.verify_marker(saved, event, event[noncash_writer.MARKER])
+        assert await read(db, "owner") == saved
+    run(scenario)
