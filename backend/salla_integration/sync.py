@@ -959,6 +959,10 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
     if start.tzinfo is None or end.tzinfo is None or end - start != timedelta(hours=24):
         raise ValueError("scheduled refresh requires an aware 24-hour window")
     start, end = start.astimezone(timezone.utc), end.astimezone(timezone.utc)
+    if scheduled_progress is not None and (scheduled_progress.db is not db
+            or scheduled_progress.owner != user_id or scheduled_progress.start != start
+            or scheduled_progress.end != end):
+        raise ValueError("scheduled_progress_scope_invalid")
     log_id = log_id or await create_sync_log(db, user_id, "orders")
     limit = 500
     counts = dict(created=0, updated=0, unchanged=0, skipped=0, missing_existing=0,
@@ -978,7 +982,7 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
             # never claim zero technical incompleteness with unresolved work.
             counts["incomplete_count"] = max(counts["incomplete_count"], counts["resume_pending_count"])
 
-    async def consume(rows, expected_reference=None):
+    async def consume(rows, expected_reference=None, prior_receipt=None):
         nonlocal limited
         for source_row in rows:
             if governor.peek()[0] in {"blocked", "cancel"}:
@@ -997,8 +1001,10 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                     return
                 seen.add(identity)
                 references.add(reference)
+                discovery_row = source_row
                 if scheduled_progress is not None:
-                    if await scheduled_progress.match(reference, identity, _scheduled_order_changed_at(source_row)):
+                    if await scheduled_progress.match(reference, identity, _scheduled_order_changed_at(source_row),
+                                                      discovery_row, prior_receipt=prior_receipt):
                         counts["resumed_count"] += 1
                         continue
                     await scheduled_progress.admit(reference, identity)
@@ -1056,7 +1062,7 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                 completion = await _complete_status_snapshot(db, user_id, reference, result)
                 counts["unchanged" if result.get("unchanged") else "updated"] += 1
                 if scheduled_progress is not None and not pending_component:
-                    await scheduled_progress.complete(reference, identity, result, completion)
+                    await scheduled_progress.complete(reference, identity, result, completion, discovery_row)
                 await asyncio.sleep(0.25)
             except ProgressLimit:
                 limited = True
@@ -1119,13 +1125,11 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                 break
             if governor.peek()[0] in {"blocked", "cancel"}:
                 raise ResourcePressure("resource_pressure")
+            prior_receipt = None
             if scheduled_progress is not None:
-                resumed_identity = await scheduled_progress.match(reference)
-                if resumed_identity is not None and resumed_identity not in seen:
-                    seen.add(resumed_identity)
-                    references.add(reference)
-                    counts["resumed_count"] += 1
-                    continue
+                # Rediscover even a completed reference with the cheap provider
+                # list lookup; do not suppress newly observed contradictory rows.
+                prior_receipt = scheduled_progress.saved_for(reference)
                 try:
                     await scheduled_progress.admit(reference)
                 except ProgressLimit:
@@ -1138,7 +1142,7 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
             if not isinstance(rows, list) or len(rows) != 1:
                 counts["incomplete_count"] += 1
                 continue
-            await consume(rows, expected_reference=reference)
+            await consume(rows, expected_reference=reference, prior_receipt=prior_receipt)
             await asyncio.sleep(0.25)
         include_pending()
         result = {"log_id": log_id, **counts, "truncated": limited or not exhausted,

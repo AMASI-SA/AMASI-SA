@@ -626,8 +626,8 @@ async def resume_db(request):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("changed", [False, True])
-async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(resume_db, monkeypatch, changed):
+@pytest.mark.parametrize("case", ["same", "revision", "provider_row", "targeted"])
+async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(resume_db, monkeypatch, case):
     from fulfillment_v2_routes import component_provider_version
     from salla_integration import paid_sar_sync
     from salla_integration.scheduled_order_progress import FIELD
@@ -645,10 +645,11 @@ async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(res
         assert owner == "owner" and method == "GET" and path == "/orders"
         if "reference_id" in kwargs["params"]:
             targeted.append(kwargs["params"]["reference_id"])
-            assert kwargs["params"]["reference_id"] == "two"
-            return {"data": [rows[1]]}
-        return {"data": rows[:1] if second_attempt else rows,
-                "pagination": {"currentPage": 1, "totalPages": 1}}
+            reference = kwargs["params"]["reference_id"]
+            return {"data": [row for row in rows if row["reference_id"] == reference]}
+        page_rows = rows if not second_attempt else ([] if case == "targeted" else rows[:1])
+        return {"data": page_rows,
+                "pagination": {"currentPage": 1, "totalPages": int(bool(page_rows))}}
 
     async def detail(db_, owner, identity, reference):
         nonlocal interrupted
@@ -688,9 +689,12 @@ async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(res
     assert len(first[FIELD]["receipts"]) == len(first[FIELD]["pending"]) == 1
     assert first["last_result"]["resume_pending_count"] == 1
     assert "last_success_at" not in first
-    if changed:
+    if case == "revision":
         await db.unified_orders.update_one({"user_id": "owner", "order_number": "one"},
             {"$inc": {"g47_salla_snapshot.revision": 1}})
+    if case == "provider_row":
+        rows[0]["status"] = {"slug": "in_progress"}
+    changed = case in {"revision", "provider_row"}
     second_attempt = True
     assert await scheduled.run_due(db, "owner", now=NOW + timedelta(minutes=15))
     second = await db[scheduled.STATE].find_one({"_id": "owner"})
@@ -699,7 +703,8 @@ async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(res
     assert second["last_result"]["resume_pending_count"] == 0
     assert second["last_result"]["resumed_count"] == (0 if changed else 1)
     assert detail_reads.count("1") == (2 if changed else 1)
-    assert detail_reads.count("2") == 2 and targeted == ["two"]
+    assert detail_reads.count("2") == 2
+    assert targeted == (["two", "one"] if case == "targeted" else ["two"])
     assert writes.count("one") == (2 if changed else 1) and writes.count("two") == 1
     assert len(second[FIELD]["receipts"]) == 2 and not second[FIELD]["pending"]
     assert "last_success_at" not in second
