@@ -70,6 +70,9 @@ def validated_review_facts(state):
         else:
             ok = False
         if ok:
+            from operational_driver_responsibility import approval_release_valid
+            ok = approval_release_valid(state, row)
+        if ok:
             valid.append(deepcopy(row))
         else:
             issues.append({'code': 'operational_driver_review_effect_conflict', 'source_id': identity,

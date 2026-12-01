@@ -275,6 +275,8 @@ async def options(db, *, owner, actor, assignment_id, clock=None, authorize_revi
     from fastapi import HTTPException
     try:
         review, _, collection, _, event, value = await _evidence(db, owner, assignment_id, state, stamp)
+        from operational_driver_responsibility import pending_for_review
+        pending_for_review(state, event, review, collection)
         can_reject = True
         await _receipt(db, owner, review, collection, event, state, stamp)
         # Permission to read a receipt does not grant its bank statement. The
@@ -350,6 +352,8 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         state = deepcopy(before_logical if PAGED in original_state else unpack_financial_snapshot(original_state))
         original_revision = state['revision']
         review, assignment, collection, order, event, value = await _evidence(scoped, owner, assignment_id, state, stamp)
+        from operational_driver_responsibility import pending_for_review, release_for_approval
+        pending_id = pending_for_review(state, event, review, collection)
         receipt = movement = None
         fact = None
         if payload.decision == 'approved':
@@ -436,6 +440,7 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
                     'party_id': target, 'name': name, 'currency': 'SAR', 'direction': 'receivable',
                     'expected': '0.00', 'confirmed': value, 'business_date': instant(stamp).astimezone(RIYADH).date().isoformat(),
                     'order_id': event['order_id'], 'order_number': event['order_number'], 'driver_review_event_id': key}
+            release_for_approval(state, pending_id, fact)
             fact['seal'] = digest(fact)
             state.setdefault(FACTS, {})[key] = fact
         confirmed = payload.decision == 'approved'
