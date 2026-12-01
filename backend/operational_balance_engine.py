@@ -840,6 +840,29 @@ def reconcile(state, sources, as_of):
                             and (key == service_key or key.startswith(service_key + ":"))) or key == "cod:" + oid:
                         obligations[key] = {**obligation, "expected": "0.00"}
             provider_date_held = False
+            if not delivery_only and (order.get("payment") or {}).get("verified_installment_proof") is not None:
+                from operational_payment_installment_posting import (
+                    enabled as installments_enabled, cutoff as installments_cutoff, apply_patch, InstallmentHold,
+                )
+                proof = order["payment"]["verified_installment_proof"]
+                try:
+                    if (not installments_enabled() or proof.get("order_id") != oid
+                            or proof.get("order_number") != order.get("order_number")
+                            or proof.get("currency") != currency
+                            or instant(proof["order_created_at"]) != created
+                            or proof.get("provider") != order["payment"].get("provider")
+                            or proof.get("plan_id") != order["payment"].get("plan_id")
+                            or proof.get("payment_method") != order["payment"].get("payment_method")):
+                        raise InstallmentHold("provider_installment_source_scope_conflict")
+                    posted = apply_patch(result, proof, activation=installments_cutoff(), as_of=now.isoformat())
+                    for capture in proof["captures"]:
+                        reference_owners.setdefault(capture["id"], set()).add(oid)
+                    versions[oid] = updated.isoformat()
+                except (InstallmentHold, ValueError, TypeError, KeyError, ArithmeticError) as exc:
+                    issue(str(exc) if isinstance(exc, InstallmentHold) else "provider_installment_native_proof_required",
+                          "provider:" + oid, provider=order["payment"].get("provider"))
+                # Never fall through to a duplicate split/page/aggregate writer.
+                continue
             if (not delivery_only and statement_context is not None
                     and apply_statement_payment(result, order, now, put, issue, statement_context)):
                 versions[oid] = updated.isoformat()

@@ -1778,9 +1778,16 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
                 wallet = wallet_observation(raw, order['currency'])
                 if wallet is not None:
                     order['statement_wallet'] = wallet
-                normalized_payment, payment_issues = normalize_operational_payment(
-                    raw, order['currency'], total, created, now, owner=owner, order_number=order_number,
-                    provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True)
+                from operational_payment_installment_posting import candidate_payment
+                installment = candidate_payment(operational_state, source, raw,
+                    txn_by_order.get(order_number, []), owner=owner, order_id=identity,
+                    order_number=order_number, as_of=now.isoformat()) if order['currency'] == 'SAR' else None
+                if installment is not None:
+                    normalized_payment, payment_issues = installment
+                else:
+                    normalized_payment, payment_issues = normalize_operational_payment(
+                        raw, order['currency'], total, created, now, owner=owner, order_number=order_number,
+                        provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True)
                 if identity in statement_refund_index:
                     order['statement_refund_observation'] = statement_refund_observation(operational_state, raw,
                         owner=owner, order_id=identity, order_number=order_number,
