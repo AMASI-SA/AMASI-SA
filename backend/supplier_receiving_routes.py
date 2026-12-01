@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import uuid
 import asyncio
+import hashlib
+import logging
+import re
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any, Callable
@@ -80,6 +83,23 @@ from supplier_invoice_history import register_invoice_history_routes
 from supplier_invoice_history import register_invoice_history_routes
 from supplier_invoice_integrity import CONTRACT as INVOICE_INTEGRITY_CONTRACT, require as require_invoice_integrity, verify_persisted_supplier_invoice
 from tz_utils import riyadh_now_aware
+
+def _log_supplier_close_failure(exc: Exception, session_id: str, supplier_id: Any) -> None:
+    """Bounded diagnostic only; never log invoice contents, credentials or raw DB errors."""
+    detail = exc.detail if isinstance(exc, HTTPException) else None
+    code = detail.get("code") if isinstance(detail, dict) else None
+    if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,128}", code):
+        code = "supplier_receiving_accounting_transaction_failed"
+    status = exc.status_code if isinstance(exc, HTTPException) else 503
+    session_tag = hashlib.sha256(str(session_id).encode()).hexdigest()[:12]
+    supplier_tag = hashlib.sha256(str(supplier_id or "").encode()).hexdigest()[:12]
+    db_code = getattr(exc, "code", None)
+    db_code = db_code if type(db_code) is int else None
+    logging.getLogger(__name__).warning(
+        "supplier_invoice_close_failure status=%s code=%s session_tag=%s supplier_tag=%s exception=%s db_code=%s",
+        status, code, session_tag, supplier_tag, type(exc).__name__, db_code,
+    )
+
 
 SUPPLIERS = MEZAN_SUPPLIERS_V2
 SESSIONS = "mezan_supplier_receiving_sessions_v1"
@@ -6802,9 +6822,11 @@ def make_supplier_receiving_router(
             else:
                 async with await mongo_client.start_session() as mongo_session:
                     result = await mongo_session.with_transaction(finalize)
-        except HTTPException:
+        except HTTPException as exc:
+            _log_supplier_close_failure(exc, session_id, session.get("supplier_id"))
             raise
         except Exception as exc:
+            _log_supplier_close_failure(exc, session_id, session.get("supplier_id"))
             raise HTTPException(
                 status_code=503,
                 detail={
