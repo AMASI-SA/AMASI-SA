@@ -1,0 +1,92 @@
+name: WA 2249 isolated official intent blob staging
+on:
+  push:
+    branches: [ops/wa-2249-stage-official-intent-20261201]
+    paths: [.github/workflows/wa-2249-stage-official-intent.yml]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  verify-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    env:
+      SOURCE_A: 70e3651f6b2f1eb7495803dac3093aeaf701b447
+      BASE_J: b1a56c4139d9932b2d22850709705f5e103baa9a
+      EXPECTED_BLOB: 8e01dcbfbed9cb628dd93b9190d5365e1a2fa978
+      EXPECTED_JSON_SHA256: 45529b2a72ec579677cb9c4ce2892c21a526301f1a63b93ed9e6c490123edd93
+      EXPECTED_ZIP_SHA256: 77660fbe09284fb507ac4038a509ebf65ea38b487d35711d993c7ed5866869c3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70e3651f6b2f1eb7495803dac3093aeaf701b447
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate exact source and artifact with official loader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "AMASI-SA/AMASI-SA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_A"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/hotfix/prod-snap-meta-final" --jq .object.sha)" = "$BASE_J"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/2249" > "$RUNNER_TEMP/pr2249.json"
+          python - "$RUNNER_TEMP/pr2249.json" <<'PY'
+          import json, os, sys
+          p = json.load(open(sys.argv[1]))
+          assert p["draft"] and p["state"] == "open" and not p["merged"]
+          assert p["head"]["sha"] == os.environ["SOURCE_A"]
+          assert p["base"]["sha"] == os.environ["BASE_J"]
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46693865475" > "$RUNNER_TEMP/readiness2249.json"
+          python - "$RUNNER_TEMP/readiness2249.json" <<'PY'
+          import json, os, sys
+          r = json.load(open(sys.argv[1]))
+          assert r["head_sha"] == os.environ["SOURCE_A"] and r["conclusion"] == "success"
+          assert r["name"] == "Mezan Release Readiness"
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15512851809/zip" > "$RUNNER_TEMP/wa2249-intent.zip"
+          printf '%s  %s\n' "$EXPECTED_ZIP_SHA256" "$RUNNER_TEMP/wa2249-intent.zip" | sha256sum -c -
+          PYTHONPATH=backend:. python -B - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          from scripts.emergent_deployment_adapter import load_candidate_release_intent
+          root = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          path = root / "wa2249-intent.json"
+          with zipfile.ZipFile(root / "wa2249-intent.zip") as z:
+              assert z.namelist() == ["release-intent-v5.json"]
+              raw = z.read("release-intent-v5.json")
+          assert len(raw) == 1602727
+          assert hashlib.sha256(raw).hexdigest() == os.environ["EXPECTED_JSON_SHA256"]
+          assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == os.environ["EXPECTED_BLOB"]
+          path.write_bytes(raw)
+          p = load_candidate_release_intent(path, source_git_sha=os.environ["SOURCE_A"], source_base_git_sha=os.environ["BASE_J"])
+          assert p["schema_version"] == 2 and p["protocol_version"] == 5
+          assert p["runtime_identity"]["release_id"] == "rg5-a18807f3cd72a43942a6ead627629134fc325fd7b6579c171e4058b33c96ecfb"
+          print("OFFICIAL_CANDIDATE_LOADER_PASS")
+          PY
+      - name: Stage verified Git blob only without any ref or deployment mutation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/hotfix/prod-snap-meta-final" --jq .object.sha)" = "$BASE_J"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/2249" --jq .head.sha)" = "$SOURCE_A"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/2249" --jq .draft)" = true
+          test "$(git hash-object "$RUNNER_TEMP/wa2249-intent.json")" = "$EXPECTED_BLOB"
+          python -B - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          raw = (root / "wa2249-intent.json").read_bytes()
+          (root / "wa2249-blob-request.json").write_text(json.dumps({"encoding":"base64","content":base64.b64encode(raw).decode("ascii")}))
+          PY
+          got="$(gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input "$RUNNER_TEMP/wa2249-blob-request.json" --jq .sha)"
+          test "$got" = "$EXPECTED_BLOB"
+          test "$(git status --porcelain)" = ""
+          printf 'OFFICIAL_BLOB_STAGED %s\n' "$got"
