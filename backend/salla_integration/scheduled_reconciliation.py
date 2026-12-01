@@ -153,6 +153,7 @@ async def run_due(db, user_id, *, now=None, catalogue=False):
             'pending_window': {'start': start, 'end': end, 'slot': window_slot},
         }})
         selector = {'_id': state_id, 'lease_token': token, 'attempt_slot': window_slot}
+        result = None
         try:
             work_at = aware(now or now_utc())
             timeout = min(RUN_TIMEOUT_SECONDS, (deadline - work_at).total_seconds())
@@ -167,10 +168,19 @@ async def run_due(db, user_id, *, now=None, catalogue=False):
                                or result.get('coverage_complete') is False)
                 await finish_sync_log(db, log_id, 'partial' if partial else 'completed', extra=result)
             else:
+                from .scheduled_order_progress import FIELD, start_progress
+                progress = await start_progress(db, user_id, selector, state.get(FIELD),
+                                                window_slot, start, end)
+                # Preserve the same fixed daily deadline after loading progress.
+                work_at = aware(now or now_utc())
+                timeout = min(RUN_TIMEOUT_SECONDS, (deadline - work_at).total_seconds())
+                if timeout <= 0:
+                    raise TimeoutError('daily_cycle_expired')
                 result = await asyncio.wait_for(run_orders_sync(
                     db, user_id, log_id=log_id, refresh_window=(start, end),
-                    existing_only=True), timeout)
-            if (result.get('errors_count') or result.get('truncated')) and result.get('retryable', True):
+                    existing_only=True, scheduled_progress=progress), timeout)
+            if (result.get('errors_count') or result.get('truncated')
+                    or (not catalogue and result.get('incomplete_count'))) and result.get('retryable', True):
                 raise RuntimeError('incomplete_reconciliation')
             partial = bool(result.get('errors_count') or result.get('truncated') or result.get('incomplete_count')
                            or result.get('coverage_complete') is False)
@@ -191,6 +201,31 @@ async def run_due(db, user_id, *, now=None, catalogue=False):
                                   extra={'last_error': type(exc).__name__})
             values = {'status': 'interrupted' if isinstance(exc, asyncio.CancelledError) else 'failed',
                       'last_error_type': type(exc).__name__}
+            if not catalogue:
+                # Bind diagnostics to THIS attempt, never old last_result.
+                # An interruption cannot establish completed source coverage.
+                counter_names = ('created', 'updated', 'unchanged', 'skipped', 'missing_existing',
+                                 'incomplete_count', 'errors_count', 'pages_fetched', 'targeted_lookups',
+                                 'details_fetched', 'source_clock_missing_count',
+                                 'details_budget_exhausted_count', 'pending_component_count',
+                                 'resumed_count', 'resume_pending_count')
+                try:
+                    latest = result if isinstance(result, dict) else await db.salla_sync_logs.find_one(
+                        {'id': log_id, 'user_id': user_id, 'kind': 'orders'},
+                        {'_id': 0, **{key: 1 for key in counter_names}, 'truncated': 1,
+                         'coverage_reason': 1, 'discovery': 1}) or {}
+                except Exception:
+                    latest = {}
+                values['last_result'] = {
+                    **{key: latest[key] for key in counter_names
+                       if type(latest.get(key)) is int and 0 <= latest[key] <= 1000000},
+                    'coverage_complete': False,
+                    'truncated': latest.get('truncated') if type(latest.get('truncated')) is bool else None,
+                }
+                if latest.get('coverage_reason') == 'provider_modified_since_filter_unavailable':
+                    values['last_result']['coverage_reason'] = latest['coverage_reason']
+                if latest.get('discovery') == 'recent_creations_and_verified_local_source_activity':
+                    values['last_result']['discovery'] = latest['discovery']
             update = {'$set': values, '$unset': {'lease_token': ''}}
             if retryable:
                 values['retry_at'] = retry

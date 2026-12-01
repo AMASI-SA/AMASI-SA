@@ -92,6 +92,26 @@ def test_approved_close_posting_and_service_linkage_are_unchanged():
             assert segment.count(verified_invoice + bridge_hook + direct_hook + "            return {") == 1
             segment = segment.replace(direct_hook, "", 1)
             segment = segment.replace(bridge_hook, "", 1)
+            # P0 diagnostics add only two safe logging calls on the pre-existing
+            # exception paths. Preserve the original rollback and response.
+            diagnostic = '''        except HTTPException as exc:
+            _log_supplier_close_failure(exc, session_id, session.get("supplier_id"))
+            raise
+        except Exception as exc:
+            _log_supplier_close_failure(exc, session_id, session.get("supplier_id"))
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "code": "supplier_receiving_accounting_transaction_failed",'''
+            prior = '''        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "code": "supplier_receiving_accounting_transaction_failed",'''
+            assert segment.count(diagnostic) == 1
+            segment = segment.replace(diagnostic, prior, 1)
         actual[node.name] = hashlib.sha256(segment.encode()).hexdigest()
     assert actual==FUNCTION_HASHES
     for path,expected in FILE_HASHES.items():
