@@ -18,6 +18,7 @@ from operational_payment_direct_provider import (
 )
 
 POST_FLAG = "OPERATIONAL_PAYMENT_DIRECT_POST_ENABLED"
+FORECAST_FLAG = "OPERATIONAL_PAYMENT_ZERO_FORECAST_POST_ENABLED"
 MAX_SOURCE_AGE = timedelta(hours=3)
 
 
@@ -103,7 +104,8 @@ async def post_first_salla_capture(db, owner, merchant_id, order_id, order_numbe
         try:
             result = apply_first_provider_capture(
                 state, order_id=order_id, order_number=order_number,
-                normalized=normalized, as_of=stamp)
+                normalized=normalized, as_of=stamp,
+                allow_zero_forecast=os.environ.get(FORECAST_FLAG) == "1")
         except InitialCaptureHold as exc:
             reason = str(exc)
             # A permanent financial-history or fee-policy hold is not a
