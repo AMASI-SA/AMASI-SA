@@ -1,6 +1,8 @@
 """Isolated Mongo parity, bounded concurrency and fail-closed paged reads."""
 import asyncio
 from datetime import datetime, timezone
+import os
+from urllib.parse import urlsplit
 
 from bson import BSON, Decimal128, Int64
 from fastapi import HTTPException
@@ -11,8 +13,26 @@ import operational_balance_archive as archive
 import operational_balance_store as store
 import operational_demand_refresh as demand
 import operational_state_pages as pages
-from demand_read_mongo_fixture import read_db, read_mongo_uri
+from demand_read_mongo_fixture import read_db, read_mongo_uri as demand_read_mongo_uri
 from test_operational_balance_demand_refresh import Request
+
+
+@pytest.fixture(scope="session")
+def read_mongo_uri(tmp_path_factory, request):
+    # The stock gate also runs this file but advertises its owned replica
+    # via the MZ2/operational names instead of the demand-read name.
+    if not (os.environ.get("DEMAND_READ_TEST_MONGO_URI") or os.environ.get("DEMAND_READ_TEST_MONGOD")):
+        supplied = {os.environ[name] for name in ("OPERATIONAL_TEST_MONGO_URI", "MZ2_TEST_MONGO_URI")
+                    if os.environ.get(name)}
+        if supplied:
+            assert len(supplied) == 1, "Conflicting isolated Mongo capabilities"
+            uri = supplied.pop()
+            parsed = urlsplit(uri)
+            assert parsed.scheme == "mongodb" and parsed.hostname == "127.0.0.1" and parsed.port
+            assert parsed.username is None and parsed.password is None and parsed.path in ("", "/")
+            yield uri
+            return
+    yield from demand_read_mongo_uri.__wrapped__(tmp_path_factory, request)
 
 
 async def seed(db):
