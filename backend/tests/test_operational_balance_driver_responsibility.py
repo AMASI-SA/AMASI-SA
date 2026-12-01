@@ -469,3 +469,29 @@ def test_noncash_post_reads_packed_state_without_losing_unrelated_facts(monkeypa
         assert saved["movements"] == original["movements"]
         assert saved["openings"] == original["openings"]
     run(scenario)
+
+
+@pytest.mark.parametrize("selected,expected_source", [
+    ("canonical-bank", "mz2_financial_accounts"),
+    ("account:legacy-bank", "accounts"),
+    ("operational-bank:dedicated-bank", "mz2_operational_bank_accounts"),
+])
+def test_selected_driver_bank_only_reads_explicit_namespace(selected, expected_source):
+    """The native NoLegacy route fixture stays strict; explicit operational IDs still work."""
+    from store_delivery_bank_identity import find_collection_bank
+    from operational_driver_payment_review import financial_source
+    async def scenario(db):
+        owner = "owner"
+        await db[STATES].insert_one({**initial(owner), "status":"active", "started_at":START, "revision":1})
+        for collection, identity in (("mz2_financial_accounts", "canonical-bank"),
+                                     ("accounts", "legacy-bank"),
+                                     ("mz2_operational_bank_accounts", "dedicated-bank")):
+            await db[collection].insert_one({"user_id":owner, "id":identity, "name":identity,
+                "account_type":"bank", "currency":"SAR", "status":"active"})
+        assert await financial_source(db, owner) == "operational"
+        row = await find_collection_bank(db, owner, selected)
+        assert row["id"] == selected and row["bank_identity_source"] == expected_source
+        assert row["bank_identity_version"] == 2 and row["bank_operational_started_at"] == START
+        assert await find_collection_bank(db, owner, "missing-unprefixed") is None
+        assert await find_collection_bank(db, "different-owner", selected) is None
+    run(scenario)

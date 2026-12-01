@@ -163,3 +163,104 @@ class InstallmentProofTests(TestCase):
                 with self.assertRaises(InstallmentHold):
                     plan_additional_captures(saved, proof, cutoff=CUTOFF, as_of=END)
                 self.assertEqual(saved, before)
+
+
+    def neutral_saved_partial(self):
+        s = state()
+        policy = s["engine"]["provider_fee_inputs"]["policies"][0]
+        policy.update(percentage="5.00", fixed_amount="0.00", vat_rate="0")
+        p = normalized(amount="100.00", captured_at=FIRST)
+        p["paid_observation"] = {"amount":"100.00","source":"canonical_salla_order","is_capture":False}
+        apply_first_provider_capture(s, order_id=ORDER, order_number=NUMBER,
+            normalized=p, as_of=STAMP, allow_native_partial=True)
+        ev, = payment_events_from_normalized(ORDER, p)
+        record = event_record(ev, owner=OWNER, source="salla_native_transactions", source_ref="signed-original")
+        queue_evidence_in_state(s, record, STAMP)
+        return s
+
+    def same_day_proof(self):
+        source, obs = self.fixture("2026-11-24T21:15:00+03:00")
+        return source, [self.batch(obs)]
+
+    def test_fee_invariant_same_day_addition_posts_exactly_once(self):
+        from operational_payment_installment_posting import prepare_patch, apply_patch
+        source, rows = self.same_day_proof()
+        proof = self.validate(source, rows)
+        saved = self.neutral_saved_partial()
+        before = deepcopy(saved)
+        patch_value = prepare_patch(saved, proof, activation=CUTOFF, as_of=END)
+        self.assertEqual(saved, before)
+        self.assertEqual(patch_value["additional_amount"], "100.00")
+        result = apply_patch(saved, proof, activation=CUTOFF, as_of=END)
+        self.assertEqual(result["status"], "posted")
+        key = "provider:order1"
+        self.assertEqual(saved["engine"]["obligations"][key]["confirmed"], "200.00")
+        self.assertEqual(saved["engine"]["obligations"][key]["expected"], "85.00")
+        self.assertEqual(saved["engine"]["obligations"][key]["business_date"], "2026-11-24")
+        self.assertEqual(saved["engine"]["provider_reports"][key]["estimated_fees"], "15.00")
+        self.assertEqual(saved["engine"]["facts"]["capture:native1"], before["engine"]["facts"]["capture:native1"])
+        self.assertEqual(saved["engine"]["facts"]["capture:native2"]["amount"], "100.00")
+        self.assertEqual(saved["openings"], before["openings"])
+        self.assertEqual(saved["movements"], before["movements"])
+        self.assertEqual(saved["engine"]["as_of"], before["engine"]["as_of"])
+        self.assertEqual(len(saved["payment_event_evidence_inbox"]), 2)
+        frozen = deepcopy(saved)
+        self.assertEqual(apply_patch(saved, proof, activation=CUTOFF, as_of=END)["status"], "already_posted")
+        self.assertEqual(saved, frozen)
+
+    def test_multi_day_or_ambiguous_fixed_fee_never_mutates_money(self):
+        from operational_payment_installment_posting import apply_patch, REVIEW, DATE_REVIEW
+        for mode in ("multi_day", "fixed_fee", "changed_policy", "rounding"):
+            with self.subTest(mode=mode):
+                source, obs = self.fixture() if mode == "multi_day" else self.fixture("2026-11-24T21:15:00+03:00")
+                proof = self.validate(source, [self.batch(obs)])
+                saved = self.saved_partial() if mode in {"fixed_fee", "rounding"} else self.neutral_saved_partial()
+                if mode == "changed_policy":
+                    saved["engine"]["provider_fee_inputs"]["policies"][0]["percentage"] = "6.00"
+                if mode == "rounding":
+                    # The old contract's fixed fee is non-neutral even though
+                    # principal and dates are perfectly matched.
+                    self.assertEqual(saved["engine"]["obligations"]["provider:order1"]["confirmed"], "100.00")
+                before = deepcopy(saved)
+                with self.assertRaisesRegex(InstallmentHold, DATE_REVIEW if mode == "multi_day" else REVIEW):
+                    apply_patch(saved, proof, activation=CUTOFF, as_of=END)
+                self.assertEqual(saved, before)
+
+    def test_candidate_default_off_and_exact_enabled_source(self):
+        from operational_payment_installment_posting import candidate_payment, FLAG, CUTOFF as ENV_CUTOFF, PROOF
+        source, rows = self.same_day_proof()
+        saved = self.neutral_saved_partial()
+        def candidate():
+            return candidate_payment(saved, source, source["raw_by_source"]["salla_direct"], rows,
+                owner=OWNER, order_id=ORDER, order_number=NUMBER, as_of=END)
+        with patch.dict("os.environ", {FLAG:"0"}):
+            self.assertIsNone(candidate())
+        with patch.dict("os.environ", {FLAG:"1", ENV_CUTOFF:CUTOFF}):
+            payment, issues = candidate()
+            self.assertEqual(issues, [])
+            self.assertEqual(payment[PROOF]["paid"], "200.00")
+            self.assertEqual(len(payment["captures"]), 2)
+        self.assertEqual(saved["engine"]["obligations"]["provider:order1"]["confirmed"], "100.00")
+
+    def test_actual_reducer_posts_same_patch_and_preserves_original_date(self):
+        from operational_payment_installment_posting import normalized_payment, apply_patch, FLAG, CUTOFF as ENV_CUTOFF
+        from test_operational_payment_real_reducer_parity import run_actual_reconcile, source_snapshot
+        source, rows = self.same_day_proof()
+        proof = self.validate(source, rows)
+        saved = self.neutral_saved_partial()
+        direct = deepcopy(saved)
+        apply_patch(direct, proof, activation=CUTOFF, as_of=END)
+        payment = normalized_payment(proof)
+        inputs = source_snapshot(payment)
+        inputs["fee_policies"] = deepcopy(saved["engine"]["provider_fee_inputs"]["policies"])
+        inputs["orders"][0]["updated_at"] = proof["source_updated_at"]
+        with patch.dict("os.environ", {FLAG:"1", ENV_CUTOFF:CUTOFF}):
+            actual = run_actual_reconcile(saved, inputs, END)
+            for field in ("facts", "obligations", "provider_reports"):
+                self.assertEqual(actual["engine"][field], direct["engine"][field])
+            self.assertEqual(actual["payment_event_evidence_inbox"], direct["payment_event_evidence_inbox"])
+            self.assertEqual(actual["movements"], saved["movements"])
+            self.assertEqual(actual["openings"], saved["openings"])
+            replayed = run_actual_reconcile(actual, inputs, END)
+            self.assertEqual(replayed["engine"]["obligations"], actual["engine"]["obligations"])
+            self.assertEqual(replayed["engine"]["facts"], actual["engine"]["facts"])

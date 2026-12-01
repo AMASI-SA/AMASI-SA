@@ -5,6 +5,7 @@ captures need separate effective dates and a reviewed fee/allocation model.
 Keep source validation independent from financial mutation.
 """
 from collections import defaultdict
+from hashlib import sha256
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
@@ -136,6 +137,8 @@ def validate_installments(source, rows, *, owner, order_id, order_number, as_of)
                 "paid": format(paid, ".2f"), "remaining": format(remaining, ".2f"),
                 "order_created_at": created.isoformat(), "source_updated_at": updated.isoformat(),
                 "plan_id": next(iter(plans)), "payment_method": next(iter(rails)),
+                "source_ref": "installment-batches:" + sha256(
+                    "\n".join(sorted(row["fingerprint"] for row in rows)).encode()).hexdigest(),
                 "captures": captures}
     except InstallmentHold:
         raise
