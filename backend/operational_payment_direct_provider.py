@@ -1,7 +1,7 @@
 """Initial native Salla capture -> canonical operational provider claim.
 
 The one-step posting gate is deliberately narrow. It admits ONLY a first,
-FULL, verified SAR provider capture newer than the last successful operational
+FULL (or independently verified opt-in partial), SAR provider capture newer than the last successful operational
 source snapshot, after the operational start boundary, with an unambiguous
 saved fee policy and no existing provider/order effects. Additions, refunds,
 COD, cross-currency, pre-existing/historical captures and source conflicts
@@ -53,7 +53,55 @@ def _cash(raw):
     return value
 
 
-def apply_first_provider_capture(state, *, order_id, order_number, normalized, as_of):
+def _zero_forecast(state, *, order_id, provider, currency, gross, captured_at, last_source):
+    """Permit only the canonical, wholly unpaid forecast of this same order.
+
+    A forecast is not money. Any prior native/statement/manual/split or allocated
+    effect stays in review. This does not authorize additional paid installments.
+    """
+    engine = state["engine"]
+    key = "provider:" + order_id
+    row = engine["obligations"].get(key)
+    report = engine["provider_reports"].get(key)
+    try:
+        version = _instant(engine["order_versions"][order_id])
+        if not isinstance(row, dict) or not isinstance(report, dict):
+            return False
+        if (not version <= last_source < captured_at
+                or row.get("id") != key or row.get("kind") != "provider"
+                or row.get("party_type") != "provider" or row.get("party_id") != provider
+                or row.get("currency") != currency or row.get("direction") != "receivable"
+                or row.get("incomplete") or row.get("derived_credit") or row.get("superseded")
+                or row.get("projection") != report):
+            return False
+        from operational_provider_fees import money
+        if (money(row["confirmed"]) != 0 or money(report["confirmed_receivable"]) != 0
+                or money(report["gross"]) != gross or money(report["cancelled"]) != 0
+                or money(report["refunded"]) != 0
+                or money(row["expected"]) != money(report["expected_receivable"])):
+            return False
+        if any(name.startswith(key + ":") or name == "credit:" + key
+               for name in engine["obligations"]):
+            return False
+        if ("provider_split:" + order_id in engine["facts"]
+                or any(isinstance(fact, dict) and str(fact.get("order_id")) == order_id
+                       and name.startswith(("capture:", "refund:", "provider_order_balance:"))
+                       for name, fact in engine["facts"].items())):
+            return False
+        if any(isinstance(record, dict) and str(record.get("order_id")) == order_id
+               and record.get("status") == "confirmed"
+               for record in state.get("customer_collections", [])):
+            return False
+        if any(isinstance(record, dict) and str(record.get("order_id")) == order_id
+               for record in state.get("movements", [])):
+            return False
+        return True
+    except (ValueError, KeyError, TypeError, ArithmeticError):
+        return False
+
+
+def apply_first_provider_capture(state, *, order_id, order_number, normalized, as_of,
+                                 allow_zero_forecast=False, allow_native_partial=False):
     """Apply exactly one new canonical capture & provider claim to a CAS COPY.
 
     This function intentionally does not handle fees separately: provider
@@ -79,8 +127,20 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         raise InitialCaptureHold("capture_reference_missing")
     native_ref = payment["id"]
     gross, captured = _cash(normalized.get("gross")), _cash(payment.get("amount"))
-    if gross != captured:
+    if gross != captured and (allow_native_partial is not True or captured >= gross):
         raise InitialCaptureHold("initial_capture_partial_requires_review")
+    # A partial capture is only admitted after the internal writer validates
+    # the independent complete native transaction batch. A cumulative paid
+    # page or a split/refund observation must not reach this path.
+    if captured < gross:
+        if (normalized.get("split") or normalized.get("split_captures")
+                or normalized.get("cancellations") or normalized.get("order_page_balance")
+                or normalized.get("refund_allocation_unresolved")):
+            raise InitialCaptureHold("initial_capture_partial_requires_review")
+        observed = normalized.get("paid_observation")
+        if (not isinstance(observed, dict)
+                or _cash(observed.get("amount")) != captured):
+            raise InitialCaptureHold("partial_native_transaction_proof_required")
     captured_at, at = _instant(payment.get("captured_at")), _instant(as_of)
     started_at = _instant(state["started_at"])
     created_at = _instant(normalized.get("order_created_at"))
@@ -153,13 +213,24 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
     # refresh has advanced beyond the original capture timestamp.
     if captured_at <= last_source:
         raise InitialCaptureHold("historical_capture_requires_reconciliation")
-    if (obligation_key in obligations or obligation_key in reports or
-            any(isinstance(fact, dict) and str(fact.get("order_id")) == order_id
+    scanned_forecast = (allow_zero_forecast is True and _zero_forecast(
+        state, order_id=order_id, provider=provider, currency=currency,
+        gross=gross, captured_at=captured_at, last_source=last_source))
+    if (any(isinstance(fact, dict) and str(fact.get("order_id")) == order_id
                 and str(key).startswith(("capture:", "provider_order_balance:", "refund:"))
-                for key, fact in facts.items())):
+                for key, fact in facts.items())
+            or not scanned_forecast and (obligation_key in obligations or obligation_key in reports)):
         raise InitialCaptureHold("preexisting_order_financial_effect")
-    if engine.get("order_versions", {}).get(order_id):
+    if engine.get("order_versions", {}).get(order_id) and not scanned_forecast:
         raise InitialCaptureHold("already_scanned_order_requires_refresh")
+    if captured < gross:
+        if (any(name.startswith(obligation_key + ":") or name == "credit:" + obligation_key
+                for name in obligations)
+                or "provider_split:" + order_id in facts
+                or any(isinstance(row, dict) and row.get("status") == "confirmed"
+                       and (str(row.get("order_id")) == order_id or row.get("order_number") == order_number)
+                       for row in collections)):
+            raise InitialCaptureHold("preexisting_order_financial_effect")
     if any(isinstance(m, dict) and any(isinstance(a, dict)
             and a.get("obligation_id") in (obligation_key, "credit:" + obligation_key)
             for a in m.get("allocations", [])) for m in state.get("movements", [])):
@@ -170,7 +241,7 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         and row.get("currency") in (None, "", currency)
         for row in state.get("openings", {}).values()
     )
-    if state.get("movements") or provider_opening_in_scope:
+    if captured < gross or state.get("movements") or provider_opening_in_scope:
         # Use the EXACT canonical provider history/pooled payout gate used by
         # operational_balance_engine.reconcile. An incoming aggregate payout
         # with incomplete allocation can already contain this order's funds.
@@ -210,6 +281,7 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
     # FINANCIAL WRITE: same canonical capture key and provider obligation as
     # operational_balance_engine.reconcile. A later refresh recognizes the
     # identical fact; no separate addition is ever made to the provider total.
+    previous_name = (obligations.get(obligation_key) or {}).get("name")
     facts[capture_key] = {"order_id": order_id, "provider": provider,
                           "amount": format(captured, ".2f")}
     projection["confirmed_receivable"] = format(captured, ".2f")
@@ -223,5 +295,7 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         "direction": "receivable" if expected >= 0 or captured else "payable",
         "business_date": str(policy_day), "projection": projection,
     }
+    if previous_name:
+        obligations[obligation_key]["name"] = previous_name
     return {"status": "posted", "provider": provider, "reference": native_ref,
             "order_number": order_number, "amount": format(captured, ".2f")}
