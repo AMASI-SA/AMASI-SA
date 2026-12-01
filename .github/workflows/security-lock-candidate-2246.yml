@@ -1,0 +1,64 @@
+name: Isolated security dependency lock candidate 2246
+on:
+  push:
+    branches: [ops/security-lock-candidate-2246-20261201]
+    paths: [.github/workflows/security-lock-candidate-2246.yml]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9cb2308ad5a92756600c13f71963114ecb70f029
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.2"
+      - name: Generate real registry lock on exact published base
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "9cb2308ad5a92756600c13f71963114ecb70f029"
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          test "$(yarn --version)" = "1.22.22"
+          node <<'NODE'
+          const fs = require("fs");
+          const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          if (p.dependencies["react-router-dom"] !== "^7.5.1" || p.resolutions.glob !== "14.0.3") throw Error("unexpected base");
+          p.dependencies["react-router-dom"] = "7.18.5";
+          p.resolutions.glob = "14.0.6";
+          fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
+          NODE
+          yarn install --non-interactive
+          yarn install --frozen-lockfile --non-interactive
+          node -e 'const a=require("node:assert/strict");a.equal(require("react-router/package.json").version,"7.18.5");a.equal(require("react-router-dom/package.json").version,"7.18.5");a.equal(require("glob/package.json").version,"14.0.6")'
+          node scripts/verify-operational-dependency-compat.cjs
+          git diff --check
+          test "$(git diff --name-only)" = "$(printf 'frontend/package.json\nfrontend/yarn.lock')"
+          git diff --stat
+          git diff -- frontend/package.json frontend/yarn.lock > "$RUNNER_TEMP/security-2246.patch"
+          sha256sum package.json yarn.lock "$RUNNER_TEMP/security-2246.patch"
+          echo PATCH_BEGIN_2246
+          cat "$RUNNER_TEMP/security-2246.patch"
+          echo PATCH_END_2246
+      - name: Unchanged strict audit
+        working-directory: frontend
+        run: |
+          set +e
+          yarn audit --groups dependencies --json > "$RUNNER_TEMP/security-2246-audit.jsonl"
+          audit_status=$?
+          set -e
+          node ../scripts/check_frontend_audit.cjs "$RUNNER_TEMP/security-2246-audit.jsonl" "$audit_status"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-2246-candidate
+          path: |
+            frontend/package.json
+            frontend/yarn.lock
+            ${{ runner.temp }}/security-2246.patch
+            ${{ runner.temp }}/security-2246-audit.jsonl
+          if-no-files-found: error
