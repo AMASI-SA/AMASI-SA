@@ -5,7 +5,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -58,7 +58,7 @@ def record(**changes):
 
 
 class NumberStageRouteTest(unittest.TestCase):
-    def client(self, *, fresh=True, rate=True, nonce_error=False):
+    def client(self, *, fresh=True, rate=True, nonce_error=False, live_reader=None):
         seen = set()
 
         def claim(digest, ttl):
@@ -84,7 +84,7 @@ class NumberStageRouteTest(unittest.TestCase):
         app.include_router(make_whatsapp_order_number_stage_router(
             repository=object(), fixed_owner_id="fixed-synthetic-merchant",
             active_keys={KID: KEY}, claim_nonce=claim, rate_limit=limit,
-            source_freshness=freshness, now_fn=lambda: NOW,
+            source_freshness=freshness, now_fn=lambda: NOW, live_stage_reader=live_reader,
         ), prefix="/api")
         client = TestClient(app)
         self.addCleanup(client.close)
@@ -93,6 +93,26 @@ class NumberStageRouteTest(unittest.TestCase):
     def post(self, web, value=None, **options):
         raw = encode(payload() if value is None else value)
         return web.post(NUMBER_STAGE_PATH, content=raw, headers=headers(raw, **options))
+
+    def test_stale_source_uses_exact_live_reader_only_after_signed_request(self):
+        old = record(engine_updated_at=datetime.fromtimestamp(NOW - 90000, timezone.utc))
+        expected = number_stage_fact(record(), order_number=ORDER, source_checked_at=NOW, now=NOW)
+        live = AsyncMock(return_value=expected)
+        with patch(MODULE + ".get_order", return_value=old):
+            client = self.client(fresh=False, live_reader=live)
+            self.assertEqual(self.post(client, key=b"X" * 32).status_code, 401)
+            live.assert_not_awaited()
+            result = self.post(client)
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json(), expected)
+        live.assert_awaited_once_with(old, order_number=ORDER)
+
+    def test_live_source_failure_is_still_unavailable(self):
+        live = AsyncMock(side_effect=StageNotVerified("status_unavailable"))
+        with patch(MODULE + ".get_order", return_value=record()):
+            result = self.post(self.client(fresh=False, live_reader=live))
+        self.assertEqual(result.status_code, 503)
+        self.assertEqual(result.json(), {"detail": "status_unavailable"})
 
     def test_exact_order_status_does_not_access_any_customer_property(self):
         class StatusOnly:
@@ -136,6 +156,25 @@ class NumberStageRouteTest(unittest.TestCase):
         self.assertEqual(result.status_code, 404)
         self.assertEqual(result.json(), {"detail": "order_not_found"})
         self.assertEqual(result.headers["cache-control"], "no-store")
+
+    def test_invalid_stored_order_mapping_is_not_reported_as_missing(self):
+        async def invalid_mapping(*args, **kwargs):
+            try:
+                raise ValueError("PRIVATE_SYNTHETIC_MAPPING_PAYLOAD")
+            except ValueError as cause:
+                raise OrderNotFoundError(ORDER) from cause
+
+        live = AsyncMock()
+        with patch(MODULE + ".get_order", new=invalid_mapping):
+            with self.assertLogs(MODULE, level="WARNING") as logs:
+                result = self.post(self.client(live_reader=live))
+        self.assertEqual(result.status_code, 503)
+        self.assertEqual(result.json(), {"detail": "status_unavailable"})
+        live.assert_not_awaited()
+        recorded = " ".join(logs.output)
+        self.assertIn("canonical_mapping_failed", recorded)
+        self.assertNotIn(ORDER, recorded)
+        self.assertNotIn("PRIVATE_SYNTHETIC", recorded)
 
     def test_source_outage_or_staleness_is_not_missing_order(self):
         for fresh in (False, None, RuntimeError("PRIVATE_FAKE_SOURCE")):
@@ -234,6 +273,86 @@ class NumberStageRouteTest(unittest.TestCase):
             with self.subTest(checked=checked), self.assertRaises(StageNotVerified):
                 number_stage_fact(record(), order_number=ORDER,
                                   source_checked_at=checked, now=NOW)
+
+
+class LiveStageReaderTests(unittest.IsolatedAsyncioTestCase):
+    def source(self, row=None):
+        row = row or {
+            "id": 76543210, "reference_id": int(ORDER),
+            "status": {"name": "بإنتظار المراجعة", "slug": "under_review",
+                       "customized": {"name": "بإنتظار المراجعة"}},
+            "updated_at": "2026-09-01T12:00:00Z",
+            "customer": {"mobile": "0550000001"},
+        }
+        provider = AsyncMock(return_value={"status": 200, "success": True, "data": row})
+        return provider, row
+
+    def reader(self, provider):
+        from backend.order_engine.whatsapp_order_number_stage_live import make_live_stage_reader
+        return make_live_stage_reader(object(), "fixed-owner", read_source=provider, now_fn=lambda: NOW)
+
+    def local(self, **changes):
+        return record(**{"order_id": "76543210", "status_native": "بانتظار المراجعة",
+                         "engine_updated_at": None, **changes})
+
+    async def test_fresh_provider_proves_old_unchanged_stage_without_faking_dates(self):
+        provider, _ = self.source()
+        dto = self.local()
+        result = await self.reader(provider)(dto, order_number=ORDER)
+        self.assertEqual(set(result), FIELDS)
+        self.assertEqual(result["stage"], "awaiting_review")
+        self.assertEqual(result["last_mezan_update_utc"], "2026-09-01T12:00:00Z")
+        self.assertEqual(provider.await_args.args[1:], ("fixed-owner", "GET", "/orders/76543210"))
+        self.assertEqual(provider.await_count, 1)
+
+    async def test_status_conflict_or_inexact_identity_never_becomes_verified(self):
+        for edit in (
+            {"reference_id": 731284957},
+            {"id": 76543211},
+            {"status": {"name": "تم التوصيل"}},
+            {"status": {"name": "unknown"}},
+        ):
+            with self.subTest(edit=edit):
+                provider, row = self.source()
+                row.update(edit)
+                with self.assertRaises(StageNotVerified):
+                    await self.reader(provider)(self.local(), order_number=ORDER)
+
+    async def test_buyer_scope_requires_both_local_and_live_exact_mobile(self):
+        provider, row = self.source()
+        dto = self.local(customer=SimpleNamespace(mobile="0550000001"))
+        result = await self.reader(provider)(dto, order_number=ORDER, verified_sender="966550000001")
+        self.assertEqual(result["stage"], "awaiting_review")
+        row["customer"] = {"mobile": "0550000002"}
+        with self.assertRaises(StageNotVerified):
+            await self.reader(provider)(dto, order_number=ORDER, verified_sender="966550000001")
+        provider.reset_mock()
+        with self.assertRaises(StageNotVerified):
+            await self.reader(provider)(dto, order_number=ORDER, verified_sender="966550000002")
+        provider.assert_not_awaited()
+
+    async def test_missing_internal_id_uses_bounded_exact_reference(self):
+        provider, row = self.source()
+        provider.return_value = {"status": 200, "success": True, "data": [row],
+                                 "pagination": {"total": 1}}
+        dto = self.local(order_id=ORDER)
+        result = await self.reader(provider)(dto, order_number=ORDER)
+        self.assertEqual(result["stage"], "awaiting_review")
+        self.assertEqual(provider.await_args.args[3], "/orders")
+        self.assertEqual(provider.await_args.kwargs["params"]["reference_id"], ORDER)
+        provider.return_value["pagination"]["total"] = 2
+        with self.assertRaises(StageNotVerified):
+            await self.reader(provider)(dto, order_number=ORDER)
+
+    async def test_invalid_or_failed_provider_never_serves_old_cached_stage(self):
+        provider, _ = self.source()
+        provider.side_effect = TimeoutError()
+        with self.assertRaises(StageNotVerified):
+            await self.reader(provider)(self.local(), order_number=ORDER)
+        provider.side_effect = None
+        provider.return_value = {"status": 503, "success": False, "data": {}}
+        with self.assertRaises(StageNotVerified):
+            await self.reader(provider)(self.local(), order_number=ORDER)
 
 
 if __name__ == "__main__":
