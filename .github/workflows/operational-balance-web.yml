@@ -234,7 +234,7 @@ jobs:
           assert len([c for c in cases if 'test_operational_driver_review_mongo' in c.get('classname', '')]) == 17
           for suite, minimum in (
               ('test_operational_completed_shipping_admission', 23),
-              ('test_operational_completed_shipping_direct', 15),
+              ('test_operational_completed_shipping_direct', 21),
               ('test_operational_completed_shipping_webhook', 8),
               ('test_operational_balance_driver_direct_cash', 7),
               ('test_operational_balance_driver_cash_inbox', 8),

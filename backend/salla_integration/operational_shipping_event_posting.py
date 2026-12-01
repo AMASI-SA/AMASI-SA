@@ -1,7 +1,9 @@
-"""Verified inbox -> prospective deferred BASE shipping posting, default off.
+"""Verified inbox -> prospective courier fee posting, default off.
 
 Only the existing durable worker calls this after strict business dispatch.
-Order ingestion, COD, prepaid debits, and full reconciliation are unchanged.
+The separately enabled prepaid path books the approved completion-based
+expense and allocated cash-box payment; it never calls a purchase API.
+Order ingestion, COD and full reconciliation are unchanged.
 A scoped transaction binds the financial result to the claimed inbox row.
 Technical failures roll back and use the existing bounded queue retry.
 A financial hold is retained as a separate disposition, not a posted claim.

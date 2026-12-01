@@ -13,7 +13,7 @@ from test_operational_balance_prepaid_shipping import fixture as prepaid_fixture
 from operational_balance_store import STATES, initial, read
 from operational_balance_sources import collect_sources
 from operational_balance_engine import reconcile
-from operational_new_shipping_posting import FLAG, CUTOFF, post_new_deferred_shipping
+from operational_new_shipping_posting import FLAG, CUTOFF, PREPAID_FLAG, post_new_deferred_shipping
 from test_operational_balance_integration import run
 from test_operational_completed_shipping_integration import deferred
 from test_operational_completed_shipping_expansion import without_label
@@ -208,4 +208,86 @@ def test_prepaid_completion_is_not_proof_of_actual_wallet_debit(monkeypatch):
                 assert result == {"status": "held", "reason": "shipping_direct_prepaid_debit_proof_required"}
         assert await read(db, "owner") == original
         assert await db.mz2_atomic_owners.find_one({"_id":"owner"}) is None
+    run(scenario)
+
+
+async def seed_prepaid(db, *, old=False, inactive_cash=False, activated=True):
+    from operational_completed_shipping_admission import initialize_admission
+    data, state = prepaid_fixture(old=old)
+    if inactive_cash:
+        data["mz2_financial_accounts"][0]["status"] = "inactive"
+    original = {**initial("owner"), **state, "revision": 1}
+    if activated:
+        initialize_admission(original, START)
+    await db[STATES].insert_one(deepcopy(original))
+    for name, rows in data.items():
+        if rows:
+            await db[name].insert_many(deepcopy(rows))
+    return original
+
+
+@pytest.mark.parametrize("abort", [False, True])
+def test_prepaid_direct_pair_is_atomic_and_matches_canonical_refresh(monkeypatch, abort):
+    enable(monkeypatch)
+    monkeypatch.setenv(PREPAID_FLAG, "1")
+    async def scenario(db):
+        original = await seed_prepaid(db)
+        async with await db.client.start_session() as session:
+            session.start_transaction(read_concern=ReadConcern("snapshot"),
+                                      write_concern=WriteConcern("majority"))
+            result = await call(db, session)
+            assert result["status"] == "posted", result
+            assert result["obligation_id"] == "shipping-prepaid:100"
+            assert result["movement_id"] == "shipping-prepaid-payment:100"
+            if abort:
+                await session.abort_transaction()
+            else:
+                await session.commit_transaction()
+        saved = await read(db, "owner")
+        if abort:
+            assert saved == original
+            return
+        assert saved["revision"] == original["revision"] + 1
+        move, = saved["movements"]
+        assert (move["amount"], move["direction"], move["bank_id"]) == ("34.50", "outgoing", "salla-cash")
+        assert move["allocations"] == [{"obligation_id": "shipping-prepaid:100", "amount": "34.50"}]
+        assert saved["engine"]["obligations"]["shipping-prepaid:100"]["confirmed"] == "34.50"
+        assert saved["engine"]["as_of"] == original["engine"]["as_of"]
+        assert saved["openings"] == original["openings"]
+        from operational_balance_service import report
+        position = report(saved)
+        courier = next(row for row in position["parties"] if row["party_type"] == "courier")
+        wallet = next(row for row in position["parties"] if row["party_type"] == "cash")
+        assert courier["outstanding_payable"] == "0.00"
+        assert wallet["actual"] == "-34.50"
+        async with await db.client.start_session() as session:
+            async with session.start_transaction():
+                replay = await call(db, session)
+                assert replay["status"] == "already_posted", replay
+        assert await read(db, "owner") == saved
+        sources = await collect_sources(db, "owner", START, NOW, operational_state=saved)
+        refreshed = reconcile(saved, sources, NOW)
+        assert refreshed["movements"] == saved["movements"]
+        assert refreshed["engine"]["obligations"]["shipping-prepaid:100"] == saved["engine"]["obligations"]["shipping-prepaid:100"]
+    run(scenario)
+
+
+@pytest.mark.parametrize("block", ["old_order", "inactive_cash", "no_activation", "previous_payment"])
+def test_prepaid_new_gate_cannot_duplicate_or_change_old_balances(monkeypatch, block):
+    enable(monkeypatch)
+    monkeypatch.setenv(PREPAID_FLAG, "1")
+    async def scenario(db):
+        original = await seed_prepaid(db, old=block == "old_order",
+            inactive_cash=block == "inactive_cash", activated=block != "no_activation")
+        if block == "previous_payment":
+            movement = {"id": "prior-purchase", "order_number": "10", "bank_id": "salla-cash",
+                        "direction": "outgoing", "kind": "payment", "amount": "34.50",
+                        "party_type": "cash", "party_id": "salla-cash", "currency": "SAR", "allocations": []}
+            await db[STATES].update_one({"_id": "owner"}, {"$push": {"movements": movement}})
+            original["movements"].append(movement)
+        async with await db.client.start_session() as session:
+            async with session.start_transaction():
+                result = await call(db, session)
+                assert result["status"] == "held", result
+        assert await read(db, "owner") == original
     run(scenario)
