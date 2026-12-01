@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response, status
 
 from .tiktok_native_insights import TikTokCampaignAnalysisInput, analyze_tiktok_campaign
 from .tiktok_campaign_management import attach_tiktok_campaign_management_routes
@@ -23,6 +23,7 @@ from .tiktok_native_reporting import (
     TikTokReportingError,
     TikTokReportingSyncInput,
     run_tiktok_reporting_sync,
+    preview_tiktok_daily_evidence,
     tiktok_reporting_enabled,
 )
 from .tiktok_oauth_security import (
@@ -393,6 +394,22 @@ def attach_tiktok_native_reporting_routes(
         except TikTokReportingError as exc:
             raise HTTPException(status_code=exc.status_code,
                 detail={"code": exc.code, "message": exc.message}) from None
+
+
+    @router.get(f"/{TIKTOK_PROVIDER_ID}/reporting-proof-preview")
+    async def reporting_proof_preview(
+        response: Response,
+        day: date,
+        account_id: str = Query(..., min_length=1, max_length=32, pattern=r"^[0-9]+$"),
+        user: dict = Depends(current_user),
+    ) -> dict[str, Any]:
+        owner = require_owner(user)
+        response.headers["Cache-Control"] = "no-store"
+        try:
+            return await preview_tiktok_daily_evidence(db, str(owner["id"]), account_id, day)
+        except TikTokReportingError as exc:
+            raise HTTPException(status_code=exc.status_code,
+                detail={"code": exc.code}) from None
 
     @router.get(f"/{TIKTOK_PROVIDER_ID}/workspace")
     async def native_workspace(
