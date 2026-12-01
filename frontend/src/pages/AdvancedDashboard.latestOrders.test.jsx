@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
+import { normalizeDashboardAdsSpend } from "../services/dashboardAdsSpend";
 
 import {
     AbandonedCartsCard,
@@ -828,13 +829,13 @@ function accountProfitPayload(sarAvailable) {
     };
 }
 
-function inspectAccountProfit(payload, inspect) {
+function inspectAccountProfit(payload, inspect, props = {}) {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
     try {
-        act(() => root.render(<ProfitCard data={payload} fromDate="2026-10-26" toDate="2026-10-26" />));
+        act(() => root.render(<ProfitCard data={payload} fromDate="2026-10-26" toDate="2026-10-26" {...props} />));
         act(() => container.querySelector('[data-testid="advanced-profit-row-ads"]').click());
         inspect(container, root);
     } finally {
@@ -941,6 +942,41 @@ test("profit shows the available portfolio total without filling final spend or 
         expect(payload.totals.overall_roas).toBeNull();
         expect(payload).toEqual(before);
     });
+});
+
+test("expanded profit table shows the same TikTok partial while final profit remains unavailable", () => {
+    const payload = accountProfitPayload(false);
+    payload.ads_v2.executive_breakdown.providers.tiktok = {
+        spend_sar: null, salla_sales_sar: 200, salla_orders: 4, actual_roas: null,
+    };
+    const platformSpend = normalizeDashboardAdsSpend({
+        date_from: "2026-10-26", date_to: "2026-10-26", timezone: "Asia/Riyadh",
+        total_sar: null, known_total_sar: 100,
+        provider_totals_sar: { snapchat: 20, meta: 30, google: 40, tiktok: null },
+        providers: { tiktok: {
+            connected: true, total_sar: null, daily_source: "native_account_facts",
+            data_quality: "incomplete", amount_available: false, known_total_sar: 10,
+        } },
+        spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+    });
+    const before = JSON.parse(JSON.stringify({ payload, platformSpend }));
+    inspectAccountProfit(payload, (container) => {
+        const table = container.querySelector('[data-testid="ads-executive-breakdown-table"]');
+        const column = Array.from(table.querySelectorAll("thead th")).findIndex((cell) => cell.textContent === "TikTok");
+        const rows = Array.from(table.querySelectorAll("tbody tr"));
+        expect(rows.map((row) => row.children[column].textContent)).toEqual([
+            "المتاح 10.00 ر.س · غير مكتمل", "200.00", "4", "—", "—",
+        ]);
+        expect(container.querySelector('[data-testid="advanced-profit-row-ads"]').textContent).toContain("100.00");
+        expect(container.querySelector('[data-testid="ads-executive-spend-total"]').textContent)
+            .toBe("المتاح 100.00 ر.س · غير مكتمل");
+        expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("غير مكتمل");
+        expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
+        expect(payload.totals.total_ads_cost).toBeNull();
+        expect(payload.totals.net_profit).toBeNull();
+        expect(payload.totals.total_payment_fees).toBe(5);
+        expect({ payload, platformSpend }).toEqual(before);
+    }, { platformSpend });
 });
 
 test.each(["from", "to", "missing-from", "missing-to", "missing-selection"])(
