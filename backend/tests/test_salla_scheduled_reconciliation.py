@@ -592,3 +592,154 @@ async def test_older_created_order_needs_verified_provider_update_in_window(monk
         assert [path for path, _ in calls] == (
             ['/orders', '/orders'] if provider_clock == 'outside'
             else ['/orders', '/orders', '/orders/old-native'])
+
+
+# Same-day restart receipts must preserve both source correctness and pending
+# work; the replica-set cases use only an explicitly supplied loopback fixture.
+import os
+from urllib.parse import urlsplit
+from uuid import uuid4
+import pytest_asyncio
+from motor.motor_asyncio import AsyncIOMotorClient
+
+
+@pytest_asyncio.fixture(params=["mock", "mongo"])
+async def resume_db(request):
+    if request.param == "mock":
+        yield AsyncMongoMockClient(tz_aware=True).db
+        return
+    uri = os.environ.get("MZ2_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("Explicit isolated MZ2_TEST_MONGO_URI required")
+    parsed = urlsplit(uri)
+    assert parsed.scheme == "mongodb" and parsed.hostname == "127.0.0.1" and parsed.port
+    assert parsed.username is None and parsed.password is None and parsed.path in ("", "/")
+    client = AsyncIOMotorClient(uri, tz_aware=True, serverSelectionTimeoutMS=5000)
+    name = "test_salla_daily_resume_" + uuid4().hex
+    try:
+        assert (await client.admin.command("hello")).get("setName")
+        yield client[name]
+    finally:
+        assert name.startswith("test_salla_daily_resume_")
+        await client.drop_database(name)
+        client.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["same", "revision", "provider_row", "targeted"])
+async def test_same_cycle_resume_rechecks_local_source_and_preserves_pending(resume_db, monkeypatch, case):
+    from fulfillment_v2_routes import component_provider_version
+    from salla_integration import paid_sar_sync
+    from salla_integration.scheduled_order_progress import FIELD
+    from resource_governor import governor
+
+    db = resume_db
+    for reference in ("one", "two"):
+        await db.unified_orders.insert_one({"user_id": "owner", "order_number": reference})
+    rows = [{"id": identity, "reference_id": reference} for identity, reference in (("1", "one"), ("2", "two"))]
+    detail_reads, writes, targeted = [], [], []
+    interrupted = False
+    second_attempt = False
+
+    async def provider(db_, owner, method, path, **kwargs):
+        assert owner == "owner" and method == "GET" and path == "/orders"
+        if "reference_id" in kwargs["params"]:
+            targeted.append(kwargs["params"]["reference_id"])
+            reference = kwargs["params"]["reference_id"]
+            return {"data": [row for row in rows if row["reference_id"] == reference]}
+        page_rows = rows if not second_attempt else ([] if case == "targeted" else rows[:1])
+        return {"data": page_rows,
+                "pagination": {"currentPage": 1, "totalPages": int(bool(page_rows))}}
+
+    async def detail(db_, owner, identity, reference):
+        nonlocal interrupted
+        detail_reads.append(identity)
+        if identity == "2" and not interrupted:
+            interrupted = True
+            raise asyncio.CancelledError
+        return {"id": identity, "reference_id": reference,
+                "updated_at": (NOW-timedelta(hours=1)).isoformat()}
+
+    async def persist(db_, owner, doc, raw, **kwargs):
+        assert kwargs["existing_only"] is True
+        reference = doc["order_number"]
+        query = {"user_id": owner, "order_number": reference}
+        current = await db_.unified_orders.find_one(query)
+        revision = (current.get("g47_salla_snapshot") or {}).get("revision", 0) + 1
+        watermark = {"source_updated_at": component_provider_version(raw), "revision": revision,
+                     "component_pending": False, "cancelled": False}
+        saved = {**query, "raw_by_source": {"salla_direct": raw}, "g47_salla_snapshot": watermark}
+        await db_.unified_orders.update_one(query, {"$set": saved})
+        writes.append(reference)
+        return {"doc": saved, "snapshot_revision": revision, "component_revalidation": {"accepted": True}}
+
+    monkeypatch.setattr(governor, "peek", lambda: ("allowed", None))
+    monkeypatch.setattr(sync, "call_salla", provider)
+    monkeypatch.setattr(sync, "_fetch_order_clock_details", detail)
+    monkeypatch.setattr(sync, "_fetch_scheduled_order_items", AsyncMock(return_value=[]))
+    monkeypatch.setattr(sync, "_enrich_order_receiving_bank", AsyncMock(side_effect=lambda db_, u, raw: raw))
+    monkeypatch.setattr(sync, "_salla_order_to_doc", lambda raw: {"order_number": raw["reference_id"]})
+    monkeypatch.setattr(sync, "_persist_sync_component_snapshot", persist)
+    monkeypatch.setattr(sync, "_complete_status_snapshot", AsyncMock(return_value={"trace_id": "proof", "no_qoyod_send": True}))
+    monkeypatch.setattr(paid_sar_sync, "observe_list_evidence", AsyncMock())
+    with pytest.raises(asyncio.CancelledError):
+        await scheduled.run_due(db, "owner", now=NOW)
+    first = await db[scheduled.STATE].find_one({"_id": "owner"})
+    assert first["status"] == "interrupted" and first["last_result"]["updated"] == 1
+    assert len(first[FIELD]["receipts"]) == len(first[FIELD]["pending"]) == 1
+    assert first["last_result"]["resume_pending_count"] == 1
+    assert "last_success_at" not in first
+    if case == "revision":
+        await db.unified_orders.update_one({"user_id": "owner", "order_number": "one"},
+            {"$inc": {"g47_salla_snapshot.revision": 1}})
+    if case == "provider_row":
+        rows[0]["status"] = {"slug": "in_progress"}
+    changed = case in {"revision", "provider_row"}
+    second_attempt = True
+    assert await scheduled.run_due(db, "owner", now=NOW + timedelta(minutes=15))
+    second = await db[scheduled.STATE].find_one({"_id": "owner"})
+    assert second["status"] == "partial"  # Never claim complete historical discovery.
+    assert second["last_result"]["coverage_complete"] is False
+    assert second["last_result"]["resume_pending_count"] == 0
+    assert second["last_result"]["resumed_count"] == (0 if changed else 1)
+    assert detail_reads.count("1") == (2 if changed else 1)
+    assert detail_reads.count("2") == 2
+    assert targeted == (["two", "one"] if case == "targeted" else ["two"])
+    assert writes.count("one") == (2 if changed else 1) and writes.count("two") == 1
+    assert len(second[FIELD]["receipts"]) == 2 and not second[FIELD]["pending"]
+    assert "last_success_at" not in second
+
+
+@pytest.mark.asyncio
+async def test_failed_attempt_diagnostics_replace_prior_result_and_retry_incomplete(monkeypatch):
+    db = AsyncMongoMockClient(tz_aware=True).db
+    await db[scheduled.STATE].insert_one({"_id": "owner", "schedule_version": scheduled.SCHEDULE_VERSION,
+        "last_result": {"incomplete_count": 500, "truncated": True}})
+    run = AsyncMock(return_value={"errors_count": 0, "incomplete_count": 5,
+                                  "truncated": False, "coverage_complete": False})
+    monkeypatch.setattr(scheduled, "run_orders_sync", run)
+    assert await scheduled.run_due(db, "owner", now=NOW)
+    state = await db[scheduled.STATE].find_one({"_id": "owner"})
+    assert state["status"] == "failed" and state["last_result"]["incomplete_count"] == 5
+    assert state["last_result"]["truncated"] is False
+    assert "last_success_at" not in state and "completed_slot" not in state
+    assert await scheduled.run_due(db, "owner", now=NOW + timedelta(minutes=15))
+    assert run.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_progress_never_reuses_prior_slot_or_writes_after_lease_loss(resume_db):
+    from salla_integration.scheduled_order_progress import start_progress, FIELD, ProgressLeaseLost
+    db = resume_db
+    selector = {"_id": "owner", "lease_token": "one", "attempt_slot": "2026-11-15"}
+    await db[scheduled.STATE].insert_one(selector)
+    previous = {"slot": "2026-11-14", "pending": {"prior": {"reference": "old"}}}
+    progress = await start_progress(db, "owner", selector, previous, "2026-11-15",
+                                    NOW-timedelta(days=1), NOW)
+    assert not progress.pending and not progress.receipts
+    await progress.admit("new", "1")
+    await db[scheduled.STATE].update_one(selector, {"$set": {"lease_token": "two"}})
+    with pytest.raises(ProgressLeaseLost):
+        await progress.clear("new")
+    row = await db[scheduled.STATE].find_one({"_id": "owner"})
+    assert row["lease_token"] == "two" and len(row[FIELD]["pending"]) == 1

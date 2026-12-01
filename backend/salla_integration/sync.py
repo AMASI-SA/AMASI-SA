@@ -947,7 +947,7 @@ def _inside_creation_dates(raw, from_date, to_date):
     return bool(created and from_date <= created.astimezone(ZoneInfo("Asia/Riyadh")).date().isoformat() <= to_date)
 
 
-async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=None):
+async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=None, scheduled_progress=None):
     """Bounded refresh using documented list/reference filters and native clocks.
 
     Salla List Orders has no accepted modified-since filter. Discover recent
@@ -959,18 +959,30 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
     if start.tzinfo is None or end.tzinfo is None or end - start != timedelta(hours=24):
         raise ValueError("scheduled refresh requires an aware 24-hour window")
     start, end = start.astimezone(timezone.utc), end.astimezone(timezone.utc)
+    if scheduled_progress is not None and (scheduled_progress.db is not db
+            or scheduled_progress.owner != user_id or scheduled_progress.start != start
+            or scheduled_progress.end != end):
+        raise ValueError("scheduled_progress_scope_invalid")
     log_id = log_id or await create_sync_log(db, user_id, "orders")
     limit = 500
     counts = dict(created=0, updated=0, unchanged=0, skipped=0, missing_existing=0,
                   incomplete_count=0, errors_count=0, pages_fetched=0, targeted_lookups=0,
                   details_fetched=0, source_clock_missing_count=0, details_budget_exhausted_count=0,
-                  pending_component_count=0)
+                  pending_component_count=0, resumed_count=0, resume_pending_count=0)
     seen, references = set(), set()
     limited = False
     exhausted = False
     from resource_governor import governor, ResourcePressure
+    from .scheduled_order_progress import ProgressLeaseLost, ProgressLimit
 
-    async def consume(rows, expected_reference=None):
+    def include_pending():
+        if scheduled_progress is not None:
+            counts["resume_pending_count"] = len(scheduled_progress.pending)
+            # Pending receipts may overlap this attempt's incomplete rows;
+            # never claim zero technical incompleteness with unresolved work.
+            counts["incomplete_count"] = max(counts["incomplete_count"], counts["resume_pending_count"])
+
+    async def consume(rows, expected_reference=None, prior_receipt=None):
         nonlocal limited
         for source_row in rows:
             if governor.peek()[0] in {"blocked", "cancel"}:
@@ -989,10 +1001,19 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                     return
                 seen.add(identity)
                 references.add(reference)
+                discovery_row = source_row
+                if scheduled_progress is not None:
+                    if await scheduled_progress.match(reference, identity, _scheduled_order_changed_at(source_row),
+                                                      discovery_row, prior_receipt=prior_receipt):
+                        counts["resumed_count"] += 1
+                        continue
+                    await scheduled_progress.admit(reference, identity)
                 if not await db.unified_orders.find_one(
                         {"user_id": user_id, "order_number": reference}, {"_id": 1}):
                     counts["missing_existing"] += 1
                     counts["skipped"] += 1
+                    if scheduled_progress is not None:
+                        await scheduled_progress.clear(reference)
                     continue
                 changed = _scheduled_order_changed_at(source_row)
                 if changed is None:
@@ -1011,6 +1032,8 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                     continue
                 if not start <= changed <= end:
                     counts["skipped"] += 1
+                    if scheduled_progress is not None:
+                        await scheduled_progress.clear(reference)
                     continue
                 raw = dict(source_row)
                 raw["items"] = await _fetch_scheduled_order_items(db, user_id, identity)
@@ -1025,18 +1048,26 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                     raise RuntimeError("scheduled_snapshot_blocked")
                 if result.get("skipped") or result.get("stale"):
                     counts["skipped"] += 1
+                    if scheduled_progress is not None:
+                        await scheduled_progress.clear(reference)
                     continue
                 # An identical accepted source may still owe the read-model
                 # completion that failed after its earlier source commit.
-                if (result.get("component_revalidation") or {}).get("accepted") is False:
+                pending_component = (result.get("component_revalidation") or {}).get("accepted") is False
+                if pending_component:
                     counts["pending_component_count"] += 1
                     counts["incomplete_count"] += 1
                 from .paid_sar_sync import observe_list_evidence
                 await observe_list_evidence(db, user_id, source_row)
-                await _complete_status_snapshot(db, user_id, reference, result)
+                completion = await _complete_status_snapshot(db, user_id, reference, result)
                 counts["unchanged" if result.get("unchanged") else "updated"] += 1
+                if scheduled_progress is not None and not pending_component:
+                    await scheduled_progress.complete(reference, identity, result, completion, discovery_row)
                 await asyncio.sleep(0.25)
-            except ResourcePressure:
+            except ProgressLimit:
+                limited = True
+                return
+            except (ResourcePressure, ProgressLeaseLost):
                 raise
             except Exception:
                 counts["errors_count"] += 1
@@ -1082,8 +1113,11 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
         ]}, {"order_number": 1}).limit(limit + 1).to_list(limit + 1)
         if len(cohort) > limit:
             limited = True
-        for candidate in cohort[:limit]:
-            reference = _str(candidate.get("order_number"))
+        # Retry unfinished references from this exact cycle even if a later
+        # bounded discovery page no longer lists them. No prior-day work.
+        candidates = (scheduled_progress.pending_references() if scheduled_progress is not None else [])
+        candidates += [_str(candidate.get("order_number")) for candidate in cohort[:limit]]
+        for reference in dict.fromkeys(candidates):
             if not reference or reference in references:
                 continue
             if len(seen) >= limit:
@@ -1091,6 +1125,16 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
                 break
             if governor.peek()[0] in {"blocked", "cancel"}:
                 raise ResourcePressure("resource_pressure")
+            prior_receipt = None
+            if scheduled_progress is not None:
+                # Rediscover even a completed reference with the cheap provider
+                # list lookup; do not suppress newly observed contradictory rows.
+                prior_receipt = scheduled_progress.saved_for(reference)
+                try:
+                    await scheduled_progress.admit(reference)
+                except ProgressLimit:
+                    limited = True
+                    break
             response = await call_salla(db, user_id, "GET", "/orders", params={
                 "reference_id": reference, "per_page": 30, "format": "light"})
             counts["targeted_lookups"] += 1
@@ -1098,8 +1142,9 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
             if not isinstance(rows, list) or len(rows) != 1:
                 counts["incomplete_count"] += 1
                 continue
-            await consume(rows, expected_reference=reference)
+            await consume(rows, expected_reference=reference, prior_receipt=prior_receipt)
             await asyncio.sleep(0.25)
+        include_pending()
         result = {"log_id": log_id, **counts, "truncated": limited or not exhausted,
                   "retryable": not limited, "mode": "update_only", "coverage_complete": False,
                   "coverage_reason": "provider_modified_since_filter_unavailable",
@@ -1108,6 +1153,7 @@ async def _run_existing_orders_refresh(db, user_id, *, refresh_window, log_id=No
         await finish_sync_log(db, log_id, "partial", extra=result)
         return result
     except BaseException as exc:
+        include_pending()
         await finish_sync_log(db, log_id, "interrupted" if isinstance(exc, asyncio.CancelledError) else "failed",
                               extra={**counts, "last_error": type(exc).__name__})
         raise
@@ -1125,6 +1171,7 @@ async def run_orders_sync(
     refresh_window: Optional[tuple[datetime, datetime]] = None,
     existing_only: bool = False,
     recover_missing_order_clock: bool = False,
+    scheduled_progress=None,
 ) -> dict:
     """Pull orders from Salla and upsert into unified_orders.
 
@@ -1140,13 +1187,16 @@ async def run_orders_sync(
     """
     if type(existing_only) is not bool:
         raise ValueError("existing_only must be boolean")
+    if scheduled_progress is not None and not existing_only:
+        raise ValueError("scheduled progress requires existing-only refresh")
     if recover_missing_order_clock and (recover_marketing_attribution or refresh_window):
         raise ValueError("source clock recovery cannot be combined with other recovery modes")
     if existing_only:
         if (not refresh_window or recover_marketing_attribution or from_date or to_date
                 or updated_since_hours or recover_missing_order_clock):
             raise ValueError("existing-only refresh requires a fixed refresh_window without import filters")
-        return await _run_existing_orders_refresh(db, user_id, refresh_window=refresh_window, log_id=log_id)
+        return await _run_existing_orders_refresh(db, user_id, refresh_window=refresh_window,
+                                                  log_id=log_id, scheduled_progress=scheduled_progress)
     from_date, to_date = normalize_order_sync_filters(
         from_date, to_date, updated_since_hours,
         recover_missing_order_clock=recover_missing_order_clock)
