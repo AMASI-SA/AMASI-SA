@@ -2,6 +2,7 @@ import {
     DASHBOARD_ADS_PROVIDERS,
     dashboardAvailableAmount,
     dashboardCanonicalSpendMatches,
+    dashboardIndependentProviderSpendMatches,
     dashboardKnownIncompleteAmount,
     dashboardSpendPeriodMatches,
 } from "../services/dashboardAdsSpend";
@@ -61,6 +62,44 @@ function providerSpend(snapshot, provider, ready) {
     return ready && quality?.amount_available !== false
         && quality?.data_state !== "unknown_incomplete" && quality?.status !== "incomplete"
         && quality?.data_quality !== "incomplete" ? amount(snapshot?.provider_totals_sar?.[provider]) : null;
+}
+
+// The existing whole-portfolio fence remains unchanged. When the portfolio
+// is explicitly incomplete, separately reconciled provider amounts can admit
+// only their own rows. Snapchat account rows additionally bind native amounts
+// and identities to the canonical account fee basis.
+function independentSnapchatAccountsMatch(executiveSnapshot, spendSnapshot) {
+    const observed = strictAccountSet(spendSnapshot?.providers?.snapchat?.accounts);
+    const raw = executiveSnapshot?.ads_v2?.bank_commissions?.accounts;
+    if (observed === null || !Array.isArray(raw) || !raw.every(record)) return false;
+    const feeRows = raw.filter((row) => row.provider === "snapchat_ads");
+    const canonical = new Map();
+    for (const row of feeRows) {
+        const id = row.external_account_id;
+        if (typeof id !== "string" || !id.trim() || canonical.has(id)) return false;
+        canonical.set(id, row);
+    }
+    const expected = providerSpend(spendSnapshot, "snapchat", true);
+    const observedTotal = sum([...observed.values()].map((row) => accountSpend(row, true)), { complete: true });
+    if (expected === null || observedTotal !== expected) return false;
+    for (const [id, row] of observed) {
+        const sar = accountSpend(row, true);
+        const native = amount(row.total_native);
+        const basis = canonical.get(id);
+        if (sar === null || native === null || !currencyCode(row.currency)) return false;
+        if (basis) {
+            if (amount(basis.spend_sar) !== sar || amount(basis.spend_native) !== native
+                || basis.native_currency !== row.currency) return false;
+        } else if (sar !== 0 || native !== 0) return false;
+        canonical.delete(id);
+    }
+    return [...canonical.values()].every((row) => amount(row.spend_sar) === 0);
+}
+
+function scopedBasisMatches(context, provider, account = null) {
+    return context.basisMatches || context.independentProviderBases.get(provider) === true
+        && (!account || provider === "snapchat" && context.independentSnapchatAccountsMatch
+            && accountSpend(account, context.spendReady) !== null);
 }
 
 function metrics(row, spend, basisMatches, { account = false, coverageComplete = true } = {}) {
@@ -162,9 +201,16 @@ function bankFeeRows(context, provider) {
     const expectedSpend = providerSpend(context.spendSnapshot, provider, context.spendReady);
     const nested = bank?.coverage?.[provider === "snapchat" ? "snapchat" : "meta_tiktok"];
     let result = null;
-    if (context.basisMatches && record(bank) && bank.coverage?.complete === true
-        && Array.isArray(bank.accounts) && bank.accounts.every(record) && expectedSpend !== null) {
-        const rows = bank.accounts.filter((row) => row.provider === AD_BANK_PROVIDERS[provider]);
+    const independent = !context.basisMatches && scopedBasisMatches(context, provider);
+    // The server's recognized subset is deliberately independent of portfolio
+    // fee completeness. Never trust an observed fee subtotal as a full provider
+    // fee unless every scoped row is complete and reconciles to that provider.
+    const recognizedOnly = independent && bank?.coverage?.complete === false;
+    const sourceRows = recognizedOnly ? bank?.recognized_commissions?.accounts : bank?.accounts;
+    if ((context.basisMatches || independent) && record(bank)
+        && (bank.coverage?.complete === true || recognizedOnly)
+        && Array.isArray(sourceRows) && sourceRows.every(record) && expectedSpend !== null) {
+        const rows = sourceRows.filter((row) => row.provider === AD_BANK_PROVIDERS[provider]);
         const identities = new Set();
         const valid = rows.every((row) => {
             const identity = row.external_account_id || row.mezan_integration_account_id;
@@ -172,6 +218,8 @@ function bankFeeRows(context, provider) {
             const fee = amount(row.bank_commission_fee_sar);
             const pct = amount(row.bank_commission_pct);
             if (typeof identity !== "string" || !identity.trim() || identities.has(identity)
+                || recognizedOnly && (row.bank_commission_complete !== true
+                    || row.source_mode !== "mezan2_ad_account_cost_settings_v1")
                 || spend === null || fee === null || pct === null || pct > 20
                 || typeof row.apply_bank_commission !== "boolean"
                 || row.apply_bank_commission === false && fee !== 0
@@ -182,7 +230,24 @@ function bankFeeRows(context, provider) {
         });
         const observedSpend = rows.length ? sum(rows.map((row) => amount(row.spend_sar)), { complete: true }) : 0;
         const roundingBound = rows.length * HALF_HALALA + ROUNDING_EPSILON;
-        if (valid && (nested?.complete === true || !rows.length && expectedSpend === 0)
+        let scopedAuthority = nested?.complete === true || !rows.length && expectedSpend === 0;
+        if (recognizedOnly) {
+            // The recognized rows must also agree with the canonical account
+            // list in this executive response, not merely with its fee sum.
+            const raw = Array.isArray(bank.accounts) && bank.accounts.every(record)
+                ? bank.accounts.filter((row) => row.provider === AD_BANK_PROVIDERS[provider]) : null;
+            const identityOf = (row) => row.external_account_id || row.mezan_integration_account_id;
+            const rawById = new Map((raw || []).map((row) => [identityOf(row), row]));
+            const fields = ["spend_sar", "spend_native", "native_currency",
+                "bank_commission_fee_sar", "bank_commission_pct", "apply_bank_commission",
+                "bank_commission_complete", "source_mode"];
+            scopedAuthority = raw !== null && raw.length === rows.length
+                && rawById.size === raw.length && rows.every((row) => {
+                    const prior = rawById.get(identityOf(row));
+                    return prior && fields.every((key) => prior[key] === row[key]);
+                });
+        }
+        if (valid && scopedAuthority
             && observedSpend !== null && Math.abs(observedSpend - expectedSpend) <= roundingBound) result = rows;
     }
     context.bankFeeRows.set(provider, result);
@@ -201,6 +266,8 @@ function dailyBankFees(context, provider, account = null) {
 
 function totalBankFees(context) {
     const bank = context.executiveSnapshot?.ads_v2?.bank_commissions;
+    // Independent row authority must never complete the aggregate.
+    if (!context.basisMatches || bank?.coverage?.complete !== true) return null;
     const groups = Object.keys(AD_BANK_PROVIDERS).map((provider) => bankFeeRows(context, provider));
     if (groups.some((rows) => rows === null) || !record(bank)) return null;
     const rows = groups.flat();
@@ -456,7 +523,8 @@ function unavailableSegment(id, currency, reason, status = "unavailable", segmen
 }
 
 function segmentStats(context, provider, id, account) {
-    const { result, accountsReady, spendSnapshot, range, basisMatches, spendReady } = context;
+    const { result, accountsReady, spendSnapshot, range, spendReady } = context;
+    const basisMatches = scopedBasisMatches(context, provider, account);
     const currency = currencyCode(account?.currency) || "SAR";
     const direct = provider === "direct";
     const unavailable = (reason, status = "unavailable", segment = null) =>
@@ -511,14 +579,15 @@ function withDetails(stats, context, provider, id = null) {
         : id === null ? context.result?.provider_results?.[provider] : context.resultsById.get(id);
     const row = context.accountsReady && record(source) ? source : null;
     const spend = direct ? unallocatedSpend() : dailySpend(context.spendSnapshot, provider, account, context.spendReady);
+    const basisMatches = scopedBasisMatches(context, provider, account);
     const attributed = direct ? row?.attribution_complete === true : id === null ? row?.attribution_complete !== false
         : context.coverageComplete && row?.attribution_complete === true;
     const compatible = record(row) && (stats.orders === null || count(row.salla_orders) === stats.orders)
         && (stats.sales === null || amount(row.salla_sales_sar) === stats.sales);
     return { ...stats, adSpendApplicable: !direct,
-        profit: withAssignedOrdersProfit(withBankFees(profitMetrics(stats, row?.hover_summary, spend, context.basisMatches, { attributed, compatible,
+        profit: withAssignedOrdersProfit(withBankFees(profitMetrics(stats, row?.hover_summary, spend, basisMatches, { attributed, compatible,
             timed: !direct || row?.time_assignment_complete === true, adSpendApplicable: !direct }), dailyBankFees(context, provider, account)),
-            row, context.result?.coverage, account, context.basisMatches, compatible),
+            row, context.result?.coverage, account, basisMatches, compatible),
         segments: SEGMENT_IDS.map((segmentId) => segmentStats(context, provider, segmentId, account)),
     };
 }
@@ -810,12 +879,19 @@ export function buildDashboardAdsTableMetrics({
         // Malformed basis evidence must not hide independently known Salla facts.
     }
 
-    const providerRows = executiveSnapshot.ads_v2?.executive_breakdown?.providers;
+    const executiveBreakdown = executiveSnapshot.ads_v2?.executive_breakdown;
+    const providerRows = executiveBreakdown?.providers;
+    const independentProviderBases = new Map(DASHBOARD_ADS_PROVIDERS.map((provider) => [
+        provider, dashboardIndependentProviderSpendMatches(executiveBreakdown, spendSnapshot, provider, range),
+    ]));
+    const independentSnapchatAccountsMatchReady = independentProviderBases.get("snapchat") === true
+        && independentSnapchatAccountsMatch(executiveSnapshot, spendSnapshot);
     const providerSpends = new Map();
     DASHBOARD_ADS_PROVIDERS.forEach((provider) => {
         const spend = providerSpend(spendSnapshot, provider, spendReady);
         providerSpends.set(provider, spend);
-        providers[provider] = metrics(providerRows?.[provider], spend, basisMatches);
+        providers[provider] = metrics(providerRows?.[provider], spend,
+            basisMatches || independentProviderBases.get(provider) === true);
     });
 
     const result = executiveSnapshot.ads_v2?.account_results;
@@ -833,12 +909,15 @@ export function buildDashboardAdsTableMetrics({
         const spend = accountSpend(spendsById.get(id), spendReady);
         accountSpends.push(spend);
         accounts.set(id, accountsReady
-            ? metrics(resultsById.get(id), spend, basisMatches, { account: true, coverageComplete })
+            ? metrics(resultsById.get(id), spend, basisMatches || independentSnapchatAccountsMatchReady,
+                { account: true, coverageComplete })
             : emptyStats());
     });
 
     const context = { executiveSnapshot, spendSnapshot, range, basisMatches, spendReady, accountsReady, accountMode,
-        result, resultsById, spendsById, displayed, coverageComplete, reconciliations: new Map(), bankFeeRows: new Map() };
+        result, resultsById, spendsById, displayed, coverageComplete, independentProviderBases,
+        independentSnapchatAccountsMatch: independentSnapchatAccountsMatchReady,
+        reconciliations: new Map(), bankFeeRows: new Map() };
     accounts.forEach((stats, id) => accounts.set(id, withDetails(stats, context, "snapchat", id)));
     DASHBOARD_ADS_PROVIDERS.forEach((provider) => {
         providers[provider] = withDetails(providers[provider], context, provider);

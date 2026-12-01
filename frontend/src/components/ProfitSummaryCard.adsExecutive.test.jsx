@@ -343,3 +343,40 @@ test("mismatched projection timezone does not authorize account expense", () => 
         expect(row.textContent).not.toContain("21.69");
     });
 });
+
+
+test.each(["matching", "wrong amount", "wrong executive period", "zero", "unknown"])(
+    "executive table isolates complete Meta metrics from incomplete TikTok (%s)", (fault) => {
+        const day = "2026-11-30";
+        const metaSpend = fault === "zero" ? 0 : 30;
+        const payload = {
+            providers: {
+                meta: { spend_sar: metaSpend, salla_sales_sar: 60, salla_orders: 2, actual_roas: metaSpend ? 2 : null },
+                tiktok: { spend_sar: null, salla_sales_sar: 200, salla_orders: 4, actual_roas: null },
+            },
+            total: { spend_sar: null, salla_sales_sar: 260, salla_orders: 6, actual_roas: null },
+        };
+        const actual = fault === "wrong amount" ? 31 : metaSpend;
+        const evidence = normalizeDashboardAdsSpend({
+            date_from: day, date_to: day, timezone: "Asia/Riyadh", total_sar: null, known_total_sar: actual + 10,
+            provider_totals_sar: { meta: actual, tiktok: null },
+            providers: {
+                meta: { connected: true, daily_available: fault !== "unknown", total_sar: actual, data_quality: "complete" },
+                tiktok: { connected: true, daily_available: false, total_sar: null, daily_source: "native_account_facts",
+                    data_quality: "incomplete", amount_available: false, known_total_sar: 10 },
+            },
+            spend_quality: { status: "incomplete", amount_available: false, amount_complete: false },
+        });
+        const host = document.createElement("div");
+        host.innerHTML = renderToStaticMarkup(<AdsExecutiveBreakdownTable data={payload}
+            platformSpendEvidence={evidence} fromDate={day} toDate={day} financialMetricsPending
+            executivePeriodMatches={fault !== "wrong executive period"} />);
+        const table = host.querySelector('[data-testid="ads-executive-breakdown-table"]');
+        const columns = Array.from(table.querySelectorAll("thead th")).map((cell) => cell.textContent);
+        const rows = Array.from(table.querySelectorAll("tbody tr"));
+        const cells = (key) => rows.map((row) => row.children[columns.indexOf(key)].textContent);
+        expect(cells("Meta").slice(-2)).toEqual(fault === "matching" ? ["15.00", "2.00×"] : fault === "zero" ? ["0.00", "—"] : ["—", "—"]);
+        expect(cells("TikTok").slice(-2)).toEqual(["—", "—"]);
+        expect(rows.slice(-2).map((row) => row.lastElementChild.textContent)).toEqual(["—", "—"]);
+    },
+);

@@ -1,5 +1,6 @@
 import DashboardTableScroll from "./DashboardTableScroll";
 import { dashboardAvailableAmount, dashboardKnownIncompleteAmount, dashboardSpendPeriodMatches,
+    dashboardIndependentProviderSpendMatches,
     googleKnownIncompleteAmount, tiktokKnownIncompleteAmount } from "../services/dashboardAdsSpend";
 const PROVIDERS = [
     { key: "snapchat", label: "Snapchat" },
@@ -32,14 +33,14 @@ export function buildAdsExecutiveMetricRows(value = {}) {
     const costPerSallaOrderValues = Object.fromEntries(PROVIDERS.map(({ key }) => {
         const spend = optionalNumber(providers?.[key]?.spend_sar);
         const orders = optionalNumber(providers?.[key]?.salla_orders);
-        return [key, spend !== null && spend > 0 && orders !== null && orders > 0
+        return [key, spend !== null && spend >= 0 && orders !== null && orders > 0
             ? spend / orders
             : null];
     }));
     const totalSpend = optionalNumber(total.spend_sar);
     const totalOrders = optionalNumber(total.salla_orders);
     const totalCostPerSallaOrder = (
-        totalSpend !== null && totalSpend > 0 && totalOrders !== null && totalOrders > 0
+        totalSpend !== null && totalSpend >= 0 && totalOrders !== null && totalOrders > 0
             ? totalSpend / totalOrders
             : null
     );
@@ -158,7 +159,7 @@ function SnapchatAccountExpenses({ accounts }) {
 }
 
 export default function AdsExecutiveBreakdownTable({ data, snapchatAccounts, googleSpendEvidence,
-    platformSpendEvidence, fromDate, toDate, financialMetricsPending = false }) {
+    platformSpendEvidence, fromDate, toDate, financialMetricsPending = false, executivePeriodMatches = false }) {
     const rows = buildAdsExecutiveMetricRows(data);
     const snapshot = dashboardSpendPeriodMatches(platformSpendEvidence, { fromDate, toDate })
         ? platformSpendEvidence : null;
@@ -173,8 +174,21 @@ export default function AdsExecutiveBreakdownTable({ data, snapchatAccounts, goo
     const splitSnapchat = snapchatAccounts !== undefined;
     const providers = splitSnapchat ? PROVIDERS.filter(({ key }) => key !== "snapchat") : PROVIDERS;
     const derivedMetric = (row) => ["cost_per_order", "roas"].includes(row.key);
+    const partialPortfolio = snapshot?.total_sar === null && snapshot?.spend_quality?.status === "incomplete"
+        && snapshot?.spend_quality?.amount_available === false;
     const providerValue = (row, key) => {
-        if (financialMetricsPending && derivedMetric(row)) return "—";
+        if ((financialMetricsPending || partialPortfolio) && derivedMetric(row)) {
+            if (!executivePeriodMatches
+                || !dashboardIndependentProviderSpendMatches(data, snapshot, key, { fromDate, toDate })) return "—";
+            const source = data?.providers?.[key];
+            const spend = accountAmount(source?.spend_sar);
+            const orders = accountAmount(source?.salla_orders);
+            const sales = accountAmount(source?.salla_sales_sar);
+            const value = row.key === "cost_per_order"
+                ? Number.isSafeInteger(orders) && orders > 0 ? spend / orders : null
+                : source?.sales_currency_conversion_complete !== false && sales !== null && spend > 0 ? sales / spend : null;
+            return formatValue(value, row.format);
+        }
         if (row.key !== "spend") return formatValue(row.values[key], row.format);
         const amount = hasSpendSnapshot ? accountAmount(snapshot?.provider_totals_sar?.[key]) : row.values[key];
         if (key === "google" && amount === null && knownGoogle !== null
@@ -187,7 +201,7 @@ export default function AdsExecutiveBreakdownTable({ data, snapchatAccounts, goo
         return formatValue(amount, row.format);
     };
     const totalValue = (row) => {
-        if (financialMetricsPending && derivedMetric(row)) return "—";
+        if ((financialMetricsPending || partialPortfolio) && derivedMetric(row)) return "—";
         if (row.key !== "spend") return formatValue(row.total, row.format);
         if (fullTotal !== null) return `${fmtSar(fullTotal)}${snapshot.spend_quality.status === "provisional" ? " · أولي" : ""}`;
         if (knownTotal !== null) return `المتاح ${fmtSar(knownTotal)} ر.س · غير مكتمل`;

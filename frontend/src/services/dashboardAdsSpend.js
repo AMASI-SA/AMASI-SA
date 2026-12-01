@@ -40,6 +40,56 @@ export function tiktokKnownIncompleteAmount(evidence) {
         && fullCoverageUnknown && known !== null && known > 0 ? known : null;
 }
 
+// A missing portfolio total is not evidence that each provider is missing.
+// This separate, display-only admission requires an explicit selected-period
+// provider amount. It must never be used to complete the portfolio.
+const invalidIndependentState = (value) => [
+    "incomplete", "unknown_incomplete", "partial", "unknown", "error",
+    "failed", "not_required", "not_connected", "confirmed_no_data",
+].includes(value);
+
+function independentProvisional(state) {
+    return state?.provisional === true || state?.status === "provisional"
+        || state?.data_quality === "provisional";
+}
+
+export function dashboardIndependentProviderAmount(snapshot, provider, range) {
+    if (!DASHBOARD_ADS_PROVIDERS.includes(provider)
+        || !dashboardSpendPeriodMatches(snapshot, range)
+        || snapshot.timezone !== "Asia/Riyadh"
+        || snapshot.total_sar !== null
+        || snapshot.spend_quality?.status !== "incomplete"
+        || snapshot.spend_quality?.amount_available !== false) return null;
+    const state = snapshot.providers?.[provider];
+    const current = knownAmount(snapshot.provider_totals_sar?.[provider]);
+    if (state?.connected !== true || state.daily_available !== true
+        || current === null || knownAmount(state.total_sar) !== current
+        || [state.status, state.data_state, state.data_quality].some(invalidIndependentState)
+        || state.amount_available === false
+        || (provider !== "meta" && state.amount_available !== true)
+        || (provider === "tiktok" && state.daily_source !== "native_account_facts")
+        || (!independentProvisional(state)
+            && (state.coverage_complete === false || state.amount_complete === false))) return null;
+    return current;
+}
+
+export function dashboardIndependentProviderSpendMatches(executiveBreakdown, snapshot, provider, range) {
+    const current = dashboardIndependentProviderAmount(snapshot, provider, range);
+    const row = executiveBreakdown?.providers?.[provider];
+    const state = snapshot?.providers?.[provider];
+    if (current === null || !row || (row.provider != null && row.provider !== provider)
+        || knownAmount(row.spend_sar) !== current
+        || [row.status, row.data_state, row.data_quality].some(invalidIndependentState)
+        || row.amount_available === false) return false;
+    // An explicitly provisional provider is usable under its existing amount
+    // authority, but contradictory or unknown canonical coverage is not.
+    if (row.coverage_complete === false || row.amount_complete === false) {
+        if (!independentProvisional(state)
+            || !["provisional", "provisional_data", "provisional_zero"].includes(row.data_state)) return false;
+    }
+    return true;
+}
+
 // Both dashboard cards display this saved subtotal. It never supplies a full
 // expense, profit, CPA or ROAS, and must belong to the selected period.
 export function dashboardSpendPeriodMatches(snapshot, { fromDate, toDate } = {}) {
