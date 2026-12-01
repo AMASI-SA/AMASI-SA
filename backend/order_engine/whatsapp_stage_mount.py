@@ -17,6 +17,7 @@ from .repository import MongoOrderRepository
 from .whatsapp_stage_route import make_whatsapp_stage_router
 from .whatsapp_stage_attested_route import make_whatsapp_attested_stage_router
 from .whatsapp_order_number_stage_route import make_whatsapp_order_number_stage_router
+from .whatsapp_order_number_stage_live import make_live_stage_reader
 from .whatsapp_sender_orders_route import make_whatsapp_sender_orders_router, MongoSenderOrderNumbers
 from .whatsapp_catalog_route import make_whatsapp_catalog_router
 from .whatsapp_sender_reader import ChatwootVerifiedSenderReader
@@ -155,6 +156,7 @@ def mount_if_enabled(api_router, db):
         )
         api_router.include_router(router)
     if attested_on:
+        live_stage_reader = make_live_stage_reader(db, fields["AMASI_WHATSAPP_STAGE_OWNER_ID"])
         # The owner permits minimal status by a supplied reference regardless
         # of sender ownership. Keep this a separately versioned signed route;
         # the existing buyer-attested and sender-discovery paths stay strict.
@@ -165,6 +167,7 @@ def mount_if_enabled(api_router, db):
             claim_nonce=nonce,
             rate_limit=limit,
             source_freshness=_fresh_salla_source,
+            live_stage_reader=live_stage_reader,
         ))
         api_router.include_router(make_whatsapp_attested_stage_router(
             repository=MongoOrderRepository(db),
@@ -183,5 +186,6 @@ def mount_if_enabled(api_router, db):
                 rate_limit=limit,
                 sender_order_numbers=MongoSenderOrderNumbers(db.unified_orders),
                 source_freshness=_fresh_salla_source,
+                live_stage_reader=live_stage_reader,
             ))
     return True
