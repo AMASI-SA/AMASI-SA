@@ -235,6 +235,7 @@ jobs:
           for suite, minimum in (
               ('test_operational_completed_shipping_admission', 23),
               ('test_operational_completed_shipping_direct', 10),
+              ('test_operational_completed_shipping_webhook', 8),
               ('test_operational_completed_shipping_expansion', 10),
               ('test_operational_completed_shipping_integration', 16),
               ('test_operational_completed_shipping_preview_lifetime', 1),

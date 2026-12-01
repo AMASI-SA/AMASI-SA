@@ -281,6 +281,11 @@ async def _process(db: Any, item: dict, *, processor: Processor | None, clock) -
         result = await processor(db, event)
     if not isinstance(result, dict) or result.get("ok") is not True:
         raise _RetryProcessing("processing_not_confirmed")
+    if processor is None and name == "order.status.updated":
+        # Default-off, strictly prospective financial branch. The existing
+        # dispatch has durably persisted the authoritative order first.
+        from .operational_shipping_event_posting import post_verified_completion
+        await post_verified_completion(db, item, event, result, owner=pinned_owner, clock=clock)
     return result
 
 
