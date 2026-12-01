@@ -476,6 +476,11 @@ def cash_positions(state, keys):
 
 
 def _driver_review_projection(state, selected):
+    from operational_driver_responsibility import KIND as DRIVER_REVIEW_RESPONSIBILITY
+    drivers = {r["counterparty_id"] for r in selected if r["counterparty_type"] == "store_driver"}
+    if any(r.get("kind") == DRIVER_REVIEW_RESPONSIBILITY and r.get("party_id") in drivers
+           for r in state.get("engine", {}).get("obligations", {}).values()):
+        return None  # Use canonical report with exact destination/release proof.
     return _ordinary_debt_projection(state, selected, counterparty_type="store_driver",
                                      account_types={"bank", "cash", "pos_receivable"})
 

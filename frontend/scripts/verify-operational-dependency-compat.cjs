@@ -10,10 +10,16 @@ const glob = require("glob");
 const { minimatch } = require("minimatch");
 const archiver = require("archiver");
 const { version: minimatchVersion } = require("minimatch/package.json");
+const { version: globVersion } = require("glob/package.json");
+const { version: routerVersion } = require("react-router/package.json");
+const { version: routerDomVersion } = require("react-router-dom/package.json");
 const { version: redirectVersion } = require("follow-redirects/package.json");
 
 async function main() {
-  assert.equal(minimatchVersion, "11.0.3", "unexpected minimatch version");
+  assert.equal(minimatchVersion, "11.0.5", "unexpected minimatch version");
+  assert.equal(globVersion, "14.0.6", "unexpected glob version");
+  assert.equal(routerVersion, "7.18.5", "unexpected React Router version");
+  assert.equal(routerDomVersion, routerVersion, "React Router DOM version mismatch");
   assert.equal(redirectVersion, "1.16.2", "unexpected follow-redirects version");
   assert.equal(minimatch("file.xlsx", "*.xlsx"), true);
   const matches = glob.globSync("src/pages/operational/*.jsx", {cwd: process.cwd()});
@@ -45,7 +51,7 @@ async function main() {
     fs.rmSync(dir, {recursive: true, force: true});
   }
   console.log("OPERATIONAL_DEPENDENCY_COMPAT_PASS",
-    JSON.stringify({minimatch: minimatchVersion, redirects: redirectVersion, matched: matches.length}));
+    JSON.stringify({minimatch: minimatchVersion, glob: globVersion, router: routerVersion, redirects: redirectVersion, matched: matches.length}));
 }
 
 main().catch(error => {

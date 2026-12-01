@@ -43,6 +43,16 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
             task = await start(db)
             if task is not None:
                 tasks.append(task)
+        # This optional inbox consumes only newly queued cash delivery events.
+        # Never start the legacy full operational balance worker here.
+        from store_delivery_cash_post_inbox import start_worker as driver_cash_posting
+        task = await driver_cash_posting(db)
+        if task is not None:
+            tasks.append(task)
+        from store_delivery_noncash_post_inbox import start_worker as driver_noncash_posting
+        task = await driver_noncash_posting(db)
+        if task is not None:
+            tasks.append(task)
         from campaign_ai_shadow_jobs import run as campaign_shadow_jobs
         tasks.append(asyncio.create_task(campaign_shadow_jobs(db), name='campaign-ai-shadow-jobs'))
         from demand_read_jobs import run as demand_reads

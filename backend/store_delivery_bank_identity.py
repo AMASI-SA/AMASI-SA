@@ -14,11 +14,13 @@ SNAPSHOT_FIELDS = ("bank_identity_source", "bank_identity_version", "bank_financ
                    "bank_operational_started_at")
 
 
-async def collection_bank_accounts(db, owner, *, actor_id=None):
+async def collection_bank_accounts(db, owner, *, actor_id=None, selected_id=None):
     from operational_driver_payment_review import financial_source
 
     phase = await financial_source(db, owner)
     canonical = await list_financial_accounts(db, owner, account_types=("bank",), currency="SAR")
+    if selected_id is not None:
+        canonical = [row for row in canonical if row["id"] == selected_id]
     started_at = None
     if phase == "operational":
         state = await read_view(db, {"_id": owner, "owner_id": owner}, {"started_at": 1}) or {}
@@ -26,7 +28,12 @@ async def collection_bank_accounts(db, owner, *, actor_id=None):
         if not isinstance(started_at, str) or not started_at:
             raise HTTPException(409, detail={"code": "operational_driver_bank_context_invalid"})
         try:
-            rows = [row for row in await bank_identities(db, owner) if row.get("currency") == "SAR"]
+            # The picker may enumerate all explicitly supported identities.
+            # Validating an already selected FK must only read its exact
+            # namespace(s): a canonical bank cannot require a Legacy scan.
+            rows = [row for row in await bank_identities(db, owner,
+                        selected_ids={selected_id} if selected_id is not None else None)
+                    if row.get("currency") == "SAR"]
         except ValueError as error:
             raise HTTPException(409, detail={"code": str(error)}) from None
         if len(rows) > 1000:
@@ -62,7 +69,7 @@ async def collection_bank_accounts(db, owner, *, actor_id=None):
 async def find_collection_bank(db, owner, bank_id):
     if not isinstance(bank_id, str) or not bank_id:
         return None
-    choices = await collection_bank_accounts(db, owner)
+    choices = await collection_bank_accounts(db, owner, selected_id=bank_id)
     return next((row for row in choices["items"] if row["id"] == bank_id), None)
 
 

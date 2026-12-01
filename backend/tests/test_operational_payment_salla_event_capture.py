@@ -151,6 +151,7 @@ class SallaEventCaptureTests(unittest.TestCase):
         inbox = types.ModuleType("operational_payment_evidence_inbox")
         inbox.stage_normalized_captures = AsyncMock(return_value=[{"status":"evidence_received"}])
         direct = types.ModuleType("operational_payment_first_capture_writer")
+        direct.PARTIAL_FLAG = "OPERATIONAL_PAYMENT_NATIVE_PARTIAL_POST_ENABLED"
         direct.enabled = lambda: True
         direct.post_first_salla_capture = AsyncMock(return_value={
             "status":"review_required", "reason_code":"historical_capture_requires_reconciliation"})
@@ -172,6 +173,45 @@ class SallaEventCaptureTests(unittest.TestCase):
         review.stage_unverified_review.assert_awaited_once()
         self.assertEqual(review.stage_unverified_review.await_args.args[-1],
                          ["historical_capture_requires_reconciliation"])
+
+    def test_partial_dispatch_is_opt_in_and_proof_hold_stages_review(self):
+        for enabled_flag, amount, gross in (("0", "100.00", "300.00"),
+                                           ("1", "100.00", "300.00"),
+                                           ("1", "0.00", "300.00"),
+                                           ("1", "301.00", "300.00")):
+            with self.subTest(flag=enabled_flag, amount=amount):
+                item = source_item()
+                item.update(merchant_id="store1", order_number="30001")
+                inbox = types.ModuleType("operational_payment_evidence_inbox")
+                inbox.stage_normalized_captures = AsyncMock(return_value=[{"status":"evidence_received"}])
+                direct = types.ModuleType("operational_payment_first_capture_writer")
+                direct.PARTIAL_FLAG = "OPERATIONAL_PAYMENT_NATIVE_PARTIAL_POST_ENABLED"
+                direct.enabled = lambda: True
+                direct.post_first_salla_capture = AsyncMock(return_value={
+                    "status":"review_required", "reason_code":"partial_native_transaction_proof_required"})
+                review = types.ModuleType("operational_payment_evidence_review")
+                review.stage_unverified_review = AsyncMock(return_value={"status":"pending_evidence"})
+                verified = {"provider":"tabby", "currency":"SAR", "gross":gross,
+                            "captures":[{"id":"t1", "amount":amount,
+                                         "captured_at":"2026-11-24T12:01:00Z"}], "refunds":[]}
+                with patch.dict(os.environ, {FLAG:"1", direct.PARTIAL_FLAG:enabled_flag}):
+                    with patch("operational_payment_salla_event_capture.normalized_webhook_capture",
+                               return_value=("o1", verified, [])):
+                        with patch.dict(sys.modules, {
+                            "operational_payment_evidence_inbox":inbox,
+                            "operational_payment_first_capture_writer":direct,
+                            "operational_payment_evidence_review":review,
+                        }):
+                            self.assertTrue(asyncio.run(stage_verified_payment_update(None, item)))
+                inbox.stage_normalized_captures.assert_awaited_once()
+                if enabled_flag == "1" and amount == "100.00":
+                    direct.post_first_salla_capture.assert_awaited_once()
+                    review.stage_unverified_review.assert_awaited_once()
+                    self.assertEqual(review.stage_unverified_review.await_args.args[-1],
+                                     ["partial_native_transaction_proof_required"])
+                else:
+                    direct.post_first_salla_capture.assert_not_awaited()
+                    review.stage_unverified_review.assert_not_awaited()
 
     def test_failed_staging_retries(self):
         stub = types.ModuleType("operational_payment_evidence_inbox")

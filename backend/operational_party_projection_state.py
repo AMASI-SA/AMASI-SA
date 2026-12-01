@@ -18,6 +18,12 @@ def party_projection_state(state, kind, identity):
         # Customer cash requires exact canonical capture/refund identities and
         # their fee inputs. An obligation-only slice cannot prove late matches.
         return state
+    if kind == "store_driver":
+        from operational_driver_responsibility import KIND as DRIVER_REVIEW_RESPONSIBILITY
+        if any(row.get("kind") == DRIVER_REVIEW_RESPONSIBILITY and belongs(row)
+               for row in checked_rows(engine.get("obligations", {}).values())):
+            # The linked destination may be another account. Do not omit its proof.
+            return state
     openings = {key: row for key, row in checked_rows(state["openings"].items()) if belongs(row)}
     obligations = {key: row for key, row in checked_rows(engine.get("obligations", {}).items()) if belongs(row)}
     movements = []
