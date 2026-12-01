@@ -66,6 +66,9 @@ jobs:
           direct = [c for c in new if 'test_prospective_operational_posting_from_actual_employee_close' in c.get('name', '')]
           assert len(direct) == 3, 'Prospective employee close contracts missing'
           assert all(c.find(tag) is None for c in direct for tag in ('failure','error','skipped')), 'Prospective employee close contracts not successful'
+          p0 = [c for c in new if 'test_p0_supplier_service_after_prior_product_real_mongo' in c.get('name', '')]
+          assert len(p0) == 4, 'P0 prior receipt, supplier and paged Mongo coverage missing'
+          assert all(c.find(tag) is None for c in p0 for tag in ('failure','error','skipped')), 'P0 real Mongo regression not successful'
           assert all(c.find('skipped') is None for c in cases), 'Skipped coverage is not success'
           PY
       - name: Stop disposable Mongo

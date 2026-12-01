@@ -503,7 +503,7 @@ async def test_mobile_ready_transition_is_atomic(env, missing):
 
 
 @pytest.mark.parametrize("failure", [None, "missing_order", "marker_write"])
-async def test_prospective_operational_posting_from_actual_employee_close(env, monkeypatch, failure):
+async def test_prospective_operational_posting_from_actual_employee_close(env, monkeypatch, failure, caplog):
     """Exercise the real close route, not merely a standalone state writer."""
     from datetime import timedelta
     from operational_balance_store import STATES, initial, read
@@ -546,6 +546,10 @@ async def test_prospective_operational_posting_from_actual_employee_close(env, m
         assert response.status_code == (409 if failure == "missing_order" else 503), response.text
         if failure == "missing_order":
             assert response.json()["detail"]["code"] == "supplier_direct_canonical_order_missing"
+        expected_code = ("supplier_direct_canonical_order_missing" if failure == "missing_order"
+                         else "supplier_receiving_accounting_transaction_failed")
+        assert "supplier_invoice_close_failure" in caplog.text and expected_code in caplog.text
+        assert "synthetic failure after operational head CAS" not in caplog.text
         await unchanged(db, session)
         assert await read(db, "merchant") == before
         return
@@ -570,3 +574,96 @@ async def test_prospective_operational_posting_from_actual_employee_close(env, m
     assert await read(db, "merchant") == final
     assert await db[r.SUPPLIER_INVOICES].count_documents({}) == 1
     assert await db.general_ledger.count_documents({}) == 2
+
+
+@pytest.mark.parametrize("paged", [False, True])
+@pytest.mark.parametrize("cross_supplier", [False, True])
+async def test_p0_supplier_service_after_prior_product_real_mongo(env, monkeypatch, paged, cross_supplier):
+    """Actual employee close with prior product, independent service and replay."""
+    from datetime import timedelta
+    from operational_balance_store import STATES, MAX_STATE_BYTES, initial, read
+    from operational_balance_archive import stage_pages
+    from operational_state_pages import PAGED, prepare as prepare_pages
+    from operational_new_supplier_posting import FLAG, MARKER
+
+    db, http, _ = env
+    monkeypatch.setenv(FLAG, "1")
+    first, payload = await seed(db, (4000,), services=True)
+    line = payload["invoice_lines"][0]
+    pid = line["piece_ids"][0]
+    await db[r.PIECES].update_one({"user_id": "merchant", "piece_id": pid},
+                                  {"$set": {"id": pid, "supplier_id": "supplier"}})
+    piece = await db[r.PIECES].find_one({"piece_id": pid}, {"_id": 0})
+    scan = await db[r.RECEIVING_EVENTS].find_one({"piece_id": pid}, {"_id": 0})
+    stamp = datetime.now(timezone.utc)
+    state = initial("merchant")
+    state.update(status="active", started_at=(stamp-timedelta(days=2)).isoformat(), revision=9)
+    history = [{"id": "synthetic-audit-" + str(i), "action": "operational_reconciled",
+                "at": stamp.isoformat(), "reason": "Synthetic retained history " * 12}
+               for i in range(8)] if paged else []
+    state["engine"] = {"as_of": (stamp-timedelta(hours=1)).isoformat(),
+                       "facts": {}, "obligations": {}, "audit": history}
+    if paged:
+        packed, pages = prepare_pages("merchant", state, state, state, MAX_STATE_BYTES)
+        assert PAGED in packed and pages
+        await stage_pages(db, pages)
+    else:
+        packed = deepcopy(state)
+    await db[STATES].insert_one(packed)
+    await db.unified_orders.insert_one({"user_id": "merchant", "order_number": "123456789",
+        "raw_by_source": {"salla_direct": {"id": "old-order", "reference_id": "123456789",
+            "created_at": "2020-01-01T00:00:00+00:00"}}})
+
+    line["services"] = []
+    payload["confirmed_total_halalas"] = 4000
+    first_response = await close(http, first, payload)
+    assert first_response.status_code == 200, first_response.text
+    first_invoice = await db[r.SUPPLIER_INVOICES].find_one({})
+    assert first_invoice[MARKER]["status"] == "posted"
+    first_journal = await db.general_ledger.find({}).sort("id", 1).to_list(10)
+    previous = await read(db, "merchant")
+    assert previous["engine"]["audit"][:len(history)] == history
+    sid = "embroidery-supplier" if cross_supplier else "supplier"
+    supplier = {**first["supplier_snapshot"], "id": sid, "company_name": "Synthetic embroidery"}
+    if cross_supplier:
+        await db[r.SUPPLIERS].insert_one({"user_id": "merchant", **supplier})
+    second = {**first, "id": "second-session", "reference": "SR-TEST-second",
+              "client_request_id": "second-request", "supplier_id": sid, "supplier_snapshot": supplier}
+    await db[r.SESSIONS].insert_one(dict(second))
+    piece.update(supplier_id=sid, supplier_receiving_session_id=second["id"], receipt_event_id="second-scan")
+    await db[r.PIECES].replace_one({"piece_id": pid}, piece)
+    scan.update(id="second-scan", session_id=second["id"], receipt_event_id="second-scan",
+                supplier_receiving_session_id=second["id"], product_charge_eligible=False, supplier_id=sid)
+    for collection in (r.RECEIVING_EVENTS, r.PIECE_EVENTS):
+        await db[collection].insert_one(dict(scan))
+    line.update(product_unit_price_halalas=0,
+                services=[{"service_id": "svc", "unit_price_halalas": 325}])
+    payload.update(expected_supplier_id=sid, confirmed_total_halalas=325)
+    replies = await asyncio.gather(close(http, second, payload), close(http, second, payload))
+    assert any(x.status_code == 200 for x in replies), [x.text for x in replies]
+    assert all(x.status_code in (200, 409) for x in replies), [x.text for x in replies]
+    verified = await close(http, second, payload)
+    assert verified.status_code == 200 and verified.json()["idempotent"] is True, verified.text
+    invoice = verified.json()["supplier_invoice"]
+    assert invoice["total_halalas"] == 325 and invoice["supplier_id"] == sid
+    assert invoice[MARKER]["status"] == "posted"
+    final = await read(db, "merchant")
+    assert final["revision"] == previous["revision"] + 1
+    assert final["openings"] == previous["openings"] and final["movements"] == previous["movements"]
+    assert final["engine"]["audit"][:len(previous["engine"]["audit"])] == previous["engine"]["audit"]
+    assert final["engine"]["as_of"] == previous["engine"]["as_of"]
+    rid = "receipt:" + invoice["id"] + ":" + pid + ":service:svc"
+    key = "supplier:old-order:" + pid + ":service:svc:" + rid
+    assert set(final["engine"]["facts"]) - set(previous["engine"]["facts"]) == {rid}
+    assert final["engine"]["facts"][rid]["amount"] == "3.25"
+    assert final["engine"]["obligations"][key]["confirmed"] == "3.25"
+    assert final["engine"]["obligations"][key]["party_id"] == sid
+    for old_key, old in previous["engine"]["facts"].items():
+        assert final["engine"]["facts"][old_key] == old
+    for old_key, old in previous["engine"]["obligations"].items():
+        assert final["engine"]["obligations"][old_key] == old
+    assert await db[r.SUPPLIER_INVOICES].find_one({"id": first_invoice["id"]}) == first_invoice
+    assert await db.general_ledger.find({"txn_group_id": first_invoice["ledger_txn_group_id"]}).sort("id", 1).to_list(10) == first_journal
+    assert await db[r.SUPPLIER_INVOICES].count_documents({}) == 2
+    assert await db.general_ledger.count_documents({}) == 4
+    assert (PAGED in await db[STATES].find_one({"_id": "merchant"})) == paged
