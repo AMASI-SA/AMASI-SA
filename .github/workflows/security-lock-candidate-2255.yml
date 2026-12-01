@@ -1,0 +1,70 @@
+name: Isolated security dependency lock candidate 2255
+on:
+  push:
+    branches: [ops/security-lock-candidate-2255-20261201]
+    paths: [.github/workflows/security-lock-candidate-2255.yml]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3ffa12ea656352e0ba1e7a658551344abf552c28
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.2"
+      - name: Generate real registry lock on exact published base
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "3ffa12ea656352e0ba1e7a658551344abf552c28"
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          test "$(yarn --version)" = "1.22.22"
+          node <<'NODE'
+          const fs = require("fs");
+          const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          if (p.dependencies["react-router-dom"] !== "7.18.5" || p.resolutions.glob !== "14.0.6" || p.resolutions.minimatch !== "11.0.5") throw Error("unexpected base");
+          p.resolutions.minimatch = "11.0.8";
+          fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
+          const file = "scripts/verify-operational-dependency-compat.cjs";
+          const before = fs.readFileSync(file,"utf8");
+          const oldAssertion = 'assert.equal(minimatchVersion, "11.0.5", "unexpected minimatch version");';
+          if (before.split(oldAssertion).length !== 2) throw Error("unexpected compatibility assertion");
+          fs.writeFileSync(file,before.replace(oldAssertion,'assert.equal(minimatchVersion, "11.0.8", "unexpected minimatch version");'));
+          NODE
+          yarn install --non-interactive
+          yarn install --frozen-lockfile --non-interactive
+          node -e 'const a=require("node:assert/strict");a.equal(require("react-router/package.json").version,"7.18.5");a.equal(require("react-router-dom/package.json").version,"7.18.5");a.equal(require("glob/package.json").version,"14.0.6");a.equal(require("minimatch/package.json").version,"11.0.8")'
+          node scripts/verify-operational-dependency-compat.cjs
+          git diff --check
+          test "$(git diff --name-only)" = "$(printf 'frontend/package.json\nfrontend/scripts/verify-operational-dependency-compat.cjs\nfrontend/yarn.lock')"
+          git diff --stat
+          git diff -- frontend/package.json frontend/scripts/verify-operational-dependency-compat.cjs frontend/yarn.lock > "$RUNNER_TEMP/security-2255.patch"
+          sha256sum package.json yarn.lock scripts/verify-operational-dependency-compat.cjs "$RUNNER_TEMP/security-2255.patch"
+          git hash-object package.json yarn.lock scripts/verify-operational-dependency-compat.cjs
+          echo PATCH_BEGIN_2255
+          cat "$RUNNER_TEMP/security-2255.patch"
+          echo PATCH_END_2255
+      - name: Unchanged strict audit
+        working-directory: frontend
+        run: |
+          set +e
+          yarn audit --groups dependencies --json > "$RUNNER_TEMP/security-2255-audit.jsonl"
+          audit_status=$?
+          set -e
+          node ../scripts/check_frontend_audit.cjs "$RUNNER_TEMP/security-2255-audit.jsonl" "$audit_status"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-2255-candidate
+          path: |
+            frontend/package.json
+            frontend/yarn.lock
+            frontend/scripts/verify-operational-dependency-compat.cjs
+            ${{ runner.temp }}/security-2255.patch
+            ${{ runner.temp }}/security-2255-audit.jsonl
+          if-no-files-found: error
