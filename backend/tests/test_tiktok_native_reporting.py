@@ -338,3 +338,83 @@ async def test_active_job_is_reused(configured):
     assert result["run_id"] == "existing-run"
     assert result["status"] == "running"
     assert background.tasks == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["empty", "explicit_zero", "missing_list", "wrong_identity"])
+async def test_daily_proof_preview_distinguishes_native_evidence_without_writes(configured, monkeypatch, kind):
+    db = FakeDB()
+    owner, account = "owner-1", "700000000001"
+    day = reporting.date(2026, 12, 1)
+    db.rows["mezan_integration_accounts_v2"] = [{
+        "user_id": owner, "provider": "tiktok_ads", "ad_account_id": account,
+        "external_account_id": account, "currency": "SAR", "timezone": "Asia/Riyadh",
+        "connection_status": "connected", "connection_provenance": "api_connection",
+    }]
+    db.rows[reporting.TIKTOK_REPORTING_COLLECTION] = [{
+        "user_id": owner, "provider": "tiktok_ads", "ad_account_id": account,
+        "date": day.isoformat(), "spend_native": 0, "spend_sar": 0,
+        "empty_provider_row": True, "source_close_proof": {
+            "complete": False, "provider_row_count": 0, "explicit_spend_present": False,
+            "complete_response": False, "zero_confirmed": False, "spend_native": None,
+        },
+    }]
+    db.rows["mezan_tiktok_oauth_credentials_v2"] = [{
+        "user_id": owner, "provider": "tiktok_ads", "access_token_ciphertext": b"secret",
+    }]
+    payload = {"code": 0, "data": {"list": [], "page_info": {
+        "page": 1, "total_page": 0, "total_number": 0},
+        "total_metrics": {"spend": "0.00", "impressions": "0", "clicks": "0", "conversion": "0",
+                          "secret": "never-return-this"},
+    }}
+    if kind == "missing_list":
+        del payload["data"]["list"]
+    elif kind in {"explicit_zero", "wrong_identity"}:
+        payload["data"]["list"] = [{
+            "dimensions": {"advertiser_id": account if kind == "explicit_zero" else "other"},
+            "metrics": {"spend": "0.00"}}]
+        payload["data"]["page_info"].update(total_page=1, total_number=1)
+
+    class PreviewResponse:
+        status_code = 200
+        def json(self):
+            return deepcopy(payload)
+
+    calls = []
+    async def get(client, url, **kwargs):
+        calls.append((url, kwargs))
+        return PreviewResponse()
+
+    monkeypatch.setattr(reporting, "decrypt_tiktok_token", lambda value: "token-secret")
+    monkeypatch.setattr(FakeHttpClient, "get", get)
+    monkeypatch.setattr(reporting.httpx, "AsyncClient", FakeHttpClient)
+    before = deepcopy(db.rows)
+    result = await reporting.preview_tiktok_daily_evidence(db, owner, account, day,
+        now=lambda: datetime(2026, 12, 1, 19, tzinfo=timezone.utc))
+    assert len(calls) == 1
+    assert calls[0][1]["params"]["enable_total_metrics"] == "true"
+    assert calls[0][1]["params"]["start_date"] == calls[0][1]["params"]["end_date"] == day.isoformat()
+    assert result["saved"]["empty_provider_row"] is True
+    assert result["provider"]["total_metrics"]["spend"] == "0.00"
+    assert result["provider"]["list_present"] is (kind != "missing_list")
+    assert result["provider"]["row_identity_matches"] is (kind == "explicit_zero")
+    assert result["provider"]["explicit_row_spend"] is (kind in {"explicit_zero", "wrong_identity"})
+    assert result["posting_permitted"] is False
+    assert result["accounting_write_reached"] is False
+    assert "never-return-this" not in str(result)
+    assert "token-secret" not in str(result)
+    assert db.rows == before and db.writes == [] and db.indexes == []
+
+
+@pytest.mark.asyncio
+async def test_daily_proof_preview_rejects_unowned_account_before_provider_call(configured, monkeypatch):
+    async def accounts(db, owner):
+        return [{"ad_account_id": "111"}]
+    async def forbidden(*args, **kwargs):
+        raise AssertionError("credential/provider call must not be reached")
+    monkeypatch.setattr(reporting, "_accounts", accounts)
+    monkeypatch.setattr(reporting, "_credential", forbidden)
+    with pytest.raises(reporting.TikTokReportingError) as exc:
+        await reporting.preview_tiktok_daily_evidence(FakeDB(), "owner-1", "222",
+                                                     reporting.date(2026, 12, 1))
+    assert exc.value.status_code == 404
