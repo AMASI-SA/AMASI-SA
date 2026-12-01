@@ -1,12 +1,15 @@
 """Prospective direct courier BASE fee writer; internal transaction capability.
 
-Not wired to a webhook or exposed over HTTP. Existing refresh remains authoritative
-for all other shipping, prepaid debits, COD, returns and historical approvals.
-A future trusted inbox consumer must pass the original confirmed completion
-identity/time inside its owner-scoped transaction. Never use observation time.
+Internal capability used by the separately enabled verified Salla inbox.
+Existing refresh remains authoritative for all other shipping, prepaid debits,
+COD, returns and historical approvals. The trusted inbox consumer must pass
+the original confirmed completion identity/time inside its owner-scoped
+transaction. Never use observation time or infer a prepaid wallet debit.
 """
 from copy import deepcopy
 import os
+
+from fastapi import HTTPException
 
 from operational_balance_archive import ArchiveError, CapacityError, prepare, stage_pages
 from operational_balance_sources import instant
@@ -123,11 +126,26 @@ async def post_new_deferred_shipping(db, *, owner, order_id, order_number,
         event, blocks, _ = await review_candidate(scoped, owner, before, order_number, stamp)
         _require(not blocks and bool(event),
                  "shipping_direct_source_review_required")
+        if event.get("schema") == "operational_prepaid_shipping_v1":
+            # The existing approved prepaid tariff path is unchanged. A
+            # completion proof alone is not an independent wallet debit
+            # reference/time. Do not route it to the deferred money writer.
+            return {"status": "held", "reason": "shipping_direct_prepaid_debit_proof_required"}
         after, status = await prepare_in_thread(
             lambda: apply_new_deferred_shipping(before, event, owner=owner,
                 order_id=order_id, order_number=order_number, completed_at=at,
                 cutoff=cutoff, as_of=end))
         if status == "posted":
+            # Join the same owner serialization row used by native financial
+            # cutover and local driver/receiving transactions. If activation
+            # changed after this snapshot's reads, Mongo must conflict/retry
+            # rather than commit an operational payable after native cutover.
+            # Only revision metadata changes; never change an activation flag.
+            from inventory_write_gate import fence
+            await fence(db, owner, session)
+            await db["mz2_atomic_owners"].update_one(
+                {"_id": owner}, {"$inc": {"revision": 1}}, upsert=True, session=session)
+            await active_gate(scoped, owner, stored)
             after["revision"] = before["revision"] + 1
             packed, pages = await prepare_in_thread(prepare, owner, stored, before, after,
                                                     MAX_STATE_BYTES)
@@ -150,3 +168,14 @@ async def post_new_deferred_shipping(db, *, owner, order_id, order_number,
         return {"status": "held", "reason": code}
     except (ValueError, TypeError, KeyError, ArithmeticError):
         return {"status": "held", "reason": "shipping_direct_evidence_invalid"}
+    except HTTPException as exc:
+        # A preexisting native cutover is a permanent no-money disposition,
+        # not an endless webhook retry. Do not catch failures after the
+        # serialization write: those must abort the enclosing transaction.
+        code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
+        if code in {"operational_accounting_active", "operational_not_active"}:
+            # The first active_gate runs before any write. The second runs in
+            # the same snapshot; a concurrent cutover conflicts on the owner
+            # fence rather than returning a new snapshot value.
+            return {"status": "held", "reason": "shipping_direct_accounting_inactive_required"}
+        raise

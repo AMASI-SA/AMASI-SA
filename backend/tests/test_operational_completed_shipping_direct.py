@@ -3,10 +3,12 @@
 No production endpoint, no source/event trigger and no historical replay.
 """
 from copy import deepcopy
+import asyncio
 import pytest
 from fastapi import HTTPException
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
+from test_operational_balance_prepaid_shipping import fixture as prepaid_fixture
 
 from operational_balance_store import STATES, initial, read
 from operational_balance_sources import collect_sources
@@ -112,4 +114,98 @@ def test_prospective_holds_never_write(monkeypatch, block):
                 result = await call(db, session, **args)
                 assert result["status"] == "held"
         assert await read(db, "owner") == original
+    run(scenario)
+
+
+@pytest.mark.parametrize("native_source", ["owner", "settings"])
+def test_native_cutover_refuses_new_operational_fee(monkeypatch, native_source):
+    enable(monkeypatch)
+    async def scenario(db):
+        original = await seed(db)
+        if native_source == "owner":
+            await db.mz2_atomic_owners.insert_one({"_id": "owner", "ledger_backend_state": "v2_active"})
+        else:
+            await db.settings.insert_one({"user_id": "owner",
+                "mezan2_financial_cutover": {"status": "active"}})
+        control = await db.mz2_atomic_owners.find_one({"_id": "owner"})
+        async with await db.client.start_session() as session:
+            async with session.start_transaction():
+                result = await call(db, session)
+                assert result == {"status": "held", "reason": "shipping_direct_accounting_inactive_required"}
+        assert await read(db, "owner") == original
+        assert await db.mz2_atomic_owners.find_one({"_id": "owner"}) == control
+    run(scenario)
+
+
+def test_cutover_after_snapshot_aborts_transaction_and_retry_holds(monkeypatch):
+    enable(monkeypatch)
+    async def scenario(db):
+        original = await seed(db)
+        await db.mz2_atomic_owners.insert_one({"_id": "owner", "revision": 1,
+                                              "ledger_backend_state": "v2_inactive"})
+        import operational_new_shipping_posting as writer
+        real = writer.review_candidate
+        attempts = 0
+        async def cutover_after_read(*args, **kwargs):
+            nonlocal attempts
+            result = await real(*args, **kwargs)
+            attempts += 1
+            if attempts == 1:
+                # Independently commit the same control row while the
+                # operational writer still owns its earlier snapshot.
+                await db.mz2_atomic_owners.update_one({"_id": "owner"}, {
+                    "$set": {"ledger_backend_state": "v2_active"},
+                    "$inc": {"revision": 1}})
+            return result
+        monkeypatch.setattr(writer, "review_candidate", cutover_after_read)
+        async with await db.client.start_session() as session:
+            async def commit(active):
+                return await call(db, active)
+            result = await session.with_transaction(commit, read_concern=ReadConcern("snapshot"),
+                                                   write_concern=WriteConcern("majority"))
+        assert result == {"status": "held", "reason": "shipping_direct_accounting_inactive_required"}
+        assert await read(db, "owner") == original
+        control = await db.mz2_atomic_owners.find_one({"_id": "owner"})
+        assert control["ledger_backend_state"] == "v2_active" and control["revision"] == 2
+        assert attempts == 1
+    run(scenario)
+
+
+def test_concurrent_duplicate_transactions_post_exactly_once(monkeypatch):
+    enable(monkeypatch)
+    async def scenario(db):
+        original = await seed(db)
+        await db.mz2_atomic_owners.insert_one({"_id":"owner","revision":1,
+                                              "ledger_backend_state":"v2_inactive"})
+        async def one():
+            async with await db.client.start_session() as session:
+                async def commit(active):
+                    return await call(db, active)
+                return await session.with_transaction(commit, read_concern=ReadConcern("snapshot"),
+                                                       write_concern=WriteConcern("majority"))
+        results = await asyncio.gather(one(), one())
+        assert sorted(r["status"] for r in results) == ["already_posted", "posted"]
+        saved = await read(db, "owner")
+        assert saved["revision"] == original["revision"] + 1
+        assert saved["engine"]["obligations"]["shipping-completed:100"]["confirmed"] == "34.50"
+        assert saved["movements"] == original["movements"]
+        assert (await db.mz2_atomic_owners.find_one({"_id":"owner"}))["revision"] == 2
+    run(scenario)
+
+
+def test_prepaid_completion_is_not_proof_of_actual_wallet_debit(monkeypatch):
+    enable(monkeypatch)
+    async def scenario(db):
+        data, state = prepaid_fixture(old=False)
+        original = {**initial("owner"), **state, "revision": 1}
+        await db[STATES].insert_one(deepcopy(original))
+        for name, rows in data.items():
+            if rows:
+                await db[name].insert_many(deepcopy(rows))
+        async with await db.client.start_session() as session:
+            async with session.start_transaction():
+                result = await call(db, session)
+                assert result == {"status": "held", "reason": "shipping_direct_prepaid_debit_proof_required"}
+        assert await read(db, "owner") == original
+        assert await db.mz2_atomic_owners.find_one({"_id":"owner"}) is None
     run(scenario)
