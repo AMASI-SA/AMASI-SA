@@ -215,8 +215,7 @@ def make_whatsapp_sender_orders_router(
                     or any(type(r) is not str or ORDER.fullmatch(r) is None
                            for r in refs) or len(set(refs))!=len(refs)):
                 raise ValueError("invalid_sender_candidates")
-            result=[]
-            for order_number in refs:
+            async def project_one(order_number):
                 dto=await get_order(
                     repository,user_id=fixed_owner_id,order_number=order_number,
                 )
@@ -230,7 +229,7 @@ def make_whatsapp_sender_orders_router(
                 current=datetime.fromtimestamp(now,RIYADH)
                 created=order_created.astimezone(RIYADH)
                 if not current-timedelta(days=RECENT_DAYS)<=created<=current:
-                    continue
+                    return None
                 # Confirm the local buyer before any fallback provider read.
                 # The fresh reader independently corroborates the same buyer.
                 if normalize_saudi_mobile(getattr(getattr(dto, "customer", None), "mobile", None)) != buyer:
@@ -248,15 +247,27 @@ def make_whatsapp_sender_orders_router(
                     fact=await live_stage_reader(
                         dto, order_number=order_number, verified_sender=buyer,
                     )
-                result.append({
+                return {
                     "order_number":order_number,
                     "stage":fact["stage"],
                     "stage_description_ar":fact["stage_description_ar"],
                     "eta_verified":False,
                     "order_changes_allowed":False,
-                })
-                if len(result)>MAX_DISPLAY:
-                    break
+                }
+
+            # At most MAX_CANDIDATES exact reads. Run concurrently so four
+            # provider freshness checks cannot exceed the bot's request budget.
+            projected = await asyncio.wait_for(
+                asyncio.gather(*(project_one(ref) for ref in refs),
+                               return_exceptions=True),
+                timeout=5.5,
+            )
+            result=[]
+            for item in projected:
+                if isinstance(item, BaseException):
+                    raise item
+                if item is not None:
+                    result.append(item)
             return {
                 "schema":"amasi_verified_sender_orders_v1",
                 "orders":result[:MAX_DISPLAY],"more_orders":len(result)>MAX_DISPLAY,
