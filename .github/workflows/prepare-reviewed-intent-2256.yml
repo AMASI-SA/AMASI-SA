@@ -1,0 +1,80 @@
+name: Isolated reviewed intent 2256
+on:
+  push:
+    branches: [ops/prepare-reviewed-intent-2256-20261202]
+    paths: [.github/workflows/prepare-reviewed-intent-2256.yml]
+permissions:
+  contents: read
+concurrency:
+  group: isolated-reviewed-intent-2256
+  cancel-in-progress: false
+jobs:
+  intent:
+    if: github.repository == 'AMASI-SA/AMASI-SA' && github.ref == 'refs/heads/ops/prepare-reviewed-intent-2256-20261202'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e060ba825a828abf0883c319b9d29f86ac4b39e
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify official artifact and make exact intent-only child
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          A="1e060ba825a828abf0883c319b9d29f86ac4b39e"
+          J="3ffa12ea656352e0ba1e7a658551344abf552c28"
+          BR="review/dashboard-tabby-tiktok-intent-2256-20261202"
+          export GIT_TERMINAL_PROMPT=0
+          gg() {
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          test "$(git rev-parse HEAD)" = "$A"
+          test "$(git rev-parse HEAD^)" = "$J"
+          test "$(gg ls-remote origin refs/heads/hotfix/prod-snap-meta-final | cut -f1)" = "$J"
+          test "$(gg ls-remote origin "refs/heads/$BR" | cut -f1)" = "$A"
+          D="$(mktemp -d "$RUNNER_TEMP/intent-2256.XXXXXX")"
+          gh api repos/AMASI-SA/AMASI-SA/actions/artifacts/15540585176/zip > "$D/intent.zip"
+          echo "0fe8b47723647c7c94dd7bd094d0b6d57a0463aded27246c732ddaa43bc6259e  $D/intent.zip" | sha256sum -c -
+          test "$(unzip -Z1 "$D/intent.zip")" = "release-intent-v5.json"
+          unzip -p "$D/intent.zip" release-intent-v5.json > "$D/intent.json"
+          echo "abceace0df87b203c544dfa9d898a495ff4f52a018df63ed6840268658cb38b0  $D/intent.json" | sha256sum -c -
+          test "$(git hash-object "$D/intent.json")" = "2c62727934eefff3d0a433c94ff9d0275e67338d"
+          PYTHONPATH=backend:. python -B - "$D/intent.json" "$A" "$J" <<'PY'
+          import sys
+          from pathlib import Path
+          from scripts.emergent_deployment_adapter import load_candidate_release_intent
+          intent = load_candidate_release_intent(Path(sys.argv[1]), source_git_sha=sys.argv[2], source_base_git_sha=sys.argv[3])
+          assert intent["protocol_version"] == 5 and intent["schema_version"] == 2
+          assert intent["runtime_identity"]["release_id"] == "rg5-c26e739495638c27a859465ea03a51ed5549443f2f4121517c3b09e96147b785"
+          print("CANDIDATE_INTENT_PASS")
+          PY
+          cp "$D/intent.json" release/release-intent-v5.json
+          git add release/release-intent-v5.json
+          test "$(git diff --cached --name-only)" = "release/release-intent-v5.json"
+          git diff --quiet
+          git -c user.name="Mezan Release Automation" -c user.email="mezan-release@users.noreply.github.com" commit -m "Review release v5 intent for 2256"
+          B="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$A"
+          test "$(git diff --name-only "$A" "$B")" = "release/release-intent-v5.json"
+          PYTHONPATH=backend:. python -B - <<'PY'
+          from scripts.emergent_deployment_adapter import load_release_intent
+          load_release_intent()
+          print("REVIEWED_INTENT_PASS")
+          PY
+          test "$(gg ls-remote origin refs/heads/hotfix/prod-snap-meta-final | cut -f1)" = "$J"
+          test "$(gg ls-remote origin "refs/heads/$BR" | cut -f1)" = "$A"
+          gg push origin "HEAD:refs/heads/$BR"
+          test "$(gg ls-remote origin "refs/heads/$BR" | cut -f1)" = "$B"
+          echo "INTENT_B=$B"
+          echo "PREPARE_2256_PASS"
