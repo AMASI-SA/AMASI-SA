@@ -129,11 +129,13 @@ def make_whatsapp_sender_orders_router(
     source_freshness: Callable[[Any], Awaitable[bool]],
     rate_limit: Callable[[str], bool] | None = None,
     now_fn: Callable[[], int] = lambda: int(time.time()),
+    live_stage_reader: Callable[..., Awaitable[dict[str, Any]]] | None = None,
 ) -> APIRouter:
     if (type(fixed_owner_id) is not str or not fixed_owner_id.strip()
             or not active_keys or not callable(claim_nonce)
             or not callable(sender_order_numbers)
-            or not callable(source_freshness)):
+            or not callable(source_freshness)
+            or (live_stage_reader is not None and not callable(live_stage_reader))):
         raise ValueError("sender_orders_not_configured")
     router=APIRouter(
         prefix="/internal/whatsapp/order-stage",tags=["internal-whatsapp"]
@@ -213,8 +215,7 @@ def make_whatsapp_sender_orders_router(
                     or any(type(r) is not str or ORDER.fullmatch(r) is None
                            for r in refs) or len(set(refs))!=len(refs)):
                 raise ValueError("invalid_sender_candidates")
-            result=[]
-            for order_number in refs:
+            async def project_one(order_number):
                 dto=await get_order(
                     repository,user_id=fixed_owner_id,order_number=order_number,
                 )
@@ -228,22 +229,45 @@ def make_whatsapp_sender_orders_router(
                 current=datetime.fromtimestamp(now,RIYADH)
                 created=order_created.astimezone(RIYADH)
                 if not current-timedelta(days=RECENT_DAYS)<=created<=current:
-                    continue
-                if await source_freshness(dto) is not True:
-                    raise ValueError("source_not_fresh")
-                fact=stage_fact(
-                    dto,order_number=order_number,verified_sender=buyer,
-                    source_checked_at=now,now=now,
-                )
-                result.append({
+                    return None
+                # Confirm the local buyer before any fallback provider read.
+                # The fresh reader independently corroborates the same buyer.
+                if normalize_saudi_mobile(getattr(getattr(dto, "customer", None), "mobile", None)) != buyer:
+                    raise ValueError("unverified_buyer")
+                try:
+                    if await source_freshness(dto) is not True:
+                        raise StageNotVerified("source_not_fresh")
+                    fact=stage_fact(
+                        dto,order_number=order_number,verified_sender=buyer,
+                        source_checked_at=now,now=now,
+                    )
+                except StageNotVerified:
+                    if live_stage_reader is None:
+                        raise
+                    fact=await live_stage_reader(
+                        dto, order_number=order_number, verified_sender=buyer,
+                    )
+                return {
                     "order_number":order_number,
                     "stage":fact["stage"],
                     "stage_description_ar":fact["stage_description_ar"],
                     "eta_verified":False,
                     "order_changes_allowed":False,
-                })
-                if len(result)>MAX_DISPLAY:
-                    break
+                }
+
+            # At most MAX_CANDIDATES exact reads. Run concurrently so four
+            # provider freshness checks cannot exceed the bot's request budget.
+            projected = await asyncio.wait_for(
+                asyncio.gather(*(project_one(ref) for ref in refs),
+                               return_exceptions=True),
+                timeout=5.5,
+            )
+            result=[]
+            for item in projected:
+                if isinstance(item, BaseException):
+                    raise item
+                if item is not None:
+                    result.append(item)
             return {
                 "schema":"amasi_verified_sender_orders_v1",
                 "orders":result[:MAX_DISPLAY],"more_orders":len(result)>MAX_DISPLAY,
