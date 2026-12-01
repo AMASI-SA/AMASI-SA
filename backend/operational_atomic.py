@@ -97,6 +97,7 @@ _DRIVER_CASH_INSERTS = {
         "id", "user_id", "event_type", "assignment_id", "driver_id", "order_id", "earning_amount",
         "collection_amount", "payment_method", "amount_source", "receipt_reference", "delivery_proof_reference",
         "delivery_proof_url", "salla_status_slug", "occurred_at", "physical_cash_evidence_id",
+        "operational_cash_job",
     }),
 }
 _DRIVER_CASH_SETS = {
@@ -143,7 +144,7 @@ _DRIVER_NONCASH_INSERTS = {
     "store_delivery_payment_reviews": frozenset({"id", "user_id", "assignment_id", "driver_id", "driver_name_snapshot",
         "order_id", "order_number", "amount", "amount_source", "payment_method", "receipt_reference", "receipt_url",
         "bank_account_id", "bank_name_snapshot", "status", "submitted_at"}) | _DRIVER_BANK_IDENTITY_FIELDS,
-    "store_delivery_events": _DRIVER_CASH_INSERTS["store_delivery_events"] | {
+    "store_delivery_events": (_DRIVER_CASH_INSERTS["store_delivery_events"] - {"operational_cash_job"}) | {
         "order_number", "target_status", "evidence_reference", "evidence_url", "actor_account_user_id"},
 }
 _DRIVER_NONCASH_SETS = {
@@ -581,7 +582,11 @@ class _Collection:
             if not set(doc) <= _DRIVER_CASH_INSERTS[name]:
                 _reject(self.__state)
             if name == "store_delivery_events":
-                if doc.get("event_type") != "store_delivery_delivered":
+                from store_delivery_cash_post_inbox import JOB, initial_job
+                if (doc.get("event_type") != "store_delivery_delivered"
+                        or doc.get(JOB) != initial_job(doc.get("occurred_at"))
+                        or (JOB in doc and (doc.get("payment_method") != "cash"
+                            or doc.get(JOB) is None))):
                     _reject(self.__state)
             elif (doc.get("accounting_status") != "operational_only" or doc.get("ledger_txn_group_id") is not None
                     or doc.get("accounting_operation_id") is not None):
