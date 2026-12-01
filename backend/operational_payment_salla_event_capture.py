@@ -127,7 +127,7 @@ async def stage_verified_payment_update(db, item):
         # FIRST, full native capture into the existing operational provider
         # claim. Partial/additional payments retain the reviewed workflow.
         from operational_payment_first_capture_writer import (
-            enabled as first_capture_post_enabled, post_first_salla_capture,
+            enabled as first_capture_post_enabled, post_first_salla_capture, PARTIAL_FLAG,
         )
         if first_capture_post_enabled():
             from decimal import Decimal, InvalidOperation
@@ -139,7 +139,16 @@ async def stage_verified_payment_update(db, item):
                               and not normalized.get("refunds"))
             except (TypeError, ValueError, InvalidOperation, KeyError):
                 first_full = False
-            if first_full:
+            first_partial = False
+            if os.environ.get(PARTIAL_FLAG) == "1":
+                try:
+                    first_partial = (len(captures) == 1
+                                     and Decimal("0") < Decimal(str(captures[0]["amount"]))
+                                         < Decimal(str(normalized["gross"]))
+                                     and not normalized.get("refunds"))
+                except (TypeError, ValueError, InvalidOperation, KeyError):
+                    pass
+            if first_full or first_partial:
                 outcome = await post_first_salla_capture(
                     db, item["user_id"], item["merchant_id"],
                     order_id, item["order_number"], normalized,

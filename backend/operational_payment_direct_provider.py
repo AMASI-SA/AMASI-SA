@@ -1,7 +1,7 @@
 """Initial native Salla capture -> canonical operational provider claim.
 
 The one-step posting gate is deliberately narrow. It admits ONLY a first,
-FULL, verified SAR provider capture newer than the last successful operational
+FULL (or independently verified opt-in partial), SAR provider capture newer than the last successful operational
 source snapshot, after the operational start boundary, with an unambiguous
 saved fee policy and no existing provider/order effects. Additions, refunds,
 COD, cross-currency, pre-existing/historical captures and source conflicts
@@ -100,7 +100,8 @@ def _zero_forecast(state, *, order_id, provider, currency, gross, captured_at, l
         return False
 
 
-def apply_first_provider_capture(state, *, order_id, order_number, normalized, as_of, allow_zero_forecast=False):
+def apply_first_provider_capture(state, *, order_id, order_number, normalized, as_of,
+                                 allow_zero_forecast=False, allow_native_partial=False):
     """Apply exactly one new canonical capture & provider claim to a CAS COPY.
 
     This function intentionally does not handle fees separately: provider
@@ -126,8 +127,20 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         raise InitialCaptureHold("capture_reference_missing")
     native_ref = payment["id"]
     gross, captured = _cash(normalized.get("gross")), _cash(payment.get("amount"))
-    if gross != captured:
+    if gross != captured and (allow_native_partial is not True or captured >= gross):
         raise InitialCaptureHold("initial_capture_partial_requires_review")
+    # A partial capture is only admitted after the internal writer validates
+    # the independent complete native transaction batch. A cumulative paid
+    # page or a split/refund observation must not reach this path.
+    if captured < gross:
+        if (normalized.get("split") or normalized.get("split_captures")
+                or normalized.get("cancellations") or normalized.get("order_page_balance")
+                or normalized.get("refund_allocation_unresolved")):
+            raise InitialCaptureHold("initial_capture_partial_requires_review")
+        observed = normalized.get("paid_observation")
+        if (not isinstance(observed, dict)
+                or _cash(observed.get("amount")) != captured):
+            raise InitialCaptureHold("partial_native_transaction_proof_required")
     captured_at, at = _instant(payment.get("captured_at")), _instant(as_of)
     started_at = _instant(state["started_at"])
     created_at = _instant(normalized.get("order_created_at"))
@@ -210,6 +223,14 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         raise InitialCaptureHold("preexisting_order_financial_effect")
     if engine.get("order_versions", {}).get(order_id) and not scanned_forecast:
         raise InitialCaptureHold("already_scanned_order_requires_refresh")
+    if captured < gross:
+        if (any(name.startswith(obligation_key + ":") or name == "credit:" + obligation_key
+                for name in obligations)
+                or "provider_split:" + order_id in facts
+                or any(isinstance(row, dict) and row.get("status") == "confirmed"
+                       and (str(row.get("order_id")) == order_id or row.get("order_number") == order_number)
+                       for row in collections)):
+            raise InitialCaptureHold("preexisting_order_financial_effect")
     if any(isinstance(m, dict) and any(isinstance(a, dict)
             and a.get("obligation_id") in (obligation_key, "credit:" + obligation_key)
             for a in m.get("allocations", [])) for m in state.get("movements", [])):
@@ -220,7 +241,7 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
         and row.get("currency") in (None, "", currency)
         for row in state.get("openings", {}).values()
     )
-    if state.get("movements") or provider_opening_in_scope:
+    if captured < gross or state.get("movements") or provider_opening_in_scope:
         # Use the EXACT canonical provider history/pooled payout gate used by
         # operational_balance_engine.reconcile. An incoming aggregate payout
         # with incomplete allocation can already contain this order's funds.

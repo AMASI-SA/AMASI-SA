@@ -19,6 +19,7 @@ from operational_payment_direct_provider import (
 
 POST_FLAG = "OPERATIONAL_PAYMENT_DIRECT_POST_ENABLED"
 FORECAST_FLAG = "OPERATIONAL_PAYMENT_ZERO_FORECAST_POST_ENABLED"
+PARTIAL_FLAG = "OPERATIONAL_PAYMENT_NATIVE_PARTIAL_POST_ENABLED"
 MAX_SOURCE_AGE = timedelta(hours=3)
 
 
@@ -89,6 +90,22 @@ async def post_first_salla_capture(db, owner, merchant_id, order_id, order_numbe
         if await _resolve_user_id(db, merchant_id) != owner:
             fail("payment_merchant_owner_changed", "تغير ارتباط متجر سلة؛ أوقف الترحيل", 409)
 
+    from decimal import Decimal, InvalidOperation
+    partial = False
+    try:
+        captures = normalized.get("captures") or []
+        partial = (len(captures) == 1
+                   and Decimal(str(captures[0]["amount"])) < Decimal(str(normalized["gross"])))
+    except (KeyError, TypeError, ValueError, InvalidOperation):
+        pass
+    partial_enabled = partial and os.environ.get(PARTIAL_FLAG) == "1"
+
+    async def verify_partial():
+        if partial_enabled:
+            from operational_payment_native_partial_proof import require_native_partial_proof
+            await require_native_partial_proof(db, owner, order_id, order_number,
+                                               normalized, as_of=stamp)
+
     async def apply(state):
         await active_gate(db, owner, state)
         try:
@@ -102,10 +119,12 @@ async def post_first_salla_capture(db, owner, merchant_id, order_id, order_numbe
             fail("payment_source_snapshot_stale",
                  "تحديث مصادر الأرصدة قديم؛ لا يمكن ترحيل الدفعة قبل التحقق", 409)
         try:
+            await verify_partial()
             result = apply_first_provider_capture(
                 state, order_id=order_id, order_number=order_number,
                 normalized=normalized, as_of=stamp,
-                allow_zero_forecast=os.environ.get(FORECAST_FLAG) == "1")
+                allow_zero_forecast=os.environ.get(FORECAST_FLAG) == "1",
+                allow_native_partial=partial_enabled)
         except InitialCaptureHold as exc:
             reason = str(exc)
             # A permanent financial-history or fee-policy hold is not a
@@ -115,6 +134,7 @@ async def post_first_salla_capture(db, owner, merchant_id, order_id, order_numbe
                 "historical_capture_requires_reconciliation",
                 "initial_capture_refund_requires_review",
                 "initial_capture_partial_requires_review",
+                "partial_native_transaction_proof_required",
                 "preexisting_order_financial_effect",
                 "already_scanned_order_requires_refresh",
                 "settled_provider_requires_review",
@@ -143,6 +163,7 @@ async def post_first_salla_capture(db, owner, merchant_id, order_id, order_numbe
         # Revalidate source proof and health at the protected commit; a Salla
         # daily historical-coverage gap never grants an arbitrary order.
         _assert_staged_evidence(after, owner, source_ref, order_id, normalized)
+        await verify_partial()
         await require_current_refresh_health(db, owner, after, at=stamp,
                                              event_proof_bound=True)
 
