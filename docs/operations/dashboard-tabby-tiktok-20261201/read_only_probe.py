@@ -200,13 +200,41 @@ async def main(args):
     try:
         db = ReadOnlyDatabase(client[os.environ["DB_NAME"]])
         numbers = [args.order] + ([int(args.order)] if args.order.isdecimal() else [])
-        matches = await db.unified_orders.find({"order_number": {"$in": numbers}},
-                                               {"_id": 0, "user_id": 1}).limit(2).to_list(2)
-        if len(matches) != 1 or not matches[0].get("user_id"):
-            raise RuntimeError("ORDER_NOT_FOUND_OR_AMBIGUOUS")
-        owner = matches[0]["user_id"]
-        for label, call in (("TABBY", lambda: check_tabby(db, owner, args.day, args.order, new)),
-                            ("TIKTOK", lambda: check_tiktok(db, owner, args.day))):
+        # Database identity and a caller-supplied known advertiser are an
+        # independent scope check. Never select a tenant by an unscoped order
+        # number, or use a preview database as proof of production.
+        uri = os.environ["MONGO_URL"]
+        local = bool(re.search(r"(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?=[:/,?]|$)", uri))
+        db_name = os.environ["DB_NAME"]
+        account_rows = await db.mezan_integration_accounts_v2.find(
+            {"provider": tk.TIKTOK_PROVIDER_ID, "connection_status": "connected",
+             "connection_provenance": "api_connection",
+             "$or": [{"ad_account_id": args.account}, {"external_account_id": args.account}]},
+            {"_id": 0, "user_id": 1}).limit(3).to_list(3)
+        owners = {str(row["user_id"]) for row in account_rows if row.get("user_id")}
+        emit("DATABASE_SCOPE", {"database": db_name, "mongo_local": local,
+             "expected_database": db_name == args.expected_db,
+             "account_matches": len(account_rows), "account_owner_count": len(owners)})
+        if local or db_name != args.expected_db:
+            print("STOP_NOT_CONFIRMED_PRODUCTION_DATABASE", flush=True)
+            return
+        if len(account_rows) != 1 or len(owners) != 1:
+            print("STOP_ADVERTISER_OWNER_NOT_UNIQUE", flush=True)
+            return
+        owner = account_rows[0]["user_id"]
+        matches = await db.unified_orders.find(
+            {"user_id": owner, "order_number": {"$in": numbers}},
+            {"_id": 0, "user_id": 1, "order_date": 1}).limit(3).to_list(3)
+        emit("ORDER_SCOPE", {"matches": len(matches),
+                             "date_matches": sum(row.get("order_date") == args.day for row in matches)})
+        # The independently bound account owner remains valid for TikTok even
+        # if the order is absent; fee diagnostics must stop in that case.
+        checks = [("TIKTOK", lambda: check_tiktok(db, owner, args.day))]
+        if len(matches) == 1 and matches[0].get("order_date") == args.day:
+            checks.insert(0, ("TABBY", lambda: check_tabby(db, owner, args.day, args.order, new)))
+        else:
+            emit("TABBY_SKIPPED", {"reason": "OWNER_SCOPED_ORDER_NOT_UNIQUE_FOR_DAY"})
+        for label, call in checks:
             try:
                 await call()
             except Exception as error:
@@ -221,6 +249,8 @@ if __name__ == "__main__":
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--day", required=True)
     parser.add_argument("--order", required=True)
+    parser.add_argument("--account", required=True)
+    parser.add_argument("--expected-db", required=True)
     args = parser.parse_args()
     date.fromisoformat(args.day)
     asyncio.run(main(args))
