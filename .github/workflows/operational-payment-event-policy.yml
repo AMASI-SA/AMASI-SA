@@ -6,6 +6,7 @@ on:
       - "codex/operational-payment-events-current-20261124"
       - "codex/operational-payment-prod-integration-20261125"
       - "codex/operational-payment-release-20261125"
+      - "codex/prospective-capture-independent-admission-20261202"
     paths:
       - ".github/workflows/operational-payment-event-policy.yml"
       - "backend/operational_payment_*.py"
@@ -60,6 +61,10 @@ on:
       - "backend/operational_provider_history.py"
       - "backend/operational_provider_dates.py"
       - "backend/operational_payment_native_capture_candidate.py"
+      - "backend/operational_payment_prospective_capture_plan.py"
+      - "backend/operational_payment_prospective_capture_source.py"
+      - "backend/tests/test_operational_payment_prospective_capture_source.py"
+      - "backend/tests/test_operational_payment_prospective_capture_plan.py"
       - "backend/operational_payment_native_capture_read.py"
       - "backend/operational_payment_full_refresh_parity.py"
       - "backend/tests/test_operational_payment_full_refresh_parity.py"
@@ -94,6 +99,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Install minimal runtime for canonical payment history checks
+        run: python3 -m pip install --quiet fastapi==0.142.2 pymongo==4.18.3 motor==3.7.1 openpyxl==3.1.5
       - name: Run isolated payment policy tests
         working-directory: backend
         run: |
@@ -113,6 +120,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_operational_payment_canonical_date_parity.py' -v
           python3 -m unittest discover -s tests -p 'test_operational_payment_pooled_history_parity.py' -v
           python3 -m unittest discover -s tests -p 'test_operational_payment_native_capture_candidate.py' -v
+          python3 -m unittest discover -s tests -p 'test_operational_payment_prospective_capture_plan.py' -v
+          python3 -m unittest discover -s tests -p 'test_operational_payment_prospective_capture_source.py' -v
           python3 -m unittest discover -s tests -p 'test_operational_payment_native_capture_read.py' -v
           python3 -m unittest discover -s tests -p 'test_operational_payment_full_refresh_parity.py' -v
           python3 -m unittest discover -s tests -p 'test_operational_payment_first_capture_writer.py' -v
