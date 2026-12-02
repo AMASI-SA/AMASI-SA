@@ -418,3 +418,105 @@ async def test_daily_proof_preview_rejects_unowned_account_before_provider_call(
         await reporting.preview_tiktok_daily_evidence(FakeDB(), "owner-1", "222",
                                                      reporting.date(2026, 12, 1))
     assert exc.value.status_code == 404
+
+
+# Aggregate observations must never become ledger day-close evidence.
+def aggregate_payload():
+    return {"code": 0, "request_id": "native-aggregate-request", "data": {
+        "list": [], "page_info": {"page": 1, "page_size": 10,
+                                  "total_page": 0, "total_number": 0},
+        "total_metrics": {"spend": "0.00", "impressions": "0",
+                          "clicks": "0", "conversion": "0"},
+    }}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("damage", [None, "missing_list", "missing_total", "positive_spend",
+    "positive_activity", "missing_metric", "boolean_metric", "nan", "more_pages",
+    "missing_page", "wrong_page", "foreign_aggregate", "missing_code", "bool_code"])
+async def test_empty_aggregate_requires_exact_explicit_success_and_totals(damage):
+    from datetime import date
+    from integrations_control_center.tiktok_reporting_zero_observation import daily_report_params
+
+    payload = aggregate_payload()
+    data = payload["data"]
+    if damage == "missing_list":
+        data.pop("list")
+    elif damage == "missing_total":
+        data.pop("total_metrics")
+    elif damage in {"positive_spend", "positive_activity", "boolean_metric", "nan"}:
+        field, value = {
+            "positive_spend": ("spend", "1.25"), "positive_activity": ("clicks", "1"),
+            "boolean_metric": ("spend", False), "nan": ("spend", "NaN"),
+        }[damage]
+        data["total_metrics"][field] = value
+    elif damage == "missing_metric":
+        data["total_metrics"].pop("conversion")
+    elif damage == "more_pages":
+        data["page_info"]["total_page"] = 2
+    elif damage == "missing_page":
+        data.pop("page_info")
+    elif damage == "wrong_page":
+        data["page_info"]["page"] = 2
+    elif damage == "foreign_aggregate":
+        data["total_metrics"]["advertiser_id"] = "999"
+    elif damage == "missing_code":
+        payload.pop("code")
+    elif damage == "bool_code":
+        payload["code"] = False
+
+    class Response:
+        status_code = 200
+        def json(self):
+            return deepcopy(payload)
+
+    class Client:
+        async def get(self, url, **kwargs):
+            assert kwargs["params"] == daily_report_params("700000000001", date(2026, 12, 2))
+            return Response()
+
+    result = await reporting._fetch_day(Client(), "token",
+        {"ad_account_id": "700000000001"}, date(2026, 12, 2))
+    assert (result["zero_aggregate_evidence"] is not None) is (damage is None)
+    assert result["close_evidence"]["provider_row_count"] == 0
+    assert result["close_evidence"]["complete_response"] is False
+
+
+@pytest.mark.asyncio
+async def test_native_sync_accepts_only_reporting_zero_and_keeps_financial_proof_incomplete(configured, monkeypatch):
+    from dashboard_tiktok_coverage import verified_tiktok_reporting_rows
+    db = FakeDB()
+    account = "700000000001"
+    db.rows["mezan_tiktok_oauth_credentials_v2"] = [{
+        "user_id": "owner-1", "provider": "tiktok_ads", "access_token_ciphertext": b"encrypted"}]
+    db.rows["mezan_integration_accounts_v2"] = [{
+        "user_id": "owner-1", "provider": "tiktok_ads", "external_account_id": account,
+        "ad_account_id": account, "currency": "SAR", "timezone": "Asia/Riyadh",
+        "connection_status": "connected", "connection_provenance": "api_connection"}]
+
+    class Response:
+        status_code = 200
+        def json(self):
+            return aggregate_payload()
+
+    class Client(FakeHttpClient):
+        async def get(self, url, **kwargs):
+            assert kwargs["params"]["enable_total_metrics"] == "true"
+            return Response()
+
+    monkeypatch.setattr(reporting, "decrypt_tiktok_token", lambda value: "token")
+    monkeypatch.setattr(reporting.httpx, "AsyncClient", Client)
+    result = await reporting.run_tiktok_reporting_sync(
+        db, "owner-1", reporting.TikTokReportingSyncInput(days=1),
+        now=lambda: datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc))
+    row = db.rows[reporting.TIKTOK_REPORTING_COLLECTION][0]
+    assert result["status"] == "complete"
+    assert row["empty_provider_row"] is True
+    assert row["source_close_proof"]["complete"] is False
+    assert row["source_close_proof"]["zero_confirmed"] is False
+    assert row["reporting_zero_observation"]["day_close_proven"] is False
+    assert row["accounting_eligible"] is False
+    coverage, selected = verified_tiktok_reporting_rows(
+        [account], "2026-12-02", "2026-12-02", [row])
+    assert coverage["coverage_complete"] is True and selected == [row]
+    assert not result["accounting_write_reached"] and not result["qoyod_write_reached"]

@@ -287,3 +287,84 @@ async def test_historical_repair_refetches_inconsistent_proof_instead_of_skippin
     # The repair selector only identifies work; it does not create financial
     # entries or mutate the stored facts while reading them.
     assert db.writes == []
+
+
+def aggregate_zero_fact():
+    from integrations_control_center.tiktok_reporting_zero_observation import (
+        build_zero_observation, EVIDENCE, PAGE,
+    )
+    from integrations_control_center.ad_daily_close_proof import tiktok_evidence
+    row = reporting_fact(spend_native=0.0, spend_sar=0.0,
+                         ad_account_id="123", user_id="owner", provider="tiktok_ads",
+                         source_only=True, accounting_eligible=False,
+                         empty_provider_row=True, impressions=0, clicks=0, conversions=0,
+                         request_id="native-request")
+    row["source_close_proof"] = close_proof(
+        account_id="123", business_date=DAY, timezone=row["account_timezone"],
+        currency=row["currency_native"], source_mode=row["source_mode"],
+        observed_at=row["observed_at"],
+        **tiktok_evidence({"list": [], "page_info": PAGE}, "123"),
+    )
+    row["reporting_zero_observation"] = build_zero_observation(
+        owner="owner", account_id="123", business_date=DAY,
+        timezone=row["account_timezone"], currency=row["currency_native"],
+        observed_at=row["observed_at"], request_id=row["request_id"], evidence=EVIDENCE,
+    )
+    return row
+
+
+def test_aggregate_observation_completes_reporting_only_and_survives_cost_projection():
+    from dashboard_v2_ad_costs import apply_cost_settings_to_fact_rows
+    row = aggregate_zero_fact()
+    raw, selected = verified_tiktok_reporting_rows(["123"], DAY, DAY, [row])
+    assert raw["coverage_complete"] and selected == [row]
+    settings = [{"provider": "tiktok_ads", "external_account_id": "123",
+                 "native_currency": "USD", "exchange_rate_to_sar": 4.0,
+                 "bank_commission_pct": 2.3, "apply_bank_commission": True}]
+    costed = apply_cost_settings_to_fact_rows({"tiktok": selected}, [], settings)
+    covered, rows = costed_tiktok_reporting_rows(
+        ["123"], DAY, DAY, raw, costed["platform_rows"]["tiktok"])
+    assert covered["coverage_complete"] and rows[0]["effective_spend_sar"] == 0
+    assert row["source_close_proof"]["complete"] is False
+    assert row["reporting_zero_observation"]["accounting_eligible"] is False
+
+
+@pytest.mark.parametrize("field,value", [
+    ("spend_native", 1), ("spend_sar", 1), ("effective_spend_sar", 1),
+    ("impressions", 1), ("clicks", 1), ("conversions", 1),
+    ("accounting_eligible", True), ("source_only", False), ("empty_provider_row", False),
+    ("observed_at", DAY + "T14:00:00+03:00"), ("user_id", "another-owner"),
+    ("request_id", "other-request"), ("currency_native", "SAR"),
+    ("account_timezone", "UTC"), ("source_mode", "legacy"),
+    ("reporting_zero_observation", None),
+])
+def test_aggregate_zero_cannot_certify_changed_or_legacy_row(field, value):
+    row = aggregate_zero_fact()
+    row[field] = value
+    coverage, selected = verified_tiktok_reporting_rows(["123"], DAY, DAY, [row])
+    assert coverage["coverage_complete"] is False and selected == []
+
+
+@pytest.mark.parametrize("key,value", [
+    ("account_id", "999"), ("business_date", "2026-11-28"),
+    ("owner_id", "other"), ("day_close_proven", True),
+    ("accounting_eligible", True), ("reporting_only", False), ("version", True),
+])
+def test_rehashed_aggregate_proof_cannot_change_identity_or_financial_authority(key, value):
+    row = aggregate_zero_fact()
+    proof = row["reporting_zero_observation"]
+    proof[key] = value
+    refingerprint(proof)
+    coverage, selected = verified_tiktok_reporting_rows(["123"], DAY, DAY, [row])
+    assert coverage["coverage_complete"] is False and selected == []
+
+
+def test_aggregate_zero_never_overwrites_prior_nonzero_or_stronger_or_newer_observation():
+    from integrations_control_center.tiktok_reporting_zero_observation import protect_prior_observation
+    row = aggregate_zero_fact()
+    assert protect_prior_observation(None, row["observed_at"])
+    assert protect_prior_observation(row, row["observed_at"])
+    for changed in (dict(row, spend_native=1), dict(row, clicks=1),
+                    dict(row, source_close_proof={"complete": True}),
+                    dict(row, observed_at=DAY + "T13:00:00+03:00")):
+        assert not protect_prior_observation(changed, row["observed_at"])

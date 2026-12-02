@@ -102,6 +102,8 @@ jobs:
           tests/test_tiktok_multi_advertiser.py
           tests/test_tiktok_binding_summary_review.py
           tests/test_dashboard_tiktok_source_proof_review.py
+          tests/test_ad_daily_close_proof.py
+          tests/test_operational_balance_tiktok_authority_quarantine.py
           tests/test_tiktok_integrations_v2.py
           tests/test_unified_ads_manager_phase1.py
           tests/test_ads_auto_sync_tiktok.py
