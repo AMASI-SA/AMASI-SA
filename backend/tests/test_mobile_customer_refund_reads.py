@@ -371,3 +371,57 @@ def test_empty_inbox_returns_a_complete_empty_page_without_status_fanout(monkeyp
             assert batches == [0]
         assert await read(db, "owner") == before
     run(scenario)
+
+
+def test_actual_salla_restored_status_alias_and_conflict_remain_read_only():
+    from mobile_order_tracking import _status_facts
+    restored = {"order_status": "restored", "order_status_slug": "restored",
+        "raw_by_source": {"salla_direct": {"status": {"slug": "restored", "name": "مسترجع",
+            "customized": {"name": "مسترجع"}}, "status_slug": "restored"}}}
+    assert _status_facts(restored)[:2] == ("refunded", "مسترجع")
+    assert _status_facts({**restored, "order_status": "completed"})[0] == "unknown"
+    assert _status_facts({**restored, "g47_salla_snapshot": {"requires_authoritative_refresh": True}})[0] == "unknown"
+    restoring = {"order_status": "restoring", "order_status_slug": "restoring",
+        "raw_by_source": {"salla_direct": {"status": {"slug": "restoring", "name": "قيد الإسترجاع"}}}}
+    assert _status_facts(restoring)[0] == "restoring"
+
+
+def test_provider_partial_refund_exact_readback_without_second_write_or_status_dependency():
+    async def scenario(db, _):
+        await adjusted_order(db, total="312.25", paid="312.25", hint="259.00")
+        await db.unified_orders.update_one({"user_id": "owner", "order_number": "1001"},
+            {"$set": {"order_status": "restored", "order_status_slug": "restored",
+                "raw_by_source.salla_direct.status": {"slug": "restored", "name": "مسترجع",
+                    "customized": {"name": "مسترجع"}}}})
+        async with app_client(db) as client:
+            order = await client.get(BASE + "/order/1001")
+            assert order.status_code == 200, order.text
+            assert order.json()["order_status"] == {"slug": "refunded", "label": "مسترجع"}
+            payload = {**command(amount="259.00", method="original", bank_id=None),
+                "expected_basis_hash": order.json()["basis_hash"], "reference": "synthetic-provider-refund-259",
+                "executed_at": EXECUTED_AT, "confirmed": True}
+            query = {"attempt_request_id": payload["request_id"]}
+            assert (await client.get(BASE + "/order/1001", params=query)).json()["state"] == "unknown"
+            response = await client.post(CANONICAL + "/refunds/record-execution", json=payload)
+            assert response.status_code == 200, response.text
+            before = await read(db, "owner")
+            for _ in range(3):
+                recovered = await client.get(BASE + "/order/1001", params=query)
+                assert recovered.status_code == 200, recovered.text
+                result = recovered.json()
+                assert result["state"] == "saved" and result["request_id"] == payload["request_id"]
+                assert result["item"]["id"] == response.json()["item"]["id"]
+                assert result["item"]["amount"] == "259.00"
+                assert result["item"]["reference"] == payload["reference"]
+            assert (await client.get(BASE + "/order/1002", params=query)).json()["state"] == "unknown"
+            # Readback must work even if the original order later changes;
+            # the durable decision is not another fresh refund submission.
+            await db.unified_orders.update_one({"user_id": "owner", "order_number": "1001"},
+                {"$set": {"g47_salla_snapshot.requires_authoritative_refresh": True}})
+            assert (await client.get(BASE + "/order/1001", params=query)).json()["state"] == "saved"
+            assert await read(db, "owner") == before
+            assert len(before["customer_returns"]) == 1
+            await shared_read_grant(db)
+            denied = await client.get(BASE + "/order/1001", params=query, headers={"x-test-user": "staff"})
+            assert denied.status_code == 403 and "259.00" not in denied.text
+    run(scenario)
