@@ -542,3 +542,16 @@ async def test_confirmed_workflow_carrier_stays_visible_when_source_carrier_name
         received = await client.get(BASE + "/mobile", params={"bucket": "received"})
         assert received.status_code == 200 and received.json()["total"] == 1
         assert received.json()["items"][0]["carrier_key"] == "imile"
+
+
+@pytest.mark.asyncio
+async def test_hub_count_uses_the_same_waiting_queue_without_order_details():
+    db, client = await setup()
+    await db.unified_orders.insert_many([source("9001"), source("9002", carrier="مندوب جدة")])
+    async with client:
+        page = await client.get(BASE + "/mobile", params={"bucket": "waiting"})
+        badge = await client.get(BASE + "/mobile/counts")
+        assert page.status_code == badge.status_code == 200, badge.text
+        assert badge.json()["counts"] == page.json()["counts"] == {"waiting": 1, "received": 0}
+        assert "items" not in badge.json()
+        assert badge.json()["actor"]["id"] == "staff"
