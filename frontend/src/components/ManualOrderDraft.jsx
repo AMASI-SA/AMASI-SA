@@ -1,0 +1,292 @@
+import { useEffect, useRef, useState } from "react";
+import api from "../lib/api";
+
+const BASE = "/orders-v2/assisted-salla/manual-draft";
+const STEPS = ["بيانات العميل", "عنوان التوصيل", "الشحن والدفع", "المنتجات والخيارات", "مراجعة الطلب"];
+const COUNTRIES = [["SA", "السعودية"], ["QA", "قطر"], ["AE", "الإمارات"], ["KW", "الكويت"], ["BH", "البحرين"], ["OM", "عمان"]];
+const CONTROL = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
+const BUTTON = "rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40";
+const SECONDARY = "rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold disabled:opacity-40";
+const PAYMENT = { mada: "مدى", credit_card: "بطاقة ائتمانية" };
+const ERROR = {
+    manual_cart_unverified: "تعذر اعتماد اختيارات السلة. راجع المقاسات والألوان والاسم والكمية والمخزون.",
+    invalid_manual_cart: "أكمل بيانات المنتجات والخيارات بطريقة صحيحة.",
+    manual_source_unavailable: "تعذر الحصول على بيانات موثوقة من سلة. أعد الفحص قبل متابعة الاعتماد.",
+    manual_source_timeout: "لم يكتمل فحص المصدر في المهلة المحددة.",
+    invalid_manual_destination: "راجع الدولة والمدينة والرمز البريدي.",
+    owner_only: "هذه المرحلة متاحة للمالك فقط.",
+};
+
+export function visibleOption(option, selected) {
+    const visibility = option.visibility || "always";
+    if (visibility === "always") return true;
+    if (visibility !== "on_condition") return false;
+    const values = selected[option.visibility_condition_option];
+    if (!Array.isArray(values) || !values.length) return false;
+    const equal = values.includes(String(option.visibility_condition_value));
+    return option.visibility_condition_type === "=" ? equal :
+        option.visibility_condition_type === "!=" ? !equal : false;
+}
+
+export function manualCartPayload(lines) {
+    return {
+        products: lines.map(line => ({
+            identifier_type: "id", identifier: line.product.product_id,
+            quantity: Number(line.quantity),
+            options: (line.product.options || []).filter(option => visibleOption(option, line.selected))
+                .map(option => ({ id: option.option_id, value: (line.selected[option.option_id] || []).map(String).map(v => v.trim()).filter(Boolean) }))
+                .filter(option => option.value.length),
+        })),
+    };
+}
+
+function Field({ label, value, onChange, type = "text", maxLength = 120, ...rest }) {
+    return <label className="block space-y-1"><span className="text-sm font-bold text-slate-700">{label}</span>
+        <input className={CONTROL} type={type} maxLength={maxLength} autoComplete="off"
+            value={value} onChange={event => onChange(event.target.value)} {...rest} />
+    </label>;
+}
+
+function Choice({ option, values, onChange }) {
+    const type = option.type;
+    const name = option.name || "خيار المنتج";
+    const label = name + (option.required ? " *" : "");
+    const limit = Number(option.characters_limit);
+    const max = Number.isInteger(limit) && limit > 0 && limit <= 500 ? limit : 120;
+    if (type === "text" || type === "textarea") {
+        return <Field label={label} value={values[0] || ""} onChange={v => onChange(v ? [v] : [])} maxLength={max} />;
+    }
+    if (type === "checkbox") {
+        return <fieldset className="space-y-2"><legend className="text-sm font-bold">{label}</legend>
+            {(option.values || []).map(value => {
+                const id = String(value.value_id);
+                return <label key={id} className="flex gap-2 text-sm"><input type="checkbox" disabled={value.out_of_stock}
+                    checked={values.includes(id)} onChange={event => onChange(event.target.checked ? [...values, id] : values.filter(v => v !== id))} />
+                    {value.name} · {value.price_delta_sar} ر.س {value.out_of_stock && "(غير متاح)"}</label>;
+            })}
+        </fieldset>;
+    }
+    if (!["select", "radio", "image", "button"].includes(type)) return <p className="text-sm text-amber-800">{label}: نوع الخيار يحتاج مراجعة.</p>;
+    return <label className="block space-y-1"><span className="text-sm font-bold">{label}</span>
+        <select className={CONTROL} value={values[0] || ""} onChange={e => onChange(e.target.value ? [e.target.value] : [])}>
+            <option value="">اختر</option>
+            {(option.values || []).map(value => <option key={value.value_id} value={String(value.value_id)} disabled={value.out_of_stock}>
+                {value.name} · +{value.price_delta_sar} ر.س {value.out_of_stock ? "(غير متاح)" : ""}
+            </option>)}
+        </select>
+    </label>;
+}
+
+function chosenLabel(line, option) {
+    const selected = line.selected[option.option_id] || [];
+    if (option.type === "text" || option.type === "textarea") return selected.join("، ");
+    return selected.map(id => (option.values || []).find(v => String(v.value_id) === id)?.name || "غير متحقق").join("، ");
+}
+
+export default function ManualOrderDraft({ onClose }) {
+    const [step, setStep] = useState(0);
+    const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
+    const [address, setAddress] = useState({ country_code: "SA", city_name: "", district: "", address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" });
+    const [destination, setDestination] = useState(null);
+    const [checkout, setCheckout] = useState(null);
+    const [shipping, setShipping] = useState("");
+    const [payment, setPayment] = useState("");
+    const [query, setQuery] = useState("");
+    const [results, setResults] = useState([]);
+    const [lines, setLines] = useState([]);
+    const [proof, setProof] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+    const active = useRef(null);
+    const nextLine = useRef(0);
+    useEffect(() => () => { active.current?.abort(); }, []);
+
+    async function run(operation) {
+        if (active.current) return;
+        const controller = new AbortController();
+        active.current = controller;
+        setBusy(true);
+        setError("");
+        try {
+            await operation({ signal: controller.signal, timeout: 24000 });
+        } catch (err) {
+            if (!controller.signal.aborted) {
+                const code = err?.response?.data?.detail?.code;
+                setError(ERROR[code] || "تعذر إكمال الفحص. لم يُنشأ أي طلب.");
+            }
+        } finally {
+            if (active.current === controller) {
+                active.current = null;
+                if (!controller.signal.aborted) setBusy(false);
+            }
+        }
+    }
+
+    function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); }
+    function updateAddress(key, value) {
+        setAddress(old => ({ ...old, [key]: value }));
+        setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null);
+    }
+    function invalidateCart() { setProof(null); }
+    function updateLine(key, changes) {
+        setLines(old => old.map(line => line.key === key ? { ...line, ...changes } : line));
+        invalidateCart();
+    }
+    function selectValue(line, option, value) {
+        updateLine(line.key, { selected: { ...line.selected, [option.option_id]: value } });
+    }
+    function destinationArgs() { return { country_code: address.country_code, city_name: address.city_name.trim() }; }
+    function verifyDestination() {
+        return run(async config => {
+            const { data } = await api.post(BASE + "/destination", destinationArgs(), config);
+            if (data.destination_verified !== true || data.order_created !== false) throw Error("destination");
+            if (!config.signal.aborted) { setDestination(data.destination); setStep(2); }
+        });
+    }
+    function getCheckout() {
+        return run(async config => {
+            setCheckout(null); setShipping(""); setPayment("");
+            const { data } = await api.post(BASE + "/checkout-options", { ...destinationArgs(), postal_code: address.postal_code.trim() || null }, config);
+            if (data.can_create_order !== false || data.is_final_cart_quote !== false) throw Error("checkout");
+            if (!config.signal.aborted) setCheckout(data);
+        });
+    }
+    function findProducts() {
+        const q = query.trim().slice(0, 100);
+        if (!q) return;
+        return run(async config => {
+            setResults([]);
+            // The existing owner product search accepts regex patterns; send literal text only.
+            const escaped = q.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&");
+            const { data } = await api.get("/products-v2", { ...config, params: { q: escaped, page: 1, per_page: 20 } });
+            if (!config.signal.aborted) setResults(Array.isArray(data.items) ? data.items.filter(item => Number.isSafeInteger(Number(item.salla_product_id)) && Number(item.salla_product_id) > 0) : []);
+        });
+    }
+    function addProduct(item) {
+        if (lines.length >= 10) return;
+        const id = Number(item.salla_product_id);
+        if (!Number.isSafeInteger(id) || id <= 0) return;
+        return run(async config => {
+            const { data } = await api.get(BASE + "/product", { ...config, params: { product_id: id } });
+            if (data.product_id !== id || data.source !== "salla_product_details" || data.can_use_as_final_quote !== false) throw Error("catalog");
+            if (!config.signal.aborted) {
+                const key = ++nextLine.current;
+                setLines(old => [...old, { key, product: data, quantity: "1", selected: {} }]);
+                invalidateCart();
+            }
+        });
+    }
+    function review() {
+        return run(async config => {
+            setProof(null);
+            const { data } = await api.post(BASE + "/cart-check", manualCartPayload(lines), config);
+            if (data.catalog_validated !== true || data.can_create_order !== false || data.order_created !== false) throw Error("cart");
+            if (!config.signal.aborted) { setProof(data); setStep(4); }
+        });
+    }
+    function back() { setError(""); setProof(null); setStep(old => Math.max(0, old - 1)); }
+    const validCustomer = customer.name.trim().length >= 2 && customer.mobile.trim().length >= 8;
+    const selectedRate = checkout?.shipping_rates?.find(rate => String(rate.rate_id) === shipping);
+    return (
+        <section dir="rtl" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" data-testid="manual-order-draft">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+                <div><h1 className="text-2xl font-extrabold">إضافة طلب</h1><p className="mt-1 text-sm text-slate-600">معاينة آمنة للمالك — لا ترسل طلبًا إلى سلة في هذه المرحلة.</p></div>
+                <button type="button" className={SECONDARY} onClick={onClose}>إغلاق المسودة</button>
+            </header>
+            <ol className="my-5 grid gap-2 sm:grid-cols-5">
+                {STEPS.map((title, i) => <li key={title} aria-current={i === step ? "step" : undefined}
+                    className={"rounded-lg border px-3 py-2 text-sm " + (i === step ? "border-teal-700 bg-teal-50 font-bold text-teal-900" : "bg-slate-50 text-slate-600")}>{i + 1}. {title}</li>)}
+            </ol>
+            {error && <p role="alert" className="mb-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+            {busy && <p role="status" className="mb-3 text-sm text-slate-600">جارٍ التحقق من المصدر…</p>}
+            <fieldset disabled={busy} className="min-w-0 space-y-4">
+                {step === 0 && <>
+                    <h2 className="text-lg font-bold">العميل والمستلم</h2>
+                    <p className="text-sm text-slate-600">البيانات هنا مسودة في الذاكرة فقط؛ لن تُحفظ أو تُرسل إلى سلة.</p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <Field label="اسم العميل" value={customer.name} onChange={v => updateCustomer("name", v)} />
+                        <Field label="جوال العميل" type="tel" maxLength={25} value={customer.mobile} onChange={v => updateCustomer("mobile", v)} />
+                        <Field label="البريد الإلكتروني (عند الحاجة)" type="email" maxLength={254} value={customer.email} onChange={v => updateCustomer("email", v)} />
+                        <Field label="اسم المستلم إذا كان مختلفًا" value={customer.receiverName} onChange={v => updateCustomer("receiverName", v)} />
+                        <Field label="جوال المستلم إذا كان مختلفًا" type="tel" maxLength={25} value={customer.receiverMobile} onChange={v => updateCustomer("receiverMobile", v)} />
+                    </div>
+                    <button type="button" className={BUTTON} disabled={!validCustomer} onClick={() => setStep(1)}>التالي: عنوان التوصيل</button>
+                </>}
+                {step === 1 && <>
+                    <h2 className="text-lg font-bold">عنوان التوصيل</h2>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <label className="block space-y-1"><span className="text-sm font-bold">الدولة</span><select className={CONTROL} value={address.country_code} onChange={e => updateAddress("country_code", e.target.value)}>
+                            {COUNTRIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                        </select></label>
+                        {[
+                            ["city_name", "المدينة", 100], ["district", "الحي", 120], ["address_line", "الشارع والعنوان", 400],
+                            ["postal_code", "الرمز البريدي", 20], ["short_address", "العنوان الوطني المختصر", 20],
+                            ["building_number", "رقم المبنى", 20], ["additional_number", "الرقم الإضافي", 20],
+                        ].map(([key, label, maxLength]) => <Field key={key} label={label} maxLength={maxLength} value={address[key]} onChange={v => updateAddress(key, v)} />)}
+                    </div>
+                    <p className="text-sm text-slate-600">يتحقق هذا الفحص من الدولة والمدينة فقط، وليس اعتماد العنوان الوطني كاملاً.</p>
+                    <button type="button" className={BUTTON} disabled={!address.city_name.trim()} onClick={verifyDestination}>تحقق من المدينة وتابع</button>
+                </>}
+                {step === 2 && <>
+                    <h2 className="text-lg font-bold">الشحن والدفع</h2>
+                    <p className="text-sm text-teal-800">تم العثور على معرف الدولة والمدينة من المصدر.</p>
+                    <button type="button" className={SECONDARY} onClick={getCheckout}>جلب خيارات الشحن والدفع</button>
+                    {checkout && <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2">
+                        <label className="space-y-1"><span className="block font-bold">شركة الشحن (تقديري)</span>
+                            <select className={CONTROL} value={shipping} onChange={e => { setShipping(e.target.value); invalidateCart(); }}>
+                                <option value="">اختر</option>
+                                {(checkout.shipping_rates || []).map(rate => <option key={rate.rate_id} value={String(rate.rate_id)}>{rate.name} — {rate.estimated_shipping_sar} ر.س</option>)}
+                            </select>
+                            {!checkout.shipping_rates?.length && <span className="block text-sm text-amber-800">لا تتوفر تعرفة شحن موثوقة حاليًا؛ لن نفترض سعرًا.</span>}
+                        </label>
+                        <label className="space-y-1"><span className="block font-bold">طريقة الدفع (مرشحة)</span>
+                            <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); invalidateCart(); }}>
+                                <option value="">اختر</option>
+                                {(checkout.payment_methods || []).map(method => <option key={method} value={method}>{PAYMENT[method]}</option>)}
+                            </select>
+                            <span className="block text-sm text-slate-600">أهلية الدفع مع الناقل لم تعتمد بعد. التحويل وCOD لهما بوابات منفصلة.</span>
+                        </label>
+                    </div>}
+                    <button type="button" className={BUTTON} onClick={() => setStep(3)}>تابع لمعاينة المنتجات</button>
+                </>}
+                {step === 3 && <>
+                    <h2 className="text-lg font-bold">المنتجات والخيارات</h2>
+                    <div className="flex flex-wrap items-end gap-2">
+                        <div className="flex-1"><Field label="ابحث بالاسم أو SKU" value={query} onChange={v => { setQuery(v); setResults([]); }} maxLength={100} /></div>
+                        <button type="button" className={SECONDARY} disabled={!query.trim()} onClick={findProducts}>بحث</button>
+                    </div>
+                    {results.length > 0 && <div className="max-h-64 space-y-1 overflow-auto rounded-xl border p-2">
+                        {results.map(item => <button type="button" key={String(item.salla_product_id)} disabled={lines.length >= 10}
+                            className="flex w-full justify-between gap-2 rounded-lg px-3 py-2 text-right text-sm hover:bg-slate-100" onClick={() => addProduct(item)}>
+                            <span>{item.name} <bdi className="text-slate-500">{item.sku}</bdi></span><span className="text-teal-800">إضافة</span></button>)}
+                    </div>}
+                    {lines.map(line => <article key={line.key} className="space-y-3 rounded-xl border p-4">
+                        <header className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-bold">{line.product.name}</h3>
+                            <p className="text-sm text-slate-600">سعر الأساس من سلة: {line.product.taxed_base_price_sar} ر.س — ليس إجمالي الطلب</p></div>
+                            <button type="button" className={SECONDARY} onClick={() => { setLines(old => old.filter(item => item.key !== line.key)); invalidateCart(); }}>حذف</button></header>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {(line.product.options || []).filter(option => visibleOption(option, line.selected)).map(option =>
+                                <Choice key={option.option_id} option={option} values={line.selected[option.option_id] || []} onChange={v => selectValue(line, option, v)} />)}
+                            <Field label="الكمية" type="number" min="1" max="100" step="1" value={line.quantity} onChange={quantity => updateLine(line.key, { quantity })} />
+                        </div>
+                    </article>)}
+                    {!lines.length && <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">اختر منتجًا من نتائج البحث لجلب خياراته ومخزونه من سلة.</p>}
+                    <button type="button" className={BUTTON} disabled={!lines.length} onClick={review}>تحقق من الخيارات والمخزون</button>
+                </>}
+                {step === 4 && proof && <>
+                    <h2 className="text-lg font-bold">مراجعة المسودة</h2>
+                    <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">نجح فحص خيارات السلة والمخزون من المصدر عند المعاينة. لا يمثل هذا اعتمادًا للسعر النهائي أو إنشاءً للطلب.</div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-xl border p-3"><b>العميل والمستلم</b><p>{customer.name} — <bdi>{customer.mobile}</bdi></p><p>{customer.receiverName || customer.name} — <bdi>{customer.receiverMobile || customer.mobile}</bdi></p></div>
+                        <div className="rounded-xl border p-3"><b>التوصيل</b><p>{COUNTRIES.find(c => c[0] === address.country_code)?.[1]}، {address.city_name}</p><p>معرّف المدينة: {destination?.city_id}</p><p>{selectedRate ? selectedRate.name + " · تقدير " + selectedRate.estimated_shipping_sar + " ر.س" : "الشحن غير معتمد"}</p><p>{PAYMENT[payment] || "الدفع غير معتمد"}</p></div>
+                    </div>
+                    {lines.map(line => <div key={line.key} className="rounded-xl border p-3"><b>{line.product.name} × {line.quantity}</b>
+                        {(line.product.options || []).filter(o => visibleOption(o, line.selected) && line.selected[o.option_id]?.length).map(o => <p key={o.option_id} className="text-sm">{o.name}: {chosenLabel(line, o)}</p>)}</div>)}
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل إلى حين التحقق من العنوان الكامل، الشحن الفعلي، الإجمالي النهائي وموافقة العميل.</div>
+                    <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
+                </>}
+                {step > 0 && <button type="button" className={SECONDARY + " mr-2"} onClick={back}>السابق</button>}
+            </fieldset>
+        </section>
+    );
+}

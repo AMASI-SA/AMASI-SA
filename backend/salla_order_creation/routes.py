@@ -955,4 +955,7 @@ def make_assisted_salla_order_router(
                 status_code=exc.status_code, detail={"code": exc.code}
             ) from exc
 
+    from .manual_draft import mount_manual_draft_routes
+
+    mount_manual_draft_routes(router, db, current_user)
     return router

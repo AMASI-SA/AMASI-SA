@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping, Sequence
 
-from .payload import PendingOrder
+from .payload import PendingOrder, Product
 
 
 class CartUnverified(ValueError):
@@ -48,9 +48,31 @@ def validate_selected_cart(
     Caller must fetch catalog using the trusted server-side Salla read client.
     A checked_at supplied by a model or client is not source verification.
     """
+    if not isinstance(order, PendingOrder):
+        raise CartUnverified("fresh_authoritative_catalog_required")
+    return validate_catalog_products(
+        order.products, catalog_by_product_id=catalog_by_product_id,
+        checked_at=checked_at, now=now,
+    )
+
+
+def validate_catalog_products(
+    products: Sequence[Product],
+    *,
+    catalog_by_product_id: Mapping[int, dict],
+    checked_at: datetime,
+    now: datetime | None = None,
+) -> list[dict]:
+    """Shared selection validation for both manual previews and assisted orders.
+
+    The caller must acquire the facts from the trusted merchant reader.
+    No destination, payment, final quote, consent or order write is certified.
+    """
     moment = now or datetime.now(timezone.utc)
     if (
-        not isinstance(order, PendingOrder)
+        not isinstance(products, (list, tuple))
+        or not 1 <= len(products) <= 50
+        or not all(isinstance(product, Product) for product in products)
         or not isinstance(catalog_by_product_id, Mapping)
         or type(checked_at) is not datetime
         or checked_at.tzinfo is None
@@ -62,7 +84,7 @@ def validate_selected_cart(
     total_by_variant = defaultdict(int)
     facts = []
 
-    for product in order.products:
+    for product in products:
         if product.identifier_type != "id" or type(product.identifier) is not int:
             # SKU-only selection can resolve to multiple variants or records.
             # Resolve to a canonical product ID before automation.
