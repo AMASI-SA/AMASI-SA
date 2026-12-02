@@ -23,7 +23,7 @@ from .snapchat_oauth_security import snapchat_oauth_configured
 log = logging.getLogger(__name__)
 INTERVAL_SECONDS = 600
 POLL_SECONDS = 30
-STARTUP_DELAY_SECONDS = 45
+STARTUP_DELAY_SECONDS = 90
 MAX_TARGETS = 2000
 CADENCE_COLLECTION = "mezan_snapchat_spend_only_cadence_v2"
 ENABLED_ENV = "MEZAN_SNAPCHAT_SPEND_ONLY_AUTO_SYNC_ENABLED"
@@ -48,7 +48,8 @@ async def claim_due(db, user_id):
                 {"$set": {"_due": {"$lte": [{"$ifNull": ["$next_due_at", "$$NOW"]}, "$$NOW"]}}},
                 {"$set": {
                     "claim_token": {"$cond": ["$_due", {"$literal": token}, "$claim_token"]},
-                    "last_attempt_at": {"$cond": ["$_due", "$$NOW", "$last_attempt_at"]},
+                    "last_attempt_at": {"$cond": ["$_due", "$NOW", "$last_attempt_at"]},
+                    "last_status": {"$cond": ["$_due", "admitted", "$last_status"]},
                     "next_due_at": {"$cond": ["$_due", {"$add": ["$$NOW", INTERVAL_SECONDS * 1000]}, "$next_due_at"]},
                 }},
                 {"$unset": "_due"},

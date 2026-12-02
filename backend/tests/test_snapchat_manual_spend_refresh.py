@@ -435,8 +435,12 @@ async def test_auto_spend_joins_manual_and_uses_durable_ten_minute_gate(manual_a
         manual = await client.post(PATH, json={"date_from": today, "date_to": today})
         assert manual.status_code == 202
         assert manual.json()["run_id"] != first["run_id"]
-        await asyncio.wait_for(jobs.owned[manual.json()["run_id"]], timeout=5)
-        assert (await jobs.read("owner-1", manual.json()["run_id"]))["status"] == "complete"
+        for _ in range(100):
+            result = await jobs.read("owner-1", manual.json()["run_id"])
+            if result["status"] == "complete":
+                break
+            await asyncio.sleep(0.01)
+        assert result["status"] == "complete"
         assert len(calls) == 4
     finally:
         finished.set()

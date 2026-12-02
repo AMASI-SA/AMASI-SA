@@ -7,6 +7,7 @@ from datetime import date, timedelta
 import re
 from typing import Any, Callable
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, model_validator
@@ -174,7 +175,8 @@ class ManualSpendJobs:
         user_id = str(user_id)
         current = spend.stored_time(self.now())
         spend.period_window(period.date_from, period.date_to, current)
-        if automatic and (period.date_from != period.date_to or period.date_to != current.astimezone(spend.ZoneInfo(spend.RIYADH)).date()):
+        if automatic and (period.date_from != period.date_to
+                          or period.date_to != current.astimezone(ZoneInfo(spend.RIYADH)).date()):
             raise HTTPException(422, detail={"code": "automatic_spend_today_only"})
         try:
             accounts = sorted([spend.account_identity(row) for row in await list_enabled_accounts(self.db, user_id)],
