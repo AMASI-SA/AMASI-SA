@@ -7,6 +7,7 @@ integration is a separate task; without it this endpoint cannot create orders.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import os
 from datetime import datetime, timezone
@@ -36,7 +37,11 @@ from .bank_receipt_stage import stage_bank_receipt, BankReceiptStageDenied
 from .bank_review_readback import read_synced_bank_review
 from .capabilities import assisted_salla_scope_report
 from .options_action import verify_order_options
-from .order_options import OrderOptionsDenied, read_private_order_options
+from .order_options import (
+    OPTIONS_TIMEOUT_SECONDS, OrderOptionsDenied, read_private_order_options,
+    resolve_private_destination,
+)
+from .readers import SourceUnavailable
 from .bank_staff_links import attach_bank_staff_links
 from .bank_status_guard import (
     BankStatusDenied, ensure_bank_review_custom_status,
@@ -390,6 +395,71 @@ def make_assisted_salla_order_router(
                 os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "0") == "1"
             ),
         )
+
+    @router.get("/destination-readback")
+    async def destination_readback(
+        response: Response, user: dict = Depends(current_user),
+    ) -> dict:
+        """Fixed, owner-only live localization probe; no order or quote writes."""
+        headers = {"Cache-Control": "no-store"}
+        role = str((user or {}).get("role") or "").strip().lower()
+        if not user or (role != "owner" and user.get("is_owner") is not True):
+            raise HTTPException(status_code=403, detail={"code": "owner_only"}, headers=headers)
+        from auth import account_is_disabled
+
+        owner_id = str(user.get("id") or "").strip()
+        if not owner_id or account_is_disabled(user):
+            raise HTTPException(status_code=403, detail={"code": "owner_only"}, headers=headers)
+        try:
+            # No customer fields or user-controlled provider URLs. Reuse the
+            # exact same resolver and merchant OAuth client as assisted orders.
+            result = await asyncio.wait_for(
+                resolve_private_destination(
+                    db, owner_id, country_code="SA", city_name="الرياض",
+                ),
+                timeout=OPTIONS_TIMEOUT_SECONDS,
+            )
+        except SourceUnavailable:
+            raise HTTPException(
+                status_code=409, detail={"code": "metadata_scope_or_source_unavailable"},
+                headers=headers,
+            ) from None
+        except OrderOptionsDenied as exc:
+            # Only allowlisted protocol diagnostics; never forward provider
+            # exception messages or payloads to the browser.
+            safe = {
+                "salla_destination_metadata_unavailable",
+                "salla_destination_metadata_invalid",
+                "salla_destination_pagination_unverified",
+                "salla_destination_pagination_limit",
+                "salla_destination_country_ambiguous",
+                "salla_destination_city_ambiguous",
+            }
+            code = str(exc)
+            raise HTTPException(
+                status_code=409,
+                detail={"code": code if code in safe else "destination_readback_unavailable"},
+                headers=headers,
+            ) from None
+        except asyncio.TimeoutError:
+            raise HTTPException(
+                status_code=504, detail={"code": "destination_readback_timeout"},
+                headers=headers,
+            ) from None
+        except Exception:
+            raise HTTPException(
+                status_code=503, detail={"code": "destination_readback_unavailable"},
+                headers=headers,
+            ) from None
+        response.headers["Cache-Control"] = "no-store"
+        return {
+            "country_code": "SA",
+            "city_name": "الرياض",
+            "country_id": result["country_id"],
+            "city_id": result["city_id"],
+            "live_destination_metadata_verified": True,
+            "order_created": False,
+        }
 
     @router.post("/signed-order-options")
     async def signed_order_options(request: Request) -> dict:
