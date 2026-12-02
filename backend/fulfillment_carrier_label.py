@@ -80,6 +80,8 @@ async def _require_print_completed_workflow(
 def _workflow_patch(result: dict[str, Any], *, now: str) -> dict[str, Any]:
     ready = bool(result.get("ready"))
     order_completed = bool(result.get("order_status_completed"))
+    from carrier_handoff import normalize_shipping_barcode
+    tracking = result.get("tracking_number") or result.get("shipping_number")
     return {
         "salla_order_status": "completed" if order_completed else "unknown",
         "salla_order_status_verified_at": now if order_completed else None,
@@ -88,9 +90,8 @@ def _workflow_patch(result: dict[str, Any], *, now: str) -> dict[str, Any]:
         "carrier_label_url": result.get("label_url"),
         "carrier_label_type": result.get("label_type") or "carrier",
         "carrier_name": result.get("courier_name"),
-        "carrier_tracking_number": (
-            result.get("tracking_number") or result.get("shipping_number")
-        ),
+        "carrier_tracking_number": tracking,
+        "carrier_tracking_barcode": normalize_shipping_barcode(tracking) or None,
         "carrier_shipment_id": result.get("shipment_id"),
         "carrier_label_message": result.get("message"),
         "carrier_label_error_code": None,
@@ -157,7 +158,9 @@ async def sync_completed_carrier_label(
     from assembly_status_policy import source_status
     async def persist(scoped):
         current = await _require_completed_workflow(scoped, user_id=user_id, order_number=normalized)
-        if current.get("shipping_status_epoch", 0) != workflow.get("shipping_status_epoch", 0):
+        if (current.get("shipping_status_epoch", 0) != workflow.get("shipping_status_epoch", 0)
+                or current.get("carrier_handoff_employee_id") != workflow.get("carrier_handoff_employee_id")
+                or current.get("carrier_handoff_state") != workflow.get("carrier_handoff_state")):
             raise ShippingLabelError("assembly_canonical_status_blocked", "تغيرت حالة الطلب أثناء التحقق؛ أعد القراءة.")
         if await source_status(scoped, user_id, normalized) not in {"in_progress", "completed"}:
             raise ShippingLabelError("assembly_canonical_status_blocked", "تغيرت حالة الطلب؛ الطباعة متوقفة.")

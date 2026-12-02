@@ -545,6 +545,73 @@ async def test_confirmed_workflow_carrier_stays_visible_when_source_carrier_name
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("print_ack", [None, False])
+async def test_unconfirmed_label_waiting_scan_replay_and_session_count(print_ack):
+    db, client = await setup()
+    await db.unified_orders.insert_one(source())
+    row = workflow(assembly_status="completed", carrier_label_ready=True,
+        carrier_label_print_confirmed=print_ack, carrier_label_barcode=None, carrier_handoff_state=None)
+    if print_ack is None:
+        row.pop("carrier_label_print_confirmed")
+    await db.order_review_workflows.insert_one(row)
+    async with client:
+        page = (await client.get(BASE + "/mobile", params={"bucket": "waiting"})).json()
+        assert page["items"][0]["label_confirmed"] is False
+        assert page["items"][0]["can_receive"] is True
+        command = {"barcode": "AWB1001", "request_id": str(uuid4()), "session_id": str(uuid4()),
+                   "expected_scope": page["session_scope"]}
+        replies = await asyncio.gather(*(client.post(BASE + "/scan", json=command) for _ in range(3)))
+        assert all(response.status_code == 200 for response in replies), [r.text for r in replies]
+        assert sum(response.json()["outcome"] == "received" for response in replies) == 1
+        assert len({response.json()["receipt"]["receipt_id"] for response in replies}) == 1
+        summary = await client.get(BASE + "/mobile/sessions/" + command["session_id"],
+            params={"expected_scope": page["session_scope"]})
+        assert summary.status_code == 200 and summary.json()["total"] == 1
+        received = (await client.get(BASE + "/mobile", params={"bucket": "received"})).json()
+        assert received["items"][0]["label_confirmed"] is False
+        assert received["items"][0]["can_receive"] is False
+    saved = await db.order_review_workflows.find_one({"order_number": "1001"})
+    assert saved.get("carrier_label_print_confirmed") is print_ack
+    assert not saved.get("carrier_label_print_confirmed_by")
+    assert saved["carrier_handoff_employee_id"] == "staff"
+    assert await db.mezan_fulfillment_events_v2.count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case,expected", [
+    ("wrong_awb", "carrier_label_barcode_mismatch"),
+    ("changed_awb", "carrier_handoff_tracking_unverified"),
+    ("no_assembly", "carrier_handoff_tracking_unverified"),
+    ("not_ready", "carrier_handoff_tracking_unverified"),
+    ("cancelled", "carrier_shipment_current_status_not_completed"),
+    ("store_courier", "store_courier_separate_flow"),
+    ("hold", "carrier_shipment_no_longer_waiting"),
+    ("duplicate_awb", "carrier_handoff_barcode_ambiguous"),
+])
+async def test_unconfirmed_receipt_keeps_all_other_guards(case, expected):
+    db, client = await setup()
+    src = source(status="cancelled" if case == "cancelled" else "completed")
+    if case == "changed_awb":
+        src["salla_shipping_current"]["tracking_number"] = "AWB-NEW"
+    row = workflow(assembly_status="in_progress" if case == "no_assembly" else "completed",
+        carrier_label_ready=case != "not_ready", carrier_label_print_confirmed=False,
+        carrier_label_barcode=None, carrier_handoff_state=None,
+        carrier_label_type="store_courier" if case == "store_courier" else "carrier",
+        customer_service_hold_active=case == "hold")
+    await db.unified_orders.insert_one(src)
+    await db.order_review_workflows.insert_one(row)
+    if case == "duplicate_awb":
+        await db.order_review_workflows.insert_one({**row, "order_number": "1002", "_id": uuid4().hex})
+    async with client:
+        response = await client.post(BASE + "/scan", json={"barcode": "BAD" if case == "wrong_awb" else "AWB1001"})
+    assert response.status_code in (404, 409), response.text
+    assert response.json()["detail"]["code"] == expected, response.text
+    assert response.json()["detail"]["not_applied"] is True
+    assert await db.order_review_workflows.count_documents({"carrier_handoff_employee_id": {"$ne": None}}) == 0
+    assert await db.mezan_fulfillment_events_v2.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
 async def test_hub_count_uses_the_same_waiting_queue_without_order_details():
     db, client = await setup()
     await db.unified_orders.insert_many([source("9001"), source("9002", carrier="مندوب جدة")])

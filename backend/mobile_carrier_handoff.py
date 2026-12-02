@@ -52,7 +52,8 @@ LIST_PROJECTION = {"_id": 0, "user_id": 1, "order_id": 1, "salla_order_id": 1, "
     **{"raw_by_source.salla_direct." + field: 1 for field in _LIST_RAW_FIELDS}}
 WORKFLOW_PROJECTION = {"_id": 0, **{field: 1 for field in (
     "user_id", "order_number", "stage", "carrier_label_type", "carrier_name", "carrier_tracking_number",
-    "carrier_label_barcode", "carrier_label_print_confirmed", "carrier_handoff_state",
+    "carrier_label_barcode", "carrier_label_print_confirmed", "carrier_label_ready",
+    "assembly_status", "carrier_handoff_state",
     "carrier_handoff_employee_id", "carrier_handoff_employee_name", "carrier_handoff_scanned_at",
     "shipping_status_epoch", "store_delivery_assignment_id", "store_courier_assignee_id",
     "customer_service_hold_active")}}
@@ -271,6 +272,8 @@ def _queue_item(source, workflow, owner, actor, start, end):
         bucket, received = "waiting", None
     current = source.get("salla_shipping_current") or {}
     confirmed = workflow.get("carrier_label_print_confirmed") is True
+    from carrier_handoff import handoff_tracking_barcode
+    tracking_verified = bool(handoff_tracking_barcode(workflow, source))
     item = {"order_number": source["order_number"], "order_id": str(raw_order(source)["id"]),
         "customer_name": source.get("customer_name") or None, "city": source.get("shipping_city") or None,
         "carrier_key": carrier[0], "carrier_name": carrier[1],
@@ -278,7 +281,7 @@ def _queue_item(source, workflow, owner, actor, start, end):
         "order_status": "completed", "created_at": created.isoformat(), "executed_at": None,
         "received_at": received.isoformat() if received else None,
         "employee_id": employee or None, "employee_name": workflow.get("carrier_handoff_employee_name") or None,
-        "label_confirmed": confirmed, "can_receive": bool(bucket == "waiting" and confirmed
+        "label_confirmed": confirmed, "can_receive": bool(bucket == "waiting" and tracking_verified
             and workflow.get("stage") == "completed" and not workflow.get("customer_service_hold_active"))}
     return bucket, received or created, item
 
