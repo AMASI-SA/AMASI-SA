@@ -6,7 +6,7 @@ supplier file history. Scoped to the same canonical preparation actor.
 from preparation_progress_counts import progress_count, CHUNK
 from preparation_supplier_dispatch import (
     PIECES, _waiting_query, piece_is_available_for_supplier_dispatch,
-    annotate_waiting_pieces, _supplier_receipt_awaiting_handoff,
+    annotate_waiting_pieces,
 )
 
 
@@ -34,31 +34,8 @@ async def _waiting_ids(db, owner, employee):
 
 
 async def _received_ids(db, owner, employee):
-    # Match the received-from-supplier stage: an actual receipt not yet handed
-    # off to the branch. 'ready' without receipt is not a receipt.
-    query = {
-        "user_id": owner,
-        "responsible_employee_id": employee,
-        "experiment_archived_at": {"$in": [None, ""]},
-        "status": {"$ne": "cancelled"},
-        "branch_handoff_at": {"$in": [None, ""]},
-        "$or": [{"supplier_dispatch_status": {"$in": ["partial_received", "received"]}},
-                {"status": "received"}],
-    }
-    projection = {"_id": 0, "piece_id": 1, "status": 1,
-                  "supplier_dispatch_status": 1, "branch_handoff_at": 1}
-    cursor = db[PIECES].find(query, projection).batch_size(CHUNK)
-    selected = set()
-    try:
-        while True:
-            rows = await cursor.to_list(CHUNK)
-            if not rows:
-                break
-            selected.update(row["piece_id"] for row in rows
-                            if row.get("piece_id") and _supplier_receipt_awaiting_handoff(row))
-    finally:
-        await cursor.close()
-    return selected
+    from preparation_received_stage import received_ids
+    return await received_ids(db, owner, employee)
 
 
 async def progress_stage_card_counts(db, *, user_id, employee_id):
