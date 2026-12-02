@@ -371,6 +371,18 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             "summary": summary,
         }
 
+    @router.get("/waiting")
+    async def waiting_store_courier_orders(
+        page: int = Query(default=1, ge=1, le=820),
+        query: str = Query(default="", max_length=80),
+        count_only: bool = Query(default=False),
+        user: dict = Depends(current_user),
+    ) -> dict[str, Any]:
+        actor = _require_operator(user)
+        from store_delivery_waiting_queue import waiting_page
+        return await waiting_page(db, _merchant_user_id(actor), normalize_text(actor.get("id")),
+                                  page=page, query=query, count_only=count_only)
+
     @router.get("/report")
     async def driver_report(
         driver_id: str = Query(min_length=1),
