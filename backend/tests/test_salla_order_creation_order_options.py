@@ -267,3 +267,67 @@ def test_valid_scope_array_uses_actual_stored_mezan_grants(db):
     provider = Provider()
     provider.scopes = provider.scopes.split()
     assert read(db, provider)["state"] == "options_ready"
+
+
+@pytest.mark.parametrize("shape", ["numbered_strings", "continuation"])
+def test_destination_compatible_page_shapes_still_verify_all_pages(db, shape):
+    provider = Provider()
+    original = provider.request
+
+    async def adapted(*args, **kwargs):
+        value = await original(*args, **kwargs)
+        if args[3] in ("/countries", "/countries/100/cities"):
+            page = kwargs["params"]["page"]
+            value["pagination"] = (
+                {"currentPage": str(page), "totalPages": "2"}
+                if shape == "numbered_strings" else
+                {"current": page, "next": "https://evil.invalid/never-follow" if page == 1 else None}
+            )
+        return value
+
+    provider.request = adapted
+    result = read(db, provider)
+    assert result["destination"]["country_id"] == 100
+    assert result["destination"]["city_id"] == 200
+    assert [kwargs["params"]["page"] for _, path, kwargs in provider.calls
+            if path in ("/countries", "/countries/100/cities")] == [1, 2, 1, 2]
+    assert all("evil.invalid" not in path for _, path, _ in provider.calls)
+
+
+@pytest.mark.parametrize("pagination", [
+    {"current": 1},
+    {"current": 1, "next": True},
+    {"currentPage": True, "totalPages": 2},
+    {"currentPage": "01", "totalPages": "2"},
+    {"currentPage": 1, "totalPages": 2, "current": 2},
+    {"currentPage": 1, "totalPages": 101},
+])
+def test_destination_invalid_page_shape_stops_before_other_reads(db, pagination):
+    provider = Provider()
+    original = provider.request
+
+    async def adapted(*args, **kwargs):
+        value = await original(*args, **kwargs)
+        value["pagination"] = pagination
+        return value
+
+    provider.request = adapted
+    with pytest.raises(OrderOptionsDenied, match="pagination_unverified"):
+        read(db, provider)
+    assert len(provider.calls) == 1
+
+
+def test_destination_changed_page_count_does_not_certify_partial_catalog(db):
+    provider = Provider()
+    original = provider.request
+
+    async def adapted(*args, **kwargs):
+        value = await original(*args, **kwargs)
+        if args[3] == "/countries" and kwargs["params"]["page"] == 2:
+            value["pagination"]["totalPages"] = 3
+        return value
+
+    provider.request = adapted
+    with pytest.raises(OrderOptionsDenied, match="pagination_unverified"):
+        read(db, provider)
+    assert len(provider.calls) == 2

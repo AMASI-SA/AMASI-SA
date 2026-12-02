@@ -36,31 +36,97 @@ def _name(value: Any) -> str:
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
+def _page_number(value):
+    """A bounded numeric field; never coerce booleans, floats or arbitrary text."""
+    if type(value) is int and 0 < value <= 999999999:
+        return value
+    if (type(value) is str and 0 < len(value) <= 9 and value.isascii()
+            and value.isdecimal() and value[0] != "0"):
+        return int(value)
+    return None
+
+
+class DestinationPaginationDenied(OrderOptionsDenied):
+    """Only fixed, non-secret pagination diagnostics for the owner probe."""
+
+    def __init__(self, path, page, pagination, reason):
+        super().__init__("salla_destination_pagination_unverified")
+        fields = pagination if type(pagination) is dict else {}
+        known = ("currentPage", "totalPages", "current", "current_page",
+                 "last_page", "total_pages", "count", "total", "perPage")
+        self.diagnostic = {
+            "endpoint": "countries" if path == "/countries" else "cities",
+            "requested_page": page,
+            "reason": reason,
+            "pagination_kind": (
+                "object" if type(pagination) is dict else
+                "array" if type(pagination) is list else
+                "absent" if pagination is None else "other"
+            ),
+            "numeric_fields": {key: _page_number(fields[key]) for key in known if key in fields},
+            "has_next": "next" in fields,
+            "next_kind": (
+                "absent" if "next" not in fields else
+                "end" if fields["next"] in (None, "") else
+                "string" if type(fields["next"]) is str else "other"
+            ),
+        }
+
+
 async def _metadata(db, owner_id, path, request):
-    """Bounded pages, fixed own-origin path; never follow provider next URLs."""
+    """Read verified pages on the fixed provider path; never follow next URLs."""
     seen_ids = set()
+    previous_mode = None
+    expected_total = None
     for page in range(1, 101):
         response = await request(db, owner_id, "GET", path, params={"page": page})
         if (type(response) is not dict or response.get("success") is False
                 or type(response.get("data")) is not list
                 or len(response["data"]) > 100):
             raise OrderOptionsDenied("salla_destination_metadata_unavailable")
-        for row in response["data"]:
+        data = response["data"]
+        pagination = response.get("pagination")
+        mode, total = None, None
+        if pagination is None and page == 1:
+            done = True
+        elif type(pagination) is not dict:
+            raise DestinationPaginationDenied(path, page, pagination, "pagination_shape")
+        elif "currentPage" in pagination or "totalPages" in pagination:
+            mode = "numbered"
+            current = _page_number(pagination.get("currentPage"))
+            total = _page_number(pagination.get("totalPages"))
+            if current != page or total is None or not page <= total <= 100:
+                raise DestinationPaginationDenied(path, page, pagination, "page_range")
+            if "current" in pagination and _page_number(pagination["current"]) != current:
+                raise DestinationPaginationDenied(path, page, pagination, "conflicting_page")
+            done = page == total
+        elif "current" in pagination and "next" in pagination:
+            # Salla also uses this shape on other Merchant API list endpoints.
+            # Use the next value only as a continuation hint, not a URL.
+            mode = "continuation"
+            nxt = pagination["next"]
+            if _page_number(pagination["current"]) != page:
+                raise DestinationPaginationDenied(path, page, pagination, "page_range")
+            if nxt in (None, ""):
+                done = True
+            elif type(nxt) is str and 0 < len(nxt.strip()) <= 2048:
+                done = False
+            else:
+                raise DestinationPaginationDenied(path, page, pagination, "next_shape")
+        else:
+            raise DestinationPaginationDenied(path, page, pagination, "unknown_fields")
+        if page > 1 and (mode != previous_mode or total != expected_total):
+            raise DestinationPaginationDenied(path, page, pagination, "pagination_changed")
+        if not done and not data:
+            raise DestinationPaginationDenied(path, page, pagination, "empty_continuation")
+        previous_mode, expected_total = mode, total
+        for row in data:
             if (type(row) is not dict or type(row.get("id")) is not int
                     or not 0 < row["id"] < 2**63 or row["id"] in seen_ids):
                 raise OrderOptionsDenied("salla_destination_metadata_invalid")
             seen_ids.add(row["id"])
             yield row
-        pagination = response.get("pagination")
-        if pagination is None:
-            return
-        if (type(pagination) is not dict
-                or type(pagination.get("currentPage")) is not int
-                or pagination["currentPage"] != page
-                or type(pagination.get("totalPages")) is not int
-                or not page <= pagination["totalPages"] <= 100):
-            raise OrderOptionsDenied("salla_destination_pagination_unverified")
-        if page == pagination["totalPages"]:
+        if done:
             return
     raise OrderOptionsDenied("salla_destination_pagination_limit")
 

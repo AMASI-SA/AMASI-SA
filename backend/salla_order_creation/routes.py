@@ -38,7 +38,7 @@ from .bank_review_readback import read_synced_bank_review
 from .capabilities import assisted_salla_scope_report
 from .options_action import verify_order_options
 from .order_options import (
-    OPTIONS_TIMEOUT_SECONDS, OrderOptionsDenied, read_private_order_options,
+    OPTIONS_TIMEOUT_SECONDS, DestinationPaginationDenied, OrderOptionsDenied, read_private_order_options,
     resolve_private_destination,
 )
 from .readers import SourceUnavailable
@@ -422,6 +422,12 @@ def make_assisted_salla_order_router(
         except SourceUnavailable:
             raise HTTPException(
                 status_code=409, detail={"code": "metadata_scope_or_source_unavailable"},
+                headers=headers,
+            ) from None
+        except DestinationPaginationDenied as exc:
+            raise HTTPException(
+                status_code=409,
+                detail={"code": str(exc), "pagination": exc.diagnostic},
                 headers=headers,
             ) from None
         except OrderOptionsDenied as exc:
