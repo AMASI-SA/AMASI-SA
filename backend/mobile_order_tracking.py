@@ -40,6 +40,7 @@ _STATUS_LABELS = {
     "in_progress": "قيد التنفيذ", "completed": "تم التنفيذ",
     "shipped": "تم الشحن", "delivering": "جاري التوصيل",
     "delivered": "تم التوصيل", "cancelled": "ملغى", "refunded": "مسترجع",
+    "restoring": "قيد الاسترجاع",
     "deleted": "محذوف", "returned": "تم استرجاع الشحنة",
     "returning": "الشحنة في طريق العودة", "customer_unreachable": "العميل لا يرد",
     "customer_requested_delay": "العميل طلب تأجيل التوصيل",
@@ -50,6 +51,9 @@ _ALIASES.update({"تم المراجعة": "reviewed", "تم المراجعه": "
                  "تمت المراجعه": "reviewed", "processing": "in_progress",
                  "جاري التنفيذ": "in_progress", "shipping": "shipped",
                  "canceled": "cancelled", "ملغي": "cancelled",
+                 # Salla's actual status slugs, not evidence of a payment refund.
+                 "restored": "refunded", "قيد الإسترجاع": "restoring",
+                 "قيد الاسترجاع": "restoring", "قيد الاسترجاع ": "restoring",
                  "انتظار المراجعة": "under_review", "بإنتظار المراجعة": "under_review",
                  "waiting_review": "under_review", "pending_review": "under_review",
                  "out_for_delivery": "delivering", "قيد التوصيل": "delivering",

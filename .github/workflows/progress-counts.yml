@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "backend/preparation_progress_counts.py"
+      - "backend/preparation_stage_card_counts.py"
+      - "backend/preparation_received_stage.py"
+      - "backend/tests/test_preparation_stage_card_counts.py"
       - "backend/preparation_supplier_progress.py"
       - "backend/preparation_supplier_dispatch.py"
       - "backend/mobile_employee_monitoring_workspace_routes.py"
@@ -37,8 +40,9 @@ jobs:
           python -m py_compile backend/preparation_progress_counts.py
           backend/preparation_supplier_progress.py backend/preparation_supplier_dispatch.py
           backend/mobile_employee_monitoring_workspace_routes.py
+          backend/preparation_stage_card_counts.py backend/preparation_received_stage.py
       - name: Test count-only and paged receipt contracts
         working-directory: backend
         env:
           TEST_PROGRESS_MONGO_URI: mongodb://127.0.0.1:27017
-        run: python -m pytest -q --tb=short tests/test_preparation_progress_counts.py
+        run: python -m pytest -q --tb=short tests/test_preparation_progress_counts.py tests/test_preparation_stage_card_counts.py
