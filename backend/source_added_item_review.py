@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import logging
 import math
 import os
-import time
 from copy import deepcopy
 
 from fastapi import Depends, HTTPException, Response
@@ -21,8 +19,6 @@ from review_local_policy import (
     LOCAL_COMPLETION_MODE, load_local_review_workflows,
     load_source_current_assignment_workflows, execution_status_allowed,
 )
-
-logger = logging.getLogger(__name__)
 
 WORKFLOWS = "order_review_workflows"
 EVENTS = "order_review_events"
@@ -331,22 +327,5 @@ def register_source_addition_routes(router, db, current_user):
                               payload: ReviewSourceAddition, user=Depends(current_user)):
         from order_review_routes import _require_reviewer, _merchant_user_id
         reviewer = _require_reviewer(user)
-        owner = _merchant_user_id(reviewer)
-        started = time.monotonic()
-        client = "mobile" if reviewer.get("_session_client") == "amasi_mobile" else "web"
-        try:
-            return await approve(db, owner=owner, reviewer=reviewer,
-                                 number=order_number, item_id=order_item_id, request=payload)
-        except HTTPException as exc:
-            detail = exc.detail if isinstance(exc.detail, dict) else {}
-            code = detail.get("code")
-            safe_code = code if isinstance(code, str) and code.isascii() and code.replace("_", "").isalnum() and len(code) <= 80 else "unclassified"
-            logger.warning("source_addition_review_rejected client=%s request_tag=%s status=%s code=%s elapsed_ms=%s",
-                           client, digest([owner, order_number, item_id])[:16], exc.status_code,
-                           safe_code, int((time.monotonic() - started) * 1000))
-            raise
-        except Exception as exc:
-            logger.error("source_addition_review_failed client=%s request_tag=%s exception_type=%s elapsed_ms=%s",
-                         client, digest([owner, order_number, item_id])[:16], type(exc).__name__,
-                         int((time.monotonic() - started) * 1000))
-            raise
+        return await approve(db, owner=_merchant_user_id(reviewer), reviewer=reviewer,
+                             number=order_number, item_id=order_item_id, request=payload)
