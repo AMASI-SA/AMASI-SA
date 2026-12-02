@@ -17,14 +17,15 @@ from customer_refund_access import (
     customer_refund_access_signature, load_customer_refund_access,
 )
 from mobile_order_tracking import _status_facts
-from operational_balance_store import digest, fail, read
+from operational_balance_store import digest, fail, read, request_key
 from operational_customer_adjustments import (
     adjustment_from_order, customer_adjustments_page, normalized_order_number,
 )
 from operational_read_runtime import read_source_cursor, source_read_is_owned
 from operational_visible_report_read import run_visible_report_read
 from operational_workspace_refunds import (
-    PROVIDERS, _bank_choices, _capacity, _external_history, refund_history_page, refund_order,
+    PROVIDERS, CASE_TYPE, EXECUTED, MATCHED, REJECTED, _bank_choices, _capacity,
+    _external_history, _case_dto, _visible, refund_history_page, refund_order,
 )
 
 
@@ -184,6 +185,50 @@ async def mobile_refund_order(db, principal, number):
     await _recheck(db, principal, policy)
     return {**_context(policy), **result}
 
+async def mobile_refund_attempt(db, principal, number, request_id):
+    """Read an exact actor-owned persisted decision, never replay a POST.
+
+    A missing record, rejected journal result, changed scope or contradictory
+    case never proves that a client may submit a different refund. Only a
+    verified saved execution can be acknowledged here. The client must also
+    compare all returned execution fields with its immutable local attempt.
+    """
+    policy = await _access(db, principal)
+    policy.require_operation("customer.refund_execute")
+    number = normalized_order_number(number)
+    scope = digest([policy.owner_id, policy.actor["id"]])
+    result = {"attempt_contract_version": 1, "state": "unknown",
+              "session_scope": scope, "request_id": request_id, "order_number": number}
+    state = await read(db, policy.owner_id)
+    action = "workspace_refund_record_execution:" + policy.actor["id"]
+    entry = state.get("requests", {}).get(request_key(action, request_id))
+    prior = entry.get("result") if isinstance(entry, dict) else None
+    if isinstance(prior, dict) and not prior.get(REJECTED) and prior.get("case_type") == CASE_TYPE:
+        matches = [case for case in state.get("customer_returns", [])
+                   if case.get("id") == prior.get("id") and case.get("case_type") == CASE_TYPE]
+        if len(matches) == 1:
+            case = matches[0]
+            fields = ("order_id", "order_number", "currency", "amount", "method",
+                      "refund_source_type", "refund_source_id", "refund_reference",
+                      "refunded_at", "internal_confirmation_id")
+            if (case.get("order_number") == number and case.get("status") in {*EXECUTED, MATCHED}
+                    and case.get("execution_mode") == "accountant_recorded"
+                    and case.get("internal_confirmation_id")
+                    and all(case.get(key) == prior.get(key) for key in fields)
+                    and _visible(policy, case)
+                    and policy.resource(case.get("refund_source_type"), case.get("refund_source_id"))["use"]):
+                dto = _case_dto(case, policy, state)
+                if dto["status"] == "refunded":
+                    result.update(state="saved", item={
+                        "id": dto["id"], "order_number": number, "currency": case["currency"],
+                        "amount": case["amount"], "method": case["method"],
+                        "bank_id": case["refund_source_id"] if case["method"] == "bank" else None,
+                        "reference": case["refund_reference"], "executed_at": case["refunded_at"],
+                        "internal_confirmation_id": case["internal_confirmation_id"],
+                    })
+    await _recheck(db, principal, policy)
+    return result
+
 
 async def _visible_read(request, operation):
     try:
@@ -205,10 +250,14 @@ def make_mobile_customer_refund_read_router(db, current_user):
             db, user, page=page, order_number=order_number))
 
     @router.get("/order/{number}")
-    async def order(number: str, request: Request, response: Response, user=Depends(current_user)):
+    async def order(number: str, request: Request, response: Response,
+                    attempt_request_id: str | None = Query(default=None, min_length=8, max_length=160,
+                        pattern=r"^[A-Za-z0-9._-]+$"), user=Depends(current_user)):
         if not number.strip() or len(number) > 160:
             fail("customer_refund_order_invalid", "أدخل رقم الطلب الصحيح", 422)
         response.headers["Cache-Control"] = "no-store"
+        if attempt_request_id is not None:
+            return await _visible_read(request, lambda: mobile_refund_attempt(db, user, number, attempt_request_id))
         return await _visible_read(request, lambda: mobile_refund_order(db, user, number))
 
     return router
