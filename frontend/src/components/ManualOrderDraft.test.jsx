@@ -1,6 +1,7 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import ManualOrderDraft, { manualCartPayload, visibleOption } from "./ManualOrderDraft";
+import api from "../lib/api";
 
 jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -29,4 +30,99 @@ test("manual wizard starts with local customer fields, five steps and no create 
     await act(async () => Array.from(host.querySelectorAll("button")).find(b => b.textContent.includes("إغلاق المسودة")).click());
     expect(close).toHaveBeenCalledTimes(1);
     await act(async () => root.unmount());
+});
+
+
+test("five-step wizard sends only exact product options for verification and never creates an order", async () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    const base = "/orders-v2/assisted-salla/manual-draft";
+    const destination = { receiver_country_code: "SA", country_id: 1, city_id: 2 };
+    const product = {
+        product_id: 400, name: "هودي تجريبي", source: "salla_product_details",
+        can_use_as_final_quote: false, taxed_base_price_sar: "100.00",
+        available_quantity: 3,
+        options: [
+            { option_id: 10, name: "المقاس", type: "select", required: true,
+              values: [{ value_id: 11, name: "L", price_delta_sar: "0.00" }] },
+            { option_id: 20, name: "اللون", type: "select", required: true,
+              values: [{ value_id: 21, name: "أسود", price_delta_sar: "0.00" }] },
+            { option_id: 30, name: "الاسم المطبوع", type: "text", required: true, characters_limit: 20, values: [] },
+        ],
+    };
+    api.get.mockReset().mockImplementation(async (path) => {
+        if (path === "/products-v2") return { data: { items: [{ salla_product_id: "400", name: "هودي تجريبي", sku: "SYN-1" }] } };
+        if (path === base + "/product") return { data: product };
+        throw Error("unexpected read");
+    });
+    api.post.mockReset().mockImplementation(async (path) => {
+        if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
+        if (path === base + "/checkout-options") return { data: { destination, shipping_rates: [], payment_methods: ["mada"], shipping_status: "source_unavailable", is_final_cart_quote: false, can_create_order: false } };
+        if (path === base + "/cart-check") return { data: { catalog_validated: true, can_create_order: false, order_created: false, is_final_cart_quote: false } };
+        throw Error("unexpected write");
+    });
+    const button = (name) => Array.from(host.querySelectorAll("button")).find(b => b.textContent.includes(name));
+    const click = async (name) => {
+        const b = button(name);
+        expect(b).toBeDefined();
+        expect(b.disabled).toBe(false);
+        await act(async () => b.click());
+    };
+    const control = (name, scope = host) => {
+        const label = Array.from(scope.querySelectorAll("label")).find(l => l.querySelector("span")?.textContent.startsWith(name));
+        expect(label).toBeDefined();
+        return label.querySelector("input,select");
+    };
+    const fill = async (name, value, scope = host) => {
+        const field = control(name, scope);
+        expect(field).not.toBeNull();
+        const proto = field.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(proto, "value").set.call(field, value);
+            field.dispatchEvent(new Event(field.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+        });
+    };
+    try {
+        await act(async () => root.render(<ManualOrderDraft onClose={jest.fn()} />));
+        await fill("اسم العميل", "عميل تجريبي");
+        await fill("جوال العميل", "0500000000");
+        await click("التالي: عنوان التوصيل");
+        await fill("المدينة", "الرياض");
+        await fill("الرمز البريدي", "12345");
+        await click("تحقق من المدينة وتابع");
+        await click("جلب خيارات الشحن والدفع");
+        expect(host.textContent).toContain("لا تتوفر تعرفة شحن موثوقة");
+        await fill("طريقة الدفع", "mada");
+        await click("تابع لمعاينة المنتجات");
+        await fill("ابحث بالاسم أو SKU", "هودي");
+        await click("بحث");
+        await click("SYN-1");
+        const article = host.querySelector("article");
+        await fill("المقاس", "11", article);
+        await fill("اللون", "21", article);
+        await fill("الاسم المطبوع", "نورة", article);
+        await fill("الكمية", "2", article);
+        await click("تحقق من الخيارات والمخزون");
+
+        expect(host.textContent).toContain("مراجعة المسودة");
+        expect(host.textContent).toContain("الاسم المطبوع: نورة");
+        expect(host.textContent).toContain("المقاس: L");
+        expect(host.textContent).toContain("الشحن غير معتمد");
+        expect(host.querySelector("[data-testid='manual-order-save-disabled']").disabled).toBe(true);
+        expect(api.post.mock.calls.map(([path, body]) => [path, body])).toEqual([
+            [base + "/destination", { country_code: "SA", city_name: "الرياض" }],
+            [base + "/checkout-options", { country_code: "SA", city_name: "الرياض", postal_code: "12345" }],
+            [base + "/cart-check", { products: [{ identifier_type: "id", identifier: 400, quantity: 2, options: [
+                { id: 10, value: ["11"] }, { id: 20, value: ["21"] }, { id: 30, value: ["نورة"] },
+            ] }] }],
+        ]);
+
+        await click("السابق");
+        expect(host.querySelector("[data-testid='manual-order-save-disabled']")).toBeNull();
+        expect(control("الاسم المطبوع").value).toBe("نورة");
+    } finally {
+        await act(async () => root.unmount());
+        host.remove();
+    }
 });
