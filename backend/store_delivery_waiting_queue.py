@@ -13,7 +13,7 @@ from mobile_carrier_handoff import (
     BATCH_SIZE, MAX_CANDIDATES, MAX_HISTORY_ROWS, MAX_TIME_MS,
     READ_TIMEOUT_SECONDS, CREATION_INDEX, PROOF_PROJECTION,
     HISTORY_PROJECTION, HISTORY, _metadata_batches, _read, execution_time,
-    source_identity, raw_order, fail, now, session_scope,
+    source_identity, raw_order, order_created_at, _creation_range, LIST_PROJECTION, fail, now, session_scope,
 )
 from store_courier_domain import (
     current_carrier, is_salla_store_courier, store_courier_assignment_blocker, WORKFLOWS,
@@ -22,7 +22,12 @@ from store_delivery_handover_routes import ORDERS, ASSIGNMENTS
 
 PAGE_SIZE = 10
 START = datetime(2026, 11, 1, tzinfo=timezone(timedelta(hours=3))).astimezone(timezone.utc)
-PROJECTION = {**PROOF_PROJECTION, "shipping_company_code": 1, "store_delivery_status": 1}
+# The badge and page scan use only creation, identity, current status and
+# carrier metadata. Native transition history is loaded for visible rows only.
+from operational_completed_capture import _RAW_SHIPPING_KEYS
+PROJECTION = {**LIST_PROJECTION, "shipping_company_code": 1, "store_delivery_status": 1,
+    **{"raw_by_source.salla_direct." + key: 1 for key in _RAW_SHIPPING_KEYS}}
+DETAIL_PROJECTION = {**PROOF_PROJECTION, "store_delivery_status": 1}
 WORKFLOW_FIELDS = {"_id": 0, "order_number": 1, "store_delivery_assignment_id": 1,
     "store_courier_assignee_id": 1, "store_courier_driver_profile_id": 1,
     "store_courier_assignment_state": 1, "store_courier_picked_up_at": 1,
@@ -30,15 +35,20 @@ WORKFLOW_FIELDS = {"_id": 0, "order_number": 1, "store_delivery_assignment_id": 
 ACTIVE_FIELDS = {"_id": 0, "order_number": 1, "order_id": 1}
 
 
-def candidate_query(owner):
-    # Do not filter by creation date: an older order may have been executed
-    # after the fixed cutoff. The recorded native completion clock owns admission.
+def candidate_query(owner, end):
+    # A fixed creation cutoff, not execution time. Widen the indexed helper
+    # by two dates for offset representations; enforce the exact native instant.
     prefix = "raw_by_source.salla_direct."
+    indexed_date = {"$or": [
+        {"order_date": {"$gte": (START - timedelta(days=2)).date().isoformat(),
+                        "$lte": (end + timedelta(days=2)).date().isoformat()}},
+        {"order_date": {"$in": [None, ""]}},
+    ]}
     return {"user_id": owner, "store_delivery_assignment_id": {"$in": [None, ""]},
-        "$or": [{prefix + field: {"$in": ["completed", "تم التنفيذ"]}} for field in (
+        "$and": [indexed_date, _creation_range(START, end),
+            {"$or": [{prefix + field: {"$in": ["completed", "تم التنفيذ"]}} for field in (
             "status", "status.slug", "status.name", "status.customized.slug",
-            "status.customized.name", "status_slug")]}
-
+            "status.customized.name", "status_slug")]}]}
 
 def eligible(source, workflow, active_ids, active_numbers, owner):
     if not source_identity(source, owner) or canonical_status(source) != "completed":
@@ -57,18 +67,23 @@ def eligible(source, workflow, active_ids, active_numbers, owner):
     return str(raw_order(source)["id"]) not in active_ids and source["order_number"] not in active_numbers
 
 
-def build_item(source, history, end):
-    at = execution_time(source, history, end)
-    if at is None:
-        return None, True
-    if not START <= at <= end:
-        return None, False
+def creation_in_window(source, end):
+    try:
+        created = order_created_at(source)
+    except (ValueError, TypeError, AttributeError):
+        return None
+    return created if START <= created <= end else None
+
+
+def build_item(source, end):
+    created = creation_in_window(source, end)
+    if created is None:
+        return None
     name, code = current_carrier(source)
     if not name or not is_salla_store_courier(name, code):
-        return None, False
+        return None
     return {"order_number": source["order_number"], "courier_name": name,
-            "executed_at": at.isoformat()}, False
-
+            "created_at": created.isoformat(), "executed_at": None}
 
 async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
     if not owner or not actor:
@@ -78,10 +93,10 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
         fail("store_courier_waiting_query_invalid", "أدخل رقم الطلب فقط.", 422)
     if count_only and (page != 1 or query):
         fail("store_courier_waiting_count_invalid", "طلب العدد غير صالح.", 422)
-    end, seen, total, waiting, unknown, selected = now(), set(), 0, 0, 0, []
+    end, seen, total, waiting, selected = now(), set(), 0, 0, []
     try:
         async with asyncio.timeout(READ_TIMEOUT_SECONDS):
-            cursor = (db[ORDERS].find(candidate_query(owner), PROJECTION)
+            cursor = (db[ORDERS].find(candidate_query(owner, end), PROJECTION)
                 .hint(CREATION_INDEX).sort([("order_date", -1)]).max_time_ms(MAX_TIME_MS)
                 .batch_size(BATCH_SIZE).limit(MAX_CANDIDATES + 1))
             async for batch in _metadata_batches(cursor):
@@ -91,9 +106,10 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
                 seen.update(numbers)
                 if len(seen) > MAX_CANDIDATES:
                     fail("store_courier_waiting_budget", "تعذر إكمال العدد الآن؛ أعد المحاولة.", 503)
-                # Only store-courier completed rows need joins and native clocks.
+                # Only completed local-courier rows in the creation window need joins.
                 candidates = [s for s in batch if source_identity(s, owner)
-                    and canonical_status(s) == "completed" and store_courier_assignment_blocker(s) is None]
+                    and canonical_status(s) == "completed" and store_courier_assignment_blocker(s) is None
+                    and creation_in_window(s, end) is not None]
                 if not candidates:
                     continue
                 numbers = [s["order_number"] for s in candidates]
@@ -114,17 +130,9 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
                                  active_ids, active_numbers, owner)]
                 if not eligible_rows:
                     continue
-                eligible_numbers = [s["order_number"] for s in eligible_rows]
-                history = await _read(db[HISTORY], {"user_id": owner, "order_number": {"$in": eligible_numbers},
-                    "native_status_transition": {"$exists": True}}, HISTORY_PROJECTION, limit=MAX_HISTORY_ROWS + 1)
-                if len(history) > MAX_HISTORY_ROWS:
-                    fail("store_courier_waiting_history_budget", "تعذر التحقق من تواريخ التنفيذ.", 503)
-                events = defaultdict(list)
-                for event in history:
-                    events[event["order_number"]].append(event)
                 for source in eligible_rows:
-                    item, uncertain = build_item(source, events[source["order_number"]], end)
-                    unknown += int(uncertain)
+                    # Unknown execution time never excludes an eligible order.
+                    item = build_item(source, end)
                     if item is None:
                         continue
                     waiting += 1
@@ -133,7 +141,7 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
                     total += 1
                     if count_only:
                         continue
-                    entry = (datetime.fromisoformat(item["executed_at"]), item["order_number"], item)
+                    entry = (datetime.fromisoformat(item["created_at"]), item["order_number"], item)
                     if len(selected) < page * PAGE_SIZE:
                         heapq.heappush(selected, entry)
                     elif entry[:2] > selected[0][:2]:
@@ -146,7 +154,7 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
             # assigned or changed while the list was being read.
             if items:
                 numbers = [item["order_number"] for item in items]
-                latest = await _read(db[ORDERS], {"user_id": owner, "order_number": {"$in": numbers}}, PROJECTION, limit=PAGE_SIZE + 1)
+                latest = await _read(db[ORDERS], {"user_id": owner, "order_number": {"$in": numbers}}, DETAIL_PROJECTION, limit=PAGE_SIZE + 1)
                 ids = [str(raw_order(s).get("id") or "") for s in latest]
                 wf = await _read(db[WORKFLOWS], {"user_id": owner, "order_number": {"$in": numbers}}, WORKFLOW_FIELDS, limit=PAGE_SIZE + 1)
                 active = await _read(db[ASSIGNMENTS], {"user_id": owner, "active": True,
@@ -159,12 +167,25 @@ async def waiting_page(db, owner, actor, *, page=1, query="", count_only=False):
                     s = latest_map.get(item["order_number"])
                     if not s or not eligible(s, wf_map.get(item["order_number"], {}),
                         {str(a.get("order_id") or "") for a in active},
-                        {str(a.get("order_number") or "") for a in active}, owner) or current_carrier(s)[0] != item["courier_name"]:
+                        {str(a.get("order_number") or "") for a in active}, owner) or build_item(s, end) != item:
                         fail("store_courier_waiting_page_changed", "تغيرت القائمة؛ حدّث الصفحة.")
+                # Date of execution is display-only, with no history scan for
+                # the badge and no history read for rows outside this page.
+                histories = await _read(db[HISTORY], {"user_id": owner,
+                    "order_number": {"$in": numbers}, "native_status_transition": {"$exists": True}},
+                    HISTORY_PROJECTION, limit=MAX_HISTORY_ROWS + 1)
+                if len(histories) <= MAX_HISTORY_ROWS:
+                    events = defaultdict(list)
+                    for event in histories:
+                        events[event["order_number"]].append(event)
+                    for item in items:
+                        executed = execution_time(latest_map[item["order_number"]],
+                            events[item["order_number"]], end)
+                        item["executed_at"] = executed.isoformat() if executed else None
     except (TimeoutError, ExecutionTimeout):
         fail("store_courier_waiting_timeout", "تعذر إكمال قراءة الطلبات الآن؛ أعد المحاولة.", 503)
     return {"schema": 1, "actor_id": actor, "session_scope": session_scope(owner, actor),
-        "basis": "executed_at", "from": START.isoformat(), "to": end.isoformat(),
+        "basis": "created_at", "from": START.isoformat(), "to": end.isoformat(),
         "page": page, "page_size": PAGE_SIZE, "total": total, "total_pages": pages,
-        "waiting_count": waiting, "unverified_execution_count": unknown,
+        "waiting_count": waiting,
         "query": query, "count_only": count_only, "items": items}

@@ -245,7 +245,7 @@ def execution_time(source, history, end):
         return None
 
 
-def _queue_item(source, workflow, owner, actor, start, end):
+def _queue_item(source, workflow, owner, actor, start, end, *, count_only=False):
     if not source_identity(source, owner) or canonical_status(source) != "completed":
         return None
     try:
@@ -270,6 +270,8 @@ def _queue_item(source, workflow, owner, actor, start, end):
             return None
     else:
         bucket, received = "waiting", None
+    if count_only:
+        return bucket, received or created, None
     current = source.get("salla_shipping_current") or {}
     confirmed = workflow.get("carrier_label_print_confirmed") is True
     from carrier_handoff import handoff_tracking_barcode
@@ -308,11 +310,13 @@ async def queue_page(db, owner, actor, *, bucket, page=1, query="", count_only=F
                     fail("carrier_handoff_source_ambiguous", "تعذر التحقق من عهدة الشحنات.", 503)
                 by_number = {row["order_number"]: row for row in workflows}
                 for source in sources:
-                    result = _queue_item(source, by_number.get(source["order_number"], {}), owner, actor["id"], start, end)
+                    result = _queue_item(source, by_number.get(source["order_number"], {}), owner, actor["id"], start, end, count_only=count_only)
                     if result is None:
                         continue
                     item_bucket, at, item = result
                     counts[item_bucket] += 1
+                    if count_only:
+                        continue
                     from carrier_handoff import normalize_shipping_barcode
                     matches = (query.casefold() == str(item["order_number"]).casefold()
                         or bool(item["tracking_number"]) and normalize_shipping_barcode(query)
@@ -320,8 +324,6 @@ async def queue_page(db, owner, actor, *, bucket, page=1, query="", count_only=F
                     if item_bucket != bucket or query and not matches:
                         continue
                     total += 1
-                    if count_only:
-                        continue
                     entry = (at, item["order_number"], item)
                     if len(selected) < page * PAGE_SIZE:
                         heapq.heappush(selected, entry)

@@ -26,21 +26,17 @@ def test_queue_uses_current_courier_and_no_active_custody():
     assert not eligible({**row, "g47_salla_snapshot": {"requires_authoritative_refresh": True}}, {}, set(), set(), "owner")
 
 
-def test_fixed_execution_cutoff_and_unknown_are_not_creation_date(monkeypatch):
-    import store_delivery_waiting_queue as module
+def test_fixed_creation_cutoff_not_execution_date():
     end = datetime(2026, 12, 3, tzinfo=timezone.utc)
     row = sample()
     assert START.isoformat() == "2026-10-31T21:00:00+00:00"
-    assert "order_date" not in str(candidate_query("owner"))
-    monkeypatch.setattr(module, "execution_time", lambda *a: None)
-    assert build_item(row, [], end) == (None, True)
-    monkeypatch.setattr(module, "execution_time", lambda *a: datetime(2026, 10, 31, 20, 59, tzinfo=timezone.utc))
-    assert build_item(row, [], end) == (None, False)
-    monkeypatch.setattr(module, "execution_time", lambda *a: START)
-    item, uncertain = build_item(row, [], end)
-    assert item == {"order_number": "3001", "courier_name": "مندوب جدة", "executed_at": START.isoformat()}
-    assert not uncertain
-
+    assert "order_date" in str(candidate_query("owner", end))
+    raw = row["raw_by_source"]["salla_direct"]
+    raw["date"] = (START - timedelta(seconds=1)).isoformat()
+    assert build_item(row, end) is None
+    raw["date"] = START.isoformat()
+    assert build_item(row, end) == {"order_number": "3001", "courier_name": "مندوب جدة",
+        "created_at": START.isoformat(), "executed_at": None}
 
 @pytest.mark.asyncio
 async def test_actual_queue_pagination_scope_count_and_transitions(monkeypatch):
@@ -65,25 +61,25 @@ async def test_actual_queue_pagination_scope_count_and_transitions(monkeypatch):
         await db[MOBILE_APP_ACCESS].insert_one({"owner_user_id": "owner", "user_id": actor,
             "enabled": True, "permissions": [permission]})
     await db.unified_orders.create_index([("user_id", 1), ("order_date", -1)])
-    def row(number, *, at=START, owner="owner", carrier="مندوب الرياض", status="completed"):
-        # Creation predates the cutoff; actual completed proof owns admission.
+    def row(number, *, at=START, created=START, owner="owner", carrier="مندوب الرياض", status="completed"):
+        # The native creation instant owns admission, even if no completion timestamp exists.
         native = {"id": "order-" + number, "reference_id": number,
-            "date": "2026-10-01T00:00:00+00:00",
+            "date": created.isoformat(),
             "updated_at": (end - timedelta(minutes=1)).isoformat(),
             "status": {"slug": status, "name": "تم التنفيذ" if status == "completed" else status}}
         if at is not None:
             native["status"]["changed_at"] = at.isoformat()
         return {"user_id": owner, "order_number": number, "salla_order_id": native["id"],
-            "order_date": "2026-10-01", "order_status": native["status"]["name"],
+            "order_date": created.date().isoformat(), "order_status": native["status"]["name"],
             "order_status_slug": status, "shipping_company": carrier,
             "salla_shipping_current": {"company_name": carrier,
                 "company_code": 0 if "مندوب" in carrier else "imile",
                 "source_kind": "order", "shipment_id": "shipment-" + number, "tracking_number": "AWB" + number, "status": "created"},
             "raw_by_source": {"salla_direct": native}}
     await db.unified_orders.insert_many([
-        *[row(str(1000 + i), at=START + timedelta(minutes=i)) for i in range(12)],
-        row("2000", at=START - timedelta(seconds=1)),
-        row("2001", at=None),
+        *[row(str(1000 + i), at=START + timedelta(minutes=i + 1), created=START + timedelta(minutes=i)) for i in range(11)],
+        row("2000", at=START + timedelta(hours=1), created=START - timedelta(seconds=1)),
+        row("1011", at=None, created=START + timedelta(minutes=11)),
         row("2002", carrier="iMile"),
         row("2003", status="delivered"),
         row("2004", owner="foreign"),
@@ -103,14 +99,21 @@ async def test_actual_queue_pagination_scope_count_and_transitions(monkeypatch):
         a = first.json()
         assert a["actor_id"] == "staff"
         assert a["waiting_count"] == a["total"] == 12
-        assert a["unverified_execution_count"] == 1
+        assert a["basis"] == "created_at"
+        assert a["items"][0]["executed_at"] is None
         assert len(a["items"]) == 10 and a["total_pages"] == 2
         assert a["items"][0]["order_number"] == "1011"
-        assert set(a["items"][0]) == {"order_number", "courier_name", "executed_at"}
+        assert set(a["items"][0]) == {"order_number", "courier_name", "created_at", "executed_at"}
         second = (await client.get(path, params={"page": 2})).json()
         assert len(second["items"]) == 2
         assert not ({r["order_number"] for r in a["items"]} & {r["order_number"] for r in second["items"]})
-        badge = (await client.get(path, params={"count_only": True})).json()
+        original_read = module._read
+        async def no_history_on_count(collection, *args, **kwargs):
+            assert collection.name != module.HISTORY, "Count must never read transition history"
+            return await original_read(collection, *args, **kwargs)
+        with monkeypatch.context() as mp:
+            mp.setattr(module, "_read", no_history_on_count)
+            badge = (await client.get(path, params={"count_only": True})).json()
         assert badge["waiting_count"] == a["waiting_count"] and badge["items"] == []
         assert (await client.get(path, headers={"X-Actor": "carrier-staff"})).status_code == 403
         foreign = (await client.get(path, headers={"X-Actor": "foreign"})).json()
