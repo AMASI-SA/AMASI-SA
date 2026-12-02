@@ -91,6 +91,14 @@ def _source_proof_matches_row(row: dict[str, Any], account: str, report_day: str
     return expected["complete"] is True and proof == expected
 
 
+def _reporting_proof_matches_row(row: dict[str, Any], account: str, report_day: str) -> bool:
+    """Dashboard-only evidence; financial consumers retain the strict v1 validator."""
+    if row.get("reporting_zero_observation") is not None:
+        from integrations_control_center.tiktok_reporting_zero_observation import verified_zero_observation
+        return verified_zero_observation(row, account, report_day)
+    return _source_proof_matches_row(row, account, report_day)
+
+
 def verified_tiktok_reporting_rows(
     account_ids: list[str], start: str, end: str, rows: list[dict[str, Any]]
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -123,7 +131,7 @@ def verified_tiktok_reporting_rows(
             row.get("effective_cost_unresolved") is not True
             and valid_spend(row.get("spend_native"))
             and valid_spend(row.get("spend_sar"))
-            and _source_proof_matches_row(row, account, report_day)
+            and _reporting_proof_matches_row(row, account, report_day)
         )
         if has_source:
             observed_pairs.add(pair)
