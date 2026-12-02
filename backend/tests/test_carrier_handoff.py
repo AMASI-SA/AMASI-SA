@@ -380,3 +380,43 @@ async def test_store_courier_print_confirmation_matches_the_order_qr():
     )
     assert result == {"advanced": False, "reason": "workflow_not_waiting"}
     assert db["order_review_workflows"].rows[0]["stage"] == "completed"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("print_state", [None, False])
+async def test_handoff_does_not_require_print_ack_and_releases_custody(print_state):
+    original = _workflow()
+    if print_state is not None:
+        original["carrier_label_print_confirmed"] = print_state
+    db = _DB([original])
+    received = await receive_carrier_shipment(db, user_id="owner-1",
+        scanned_barcode="6081-3265 81116", actor_id="handoff-1", actor_name="Receiver")
+    assert received["carrier_handoff_custody_active"] is True
+    assert received["carrier_label_print_confirmed"] is False
+    saved = db["order_review_workflows"].rows[0]
+    assert saved.get("carrier_label_print_confirmed") is print_state
+    assert "carrier_label_print_confirmed_by" not in saved
+    assert saved["carrier_label_barcode"] == "6081326581116"
+    with pytest.raises(CarrierHandoffError) as duplicate:
+        await receive_carrier_shipment(db, user_id="owner-1", scanned_barcode="6081326581116",
+            actor_id="handoff-2", actor_name="Other")
+    assert duplicate.value.code == "carrier_shipment_already_received"
+    with pytest.raises(CarrierHandoffError) as late_print:
+        await confirm_carrier_label_print(db, user_id="owner-1", order_number="276628330",
+            scanned_barcode="6081326581116", actor_id="labeler-1", actor_name="Labeler")
+    assert late_print.value.code == "carrier_shipment_already_received"
+    assert len(db["mezan_fulfillment_events_v2"].rows) == 1
+    result = await advance_carrier_handoff_from_salla_status(db, user_id="owner-1",
+        order_number="276628330", status_slug="delivering")
+    assert result == {"advanced": True, "stage": "delivering"}
+    assert saved["carrier_handoff_custody_active"] is False
+
+
+@pytest.mark.asyncio
+async def test_handoff_rejects_ambiguous_awb_without_mutation():
+    db = _DB([_workflow(), _workflow(order_number="another")])
+    with pytest.raises(CarrierHandoffError) as error:
+        await receive_carrier_shipment(db, user_id="owner-1", scanned_barcode="6081326581116",
+            actor_id="handoff-1", actor_name="Receiver")
+    assert error.value.code == "carrier_handoff_barcode_ambiguous"
+    assert not db["mezan_fulfillment_events_v2"].rows

@@ -120,6 +120,14 @@ async def ensure_fulfillment_indexes(db: Any) -> None:
         name="uq_carrier_label_barcode_v2",
     )
     await db[WORKFLOWS].create_index(
+        [("user_id", ASCENDING), ("carrier_tracking_number", ASCENDING)],
+        name="ix_carrier_tracking_handoff_v1",
+    )
+    await db[WORKFLOWS].create_index(
+        [("user_id", ASCENDING), ("carrier_tracking_barcode", ASCENDING)],
+        name="ix_carrier_tracking_barcode_handoff_v1",
+    )
+    await db[WORKFLOWS].create_index(
         [
             ("user_id", ASCENDING),
             ("carrier_handoff_employee_id", ASCENDING),
@@ -2651,6 +2659,7 @@ def make_fulfillment_v2_router(
         fence = {"user_id": owner, "order_number": number, "assembly_status": "completed"}
         for field in ("stage", "shipping_status_epoch", "carrier_label_verified_at",
                       "carrier_shipment_id", "carrier_label_print_confirmed",
+                      "carrier_handoff_employee_id", "carrier_handoff_state",
                       "store_courier_assignee_id", "store_courier_assignee_name", "store_delivery_assignment_id"):
             fence[field] = workflow.get(field)
         async def persist(scoped):
