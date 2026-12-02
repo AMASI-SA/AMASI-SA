@@ -573,3 +573,36 @@ def test_employee_access_policy_never_mutates_owner_account_or_role():
     assert db.users.rows[0]["is_active"] is True
     assert db[employee_routes.ROLE_ASSIGNMENTS].rows[0]["enabled"] is True
     assert db[employee_routes.ROLE_ASSIGNMENTS].rows[0]["effective_permissions"] == ["audit.read"]
+
+
+def test_native_courier_page_grant_and_revocation_preserve_financial_scope(monkeypatch):
+    from fastapi import HTTPException
+    db = _Database()
+    owner = {"id": "owner-1", "role": "owner", "_session_client": "amasi_mobile"}
+    db[employee_routes.EMPLOYEES].rows.append({"id": "employee-1", "user_id": "owner-1",
+        "display_name": "Synthetic", "status": "active", "account_user_id": "mobile-user", "version": 1})
+    db.users.rows.append({"id": "mobile-user", "created_by": "owner-1", "role": "viewer"})
+    bank_scope = {"bank_ids": ["bank-1"], "default_bank_id": "bank-1", "cash_ids": ["cash-1"],
+        "read_bank_ids": ["bank-2"], "read_cash_ids": ["cash-2"]}
+    preserved = ["app.page.orders", "operational_balance_movements_write", "operational_balance_reports_read"]
+    db[employee_routes.MOBILE_APP_ACCESS].rows.append({"id": "grant", "owner_user_id": "owner-1",
+        "user_id": "mobile-user", "enabled": True, "permissions": preserved[:],
+        "operational_banks": copy.deepcopy(bank_scope)})
+    async def response(_db, *, owner_id):
+        return {"owner_id": owner_id}
+    monkeypatch.setattr(employee_routes, "_employee_management_response", response)
+    endpoint = _route_endpoint(make_employees_v2_router(db, lambda: owner),
+        "/employees-v2/management/employees/{employee_id}/mobile-app-permissions", "PUT")
+    for permissions in [preserved + ["app.page.couriers"], preserved]:
+        payload = {"confirmation": EMPLOYEE_MOBILE_APP_PERMISSIONS_CONFIRMATION,
+            "enabled": True, "permissions": permissions}
+        assert asyncio.run(endpoint(employee_id="employee-1", payload=payload, user=owner))["ok"]
+        saved = db[employee_routes.MOBILE_APP_ACCESS].rows[0]
+        assert saved["operational_banks"] == bank_scope
+        assert set(saved["permissions"]) == set(permissions)
+    before = copy.deepcopy(db[employee_routes.MOBILE_APP_ACCESS].rows)
+    with pytest.raises(HTTPException):
+        asyncio.run(endpoint(employee_id="employee-1", payload=payload,
+            user={"id": "other-manager", "role": "viewer", "created_by": "owner-1",
+                "_session_client": "amasi_mobile", "mobile_app_permissions": ["app.role.manager"]}))
+    assert db[employee_routes.MOBILE_APP_ACCESS].rows == before
