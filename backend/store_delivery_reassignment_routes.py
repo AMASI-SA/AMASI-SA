@@ -380,7 +380,7 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
     ) -> dict[str, Any]:
         actor = _require_operator(user)
         from store_delivery_waiting_queue import waiting_page
-        return await waiting_page(db, _merchant_user_id(actor), normalize_text(actor.get("id")),
+        return await waiting_page(db, _merchant_user_id(actor), normalize_text(actor.get("_mobile_actor_id") or actor.get("id")),
                                   page=page, query=query, count_only=count_only)
 
     @router.get("/report")

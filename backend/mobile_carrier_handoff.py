@@ -26,6 +26,7 @@ from operational_courier_transitions import COMPLETED_PROOF, transition_observat
 from operational_delivery_evidence import _instant
 from operational_order_completed_evidence import completion_time
 from shipping_companies import normalize_shipping_company
+from store_courier_domain import current_carrier, is_salla_store_courier
 
 ORDERS = "unified_orders"
 WORKFLOWS = "order_review_workflows"
@@ -45,7 +46,7 @@ _LIST_RAW_FIELDS = ("id", "reference_id", "order_number", "date", "created_at", 
 LIST_PROJECTION = {"_id": 0, "user_id": 1, "order_id": 1, "salla_order_id": 1, "order_number": 1,
     "order_status": 1, "order_status_slug": 1,
     "g47_salla_snapshot.requires_authoritative_refresh": 1, "g47_salla_snapshot.component_pending": 1,
-    "customer_name": 1, "shipping_city": 1, "shipping_company": 1,
+    "customer_name": 1, "shipping_city": 1, "shipping_company": 1, "shipping_company_code": 1,
     "store_delivery_assignment_id": 1, "salla_shipping_current.company_name": 1,
     "salla_shipping_current.company_code": 1, "salla_shipping_current.tracking_number": 1,
     **{"raw_by_source.salla_direct." + field: 1 for field in _LIST_RAW_FIELDS}}
@@ -64,7 +65,7 @@ _PROOF_RAW_FIELDS = set(_LIST_RAW_FIELDS) | _RAW_SHIPPING_KEYS | {
     "merchant", "merchant_id", "store_id", "shipping_status", "shipment_status"}
 PROOF_PROJECTION = {"_id": 0, "user_id": 1, "order_id": 1, "salla_order_id": 1, "order_number": 1,
     "order_status": 1, "order_status_slug": 1, "g47_salla_snapshot": 1, "salla_shipping_current": 1,
-    "customer_name": 1, "shipping_city": 1, "shipping_company": 1, "store_delivery_assignment_id": 1,
+    "customer_name": 1, "shipping_city": 1, "shipping_company": 1, "shipping_company_code": 1, "store_delivery_assignment_id": 1,
     "merchant": 1, "merchant_id": 1, "store_id": 1,
     **{"raw_by_source.salla_direct." + field: 1 for field in _PROOF_RAW_FIELDS}}
 HISTORY_PROJECTION = {"_id": 0, **{field: 1 for field in (
@@ -118,6 +119,9 @@ def external_carrier(source, workflow=None):
     workflow = workflow or {}
     if (workflow.get("carrier_label_type") == "store_courier" or workflow.get("store_delivery_assignment_id")
             or workflow.get("store_courier_assignee_id") or source.get("store_delivery_assignment_id")):
+        return None
+    name, code = current_carrier(source)
+    if is_salla_store_courier(name, code):
         return None
     current = source.get("salla_shipping_current") or {}
     names = [current.get("company_name"), source.get("shipping_company"), workflow.get("carrier_name")]
@@ -279,7 +283,7 @@ def _queue_item(source, workflow, owner, actor, start, end):
     return bucket, received or created, item
 
 
-async def queue_page(db, owner, actor, *, bucket, page=1, query=""):
+async def queue_page(db, owner, actor, *, bucket, page=1, query="", count_only=False):
     query = query.strip()
     if bucket not in {"received", "waiting"} or type(page) is not int or page < 1 or page > MAX_CANDIDATES // PAGE_SIZE:
         fail("carrier_handoff_page_invalid", "صفحة الشحنات غير صالحة.", 422)
@@ -313,12 +317,17 @@ async def queue_page(db, owner, actor, *, bucket, page=1, query=""):
                     if item_bucket != bucket or query and not matches:
                         continue
                     total += 1
+                    if count_only:
+                        continue
                     entry = (at, item["order_number"], item)
                     if len(selected) < page * PAGE_SIZE:
                         heapq.heappush(selected, entry)
                     elif entry[:2] > selected[0][:2]:
                         heapq.heapreplace(selected, entry)
             pages = ceil(total / PAGE_SIZE)
+            if count_only:
+                return {"schema": 1, "actor": actor, "session_scope": session_scope(owner, actor["id"]),
+                    "counts": counts, "window": {"basis": "created_at", "days": 30}}
             if page > max(pages, 1):
                 fail("carrier_handoff_page_changed", "تغيرت قائمة الشحنات؛ أعد التحميل من الصفحة الأولى.")
             items = [row[2] for row in sorted(selected, reverse=True)][(page - 1) * PAGE_SIZE:page * PAGE_SIZE]

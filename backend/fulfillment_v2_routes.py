@@ -2809,6 +2809,15 @@ def make_fulfillment_v2_router(
         return await queue_page(db, context["merchant_id"], {"id": actor["id"], "name": actor["name"]},
             bucket=bucket, page=page, query=query)
 
+    @router.get("/carrier-handoff/mobile/counts")
+    async def mobile_carrier_handoff_counts(user: dict = Depends(current_user)) -> dict[str, Any]:
+        from mobile_carrier_handoff import queue_page
+        context = await _actor_context(db, user)
+        _require_permission(context, "fulfillment.carrier.handoff", responsibility="carrier_handoff")
+        actor = effective_operation_actor(user, context)
+        return await queue_page(db, context["merchant_id"], {"id": actor["id"], "name": actor["name"]},
+            bucket="waiting", count_only=True)
+
     @router.get("/carrier-handoff/mobile/sessions/{session_id}")
     async def mobile_carrier_handoff_session(
         session_id: str,
