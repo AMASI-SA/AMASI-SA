@@ -8,6 +8,7 @@ from salla_order_creation import manual_draft
 
 OWNER = {"id": "owner", "role": "owner", "is_active": True}
 BASE = "/manual-draft"
+SELECTION = {"country_code": "SA", "country_id": 1, "city_id": 2, "district_id": 3}
 
 
 @pytest.fixture
@@ -31,14 +32,33 @@ def source(monkeypatch):
                           "available_quantity": 2, "provider_variant_price_sar": "100.00"}],
         }
 
+    async def country_choices(db, owner):
+        assert owner == "owner"
+        calls.append("countries")
+        return [{"id": 1, "code": "SA", "name": "السعودية"}]
+
+    async def city_choices(db, owner, **kwargs):
+        assert owner == "owner"
+        calls.append(kwargs)
+        return [{"id": 2, "country_id": 1, "name": "الرياض"}]
+
+    async def district_choices(db, owner, **kwargs):
+        assert owner == "owner"
+        calls.append(kwargs)
+        return [{"id": 3, "city_id": 2, "name": "حي تجريبي"}]
+
     async def city(db, owner, **kwargs):
         assert owner == "owner"
         calls.append(kwargs)
+        assert kwargs == SELECTION
         return {"receiver_country_code": "SA", "country_id": 1,
-                "city_id": 2, "district_id": None}
+                "city_id": 2, "district_id": 3}
 
     monkeypatch.setattr(manual_draft, "read_exact_product", product)
-    monkeypatch.setattr(manual_draft, "resolve_private_destination", city)
+    monkeypatch.setattr(manual_draft, "read_manual_country_choices", country_choices)
+    monkeypatch.setattr(manual_draft, "read_manual_city_choices", city_choices)
+    monkeypatch.setattr(manual_draft, "read_manual_district_choices", district_choices)
+    monkeypatch.setattr(manual_draft, "resolve_selected_destination", city)
     return calls
 
 
@@ -69,7 +89,10 @@ def line(qty=1, value="11", name="اسم"):
 def test_no_unauthorized_provider_reads(source, user, code):
     c = client(user)
     assert c.get(BASE + "/product?product_id=100").status_code == code
-    assert c.post(BASE + "/destination", json={"country_code": "SA", "city_name": "Riyadh"}).status_code == code
+    assert c.get(BASE + "/countries").status_code == code
+    assert c.get(BASE + "/cities?country_code=SA&country_id=1").status_code == code
+    assert c.get(BASE + "/districts?country_code=SA&country_id=1&city_id=2").status_code == code
+    assert c.post(BASE + "/destination", json=SELECTION).status_code == code
     assert c.post(BASE + "/cart-check", json={"products": [line()]}).status_code == code
     assert source == []
 
@@ -94,12 +117,13 @@ def test_read_and_validate_shared_catalog_without_order_creation(source):
 
 def test_destination_is_not_full_address_proof(source):
     c = client()
-    r = c.post(BASE + "/destination", json={"country_code": "SA", "city_name": "الرياض"})
+    r = c.post(BASE + "/destination", json=SELECTION)
     assert r.status_code == 200
     assert r.json()["destination_verified"] is True
     assert r.json()["full_address_verified"] is False
     assert r.headers["cache-control"] == "no-store"
-    assert source == [{"country_code": "SA", "city_name": "الرياض"}]
+    assert r.json()["destination"]["district_id"] == 3
+    assert source == [SELECTION]
 
 
 @pytest.mark.parametrize("rows", [
@@ -134,7 +158,7 @@ def test_checkout_options_does_not_infer_shipping_or_payment_eligibility(source,
     monkeypatch.setattr(manual_draft, "read_shipping_rate_candidates", unavailable)
     monkeypatch.setattr(manual_draft, "read_checkout_payment_methods", payment)
     r = client().post(BASE + "/checkout-options", json={
-        "country_code": "SA", "city_name": "الرياض", "postal_code": "12345",
+        **SELECTION, "postal_code": "12345",
     })
     assert r.status_code == 200
     d = r.json()
@@ -146,6 +170,35 @@ def test_checkout_options_does_not_infer_shipping_or_payment_eligibility(source,
 
 def test_checkout_options_requires_owner_before_source(source):
     r = client({"id": "employee", "role": "employee"}).post(
-        BASE + "/checkout-options", json={"country_code": "SA", "city_name": "Riyadh", "postal_code": None},
+        BASE + "/checkout-options", json={**SELECTION, "postal_code": None},
     )
     assert r.status_code == 403 and source == []
+
+
+def test_location_lists_use_source_only_and_return_parent_ids(source):
+    c = client()
+    countries = c.get(BASE + "/countries")
+    cities = c.get(BASE + "/cities?country_code=SA&country_id=1")
+    districts = c.get(BASE + "/districts?country_code=SA&country_id=1&city_id=2")
+    for r in (countries, cities, districts):
+        assert r.status_code == 200
+        assert r.headers["cache-control"] == "no-store"
+        assert r.json()["source"] == "salla_metadata"
+    assert countries.json()["items"] == [{"id": 1, "code": "SA", "name": "السعودية"}]
+    assert cities.json()["country_id"] == 1
+    assert cities.json()["items"] == [{"id": 2, "country_id": 1, "name": "الرياض"}]
+    assert districts.json()["city_id"] == 2
+    assert districts.json()["items"] == [{"id": 3, "city_id": 2, "name": "حي تجريبي"}]
+    assert source == ["countries", {"country_code": "SA", "country_id": 1},
+                      {"country_code": "SA", "country_id": 1, "city_id": 2}]
+
+
+@pytest.mark.parametrize("changes", [
+    {"country_id": True}, {"city_id": "2"}, {"district_id": 0},
+    {"country_code": "US"}, {"city_name": "Riyadh"}, {"street": "private street"},
+])
+def test_invalid_selection_rejected_before_provider(source, changes):
+    r = client().post(BASE + "/destination", json={**SELECTION, **changes})
+    assert r.status_code == 400
+    assert source == []
+    assert "private street" not in r.text

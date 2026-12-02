@@ -3,7 +3,7 @@ import api from "../lib/api";
 
 const BASE = "/orders-v2/assisted-salla/manual-draft";
 const STEPS = ["بيانات العميل", "عنوان التوصيل", "الشحن والدفع", "المنتجات والخيارات", "مراجعة الطلب"];
-const COUNTRIES = [["SA", "السعودية"], ["QA", "قطر"], ["AE", "الإمارات"], ["KW", "الكويت"], ["BH", "البحرين"], ["OM", "عمان"]];
+const LOCATION_CONFIG = { timeout: 65000 };
 const CONTROL = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
 const BUTTON = "rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40";
 const SECONDARY = "rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold disabled:opacity-40";
@@ -86,7 +86,10 @@ function chosenLabel(line, option) {
 export default function ManualOrderDraft({ onClose }) {
     const [step, setStep] = useState(0);
     const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
-    const [address, setAddress] = useState({ country_code: "SA", city_name: "", district: "", address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" });
+    const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" });
+    const [countries, setCountries] = useState(null);
+    const [cities, setCities] = useState(null);
+    const [districts, setDistricts] = useState(null);
     const [destination, setDestination] = useState(null);
     const [checkout, setCheckout] = useState(null);
     const [shipping, setShipping] = useState("");
@@ -123,9 +126,80 @@ export default function ManualOrderDraft({ onClose }) {
     }
 
     function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); }
+    function invalidateDestination() {
+        setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null);
+    }
     function updateAddress(key, value) {
         setAddress(old => ({ ...old, [key]: value }));
-        setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null);
+        invalidateDestination();
+    }
+    const countryChoice = countries?.find(item => String(item.id) === address.country_id);
+    const cityChoice = cities?.find(item => String(item.id) === address.city_id);
+    const districtChoice = districts?.find(item => String(item.id) === address.district_id);
+    const validAddress = Boolean(countryChoice && cityChoice && districts !== null &&
+        (districts.length === 0 || districtChoice) && address.address_line.trim());
+
+    function validateLocationItems(data, parentKey, parentId) {
+        if (data?.source !== "salla_metadata" || !Array.isArray(data.items) ||
+            (parentKey && data[parentKey] !== parentId)) throw Error("location source");
+        const ids = new Set();
+        for (const item of data.items) {
+            if (!Number.isSafeInteger(item.id) || item.id < 1 || ids.has(item.id) ||
+                typeof item.name !== "string" || !item.name.trim() ||
+                (parentKey && item[parentKey] !== parentId) ||
+                (!parentKey && (typeof item.code !== "string" || !/^[A-Z]{2}$/.test(item.code)))) {
+                throw Error("location item");
+            }
+            ids.add(item.id);
+        }
+        return data.items;
+    }
+    function loadCountries() {
+        return run(async config => {
+            const { data } = await api.get(BASE + "/countries", { ...config, ...LOCATION_CONFIG });
+            const items = validateLocationItems(data);
+            if (!config.signal.aborted) setCountries(items);
+        });
+    }
+    function startAddress() {
+        setStep(1);
+        if (countries === null) loadCountries();
+    }
+    function loadCities(country) {
+        if (!country) return;
+        return run(async config => {
+            const { data } = await api.get(BASE + "/cities", {
+                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id },
+            });
+            if (data.country_code !== country.code) throw Error("country");
+            const items = validateLocationItems(data, "country_id", country.id);
+            if (!config.signal.aborted) setCities(items);
+        });
+    }
+    function chooseCountry(value) {
+        const country = countries?.find(item => String(item.id) === value);
+        setAddress(old => ({ ...old, country_id: country ? value : "", city_id: "", district_id: "",
+            address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" }));
+        setCities(null); setDistricts(null); invalidateDestination();
+        if (country) loadCities(country);
+    }
+    function loadDistricts(country, city) {
+        if (!country || !city) return;
+        return run(async config => {
+            const { data } = await api.get(BASE + "/districts", {
+                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id, city_id: city.id },
+            });
+            if (data.country_code !== country.code || data.country_id !== country.id) throw Error("district country");
+            const items = validateLocationItems(data, "city_id", city.id);
+            if (!config.signal.aborted) setDistricts(items);
+        });
+    }
+    function chooseCity(value) {
+        const city = cities?.find(item => String(item.id) === value);
+        setAddress(old => ({ ...old, city_id: city ? value : "", district_id: "",
+            address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" }));
+        setDistricts(null); invalidateDestination();
+        if (city) loadDistricts(countryChoice, city);
     }
     function invalidateCart() { setProof(null); }
     function updateLine(key, changes) {
@@ -135,19 +209,32 @@ export default function ManualOrderDraft({ onClose }) {
     function selectValue(line, option, value) {
         updateLine(line.key, { selected: { ...line.selected, [option.option_id]: value } });
     }
-    function destinationArgs() { return { country_code: address.country_code, city_name: address.city_name.trim() }; }
+    function destinationArgs() {
+        return { country_code: countryChoice?.code, country_id: countryChoice?.id,
+            city_id: cityChoice?.id, district_id: districtChoice?.id ?? null };
+    }
+    function matchingDestination(facts, selection) {
+        return facts?.receiver_country_code === selection.country_code &&
+            facts.country_id === selection.country_id && facts.city_id === selection.city_id &&
+            facts.district_id === selection.district_id;
+    }
     function verifyDestination() {
+        if (!validAddress) return;
+        const selection = destinationArgs();
         return run(async config => {
-            const { data } = await api.post(BASE + "/destination", destinationArgs(), config);
-            if (data.destination_verified !== true || data.order_created !== false) throw Error("destination");
+            const { data } = await api.post(BASE + "/destination", selection, { ...config, ...LOCATION_CONFIG });
+            if (data.destination_verified !== true || data.order_created !== false ||
+                !matchingDestination(data.destination, selection)) throw Error("destination");
             if (!config.signal.aborted) { setDestination(data.destination); setStep(2); }
         });
     }
     function getCheckout() {
         return run(async config => {
             setCheckout(null); setShipping(""); setPayment("");
-            const { data } = await api.post(BASE + "/checkout-options", { ...destinationArgs(), postal_code: address.postal_code.trim() || null }, config);
-            if (data.can_create_order !== false || data.is_final_cart_quote !== false) throw Error("checkout");
+            const selection = destinationArgs();
+            const { data } = await api.post(BASE + "/checkout-options", { ...selection, postal_code: address.postal_code.trim() || null }, { ...config, timeout: 80000 });
+            if (data.can_create_order !== false || data.is_final_cart_quote !== false ||
+                !matchingDestination(data.destination, selection)) throw Error("checkout");
             if (!config.signal.aborted) setCheckout(data);
         });
     }
@@ -210,26 +297,45 @@ export default function ManualOrderDraft({ onClose }) {
                         <Field label="اسم المستلم إذا كان مختلفًا" value={customer.receiverName} onChange={v => updateCustomer("receiverName", v)} />
                         <Field label="جوال المستلم إذا كان مختلفًا" type="tel" maxLength={25} value={customer.receiverMobile} onChange={v => updateCustomer("receiverMobile", v)} />
                     </div>
-                    <button type="button" className={BUTTON} disabled={!validCustomer} onClick={() => setStep(1)}>التالي: عنوان التوصيل</button>
+                    <button type="button" className={BUTTON} disabled={!validCustomer} onClick={startAddress}>التالي: عنوان التوصيل</button>
                 </>}
                 {step === 1 && <>
                     <h2 className="text-lg font-bold">عنوان التوصيل</h2>
                     <div className="grid gap-3 sm:grid-cols-2">
-                        <label className="block space-y-1"><span className="text-sm font-bold">الدولة</span><select className={CONTROL} value={address.country_code} onChange={e => updateAddress("country_code", e.target.value)}>
-                            {COUNTRIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-                        </select></label>
+                        <label className="block space-y-1"><span className="text-sm font-bold">الدولة *</span>
+                            <select className={CONTROL} value={address.country_id} disabled={countries === null} required onChange={e => chooseCountry(e.target.value)}>
+                                <option value="">اختر الدولة</option>
+                                {(countries || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
+                            </select>
+                            {countries === null && !busy && <button type="button" className={SECONDARY} onClick={loadCountries}>إعادة جلب الدول</button>}
+                        </label>
+                        <label className="block space-y-1"><span className="text-sm font-bold">المدينة *</span>
+                            <select className={CONTROL} value={address.city_id} disabled={!countryChoice || cities === null} required onChange={e => chooseCity(e.target.value)}>
+                                <option value="">اختر المدينة</option>
+                                {(cities || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
+                            </select>
+                            {countryChoice && cities === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadCities(countryChoice)}>إعادة جلب المدن</button>}
+                        </label>
+                        <label className="block space-y-1"><span className="text-sm font-bold">الحي{districts?.length ? " *" : ""}</span>
+                            <select className={CONTROL} value={address.district_id} disabled={!cityChoice || districts === null || districts.length === 0}
+                                required={Boolean(districts?.length)} onChange={e => updateAddress("district_id", e.target.value)}>
+                                <option value="">{districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اختر الحي"}</option>
+                                {(districts || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
+                            </select>
+                            {cityChoice && districts === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadDistricts(countryChoice, cityChoice)}>إعادة جلب الأحياء</button>}
+                        </label>
+                        <Field label="الشارع *" maxLength={400} required value={address.address_line} onChange={v => updateAddress("address_line", v)} />
                         {[
-                            ["city_name", "المدينة", 100], ["district", "الحي", 120], ["address_line", "الشارع والعنوان", 400],
                             ["postal_code", "الرمز البريدي", 20], ["short_address", "العنوان الوطني المختصر", 20],
                             ["building_number", "رقم المبنى", 20], ["additional_number", "الرقم الإضافي", 20],
                         ].map(([key, label, maxLength]) => <Field key={key} label={label} maxLength={maxLength} value={address[key]} onChange={v => updateAddress(key, v)} />)}
                     </div>
-                    <p className="text-sm text-slate-600">يتحقق هذا الفحص من الدولة والمدينة فقط، وليس اعتماد العنوان الوطني كاملاً.</p>
-                    <button type="button" className={BUTTON} disabled={!address.city_name.trim()} onClick={verifyDestination}>تحقق من المدينة وتابع</button>
+                    <p className="text-sm text-slate-600">تُجلب الدولة والمدينة والحي من سلة. الشارع إجباري، ولا يلزم تحديد الموقع على الخريطة في المسودة. لا يعني ذلك اعتماد العنوان النهائي للشحن.</p>
+                    <button type="button" className={BUTTON} disabled={!validAddress} onClick={verifyDestination}>تحقق من المدينة وتابع</button>
                 </>}
                 {step === 2 && <>
                     <h2 className="text-lg font-bold">الشحن والدفع</h2>
-                    <p className="text-sm text-teal-800">تم العثور على معرف الدولة والمدينة من المصدر.</p>
+                    <p className="text-sm text-teal-800">تم التحقق من معرّفات العنوان المختارة من سلة.</p>
                     <button type="button" className={SECONDARY} onClick={getCheckout}>جلب خيارات الشحن والدفع</button>
                     {checkout && <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2">
                         <label className="space-y-1"><span className="block font-bold">شركة الشحن (تقديري)</span>
@@ -278,7 +384,7 @@ export default function ManualOrderDraft({ onClose }) {
                     <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">نجح فحص خيارات السلة والمخزون من المصدر عند المعاينة. لا يمثل هذا اعتمادًا للسعر النهائي أو إنشاءً للطلب.</div>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="rounded-xl border p-3"><b>العميل والمستلم</b><p>{customer.name} — <bdi>{customer.mobile}</bdi></p><p>{customer.receiverName || customer.name} — <bdi>{customer.receiverMobile || customer.mobile}</bdi></p></div>
-                        <div className="rounded-xl border p-3"><b>التوصيل</b><p>{COUNTRIES.find(c => c[0] === address.country_code)?.[1]}، {address.city_name}</p><p>معرّف المدينة: {destination?.city_id}</p><p>{selectedRate ? selectedRate.name + " · تقدير " + selectedRate.estimated_shipping_sar + " ر.س" : "الشحن غير معتمد"}</p><p>{PAYMENT[payment] || "الدفع غير معتمد"}</p></div>
+                        <div className="rounded-xl border p-3"><b>التوصيل</b><p>{countryChoice?.name}، {cityChoice?.name}{districtChoice ? "، " + districtChoice.name : ""}</p><p>الشارع: {address.address_line}</p><p>معرّف المدينة: {destination?.city_id}</p><p>{selectedRate ? selectedRate.name + " · تقدير " + selectedRate.estimated_shipping_sar + " ر.س" : "الشحن غير معتمد"}</p><p>{PAYMENT[payment] || "الدفع غير معتمد"}</p></div>
                     </div>
                     {lines.map(line => <div key={line.key} className="rounded-xl border p-3"><b>{line.product.name} × {line.quantity}</b>
                         {(line.product.options || []).filter(o => visibleOption(o, line.selected) && line.selected[o.option_id]?.length).map(o => <p key={o.option_id} className="text-sm">{o.name}: {chosenLabel(line, o)}</p>)}</div>)}

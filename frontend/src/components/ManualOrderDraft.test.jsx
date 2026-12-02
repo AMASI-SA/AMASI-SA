@@ -38,7 +38,8 @@ test("five-step wizard sends only exact product options for verification and nev
     document.body.appendChild(host);
     const root = createRoot(host);
     const base = "/orders-v2/assisted-salla/manual-draft";
-    const destination = { receiver_country_code: "SA", country_id: 1, city_id: 2 };
+    const selection = { country_code: "SA", country_id: 1, city_id: 2, district_id: 3 };
+    const destination = { receiver_country_code: "SA", country_id: 1, city_id: 2, district_id: 3 };
     const product = {
         product_id: 400, name: "هودي تجريبي", source: "salla_product_details",
         can_use_as_final_quote: false, taxed_base_price_sar: "100.00",
@@ -51,7 +52,21 @@ test("five-step wizard sends only exact product options for verification and nev
             { option_id: 30, name: "الاسم المطبوع", type: "text", required: true, characters_limit: 20, values: [] },
         ],
     };
-    api.get.mockReset().mockImplementation(async (path) => {
+    api.get.mockReset().mockImplementation(async (path, config) => {
+        if (path === base + "/countries") return { data: { source: "salla_metadata", items: [
+            { id: 1, code: "SA", name: "السعودية" }, { id: 4, code: "QA", name: "قطر" },
+        ] } };
+        if (path === base + "/cities") {
+            const { country_id, country_code } = config.params;
+            return { data: { source: "salla_metadata", country_id, country_code, items: country_id === 1 ?
+                [{ id: 2, country_id: 1, name: "الرياض" }] : [{ id: 5, country_id: 4, name: "الدوحة" }] } };
+        }
+        if (path === base + "/districts") {
+            const { country_id, country_code, city_id } = config.params;
+            return { data: { source: "salla_metadata", country_id, country_code, city_id, items: [
+                { id: 3, city_id: 2, name: "حي تجريبي" },
+            ] } };
+        }
         if (path === "/products-v2") return { data: { items: [{ salla_product_id: "400", name: "هودي تجريبي", sku: "SYN-1" }] } };
         if (path === base + "/product") return { data: product };
         throw Error("unexpected read");
@@ -88,7 +103,22 @@ test("five-step wizard sends only exact product options for verification and nev
         await fill("اسم العميل", "عميل تجريبي");
         await fill("جوال العميل", "0500000000");
         await click("التالي: عنوان التوصيل");
-        await fill("المدينة", "الرياض");
+        expect(control("المدينة").disabled).toBe(true);
+        await fill("الدولة", "1");
+        await fill("المدينة", "2");
+        await fill("الحي", "3");
+        expect(button("تحقق من المدينة وتابع").disabled).toBe(true);
+        await fill("الشارع", "شارع تجريبي");
+        expect(button("تحقق من المدينة وتابع").disabled).toBe(false);
+        await fill("الدولة", "4");
+        expect(control("المدينة").value).toBe("");
+        expect(control("الحي").value).toBe("");
+        expect(control("الشارع").value).toBe("");
+        expect(Array.from(control("المدينة").options).map(o => o.textContent)).not.toContain("الرياض");
+        await fill("الدولة", "1");
+        await fill("المدينة", "2");
+        await fill("الحي", "3");
+        await fill("الشارع", "شارع تجريبي");
         await fill("الرمز البريدي", "12345");
         await click("تحقق من المدينة وتابع");
         await click("جلب خيارات الشحن والدفع");
@@ -109,10 +139,12 @@ test("five-step wizard sends only exact product options for verification and nev
         expect(host.textContent).toContain("الاسم المطبوع: نورة");
         expect(host.textContent).toContain("المقاس: L");
         expect(host.textContent).toContain("الشحن غير معتمد");
+        expect(host.textContent).toContain("حي تجريبي");
+        expect(host.textContent).toContain("الشارع: شارع تجريبي");
         expect(host.querySelector("[data-testid='manual-order-save-disabled']").disabled).toBe(true);
         expect(api.post.mock.calls.map(([path, body]) => [path, body])).toEqual([
-            [base + "/destination", { country_code: "SA", city_name: "الرياض" }],
-            [base + "/checkout-options", { country_code: "SA", city_name: "الرياض", postal_code: "12345" }],
+            [base + "/destination", selection],
+            [base + "/checkout-options", { ...selection, postal_code: "12345" }],
             [base + "/cart-check", { products: [{ identifier_type: "id", identifier: 400, quantity: 2, options: [
                 { id: 10, value: ["11"] }, { id: 20, value: ["21"] }, { id: 30, value: ["نورة"] },
             ] }] }],

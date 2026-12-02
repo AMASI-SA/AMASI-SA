@@ -55,7 +55,8 @@ class DestinationPaginationDenied(OrderOptionsDenied):
         known = ("currentPage", "totalPages", "current", "current_page",
                  "last_page", "total_pages", "count", "total", "perPage")
         self.diagnostic = {
-            "endpoint": "countries" if path == "/countries" else "cities",
+            "endpoint": ("countries" if path == "/countries" else
+                         "districts" if path.endswith("/districts") else "cities"),
             "requested_page": page,
             "reason": reason,
             "pagination_kind": (
@@ -73,17 +74,27 @@ class DestinationPaginationDenied(OrderOptionsDenied):
         }
 
 
-async def _metadata(db, owner_id, path, request):
+async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None):
     """Read verified pages on the fixed provider path; never follow next URLs."""
     seen_ids = set()
     previous_mode = None
     expected_total = None
     for page in range(1, 101):
-        response = await request(db, owner_id, "GET", path, params={"page": page})
+        params = {"page": page}
+        if per_page is not None:
+            params["per_page"] = per_page
+        response = await request(db, owner_id, "GET", path, params=params)
         if (type(response) is not dict or response.get("success") is False
                 or type(response.get("data")) is not list
                 or len(response["data"]) > 100):
             raise OrderOptionsDenied("salla_destination_metadata_unavailable")
+        if parent is not None:
+            key, identifier = parent
+            if key in response:
+                context = response[key]
+                if (type(context) is not dict or type(context.get("id")) is not int
+                        or context["id"] != identifier):
+                    raise OrderOptionsDenied("salla_destination_metadata_invalid")
         data = response["data"]
         pagination = response.get("pagination")
         mode, total = None, None
@@ -157,6 +168,110 @@ async def resolve_private_destination(db, owner_id: str, *, country_code: str,
         raise OrderOptionsDenied("salla_destination_city_ambiguous")
     return {"receiver_country_code": country_code, "country_id": country_id,
             "city_id": cities[0]["id"], "district_id": None}
+
+
+# Owner pilot uses the same six country codes as assisted orders. IDs and
+# labels are never fabricated; they are read from the merchant's Salla metadata.
+MANUAL_COUNTRY_CODES = frozenset({"SA", "QA", "KW", "AE", "BH", "OM"})
+MANUAL_LOCATION_MAX_ID = 9007199254740991
+
+
+def _manual_location_id(value):
+    return type(value) is int and 0 < value <= MANUAL_LOCATION_MAX_ID
+
+
+def _manual_location_label(row):
+    for key in ("name", "name_en"):
+        value = row.get(key)
+        if type(value) is str and 0 < len(value.strip()) <= 180:
+            return value.strip()
+    raise OrderOptionsDenied("salla_destination_metadata_invalid")
+
+
+async def read_manual_country_choices(db, owner_id, *, request=None, integration_reader=None):
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    await _scope(db, owner_id, "metadata.read", integration_reader)
+    choices, codes = [], set()
+    async for row in _metadata(db, owner_id, "/countries", request, per_page=60):
+        code = row.get("code")
+        if type(code) is not str or code not in MANUAL_COUNTRY_CODES:
+            continue
+        if code in codes or not _manual_location_id(row["id"]):
+            raise OrderOptionsDenied("salla_destination_country_ambiguous")
+        codes.add(code)
+        choices.append({"id": row["id"], "code": code, "name": _manual_location_label(row)})
+    return choices
+
+
+async def read_manual_city_choices(db, owner_id, *, country_code, country_id,
+                                   request=None, integration_reader=None):
+    if (type(country_code) is not str or country_code not in MANUAL_COUNTRY_CODES
+            or not _manual_location_id(country_id)):
+        raise OrderOptionsDenied("salla_destination_country_ambiguous")
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    countries = await read_manual_country_choices(
+        db, owner_id, request=request, integration_reader=integration_reader,
+    )
+    if not any(row["code"] == country_code and row["id"] == country_id for row in countries):
+        raise OrderOptionsDenied("salla_destination_country_ambiguous")
+    choices = []
+    async for row in _metadata(
+        db, owner_id, f"/countries/{country_id}/cities", request,
+        per_page=60, parent=("country", country_id),
+    ):
+        if (not _manual_location_id(row["id"])
+                or type(row.get("country_id")) is not int
+                or row["country_id"] != country_id):
+            raise OrderOptionsDenied("salla_destination_metadata_invalid")
+        choices.append({
+            "id": row["id"], "country_id": country_id, "name": _manual_location_label(row),
+        })
+    return choices
+
+
+async def read_manual_district_choices(db, owner_id, *, country_code, country_id, city_id,
+                                       request=None, integration_reader=None):
+    if not _manual_location_id(city_id):
+        raise OrderOptionsDenied("salla_destination_city_ambiguous")
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    cities = await read_manual_city_choices(
+        db, owner_id, country_code=country_code, country_id=country_id,
+        request=request, integration_reader=integration_reader,
+    )
+    if not any(row["id"] == city_id for row in cities):
+        raise OrderOptionsDenied("salla_destination_city_ambiguous")
+    choices = []
+    async for row in _metadata(
+        db, owner_id, f"/cities/{city_id}/districts", request,
+        per_page=60, parent=("city", city_id),
+    ):
+        # The documented district rows need not contain city_id. The verified
+        # fixed endpoint is already bound to the selected city. Reject any
+        # explicit contradictory parent instead of guessing.
+        if (not _manual_location_id(row["id"])
+                or ("city_id" in row and (type(row["city_id"]) is not int
+                                         or row["city_id"] != city_id))):
+            raise OrderOptionsDenied("salla_destination_metadata_invalid")
+        choices.append({"id": row["id"], "city_id": city_id, "name": _manual_location_label(row)})
+    return choices
+
+
+async def resolve_selected_destination(db, owner_id, *, country_code, country_id, city_id,
+                                       district_id, request=None, integration_reader=None):
+    """Re-read the source and validate the complete selected identity chain."""
+    if district_id is not None and not _manual_location_id(district_id):
+        raise OrderOptionsDenied("salla_destination_district_ambiguous")
+    districts = await read_manual_district_choices(
+        db, owner_id, country_code=country_code, country_id=country_id,
+        city_id=city_id, request=request, integration_reader=integration_reader,
+    )
+    if districts:
+        if not any(row["id"] == district_id for row in districts):
+            raise OrderOptionsDenied("salla_destination_district_ambiguous")
+    elif district_id is not None:
+        raise OrderOptionsDenied("salla_destination_district_ambiguous")
+    return {"receiver_country_code": country_code, "country_id": country_id,
+            "city_id": city_id, "district_id": district_id}
 
 
 async def _public_bank_choices(db, owner_id, request):

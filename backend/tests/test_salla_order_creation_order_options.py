@@ -331,3 +331,94 @@ def test_destination_changed_page_count_does_not_certify_partial_catalog(db):
     with pytest.raises(OrderOptionsDenied, match="pagination_unverified"):
         read(db, provider)
     assert len(provider.calls) == 2
+
+
+@pytest.mark.parametrize("bad", [None, 777])
+def test_manual_location_requires_selected_district_when_available(bad):
+    from salla_order_creation.order_options import resolve_selected_destination
+
+    async def integration(db, owner):
+        return {"status": "connected", "scope": "metadata.read"}
+
+    async def provider(db, owner, method, path, **kwargs):
+        assert method == "GET" and kwargs["params"]["per_page"] == 60
+        if path == "/countries":
+            return {"data": [{"id": 100, "code": "SA", "name": "Saudi Arabia"}]}
+        if path == "/countries/100/cities":
+            return {"country": {"id": 100}, "data": [{"id": 200, "name": "Riyadh", "country_id": 100}]}
+        assert path == "/cities/200/districts"
+        return {"city": {"id": 200}, "data": [{"id": 300, "name": "Al Amal"}]}
+
+    with pytest.raises(OrderOptionsDenied, match="district_ambiguous"):
+        asyncio.run(resolve_selected_destination(None, "owner", country_code="SA",
+            country_id=100, city_id=200, district_id=bad, request=provider,
+            integration_reader=integration))
+
+
+@pytest.mark.parametrize("empty_districts", [False, True])
+def test_manual_location_verified_hierarchy_and_optional_empty_districts(empty_districts):
+    from salla_order_creation.order_options import (
+        read_manual_country_choices, read_manual_city_choices,
+        read_manual_district_choices, resolve_selected_destination,
+    )
+    calls = []
+
+    async def integration(db, owner):
+        assert owner == "owner"
+        return {"status": "connected", "scope": "metadata.read"}
+
+    async def provider(db, owner, method, path, **kwargs):
+        assert owner == "owner" and method == "GET" and kwargs["params"]["per_page"] == 60
+        calls.append((path, kwargs["params"]["page"]))
+        if path == "/countries":
+            return {"data": [{"id": 100, "code": "SA", "name": "Saudi Arabia", "secret": "REDACT"},
+                             {"id": 101, "code": "QA", "name": "Qatar"},
+                             {"id": 500, "code": "US", "name": "USA"}]}
+        if path == "/countries/100/cities":
+            page = kwargs["params"]["page"]
+            return {"country": {"id": 100}, "data": [
+                {"id": 201 if page == 1 else 200, "name": "Other" if page == 1 else "Riyadh", "country_id": 100}
+            ], "pagination": {"currentPage": page, "totalPages": 2}}
+        assert path == "/cities/200/districts"
+        return {"city": {"id": 200}, "data": [] if empty_districts else [{"id": 300, "name": "Al Amal", "secret": "REDACT"}]}
+
+    async def scenario():
+        kw = {"request": provider, "integration_reader": integration}
+        parent = {"country_code": "SA", "country_id": 100}
+        countries = await read_manual_country_choices(None, "owner", **kw)
+        assert countries == [{"id": 100, "code": "SA", "name": "Saudi Arabia"},
+                             {"id": 101, "code": "QA", "name": "Qatar"}]
+        cities = await read_manual_city_choices(None, "owner", **parent, **kw)
+        assert cities[1] == {"id": 200, "country_id": 100, "name": "Riyadh"}
+        districts = await read_manual_district_choices(None, "owner", **parent, city_id=200, **kw)
+        assert districts == ([] if empty_districts else [{"id": 300, "city_id": 200, "name": "Al Amal"}])
+        selected = await resolve_selected_destination(None, "owner", **parent, city_id=200,
+            district_id=None if empty_districts else 300, **kw)
+        assert selected == {"receiver_country_code": "SA", "country_id": 100,
+                            "city_id": 200, "district_id": None if empty_districts else 300}
+        with pytest.raises(OrderOptionsDenied):
+            await read_manual_city_choices(None, "owner", country_code="SA", country_id=101, **kw)
+        with pytest.raises(OrderOptionsDenied):
+            await read_manual_district_choices(None, "owner", **parent, city_id=999, **kw)
+
+    asyncio.run(scenario())
+    assert ("/countries/100/cities", 2) in calls
+    assert all(path in {"/countries", "/countries/100/cities", "/cities/200/districts"} for path, _ in calls)
+
+
+def test_manual_district_wrong_city_context_fails_closed():
+    from salla_order_creation.order_options import read_manual_district_choices
+
+    async def integration(db, owner):
+        return {"status": "connected", "scope": "metadata.read"}
+
+    async def provider(db, owner, method, path, **kwargs):
+        if path == "/countries":
+            return {"data": [{"id": 100, "code": "SA", "name": "Saudi Arabia"}]}
+        if path == "/countries/100/cities":
+            return {"data": [{"id": 200, "name": "Riyadh", "country_id": 100}]}
+        return {"city": {"id": 999}, "data": [{"id": 300, "name": "Wrong district"}]}
+
+    with pytest.raises(OrderOptionsDenied, match="metadata_invalid"):
+        asyncio.run(read_manual_district_choices(None, "owner", country_code="SA",
+            country_id=100, city_id=200, request=provider, integration_reader=integration))
