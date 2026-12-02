@@ -390,3 +390,115 @@ async def test_real_canonical_manual_refresh_bypasses_only_cadence_and_retains_d
             await asyncio.gather(task, return_exceptions=True)
         await client.drop_database(name)
         client.close()
+
+
+
+@pytest.mark.asyncio
+async def test_auto_spend_joins_manual_and_uses_durable_ten_minute_gate(manual_app, monkeypatch):
+    from contextlib import asynccontextmanager
+    from integrations_control_center import snapchat_spend_auto_scheduler as auto
+
+    client, db, finished, entered, calls, jobs = manual_app
+    await db["mezan_integrations_v2"].insert_one({
+        "user_id": "owner-1", "provider": "snapchat_ads", "connection_status": "connected",
+    })
+
+    @asynccontextmanager
+    async def admit(*args, **kwargs):
+        yield
+
+    monkeypatch.setattr(routes.governor, "heavy", admit)
+    today = NOW.astimezone(spend.ZoneInfo(spend.RIYADH)).date().isoformat()
+    cycle = asyncio.create_task(auto.run_auto_spend_cycle(db, jobs, now=lambda: NOW))
+    try:
+        await asyncio.wait_for(entered.wait(), timeout=5)
+        first = await db[spend.JOBS_COLLECTION].find_one({"user_id": "owner-1", "active": True})
+        assert first["automatic"] is True
+        assert first["date_from"] == first["date_to"] == today
+        response = await client.post(PATH, json={"date_from": today, "date_to": today})
+        assert response.status_code == 202
+        assert response.json()["run_id"] == first["run_id"]
+        assert await auto.run_auto_spend_cycle(db, jobs, now=lambda: NOW) == 0
+        assert len(calls) == 1
+        finished.set()
+        assert await asyncio.wait_for(cycle, timeout=5) == 1
+        done = await jobs.read("owner-1", first["run_id"])
+        assert done["status"] == "complete"
+        assert done["accounts_complete"] == 2
+        assert len(calls) == 2
+        assert await db[scheduler.RUNS_COLLECTION].count_documents({}) == 0
+        assert await db[spend.COLLECTION].count_documents({}) == 2
+        gate = await db[auto.CADENCE_COLLECTION].find_one({"_id": "owner-1"})
+        assert gate["next_due_at"] - gate["last_attempt_at"] == timedelta(seconds=600)
+        assert await auto.run_auto_spend_cycle(db, jobs, now=lambda: NOW) == 0
+        # A manual refresh can still start during the automatic cooldown.
+        manual = await client.post(PATH, json={"date_from": today, "date_to": today})
+        assert manual.status_code == 202
+        assert manual.json()["run_id"] != first["run_id"]
+        for _ in range(100):
+            result = await jobs.read("owner-1", manual.json()["run_id"])
+            if result["status"] == "complete":
+                break
+            await asyncio.sleep(0.01)
+        assert result["status"] == "complete"
+        assert len(calls) == 4
+    finally:
+        finished.set()
+        if not cycle.done():
+            await asyncio.wait_for(cycle, timeout=5)
+
+
+@pytest.mark.asyncio
+async def test_auto_spend_cadence_race_has_one_winner(manual_app):
+    from integrations_control_center import snapchat_spend_auto_scheduler as auto
+
+    _, db, _, _, _, _ = manual_app
+    results = await asyncio.gather(*(auto.claim_due(db, "owner-1") for _ in range(8)))
+    assert sum(value is not None for value in results) == 1
+    assert await auto.claim_due(db, "owner-1") is None
+    # Advance only the synthetic scheduler metadata; no provider replay.
+    await db[auto.CADENCE_COLLECTION].update_one(
+        {"_id": "owner-1"}, {"$set": {"next_due_at": datetime(2000, 1, 1, tzinfo=timezone.utc)}},
+    )
+    assert await auto.claim_due(db, "owner-1") is not None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("busy_lane", ["native", "reporting_v2"])
+async def test_auto_spend_does_not_overlap_heavy_sync(manual_app, monkeypatch, busy_lane):
+    from contextlib import asynccontextmanager
+    from integrations_control_center import snapchat_spend_auto_scheduler as auto
+    from integrations_control_center.snapchat_distributed_lease import acquire_snapchat_lease, release_snapchat_lease
+    from snapchat_v2 import lease as account_lease
+
+    _, db, finished, _, calls, jobs = manual_app
+    await db["mezan_integrations_v2"].insert_one({
+        "user_id": "owner-1", "provider": "snapchat_ads", "connection_status": "connected",
+    })
+
+    @asynccontextmanager
+    async def admit(*args, **kwargs):
+        yield
+
+    monkeypatch.setattr(routes.governor, "heavy", admit)
+    finished.set()
+    native = None
+    if busy_lane == "native":
+        native = await acquire_snapchat_lease(db, user_id="owner-1", now=NOW)
+        assert native is not None
+    else:
+        await account_lease.ensure_lease_indexes(db)
+        assert await account_lease.acquire_lease(db, "owner-1", "b-sar", "heavy-test", now=lambda: NOW)
+    try:
+        assert await auto.run_auto_spend_cycle(db, jobs, now=lambda: NOW) == 1
+        row = await db[spend.JOBS_COLLECTION].find_one({"user_id": "owner-1"})
+        assert row["status"] == "failed"
+        assert row["error_code"] == "automatic_spend_provider_busy"
+        assert calls == []
+        assert await db[spend.COLLECTION].count_documents({}) == 0
+        assert await auto.run_auto_spend_cycle(db, jobs, now=lambda: NOW) == 0
+    finally:
+        if native:
+            await release_snapchat_lease(db, native, now=NOW)
+        else:
+            await account_lease.release_lease(db, "owner-1", "b-sar", "heavy-test", now=lambda: NOW)

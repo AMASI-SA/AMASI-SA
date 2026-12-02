@@ -1,7 +1,8 @@
 """Bounded account-spend observations for the dashboard, separate from finance.
 
-Only the explicit manual job produces these snapshots. They never become
-canonical facts, reconciliation evidence, or automatic-sync freshness markers.
+The manual job and its automatic spend-only scheduler produce these snapshots.
+They never become canonical facts, reconciliation evidence, or full-sync
+freshness markers.
 """
 from __future__ import annotations
 
