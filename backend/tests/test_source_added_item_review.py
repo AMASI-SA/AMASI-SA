@@ -87,6 +87,50 @@ class SourceAdditionReviewTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(second.status_code, 200, second.text)
         self.external.assert_not_awaited()
 
+    async def test_native_employee_review_uses_exact_grant_and_preserves_parent(self):
+        from mobile_app_permissions import MOBILE_APP_ACCESS
+        from mobile_app_request_context import mobile_app_request_user
+        from review_session_fence import ensure_review_session_storage, create_review_session
+        from urllib.parse import quote
+        staff = {"id": "native-reviewer", "created_by": "owner", "role": "viewer",
+                 "name": "Synthetic employee", "_session_client": "amasi_mobile"}
+        await self.db.users.insert_one(dict(staff))
+        await self.db[MOBILE_APP_ACCESS].insert_one({"owner_user_id": "owner",
+            "user_id": staff["id"], "enabled": True, "permissions": ["app.page.reviewed_preparation"]})
+        await ensure_review_session_storage(self.db)
+        session = await create_review_session(self.db, staff)
+        self.actor = await mobile_app_request_user(self.db, staff,
+            path="/api/order-reviews-v1/local-review/source-additions", method="GET")
+        self.actor["_review_session"] = session
+        state = await self.capability()
+        self.assertTrue(state["items"][0]["eligible"], state)
+        key = state["items"][0]["order_item_id"]
+        path = self.base_url + "/items/" + quote(key, safe="") + "/review-addition"
+        body = {"expected_revision": state["revision"], "source_fingerprint": state["source_fingerprint"]}
+        # The native principal is freshly authorized in the transaction;
+        # unrelated full-profile financial navigation must not be required.
+        with patch("mobile_app_request_context.mobile_app_access_for_user",
+                   AsyncMock(side_effect=AssertionError("unrelated profile read"))):
+            response = await self.client.post(path, json=body)
+            self.assertEqual(response.status_code, 200, response.text)
+            readback = await self.capability()
+            self.assertTrue(next(row for row in readback["items"] if row["order_item_id"] == key)["reviewed"])
+            retry = await self.client.post(path, json=body)
+            self.assertEqual(retry.status_code, 200, retry.text)
+            self.assertTrue(retry.json()["already_reviewed"])
+        workflow = await self.db[review.WORKFLOWS].find_one({"order_number": self.number})
+        self.assertEqual(workflow["stage"], "in_progress")
+        self.assertEqual(workflow["items"][:-1], self.original_workflow["items"])
+        self.assertEqual(workflow["items"][-1]["reviewed_by"], staff["id"])
+        self.assertEqual(await self.db[review.EVENTS].count_documents(
+            {"event_type": "source_added_item_reviewed", "actor_id": staff["id"]}), 1)
+        self.assertEqual(await self.db.mezan_preparation_pieces_v1.find({}).sort("_id").to_list(None), self.old_pieces)
+        self.assertIn("added-1", str(await catalog.load_reviewed_product_context(
+            self.db, user_id="owner", order_number=self.number)))
+        await self.db[MOBILE_APP_ACCESS].update_one({"user_id": staff["id"]}, {"$set": {"enabled": False}})
+        self.assertEqual((await self.client.post(path, json=body)).status_code, 403)
+        self.external.assert_not_awaited()
+
     async def test_reviewed_and_started_local_orders_allow_addition_while_salla_pending(self):
         for stage, index in (("reviewed", 0), ("in_progress", 1)):
             with self.subTest(stage=stage):

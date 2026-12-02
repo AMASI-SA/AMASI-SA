@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
 import os
+import time
 from copy import deepcopy
 
 from fastapi import Depends, HTTPException, Response
@@ -19,6 +21,8 @@ from review_local_policy import (
     LOCAL_COMPLETION_MODE, load_local_review_workflows,
     load_source_current_assignment_workflows, execution_status_allowed,
 )
+
+logger = logging.getLogger(__name__)
 
 WORKFLOWS = "order_review_workflows"
 EVENTS = "order_review_events"
@@ -195,10 +199,27 @@ async def live_reviewer(db, reviewer, owner):
     if not actor or actor.get("is_active") is False or actor.get("disabled") is True:
         fail("order_review_permission_required", 403)
     if reviewer.get("_session_client") == "amasi_mobile":
-        from mobile_app_request_context import mobile_app_request_user
-        actor["_session_client"] = "amasi_mobile"
-        actor = await mobile_app_request_user(db, actor,
-            path="/api/order-reviews-v1/source-additions", method="POST")
+        # Review is an operational permission, independent of the financial
+        # profile. Reauthorize the exact native actor and grant in this same
+        # snapshot/transaction, without resolving unrelated refund/balance
+        # resources or borrowing the merchant's owner identity.
+        from mobile_app_permissions import find_mobile_app_access, effective_mobile_app_permissions
+        from mobile_app_request_context import _linked_owner_id
+        role = str(actor.get("role") or "").strip().casefold()
+        if actor.get("deleted_at") or role == "store_driver":
+            fail("order_review_permission_required", 403)
+        if role != "owner" and actor.get("is_owner") is not True:
+            linked_owner = await _linked_owner_id(db, actor)
+            if linked_owner != owner:
+                fail("order_review_permission_required", 403)
+            grant = await find_mobile_app_access(db, owner_user_id=owner, user_id=str(actor["id"]))
+            permissions = set(effective_mobile_app_permissions(grant))
+            if not permissions.intersection({"app.role.manager", "app.page.pending_review", "app.page.reviewed_preparation"}):
+                fail("order_review_permission_required", 403)
+            if not await db.users.find_one({"id": owner}, {"_id": 0, "id": 1}):
+                fail("order_review_permission_required", 403)
+            actor = {"id": str(actor["id"]), "created_by": owner, "role": "employee",
+                     "mobile_app_permissions": sorted(permissions), "_session_client": "amasi_mobile"}
     current = _require_reviewer(actor)
     if _merchant_user_id(current) != owner:
         fail("order_review_permission_required", 403)
@@ -310,5 +331,22 @@ def register_source_addition_routes(router, db, current_user):
                               payload: ReviewSourceAddition, user=Depends(current_user)):
         from order_review_routes import _require_reviewer, _merchant_user_id
         reviewer = _require_reviewer(user)
-        return await approve(db, owner=_merchant_user_id(reviewer), reviewer=reviewer,
-                             number=order_number, item_id=order_item_id, request=payload)
+        owner = _merchant_user_id(reviewer)
+        started = time.monotonic()
+        client = "mobile" if reviewer.get("_session_client") == "amasi_mobile" else "web"
+        try:
+            return await approve(db, owner=owner, reviewer=reviewer,
+                                 number=order_number, item_id=order_item_id, request=payload)
+        except HTTPException as exc:
+            detail = exc.detail if isinstance(exc.detail, dict) else {}
+            code = detail.get("code")
+            safe_code = code if isinstance(code, str) and code.isascii() and code.replace("_", "").isalnum() and len(code) <= 80 else "unclassified"
+            logger.warning("source_addition_review_rejected client=%s request_tag=%s status=%s code=%s elapsed_ms=%s",
+                           client, digest([owner, order_number, item_id])[:16], exc.status_code,
+                           safe_code, int((time.monotonic() - started) * 1000))
+            raise
+        except Exception as exc:
+            logger.error("source_addition_review_failed client=%s request_tag=%s exception_type=%s elapsed_ms=%s",
+                         client, digest([owner, order_number, item_id])[:16], type(exc).__name__,
+                         int((time.monotonic() - started) * 1000))
+            raise
