@@ -1,0 +1,98 @@
+name: Isolated reviewed intent 2263
+on:
+  push:
+    branches: [ops/prepare-reviewed-intent-2263-20261202]
+    paths: [.github/workflows/prepare-reviewed-intent-2263.yml]
+permissions:
+  contents: read
+concurrency:
+  group: isolated-reviewed-intent-2263
+  cancel-in-progress: false
+jobs:
+  validate-intent:
+    if: github.repository == 'AMASI-SA/AMASI-SA' && github.ref == 'refs/heads/ops/prepare-reviewed-intent-2263-20261202'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9fb0ac683ff6c10238fad8418a279de0556f69f3
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact official A/J intent and store immutable blob only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          A="9fb0ac683ff6c10238fad8418a279de0556f69f3"
+          J="23753a8c2c7acd74a79e9da4201b08925c908714"
+          BR="draft/tiktok-scoped-zero-reporting-20261202"
+          BLOB="d3f1242c7de5d2f83150299f14df7d10bba7a3cb"
+          export GIT_TERMINAL_PROMPT=0
+          gg() {
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          test "$(git rev-parse HEAD)" = "$A"
+          test "$(git rev-parse HEAD^)" = "$J"
+          test "$(git rev-parse HEAD^{tree})" = "57891f3bf618d91543adc0c577b470490d7f577a"
+          test "$(gg ls-remote origin refs/heads/hotfix/prod-snap-meta-final | cut -f1)" = "$J"
+          test "$(gg ls-remote origin "refs/heads/$BR" | cut -f1)" = "$A"
+          git diff --quiet "$J" "$A" -- release/release-intent-v5.json
+          D="$(mktemp -d "$RUNNER_TEMP/intent-2263.XXXXXX")"
+          gh api repos/AMASI-SA/AMASI-SA/actions/artifacts/15556736892 > "$D/artifact.json"
+          python - "$D/artifact.json" "$A" <<'PY'
+          import json, sys
+          from pathlib import Path
+          a = json.loads(Path(sys.argv[1]).read_text())
+          assert a["id"] == 15556736892 and not a["expired"]
+          assert a["name"] == "release-v5-reviewed-intent-candidate"
+          assert a["workflow_run"]["id"] == 46780772302
+          assert a["workflow_run"]["head_sha"] == sys.argv[2]
+          PY
+          gh api repos/AMASI-SA/AMASI-SA/actions/artifacts/15556736892/zip > "$D/intent.zip"
+          echo "f884d6079a1bdef502bc5af4c5ee193d5c30e8f2585caa63eeb3ed5dba6bd6a0  $D/intent.zip" | sha256sum -c -
+          test "$(unzip -Z1 "$D/intent.zip")" = "release-intent-v5.json"
+          unzip -p "$D/intent.zip" release-intent-v5.json > "$D/intent.json"
+          echo "c5ae5e04740cac5f47849c8ddd7b6b74e77d0e017086d9ca2eb5630800d49aa9  $D/intent.json" | sha256sum -c -
+          test "$(git hash-object "$D/intent.json")" = "$BLOB"
+          PYTHONPATH=backend:. python -B - "$D/intent.json" "$A" "$J" <<'PY'
+          import sys
+          from pathlib import Path
+          from scripts.emergent_deployment_adapter import load_candidate_release_intent
+          intent = load_candidate_release_intent(Path(sys.argv[1]), source_git_sha=sys.argv[2], source_base_git_sha=sys.argv[3])
+          assert intent["protocol_version"] == 5 and intent["schema_version"] == 2
+          assert intent["runtime_identity"]["release_id"] == "rg5-d8af87349ee59c0e58a4d748a745611beedc31d9a954eca5c7a0ca7065b31403"
+          print("CANDIDATE_INTENT_PASS")
+          PY
+          cp "$D/intent.json" release/release-intent-v5.json
+          git add release/release-intent-v5.json
+          test "$(git diff --cached --name-only)" = "release/release-intent-v5.json"
+          git diff --quiet
+          git -c user.name="Mezan Release Automation" -c user.email="mezan-release@users.noreply.github.com" commit -m "Local validation only: reviewed release v5 intent for 2263"
+          test "$(git rev-parse HEAD^)" = "$A"
+          test "$(git diff --name-only "$A" HEAD)" = "release/release-intent-v5.json"
+          PYTHONPATH=backend:. python -B - <<'PY'
+          from scripts.emergent_deployment_adapter import load_release_intent, verify_release_intent_git
+          intent = load_release_intent()
+          verify_release_intent_git(intent)
+          print("REVIEWED_INTENT_PASS")
+          PY
+          test "$(gg ls-remote origin refs/heads/hotfix/prod-snap-meta-final | cut -f1)" = "$J"
+          test "$(gg ls-remote origin "refs/heads/$BR" | cut -f1)" = "$A"
+          python - "$D/intent.json" "$D/blob-request.json" <<'PY'
+          import base64, json, sys
+          from pathlib import Path
+          Path(sys.argv[2]).write_text(json.dumps({"content": base64.b64encode(Path(sys.argv[1]).read_bytes()).decode("ascii"), "encoding": "base64"}))
+          PY
+          ACTUAL="$(gh api --method POST repos/AMASI-SA/AMASI-SA/git/blobs --input "$D/blob-request.json" --jq .sha)"
+          test "$ACTUAL" = "$BLOB"
+          echo "VERIFIED_INTENT_BLOB=$ACTUAL"
+          echo "PREPARE_2263_BLOB_PASS_NO_REF_CHANGES"
