@@ -48,7 +48,7 @@ async def claim_due(db, user_id):
                 {"$set": {"_due": {"$lte": [{"$ifNull": ["$next_due_at", "$$NOW"]}, "$$NOW"]}}},
                 {"$set": {
                     "claim_token": {"$cond": ["$_due", {"$literal": token}, "$claim_token"]},
-                    "last_attempt_at": {"$cond": ["$_due", "$NOW", "$last_attempt_at"]},
+                    "last_attempt_at": {"$cond": ["$_due", "$$NOW", "$last_attempt_at"]},
                     "last_status": {"$cond": ["$_due", "admitted", "$last_status"]},
                     "next_due_at": {"$cond": ["$_due", {"$add": ["$$NOW", INTERVAL_SECONDS * 1000]}, "$next_due_at"]},
                 }},
