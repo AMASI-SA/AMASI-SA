@@ -62,7 +62,11 @@ async def _source(awaitable, *, timeout=_TIMEOUT):
         if exc.diagnostic["endpoint"] == "cities" and exc.diagnostic["reason"] == "page_limit":
             raise _fail(409, "salla_city_catalog_refresh_required") from None
         raise _fail(409, "manual_source_unavailable") from None
-    except (SourceUnavailable, OrderOptionsDenied):
+    except OrderOptionsDenied as exc:
+        code = ("salla_city_catalog_refresh_required" if str(exc) == "salla_destination_city_catalog_stale"
+                else "manual_source_unavailable")
+        raise _fail(409, code) from None
+    except SourceUnavailable:
         raise _fail(409, "manual_source_unavailable") from None
     except CartUnverified:
         raise _fail(409, "manual_cart_unverified") from None

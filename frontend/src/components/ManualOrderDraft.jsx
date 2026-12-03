@@ -357,9 +357,20 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     function loadDistricts(country, city) {
         if (!country || !city) return;
         return run(async config => {
-            const { data } = await api.get(BASE + "/districts", {
-                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id, city_id: city.id },
-            });
+            let data;
+            try {
+                ({ data } = await api.get(BASE + "/districts", {
+                    ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id, city_id: city.id },
+                }));
+            } catch (err) {
+                if (err?.response?.data?.detail?.code !== "salla_city_catalog_refresh_required") throw err;
+                if (!config.signal.aborted) {
+                    setCities(null);
+                    setAddress(old => ({ ...old, city_id: "", district_id: "" }));
+                    setCityCatalogState("required");
+                }
+                return;
+            }
             if (data.country_code !== country.code || data.country_id !== country.id) throw Error("district country");
             const items = validateLocationItems(data, "city_id", city.id);
             if (!config.signal.aborted) setDistricts(items);

@@ -218,11 +218,15 @@ async def read_manual_country_choices(db, owner_id, *, request=None, integration
     return choices
 
 
-async def read_manual_city_choices(db, owner_id, *, country_code, country_id,
-                                   request=None, integration_reader=None):
+def _validate_manual_country(country_code, country_id):
     if (type(country_code) is not str or country_code not in MANUAL_COUNTRY_CODES
             or not _manual_location_id(country_id)):
         raise OrderOptionsDenied("salla_destination_country_ambiguous")
+
+
+async def read_manual_city_choices(db, owner_id, *, country_code, country_id,
+                                   request=None, integration_reader=None):
+    _validate_manual_country(country_code, country_id)
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
     countries = await read_manual_country_choices(
         db, owner_id, request=request, integration_reader=integration_reader,
@@ -250,6 +254,7 @@ async def read_manual_city_choices(db, owner_id, *, country_code, country_id,
 
 async def read_manual_district_choices(db, owner_id, *, country_code, country_id, city_id,
                                        request=None, integration_reader=None):
+    _validate_manual_country(country_code, country_id)
     if not _manual_location_id(city_id):
         raise OrderOptionsDenied("salla_destination_city_ambiguous")
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
