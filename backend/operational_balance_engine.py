@@ -41,6 +41,16 @@ def amount(value):
     return format(value.quantize(CENT, rounding=ROUND_HALF_UP), ".2f")
 
 
+def set_obligation(obligations, key, kind, party, party_type, currency, *, expected=ZERO,
+                   confirmed=ZERO, direction, business_date, **metadata):
+    existing_name = obligations.get(key, {}).get("name")
+    obligations[key] = {"id": key, "kind": kind, "party_id": party, "party_type": party_type,
+                        "currency": currency, "expected": amount(expected), "confirmed": amount(confirmed),
+                        "direction": direction, "business_date": str(business_date), **metadata}
+    if existing_name:
+        obligations[key]["name"] = existing_name
+
+
 def advertising_projection(snapshot, state):
     """Exact confirmed parts for one native day, shared with its review.
 
@@ -339,13 +349,9 @@ def reconcile(state, sources, as_of):
                         or money(old_fee["confirmed"]) != money(confirmed)):
                     raise ValueError("operational_courier_observed_fee_saved_conflict")
                 return
-        existing_name = obligations.get(key, {}).get("name")
-        obligations[key] = {"id": key, "kind": kind, "party_id": party, "party_type": party_type,
-                            "currency": currency, "expected": amount(expected), "confirmed": amount(confirmed),
-                            "direction": direction, "business_date": str(business_date or now.astimezone(RIYADH).date()),
-                            **metadata}
-        if existing_name:
-            obligations[key]["name"] = existing_name
+        set_obligation(obligations, key, kind, party, party_type, currency, expected=expected,
+                       confirmed=confirmed, direction=direction,
+                       business_date=business_date or now.astimezone(RIYADH).date(), **metadata)
         if kind == "shipping":
             index_shipping_key(key)
         elif kind == "supplier":
