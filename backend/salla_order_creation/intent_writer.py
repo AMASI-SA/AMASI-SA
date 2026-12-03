@@ -25,6 +25,7 @@ from .readers import (
     read_checkout_payment_methods,
     read_exact_product,
     read_shipping_rate_candidates,
+    read_manual_shipping_company_preview,
 )
 from .bank_source import read_active_salla_payment_bank
 from .bank_receipt_source import bank_receipt_source_kind
@@ -34,6 +35,7 @@ from .payment_history import (
 from .service import intent_storage_id, order_digest, quote_pricing_mode
 from .shipping_selection import (
     ShippingSelectionUnverified, validate_shipping_selection,
+    validate_shipping_company_selection,
 )
 
 ONLINE_ONLY = frozenset({"mada", "credit_card"})
@@ -55,7 +57,9 @@ async def prepare_salla_unpaid_order_intent(
     inbox_id: str,
     conversation_id: str,
     order: PendingOrder,
-    selected_rate_id: int,
+    selected_rate_id: int | None = None,
+    selected_company_id: int | None = None,
+    company_identity_only_enabled: bool = False,
     source_message_id: int | None = None,
     source_contact_id: int | None = None,
     private_vault_revision: int | None = None,
@@ -63,6 +67,7 @@ async def prepare_salla_unpaid_order_intent(
     enabled: bool = False,
     product_reader: Callable[..., Awaitable[dict]] = read_exact_product,
     rate_reader: Callable[..., Awaitable[list[dict]]] = read_shipping_rate_candidates,
+    company_reader: Callable[..., Awaitable[dict]] = read_manual_shipping_company_preview,
     methods_reader: Callable[..., Awaitable[dict]] = read_checkout_payment_methods,
     bank_reader: Callable[..., Awaitable[dict]] = read_active_salla_payment_bank,
     now: datetime | None = None,
@@ -77,8 +82,21 @@ async def prepare_salla_unpaid_order_intent(
     if not enabled:
         raise PrepareDenied("assisted_quote_writer_disabled", 503)
     if (not user_id or not inbox_id or not conversation_id or
-            not isinstance(order, PendingOrder) or
-            type(selected_rate_id) is not int or selected_rate_id <= 0):
+            not isinstance(order, PendingOrder)):
+        raise PrepareDenied("invalid_verified_order_intent", 422)
+    identity_only = selected_company_id is not None
+    if identity_only:
+        # Internal opt-in only. Do not reinterpret rate IDs, and do not
+        # expose this flag via any existing signed/owner request schema.
+        if (company_identity_only_enabled is not True
+                or selected_rate_id is not None
+                or type(selected_company_id) is not int
+                or not 0 < selected_company_id <= 9007199254740991
+                or str(selected_company_id) != str(order.courier_id)):
+            raise PrepareDenied("invalid_online_company_selection", 422)
+        if not order.accepted_methods or not set(order.accepted_methods).issubset(ONLINE_ONLY):
+            raise PrepareDenied("company_identity_selection_online_only")
+    elif type(selected_rate_id) is not int or selected_rate_id <= 0:
         raise PrepareDenied("invalid_verified_order_intent", 422)
     # When supplied by a signed Chatwoot sender, both origin IDs must
     # come from the same canonical public inbound customer snapshot.
@@ -150,12 +168,16 @@ async def prepare_salla_unpaid_order_intent(
             for product_id in sorted(product_ids)
         }
         product_checked_at = now or datetime.now(timezone.utc)
-        rates = await rate_reader(
-            db, user_id,
-            country_id=order.ship_to.country,
-            city_id=order.ship_to.city,
-            postal_code=order.ship_to.postal_code,
-        )
+        shipping_inputs = {
+            "country_id": order.ship_to.country,
+            "city_id": order.ship_to.city,
+            "postal_code": order.ship_to.postal_code,
+        }
+        shipping_checked_at = now or datetime.now(timezone.utc)
+        if identity_only:
+            companies = await company_reader(db, user_id, **shipping_inputs)
+        else:
+            rates = await rate_reader(db, user_id, **shipping_inputs)
         methods = await methods_reader(db, user_id)
         if is_bank_review:
             # Re-verify the configured receiving account; do not accept a
@@ -188,11 +210,18 @@ async def prepare_salla_unpaid_order_intent(
             order, catalog_by_product_id=products,
             checked_at=product_checked_at, now=timestamp,
         )
-        shipping_evidence = validate_shipping_selection(
-            order, selected_rate_id=selected_rate_id,
-            rate_candidates=rates,
-            checked_at=timestamp, now=timestamp,
-        )
+        if identity_only:
+            shipping_evidence = validate_shipping_company_selection(
+                order, selected_company_id=selected_company_id,
+                provider_choices=companies,
+                checked_at=shipping_checked_at, now=timestamp,
+            )
+        else:
+            shipping_evidence = validate_shipping_selection(
+                order, selected_rate_id=selected_rate_id,
+                rate_candidates=rates,
+                checked_at=timestamp, now=timestamp,
+            )
         if (not product_evidence or
                 shipping_evidence.get("can_create_order") is not False or
                 shipping_evidence.get("shipping_company_id") !=
@@ -254,6 +283,9 @@ async def prepare_salla_unpaid_order_intent(
         "shipping_price_verified": False,
         "products_verified": True,
         "carrier_eligibility_verified": True,
+        **({"carrier_selection_mode": "company_identity",
+            "carrier_identity_evidence": shipping_evidence}
+           if identity_only else {}),
         "payment_methods_verified": True,
         **({"payment_method_evidence": payment_method_evidence}
            if payment_method_evidence is not None else {}),
@@ -282,6 +314,8 @@ async def prepare_salla_unpaid_order_intent(
                 previous.get("private_vault_ref") != private_vault_ref or
                 previous.get("bank_id") != record["bank_id"] or
                 previous.get("receipt_ref") != record["receipt_ref"] or
+                previous.get("carrier_selection_mode") != record.get("carrier_selection_mode") or
+                previous.get("carrier_identity_evidence") != record.get("carrier_identity_evidence") or
                 quote_pricing_mode(previous) != pricing_mode):
             raise PrepareDenied("quote_intent_reused_with_different_cart")
         old_expiry = previous.get("expires_at")

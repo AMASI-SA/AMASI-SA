@@ -267,7 +267,9 @@ async def read_manual_shipping_company_preview(
     separately requires shipping.read. Try the fixed destination GET with the
     existing merchant OAuth. Provider denial stays denied: no new grants or
     fabricated IDs. No claim of a final price, payment eligibility or creation
-    authority. The transactional writer retains its original strict preflight.
+    authority. The identity-only online preflight independently validates
+    the same fresh destination-bound provider response; rate-based callers
+    retain their original strict gate.
     """
     params = _shipping_estimate_params(country_id, city_id, postal_code)
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
@@ -293,9 +295,13 @@ async def read_manual_shipping_company_preview(
                     "provider_read_verified": False, "scope_claimed": scope_claimed,
                     "can_create_order": False}
         raise SourceUnavailable("manual_shipping_preview_unavailable") from None
-    return {"companies": companies, "status": "companies_available" if companies else "no_companies",
-            "provider_read_verified": True, "scope_claimed": scope_claimed,
-            "can_create_order": False}
+    result = {"companies": companies, "status": "companies_available" if companies else "no_companies",
+              "provider_read_verified": True, "scope_claimed": scope_claimed,
+              "can_create_order": False}
+    if companies:
+        result.update(destination_country_id=params["country_id"],
+                      destination_city_id=params["city_id"])
+    return result
 
 
 async def read_checkout_payment_methods(

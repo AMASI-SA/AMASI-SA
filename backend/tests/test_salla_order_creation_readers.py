@@ -278,6 +278,8 @@ def test_owner_preview_checks_actual_rate_read_without_new_shipping_grant():
     assert result["provider_read_verified"] is True
     assert result["scope_claimed"] is False
     assert result["status"] == "companies_available"
+    assert result["destination_country_id"] == 1
+    assert result["destination_city_id"] == 2
     assert result["can_create_order"] is False
     assert result["companies"] == [
         {"shipping_company_id": 6002, "name": "Synthetic carrier",

@@ -82,3 +82,66 @@ def validate_shipping_selection(
         "is_final_cart_quote": False,
         "can_create_order": False,
     }
+
+
+def validate_shipping_company_selection(
+    order: PendingOrder,
+    *,
+    selected_company_id: int,
+    provider_choices: dict,
+    checked_at: datetime,
+    now: datetime | None = None,
+) -> dict:
+    """Online unpaid intent only: destination-specific identity, not a rate.
+
+    This accepts the server-owned response from a fresh Salla GET, never a
+    browser/AI claim, and never authorizes a payment or a final shipping price.
+    Bank/COD and any prepriced flow must use their existing independent checks.
+    """
+    moment = now or datetime.now(timezone.utc)
+    if (
+        not isinstance(order, PendingOrder)
+        or not order.accepted_methods
+        or not set(order.accepted_methods).issubset({"mada", "credit_card"})
+        or type(selected_company_id) is not int
+        or not 0 < selected_company_id <= 9007199254740991
+        or type(checked_at) is not datetime or checked_at.tzinfo is None
+        or moment.tzinfo is None
+        or not timedelta(0) <= moment - checked_at <= timedelta(seconds=120)
+    ):
+        raise ShippingSelectionUnverified("fresh_online_carrier_identity_required")
+    if (not isinstance(provider_choices, dict)
+            or provider_choices.get("provider_read_verified") is not True
+            or provider_choices.get("status") != "companies_available"
+            or provider_choices.get("can_create_order") is not False
+            or type(provider_choices.get("destination_country_id")) is not int
+            or type(provider_choices.get("destination_city_id")) is not int
+            or provider_choices["destination_country_id"] != order.ship_to.country
+            or provider_choices["destination_city_id"] != order.ship_to.city):
+        raise ShippingSelectionUnverified("carrier_source_or_destination_unverified")
+    companies = provider_choices.get("companies")
+    if not isinstance(companies, list) or not 1 <= len(companies) <= 100:
+        raise ShippingSelectionUnverified("invalid_carrier_choices")
+    seen = set()
+    for company in companies:
+        if (not isinstance(company, dict)
+                or company.get("source") != "salla_destination_carrier_options"
+                or type(company.get("shipping_company_id")) is not int
+                or not 0 < company["shipping_company_id"] <= 9007199254740991
+                or company["shipping_company_id"] in seen
+                or type(company.get("name")) is not str
+                or not 1 <= len(company["name"].strip()) <= 180):
+            raise ShippingSelectionUnverified("invalid_carrier_choices")
+        seen.add(company["shipping_company_id"])
+    if selected_company_id not in seen or str(selected_company_id) != str(order.courier_id):
+        raise ShippingSelectionUnverified("unselected_carrier")
+    return {
+        "shipping_company_id": selected_company_id,
+        "destination_country_id": order.ship_to.country,
+        "destination_city_id": order.ship_to.city,
+        "source": "salla_destination_carrier_options",
+        "is_final_cart_quote": False,
+        "can_create_order": False,
+        "shipping_price_verified": False,
+        "carrier_payment_eligibility_verified": False,
+    }
