@@ -38,6 +38,7 @@ export const safeBankOrderPath = (detail, selected) => {
 };
 const shown = (v) => v == null ? "—" : String(v);
 const money = (v) => {
+    if (v === null || v === undefined || v === "") return "غير مقروء";
     const n = Number(v);
     return Number.isFinite(n) && n >= 0
         ? n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ر.س"
@@ -149,8 +150,8 @@ export default function WhatsAppBankReview() {
                             {items.map((row) =>
                                 <tr key={String(row.intent_id) + ":" + String(row.salla_order_id)} className="border-t">
                                     <td className="p-3 font-mono">{shown(row.salla_reference_id || row.salla_order_id)}</td>
-                                    <td className="p-3 whitespace-nowrap">{money(row.receipt_amount_sar)}</td>
-                                    <td className="p-3">{EVIDENCE[row.source_kind] || "غير معروف"}</td>
+                                    <td className="p-3 whitespace-nowrap">{row.receipt_screening_policy === "receipt_amount_visible_v1" && row.receipt_amount_sar == null ? shown(row.receipt_visible_amount) + " " + (row.receipt_visible_currency || "عملة غير محددة") : money(row.receipt_amount_sar)}</td>
+                                    <td className="p-3">{EVIDENCE[row.source_kind] || "غير معروف"}{row.receipt_screening_policy === "receipt_amount_visible_v1" && <span className="block text-xs text-amber-800">تعرّف مبدئي فقط؛ المستفيد غير معتمد</span>}</td>
                                     <td className="p-3 text-xs">
                                         <div>محادثة: {shown(row.conversation_id)}</div>
                                         <div>رسالة: {shown(row.source_message_id)}</div>

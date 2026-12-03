@@ -29,7 +29,9 @@ from .readers import (
     read_manual_shipping_company_preview,
 )
 from .bank_source import read_active_salla_payment_bank
-from .bank_receipt_source import bank_receipt_source_kind
+from .bank_receipt_source import (
+    bank_receipt_source_kind, classified_receipt_valid, load_pending_receipt, CLASSIFICATION_POLICY,
+)
 from .payment_history import (
     PaymentHistoryDenied, SOURCE as HISTORY_SOURCE, require_current_history_approval,
 )
@@ -140,18 +142,17 @@ async def prepare_salla_unpaid_order_intent(
         evidence_rows = getattr(db, "salla_ai_bank_receipt_evidence", None)
         if evidence_rows is None:
             raise PrepareDenied("independent_bank_receipt_appearance_required")
-        bank_receipt = await evidence_rows.find_one({
+        bank_receipt = await load_pending_receipt(db, {
             "user_id": user_id, "intent_id": intent_id,
             "inbox_id": inbox_id, "conversation_id": conversation_id,
             "source_contact_id": source_contact_id,
-            "state": "appearance_plausible",
         })
         if (not isinstance(bank_receipt, dict) or
                 bank_receipt_source_kind(bank_receipt) is None
                 or bank_receipt.get("credit_received") is not False
                 or bank_receipt.get("staff_review_required") is not True
-                or type(bank_receipt.get("bank_id")) is not int
-                or bank_receipt["bank_id"] <= 0
+                or (not classified_receipt_valid(bank_receipt) and (
+                    type(bank_receipt.get("bank_id")) is not int or bank_receipt["bank_id"] <= 0))
                 or type(bank_receipt.get("source_attachment_id")) is not int):
             raise PrepareDenied("independent_bank_receipt_appearance_required")
         expiry = bank_receipt.get("expires_at")
@@ -187,8 +188,10 @@ async def prepare_salla_unpaid_order_intent(
         else:
             rates = await rate_reader(db, user_id, **shipping_inputs)
         methods = await methods_reader(db, user_id)
-        if is_bank_review:
-            # Re-verify the configured receiving account; do not accept a
+        if is_bank_review and not classified_receipt_valid(bank_receipt):
+            # Legacy fully screened receipt: re-verify the configured receiving account.
+            # Classified-only evidence does not claim beneficiary verification.
+            # Do not accept a
             # model-chosen bank ID or reuse a stale, inactive account.
             bank_info = await bank_reader(db, user_id, bank_receipt["bank_id"])
             if (not isinstance(bank_info, dict) or
@@ -284,6 +287,10 @@ async def prepare_salla_unpaid_order_intent(
             "receipt." + bank_receipt["_id"][:32] if is_bank_review else None
         ),
         "receipt_appearance_verified": is_bank_review,
+        **({"receipt_screening_policy": CLASSIFICATION_POLICY,
+            "receipt_beneficiary_verified": False,
+            "receipt_source_fingerprint": bank_receipt["receipt_source_fingerprint"]}
+           if classified_receipt_valid(bank_receipt) else {}),
         "bank_method_verified": is_bank_review,
         "bank_credit_confirmed": False,
         "staff_review_required": is_bank_review,
@@ -325,6 +332,8 @@ async def prepare_salla_unpaid_order_intent(
                 previous.get("private_vault_ref") != private_vault_ref or
                 previous.get("bank_id") != record["bank_id"] or
                 previous.get("receipt_ref") != record["receipt_ref"] or
+                previous.get("receipt_screening_policy") != record.get("receipt_screening_policy") or
+                previous.get("receipt_source_fingerprint") != record.get("receipt_source_fingerprint") or
                 previous.get("carrier_selection_mode") != record.get("carrier_selection_mode") or
                 previous.get("carrier_identity_evidence") != record.get("carrier_identity_evidence") or
                 quote_pricing_mode(previous) != pricing_mode):

@@ -12,6 +12,7 @@ import hashlib
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any
+from .bank_receipt_source import classified_receipt_valid, CLASSIFICATION_POLICY
 
 
 class BankReviewDenied(ValueError):
@@ -38,7 +39,8 @@ async def ensure_staff_bank_review(
             or salla_order_id < 1 or not isinstance(receipt, dict)
             or receipt.get("user_id") != user_id
             or receipt.get("intent_id") != intent_id
-            or receipt.get("state") != "appearance_plausible"
+            or (receipt.get("state") != "appearance_plausible" and not classified_receipt_valid(receipt))
+            or (receipt.get("receipt_screening_policy") is not None and not classified_receipt_valid(receipt))
             or receipt.get("credit_received") is not False):
         raise BankReviewDenied("verified_pending_bank_review_required")
     account_id = receipt.get("account_id")
@@ -63,7 +65,15 @@ async def ensure_staff_bank_review(
         "source_kind": receipt.get("source_kind", "image"),
         "bank_id": receipt["bank_id"],
         "receipt_reference_fingerprint": receipt["reference_fingerprint"],
-        "receipt_amount_sar": _amount(receipt["receipt_amount_sar"]),
+        "receipt_amount_sar": (None if classified_receipt_valid(receipt)
+                               and receipt.get("receipt_amount_sar") is None
+                               else _amount(receipt["receipt_amount_sar"])),
+        **({"receipt_screening_policy": CLASSIFICATION_POLICY,
+            "receipt_beneficiary_verified": False,
+            "receipt_visible_amount": receipt["receipt_visible_amount"],
+            "receipt_visible_currency": receipt.get("receipt_visible_currency"),
+            "receipt_source_fingerprint": receipt["receipt_source_fingerprint"]}
+           if classified_receipt_valid(receipt) else {}),
     }
     document = {
         "_id": key, **core,
@@ -155,6 +165,8 @@ def assess_bank_order_total(case: dict, *,
             ) or case.get("bank_credit_confirmed") is not False):
         raise BankReviewDenied("unverified_bank_review_case")
     flags = []
+    if case.get("receipt_screening_policy") == CLASSIFICATION_POLICY:
+        flags.append("beneficiary_requires_staff_verification")
     if actual_method != "bank":
         flags.append("salla_payment_method_not_bank")
     if actual_currency != "SAR":

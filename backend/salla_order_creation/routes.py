@@ -32,8 +32,8 @@ from .private_order_builder import PrivateOrderAssemblyDenied, prepare_from_priv
 from .quote_cipher import EncryptedOrderUnavailable, decrypt_order_payload
 from .retention import RetentionNotReady, require_assisted_quote_ttl
 from .reference_reconciliation import ReferenceUnverified, recover_salla_reference
-from .bank_receipt_action import verify_bank_receipt_action
-from .bank_receipt_stage import stage_bank_receipt, BankReceiptStageDenied
+from .bank_receipt_action import verify_bank_receipt_action, verify_bank_receipt_classification
+from .bank_receipt_stage import stage_bank_receipt, stage_classified_bank_receipt, BankReceiptStageDenied
 from .bank_review_readback import read_synced_bank_review
 from .capabilities import assisted_salla_scope_report
 from .options_action import verify_order_options
@@ -173,6 +173,44 @@ def make_assisted_salla_order_router(
             )
         except BankReceiptStageDenied as exc:
             raise HTTPException(status_code=409,detail={"code":str(exc)}) from exc
+
+    @router.post("/signed-bank-receipt-classification")
+    async def signed_bank_receipt_classification(request: Request) -> dict:
+        """New, separately disabled-by-default receipt type-only intake."""
+        if (os.environ.get("MEZAN_ASSISTED_SALLA_BANK_RECEIPT_ENABLED", "0") != "1"
+                or os.environ.get("MEZAN_ASSISTED_SALLA_BANK_CLASSIFICATION_ONLY_ENABLED", "0") != "1"):
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_classification_disabled"})
+        owner_id = str(os.environ.get("MEZAN_ASSISTED_SALLA_OWNER_ID") or "").strip()
+        secret = str(os.environ.get("MEZAN_ASSISTED_SALLA_BANK_RECEIPT_HMAC_SECRET") or "").encode()
+        reference_secret = str(os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REFERENCE_HMAC_SECRET") or "").encode()
+        account = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_ACCOUNT") or "")
+        inbox = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_INBOX") or "")
+        if (not owner_id or len(secret) < 32 or len(reference_secret) < 32
+                or not account.isdigit() or not inbox.isdigit()
+                or int(account) <= 0 or int(inbox) <= 0):
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_scope_not_configured"})
+        try:
+            raw = await read_bounded_action_body(request)
+        except BodyTooLarge as exc:
+            raise HTTPException(status_code=413, detail={"code": exc.args[0]}) from None
+        try:
+            action = verify_bank_receipt_classification(
+                raw, request.headers.get("x-mezan-action-timestamp", ""),
+                request.headers.get("x-mezan-action-delivery", ""),
+                request.headers.get("x-mezan-action-signature", ""), secret,
+            )
+        except SignatureDenied as exc:
+            raise HTTPException(status_code=401, detail={"code": exc.args[0]}) from None
+        if action.account_id != int(account) or action.inbox_id != int(inbox):
+            raise HTTPException(status_code=403, detail={"code": "outside_approved_inbox"})
+        try:
+            return await stage_classified_bank_receipt(
+                db, user_id=owner_id, action=action, reference_secret=reference_secret, enabled=True,
+            )
+        except BankReceiptStageDenied as exc:
+            raise HTTPException(status_code=409, detail={"code": str(exc)}) from None
+        except Exception:
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_classification_unavailable"}) from None
 
     @router.post("/signed-private-field")
     async def signed_private_field(request: Request) -> dict:

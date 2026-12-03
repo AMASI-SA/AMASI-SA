@@ -13,6 +13,8 @@ import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Callable
+from .bank_receipt_source import CLASSIFICATION_POLICY
+from .bank_receipt_review import _money
 
 _INTENT = re.compile(r"[a-zA-Z0-9_-]{8,100}\Z", re.ASCII)
 
@@ -71,13 +73,29 @@ def _source(row: dict) -> dict:
             or row.get("paid") is not False
             or row.get("fulfillment_eligible") is not False):
         raise BankWorklistDenied("bank_review_record_not_pending_or_untrusted")
-    try:
-        amount = Decimal(str(row["receipt_amount_sar"]))
-    except (InvalidOperation, KeyError, ValueError, TypeError):
-        raise BankWorklistDenied("bank_review_amount_untrusted") from None
-    if not (amount.is_finite() and 0 < amount <= 100_000_000
-            and amount.as_tuple().exponent >= -2):
-        raise BankWorklistDenied("bank_review_amount_untrusted")
+    classified = row.get("receipt_screening_policy") == CLASSIFICATION_POLICY
+    if row.get("receipt_screening_policy") is not None and (
+        not classified or kind not in ("image", "file")
+        or row.get("receipt_beneficiary_verified") is not False
+        or _money(row.get("receipt_visible_amount")) is None
+        or (row.get("receipt_visible_currency") is not None
+            and (type(row["receipt_visible_currency"]) is not str
+                 or re.fullmatch(r"[A-Z]{3}", row["receipt_visible_currency"]) is None))
+        or row.get("receipt_amount_sar") != (
+            row["receipt_visible_amount"] if row.get("receipt_visible_currency") == "SAR" else None)
+        or type(row.get("receipt_source_fingerprint")) is not str
+        or re.fullmatch(r"[0-9a-f]{64}", row["receipt_source_fingerprint"]) is None
+    ):
+        raise BankWorklistDenied("bank_review_record_not_pending_or_untrusted")
+    amount = None
+    if not (classified and row.get("receipt_amount_sar") is None):
+        try:
+            amount = Decimal(str(row["receipt_amount_sar"]))
+        except (InvalidOperation, KeyError, ValueError, TypeError):
+            raise BankWorklistDenied("bank_review_amount_untrusted") from None
+        if not (amount.is_finite() and 0 < amount <= 100_000_000
+                and amount.as_tuple().exponent >= -2):
+            raise BankWorklistDenied("bank_review_amount_untrusted")
     reference = row.get("salla_reference_id")
     if reference is not None and not _positive(reference):
         raise BankWorklistDenied("bank_review_reference_untrusted")
@@ -92,7 +110,11 @@ def _source(row: dict) -> dict:
         "intent_id": intent,
         "salla_order_id": order_id,
         "salla_reference_id": reference,
-        "receipt_amount_sar": f"{amount:.2f}",
+        "receipt_amount_sar": f"{amount:.2f}" if amount is not None else None,
+        **({"receipt_screening_policy": CLASSIFICATION_POLICY,
+            "receipt_beneficiary_verified": False,
+            "receipt_visible_amount": row["receipt_visible_amount"],
+            "receipt_visible_currency": row.get("receipt_visible_currency")} if classified else {}),
         "source_kind": kind,
         "source_message_id": message,
         "source_attachment_id": attachment,

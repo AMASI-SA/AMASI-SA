@@ -17,7 +17,9 @@ from typing import Any, Awaitable, Callable
 
 from .payload import PendingOrder, build_pending_order_payload
 from .bank_receipt_review import bank_pending_payload
-from .bank_receipt_source import bank_receipt_source_kind
+from .bank_receipt_source import (
+    bank_receipt_source_kind, classified_receipt_valid, load_pending_receipt, CLASSIFICATION_POLICY,
+)
 from .bank_staff_review import BankReviewDenied, ensure_staff_bank_review
 from .manual_confirmation import MANUAL_CHANNEL, MANUAL_INBOX, manual_context_matches, manual_approval_valid
 
@@ -107,7 +109,15 @@ def quote_pricing_mode(quote: dict | None) -> str | None:
             and quote.get("bank_credit_confirmed") is False
             and quote.get("staff_review_required") is True
             and quote.get("total_sar") is None
-            and type(quote.get("bank_id")) is int and quote["bank_id"] > 0
+            and (
+                (quote.get("receipt_screening_policy") is None
+                 and type(quote.get("bank_id")) is int and quote["bank_id"] > 0)
+                or (quote.get("receipt_screening_policy") == CLASSIFICATION_POLICY
+                    and quote.get("bank_id") is None
+                    and quote.get("receipt_beneficiary_verified") is False
+                    and type(quote.get("receipt_source_fingerprint")) is str
+                    and re.fullmatch(r"[0-9a-f]{64}", quote["receipt_source_fingerprint"]) is not None)
+            )
             and isinstance(quote.get("receipt_ref"), str)
             and quote["receipt_ref"].startswith("receipt.")
             and all(quote.get(k) is True for k in (
@@ -237,19 +247,20 @@ async def create_confirmed_salla_order(
     if pricing_mode == "salla_bank_review":
         if order.accepted_methods != ["bank"]:
             raise CreationDenied("bank_review_requires_bank_only_payment")
-        bank_receipt = await db.salla_ai_bank_receipt_evidence.find_one({
+        bank_receipt = await load_pending_receipt(db, {
             "user_id": user_id, "intent_id": intent_id,
             "inbox_id": inbox_id, "conversation_id": conversation_id,
             "source_contact_id": quote.get("source_contact_id"),
             "bank_id": quote.get("bank_id"),
-            "state": "appearance_plausible",
         })
         if (not isinstance(bank_receipt, dict) or
                 quote.get("receipt_ref") !=
                     "receipt." + str(bank_receipt.get("_id", ""))[:32]
                 or bank_receipt.get("credit_received") is not False
                 or bank_receipt.get("staff_review_required") is not True
-                or bank_receipt_source_kind(bank_receipt) is None):
+                or bank_receipt_source_kind(bank_receipt) is None
+                or quote.get("receipt_screening_policy") != bank_receipt.get("receipt_screening_policy")
+                or quote.get("receipt_source_fingerprint") != bank_receipt.get("receipt_source_fingerprint")):
             raise CreationDenied("independent_bank_receipt_evidence_required")
         expiry = _utc(bank_receipt.get("expires_at"))
         if not expiry or expiry <= now:
@@ -284,6 +295,9 @@ async def create_confirmed_salla_order(
         "pricing_mode": pricing_mode,
         "receipt_ref": quote.get("receipt_ref") if bank_receipt else None,
         "bank_id": quote.get("bank_id") if bank_receipt else None,
+        **({"receipt_screening_policy": CLASSIFICATION_POLICY,
+            "receipt_source_fingerprint": bank_receipt["receipt_source_fingerprint"]}
+           if classified_receipt_valid(bank_receipt) else {}),
         "bank_credit_confirmed": False,
         "staff_review_required": bool(bank_receipt),
         **({"confirmation_channel": MANUAL_CHANNEL,
