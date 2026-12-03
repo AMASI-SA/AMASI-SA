@@ -40,3 +40,31 @@ def test_history_uses_latest_company_identity_only_for_requested_merchant_and_co
         assert empty["status"] == "no_companies"
 
     asyncio.run(exercise())
+
+
+def test_history_reads_saved_order_shipments_and_prefers_matching_country():
+    db = AsyncMongoMockClient().test
+
+    def order(owner, code, name, country=None):
+        shipment = {"courier_id": code, "courier_name": name, "rate_id": 771}
+        if country is not None:
+            shipment["ship_to"] = {"country_id": country}
+        return {"user_id": owner, "raw_by_source": {"salla_direct": {"shipments": [shipment]}}}
+
+    async def exercise():
+        await db.unified_orders.insert_many([
+            order("merchant", 123, "Country unknown"),
+            order("merchant", "345", "Local company", "100"),
+            order("merchant", 456, "Different country", 400),
+            order("another", 789, "Another merchant", 100),
+        ])
+        local = await read_historical_shipping_company_preview(db, "merchant", country_id=100, city_id=9)
+        assert local["companies"] == [
+            {"shipping_company_id": 345, "name": "Local company", "source": HISTORY_SOURCE},
+        ]
+        unlabeled = await read_historical_shipping_company_preview(db, "merchant", country_id=200, city_id=19)
+        assert unlabeled["companies"] == [
+            {"shipping_company_id": 123, "name": "Country unknown", "source": HISTORY_SOURCE},
+        ]
+
+    asyncio.run(exercise())
