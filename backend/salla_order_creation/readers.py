@@ -163,24 +163,20 @@ async def read_exact_product(
     }
 
 
-async def read_shipping_rate_candidates(
-    db: Any, user_id: str,
-    *, country_id: int, city_id: int, postal_code: str | None = None,
-    request: Callable[..., Awaitable[dict]] | None = None,
-    integration_reader: Callable[..., Awaitable[dict]] | None = None,
-) -> list[dict]:
-    """Read eligible-looking rate estimates, never certify a final cart price."""
+def _shipping_estimate_params(country_id, city_id, postal_code):
     country_id = _positive_id(country_id)
     city_id = _positive_id(city_id)
     if postal_code is not None:
         if (not isinstance(postal_code, str) or len(postal_code) > 20 or
                 not postal_code.isalnum()):
             raise SourceUnavailable("invalid_postal_code")
-    request, integration_reader = _resolve_salla_readers(request, integration_reader)
-    await _scope(db, user_id, "shipping.read_write", integration_reader)
-    params: dict = {"country_id": country_id, "city_id": city_id}
+    params = {"country_id": country_id, "city_id": city_id}
     if postal_code:
         params["postal_code"] = postal_code
+    return params
+
+
+async def _read_shipping_rows(db, user_id, request, params):
     # Standard HTTPX INFO logging prints full URLs, including this private
     # destination. Scope the log guard to this request, not the whole worker.
     with private_http_request_logs():
@@ -190,6 +186,12 @@ async def read_shipping_rate_candidates(
     rows = _reply_data(response, expected_list=True)
     if len(rows) > 100:
         raise SourceUnavailable("too_many_shipping_rates")
+    return rows
+
+
+async def _read_shipping_estimates(db, user_id, request, params):
+    country_id, city_id = params["country_id"], params["city_id"]
+    rows = await _read_shipping_rows(db, user_id, request, params)
     rates = []
     for row in rows:
         if not isinstance(row, dict):
@@ -217,6 +219,89 @@ async def read_shipping_rate_candidates(
         })
     return rates
 
+
+async def read_shipping_rate_candidates(
+    db: Any, user_id: str,
+    *, country_id: int, city_id: int, postal_code: str | None = None,
+    request: Callable[..., Awaitable[dict]] | None = None,
+    integration_reader: Callable[..., Awaitable[dict]] | None = None,
+) -> list[dict]:
+    """Transactional preflight retains its existing explicit shipping-scope gate."""
+    params = _shipping_estimate_params(country_id, city_id, postal_code)
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    await _scope(db, user_id, "shipping.read_write", integration_reader)
+    return await _read_shipping_estimates(db, user_id, request, params)
+
+
+def _manual_company_choices(rows):
+    """Only carrier identity, never rate IDs, totals, fees, or payment eligibility."""
+    choices = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise SourceUnavailable("invalid_shipping_rate_row")
+        company_id = _positive_id(row.get("company_id"))
+        title = row.get("title")
+        if (company_id > 9007199254740991 or type(title) is not str
+                or not 1 <= len(title.strip()) <= 180):
+            raise SourceUnavailable("invalid_shipping_company_choice")
+        # Multiple service/rate rows can share one carrier. Keep the first
+        # provider label for the company, never substitute a rate ID.
+        choices.setdefault(company_id, {
+            "shipping_company_id": company_id,
+            "name": title.strip(),
+            "source": "salla_destination_carrier_options",
+        })
+    return list(choices.values())
+
+
+async def read_manual_shipping_company_preview(
+    db: Any, user_id: str,
+    *, country_id: int, city_id: int, postal_code: str | None = None,
+    request: Callable[..., Awaitable[dict]] | None = None,
+    integration_reader: Callable[..., Awaitable[dict]] | None = None,
+) -> dict:
+    """Owner draft reads only carrier identities, without requiring any price.
+
+    Salla's estimate-rate GET documents Bearer authorization without an explicit
+    shipping scope (https://docs.salla.dev/6899590e0); its active-company list
+    separately requires shipping.read. Try the fixed destination GET with the
+    existing merchant OAuth. Provider denial stays denied: no new grants or
+    fabricated IDs. No claim of a final price, payment eligibility or creation
+    authority. The identity-only online preflight independently validates
+    the same fresh destination-bound provider response; rate-based callers
+    retain their original strict gate.
+    """
+    params = _shipping_estimate_params(country_id, city_id, postal_code)
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    if not user_id:
+        raise SourceUnavailable("merchant_scope_missing")
+    record = await integration_reader(db, user_id)
+    claims = scope_claims((record or {}).get("scope"))
+    if (not record or record.get("status") != "connected"
+            or not claims.intersection({"metadata.read", "metadata.read_write"})
+            or not claims.intersection({"orders.read", "orders.read_write"})):
+        raise SourceUnavailable("manual_shipping_preview_not_granted")
+    scope_claimed = bool(claims.intersection({"shipping.read", "shipping.read_write"}))
+    try:
+        companies = _manual_company_choices(await _read_shipping_rows(db, user_id, request, params))
+    except SourceUnavailable:
+        raise
+    except Exception as exc:
+        # Only the status classification is exposed; no provider error text,
+        # address, OAuth token, or request URL enters the preview response.
+        code = getattr(exc, "status_code", None)
+        if type(code) is int and code in (401, 403):
+            return {"companies": [], "status": "provider_denied",
+                    "provider_read_verified": False, "scope_claimed": scope_claimed,
+                    "can_create_order": False}
+        raise SourceUnavailable("manual_shipping_preview_unavailable") from None
+    result = {"companies": companies, "status": "companies_available" if companies else "no_companies",
+              "provider_read_verified": True, "scope_claimed": scope_claimed,
+              "can_create_order": False}
+    if companies:
+        result.update(destination_country_id=params["country_id"],
+                      destination_city_id=params["city_id"])
+    return result
 
 
 async def read_checkout_payment_methods(

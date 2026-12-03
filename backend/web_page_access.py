@@ -209,10 +209,11 @@ def enforce_web_catalog_access(user: dict[str, Any], path: str, method: str, que
     enforce_web_employee_tool_boundary(user, path, method)
     normalized = path.rstrip("/")
     if method == "GET" and re.fullmatch(
-        r"/api/orders-v2/assisted-salla/bank-review/(?:worklist|[A-Za-z0-9_-]{8,100})",
+        r"/api/orders-v2/assisted-salla/bank-review/"
+        r"(?:worklist|[A-Za-z0-9_-]{8,100}|manual-[0-9a-f]{32}/receipt)",
         normalized,
     ):
-        # This page delegates two bank-review reads only. The assisted router
+        # This page delegates the worklist, detail, and manual receipt reads. The router
         # independently enforces bank_receipts.view and the merchant binding.
         return require_page_mode(modes, BANK_REVIEW_PAGE)
     if not _CATALOG_SCOPE.match(path):

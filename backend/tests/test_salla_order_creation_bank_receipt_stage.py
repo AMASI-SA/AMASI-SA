@@ -230,3 +230,79 @@ def test_verified_pdf_attachment_keeps_only_protected_source_reference():
 def test_unsigned_or_mismatched_source_kind_attachment_denied(kind,attachment):
     with pytest.raises(BankReceiptStageDenied):
         stage(source_kind=kind,attachment_id=attachment)
+
+
+def classify_receipt(db=None, *, enabled=True, **changes):
+    from salla_order_creation.bank_receipt_action import SignedBankReceiptClassification
+    from salla_order_creation.bank_receipt_stage import stage_classified_bank_receipt
+    db = db or DB()
+    action = SignedBankReceiptClassification.model_validate({
+        "action": "salla.stage_bank_receipt_classification",
+        "account_id": 1, "inbox_id": 2, "conversation_id": 3,
+        "intent_id": "intent-0001", "source_contact_id": 77,
+        "source_message_id": 501, "source_attachment_id": 9001,
+        "source_kind": "image", "source_id_sha256": "a" * 64,
+        "readable": True, "bank_transfer_shown": True,
+        "amount": "165.50", "currency": "SAR", **changes,
+    })
+    return db, asyncio.run(stage_classified_bank_receipt(
+        db, user_id="owner", action=action, reference_secret=SECRET,
+        enabled=enabled, now=NOW,
+    ))
+
+
+@pytest.mark.parametrize("kind", ["image", "file"])
+def test_amount_visible_receipt_without_bank_lookup_or_reference(kind):
+    from salla_order_creation.bank_receipt_source import classified_receipt_valid
+    db, result = classify_receipt(source_kind=kind)
+    assert result["state"] == "classified_transfer_receipt"
+    assert result["beneficiary_verified"] is False
+    assert result["paid"] is False and result["bank_credit_confirmed"] is False
+    row = db.salla_ai_bank_receipt_evidence.rows[0]
+    assert classified_receipt_valid(row)
+    assert row["bank_id"] is None and row["reference_fingerprint"] is None
+    assert row["receipt_amount_sar"] == row["receipt_visible_amount"] == "165.50"
+    assert classify_receipt(db, source_kind=kind)[1] == result
+    assert len(db.salla_ai_bank_receipt_evidence.rows) == 1
+    assert db.salla_ai_bank_receipt_refs.rows == []
+
+
+def test_no_cross_order_receipt_uniqueness_requirement():
+    db, first = classify_receipt()
+    _, second = classify_receipt(db, intent_id="intent-0002")
+    assert first["receipt_ref"] != second["receipt_ref"]
+    assert len(db.salla_ai_bank_receipt_evidence.rows) == 2
+    assert db.salla_ai_bank_receipt_refs.rows == []
+    with pytest.raises(BankReceiptStageDenied, match="conflicting_receipt"):
+        classify_receipt(db, amount="166")
+    assert len(db.salla_ai_bank_receipt_evidence.rows) == 2
+
+
+@pytest.mark.parametrize("changes", [
+    {"readable": False}, {"bank_transfer_shown": False}, {"amount": None},
+    {"amount": "0"}, {"amount": "NaN"}, {"amount": "-10"},
+])
+def test_receipt_and_visible_positive_amount_required(changes):
+    db, result = classify_receipt(**changes)
+    assert result["state"] == "needs_customer_clarification"
+    assert db.salla_ai_bank_receipt_evidence.rows == []
+    assert db.salla_ai_bank_receipt_refs.rows == []
+
+
+@pytest.mark.parametrize("currency", ["USD", None])
+def test_visible_amount_without_known_sar_currency_not_fabricated(currency):
+    db, result = classify_receipt(currency=currency)
+    row = db.salla_ai_bank_receipt_evidence.rows[0]
+    assert result["state"] == "classified_transfer_receipt"
+    assert row["receipt_visible_amount"] == "165.50"
+    assert row["receipt_visible_currency"] == currency
+    assert row["receipt_amount_sar"] is None
+
+
+def test_amount_visible_stage_disabled_without_approved_ttl():
+    db = DB(ttl=False)
+    with pytest.raises(BankReceiptStageDenied, match="disabled"):
+        classify_receipt(db, enabled=False)
+    with pytest.raises(BankReceiptRetentionDenied):
+        classify_receipt(db)
+    assert db.salla_ai_bank_receipt_evidence.rows == []

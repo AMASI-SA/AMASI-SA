@@ -58,3 +58,33 @@ def verify_bank_receipt_action(
         return SignedBankReceiptStage.model_validate_json(raw)
     except ValidationError as exc:
         raise SignatureDenied("invalid_bank_receipt_screening_action") from exc
+
+
+class SignedBankReceiptClassification(BaseModel):
+    """Only an actual current image/PDF attachment classification, no bank data."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    action: Literal["salla.stage_bank_receipt_classification"]
+    account_id: int = Field(gt=0)
+    inbox_id: int = Field(gt=0)
+    conversation_id: int = Field(gt=0)
+    intent_id: str = Field(pattern=ID)
+    source_contact_id: int = Field(gt=0)
+    source_message_id: int = Field(gt=0)
+    source_attachment_id: int = Field(gt=0)
+    source_kind: Literal["image", "file"]
+    source_id_sha256: str = Field(pattern=DIGEST)
+    readable: bool
+    bank_transfer_shown: bool
+    # Visible positive amount is required by the stage; currency may be unclear.
+    # This is not a confirmed credit.
+    amount: str | None = Field(default=None, max_length=20)
+    currency: str | None = Field(default=None, max_length=4)
+
+
+def verify_bank_receipt_classification(raw, stamp, delivery, signature, secret, *, now=None):
+    payload = verify_signed_json(raw, stamp, delivery, signature, secret, now=now)
+    try:
+        return SignedBankReceiptClassification.model_validate(payload)
+    except ValidationError as exc:
+        raise SignatureDenied("invalid_bank_receipt_classification_action") from exc

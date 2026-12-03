@@ -290,7 +290,7 @@ class BankProvider:
         raise AssertionError("forbidden provider/payment/accounting operation")
 
 
-async def prepare_pipeline(kind, *, timeout=False, change_before_status=None):
+async def prepare_pipeline(kind, *, timeout=False, change_before_status=None, classified=False):
     from salla_order_creation.bank_receipt_stage import stage_bank_receipt
     from salla_order_creation.bank_status_guard import ensure_bank_review_custom_status
     from salla_order_creation.confirmation import SignedCustomerConfirmation, persist_signed_confirmation
@@ -301,15 +301,36 @@ async def prepare_pipeline(kind, *, timeout=False, change_before_status=None):
     db = PipelineDB()
     o = order()
     source_kind = "file" if kind in ("pdf", "txt") else kind
-    staged = await stage_bank_receipt(
-        db, user_id="owner", intent_id="intent-0001", account_id=1, inbox_id=2,
-        conversation_id=3, contact_id=77, message_id=501,
-        attachment_id=0 if source_kind == "text" else 9001,
-        source_kind=source_kind, source_id_sha256="a" * 64,
-        selected_bank_id=11, visible=evidence(timestamp=now - timedelta(minutes=5)),
-        reference_secret=b"synthetic-bank-pipeline-fingerprint-secret-0001",
-        bank_reader=private_bank, enabled=True, now=now,
-    )
+    if classified:
+        from salla_order_creation.bank_receipt_action import SignedBankReceiptClassification
+        from salla_order_creation.bank_receipt_stage import stage_classified_bank_receipt
+        staged = await stage_classified_bank_receipt(
+            db, user_id="owner",
+            action=SignedBankReceiptClassification.model_validate({
+                "action": "salla.stage_bank_receipt_classification",
+                "account_id": 1, "inbox_id": 2, "conversation_id": 3,
+                "intent_id": "intent-0001", "source_contact_id": 77,
+                "source_message_id": 501, "source_attachment_id": 9001,
+                "source_kind": source_kind, "source_id_sha256": "a" * 64,
+                "readable": True, "bank_transfer_shown": True,
+                "amount": "165.00", "currency": "SAR",
+            }),
+            reference_secret=b"synthetic-bank-pipeline-fingerprint-secret-0001",
+            enabled=True, now=now,
+        )
+        async def no_beneficiary_lookup(*args, **kwargs):
+            raise AssertionError("classification must not require a beneficiary lookup")
+        private_bank = no_beneficiary_lookup
+    else:
+        staged = await stage_bank_receipt(
+            db, user_id="owner", intent_id="intent-0001", account_id=1, inbox_id=2,
+            conversation_id=3, contact_id=77, message_id=501,
+            attachment_id=0 if source_kind == "text" else 9001,
+            source_kind=source_kind, source_id_sha256="a" * 64,
+            selected_bank_id=11, visible=evidence(timestamp=now - timedelta(minutes=5)),
+            reference_secret=b"synthetic-bank-pipeline-fingerprint-secret-0001",
+            bank_reader=private_bank, enabled=True, now=now,
+        )
     quote = await prepare_salla_unpaid_order_intent(
         db, user_id="owner", intent_id="intent-0001", inbox_id="2", conversation_id="3",
         source_message_id=502, source_contact_id=77, order=o, selected_rate_id=800,
@@ -381,3 +402,22 @@ def test_current_bank_order_change_before_status_write_stops_and_never_marks_pai
     case = db.salla_ai_bank_staff_reviews.rows[0]
     assert case["paid"] is False and case["bank_credit_confirmed"] is False
     assert case["fulfillment_eligible"] is False
+
+
+@pytest.mark.parametrize("kind", ["image", "pdf"])
+def test_visible_amount_only_bank_order_waits_for_staff(kind):
+    db, provider, first, replay = asyncio.run(prepare_pipeline(kind, classified=True))
+    assert first["state"] == "created_bank_review_pending"
+    assert first["bank_credit_confirmed"] is False and first["checkout_url"] is None
+    assert replay["replayed"] is True
+    assert len(db.salla_ai_bank_receipt_refs.rows) == 0
+    quote = db.salla_ai_order_quotes.rows[0]
+    assert quote["bank_id"] is None
+    assert quote["receipt_screening_policy"] == "receipt_amount_visible_v1"
+    assert quote["receipt_beneficiary_verified"] is False
+    case = db.salla_ai_bank_staff_reviews.rows[0]
+    assert case["receipt_visible_amount"] == "165.00"
+    assert case["receipt_amount_sar"] == "165.00"
+    assert case["receipt_beneficiary_verified"] is False
+    assert case["bank_credit_confirmed"] is False
+    assert case["paid"] is False and case["fulfillment_eligible"] is False

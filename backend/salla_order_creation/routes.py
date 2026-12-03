@@ -32,13 +32,13 @@ from .private_order_builder import PrivateOrderAssemblyDenied, prepare_from_priv
 from .quote_cipher import EncryptedOrderUnavailable, decrypt_order_payload
 from .retention import RetentionNotReady, require_assisted_quote_ttl
 from .reference_reconciliation import ReferenceUnverified, recover_salla_reference
-from .bank_receipt_action import verify_bank_receipt_action
-from .bank_receipt_stage import stage_bank_receipt, BankReceiptStageDenied
+from .bank_receipt_action import verify_bank_receipt_action, verify_bank_receipt_classification
+from .bank_receipt_stage import stage_bank_receipt, stage_classified_bank_receipt, BankReceiptStageDenied
 from .bank_review_readback import read_synced_bank_review
 from .capabilities import assisted_salla_scope_report
 from .options_action import verify_order_options
 from .order_options import (
-    OPTIONS_TIMEOUT_SECONDS, OrderOptionsDenied, read_private_order_options,
+    OPTIONS_TIMEOUT_SECONDS, DestinationPaginationDenied, OrderOptionsDenied, read_private_order_options,
     resolve_private_destination,
 )
 from .readers import SourceUnavailable
@@ -173,6 +173,44 @@ def make_assisted_salla_order_router(
             )
         except BankReceiptStageDenied as exc:
             raise HTTPException(status_code=409,detail={"code":str(exc)}) from exc
+
+    @router.post("/signed-bank-receipt-classification")
+    async def signed_bank_receipt_classification(request: Request) -> dict:
+        """New, separately disabled-by-default receipt type-only intake."""
+        if (os.environ.get("MEZAN_ASSISTED_SALLA_BANK_RECEIPT_ENABLED", "0") != "1"
+                or os.environ.get("MEZAN_ASSISTED_SALLA_BANK_CLASSIFICATION_ONLY_ENABLED", "0") != "1"):
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_classification_disabled"})
+        owner_id = str(os.environ.get("MEZAN_ASSISTED_SALLA_OWNER_ID") or "").strip()
+        secret = str(os.environ.get("MEZAN_ASSISTED_SALLA_BANK_RECEIPT_HMAC_SECRET") or "").encode()
+        reference_secret = str(os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REFERENCE_HMAC_SECRET") or "").encode()
+        account = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_ACCOUNT") or "")
+        inbox = str(os.environ.get("MEZAN_ASSISTED_SALLA_CHATWOOT_INBOX") or "")
+        if (not owner_id or len(secret) < 32 or len(reference_secret) < 32
+                or not account.isdigit() or not inbox.isdigit()
+                or int(account) <= 0 or int(inbox) <= 0):
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_scope_not_configured"})
+        try:
+            raw = await read_bounded_action_body(request)
+        except BodyTooLarge as exc:
+            raise HTTPException(status_code=413, detail={"code": exc.args[0]}) from None
+        try:
+            action = verify_bank_receipt_classification(
+                raw, request.headers.get("x-mezan-action-timestamp", ""),
+                request.headers.get("x-mezan-action-delivery", ""),
+                request.headers.get("x-mezan-action-signature", ""), secret,
+            )
+        except SignatureDenied as exc:
+            raise HTTPException(status_code=401, detail={"code": exc.args[0]}) from None
+        if action.account_id != int(account) or action.inbox_id != int(inbox):
+            raise HTTPException(status_code=403, detail={"code": "outside_approved_inbox"})
+        try:
+            return await stage_classified_bank_receipt(
+                db, user_id=owner_id, action=action, reference_secret=reference_secret, enabled=True,
+            )
+        except BankReceiptStageDenied as exc:
+            raise HTTPException(status_code=409, detail={"code": str(exc)}) from None
+        except Exception:
+            raise HTTPException(status_code=503, detail={"code": "bank_receipt_classification_unavailable"}) from None
 
     @router.post("/signed-private-field")
     async def signed_private_field(request: Request) -> dict:
@@ -424,6 +462,12 @@ def make_assisted_salla_order_router(
                 status_code=409, detail={"code": "metadata_scope_or_source_unavailable"},
                 headers=headers,
             ) from None
+        except DestinationPaginationDenied as exc:
+            raise HTTPException(
+                status_code=409,
+                detail={"code": str(exc), "pagination": exc.diagnostic},
+                headers=headers,
+            ) from None
         except OrderOptionsDenied as exc:
             # Only allowlisted protocol diagnostics; never forward provider
             # exception messages or payloads to the browser.
@@ -490,6 +534,13 @@ def make_assisted_salla_order_router(
         try:
             return await read_private_order_options(
                 db, owner_id=owner_id, action=action, enabled=True,
+                **({"bank_visible_amount_enabled": True} if all(
+                    os.environ.get(flag, "0") == "1" for flag in (
+                        "MEZAN_ASSISTED_SALLA_BANK_RECEIPT_ENABLED",
+                        "MEZAN_ASSISTED_SALLA_BANK_CLASSIFICATION_ONLY_ENABLED",
+                        "MEZAN_ASSISTED_SALLA_BANK_SET_REVIEW_STATUS_ENABLED",
+                    )
+                ) else {}),
             )
         except OrderOptionsDenied as exc:
             raise HTTPException(status_code=409, detail={"code": str(exc)}) from None
@@ -561,6 +612,27 @@ def make_assisted_salla_order_router(
             raise HTTPException(
                 status_code=503, detail={"code": "bank_review_worklist_unavailable"}
             ) from None
+
+    @router.get("/bank-review/{intent_id}/receipt")
+    async def get_manual_bank_review_receipt(
+        intent_id: str, user: dict = Depends(current_user),
+    ):
+        from .manual_bank_receipt import read_manual_review_attachment, ManualReceiptDenied
+        owner_id = await bank_review_reader_scope(user)
+        if os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "0") != "1":
+            raise HTTPException(status_code=503, detail={"code": "bank_review_read_disabled"})
+        try:
+            mime, content = await read_manual_review_attachment(db, owner_id=owner_id, intent_id=intent_id)
+        except ManualReceiptDenied:
+            raise HTTPException(status_code=404, detail={"code": "manual_receipt_unavailable"}) from None
+        except Exception:
+            raise HTTPException(status_code=503, detail={"code": "manual_receipt_unavailable"}) from None
+        extension = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+                     "application/pdf": "pdf"}[mime]
+        return Response(content=content, media_type=mime, headers={
+            "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+            "Content-Disposition": 'attachment; filename="bank-receipt.' + extension + '"',
+        })
 
     @router.get("/bank-review/{intent_id}")
     async def get_bank_review_readback(
@@ -955,4 +1027,9 @@ def make_assisted_salla_order_router(
                 status_code=exc.status_code, detail={"code": exc.code}
             ) from exc
 
+    from .manual_draft import mount_manual_draft_routes
+
+    mount_manual_draft_routes(router, db, current_user)
+    from .manual_owner_order import mount_manual_owner_routes
+    mount_manual_owner_routes(router, db, current_user)
     return router
