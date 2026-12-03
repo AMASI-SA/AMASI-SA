@@ -188,7 +188,9 @@ def mount_manual_draft_routes(router, db, current_user):
                 pass
             try:
                 payment = await read_checkout_payment_methods(db, owner_id)
-                methods = [method for method in ("mada", "credit_card")
+                from .manual_bank_receipt import manual_bank_pilot_enabled
+                supported = ("mada", "credit_card", "bank") if manual_bank_pilot_enabled(owner_id) else ("mada", "credit_card")
+                methods = [method for method in supported
                            if method in payment["eligible_create_order_method_candidates"]]
                 payment_status = "candidate_only" if methods else "no_methods"
             except SourceUnavailable:

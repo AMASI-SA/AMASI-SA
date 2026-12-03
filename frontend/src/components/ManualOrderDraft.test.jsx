@@ -1,6 +1,6 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, manualRecoveryKey, newManualIntent, visibleOption } from "./ManualOrderDraft";
+import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, manualRecoveryKey, newManualIntent, validManualReceipt, visibleOption } from "./ManualOrderDraft";
 import api from "../lib/api";
 
 jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
@@ -67,7 +67,16 @@ test("manual wizard starts with local customer fields, five steps and no create 
 });
 
 
-test.each([[true, false], [false, false], [true, true]])("five-step wizard carrier available: %s, owner creation pilot: %s", async (available, pilot) => {
+test("manual bank receipt requires only a supported file and positive displayed amount", () => {
+    const file = new File(["synthetic"], "receipt.png", { type: "image/png" });
+    expect(validManualReceipt(file, "165.50", "SAR")).toBe(true);
+    expect(validManualReceipt(file, "165.50", "")).toBe(true);
+    expect(validManualReceipt(file, "0", "SAR")).toBe(false);
+    expect(validManualReceipt(null, "165.50", "SAR")).toBe(false);
+    expect(validManualReceipt(new File(["x"], "x.svg", { type: "image/svg+xml" }), "165", "SAR")).toBe(false);
+});
+
+test.each([[true, false, false], [false, false, false], [true, true, false], [true, true, true]])("five-step wizard carrier available: %s, owner creation pilot: %s, bank: %s", async (available, pilot, bank) => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -89,13 +98,14 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
         ],
     };
     api.get.mockReset().mockImplementation(async (path, config) => {
-        if (path === base + "/creation-capability") return { data: { manual_creation_enabled: pilot, online_only: true, pricing_mode: "salla_post_create" } };
+        if (path === base + "/creation-capability") return { data: { manual_creation_enabled: pilot, online_only: true, pricing_mode: "salla_post_create", bank_creation_enabled: bank } };
         if (path.startsWith(base + "/intent/") && path.endsWith("/checkout")) return { data: {
             state: "ready", amount_verified: true, salla_order_id: 90001, reference_id: 80001,
             total_sar: "220.00", checkout_url: "https://checkout.salla.sa/pay/synthetic",
         } };
         if (path.startsWith(base + "/intent/")) return { data: {
-            state: "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_verified: false,
+            state: bank ? "created_bank_review_pending" : "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_verified: false,
+            ...(bank ? { pricing_mode: "salla_bank_review", staff_review_required: true, bank_credit_confirmed: false } : {}),
         } };
         if (path === base + "/countries") return { data: { source: "salla_metadata", items: [
             { id: 1, code: "SA", name: "السعودية" }, { id: 4, code: "QA", name: "قطر" },
@@ -116,18 +126,24 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
         throw Error("unexpected read");
     });
     api.post.mockReset().mockImplementation(async (path, body) => {
+        if (bank && path.endsWith("/receipt")) return { data: {
+            state: "receipt_saved_for_review", receipt_ref: "receipt." + "d".repeat(32),
+            paid: false, bank_credit_confirmed: false, order_created: false,
+        } };
         if (path === base + "/prepare" && pilot) return { data: {
             state: "ready_for_owner_confirmation", intent_id: body.intent_id,
             quote_ref: "quote." + "a".repeat(32), quote_digest: "b".repeat(64), quote_version: 1,
-            pricing_mode: "salla_post_create", verified_total_sar: null, checkout_url: null,
+            pricing_mode: bank ? "salla_bank_review" : "salla_post_create", verified_total_sar: null, checkout_url: null,
+            ...(bank ? { bank_review_required: true } : {}),
         } };
         if (path === base + "/confirm" && pilot) return { data: {
-            state: "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_confirmed: false,
+            state: bank ? "created_bank_review_pending" : "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_confirmed: false,
+            ...(bank ? { pricing_mode: "salla_bank_review", bank_credit_confirmed: false } : {}),
         } };
         if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
         if (path === base + "/checkout-options") return { data: { destination,
             shipping_companies: available ? [{ shipping_company_id: 6002, name: "سمسا", source: "salla_destination_carrier_options" }] : [],
-            shipping_pricing_mode: "salla_post_create", payment_methods: ["mada"],
+            shipping_pricing_mode: "salla_post_create", payment_methods: bank ? ["mada", "bank"] : ["mada"],
             shipping_status: available ? "companies_available" : "provider_denied",
             shipping_provider_read_verified: available, is_final_cart_quote: false, can_create_order: false } };
         if (path === base + "/cart-check") return { data: { catalog_validated: true, can_create_order: false, order_created: false, is_final_cart_quote: false } };
@@ -199,7 +215,7 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
             expect(host.textContent).toContain("لم تتوفر شركات شحن موثوقة");
             expect(host.textContent).toContain("رفضت سلة قراءة خيارات الناقل بالتفويض الحالي");
         }
-        await fill("طريقة الدفع", "mada");
+        await fill("طريقة الدفع", bank ? "bank" : "mada");
         await click("تابع لمعاينة المنتجات");
         await fill("ابحث بالاسم أو SKU", "هودي");
         await click("بحث");
@@ -219,6 +235,16 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
         expect(host.textContent).toContain("الشارع: شارع تجريبي");
         if (pilot) {
             expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("الحقول الأولية مكتملة");
+            if (bank) {
+                expect(button("تجهيز الطلب للإنشاء").disabled).toBe(true);
+                const file = new File(["synthetic receipt"], "receipt.png", { type: "image/png" });
+                const input = control("إرفاق إيصال التحويل");
+                await act(async () => {
+                    Object.defineProperty(input, "files", { configurable: true, value: [file] });
+                    input.dispatchEvent(new Event("change", { bubbles: true }));
+                });
+                await fill("المبلغ الظاهر في الإيصال", "165.00");
+            }
             expect(button("تجهيز الطلب للإنشاء").disabled).toBe(false);
         } else {
             expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("إحداثيات العنوان الحقيقي");
@@ -243,6 +269,13 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
             expect(sentPrepare.order.ship_to.geo_coordinates).toEqual({ lat: 24.7, lng: 46.7 });
             expect(sentPrepare.order.products[0].options[2]).toEqual({ id: 30, value: ["نورة"] });
             expect(sentPrepare.order.shipping_price).toBeUndefined();
+            expect(sentPrepare.order.accepted_methods).toEqual([bank ? "bank" : "mada"]);
+            if (bank) {
+                const upload = api.post.mock.calls.find(([path]) => path.endsWith("/receipt"));
+                expect(upload[0]).toBe(base + "/" + sentPrepare.intent_id + "/receipt");
+                expect(upload[1]).toBeInstanceOf(File);
+                expect(upload[2].headers["X-Mezan-Receipt-Amount"]).toBe("165.00");
+            }
             expect(button("حفظ وإنشاء الطلب في سلة").disabled).toBe(true);
             expect(api.post.mock.calls.filter(([path]) => path === base + "/confirm")).toHaveLength(0);
             await act(async () => host.querySelector("input[type=checkbox]").click());
@@ -255,9 +288,14 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
                 intent_id: sentPrepare.intent_id, quote_ref: "quote." + "a".repeat(32),
                 quote_digest: "b".repeat(64), quote_version: 1, authorize_unpaid_creation: true,
             });
-            await click("قراءة الإجمالي ورابط الدفع");
-            expect(host.querySelector("[data-testid='manual-checkout-ready']").textContent).toContain("220.00");
-            expect(host.querySelector("[data-testid='manual-checkout-ready'] a").getAttribute("href")).toBe("https://checkout.salla.sa/pay/synthetic");
+            if (bank) {
+                expect(button("قراءة الإجمالي ورابط الدفع")).toBeUndefined();
+                expect(host.textContent).toContain("التحويل البنكي بانتظار مراجعة الموظف");
+            } else {
+                await click("قراءة الإجمالي ورابط الدفع");
+                expect(host.querySelector("[data-testid='manual-checkout-ready']").textContent).toContain("220.00");
+                expect(host.querySelector("[data-testid='manual-checkout-ready'] a").getAttribute("href")).toBe("https://checkout.salla.sa/pay/synthetic");
+            }
             await click("التحقق من حالة المحاولة");
             expect(api.post.mock.calls.filter(([path]) => path === base + "/confirm")).toHaveLength(1);
         } else {

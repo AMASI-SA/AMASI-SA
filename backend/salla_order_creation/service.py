@@ -19,6 +19,7 @@ from .payload import PendingOrder, build_pending_order_payload
 from .bank_receipt_review import bank_pending_payload
 from .bank_receipt_source import (
     bank_receipt_source_kind, classified_receipt_valid, load_pending_receipt, CLASSIFICATION_POLICY,
+    manual_receipt_valid,
 )
 from .bank_staff_review import BankReviewDenied, ensure_staff_bank_review
 from .manual_confirmation import MANUAL_CHANNEL, MANUAL_INBOX, manual_context_matches, manual_approval_valid
@@ -218,7 +219,8 @@ async def create_confirmed_salla_order(
     pricing_mode = quote_pricing_mode(quote)
     manual = manual_owner_pilot is True
     if manual:
-        if (actor_id != user_id or pricing_mode != "salla_post_create"
+        if (actor_id != user_id or pricing_mode not in ("salla_post_create", "salla_bank_review")
+                or (pricing_mode == "salla_bank_review" and quote.get("receipt_origin") != "manual")
                 or not manual_context_matches(quote, owner_id=user_id, intent_id=intent_id)):
             raise CreationDenied("manual_owner_context_required", 403)
     elif inbox_id == MANUAL_INBOX or quote.get("confirmation_channel") is not None:
@@ -260,11 +262,20 @@ async def create_confirmed_salla_order(
                 or bank_receipt.get("staff_review_required") is not True
                 or bank_receipt_source_kind(bank_receipt) is None
                 or quote.get("receipt_screening_policy") != bank_receipt.get("receipt_screening_policy")
-                or quote.get("receipt_source_fingerprint") != bank_receipt.get("receipt_source_fingerprint")):
+                or quote.get("receipt_source_fingerprint") != bank_receipt.get("receipt_source_fingerprint")
+                or quote.get("receipt_origin") != bank_receipt.get("receipt_origin")
+                or (manual and not manual_receipt_valid(bank_receipt))
+                or (not manual and bank_receipt.get("receipt_origin") is not None)):
             raise CreationDenied("independent_bank_receipt_evidence_required")
         expiry = _utc(bank_receipt.get("expires_at"))
         if not expiry or expiry <= now:
             raise CreationDenied("bank_receipt_evidence_expired")
+        if manual:
+            from .manual_bank_receipt import open_manual_receipt, ManualReceiptDenied
+            try:
+                open_manual_receipt(bank_receipt, owner_id=user_id, intent_id=intent_id)
+            except ManualReceiptDenied:
+                raise CreationDenied("manual_receipt_unavailable") from None
 
     if (pricing_mode == "salla_bank_review" and
             not callable(bank_review_status_setter)):
@@ -298,6 +309,7 @@ async def create_confirmed_salla_order(
         **({"receipt_screening_policy": CLASSIFICATION_POLICY,
             "receipt_source_fingerprint": bank_receipt["receipt_source_fingerprint"]}
            if classified_receipt_valid(bank_receipt) else {}),
+        **({"receipt_origin": "manual"} if manual and bank_receipt else {}),
         "bank_credit_confirmed": False,
         "staff_review_required": bool(bank_receipt),
         **({"confirmation_channel": MANUAL_CHANNEL,

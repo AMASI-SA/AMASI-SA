@@ -613,6 +613,27 @@ def make_assisted_salla_order_router(
                 status_code=503, detail={"code": "bank_review_worklist_unavailable"}
             ) from None
 
+    @router.get("/bank-review/{intent_id}/receipt")
+    async def get_manual_bank_review_receipt(
+        intent_id: str, user: dict = Depends(current_user),
+    ):
+        from .manual_bank_receipt import read_manual_review_attachment, ManualReceiptDenied
+        owner_id = await bank_review_reader_scope(user)
+        if os.environ.get("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "0") != "1":
+            raise HTTPException(status_code=503, detail={"code": "bank_review_read_disabled"})
+        try:
+            mime, content = await read_manual_review_attachment(db, owner_id=owner_id, intent_id=intent_id)
+        except ManualReceiptDenied:
+            raise HTTPException(status_code=404, detail={"code": "manual_receipt_unavailable"}) from None
+        except Exception:
+            raise HTTPException(status_code=503, detail={"code": "manual_receipt_unavailable"}) from None
+        extension = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+                     "application/pdf": "pdf"}[mime]
+        return Response(content=content, media_type=mime, headers={
+            "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+            "Content-Disposition": 'attachment; filename="bank-receipt.' + extension + '"',
+        })
+
     @router.get("/bank-review/{intent_id}")
     async def get_bank_review_readback(
         intent_id: str, response: Response, user: dict = Depends(current_user),

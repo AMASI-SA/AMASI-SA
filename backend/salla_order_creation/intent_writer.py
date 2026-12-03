@@ -31,6 +31,7 @@ from .readers import (
 from .bank_source import read_active_salla_payment_bank
 from .bank_receipt_source import (
     bank_receipt_source_kind, classified_receipt_valid, load_pending_receipt, CLASSIFICATION_POLICY,
+    manual_receipt_valid,
 )
 from .payment_history import (
     PaymentHistoryDenied, SOURCE as HISTORY_SOURCE, require_current_history_approval,
@@ -64,6 +65,7 @@ async def prepare_salla_unpaid_order_intent(
     selected_company_id: int | None = None,
     company_identity_only_enabled: bool = False,
     manual_owner_pilot: bool = False,
+    manual_bank_pilot: bool = False,
     source_message_id: int | None = None,
     source_contact_id: int | None = None,
     private_vault_revision: int | None = None,
@@ -89,6 +91,8 @@ async def prepare_salla_unpaid_order_intent(
             not isinstance(order, PendingOrder)):
         raise PrepareDenied("invalid_verified_order_intent", 422)
     identity_only = selected_company_id is not None
+    manual_bank = (manual_owner_pilot is True and manual_bank_pilot is True
+                   and order.accepted_methods == ["bank"])
     if identity_only:
         # Internal opt-in only. Do not reinterpret rate IDs, and do not
         # expose this flag via any existing signed/owner request schema.
@@ -98,7 +102,8 @@ async def prepare_salla_unpaid_order_intent(
                 or not 0 < selected_company_id <= 9007199254740991
                 or str(selected_company_id) != str(order.courier_id)):
             raise PrepareDenied("invalid_online_company_selection", 422)
-        if not order.accepted_methods or not set(order.accepted_methods).issubset(ONLINE_ONLY):
+        if (not order.accepted_methods or
+                (not set(order.accepted_methods).issubset(ONLINE_ONLY) and not manual_bank)):
             raise PrepareDenied("company_identity_selection_online_only")
     elif type(selected_rate_id) is not int or selected_rate_id <= 0:
         raise PrepareDenied("invalid_verified_order_intent", 422)
@@ -137,7 +142,7 @@ async def prepare_salla_unpaid_order_intent(
 
     bank_receipt = None
     if is_bank_review:
-        if type(source_contact_id) is not int or source_contact_id < 1:
+        if not manual_bank and (type(source_contact_id) is not int or source_contact_id < 1):
             raise PrepareDenied("bank_review_requires_signed_customer_contact")
         evidence_rows = getattr(db, "salla_ai_bank_receipt_evidence", None)
         if evidence_rows is None:
@@ -153,8 +158,16 @@ async def prepare_salla_unpaid_order_intent(
                 or bank_receipt.get("staff_review_required") is not True
                 or (not classified_receipt_valid(bank_receipt) and (
                     type(bank_receipt.get("bank_id")) is not int or bank_receipt["bank_id"] <= 0))
-                or type(bank_receipt.get("source_attachment_id")) is not int):
+                or (manual_bank and not manual_receipt_valid(bank_receipt))
+                or (not manual_bank and (bank_receipt.get("receipt_origin") is not None
+                    or type(bank_receipt.get("source_attachment_id")) is not int))):
             raise PrepareDenied("independent_bank_receipt_appearance_required")
+        if manual_bank:
+            from .manual_bank_receipt import open_manual_receipt, ManualReceiptDenied
+            try:
+                open_manual_receipt(bank_receipt, owner_id=user_id, intent_id=intent_id)
+            except ManualReceiptDenied:
+                raise PrepareDenied("manual_receipt_unavailable") from None
         expiry = bank_receipt.get("expires_at")
         if not isinstance(expiry, datetime):
             raise PrepareDenied("bank_receipt_expiry_missing")
@@ -226,6 +239,7 @@ async def prepare_salla_unpaid_order_intent(
                 order, selected_company_id=selected_company_id,
                 provider_choices=companies,
                 checked_at=shipping_checked_at, now=timestamp,
+                **({"bank_review_identity_enabled": True} if manual_bank else {}),
             )
         else:
             shipping_evidence = validate_shipping_selection(
@@ -291,6 +305,7 @@ async def prepare_salla_unpaid_order_intent(
             "receipt_beneficiary_verified": False,
             "receipt_source_fingerprint": bank_receipt["receipt_source_fingerprint"]}
            if classified_receipt_valid(bank_receipt) else {}),
+        **({"receipt_origin": "manual"} if manual_bank else {}),
         "bank_method_verified": is_bank_review,
         "bank_credit_confirmed": False,
         "staff_review_required": is_bank_review,
@@ -332,6 +347,7 @@ async def prepare_salla_unpaid_order_intent(
                 previous.get("private_vault_ref") != private_vault_ref or
                 previous.get("bank_id") != record["bank_id"] or
                 previous.get("receipt_ref") != record["receipt_ref"] or
+                previous.get("receipt_origin") != record.get("receipt_origin") or
                 previous.get("receipt_screening_policy") != record.get("receipt_screening_policy") or
                 previous.get("receipt_source_fingerprint") != record.get("receipt_source_fingerprint") or
                 previous.get("carrier_selection_mode") != record.get("carrier_selection_mode") or

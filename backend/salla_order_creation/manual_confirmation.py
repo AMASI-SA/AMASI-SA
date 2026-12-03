@@ -47,6 +47,9 @@ def _identity(quote, owner_id, intent_id):
         "quote_ref": quote["quote_ref"], "quote_version": quote["version"],
         "source": MANUAL_SOURCE, "owner_approved": True,
         "unpaid_creation_only": True, "payment_confirmed": False,
+        **({"receipt_ref": quote["receipt_ref"],
+            "receipt_source_fingerprint": quote["receipt_source_fingerprint"]}
+           if quote.get("receipt_origin") == "manual" else {}),
     }
 
 
@@ -58,12 +61,19 @@ def _proof_key(owner_id, intent_id):
     ).hexdigest()
 
 
+def _allowed_manual_pricing(quote, mode):
+    return (mode == "salla_post_create" and quote.get("receipt_origin") is None
+            or (mode == "salla_bank_review" and quote.get("receipt_origin") == "manual"
+                and quote.get("receipt_screening_policy") == "receipt_amount_visible_v1"
+                and quote.get("receipt_beneficiary_verified") is False))
+
+
 def manual_approval_valid(confirmation, quote, *, owner_id, intent_id, now):
     from .service import _utc, _is_verified_quote, quote_pricing_mode
 
     if not manual_context_matches(quote, owner_id=owner_id, intent_id=intent_id):
         return False
-    if (quote_pricing_mode(quote) != "salla_post_create"
+    if (not _allowed_manual_pricing(quote, quote_pricing_mode(quote))
             or not _is_verified_quote(
                 quote, digest=quote.get("payload_digest"), user_id=owner_id,
                 intent_id=intent_id, inbox_id=MANUAL_INBOX,
@@ -104,7 +114,7 @@ async def persist_manual_owner_approval(
         "quote_ref": quote_ref,
     })
     if (not manual_context_matches(quote, owner_id=owner_id, intent_id=intent_id)
-            or quote_pricing_mode(quote) != "salla_post_create"
+            or not _allowed_manual_pricing(quote, quote_pricing_mode(quote))
             or quote.get("version") != quote_version
             or not _is_verified_quote(
                 quote, digest=quote_digest, user_id=owner_id, intent_id=intent_id,

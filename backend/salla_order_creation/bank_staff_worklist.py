@@ -56,18 +56,26 @@ def _source(row: dict) -> dict:
     conversation = row.get("conversation_id")
     inbox = row.get("inbox_id")
     account = row.get("account_id")
+    manual = row.get("receipt_origin") == "manual"
+    if manual:
+        from .manual_confirmation import MANUAL_INBOX
+        source_ok = (type(intent) is str and re.fullmatch(r"manual-[0-9a-f]{32}", intent) is not None
+                     and conversation == intent and inbox == MANUAL_INBOX
+                     and all(value is None for value in (attachment, message, account))
+                     and row.get("receipt_screening_policy") == CLASSIFICATION_POLICY
+                     and kind in ("image", "file"))
+    else:
+        source_ok = (row.get("receipt_origin") is None
+                     and type(attachment) is int
+                     and ((kind == "text" and attachment == 0) or (kind != "text" and _positive(attachment)))
+                     and _positive(message)
+                     and str(conversation or "").isdigit() and str(inbox or "").isdigit()
+                     and int(str(conversation or "0")) > 0 and int(str(inbox or "0")) > 0
+                     and (account is None or _positive(account)))
     if (type(intent) is not str or not _INTENT.fullmatch(intent)
             or not _positive(order_id)
             or kind not in ("image", "file", "text")
-            or type(attachment) is not int
-            or (kind == "text" and attachment != 0)
-            or (kind != "text" and not _positive(attachment))
-            or not _positive(message)
-            or not str(conversation or "").isdigit()
-            or not str(inbox or "").isdigit()
-            or int(str(conversation or "0")) <= 0
-            or int(str(inbox or "0")) <= 0
-            or (account is not None and not _positive(account))
+            or not source_ok
             or row.get("review_state") != "awaiting_staff_bank_verification"
             or row.get("bank_credit_confirmed") is not False
             or row.get("paid") is not False
@@ -115,6 +123,7 @@ def _source(row: dict) -> dict:
             "receipt_beneficiary_verified": False,
             "receipt_visible_amount": row["receipt_visible_amount"],
             "receipt_visible_currency": row.get("receipt_visible_currency")} if classified else {}),
+        **({"receipt_origin": "manual"} if manual else {}),
         "source_kind": kind,
         "source_message_id": message,
         "source_attachment_id": attachment,

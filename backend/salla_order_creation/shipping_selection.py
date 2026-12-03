@@ -91,6 +91,7 @@ def validate_shipping_company_selection(
     provider_choices: dict,
     checked_at: datetime,
     now: datetime | None = None,
+    bank_review_identity_enabled: bool = False,
 ) -> dict:
     """Online unpaid intent only: destination-specific identity, not a rate.
 
@@ -102,7 +103,8 @@ def validate_shipping_company_selection(
     if (
         not isinstance(order, PendingOrder)
         or not order.accepted_methods
-        or not set(order.accepted_methods).issubset({"mada", "credit_card"})
+        or not (set(order.accepted_methods).issubset({"mada", "credit_card"})
+                or (bank_review_identity_enabled is True and order.accepted_methods == ["bank"]))
         or type(selected_company_id) is not int
         or not 0 < selected_company_id <= 9007199254740991
         or type(checked_at) is not datetime or checked_at.tzinfo is None

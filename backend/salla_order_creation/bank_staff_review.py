@@ -52,6 +52,7 @@ async def ensure_staff_bank_review(
     ).hexdigest()
     core = {
         "user_id": user_id, "intent_id": intent_id,
+        **({"receipt_origin": "manual"} if receipt.get("receipt_origin") == "manual" else {}),
         "salla_order_id": salla_order_id,
         "salla_reference_id": reference_id,
         # Old source-only cases did not persist account_id. Keep them visible,

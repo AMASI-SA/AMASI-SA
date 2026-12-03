@@ -34,6 +34,10 @@ from .checkout_readback import resolve_synced_checkout
 from .reference_reconciliation import recover_salla_reference, ReferenceUnverified
 from .privacy_http_logs import private_http_request_logs
 from .signature import REF, DIGEST
+from .manual_bank_receipt import (
+    manual_bank_pilot_enabled, stage_manual_bank_receipt, read_manual_receipt_body, ManualReceiptDenied,
+)
+from .bank_status_guard import ensure_bank_review_custom_status
 
 _PILOT = "MEZAN_MANUAL_SALLA_ORDER_PILOT_ENABLED"
 _INTENT = re.compile(r"manual-[0-9a-f]{32}\Z", re.ASCII)
@@ -113,7 +117,7 @@ async def _request_json(request):
     return value
 
 
-def parse_manual_order(raw):
+def parse_manual_order(raw, *, allow_bank=False):
     """Only the actual owner's selected/input fields; never an inferred total."""
     try:
         if (type(raw) is not dict or set(raw) != {
@@ -133,7 +137,9 @@ def parse_manual_order(raw):
                 or (address["district"] is not None and not _id(address["district"]))
                 or type(receiver["country_code"]) is not str
                 or receiver["country_code"] not in MANUAL_COUNTRY_CODES
-                or raw["accepted_methods"] not in (["mada"], ["credit_card"])):
+                or raw["accepted_methods"] not in (
+                    (["mada"], ["credit_card"], ["bank"]) if allow_bank is True
+                    else (["mada"], ["credit_card"]))):
             raise ValueError("invalid selection")
         geo = address.get("geo_coordinates")
         if geo is not None and (
@@ -178,8 +184,11 @@ def _status(record):
     state = record.get("state")
     return {"state": state, "salla_order_id": record.get("salla_order_id"),
             "reference_id": record.get("reference_id"),
-            "needs_reconciliation": state in ("sending", "unknown"),
-            "amount_verified": False, "checkout_url": None}
+            "needs_reconciliation": state in ("sending", "unknown",
+                "created_bank_review_unqueued", "created_bank_review_status_unverified"),
+            "amount_verified": False, "checkout_url": None,
+            **({"pricing_mode": "salla_bank_review", "staff_review_required": True,
+                "bank_credit_confirmed": False} if record.get("pricing_mode") == "salla_bank_review" else {})}
 
 
 async def _prepare(db, owner_id, intent_id, order):
@@ -202,7 +211,8 @@ async def _prepare(db, owner_id, intent_id, order):
     return await prepare_salla_unpaid_order_intent(
         db, user_id=owner_id, intent_id=intent_id, inbox_id=MANUAL_INBOX,
         conversation_id=intent_id, order=order, selected_company_id=int(order.courier_id),
-        company_identity_only_enabled=True, manual_owner_pilot=True, enabled=True,
+        company_identity_only_enabled=True, manual_owner_pilot=True,
+        manual_bank_pilot=manual_bank_pilot_enabled(owner_id), enabled=True,
     )
 
 
@@ -234,23 +244,36 @@ async def _confirm(db, owner_id, data):
                                   owner_id=owner_id, intent_id=intent_id)
     if order_digest(order) != data["quote_digest"]:
         raise _fail(409, "manual_quote_not_verified")
+    is_bank = order.accepted_methods == ["bank"]
+    if is_bank and not manual_bank_pilot_enabled(owner_id):
+        raise _fail(503, "manual_bank_order_pilot_disabled")
     await persist_manual_owner_approval(
         db, owner_id=owner_id, actor_id=owner_id, intent_id=intent_id,
         quote_ref=data["quote_ref"], quote_digest=data["quote_digest"],
         quote_version=data["quote_version"], authorize_unpaid_creation=True,
     )
 
-    async def single_post(database, merchant, method, path, *, json):
-        if merchant != owner_id or method != "POST" or path != "/orders":
+    async def single_post(database, merchant, method, path, **kwargs):
+        if merchant != owner_id:
+            raise ValueError("unexpected dispatch")
+        # The shared status guard reads the already-created ID and reserves
+        # its own one-shot status transition. No generic order mutation.
+        if method == "POST" and (path == "/orders" or (
+                is_bank and re.fullmatch(r"/orders/[1-9][0-9]*/status", path))):
+            if set(kwargs) != {"json"}:
+                raise ValueError("unexpected dispatch")
+            kwargs["single_post_attempt"] = True
+        elif not (is_bank and method == "GET" and not kwargs and (
+                path == "/orders/statuses" or re.fullmatch(r"/orders/[1-9][0-9]*", path))):
             raise ValueError("unexpected dispatch")
         with private_http_request_logs():
-            return await call_salla(database, merchant, method, path, json=json,
-                                    single_post_attempt=True)
+            return await call_salla(database, merchant, method, path, **kwargs)
 
     return await create_confirmed_salla_order(
         db, user_id=owner_id, actor_id=owner_id, intent_id=intent_id,
         inbox_id=MANUAL_INBOX, conversation_id=intent_id, order=order,
         post_salla=single_post, enabled=True, manual_owner_pilot=True,
+        bank_review_status_setter=ensure_bank_review_custom_status if is_bank else None,
     )
 
 
@@ -261,7 +284,37 @@ def mount_manual_owner_routes(router, db, current_user):
         response.headers.update(_HEADERS)
         return {"manual_creation_enabled": _enabled(owner_id),
                 "online_only": True, "pricing_mode": "salla_post_create",
-                "provider_live_verified": False}
+                "provider_live_verified": False,
+                **({"bank_creation_enabled": True} if _enabled(owner_id)
+                   and manual_bank_pilot_enabled(owner_id) else {})}
+
+    @router.post("/manual-draft/{intent_id}/receipt")
+    async def upload_receipt(intent_id: str, request: Request, response: Response,
+                             user: dict = Depends(current_user)):
+        owner_id = _owner(user)
+        _require_enabled(owner_id)
+        if not manual_bank_pilot_enabled(owner_id):
+            raise _fail(503, "manual_bank_order_pilot_disabled")
+        intent_id = _intent_id(intent_id)
+        existing = await db.salla_ai_order_intents.find_one({
+            "_id": intent_storage_id(owner_id, intent_id),
+        })
+        if existing is not None:
+            raise _fail(409, "manual_intent_already_dispatched")
+        try:
+            content = await read_manual_receipt_body(request)
+            result = await stage_manual_bank_receipt(
+                db, owner_id=owner_id, intent_id=intent_id,
+                mime=(request.headers.get("content-type") or "").strip().lower(),
+                content=content, amount=request.headers.get("x-mezan-receipt-amount"),
+                currency=request.headers.get("x-mezan-receipt-currency") or None, enabled=True,
+            )
+        except ManualReceiptDenied:
+            raise _fail(400, "manual_receipt_invalid_or_conflicting") from None
+        except Exception:
+            raise _fail(503, "manual_receipt_storage_unavailable") from None
+        response.headers.update(_HEADERS)
+        return result
 
     @router.post("/manual-draft/prepare")
     async def prepare(request: Request, response: Response, user: dict = Depends(current_user)):
@@ -271,7 +324,7 @@ def mount_manual_owner_routes(router, db, current_user):
         if set(data) != {"intent_id", "order"}:
             raise _fail(400, "invalid_manual_order")
         intent_id = _intent_id(data["intent_id"])
-        order = parse_manual_order(data["order"])
+        order = parse_manual_order(data["order"], allow_bank=manual_bank_pilot_enabled(owner_id))
         try:
             await _integration_check(db, owner_id)
             result = await asyncio.wait_for(_prepare(db, owner_id, intent_id, order), timeout=120)

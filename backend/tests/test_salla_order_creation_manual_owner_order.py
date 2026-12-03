@@ -25,8 +25,9 @@ BASE = "/manual-draft"
 
 
 class Rows:
-    def __init__(self):
+    def __init__(self, ttl_name=INDEX_NAME):
         self.rows = []
+        self.ttl_name = ttl_name
 
     async def find_one(self, query):
         return next((deepcopy(row) for row in self.rows
@@ -45,7 +46,7 @@ class Rows:
         return Obj(modified_count=0)
 
     async def index_information(self):
-        return {INDEX_NAME: {"expireAfterSeconds": 0, "key": [("purge_after", 1)]}}
+        return {self.ttl_name: {"expireAfterSeconds": 0, "key": [("purge_after", 1)]}}
 
 
 class DB:
@@ -53,6 +54,11 @@ class DB:
         self.salla_ai_order_quotes = Rows()
         self.salla_ai_order_confirmations = Rows()
         self.salla_ai_order_intents = Rows()
+        from salla_order_creation.bank_receipt_retention import EVIDENCE_TTL_NAME, REF_TTL_NAME
+        self.salla_ai_bank_receipt_evidence = Rows(EVIDENCE_TTL_NAME)
+        self.salla_ai_bank_receipt_refs = Rows(REF_TTL_NAME)
+        self.salla_ai_bank_staff_reviews = Rows()
+        self.salla_ai_bank_status_intents = Rows()
 
 
 def order():
@@ -78,9 +84,12 @@ def scenario(monkeypatch):
     db = DB()
     calls = []
     state = {"scope": "orders.read_write metadata.read products.read payments.read",
-             "timeout": False, "wrong_destination": False}
+             "timeout": False, "wrong_destination": False,
+             "bank": False, "bank_under_review": False}
     monkeypatch.setenv("MEZAN_ASSISTED_SALLA_OWNER_ID", "owner")
     monkeypatch.setenv("MEZAN_MANUAL_SALLA_ORDER_PILOT_ENABLED", "1")
+    monkeypatch.setenv("MEZAN_MANUAL_SALLA_BANK_PILOT_ENABLED", "0")
+    monkeypatch.setenv("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "0")
     monkeypatch.setenv("MEZAN_ASSISTED_SALLA_CHECKOUT_ALLOWED_HOSTS", "checkout.salla.sa")
     monkeypatch.setenv("MEZAN_ASSISTED_SALLA_PRIVATE_FIELDS_KEY", Fernet.generate_key().decode())
     # Pilot never depends on enabling AI routes.
@@ -96,12 +105,20 @@ def scenario(monkeypatch):
     async def salla(database, owner, method, path, **kwargs):
         assert database is db and owner == "owner"
         calls.append((method, path, deepcopy(kwargs)))
+        if method == "POST" and path == "/orders/90001/status":
+            assert state["bank"] and kwargs["single_post_attempt"] is True
+            assert kwargs["json"] == {"status_id": 780246489, "send_status_sms": False}
+            state["bank_under_review"] = True
+            return {"success": True, "data": {"id": 90001}}
         if method == "POST":
             assert path == "/orders" and kwargs["single_post_attempt"] is True
-            assert len([c for c in calls if c[0] == "POST"]) == 1
+            assert len([c for c in calls if c[:2] == ("POST", "/orders")]) == 1
             payload = kwargs["json"]
             assert payload["courier_id"] == "220"
-            assert payload["payment"] == {"status": "pending_payment", "accepted_methods": ["mada"]}
+            assert payload["payment"] == (
+                {"status": "pending_payment", "accepted_methods": ["bank"], "method": "bank"}
+                if state["bank"] else {"status": "pending_payment", "accepted_methods": ["mada"]}
+            )
             assert "shipping_price" not in payload and "checkout_url" not in payload
             assert payload["products"][0]["options"] == [{"id": 50, "value": ["Synthetic Name"]}]
             if state["timeout"]:
@@ -119,7 +136,16 @@ def scenario(monkeypatch):
             # Deliberately no rate ID, price or currency.
             return {"data": [{"company_id": 220, "title": "Synthetic Carrier"}]}
         if path == "/payment/methods":
-            return {"data": [{"slug": "mada"}]}
+            return {"data": [{"slug": "bank"}] if state["bank"] else [{"slug": "mada"}]}
+        if state["bank"] and path == "/orders/statuses":
+            from tests.test_salla_order_creation_bank_status_guard import statuses
+            return {"success": True, "data": statuses()}
+        if state["bank"] and path == "/orders/90001":
+            return {"success": True, "data": {
+                "id": 90001, "payment_method": "bank", "paid_amount": 0,
+                "status": {"slug": "under_review" if state["bank_under_review"] else "payment_pending",
+                           "customized": {"id": 780246489 if state["bank_under_review"] else 1555791576}},
+            }}
         raise AssertionError("unexpected provider path")
 
     async def destination(database, owner_id, **kwargs):
@@ -301,3 +327,99 @@ def test_manual_checkout_waits_for_same_order_and_real_online_payment(scenario):
     synced.payment.method = "mada"
     synced.order_id = "90002"
     assert asyncio.run(resolve_synced_checkout(db, **kwargs))["checkout_url"] is None
+
+
+SYNTHETIC_RECEIPT = b"\x89PNG\r\n\x1a\nsynthetic-only-receipt"
+
+
+def enable_manual_bank(scenario, monkeypatch):
+    db, calls, state, make = scenario
+    monkeypatch.setenv("MEZAN_MANUAL_SALLA_BANK_PILOT_ENABLED", "1")
+    monkeypatch.setenv("MEZAN_ASSISTED_SALLA_BANK_REVIEW_READ_ENABLED", "1")
+    state["bank"] = True
+    o = order()
+    o["accepted_methods"] = ["bank"]
+    return db, calls, state, make, o
+
+
+def upload(c, *, intent_id=INTENT, amount="165.00", content=SYNTHETIC_RECEIPT,
+           currency="SAR", mime="image/png"):
+    return c.post(BASE + "/" + intent_id + "/receipt", content=content, headers={
+        "Content-Type": mime, "X-Mezan-Receipt-Amount": amount,
+        "X-Mezan-Receipt-Currency": currency,
+    })
+
+
+def test_manual_bank_receipt_required_and_no_provider_call_before_receipt(scenario, monkeypatch):
+    db, calls, _, make, o = enable_manual_bank(scenario, monkeypatch)
+    c = make()
+    assert c.get(BASE + "/creation-capability").json()["bank_creation_enabled"] is True
+    r = c.post(BASE + "/prepare", json={"intent_id": INTENT, "order": o})
+    assert r.status_code == 409
+    assert calls == []
+    assert db.salla_ai_order_quotes.rows == []
+    for bad in ({"amount": "0"}, {"amount": "NaN"}, {"content": b"invalid"}):
+        assert upload(c, **bad).status_code == 400
+    assert db.salla_ai_bank_receipt_evidence.rows == []
+
+
+def test_manual_bank_unpaid_creation_and_shared_staff_case(scenario, monkeypatch):
+    from salla_order_creation.manual_bank_receipt import read_manual_review_attachment
+    from salla_order_creation.bank_staff_worklist import _source
+    db, calls, state, make, o = enable_manual_bank(scenario, monkeypatch)
+    c = make()
+    first = upload(c)
+    assert first.status_code == 200 and first.json()["paid"] is False
+    assert upload(c).json() == first.json()
+    assert upload(c, amount="166.00").status_code == 400
+    row = db.salla_ai_bank_receipt_evidence.rows[0]
+    assert SYNTHETIC_RECEIPT not in row["encrypted_receipt"]
+    assert row["source_message_id"] is None and row["source_attachment_id"] is None
+    assert not db.salla_ai_bank_receipt_refs.rows
+    # Owner removed the cross-order duplicate receipt business check.
+    assert upload(c, intent_id="manual-" + "b" * 32).status_code == 200
+    data = prepare(c, o)
+    quote = db.salla_ai_order_quotes.rows[0]
+    assert quote["receipt_origin"] == "manual" and quote["bank_id"] is None
+    assert quote["receipt_beneficiary_verified"] is False
+    assert quote["total_sar"] is None and quote["shipping_price_verified"] is False
+    assert all(method == "GET" for method, _, _ in calls)
+    result = c.post(BASE + "/confirm", json=data)
+    assert result.status_code == 200, result.text
+    assert result.json()["state"] == "created_bank_review_pending"
+    assert result.json()["bank_credit_confirmed"] is False
+    assert result.json()["checkout_url"] is None and result.json()["amount_confirmed"] is False
+    assert state["bank_under_review"] is True
+    assert c.post(BASE + "/confirm", json=data).json()["replayed"] is True
+    assert len([x for x in calls if x[:2] == ("POST", "/orders")]) == 1
+    assert len([x for x in calls if x[:2] == ("POST", "/orders/90001/status")]) == 1
+    assert all(path != "/payment/banks" for _, path, _ in calls)
+    case = db.salla_ai_bank_staff_reviews.rows[0]
+    assert case["receipt_origin"] == "manual"
+    assert case["paid"] is False and case["fulfillment_eligible"] is False
+    assert case["receipt_amount_sar"] == "165.00"
+    projected = _source(case)
+    assert projected["receipt_origin"] == "manual"
+    assert "encrypted_receipt" not in projected
+    assert asyncio.run(read_manual_review_attachment(
+        db, owner_id="owner", intent_id=INTENT)) == ("image/png", SYNTHETIC_RECEIPT)
+    from salla_order_creation.manual_bank_receipt import ManualReceiptDenied
+    with pytest.raises(ManualReceiptDenied):
+        asyncio.run(read_manual_review_attachment(db, owner_id="other", intent_id=INTENT))
+
+
+def test_manual_bank_disabled_does_not_stage_file(scenario):
+    db, calls, _, make = scenario
+    assert upload(make()).status_code == 503
+    assert db.salla_ai_bank_receipt_evidence.rows == [] and calls == []
+
+
+def test_manual_bank_tampered_encrypted_attachment_blocks_creation(scenario, monkeypatch):
+    db, calls, _, make, o = enable_manual_bank(scenario, monkeypatch)
+    c = make()
+    assert upload(c).status_code == 200
+    data = prepare(c, o)
+    db.salla_ai_bank_receipt_evidence.rows[0]["encrypted_receipt"] += b"tampered"
+    result = c.post(BASE + "/confirm", json=data)
+    assert result.status_code == 409
+    assert not any(method == "POST" for method, _, _ in calls)

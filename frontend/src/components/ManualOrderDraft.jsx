@@ -7,7 +7,13 @@ const LOCATION_CONFIG = { timeout: 65000 };
 const CONTROL = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm";
 const BUTTON = "rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40";
 const SECONDARY = "rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold disabled:opacity-40";
-const PAYMENT = { mada: "مدى", credit_card: "بطاقة ائتمانية" };
+const PAYMENT = { mada: "مدى", credit_card: "بطاقة ائتمانية", bank: "تحويل بنكي" };
+const RECEIPT_MIMES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+export function validManualReceipt(file, amount, currency) {
+    return Boolean(file && RECEIPT_MIMES.includes(file.type) && file.size > 0 &&
+        file.size <= 4 * 1024 * 1024 && /^[0-9]{1,8}(?:\.[0-9]{1,2})?$/.test(amount) &&
+        Number(amount) > 0 && (currency === "" || /^[A-Z]{3}$/.test(currency)));
+}
 const ERROR = {
     manual_cart_unverified: "تعذر اعتماد اختيارات السلة. راجع المقاسات والألوان والاسم والكمية والمخزون.",
     invalid_manual_cart: "أكمل بيانات المنتجات والخيارات بطريقة صحيحة.",
@@ -128,17 +134,19 @@ export function manualOrderPayload({ customer, address, destination, carrier, pa
     };
 }
 
-function verifiedManualQuote(data, intentId) {
+function verifiedManualQuote(data, intentId, payment) {
     return data?.state === "ready_for_owner_confirmation" && data.intent_id === intentId &&
         typeof data.quote_ref === "string" && /^quote\.[0-9a-f]{32}$/.test(data.quote_ref) &&
         typeof data.quote_digest === "string" && /^[0-9a-f]{64}$/.test(data.quote_digest) &&
         Number.isSafeInteger(data.quote_version) && data.quote_version > 0 &&
-        data.pricing_mode === "salla_post_create" &&
+        (payment === "bank" ? data.pricing_mode === "salla_bank_review" && data.bank_review_required === true :
+            data.pricing_mode === "salla_post_create") &&
         data.checkout_url === null && data.verified_total_sar === null;
 }
 
 function knownCreated(record) {
-    return ["created", "created_amount_unverified", "ready"].includes(record?.state) &&
+    return ["created", "created_amount_unverified", "ready", "created_bank_review_pending",
+        "created_bank_review_unqueued", "created_bank_review_status_unverified"].includes(record?.state) &&
         Number.isSafeInteger(record.salla_order_id) && record.salla_order_id > 0;
 }
 
@@ -218,6 +226,10 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const [creationEnabled, setCreationEnabled] = useState(false);
+    const [bankCreationEnabled, setBankCreationEnabled] = useState(false);
+    const [receiptFile, setReceiptFile] = useState(null);
+    const [receiptAmount, setReceiptAmount] = useState("");
+    const [receiptCurrency, setReceiptCurrency] = useState("");
     const [prepared, setPrepared] = useState(null);
     const [approved, setApproved] = useState(false);
     const recoveryKey = manualRecoveryKey(ownerId);
@@ -256,6 +268,9 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         setPrepared(null); setApproved(false); preparationIntent.current = null;
     }
     function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); clearPreparation(); }
+    function clearReceipt() {
+        setReceiptFile(null); setReceiptAmount(""); setReceiptCurrency("");
+    }
     function invalidateDestination() {
         setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null); clearPreparation();
     }
@@ -416,12 +431,16 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             if (data.catalog_validated !== true || data.can_create_order !== false || data.order_created !== false) throw Error("cart");
             if (!config.signal.aborted) { setProof(data); setStep(4); }
             // A failed capability read must not prevent a read-only preview.
-            setCreationEnabled(false);
+            setCreationEnabled(false); setBankCreationEnabled(false);
             if (recoveryKey && !config.signal.aborted) {
                 try {
                     const cap = await api.get(BASE + "/creation-capability", config);
-                    if (!config.signal.aborted) setCreationEnabled(cap.data?.manual_creation_enabled === true &&
-                        cap.data?.online_only === true && cap.data?.pricing_mode === "salla_post_create");
+                    if (!config.signal.aborted) {
+                        const enabled = cap.data?.manual_creation_enabled === true &&
+                            cap.data?.online_only === true && cap.data?.pricing_mode === "salla_post_create";
+                        setCreationEnabled(enabled);
+                        setBankCreationEnabled(enabled && cap.data?.bank_creation_enabled === true);
+                    }
                 } catch { /* fail closed */ }
             }
         });
@@ -433,7 +452,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         validCustomer && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim()) &&
         validAddress && !missingAddressFields.length && destination && selectedCarrier &&
         Object.prototype.hasOwnProperty.call(PAYMENT, payment) && checkout?.payment_methods?.includes(payment) &&
-        proof?.catalog_validated === true);
+        proof?.catalog_validated === true && (payment !== "bank" ||
+            (bankCreationEnabled && validManualReceipt(receiptFile, receiptAmount, receiptCurrency))));
 
     function prepareOrder() {
         if (!canPrepare || prepared) return;
@@ -446,8 +466,19 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             const id = preparationIntent.current || newManualIntent();
             preparationIntent.current = id;
             const order = manualOrderPayload({ customer, address, destination, carrier: selectedCarrier, payment, lines });
+            if (payment === "bank") {
+                const uploaded = await api.post(BASE + "/" + encodeURIComponent(id) + "/receipt", receiptFile, {
+                    ...config, timeout: 35000, headers: {
+                        "Content-Type": receiptFile.type, "X-Mezan-Receipt-Amount": receiptAmount,
+                        ...(receiptCurrency ? { "X-Mezan-Receipt-Currency": receiptCurrency } : {}),
+                    },
+                });
+                if (uploaded.data?.state !== "receipt_saved_for_review" || uploaded.data?.paid !== false ||
+                    uploaded.data?.bank_credit_confirmed !== false || uploaded.data?.order_created !== false ||
+                    !/^receipt\.[0-9a-f]{32}$/.test(uploaded.data?.receipt_ref || "")) throw Error("receipt");
+            }
             const { data } = await api.post(BASE + "/prepare", { intent_id: id, order }, { ...config, timeout: 125000 });
-            if (!verifiedManualQuote(data, id)) throw Error("quote");
+            if (!verifiedManualQuote(data, id, payment)) throw Error("quote");
             if (!config.signal.aborted) { setPrepared(data); setApproved(false); }
         });
     }
@@ -486,7 +517,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     }
 
     function readPaymentLink() {
-        if (!recovery.id || !knownCreated(dispatch)) return;
+        if (!recovery.id || !knownCreated(dispatch) || dispatch.pricing_mode === "salla_bank_review" ||
+            dispatch.state.startsWith("created_bank_review_")) return;
         return run(async config => {
             setPaymentLink(null);
             const { data } = await api.get(BASE + "/intent/" + encodeURIComponent(recovery.id) + "/checkout", { ...config, timeout: 65000 });
@@ -518,6 +550,9 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                 <p><b>معرّف المحاولة:</b> <bdi className="break-all">{recovery.id}</bdi></p>
                 {knownCreated(dispatch) ? <>
                     <p className="font-bold text-teal-800">أُنشئ الطلب في سلة — لم يُسجل دفع.</p>
+                    {dispatch.state === "created_bank_review_pending" && <p>التحويل البنكي بانتظار مراجعة الموظف. لا يبدأ التنفيذ قبل الاعتماد.</p>}
+                    {["created_bank_review_unqueued", "created_bank_review_status_unverified"].includes(dispatch.state) &&
+                        <p className="text-amber-800">أُنشئ الطلب لكن حالة المراجعة تحتاج متابعة. لا تنشئ طلبًا جديدًا.</p>}
                     <p>معرّف سلة: <bdi>{dispatch.salla_order_id}</bdi></p>
                     {dispatch.reference_id && <p>رقم الطلب: <bdi>{dispatch.reference_id}</bdi></p>}
                 </> : <p className="text-amber-800">لم تتأكد نتيجة الإنشاء بعد. لا تنشئ طلبًا جديدًا بدل هذه المحاولة.</p>}
@@ -529,7 +564,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             </div>}
             <div className="flex flex-wrap gap-2">
                 <button type="button" className={SECONDARY} disabled={busy} onClick={refreshDispatch}>التحقق من حالة المحاولة</button>
-                <button type="button" className={BUTTON} disabled={busy || !knownCreated(dispatch)} onClick={readPaymentLink}>قراءة الإجمالي ورابط الدفع</button>
+                {!dispatch?.state?.startsWith("created_bank_review_") && dispatch?.pricing_mode !== "salla_bank_review" &&
+                    <button type="button" className={BUTTON} disabled={busy || !knownCreated(dispatch)} onClick={readPaymentLink}>قراءة الإجمالي ورابط الدفع</button>}
                 <button type="button" className={SECONDARY} disabled={busy || !knownCreated(dispatch)} onClick={finishCreated}>إنهاء والعودة للطلبات</button>
             </div>
         </section>
@@ -618,11 +654,11 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                             {!checkout.shipping_companies?.length && <span className="block text-sm text-amber-800">لم تتوفر شركات شحن موثوقة لهذا العنوان.{checkout.shipping_status === "provider_denied" ? " رفضت سلة قراءة خيارات الناقل بالتفويض الحالي." : ""}</span>}
                         </label>
                         <label className="space-y-1"><span className="block font-bold">طريقة الدفع (مرشحة)</span>
-                            <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); invalidateCart(); }}>
+                            <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); clearReceipt(); invalidateCart(); }}>
                                 <option value="">اختر</option>
                                 {(checkout.payment_methods || []).map(method => <option key={method} value={method}>{PAYMENT[method]}</option>)}
                             </select>
-                            <span className="block text-sm text-slate-600">أهلية الدفع مع الناقل لم تعتمد بعد. التحويل وCOD لهما بوابات منفصلة.</span>
+                            <span className="block text-sm text-slate-600">سلة تعتمد طريقة الدفع وتحتسب الإجمالي. التحويل يبقى للمراجعة.</span>
                         </label>
                     </div>}
                     <button type="button" className={BUTTON} onClick={() => setStep(3)}>تابع لمعاينة المنتجات</button>
@@ -665,6 +701,22 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                         {missingAddressFields.length ? <p className="mt-1 text-amber-800">يحتاج استكمال: {missingAddressFields.join("، ")}</p> :
                             <p className="mt-1 text-slate-600">الحقول الأولية مكتملة حسب نموذج ميزان؛ لم تعتمد سلة العنوان النهائي.</p>}
                     </div>
+                    {payment === "bank" && <div className="space-y-3 rounded-xl border p-4" data-testid="manual-bank-receipt">
+                        <h3 className="font-bold">إيصال التحويل البنكي</h3>
+                        <p className="text-sm text-slate-600">أرفق الإيصال الذي أرسله العميل واكتب المبلغ الظاهر فيه. المبلغ لا يعد إثباتًا لوصول الحوالة.</p>
+                        <label className="block space-y-1"><span className="text-sm font-bold">إرفاق إيصال التحويل</span>
+                            <input type="file" className={CONTROL} accept={RECEIPT_MIMES.join(",")}
+                                onChange={e => { setReceiptFile(e.target.files?.[0] || null); clearPreparation(); }} /></label>
+                        <Field label="المبلغ الظاهر في الإيصال" value={receiptAmount} inputMode="decimal" maxLength={11}
+                            onChange={v => { setReceiptAmount(v); clearPreparation(); }} />
+                        <label className="block space-y-1"><span className="text-sm font-bold">العملة الظاهرة</span>
+                            <select className={CONTROL} value={receiptCurrency} onChange={e => { setReceiptCurrency(e.target.value); clearPreparation(); }}>
+                                <option value="">غير محددة</option>
+                                {["SAR","AED","QAR","KWD","BHD","OMR","USD"].map(c => <option key={c} value={c}>{c}</option>)}
+                            </select>
+                        </label>
+                        <p className="text-xs text-slate-600">الحد الأقصى 4 ميجابايت. تُحفظ نسخة مشفرة للمراجعة لمدة 7 أيام.</p>
+                    </div>}
                     {!creationEnabled ? <>
                         <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل في بيئة المعاينة. تُحدد سلة الإجمالي الفعلي بعد إنشاء الطلب.</div>
                         <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
@@ -675,7 +727,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                             <div className="space-y-3 rounded-xl border p-4">
                                 <p className="font-bold text-teal-800">اعتمد الخادم اختيارات المسودة. الإجمالي ليس محددًا حتى تنشئ سلة الطلب.</p>
                                 <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} />
-                                    أؤكد بصفتي مالك المتجر إنشاء هذا الطلب غير المدفوع بهذه البيانات. سيُعرض المبلغ الفعلي ورابط سلة بعد الإنشاء.</label>
+                                    {payment === "bank" ? "أؤكد أن العميل طلب الشراء، وأن الإيصال المرفق يظهر مبلغ تحويل. أنشئ الطلب للمراجعة فقط دون اعتماد الدفع." :
+                                        "أؤكد بصفتي مالك المتجر إنشاء هذا الطلب غير المدفوع بهذه البيانات. سيُعرض المبلغ الفعلي ورابط سلة بعد الإنشاء."}</label>
                                 <button type="button" className={BUTTON} disabled={!approved || !canPrepare} onClick={confirmOrder}>حفظ وإنشاء الطلب في سلة</button>
                             </div>}
                     </>}
