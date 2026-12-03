@@ -21,6 +21,7 @@ from operational_payment_evidence import _instant as source_stamp, normalize_pay
 from operational_payment_prospective_capture_plan import require, plan_prospective_full_capture, confirmed_principal
 from operational_provider_capture_batches import PENDING_FIELD, build_batch
 from operational_provider_transaction_evidence import native_transaction_evidence, VERSION
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from salla_payment_collection import provider_order_page_current
 
 INBOX = "salla_payment_update_inbox"
@@ -120,10 +121,13 @@ async def read_binding(db, scope, *, session=None):
     fields = {"_id": 1, "user_id": 1, "store_id": 1}
     by_owner = await _one(db, "salla_integrations", {"user_id": scope["owner"]},
                           fields, session=session)
-    by_store = await _one(db, "salla_integrations", {
+    kwargs = {"session": session} if session is not None else {}
+    rows = await db["salla_integrations"].find({
         "store_id": {"$in": _variants(scope["merchant"])}
-    }, fields, session=session)
-    require(by_owner == by_store and by_owner.get("user_id") == scope["owner"]
+    }, BINDING_FIELDS, max_time_ms=1500, **kwargs).limit(3).to_list(3)
+    by_store = await select_merchant_binding(db, rows, scope["owner"], session=session)
+    require(by_store is not None, "prospective_source_identity_ambiguous")
+    require(all(by_store.get(field) == by_owner.get(field) for field in fields)
             and str(by_owner.get("store_id")) == scope["merchant"]
             and by_owner.get("_id") is not None,
             "prospective_merchant_binding_invalid")

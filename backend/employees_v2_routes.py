@@ -60,6 +60,7 @@ from mobile_app_permissions import (
     MOBILE_APP_ACCESS,
     MOBILE_APP_ACCESS_OWNER_FIELD,
     MOBILE_APP_CLIENT,
+    OPERATIONAL_APP_PERMISSIONS,
     effective_mobile_app_permissions,
     find_mobile_app_access,
     mobile_app_permission_catalog,
@@ -2658,8 +2659,22 @@ def make_employees_v2_router(db: Any, current_user: Callable) -> APIRouter:
         now = _now()
         enabled = bool(payload.get("enabled", True))
         from operational_app_banks import validate_assignment
-        operational_banks = await validate_assignment(
-            db, owner_id, selected_permissions, enabled, payload.get("operational_banks") or {})
+        # The native permission editor does not edit financial bank/cash scope.
+        # Preserve the existing scope for page-only changes; never implicitly
+        # reassign accounts or broaden financial permissions.
+        page_only_native_edit = (
+            user.get("_session_client") == MOBILE_APP_CLIENT
+            and "operational_banks" not in payload and before is not None
+            and isinstance(before.get("operational_banks"), dict)
+            and enabled == bool(before.get("enabled", True))
+            and (set(selected_permissions) & OPERATIONAL_APP_PERMISSIONS)
+                == (set(before.get("permissions") or []) & OPERATIONAL_APP_PERMISSIONS)
+        )
+        if page_only_native_edit:
+            operational_banks = dict(before["operational_banks"])
+        else:
+            operational_banks = await validate_assignment(
+                db, owner_id, selected_permissions, enabled, payload.get("operational_banks") or {})
         document = {
             "id": (before or {}).get("id") or f"mobapp_{uuid.uuid4().hex}",
             MOBILE_APP_ACCESS_OWNER_FIELD: owner_id,

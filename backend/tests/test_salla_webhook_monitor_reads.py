@@ -27,9 +27,9 @@ AT = datetime(2026, 1, 8, tzinfo=timezone.utc)
 PRIVATE = "synthetic-private-do-not-return@example.invalid"
 
 
-def app_for(db):
+def app_for(db, actor=None):
     async def current_user():
-        return {"id": "owner-a", "role": "owner"}
+        return actor if actor is not None else {"id": "owner-a", "role": "owner"}
 
     server = types.ModuleType("server")
     server.current_user = current_user
@@ -57,6 +57,28 @@ async def bound_db():
     await db.salla_integrations.insert_one({"user_id": "owner-a", "store_id": "store-a",
                                             "status": "connected"})
     return db
+
+
+@pytest.mark.asyncio
+async def test_monitor_uses_only_configured_binding_with_expired_predecessor(monkeypatch):
+    db = await bound_db()
+    await db.salla_integrations.update_one({"user_id": "owner-a"}, {"$set": {
+        "store_id": "90001", "created_at": AT, "install_mode": "easy_mode",
+    }})
+    await db.salla_integrations.insert_one({
+        "store_id": 90001, "user_id": "retired-owner", "status": "needs_reauth",
+        "install_mode": "easy_mode", "updated_at": AT - timedelta(days=2),
+        "expires_at": AT - timedelta(days=1),
+    })
+    await db.users.insert_one({"id": "owner-a", "email": "owner@example.invalid", "role": "owner"})
+    monkeypatch.setenv("SALLA_OWNER_EMAIL", "owner@example.invalid")
+    assert (await monitor._binding(db, "owner-a"))[1] == "90001"
+    assert (await monitor._diagnostic_binding(db, "owner-a"))["same_binding"] is True
+    with pytest.raises(monitor.HTTPException):
+        await monitor._binding(db, "retired-owner")
+    await db.salla_integrations.update_one({"user_id": "retired-owner"}, {"$set": {"status": "connected"}})
+    with pytest.raises(monitor.HTTPException):
+        await monitor._binding(db, "owner-a")
 
 
 def capture(identity, event="order.created", **overrides):
@@ -458,3 +480,82 @@ async def test_real_mongo_original_first_last_rules_include_missing_timestamps(m
     assert result["order.updated"]["last_received_at"] is None
     assert result["order.updated"]["first_received_at"] == AT-timedelta(days=3)
     assert monitor._extract_order_number(result["order.updated"]["last_payload"]) == "synthetic-last-absent"
+
+
+async def get_payment_diagnostics(db, actor=None, order="123456"):
+    async with AsyncClient(transport=ASGITransport(app=app_for(db, actor)),
+                           base_url="http://isolated.test") as client:
+        return await client.get("/salla/payment-capture-diagnostics",
+                                params={"order_number": order, "user_id": "owner-b"})
+
+
+@pytest.mark.asyncio
+async def test_payment_diagnostics_duplicate_store_owner_and_safe_exact_inbox(monkeypatch):
+    db = AsyncMongoMockClient(tz_aware=True).db
+    await db.salla_integrations.insert_many([
+        {"user_id": "owner-a", "store_id": "1234", "status": "connected",
+         "access_token_encrypted": PRIVATE},
+        {"user_id": "owner-b", "store_id": 1234, "status": "connected",
+         "access_token_encrypted": PRIVATE},
+    ])
+    collection = db["salla_payment_update_inbox"]
+    await collection.insert_many([
+        {"user_id": "owner-a", "order_number": "123456", "state": "pending",
+         "event": {"event": "order.created", "data": {"customer": PRIVATE}},
+         "attempts": 4, "claim": PRIVATE,
+         "operational_prospective_hold": {"reason": "prospective_source_identity_ambiguous"}},
+        {"user_id": "owner-b", "order_number": "123456", "state": "pending",
+         "attempts": 999, "event": {"data": PRIVATE}},
+        {"user_id": "owner-a", "order_number": "999999", "state": "done",
+         "attempts": 999},
+    ])
+    for key in ("OPERATIONAL_PAYMENT_PROSPECTIVE_DIRECT_ENABLED",
+                "OPERATIONAL_PAYMENT_DIRECT_POST_ENABLED",
+                "OPERATIONAL_PAYMENT_EVIDENCE_CAPTURE_ENABLED"):
+        monkeypatch.setenv(key, "1")
+    monkeypatch.setenv("OPERATIONAL_PAYMENT_PROSPECTIVE_DIRECT_FROM",
+                       "2026-12-03T01:00:00+03:00")
+
+    async def no_write(*args, **kwargs):
+        pytest.fail("diagnostics attempted a write")
+
+    for method in ("create_index", "insert_one", "insert_many", "update_one",
+                   "update_many", "delete_one", "delete_many", "find_one_and_update"):
+        monkeypatch.setattr(AsyncMongoMockCollection, method, no_write)
+    r = await get_payment_diagnostics(db)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["binding"] == {"owner_matches_capped": 1, "store_matches_capped": 2,
+                            "same_binding": False, "code": "store_binding_missing_or_ambiguous"}
+    assert all(d["activation"]["enabled"].values())
+    assert d["activation"]["cutoff_utc"] == "2026-12-02T22:00:00+00:00"
+    assert len(d["payment_inbox"]["rows"]) == 1
+    assert d["payment_inbox"]["rows"][0]["hold_reason"] == "prospective_source_identity_ambiguous"
+    assert d["payment_inbox"]["rows"][0]["attempts"] == 4
+    assert d["posting_verified"] is False
+    assert PRIVATE not in r.text and "owner-b" not in r.text and "999999" not in r.text
+
+
+@pytest.mark.asyncio
+async def test_payment_diagnostics_denies_employee_before_read_and_rejects_bad_order():
+    class NoRead:
+        def __getattr__(self, name):
+            pytest.fail("unauthorized or invalid diagnostic reached database")
+
+    assert (await get_payment_diagnostics(NoRead(), {"id": "staff", "role": "employee"})).status_code == 403
+    assert (await get_payment_diagnostics(NoRead(), order="not-an-order")).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_payment_diagnostics_index_failure_is_unknown(monitor_db):
+    db = monitor_db
+    await db["salla_payment_update_inbox"].create_index(
+        [("user_id", 1), ("state", 1), ("order_number", 1)])
+    r = await get_payment_diagnostics(db)
+    assert r.status_code == 200
+    assert r.json()["binding"]["same_binding"] is True
+    assert r.json()["payment_inbox"] == {"rows": [], "truncated": False}
+    await db["salla_payment_update_inbox"].drop_index("user_id_1_state_1_order_number_1")
+    r = await get_payment_diagnostics(db)
+    assert r.status_code == 503
+    assert r.json()["detail"]["status"] == "unknown"

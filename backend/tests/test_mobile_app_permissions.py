@@ -147,3 +147,17 @@ def test_supplier_receiving_translates_actions_only_for_signed_mobile_session(mo
     assert "supplier_receiving.service.add" in mobile["permissions"]
     assert "supplier_receiving.product_price.edit" not in mobile["permissions"]
     assert web["permissions"] == []
+
+
+def test_courier_permission_catalog_preparation_group_and_manager_inheritance():
+    from mobile_app_permissions import mobile_app_permission_catalog, MOBILE_APP_MANAGER, OPERATIONAL_APP_PERMISSIONS
+    groups = mobile_app_permission_catalog()
+    rows = [(group["key"], item) for group in groups for item in group["permissions"] if item["key"] == "app.page.couriers"]
+    assert rows == [("preparation", {"key": "app.page.couriers", "label": "تواصيل مناديب المتجر (إدارة الموصلين)", "kind": "page"})]
+    manager = effective_mobile_app_permissions({"permissions": [MOBILE_APP_MANAGER]})
+    assert "app.page.couriers" in manager
+    assert not set(manager).intersection(OPERATIONAL_APP_PERMISSIONS)
+    assert effective_mobile_app_permissions({"permissions": ["app.page.carrier_handoff"]}) == ["app.page.carrier_handoff"]
+    assert effective_mobile_app_permissions({"permissions": ["app.page.couriers"]}) == ["app.page.couriers"]
+    assert effective_mobile_app_permissions({"enabled": False, "permissions": [MOBILE_APP_MANAGER]}) == []
+    assert validate_mobile_app_permissions(["app.page.couriers"]) == ["app.page.couriers"]

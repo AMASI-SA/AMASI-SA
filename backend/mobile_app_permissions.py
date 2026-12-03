@@ -54,7 +54,8 @@ MOBILE_APP_PERMISSION_GROUPS = [
             {"key": "app.page.my_products", "label": "إدارة منتجاتي", "kind": "page"},
             {"key": "app.page.preparation_receiving", "label": "الاستلام من الموظف", "kind": "page"},
             {"key": "app.page.assembly_shipping", "label": "التجميع والعنونة", "kind": "page"},
-            {"key": "app.page.carrier_handoff", "label": "استلام موظف التسليم", "kind": "page"},
+            {"key": "app.page.carrier_handoff", "label": "شحن شركات الشحن", "kind": "page"},
+            {"key": "app.page.couriers", "label": "تواصيل مناديب المتجر (إدارة الموصلين)", "kind": "page"},
         ],
     },
     {
@@ -65,7 +66,6 @@ MOBILE_APP_PERMISSION_GROUPS = [
             {"key": "app.page.orders", "label": "الطلبات", "kind": "page"},
             {"key": "app.page.categories", "label": "التصنيف", "kind": "page"},
             {"key": "app.page.suppliers", "label": "إدارة الموردين", "kind": "page"},
-            {"key": "app.page.couriers", "label": "إدارة الموصلين", "kind": "page"},
             {"key": "app.page.employees", "label": "إدارة الموظفين", "kind": "page"},
             {"key": "app.page.operations_monitoring", "label": "مراقبة العمليات", "kind": "page"},
             {"key": "app.action.orders.track", "label": "البحث الشامل وتتبع الطلبات", "kind": "action"},

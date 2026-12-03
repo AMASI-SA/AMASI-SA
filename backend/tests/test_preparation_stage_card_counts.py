@@ -65,84 +65,117 @@ async def test_waiting_matches_exact_eligibility_and_no_product_hydration(monkey
     assert await cards._waiting_ids(DB(), "owner", "e") == {"p1"}
 
 
-@pytest.mark.asyncio
-async def test_received_excludes_ready_without_receipt_and_is_scoped(monkeypatch):
-    class Cursor:
-        def batch_size(self, size):
-            assert size == cards.CHUNK
-            return self
-        def __init__(self):
-            self.called = False
-        async def to_list(self, size):
-            if self.called:
-                return []
-            self.called = True
-            return [{"piece_id": "received", "status": "received", "branch_handoff_at": ""},
-                    {"piece_id": "ready", "status": "ready_for_receipt"},
-                    {"piece_id": "received", "status": "received"}]
-        async def close(self):
-            pass
-    class Pieces:
-        def find(self, query, projection):
-            assert query["user_id"] == "owner"
-            assert query["responsible_employee_id"] == "e"
-            assert query["experiment_archived_at"] == {"$in": [None, ""]}
-            assert "image_url" not in projection and "image_b64" not in projection
-            return Cursor()
-    class DB:
-        def __getitem__(self, name):
-            assert name == cards.PIECES
-            return Pieces()
-    monkeypatch.setattr(cards, "_supplier_receipt_awaiting_handoff",
-                        lambda row: row["piece_id"] == "received")
-    assert await cards._received_ids(DB(), "owner", "e") == {"received"}
+def test_received_stage_requires_committed_receipt_and_excludes_every_exit():
+    from preparation_received_stage import received_candidate
+    base = {"piece_id": "p", "order_number": "o", "status": "received",
+            "supplier_dispatch_status": "received", "received_at": "2026-11-27T10:00:00Z"}
+    assert received_candidate(base)
+    assert received_candidate({**base, "status": "in_progress", "supplier_dispatch_status": "partial_received",
+        "received_at": None, "supplier_receiving_history": [{"invoice_id": "invoice", "received_at": base["received_at"]}]})
+    for change in (
+        {"received_at": None}, {"assembly_status": "ready"}, {"assembly_ready_at": "date"},
+        {"preparation_receipt_status": "received"}, {"preparation_received_at": "date"},
+        {"status": "ready_for_assembly"}, {"status": "cancelled"}, {"status": "shipped"},
+        {"branch_handoff_at": "date"}, {"branch_handoff_status": "received_by_branch"},
+        {"preparation_employee_custody_status": "handed_to_branch"}, {"virtual_kind": "operational"},
+        {"assignment_status": "unassigned_after_rejection"}, {"experiment_archived_at": "date"},
+    ):
+        assert not received_candidate({**base, **change}), change
 
 
 @pytest.mark.asyncio
-async def test_actual_mongo_received_badge_equals_piece_grain_received_details():
-    """One tenant/employee returns exactly the same piece IDs as the native detail."""
+async def test_actual_mongo_received_badge_matches_both_workspace_paths_without_history_mutation(monkeypatch):
     import os
     from uuid import uuid4
     from motor.motor_asyncio import AsyncIOMotorClient
-    from preparation_supplier_dispatch import _piece_products
+    import preparation_supplier_dispatch as dispatch
+    from preparation_received_stage import annotate_received_stage, received_candidate
 
     uri = os.environ.get("TEST_PROGRESS_MONGO_URI")
     if not uri:
         pytest.skip("No isolated test Mongo configured")
     client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=2000)
     db = client["stage_card_parity_" + uuid4().hex]
-    base = {"user_id": "merchant-1", "responsible_employee_id": "khaled",
-            "experiment_archived_at": None, "status": "processing",
-            "supplier_dispatch_status": "sent", "branch_handoff_at": None,
-            "order_number": "synthetic-order", "unit_index": 1}
+    owner, employee = "merchant-1", "khaled"
+    base = {"user_id": owner, "responsible_employee_id": employee,
+            "experiment_archived_at": None, "status": "received",
+            "supplier_dispatch_status": "received", "branch_handoff_at": None,
+            "received_at": "2026-11-27T10:00:00Z", "order_number": "1001",
+            "order_item_id": "item-1", "unit_index": 1, "product_name": "Synthetic"}
     variants = [
-        {"piece_id": "r1", "status": "received"},
-        {"piece_id": "r2", "supplier_dispatch_status": "partial_received",
-         "experiment_archived_at": ""},
-        {"piece_id": "sent"},
-        {"piece_id": "ready", "supplier_dispatch_status": "ready"},
-        {"piece_id": "handed", "status": "received",
-         "branch_handoff_at": "2026-11-27T10:00:00+03:00"},
-        {"piece_id": "cancelled", "status": "cancelled",
-         "supplier_dispatch_status": "received"},
-        {"piece_id": "archived", "status": "received",
-         "experiment_archived_at": "2026-11-26T10:00:00+03:00"},
-        {"piece_id": "foreign-employee", "responsible_employee_id": "other",
-         "status": "received"},
-        {"piece_id": "foreign-tenant", "user_id": "other", "status": "received"},
+        {"piece_id": "r1"},
+        {"piece_id": "r2", "status": "in_progress", "supplier_dispatch_status": "partial_received",
+         "received_at": None, "supplier_receiving_history": [{"invoice_id": "i2", "received_at": base["received_at"]}],
+         "experiment_archived_at": "", "order_number": "1002"},
+        {"piece_id": "no-proof", "received_at": None},
+        {"piece_id": "sent", "status": "assigned", "supplier_dispatch_status": "sent", "received_at": None},
+        {"piece_id": "ready", "assembly_status": "ready"},
+        {"piece_id": "ready-time", "assembly_ready_at": base["received_at"]},
+        {"piece_id": "handed", "branch_handoff_at": base["received_at"]},
+        {"piece_id": "branch-legacy", "preparation_receipt_status": "received"},
+        {"piece_id": "cancelled", "status": "cancelled"},
+        {"piece_id": "archived", "experiment_archived_at": base["received_at"]},
+        {"piece_id": "shipped-order", "order_number": "1003"},
+        {"piece_id": "completed-order", "order_number": "1004"},
+        {"piece_id": "cancelled-order", "order_number": "1005"},
+        {"piece_id": "unknown-order", "order_number": "1006"},
+        {"piece_id": "refunded-order", "order_number": "1007"},
+        {"piece_id": "local-completed", "order_number": "1008"},
+        {"piece_id": "unproved-source", "order_number": "1009"},
+        {"piece_id": "stale-root", "order_number": "1010"},
+        {"piece_id": "foreign-employee", "responsible_employee_id": "other"},
+        {"piece_id": "foreign-tenant", "user_id": "other"},
     ]
+    def source(number, status, provider=None):
+        return {"user_id": owner, "order_number": number, "order_status": status,
+                "raw_by_source": {"salla_direct": {"id": number, "reference_id": number,
+                    "status": {"slug": provider or status, "name": provider or status}}}}
     try:
-        await db[cards.PIECES].insert_many([{**base, **v} for v in variants])
-        counted = await cards._received_ids(db, "merchant-1", "khaled")
-        assert counted == {"r1", "r2"}
-        details = await db[cards.PIECES].find({
-            "user_id": "merchant-1", "responsible_employee_id": "khaled",
-            "experiment_archived_at": {"$in": [None, ""]},
-            "status": {"$ne": "cancelled"},
-        }, {"_id": 0}).to_list(20)
-        actual = {row["piece_id"] for row in _piece_products(details)
-                  if row["supplier_received_quantity"] > 0}
-        assert actual == counted
+        await db["unified_orders"].insert_many([
+            source("1001", "in_progress"), source("1002", "reviewed"),
+            source("1003", "delivering"), source("1004", "completed"),
+            source("1005", "cancelled"), source("1007", "refunded"),
+            source("1008", "in_progress"), source("1009", "unknown"),
+            source("1010", "in_progress", "completed"),
+            {**source("1006", "in_progress"), "user_id": "other"},
+        ])
+        await db["order_review_workflows"].insert_one(
+            {"user_id": owner, "order_number": "1008", "stage": "completed"})
+        # 105 legitimate receipt files: a previous 100-file detail cap must
+        # not make the current-stage list disagree with its exact count.
+        variants.extend({"piece_id": "extra-" + str(i), "order_number": "1001"} for i in range(103))
+        await db[cards.PIECES].insert_many([{**base, **v, "batch_id": "batch-" + v["piece_id"],
+            "file_number": "PF-" + v["piece_id"]} for v in variants])
+        before = await db[cards.PIECES].find({}).sort("piece_id", 1).to_list(None)
+        counted = await cards._received_ids(db, owner, employee)
+        expected = {"r1", "r2"} | {"extra-" + str(i) for i in range(103)}
+        assert counted == expected
+        # Exercise actual workspace projection; keep only the unrelated waiting
+        # order hydration outside this focused contract.
+        async def waiting(db, *, user_id, pieces):
+            return pieces
+        monkeypatch.setattr(dispatch, "annotate_waiting_pieces", waiting)
+        for surface in ("my_products", "monitoring"):
+            detail = await dispatch._employee_workspace(db, user_id=owner, employee_id=employee,
+                limit=100, piece_grain=True, received_only=True)
+            rows = [product for file in detail["files"] for product in file["products"]]
+            assert {row["piece_id"] for row in rows} == counted, surface
+            assert all(row["supplier_received_quantity"] == 1 for row in rows)
+            assert detail["summary"]["supplier_received_pieces_awaiting_handoff"] == len(rows) == 105
+            assert detail["summary"]["supplier_received_orders_awaiting_handoff"] == 2
+            assert detail["received_stage_contract_version"] == 1
+        raw = await db[cards.PIECES].find({"user_id": owner, "responsible_employee_id": employee},
+                                        {"_id": 0}).to_list(None)
+        annotated = await annotate_received_stage(db, owner, raw)
+        assert {row["piece_id"] for row in dispatch._piece_products(annotated)
+                if row["supplier_received_quantity"] > 0} == counted
+        assert await db[cards.PIECES].find({}).sort("piece_id", 1).to_list(None) == before
+        # Actual stage transition invalidates BOTH reads on the next request.
+        await db[cards.PIECES].update_one({"piece_id": "r1"}, {"$set": {"assembly_status": "ready"}})
+        assert await cards._received_ids(db, owner, employee) == expected - {"r1"}
+        await db["unified_orders"].update_one({"user_id": owner, "order_number": "1001"},
+            {"$set": {"order_status": "completed", "raw_by_source.salla_direct.status": "completed"}})
+        assert await cards._received_ids(db, owner, employee) == {"r2"}
     finally:
         await client.drop_database(db.name)
         client.close()
