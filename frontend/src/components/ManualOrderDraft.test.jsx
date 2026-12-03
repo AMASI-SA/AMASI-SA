@@ -1,10 +1,34 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, manualRecoveryKey, visibleOption } from "./ManualOrderDraft";
+import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, manualRecoveryKey, newManualIntent, visibleOption } from "./ManualOrderDraft";
 import api from "../lib/api";
 
 jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
 global.IS_REACT_ACT_ENVIRONMENT = true;
+
+// Older jsdom does not expose Web Crypto. Supply deterministic bytes ONLY in
+// this synthetic test environment; production uses the browser CSPRNG.
+const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, "crypto");
+beforeEach(() => {
+    Object.defineProperty(globalThis, "crypto", {
+        configurable: true, value: {
+            getRandomValues: bytes => {
+                bytes.forEach((_, index) => { bytes[index] = index + 1; });
+                return bytes;
+            },
+        },
+    });
+});
+afterEach(() => {
+    if (originalCrypto) Object.defineProperty(globalThis, "crypto", originalCrypto);
+    else delete globalThis.crypto;
+});
+
+test("secure manual attempt generation fails closed without a CSPRNG", () => {
+    expect(() => newManualIntent(null)).toThrow("secure_manual_intent_unavailable");
+    expect(() => newManualIntent({})).toThrow("secure_manual_intent_unavailable");
+    expect(newManualIntent()).toBe("manual-0102030405060708090a0b0c0d0e0f10");
+});
 
 test("only selected active options become canonical per-product values, with exact private text", () => {
     const opt = { option_id: 2, visibility: "on_condition", visibility_condition_type: "=", visibility_condition_option: 1, visibility_condition_value: 11 };
@@ -210,7 +234,10 @@ test.each([[true, false], [false, false], [true, true]])("five-step wizard carri
 
         if (pilot) {
             await click("تجهيز الطلب للإنشاء");
-            const sentPrepare = api.post.mock.calls.find(([path]) => path === base + "/prepare")[1];
+            expect(host.querySelector("[role='alert']")).toBeNull();
+            const prepareCall = api.post.mock.calls.find(([path]) => path === base + "/prepare");
+            expect(prepareCall).toBeDefined();
+            const sentPrepare = prepareCall[1];
             expect(sentPrepare.intent_id).toMatch(/^manual-[0-9a-f]{32}$/);
             expect(sentPrepare.order.courier_id).toBe(6002);
             expect(sentPrepare.order.ship_to.geo_coordinates).toEqual({ lat: 24.7, lng: 46.7 });

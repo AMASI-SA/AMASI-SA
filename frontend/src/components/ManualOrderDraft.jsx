@@ -94,9 +94,14 @@ function recoverySnapshot(key) {
     }
 }
 
-function newManualIntent() {
+export function newManualIntent(source = globalThis.crypto) {
+    // Require browser CSPRNG. Never substitute Math.random, a timestamp,
+    // or a reused ID when secure randomness is unavailable.
+    if (!source || typeof source.getRandomValues !== "function") {
+        throw new Error("secure_manual_intent_unavailable");
+    }
     const bytes = new Uint8Array(16);
-    globalThis.crypto.getRandomValues(bytes);
+    source.getRandomValues(bytes);
     return "manual-" + Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
 }
 
@@ -235,7 +240,9 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         } catch (err) {
             if (!controller.signal.aborted) {
                 const code = err?.response?.data?.detail?.code;
-                setError(uncertainMessage || ERROR[code] || "تعذر إكمال الفحص. لم يُرسل طلب من هذه المعاينة.");
+                setError(uncertainMessage || ERROR[code] || (err?.message === "secure_manual_intent_unavailable" ?
+                    "المتصفح لا يدعم توليد معرّف آمن للطلب. استخدم متصفحًا حديثًا عبر اتصال HTTPS." :
+                    "تعذر إكمال الفحص. لم يُرسل طلب من هذه المعاينة."));
             }
         } finally {
             if (active.current === controller) {
