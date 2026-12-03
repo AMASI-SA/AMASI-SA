@@ -25,7 +25,7 @@ trap 'if [ -n "${WORKTREE:-}" ] && [ -d "$WORKTREE" ]; then git -C "$ROOT" workt
 check_ci() {
   local kind="$1" repo="$2" pr="$3" head="$4" base="$5"
   gh api "repos/$repo/pulls/$pr" > "$TMP/$kind-pr.json"
-  gh api --paginate --slurp "repos/$repo/actions/runs?head_sha=$head&event=pull_request&per_page=100" > "$TMP/$kind-runs.json"
+  gh api --paginate "repos/$repo/actions/runs?head_sha=$head&event=pull_request&per_page=100" > "$TMP/$kind-runs.json"
   python3 -B - "$kind" "$head" "$base" "$TMP" <<'PY'
 import json, pathlib, sys
 kind, head, base, tmp = sys.argv[1:]
@@ -39,7 +39,34 @@ mobile={325318950,388021367,394620937,404918591,406172742,406215044,410833970,41
 conditional={397261534,417877971,418439017} if kind=='mobile' else set()
 required=server if kind=='server' else mobile
 latest={}
-for page in json.loads((p/f'{kind}-runs.json').read_bytes()):
+# Old gh versions emit consecutive JSON objects instead of a slurped array.
+# Decode every complete page, including adjacent objects with no newline.
+def pages(raw):
+    decoder=json.JSONDecoder()
+    pos=0
+    result=[]
+    while True:
+        while pos < len(raw) and raw[pos].isspace(): pos+=1
+        if pos==len(raw): break
+        page,pos=decoder.raw_decode(raw,pos)
+        assert isinstance(page,dict) and isinstance(page.get('workflow_runs'),list), 'STOP: invalid workflow page'
+        result.append(page)
+    assert result, 'STOP: empty workflow response'
+    total=result[0]['total_count']
+    assert isinstance(total,int) and total>=0 and all(page['total_count']==total for page in result), 'STOP: workflow count changed during pagination'
+    rows=[run for page in result for run in page['workflow_runs']]
+    assert len(rows)==total and len({run['id'] for run in rows})==total, 'STOP: incomplete or duplicate workflow pages'
+    return result
+# Regression checks for both possible gh separators and malformed/truncated input.
+sample1={'total_count':2,'workflow_runs':[{'id':1}]}
+sample2={'total_count':2,'workflow_runs':[{'id':2}]}
+for sep in ('','\n','\r\n'):
+    assert pages(json.dumps(sample1)+sep+json.dumps(sample2))==[sample1,sample2]
+for invalid in (json.dumps(sample1),json.dumps(sample1)+json.dumps(sample1),'',json.dumps(sample1)+'{'):
+    try: pages(invalid)
+    except (AssertionError,ValueError): pass
+    else: raise AssertionError('STOP: workflow pagination parser accepted invalid input')
+for page in pages((p/f'{kind}-runs.json').read_text(encoding='utf-8')):
     for run in page['workflow_runs']:
         if run['head_sha']!=head: continue
         key=run['workflow_id']; order=(run['id'],run.get('run_attempt',1))
