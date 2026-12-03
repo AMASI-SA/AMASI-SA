@@ -50,6 +50,7 @@ MESSAGES = {
     'statement_existing_proof_changed': 'تغير السجل الذي استندت إليه المطابقة السابقة؛ أعد مراجعة العملية الأصلية.',
     'statement_fee_coverage_incomplete': 'الأثر المالي محفوظ، لكن ربط العمولة بأصل التحصيل والاسترجاع غير مكتمل؛ يلزم استكمال المراجعة دون قيد إضافي.',
     'statement_matched': 'طابق الكشف العملية المحفوظة؛ لن تُنشأ دفعة أو عملية استرجاع أخرى.',
+    'statement_sar_fee_matched': 'طابق مبلغ التحصيل بالريال دليل التحويل المحفوظ للطلب. يمكن اعتماد عمولة الكشف بالريال مع بقاء أصل الدفعة بعملته الأصلية.',
     'statement_confirmed': 'سبق اعتماد هذه العملية؛ لن تُكرر العمولة أو الحركة المالية.',
     'statement_missing_refund_ready': 'الكشف يثبت استرجاعًا منفذًا غير محتسب. بعد تأكيد عدم تسجيله سابقًا سيخفض أصل ذمة المنصة فقط، دون تحويل بنكي أو إرجاع مخزون.',
     'statement_missing_capture_ready': 'إثبات التحصيل الأصلي محفوظ ولم يحتسب في الذمة. بعد التأكيد سيضاف أصل التحصيل للمنصة دون تسجيل إيداع بنكي.',
@@ -822,13 +823,15 @@ def guard_statement_refund_sources(state, sources):
                 'scope': 'provider_payment', 'message': MESSAGES['statement_native_alias_review']})
 
 
-def _event(state, document, row, candidate, oid, confirmation):
-    native = row['native_currency']
+def _event(state, document, row, candidate, oid, confirmation, *, sar_settlement=None):
+    native = candidate['currency'] if sar_settlement is not None else row['native_currency']
     key = digest([state['owner_id'], row['provider'], native, KINDS[row['event_type']], candidate['effect_id']])
     event_day = row.get('event_date') or candidate.get('event_date')
     return {'event_key': key, 'provider': row['provider'], 'order_id': oid,
         'native_currency': native, 'kind': KINDS[row['event_type']],
-        'principal_amount': row['principal_amount'], 'fee_net': row['fee_net'],
+        'principal_amount': candidate['amount'] if sar_settlement is not None else row['principal_amount'],
+        **({'sar_settlement': deepcopy(sar_settlement)} if sar_settlement is not None else {}),
+        'fee_net': row['fee_net'],
         'fee_vat': row['fee_vat'], 'fee_total': row['fee_total'],
         'event_date': event_day, 'date_precision': 'day' if event_day else 'snapshot_interval',
         'covered_event': {'kind': candidate['kind'], 'id': candidate['id'], 'fingerprint': candidate['fingerprint'],
@@ -843,7 +846,7 @@ def _event(state, document, row, candidate, oid, confirmation):
 
 def _event_terms(event):
     return {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
-        'principal_amount', 'fee_net', 'fee_vat', 'fee_total')}
+        'principal_amount', 'fee_net', 'fee_vat', 'fee_total', 'sar_settlement')}
 
 
 def _action(row, code):
@@ -901,7 +904,16 @@ def _review(state, document, actor, external=None):
         providers = {payment.get('provider')}
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
-        if source['provider'] not in providers or source['native_currency'] != order.get('currency'):
+        different_currency = source['native_currency'] != order.get('currency')
+        sar_settlement = None
+        if (different_currency and kind == 'capture' and source['provider'] == 'salla'
+                and source['native_currency'] == 'SAR' and order.get('currency') in {'KWD', 'QAR'}):
+            basis = fee_context['sar_bases'].get('provider:' + oid)
+            if (basis and basis.get('currency') == order['currency'] and basis.get('provider') == 'salla'
+                    and basis.get('basis') in {'salla_order_fx', 'salla_list_paid'}
+                    and _amount(basis.get('sar_paid')) == amounts[0]):
+                sar_settlement = basis
+        if source['provider'] not in providers or (different_currency and sar_settlement is None):
             _action(row, 'statement_provider_or_currency_conflict'); continue
         proof = statement_proofs.get((oid, source['provider']))
         if proof and kind == 'capture':
@@ -924,12 +936,19 @@ def _review(state, document, actor, external=None):
         row['existing'] = [{key: item.get(key) for key in ('kind', 'id', 'amount', 'reference', 'financial_effect')}
                            for item in existing]
         if not existing:
-            row['status'] = 'missing'; offer_missing(source, row, oid); continue
-        equal = [item for item in existing if _amount(item['amount']) == amounts[0]
-                 and item.get('currency') == source['native_currency'] and item['financial_effect'] != 'evidence_only']
+            row['status'] = 'missing'
+            if sar_settlement is None:
+                offer_missing(source, row, oid)
+            else:
+                _action(row, 'statement_effect_missing')
+            continue
+        match_amount = _amount(sar_settlement['native_paid']) if sar_settlement is not None else amounts[0]
+        match_currency = order['currency'] if sar_settlement is not None else source['native_currency']
+        equal = [item for item in existing if _amount(item['amount']) == match_amount
+                 and item.get('currency') == match_currency and item['financial_effect'] != 'evidence_only']
         if not equal:
             row['status'] = 'different'
-            if any(item['financial_effect'] == 'evidence_only' for item in existing):
+            if sar_settlement is None and any(item['financial_effect'] == 'evidence_only' for item in existing):
                 offer_missing(source, row, oid)
             else:
                 _action(row, 'statement_amount_difference')
@@ -968,7 +987,8 @@ def _review(state, document, actor, external=None):
                 continue
         eligible = {}
         for item in equal:
-            event = _event(state, document, source, item, oid, 'exact_match' if auto and item == exact[0] else 'owner_approved')
+            event = _event(state, document, source, item, oid,
+                'exact_match' if auto and item == exact[0] else 'owner_approved', sar_settlement=sar_settlement)
             issue = statement_event_issue(state, event, context=fee_context)
             if issue is None:
                 eligible[item['id']] = event
@@ -995,7 +1015,8 @@ def _review(state, document, actor, external=None):
                 row.update(status='different', can_confirm=False, allowed_actions=[])
                 _action(row, 'statement_event_conflict')
         elif candidate is not None:
-            row['status'] = 'matched'; _action(row, 'statement_matched')
+            row['status'] = 'matched'
+            _action(row, 'statement_sar_fee_matched' if sar_settlement is not None else 'statement_matched')
         else:
             row['status'] = 'different'; _action(row, 'statement_identity_review')
     # Distinct source rows cannot each claim the same effect within one upload.
