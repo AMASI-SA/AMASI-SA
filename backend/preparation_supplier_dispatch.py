@@ -365,13 +365,9 @@ def _piece_selector_group_key(piece: dict[str, Any]) -> str:
 
 
 def _supplier_receipt_awaiting_handoff(piece: dict[str, Any]) -> bool:
-    """A supplier invoice records a physical receipt even if services remain."""
-    return (
-        _text(piece.get("supplier_dispatch_status")) in {
-            DISPATCH_STATUS_PARTIAL, DISPATCH_STATUS_RECEIVED,
-        }
-        or _text(piece.get("status")) == PIECE_STATUS_RECEIVED
-    ) and not _text(piece.get("branch_handoff_at"))
+    """Live custody only: current eligibility is supplied by the shared read policy."""
+    from preparation_received_stage import received_stage_eligible
+    return received_stage_eligible(piece)
 
 
 def plan_piece_selections(
@@ -1267,8 +1263,18 @@ async def _employee_workspace(
     batch_ids: list[str] | None = None,
     piece_ids: list[str] | None = None,
     dispatch_rows: list[dict[str, Any]] | None = None,
+    received_only: bool = False,
 ) -> dict[str, Any]:
-    scoped_read = batch_ids is not None
+    from preparation_received_stage import annotate_received_stage, received_ids, MAX_RECEIVED_DETAIL
+    if received_only:
+        # Select live receipt identities before loading product DTOs; do not
+        # silently truncate by the latest 100 historical files.
+        selected = await received_ids(db, user_id, employee_id)
+        if len(selected) > MAX_RECEIVED_DETAIL:
+            raise HTTPException(503, detail={"code": "supplier_received_detail_scope_too_large",
+                "message": "عدد القطع المؤهلة كبير جدًا؛ يلزم تحميل القائمة على صفحات."})
+        piece_ids = sorted(selected)
+    scoped_read = batch_ids is not None or received_only
     pieces = await db[PIECES].find(
         {
             "user_id": user_id,
@@ -1282,6 +1288,14 @@ async def _employee_workspace(
         {"_id": 0, "user_id": 0, "image_b64": 0},
     ).sort("updated_at", -1).limit(50000).to_list(50000)
     pieces = await annotate_waiting_pieces(db, user_id=user_id, pieces=pieces)
+    pieces = await annotate_received_stage(db, user_id, pieces)
+    if received_only:
+        pieces = [piece for piece in pieces if _supplier_receipt_awaiting_handoff(piece)]
+        # The count is per physical piece ID, never product quantity.
+        unique = {}
+        for piece in pieces:
+            unique.setdefault(piece["piece_id"], piece)
+        pieces = list(unique.values())
     batch_ids = sorted({
         _text(row.get("batch_id")) for row in pieces if _text(row.get("batch_id"))
     })
@@ -1348,6 +1362,11 @@ async def _employee_workspace(
         reverse=True,
     )
     summary = employee_workspace_summary(files, pieces)
+    if received_only:
+        # No history file cap on an already bounded live-only read.
+        return {"employee_id": employee_id, "summary": summary, "files": files,
+                "supplier_accounts": [], "suppliers": [],
+                "received_stage_contract_version": 1}
     files = files[:limit]
 
     supplier_rows: dict[str, dict[str, Any]] = {}
@@ -1931,6 +1950,7 @@ def make_preparation_supplier_dispatch_router(
     async def workspace(
         limit: int = Query(100, ge=1, le=200),
         grain: str = Query("product", pattern="^(product|piece)$"),
+        received_only: bool = False,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
         worker = await _require_preparation_worker(
@@ -1944,7 +1964,8 @@ def make_preparation_supplier_dispatch_router(
             user_id=_merchant_user_id(worker),
             employee_id=_actor_id(worker),
             limit=limit,
-            piece_grain=grain == "piece",
+            piece_grain=grain == "piece" or received_only,
+            received_only=received_only,
         )
         return {
             "ok": True,

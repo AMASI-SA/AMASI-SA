@@ -152,6 +152,7 @@ def make_mobile_employee_monitoring_workspace_router(
     @router.get("/preparation/{employee_id}/workspace")
     async def employee_workspace(
         employee_id: str,
+        received_only: bool = False,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
         owner_id = await _monitoring_owner_scope(db, user)
@@ -172,6 +173,7 @@ def make_mobile_employee_monitoring_workspace_router(
             employee_id=monitored_work_account_id(employee),
             limit=100,
             piece_grain=True,
+            received_only=received_only,
         )
         return {
             "ok": True,

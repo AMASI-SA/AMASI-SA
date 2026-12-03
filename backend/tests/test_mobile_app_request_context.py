@@ -193,3 +193,32 @@ def test_staff_edit_flow_preserves_actor_and_is_not_a_driver_surface(action):
     assert result["id"] == "staff-1"
     with pytest.raises(HTTPException):
         asyncio.run(mobile_app_request_user(DB(), store_driver(), path=path, method="POST"))
+
+
+@pytest.mark.parametrize("path,method", [
+    ("/api/store-delivery/drivers", "GET"),
+    ("/api/store-delivery/drivers/d/account/password", "PUT"),
+    ("/api/store-delivery/assignments/waiting", "GET"),
+    ("/api/store-delivery/assignments/report", "GET"),
+    ("/api/store-delivery/handover/sessions", "POST"),
+    ("/api/store-delivery/settlements/accounts", "GET"),
+    ("/api/store-delivery/payment-review/pending", "GET"),
+])
+def test_courier_management_requires_its_own_grant_or_manager(path, method):
+    db = DB()
+    access = db.cols["mezan_mobile_app_access_v1"].rows[0]
+    access["permissions"] = ["app.page.carrier_handoff"]
+    with pytest.raises(HTTPException) as denied:
+        asyncio.run(mobile_app_request_user(db, staff(), path=path, method=method))
+    assert denied.value.status_code == 403
+    assert denied.value.detail["required_any"] == ["app.page.couriers"]
+    for grant in ("app.page.couriers", "app.role.manager"):
+        access["permissions"] = [grant]
+        result = asyncio.run(mobile_app_request_user(db, staff(), path=path, method=method))
+        assert result["_mobile_actor_id"] == "staff-1"
+        assert "app.page.couriers" in result["_mobile_app_permissions"]
+        if grant == "app.page.couriers":
+            assert "app.action.couriers.payment_review" not in result["_mobile_app_permissions"]
+    access["enabled"] = False
+    with pytest.raises(HTTPException):
+        asyncio.run(mobile_app_request_user(db, staff(), path=path, method=method))
