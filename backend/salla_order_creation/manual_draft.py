@@ -6,12 +6,13 @@ import asyncio
 import json
 from datetime import datetime, timezone
 
-from fastapi import Depends, HTTPException, Query, Request, Response
+from fastapi import BackgroundTasks, Depends, HTTPException, Query, Request, Response
 
 from .catalog_validation import CartUnverified, validate_catalog_products
+from .city_catalog import claim_city_catalog_refresh, refresh_city_catalog
 from .http_limits import BodyTooLarge, read_bounded_action_body
 from .order_options import (
-    MANUAL_COUNTRY_CODES, MANUAL_LOCATION_MAX_ID, OrderOptionsDenied,
+    MANUAL_COUNTRY_CODES, MANUAL_LOCATION_MAX_ID, DestinationPaginationDenied, OrderOptionsDenied,
     read_manual_country_choices, read_manual_city_choices,
     read_manual_district_choices, resolve_selected_destination,
 )
@@ -57,7 +58,15 @@ async def _source(awaitable, *, timeout=_TIMEOUT):
         return await asyncio.wait_for(awaitable, timeout=timeout)
     except asyncio.TimeoutError:
         raise _fail(504, "manual_source_timeout") from None
-    except (SourceUnavailable, OrderOptionsDenied):
+    except DestinationPaginationDenied as exc:
+        if exc.diagnostic["endpoint"] == "cities" and exc.diagnostic["reason"] == "page_limit":
+            raise _fail(409, "salla_city_catalog_refresh_required") from None
+        raise _fail(409, "manual_source_unavailable") from None
+    except OrderOptionsDenied as exc:
+        code = ("salla_city_catalog_refresh_required" if str(exc) == "salla_destination_city_catalog_stale"
+                else "manual_source_unavailable")
+        raise _fail(409, code) from None
+    except SourceUnavailable:
         raise _fail(409, "manual_source_unavailable") from None
     except CartUnverified:
         raise _fail(409, "manual_cart_unverified") from None
@@ -116,6 +125,23 @@ def mount_manual_draft_routes(router, db, current_user):
         items = await _source(read_manual_country_choices(db, owner_id), timeout=_LOCATION_TIMEOUT)
         response.headers.update(_HEADERS)
         return {"items": items, "source": "salla_metadata"}
+
+    @router.post("/manual-draft/cities/refresh", status_code=202)
+    async def refresh_cities(response: Response, background: BackgroundTasks,
+                             country_code: str = Query(min_length=2, max_length=2),
+                             country_id: int = Query(ge=1, le=MANUAL_LOCATION_MAX_ID),
+                             user: dict = Depends(current_user)):
+        owner_id = _owner(user)
+        if country_code not in MANUAL_COUNTRY_CODES:
+            raise _fail(400, "invalid_manual_destination")
+        countries = await _source(read_manual_country_choices(db, owner_id), timeout=_LOCATION_TIMEOUT)
+        if not any(row["code"] == country_code and row["id"] == country_id for row in countries):
+            raise _fail(409, "salla_destination_country_ambiguous")
+        token = await _source(claim_city_catalog_refresh(db, owner_id, country_code))
+        if token is not None:
+            background.add_task(refresh_city_catalog, db, owner_id, country_code, country_id, token)
+        response.headers.update(_HEADERS)
+        return {"state": "refresh_started" if token else "refresh_in_progress"}
 
     @router.get("/manual-draft/cities")
     async def cities(response: Response, country_code: str = Query(min_length=2, max_length=2),

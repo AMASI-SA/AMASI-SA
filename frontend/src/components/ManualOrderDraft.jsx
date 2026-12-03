@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import api from "../lib/api";
 
 const BASE = "/orders-v2/assisted-salla/manual-draft";
@@ -208,12 +208,79 @@ function chosenLabel(line, option) {
     return selected.map(id => (option.values || []).find(v => String(v.value_id) === id)?.name || "غير متحقق").join("، ");
 }
 
+function LocationCombobox({ label, placeholder, items, selected, disabled, required, onSelect }) {
+    const [filter, setFilter] = useState("");
+    const [open, setOpen] = useState(false);
+    const [index, setIndex] = useState(-1);
+    const listId = useId();
+    const query = filter.trim().normalize("NFKC").toLowerCase();
+    const matches = (items || []).filter(item =>
+        !query || item.name.normalize("NFKC").toLowerCase().includes(query)).slice(0, 100);
+    const expanded = open && !disabled;
+    const active = expanded ? matches[index] : null;
+    const activeId = active ? listId + "-" + active.id : undefined;
+    useEffect(() => {
+        if (activeId) document.getElementById(activeId)?.scrollIntoView?.({ block: "nearest" });
+    }, [activeId]);
+
+    function close() {
+        setOpen(false);
+        setIndex(-1);
+    }
+    function pick(item) {
+        close();
+        setFilter("");
+        onSelect(item);
+    }
+    function onKeyDown(event) {
+        if (event.key === "Escape" && expanded) {
+            event.preventDefault();
+            close();
+        } else if (["ArrowDown", "ArrowUp"].includes(event.key) && matches.length) {
+            event.preventDefault();
+            setOpen(true);
+            setIndex(current => event.key === "ArrowDown"
+                ? (current + 1) % matches.length
+                : (current > 0 ? current - 1 : matches.length - 1));
+        } else if (event.key === "Enter" && expanded && (active || matches.length === 1)) {
+            event.preventDefault();
+            pick(active || matches[0]);
+        }
+    }
+
+    return <div className="relative">
+        <label className="block space-y-1"><span className="text-sm font-bold">{label}{required ? " *" : ""}</span>
+            <input className={CONTROL} type="text" role="combobox" aria-autocomplete="list"
+                aria-expanded={expanded} aria-controls={expanded ? listId : undefined}
+                aria-required={required} aria-activedescendant={activeId} autoComplete="off"
+                placeholder={placeholder} value={selected?.name ?? filter} disabled={disabled}
+                onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onBlur={close}
+                onChange={e => {
+                    setFilter(e.target.value);
+                    setOpen(true);
+                    setIndex(-1);
+                    if (selected) onSelect(null);
+                }} onKeyDown={onKeyDown} />
+        </label>
+        {expanded && <div className="absolute inset-x-0 z-10 mt-1 rounded-lg border border-slate-200 bg-white shadow-lg">
+            <ul id={listId} role="listbox" aria-label={label} className="max-h-60 overflow-y-auto">
+                {matches.map((item, itemIndex) => <li key={item.id} id={listId + "-" + item.id}
+                    role="option" aria-selected={item.id === selected?.id}
+                    className={"cursor-pointer px-3 py-2 hover:bg-slate-100 " + (itemIndex === index ? "bg-slate-100" : "")}
+                    onMouseDown={e => e.preventDefault()} onClick={() => pick(item)}>{item.name}</li>)}
+            </ul>
+            {!matches.length && <p role="status" className="px-3 py-2 text-sm text-slate-600">لا توجد نتائج مطابقة</p>}
+        </div>}
+    </div>;
+}
+
 export default function ManualOrderDraft({ onClose, ownerId }) {
     const [step, setStep] = useState(0);
     const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
     const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", ...EMPTY_ADDRESS_DETAILS });
     const [countries, setCountries] = useState(null);
     const [cities, setCities] = useState(null);
+    const [cityCatalogState, setCityCatalogState] = useState("");
     const [districts, setDistricts] = useState(null);
     const [destination, setDestination] = useState(null);
     const [checkout, setCheckout] = useState(null);
@@ -314,42 +381,72 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     function loadCities(country) {
         if (!country) return;
         return run(async config => {
-            const { data } = await api.get(BASE + "/cities", {
-                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id },
-            });
+            let data;
+            try {
+                ({ data } = await api.get(BASE + "/cities", {
+                    ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id },
+                }));
+            } catch (err) {
+                if (err?.response?.data?.detail?.code !== "salla_city_catalog_refresh_required") throw err;
+                if (!config.signal.aborted) setCityCatalogState(old => old === "requested" ? old : "required");
+                return;
+            }
             if (data.country_code !== country.code) throw Error("country");
             const items = validateLocationItems(data, "country_id", country.id);
-            if (!config.signal.aborted) setCities(items);
+            if (!config.signal.aborted) {
+                setCities(items);
+                setCityCatalogState("");
+            }
+        });
+    }
+    function refreshCities(country) {
+        return run(async config => {
+            const { data } = await api.post(BASE + "/cities/refresh", null, {
+                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id },
+            });
+            if (!["refresh_started", "refresh_in_progress"].includes(data?.state)) throw Error("city refresh");
+            if (!config.signal.aborted) setCityCatalogState("requested");
         });
     }
     function chooseCountry(value) {
         const country = countries?.find(item => String(item.id) === value);
         setAddress(old => ({ ...old, country_id: country ? value : "", city_id: "", district_id: "",
             ...EMPTY_ADDRESS_DETAILS }));
-        setCities(null); setDistricts(null); invalidateDestination();
+        setCities(null);
+        setCityCatalogState(""); setDistricts(null); invalidateDestination();
         if (country) loadCities(country);
     }
     function loadDistricts(country, city) {
         if (!country || !city) return;
         return run(async config => {
-            const { data } = await api.get(BASE + "/districts", {
-                ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id, city_id: city.id },
-            });
+            let data;
+            try {
+                ({ data } = await api.get(BASE + "/districts", {
+                    ...config, ...LOCATION_CONFIG, params: { country_code: country.code, country_id: country.id, city_id: city.id },
+                }));
+            } catch (err) {
+                if (err?.response?.data?.detail?.code !== "salla_city_catalog_refresh_required") throw err;
+                if (!config.signal.aborted) {
+                    setCities(null);
+                    setAddress(old => ({ ...old, city_id: "", district_id: "" }));
+                    setCityCatalogState("required");
+                }
+                return;
+            }
             if (data.country_code !== country.code || data.country_id !== country.id) throw Error("district country");
             const items = validateLocationItems(data, "city_id", city.id);
             if (!config.signal.aborted) setDistricts(items);
         });
     }
-    function chooseCity(value) {
-        const city = cities?.find(item => String(item.id) === value);
-        setAddress(old => ({ ...old, city_id: city ? value : "", district_id: "",
-            ...EMPTY_ADDRESS_DETAILS }));
+    function chooseCity(city) {
+        const value = city ? String(city.id) : "";
+        if (value === address.city_id) return;
+        setAddress(old => ({ ...old, city_id: value, district_id: "", ...EMPTY_ADDRESS_DETAILS }));
         setDistricts(null); invalidateDestination();
         if (city) loadDistricts(countryChoice, city);
     }
-    function chooseDistrict(value) {
-        const district = districts?.find(item => String(item.id) === value);
-        setAddress(old => ({ ...old, district_id: district ? value : "", ...EMPTY_ADDRESS_DETAILS }));
+    function chooseDistrict(district) {
+        setAddress(old => ({ ...old, district_id: district ? String(district.id) : "", ...EMPTY_ADDRESS_DETAILS }));
         invalidateDestination();
     }
     function invalidateCart() { setProof(null); clearPreparation(); }
@@ -606,21 +703,24 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                             </select>
                             {countries === null && !busy && <button type="button" className={SECONDARY} onClick={loadCountries}>إعادة جلب الدول</button>}
                         </label>
-                        <label className="block space-y-1"><span className="text-sm font-bold">المدينة *</span>
-                            <select className={CONTROL} value={address.city_id} disabled={!countryChoice || cities === null} required onChange={e => chooseCity(e.target.value)}>
-                                <option value="">اختر المدينة</option>
-                                {(cities || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
-                            </select>
-                            {countryChoice && cities === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadCities(countryChoice)}>إعادة جلب المدن</button>}
-                        </label>
-                        <label className="block space-y-1"><span className="text-sm font-bold">الحي{districts?.length ? " *" : ""}</span>
-                            <select className={CONTROL} value={address.district_id} disabled={!cityChoice || districts === null || districts.length === 0}
-                                required={Boolean(districts?.length)} onChange={e => chooseDistrict(e.target.value)}>
-                                <option value="">{districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اختر الحي"}</option>
-                                {(districts || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
-                            </select>
+                        <div className="block space-y-1">
+                            <LocationCombobox key={String(countryChoice?.id) + ":" + (cities === null)}
+                                label="المدينة" placeholder="اكتب اسم المدينة" items={cities} selected={cityChoice}
+                                disabled={!countryChoice || cities === null || busy} required onSelect={chooseCity} />
+                            {cityCatalogState === "required" && <p className="text-sm text-slate-600">قائمة المدن كبيرة. حدّث فهرس سلة ثم أعد جلب المدن.</p>}
+                            {cityCatalogState === "requested" && <p role="status" className="text-sm text-slate-600">تحديث فهرس المدن قد يستغرق عدة دقائق.</p>}
+                            {countryChoice && cities === null && !busy && <>
+                                {cityCatalogState && <button type="button" className={SECONDARY} onClick={() => refreshCities(countryChoice)}>تحديث فهرس سلة</button>}
+                                <button type="button" className={SECONDARY} onClick={() => loadCities(countryChoice)}>إعادة جلب المدن</button>
+                            </>}
+                        </div>
+                        <div className="block space-y-1">
+                            <LocationCombobox key={String(cityChoice?.id)}
+                                label="الحي" placeholder={districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اكتب اسم الحي"}
+                                items={districts} selected={districtChoice} required={Boolean(districts?.length)}
+                                disabled={!cityChoice || !districts?.length || busy} onSelect={chooseDistrict} />
                             {cityChoice && districts === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadDistricts(countryChoice, cityChoice)}>إعادة جلب الأحياء</button>}
-                        </label>
+                        </div>
                         <Field label="الشارع *" maxLength={400} required value={address.address_line} onChange={v => updateAddress("address_line", v)} />
                         <Field label="رقم الشارع" maxLength={80} value={address.street_number} onChange={v => updateAddress("street_number", v)} />
                         <Field label="الدور / الوحدة (إن وجد)" value={address.block} onChange={v => updateAddress("block", v)} />
