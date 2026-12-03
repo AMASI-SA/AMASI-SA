@@ -57,11 +57,13 @@ import hashlib
 import hmac
 import logging
 import os
+import re
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
 from .service import (
+    SallaBindingConflict,
     DEFAULT_SCOPES,  # noqa: F401 — re-exported for diagnostic logs
     _expires_at,
     encrypt_token,
@@ -176,69 +178,23 @@ def resolve_strategy(headers) -> str:
 
 # ── Owner resolution ──────────────────────────────────────────────────
 async def resolve_owner_user_id(db) -> tuple[Optional[str], Optional[str]]:
-    """Return the Mezan user that owns the Salla Easy Mode installation.
-
-    The production tenant owner is selected explicitly by email first.
-    Falling back to the oldest owner is retained only for other
-    environments where the configured account does not exist.
-    """
-    target_email = (
-        os.environ.get("SALLA_OWNER_EMAIL")
-        or "amasi.jewelery@gmail.com"
-    ).strip().lower()
-
-    target = await db.users.find_one(
-        {"email": {"$regex": f"^{target_email}$", "$options": "i"}},
-        {"id": 1, "email": 1, "role": 1, "created_at": 1},
-    )
-    if target and target.get("id"):
-        log.info(
-            "easy_mode.target_owner_selected email=%s user_id=%s",
-            target.get("email"),
-            target.get("id"),
-        )
-        return target.get("id"), target.get("email")
-
-    log.error(
-        "easy_mode.target_owner_not_found target_email=%s; "
-        "falling back to earliest owner",
-        target_email,
-    )
-
-    # Fallback for non-production/test environments only.
-    cursor = (
-        db.users
-        .find({"role": "owner"}, {"id": 1, "email": 1, "created_at": 1})
-        .sort("created_at", 1)
-        .limit(5)
-    )
-    owners = await cursor.to_list(length=5)
-    if owners:
-        if len(owners) > 1:
-            log.warning(
-                "easy_mode.multiple_owners count=%d picked=%s emails=%s",
-                len(owners),
-                owners[0].get("email"),
-                [o.get("email") for o in owners],
-            )
-        first = owners[0]
-        return first.get("id"), first.get("email")
-
-    # 2) No owner → fall back to earliest user (so an Easy Mode install
-    #    on a fresh DB still has *somewhere* to land — we mark this with
-    #    a warning so it's diagnosable).
-    fallback = await db.users.find_one(
-        {}, {"id": 1, "email": 1, "created_at": 1},
-        sort=[("created_at", 1)],
-    )
-    if fallback:
-        log.warning(
-            "easy_mode.no_owner_using_first_user email=%s",
-            fallback.get("email"),
-        )
-        return fallback.get("id"), fallback.get("email")
-
-    return None, None
+    """Resolve only the explicitly configured, unique Easy Mode owner."""
+    target_email = (os.environ.get("SALLA_OWNER_EMAIL") or "").strip()
+    if not target_email:
+        return None, None
+    owners = await db.users.find(
+        {"email": {"$regex": f"^{re.escape(target_email)}$", "$options": "i"}},
+        {"id": 1, "email": 1, "role": 1, "is_owner": 1},
+    ).limit(2).to_list(length=2)
+    if len(owners) != 1:
+        return None, None
+    owner = owners[0]
+    if not (owner.get("role") == "owner" or owner.get("is_owner") is True):
+        return None, None
+    user_id = owner.get("id")
+    if not isinstance(user_id, str) or not user_id.strip():
+        return None, None
+    return user_id, owner["email"]
 
 
 # ── Event handlers ────────────────────────────────────────────────────
@@ -289,10 +245,7 @@ async def _handle_store_authorize(db, event_body: dict) -> dict:
     # Resolve which Mezan user owns this install.
     user_id, user_email = await resolve_owner_user_id(db)
     if not user_id:
-        log.error(
-            "easy_mode.no_user_for_install merchant=%s — no users in DB at all",
-            merchant_id,
-        )
+        log.error("easy_mode.configured_owner_unavailable")
         return {
             "ok": False,
             "stored": False,
@@ -305,7 +258,6 @@ async def _handle_store_authorize(db, event_body: dict) -> dict:
     current = await db.salla_integrations.find_one(
         {"user_id": user_id},
         {"_id": 0, "store_id": 1},
-        sort=[("updated_at", -1)],
     )
     current_store_id = normalize_store_id((current or {}).get("store_id"))
     if current_store_id and current_store_id != normalized_merchant_id:
@@ -351,7 +303,10 @@ async def _handle_store_authorize(db, event_body: dict) -> dict:
     if refresh:
         update["refresh_token_encrypted"] = encrypt_token(refresh)
 
-    await upsert_integration(db, user_id, update)
+    try:
+        await upsert_integration(db, user_id, update)
+    except SallaBindingConflict:
+        return {"ok": False, "stored": False, "reason": "merchant_binding_conflict"}
 
     log.info(
         "easy_mode.store_authorize merchant=%s → user_id=%s email=%s expires_in=%ss scope=%r",
