@@ -1,0 +1,27 @@
+{
+  "task_id": "MEZAN-GOOGLE-MCP-WRITE-001",
+  "status": "RELEASE_INTEGRATION_TESTED_NOT_PUBLISHED",
+  "branch": "codex/finance-mcp-release-20261204",
+  "base_sha": "d4d603aa08dcbe3b39e4faae81349b5b107f016c",
+  "scope": "Opt-in Google native draft, preview, execute, reconcile and proposal tools plus one explicit operator-configured owner binding",
+  "verification": {
+    "focused_tests": "205 combined Google/finance tests passed in 19.78s on refreshed production source",
+    "provider": "simulated",
+    "storage": "real disposable MongoDB 7.0.14 for native gateway and MCP write tests; mongomock for existing read tests",
+    "production_google_mutations": 0,
+    "github_mcp_security": "both jobs passed on 6ad6766f070ca408bf5364b6f66d5c692baf509f; run 47207614904",
+    "github_security_gate": "passed; run 47207615005",
+    "github_release_readiness": "passed; run 47207615213"
+  },
+  "pull_request": 2287,
+  "remaining": [
+    "Governed release on refreshed production base and all checks",
+    "Explicit owner read/write binding and runtime flag activation",
+    "Refresh current ChatGPT tool list and OAuth Google scopes",
+    "Live Google read acceptance and write readiness validation"
+  ],
+  "production_source_changed": false,
+  "auth0_activation": "Approved owner tenant claim correction deployed; base, Google read and Google write scope definitions registered. No client write grant, actor binding or runtime flag activation.",
+  "account_capability": "Current personal ChatGPT Mezan plugin installed. Authenticated health and system status returned production/read-only and database reachable. Google read/write tools not yet exposed or live-tested.",
+  "release_preparation": "Prior frozen Google source and intent remain unchanged; combined release candidate retains historical shipping changes. Fresh governed intent/rehearsal and inactive shared release guard required before publication."
+}
