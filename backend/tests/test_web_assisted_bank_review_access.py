@@ -16,6 +16,7 @@ from web_page_access import (
 PAGE = "intelligence.bank_review"
 BASE = "/api/orders-v2/assisted-salla"
 OWNER = "owner-merchant"
+RECEIPT_PATH = "/bank-review/manual-" + "a" * 32 + "/receipt"
 
 
 def staff(actor="staff", *, owner=OWNER, page=PAGE, permitted=True):
@@ -39,7 +40,9 @@ def test_bank_review_catalogue_exposes_one_read_only_nonfinancial_page():
     assert configured_page_modes(forged) == {}
 
 
-@pytest.mark.parametrize("path", [BASE + "/bank-review/worklist", BASE + "/bank-review/intent-0001"])
+@pytest.mark.parametrize("path", [
+    BASE + "/bank-review/worklist", BASE + "/bank-review/intent-0001", BASE + RECEIPT_PATH,
+])
 def test_exact_bank_gets_are_available_to_the_read_page_grant(path):
     enforce_web_catalog_access(staff(), path, "GET")
 
@@ -50,6 +53,8 @@ def test_exact_bank_gets_are_available_to_the_read_page_grant(path):
     ("PATCH", "/bank-review/intent-0001"),
     ("DELETE", "/bank-review/intent-0001"),
     ("GET", "/bank-review/intent-0001/private"),
+    ("GET", "/bank-review/intent-0001/receipt"),
+    ("POST", RECEIPT_PATH),
     ("GET", "/bank-review/intent-0001/confirm"),
     ("GET", "/intents/intent-0001"),
     ("POST", "/create-confirmed"),
@@ -142,6 +147,33 @@ async def test_actual_authenticated_staff_reads_only_after_both_page_and_bank_pe
                                  "bank_credit_confirmed": False, "fulfillment_eligible": False}
         assert reads == [("reference", OWNER), ("provider", OWNER), ("readback", OWNER)]
         assert await db.salla_ai_order_intents.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_manual_receipt_requires_both_read_grants_and_same_merchant(monkeypatch):
+    from salla_order_creation import manual_bank_receipt
+
+    db, client, reads = await client_for(monkeypatch)
+
+    async def read_attachment(database, *, owner_id, intent_id):
+        assert database is db
+        assert owner_id == OWNER
+        assert intent_id == "manual-" + "a" * 32
+        reads.append(("receipt", owner_id))
+        return "application/pdf", b"%PDF-synthetic"
+
+    monkeypatch.setattr(manual_bank_receipt, "read_manual_review_attachment", read_attachment)
+    async with client:
+        for user in ("no-permission", "no-page", "foreign", "foreign-legacy"):
+            denied = await client.get(BASE + RECEIPT_PATH, headers=actor(user))
+            assert denied.status_code == 403, denied.text
+        assert reads == []
+        allowed = await client.get(BASE + RECEIPT_PATH, headers=actor("staff"))
+        assert allowed.status_code == 200, allowed.text
+        assert allowed.content == b"%PDF-synthetic"
+        assert allowed.headers["cache-control"] == "private, no-store"
+        assert allowed.headers["content-disposition"] == 'attachment; filename="bank-receipt.pdf"'
+        assert reads == [("receipt", OWNER)]
 
 
 @pytest.mark.asyncio

@@ -8,7 +8,8 @@ import { statementMoney, statementActionHref } from "./providerStatementPresenta
 jest.mock("../../context/AuthContext", () => ({ useOptionalAuth: jest.fn() }));
 jest.mock("./api", () => ({ operationalApi: { providerStatements: jest.fn(), providerStatementReview: jest.fn(),
     uploadProviderStatement: jest.fn(), confirmProviderStatement: jest.fn(), approveProviderStatementPaymentProof: jest.fn(),
-    providerStatementSavedFiles: jest.fn(), useSavedProviderStatement: jest.fn() }, requestId: jest.fn() }));
+    providerStatementSavedFiles: jest.fn(), useSavedProviderStatement: jest.fn(),
+    postSallaStatementPayments: jest.fn() }, requestId: jest.fn() }));
 
 const scope = "owner-one-period-one", stamp = "2026-11-15T08:00:00Z";
 const snapshot = { session_scope: scope, active: true, revision: 7, started_at: "2026-11-01T00:00:00Z", as_of: stamp,
@@ -806,6 +807,26 @@ test('owner approves a staff statement once with the reviewed scope and no ledge
     expect(host.textContent).not.toContain('p'.repeat(64));
     expect(api.confirmProviderStatement).not.toHaveBeenCalled();
     expect(api.providerStatements).toHaveBeenCalledTimes(1); expect(api.providerStatementReview).toHaveBeenCalledTimes(1);
+});
+
+test('approved Salla evidence posts in bounded batches and displays actual results', async () => {
+    const reviewResult = { ...fixture('salla'), payment_proof_approval: paymentProofApproved().payment_proof_approval };
+    const receipt = { statement_id: statement.id, document_hash: 'd'.repeat(64), offset: 0 };
+    api.providerStatementReview.mockResolvedValue(reviewResult);
+    api.postSallaStatementPayments
+        .mockResolvedValueOnce({ ...receipt, next_offset: 2, rows: [{ status: 'posted' }, { status: 'review' }] })
+        .mockResolvedValueOnce({ ...receipt, offset: 2, next_offset: null, rows: [{ status: 'already_recorded' }] });
+    await render(); await review();
+    await click('تسجيل الدفعات المطابقة من كشف سلة');
+    expect(api.postSallaStatementPayments).toHaveBeenCalledWith(statement.id, {
+        request_id: 'intent-1', expected_session_scope: scope, expected_started_at: snapshot.started_at,
+        expected_document_hash: 'd'.repeat(64), offset: 0,
+    }, { signal: expect.any(AbortSignal) });
+    await click('تسجيل الدفعة التالية من الكشف');
+    expect(api.postSallaStatementPayments.mock.calls[1][1].offset).toBe(2);
+    expect(host.textContent).toContain('سُجلت 1، مسجلة سابقًا 1، تحتاج مراجعة 1.');
+    expect(button('تسجيل الدفعة التالية من الكشف')).toBeUndefined();
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
 });
 
 test.each(['read', 'write'])('staff with a %s grant sees owner approval pending without gaining approval or ledger rights', async mode => {

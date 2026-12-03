@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager, suppress
 from datetime import date, timedelta
 import re
 from typing import Any, Callable
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, model_validator
@@ -13,6 +15,9 @@ from pymongo.errors import DuplicateKeyError
 
 from snapchat_v2.accounts import list_enabled_accounts
 from snapchat_v2 import manual_spend as spend
+from snapchat_v2 import lease as account_lease
+from resource_governor import ResourcePressure, governor
+from .snapchat_distributed_lease import acquire_snapchat_lease, release_snapchat_lease
 
 ROUTE = "/ads-auto-sync/snapchat/refresh"
 MAX_OWNED_JOBS = 8
@@ -64,6 +69,52 @@ def _terminal(results: list[dict[str, Any]], *, error_code: str) -> tuple[str, l
          "observed_at": None, "snapshot_job_id": None} for result in results]
     complete = sum(result["status"] == "complete" for result in final)
     return ("complete" if final and complete == len(final) else "partial" if complete else "failed"), final
+
+
+class AutomaticSpendBusy(RuntimeError):
+    """Heavy Snapchat work owns an existing provider/account fence."""
+
+
+@asynccontextmanager
+async def _automatic_provider_guard(db, user_id, accounts, now):
+    """Keep the fast lane out of both existing heavy Snapchat sync lanes.
+
+    Manual requests retain their existing behavior. A manual click joining an
+    automatic job shares its existing claim and result, not a second fetch.
+    The ten-minute fences outlive the five-minute bounded job.
+    """
+    async with governor.heavy("snapchat", task_name="snapchat_spend_only_auto"):
+        try:
+            native = await acquire_snapchat_lease(
+                db, user_id=user_id, now=spend.stored_time(now()),
+                ttl=timedelta(minutes=10),
+            )
+        except DuplicateKeyError:
+            native = None
+        if native is None:
+            raise AutomaticSpendBusy("native_sync_busy")
+        owner_id = account_lease.build_owner_id()
+        held = []
+        try:
+            await account_lease.ensure_lease_indexes(db)
+            for account in accounts:
+                account_id = account["ad_account_id"]
+                if not await account_lease.acquire_lease(
+                    db, user_id, account_id, owner_id, ttl_minutes=10, now=now,
+                ):
+                    raise AutomaticSpendBusy("reporting_v2_sync_busy")
+                held.append(account_id)
+            yield
+        finally:
+            for account_id in reversed(held):
+                with suppress(Exception):
+                    await account_lease.release_lease(
+                        db, user_id, account_id, owner_id, outcome="spend_only_auto", now=now,
+                    )
+            with suppress(Exception):
+                await release_snapchat_lease(
+                    db, native, final_status="spend_only_auto", now=spend.stored_time(now()),
+                )
 
 
 class ManualSpendJobs:
@@ -120,10 +171,13 @@ class ManualSpendJobs:
 
         task.add_done_callback(done)
 
-    async def request(self, user_id: str, period: ManualSpendPeriod) -> dict[str, Any]:
+    async def request(self, user_id: str, period: ManualSpendPeriod, *, automatic: bool = False) -> dict[str, Any]:
         user_id = str(user_id)
         current = spend.stored_time(self.now())
         spend.period_window(period.date_from, period.date_to, current)
+        if automatic and (period.date_from != period.date_to
+                          or period.date_to != current.astimezone(ZoneInfo(spend.RIYADH)).date()):
+            raise HTTPException(422, detail={"code": "automatic_spend_today_only"})
         try:
             accounts = sorted([spend.account_identity(row) for row in await list_enabled_accounts(self.db, user_id)],
                               key=lambda row: row["ad_account_id"])
@@ -156,6 +210,8 @@ class ManualSpendJobs:
                 "deadline_at": current + timedelta(seconds=JOB_TIMEOUT_SECONDS),
                 "account_results": [{"account_id": account["ad_account_id"], "status": "queued",
                     "observed_at": None, "error_code": None, "snapshot_job_id": None} for account in accounts]}
+            if automatic:
+                row["automatic"] = True
             try:
                 await collection.insert_one(row)
             except DuplicateKeyError:
@@ -222,10 +278,21 @@ class ManualSpendJobs:
                 if changed.matched_count != 1:
                     return
 
+        async def execute_work():
+            if row.get("automatic") is True:
+                async with _automatic_provider_guard(self.db, user_id, row["accounts"], self.now):
+                    await work()
+            else:
+                await work()
+
         try:
             remaining = max(0.01, (spend.stored_time(row["deadline_at"]) - spend.stored_time(self.now())).total_seconds())
-            await asyncio.wait_for(work(), min(JOB_TIMEOUT_SECONDS, remaining))
+            await asyncio.wait_for(execute_work(), min(JOB_TIMEOUT_SECONDS, remaining))
             await self._finish(user_id, run_id, token, "manual_spend_incomplete")
+        except AutomaticSpendBusy:
+            await self._finish(user_id, run_id, token, "automatic_spend_provider_busy")
+        except ResourcePressure:
+            await self._finish(user_id, run_id, token, "automatic_spend_resource_pressure")
         except (TimeoutError, asyncio.TimeoutError):
             await self._finish(user_id, run_id, token, "manual_spend_job_timeout")
         except asyncio.CancelledError:

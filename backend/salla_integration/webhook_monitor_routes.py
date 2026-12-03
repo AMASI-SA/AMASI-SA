@@ -4,11 +4,15 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timedelta, timezone
 import logging
+import os
+import re
 import time
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from pymongo.errors import PyMongoError
+
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 
 
 log = logging.getLogger("salla.webhook_monitor")
@@ -121,9 +125,10 @@ async def _binding(db: Any, owner: Any) -> tuple[dict, str]:
         numeric = int(merchant)
         if numeric <= 2**63 - 1:
             variants.append(numeric)
-    reverse = await db.salla_integrations.find({"store_id": {"$in": variants}}, projection).hint(
-        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(2).to_list(length=2)
-    if len(reverse) != 1 or reverse[0] != row:
+    reverse = await db.salla_integrations.find({"store_id": {"$in": variants}}, BINDING_FIELDS).hint(
+        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(3).to_list(length=3)
+    selected = await select_merchant_binding(db, reverse, owner)
+    if selected is None or any(selected.get(field) != row.get(field) for field in projection):
         raise _scope_unavailable()
     return row, merchant
 
@@ -261,10 +266,125 @@ async def _queue_snapshot(db: Any, *, user_id: str, merchant_id: str | None,
     return summary
 
 
+
+def _diagnostic_owner(user: Any) -> str:
+    if (not isinstance(user, dict)
+            or not (str(user.get("role") or "").strip().lower() == "owner"
+                    or user.get("is_owner") is True)
+            or not isinstance(user.get("id"), str) or not user["id"].strip()):
+        raise HTTPException(status_code=403, detail={"code": "owner_required"})
+    return user["id"]
+
+
+def _diagnostic_flags() -> dict:
+    flags = {name: os.environ.get(name) == "1" for name in (
+        "OPERATIONAL_PAYMENT_PROSPECTIVE_DIRECT_ENABLED",
+        "OPERATIONAL_PAYMENT_DIRECT_POST_ENABLED",
+        "OPERATIONAL_PAYMENT_EVIDENCE_CAPTURE_ENABLED",
+    )}
+    raw = os.environ.get("OPERATIONAL_PAYMENT_PROSPECTIVE_DIRECT_FROM", "")
+    cutoff = None
+    try:
+        if 0 < len(raw) <= 64:
+            parsed = datetime.fromisoformat(raw)
+            if parsed.utcoffset() is not None:
+                cutoff = parsed.astimezone(timezone.utc).isoformat()
+    except (ValueError, OverflowError):
+        pass
+    return {"enabled": flags, "cutoff_utc": cutoff}
+
+
+async def _diagnostic_binding(db: Any, owner: str) -> dict:
+    # No account IDs or integration secrets may leave this helper. A count
+    # of two means at least two; status reports proven binding authority.
+    projection = {"_id": 1, "user_id": 1, "store_id": 1, "status": 1}
+    rows = await db.salla_integrations.find({"user_id": owner}, projection).hint(
+        "user_id_1").max_time_ms(QUERY_MS).limit(2).to_list(length=2)
+    result = {"owner_matches_capped": len(rows), "store_matches_capped": None,
+              "same_binding": None, "code": "owner_binding_missing_or_ambiguous"}
+    if len(rows) != 1:
+        return result
+    row = rows[0]
+    native = row.get("store_id")
+    if isinstance(native, bool) or not isinstance(native, (str, int)):
+        result["code"] = "store_id_invalid"
+        return result
+    merchant = str(native).strip()
+    if not merchant or row.get("user_id") != owner:
+        result["code"] = "store_id_invalid"
+        return result
+    variants: list[Any] = [merchant]
+    if merchant.isascii() and merchant.isdigit() and len(merchant) <= 19:
+        numeric = int(merchant)
+        if numeric <= 2**63 - 1:
+            variants.append(numeric)
+    reverse = await db.salla_integrations.find(
+        {"store_id": {"$in": variants}}, BINDING_FIELDS).hint(
+        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(3).to_list(length=3)
+    selected = await select_merchant_binding(db, reverse, owner)
+    same = selected is not None and all(selected.get(field) == row.get(field) for field in projection)
+    code = "unique_binding" if len(reverse) == 1 else "configured_owner_binding_with_dormant_predecessor"
+    result.update(store_matches_capped=min(len(reverse), 2), same_binding=same,
+                  code=code if same else "store_binding_missing_or_ambiguous")
+    return result
+
+
+async def _diagnostic_payment_inbox(db: Any, owner: str, order_number: str) -> dict:
+    # Only the authenticated owner's exact order, using the existing worker
+    # index. Never read signed payloads, claim tokens or native payment data.
+    states = ("pending", "paused", "done")
+    projection = {"_id": 0, "state": 1, "attempts": 1, "event.event": 1,
+                  "operational_prospective_hold.reason": 1,
+                  "operational_prospective_payment.status": 1,
+                  "created_at": 1, "last_attempt_at": 1, "next_attempt_at": 1}
+    rows = await db["salla_payment_update_inbox"].find({
+        "user_id": owner, "state": {"$in": list(states)}, "order_number": order_number,
+    }, projection).hint("user_id_1_state_1_order_number_1").max_time_ms(
+        QUERY_MS).limit(11).to_list(length=11)
+    safe = []
+    for row in rows[:10]:
+        event = row.get("event")
+        event_type = event.get("event") if isinstance(event, dict) else None
+        hold = row.get("operational_prospective_hold")
+        reason = hold.get("reason") if isinstance(hold, dict) else None
+        safe.append({
+            "event": event_type if event_type in {"order.created", "order.payment.updated"} else None,
+            "state": row.get("state") if row.get("state") in states else None,
+            "attempts": row["attempts"] if type(row.get("attempts")) is int
+                        and row["attempts"] >= 0 else None,
+            "hold_reason": reason if isinstance(reason, str)
+                           and re.fullmatch(r"[a-z][a-z0-9_]{0,95}", reason) else None,
+            "financial_marker_visible": "operational_prospective_payment" in row,
+            "created_at": _as_utc(row.get("created_at")),
+            "last_attempt_at": _as_utc(row.get("last_attempt_at")),
+            "next_attempt_at": _as_utc(row.get("next_attempt_at")),
+        })
+    return {"rows": safe, "truncated": len(rows) > 10}
+
+
 def attach_salla_webhook_monitor_routes(api_router: APIRouter, db: Any) -> None:
     from server import current_user  # type: ignore  # circular by app bootstrap design
 
     router = APIRouter(prefix="/salla", tags=["salla-webhook-monitor"])
+
+
+    @router.get("/payment-capture-diagnostics")
+    async def payment_capture_diagnostics(order_number: str, user: dict = Depends(current_user)):
+        owner = _diagnostic_owner(user)
+        if not (0 < len(order_number) <= 32 and order_number.isascii()
+                and order_number.isdecimal()):
+            raise HTTPException(status_code=422, detail={"code": "invalid_order_number"})
+        try:
+            async with asyncio.timeout(REQUEST_SECONDS):
+                binding = await _diagnostic_binding(db, owner)
+                payment = await _diagnostic_payment_inbox(db, owner, order_number)
+        except (TimeoutError, PyMongoError):
+            raise HTTPException(status_code=503, detail={
+                "code": "payment_capture_diagnostics_unavailable", "status": "unknown"
+            }) from None
+        return {"order_number": order_number, "binding": binding,
+                "activation": _diagnostic_flags(), "payment_inbox": payment,
+                "posting_verified": False, "read_only": True}
 
     @router.get("/webhook-monitor")
     async def webhook_monitor(user: dict = Depends(current_user)):

@@ -18,8 +18,11 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 import httpx
+from pymongo.errors import DuplicateKeyError
 
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from .crypto import decrypt_token, encrypt_token
+from .store_scope import is_attribution_pilot_store, normalize_store_id
 
 
 SALLA_AUTH_BASE = os.environ.get("SALLA_AUTH_BASE", "https://accounts.salla.sa").rstrip("/")
@@ -274,19 +277,70 @@ async def get_integration(db, user_id: str) -> Optional[dict]:
     return await db.salla_integrations.find_one({"user_id": user_id}, {"_id": 0})
 
 
-async def upsert_integration(db, user_id: str, payload: dict) -> None:
+class SallaBindingConflict(SallaError):
+    def __init__(self):
+        super().__init__("Salla merchant binding conflict", status_code=409)
+
+
+async def ensure_merchant_binding_index(db) -> None:
+    await db.salla_integrations.create_index(
+        "merchant_binding_key", unique=True, sparse=True,
+        name="salla_merchant_binding_key_unique",
+    )
+
+
+async def upsert_integration(db, user_id: str, payload: dict, *, create: bool = True) -> None:
+    """Persist a proven merchant binding and its credentials in one write."""
     payload = dict(payload)  # don't mutate caller's dict
+    store_id = payload.get("store_id")
+    merchant = normalize_store_id(store_id) if type(store_id) in (str, int) else ""
+    if not merchant or is_attribution_pilot_store(merchant):
+        raise SallaBindingConflict()
+    variants: list[str | int] = [merchant]
+    if merchant.isascii() and merchant.isdecimal() and len(merchant) <= 19:
+        number = int(merchant)
+        if str(number) == merchant and number < 2**63:
+            variants.append(number)
+
+    integrations = db.salla_integrations
+    # Older rows lack the new key. Keep them in the ownership check until
+    # each row has been independently classified and handled.
+    bindings = await integrations.find(
+        {"store_id": {"$in": variants}}, BINDING_FIELDS, max_time_ms=3000,
+    ).limit(3).to_list(3)
+    if bindings and await select_merchant_binding(db, bindings, user_id, for_write=True) is None:
+        raise SallaBindingConflict()
+
+    # Ensure the concurrency fence exists even if startup index setup failed.
+    await ensure_merchant_binding_index(db)
+    await integrations.create_index("user_id", unique=True)
     payload["user_id"] = user_id
+    payload["merchant_binding_key"] = merchant
+    payload["store_id"] = merchant if isinstance(store_id, str) else store_id
     payload["updated_at"] = _now()
     # `created_at` must live ONLY in $setOnInsert — putting it in both
     # branches makes Mongo throw "Updating the path 'created_at' would
     # create a conflict".
     payload.pop("created_at", None)
-    await db.salla_integrations.update_one(
-        {"user_id": user_id},
-        {"$set": payload, "$setOnInsert": {"created_at": _now()}},
-        upsert=True,
-    )
+    query = {
+        "user_id": user_id,
+        "store_id": {"$in": [None, "", *variants]},
+        "merchant_binding_key": {"$in": [None, merchant]},
+    }
+    update = {"$set": payload, "$setOnInsert": {"created_at": _now()}}
+    # A simultaneous authorization for the same owner and merchant may
+    # win the insert. Retry only the same owner/store predicate.
+    try:
+        result = await integrations.update_one(query, update, upsert=create)
+    except DuplicateKeyError:
+        try:
+            result = await integrations.update_one(query, update, upsert=False)
+        except DuplicateKeyError:
+            raise SallaBindingConflict() from None
+        if not result.matched_count:
+            raise SallaBindingConflict() from None
+    if not result.matched_count and result.upserted_id is None:
+        raise SallaBindingConflict()
 
 
 async def disconnect_integration(db, user_id: str) -> int:
@@ -309,8 +363,8 @@ async def store_token_response(
     """Persist the result of an exchange_code() or refresh_with_token().
 
     `token_payload` is the JSON dict returned by Salla's /oauth2/token.
-    `store_info` is optional — only the initial connect call passes it
-    (refresh calls don't need to re-fetch store metadata).
+    Initial authorization requires provider-confirmed store metadata.
+    Token refresh uses the existing binding and its own token revision guard.
     """
     access = token_payload.get("access_token")
     refresh = token_payload.get("refresh_token")
@@ -339,17 +393,22 @@ async def store_token_response(
     # returned a fresh one. If absent, keep whatever's already in DB.
     if refresh:
         update["refresh_token_encrypted"] = encrypt_token(refresh)
-    if store_info:
-        data = store_info.get("data") or store_info
-        update["store_id"] = data.get("id")
-        update["store_name"] = data.get("name")
-        update["store_domain"] = data.get("domain")
-        update["store_email"] = data.get("email")
-        update["store_plan"] = data.get("plan")
-        update["store_status"] = data.get("status")
+    update.update(store_metadata(store_info or {}))
 
     await upsert_integration(db, user_id, update)
     return update
+
+
+def store_metadata(info: dict) -> dict:
+    data = info.get("data") or info
+    return {
+        "store_id": data.get("id"),
+        "store_name": data.get("name"),
+        "store_domain": data.get("domain"),
+        "store_email": data.get("email"),
+        "store_plan": data.get("plan"),
+        "store_status": data.get("status"),
+    }
 
 
 async def mark_needs_reauth(

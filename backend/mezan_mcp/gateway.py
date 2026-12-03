@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import uuid
 from typing import Any, Awaitable, Callable, Mapping
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 
 from .security import (
@@ -20,6 +21,7 @@ from .security import (
     sanitize_output,
 )
 from .services import MezanReadOnlyTools, invoke_tool
+from . import google_ads
 
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -161,8 +163,8 @@ def _jsonrpc_error(
     )
 
 
-def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False) -> dict[str, Any]:
-    safe = sanitize_output(payload)
+def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False, google_result: bool = False) -> dict[str, Any]:
+    safe = google_ads.safe_output(payload) if google_result else sanitize_output(payload)
     return {
         "content": [{"type": "text", "text": json.dumps(safe, ensure_ascii=False, default=str)}],
         "structuredContent": safe,
@@ -193,8 +195,12 @@ def _authentication_tool_result() -> dict[str, Any]:
     }
 
 
+def tool_descriptors():
+    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool)]
+
+
 def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
-    descriptor = next((tool for tool in TOOL_DESCRIPTORS if tool["name"] == name), None)
+    descriptor = next((tool for tool in tool_descriptors() if tool["name"] == name), None)
     if descriptor is None:
         raise KeyError(f"Unknown MCP tool: {name}")
     schema = descriptor["inputSchema"]
@@ -207,6 +213,8 @@ def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
             raise ValueError(f"{required} is required")
     for key, value in arguments.items():
         rule = properties[key]
+        if "enum" in rule and value not in rule["enum"]:
+            raise ValueError(f"{key} is not an allowed value")
         expected = rule.get("type")
         if expected == "string":
             if not isinstance(value, str):
@@ -215,6 +223,8 @@ def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
                 raise ValueError(f"{key} is too short")
             if len(value) > int(rule.get("maxLength", MAX_REQUEST_BYTES)):
                 raise ValueError(f"{key} is too long")
+            if "pattern" in rule and not re.fullmatch(rule["pattern"], value):
+                raise ValueError(f"{key} has an invalid format")
         elif expected == "integer":
             if isinstance(value, bool) or not isinstance(value, int):
                 raise ValueError(f"{key} must be an integer")
@@ -229,6 +239,7 @@ def make_mezan_mcp_router(
     *,
     auth_dependency: AuthDependency = authenticate_request,
     rate_limiter: SubjectRateLimiter | None = None,
+    google_client_factory: Callable | None = None,
 ) -> APIRouter:
     """Create the MCP router without importing or mutating existing routes."""
     router = APIRouter(tags=["Mezan MCP Gateway"])
@@ -332,7 +343,7 @@ def make_mezan_mcp_router(
         if method == "ping":
             return _jsonrpc_result(request_id, {})
         if method == "tools/list":
-            return _jsonrpc_result(request_id, {"tools": TOOL_DESCRIPTORS})
+            return _jsonrpc_result(request_id, {"tools": tool_descriptors()})
         if method != "tools/call":
             return _jsonrpc_error(request_id, -32601, "Method not found")
 
@@ -364,8 +375,16 @@ def make_mezan_mcp_router(
 
         outcome = "ok"
         try:
-            payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
-            result = _tool_result(payload)
+            if tool_name.startswith("mezan_google_ads_"):
+                payload = await google_ads.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
+            else:
+                payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
+            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"))
+        except HTTPException as exc:
+            outcome = "rejected"
+            code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
+            safe_code = code if tool_name.startswith("mezan_google_ads_") and isinstance(code, str) and re.fullmatch(r"google_ads_[a-z_]+", code) else "The read-only diagnostic tool failed"
+            result = _tool_result({"error": safe_code}, is_error=True)
         except (KeyError, ValueError, LookupError):
             outcome = "rejected"
             result = _tool_result(

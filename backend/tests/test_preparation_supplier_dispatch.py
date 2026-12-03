@@ -717,9 +717,14 @@ def test_branch_handoff_removes_piece_from_received_awaiting_branch_cards():
 
 def test_supplier_invoice_three_pieces_counts_all_receipts_but_one_ready():
     pieces = [
-        _piece("ready", status="received", supplier_dispatch_status="received"),
-        _piece("pending-1", status="in_progress", supplier_dispatch_status="partial_received"),
-        _piece("pending-2", status="in_progress", supplier_dispatch_status="partial_received"),
+        _piece("ready", status="received", supplier_dispatch_status="received",
+               received_at="2026-08-21T10:00:00Z", supplier_received_stage_eligible=True),
+        _piece("pending-1", status="in_progress", supplier_dispatch_status="partial_received",
+               supplier_receiving_history=[{"invoice_id": "i1", "received_at": "2026-08-21T10:00:00Z"}],
+               supplier_received_stage_eligible=True),
+        _piece("pending-2", status="in_progress", supplier_dispatch_status="partial_received",
+               supplier_receiving_history=[{"invoice_id": "i2", "received_at": "2026-08-21T10:00:00Z"}],
+               supplier_received_stage_eligible=True),
     ]
     rows = _piece_products(pieces)
     summary = employee_workspace_summary([{

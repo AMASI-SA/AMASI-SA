@@ -6,18 +6,25 @@ legacy TikTok collections and never writes campaigns, accounting, or Qoyod.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 import os
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
+from pymongo.errors import DuplicateKeyError
 from pydantic import BaseModel, Field, model_validator
 
 from dashboard_tiktok_coverage import tiktok_reporting_coverage
 
-from .ad_daily_close_proof import close_proof, tiktok_evidence
+from .ad_daily_close_proof import close_proof, native_number, tiktok_evidence
+from .tiktok_reporting_zero_observation import (
+    build_zero_observation, daily_report_params, extract_empty_aggregate,
+    protect_prior_observation,
+)
 from .tiktok_account_refresh import refresh_tiktok_authorized_accounts
 
 from .tiktok_oauth_security import (
@@ -268,24 +275,12 @@ async def _fetch_day(
     day: date,
 ) -> dict[str, Any]:
     account_id = account["ad_account_id"]
+    params = daily_report_params(account_id, day)
     try:
         response = await client.get(
             TIKTOK_REPORT_URL,
             headers={"Access-Token": access_token},
-            params={
-                "advertiser_id": account_id,
-                "report_type": "BASIC",
-                "data_level": "AUCTION_ADVERTISER",
-                "dimensions": json.dumps(["advertiser_id"], separators=(",", ":")),
-                "metrics": json.dumps(
-                    ["spend", "impressions", "clicks", "conversion"],
-                    separators=(",", ":"),
-                ),
-                "start_date": day.isoformat(),
-                "end_date": day.isoformat(),
-                "page": 1,
-                "page_size": 10,
-            },
+            params=params,
         )
     except httpx.HTTPError as exc:
         raise TikTokReportingError(
@@ -330,12 +325,143 @@ async def _fetch_day(
         ) from exc
     return {
         "close_evidence": tiktok_evidence(data, account_id),
+        "zero_aggregate_evidence": (
+            extract_empty_aggregate(
+                data, account_id=account_id, day=day, params=params,
+                status_code=response.status_code, provider_code=response.json().get("code"),
+            ) if not rows else None
+        ),
         "spend_native": spend_native,
         "impressions": impressions,
         "clicks": clicks,
         "conversions": conversions_native,
         "request_id": data.get("_request_id"),
         "empty": not bool(rows),
+    }
+
+
+
+# Explicit owner diagnostic only; never feeds the sync writer or financial proof.
+_daily_evidence_preview_slot = asyncio.Semaphore(1)
+
+
+def _preview_number(value):
+    if type(value) not in (str, int, float) or len(str(value)) > 64:
+        return None
+    return str(value) if native_number(value) is not None else None
+
+
+def _preview_page_value(value):
+    if type(value) is int and 0 <= value <= 10**8:
+        return value
+    if type(value) is str and value.isascii() and value.isdigit() and len(value) <= 8:
+        return value
+    return None
+
+
+def _preview_flags(value):
+    proof = value if isinstance(value, dict) else {}
+    return {
+        "provider_row_count": _preview_page_value(proof.get("provider_row_count")),
+        **{key: proof.get(key) if type(proof.get(key)) is bool else None
+           for key in ("complete", "complete_response", "explicit_spend_present",
+                       "identity_proven", "zero_confirmed")},
+        "spend_native": _preview_number(proof.get("spend_native")),
+    }
+
+
+async def preview_tiktok_daily_evidence(db, user_id: str, account_id: str, day: date,
+                                        *, now: Callable[[], datetime] = _utcnow):
+    """One owner-scoped advertiser/day, one provider GET, no database mutations.
+
+    The aggregate is a diagnostic observation, not accepted as a financial fact.
+    In particular, a successful empty list never becomes a verified zero here.
+    """
+    if not tiktok_oauth_configured() or not tiktok_reporting_enabled():
+        raise TikTokReportingError("tiktok_reporting_disabled", "TikTok reporting is disabled.",
+                                   status_code=503)
+    if _daily_evidence_preview_slot.locked():
+        raise TikTokReportingError("tiktok_evidence_preview_busy", "Evidence preview is busy.",
+                                   status_code=503, retryable=True)
+    try:
+        async with _daily_evidence_preview_slot, asyncio.timeout(12):
+            accounts = await _accounts(db, user_id)
+            account = next((a for a in accounts if a["ad_account_id"] == account_id), None)
+            if account is None:
+                raise TikTokReportingError("tiktok_account_not_connected",
+                                           "Account is not connected for this owner.", status_code=404)
+            try:
+                today = now().astimezone(ZoneInfo(account.get("timezone") or "")).date()
+            except (ValueError, TypeError, ZoneInfoNotFoundError):
+                raise TikTokReportingError("tiktok_evidence_timezone_invalid",
+                                           "Account timezone is not verified.", status_code=409) from None
+            if not today - timedelta(days=30) <= day <= today:
+                raise TikTokReportingError("tiktok_evidence_date_out_of_range",
+                                           "Select one of the last 31 account-local days.", status_code=422)
+
+            stored = await db[TIKTOK_REPORTING_COLLECTION].find(
+                {"user_id": user_id, "provider": TIKTOK_PROVIDER_ID,
+                 "ad_account_id": account_id, "date": day.isoformat()},
+                {"_id": 0, "spend_native": 1, "spend_sar": 1,
+                 "empty_provider_row": 1, "source_close_proof": 1},
+            ).limit(2).to_list(length=2)
+            saved = None
+            if len(stored) == 1:
+                row = stored[0]
+                empty = row.get("empty_provider_row")
+                saved = {"spend_native": _preview_number(row.get("spend_native")),
+                         "spend_sar": _preview_number(row.get("spend_sar")),
+                         "empty_provider_row": empty if type(empty) is bool else None,
+                         "proof": _preview_flags(row.get("source_close_proof"))}
+            access_token = await _credential(db, user_id)
+            async with httpx.AsyncClient(timeout=8.0) as client:
+                response = await client.get(TIKTOK_REPORT_URL,
+                    headers={"Access-Token": access_token},
+                    params={"advertiser_id": account_id, "report_type": "BASIC",
+                            "data_level": "AUCTION_ADVERTISER",
+                            "dimensions": json.dumps(["advertiser_id"]),
+                            "metrics": json.dumps(["spend", "impressions", "clicks", "conversion"]),
+                            "start_date": day.isoformat(), "end_date": day.isoformat(),
+                            "page": 1, "page_size": 10, "enable_total_metrics": "true"})
+            if response.status_code != 200:
+                raise TikTokReportingError("tiktok_evidence_provider_http_error",
+                                           "Provider preview did not succeed.", status_code=502)
+            payload = response.json()
+            code = payload.get("code") if isinstance(payload, dict) else None
+            if type(code) not in (str, int) or code not in (0, "0"):
+                raise TikTokReportingError("tiktok_evidence_provider_rejected",
+                                           "Provider preview was not confirmed.", status_code=502)
+            data = payload.get("data")
+            if not isinstance(data, dict):
+                raise TikTokReportingError("tiktok_evidence_data_missing",
+                                           "Provider preview has no data object.", status_code=502)
+    except (TimeoutError, httpx.HTTPError, ValueError):
+        raise TikTokReportingError("tiktok_evidence_preview_unavailable",
+                                   "Evidence preview could not be completed.",
+                                   status_code=503, retryable=True) from None
+
+    evidence = tiktok_evidence(data, account_id)
+    rows = data.get("list")
+    info = data.get("page_info") if isinstance(data.get("page_info"), dict) else {}
+    total = data.get("total_metrics") if isinstance(data.get("total_metrics"), dict) else {}
+    return {
+        "account_id": account_id, "date": day.isoformat(),
+        "saved_count_capped_at_two": len(stored), "saved": saved,
+        "provider": {
+            "list_present": isinstance(rows, list),
+            "row_count": len(rows) if isinstance(rows, list) else None,
+            "page_info": {key: _preview_page_value(info.get(key))
+                          for key in ("page", "page_size", "total_page", "total_number")},
+            "row_spend": _preview_number(evidence.get("spend")),
+            "row_identity_matches": evidence["identity_proven"],
+            "explicit_row_spend": evidence["explicit_spend_present"],
+            "single_page_complete": evidence["complete_response"],
+            "total_metrics_present": isinstance(data.get("total_metrics"), dict),
+            "total_metrics": {key: _preview_number(total.get(key))
+                              for key in ("spend", "impressions", "clicks", "conversion")},
+        },
+        "source_only": True, "posting_permitted": False,
+        "accounting_write_reached": False,
     }
 
 
@@ -484,45 +610,78 @@ async def run_tiktok_reporting_sync(
                         observed_at=observed_at,
                         **row["close_evidence"],
                     )
-                    await db[TIKTOK_REPORTING_COLLECTION].update_one(
-                        {
-                            "user_id": user_id,
-                            "provider": TIKTOK_PROVIDER_ID,
-                            "ad_account_id": account["ad_account_id"],
-                            "date": day.isoformat(),
-                        },
-                        {
-                            "$set": {
-                                "user_id": user_id,
-                                "provider": TIKTOK_PROVIDER_ID,
-                                "ad_account_id": account["ad_account_id"],
-                                "display_name": account.get("display_name"),
-                                "date": day.isoformat(),
-                                "account_timezone": account.get("timezone"),
-                                "currency_native": currency,
-                                "spend_native": row["spend_native"],
-                                "fx_rate_to_sar": fx_rate,
-                                "fx_source": fx_source,
-                                "spend_sar": spend_sar,
-                                "impressions": row["impressions"],
-                                "clicks": row["clicks"],
-                                "conversions": row["conversions"],
-                                "conversion_metric": "conversion",
-                                "empty_provider_row": row["empty"],
-                                "request_id": row["request_id"],
-                                "source_close_proof": source_proof,
-                                "source_mode": TIKTOK_REPORTING_SOURCE_MODE,
-                                "source_only": True,
-                                "accounting_eligible": False,
-                                "observed_at": observed_at,
-                                "updated_at": observed_at,
-                            },
-                            "$setOnInsert": {"created_at": observed_at},
-                        },
-                        upsert=True,
+                    zero_observation = build_zero_observation(
+                        owner=user_id, account_id=account["ad_account_id"],
+                        business_date=day.isoformat(), timezone=account.get("timezone"),
+                        currency=currency, observed_at=observed_at,
+                        request_id=row["request_id"], evidence=row.get("zero_aggregate_evidence"),
                     )
+                    selector = {
+                        "user_id": user_id, "provider": TIKTOK_PROVIDER_ID,
+                        "ad_account_id": account["ad_account_id"], "date": day.isoformat(),
+                    }
+                    if zero_observation:
+                        previous = await db[TIKTOK_REPORTING_COLLECTION].find_one(selector)
+                        if not protect_prior_observation(previous, observed_at):
+                            raise TikTokReportingError(
+                                "tiktok_zero_aggregate_prior_observation_conflict",
+                                "A zero aggregate cannot overwrite stronger or newer reporting evidence.",
+                                status_code=409,
+                            )
+                        if previous:
+                            # Exact CAS fence; a competing newer write cannot be erased.
+                            selector.update({key: previous.get(key) for key in (
+                                "observed_at", "spend_native", "spend_sar",
+                                "impressions", "clicks", "conversions",
+                                "source_close_proof",
+                            )})
+                        else:
+                            selector["_id"] = {"$exists": False}
+                    try:
+                        await db[TIKTOK_REPORTING_COLLECTION].update_one(
+                            selector,
+                            {
+                                "$set": {
+                                    "user_id": user_id,
+                                    "provider": TIKTOK_PROVIDER_ID,
+                                    "ad_account_id": account["ad_account_id"],
+                                    "display_name": account.get("display_name"),
+                                    "date": day.isoformat(),
+                                    "account_timezone": account.get("timezone"),
+                                    "currency_native": currency,
+                                    "spend_native": row["spend_native"],
+                                    "fx_rate_to_sar": fx_rate,
+                                    "fx_source": fx_source,
+                                    "spend_sar": spend_sar,
+                                    "impressions": row["impressions"],
+                                    "clicks": row["clicks"],
+                                    "conversions": row["conversions"],
+                                    "conversion_metric": "conversion",
+                                    "empty_provider_row": row["empty"],
+                                    "request_id": row["request_id"],
+                                    "source_close_proof": source_proof,
+                                    "reporting_zero_observation": zero_observation,
+                                    "source_mode": TIKTOK_REPORTING_SOURCE_MODE,
+                                    "source_only": True,
+                                    "accounting_eligible": False,
+                                    "observed_at": observed_at,
+                                    "updated_at": observed_at,
+                                },
+                                "$setOnInsert": {"created_at": observed_at},
+                            },
+                            upsert=True,
+                        )
+                    except DuplicateKeyError as exc:
+                        if not zero_observation:
+                            raise
+                        raise TikTokReportingError(
+                            "tiktok_zero_aggregate_concurrent_observation",
+                            "A concurrent observation must be refreshed before zero is accepted.",
+                            status_code=409, retryable=True,
+                        ) from exc
                     saved += 1
-                    if source_proof.get("complete") is not True or spend_sar is None:
+                    if ((source_proof.get("complete") is not True and zero_observation is None)
+                            or spend_sar is None):
                         item = {
                             "ad_account_id": account["ad_account_id"],
                             "date": day.isoformat(),

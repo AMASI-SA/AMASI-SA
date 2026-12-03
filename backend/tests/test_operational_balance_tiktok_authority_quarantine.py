@@ -369,3 +369,63 @@ def test_correction_date_filter_includes_monday_week_year_aliases_and_preserves_
     assert all(date.fromisoformat(value).isoformat() == "2025-12-29" for value in aliases)
     for platform in ("snapchat", "meta", "google_ads"):
         assert _native_date_filter(platform, selection) == {"$gte": "2025-12-29", "$lte": "2025-12-29"}
+
+def test_tiktok_explicit_aggregate_zero_is_reporting_only_not_a_financial_close():
+    from dashboard_tiktok_coverage import verified_tiktok_reporting_rows
+    from integrations_control_center.ad_daily_close_proof import tiktok_evidence
+    from integrations_control_center.tiktok_reporting_zero_observation import (
+        build_zero_observation, EVIDENCE, PAGE,
+    )
+    advertiser = "123"
+    row = fact(advertiser=advertiser, amount="0", spend_sar=0,
+               impressions=0, clicks=0, conversions=0, source_only=True,
+               accounting_eligible=False, empty_provider_row=True,
+               request_id="native-zero")
+    row["source_close_proof"] = close_proof(
+        account_id=advertiser, business_date=DAY, timezone="Asia/Riyadh",
+        currency="SAR", source_mode=row["source_mode"], observed_at=OBSERVED,
+        **tiktok_evidence({"list": [], "page_info": PAGE}, advertiser))
+    row["reporting_zero_observation"] = build_zero_observation(
+        owner=OWNER, account_id=advertiser, business_date=DAY,
+        timezone="Asia/Riyadh", currency="SAR", observed_at=OBSERVED,
+        request_id=row["request_id"], evidence=EVIDENCE)
+    coverage, selected = verified_tiktok_reporting_rows([advertiser], DAY, DAY, [row])
+    assert coverage["coverage_complete"] and selected == [row]
+    out = project(data_for(bindings=[binding(advertiser=advertiser)],
+                           accounts=[account(advertiser=advertiser)], facts=[row]))
+    assert out["ad_snapshots"] == []
+    assert {item["code"] for item in out["issues"]} == {"ad_daily_close_evidence_incomplete"}
+    assert reconcile(state(), out, NOW.isoformat())["engine"]["obligations"] == {}
+
+
+def test_reporting_zero_aggregate_cannot_be_used_as_opening_baseline():
+    from integrations_control_center.ad_daily_close_proof import tiktok_evidence
+    from integrations_control_center.tiktok_reporting_zero_observation import (
+        build_zero_observation, EVIDENCE, PAGE,
+    )
+    from dashboard_tiktok_coverage import (
+        _source_proof_matches_row, verified_tiktok_reporting_rows,
+    )
+    advertiser = "123"
+    day = START.astimezone(__import__("zoneinfo").ZoneInfo("Asia/Riyadh")).date().isoformat()
+    observed = START.isoformat()
+    row = fact(advertiser=advertiser, day=day, observed=observed,
+               amount="0", spend_sar=0, impressions=0, clicks=0, conversions=0,
+               source_only=True, accounting_eligible=False,
+               empty_provider_row=True, request_id="native-opening-zero")
+    row["source_close_proof"] = close_proof(
+        account_id=advertiser, business_date=day, timezone="Asia/Riyadh",
+        currency="SAR", source_mode=row["source_mode"], observed_at=observed,
+        **tiktok_evidence({"list": [], "page_info": PAGE}, advertiser))
+    row["reporting_zero_observation"] = build_zero_observation(
+        owner=OWNER, account_id=advertiser, business_date=day,
+        timezone="Asia/Riyadh", currency="SAR", observed_at=observed,
+        request_id=row["request_id"], evidence=EVIDENCE)
+    coverage, selected = verified_tiktok_reporting_rows([advertiser], day, day, [row])
+    assert coverage["coverage_complete"] and selected == [row]
+    assert not _source_proof_matches_row(row, advertiser, day)
+    data = data_for(bindings=[binding(advertiser=advertiser)],
+                    accounts=[account(advertiser=advertiser)], facts=[row])
+    result = asyncio.run(start_baselines(ReadOnlyDB(data), OWNER, START))
+    assert result["ad_days"] == []
+    assert "ad_start_snapshot_incomplete" in {item["code"] for item in result["issues"]}

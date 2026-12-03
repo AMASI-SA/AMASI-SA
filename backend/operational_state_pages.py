@@ -283,44 +283,104 @@ def _decode_leaf(row):
         raise ArchiveError("unreadable immutable state leaf") from exc
 
 
+def _validate_prefetched_group(raw_rows, codec, owner, path, group):
+    """Validate every returned page and leaf before exposing the ordered group."""
+    decoded = []
+    for raw, (ref, expected_offset) in zip(raw_rows, group, strict=True):
+        _checkpoint()
+        try:
+            row = BSON(raw).decode(codec_options=codec) if raw is not None else None
+        except InvalidBSON as exc:
+            raise ArchiveError("unreadable immutable state page") from exc
+        row = validate_document(row, owner, path)
+        if row["offset"] != expected_offset or _reference(row) != ref:
+            raise ArchiveError("immutable state reference mismatch")
+        decoded.append((row, _decode_leaf(row) if row["kind"] == "state_leaf_v1" else None))
+        _checkpoint()
+    return decoded
+
+
+async def _read_prefetched_group(capability, owner, path, group):
+    """Bounded raw reads using the already reviewed refresh-only capability."""
+    import asyncio
+    from operational_audit_prefetch import _read_raw, MAX_PREFETCH_BYTES
+    from operational_financial_activity_runtime import join_task, prepare_in_thread
+
+    collection, codec = capability
+    tasks = [asyncio.create_task(_read_raw(collection, owner, ref)) for ref, _ in group]
+    raw_rows = []
+    try:
+        for task in tasks:
+            raw_rows.append(await asyncio.shield(task))
+        if sum(len(raw) for raw in raw_rows if raw is not None) > MAX_PREFETCH_BYTES:
+            raise ArchiveError("immutable state prefetch capacity")
+        return await prepare_in_thread(_validate_prefetched_group, raw_rows, codec,
+                                       owner, path, group)
+    finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        # Join admitted socket/executor reads before releasing the lease.
+        await join_task(asyncio.gather(*tasks, return_exceptions=True))
+
+
 async def _read_value(db, owner, path, root):
     from operational_balance_archive import AUDIT_PAGES
     from operational_demand_refresh import checkpoint, demand_context
+    from operational_audit_prefetch import _collection, PREFETCH_PAGES
     context = demand_context()
     visible = context is not None and context.db is db and context.owner == owner
+    # Only the exact ordinary Motor refresh lease can use read-ahead.
+    # Transactional and opaque adapters retain their sequential path.
+    capability = _collection(db, owner) if visible else None
     pending, parts, seen = [(root, 0)], [], set()
     position = leaves = reads = 0
     while pending:
         _checkpoint()
-        ref, expected_offset = pending.pop()
-        if not _valid_reference(ref) or ref["id"] in seen:
-            raise ArchiveError("invalid immutable state reference")
-        seen.add(ref["id"])
-        if visible and reads % 8 == 0:
+        group = [pending.pop()]
+        # Never prefetch across an unexpanded index. Preserve depth-first order.
+        if capability is not None and _valid_reference(group[0][0]) and group[0][0]["leaves"] == 1:
+            while (pending and len(group) < PREFETCH_PAGES
+                   and _valid_reference(pending[-1][0]) and pending[-1][0]["leaves"] == 1):
+                group.append(pending.pop())
+        for ref, _ in group:
+            if not _valid_reference(ref) or ref["id"] in seen:
+                raise ArchiveError("invalid immutable state reference")
+            seen.add(ref["id"])
+        if capability is not None:
             await checkpoint()
-        row = await db[AUDIT_PAGES].find_one({"_id": ref["id"], "owner_id": owner})
-        row = await _prepare_read(validate_document, row, owner, path)
-        reads += 1
-        if (row["offset"] != expected_offset or _reference(row) != ref):
-            raise ArchiveError("immutable state reference mismatch")
-        if row["kind"] == "state_leaf_v1":
-            if position != expected_offset:
-                raise ArchiveError("immutable state order mismatch")
-            part = await _prepare_read(_decode_leaf, row)
-            parts.append(part)
-            position += len(part)
-            leaves += 1
+            decoded = await _read_prefetched_group(capability, owner, path, group)
+            await checkpoint()
         else:
-            offset, children = expected_offset, []
-            for child in row["refs"]:
-                if not _valid_reference(child):
-                    raise ArchiveError("invalid immutable state child")
-                children.append((child, offset))
-                offset += child["size"]
-            if (offset != expected_offset + ref["size"]
-                    or sum(child["leaves"] for child in row["refs"]) != ref["leaves"]):
-                raise ArchiveError("incomplete immutable state index")
-            pending.extend(reversed(children))
+            if visible and reads % 8 == 0:
+                await checkpoint()
+            ref, expected_offset = group[0]
+            row = await db[AUDIT_PAGES].find_one({"_id": ref["id"], "owner_id": owner})
+            row = await _prepare_read(validate_document, row, owner, path)
+            if row["offset"] != expected_offset or _reference(row) != ref:
+                raise ArchiveError("immutable state reference mismatch")
+            part = await _prepare_read(_decode_leaf, row) if row["kind"] == "state_leaf_v1" else None
+            decoded = [(row, part)]
+        reads += len(group)
+        for (ref, expected_offset), (row, part) in zip(group, decoded, strict=True):
+            _checkpoint()
+            if row["kind"] == "state_leaf_v1":
+                if position != expected_offset:
+                    raise ArchiveError("immutable state order mismatch")
+                parts.append(part)
+                position += len(part)
+                leaves += 1
+            else:
+                offset, children = expected_offset, []
+                for child in row["refs"]:
+                    if not _valid_reference(child):
+                        raise ArchiveError("invalid immutable state child")
+                    children.append((child, offset))
+                    offset += child["size"]
+                if (offset != expected_offset + ref["size"]
+                        or sum(child["leaves"] for child in row["refs"]) != ref["leaves"]):
+                    raise ArchiveError("incomplete immutable state index")
+                pending.extend(reversed(children))
     if position != root["size"] or leaves != root["leaves"]:
         raise ArchiveError("incomplete immutable state value")
     if visible:
@@ -336,7 +396,6 @@ async def _read_value(db, owner, path, root):
         _checkpoint()
         return value["value"]
     return await _prepare_read(decode)
-
 
 async def hydrate(db, owner, stored, *, selected=None, require_markers=()):
     """Restore full state or explicit projection roots before financial decoding."""

@@ -119,11 +119,14 @@ def create(db=None,o=None,now=NOW,enabled=True,**kwargs):
         return await prepare_salla_unpaid_order_intent(
             target,user_id="owner",intent_id="intent-1234",
             inbox_id="2",conversation_id="3",
-            order=o or order(), selected_rate_id=800,
+            order=o or order(), selected_rate_id=kwargs.get("selected_rate_id", 800),
+            selected_company_id=kwargs.get("selected_company_id"),
+            company_identity_only_enabled=kwargs.get("company_identity_only_enabled", False),
             source_message_id=kwargs.get("source_message_id"),
             source_contact_id=kwargs.get("source_contact_id"),
             enabled=enabled, product_reader=kwargs.get("product_reader",read_product),
             rate_reader=kwargs.get("rate_reader",read_rates),
+            **({"company_reader": kwargs["company_reader"]} if "company_reader" in kwargs else {}),
             methods_reader=kwargs.get("methods_reader",read_methods),
             now=now,
         )
@@ -282,3 +285,118 @@ def test_signed_native_origin_requires_both_positive_ids():
     ):
         with pytest.raises(PrepareDenied,match="invalid_signed_customer_origin"):
             create(source_message_id=source_msg,source_contact_id=source_contact)
+
+
+def company_choices():
+    return {
+        "companies": [{"shipping_company_id": 220, "name": "Synthetic carrier",
+                       "source": "salla_destination_carrier_options"}],
+        "destination_country_id": 1, "destination_city_id": 2,
+        "status": "companies_available", "provider_read_verified": True,
+        "scope_claimed": False, "can_create_order": False,
+    }
+
+
+async def read_companies(db, owner, **kwargs):
+    assert owner == "owner"
+    assert kwargs == {"country_id": 1, "city_id": 2, "postal_code": "12345"}
+    return company_choices()
+
+
+async def forbidden_rate(*args, **kwargs):
+    raise AssertionError("rate/price path must not be called")
+
+
+def create_company_intent(**kwargs):
+    args = {"selected_rate_id": None, "selected_company_id": 220,
+            "company_identity_only_enabled": True, "company_reader": read_companies,
+            "rate_reader": forbidden_rate}
+    args.update(kwargs)
+    return create(**args)
+
+
+def test_online_company_identity_intent_does_not_require_shipping_price():
+    db, result = create_company_intent()
+    assert result["state"] == "ready_for_customer_confirmation"
+    assert result["verified_total_sar"] is None and result["checkout_url"] is None
+    assert result["pricing_mode"] == "salla_post_create"
+    row = db.salla_ai_order_quotes.rows[0]
+    assert row["carrier_selection_mode"] == "company_identity"
+    assert row["carrier_identity_evidence"] == {
+        "shipping_company_id": 220, "destination_country_id": 1, "destination_city_id": 2,
+        "source": "salla_destination_carrier_options", "is_final_cart_quote": False,
+        "can_create_order": False, "shipping_price_verified": False,
+        "carrier_payment_eligibility_verified": False,
+    }
+    assert row["shipping_price_verified"] is False
+    assert row["total_sar"] is None
+    assert quote_pricing_mode(row) == "salla_post_create"
+    recovered = decrypt_order_payload(row["encrypted_order_payload"],
+                                     owner_id="owner", intent_id="intent-1234")
+    assert str(recovered.courier_id) == "220"
+    assert "shipping_price" not in recovered.model_dump()
+
+
+@pytest.mark.parametrize("changes", [
+    {"company_identity_only_enabled": False},
+    {"selected_rate_id": 800},
+    {"selected_company_id": True},
+    {"selected_company_id": 800},
+])
+def test_company_selection_explicit_opt_in_and_no_rate_id_reinterpretation(changes):
+    db = DB()
+    async def forbidden(*args, **kwargs):
+        raise AssertionError("invalid input must be denied before provider reads")
+    with pytest.raises(PrepareDenied, match="invalid_online_company_selection"):
+        create_company_intent(db=db, product_reader=forbidden, company_reader=forbidden, **changes)
+    assert db.salla_ai_order_quotes.rows == []
+
+
+@pytest.mark.parametrize("method", ["bank", "cod"])
+def test_company_identity_never_weakens_bank_or_cod_checks(method):
+    db = DB()
+    with pytest.raises(PrepareDenied, match="company_identity_selection_online_only"):
+        create_company_intent(db=db, o=order(methods=[method]))
+    assert db.salla_ai_order_quotes.rows == []
+
+
+@pytest.mark.parametrize("changes", [
+    {"provider_read_verified": False},
+    {"status": "provider_denied"},
+    {"destination_country_id": True},
+    {"destination_city_id": 99},
+    {"can_create_order": True},
+    {"companies": []},
+    {"companies": [{"shipping_company_id": 999, "name": "Other", "source": "salla_destination_carrier_options"}]},
+    {"companies": [{"shipping_company_id": 220, "name": "Unverified", "source": "history"}]},
+    {"companies": company_choices()["companies"] * 2},
+])
+def test_company_identity_denies_unverified_or_changed_source(changes):
+    db = DB()
+    async def invalid(db, owner, **kwargs):
+        return {**company_choices(), **changes}
+    with pytest.raises(PrepareDenied, match="salla_cart_inputs_unverified"):
+        create_company_intent(db=db, company_reader=invalid)
+    assert db.salla_ai_order_quotes.rows == []
+
+
+def test_company_intent_replay_is_immutable_and_keeps_payment_validation():
+    db = DB()
+    _, first = create_company_intent(db=db)
+    _, second = create_company_intent(db=db)
+    assert first == second and len(db.salla_ai_order_quotes.rows) == 1
+    with pytest.raises(PrepareDenied, match="different_cart"):
+        create(db=db)
+    async def disabled(db, owner):
+        return methods(allowed=["credit_card"])
+    with pytest.raises(PrepareDenied, match="method_not_enabled"):
+        create_company_intent(methods_reader=disabled)
+
+
+def test_company_selection_rejects_stale_source():
+    from salla_order_creation.shipping_selection import (
+        ShippingSelectionUnverified, validate_shipping_company_selection,
+    )
+    with pytest.raises(ShippingSelectionUnverified, match="fresh_online_carrier_identity_required"):
+        validate_shipping_company_selection(order(), selected_company_id=220,
+            provider_choices=company_choices(), checked_at=NOW - timedelta(seconds=121), now=NOW)

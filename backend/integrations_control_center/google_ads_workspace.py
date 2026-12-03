@@ -91,7 +91,7 @@ def campaign_item(row, metadata, observed_at):
         "source": "google_ads_api", "observed_at": observed_at, "raw_revision": digest(row), "campaign_context": campaign_context(campaign)}
 
 
-async def read_google_workspace(db, actor, *, from_date, to_date, account_id=None, entity_type="campaigns", campaign_id=None, group_id=None, page=1, limit=25, campaign_query="", client_factory=None):
+async def read_google_workspace(db, actor, *, from_date, to_date, account_id=None, entity_type="campaigns", campaign_id=None, group_id=None, page=1, limit=25, campaign_query="", client_factory=None, persist_facts=True):
     from .google_ads_client import GoogleAdsClient
     from .google_ads_campaign_contract import campaign_capabilities
     start, end = period(from_date, to_date)
@@ -175,8 +175,9 @@ async def read_google_workspace(db, actor, *, from_date, to_date, account_id=Non
         daily = [{"date": row.get("segments", {}).get("date"), **native_metrics(row), "currency_code": metadata["currency_code"], "time_zone": metadata["time_zone"]} for row in daily_rows]
         # A cache of source-backed, account/period facts; AI and cross-platform
         # readers reuse these facts, never an independently calculated total.
-        await db[FACTSETS].create_index([("user_id", 1), ("account_id", 1), ("date_from", 1), ("date_to", 1)], unique=True, name="google_campaign_factset_scope")
-        if complete and not campaign_id:
+        if persist_facts:
+            await db[FACTSETS].create_index([("user_id", 1), ("account_id", 1), ("date_from", 1), ("date_to", 1)], unique=True, name="google_campaign_factset_scope")
+        if persist_facts and complete and not campaign_id:
             scope = {"user_id": actor["user_id"], "account_id": account_id, "date_from": start, "date_to": end}
             # Publish the full set atomically, including an empty set. A deleted
             # campaign must not survive in a dashboard assembled from old rows.

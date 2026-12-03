@@ -34,6 +34,9 @@ const canApprovePaymentProof = review => review?.payment_proof_approval?.require
     && review.payment_proof_approval.approved === false && review.payment_proof_approval.allowed === true
     && typeof review.payment_proof_approval.document_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.document_hash)
     && typeof review.payment_proof_approval.approval_hash === "string" && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.approval_hash);
+const canPostSallaPayments = review => review?.statement?.provider === "salla"
+    && review.payment_proof_approval?.approved === true && review.payment_proof_approval.allowed === true
+    && /^[a-f0-9]{64}$/.test(review.payment_proof_approval.document_hash || "");
 
 function ProposedEffect({ row }) {
     if (statementConfirmationAction(row) === "link_native_refund") return <div className="op-statement-effect">
@@ -134,6 +137,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
     const [confirmedUnrecorded, setConfirmedUnrecorded] = useState(false);
     const [busy, setBusy] = useState("read"), [pending, setPending] = useState(null);
     const [error, setError] = useState(""), [notice, setNotice] = useState(""), [denied, setDenied] = useState(false);
+    const [posting, setPosting] = useState(null);
     const [readable, setReadable] = useState(canReadOperationalPage);
     const alive = useRef(true), readGeneration = useRef(0), readCleanup = useRef(null), readLane = useRef({});
     const context = useRef(null), currentDetail = useRef(null), writeLock = useRef(false), operation = useRef(null), pendingCommand = useRef(null);
@@ -144,7 +148,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
         context.current = null; currentDetail.current = null;
         setHistory(null); setDetail(null); setFile(null); setFileKey(value => value + 1);
         setSavedFiles(null); setSavedFilesOpen(false); setSelectedSavedId("");
-        clearSelection(); clearPending(); setNotice("");
+        clearSelection(); clearPending(); setNotice(""); setPosting(null);
     }
     function acceptReview(result, expectedScope, expectedId, expectedStart, saved = false) {
         if (!isStatementReview(result) || result.statement.id !== expectedId) throw new Error("invalid_statement_review");
@@ -244,6 +248,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
         if (!writable || !command || writeLock.current || !alive.current || !canReadOperationalPage() || denied) return;
         const current = context.current;
         const proofApproval = command.kind === "payment_proof";
+        const postSallaPayments = command.kind === "salla_posting";
         if (command.kind === "saved" && current?.permissions.use_saved_file !== true) return;
         if (!current?.active || command.body.expected_session_scope !== current.session_scope) return;
         if (proofApproval) {
@@ -253,6 +258,12 @@ function StatementWorkspace({ writable, providerId, owner }) {
                 || reviewed.started_at !== current.started_at || command.body.expected_started_at !== current.started_at
                 || command.body.preview_hash !== reviewed.payment_proof_approval.approval_hash
                 || command.documentHash !== reviewed.payment_proof_approval.document_hash) return;
+        } else if (postSallaPayments) {
+            const reviewed = currentDetail.current;
+            if (!owner || !canPostSallaPayments(reviewed) || !inProvider(reviewed.statement)
+                || reviewed.statement.id !== command.id || reviewed.session_scope !== current.session_scope
+                || reviewed.started_at !== current.started_at || command.body.expected_started_at !== current.started_at
+                || command.body.expected_document_hash !== reviewed.payment_proof_approval.document_hash) return;
         } else if (current.permissions[intake(command.kind) ? "upload" : "confirm"] !== true) return;
         if (intake(command.kind) && (!current.started_at || command.body.expected_started_at !== current.started_at)) return;
         writeLock.current = true; readGeneration.current += 1; readCleanup.current?.();
@@ -266,8 +277,22 @@ function StatementWorkspace({ writable, providerId, owner }) {
                 ? await api.uploadProviderStatement(command.file, command.body, config)
                 : command.kind === "saved" ? await api.useSavedProviderStatement(command.id, command.body, config)
                 : proofApproval ? await api.approveProviderStatementPaymentProof(command.id, command.body, config)
+                : postSallaPayments ? await api.postSallaStatementPayments(command.id, command.body, config)
                 : await api.confirmProviderStatement(command.id, command.body, config);
             if (!stillCurrent()) return;
+            if (postSallaPayments) {
+                const offset = command.body.offset;
+                if (result?.statement_id !== command.id || result.document_hash !== command.body.expected_document_hash
+                    || result.offset !== offset || !Array.isArray(result.rows) || !result.rows.length
+                    || result.rows.some(row => !["posted", "already_recorded", "review"].includes(row.status))
+                    || !(result.next_offset === null || result.next_offset === offset + result.rows.length)) {
+                    throw new Error("unconfirmed_statement_posting");
+                }
+                setPosting(previous => ({id: command.id, nextOffset: result.next_offset,
+                    rows: [...(offset > 0 && previous?.id === command.id ? previous.rows : []), ...result.rows]}));
+                clearSelection(); clearPending();
+                return;
+            }
             if (proofApproval && (result?.payment_proof_approval?.approved !== true
                 || typeof result.payment_proof_approval.required !== "boolean"
                 || result.payment_proof_approval.document_hash !== command.documentHash
@@ -372,6 +397,17 @@ function StatementWorkspace({ writable, providerId, owner }) {
                 preview_hash: reviewed.payment_proof_approval.approval_hash } });
     }
 
+    function postApprovedSallaPayments() {
+        const reviewed = currentDetail.current;
+        if (!owner || !writable || busy || pendingCommand.current || !canPostSallaPayments(reviewed)
+            || !inProvider(reviewed.statement)) return;
+        const offset = posting?.id === reviewed.statement.id ? posting.nextOffset : 0;
+        if (offset === null) return;
+        send({ kind: "salla_posting", id: reviewed.statement.id, body: { request_id: requestId(),
+            expected_session_scope: reviewed.session_scope, expected_started_at: reviewed.started_at,
+            expected_document_hash: reviewed.payment_proof_approval.document_hash, offset } });
+    }
+
     const selected = detail?.rows.filter(row => Object.hasOwn(choices, row.id)) || [];
     const completeSelection = selected.length > 0 && selected.every(row => accepts(row)
         && (!row.existing.length || row.existing.some(record => record.id === choices[row.id])));
@@ -379,6 +415,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
     const disabled = Boolean(busy || pending || !readable || !history?.active || denied);
     const canConfirm = writable && detail && inProvider(detail.statement) && detail.active && detail?.permissions.confirm && history?.session_scope === detail?.session_scope;
     const historyItems = history?.items.filter(inProvider) || [];
+    const postingResult = detail && posting?.id === detail.statement.id ? posting : null;
     const savedItems = savedFiles?.items.filter(inProvider) || [];
     const canUseSaved = writable && !disabled && history?.permissions.use_saved_file === true && history?.permissions.upload
         && savedFiles?.active && savedFiles.permissions.upload && savedFiles.permissions.use_saved_file === true
@@ -400,7 +437,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
                 <p>احتُفظ بنفس المحاولة لحماية السجل من التكرار. لا تبدأ عملية أخرى قبل التحقق من النتيجة.</p>
                 <button type="button" onClick={() => send(pendingCommand.current)} disabled={Boolean(busy) || !readable}>
                     {pending.kind === "upload" ? "إعادة نفس محاولة الرفع" : pending.kind === "saved" ? "إعادة نفس محاولة استخدام الكشف" : "إعادة نفس محاولة الاعتماد"}</button>
-                {["confirm", "payment_proof"].includes(pending.kind) && <button type="button" onClick={() => read("review", pending.id)} disabled={Boolean(busy) || !readable}>قراءة المطابقة مجددًا</button>}
+                {["confirm", "payment_proof", "salla_posting"].includes(pending.kind) && <button type="button" onClick={() => read("review", pending.id)} disabled={Boolean(busy) || !readable}>قراءة المطابقة مجددًا</button>}
             </section>}
             {history && <>
                 {!history.active && <p className="op-error">التشغيل غير نشط. يمكنك قراءة الكشوف المحفوظة، ويتاح الرفع والاعتماد أثناء التشغيل.</p>}
@@ -452,6 +489,18 @@ function StatementWorkspace({ writable, providerId, owner }) {
                                 {busy === "payment_proof" ? "جارٍ اعتماد الكشف كإثبات دفع…" : "اعتماد الكشف كإثبات دفع"}</button></div>
                             : !owner && detail.payment_proof_approval.allowed === false && <p role="status" className="op-muted">الكشف بانتظار اعتماد المالك لإثبات الدفع.</p>}
                     </>}
+                    {owner && canPostSallaPayments(detail) && <div className="op-statement-toolbar">
+                        {(!postingResult || postingResult.nextOffset !== null) && <button type="button" className="op-primary"
+                            onClick={postApprovedSallaPayments} disabled={disabled || !inProvider(detail.statement)}>
+                            {busy === "salla_posting" ? "جارٍ تسجيل دفعات سلة…" : postingResult ? "تسجيل الدفعة التالية من الكشف" : "تسجيل الدفعات المطابقة من كشف سلة"}
+                        </button>}
+                        {postingResult && <p role="status">
+                            سُجلت {postingResult.rows.filter(row => row.status === "posted").length}،
+                            مسجلة سابقًا {postingResult.rows.filter(row => row.status === "already_recorded").length}،
+                            تحتاج مراجعة {postingResult.rows.filter(row => row.status === "review").length}.
+                            {postingResult.nextOffset === null && " اكتملت مراجعة دفعات الكشف."}
+                        </p>}
+                    </div>}
                     <div className="op-summary">{STATEMENT_COUNTS.map(([key, label]) => <article key={key}><span>{label}</span><strong>{detail.counts[key]}</strong></article>)}</div>
                     <AverageSummary value={detail.statement_average} provider={detail.statement.provider} currency={detail.statement.native_currency} />
                     <form onSubmit={confirm}>

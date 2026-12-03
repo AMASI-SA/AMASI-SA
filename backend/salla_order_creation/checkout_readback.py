@@ -19,6 +19,7 @@ from urllib.parse import parse_qsl, urlsplit
 import unicodedata
 
 from .service import intent_storage_id, quote_pricing_mode
+from .manual_confirmation import MANUAL_CHANNEL, MANUAL_INBOX, manual_context_matches
 
 class SignedCheckoutRead(BaseModel):
     """Purpose-bound read request; never accept a caller-supplied order URL."""
@@ -170,9 +171,10 @@ async def resolve_synced_checkout(
     quote_ref: str,
     quote_digest: str,
     quote_version: int,
-    confirmation_message_id: int,
+    confirmation_message_id: int | None,
     load_order: ReadOrder,
     allowed_hosts: frozenset[str],
+    manual_approval_ref: str | None = None,
 ) -> dict:
     """Return URL *only* when the newly created Salla order matches Mezan.
 
@@ -181,10 +183,17 @@ async def resolve_synced_checkout(
     comes from Mezan's existing tenant-scoped Salla sync. Never trust an order
     number or URL supplied by the WhatsApp agent.
     """
-    if (not owner_id or not inbox_id or not conversation_id or
-            type(confirmation_message_id) is not int or
-            confirmation_message_id < 1 or
-            type(quote_version) is not int or quote_version < 1):
+    manual = manual_approval_ref is not None
+    if (not owner_id or not inbox_id or not conversation_id
+            or type(quote_version) is not int or quote_version < 1
+            or (manual and (inbox_id != MANUAL_INBOX or conversation_id != intent_id
+                            or confirmation_message_id is not None
+                            or type(manual_approval_ref) is not str
+                            or len(manual_approval_ref) != 71
+                            or not manual_approval_ref.startswith("manual.")))
+            or (not manual and (inbox_id == MANUAL_INBOX
+                                or type(confirmation_message_id) is not int
+                                or confirmation_message_id < 1))):
         return _not_ready("scope_not_verified")
     storage_id = intent_storage_id(owner_id, intent_id)
     intent = await db.salla_ai_order_intents.find_one({
@@ -198,8 +207,12 @@ async def resolve_synced_checkout(
     ref_id = intent.get("reference_id")
     if (type(order_id) is not int or order_id <= 0 or
             intent.get("payload_digest") != quote_digest or
-            intent.get("quote_version") != quote_version or
-            str(intent.get("confirmation_message_id")) != str(confirmation_message_id)):
+            intent.get("quote_version") != quote_version
+            or (manual and (intent.get("confirmation_channel") != MANUAL_CHANNEL
+                            or intent.get("actor_id") != owner_id
+                            or intent.get("manual_approval_ref") != manual_approval_ref))
+            or (not manual and (intent.get("confirmation_channel") is not None
+                                or str(intent.get("confirmation_message_id")) != str(confirmation_message_id)))):
         return _not_ready("order_intent_mismatch")
     if ref_id is None:
         # Salla's order id is known, but the human reference has not yet
@@ -219,7 +232,10 @@ async def resolve_synced_checkout(
     pricing_mode = quote_pricing_mode(quote)
     if (pricing_mode is None or
             quote.get("payload_digest") != quote_digest or
-            quote.get("version") != quote_version):
+            quote.get("version") != quote_version
+            or (manual and (pricing_mode != "salla_post_create"
+                            or not manual_context_matches(quote, owner_id=owner_id, intent_id=intent_id)))
+            or (not manual and quote.get("confirmation_channel") is not None)):
         return _not_ready("original_quote_not_verified", salla_order_id=order_id,
                           reference_id=ref_id)
     approved_total = None
@@ -262,6 +278,12 @@ async def resolve_synced_checkout(
     if payment is None or totals is None:
         return _not_ready("synced_payment_unavailable", salla_order_id=order_id,
                           reference_id=ref_id)
+    if manual:
+        observed_methods = {_status(getattr(payment, "method", None)),
+                            _status(getattr(payment, "method_native", None))} - {""}
+        if not observed_methods or not observed_methods.issubset({"mada", "card", "credit card"}):
+            return _not_ready("payment_method_not_verified", salla_order_id=order_id,
+                              reference_id=ref_id)
     if (_status(getattr(payment, "status", "")) in (
             "paid", "refunded", "cancelled", "partially paid") or
             getattr(payment, "collection_status", None) in ("paid", "partial")):

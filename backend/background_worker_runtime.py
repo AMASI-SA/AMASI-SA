@@ -62,6 +62,9 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         from integrations_control_center.ads_auto_sync_scheduler import auto_sync_enabled, auto_sync_loop
         if auto_sync_enabled():
             tasks.append(asyncio.create_task(auto_sync_loop(db), name='advertising-sync'))
+            from integrations_control_center.snapchat_spend_auto_scheduler import auto_spend_enabled, auto_spend_loop
+            if auto_spend_enabled():
+                tasks.append(asyncio.create_task(auto_spend_loop(db), name='snapchat-spend-only-auto'))
         from snapchat_v2.scheduler import shadow_scheduler_enabled, shadow_scheduler_loop
         if shadow_scheduler_enabled():
             tasks.append(asyncio.create_task(shadow_scheduler_loop(db), name='snapchat-shadow'))

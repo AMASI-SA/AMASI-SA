@@ -30,6 +30,7 @@ import { useOptionalAuth } from "../context/AuthContext";
 import { managedWebPages } from "../lib/webPageAccess";
 import { getOrderFilterSummary } from "../services/orderEngine";
 import OrderCurrencyAmount from "../components/OrderCurrencyAmount";
+import ManualOrderDraft from "../components/ManualOrderDraft";
 
 const STATUS_PRIORITY = [
     ["بإنتظار المراجعة", "بانتظار المراجعة", "انتظار المراجعة", "under review"],
@@ -192,6 +193,8 @@ export default function OrdersV2() {
     const { user } = useOptionalAuth() || {};
     const pageGrants = managedWebPages(user);
     const listOnly = Boolean(pageGrants);
+    const canDraft = user?.role === "owner" && !listOnly;
+    const [manualDraftOpen, setManualDraftOpen] = useState(false);
     const canOpenDetails = !listOnly || pageGrants.some((page) => page.id === "detail.order");
     const OrderEntry = canOpenDetails ? "button" : "div";
     const navigate = useNavigate();
@@ -306,12 +309,14 @@ export default function OrdersV2() {
     function submitSearch(event) { event.preventDefault(); searchCombined({ ...filters, q: searchDraft, status_exact: activeStatus || "" }); }
     async function clearSearch() { setSearchDraft(""); await reload(); }
 
+    if (canDraft && manualDraftOpen) return <ManualOrderDraft key={user.id} ownerId={user.id} onClose={() => setManualDraftOpen(false)} />;
+
     return (
         <div className="space-y-5" dir="rtl" data-testid="orders-v2-page">
             <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-center gap-2"><div className="rounded-xl bg-violet-100 p-2 text-violet-700"><Package size={24} weight="fill" /></div><div><h1 className="text-2xl font-extrabold text-slate-950">الطلبات</h1><p className="mt-1 text-sm text-slate-500">مركز الطلبات الموحد من Order Engine</p></div></div>
-                    <div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3"><div className="text-xs font-bold text-violet-700">الطلبات المعروضة</div><div className="num mt-1 text-2xl font-extrabold text-violet-950">{orders.length.toLocaleString("en-US")}</div></div>
+                    <div className="flex flex-wrap items-center gap-3">{canDraft && <button type="button" onClick={() => setManualDraftOpen(true)} className="rounded-xl bg-teal-700 px-5 py-3 font-bold text-white hover:bg-teal-800">+ إضافة طلب</button>}<div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3"><div className="text-xs font-bold text-violet-700">الطلبات المعروضة</div><div className="num mt-1 text-2xl font-extrabold text-violet-950">{orders.length.toLocaleString("en-US")}</div></div></div>
                 </div>
                 <div className="mt-5 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">{statusCards.map((card) => <CountCard key={card.key || "all"} label={card.label} count={card.count} isAll={card.isAll} active={activeStatus === card.key} onClick={() => setActiveStatus(card.key)} />)}</div>
                 {summaryError && <div className="mt-2 text-xs text-rose-600">{summaryError}</div>}
