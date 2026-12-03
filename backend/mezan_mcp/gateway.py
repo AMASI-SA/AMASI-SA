@@ -383,7 +383,7 @@ def make_mezan_mcp_router(
         except HTTPException as exc:
             outcome = "rejected"
             code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
-            safe_code = code if tool_name.startswith("mezan_google_ads_") and isinstance(code, str) and re.fullmatch(r"google_ads_[a-z_]+", code) else "tool_unavailable"
+            safe_code = code if tool_name.startswith("mezan_google_ads_") and isinstance(code, str) and re.fullmatch(r"google_ads_[a-z_]+", code) else "The read-only diagnostic tool failed"
             result = _tool_result({"error": safe_code}, is_error=True)
         except (KeyError, ValueError, LookupError):
             outcome = "rejected"

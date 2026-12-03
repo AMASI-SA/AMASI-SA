@@ -61,7 +61,7 @@ jobs:
       - name: Run MCP security and transport tests
         env:
           PYTHONPATH: backend
-        run: python -m pytest -q backend/tests/test_mezan_mcp_gateway.py
+        run: python -m pytest -q backend/tests/test_mezan_mcp_gateway.py backend/tests/test_inherited_security_mcp.py
       - name: Check Preview verifier entrypoint
         run: python scripts/verify_mezan_mcp_gateway.py --help
 
@@ -84,4 +84,4 @@ jobs:
       - name: Test MCP through native Google services with isolated provider transport
         env:
           PYTHONPATH: backend
-        run: python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_gateway.py
+        run: python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_inherited_security_mcp.py
