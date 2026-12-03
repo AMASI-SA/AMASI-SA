@@ -12,6 +12,9 @@ from contextlib import asynccontextmanager
 from datetime import timedelta
 from decimal import Decimal
 from math import ceil
+import logging
+import re
+from time import monotonic
 from typing import Literal
 
 from fastapi import Depends, HTTPException, Query, Request
@@ -28,6 +31,7 @@ from operational_visible_report_read import run_visible_report_read
 from salla_payment_collection import provider_order_page_balance, provider_order_page_current
 
 
+LOGGER = logging.getLogger(__name__)
 CASE_TYPE = "financial_refund"
 PROVIDERS = {"tamara": "تمارا", "tabby": "تابي", "salla": "سلة"}
 READ_OPERATIONS = ("customer.refund_read", "customer.refund_request", "customer.refund_execute")
@@ -962,8 +966,29 @@ def install_refund_routes(router, db, current_user, scope):
     async def record_execution(payload: RefundExecution, user=Depends(current_user)):
         actor, owner, source, policy = await load(user)
         policy.require_operation("customer.refund_execute")
-        case = await record_refund_execution(db, owner, actor, payload.model_dump(), source=source)
-        return await saved_reply(user, owner, policy, case)
+        started = monotonic()
+        phase = "execution"
+        # Log only bounded diagnostic tags, never references, customer data,
+        # raw exceptions, amounts, tokens or the full payload.
+        tag = digest([owner, actor["id"], payload.request_id])[:16]
+        try:
+            case = await record_refund_execution(db, owner, actor, payload.model_dump(), source=source)
+            phase = "saved_readback"
+            reply = await saved_reply(user, owner, policy, case)
+        except HTTPException as exc:
+            detail = exc.detail if isinstance(exc.detail, dict) else {}
+            code = detail.get("code")
+            code = code if isinstance(code, str) and re.fullmatch(r"[a-zA-Z0-9_]{1,100}", code) else "http_error"
+            LOGGER.warning("refund_record_result tag=%s phase=%s status=%s code=%s elapsed_ms=%s",
+                tag, phase, exc.status_code, code, round((monotonic()-started)*1000))
+            raise
+        except Exception as exc:
+            LOGGER.error("refund_record_result tag=%s phase=%s status=500 error_type=%s elapsed_ms=%s",
+                tag, phase, type(exc).__name__, round((monotonic()-started)*1000))
+            raise
+        LOGGER.info("refund_record_result tag=%s phase=saved_readback status=200 elapsed_ms=%s",
+                    tag, round((monotonic()-started)*1000))
+        return reply
 
     @router.post("/workspace/refunds/{case_id}/confirm")
     async def confirm(case_id: str, payload: RefundConfirm, user=Depends(current_user)):

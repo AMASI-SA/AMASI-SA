@@ -195,10 +195,27 @@ async def live_reviewer(db, reviewer, owner):
     if not actor or actor.get("is_active") is False or actor.get("disabled") is True:
         fail("order_review_permission_required", 403)
     if reviewer.get("_session_client") == "amasi_mobile":
-        from mobile_app_request_context import mobile_app_request_user
-        actor["_session_client"] = "amasi_mobile"
-        actor = await mobile_app_request_user(db, actor,
-            path="/api/order-reviews-v1/source-additions", method="POST")
+        # Review is an operational permission, independent of the financial
+        # profile. Reauthorize the exact native actor and grant in this same
+        # snapshot/transaction, without resolving unrelated refund/balance
+        # resources or borrowing the merchant's owner identity.
+        from mobile_app_permissions import find_mobile_app_access, effective_mobile_app_permissions
+        from mobile_app_request_context import _linked_owner_id
+        role = str(actor.get("role") or "").strip().casefold()
+        if actor.get("deleted_at") or role == "store_driver":
+            fail("order_review_permission_required", 403)
+        if role != "owner" and actor.get("is_owner") is not True:
+            linked_owner = await _linked_owner_id(db, actor)
+            if linked_owner != owner:
+                fail("order_review_permission_required", 403)
+            grant = await find_mobile_app_access(db, owner_user_id=owner, user_id=str(actor["id"]))
+            permissions = set(effective_mobile_app_permissions(grant))
+            if not permissions.intersection({"app.role.manager", "app.page.pending_review", "app.page.reviewed_preparation"}):
+                fail("order_review_permission_required", 403)
+            if not await db.users.find_one({"id": owner}, {"_id": 0, "id": 1}):
+                fail("order_review_permission_required", 403)
+            actor = {"id": str(actor["id"]), "created_by": owner, "role": "employee",
+                     "mobile_app_permissions": sorted(permissions), "_session_client": "amasi_mobile"}
     current = _require_reviewer(actor)
     if _merchant_user_id(current) != owner:
         fail("order_review_permission_required", 403)

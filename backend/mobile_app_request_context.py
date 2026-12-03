@@ -73,6 +73,12 @@ MOBILE_ROUTE_PERMISSIONS: tuple[tuple[str, frozenset[str]], ...] = (
     ("/api/components-v2", _permissions("app.page.categories")),
     ("/api/reports/suppliers/mobile", _permissions("app.page.suppliers")),
     ("/api/mobile", _permissions("app.page.suppliers")),
+    # Store courier management is independent of external-carrier custody.
+    ("/api/store-delivery/drivers", _permissions("app.page.couriers")),
+    ("/api/store-delivery/assignments", _permissions("app.page.couriers")),
+    ("/api/store-delivery/handover", _permissions("app.page.couriers")),
+    ("/api/store-delivery/settlements", _permissions("app.page.couriers")),
+    ("/api/store-delivery/payment-review", _permissions("app.page.couriers")),
     ("/api/store-delivery", _permissions("app.page.couriers", "app.page.carrier_handoff")),
     ("/api/employees-v2/mobile-directory", _permissions("app.page.employees")),
     ("/api/employees-v2/management", _permissions("app.page.employees")),
