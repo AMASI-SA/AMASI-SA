@@ -1,11 +1,14 @@
 """MCP writes use the native gateway; only the provider boundary is simulated."""
 from datetime import timedelta
+import asyncio
+import uuid
 from fastapi import FastAPI
 import pytest
 import pytest_asyncio
 
 from tests.test_mezan_mcp_google_ads import h, payload, ACCOUNT, OTHER, ISSUER
-from tests.test_google_ads_management import Provider, draft
+from motor.motor_asyncio import AsyncIOMotorClient
+from tests.test_google_ads_management import Provider, draft, mongo_uri
 from mezan_mcp.gateway import make_mezan_mcp_router
 from mezan_mcp.google_ads import BINDINGS, binding_id
 from mezan_mcp.security import Principal
@@ -14,17 +17,29 @@ WRITE_SCOPE = "mezan:google_ads:write"
 
 
 @pytest_asyncio.fixture
-async def w(h, monkeypatch):
+async def w(h, monkeypatch, mongo_uri):
     monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "true")
     h.identity = Principal(h.identity.subject, h.identity.tenant_id, h.identity.scopes | {WRITE_SCOPE})
     await h.db[BINDINGS].update_many({}, {"$set": {"google_ads_write_enabled": True}})
+    client = AsyncIOMotorClient(mongo_uri, serverSelectionTimeoutMS=1000)
+    db_name = "google_mcp_write_test_" + uuid.uuid4().hex
+    real_db = client[db_name]
+    for name in await h.db.list_collection_names():
+        rows = await h.db[name].find().to_list(None)
+        if rows:
+            await real_db[name].insert_many(rows)
+    h.db = real_db
     h.provider = Provider()
     async def auth(_request):
         return h.identity
     h.app = FastAPI()
     h.app.include_router(make_mezan_mcp_router(h.db, auth_dependency=auth,
         google_client_factory=lambda token, account: h.provider))
-    return h
+    try:
+        yield h
+    finally:
+        await client.drop_database(db_name)
+        client.close()
 
 
 async def preview(w, **changes):
@@ -46,6 +61,9 @@ async def test_write_catalog_opt_in_scopes_annotations(w, monkeypatch):
     assert len((await w.rpc("tools/list")).json()["result"]["tools"]) == 12
     assert "error" in await w.call("preview", {})
     assert w.provider.writes == w.provider.preflights == 0
+    monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_READ_ENABLED", "false")
+    assert len((await w.rpc("tools/list")).json()["result"]["tools"]) == 8
 
 
 @pytest.mark.asyncio
@@ -146,11 +164,62 @@ async def test_delegated_budget_limit_is_enforced(w):
     assert (await w.call("execute", args))["result"]["isError"] and w.provider.writes == 0
 
 
+@pytest.mark.asyncio
+async def test_concurrent_mcp_execution_only_submits_once(w):
+    proposal = await preview(w)
+    w.provider.delay = .03
+    args = {"proposal_id": proposal["proposal_id"], "confirmation_digest": proposal["confirmation_digest"]}
+    results = await asyncio.gather(*(w.call("execute", args) for _ in range(4)))
+    assert w.provider.writes == 1
+    assert any(r["result"].get("structuredContent", {}).get("verified") for r in results)
+
+
 def test_opaque_approval_ids_survive_sanitization():
     from mezan_mcp.google_ads import safe_output
     digest = "a" * 20 + "512345678" + "b" * 35
     proposal_id = "a" * 10 + "512345678" + "b" * 13
     result = safe_output({"confirmation_digest": digest, "proposal_id": proposal_id,
-        "name": "Call 512345678", "access_token": "private"})
+        "created_campaign_id": "512345678", "name": "Call 512345678", "access_token": "private"})
     assert result["confirmation_digest"] == digest and result["proposal_id"] == proposal_id
     assert "512345678" not in result["name"] and "access_token" not in result
+    assert result["created_campaign_id"] == "512345678"
+
+
+@pytest.mark.parametrize("unsafe_annotations", [False, True])
+def test_deployment_verifier_write_mode_does_not_mutate(monkeypatch, unsafe_annotations):
+    from scripts import verify_mezan_mcp_gateway as verifier
+    from mezan_mcp.gateway import tool_descriptors, _authentication_tool_result
+    from mezan_mcp.security import protected_resource_metadata
+    monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", ISSUER)
+    monkeypatch.setenv("MEZAN_MCP_PUBLIC_BASE_URL", "https://mezan.test")
+    monkeypatch.setenv("MEZAN_MCP_RESOURCE_URL", "https://mezan.test/api/ai/mcp")
+    monkeypatch.setenv("MEZAN_MCP_METADATA_URL", "https://mezan.test/.well-known/oauth-protected-resource")
+    called = []
+    def rpc(endpoint, token, request_id, method, params=None):
+        if method == "initialize":
+            return {"serverInfo": {"name": "Mezan MCP Gateway"}}
+        if method == "tools/list":
+            tools = tool_descriptors()
+            if unsafe_annotations:
+                next(t for t in tools if t["name"] == "mezan_google_ads_execute")["annotations"]["readOnlyHint"] = True
+            return {"tools": tools}
+        assert method == "tools/call"
+        if not token:
+            return _authentication_tool_result()
+        name = params["name"]
+        called.append(name)
+        assert name in {"mezan_health", "mezan_google_ads_accounts"}
+        data = {"access": "read-only", "qoyod_network_access": False} if name == "mezan_health" else {"source": "mezan_google_ads_connections", "accounts": []}
+        return {"isError": False, "structuredContent": data}
+    monkeypatch.setattr(verifier, "_rpc", rpc)
+    monkeypatch.setattr(verifier, "_request_json", lambda *a, **kw: (200, {"content-type": "application/json"}, protected_resource_metadata()))
+    monkeypatch.setattr(verifier, "_verify_authorization_server_contract", lambda issuer: None)
+    if unsafe_annotations:
+        with pytest.raises(verifier.VerificationError, match="unsafe effect annotations"):
+            verifier.verify("https://mezan.test/api/ai/mcp", "test-token", google_write=True)
+        assert called == []
+    else:
+        verifier.verify("https://mezan.test/api/ai/mcp", "test-token", google_write=True)
+        assert called == ["mezan_health", "mezan_google_ads_accounts"]

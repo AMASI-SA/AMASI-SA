@@ -24,7 +24,7 @@ USER_PROJECTION = {"_id": 0, "id": 1, "role": 1, "created_by": 1,
                    "extra_permissions": 1, "denied_permissions": 1}
 ID = {"type": "string", "pattern": "^[0-9]{1,30}$", "minLength": 1, "maxLength": 30}
 DATE = {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10}
-IDENTITY_FIELDS = {"id", "account_id", "customer_id", "campaign_id", "group_id"}
+IDENTITY_FIELDS = {"id", "account_id", "customer_id", "campaign_id", "created_campaign_id", "group_id"}
 RESOURCE_FIELDS = {"resource_name", "resourceName", "campaign", "campaignBudget", "adGroup", "asset"}
 
 

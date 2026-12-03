@@ -127,12 +127,61 @@ requires a narrower entity read. The old diagnostic sanitizer is unchanged.
 - Add search-term/keyword performance and the required optimization breakdowns
   through bounded existing provider services. Campaign configuration is not a
   search-term report. Cross-store sales/profit attribution is a separate proof.
-- Expose proposal/preview/execute/reconcile through the existing Google action
-  gateway, with separate write authorization and existing digest approval,
-  delegated limits, idempotency, audit and provider read-back verification.
-  No write tools or autonomous campaign activation are part of this increment.
+- Activate and accept the separately opt-in write bridge below. Descriptor
+  availability does not prove a client grant, identity binding or live execution.
 - Compare native reporting against known account/date examples and test a
   specifically authorized reversible change before claiming full replacement.
+
+## Optional Google Ads write bridge
+
+This extension is **off by default**, independently of the read flag. It adds
+five tools to the native Mezan gateway; it does not expose raw Google mutations,
+credentials, arbitrary field masks, identity arguments or delegation management.
+
+| Tool | Effect |
+| --- | --- |
+| `mezan_google_ads_save_draft` | Persist a typed, account-scoped Mezan draft; no Google campaign write |
+| `mezan_google_ads_preview` | Persist a native proposal and run provider validate-only preflight |
+| `mezan_google_ads_execute` | Execute the exact approved proposal and verify provider read-back |
+| `mezan_google_ads_reconcile` | Read back an uncertain result and update local execution state; never resubmit |
+| `mezan_google_ads_proposal` | Read the tenant-scoped proposal and its latest outcome |
+
+All five require the base scope, `mezan:google_ads:read`, and the additional
+`mezan:google_ads:write` scope. They also require both read and write runtime
+flags and `google_ads_write_enabled: true` on the explicitly operator-reviewed
+actor binding. Old read bindings do **not** acquire write access automatically.
+The current actor is reloaded with the native `ads.manage` check on every call.
+Do not accept the binding, role, tenant or permissions from model arguments.
+
+Activation is a separate reviewed operation:
+
+1. Finish the read bridge's issuer/subject/owner binding and live account proof.
+2. Register and grant `mezan:google_ads:write` only to the intended authorized
+   ChatGPT connection; renew owner consent. Registration alone is not a grant.
+3. Explicitly enable `google_ads_write_enabled: true` on that binding and set
+   `MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED=true` after reviewing this release.
+4. Run `verify_mezan_mcp_gateway.py ENDPOINT --google-write` in the secure runner.
+   It checks 17 exact descriptors, effect annotations, scope metadata and the
+   existing read boundary. It **never** calls a write tool; it does **not** prove
+   live write consent, write binding, execution, or provider readiness.
+5. In the intended ChatGPT account, review a concrete proposal and perform one
+   specifically authorized reversible acceptance change. Check native audit,
+   final provider read-back and repeat-call idempotency before claiming readiness.
+
+The input schemas reuse the native typed draft/action models. Preview additionally
+requires an explicit idempotency key. New campaigns remain `PAUSED`; enabling a
+campaign is a separate approved action. Existing campaign/group/ad actions and
+budget, bidding, targeting and keyword changes remain subject to native builder
+support and provider validation. Asset-file upload and standing autonomous
+delegations are not exposed by this bridge. The 64 KiB MCP request limit remains.
+
+Execution preserves the native confirmation digest, proposal expiry, draft
+revision, credential epoch, current-state checks, delegated action/budget bounds,
+durable account fence, idempotency, audit and provider read-back. After an unknown
+provider outcome, inspect/reconcile the existing proposal; never create a new
+mutation to retry it. The execute tool declares destructive effects, including
+possible spending and entity removal. Saving/preflighting/reconciling are local
+writes and are not mislabeled read-only. Legacy diagnostics stay read-only.
 
 ## Required secret configuration
 

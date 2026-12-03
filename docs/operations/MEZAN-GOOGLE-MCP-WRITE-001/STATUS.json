@@ -4,8 +4,9 @@
   "branch": "codex/google-mcp-write-20261204",
   "base_sha": "74e443dfbafa89f06dfbef28715d7893d06f1ed7",
   "scope": "Opt-in Google draft, preview, execute, reconcile and proposal tools through the existing native gateway",
-  "verification": {"focused_tests": "90 passed", "provider": "simulated", "storage": "mongomock", "production_google_mutations": 0},
-  "remaining": ["real Mongo gateway verification and CI", "deployment verifier and operator documentation", "review and governed release", "explicit write binding and OAuth grant activation", "intended ChatGPT account installation and live acceptance"],
+  "verification": {"focused_tests": "142 passed", "provider": "simulated", "storage": "real disposable MongoDB 7.0.14 for native gateway and MCP write tests; mongomock for existing read tests", "production_google_mutations": 0},
+  "pull_request": 2287,
+  "remaining": ["CI on the final candidate", "review and governed release", "explicit write binding and OAuth grant activation", "intended ChatGPT account installation and live acceptance"],
   "production_source_changed": false,
   "auth0_activation": "Approved owner tenant claim correction deployed; Google read scope registered. No client write grant or actor binding provisioned."
 }

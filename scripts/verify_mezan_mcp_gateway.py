@@ -29,6 +29,8 @@ GOOGLE_READ_TOOLS = {
     "mezan_google_ads_accounts", "mezan_google_ads_workspace",
     "mezan_google_ads_campaign", "mezan_google_ads_conversion_goals",
 }
+GOOGLE_WRITE_TOOLS = {"mezan_google_ads_" + name for name in
+                      ("save_draft", "preview", "execute", "reconcile", "proposal")}
 
 
 class VerificationError(RuntimeError):
@@ -212,7 +214,8 @@ def _call_tool(
     return structured
 
 
-def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: bool = False) -> None:
+def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: bool = False, google_write: bool = False) -> None:
+    google_ads = google_ads or google_write
     endpoint = _canonical_endpoint(endpoint)
     parsed = urllib.parse.urlparse(endpoint)
 
@@ -224,15 +227,20 @@ def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: boo
     discovered = _rpc(endpoint, "", 2, "tools/list")
     tools = discovered.get("tools") or []
     names = {tool.get("name") for tool in tools if isinstance(tool, dict)}
-    expected = EXPECTED_TOOLS | (GOOGLE_READ_TOOLS if google_ads else set())
+    expected = EXPECTED_TOOLS | (GOOGLE_READ_TOOLS if google_ads else set()) | (GOOGLE_WRITE_TOOLS if google_write else set())
     if names != expected or len(tools) != len(expected):
-        raise VerificationError("MCP tool discovery does not match the selected read-only allowlist")
+        raise VerificationError("MCP tool discovery does not match the selected allowlist")
     for tool in tools:
         annotations = tool.get("annotations") or {}
-        if annotations.get("readOnlyHint") is not True or annotations.get("destructiveHint") is not False:
-            raise VerificationError(f"Tool {tool.get('name')} is not marked read-only")
+        write_tool = tool.get("name") in GOOGLE_WRITE_TOOLS
+        read_only = not write_tool or tool.get("name") == "mezan_google_ads_proposal"
+        destructive = tool.get("name") == "mezan_google_ads_execute"
+        if annotations.get("readOnlyHint") is not read_only or annotations.get("destructiveHint") is not destructive:
+            raise VerificationError(f"Tool {tool.get('name')} has unsafe effect annotations")
         security = tool.get("securitySchemes") or []
-        scopes = ["mezan:read"] + (["mezan:google_ads:read"] if tool.get("name") in GOOGLE_READ_TOOLS else [])
+        scopes = ["mezan:read"] + (["mezan:google_ads:read"] if tool.get("name") in GOOGLE_READ_TOOLS or write_tool else [])
+        if write_tool:
+            scopes.append("mezan:google_ads:write")
         if security != [{"type": "oauth2", "scopes": scopes}]:
             raise VerificationError(f"Tool {tool.get('name')} has an unsafe OAuth policy")
         if (tool.get("_meta") or {}).get("securitySchemes") != security:
@@ -244,7 +252,7 @@ def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: boo
             "additionalProperties": True,
         }:
             raise VerificationError(f"Tool {tool.get('name')} omitted outputSchema")
-    print(f"PASS exact {len(expected)}-tool public read-only discovery")
+    print(f"PASS exact {len(expected)}-tool public discovery and effect annotations")
 
     unauthenticated_call = _rpc(
         endpoint,
@@ -298,8 +306,10 @@ def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: boo
     if len(authorization_servers) != 1:
         raise VerificationError("Protected-resource metadata has no authorization server")
     expected_scopes = ["mezan:read"] + (["mezan:google_ads:read"] if google_ads else [])
+    if google_write:
+        expected_scopes.append("mezan:google_ads:write")
     if metadata.get("scopes_supported") != expected_scopes:
-        raise VerificationError("Protected-resource metadata scopes do not match the selected read-only mode")
+        raise VerificationError("Protected-resource metadata scopes do not match the selected mode")
     print("PASS protected-resource metadata")
 
     api_metadata_url = (
@@ -356,6 +366,8 @@ def verify(endpoint: str, token: str, order_number: str = "", *, google_ads: boo
         if accounts.get("source") != "mezan_google_ads_connections" or not isinstance(accounts.get("accounts"), list):
             raise VerificationError("Google read identity/account boundary did not return the expected shape")
         print("PASS Google read scope and live Mezan actor binding (provider reads not tested)")
+    if google_write:
+        print("PASS Google write discovery only; write binding, consent and execution are NOT tested or activated")
 
     if order_number:
         arguments = {"order_number": order_number}
@@ -378,6 +390,7 @@ def main() -> int:
     )
     parser.add_argument("endpoint", help="Deployment HTTPS URL ending in /api/ai/mcp")
     parser.add_argument("--google-ads", action="store_true", help="Expect four opt-in Google read tools and verify their actor binding")
+    parser.add_argument("--google-write", action="store_true", help="Also verify five opt-in action descriptors; never execute any write or claim live write readiness")
     parser.add_argument(
         "--order-number",
         default="",
@@ -390,6 +403,7 @@ def main() -> int:
             os.environ.get("MEZAN_MCP_BEARER_TOKEN", "").strip(),
             args.order_number.strip(),
             google_ads=args.google_ads,
+            google_write=args.google_write,
         )
     except VerificationError as exc:
         print(f"FAIL {exc}", file=sys.stderr)
