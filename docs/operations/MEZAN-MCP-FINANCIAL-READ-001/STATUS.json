@@ -1,36 +1,61 @@
 {
   "task_id": "MEZAN-MCP-FINANCIAL-READ-001",
-  "status": "WIP_READ_BOUNDARY_NOT_ACTIVATED",
+  "status": "IMPLEMENTED_TESTED_NOT_RELEASED",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/finance-mcp-read-20261204",
   "base_sha": "927de7de51a0ab2150ce32beae3f5fb80098b60b",
   "depends_on": "Google MCP PR #2287; frozen release A/B is preserved unchanged",
-  "scope": "Separate owner-bound finance read scope and native logical_state archive reads with before/after revision fencing",
+  "scope": "Owner-scoped financial MCP reads plus explicitly approved derived ready-balance copy; original source writers and accounting rules unchanged",
   "tools": [
     "mezan_finance_manifest",
-    "mezan_finance_records"
+    "mezan_finance_records",
+    "mezan_finance_balances"
   ],
   "validation": {
-    "native_finance_tests": "28 passed against disposable MongoDB 7.0.14; native legacy audit, compressed snapshots, paged states, tenant/role/scope revocation, final revision fence, privacy, cancellation and verified runtime identity",
+    "focused_regression": "205 passed in 17.09s; after final report-view/metadata changes, finance boundary and snapshot tests 49 passed in 6.12s",
+    "storage": "real disposable MongoDB 7.0.14",
+    "prior_remote_ci": "MCP gateway, Qoyod freshness and stock eligibility passed on 120b238e587cf35058bb612b8ce6ed18457cbcf0",
+    "synthetic_benchmark": {
+      "parties": 1000,
+      "movements": 10000,
+      "wall_seconds": 0.2893,
+      "process_cpu_seconds": 0.2883,
+      "peak_rss_increase_bytes": 24911872,
+      "source_bson_bytes": 2843792,
+      "snapshot_bson_bytes": 691511,
+      "source_unchanged": true,
+      "production_load_tested": false
+    },
     "production_financial_operations": 0,
-    "production_source_changed": false,
-    "focused_regression": "177 passed before seven additional finance tests; seven additions passed in the final 28-test finance run"
+    "production_source_changed": false
   },
   "incomplete": [
-    "Remote CI and review",
-    "Current balances need a separately maintained read model; no recalculation is performed here",
-    "Inventory needs its separate native read boundary",
-    "Field projection is explicit and reports unsupported fields; not certified full financial coverage",
-    "User decision pending on allowing internal derived balance snapshot persistence without freezing or financial posting",
-    "Governed source/build/intent, review, merge, publication, finance OAuth scope and runtime activation",
-    "Live owner scope, financial revision and archive coverage acceptance"
+    "Remote CI/review of this checkpoint",
+    "Full inventory read boundary and financial-field coverage certification",
+    "Production-like archive/size/performance acceptance; ready MCP reads are tested not to hydrate or calculate",
+    "New governed release source/build/intent on fresh production base, then scoped OAuth/runtime activation and live acceptance"
   ],
-  "next_safe_action": "Finish regression tests, preserve Draft PR checkpoint; continue approved read-only work. Do not implement derived snapshot writes until the pending user decision.",
+  "next_safe_action": "Review this source and CI; preserve Google frozen A/B; reconcile fresh production source before any release. All new runtime flags remain default-off; no new approval is needed for the explicitly approved derived-copy behavior.",
   "financial_rules": [
-    "Amasi owner only",
-    "No posting, refresh, sync, freeze or database mutation",
-    "No credentials or personal data",
-    "No missing balances represented as zero",
-    "No stale or cross-revision export"
-  ]
+    "Amasi configured active owner only",
+    "MCP never writes, calculates, enqueues or renews copy work",
+    "Internal copy worker may write only operational_finance_read_models_v1",
+    "No original balance or financial ledger changes, posting, sync, source refresh, freeze or source commit hooks",
+    "No credentials or customer personal data",
+    "Missing/stale balances never represented as current zero",
+    "Stable movement ERP source key excludes revision and page"
+  ],
+  "owner_approval": "Approved internal derived snapshot persistence and automatic updates after successful original movements; MCP read-only, no original balance/ledger changes, no freezing; performance must not burden Mezan; stable financial movement references for ERP deduplication",
+  "runtime_limits": {
+    "poll_seconds": 15,
+    "minimum_build_interval_seconds": 60,
+    "read_deadline_seconds": 15,
+    "process_cpu_budget_seconds": 3,
+    "minimum_container_headroom_bytes": 268435456,
+    "sampled_rss_growth_budget_bytes": 134217728,
+    "snapshot_max_bytes": 8388608,
+    "max_parties": 20000,
+    "admission": "background process only; native memory-warning deferral; one token-fenced derived build across replicas; fail closed if resource telemetry missing; cooperative limits, not OS quotas"
+  },
+  "production_base_observed": "d4d603aa08dcbe3b39e4faae81349b5b107f016c; #2289 advanced production while work continued; old Google #2287 release intent cannot be reused"
 }

@@ -24,12 +24,12 @@ SECTIONS = {
     "saved_balance_report": ("snapshot", "report"),
 }
 NUMBERS = frozenset("amount expected confirmed remaining balance opening closing debit credit gross net fee fees vat tax total subtotal quantity cost unit_cost average_cost total_cost inventory_value physical reserved held available rate fx_rate exchange_rate_to_sar sar_amount bank_amount bank_fee_amount actual_fee_amount source_cumulative_amount baseline_amount wallet_fraction ad_total_amount refund_amount paid_amount outstanding_amount fee_amount fee_rate tax_rate salary advance settled allocated allocated_amount unallocated_amount revision version count expected_amount confirmed_amount total_amount discount discount_amount shipping_amount shipping_fee payment_fee sales cost_of_goods payment_fees shipping advertising salaries profit known pending_orders known_orders orders order_count".split())
-IDENTITIES = frozenset("id party_id account_id bank_id source_id target_id obligation_id movement_id order_id order_number product_id variant_id resource_id supplier_id employee_id customer_id courier_id driver_id actor_id reference source_ref payment_id transaction_id receipt_id lot_id warehouse_id location_id invoice_id source_invoice_id allocation_id reversal_of reversed_by evidence_id request_id".split())
+IDENTITIES = frozenset("id party_id account_id bank_id source_id target_id obligation_id movement_id order_id order_number product_id variant_id resource_id supplier_id employee_id customer_id courier_id driver_id actor_id reference source_ref payment_id transaction_id receipt_id lot_id warehouse_id location_id invoice_id source_invoice_id allocation_id reversal_of reverse_of reversed_by evidence_id request_id".split())
 DATES = frozenset("at as_of date business_date occurred_at created_at updated_at approved_at confirmed_at recorded_at started_at cutoff_at effective_from effective_to period_start period_end fx_at fx_date".split())
 FLAGS = frozenset("confirmed complete known baseline active authoritative reversed automatic_order_bank".split())
 CONTAINERS = frozenset("allocations before after bank target source debit credit opening closing parties balances items entries rows components totals period currency_basis before_balance after_balance inventory_identity".split())
 ENUM_KEYS = frozenset("kind party_type direction currency bank_currency original_currency status state source action source_type funding_mode funding_type settlement_scope cost_policy_version".split())
-ENUM_VALUES = frozenset("SAR USD EUR QAR AED KWD BHD OMR GBP active ACTIVE draft frozen pending approved confirmed completed failed cancelled reversed bank cash supplier customer employee employee_custody external_person provider courier store_driver ad_account pos_receivable operating_expense owner_withdrawal payable receivable incoming outgoing for_us for_party settlement payment collection refund transfer adjustment accrual expense salary advance custody advertising shipping product component stock_component recurring prepaid postpaid hybrid account mezan2 opening balance opening_inventory moving-weighted-average-v1 baseline_saved system_started movement_created movement_reversed".split())
+ENUM_VALUES = frozenset("SAR USD EUR QAR AED KWD BHD OMR GBP active ACTIVE draft frozen pending approved confirmed completed failed cancelled reversed bank cash supplier customer customer_wallet employee employee_custody external_person provider courier store_driver ad_account pos_receivable operating_expense owner_withdrawal payable receivable incoming outgoing for_us for_party settlement payment collection refund transfer adjustment accrual expense salary advance custody advertising shipping product component stock_component recurring prepaid postpaid hybrid account mezan2 opening balance opening_inventory moving-weighted-average-v1 baseline_saved system_started movement_created movement_reversed".split())
 PRIVATE_FIELDS = frozenset("name bank_name recorded_by phone mobile email address customer_name customer_phone customer_email notes note description password token access_token refresh_token receipt_url evidence_url url iban account_number owner_id user_id _id".split())
 
 
@@ -142,6 +142,20 @@ def page(state, owner, name, offset, limit):
     else:
         rows = [{"index": index, "value": project_record(owner, value[index], stats)}
                 for index in range(offset, min(offset + limit, len(value))) ]
+    if name == "movements":
+        # Revision and page do not participate in the ERP deduplication key.
+        # Native movement IDs are digests. Arbitrary legacy identifiers and
+        # user-entered references remain stable aliases, never free-text PII.
+        identities = [row.get("id") if isinstance(row, dict) else None for row in value]
+        if any(not isinstance(i, str) or not i or len(i) > 512 for i in identities) or len(set(identities)) != len(identities):
+            fail("movement_identity_invalid", 503)
+        for row in rows:
+            source = value[row["index"]]
+            identity = source["id"]
+            row["erpnext_source_key"] = "mezan:movement:v1:" + alias(owner, identity)
+            row["source_movement_id"] = identity if re.fullmatch(r"[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identity) else None
+            row["source_reference_ref"] = alias(owner, source["reference"]) if isinstance(source.get("reference"), str) and source["reference"] else None
+            row["source_record_sha256"] = hashlib.sha256(json.dumps(row["value"], sort_keys=True, ensure_ascii=True).encode()).hexdigest()
     stats.pop("visited")
     end = offset + len(rows)
     return {"section": name, "records": rows, "total_records": len(value),

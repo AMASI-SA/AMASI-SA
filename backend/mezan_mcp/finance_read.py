@@ -24,7 +24,7 @@ MAX_BYTES = 32 * 1024 * 1024
 MAX_SECONDS = 15
 MAX_ROWS = 100000
 _busy = False
-NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records"})
+NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records", "mezan_finance_balances"})
 
 
 def fail(code, status=409):
@@ -40,6 +40,15 @@ def descriptors(factory):
     if not enabled():
         return []
     result = [
+        factory("mezan_finance_balances", "Ready operational balances",
+                "Read ready balances and update status without triggering any work. Start with section=status, "
+                "then pass source_revision as expected_revision for parties/summaries pages. "
+                "Only current-for-revision copies can return balances; data_complete and source_as_of "
+                "describe saved evidence, not live provider freshness. No financial or cache writes.",
+                {"section": {"type": "string", "enum": ["status", "parties", "summaries"], "default": "status"},
+                 "expected_revision": {"type": "integer", "minimum": 0},
+                 "offset": {"type": "integer", "minimum": 0, "maximum": MAX_ROWS, "default": 0},
+                 "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 25}}),
         factory("mezan_finance_manifest", "Stored operational financial evidence",
                 "Read the native logical-state manifest, revision and verified running release. "
                 "No recalculation, refresh or writes. Missing sections are not zero balances. "
@@ -74,8 +83,9 @@ def response(state, owner, release, name, arguments):
               "source": STATES, "archive_source": PAGES, "native_logical_state_verified": True,
               "balance_recalculated": False, "stored_metadata": metadata,
               "financial_coverage_complete": False,
-              "coverage_gaps": ["current_balances_require_a_current_saved_read_model",
-                                "inventory_requires_its_separate_native_read_boundary"],
+              "current_balances_tool": "mezan_finance_balances",
+              "coverage_gaps": ["inventory_requires_its_separate_native_read_boundary",
+                                "explicit_financial_field_projection_not_full_raw_export"],
               "consistency": "revision_checked_before_and_after_projection"}
     if name == "mezan_finance_manifest":
         result["sections"] = sections
@@ -90,6 +100,12 @@ def response(state, owner, release, name, arguments):
 
 async def invoke(db, name, principal, arguments):
     from operational_financial_activity_runtime import prepare_in_thread
+    if name == "mezan_finance_balances":
+        from operational_finance_read_model import read_ready
+        try:
+            return await read_ready(db, principal, arguments)
+        except TimeoutError:
+            fail("read_timeout", 503)
     async with consistent_state(db, principal, arguments.get("expected_revision")) as (state, owner, release):
         result = await prepare_in_thread(response, state, owner, release, name, arguments)
     return result

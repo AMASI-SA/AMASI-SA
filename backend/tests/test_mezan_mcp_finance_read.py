@@ -237,7 +237,7 @@ async def test_descriptor_scopes_and_no_arbitrary_arguments(h, monkeypatch):
     from mezan_mcp.gateway import tool_descriptors
     from mezan_mcp.security import protected_resource_metadata
     descriptors = [t for t in tool_descriptors() if t["name"] in finance.NAMES]
-    assert len(descriptors) == 2 and finance.SCOPE in protected_resource_metadata()["scopes_supported"]
+    assert len(descriptors) == 3 and finance.SCOPE in protected_resource_metadata()["scopes_supported"]
     for tool in descriptors:
         assert tool["annotations"]["readOnlyHint"] is True
         assert tool["annotations"]["destructiveHint"] is False
