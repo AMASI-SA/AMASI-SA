@@ -38,13 +38,13 @@ or change the existing Mezan, Salla, or Qoyod write paths.
 
 - OAuth 2.1 bearer tokens are validated using an external identity provider.
   Mezan browser-session tokens and static API keys are not accepted.
-- Public discovery exposes only the eight tool names, descriptions, schemas,
+- Public discovery defaults to the eight tool names, descriptions, schemas,
   and read-only annotations. It never exposes Mezan data. Tool execution
   requires the exact `mezan:read` scope and configured tenant claim.
 - The identity provider must support Authorization Code with PKCE S256 and
   issue an audience-restricted access token containing the `mezan:read` scope
   and a tenant claim.
-- Mongo access is through an allowlisted read-only facade. Mutation methods
+- Diagnostic Mongo access is through an allowlisted read-only facade. Mutation methods
   throw before reaching Motor. Arbitrary SQL/Mongo queries are not exposed.
 - Salla comparisons use one direct HTTPS `GET`. The gateway never refreshes or
   persists a Salla token and never calls a Salla mutation endpoint.
@@ -57,6 +57,82 @@ or change the existing Mezan, Salla, or Qoyod write paths.
 - A process-local rate limiter is enforced for authenticated tool execution.
   Production must also enforce a shared rate limit at the reverse proxy/WAF,
   including public discovery, when running multiple workers.
+
+## Optional Google Ads read bridge
+
+This extension is **off by default**. It adds four read tools to the same MCP
+endpoint, reusing the existing Google workspace, account credential boundary,
+campaign snapshots and conversion-goal reader. It does not create another
+advertising connector or expose raw GAQL, credentials, arbitrary URLs or writes.
+
+| Tool | Data |
+| --- | --- |
+| `mezan_google_ads_accounts` | Connected accounts in the bound user's store; local connection metadata, not a live provider readiness check |
+| `mezan_google_ads_workspace` | Campaign/group/ad/asset performance and creative projections; explicit account, dates, entity filters and pagination |
+| `mezan_google_ads_campaign` | One campaign's current settings, targeting, groups, creatives and conversion configuration |
+| `mezan_google_ads_conversion_goals` | Account conversion categories, origins and bidding eligibility |
+
+Enable only after deployment review and identity-provider configuration:
+
+1. Register `mezan:google_ads:read` on the existing OAuth resource. The token
+   must also retain the base `mezan:read` scope and the existing issuer,
+   audience and signed tenant claim. Renew consent when adding the scope.
+2. Provision an explicit operator-reviewed binding in
+   `mezan_mcp_actor_bindings_v1`. No tool can create or modify a binding. Its
+   fields are `issuer`, `subject`, `tenant_id`, `actor_id`, `enabled: true`;
+   `_id` is `mezan_mcp.google_ads.binding_id(issuer, subject, tenant_id)`.
+   This is SHA-256 of the UTF-8 JSON array `[issuer, subject, tenant_id]` with
+   `ensure_ascii=True` and separators `(',', ':')`. The issuer must exactly
+   match `MEZAN_MCP_OAUTH_ISSUER` after outer whitespace removal. The subject
+   comes from the verified OAuth identity, never a model argument.
+3. `tenant_id` must be the **Mezan owner user ID** used by the existing Google
+   services. `actor_id` is a current user in that owner's store. The gateway
+   rereads that user and existing `ads.view` permissions on every request,
+   including disabled/deleted status and the staff user's owner. Binding an
+   actor from another store is rejected; an OAuth tenant claim alone grants
+   no Google access. Remove or disable the binding to revoke it immediately.
+4. Set `MEZAN_MCP_GOOGLE_ADS_READ_ENABLED=true`. Leave it unset or false to
+   preserve the original eight-tool catalog. Google tool discovery is public,
+   but no account data is public. Existing diagnostic tools retain their
+   original authorization contract.
+5. In the secure deployment runner, run the existing verifier with
+   `--google-ads`. It verifies twelve exact descriptors, scopes, OAuth, and a
+   bound account-list read; it does **not** prove live provider performance.
+   The bearer token belongs only in the runner's secret environment.
+6. Before declaring ChatGPT integration ready, prove tools are visible in the
+   intended ChatGPT account and compare a workspace read with the Mezan UI
+   for the same account and dates. Server support alone does not establish
+   client installation, subscription eligibility, consent or live access.
+
+Workspace dates are inclusive, interpreted in the account timezone, and limited
+to 93 days. Page size is at most 100. The response preserves currency, timezone,
+source, observation time, field gaps and upstream completeness. `totals_scope`
+identifies campaign totals (optionally one campaign), while `daily_scope`
+identifies the **whole account** time series even when reading an ad group.
+They must not be interpreted as totals for the selected ad or group. Conversion
+value is Google-attributed revenue, not reconciled Mezan sales or profit.
+
+The Google read path suppresses workspace fact-cache publication. Existing
+credential refresh may still renew and persist encrypted Google credentials;
+it cannot mutate campaigns. There are no campaign/budget/accounting writes.
+Output retains deep creative structures and provider IDs, removes sensitive
+keys and textual personal data, and refuses oversized responses rather than
+silently clipping arrays while claiming completeness (1 MiB, 2,000 elements
+per array, 50,000 nodes, depth 20). A `google_ads_mcp_response_limit` error
+requires a narrower entity read. The old diagnostic sanitizer is unchanged.
+
+### Remaining work before replacing the paid integration
+
+- Connect and verify the new tools from the intended ChatGPT account.
+- Add search-term/keyword performance and the required optimization breakdowns
+  through bounded existing provider services. Campaign configuration is not a
+  search-term report. Cross-store sales/profit attribution is a separate proof.
+- Expose proposal/preview/execute/reconcile through the existing Google action
+  gateway, with separate write authorization and existing digest approval,
+  delegated limits, idempotency, audit and provider read-back verification.
+  No write tools or autonomous campaign activation are part of this increment.
+- Compare native reporting against known account/date examples and test a
+  specifically authorized reversible change before claiming full replacement.
 
 ## Required secret configuration
 
