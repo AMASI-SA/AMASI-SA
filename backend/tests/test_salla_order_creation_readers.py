@@ -5,7 +5,7 @@ import pytest
 
 from salla_order_creation.readers import (
     SourceUnavailable, read_exact_product, read_shipping_rate_candidates, read_checkout_payment_methods,
-    read_manual_shipping_rate_preview,
+    read_manual_shipping_company_preview,
 )
 
 
@@ -260,9 +260,16 @@ def test_owner_preview_checks_actual_rate_read_without_new_shipping_grant():
 
     async def get(*args, **kwargs):
         seen.append((args[2:], kwargs["params"]))
-        return shipping_response()
+        # Carrier selection must work even if price/rate IDs/services are
+        # missing or unusable. No monetary fields should reach the caller.
+        return {"success": True, "data": [
+            {"company_id": 6002, "title": "Synthetic carrier"},
+            {"id": 5002, "company_id": 6002, "title": "Same carrier, other service",
+             "total": {"amount": "invalid", "currency": "KWD"}, "services": "ignored"},
+            {"id": 5003, "company_id": 6003, "title": "Another carrier", "total": None},
+        ]}
 
-    result = asyncio.run(read_manual_shipping_rate_preview(
+    result = asyncio.run(read_manual_shipping_company_preview(
         None, "owner", country_id=1, city_id=2, postal_code="12345",
         request=get, integration_reader=integration("orders.read_write metadata.read"),
     ))
@@ -270,9 +277,15 @@ def test_owner_preview_checks_actual_rate_read_without_new_shipping_grant():
                      {"country_id": 1, "city_id": 2, "postal_code": "12345"})]
     assert result["provider_read_verified"] is True
     assert result["scope_claimed"] is False
-    assert result["status"] == "estimate_only"
+    assert result["status"] == "companies_available"
     assert result["can_create_order"] is False
-    assert result["rates"][0]["is_final_cart_quote"] is False
+    assert result["companies"] == [
+        {"shipping_company_id": 6002, "name": "Synthetic carrier",
+         "source": "salla_destination_carrier_options"},
+        {"shipping_company_id": 6003, "name": "Another carrier",
+         "source": "salla_destination_carrier_options"},
+    ]
+    assert "rates" not in result
 
     # A successful owner preview does not remove the transactional scope gate.
     with pytest.raises(SourceUnavailable, match="shipping.read_write_not_granted"):
@@ -288,7 +301,7 @@ def test_preview_requires_existing_order_and_metadata_authority(scope):
     async def bad(*args, **kwargs):
         raise AssertionError("must not call provider")
     with pytest.raises(SourceUnavailable, match="manual_shipping_preview_not_granted"):
-        asyncio.run(read_manual_shipping_rate_preview(
+        asyncio.run(read_manual_shipping_company_preview(
             None, "owner", country_id=1, city_id=2, request=bad,
             integration_reader=integration(scope),
         ))
@@ -300,11 +313,39 @@ def test_preview_provider_rejection_is_redacted_without_false_proof(status):
         status_code = status
     async def denied(*args, **kwargs):
         raise Rejected("private provider error and token")
-    result = asyncio.run(read_manual_shipping_rate_preview(
+    result = asyncio.run(read_manual_shipping_company_preview(
         None, "owner", country_id=1, city_id=2, request=denied,
         integration_reader=integration("orders.read_write metadata.read"),
     ))
-    assert result == {"rates": [], "status": "provider_denied",
+    assert result == {"companies": [], "status": "provider_denied",
                       "provider_read_verified": False, "scope_claimed": False,
                       "can_create_order": False}
     assert "token" not in str(result)
+
+
+@pytest.mark.parametrize("row", [
+    {"id": 5001, "title": "No company ID"},
+    {"id": 5001, "company_id": True, "title": "Bad ID"},
+    {"id": 5001, "company_id": 9007199254740992, "title": "Unsafe browser ID"},
+    {"id": 5001, "company_id": 6002, "title": ""},
+])
+def test_manual_carrier_preview_never_guesses_identity(row):
+    async def get(*args, **kwargs):
+        return {"success": True, "data": [row]}
+    with pytest.raises(SourceUnavailable):
+        asyncio.run(read_manual_shipping_company_preview(
+            None, "owner", country_id=1, city_id=2, request=get,
+            integration_reader=integration("orders.read_write metadata.read"),
+        ))
+
+
+def test_manual_carrier_preview_empty_response_is_not_eligibility():
+    async def get(*args, **kwargs):
+        return {"success": True, "data": []}
+    result = asyncio.run(read_manual_shipping_company_preview(
+        None, "owner", country_id=1, city_id=2, request=get,
+        integration_reader=integration("orders.read_write metadata.read"),
+    ))
+    assert result == {"companies": [], "status": "no_companies",
+                      "provider_read_verified": True, "scope_claimed": False,
+                      "can_create_order": False}

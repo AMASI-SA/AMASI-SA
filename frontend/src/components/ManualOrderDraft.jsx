@@ -270,7 +270,17 @@ export default function ManualOrderDraft({ onClose }) {
             const selection = destinationArgs();
             const { data } = await api.post(BASE + "/checkout-options", { ...selection, postal_code: address.postal_code.trim() || null }, { ...config, timeout: 80000 });
             if (data.can_create_order !== false || data.is_final_cart_quote !== false ||
-                !matchingDestination(data.destination, selection)) throw Error("checkout");
+                data.shipping_pricing_mode !== "salla_post_create" ||
+                !matchingDestination(data.destination, selection) ||
+                !Array.isArray(data.shipping_companies)) throw Error("checkout");
+            const ids = new Set();
+            for (const company of data.shipping_companies) {
+                if (!Number.isSafeInteger(company.shipping_company_id) || company.shipping_company_id < 1 ||
+                    ids.has(company.shipping_company_id) || typeof company.name !== "string" || !company.name.trim() ||
+                    company.source !== "salla_destination_carrier_options") throw Error("carrier source");
+                ids.add(company.shipping_company_id);
+            }
+            if (data.shipping_companies.length && data.shipping_provider_read_verified !== true) throw Error("carrier proof");
             if (!config.signal.aborted) setCheckout(data);
         });
     }
@@ -309,7 +319,7 @@ export default function ManualOrderDraft({ onClose }) {
     }
     function back() { setError(""); setProof(null); setStep(old => Math.max(0, old - 1)); }
     const validCustomer = customer.name.trim().length >= 2 && customer.mobile.trim().length >= 8;
-    const selectedRate = checkout?.shipping_rates?.find(rate => String(rate.rate_id) === shipping);
+    const selectedCarrier = checkout?.shipping_companies?.find(company => String(company.shipping_company_id) === shipping);
     return (
         <section dir="rtl" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" data-testid="manual-order-draft">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
@@ -384,13 +394,13 @@ export default function ManualOrderDraft({ onClose }) {
                     <p className="text-sm text-teal-800">تم التحقق من معرّفات العنوان المختارة من سلة.</p>
                     <button type="button" className={SECONDARY} onClick={getCheckout}>جلب خيارات الشحن والدفع</button>
                     {checkout && <div className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2">
-                        <label className="space-y-1"><span className="block font-bold">شركة الشحن (تقديري)</span>
+                        <label className="space-y-1"><span className="block font-bold">شركة الشحن</span>
                             <select className={CONTROL} value={shipping} onChange={e => { setShipping(e.target.value); invalidateCart(); }}>
                                 <option value="">اختر</option>
-                                {(checkout.shipping_rates || []).map(rate => <option key={rate.rate_id} value={String(rate.rate_id)}>{rate.name} — {rate.estimated_shipping_sar} ر.س</option>)}
+                                {(checkout.shipping_companies || []).map(company => <option key={company.shipping_company_id} value={String(company.shipping_company_id)}>{company.name}</option>)}
                             </select>
-                            {checkout.shipping_provider_read_verified === true && <span className="block text-sm text-teal-800">استجابة قراءة من سلة؛ الأسعار تقديرية ولا تعتمد السعر النهائي.</span>}
-                            {!checkout.shipping_rates?.length && <span className="block text-sm text-amber-800">لا تتوفر تعرفة شحن موثوقة حاليًا؛ لن نفترض سعرًا.{checkout.shipping_status === "provider_denied" ? " رفضت سلة طلب قراءة التعرفة بالتفويض الحالي." : ""}</span>}
+                            <span className="block text-sm text-slate-600">اختر الشركة فقط؛ تكلفة الشحن النهائية من سلة بعد إنشاء الطلب.</span>
+                            {!checkout.shipping_companies?.length && <span className="block text-sm text-amber-800">لم تتوفر شركات شحن موثوقة لهذا العنوان.{checkout.shipping_status === "provider_denied" ? " رفضت سلة قراءة خيارات الناقل بالتفويض الحالي." : ""}</span>}
                         </label>
                         <label className="space-y-1"><span className="block font-bold">طريقة الدفع (مرشحة)</span>
                             <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); invalidateCart(); }}>
@@ -431,7 +441,7 @@ export default function ManualOrderDraft({ onClose }) {
                     <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">نجح فحص خيارات السلة والمخزون من المصدر عند المعاينة. لا يمثل هذا اعتمادًا للسعر النهائي أو إنشاءً للطلب.</div>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="rounded-xl border p-3"><b>العميل والمستلم</b><p>{customer.name} — <bdi>{customer.mobile}</bdi></p><p>{customer.receiverName || customer.name} — <bdi>{customer.receiverMobile || customer.mobile}</bdi></p></div>
-                        <div className="rounded-xl border p-3"><b>التوصيل</b><p>{countryChoice?.name}، {cityChoice?.name}{districtChoice ? "، " + districtChoice.name : ""}</p><p>الشارع: {address.address_line}</p><p>معرّف المدينة: {destination?.city_id}</p><p>{selectedRate ? selectedRate.name + " · تقدير " + selectedRate.estimated_shipping_sar + " ر.س" : "الشحن غير معتمد"}</p><p>{PAYMENT[payment] || "الدفع غير معتمد"}</p></div>
+                        <div className="rounded-xl border p-3"><b>التوصيل</b><p>{countryChoice?.name}، {cityChoice?.name}{districtChoice ? "، " + districtChoice.name : ""}</p><p>الشارع: {address.address_line}</p><p>معرّف المدينة: {destination?.city_id}</p><p>{selectedCarrier ? "شركة الشحن: " + selectedCarrier.name + " — التكلفة تحددها سلة" : "شركة الشحن غير مختارة"}</p><p>{PAYMENT[payment] || "الدفع غير معتمد"}</p></div>
                     </div>
                     {lines.map(line => <div key={line.key} className="rounded-xl border p-3"><b>{line.product.name} × {line.quantity}</b>
                         {(line.product.options || []).filter(o => visibleOption(o, line.selected) && line.selected[o.option_id]?.length).map(o => <p key={o.option_id} className="text-sm">{o.name}: {chosenLabel(line, o)}</p>)}</div>)}
@@ -440,7 +450,7 @@ export default function ManualOrderDraft({ onClose }) {
                         {missingAddressFields.length ? <p className="mt-1 text-amber-800">يحتاج استكمال: {missingAddressFields.join("، ")}</p> :
                             <p className="mt-1 text-slate-600">الحقول الأولية مكتملة حسب نموذج ميزان؛ لم تعتمد سلة العنوان النهائي.</p>}
                     </div>
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل إلى حين التحقق من العنوان الكامل، الشحن الفعلي، الإجمالي النهائي وموافقة العميل.</div>
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل إلى حين اعتماد العنوان والناقل وطريقة الدفع ومسار موافقة العميل. يُقرأ الإجمالي الفعلي من طلب سلة بعد إنشائه، قبل مشاركة رابط الدفع.</div>
                     <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
                 </>}
                 {step > 0 && <button type="button" className={SECONDARY + " mr-2"} onClick={back}>السابق</button>}

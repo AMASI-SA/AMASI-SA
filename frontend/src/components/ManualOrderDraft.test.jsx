@@ -43,7 +43,7 @@ test("manual wizard starts with local customer fields, five steps and no create 
 });
 
 
-test("five-step wizard sends only exact product options for verification and never creates an order", async () => {
+test.each([true, false])("five-step wizard only selects carrier identity and never creates an order (carrier available: %s)", async (available) => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -83,7 +83,11 @@ test("five-step wizard sends only exact product options for verification and nev
     });
     api.post.mockReset().mockImplementation(async (path) => {
         if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
-        if (path === base + "/checkout-options") return { data: { destination, shipping_rates: [], payment_methods: ["mada"], shipping_status: "provider_denied", shipping_provider_read_verified: false, is_final_cart_quote: false, can_create_order: false } };
+        if (path === base + "/checkout-options") return { data: { destination,
+            shipping_companies: available ? [{ shipping_company_id: 6002, name: "سمسا", source: "salla_destination_carrier_options" }] : [],
+            shipping_pricing_mode: "salla_post_create", payment_methods: ["mada"],
+            shipping_status: available ? "companies_available" : "provider_denied",
+            shipping_provider_read_verified: available, is_final_cart_quote: false, can_create_order: false } };
         if (path === base + "/cart-check") return { data: { catalog_validated: true, can_create_order: false, order_created: false, is_final_cart_quote: false } };
         throw Error("unexpected write");
     });
@@ -134,8 +138,16 @@ test("five-step wizard sends only exact product options for verification and nev
         await fill("الرمز البريدي", "12345");
         await click("تحقق من المدينة وتابع");
         await click("جلب خيارات الشحن والدفع");
-        expect(host.textContent).toContain("لا تتوفر تعرفة شحن موثوقة");
-        expect(host.textContent).toContain("رفضت سلة طلب قراءة التعرفة بالتفويض الحالي");
+        expect(host.textContent).toContain("اختر الشركة فقط؛ تكلفة الشحن النهائية من سلة");
+        if (available) {
+            expect(Array.from(control("شركة الشحن").options).map(o => [o.value, o.textContent])).toEqual([
+                ["", "اختر"], ["6002", "سمسا"],
+            ]);
+            await fill("شركة الشحن", "6002");
+        } else {
+            expect(host.textContent).toContain("لم تتوفر شركات شحن موثوقة");
+            expect(host.textContent).toContain("رفضت سلة قراءة خيارات الناقل بالتفويض الحالي");
+        }
         await fill("طريقة الدفع", "mada");
         await click("تابع لمعاينة المنتجات");
         await fill("ابحث بالاسم أو SKU", "هودي");
@@ -151,7 +163,7 @@ test("five-step wizard sends only exact product options for verification and nev
         expect(host.textContent).toContain("مراجعة المسودة");
         expect(host.textContent).toContain("الاسم المطبوع: نورة");
         expect(host.textContent).toContain("المقاس: L");
-        expect(host.textContent).toContain("الشحن غير معتمد");
+        expect(host.textContent).toContain(available ? "شركة الشحن: سمسا — التكلفة تحددها سلة" : "شركة الشحن غير مختارة");
         expect(host.textContent).toContain("حي تجريبي");
         expect(host.textContent).toContain("الشارع: شارع تجريبي");
         expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("إحداثيات العنوان الحقيقي");

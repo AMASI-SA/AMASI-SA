@@ -176,8 +176,7 @@ def _shipping_estimate_params(country_id, city_id, postal_code):
     return params
 
 
-async def _read_shipping_estimates(db, user_id, request, params):
-    country_id, city_id = params["country_id"], params["city_id"]
+async def _read_shipping_rows(db, user_id, request, params):
     # Standard HTTPX INFO logging prints full URLs, including this private
     # destination. Scope the log guard to this request, not the whole worker.
     with private_http_request_logs():
@@ -187,6 +186,12 @@ async def _read_shipping_estimates(db, user_id, request, params):
     rows = _reply_data(response, expected_list=True)
     if len(rows) > 100:
         raise SourceUnavailable("too_many_shipping_rates")
+    return rows
+
+
+async def _read_shipping_estimates(db, user_id, request, params):
+    country_id, city_id = params["country_id"], params["city_id"]
+    rows = await _read_shipping_rows(db, user_id, request, params)
     rates = []
     for row in rows:
         if not isinstance(row, dict):
@@ -228,19 +233,41 @@ async def read_shipping_rate_candidates(
     return await _read_shipping_estimates(db, user_id, request, params)
 
 
-async def read_manual_shipping_rate_preview(
+def _manual_company_choices(rows):
+    """Only carrier identity, never rate IDs, totals, fees, or payment eligibility."""
+    choices = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise SourceUnavailable("invalid_shipping_rate_row")
+        company_id = _positive_id(row.get("company_id"))
+        title = row.get("title")
+        if (company_id > 9007199254740991 or type(title) is not str
+                or not 1 <= len(title.strip()) <= 180):
+            raise SourceUnavailable("invalid_shipping_company_choice")
+        # Multiple service/rate rows can share one carrier. Keep the first
+        # provider label for the company, never substitute a rate ID.
+        choices.setdefault(company_id, {
+            "shipping_company_id": company_id,
+            "name": title.strip(),
+            "source": "salla_destination_carrier_options",
+        })
+    return list(choices.values())
+
+
+async def read_manual_shipping_company_preview(
     db: Any, user_id: str,
     *, country_id: int, city_id: int, postal_code: str | None = None,
     request: Callable[..., Awaitable[dict]] | None = None,
     integration_reader: Callable[..., Awaitable[dict]] | None = None,
 ) -> dict:
-    """Owner-only draft caller can test actual GET authorization without new grants.
+    """Owner draft reads only carrier identities, without requiring any price.
 
-    The documented estimate-rate endpoint lists Bearer authorization but no
-    explicit shipping scope: https://docs.salla.dev/6899590e0 (2026-10-06).
-    Use the existing connected merchant's OAuth and let Salla authorize the
-    single fixed GET. No token escalation, mutation, or transactional proof.
-    The actual order writer continues to require read_shipping_rate_candidates.
+    Salla's estimate-rate GET documents Bearer authorization without an explicit
+    shipping scope (https://docs.salla.dev/6899590e0); its active-company list
+    separately requires shipping.read. Try the fixed destination GET with the
+    existing merchant OAuth. Provider denial stays denied: no new grants or
+    fabricated IDs. No claim of a final price, payment eligibility or creation
+    authority. The transactional writer retains its original strict preflight.
     """
     params = _shipping_estimate_params(country_id, city_id, postal_code)
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
@@ -254,7 +281,7 @@ async def read_manual_shipping_rate_preview(
         raise SourceUnavailable("manual_shipping_preview_not_granted")
     scope_claimed = bool(claims.intersection({"shipping.read", "shipping.read_write"}))
     try:
-        rates = await _read_shipping_estimates(db, user_id, request, params)
+        companies = _manual_company_choices(await _read_shipping_rows(db, user_id, request, params))
     except SourceUnavailable:
         raise
     except Exception as exc:
@@ -262,11 +289,11 @@ async def read_manual_shipping_rate_preview(
         # address, OAuth token, or request URL enters the preview response.
         code = getattr(exc, "status_code", None)
         if type(code) is int and code in (401, 403):
-            return {"rates": [], "status": "provider_denied",
+            return {"companies": [], "status": "provider_denied",
                     "provider_read_verified": False, "scope_claimed": scope_claimed,
                     "can_create_order": False}
         raise SourceUnavailable("manual_shipping_preview_unavailable") from None
-    return {"rates": rates, "status": "estimate_only" if rates else "no_rates",
+    return {"companies": companies, "status": "companies_available" if companies else "no_companies",
             "provider_read_verified": True, "scope_claimed": scope_claimed,
             "can_create_order": False}
 

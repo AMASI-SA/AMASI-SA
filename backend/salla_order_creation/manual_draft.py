@@ -18,7 +18,7 @@ from .order_options import (
 from .payload import Product
 from .readers import (
     SourceUnavailable, read_checkout_payment_methods, read_exact_product,
-    read_manual_shipping_rate_preview,
+    read_manual_shipping_company_preview,
 )
 
 _HEADERS = {"Cache-Control": "no-store"}
@@ -172,15 +172,15 @@ def mount_manual_draft_routes(router, db, current_user):
 
         async def inspect():
             facts = await resolve_selected_destination(db, owner_id, **selection)
-            rates, methods = [], []
+            companies, methods = [], []
             shipping_status, payment_status = "source_unavailable", "source_unavailable"
             shipping_read_verified, shipping_scope_claimed = False, None
             try:
-                preview = await read_manual_shipping_rate_preview(
+                preview = await read_manual_shipping_company_preview(
                     db, owner_id, country_id=facts["country_id"], city_id=facts["city_id"],
                     postal_code=postal,
                 )
-                rates = preview["rates"]
+                companies = preview["companies"]
                 shipping_status = preview["status"]
                 shipping_read_verified = preview["provider_read_verified"]
                 shipping_scope_claimed = preview["scope_claimed"]
@@ -193,7 +193,8 @@ def mount_manual_draft_routes(router, db, current_user):
                 payment_status = "candidate_only" if methods else "no_methods"
             except SourceUnavailable:
                 pass
-            return {"destination": facts, "shipping_rates": rates,
+            return {"destination": facts, "shipping_companies": companies,
+                    "shipping_pricing_mode": "salla_post_create",
                     "shipping_status": shipping_status,
                     "shipping_provider_read_verified": shipping_read_verified,
                     "shipping_scope_claimed": shipping_scope_claimed,
