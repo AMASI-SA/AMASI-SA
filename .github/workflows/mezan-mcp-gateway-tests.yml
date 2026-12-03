@@ -65,9 +65,16 @@ jobs:
       - name: Check Preview verifier entrypoint
         run: python scripts/verify_mezan_mcp_gateway.py --help
 
-  google-read-boundary:
-    runs-on: ubuntu-latest
+  google-read-write-boundary:
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
+    services:
+      mongo:
+        image: mongo:8.0.26
+        ports: [27017:27017]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -84,4 +91,11 @@ jobs:
       - name: Test MCP through native Google services with isolated provider transport
         env:
           PYTHONPATH: backend
-        run: python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_inherited_security_mcp.py
+          GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+        run: >-
+          python -m pytest --noconftest -q
+          backend/tests/test_mezan_mcp_google_ads.py
+          backend/tests/test_mezan_mcp_google_ads_write.py
+          backend/tests/test_google_ads_management.py
+          backend/tests/test_mezan_mcp_gateway.py
+          backend/tests/test_inherited_security_mcp.py
