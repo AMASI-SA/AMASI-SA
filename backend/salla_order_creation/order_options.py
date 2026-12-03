@@ -13,6 +13,7 @@ from typing import Any
 import asyncio
 import unicodedata
 
+from .city_catalog import read_city_catalog, recheck_city_catalog_entry
 from .options_action import SignedOrderOptions
 from .bank_receipt_source import CLASSIFICATION_POLICY
 from .private_fields import (
@@ -75,12 +76,16 @@ class DestinationPaginationDenied(OrderOptionsDenied):
         }
 
 
-async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None):
+async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None,
+                    max_pages=100, inter_page_delay=0, include_page=False, only_page=None):
     """Read verified pages on the fixed provider path; never follow next URLs."""
     seen_ids = set()
     previous_mode = None
     expected_total = None
-    for page in range(1, 101):
+    pages = (only_page,) if only_page is not None else range(1, max_pages + 1)
+    for page in pages:
+        if page > 1 and inter_page_delay:
+            await asyncio.sleep(inter_page_delay)
         params = {"page": page}
         if per_page is not None:
             params["per_page"] = per_page
@@ -107,8 +112,10 @@ async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None):
             mode = "numbered"
             current = _page_number(pagination.get("currentPage"))
             total = _page_number(pagination.get("totalPages"))
-            if current != page or total is None or not page <= total <= 100:
+            if current != page or total is None or total < page:
                 raise DestinationPaginationDenied(path, page, pagination, "page_range")
+            if total > max_pages:
+                raise DestinationPaginationDenied(path, page, pagination, "page_limit")
             if "current" in pagination and _page_number(pagination["current"]) != current:
                 raise DestinationPaginationDenied(path, page, pagination, "conflicting_page")
             done = page == total
@@ -127,7 +134,7 @@ async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None):
                 raise DestinationPaginationDenied(path, page, pagination, "next_shape")
         else:
             raise DestinationPaginationDenied(path, page, pagination, "unknown_fields")
-        if page > 1 and (mode != previous_mode or total != expected_total):
+        if page > 1 and only_page is None and (mode != previous_mode or total != expected_total):
             raise DestinationPaginationDenied(path, page, pagination, "pagination_changed")
         if not done and not data:
             raise DestinationPaginationDenied(path, page, pagination, "empty_continuation")
@@ -137,8 +144,8 @@ async def _metadata(db, owner_id, path, request, *, per_page=None, parent=None):
                     or not 0 < row["id"] < 2**63 or row["id"] in seen_ids):
                 raise OrderOptionsDenied("salla_destination_metadata_invalid")
             seen_ids.add(row["id"])
-            yield row
-        if done:
+            yield (page, row) if include_page else row
+        if done or only_page is not None:
             return
     raise OrderOptionsDenied("salla_destination_pagination_limit")
 
@@ -161,12 +168,19 @@ async def resolve_private_destination(db, owner_id: str, *, country_code: str,
     if len(countries) != 1:
         raise OrderOptionsDenied("salla_destination_country_ambiguous")
     country_id = countries[0]["id"]
-    cities = [row async for row in _metadata(
-        db, owner_id, f"/countries/{country_id}/cities", request,
-    ) if city_text in {_name(row.get("name")), _name(row.get("name_en"))}]
+    catalog = await read_city_catalog(db, owner_id, country_code, country_id)
+    if catalog is None:
+        cities = [row async for row in _metadata(
+            db, owner_id, f"/countries/{country_id}/cities", request, parent=("country", country_id),
+        ) if city_text in {_name(row.get("name")), _name(row.get("name_en"))}]
+    else:
+        cities = [row for row in catalog
+                  if city_text in {_name(row.get("name")), _name(row.get("name_en"))}]
     if (len(cities) != 1 or type(cities[0].get("country_id")) is not int
             or cities[0]["country_id"] != country_id):
         raise OrderOptionsDenied("salla_destination_city_ambiguous")
+    if catalog is not None:
+        await recheck_city_catalog_entry(db, owner_id, country_id, cities[0], request)
     return {"receiver_country_code": country_code, "country_id": country_id,
             "city_id": cities[0]["id"], "district_id": None}
 
@@ -215,6 +229,10 @@ async def read_manual_city_choices(db, owner_id, *, country_code, country_id,
     )
     if not any(row["code"] == country_code and row["id"] == country_id for row in countries):
         raise OrderOptionsDenied("salla_destination_country_ambiguous")
+    catalog = await read_city_catalog(db, owner_id, country_code, country_id)
+    if catalog is not None:
+        return [{"id": row["id"], "country_id": country_id, "name": _manual_location_label(row)}
+                for row in catalog]
     choices = []
     async for row in _metadata(
         db, owner_id, f"/countries/{country_id}/cities", request,
@@ -235,12 +253,31 @@ async def read_manual_district_choices(db, owner_id, *, country_code, country_id
     if not _manual_location_id(city_id):
         raise OrderOptionsDenied("salla_destination_city_ambiguous")
     request, integration_reader = _resolve_salla_readers(request, integration_reader)
-    cities = await read_manual_city_choices(
-        db, owner_id, country_code=country_code, country_id=country_id,
-        request=request, integration_reader=integration_reader,
+    countries = await read_manual_country_choices(
+        db, owner_id, request=request, integration_reader=integration_reader,
     )
-    if not any(row["id"] == city_id for row in cities):
-        raise OrderOptionsDenied("salla_destination_city_ambiguous")
+    if not any(row["code"] == country_code and row["id"] == country_id for row in countries):
+        raise OrderOptionsDenied("salla_destination_country_ambiguous")
+    catalog = await read_city_catalog(db, owner_id, country_code, country_id)
+    if catalog is not None:
+        city = next((row for row in catalog if row["id"] == city_id), None)
+        if city is None:
+            raise OrderOptionsDenied("salla_destination_city_ambiguous")
+        await recheck_city_catalog_entry(db, owner_id, country_id, city, request)
+    else:
+        city = None
+        async for row in _metadata(
+            db, owner_id, f"/countries/{country_id}/cities", request,
+            per_page=60, parent=("country", country_id),
+        ):
+            if (not _manual_location_id(row["id"]) or type(row.get("country_id")) is not int
+                    or row["country_id"] != country_id):
+                raise OrderOptionsDenied("salla_destination_metadata_invalid")
+            _manual_location_label(row)
+            if row["id"] == city_id:
+                city = row
+        if city is None:
+            raise OrderOptionsDenied("salla_destination_city_ambiguous")
     choices = []
     async for row in _metadata(
         db, owner_id, f"/cities/{city_id}/districts", request,
