@@ -208,16 +208,78 @@ function chosenLabel(line, option) {
     return selected.map(id => (option.values || []).find(v => String(v.value_id) === id)?.name || "غير متحقق").join("، ");
 }
 
+function LocationCombobox({ label, placeholder, items, selected, disabled, required, onSelect }) {
+    const [filter, setFilter] = useState("");
+    const [open, setOpen] = useState(false);
+    const [index, setIndex] = useState(-1);
+    const listId = useId();
+    const query = filter.trim().normalize("NFKC").toLowerCase();
+    const matches = (items || []).filter(item =>
+        !query || item.name.normalize("NFKC").toLowerCase().includes(query)).slice(0, 100);
+    const expanded = open && !disabled;
+    const active = expanded ? matches[index] : null;
+    const activeId = active ? listId + "-" + active.id : undefined;
+    useEffect(() => {
+        if (activeId) document.getElementById(activeId)?.scrollIntoView?.({ block: "nearest" });
+    }, [activeId]);
+
+    function close() {
+        setOpen(false);
+        setIndex(-1);
+    }
+    function pick(item) {
+        close();
+        setFilter("");
+        onSelect(item);
+    }
+    function onKeyDown(event) {
+        if (event.key === "Escape" && expanded) {
+            event.preventDefault();
+            close();
+        } else if (["ArrowDown", "ArrowUp"].includes(event.key) && matches.length) {
+            event.preventDefault();
+            setOpen(true);
+            setIndex(current => event.key === "ArrowDown"
+                ? (current + 1) % matches.length
+                : (current > 0 ? current - 1 : matches.length - 1));
+        } else if (event.key === "Enter" && expanded && (active || matches.length === 1)) {
+            event.preventDefault();
+            pick(active || matches[0]);
+        }
+    }
+
+    return <div className="relative">
+        <label className="block space-y-1"><span className="text-sm font-bold">{label}{required ? " *" : ""}</span>
+            <input className={CONTROL} type="text" role="combobox" aria-autocomplete="list"
+                aria-expanded={expanded} aria-controls={expanded ? listId : undefined}
+                aria-required={required} aria-activedescendant={activeId} autoComplete="off"
+                placeholder={placeholder} value={selected?.name ?? filter} disabled={disabled}
+                onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onBlur={close}
+                onChange={e => {
+                    setFilter(e.target.value);
+                    setOpen(true);
+                    setIndex(-1);
+                    if (selected) onSelect(null);
+                }} onKeyDown={onKeyDown} />
+        </label>
+        {expanded && <div className="absolute inset-x-0 z-10 mt-1 rounded-lg border border-slate-200 bg-white shadow-lg">
+            <ul id={listId} role="listbox" aria-label={label} className="max-h-60 overflow-y-auto">
+                {matches.map((item, itemIndex) => <li key={item.id} id={listId + "-" + item.id}
+                    role="option" aria-selected={item.id === selected?.id}
+                    className={"cursor-pointer px-3 py-2 hover:bg-slate-100 " + (itemIndex === index ? "bg-slate-100" : "")}
+                    onMouseDown={e => e.preventDefault()} onClick={() => pick(item)}>{item.name}</li>)}
+            </ul>
+            {!matches.length && <p role="status" className="px-3 py-2 text-sm text-slate-600">لا توجد نتائج مطابقة</p>}
+        </div>}
+    </div>;
+}
+
 export default function ManualOrderDraft({ onClose, ownerId }) {
     const [step, setStep] = useState(0);
     const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
     const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", ...EMPTY_ADDRESS_DETAILS });
     const [countries, setCountries] = useState(null);
     const [cities, setCities] = useState(null);
-    const [cityFilter, setCityFilter] = useState("");
-    const [cityOpen, setCityOpen] = useState(false);
-    const [cityIndex, setCityIndex] = useState(-1);
-    const cityListId = useId();
     const [cityCatalogState, setCityCatalogState] = useState("");
     const [districts, setDistricts] = useState(null);
     const [destination, setDestination] = useState(null);
@@ -285,11 +347,6 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     }
     const countryChoice = countries?.find(item => String(item.id) === address.country_id);
     const cityChoice = cities?.find(item => String(item.id) === address.city_id);
-    const citySearch = cityFilter.trim().normalize("NFKC").toLowerCase();
-    const visibleCities = (cities || []).filter(item => !citySearch ||
-        item.name.normalize("NFKC").toLowerCase().includes(citySearch)).slice(0, 100);
-    const showCities = cityOpen && cities !== null && !busy;
-    const activeCity = showCities ? visibleCities[cityIndex] : null;
     const districtChoice = districts?.find(item => String(item.id) === address.district_id);
     const validAddress = Boolean(countryChoice && cityChoice && districts !== null &&
         (districts.length === 0 || districtChoice) && address.address_line.trim().length >= 3);
@@ -355,7 +412,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         const country = countries?.find(item => String(item.id) === value);
         setAddress(old => ({ ...old, country_id: country ? value : "", city_id: "", district_id: "",
             ...EMPTY_ADDRESS_DETAILS }));
-        setCities(null); setCityFilter(""); setCityOpen(false); setCityIndex(-1);
+        setCities(null);
         setCityCatalogState(""); setDistricts(null); invalidateDestination();
         if (country) loadCities(country);
     }
@@ -371,7 +428,6 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                 if (err?.response?.data?.detail?.code !== "salla_city_catalog_refresh_required") throw err;
                 if (!config.signal.aborted) {
                     setCities(null);
-                    setCityFilter("");
                     setAddress(old => ({ ...old, city_id: "", district_id: "" }));
                     setCityCatalogState("required");
                 }
@@ -383,42 +439,14 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         });
     }
     function chooseCity(city) {
-        setCityOpen(false);
-        setCityIndex(-1);
-        setCityFilter(city.name);
-        if (String(city.id) === address.city_id) return;
-        setAddress(old => ({ ...old, city_id: String(city.id), district_id: "",
-            ...EMPTY_ADDRESS_DETAILS }));
+        const value = city ? String(city.id) : "";
+        if (value === address.city_id) return;
+        setAddress(old => ({ ...old, city_id: value, district_id: "", ...EMPTY_ADDRESS_DETAILS }));
         setDistricts(null); invalidateDestination();
-        loadDistricts(countryChoice, city);
+        if (city) loadDistricts(countryChoice, city);
     }
-    function changeCityFilter(value) {
-        setCityFilter(value);
-        setCityOpen(true);
-        setCityIndex(-1);
-        if (!address.city_id) return;
-        setAddress(old => ({ ...old, city_id: "", district_id: "", ...EMPTY_ADDRESS_DETAILS }));
-        setDistricts(null); invalidateDestination();
-    }
-    function moveInCities(event) {
-        if (event.key === "Escape" && showCities) {
-            event.preventDefault();
-            setCityOpen(false);
-            setCityIndex(-1);
-        } else if (["ArrowDown", "ArrowUp"].includes(event.key) && visibleCities.length) {
-            event.preventDefault();
-            setCityOpen(true);
-            setCityIndex(index => event.key === "ArrowDown"
-                ? (index + 1) % visibleCities.length
-                : (index > 0 ? index - 1 : visibleCities.length - 1));
-        } else if (event.key === "Enter" && showCities && (activeCity || visibleCities.length === 1)) {
-            event.preventDefault();
-            chooseCity(activeCity || visibleCities[0]);
-        }
-    }
-    function chooseDistrict(value) {
-        const district = districts?.find(item => String(item.id) === value);
-        setAddress(old => ({ ...old, district_id: district ? value : "", ...EMPTY_ADDRESS_DETAILS }));
+    function chooseDistrict(district) {
+        setAddress(old => ({ ...old, district_id: district ? String(district.id) : "", ...EMPTY_ADDRESS_DETAILS }));
         invalidateDestination();
     }
     function invalidateCart() { setProof(null); clearPreparation(); }
@@ -676,28 +704,9 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                             {countries === null && !busy && <button type="button" className={SECONDARY} onClick={loadCountries}>إعادة جلب الدول</button>}
                         </label>
                         <div className="block space-y-1">
-                            <div className="relative">
-                                <label className="block space-y-1"><span className="text-sm font-bold">المدينة *</span>
-                                    <input className={CONTROL} type="text" role="combobox" aria-autocomplete="list"
-                                        aria-expanded={showCities} aria-controls={showCities ? cityListId : undefined}
-                                        aria-required="true" autoComplete="off"
-                                        aria-activedescendant={activeCity ? cityListId + "-" + activeCity.id : undefined}
-                                        placeholder="اكتب اسم المدينة" value={cityFilter}
-                                        disabled={!countryChoice || cities === null || busy}
-                                        onFocus={() => setCityOpen(true)} onClick={() => setCityOpen(true)}
-                                        onBlur={() => { setCityOpen(false); setCityIndex(-1); }}
-                                        onChange={e => changeCityFilter(e.target.value)} onKeyDown={moveInCities} />
-                                </label>
-                                {showCities && <div className="absolute inset-x-0 z-10 mt-1 rounded-lg border border-slate-200 bg-white shadow-lg">
-                                    <ul id={cityListId} role="listbox" aria-label="المدن المطابقة" className="max-h-60 overflow-y-auto">
-                                        {visibleCities.map((item, index) => <li key={item.id} id={cityListId + "-" + item.id}
-                                            role="option" aria-selected={String(item.id) === address.city_id}
-                                            className={"cursor-pointer px-3 py-2 hover:bg-slate-100 " + (index === cityIndex ? "bg-slate-100" : "")}
-                                            onMouseDown={e => e.preventDefault()} onClick={() => chooseCity(item)}>{item.name}</li>)}
-                                    </ul>
-                                    {!visibleCities.length && <p role="status" className="px-3 py-2 text-sm text-slate-600">ما فيه مدينة مطابقة</p>}
-                                </div>}
-                            </div>
+                            <LocationCombobox key={String(countryChoice?.id) + ":" + (cities === null)}
+                                label="المدينة" placeholder="اكتب اسم المدينة" items={cities} selected={cityChoice}
+                                disabled={!countryChoice || cities === null || busy} required onSelect={chooseCity} />
                             {cityCatalogState === "required" && <p className="text-sm text-slate-600">قائمة المدن كبيرة. حدّث فهرس سلة ثم أعد جلب المدن.</p>}
                             {cityCatalogState === "requested" && <p role="status" className="text-sm text-slate-600">تحديث فهرس المدن قد يستغرق عدة دقائق.</p>}
                             {countryChoice && cities === null && !busy && <>
@@ -705,14 +714,13 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                                 <button type="button" className={SECONDARY} onClick={() => loadCities(countryChoice)}>إعادة جلب المدن</button>
                             </>}
                         </div>
-                        <label className="block space-y-1"><span className="text-sm font-bold">الحي{districts?.length ? " *" : ""}</span>
-                            <select className={CONTROL} value={address.district_id} disabled={!cityChoice || districts === null || districts.length === 0}
-                                required={Boolean(districts?.length)} onChange={e => chooseDistrict(e.target.value)}>
-                                <option value="">{districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اختر الحي"}</option>
-                                {(districts || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
-                            </select>
+                        <div className="block space-y-1">
+                            <LocationCombobox key={String(cityChoice?.id)}
+                                label="الحي" placeholder={districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اكتب اسم الحي"}
+                                items={districts} selected={districtChoice} required={Boolean(districts?.length)}
+                                disabled={!cityChoice || !districts?.length || busy} onSelect={chooseDistrict} />
                             {cityChoice && districts === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadDistricts(countryChoice, cityChoice)}>إعادة جلب الأحياء</button>}
-                        </label>
+                        </div>
                         <Field label="الشارع *" maxLength={400} required value={address.address_line} onChange={v => updateAddress("address_line", v)} />
                         <Field label="رقم الشارع" maxLength={80} value={address.street_number} onChange={v => updateAddress("street_number", v)} />
                         <Field label="الدور / الوحدة (إن وجد)" value={address.block} onChange={v => updateAddress("block", v)} />
