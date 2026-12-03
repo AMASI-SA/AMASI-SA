@@ -45,13 +45,16 @@ from .service import (
     call_salla,
     disconnect_integration,
     ensure_fresh_access_token,
+    ensure_merchant_binding_index,
     exchange_code,
     fetch_store_info,
     get_client_id,
     get_integration,
     integration_to_public,
     is_configured,
+    store_metadata,
     store_token_response,
+    upsert_integration,
     update_credentials_cache,
 )
 from .config_store import (
@@ -560,19 +563,21 @@ def attach_salla_routes(api_router: APIRouter, db) -> None:
                 status_code=302,
             )
 
-        # 3d. Pull /store/info immediately so we know which store this is.
+        # Credentials may only be persisted with independently confirmed identity.
         try:
             store_info = await fetch_store_info(token_payload["access_token"])
-        except SallaError as e:
-            # Token works but /store/info failed — still save the tokens so
-            # the merchant doesn't have to re-OAuth, but mark the issue.
-            await store_token_response(db, user_id, token_payload, store_info=None)
+        except SallaError:
             return RedirectResponse(
-                url=f"{frontend}/settings/salla?status=warn&reason=store_info_failed&detail={(str(e))[:200]}",
+                url=f"{frontend}/settings/salla?status=error&reason=store_info_failed",
                 status_code=302,
             )
-
-        await store_token_response(db, user_id, token_payload, store_info=store_info)
+        try:
+            await store_token_response(db, user_id, token_payload, store_info=store_info)
+        except SallaError:
+            return RedirectResponse(
+                url=f"{frontend}/settings/salla?status=error&reason=merchant_binding_conflict",
+                status_code=302,
+            )
         return RedirectResponse(
             url=f"{frontend}/settings/salla?status=connected",
             status_code=302,
@@ -591,18 +596,10 @@ def attach_salla_routes(api_router: APIRouter, db) -> None:
             )
         # Persist the freshly-fetched store info for the next /status read.
         data = info.get("data") or info
-        await db.salla_integrations.update_one(
-            {"user_id": user["id"]},
-            {"$set": {
-                "store_id": data.get("id"),
-                "store_name": data.get("name"),
-                "store_domain": data.get("domain"),
-                "store_email": data.get("email"),
-                "store_plan": data.get("plan"),
-                "store_status": data.get("status"),
-                "updated_at": datetime.now(timezone.utc),
-            }},
-        )
+        try:
+            await upsert_integration(db, user["id"], store_metadata(info), create=False)
+        except SallaError as exc:
+            raise HTTPException(status_code=exc.status_code, detail={"code": "merchant_binding_conflict"}) from exc
         return {
             "ok": True,
             "store": {
@@ -627,18 +624,10 @@ def attach_salla_routes(api_router: APIRouter, db) -> None:
                 detail={"message": str(e), "needs_reauth": e.needs_reauth},
             )
         data = info.get("data") or info
-        await db.salla_integrations.update_one(
-            {"user_id": user["id"]},
-            {"$set": {
-                "store_id": data.get("id"),
-                "store_name": data.get("name"),
-                "store_domain": data.get("domain"),
-                "store_email": data.get("email"),
-                "store_plan": data.get("plan"),
-                "store_status": data.get("status"),
-                "updated_at": datetime.now(timezone.utc),
-            }},
-        )
+        try:
+            await upsert_integration(db, user["id"], store_metadata(info), create=False)
+        except SallaError as exc:
+            raise HTTPException(status_code=exc.status_code, detail={"code": "merchant_binding_conflict"}) from exc
         return {"ok": True, "store": data}
 
     # ── 6. Disconnect (revoke locally) ────────────────────────────────
@@ -1040,6 +1029,7 @@ def attach_salla_routes(api_router: APIRouter, db) -> None:
 async def ensure_salla_indexes(db) -> None:
     """Idempotent index creation called once at app startup."""
     await db.salla_integrations.create_index("user_id", unique=True)
+    await ensure_merchant_binding_index(db)
     from operational_completed_capture import ensure_completed_capture_indexes
     await ensure_completed_capture_indexes(db)
     await db.salla_oauth_states.create_index("state", unique=True)

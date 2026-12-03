@@ -12,6 +12,8 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from pymongo.errors import PyMongoError
 
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+
 
 log = logging.getLogger("salla.webhook_monitor")
 CAPTURES = "salla_webhook_event_captures"
@@ -123,9 +125,10 @@ async def _binding(db: Any, owner: Any) -> tuple[dict, str]:
         numeric = int(merchant)
         if numeric <= 2**63 - 1:
             variants.append(numeric)
-    reverse = await db.salla_integrations.find({"store_id": {"$in": variants}}, projection).hint(
-        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(2).to_list(length=2)
-    if len(reverse) != 1 or reverse[0] != row:
+    reverse = await db.salla_integrations.find({"store_id": {"$in": variants}}, BINDING_FIELDS).hint(
+        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(3).to_list(length=3)
+    selected = await select_merchant_binding(db, reverse, owner)
+    if selected is None or any(selected.get(field) != row.get(field) for field in projection):
         raise _scope_unavailable()
     return row, merchant
 
@@ -293,7 +296,7 @@ def _diagnostic_flags() -> dict:
 
 async def _diagnostic_binding(db: Any, owner: str) -> dict:
     # No account IDs or integration secrets may leave this helper. A count
-    # of two means at least two; never choose one of several integrations.
+    # of two means at least two; status reports proven binding authority.
     projection = {"_id": 1, "user_id": 1, "store_id": 1, "status": 1}
     rows = await db.salla_integrations.find({"user_id": owner}, projection).hint(
         "user_id_1").max_time_ms(QUERY_MS).limit(2).to_list(length=2)
@@ -316,11 +319,13 @@ async def _diagnostic_binding(db: Any, owner: str) -> dict:
         if numeric <= 2**63 - 1:
             variants.append(numeric)
     reverse = await db.salla_integrations.find(
-        {"store_id": {"$in": variants}}, projection).hint(
-        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(2).to_list(length=2)
-    same = len(reverse) == 1 and reverse[0] == row
-    result.update(store_matches_capped=len(reverse), same_binding=same,
-                  code="unique_binding" if same else "store_binding_missing_or_ambiguous")
+        {"store_id": {"$in": variants}}, BINDING_FIELDS).hint(
+        "salla_webhook_store_owner").max_time_ms(QUERY_MS).limit(3).to_list(length=3)
+    selected = await select_merchant_binding(db, reverse, owner)
+    same = selected is not None and all(selected.get(field) == row.get(field) for field in projection)
+    code = "unique_binding" if len(reverse) == 1 else "configured_owner_binding_with_dormant_predecessor"
+    result.update(store_matches_capped=min(len(reverse), 2), same_binding=same,
+                  code=code if same else "store_binding_missing_or_ambiguous")
     return result
 
 
