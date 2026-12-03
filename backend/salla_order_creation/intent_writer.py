@@ -19,6 +19,7 @@ from uuid import uuid4
 
 from .catalog_validation import CartUnverified, validate_selected_cart
 from .payload import PendingOrder
+from .manual_confirmation import MANUAL_INBOX, MANUAL_CHANNEL
 from .quote_cipher import EncryptedOrderUnavailable, encrypt_order_payload
 from .readers import (
     SourceUnavailable,
@@ -60,6 +61,7 @@ async def prepare_salla_unpaid_order_intent(
     selected_rate_id: int | None = None,
     selected_company_id: int | None = None,
     company_identity_only_enabled: bool = False,
+    manual_owner_pilot: bool = False,
     source_message_id: int | None = None,
     source_contact_id: int | None = None,
     private_vault_revision: int | None = None,
@@ -98,6 +100,12 @@ async def prepare_salla_unpaid_order_intent(
             raise PrepareDenied("company_identity_selection_online_only")
     elif type(selected_rate_id) is not int or selected_rate_id <= 0:
         raise PrepareDenied("invalid_verified_order_intent", 422)
+    manual = manual_owner_pilot is True
+    if ((inbox_id == MANUAL_INBOX) != manual
+            or (manual and (conversation_id != intent_id or not identity_only
+                            or source_message_id is not None or source_contact_id is not None
+                            or private_vault_revision is not None or private_vault_ref is not None))):
+        raise PrepareDenied("invalid_manual_order_context", 422)
     # When supplied by a signed Chatwoot sender, both origin IDs must
     # come from the same canonical public inbound customer snapshot.
     if (source_message_id is not None or source_contact_id is not None):
@@ -250,6 +258,7 @@ async def prepare_salla_unpaid_order_intent(
         "inbox_id": inbox_id, "conversation_id": conversation_id,
         "source_message_id": source_message_id,
         "source_contact_id": source_contact_id,
+        **({"confirmation_channel": MANUAL_CHANNEL, "prepared_by": user_id} if manual else {}),
         "private_vault_revision": private_vault_revision,
         "private_vault_ref": private_vault_ref,
         "quote_ref": "quote." + uuid4().hex,
@@ -310,6 +319,8 @@ async def prepare_salla_unpaid_order_intent(
                 previous.get("conversation_id") != conversation_id or
                 previous.get("source_message_id") != source_message_id or
                 previous.get("source_contact_id") != source_contact_id or
+                previous.get("confirmation_channel") != record.get("confirmation_channel") or
+                previous.get("prepared_by") != record.get("prepared_by") or
                 previous.get("private_vault_revision") != private_vault_revision or
                 previous.get("private_vault_ref") != private_vault_ref or
                 previous.get("bank_id") != record["bank_id"] or
@@ -327,7 +338,7 @@ async def prepare_salla_unpaid_order_intent(
             raise PrepareDenied("quote_expired_new_intent_required")
         record = previous
     return {
-        "state": "ready_for_customer_confirmation",
+        "state": "ready_for_owner_confirmation" if manual else "ready_for_customer_confirmation",
         "intent_id": intent_id,
         "quote_ref": record["quote_ref"],
         "quote_version": record["version"],

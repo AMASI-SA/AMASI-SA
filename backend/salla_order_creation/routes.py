@@ -964,4 +964,6 @@ def make_assisted_salla_order_router(
     from .manual_draft import mount_manual_draft_routes
 
     mount_manual_draft_routes(router, db, current_user)
+    from .manual_owner_order import mount_manual_owner_routes
+    mount_manual_owner_routes(router, db, current_user)
     return router

@@ -84,6 +84,16 @@ def resolve_salla_buyer(
         raise CustomerIdentityUnavailable("ambiguous_salla_customer_identity")
     if matched:
         return ResolvedBuyer(Customer(id=next(iter(matched))),"existing_salla_customer_id")
+    return ResolvedBuyer(
+        new_salla_customer(name=buyer_name, mobile=number, email=buyer_email),
+        "verified_customer_supplied_email",
+    )
+
+
+def new_salla_customer(*, name: str, mobile: str, email: str) -> Customer:
+    """Validate actual supplied buyer details; no WhatsApp identity claim."""
+    number = normalized_mobile(mobile)
+    buyer_name, buyer_email = name, email
     if not buyer_name or not isinstance(buyer_name,str) or len(buyer_name.strip()) < 2:
         raise CustomerIdentityUnavailable("new_buyer_name_required")
     if not buyer_email or type(buyer_email) is not str:
@@ -94,7 +104,4 @@ def resolve_salla_buyer(
             any(label.startswith("-") or label.endswith("-")
                 for label in email.rsplit("@",1)[-1].split("."))):
         raise CustomerIdentityUnavailable("invalid_new_buyer_email")
-    return ResolvedBuyer(
-        Customer(name=buyer_name.strip(),mobile=number,email=email),
-        "verified_customer_supplied_email",
-    )
+    return Customer(name=buyer_name.strip(), mobile=number, email=email)
