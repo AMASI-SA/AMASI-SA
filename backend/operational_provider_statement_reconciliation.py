@@ -210,7 +210,7 @@ def _frozen_candidates(state):
     return orders, by_number, candidates
 
 
-async def _external_evidence(db, owner, document, state):
+async def _external_evidence(db, owner, document, state, *, all_providers=False):
     """Bounded owner/order reads for an explicit missing-event decision only.
 
     Old provider/accounting observations are duplicate guards, never imported
@@ -250,8 +250,9 @@ async def _external_evidence(db, owner, document, state):
     order_query = [{'order_reference_id': {'$in': numbers}}, {'order_number': {'$in': numbers}}]
     if provider_ids:
         order_query.append({'provider_id': {'$in': provider_ids}})
+    provider_scope = {} if all_providers else {'provider': data['provider']}
     try:
-        transactions = await load('payment_transactions', {'user_id': owner, 'provider': data['provider'], '$or': order_query})
+        transactions = await load('payment_transactions', {'user_id': owner, **provider_scope, '$or': order_query})
         transaction_orders = defaultdict(set)
         for row in transactions:
             number = str(row.get('order_reference_id') or row.get('order_number') or '')
@@ -265,7 +266,7 @@ async def _external_evidence(db, owner, document, state):
         if refs:
             refund_query.append({'provider_refund_id': {'$in': refs}})
         tasks = [asyncio.create_task(task) for task in (
-            load('payment_refunds', {'user_id': owner, 'provider': data['provider'], '$or': refund_query}),
+            load('payment_refunds', {'user_id': owner, **provider_scope, '$or': refund_query}),
             load('mz2_customer_refund_payments', {'user_id': owner,
                  '$or': [{'order_number': {'$in': numbers}}, {'provider_refund_id': {'$in': refs}}]}),
             load('unified_orders', {'user_id': owner, 'order_number': {'$in': numbers}}))]

@@ -12,6 +12,7 @@ from operational_provider_statement_intake import MAX_FILE_BYTES, MAX_ROWS
 from operational_visible_report_read import run_visible_report_read
 from operational_provider_statement_reconciliation import upload, history, review, confirm, saved_files, use_saved_file
 from operational_statement_payment_approval import approve_payment_proof
+from operational_salla_statement_posting import post_approved_salla_statement
 
 
 class StatementDecision(BaseModel):
@@ -45,6 +46,15 @@ class StatementPaymentProofApproval(BaseModel):
     expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
     expected_started_at: str = Field(min_length=16, max_length=40)
     preview_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+
+class SallaStatementPosting(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    request_id: str = Field(min_length=8, max_length=160)
+    expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_started_at: str = Field(min_length=16, max_length=40)
+    expected_document_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    offset: int = Field(ge=0, lt=MAX_ROWS, strict=True)
 
 
 async def _read_provider_statement_file(file: UploadFile, *, max_bytes: int) -> bytes:
@@ -181,3 +191,10 @@ def attach_provider_statement_routes(router, db, current_user, scope, guarded):
                                              user=Depends(guarded('provider_statements'))):
         actor, owner, _ = await scope(db, user, 'provider_statements')
         return await approve_payment_proof(db, owner, actor['id'], statement_id, payload.model_dump())
+
+    @router.post('/provider-statements/{statement_id}/post-salla-payments')
+    async def statement_post_salla_payments(payload: SallaStatementPosting,
+                                           statement_id: str = Path(pattern=r'^[a-f0-9]{64}$'),
+                                           user=Depends(guarded('provider_statements'))):
+        actor, owner, _ = await scope(db, user, 'provider_statements')
+        return await post_approved_salla_statement(db, owner, actor['id'], statement_id, payload.model_dump())

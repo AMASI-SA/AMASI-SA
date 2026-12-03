@@ -23,6 +23,12 @@ PREFIX = 'provider_statement_payment:'
 BASIS = 'statement_order_created_at'
 # Keep the existing financial statement scope; other importers are review-only.
 PROVIDERS = frozenset({'salla', 'tabby', 'tamara'})
+RESOLVED_PAYMENT_ISSUES = frozenset({
+    'provider_original_capture_date_unproven', 'provider_capture_evidence_incomplete',
+    'provider_capture_evidence_missing', 'provider_split_payment_review_required',
+    'provider_payment_method_conflict', 'provider_payment_reference_missing',
+    'provider_capture_original_basis_required', 'provider_capture_acquisition_pending',
+})
 MAX_DOCUMENTS = 128
 MAX_ROWS = 20000
 RIYADH = timezone(timedelta(hours=3))
@@ -311,10 +317,6 @@ def with_statement_payments(state, sources, as_of):
                 orders.append(source)
     # Statement proof replaces only the payment normalizer's admission gaps
     # for that exact order. Other orders/source families stay untouched.
-    resolved = {'provider_original_capture_date_unproven', 'provider_capture_evidence_incomplete',
-        'provider_capture_evidence_missing', 'provider_split_payment_review_required',
-        'provider_payment_method_conflict', 'provider_payment_reference_missing',
-        'provider_capture_original_basis_required', 'provider_capture_acquisition_pending'}
     issues = [issue for issue in issues if not (str(issue.get('source_id')) in accepted
-              and issue.get('code') in resolved)]
+              and issue.get('code') in RESOLVED_PAYMENT_ISSUES)]
     return {**sources, 'orders': orders, 'issues': issues}
