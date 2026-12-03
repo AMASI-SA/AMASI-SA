@@ -119,6 +119,53 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
         await service.upsert_integration(self.db, "independent-owner", {"store_id": 42004})
         self.assertEqual(await coll.count_documents({"merchant_binding_key": "42004"}), 1)
 
+    async def test_dormant_predecessor_is_ignored_only_for_configured_owner(self):
+        from operational_payment_prospective_capture_source import read_binding
+        from operational_payment_direct_provider import InitialCaptureHold
+        from salla_integration import webhook_monitor_routes as monitor
+
+        coll = self.db.salla_integrations
+        await coll.create_index("user_id", unique=True)
+        owner, former = "configured-owner", "dormant-owner"
+        await self.db.users.insert_one({"id": owner, "email": "a.b@example.invalid", "role": "owner"})
+        await coll.insert_many([
+            {"_id": "current-binding", "user_id": owner, "store_id": "42019",
+             "status": "connected", "install_mode": "easy_mode", "created_at": AT},
+            {"_id": "former-binding", "user_id": former, "store_id": 42019,
+             "status": "needs_reauth", "install_mode": "easy_mode",
+             "updated_at": AT - timedelta(days=2), "expires_at": AT - timedelta(days=1)},
+        ])
+        scope = {"owner": owner, "merchant": "42019"}
+        with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": ""}):
+            with self.assertRaises(InitialCaptureHold):
+                await read_binding(self.db, scope)
+        with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "a.b@example.invalid"}):
+            snapshot = await coll.find_one({"_id": "former-binding"})
+            self.assertEqual((await read_binding(self.db, scope))["_id"], "current-binding")
+            self.assertEqual((await monitor._binding(self.db, owner))[1], "42019")
+            diagnostic = await monitor._diagnostic_binding(self.db, owner)
+            self.assertEqual(diagnostic["store_matches_capped"], 2)
+            self.assertTrue(diagnostic["same_binding"])
+            await service.upsert_integration(self.db, owner, {"store_id": "42019", "token_revision": "new"})
+            with self.assertRaises(service.SallaBindingConflict):
+                await service.upsert_integration(self.db, former, {"store_id": 42019})
+            with self.assertRaises(InitialCaptureHold):
+                await read_binding(self.db, {**scope, "owner": former})
+            self.assertEqual(await coll.find_one({"_id": "former-binding"}), snapshot)
+            for change in (
+                {"status": "connected"}, {"updated_at": AT},
+                {"expires_at": AT}, {"merchant_binding_key": "another-binding"},
+            ):
+                await coll.replace_one({"_id": "former-binding"}, {**snapshot, **change})
+                with self.assertRaises(InitialCaptureHold):
+                    await read_binding(self.db, scope)
+                with self.assertRaises(service.SallaBindingConflict):
+                    await service.upsert_integration(self.db, owner, {"store_id": "42019"})
+            await coll.replace_one({"_id": "former-binding"}, snapshot)
+            await coll.insert_one({"_id": "third-binding", "user_id": "third", "store_id": 42019})
+            with self.assertRaises(InitialCaptureHold):
+                await read_binding(self.db, scope)
+
     async def test_easy_mode_requires_one_explicit_owner_and_never_falls_back(self):
         await self.db.users.insert_many([
             {"id": "unrelated-owner", "email": "other@example.invalid", "role": "owner"},

@@ -57,11 +57,11 @@ import hashlib
 import hmac
 import logging
 import os
-import re
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from .binding_authority import resolve_owner_user_id
 from .service import (
     SallaBindingConflict,
     DEFAULT_SCOPES,  # noqa: F401 — re-exported for diagnostic logs
@@ -177,26 +177,6 @@ def resolve_strategy(headers) -> str:
 
 
 # ── Owner resolution ──────────────────────────────────────────────────
-async def resolve_owner_user_id(db) -> tuple[Optional[str], Optional[str]]:
-    """Resolve only the explicitly configured, unique Easy Mode owner."""
-    target_email = (os.environ.get("SALLA_OWNER_EMAIL") or "").strip()
-    if not target_email:
-        return None, None
-    owners = await db.users.find(
-        {"email": {"$regex": f"^{re.escape(target_email)}$", "$options": "i"}},
-        {"id": 1, "email": 1, "role": 1, "is_owner": 1},
-    ).limit(2).to_list(length=2)
-    if len(owners) != 1:
-        return None, None
-    owner = owners[0]
-    if not (owner.get("role") == "owner" or owner.get("is_owner") is True):
-        return None, None
-    user_id = owner.get("id")
-    if not isinstance(user_id, str) or not user_id.strip():
-        return None, None
-    return user_id, owner["email"]
-
-
 # ── Event handlers ────────────────────────────────────────────────────
 async def _handle_store_authorize(db, event_body: dict) -> dict:
     """Persist tokens delivered by Salla via `app.store.authorize`.

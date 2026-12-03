@@ -20,6 +20,7 @@ from typing import Any, Optional
 import httpx
 from pymongo.errors import DuplicateKeyError
 
+from .binding_authority import BINDING_FIELDS, select_merchant_binding
 from .crypto import decrypt_token, encrypt_token
 from .store_scope import is_attribution_pilot_store, normalize_store_id
 
@@ -304,11 +305,10 @@ async def upsert_integration(db, user_id: str, payload: dict, *, create: bool = 
     integrations = db.salla_integrations
     # Older rows lack the new key. Keep them in the ownership check until
     # each row has been independently classified and handled.
-    foreign = await integrations.find_one(
-        {"store_id": {"$in": variants}, "user_id": {"$ne": user_id}},
-        {"_id": 1}, max_time_ms=3000,
-    )
-    if foreign is not None:
+    bindings = await integrations.find(
+        {"store_id": {"$in": variants}}, BINDING_FIELDS, max_time_ms=3000,
+    ).limit(3).to_list(3)
+    if bindings and await select_merchant_binding(db, bindings, user_id, for_write=True) is None:
         raise SallaBindingConflict()
 
     # Ensure the concurrency fence exists even if startup index setup failed.

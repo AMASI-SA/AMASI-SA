@@ -59,6 +59,28 @@ async def bound_db():
     return db
 
 
+@pytest.mark.asyncio
+async def test_monitor_uses_only_configured_binding_with_expired_predecessor(monkeypatch):
+    db = await bound_db()
+    await db.salla_integrations.update_one({"user_id": "owner-a"}, {"$set": {
+        "store_id": "90001", "created_at": AT, "install_mode": "easy_mode",
+    }})
+    await db.salla_integrations.insert_one({
+        "store_id": 90001, "user_id": "retired-owner", "status": "needs_reauth",
+        "install_mode": "easy_mode", "updated_at": AT - timedelta(days=2),
+        "expires_at": AT - timedelta(days=1),
+    })
+    await db.users.insert_one({"id": "owner-a", "email": "owner@example.invalid", "role": "owner"})
+    monkeypatch.setenv("SALLA_OWNER_EMAIL", "owner@example.invalid")
+    assert (await monitor._binding(db, "owner-a"))[1] == "90001"
+    assert (await monitor._diagnostic_binding(db, "owner-a"))["same_binding"] is True
+    with pytest.raises(monitor.HTTPException):
+        await monitor._binding(db, "retired-owner")
+    await db.salla_integrations.update_one({"user_id": "retired-owner"}, {"$set": {"status": "connected"}})
+    with pytest.raises(monitor.HTTPException):
+        await monitor._binding(db, "owner-a")
+
+
 def capture(identity, event="order.created", **overrides):
     return {"_id": identity, "merchant_id": "store-a", "event": event,
         "first_received_at": AT - timedelta(days=3), "last_received_at": AT,
