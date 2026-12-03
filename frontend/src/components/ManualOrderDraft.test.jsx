@@ -142,10 +142,10 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         } };
         if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
         if (path === base + "/checkout-options") return { data: { destination,
-            shipping_companies: available ? [{ shipping_company_id: 6002, name: "سمسا", source: "salla_destination_carrier_options" }] : [],
+            shipping_companies: available ? [{ shipping_company_id: 6002, name: "سمسا", source: "salla_shipment_history" }] : [],
             shipping_pricing_mode: "salla_post_create", payment_methods: bank ? ["mada", "bank"] : ["mada"],
-            shipping_status: available ? "companies_available" : "provider_denied",
-            shipping_provider_read_verified: available, is_final_cart_quote: false, can_create_order: false } };
+            shipping_status: available ? "companies_available" : "no_companies",
+            shipping_history_verified: true, shipping_provider_read_verified: false, is_final_cart_quote: false, can_create_order: false } };
         if (path === base + "/cart-check") return { data: { catalog_validated: true, can_create_order: false, order_created: false, is_final_cart_quote: false } };
         throw Error("unexpected write");
     });
@@ -235,8 +235,7 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
             ]);
             await fill("شركة الشحن", "6002");
         } else {
-            expect(host.textContent).toContain("لم تتوفر شركات شحن موثوقة");
-            expect(host.textContent).toContain("رفضت سلة قراءة خيارات الناقل بالتفويض الحالي");
+            expect(host.textContent).toContain("لا توجد شركات شحن محفوظة في الطلبات السابقة لهذه الدولة.");
         }
         await fill("طريقة الدفع", bank ? "bank" : "mada");
         await click("تابع لمعاينة المنتجات");

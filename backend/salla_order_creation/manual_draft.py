@@ -10,6 +10,7 @@ from fastapi import BackgroundTasks, Depends, HTTPException, Query, Request, Res
 
 from .catalog_validation import CartUnverified, validate_catalog_products
 from .city_catalog import claim_city_catalog_refresh, refresh_city_catalog
+from .carrier_history import read_historical_shipping_company_preview
 from .http_limits import BodyTooLarge, read_bounded_action_body
 from .order_options import (
     MANUAL_COUNTRY_CODES, MANUAL_LOCATION_MAX_ID, DestinationPaginationDenied, OrderOptionsDenied,
@@ -19,7 +20,6 @@ from .order_options import (
 from .payload import Product
 from .readers import (
     SourceUnavailable, read_checkout_payment_methods, read_exact_product,
-    read_manual_shipping_company_preview,
 )
 
 _HEADERS = {"Cache-Control": "no-store"}
@@ -200,15 +200,16 @@ def mount_manual_draft_routes(router, db, current_user):
             facts = await resolve_selected_destination(db, owner_id, **selection)
             companies, methods = [], []
             shipping_status, payment_status = "source_unavailable", "source_unavailable"
-            shipping_read_verified, shipping_scope_claimed = False, None
+            shipping_read_verified, shipping_history_verified, shipping_scope_claimed = False, False, None
             try:
-                preview = await read_manual_shipping_company_preview(
+                preview = await read_historical_shipping_company_preview(
                     db, owner_id, country_id=facts["country_id"], city_id=facts["city_id"],
                     postal_code=postal,
                 )
                 companies = preview["companies"]
                 shipping_status = preview["status"]
                 shipping_read_verified = preview["provider_read_verified"]
+                shipping_history_verified = preview.get("history_read_verified") is True
                 shipping_scope_claimed = preview["scope_claimed"]
             except SourceUnavailable:
                 pass
@@ -225,6 +226,7 @@ def mount_manual_draft_routes(router, db, current_user):
                     "shipping_pricing_mode": "salla_post_create",
                     "shipping_status": shipping_status,
                     "shipping_provider_read_verified": shipping_read_verified,
+                    "shipping_history_verified": shipping_history_verified,
                     "shipping_scope_claimed": shipping_scope_claimed,
                     "payment_methods": methods,
                     "payment_status": payment_status, "is_final_cart_quote": False,

@@ -156,7 +156,7 @@ def test_checkout_options_does_not_infer_shipping_or_payment_eligibility(source,
     async def payment(db, owner):
         return {"eligible_create_order_method_candidates": ["mada", "credit_card", "bank", "cod"]}
 
-    monkeypatch.setattr(manual_draft, "read_manual_shipping_company_preview", unavailable)
+    monkeypatch.setattr(manual_draft, "read_historical_shipping_company_preview", unavailable)
     monkeypatch.setattr(manual_draft, "read_checkout_payment_methods", payment)
     r = client().post(BASE + "/checkout-options", json={
         **SELECTION, "postal_code": "12345",
@@ -207,26 +207,27 @@ def test_invalid_selection_rejected_before_provider(source, changes):
     assert "private street" not in r.text
 
 
-def test_manual_checkout_exposes_provider_read_evidence_not_creation_authority(source, monkeypatch):
+def test_manual_checkout_exposes_history_evidence_not_creation_authority(source, monkeypatch):
     async def preview(db, owner, **kwargs):
         assert owner == "owner" and kwargs == {"country_id": 1, "city_id": 2, "postal_code": "12345"}
         return {"companies": [{"shipping_company_id": 6002, "name": "Synthetic carrier",
-                               "source": "salla_destination_carrier_options"}],
-                "status": "companies_available", "provider_read_verified": True,
-                "scope_claimed": False, "can_create_order": False}
+                               "source": "salla_shipment_history"}],
+                "status": "companies_available", "provider_read_verified": False,
+                "history_read_verified": True, "scope_claimed": None, "can_create_order": False}
 
     async def payment(db, owner):
         return {"eligible_create_order_method_candidates": ["mada"]}
 
-    monkeypatch.setattr(manual_draft, "read_manual_shipping_company_preview", preview)
+    monkeypatch.setattr(manual_draft, "read_historical_shipping_company_preview", preview)
     monkeypatch.setattr(manual_draft, "read_checkout_payment_methods", payment)
     r = client().post(BASE + "/checkout-options", json={**SELECTION, "postal_code": "12345"})
     assert r.status_code == 200
     body = r.json()
-    assert body["shipping_provider_read_verified"] is True
-    assert body["shipping_scope_claimed"] is False
+    assert body["shipping_provider_read_verified"] is False
+    assert body["shipping_history_verified"] is True
+    assert body["shipping_scope_claimed"] is None
     assert body["shipping_companies"] == [{"shipping_company_id": 6002,
-        "name": "Synthetic carrier", "source": "salla_destination_carrier_options"}]
+        "name": "Synthetic carrier", "source": "salla_shipment_history"}]
     assert "shipping_rates" not in body
     assert body["shipping_pricing_mode"] == "salla_post_create"
     assert body["carrier_payment_eligibility_verified"] is False
