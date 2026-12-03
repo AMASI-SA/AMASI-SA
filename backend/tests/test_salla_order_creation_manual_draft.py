@@ -155,7 +155,7 @@ def test_checkout_options_does_not_infer_shipping_or_payment_eligibility(source,
     async def payment(db, owner):
         return {"eligible_create_order_method_candidates": ["mada", "credit_card", "bank", "cod"]}
 
-    monkeypatch.setattr(manual_draft, "read_shipping_rate_candidates", unavailable)
+    monkeypatch.setattr(manual_draft, "read_manual_shipping_rate_preview", unavailable)
     monkeypatch.setattr(manual_draft, "read_checkout_payment_methods", payment)
     r = client().post(BASE + "/checkout-options", json={
         **SELECTION, "postal_code": "12345",
@@ -163,6 +163,7 @@ def test_checkout_options_does_not_infer_shipping_or_payment_eligibility(source,
     assert r.status_code == 200
     d = r.json()
     assert d["shipping_status"] == "source_unavailable" and d["shipping_rates"] == []
+    assert d["shipping_provider_read_verified"] is False
     assert d["payment_methods"] == ["mada", "credit_card"]
     assert d["carrier_payment_eligibility_verified"] is False
     assert d["can_create_order"] is False
@@ -202,3 +203,26 @@ def test_invalid_selection_rejected_before_provider(source, changes):
     assert r.status_code == 400
     assert source == []
     assert "private street" not in r.text
+
+
+def test_manual_checkout_exposes_provider_read_evidence_not_creation_authority(source, monkeypatch):
+    async def preview(db, owner, **kwargs):
+        assert owner == "owner" and kwargs == {"country_id": 1, "city_id": 2, "postal_code": "12345"}
+        return {"rates": [{"rate_id": 400, "is_final_cart_quote": False}],
+                "status": "estimate_only", "provider_read_verified": True,
+                "scope_claimed": False, "can_create_order": False}
+
+    async def payment(db, owner):
+        return {"eligible_create_order_method_candidates": ["mada"]}
+
+    monkeypatch.setattr(manual_draft, "read_manual_shipping_rate_preview", preview)
+    monkeypatch.setattr(manual_draft, "read_checkout_payment_methods", payment)
+    r = client().post(BASE + "/checkout-options", json={**SELECTION, "postal_code": "12345"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["shipping_provider_read_verified"] is True
+    assert body["shipping_scope_claimed"] is False
+    assert body["shipping_rates"] == [{"rate_id": 400, "is_final_cart_quote": False}]
+    assert body["carrier_payment_eligibility_verified"] is False
+    assert body["is_final_cart_quote"] is False
+    assert body["can_create_order"] is False

@@ -5,6 +5,7 @@ import pytest
 
 from salla_order_creation.readers import (
     SourceUnavailable, read_exact_product, read_shipping_rate_candidates, read_checkout_payment_methods,
+    read_manual_shipping_rate_preview,
 )
 
 
@@ -252,3 +253,58 @@ def test_payment_method_reader_rejects_duplicates_and_malformed_values():
                 None, "owner", request=get,
                 integration_reader=integration("payments.read"),
             ))
+
+
+def test_owner_preview_checks_actual_rate_read_without_new_shipping_grant():
+    seen = []
+
+    async def get(*args, **kwargs):
+        seen.append((args[2:], kwargs["params"]))
+        return shipping_response()
+
+    result = asyncio.run(read_manual_shipping_rate_preview(
+        None, "owner", country_id=1, city_id=2, postal_code="12345",
+        request=get, integration_reader=integration("orders.read_write metadata.read"),
+    ))
+    assert seen == [(("GET", "/shipping/companies/estimate-rate"),
+                     {"country_id": 1, "city_id": 2, "postal_code": "12345"})]
+    assert result["provider_read_verified"] is True
+    assert result["scope_claimed"] is False
+    assert result["status"] == "estimate_only"
+    assert result["can_create_order"] is False
+    assert result["rates"][0]["is_final_cart_quote"] is False
+
+    # A successful owner preview does not remove the transactional scope gate.
+    with pytest.raises(SourceUnavailable, match="shipping.read_write_not_granted"):
+        asyncio.run(read_shipping_rate_candidates(
+            None, "owner", country_id=1, city_id=2, request=get,
+            integration_reader=integration("orders.read_write metadata.read"),
+        ))
+    assert len(seen) == 1
+
+
+@pytest.mark.parametrize("scope", ["orders.read_write", "metadata.read", "products.read"])
+def test_preview_requires_existing_order_and_metadata_authority(scope):
+    async def bad(*args, **kwargs):
+        raise AssertionError("must not call provider")
+    with pytest.raises(SourceUnavailable, match="manual_shipping_preview_not_granted"):
+        asyncio.run(read_manual_shipping_rate_preview(
+            None, "owner", country_id=1, city_id=2, request=bad,
+            integration_reader=integration(scope),
+        ))
+
+
+@pytest.mark.parametrize("status", [401, 403])
+def test_preview_provider_rejection_is_redacted_without_false_proof(status):
+    class Rejected(Exception):
+        status_code = status
+    async def denied(*args, **kwargs):
+        raise Rejected("private provider error and token")
+    result = asyncio.run(read_manual_shipping_rate_preview(
+        None, "owner", country_id=1, city_id=2, request=denied,
+        integration_reader=integration("orders.read_write metadata.read"),
+    ))
+    assert result == {"rates": [], "status": "provider_denied",
+                      "provider_read_verified": False, "scope_claimed": False,
+                      "can_create_order": False}
+    assert "token" not in str(result)

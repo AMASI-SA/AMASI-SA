@@ -1,6 +1,6 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import ManualOrderDraft, { manualCartPayload, visibleOption } from "./ManualOrderDraft";
+import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, visibleOption } from "./ManualOrderDraft";
 import api from "../lib/api";
 
 jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
@@ -15,6 +15,16 @@ test("only selected active options become canonical per-product values, with exa
         products: [{ identifier_type: "id", identifier: 400, quantity: 2, options: [{ id: 1, value: ["11"] }, { id: 2, value: ["نورة"] }] }],
     });
     expect(manualCartPayload([{ product, quantity: "1", selected: { 1: ["12"], 2: ["stale"] } }]).products[0].options).toEqual([{id: 1, value: ["12"]}]);
+});
+
+test("national address completeness never treats empty or invented coordinates as complete", () => {
+    const address = { address_line: "شارع تجريبي", street_number: "12", postal_code: "12345",
+        short_address: "ABCD1234", building_number: "1234", additional_number: "4321" };
+    expect(manualAddressMissingFields(address, "SA")).toEqual(["إحداثيات العنوان الحقيقي"]);
+    expect(manualAddressMissingFields({ ...address, geo_lat: "0", geo_lng: "0" }, "SA")).toContain("إحداثيات العنوان الحقيقي");
+    expect(manualAddressMissingFields({ ...address, geo_lat: "91", geo_lng: "44" }, "SA")).toContain("إحداثيات العنوان الحقيقي");
+    expect(manualAddressMissingFields({ ...address, geo_lat: "24.6", geo_lng: "46.7" }, "SA")).toEqual([]);
+    expect(manualAddressMissingFields(address, "QA")).toEqual([]);
 });
 
 test("manual wizard starts with local customer fields, five steps and no create action", async () => {
@@ -73,7 +83,7 @@ test("five-step wizard sends only exact product options for verification and nev
     });
     api.post.mockReset().mockImplementation(async (path) => {
         if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
-        if (path === base + "/checkout-options") return { data: { destination, shipping_rates: [], payment_methods: ["mada"], shipping_status: "source_unavailable", is_final_cart_quote: false, can_create_order: false } };
+        if (path === base + "/checkout-options") return { data: { destination, shipping_rates: [], payment_methods: ["mada"], shipping_status: "provider_denied", shipping_provider_read_verified: false, is_final_cart_quote: false, can_create_order: false } };
         if (path === base + "/cart-check") return { data: { catalog_validated: true, can_create_order: false, order_created: false, is_final_cart_quote: false } };
         throw Error("unexpected write");
     });
@@ -110,7 +120,9 @@ test("five-step wizard sends only exact product options for verification and nev
         expect(button("تحقق من المدينة وتابع").disabled).toBe(true);
         await fill("الشارع", "شارع تجريبي");
         expect(button("تحقق من المدينة وتابع").disabled).toBe(false);
+        await fill("رقم الشارع", "12");
         await fill("الدولة", "4");
+        expect(control("رقم الشارع").value).toBe("");
         expect(control("المدينة").value).toBe("");
         expect(control("الحي").value).toBe("");
         expect(control("الشارع").value).toBe("");
@@ -123,6 +135,7 @@ test("five-step wizard sends only exact product options for verification and nev
         await click("تحقق من المدينة وتابع");
         await click("جلب خيارات الشحن والدفع");
         expect(host.textContent).toContain("لا تتوفر تعرفة شحن موثوقة");
+        expect(host.textContent).toContain("رفضت سلة طلب قراءة التعرفة بالتفويض الحالي");
         await fill("طريقة الدفع", "mada");
         await click("تابع لمعاينة المنتجات");
         await fill("ابحث بالاسم أو SKU", "هودي");
@@ -141,6 +154,7 @@ test("five-step wizard sends only exact product options for verification and nev
         expect(host.textContent).toContain("الشحن غير معتمد");
         expect(host.textContent).toContain("حي تجريبي");
         expect(host.textContent).toContain("الشارع: شارع تجريبي");
+        expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("إحداثيات العنوان الحقيقي");
         expect(host.querySelector("[data-testid='manual-order-save-disabled']").disabled).toBe(true);
         expect(api.post.mock.calls.map(([path, body]) => [path, body])).toEqual([
             [base + "/destination", selection],

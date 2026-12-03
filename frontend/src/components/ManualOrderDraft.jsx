@@ -17,6 +17,36 @@ const ERROR = {
     owner_only: "هذه المرحلة متاحة للمالك فقط.",
 };
 
+const EMPTY_ADDRESS_DETAILS = {
+    address_line: "", street_number: "", block: "", postal_code: "",
+    short_address: "", building_number: "", additional_number: "", geo_lat: "", geo_lng: "",
+};
+
+export function manualAddressMissingFields(address, countryCode) {
+    // Local completeness only, not a verified address or order authorization.
+    const has = (key, min = 1) => typeof address[key] === "string" && address[key].trim().length >= min;
+    const missing = [];
+    if (!has("address_line", 3)) missing.push("الشارع");
+    if (!has("street_number")) missing.push("رقم الشارع");
+    if (countryCode === "SA") {
+        for (const [key, label] of [
+            ["short_address", "العنوان الوطني المختصر"], ["building_number", "رقم المبنى"],
+            ["additional_number", "الرقم الإضافي"], ["postal_code", "الرمز البريدي"],
+        ]) {
+            if (!has(key)) missing.push(label);
+        }
+        const decimal = value => typeof value === "string" &&
+            /^-?\d+(?:\.\d+)?$/.test(value.trim());
+        const lat = Number(address.geo_lat), lng = Number(address.geo_lng);
+        if (!decimal(address.geo_lat) || !decimal(address.geo_lng) ||
+            !Number.isFinite(lat) || !Number.isFinite(lng) ||
+            Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) {
+            missing.push("إحداثيات العنوان الحقيقي");
+        }
+    }
+    return missing;
+}
+
 export function visibleOption(option, selected) {
     const visibility = option.visibility || "always";
     if (visibility === "always") return true;
@@ -86,7 +116,7 @@ function chosenLabel(line, option) {
 export default function ManualOrderDraft({ onClose }) {
     const [step, setStep] = useState(0);
     const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
-    const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" });
+    const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", ...EMPTY_ADDRESS_DETAILS });
     const [countries, setCountries] = useState(null);
     const [cities, setCities] = useState(null);
     const [districts, setDistricts] = useState(null);
@@ -137,7 +167,8 @@ export default function ManualOrderDraft({ onClose }) {
     const cityChoice = cities?.find(item => String(item.id) === address.city_id);
     const districtChoice = districts?.find(item => String(item.id) === address.district_id);
     const validAddress = Boolean(countryChoice && cityChoice && districts !== null &&
-        (districts.length === 0 || districtChoice) && address.address_line.trim());
+        (districts.length === 0 || districtChoice) && address.address_line.trim().length >= 3);
+    const missingAddressFields = manualAddressMissingFields(address, countryChoice?.code);
 
     function validateLocationItems(data, parentKey, parentId) {
         if (data?.source !== "salla_metadata" || !Array.isArray(data.items) ||
@@ -179,7 +210,7 @@ export default function ManualOrderDraft({ onClose }) {
     function chooseCountry(value) {
         const country = countries?.find(item => String(item.id) === value);
         setAddress(old => ({ ...old, country_id: country ? value : "", city_id: "", district_id: "",
-            address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" }));
+            ...EMPTY_ADDRESS_DETAILS }));
         setCities(null); setDistricts(null); invalidateDestination();
         if (country) loadCities(country);
     }
@@ -197,9 +228,14 @@ export default function ManualOrderDraft({ onClose }) {
     function chooseCity(value) {
         const city = cities?.find(item => String(item.id) === value);
         setAddress(old => ({ ...old, city_id: city ? value : "", district_id: "",
-            address_line: "", postal_code: "", short_address: "", building_number: "", additional_number: "" }));
+            ...EMPTY_ADDRESS_DETAILS }));
         setDistricts(null); invalidateDestination();
         if (city) loadDistricts(countryChoice, city);
+    }
+    function chooseDistrict(value) {
+        const district = districts?.find(item => String(item.id) === value);
+        setAddress(old => ({ ...old, district_id: district ? value : "", ...EMPTY_ADDRESS_DETAILS }));
+        invalidateDestination();
     }
     function invalidateCart() { setProof(null); }
     function updateLine(key, changes) {
@@ -318,18 +354,28 @@ export default function ManualOrderDraft({ onClose }) {
                         </label>
                         <label className="block space-y-1"><span className="text-sm font-bold">الحي{districts?.length ? " *" : ""}</span>
                             <select className={CONTROL} value={address.district_id} disabled={!cityChoice || districts === null || districts.length === 0}
-                                required={Boolean(districts?.length)} onChange={e => updateAddress("district_id", e.target.value)}>
+                                required={Boolean(districts?.length)} onChange={e => chooseDistrict(e.target.value)}>
                                 <option value="">{districts?.length === 0 ? "لا توجد أحياء في قائمة سلة" : "اختر الحي"}</option>
                                 {(districts || []).map(item => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
                             </select>
                             {cityChoice && districts === null && !busy && <button type="button" className={SECONDARY} onClick={() => loadDistricts(countryChoice, cityChoice)}>إعادة جلب الأحياء</button>}
                         </label>
                         <Field label="الشارع *" maxLength={400} required value={address.address_line} onChange={v => updateAddress("address_line", v)} />
+                        <Field label="رقم الشارع" maxLength={80} value={address.street_number} onChange={v => updateAddress("street_number", v)} />
+                        <Field label="الدور / الوحدة (إن وجد)" value={address.block} onChange={v => updateAddress("block", v)} />
                         {[
                             ["postal_code", "الرمز البريدي", 20], ["short_address", "العنوان الوطني المختصر", 20],
                             ["building_number", "رقم المبنى", 20], ["additional_number", "الرقم الإضافي", 20],
                         ].map(([key, label, maxLength]) => <Field key={key} label={label} maxLength={maxLength} value={address[key]} onChange={v => updateAddress(key, v)} />)}
                     </div>
+                    {countryChoice?.code === "SA" && <details className="rounded-lg border p-3 text-sm">
+                        <summary className="cursor-pointer font-bold">إحداثيات العنوان الوطني (استكمال لاحق)</summary>
+                        <p className="my-2 text-slate-600">لا يلزم فتح خريطة. أدخل الإحداثيات الحقيقية فقط إذا كانت متوفرة من العنوان. لا نحدد الموقع تلقائيًا ولا نرسلها إلى سلة من هذه المسودة.</p>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <Field label="خط العرض" inputMode="decimal" maxLength={24} value={address.geo_lat} onChange={v => updateAddress("geo_lat", v)} />
+                            <Field label="خط الطول" inputMode="decimal" maxLength={24} value={address.geo_lng} onChange={v => updateAddress("geo_lng", v)} />
+                        </div>
+                    </details>}
                     <p className="text-sm text-slate-600">تُجلب الدولة والمدينة والحي من سلة. الشارع إجباري، ولا يلزم تحديد الموقع على الخريطة في المسودة. لا يعني ذلك اعتماد العنوان النهائي للشحن.</p>
                     <button type="button" className={BUTTON} disabled={!validAddress} onClick={verifyDestination}>تحقق من المدينة وتابع</button>
                 </>}
@@ -343,7 +389,8 @@ export default function ManualOrderDraft({ onClose }) {
                                 <option value="">اختر</option>
                                 {(checkout.shipping_rates || []).map(rate => <option key={rate.rate_id} value={String(rate.rate_id)}>{rate.name} — {rate.estimated_shipping_sar} ر.س</option>)}
                             </select>
-                            {!checkout.shipping_rates?.length && <span className="block text-sm text-amber-800">لا تتوفر تعرفة شحن موثوقة حاليًا؛ لن نفترض سعرًا.</span>}
+                            {checkout.shipping_provider_read_verified === true && <span className="block text-sm text-teal-800">استجابة قراءة من سلة؛ الأسعار تقديرية ولا تعتمد السعر النهائي.</span>}
+                            {!checkout.shipping_rates?.length && <span className="block text-sm text-amber-800">لا تتوفر تعرفة شحن موثوقة حاليًا؛ لن نفترض سعرًا.{checkout.shipping_status === "provider_denied" ? " رفضت سلة طلب قراءة التعرفة بالتفويض الحالي." : ""}</span>}
                         </label>
                         <label className="space-y-1"><span className="block font-bold">طريقة الدفع (مرشحة)</span>
                             <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); invalidateCart(); }}>
@@ -388,6 +435,11 @@ export default function ManualOrderDraft({ onClose }) {
                     </div>
                     {lines.map(line => <div key={line.key} className="rounded-xl border p-3"><b>{line.product.name} × {line.quantity}</b>
                         {(line.product.options || []).filter(o => visibleOption(o, line.selected) && line.selected[o.option_id]?.length).map(o => <p key={o.option_id} className="text-sm">{o.name}: {chosenLabel(line, o)}</p>)}</div>)}
+                    <div className="rounded-xl border border-slate-200 p-3 text-sm" data-testid="manual-address-completeness">
+                        <b>اكتمال حقول العنوان (فحص محلي)</b>
+                        {missingAddressFields.length ? <p className="mt-1 text-amber-800">يحتاج استكمال: {missingAddressFields.join("، ")}</p> :
+                            <p className="mt-1 text-slate-600">الحقول الأولية مكتملة حسب نموذج ميزان؛ لم تعتمد سلة العنوان النهائي.</p>}
+                    </div>
                     <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل إلى حين التحقق من العنوان الكامل، الشحن الفعلي، الإجمالي النهائي وموافقة العميل.</div>
                     <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
                 </>}

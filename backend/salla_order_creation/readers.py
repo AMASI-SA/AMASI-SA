@@ -163,24 +163,21 @@ async def read_exact_product(
     }
 
 
-async def read_shipping_rate_candidates(
-    db: Any, user_id: str,
-    *, country_id: int, city_id: int, postal_code: str | None = None,
-    request: Callable[..., Awaitable[dict]] | None = None,
-    integration_reader: Callable[..., Awaitable[dict]] | None = None,
-) -> list[dict]:
-    """Read eligible-looking rate estimates, never certify a final cart price."""
+def _shipping_estimate_params(country_id, city_id, postal_code):
     country_id = _positive_id(country_id)
     city_id = _positive_id(city_id)
     if postal_code is not None:
         if (not isinstance(postal_code, str) or len(postal_code) > 20 or
                 not postal_code.isalnum()):
             raise SourceUnavailable("invalid_postal_code")
-    request, integration_reader = _resolve_salla_readers(request, integration_reader)
-    await _scope(db, user_id, "shipping.read_write", integration_reader)
-    params: dict = {"country_id": country_id, "city_id": city_id}
+    params = {"country_id": country_id, "city_id": city_id}
     if postal_code:
         params["postal_code"] = postal_code
+    return params
+
+
+async def _read_shipping_estimates(db, user_id, request, params):
+    country_id, city_id = params["country_id"], params["city_id"]
     # Standard HTTPX INFO logging prints full URLs, including this private
     # destination. Scope the log guard to this request, not the whole worker.
     with private_http_request_logs():
@@ -217,6 +214,61 @@ async def read_shipping_rate_candidates(
         })
     return rates
 
+
+async def read_shipping_rate_candidates(
+    db: Any, user_id: str,
+    *, country_id: int, city_id: int, postal_code: str | None = None,
+    request: Callable[..., Awaitable[dict]] | None = None,
+    integration_reader: Callable[..., Awaitable[dict]] | None = None,
+) -> list[dict]:
+    """Transactional preflight retains its existing explicit shipping-scope gate."""
+    params = _shipping_estimate_params(country_id, city_id, postal_code)
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    await _scope(db, user_id, "shipping.read_write", integration_reader)
+    return await _read_shipping_estimates(db, user_id, request, params)
+
+
+async def read_manual_shipping_rate_preview(
+    db: Any, user_id: str,
+    *, country_id: int, city_id: int, postal_code: str | None = None,
+    request: Callable[..., Awaitable[dict]] | None = None,
+    integration_reader: Callable[..., Awaitable[dict]] | None = None,
+) -> dict:
+    """Owner-only draft caller can test actual GET authorization without new grants.
+
+    The documented estimate-rate endpoint lists Bearer authorization but no
+    explicit shipping scope: https://docs.salla.dev/6899590e0 (2026-10-06).
+    Use the existing connected merchant's OAuth and let Salla authorize the
+    single fixed GET. No token escalation, mutation, or transactional proof.
+    The actual order writer continues to require read_shipping_rate_candidates.
+    """
+    params = _shipping_estimate_params(country_id, city_id, postal_code)
+    request, integration_reader = _resolve_salla_readers(request, integration_reader)
+    if not user_id:
+        raise SourceUnavailable("merchant_scope_missing")
+    record = await integration_reader(db, user_id)
+    claims = scope_claims((record or {}).get("scope"))
+    if (not record or record.get("status") != "connected"
+            or not claims.intersection({"metadata.read", "metadata.read_write"})
+            or not claims.intersection({"orders.read", "orders.read_write"})):
+        raise SourceUnavailable("manual_shipping_preview_not_granted")
+    scope_claimed = bool(claims.intersection({"shipping.read", "shipping.read_write"}))
+    try:
+        rates = await _read_shipping_estimates(db, user_id, request, params)
+    except SourceUnavailable:
+        raise
+    except Exception as exc:
+        # Only the status classification is exposed; no provider error text,
+        # address, OAuth token, or request URL enters the preview response.
+        code = getattr(exc, "status_code", None)
+        if type(code) is int and code in (401, 403):
+            return {"rates": [], "status": "provider_denied",
+                    "provider_read_verified": False, "scope_claimed": scope_claimed,
+                    "can_create_order": False}
+        raise SourceUnavailable("manual_shipping_preview_unavailable") from None
+    return {"rates": rates, "status": "estimate_only" if rates else "no_rates",
+            "provider_read_verified": True, "scope_claimed": scope_claimed,
+            "can_create_order": False}
 
 
 async def read_checkout_payment_methods(

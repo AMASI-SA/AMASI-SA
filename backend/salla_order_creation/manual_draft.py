@@ -18,7 +18,7 @@ from .order_options import (
 from .payload import Product
 from .readers import (
     SourceUnavailable, read_checkout_payment_methods, read_exact_product,
-    read_shipping_rate_candidates,
+    read_manual_shipping_rate_preview,
 )
 
 _HEADERS = {"Cache-Control": "no-store"}
@@ -174,12 +174,16 @@ def mount_manual_draft_routes(router, db, current_user):
             facts = await resolve_selected_destination(db, owner_id, **selection)
             rates, methods = [], []
             shipping_status, payment_status = "source_unavailable", "source_unavailable"
+            shipping_read_verified, shipping_scope_claimed = False, None
             try:
-                rates = await read_shipping_rate_candidates(
+                preview = await read_manual_shipping_rate_preview(
                     db, owner_id, country_id=facts["country_id"], city_id=facts["city_id"],
                     postal_code=postal,
                 )
-                shipping_status = "estimate_only" if rates else "no_rates"
+                rates = preview["rates"]
+                shipping_status = preview["status"]
+                shipping_read_verified = preview["provider_read_verified"]
+                shipping_scope_claimed = preview["scope_claimed"]
             except SourceUnavailable:
                 pass
             try:
@@ -190,7 +194,10 @@ def mount_manual_draft_routes(router, db, current_user):
             except SourceUnavailable:
                 pass
             return {"destination": facts, "shipping_rates": rates,
-                    "shipping_status": shipping_status, "payment_methods": methods,
+                    "shipping_status": shipping_status,
+                    "shipping_provider_read_verified": shipping_read_verified,
+                    "shipping_scope_claimed": shipping_scope_claimed,
+                    "payment_methods": methods,
                     "payment_status": payment_status, "is_final_cart_quote": False,
                     "carrier_payment_eligibility_verified": False, "can_create_order": False}
 
