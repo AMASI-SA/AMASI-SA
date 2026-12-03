@@ -41,6 +41,36 @@ def test_approved_statement_posts_principal_and_fee_without_refreshing_or_creati
     assert provider_claims(calculate(value, sources([document]))) == provider_claims(value)
 
 
+def test_report_does_not_price_a_retained_historical_page_twice_after_statement_posting():
+    value = older_snapshot()
+    document = statement()
+    assert apply(value, document)['status'] == 'posted'
+    proof, = [row for key, row in value['engine']['facts'].items()
+              if key.startswith('provider_statement_payment:')]
+    oid = proof['order_id']
+    value['engine']['issues'].append({
+        'code': 'provider_historical_capture_review_required', 'source_id': 'provider:' + oid,
+        'provider': 'salla', 'scope': 'provider_payment',
+        'order_page_balance_review': {'order_id': oid, 'provider': 'salla', 'currency': 'SAR',
+                                      'paid': proof['amount'], 'order_number': proof['order_number']},
+    })
+    before = deepcopy(value)
+
+    def summarize():
+        return next(row for row in report(value, provider_balances_net=True)['details']['provider_balances']['SAR']
+                    if row['provider'] == 'salla')
+
+    provider = summarize()
+    assert provider['known_gross'] == '100.00'
+    assert provider['actual_statement_fees'] == '3.45'
+    assert provider['known_net'] == '96.55'
+    assert {r['code'] for r in provider['pending_reasons']} == {'provider_historical_capture_review_required'}
+    assert value == before
+
+    value['engine']['issues'][-1]['order_page_balance_review']['paid'] = '120.00'
+    assert 'provider_fee_estimate_unavailable' in {r['code'] for r in summarize()['pending_reasons']}
+
+
 def test_overlap_wrong_period_existing_transaction_and_unapproved_file_require_review():
     saved = older_snapshot()
     document = statement()
