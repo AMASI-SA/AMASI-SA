@@ -235,7 +235,6 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
             ]);
             await fill("شركة الشحن", "6002");
         } else {
-            expect(host.textContent).toContain("لم تتوفر شركات شحن موثوقة");
             expect(host.textContent).toContain("لا توجد شركات شحن محفوظة في الطلبات السابقة لهذه الدولة.");
         }
         await fill("طريقة الدفع", bank ? "bank" : "mada");

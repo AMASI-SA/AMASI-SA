@@ -9,6 +9,7 @@ import pytest
 from cryptography.fernet import Fernet
 from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.testclient import TestClient
+from mongomock_motor import AsyncMongoMockClient
 
 from salla_integration import service as provider
 from salla_order_creation import manual_owner_order as manual
@@ -51,6 +52,7 @@ class Rows:
 
 class DB:
     def __init__(self):
+        self.salla_shipment_snapshots = AsyncMongoMockClient().test.salla_shipment_snapshots
         self.salla_ai_order_quotes = Rows()
         self.salla_ai_order_confirmations = Rows()
         self.salla_ai_order_intents = Rows()
@@ -82,6 +84,11 @@ def order():
 @pytest.fixture
 def scenario(monkeypatch):
     db = DB()
+    asyncio.run(db.salla_shipment_snapshots.insert_one({
+        "user_id": "owner", "updated_at": datetime.now(timezone.utc),
+        "details": {"order_id": 311, "courier_id": 220, "courier_name": "Synthetic Carrier",
+                    "ship_to": {"country_id": 100}},
+    }))
     calls = []
     state = {"scope": "orders.read_write metadata.read products.read payments.read",
              "timeout": False, "wrong_destination": False,
@@ -131,10 +138,6 @@ def scenario(monkeypatch):
                             "quantity": 3, "taxed_price": {"amount": 98, "currency": "SAR"},
                             "options": [{"id": 50, "type": "text", "required": True,
                                          "characters_limit": 50, "values": []}]}}
-        if path == "/shipping/companies/estimate-rate":
-            assert kwargs["params"] == {"country_id": 100, "city_id": 200, "postal_code": "12345"}
-            # Deliberately no rate ID, price or currency.
-            return {"data": [{"company_id": 220, "title": "Synthetic Carrier"}]}
         if path == "/payment/methods":
             return {"data": [{"slug": "bank"}] if state["bank"] else [{"slug": "mada"}]}
         if state["bank"] and path == "/orders/statuses":
