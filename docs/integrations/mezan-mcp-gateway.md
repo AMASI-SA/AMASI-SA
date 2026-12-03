@@ -90,7 +90,9 @@ Enable only after deployment review and identity-provider configuration:
    rereads that user and existing `ads.view` permissions on every request,
    including disabled/deleted status and the staff user's owner. Binding an
    actor from another store is rejected; an OAuth tenant claim alone grants
-   no Google access. Remove or disable the binding to revoke it immediately.
+   no Google access. Disable the stored binding to revoke it immediately.
+   A disabled or mismatched stored binding always denies access, even when
+   deployment configuration contains an owner mapping.
 4. Set `MEZAN_MCP_GOOGLE_ADS_READ_ENABLED=true`. Leave it unset or false to
    preserve the original eight-tool catalog. Google tool discovery is public,
    but no account data is public. Existing diagnostic tools retain their
@@ -103,6 +105,24 @@ Enable only after deployment review and identity-provider configuration:
    intended ChatGPT account and compare a workspace read with the Mezan UI
    for the same account and dates. Server support alone does not establish
    client installation, subscription eligibility, consent or live access.
+
+For a deployment without a narrowly scoped database provisioning interface,
+an operator may instead configure one explicitly reviewed owner mapping in
+`MEZAN_MCP_GOOGLE_ADS_OWNER_BINDING` as JSON with exactly these keys:
+`schema_version: 1`, `issuer`, `subject`, `tenant_id`, `actor_id`, `enabled`
+and `google_ads_write_enabled` (the last two must be JSON booleans).
+Use the verified OAuth subject and exact configured issuer; `actor_id` must
+equal the independently verified Mezan owner ID in `tenant_id`. This path is
+owner-only, not a staff delegation mechanism. The live owner and native
+permissions are still checked on every call. No email-derived identity or
+wildcards are accepted. This configuration never writes a database record.
+
+The database lookup takes precedence by binding ID, including disabled,
+mismatched and write-revoked records. Removing the configuration revokes a
+configuration-only mapping; setting a stored `enabled: false` record also
+revokes it immediately. Deleting a stored override can re-expose the configured
+mapping, so use explicit disable for revocation. Do not expose this deployment
+setting through an MCP tool or copy actual identity configuration into Git.
 
 Workspace dates are inclusive, interpreted in the account timezone, and limited
 to 93 days. Page size is at most 100. The response preserves currency, timezone,

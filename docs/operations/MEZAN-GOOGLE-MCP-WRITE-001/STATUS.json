@@ -3,9 +3,9 @@
   "status": "WIP_NOT_RELEASED",
   "branch": "codex/google-mcp-write-20261204",
   "base_sha": "59cabb8ecd0f78399dc82e5dd142df5a4ada77f9",
-  "scope": "Opt-in Google draft, preview, execute, reconcile and proposal tools through the existing native gateway",
+  "scope": "Opt-in Google native draft, preview, execute, reconcile and proposal tools plus one explicit operator-configured owner binding",
   "verification": {
-    "focused_tests": "142 passed",
+    "focused_tests": "156 passed in 14.05s after owner configuration binding addition",
     "provider": "simulated",
     "storage": "real disposable MongoDB 7.0.14 for native gateway and MCP write tests; mongomock for existing read tests",
     "production_google_mutations": 0,
@@ -23,5 +23,5 @@
   "production_source_changed": false,
   "auth0_activation": "Approved owner tenant claim correction deployed; base, Google read and Google write scope definitions registered. No client write grant, actor binding or runtime flag activation.",
   "account_capability": "Current personal ChatGPT Mezan plugin installed. Authenticated health and system status returned production/read-only and database reachable. Google read/write tools not yet exposed or live-tested.",
-  "release_preparation": "Resuming after user explicitly requested publish and Google tool activation. Shared host /app clean at 59cabb8; release guard inactive at preflight; own Terminal 3 created."
+  "release_preparation": "Production editor opening rejected by automatic approval review as overbroad. Added a narrowly scoped deployment configuration binding: owner-only, exact issuer/subject/tenant, stored revocation takes precedence, no provisioning database writes. Existing native permission checks preserved. Requires rebuilt source and V5 intent."
 }

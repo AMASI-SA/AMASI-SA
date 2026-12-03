@@ -2,6 +2,7 @@
 from datetime import timedelta
 import asyncio
 import uuid
+import json
 from fastapi import FastAPI
 import pytest
 import pytest_asyncio
@@ -14,6 +15,52 @@ from mezan_mcp.google_ads import BINDINGS, binding_id
 from mezan_mcp.security import Principal
 
 WRITE_SCOPE = "mezan:google_ads:write"
+OWNER_BINDING_ENV = "MEZAN_MCP_GOOGLE_ADS_OWNER_BINDING"
+
+
+def operator_binding():
+    return {"schema_version": 1, "issuer": ISSUER, "subject": "oauth-user",
+            "tenant_id": "owner-1", "actor_id": "owner-1", "enabled": True,
+            "google_ads_write_enabled": True}
+
+
+@pytest.mark.asyncio
+async def test_operator_owner_binding_authorizes_without_database_provisioning(w, monkeypatch):
+    await w.db[BINDINGS].delete_many({})
+    monkeypatch.setenv(OWNER_BINDING_ENV, json.dumps(operator_binding()))
+    assert payload(await w.call("accounts"))["accounts"][0]["account_id"] == ACCOUNT
+    saved = payload(await w.call("save_draft", {"draft": draft().model_dump(mode="json"), "idempotency_key": "operator-draft"}))
+    assert saved["draft_id"] and w.provider.writes == 0
+    assert await w.db[BINDINGS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["disabled_record", "mismatched_record", "write_revoked", "wrong_subject", "wrong_issuer", "wrong_tenant", "other_actor", "disabled_owner", "staff_actor", "missing_scope", "invalid_json", "extra_field", "string_boolean"])
+async def test_operator_binding_cannot_override_revocation_or_identity(w, monkeypatch, failure):
+    configured = operator_binding()
+    if failure in {"disabled_record", "mismatched_record", "write_revoked"}:
+        changes = {"disabled_record": {"enabled": False}, "mismatched_record": {"subject": "different-user"}, "write_revoked": {"google_ads_write_enabled": False}}
+        await w.db[BINDINGS].update_many({}, {"$set": changes[failure]})
+    else:
+        await w.db[BINDINGS].delete_many({})
+    if failure.startswith("wrong_"):
+        configured[failure.removeprefix("wrong_").replace("tenant", "tenant_id")] = "different"
+    elif failure == "other_actor":
+        configured["actor_id"] = "owner-2"
+    elif failure == "disabled_owner":
+        await w.db.users.update_one({"id": "owner-1"}, {"$set": {"disabled": True}})
+    elif failure == "staff_actor":
+        await w.db.users.update_one({"id": "owner-1"}, {"$set": {"role": "staff", "created_by": "owner-1", "extra_permissions": ["ads.manage"]}})
+    elif failure == "missing_scope":
+        w.identity = Principal(w.identity.subject, w.identity.tenant_id, w.identity.scopes - {WRITE_SCOPE})
+    elif failure == "extra_field":
+        configured["arbitrary_role"] = "owner"
+    elif failure == "string_boolean":
+        configured["google_ads_write_enabled"] = "true"
+    monkeypatch.setenv(OWNER_BINDING_ENV, "{" if failure == "invalid_json" else json.dumps(configured))
+    result = await w.call("save_draft", {"draft": draft().model_dump(mode="json"), "idempotency_key": "blocked"})
+    assert result["result"]["isError"]
+    assert w.provider.writes == w.provider.preflights == 0
 
 
 @pytest_asyncio.fixture

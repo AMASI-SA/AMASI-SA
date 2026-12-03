@@ -109,6 +109,35 @@ def denied(code):
     return HTTPException(status_code=403, detail={"code": code})
 
 
+def operator_owner_binding(issuer, subject, tenant_id):
+    """One explicitly reviewed owner mapping in deployment configuration.
+
+    This is not inferred from email/claims and never writes the database.
+    A stored binding (including a disabled one) always takes precedence.
+    """
+    raw = os.environ.get("MEZAN_MCP_GOOGLE_ADS_OWNER_BINDING", "")
+    if not raw:
+        return None
+    if len(raw) > 4096:
+        raise denied("google_ads_mcp_binding_config_invalid")
+    try:
+        binding = json.loads(raw)
+    except (TypeError, ValueError):
+        raise denied("google_ads_mcp_binding_config_invalid") from None
+    fields = {"schema_version", "issuer", "subject", "tenant_id", "actor_id", "enabled", "google_ads_write_enabled"}
+    if (not isinstance(binding, dict) or set(binding) != fields
+            or type(binding["schema_version"]) is not int or binding["schema_version"] != 1
+            or type(binding["enabled"]) is not bool
+            or type(binding["google_ads_write_enabled"]) is not bool
+            or any(not isinstance(binding[key], str) or not 1 <= len(binding[key]) <= 512
+                   or binding[key] != binding[key].strip() for key in ("issuer", "subject", "tenant_id", "actor_id"))
+            or binding["actor_id"] != binding["tenant_id"]):
+        raise denied("google_ads_mcp_binding_config_invalid")
+    if (binding["issuer"], binding["subject"], binding["tenant_id"]) != (issuer, subject, tenant_id):
+        return None
+    return binding
+
+
 async def resolve_actor(db, principal: Principal, *, write=False):
     from integrations_control_center.google_ads_management import principal as google_principal
 
@@ -120,15 +149,21 @@ async def resolve_actor(db, principal: Principal, *, write=False):
     if not issuer:
         raise denied("google_ads_mcp_binding_required")
     binding = await db[BINDINGS].find_one(
-        {"_id": binding_id(issuer, principal.subject, principal.tenant_id),
-         "issuer": issuer, "subject": principal.subject, "tenant_id": principal.tenant_id, "enabled": True},
-        {"actor_id": 1, "google_ads_write_enabled": 1},
+        {"_id": binding_id(issuer, principal.subject, principal.tenant_id)},
+        {"issuer": 1, "subject": 1, "tenant_id": 1, "enabled": 1, "actor_id": 1, "google_ads_write_enabled": 1},
     )
-    if not binding or not isinstance(binding.get("actor_id"), str) or not binding["actor_id"]:
+    from_operator_config = binding is None
+    if from_operator_config:
+        binding = operator_owner_binding(issuer, principal.subject, principal.tenant_id)
+    if (not binding or binding.get("enabled") is not True
+            or (binding.get("issuer"), binding.get("subject"), binding.get("tenant_id")) != (issuer, principal.subject, principal.tenant_id)
+            or not isinstance(binding.get("actor_id"), str) or not binding["actor_id"]):
         raise denied("google_ads_mcp_binding_required")
     if write and binding.get("google_ads_write_enabled") is not True:
         raise denied("google_ads_mcp_write_binding_required")
     user = await db.users.find_one({"id": binding["actor_id"]}, USER_PROJECTION)
+    if from_operator_config and (not user or user.get("role") != "owner"):
+        raise denied("google_ads_mcp_owner_binding_required")
     actor = await google_principal(db, user, write=write)
     if actor["user_id"] != principal.tenant_id:
         raise denied("google_ads_mcp_tenant_mismatch")
