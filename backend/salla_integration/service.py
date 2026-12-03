@@ -20,7 +20,7 @@ from typing import Any, Optional
 import httpx
 from pymongo.errors import DuplicateKeyError
 
-from .binding_authority import BINDING_FIELDS, select_merchant_binding
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from .crypto import decrypt_token, encrypt_token
 from .store_scope import is_attribution_pilot_store, normalize_store_id
 

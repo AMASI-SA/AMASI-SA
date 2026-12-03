@@ -21,7 +21,7 @@ from operational_payment_evidence import _instant as source_stamp, normalize_pay
 from operational_payment_prospective_capture_plan import require, plan_prospective_full_capture, confirmed_principal
 from operational_provider_capture_batches import PENDING_FIELD, build_batch
 from operational_provider_transaction_evidence import native_transaction_evidence, VERSION
-from salla_integration.binding_authority import BINDING_FIELDS, select_merchant_binding
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from salla_payment_collection import provider_order_page_current
 
 INBOX = "salla_payment_update_inbox"

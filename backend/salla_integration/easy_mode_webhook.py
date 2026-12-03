@@ -61,7 +61,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from .binding_authority import resolve_owner_user_id
+from salla_binding_authority import resolve_owner_user_id
 from .service import (
     SallaBindingConflict,
     DEFAULT_SCOPES,  # noqa: F401 — re-exported for diagnostic logs

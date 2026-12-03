@@ -12,7 +12,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from pymongo.errors import PyMongoError
 
-from .binding_authority import BINDING_FIELDS, select_merchant_binding
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 
 
 log = logging.getLogger("salla.webhook_monitor")
