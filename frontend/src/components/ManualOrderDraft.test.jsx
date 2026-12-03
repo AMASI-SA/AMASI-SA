@@ -113,7 +113,7 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         if (path === base + "/cities") {
             const { country_id, country_code } = config.params;
             return { data: { source: "salla_metadata", country_id, country_code, items: country_id === 1 ?
-                [{ id: 2, country_id: 1, name: "الرياض" }] : [{ id: 5, country_id: 4, name: "الدوحة" }] } };
+                [{ id: 2, country_id: 1, name: "الرياض" }, { id: 6, country_id: 1, name: "جدة" }] : [{ id: 5, country_id: 4, name: "الدوحة" }] } };
         }
         if (path === base + "/districts") {
             const { country_id, country_code, city_id } = config.params;
@@ -170,6 +170,19 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
             field.dispatchEvent(new Event(field.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
         });
     };
+    const cityOptions = () => Array.from(host.querySelectorAll("[role=option]"));
+    const selectRiyadh = async (withKeyboard = false) => {
+        await fill("المدينة", "الر");
+        expect(cityOptions().map(item => item.textContent)).toEqual(["الرياض"]);
+        if (withKeyboard) {
+            for (const key of ["ArrowDown", "Enter"]) {
+                await act(async () => control("المدينة").dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true })));
+            }
+        } else {
+            await act(async () => cityOptions()[0].click());
+        }
+        expect(control("المدينة").value).toBe("الرياض");
+    };
     try {
         await act(async () => root.render(<ManualOrderDraft ownerId={pilot ? "synthetic-owner" : undefined} onClose={jest.fn()} />));
         await fill("اسم العميل", "عميل تجريبي");
@@ -178,7 +191,10 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         await click("التالي: عنوان التوصيل");
         expect(control("المدينة").disabled).toBe(true);
         await fill("الدولة", "1");
-        await fill("المدينة", "2");
+        await fill("المدينة", "غير مطابقة");
+        expect(cityOptions()).toHaveLength(0);
+        expect(control("الحي").disabled).toBe(true);
+        await selectRiyadh();
         await fill("الحي", "3");
         expect(button("تحقق من المدينة وتابع").disabled).toBe(true);
         await fill("الشارع", "شارع تجريبي");
@@ -189,9 +205,10 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         expect(control("المدينة").value).toBe("");
         expect(control("الحي").value).toBe("");
         expect(control("الشارع").value).toBe("");
-        expect(Array.from(control("المدينة").options).map(o => o.textContent)).not.toContain("الرياض");
+        await fill("المدينة", "الرياض");
+        expect(cityOptions()).toHaveLength(0);
         await fill("الدولة", "1");
-        await fill("المدينة", "2");
+        await selectRiyadh(true);
         await fill("الحي", "3");
         await fill("الشارع", "شارع تجريبي");
         await fill("الرمز البريدي", "12345");
