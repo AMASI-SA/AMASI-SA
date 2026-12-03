@@ -17,6 +17,9 @@ on:
       - 'backend/server.py'
       - 'backend/web_page_access.py'
       - 'backend/tests/test_web_assisted_bank_review_access.py'
+      - 'frontend/src/pages/OrdersV2.jsx'
+      - 'frontend/src/pages/OrdersV2.navigation.test.jsx'
+      - 'frontend/src/components/ManualOrderDraft*'
       - 'frontend/src/pages/WhatsAppBankReview.jsx'
       - 'frontend/src/pages/WhatsAppBankReview.test.js'
       - 'frontend/src/pages/SallaIntegration.jsx'
@@ -114,6 +117,8 @@ jobs:
           CI: 'true'
         run: >-
           yarn test --watchAll=false --runInBand --runTestsByPath
+          src/components/ManualOrderDraft.test.jsx
+          src/pages/OrdersV2.navigation.test.jsx
           src/pages/WhatsAppBankReview.test.js
           src/components/MezanV2NavigationShell.test.jsx
           src/pages/SallaSourceWindow.test.jsx

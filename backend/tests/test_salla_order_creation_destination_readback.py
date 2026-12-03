@@ -33,7 +33,10 @@ def probe(monkeypatch):
         page = kwargs["params"]["page"]
         assert page == 1
         if path == "/countries":
-            return {"data": [{"id": 100, "code": "SA"}]}
+            result = {"data": [{"id": 100, "code": "SA"}]}
+            if "country_pagination" in state:
+                result["pagination"] = state["country_pagination"]
+            return result
         assert path == "/countries/100/cities"
         return {"data": [{"id": 200, "name": "الرياض", "name_en": "Riyadh",
                            "country_id": state["city_country_id"],
@@ -121,3 +124,26 @@ def test_timeout_fails_without_false_success(probe, monkeypatch):
     response = client().get(PATH)
     assert response.status_code == 504
     assert response.json()["detail"]["code"] == "destination_readback_timeout"
+
+
+def test_owner_pagination_diagnostic_is_bounded_and_redacted(probe):
+    calls, state = probe
+    state["country_pagination"] = {
+        "current_page": 1, "last_page": 2,
+        "next": "https://evil.invalid/SECRET-PROVIDER-URL",
+        "access_token": "SYNTHETIC-SECRET-DO-NOT-RETURN",
+    }
+    response = client().get(PATH)
+    assert response.status_code == 409
+    assert response.json()["detail"] == {
+        "code": "salla_destination_pagination_unverified",
+        "pagination": {
+            "endpoint": "countries", "requested_page": 1, "reason": "unknown_fields",
+            "pagination_kind": "object",
+            "numeric_fields": {"current_page": 1, "last_page": 2},
+            "has_next": True, "next_kind": "string",
+        },
+    }
+    assert "SECRET" not in response.text
+    assert response.headers["cache-control"] == "no-store"
+    assert len(calls) == 1

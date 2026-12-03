@@ -38,6 +38,7 @@ export const safeBankOrderPath = (detail, selected) => {
 };
 const shown = (v) => v == null ? "—" : String(v);
 const money = (v) => {
+    if (v === null || v === undefined || v === "") return "غير مقروء";
     const n = Number(v);
     return Number.isFinite(n) && n >= 0
         ? n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ر.س"
@@ -61,6 +62,27 @@ export default function WhatsAppBankReview() {
     const [detail, setDetail] = useState(null);
     const [detailBusy, setDetailBusy] = useState(false);
     const [detailError, setDetailError] = useState("");
+    const [receiptBusy, setReceiptBusy] = useState(false);
+    async function downloadManualReceipt(row) {
+        if (receiptBusy || row?.receipt_origin !== "manual" || !validIntent(row.intent_id)) return;
+        setReceiptBusy(true); setDetailError("");
+        try {
+            const { data, headers } = await api.get(BASE + "/" + encodeURIComponent(row.intent_id) + "/receipt",
+                { responseType: "blob", timeout: 30000 });
+            const types = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf"};
+            const type = String(headers?.["content-type"] || data?.type || "").split(";")[0];
+            if (!Object.prototype.hasOwnProperty.call(types, type) || !(data instanceof Blob) ||
+                data.size <= 0 || data.size > 4 * 1024 * 1024) throw Error("receipt");
+            const url = URL.createObjectURL(data);
+            try {
+                const a = document.createElement("a");
+                a.href = url; a.download = "bank-receipt." + types[type];
+                a.click();
+            } finally { URL.revokeObjectURL(url); }
+        } catch {
+            setDetailError("تعذر فتح الإيصال الخاص، أو انتهت مدة الاحتفاظ به.");
+        } finally { setReceiptBusy(false); }
+    }
 
     const reload = useCallback(() => setVersion((n) => n + 1), []);
     useEffect(() => {
@@ -105,7 +127,7 @@ export default function WhatsAppBankReview() {
     return (
         <main dir="rtl" className="mx-auto max-w-6xl space-y-4 p-4 md:p-6" data-testid="wa-bank-review-page">
             <header className="space-y-2">
-                <h1 className="text-xl font-extrabold">مراجعة حوالات عملاء واتساب</h1>
+                <h1 className="text-xl font-extrabold">مراجعة حوالات العملاء</h1>
                 <p className="text-sm text-slate-600">
                     الإيصال المرسل صورة أو ملفاً أو رسالةً نصية هو دليل أولي فقط.
                     لا يثبت وصول الأموال، ولا يتيح بدء التنفيذ.
@@ -140,7 +162,7 @@ export default function WhatsAppBankReview() {
                                 <th className="p-3">طلب سلة</th>
                                 <th className="p-3">المبلغ المذكور</th>
                                 <th className="p-3">الإثبات</th>
-                                <th className="p-3">محادثة واتساب</th>
+                                <th className="p-3">مصدر الإيصال</th>
                                 <th className="p-3">الحالة</th>
                                 <th className="p-3">فحص المطابقة</th>
                             </tr>
@@ -149,9 +171,10 @@ export default function WhatsAppBankReview() {
                             {items.map((row) =>
                                 <tr key={String(row.intent_id) + ":" + String(row.salla_order_id)} className="border-t">
                                     <td className="p-3 font-mono">{shown(row.salla_reference_id || row.salla_order_id)}</td>
-                                    <td className="p-3 whitespace-nowrap">{money(row.receipt_amount_sar)}</td>
-                                    <td className="p-3">{EVIDENCE[row.source_kind] || "غير معروف"}</td>
+                                    <td className="p-3 whitespace-nowrap">{row.receipt_screening_policy === "receipt_amount_visible_v1" && row.receipt_amount_sar == null ? shown(row.receipt_visible_amount) + " " + (row.receipt_visible_currency || "عملة غير محددة") : money(row.receipt_amount_sar)}</td>
+                                    <td className="p-3">{EVIDENCE[row.source_kind] || "غير معروف"}{row.receipt_screening_policy === "receipt_amount_visible_v1" && <span className="block text-xs text-amber-800">تعرّف مبدئي فقط؛ المستفيد غير معتمد</span>}</td>
                                     <td className="p-3 text-xs">
+                                        {row.receipt_origin === "manual" ? <span>إدخال يدوي في ميزان</span> : <>
                                         <div>محادثة: {shown(row.conversation_id)}</div>
                                         <div>رسالة: {shown(row.source_message_id)}</div>
                                         {safeBankConversationUrl(row) &&
@@ -160,6 +183,7 @@ export default function WhatsAppBankReview() {
                                                 data-testid="wa-bank-review-conversation">فتح المحادثة الأصلية</a>}
                                         {row.source_attachment_id > 0 &&
                                             <div>مرفق: {shown(row.source_attachment_id)}</div>}
+                                        </>}
                                     </td>
                                     <td className="p-3 text-amber-800">بانتظار تحقق الموظف</td>
                                     <td className="p-3">
@@ -193,12 +217,13 @@ export default function WhatsAppBankReview() {
                     <p className="text-sm">الحالة: {STATE[detail.state] || shown(detail.state)}</p>
                     {Array.isArray(detail.flags) && detail.flags.length > 0 &&
                         <p className="text-xs text-amber-800">ملاحظات المطابقة: {detail.flags.join("، ")}</p>}
-                    <p className="text-sm">
-                        راجع الإثبات الأصلي من محادثة Chatwoot رقم {shown(selected.conversation_id)}
-                        ، رسالة رقم {shown(selected.source_message_id)}،
-                        بصلاحيات الموظف المعتمد.
-                    </p>
+                    {selected.receipt_origin === "manual" ?
+                        <p className="text-sm">راجع الإيصال الذي أُرفق عند إنشاء الطلب اليدوي في ميزان.</p> :
+                        <p className="text-sm">راجع الإثبات الأصلي من محادثة Chatwoot رقم {shown(selected.conversation_id)}
+                        ، رسالة رقم {shown(selected.source_message_id)}، بصلاحيات الموظف المعتمد.</p>}
                     <div className="flex flex-wrap gap-4 text-sm">
+                        {selected.receipt_origin === "manual" && <button type="button" disabled={receiptBusy}
+                            onClick={() => downloadManualReceipt(selected)} className="text-blue-700 underline">تنزيل الإيصال المرفق</button>}
                         {safeBankConversationUrl(selected) &&
                             <a href={safeBankConversationUrl(selected)} target="_blank" rel="noopener noreferrer"
                                 className="text-blue-700 underline">عرض الإثبات في المحادثة الأصلية</a>}

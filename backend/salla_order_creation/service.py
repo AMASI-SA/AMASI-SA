@@ -17,8 +17,12 @@ from typing import Any, Awaitable, Callable
 
 from .payload import PendingOrder, build_pending_order_payload
 from .bank_receipt_review import bank_pending_payload
-from .bank_receipt_source import bank_receipt_source_kind
+from .bank_receipt_source import (
+    bank_receipt_source_kind, classified_receipt_valid, load_pending_receipt, CLASSIFICATION_POLICY,
+    manual_receipt_valid,
+)
 from .bank_staff_review import BankReviewDenied, ensure_staff_bank_review
+from .manual_confirmation import MANUAL_CHANNEL, MANUAL_INBOX, manual_context_matches, manual_approval_valid
 
 PostSalla = Callable[..., Awaitable[dict[str, Any]]]
 _INTENT_RE = re.compile(r"^[a-zA-Z0-9_-]{8,100}$")
@@ -106,7 +110,15 @@ def quote_pricing_mode(quote: dict | None) -> str | None:
             and quote.get("bank_credit_confirmed") is False
             and quote.get("staff_review_required") is True
             and quote.get("total_sar") is None
-            and type(quote.get("bank_id")) is int and quote["bank_id"] > 0
+            and (
+                (quote.get("receipt_screening_policy") is None
+                 and type(quote.get("bank_id")) is int and quote["bank_id"] > 0)
+                or (quote.get("receipt_screening_policy") == CLASSIFICATION_POLICY
+                    and quote.get("bank_id") is None
+                    and quote.get("receipt_beneficiary_verified") is False
+                    and type(quote.get("receipt_source_fingerprint")) is str
+                    and re.fullmatch(r"[0-9a-f]{64}", quote["receipt_source_fingerprint"]) is not None)
+            )
             and isinstance(quote.get("receipt_ref"), str)
             and quote["receipt_ref"].startswith("receipt.")
             and all(quote.get(k) is True for k in (
@@ -140,7 +152,8 @@ def _is_customer_confirmed(confirmation: dict | None, quote: dict, *,
                            digest: str, user_id: str, intent_id: str,
                            inbox_id: str, conversation_id: str,
                            now: datetime) -> bool:
-    if not confirmation or confirmation.get("confirmed") is not True:
+    if (not confirmation or confirmation.get("confirmed") is not True
+            or inbox_id == MANUAL_INBOX or quote.get("confirmation_channel") is not None):
         return False
     if any(confirmation.get(k) != v for k, v in (
         ("user_id", user_id), ("intent_id", intent_id),
@@ -177,6 +190,7 @@ async def create_confirmed_salla_order(
     post_salla: PostSalla,
     bank_review_status_setter: Callable[..., Awaitable[dict]] | None = None,
     enabled: bool = False,
+    manual_owner_pilot: bool = False,
 ) -> dict[str, Any]:
     """Persist one immutable intent BEFORE POST; unknown outcome is not retried.
 
@@ -203,6 +217,14 @@ async def create_confirmed_salla_order(
     # Post-create Salla pricing is allowed ONLY for electronically payable
     # unpaid orders. COD/bank require a separately verified financial flow.
     pricing_mode = quote_pricing_mode(quote)
+    manual = manual_owner_pilot is True
+    if manual:
+        if (actor_id != user_id or pricing_mode not in ("salla_post_create", "salla_bank_review")
+                or (pricing_mode == "salla_bank_review" and quote.get("receipt_origin") != "manual")
+                or not manual_context_matches(quote, owner_id=user_id, intent_id=intent_id)):
+            raise CreationDenied("manual_owner_context_required", 403)
+    elif inbox_id == MANUAL_INBOX or quote.get("confirmation_channel") is not None:
+        raise CreationDenied("manual_quote_requires_owner_approval", 403)
     if "payment_method_evidence" in quote:
         from .payment_history import (
             PaymentHistoryDenied, SOURCE as HISTORY_SOURCE, require_current_history_approval,
@@ -227,23 +249,33 @@ async def create_confirmed_salla_order(
     if pricing_mode == "salla_bank_review":
         if order.accepted_methods != ["bank"]:
             raise CreationDenied("bank_review_requires_bank_only_payment")
-        bank_receipt = await db.salla_ai_bank_receipt_evidence.find_one({
+        bank_receipt = await load_pending_receipt(db, {
             "user_id": user_id, "intent_id": intent_id,
             "inbox_id": inbox_id, "conversation_id": conversation_id,
             "source_contact_id": quote.get("source_contact_id"),
             "bank_id": quote.get("bank_id"),
-            "state": "appearance_plausible",
         })
         if (not isinstance(bank_receipt, dict) or
                 quote.get("receipt_ref") !=
                     "receipt." + str(bank_receipt.get("_id", ""))[:32]
                 or bank_receipt.get("credit_received") is not False
                 or bank_receipt.get("staff_review_required") is not True
-                or bank_receipt_source_kind(bank_receipt) is None):
+                or bank_receipt_source_kind(bank_receipt) is None
+                or quote.get("receipt_screening_policy") != bank_receipt.get("receipt_screening_policy")
+                or quote.get("receipt_source_fingerprint") != bank_receipt.get("receipt_source_fingerprint")
+                or quote.get("receipt_origin") != bank_receipt.get("receipt_origin")
+                or (manual and not manual_receipt_valid(bank_receipt))
+                or (not manual and bank_receipt.get("receipt_origin") is not None)):
             raise CreationDenied("independent_bank_receipt_evidence_required")
         expiry = _utc(bank_receipt.get("expires_at"))
         if not expiry or expiry <= now:
             raise CreationDenied("bank_receipt_evidence_expired")
+        if manual:
+            from .manual_bank_receipt import open_manual_receipt, ManualReceiptDenied
+            try:
+                open_manual_receipt(bank_receipt, owner_id=user_id, intent_id=intent_id)
+            except ManualReceiptDenied:
+                raise CreationDenied("manual_receipt_unavailable") from None
 
     if (pricing_mode == "salla_bank_review" and
             not callable(bank_review_status_setter)):
@@ -255,7 +287,11 @@ async def create_confirmed_salla_order(
     confirmation = await db.salla_ai_order_confirmations.find_one(
         {"user_id": user_id, "intent_id": intent_id}
     )
-    if not _is_customer_confirmed(
+    if manual:
+        if not manual_approval_valid(confirmation, quote, owner_id=user_id,
+                                     intent_id=intent_id, now=now):
+            raise CreationDenied("independent_manual_owner_approval_required", 409)
+    elif not _is_customer_confirmed(
         confirmation, quote, digest=digest, user_id=user_id,
         intent_id=intent_id, inbox_id=inbox_id,
         conversation_id=conversation_id, now=now,
@@ -270,9 +306,15 @@ async def create_confirmed_salla_order(
         "pricing_mode": pricing_mode,
         "receipt_ref": quote.get("receipt_ref") if bank_receipt else None,
         "bank_id": quote.get("bank_id") if bank_receipt else None,
+        **({"receipt_screening_policy": CLASSIFICATION_POLICY,
+            "receipt_source_fingerprint": bank_receipt["receipt_source_fingerprint"]}
+           if classified_receipt_valid(bank_receipt) else {}),
+        **({"receipt_origin": "manual"} if manual and bank_receipt else {}),
         "bank_credit_confirmed": False,
         "staff_review_required": bool(bank_receipt),
-        "confirmation_message_id": str(confirmation["message_id"]),
+        **({"confirmation_channel": MANUAL_CHANNEL,
+            "manual_approval_ref": confirmation["approval_ref"]}
+           if manual else {"confirmation_message_id": str(confirmation["message_id"])}),
         "created_at": now, "updated_at": now,
     }
     try:
@@ -283,7 +325,9 @@ async def create_confirmed_salla_order(
         prior = await db.salla_ai_order_intents.find_one({"_id": storage_id})
         if prior is None:
             raise  # Database error, not a duplicate.
-        if prior.get("user_id") != user_id or prior.get("payload_digest") != digest:
+        if (prior.get("user_id") != user_id or prior.get("payload_digest") != digest
+                or prior.get("confirmation_channel") != record.get("confirmation_channel")
+                or (manual and prior.get("manual_approval_ref") != record.get("manual_approval_ref"))):
             raise CreationDenied("intent_reused_with_different_order", 409)
         return {
             "state": prior.get("state", "unknown"),
