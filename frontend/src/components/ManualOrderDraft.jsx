@@ -485,14 +485,16 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                 data.shipping_pricing_mode !== "salla_post_create" ||
                 !matchingDestination(data.destination, selection) ||
                 !Array.isArray(data.shipping_companies)) throw Error("checkout");
+            const carrierSource = data.shipping_history_verified === true
+                ? "salla_shipment_history"
+                : data.shipping_provider_read_verified === true ? "salla_destination_carrier_options" : null;
             const ids = new Set();
             for (const company of data.shipping_companies) {
                 if (!Number.isSafeInteger(company.shipping_company_id) || company.shipping_company_id < 1 ||
                     ids.has(company.shipping_company_id) || typeof company.name !== "string" || !company.name.trim() ||
-                    company.source !== "salla_destination_carrier_options") throw Error("carrier source");
+                    !carrierSource || company.source !== carrierSource) throw Error("carrier source");
                 ids.add(company.shipping_company_id);
             }
-            if (data.shipping_companies.length && data.shipping_provider_read_verified !== true) throw Error("carrier proof");
             if (!config.signal.aborted) setCheckout(data);
         });
     }
@@ -750,8 +752,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                                 <option value="">اختر</option>
                                 {(checkout.shipping_companies || []).map(company => <option key={company.shipping_company_id} value={String(company.shipping_company_id)}>{company.name}</option>)}
                             </select>
-                            <span className="block text-sm text-slate-600">اختر الشركة فقط؛ تكلفة الشحن النهائية من سلة بعد إنشاء الطلب.</span>
-                            {!checkout.shipping_companies?.length && <span className="block text-sm text-amber-800">لم تتوفر شركات شحن موثوقة لهذا العنوان.{checkout.shipping_status === "provider_denied" ? " رفضت سلة قراءة خيارات الناقل بالتفويض الحالي." : ""}</span>}
+                            <span className="block text-sm text-slate-600">{checkout.shipping_history_verified ? "من شركات الشحن المستخدمة في طلبات سابقة. " : ""}اختر الشركة فقط؛ تكلفة الشحن النهائية من سلة بعد إنشاء الطلب.</span>
+                            {!checkout.shipping_companies?.length && <span className="block text-sm text-amber-800">{checkout.shipping_history_verified ? "لا توجد شركات شحن محفوظة في الطلبات السابقة لهذه الدولة." : "لم تتوفر شركات شحن موثوقة."}</span>}
                         </label>
                         <label className="space-y-1"><span className="block font-bold">طريقة الدفع (مرشحة)</span>
                             <select className={CONTROL} value={payment} onChange={e => { setPayment(e.target.value); clearReceipt(); invalidateCart(); }}>

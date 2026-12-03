@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable
 from uuid import uuid4
 
+from .carrier_history import read_historical_shipping_company_preview
 from .catalog_validation import CartUnverified, validate_selected_cart
 from .payload import PendingOrder
 from .manual_confirmation import MANUAL_INBOX, MANUAL_CHANNEL
@@ -26,7 +27,6 @@ from .readers import (
     read_checkout_payment_methods,
     read_exact_product,
     read_shipping_rate_candidates,
-    read_manual_shipping_company_preview,
 )
 from .bank_source import read_active_salla_payment_bank
 from .bank_receipt_source import (
@@ -73,7 +73,7 @@ async def prepare_salla_unpaid_order_intent(
     enabled: bool = False,
     product_reader: Callable[..., Awaitable[dict]] = read_exact_product,
     rate_reader: Callable[..., Awaitable[list[dict]]] = read_shipping_rate_candidates,
-    company_reader: Callable[..., Awaitable[dict]] = read_manual_shipping_company_preview,
+    company_reader: Callable[..., Awaitable[dict]] = read_historical_shipping_company_preview,
     methods_reader: Callable[..., Awaitable[dict]] = read_checkout_payment_methods,
     bank_reader: Callable[..., Awaitable[dict]] = read_active_salla_payment_bank,
     now: datetime | None = None,

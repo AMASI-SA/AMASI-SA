@@ -11,6 +11,7 @@ from datetime import datetime,timedelta,timezone
 from decimal import Decimal,InvalidOperation
 from typing import Any,Sequence
 
+from .carrier_history import HISTORY_SOURCE
 from .payload import PendingOrder
 
 
@@ -95,8 +96,8 @@ def validate_shipping_company_selection(
 ) -> dict:
     """Online unpaid intent only: destination-specific identity, not a rate.
 
-    This accepts the server-owned response from a fresh Salla GET, never a
-    browser/AI claim, and never authorizes a payment or a final shipping price.
+    This accepts server-owned carrier history or a fresh Salla GET. Neither
+    source authorizes a payment or final shipping price.
     Bank/COD and any prepriced flow must use their existing independent checks.
     """
     moment = now or datetime.now(timezone.utc)
@@ -113,7 +114,6 @@ def validate_shipping_company_selection(
     ):
         raise ShippingSelectionUnverified("fresh_online_carrier_identity_required")
     if (not isinstance(provider_choices, dict)
-            or provider_choices.get("provider_read_verified") is not True
             or provider_choices.get("status") != "companies_available"
             or provider_choices.get("can_create_order") is not False
             or type(provider_choices.get("destination_country_id")) is not int
@@ -121,13 +121,19 @@ def validate_shipping_company_selection(
             or provider_choices["destination_country_id"] != order.ship_to.country
             or provider_choices["destination_city_id"] != order.ship_to.city):
         raise ShippingSelectionUnverified("carrier_source_or_destination_unverified")
+    if provider_choices.get("history_read_verified") is True:
+        source = HISTORY_SOURCE
+    elif provider_choices.get("provider_read_verified") is True:
+        source = "salla_destination_carrier_options"
+    else:
+        raise ShippingSelectionUnverified("carrier_source_or_destination_unverified")
     companies = provider_choices.get("companies")
     if not isinstance(companies, list) or not 1 <= len(companies) <= 100:
         raise ShippingSelectionUnverified("invalid_carrier_choices")
     seen = set()
     for company in companies:
         if (not isinstance(company, dict)
-                or company.get("source") != "salla_destination_carrier_options"
+                or company.get("source") != source
                 or type(company.get("shipping_company_id")) is not int
                 or not 0 < company["shipping_company_id"] <= 9007199254740991
                 or company["shipping_company_id"] in seen
@@ -141,7 +147,7 @@ def validate_shipping_company_selection(
         "shipping_company_id": selected_company_id,
         "destination_country_id": order.ship_to.country,
         "destination_city_id": order.ship_to.city,
-        "source": "salla_destination_carrier_options",
+        "source": source,
         "is_final_cart_quote": False,
         "can_create_order": False,
         "shipping_price_verified": False,
