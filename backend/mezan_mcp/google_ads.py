@@ -17,6 +17,7 @@ from fastapi import HTTPException
 from .security import Principal, sanitize_output
 
 GOOGLE_READ_SCOPE = "mezan:google_ads:read"
+GOOGLE_WRITE_SCOPE = "mezan:google_ads:write"
 BINDINGS = "mezan_mcp_actor_bindings_v1"
 USER_PROJECTION = {"_id": 0, "id": 1, "role": 1, "created_by": 1,
                    "disabled": 1, "is_active": 1, "deleted_at": 1,
@@ -48,6 +49,10 @@ def safe_output(value):
                 raise HTTPException(422, {"code": "google_ads_mcp_response_limit"})
             return [clean(child, depth=depth + 1) for child in item]
         if isinstance(item, str):
+            # Approval identifiers are opaque digests, not contact details.
+            # Redacting digit runs inside them would invalidate user approval.
+            if key in {"proposal_id", "draft_id", "confirmation_digest"} and re.fullmatch(r"[a-f0-9]{32}|[a-f0-9]{64}", item):
+                return item
             if key in IDENTITY_FIELDS and re.fullmatch(r"[0-9]{1,30}", item):
                 return item
             if key in RESOURCE_FIELDS and re.fullmatch(r"customers/[0-9]{1,30}/[A-Za-z]+/[A-Za-z0-9_~.]+", item):
@@ -61,6 +66,10 @@ def safe_output(value):
 
 def enabled():
     return os.environ.get("MEZAN_MCP_GOOGLE_ADS_READ_ENABLED", "").lower() == "true"
+
+
+def write_enabled():
+    return enabled() and os.environ.get("MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "").lower() == "true"
 
 
 def binding_id(issuer, subject, tenant_id):
@@ -100,23 +109,27 @@ def denied(code):
     return HTTPException(status_code=403, detail={"code": code})
 
 
-async def resolve_actor(db, principal: Principal):
+async def resolve_actor(db, principal: Principal, *, write=False):
     from integrations_control_center.google_ads_management import principal as google_principal
 
     if not enabled() or GOOGLE_READ_SCOPE not in principal.scopes:
         raise denied("google_ads_mcp_scope_required")
+    if write and (not write_enabled() or GOOGLE_WRITE_SCOPE not in principal.scopes):
+        raise denied("google_ads_mcp_write_scope_required")
     issuer = (os.environ.get("MEZAN_MCP_OAUTH_ISSUER") or "").strip()
     if not issuer:
         raise denied("google_ads_mcp_binding_required")
     binding = await db[BINDINGS].find_one(
         {"_id": binding_id(issuer, principal.subject, principal.tenant_id),
          "issuer": issuer, "subject": principal.subject, "tenant_id": principal.tenant_id, "enabled": True},
-        {"actor_id": 1},
+        {"actor_id": 1, "google_ads_write_enabled": 1},
     )
     if not binding or not isinstance(binding.get("actor_id"), str) or not binding["actor_id"]:
         raise denied("google_ads_mcp_binding_required")
+    if write and binding.get("google_ads_write_enabled") is not True:
+        raise denied("google_ads_mcp_write_binding_required")
     user = await db.users.find_one({"id": binding["actor_id"]}, USER_PROJECTION)
-    actor = await google_principal(db, user)
+    actor = await google_principal(db, user, write=write)
     if actor["user_id"] != principal.tenant_id:
         raise denied("google_ads_mcp_tenant_mismatch")
     return actor

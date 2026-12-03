@@ -21,7 +21,7 @@ from .security import (
     sanitize_output,
 )
 from .services import MezanReadOnlyTools, invoke_tool
-from . import google_ads
+from . import google_ads, google_ads_write
 
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -196,7 +196,7 @@ def _authentication_tool_result() -> dict[str, Any]:
 
 
 def tool_descriptors():
-    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool)]
+    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool)]
 
 
 def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
@@ -335,7 +335,8 @@ def make_mezan_mcp_router(
                     "capabilities": {"tools": {"listChanged": False}},
                     "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
                     "instructions": (
-                        "Production, Salla and Qoyod access is diagnostic and read-only. "
+                        "Salla and Qoyod access is diagnostic and read-only. "
+                        "Google actions are available only through separately enabled, scoped native proposal tools. "
                         "Customer PII and secrets are omitted."
                     ),
                 },
@@ -375,7 +376,9 @@ def make_mezan_mcp_router(
 
         outcome = "ok"
         try:
-            if tool_name.startswith("mezan_google_ads_"):
+            if tool_name in google_ads_write.NAMES:
+                payload = await google_ads_write.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
+            elif tool_name.startswith("mezan_google_ads_"):
                 payload = await google_ads.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
             else:
                 payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
