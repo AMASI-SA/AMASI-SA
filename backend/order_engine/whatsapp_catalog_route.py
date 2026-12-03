@@ -23,6 +23,7 @@ from .whatsapp_salla_catalog_projection import project, InvalidProduct, amount
 from .whatsapp_catalog_paging import CatalogPager, CatalogPageError
 from .whatsapp_catalog_discovery import CatalogDiscoveryPager
 from .whatsapp_catalog_scope import read_scoped_catalog, CatalogScopeError
+from .whatsapp_catalog_option_graph import conditional_option_graph
 
 MAX_BODY=CATALOG_MAX_BODY_BYTES
 
@@ -193,10 +194,10 @@ def make_whatsapp_catalog_router(*, db: Any, fixed_owner_id: str,
                 raise HTTPException(status_code=503,detail="catalog_service_unavailable") from None
 
         try:
-            if type(payload) is not dict or payload.get("action") not in ("search","product"):
+            if type(payload) is not dict or payload.get("action") not in ("search","product","product_pricing_v2"):
                 raise ValueError()
             action=payload["action"]
-            if action=="product":
+            if action in ("product","product_pricing_v2"):
                 if set(payload)!={"action","product_id"}:
                     raise ValueError()
                 product_id=payload["product_id"]
@@ -225,14 +226,18 @@ def make_whatsapp_catalog_router(*, db: Any, fixed_owner_id: str,
             for row in rows:
                 try:
                     item=public_salla_product(row,fetched_at=fetched,
-                                              detailed=(action=="product"))
+                                              detailed=(action!="search"))
+                    if action=="product_pricing_v2":
+                        if item["product_id"]!=product_id:
+                            raise InvalidProduct("option_graph_identity_mismatch")
+                        item=conditional_option_graph(row,item)
                 except InvalidProduct:
                     continue
                 items.append(item)
                 if len(items)>=5:
                     break
             return {
-                "schema":"amasi_verified_salla_catalog_v1",
+                "schema":"amasi_verified_salla_option_graph_v2" if action=="product_pricing_v2" else "amasi_verified_salla_catalog_v1",
                 "source_checked_at_utc":datetime.fromtimestamp(
                     fetched,timezone.utc).isoformat().replace("+00:00","Z"),
                 "products":items,
