@@ -114,23 +114,28 @@ def test_current_assignment_status_covers_assigned_and_out_for_delivery():
     }
 
 
-def test_delivery_duration_report_uses_assignment_to_delivered_timestamp():
+def test_delivery_duration_report_uses_recorded_pickup_to_delivered_timestamp():
     report = _delivery_duration_report([
         {
             "assigned_at": "2026-08-22T00:00:00+00:00",
-            "delivered_at": "2026-08-22T01:00:00+00:00",
+            "out_for_delivery_at": "2026-08-22T01:00:00+00:00",
+            "delivered_at": "2026-08-22T02:00:00+00:00",
         },
         {
             "assigned_at": "2026-08-22T00:00:00Z",
-            "delivered_at": "2026-08-22T03:00:00Z",
+            "out_for_delivery_at": "2026-08-22T02:00:00Z",
+            "delivered_at": "2026-08-22T05:00:00Z",
         },
         {
-            "assigned_at": "2026-08-22T03:00:00Z",
+            "assigned_at": "2026-08-22T00:00:00Z",
+            "out_for_delivery_at": "2026-08-22T03:00:00Z",
             "delivered_at": "2026-08-22T02:00:00Z",
         },
-        {"assigned_at": None, "delivered_at": "2026-08-22T02:00:00Z"},
+        {"assigned_at": "2026-08-22T00:00:00Z", "delivered_at": "2026-08-22T02:00:00Z"},
     ])
     assert report == {
+        "duration_basis": "recorded_pickup_to_delivery",
+        "duration_excluded_count": 2,
         "measured_count": 2,
         "average_delivery_seconds": 7200.0,
         "fastest_delivery_seconds": 3600.0,

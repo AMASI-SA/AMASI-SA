@@ -52,6 +52,37 @@ def normalize_shipping_barcode(value: Any) -> str:
     )
 
 
+def handoff_tracking_barcode(workflow: dict[str, Any], source: dict[str, Any] | None = None) -> str:
+    """Use the issued tracking identity, not the employee's optional print ACK.
+
+    Old, already-confirmed rows may lack the newer assembly/label-ready fields;
+    keep their existing exact barcode proof. Never infer a barcode from an order
+    number, or turn an unconfirmed scan into a print confirmation.
+    """
+    tracking = normalize_shipping_barcode(workflow.get("carrier_tracking_number"))
+    saved = normalize_shipping_barcode(workflow.get("carrier_label_barcode"))
+    current = normalize_shipping_barcode(((source or {}).get("salla_shipping_current") or {}).get("tracking_number"))
+    if saved and tracking and saved != tracking:
+        return ""
+    expected = tracking or saved
+    if not expected or (current and current != expected):
+        return ""
+    if tracking and workflow.get("assembly_status") == "completed" and workflow.get("carrier_label_ready") is True:
+        return tracking
+    if workflow.get("carrier_label_print_confirmed") is True and saved == expected:
+        return expected
+    return ""
+
+
+def _tracking_variants(scanned, barcode):
+    """Indexable exact identities; keep leading zeroes, never partial matches."""
+    raw = _text(scanned)
+    variants = list(dict.fromkeys([raw, raw.upper(), raw.lower(), barcode, barcode.lower()]))
+    if barcode.isascii() and barcode.isdecimal() and len(barcode) <= 18 and str(int(barcode)) == barcode:
+        variants.append(int(barcode))
+    return variants
+
+
 def workflow_stage_for_salla_status(
     status_slug: Any,
     status_name: Any = None,
@@ -229,6 +260,10 @@ async def confirm_carrier_label_print(
             "user_id": user_id,
             "order_number": normalized_order,
             "stage": "completed",
+            # An external handoff can now occur before print confirmation.
+            # A late labeling ACK must never move a received shipment back.
+            **({"carrier_handoff_employee_id": {"$in": [None, ""]},
+                "carrier_tracking_number": workflow.get("carrier_tracking_number")} if not is_store_courier else {}),
             "$or": [
                 {"carrier_label_print_confirmed": {"$exists": False}},
                 {"carrier_label_print_confirmed": False},
@@ -309,20 +344,24 @@ async def receive_carrier_shipment(
                 raise rejected("carrier_handoff_request_conflict", "استُخدم معرّف المحاولة لشحنة أو جلسة مختلفة.")
             return {"ok": True, "order_number": receipt["order_number"], "idempotent": True,
                 "outcome": "replayed", "receipt": public_receipt(receipt)}
-    workflow = await db[WORKFLOWS].find_one(
-        {
-            "user_id": user_id,
-            "carrier_label_barcode": barcode,
-            "carrier_label_print_confirmed": True,
-        },
-        {"_id": 0},
-    )
-    if not workflow:
-        raise rejected(
-            "carrier_shipment_not_confirmed_by_labeling",
-            "هذه الشحنة لم يؤكد موظف العنونة طباعتها، أو أن الباركود غير صحيح.",
-            status_code=404,
-        )
+    # Search the original printed-label identity AND the saved issued AWB.
+    # Both queries are tenant-scoped and indexed; two matches are ambiguous,
+    # not permission to arbitrarily claim the first order.
+    variants = _tracking_variants(scanned_barcode, barcode)
+    candidates = await db[WORKFLOWS].find(
+        {"user_id": user_id, "$or": [
+            {"carrier_label_barcode": barcode},
+            {"carrier_tracking_number": {"$in": variants}},
+            {"carrier_tracking_barcode": barcode},
+        ]}, {"_id": 0},
+    ).to_list(length=2)
+    if not candidates:
+        raise rejected("carrier_label_barcode_mismatch",
+            "لم نجد شحنة مطابقة لرقم التتبع المصوّر.", status_code=404)
+    if len(candidates) != 1:
+        raise rejected("carrier_handoff_barcode_ambiguous",
+            "رقم التتبع مرتبط بأكثر من طلب؛ راجع البوليصة قبل الاستلام.")
+    workflow = candidates[0]
     if _text(workflow.get("carrier_label_type")) == "store_courier":
         raise rejected(
             "store_courier_separate_flow",
@@ -343,6 +382,7 @@ async def receive_carrier_shipment(
             "هذه الشحنة لم تعد بانتظار التسليم لشركة الشحن.",
         )
     carrier = None
+    source = None
     if require_current_status or receipt_context:
         from assembly_status_policy import canonical_status
         from mobile_carrier_handoff import LIST_PROJECTION, source_identity, external_carrier
@@ -353,6 +393,11 @@ async def receive_carrier_shipment(
         carrier = external_carrier(source, workflow)
         if not carrier:
             raise rejected("store_courier_separate_flow", "هذه الشحنة ليست لشركة شحن خارجية؛ لم تُستلم الشحنة.")
+    if handoff_tracking_barcode(workflow, source) != barcode:
+        raise rejected("carrier_handoff_tracking_unverified",
+            "تعذّر مطابقة رقم التتبع مع بوليصة الشحنة الحالية؛ راجع البوليصة.")
+    if workflow.get("customer_service_hold_active"):
+        raise rejected("carrier_shipment_no_longer_waiting", "الشحنة موقوفة؛ راجع تعليمات خدمة العملاء.")
     try:
         await enforce_stage_instructions(
             db, user_id=user_id, order_number=_text(workflow.get("order_number")),
@@ -375,8 +420,15 @@ async def receive_carrier_shipment(
             "user_id": user_id,
             "order_number": workflow.get("order_number"),
             "stage": "completed",
-            "carrier_label_barcode": barcode,
-            "carrier_label_print_confirmed": True,
+            # Preserve the exact observed AWB/label/readiness, not a positive
+            # print-confirmation prerequisite. The same document CAS claims
+            # custody once even if print confirmation is concurrent.
+            **{field: workflow.get(field) for field in (
+                "carrier_tracking_number", "carrier_tracking_barcode", "carrier_label_barcode",
+                "carrier_label_type", "carrier_label_ready", "assembly_status",
+                "shipping_status_epoch", "customer_service_hold_active",
+                "store_delivery_assignment_id", "store_courier_assignee_id",
+            )},
             "$or": [
                 {"carrier_handoff_employee_id": {"$exists": False}},
                 {"carrier_handoff_employee_id": None},
@@ -390,6 +442,7 @@ async def receive_carrier_shipment(
                 "carrier_handoff_employee_name": actor_name,
                 "carrier_handoff_scanned_at": now,
                 "carrier_handoff_custody_active": True,
+                "carrier_label_barcode": barcode,
                 "updated_at": now,
                 **({RECEIPT: receipt} if receipt else {}),
             }
@@ -460,7 +513,8 @@ async def advance_carrier_handoff_from_salla_status(
             "user_id": user_id,
             "order_number": _text(order_number),
             "stage": {"$in": ["completed", "delivering"]},
-            "carrier_label_print_confirmed": True,
+            # Custody/state is the proof of handoff, even when the labeler
+            # never acknowledged printing. Store-courier states remain separate.
             "carrier_handoff_state": {
                 "$in": [
                     "awaiting_carrier_handoff",

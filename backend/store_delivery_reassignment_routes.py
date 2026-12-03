@@ -114,25 +114,40 @@ def _parse_timestamp(value: Any) -> datetime | None:
 
 
 def _delivery_duration_report(assignments: list[dict[str, Any]]) -> dict[str, Any]:
+    """Elapsed time from recorded pickup/start, not administrative assignment.
+
+    out_for_delivery_at is persisted on the driver's receiving/start transition.
+    Never invent pickup time from assignment, updated_at, or current Salla status.
+    Require explicit UTC offsets on text timestamps; BSON datetime is UTC.
+    Keep the delivery count and financial totals completely independent.
+    """
+    def clock(value):
+        if isinstance(value, datetime):
+            return (value if value.tzinfo else value.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+        if not isinstance(value, str) or "T" not in value:
+            return None
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
+        except (ValueError, OverflowError):
+            return None
+
     durations: list[float] = []
+    now = datetime.now(timezone.utc)
     for assignment in assignments:
-        start = _parse_timestamp(assignment.get("assigned_at"))
-        end = _parse_timestamp(assignment.get("delivered_at"))
-        if not start or not end or end < start:
+        assigned = clock(assignment.get("assigned_at"))
+        start = clock(assignment.get("out_for_delivery_at"))
+        end = clock(assignment.get("delivered_at"))
+        if not assigned or not start or not end or not assigned <= start < end <= now:
             continue
         durations.append((end - start).total_seconds())
-    if not durations:
-        return {
-            "measured_count": 0,
-            "average_delivery_seconds": None,
-            "fastest_delivery_seconds": None,
-            "longest_delivery_seconds": None,
-        }
     return {
+        "duration_basis": "recorded_pickup_to_delivery",
+        "duration_excluded_count": len(assignments) - len(durations),
         "measured_count": len(durations),
-        "average_delivery_seconds": round(sum(durations) / len(durations), 2),
-        "fastest_delivery_seconds": round(min(durations), 2),
-        "longest_delivery_seconds": round(max(durations), 2),
+        "average_delivery_seconds": round(sum(durations) / len(durations), 2) if durations else None,
+        "fastest_delivery_seconds": round(min(durations), 2) if durations else None,
+        "longest_delivery_seconds": round(max(durations), 2) if durations else None,
     }
 
 
@@ -356,6 +371,18 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
             "summary": summary,
         }
 
+    @router.get("/waiting")
+    async def waiting_store_courier_orders(
+        page: int = Query(default=1, ge=1, le=820),
+        query: str = Query(default="", max_length=80),
+        count_only: bool = Query(default=False),
+        user: dict = Depends(current_user),
+    ) -> dict[str, Any]:
+        actor = _require_operator(user)
+        from store_delivery_waiting_queue import waiting_page
+        return await waiting_page(db, _merchant_user_id(actor), normalize_text(actor.get("_mobile_actor_id") or actor.get("id")),
+                                  page=page, query=query, count_only=count_only)
+
     @router.get("/report")
     async def driver_report(
         driver_id: str = Query(min_length=1),
@@ -377,6 +404,7 @@ def make_store_delivery_reassignment_router(db: Any, current_user: Callable[...,
                 "order_number": 1,
                 "delivery_fee_snapshot": 1,
                 "assigned_at": 1,
+                "out_for_delivery_at": 1,
                 "delivered_at": 1,
             },
         ).sort("delivered_at", -1).to_list(length=100000)
