@@ -2,7 +2,7 @@
   "task_id": "MEZAN-GOOGLE-MCP-WRITE-001",
   "status": "WIP_NOT_RELEASED",
   "branch": "codex/google-mcp-write-20261204",
-  "base_sha": "74e443dfbafa89f06dfbef28715d7893d06f1ed7",
+  "base_sha": "59cabb8ecd0f78399dc82e5dd142df5a4ada77f9",
   "scope": "Opt-in Google draft, preview, execute, reconcile and proposal tools through the existing native gateway",
   "verification": {
     "focused_tests": "142 passed",
@@ -15,13 +15,13 @@
   },
   "pull_request": 2287,
   "remaining": [
-    "Other repository workflows on candidate remain in progress; all completed workflows passed at checkpoint",
-    "review and governed release",
-    "explicit write binding and OAuth grant activation",
-    "intended ChatGPT account installation and live acceptance"
+    "Governed release on refreshed production base and all checks",
+    "Explicit owner read/write binding and runtime flag activation",
+    "Refresh current ChatGPT tool list and OAuth Google scopes",
+    "Live Google read acceptance and write readiness validation"
   ],
   "production_source_changed": false,
   "auth0_activation": "Approved owner tenant claim correction deployed; base, Google read and Google write scope definitions registered. No client write grant, actor binding or runtime flag activation.",
-  "account_capability": "Current ChatGPT app/client installation unverified; user asked whether Mezan is present. Official custom-MCP documentation currently limits Pro to read/fetch; full custom write capability needs a supported account/connection path.",
-  "release_preparation": "Governed Node/Yarn toolchain verified; isolated frontend install fetching dependencies. No V5 intent frozen. Shared host terminal belongs to unrelated release and has a Git authentication prompt; preserved untouched."
+  "account_capability": "Current personal ChatGPT Mezan plugin installed. Authenticated health and system status returned production/read-only and database reachable. Google read/write tools not yet exposed or live-tested.",
+  "release_preparation": "Resuming after user explicitly requested publish and Google tool activation. Shared host /app clean at 59cabb8; release guard inactive at preflight; own Terminal 3 created."
 }

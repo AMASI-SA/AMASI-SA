@@ -135,6 +135,16 @@ def _records(state, obligations, valuations):
         captured[pair] = max(captured[pair], paid)
     from operational_statement_payment import statement_records
     statement_proofs = {(proof['order_id'], proof['provider']): proof for proof in statement_records(state)}
+
+    def covered_page(oid, provider, page):
+        proof = statement_proofs.get((oid, provider))
+        if proof is None or proof["obligation_id"] not in claims:
+            return False
+        number_on_page = page.get("order_number")
+        return (page.get("currency") == proof["currency"]
+                and (number_on_page is None or str(number_on_page) == proof["order_number"])
+                and number(page.get("paid")) == number(proof["amount"]))
+
     statement_by_order = defaultdict(list)
     for proof in statement_proofs.values():
         statement_by_order[proof['order_id']].append(proof)
@@ -216,6 +226,8 @@ def _records(state, obligations, valuations):
         else:
             records[identity]["gross"] = max(records[identity]["gross"], gross)
     for (oid, provider), page in page_rows.items():
+        if covered_page(oid, provider, page):
+            continue
         records.setdefault("provider:" + oid, {"order_id": oid, "provider": provider,
             "currency": page["currency"], "gross": captured[oid, provider], "method": None, "fx": {}})
         if not records["provider:" + oid].get("order_number"):
@@ -224,8 +236,13 @@ def _records(state, obligations, valuations):
         page = issue.get("order_page_balance_review")
         if not isinstance(page, dict) or page.get("provider") not in PLATFORMS:
             continue
-        identity = "provider:" + str(page["order_id"])
-        record = records.setdefault(identity, {"order_id": str(page["order_id"]), "provider": page["provider"],
+        oid = str(page["order_id"])
+        if covered_page(oid, page["provider"], page):
+            # Keep the independent review reason below, but do not build
+            # a second unpriced order beside the recorded statement receipt.
+            continue
+        identity = "provider:" + oid
+        record = records.setdefault(identity, {"order_id": oid, "provider": page["provider"],
             "currency": page["currency"], "gross": Decimal(page["paid"]), "method": None, "fx": {}})
         if (record["provider"], record["currency"]) == (page["provider"], page["currency"]):
             record["gross"] = max(record["gross"], Decimal(page["paid"]))
