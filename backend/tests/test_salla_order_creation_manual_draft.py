@@ -91,6 +91,7 @@ def test_no_unauthorized_provider_reads(source, user, code):
     assert c.get(BASE + "/product?product_id=100").status_code == code
     assert c.get(BASE + "/countries").status_code == code
     assert c.get(BASE + "/cities?country_code=SA&country_id=1").status_code == code
+    assert c.post(BASE + "/cities/refresh?country_code=SA&country_id=1").status_code == code
     assert c.get(BASE + "/districts?country_code=SA&country_id=1&city_id=2").status_code == code
     assert c.post(BASE + "/destination", json=SELECTION).status_code == code
     assert c.post(BASE + "/cart-check", json={"products": [line()]}).status_code == code
@@ -231,3 +232,24 @@ def test_manual_checkout_exposes_provider_read_evidence_not_creation_authority(s
     assert body["carrier_payment_eligibility_verified"] is False
     assert body["is_final_cart_quote"] is False
     assert body["can_create_order"] is False
+
+
+def test_only_verified_country_schedules_city_refresh(source, monkeypatch):
+    async def claim(db, owner, code):
+        source.append(("claim", owner, code))
+        return "test-lease"
+
+    async def refresh(db, owner, code, country_id, token):
+        source.append(("refresh", owner, code, country_id, token))
+
+    monkeypatch.setattr(manual_draft, "claim_city_catalog_refresh", claim)
+    monkeypatch.setattr(manual_draft, "refresh_city_catalog", refresh)
+    c = client()
+    assert c.post(BASE + "/cities/refresh?country_code=SA&country_id=9").status_code == 409
+    assert source == ["countries"]
+    reply = c.post(BASE + "/cities/refresh?country_code=SA&country_id=1")
+    assert reply.status_code == 202
+    assert reply.headers["cache-control"] == "no-store"
+    assert reply.json() == {"state": "refresh_started"}
+    assert source == ["countries", "countries", ("claim", "owner", "SA"),
+                      ("refresh", "owner", "SA", 1, "test-lease")]
