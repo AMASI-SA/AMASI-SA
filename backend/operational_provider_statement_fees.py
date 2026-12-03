@@ -423,6 +423,8 @@ def freeze_statement_fee_events(state, *, accepted_at=None):
 
 def prepare_statement_fee_context(state):
     """Index once for a whole upload/report, not once per statement row."""
+    from operational_provider_balance_sar import usable_bases
+
     engine = state.get("engine", {})
     inputs = engine.get("provider_fee_inputs", {})
     context = {"orders": inputs.get("orders", {}), "facts": engine.get("facts", {}),
@@ -431,6 +433,7 @@ def prepare_statement_fee_context(state):
                "captures": defaultdict(dict), "refunds": defaultdict(dict), "pages": {},
                "split_shares": {}, "events": defaultdict(list), "latest": {},
                "allocations": defaultdict(lambda: {"gross": ZERO, "fees": ZERO}),
+               "sar_bases": usable_bases(state),
                "unallocated_fee_scopes": set()}
     for key, fact in context["facts"].items():
         if not isinstance(fact, dict):
@@ -492,6 +495,7 @@ def prepare_statement_fee_context(state):
         str(row["order_id"]) for row in context["returns"].values()
         if isinstance(row, dict) and row.get("order_id") is not None
     }
+    context["return_order_ids"] = return_order_ids
     for key, share in list(context["split_shares"].items()):
         if (len(owners_by_reference[share["reference"]]) != 1
                 or len(owners_by_reference[share["wallet_reference"]]) != 1
@@ -601,6 +605,18 @@ def _check_event(state, event, context):
     suffix = ":" + provider if payment.get("split") else ""
     statement_proof = context.get('statement_payments', {}).get((oid, provider))
     claim_id = statement_proof['obligation_id'] if statement_proof else 'provider:' + oid + suffix
+    sar_settlement = event.get("sar_settlement")
+    if sar_settlement is not None:
+        # Fees from a Salla SAR statement remain the exact reported riyals.
+        # The receipt and its claim retain their original currency and amount.
+        basis = context["sar_bases"].get(claim_id)
+        if (provider != "salla" or kind != "capture" or currency not in {"KWD", "QAR"}
+                or payment.get("split") or statement_proof or refunded or oid in context["return_order_ids"]
+                or not basis or basis.get("basis") not in {"salla_order_fx", "salla_list_paid"}
+                or basis.get("provider") != provider or basis.get("currency") != currency
+                or sar_settlement != basis or _positive(basis.get("native_paid")) != principal
+                or principal != paid):
+            raise ValueError("provider_statement_fee_currency_conflict")
     claim = state.get("engine", {}).get("obligations", {}).get(claim_id, {})
     native_claim = claim.get("native_balance") or claim
     if (not claim or claim.get("incomplete") or claim.get("party_id") != provider
@@ -610,6 +626,8 @@ def _check_event(state, event, context):
     if principal > (paid if kind == "capture" else refunded):
         raise ValueError("provider_statement_fee_principal_unconfirmed")
     allocation = context["allocations"][claim_id, currency, provider]
+    if sar_settlement is not None and allocation["gross"]:
+        raise ValueError("provider_statement_fee_settlement_conflict")
     if ((currency, provider) in context["unallocated_fee_scopes"] or allocation["gross"] and (
             kind != "capture" or refunded or principal != paid or allocation["gross"] != paid
             or allocation["fees"] != fee)):
@@ -619,6 +637,8 @@ def _check_event(state, event, context):
             or _positive(cover.get("amount")) != principal):
         raise ValueError(REVIEW)
     cover_kind, identity = cover.get("kind"), str(cover.get("id") or "")
+    if sar_settlement is not None and cover_kind != "fact":
+        raise ValueError("provider_statement_fee_currency_conflict")
     statement_cover = bool(statement_proof and identity == 'provider_statement_payment:' + oid + ':' + provider
                            and source.get('statement_payment_proof') == statement_proof['proof_hash'])
     if interval and not statement_cover and (kind != "capture" or cover_kind != "fact"
@@ -726,7 +746,8 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
                 raise ValueError("provider_statement_fee_currency_conflict")
             # A re-export with the same economic event never contributes twice.
             economic = (event["kind"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
-                        item["fee"], item["cover"], event.get("event_date"), event.get("date_precision"))
+                        item["fee"], item["cover"], event.get("event_date"), event.get("date_precision"),
+                        event.get("sar_settlement"))
             if event["event_key"] in by_key and by_key[event["event_key"]] != economic:
                 raise ValueError(REVIEW)
             if item["cover"] in by_cover:
@@ -743,7 +764,6 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
             raise ValueError(REVIEW)
         if any(item["cover"][1].startswith("provider_order_balance:") for item in captures) and len(captures) != 1:
             raise ValueError(REVIEW)
-        actual = sum((item["fee"] for item in checked), ZERO)
         # Convert only after native-currency identity and native coverage pass.
         def display(value):
             if record["currency"] == record["native_currency"]:
@@ -752,16 +772,27 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
                 raise ValueError("provider_statement_fee_currency_conflict")
             from operational_provider_balance_sar import sar_amount
             return sar_amount(value, record["fee_fx_basis"])
+        def actual_fee(item):
+            basis = item["event"].get("sar_settlement")
+            if basis is None:
+                return display(item["fee"])
+            if record["currency"] != "SAR" or record.get("fee_fx_basis") != basis:
+                raise ValueError("provider_statement_fee_currency_conflict")
+            return item["fee"]
+        if any(item["event"].get("sar_settlement") is not None for item in checked):
+            actual = sum((actual_fee(item) for item in checked), ZERO)
+        else:
+            actual = display(sum((item["fee"] for item in checked), ZERO))
         full = capture_amount == record["native_gross"] and refund_amount == record["native_refunded"]
         if applied:
             # A payout allocation has no capture IDs. Do not infer which
             # partial capture it covered, or add its fee a second time.
-            if not full or applied < record["gross"] or display(actual) != allocated_fee:
+            if not full or applied < record["gross"] or actual != allocated_fee:
                 raise ValueError("provider_statement_fee_settlement_conflict")
             return {**result, "complete": True, "issue": None, "evidenced": True}
         if any(item["operational"] for item in checked):
             raise ValueError("provider_statement_fee_settlement_conflict")
-        result.update(actual=display(actual), evidenced=True)
+        result.update(actual=actual, evidenced=True)
         if full:
             return {**result, "complete": True, "issue": None}
         all_captures = context["captures"][record["order_id"], record["provider"]]

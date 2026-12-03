@@ -126,6 +126,52 @@ def test_exact_unique_saved_capture_is_matched_without_mutating_source_or_state(
     assert (state, statement) == before
 
 
+@pytest.mark.parametrize('currency,sar_amount', [('KWD', '100.00'), ('QAR', '100.00'), ('KWD', '100.01')])
+def test_salla_sar_statement_uses_exact_frozen_foreign_capture_basis(currency, sar_amount):
+    from operational_provider_balance_sar import refresh_basis, usable_bases
+    from operational_provider_statement_fees import prepare_statement_fee_context, resolve_statement_fees
+    from operational_provider_statement_reconciliation import _review, _save_events
+    from decimal import Decimal
+
+    state = saved_state(provider='salla', amount='10.00')
+    engine = state['engine']
+    claim = engine['obligations']['provider:order-one']
+    order = engine['provider_fee_inputs']['orders']['order-one']
+    claim['currency'] = order['currency'] = order['payment']['currency'] = currency
+    order['customer_payment_sar'] = {'currency': currency, 'native': {'salla': '10.00'},
+        'shares': {'salla': sar_amount}, 'paid': sar_amount, 'basis': 'salla_list_paid'}
+    refresh_basis(state, [{**order, 'id': 'order-one'}], engine['issues'])
+    statement = document('salla')
+    view, proposals = _review(state, statement, 'owner')
+    row = view['rows'][0]
+    if sar_amount != '100.00':
+        assert not proposals and row['reason_code'] == 'statement_provider_or_currency_conflict'
+        return
+    assert row['status'] == 'matched' and row['reason_code'] == 'statement_sar_fee_matched'
+    event = proposals[row['id']]['capture:paid-one']
+    assert event['native_currency'] == currency and event['principal_amount'] == '10.00'
+    assert event['fee_total'] == '3.45' and event['sar_settlement']['sar_paid'] == '100.00'
+    before = deepcopy((engine['obligations'], engine['facts'], state['movements'], state['openings']))
+    _save_events(state, {row['id']: event}, statement, 'owner', STAMP)
+    assert (engine['obligations'], engine['facts'], state['movements'], state['openings']) == before
+    assert build_review(state, statement, 'owner')['rows'][0]['reason_code'] == 'statement_confirmed'
+    exported = deepcopy(statement['statement'])
+    exported.update(file_hash='c' * 64, statement_reference='another-synthetic-statement')
+    exported['rows'][0]['row_fingerprint'] = 'd' * 64
+    other_statement = statement_document('owner', 'owner', 'another.xlsx', exported, STAMP)
+    duplicate, proposed_again = _review(state, other_statement, 'owner')
+    assert duplicate['rows'][0]['status'] == 'already_confirmed' and not proposed_again
+    record = {'order_id': 'order-one', 'provider': 'salla', 'currency': 'SAR', 'native_currency': currency,
+        'native_gross': Decimal('10'), 'native_refunded': Decimal('0'), 'gross': Decimal('100'),
+        'fee_fx_basis': usable_bases(state)['provider:order-one']}
+    result = resolve_statement_fees(state, 'provider:order-one', record,
+        context=prepare_statement_fee_context(state), applied=Decimal(0), allocated_fee=Decimal(0),
+        estimate=None, estimate_basis=None)
+    assert result['complete'] and result['actual'] == Decimal('3.45')
+    engine['provider_sar_basis']['provider:order-one']['conflict'] = True
+    assert not build_review(state, statement, 'owner')['rows'][0]['can_confirm']
+
+
 def test_missing_order_is_actionable_and_never_an_implicit_capture():
     state = saved_state()
     state['engine']['provider_fee_inputs']['orders'] = {}
