@@ -116,3 +116,33 @@ def test_partial_refresh_never_overwrites_a_complete_snapshot(monkeypatch):
         assert await city_catalog.read_city_catalog(db, "owner", "SA", 100) is None
 
     asyncio.run(exercise())
+
+
+def test_refresh_retries_temporary_provider_page_without_restarting(monkeypatch):
+    monkeypatch.setattr(city_catalog, "_PAGE_INTERVAL", 0)
+    monkeypatch.setattr(city_catalog, "_RATE_LIMIT_DELAYS", (0, 0, 0))
+    db = AsyncMongoMockClient().test
+    provider = Provider(total=3)
+    page_attempts = []
+
+    class RateLimited(Exception):
+        status_code = 429
+
+    async def request(db, owner, method, path, *, params):
+        if path.endswith("/cities"):
+            page = params["page"]
+            page_attempts.append(page)
+            if page == 2 and page_attempts.count(2) == 1:
+                raise RateLimited()
+        return await provider.request(db, owner, method, path, params=params)
+
+    async def exercise():
+        token = await city_catalog.claim_city_catalog_refresh(db, "owner", "SA")
+        await city_catalog.refresh_city_catalog(
+            db, "owner", "SA", 100, token, request=request,
+            integration_reader=provider.integration,
+        )
+        assert page_attempts == [1, 2, 2, 3]
+        assert len(await city_catalog.read_city_catalog(db, "owner", "SA", 100)) == 3
+
+    asyncio.run(exercise())
