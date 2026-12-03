@@ -16,6 +16,7 @@ on:
       - main
       - "agent/mezan-mcp-gateway"
       - "codex/google-mcp-*"
+      - "codex/finance-mcp-*"
     paths:
       - "backend/mezan_mcp/**"
       - "backend/tests/test_mezan_mcp*.py"
@@ -96,6 +97,7 @@ jobs:
           python -m pytest --noconftest -q
           backend/tests/test_mezan_mcp_google_ads.py
           backend/tests/test_mezan_mcp_google_ads_write.py
+          backend/tests/test_mezan_mcp_finance_read.py
           backend/tests/test_google_ads_management.py
           backend/tests/test_mezan_mcp_gateway.py
           backend/tests/test_inherited_security_mcp.py

@@ -1,0 +1,36 @@
+{
+  "task_id": "MEZAN-MCP-FINANCIAL-READ-001",
+  "status": "WIP_READ_BOUNDARY_NOT_ACTIVATED",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/finance-mcp-read-20261204",
+  "base_sha": "927de7de51a0ab2150ce32beae3f5fb80098b60b",
+  "depends_on": "Google MCP PR #2287; frozen release A/B is preserved unchanged",
+  "scope": "Separate owner-bound finance read scope and native logical_state archive reads with before/after revision fencing",
+  "tools": [
+    "mezan_finance_manifest",
+    "mezan_finance_records"
+  ],
+  "validation": {
+    "native_finance_tests": "28 passed against disposable MongoDB 7.0.14; native legacy audit, compressed snapshots, paged states, tenant/role/scope revocation, final revision fence, privacy, cancellation and verified runtime identity",
+    "production_financial_operations": 0,
+    "production_source_changed": false,
+    "focused_regression": "177 passed before seven additional finance tests; seven additions passed in the final 28-test finance run"
+  },
+  "incomplete": [
+    "Remote CI and review",
+    "Current balances need a separately maintained read model; no recalculation is performed here",
+    "Inventory needs its separate native read boundary",
+    "Field projection is explicit and reports unsupported fields; not certified full financial coverage",
+    "User decision pending on allowing internal derived balance snapshot persistence without freezing or financial posting",
+    "Governed source/build/intent, review, merge, publication, finance OAuth scope and runtime activation",
+    "Live owner scope, financial revision and archive coverage acceptance"
+  ],
+  "next_safe_action": "Finish regression tests, preserve Draft PR checkpoint; continue approved read-only work. Do not implement derived snapshot writes until the pending user decision.",
+  "financial_rules": [
+    "Amasi owner only",
+    "No posting, refresh, sync, freeze or database mutation",
+    "No credentials or personal data",
+    "No missing balances represented as zero",
+    "No stale or cross-revision export"
+  ]
+}
