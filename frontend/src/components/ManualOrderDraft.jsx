@@ -15,6 +15,12 @@ const ERROR = {
     manual_source_timeout: "لم يكتمل فحص المصدر في المهلة المحددة.",
     invalid_manual_destination: "راجع الدولة والمدينة والرمز البريدي.",
     owner_only: "هذه المرحلة متاحة للمالك فقط.",
+    manual_order_pilot_disabled: "إنشاء الطلب اليدوي غير مفعّل للمالك.",
+    manual_order_scope_unavailable: "لم يثبت تفويض سلة اللازم للإنشاء.",
+    invalid_or_incomplete_manual_order: "راجع بيانات العميل والعنوان وخيارات الطلب.",
+    manual_prepare_unverified: "لم يعتمد الخادم جميع اختيارات الطلب. لم يُرسل طلب إلى سلة.",
+    manual_prepare_timeout: "لم يكتمل تجهيز المسودة. لم يُرسل طلب إلى سلة.",
+    manual_prepare_unavailable: "تعذر تجهيز المسودة. لم يُرسل طلب إلى سلة.",
 };
 
 const EMPTY_ADDRESS_DETAILS = {
@@ -70,6 +76,82 @@ export function manualCartPayload(lines) {
     };
 }
 
+const MANUAL_INTENT = /^manual-[0-9a-f]{32}$/;
+
+export function manualRecoveryKey(ownerId) {
+    return typeof ownerId === "string" && ownerId.trim() ?
+        "mezan.manual-order-recovery.v1." + ownerId : null;
+}
+
+function recoverySnapshot(key) {
+    if (!key) return { id: null, available: false };
+    try {
+        const id = localStorage.getItem(key);
+        if (id !== null && !MANUAL_INTENT.test(id)) return { id: null, available: false };
+        return { id, available: true };
+    } catch {
+        return { id: null, available: false };
+    }
+}
+
+function newManualIntent() {
+    const bytes = new Uint8Array(16);
+    globalThis.crypto.getRandomValues(bytes);
+    return "manual-" + Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
+}
+
+export function manualOrderPayload({ customer, address, destination, carrier, payment, lines }) {
+    const nullable = value => value.trim() || null;
+    return {
+        customer: { name: customer.name.trim(), mobile: customer.mobile.trim(), email: customer.email.trim() },
+        receiver: { name: (customer.receiverName.trim() || customer.name.trim()),
+            phone: (customer.receiverMobile.trim() || customer.mobile.trim()),
+            country_code: destination.receiver_country_code },
+        courier_id: carrier.shipping_company_id,
+        ship_to: {
+            country: destination.country_id, city: destination.city_id, district: destination.district_id,
+            block: nullable(address.block), street_number: address.street_number.trim(),
+            address_line: address.address_line.trim(), postal_code: nullable(address.postal_code),
+            short_address: nullable(address.short_address), building_number: nullable(address.building_number),
+            additional_number: nullable(address.additional_number),
+            ...(destination.receiver_country_code === "SA" ? {
+                geo_coordinates: { lat: Number(address.geo_lat), lng: Number(address.geo_lng) },
+            } : {}),
+        },
+        accepted_methods: [payment],
+        ...manualCartPayload(lines),
+    };
+}
+
+function verifiedManualQuote(data, intentId) {
+    return data?.state === "ready_for_owner_confirmation" && data.intent_id === intentId &&
+        typeof data.quote_ref === "string" && /^quote\.[0-9a-f]{32}$/.test(data.quote_ref) &&
+        typeof data.quote_digest === "string" && /^[0-9a-f]{64}$/.test(data.quote_digest) &&
+        Number.isSafeInteger(data.quote_version) && data.quote_version > 0 &&
+        data.pricing_mode === "salla_post_create" &&
+        data.checkout_url === null && data.verified_total_sar === null;
+}
+
+function knownCreated(record) {
+    return ["created", "created_amount_unverified", "ready"].includes(record?.state) &&
+        Number.isSafeInteger(record.salla_order_id) && record.salla_order_id > 0;
+}
+
+function verifiedCheckout(data, record) {
+    if (data?.state !== "ready" || data.amount_verified !== true ||
+        data.salla_order_id !== record?.salla_order_id ||
+        (record?.reference_id != null && data.reference_id !== record.reference_id) ||
+        !Number.isSafeInteger(data.reference_id) || data.reference_id < 1 ||
+        typeof data.total_sar !== "string" || !/^\d+\.\d{2}$/.test(data.total_sar) ||
+        !(Number(data.total_sar) > 0) || typeof data.checkout_url !== "string") return false;
+    try {
+        const url = new URL(data.checkout_url);
+        return url.protocol === "https:" && !url.username && !url.password;
+    } catch {
+        return false;
+    }
+}
+
 function Field({ label, value, onChange, type = "text", maxLength = 120, ...rest }) {
     return <label className="block space-y-1"><span className="text-sm font-bold text-slate-700">{label}</span>
         <input className={CONTROL} type={type} maxLength={maxLength} autoComplete="off"
@@ -113,7 +195,7 @@ function chosenLabel(line, option) {
     return selected.map(id => (option.values || []).find(v => String(v.value_id) === id)?.name || "غير متحقق").join("، ");
 }
 
-export default function ManualOrderDraft({ onClose }) {
+export default function ManualOrderDraft({ onClose, ownerId }) {
     const [step, setStep] = useState(0);
     const [customer, setCustomer] = useState({ name: "", mobile: "", email: "", receiverName: "", receiverMobile: "" });
     const [address, setAddress] = useState({ country_id: "", city_id: "", district_id: "", ...EMPTY_ADDRESS_DETAILS });
@@ -130,11 +212,19 @@ export default function ManualOrderDraft({ onClose }) {
     const [proof, setProof] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+    const [creationEnabled, setCreationEnabled] = useState(false);
+    const [prepared, setPrepared] = useState(null);
+    const [approved, setApproved] = useState(false);
+    const recoveryKey = manualRecoveryKey(ownerId);
+    const [recovery, setRecovery] = useState(() => recoverySnapshot(recoveryKey));
+    const [dispatch, setDispatch] = useState(null);
+    const [paymentLink, setPaymentLink] = useState(null);
+    const preparationIntent = useRef(null);
     const active = useRef(null);
     const nextLine = useRef(0);
     useEffect(() => () => { active.current?.abort(); }, []);
 
-    async function run(operation) {
+    async function run(operation, uncertainMessage = null) {
         if (active.current) return;
         const controller = new AbortController();
         active.current = controller;
@@ -145,7 +235,7 @@ export default function ManualOrderDraft({ onClose }) {
         } catch (err) {
             if (!controller.signal.aborted) {
                 const code = err?.response?.data?.detail?.code;
-                setError(ERROR[code] || "تعذر إكمال الفحص. لم يُنشأ أي طلب.");
+                setError(uncertainMessage || ERROR[code] || "تعذر إكمال الفحص. لم يُرسل طلب من هذه المعاينة.");
             }
         } finally {
             if (active.current === controller) {
@@ -155,9 +245,12 @@ export default function ManualOrderDraft({ onClose }) {
         }
     }
 
-    function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); }
+    function clearPreparation() {
+        setPrepared(null); setApproved(false); preparationIntent.current = null;
+    }
+    function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); clearPreparation(); }
     function invalidateDestination() {
-        setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null);
+        setDestination(null); setCheckout(null); setShipping(""); setPayment(""); setProof(null); clearPreparation();
     }
     function updateAddress(key, value) {
         setAddress(old => ({ ...old, [key]: value }));
@@ -237,7 +330,7 @@ export default function ManualOrderDraft({ onClose }) {
         setAddress(old => ({ ...old, district_id: district ? value : "", ...EMPTY_ADDRESS_DETAILS }));
         invalidateDestination();
     }
-    function invalidateCart() { setProof(null); }
+    function invalidateCart() { setProof(null); clearPreparation(); }
     function updateLine(key, changes) {
         setLines(old => old.map(line => line.key === key ? { ...line, ...changes } : line));
         invalidateCart();
@@ -266,7 +359,7 @@ export default function ManualOrderDraft({ onClose }) {
     }
     function getCheckout() {
         return run(async config => {
-            setCheckout(null); setShipping(""); setPayment("");
+            setCheckout(null); setShipping(""); setPayment(""); clearPreparation();
             const selection = destinationArgs();
             const { data } = await api.post(BASE + "/checkout-options", { ...selection, postal_code: address.postal_code.trim() || null }, { ...config, timeout: 80000 });
             if (data.can_create_order !== false || data.is_final_cart_quote !== false ||
@@ -315,15 +408,130 @@ export default function ManualOrderDraft({ onClose }) {
             const { data } = await api.post(BASE + "/cart-check", manualCartPayload(lines), config);
             if (data.catalog_validated !== true || data.can_create_order !== false || data.order_created !== false) throw Error("cart");
             if (!config.signal.aborted) { setProof(data); setStep(4); }
+            // A failed capability read must not prevent a read-only preview.
+            setCreationEnabled(false);
+            if (recoveryKey && !config.signal.aborted) {
+                try {
+                    const cap = await api.get(BASE + "/creation-capability", config);
+                    if (!config.signal.aborted) setCreationEnabled(cap.data?.manual_creation_enabled === true &&
+                        cap.data?.online_only === true && cap.data?.pricing_mode === "salla_post_create");
+                } catch { /* fail closed */ }
+            }
         });
     }
-    function back() { setError(""); setProof(null); setStep(old => Math.max(0, old - 1)); }
+    function back() { setError(""); setProof(null); clearPreparation(); setStep(old => Math.max(0, old - 1)); }
     const validCustomer = customer.name.trim().length >= 2 && customer.mobile.trim().length >= 8;
     const selectedCarrier = checkout?.shipping_companies?.find(company => String(company.shipping_company_id) === shipping);
+    const canPrepare = Boolean(creationEnabled && recovery.available && !recovery.id &&
+        validCustomer && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim()) &&
+        validAddress && !missingAddressFields.length && destination && selectedCarrier &&
+        Object.prototype.hasOwnProperty.call(PAYMENT, payment) && checkout?.payment_methods?.includes(payment) &&
+        proof?.catalog_validated === true);
+
+    function prepareOrder() {
+        if (!canPrepare || prepared) return;
+        return run(async config => {
+            const existing = recoverySnapshot(recoveryKey);
+            if (!existing.available || existing.id) {
+                setRecovery(existing);
+                throw Error("recovery");
+            }
+            const id = preparationIntent.current || newManualIntent();
+            preparationIntent.current = id;
+            const order = manualOrderPayload({ customer, address, destination, carrier: selectedCarrier, payment, lines });
+            const { data } = await api.post(BASE + "/prepare", { intent_id: id, order }, { ...config, timeout: 125000 });
+            if (!verifiedManualQuote(data, id)) throw Error("quote");
+            if (!config.signal.aborted) { setPrepared(data); setApproved(false); }
+        });
+    }
+
+    function confirmOrder() {
+        if (!canPrepare || !prepared || !approved) return;
+        return run(async config => {
+            // Keep ONLY the opaque attempt identifier, not customer data,
+            // address, quote or checkout URL. Survives a lost HTTP response
+            // and reload so the user can inspect the same dispatch.
+            const current = recoverySnapshot(recoveryKey);
+            if (!current.available || (current.id && current.id !== prepared.intent_id)) {
+                setRecovery(current);
+                throw Error("another attempt");
+            }
+            localStorage.setItem(recoveryKey, prepared.intent_id);
+            if (localStorage.getItem(recoveryKey) !== prepared.intent_id) throw Error("recovery storage");
+            setRecovery({ id: prepared.intent_id, available: true });
+            setDispatch({ state: "sending" });
+            const { data } = await api.post(BASE + "/confirm", {
+                intent_id: prepared.intent_id, quote_ref: prepared.quote_ref,
+                quote_digest: prepared.quote_digest, quote_version: prepared.quote_version,
+                authorize_unpaid_creation: true,
+            }, { ...config, timeout: 65000 });
+            if (!config.signal.aborted) setDispatch(data);
+        }, "نتيجة الحفظ غير مؤكدة. استخدم التحقق من نفس المحاولة، ولا تنشئ طلبًا ثانيًا.");
+    }
+
+    function refreshDispatch() {
+        if (!recovery.id) return;
+        return run(async config => {
+            setPaymentLink(null);
+            const { data } = await api.get(BASE + "/intent/" + encodeURIComponent(recovery.id), config);
+            if (!config.signal.aborted) setDispatch(data);
+        }, "لم تظهر نتيجة مؤكدة للمحاولة. لا تعاود إنشاء الطلب قبل التحقق.");
+    }
+
+    function readPaymentLink() {
+        if (!recovery.id || !knownCreated(dispatch)) return;
+        return run(async config => {
+            setPaymentLink(null);
+            const { data } = await api.get(BASE + "/intent/" + encodeURIComponent(recovery.id) + "/checkout", { ...config, timeout: 65000 });
+            if (config.signal.aborted) return;
+            if (verifiedCheckout(data, dispatch)) setPaymentLink(data);
+            else setError("لم يصل الإجمالي ورابط الدفع الموثوقان من مزامنة سلة بعد. لا يلزم إنشاء طلب جديد.");
+        }, "تعذر قراءة الإجمالي ورابط الدفع من الطلب نفسه. أعد التحقق فقط.");
+    }
+
+    function finishCreated() {
+        if (!knownCreated(dispatch)) return;
+        try {
+            if (localStorage.getItem(recoveryKey) !== recovery.id) throw Error("recovery changed");
+            localStorage.removeItem(recoveryKey);
+            onClose();
+        } catch {
+            setError("تعذر إنهاء سجل المحاولة على هذا المتصفح.");
+        }
+    }
+
+    if (recovery.id) return (
+        <section dir="rtl" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" data-testid="manual-order-recovery">
+            <header className="flex flex-wrap items-center justify-between gap-3">
+                <div><h1 className="text-2xl font-extrabold">متابعة إنشاء الطلب</h1><p className="text-sm text-slate-600">هذه متابعة للمحاولة نفسها، وليست إنشاء طلب آخر.</p></div>
+                <button type="button" className={SECONDARY} onClick={onClose}>إغلاق</button>
+            </header>
+            {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+            <div className="rounded-xl border p-4 text-sm space-y-2">
+                <p><b>معرّف المحاولة:</b> <bdi className="break-all">{recovery.id}</bdi></p>
+                {knownCreated(dispatch) ? <>
+                    <p className="font-bold text-teal-800">أُنشئ الطلب في سلة — لم يُسجل دفع.</p>
+                    <p>معرّف سلة: <bdi>{dispatch.salla_order_id}</bdi></p>
+                    {dispatch.reference_id && <p>رقم الطلب: <bdi>{dispatch.reference_id}</bdi></p>}
+                </> : <p className="text-amber-800">لم تتأكد نتيجة الإنشاء بعد. لا تنشئ طلبًا جديدًا بدل هذه المحاولة.</p>}
+            </div>
+            {paymentLink && <div className="rounded-xl border border-teal-200 p-4" data-testid="manual-checkout-ready">
+                <b>الإجمالي الفعلي من سلة: {paymentLink.total_sar} ر.س</b>
+                <a href={paymentLink.checkout_url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-teal-800 underline">فتح رابط الدفع الصادر من سلة</a>
+                <p className="text-sm text-slate-600">الرابط للطلب نفسه؛ لم يُرسل للعميل تلقائيًا.</p>
+            </div>}
+            <div className="flex flex-wrap gap-2">
+                <button type="button" className={SECONDARY} disabled={busy} onClick={refreshDispatch}>التحقق من حالة المحاولة</button>
+                <button type="button" className={BUTTON} disabled={busy || !knownCreated(dispatch)} onClick={readPaymentLink}>قراءة الإجمالي ورابط الدفع</button>
+                <button type="button" className={SECONDARY} disabled={busy || !knownCreated(dispatch)} onClick={finishCreated}>إنهاء والعودة للطلبات</button>
+            </div>
+        </section>
+    );
+
     return (
         <section dir="rtl" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" data-testid="manual-order-draft">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
-                <div><h1 className="text-2xl font-extrabold">إضافة طلب</h1><p className="mt-1 text-sm text-slate-600">معاينة آمنة للمالك — لا ترسل طلبًا إلى سلة في هذه المرحلة.</p></div>
+                <div><h1 className="text-2xl font-extrabold">إضافة طلب</h1><p className="mt-1 text-sm text-slate-600">معاينة آمنة للمالك — لا ترسل طلبًا إلى سلة دون تفعيل الإنشاء وتأكيده.</p></div>
                 <button type="button" className={SECONDARY} onClick={onClose}>إغلاق المسودة</button>
             </header>
             <ol className="my-5 grid gap-2 sm:grid-cols-5">
@@ -335,11 +543,11 @@ export default function ManualOrderDraft({ onClose }) {
             <fieldset disabled={busy} className="min-w-0 space-y-4">
                 {step === 0 && <>
                     <h2 className="text-lg font-bold">العميل والمستلم</h2>
-                    <p className="text-sm text-slate-600">البيانات هنا مسودة في الذاكرة فقط؛ لن تُحفظ أو تُرسل إلى سلة.</p>
+                    <p className="text-sm text-slate-600">تبقى البيانات هنا في المسودة حتى تجهيز الطلب المؤكد؛ لا تُحفظ بيانات العميل في المتصفح.</p>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <Field label="اسم العميل" value={customer.name} onChange={v => updateCustomer("name", v)} />
                         <Field label="جوال العميل" type="tel" maxLength={25} value={customer.mobile} onChange={v => updateCustomer("mobile", v)} />
-                        <Field label="البريد الإلكتروني (عند الحاجة)" type="email" maxLength={254} value={customer.email} onChange={v => updateCustomer("email", v)} />
+                        <Field label="البريد الإلكتروني (مطلوب للعميل الجديد عند الإنشاء)" type="email" maxLength={254} value={customer.email} onChange={v => updateCustomer("email", v)} />
                         <Field label="اسم المستلم إذا كان مختلفًا" value={customer.receiverName} onChange={v => updateCustomer("receiverName", v)} />
                         <Field label="جوال المستلم إذا كان مختلفًا" type="tel" maxLength={25} value={customer.receiverMobile} onChange={v => updateCustomer("receiverMobile", v)} />
                     </div>
@@ -380,7 +588,7 @@ export default function ManualOrderDraft({ onClose }) {
                     </div>
                     {countryChoice?.code === "SA" && <details className="rounded-lg border p-3 text-sm">
                         <summary className="cursor-pointer font-bold">إحداثيات العنوان الوطني (استكمال لاحق)</summary>
-                        <p className="my-2 text-slate-600">لا يلزم فتح خريطة. أدخل الإحداثيات الحقيقية فقط إذا كانت متوفرة من العنوان. لا نحدد الموقع تلقائيًا ولا نرسلها إلى سلة من هذه المسودة.</p>
+                        <p className="my-2 text-slate-600">لا يلزم فتح خريطة. أدخل الإحداثيات الحقيقية فقط إذا كانت متوفرة من العنوان. لا نحدد الموقع تلقائيًا. تُستخدم البيانات الحقيقية فقط عند تجهيز الطلب.</p>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <Field label="خط العرض" inputMode="decimal" maxLength={24} value={address.geo_lat} onChange={v => updateAddress("geo_lat", v)} />
                             <Field label="خط الطول" inputMode="decimal" maxLength={24} value={address.geo_lng} onChange={v => updateAddress("geo_lng", v)} />
@@ -450,8 +658,20 @@ export default function ManualOrderDraft({ onClose }) {
                         {missingAddressFields.length ? <p className="mt-1 text-amber-800">يحتاج استكمال: {missingAddressFields.join("، ")}</p> :
                             <p className="mt-1 text-slate-600">الحقول الأولية مكتملة حسب نموذج ميزان؛ لم تعتمد سلة العنوان النهائي.</p>}
                     </div>
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل إلى حين اعتماد العنوان والناقل وطريقة الدفع ومسار موافقة العميل. يُقرأ الإجمالي الفعلي من طلب سلة بعد إنشائه، قبل مشاركة رابط الدفع.</div>
-                    <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
+                    {!creationEnabled ? <>
+                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل في بيئة المعاينة. تُحدد سلة الإجمالي الفعلي بعد إنشاء الطلب.</div>
+                        <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
+                    </> : <>
+                        <p className="text-sm text-slate-600">سيُنشأ طلب غير مدفوع. سلة تحتسب تكلفة الشحن والإجمالي؛ لا تحصيل مالي من ميزان.</p>
+                        {!canPrepare && <p className="text-sm text-amber-800">أكمل البريد الإلكتروني الحقيقي، العنوان، شركة الشحن وطريقة الدفع. يلزم توفر سجل استعادة المحاولة على هذا المتصفح.</p>}
+                        {!prepared ? <button type="button" className={BUTTON} disabled={!canPrepare} onClick={prepareOrder}>تجهيز الطلب للإنشاء</button> :
+                            <div className="space-y-3 rounded-xl border p-4">
+                                <p className="font-bold text-teal-800">اعتمد الخادم اختيارات المسودة. الإجمالي ليس محددًا حتى تنشئ سلة الطلب.</p>
+                                <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} />
+                                    أؤكد بصفتي مالك المتجر إنشاء هذا الطلب غير المدفوع بهذه البيانات. سيُعرض المبلغ الفعلي ورابط سلة بعد الإنشاء.</label>
+                                <button type="button" className={BUTTON} disabled={!approved || !canPrepare} onClick={confirmOrder}>حفظ وإنشاء الطلب في سلة</button>
+                            </div>}
+                    </>}
                 </>}
                 {step > 0 && <button type="button" className={SECONDARY + " mr-2"} onClick={back}>السابق</button>}
             </fieldset>

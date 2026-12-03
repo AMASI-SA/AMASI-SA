@@ -309,7 +309,7 @@ export default function OrdersV2() {
     function submitSearch(event) { event.preventDefault(); searchCombined({ ...filters, q: searchDraft, status_exact: activeStatus || "" }); }
     async function clearSearch() { setSearchDraft(""); await reload(); }
 
-    if (canDraft && manualDraftOpen) return <ManualOrderDraft onClose={() => setManualDraftOpen(false)} />;
+    if (canDraft && manualDraftOpen) return <ManualOrderDraft key={user.id} ownerId={user.id} onClose={() => setManualDraftOpen(false)} />;
 
     return (
         <div className="space-y-5" dir="rtl" data-testid="orders-v2-page">

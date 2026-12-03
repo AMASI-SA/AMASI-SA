@@ -1,6 +1,6 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, visibleOption } from "./ManualOrderDraft";
+import ManualOrderDraft, { manualCartPayload, manualAddressMissingFields, manualRecoveryKey, visibleOption } from "./ManualOrderDraft";
 import api from "../lib/api";
 
 jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn() } }));
@@ -43,11 +43,13 @@ test("manual wizard starts with local customer fields, five steps and no create 
 });
 
 
-test.each([true, false])("five-step wizard only selects carrier identity and never creates an order (carrier available: %s)", async (available) => {
+test.each([[true, false], [false, false], [true, true]])("five-step wizard carrier available: %s, owner creation pilot: %s", async (available, pilot) => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
     const base = "/orders-v2/assisted-salla/manual-draft";
+    const recoveryKey = manualRecoveryKey("synthetic-owner");
+    localStorage.removeItem(recoveryKey);
     const selection = { country_code: "SA", country_id: 1, city_id: 2, district_id: 3 };
     const destination = { receiver_country_code: "SA", country_id: 1, city_id: 2, district_id: 3 };
     const product = {
@@ -63,6 +65,14 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
         ],
     };
     api.get.mockReset().mockImplementation(async (path, config) => {
+        if (path === base + "/creation-capability") return { data: { manual_creation_enabled: pilot, online_only: true, pricing_mode: "salla_post_create" } };
+        if (path.startsWith(base + "/intent/") && path.endsWith("/checkout")) return { data: {
+            state: "ready", amount_verified: true, salla_order_id: 90001, reference_id: 80001,
+            total_sar: "220.00", checkout_url: "https://checkout.salla.sa/pay/synthetic",
+        } };
+        if (path.startsWith(base + "/intent/")) return { data: {
+            state: "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_verified: false,
+        } };
         if (path === base + "/countries") return { data: { source: "salla_metadata", items: [
             { id: 1, code: "SA", name: "السعودية" }, { id: 4, code: "QA", name: "قطر" },
         ] } };
@@ -81,7 +91,15 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
         if (path === base + "/product") return { data: product };
         throw Error("unexpected read");
     });
-    api.post.mockReset().mockImplementation(async (path) => {
+    api.post.mockReset().mockImplementation(async (path, body) => {
+        if (path === base + "/prepare" && pilot) return { data: {
+            state: "ready_for_owner_confirmation", intent_id: body.intent_id,
+            quote_ref: "quote." + "a".repeat(32), quote_digest: "b".repeat(64), quote_version: 1,
+            pricing_mode: "salla_post_create", verified_total_sar: null, checkout_url: null,
+        } };
+        if (path === base + "/confirm" && pilot) return { data: {
+            state: "created_amount_unverified", salla_order_id: 90001, reference_id: 80001, amount_confirmed: false,
+        } };
         if (path === base + "/destination") return { data: { destination, destination_verified: true, order_created: false, full_address_verified: false } };
         if (path === base + "/checkout-options") return { data: { destination,
             shipping_companies: available ? [{ shipping_company_id: 6002, name: "سمسا", source: "salla_destination_carrier_options" }] : [],
@@ -113,9 +131,10 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
         });
     };
     try {
-        await act(async () => root.render(<ManualOrderDraft onClose={jest.fn()} />));
+        await act(async () => root.render(<ManualOrderDraft ownerId={pilot ? "synthetic-owner" : undefined} onClose={jest.fn()} />));
         await fill("اسم العميل", "عميل تجريبي");
         await fill("جوال العميل", "0500000000");
+        if (pilot) await fill("البريد الإلكتروني", "buyer@example.invalid");
         await click("التالي: عنوان التوصيل");
         expect(control("المدينة").disabled).toBe(true);
         await fill("الدولة", "1");
@@ -136,6 +155,14 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
         await fill("الحي", "3");
         await fill("الشارع", "شارع تجريبي");
         await fill("الرمز البريدي", "12345");
+        if (pilot) {
+            await fill("رقم الشارع", "12");
+            await fill("العنوان الوطني المختصر", "ABCD1234");
+            await fill("رقم المبنى", "1234");
+            await fill("الرقم الإضافي", "4321");
+            await fill("خط العرض", "24.7");
+            await fill("خط الطول", "46.7");
+        }
         await click("تحقق من المدينة وتابع");
         await click("جلب خيارات الشحن والدفع");
         expect(host.textContent).toContain("اختر الشركة فقط؛ تكلفة الشحن النهائية من سلة");
@@ -166,8 +193,13 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
         expect(host.textContent).toContain(available ? "شركة الشحن: سمسا — التكلفة تحددها سلة" : "شركة الشحن غير مختارة");
         expect(host.textContent).toContain("حي تجريبي");
         expect(host.textContent).toContain("الشارع: شارع تجريبي");
-        expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("إحداثيات العنوان الحقيقي");
-        expect(host.querySelector("[data-testid='manual-order-save-disabled']").disabled).toBe(true);
+        if (pilot) {
+            expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("الحقول الأولية مكتملة");
+            expect(button("تجهيز الطلب للإنشاء").disabled).toBe(false);
+        } else {
+            expect(host.querySelector("[data-testid='manual-address-completeness']").textContent).toContain("إحداثيات العنوان الحقيقي");
+            expect(host.querySelector("[data-testid='manual-order-save-disabled']").disabled).toBe(true);
+        }
         expect(api.post.mock.calls.map(([path, body]) => [path, body])).toEqual([
             [base + "/destination", selection],
             [base + "/checkout-options", { ...selection, postal_code: "12345" }],
@@ -176,11 +208,63 @@ test.each([true, false])("five-step wizard only selects carrier identity and nev
             ] }] }],
         ]);
 
-        await click("السابق");
-        expect(host.querySelector("[data-testid='manual-order-save-disabled']")).toBeNull();
-        expect(control("الاسم المطبوع").value).toBe("نورة");
+        if (pilot) {
+            await click("تجهيز الطلب للإنشاء");
+            const sentPrepare = api.post.mock.calls.find(([path]) => path === base + "/prepare")[1];
+            expect(sentPrepare.intent_id).toMatch(/^manual-[0-9a-f]{32}$/);
+            expect(sentPrepare.order.courier_id).toBe(6002);
+            expect(sentPrepare.order.ship_to.geo_coordinates).toEqual({ lat: 24.7, lng: 46.7 });
+            expect(sentPrepare.order.products[0].options[2]).toEqual({ id: 30, value: ["نورة"] });
+            expect(sentPrepare.order.shipping_price).toBeUndefined();
+            expect(button("حفظ وإنشاء الطلب في سلة").disabled).toBe(true);
+            expect(api.post.mock.calls.filter(([path]) => path === base + "/confirm")).toHaveLength(0);
+            await act(async () => host.querySelector("input[type=checkbox]").click());
+            await click("حفظ وإنشاء الطلب في سلة");
+            expect(host.querySelector("[data-testid='manual-order-recovery']")).not.toBeNull();
+            expect(localStorage.getItem(recoveryKey)).toBe(sentPrepare.intent_id);
+            const confirmed = api.post.mock.calls.filter(([path]) => path === base + "/confirm");
+            expect(confirmed).toHaveLength(1);
+            expect(confirmed[0][1]).toEqual({
+                intent_id: sentPrepare.intent_id, quote_ref: "quote." + "a".repeat(32),
+                quote_digest: "b".repeat(64), quote_version: 1, authorize_unpaid_creation: true,
+            });
+            await click("قراءة الإجمالي ورابط الدفع");
+            expect(host.querySelector("[data-testid='manual-checkout-ready']").textContent).toContain("220.00");
+            expect(host.querySelector("[data-testid='manual-checkout-ready'] a").getAttribute("href")).toBe("https://checkout.salla.sa/pay/synthetic");
+            await click("التحقق من حالة المحاولة");
+            expect(api.post.mock.calls.filter(([path]) => path === base + "/confirm")).toHaveLength(1);
+        } else {
+            await click("السابق");
+            expect(host.querySelector("[data-testid='manual-order-save-disabled']")).toBeNull();
+            expect(control("الاسم المطبوع").value).toBe("نورة");
+        }
     } finally {
         await act(async () => root.unmount());
+        localStorage.removeItem(recoveryKey);
         host.remove();
+    }
+});
+
+
+test("a stored attempt ID resumes recovery instead of opening a new order", async () => {
+    const key = manualRecoveryKey("synthetic-owner");
+    const id = "manual-" + "e".repeat(32);
+    localStorage.setItem(key, id);
+    const host = document.createElement("div");
+    const root = createRoot(host);
+    try {
+        api.get.mockReset().mockResolvedValue({ data: { state: "unknown", needs_reconciliation: true } });
+        api.post.mockReset();
+        await act(async () => root.render(<ManualOrderDraft ownerId="synthetic-owner" onClose={jest.fn()} />));
+        expect(host.querySelector("[data-testid='manual-order-recovery']")).not.toBeNull();
+        expect(host.querySelector("[data-testid='manual-order-draft']")).toBeNull();
+        await act(async () => Array.from(host.querySelectorAll("button")).find(b => b.textContent.includes("التحقق من حالة المحاولة")).click());
+        expect(api.get.mock.calls[0][0]).toBe("/orders-v2/assisted-salla/manual-draft/intent/" + id);
+        expect(api.post).not.toHaveBeenCalled();
+        expect(Array.from(host.querySelectorAll("button")).find(b => b.textContent.includes("إنهاء والعودة")).disabled).toBe(true);
+        expect(localStorage.getItem(key)).toBe(id);
+    } finally {
+        await act(async () => root.unmount());
+        localStorage.removeItem(key);
     }
 });
