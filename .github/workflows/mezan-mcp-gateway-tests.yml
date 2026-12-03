@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - "backend/mezan_mcp/**"
+      - "backend/operational_finance_read_model.py"
+      - "backend/background_worker_runtime.py"
       - "backend/tests/test_mezan_mcp*.py"
       - "backend/integrations_control_center/google_ads_workspace.py"
       - "backend/server.py"
@@ -16,8 +18,11 @@ on:
       - main
       - "agent/mezan-mcp-gateway"
       - "codex/google-mcp-*"
+      - "codex/finance-mcp-*"
     paths:
       - "backend/mezan_mcp/**"
+      - "backend/operational_finance_read_model.py"
+      - "backend/background_worker_runtime.py"
       - "backend/tests/test_mezan_mcp*.py"
       - "backend/integrations_control_center/google_ads_workspace.py"
       - "backend/server.py"
@@ -87,6 +92,7 @@ jobs:
           python-multipart==0.0.32 cryptography==50.0.2
           PyJWT==2.15.1 bcrypt==4.1.3 python-dotenv==1.2.4
           pillow==12.3.0 openai==1.99.9
+          openpyxl==3.1.5
           pytest==9.1.1 pytest-asyncio==1.4.0 mongomock-motor==0.0.36
       - name: Test MCP through native Google services with isolated provider transport
         env:
@@ -96,6 +102,8 @@ jobs:
           python -m pytest --noconftest -q
           backend/tests/test_mezan_mcp_google_ads.py
           backend/tests/test_mezan_mcp_google_ads_write.py
+          backend/tests/test_mezan_mcp_finance_read.py
+          backend/tests/test_mezan_mcp_finance_snapshot.py
           backend/tests/test_google_ads_management.py
           backend/tests/test_mezan_mcp_gateway.py
           backend/tests/test_inherited_security_mcp.py

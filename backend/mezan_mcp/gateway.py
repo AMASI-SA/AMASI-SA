@@ -21,7 +21,7 @@ from .security import (
     sanitize_output,
 )
 from .services import MezanReadOnlyTools, invoke_tool
-from . import google_ads, google_ads_write
+from . import google_ads, google_ads_write, finance_read
 
 
 MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -163,8 +163,10 @@ def _jsonrpc_error(
     )
 
 
-def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False, google_result: bool = False) -> dict[str, Any]:
-    safe = google_ads.safe_output(payload) if google_result else sanitize_output(payload)
+def _tool_result(payload: Mapping[str, Any], *, is_error: bool = False, google_result: bool = False, finance_result: bool = False) -> dict[str, Any]:
+    # Finance is already explicitly projected and size-bounded before its final
+    # revision fence. The diagnostic sanitizer would clip its ledger silently.
+    safe = payload if finance_result else google_ads.safe_output(payload) if google_result else sanitize_output(payload)
     return {
         "content": [{"type": "text", "text": json.dumps(safe, ensure_ascii=False, default=str)}],
         "structuredContent": safe,
@@ -196,7 +198,7 @@ def _authentication_tool_result() -> dict[str, Any]:
 
 
 def tool_descriptors():
-    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool)]
+    return [*TOOL_DESCRIPTORS, *google_ads.descriptors(_tool), *google_ads_write.descriptors(_tool), *finance_read.descriptors(_tool)]
 
 
 def _validate_tool_arguments(name: str, arguments: Mapping[str, Any]) -> None:
@@ -376,17 +378,24 @@ def make_mezan_mcp_router(
 
         outcome = "ok"
         try:
-            if tool_name in google_ads_write.NAMES:
+            if tool_name in finance_read.NAMES:
+                payload = await finance_read.invoke(raw_db, tool_name, principal, arguments)
+            elif tool_name in google_ads_write.NAMES:
                 payload = await google_ads_write.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
             elif tool_name.startswith("mezan_google_ads_"):
                 payload = await google_ads.invoke(raw_db, tool_name, principal, arguments, client_factory=google_client_factory)
             else:
                 payload = await invoke_tool(tools, tool_name, principal.tenant_id, arguments)
-            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"))
+            result = _tool_result(payload, google_result=tool_name.startswith("mezan_google_ads_"), finance_result=tool_name in finance_read.NAMES)
         except HTTPException as exc:
             outcome = "rejected"
             code = exc.detail.get("code") if isinstance(exc.detail, dict) else None
-            safe_code = code if tool_name.startswith("mezan_google_ads_") and isinstance(code, str) and re.fullmatch(r"google_ads_[a-z_]+", code) else "The read-only diagnostic tool failed"
+            safe_code = "The read-only diagnostic tool failed"
+            if isinstance(code, str):
+                if tool_name.startswith("mezan_google_ads_") and re.fullmatch(r"google_ads_[a-z_]+", code):
+                    safe_code = code
+                elif tool_name in finance_read.NAMES and re.fullmatch(r"finance_mcp_[a-z_]+|operational_audit_archive_invalid", code):
+                    safe_code = code
             result = _tool_result({"error": safe_code}, is_error=True)
         except (KeyError, ValueError, LookupError):
             outcome = "rejected"

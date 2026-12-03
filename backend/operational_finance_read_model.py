@@ -1,0 +1,392 @@
+"""Disposable ready balances derived AFTER committed operational revisions.
+
+Only this collection may be written. Polling observes committed state rather
+than changing or delaying any financial writer. MCP never queues/builds here.
+The runner lives in the existing background process, not the web request loop.
+"""
+from __future__ import annotations
+
+import asyncio
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+import re
+import time
+import uuid
+
+from fastapi import HTTPException
+
+COLLECTION = "operational_finance_read_models_v1"
+SCHEMA = "operational-ready-balances-v1"
+POLL_SECONDS = 15
+MIN_BUILD_INTERVAL_SECONDS = 60
+LEASE_SECONDS = 45
+MAX_DOCUMENT_BYTES = 8 * 1024 * 1024
+MAX_PARTIES = 20000
+MIN_FREE_MEMORY_BYTES = 256 * 1024 * 1024
+MAX_RSS_GROWTH_BYTES = 128 * 1024 * 1024
+MAX_BUILD_CPU_SECONDS = 3
+PARTY_NUMBERS = frozenset("opening expected_receivable expected_payable confirmed_receivable confirmed_payable settled actual outstanding_receivable outstanding_payable custody_funded custody_spent custody_returned custody_remaining custody_adjustments expense_paid owner_withdrawals ad_wallet_spent ad_wallet_balance ad_payable customer_refunds_manual_debited known_outstanding_receivable known_outstanding_payable confirmed_orders delivered_orders paid_orders pending_orders".split())
+SUMMARY_NUMBERS = frozenset("actual_liquidity receivable payable expected_receivable expected_payable confirmed settled outstanding custody_remaining operating_expenses_paid owner_withdrawals".split())
+
+
+def enabled():
+    return os.environ.get("MEZAN_FINANCE_READ_MODEL_ENABLED", "").lower() == "true"
+
+
+def configured_identity():
+    """Internal service identity from the approved deployment mapping only.
+
+    This is not JWT authentication or a caller-supplied owner. The ordinary
+    finance authorization revalidates the complete mapping and live owner.
+    """
+    from mezan_mcp.security import Principal
+    from mezan_mcp import finance_read as reads
+    raw = os.environ.get("MEZAN_MCP_FINANCE_OWNER_BINDING", "")
+    try:
+        if not raw or len(raw) > 4096:
+            raise ValueError()
+        binding = json.loads(raw)
+        return Principal(binding["subject"], binding["tenant_id"], frozenset({
+            os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), reads.SCOPE}))
+    except (TypeError, ValueError, KeyError):
+        reads.fail("owner_binding_required", 403)
+
+
+def build_snapshot(state, owner):
+    """Reuse the native pure report; never reconcile/refresh its source state."""
+    from bson import BSON
+    from mezan_mcp.finance_projection import alias, numeric, ENUM_VALUES
+    from mezan_mcp.finance_read import fail
+    from operational_balance_completeness import annotate_report_coverage
+    from operational_balance_service import report
+    from operational_financial_position_state import _report_state
+    from operational_financial_activity_runtime import preparation_checkpoint
+
+    if state.get("status") != "active":
+        fail("source_not_active")
+    # logical_state already verified the complete history. Reuse the native
+    # report-only view so report() does not duplicate audit/idempotency history.
+    result = annotate_report_coverage(report(_report_state(state, owner), provider_balances_sar=True,
+                                            provider_balances_net=True, ad_balances_sar=True))
+    parties = result.get("parties", [])
+    if len(parties) > MAX_PARTIES:
+        fail("snapshot_capacity", 503)
+    exported = []
+    for party in parties:
+        preparation_checkpoint()
+        kind, currency = party.get("party_type"), party.get("currency")
+        if kind not in ENUM_VALUES or not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
+            fail("snapshot_schema_incomplete", 503)
+        row = {"party_type": kind, "party_id_ref": alias(owner, party["party_id"]), "currency": currency}
+        for field in PARTY_NUMBERS & party.keys():
+            value = party[field]
+            if value is not None and numeric(value) is None:
+                fail("snapshot_schema_incomplete", 503)
+            row[field] = numeric(value) if value is not None else None
+        row["data_complete"] = party.get("complete") if type(party.get("complete")) is bool else None
+        exported.append(row)
+    summaries = []
+    for currency, values in sorted(result.get("known_summaries", result["summaries"]).items()):
+        if not re.fullmatch(r"[A-Z]{3}", currency):
+            fail("snapshot_schema_incomplete", 503)
+        row = {"currency": currency}
+        for field in SUMMARY_NUMBERS & values.keys():
+            value = values[field]
+            if value is not None and numeric(value) is None:
+                fail("snapshot_schema_incomplete", 503)
+            row[field] = numeric(value) if value is not None else None
+        summaries.append(row)
+    stamp = result.get("as_of")
+    if stamp is not None:
+        try:
+            stamp = datetime.fromisoformat(str(stamp).replace("Z", "+00:00")).isoformat()
+        except ValueError:
+            fail("snapshot_schema_incomplete", 503)
+    # Complete means complete as of SAVED evidence, never a provider-live claim.
+    issues = result.get("issues", [])
+    payload = {"source_as_of": stamp, "data_complete": bool(stamp) and not issues
+               and all(p.get("complete") is not False for p in parties),
+               "source_issue_count": len(issues), "parties": exported, "summaries": summaries,
+               "counts": {"parties": len(exported), "summaries": len(summaries)},
+               "basis": "native_report_of_committed_saved_state",
+               "inventory_included": False}
+    if len(BSON.encode(payload)) > MAX_DOCUMENT_BYTES:
+        fail("snapshot_capacity", 503)
+    payload["content_sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=True,
+                                                         allow_nan=False).encode()).hexdigest()
+    return payload
+
+
+def live_claim(owner, token):
+    return {"_id": owner, "owner_id": owner, "build_token": token,
+            "$expr": {"$gt": ["$lease_until", "$$NOW"]}}
+
+
+async def claim(db, owner, revision, token):
+    from pymongo import ReturnDocument
+    from pymongo.errors import DuplicateKeyError
+    query = {"_id": owner, "owner_id": owner}
+    eligible = {"$and": [
+        {"$lte": [{"$ifNull": ["$lease_until", "$$NOW"]}, "$$NOW"]},
+        {"$lte": [{"$ifNull": ["$retry_after", "$$NOW"]}, "$$NOW"]}]}
+    try:
+        row = await db[COLLECTION].find_one_and_update(query, [{"$replaceWith": {"$cond": [eligible, {"$mergeObjects": ["$$ROOT", {
+            "owner_id": {"$literal": owner}, "build_token": {"$literal": token},
+            "lease_until": {"$add": ["$$NOW", LEASE_SECONDS * 1000]},
+            "attempted_revision": revision, "update_state": "building",
+            "attempted_at": "$$NOW", "last_error_code": None,
+            "retry_after": {"$add": ["$$NOW", MIN_BUILD_INTERVAL_SECONDS * 1000]},
+        }]}, "$$ROOT"]}}], upsert=True, return_document=ReturnDocument.AFTER, projection={"_id": 1, "build_token": 1})
+        return row is not None and row.get("build_token") == token
+    except DuplicateKeyError:
+        return False
+
+
+def resource_sample():
+    """Optional copy work defers at WARNING, before normal heavy-work refusal."""
+    from mezan_mcp.finance_read import fail
+    from resource_governor import governor
+    decision, sample = governor.peek()
+    if sample.max_bytes is None or sample.current_bytes is None:
+        fail("resource_budget_unavailable", 503)
+    if decision != "normal" or sample.max_bytes - sample.current_bytes < MIN_FREE_MEMORY_BYTES:
+        fail("resource_pressure", 503)
+    return sample.process_rss_bytes or 0
+
+
+async def limited_build(operation):
+    """Cooperative budget, with joined cancellation of decoder/report threads."""
+    from mezan_mcp.finance_read import fail
+    from operational_financial_activity_runtime import join_task
+    baseline = resource_sample()
+    started, cpu = time.monotonic(), time.process_time()
+    peak = baseline
+    task = asyncio.create_task(operation())
+    try:
+        while not task.done():
+            await asyncio.wait({task}, timeout=.25)
+            peak = max(peak, resource_sample())
+            if peak - baseline > MAX_RSS_GROWTH_BYTES:
+                fail("resource_pressure", 503)
+            if time.process_time() - cpu > MAX_BUILD_CPU_SECONDS:
+                fail("cpu_budget_exceeded", 503)
+        result = task.result()
+        return result, {"build_duration_ms": round((time.monotonic() - started) * 1000),
+                        "build_cpu_ms": round((time.process_time() - cpu) * 1000),
+                        "sampled_peak_rss_growth_bytes": max(0, peak - baseline)}
+    finally:
+        if not task.done():
+            task.cancel()
+            try:
+                await join_task(task)
+            except (asyncio.CancelledError, Exception):
+                pass
+
+
+async def build_once(db):
+    """One background attempt. Original financial failures are never affected."""
+    from mezan_mcp import finance_read as reads
+    from operational_financial_activity_runtime import prepare_in_thread
+    import pymongo
+    if not enabled():
+        return "disabled"
+    identity = configured_identity()
+    deadline = time.monotonic() + reads.MAX_SECONDS
+    owner = await reads.authorize(db, identity, deadline=deadline)
+    release = reads.release_identity()
+    source = await reads.bounded_read(db[reads.STATES], {"_id": owner, "owner_id": owner},
+                                     {"revision": 1}, deadline=deadline)
+    if source is None:
+        return "source_missing"
+    revision = source.get("revision")
+    if type(revision) is not int or revision < 0:
+        reads.fail("state_invalid", 503)
+    previous = await reads.bounded_read(db[COLLECTION], {"_id": owner, "owner_id": owner},
+        {"ready_revision": 1, "producer_release_id": 1, "schema": 1}, deadline=deadline)
+    if previous and previous.get("ready_revision") == revision and previous.get("schema") == SCHEMA and previous.get("producer_release_id") == release["release_id"]:
+        return "current"
+    token = uuid.uuid4().hex
+    with pymongo.timeout(5):
+        if not await claim(db, owner, revision, token):
+            return "busy"
+    try:
+        async def prepare():
+            async with reads.consistent_state(db, identity, revision) as (state, checked_owner, checked_release):
+                snapshot = await prepare_in_thread(build_snapshot, state, checked_owner)
+            return snapshot, checked_release
+        (snapshot, checked_release), metrics = await limited_build(prepare)
+        # The final source/identity fence completed. A later source revision is
+        # allowed to commit; MCP will mark this tagged copy stale immediately.
+        if not enabled():
+            reads.fail("snapshot_disabled", 403)
+        await reads.authorize(db, identity, deadline=time.monotonic() + 5)
+        with pymongo.timeout(5):
+            changed = await db[COLLECTION].update_one(live_claim(owner, token), [{"$set": {
+                "schema": SCHEMA, "snapshot": {"$literal": snapshot},
+                "ready_revision": revision, "producer_release_id": checked_release["release_id"],
+                "producer_source_sha": checked_release["source_git_sha"],
+                "updated_at": "$$NOW", "update_state": "ready", "last_error_code": None,
+                "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
+            }}, {"$unset": "build_token"}])
+        return "updated" if changed.matched_count == 1 else "claim_lost"
+    except Exception as exc:
+        code = exc.detail.get("code") if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None
+        if not isinstance(code, str) or not re.fullmatch(r"finance_mcp_[a-z_]+|operational_audit_archive_invalid", code):
+            code = "finance_mcp_snapshot_build_failed"
+        deferred = code in {"finance_mcp_resource_pressure", "finance_mcp_resource_budget_unavailable", "finance_mcp_cpu_budget_exceeded"}
+        with pymongo.timeout(5):
+            await db[COLLECTION].update_one(live_claim(owner, token), [{"$set": {
+                "update_state": "deferred" if deferred else "failed", "last_error_code": {"$literal": code},
+                "failed_at": "$$NOW", "lease_until": "$$NOW",
+            }}, {"$unset": "build_token"}])
+        return "deferred" if deferred else "failed"
+
+
+async def run(db):
+    """Polling repairs missed notifications/restarts and cannot observe drafts.
+
+    No hook is added to financial commit paths: a source write never waits for,
+    or fails because of, this derived copy. All replicas share only a copy-build
+    claim; they never acquire the operational financial refresh lease.
+    """
+    while True:
+        if enabled():
+            try:
+                async with asyncio.timeout(30):
+                    await build_once(db)
+            except (Exception, TimeoutError):
+                pass  # Failure detail, if admitted, belongs only to the copy.
+        await asyncio.sleep(POLL_SECONDS)
+
+
+def start(db):
+    from background_worker_process import is_worker_process
+    if enabled() and is_worker_process():
+        return asyncio.create_task(run(db), name="operational-ready-balances")
+    return None
+
+
+def validate_page(rows, section):
+    from mezan_mcp.finance_projection import ENUM_VALUES, numeric
+    from mezan_mcp.finance_read import fail
+    for row in rows:
+        fields = (PARTY_NUMBERS | {"party_type", "party_id_ref", "currency", "data_complete"}
+                  if section == "parties" else SUMMARY_NUMBERS | {"currency"})
+        if not isinstance(row, dict) or set(row) - fields or not re.fullmatch(r"[A-Z]{3}", str(row.get("currency"))):
+            fail("snapshot_invalid", 503)
+        if section == "parties":
+            if (row.get("party_type") not in ENUM_VALUES
+                    or not re.fullmatch(r"ref_[a-f0-9]{64}", str(row.get("party_id_ref")))
+                    or row.get("data_complete") is not None and type(row["data_complete"]) is not bool):
+                fail("snapshot_invalid", 503)
+        for field in (PARTY_NUMBERS if section == "parties" else SUMMARY_NUMBERS) & row.keys():
+            if row[field] is not None and (not isinstance(row[field], str) or numeric(row[field]) is None):
+                fail("snapshot_invalid", 503)
+
+
+async def read_ready(db, principal, arguments):
+    """MCP-only consumer: strictly find_one, never build, enqueue or renew."""
+    from mezan_mcp import finance_read as reads
+    section = arguments.get("section", "status")
+    expected = arguments.get("expected_revision")
+    if section != "status" and expected is None:
+        reads.fail("expected_revision_required", 422)
+    offset, limit = arguments.get("offset", 0), arguments.get("limit", 25)
+    async with asyncio.timeout(reads.MAX_SECONDS):
+        deadline = time.monotonic() + reads.MAX_SECONDS
+        owner = await reads.authorize(db, principal, deadline=deadline)
+        release = reads.release_identity()
+        query = {"_id": owner, "owner_id": owner}
+        before = await reads.bounded_read(db[reads.STATES], query, {"revision": 1}, deadline=deadline)
+        if not before:
+            reads.fail("state_missing", 404)
+        revision = before.get("revision")
+        if type(revision) is not int or revision < 0:
+            reads.fail("state_invalid", 503)
+        if expected is not None and expected != revision:
+            reads.fail("revision_changed")
+        projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
+                      "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
+                      "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
+                      "lease_until": 1, "retry_after": 1,
+                      "build_metrics": 1,
+                      "snapshot.source_as_of": 1, "snapshot.data_complete": 1,
+                      "snapshot.source_issue_count": 1, "snapshot.counts": 1,
+                      "snapshot.content_sha256": 1}
+        if section != "status":
+            projection["snapshot." + section] = {"$slice": [offset, limit]}
+        row = await reads.bounded_read(db[COLLECTION], query, projection, deadline=deadline) or {}
+        saved = row.get("snapshot") or {}
+        as_of = saved.get("source_as_of")
+        if as_of is not None:
+            try:
+                as_of = datetime.fromisoformat(str(as_of).replace("Z", "+00:00")).isoformat()
+            except ValueError:
+                reads.fail("snapshot_invalid", 503)
+        current = (row.get("schema") == SCHEMA and type(row.get("ready_revision")) is int
+                   and row["ready_revision"] == revision
+                   and row.get("producer_release_id") == release["release_id"])
+        state = row.get("update_state")
+        state = state if state in {"building", "failed", "deferred"} else "pending"
+        lease = row.get("lease_until")
+        if state == "building" and isinstance(lease, datetime) and lease.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
+            state = "delayed"
+        if current:
+            if (type(saved.get("data_complete")) is not bool
+                    or type(saved.get("source_issue_count")) is not int or saved["source_issue_count"] < 0):
+                reads.fail("snapshot_invalid", 503)
+            state = "ready"
+        error = row.get("last_error_code")
+        if not isinstance(error, str) or not re.fullmatch(r"finance_mcp_[a-z_]+|operational_audit_archive_invalid", error):
+            error = None
+        if state == "delayed" and error is None:
+            error = "finance_mcp_update_lease_expired"
+        def timestamp(key):
+            value = row.get(key)
+            if not isinstance(value, datetime):
+                return None
+            return value.replace(tzinfo=timezone.utc).isoformat() if value.tzinfo is None else value.isoformat()
+        result = {"read_only": True, "source_revision": revision,
+                  "snapshot_revision": row.get("ready_revision") if type(row.get("ready_revision")) is int else None,
+                  "current_for_revision": current, "update_state": state,
+                  "automatic_updates_enabled": enabled(), "poll_interval_seconds": POLL_SECONDS,
+                  "minimum_build_interval_seconds": MIN_BUILD_INTERVAL_SECONDS,
+                  "retry_after": timestamp("retry_after"),
+                  "updated_at": timestamp("updated_at"), "attempted_at": timestamp("attempted_at"),
+                  "failed_at": timestamp("failed_at"), "last_error_code": error,
+                  "source_as_of": as_of,
+                  "data_complete": saved.get("data_complete") is True if current else None,
+                  "source_issue_count": saved.get("source_issue_count") if current else None,
+                  "release": release, "consistency": "committed_revision_checked_before_and_after",
+                  "financial_coverage_complete": False,
+                  "coverage_gaps": ["inventory_requires_its_separate_native_read_boundary"],
+                  "freshness_basis": "saved_mezan_evidence_not_live_provider_data"}
+        result["build_metrics"] = {key: value for key, value in (row.get("build_metrics") or {}).items()
+            if key in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}
+            and type(value) is int and value >= 0}
+        result["snapshot_release_id"] = row.get("producer_release_id") if re.fullmatch(r"rg5-[0-9a-f]{64}", str(row.get("producer_release_id"))) else None
+        if section != "status":
+            if not current:
+                reads.fail("snapshot_not_current")
+            total = saved.get("counts", {}).get(section)
+            rows = saved.get(section)
+            if type(total) is not int or total < 0 or not isinstance(rows, list):
+                reads.fail("snapshot_invalid", 503)
+            if offset > total or len(rows) != min(limit, total - offset):
+                reads.fail("snapshot_page_invalid", 503)
+            validate_page(rows, section)
+            if not re.fullmatch(r"[a-f0-9]{64}", str(saved.get("content_sha256"))):
+                reads.fail("snapshot_invalid", 503)
+            end = offset + len(rows)
+            result.update(section=section, records=rows, total_records=total, offset=offset,
+                          next_offset=end if end < total else None,
+                          snapshot_content_sha256=saved.get("content_sha256"))
+        if len(json.dumps(result, ensure_ascii=False, allow_nan=False).encode()) > 1024 * 1024:
+            reads.fail("response_capacity", 503)
+        await reads.authorize(db, principal, deadline=deadline)
+        after = await reads.bounded_read(db[reads.STATES], query, {"revision": 1}, deadline=deadline)
+        if not after or type(after.get("revision")) is not int or after["revision"] != revision:
+            reads.fail("revision_changed")
+        return result
