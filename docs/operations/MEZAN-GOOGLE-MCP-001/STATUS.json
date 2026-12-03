@@ -1,0 +1,74 @@
+{
+  "task_id": "MEZAN-GOOGLE-MCP-001",
+  "scope": "Expose existing native Mezan Google Ads services to the conversation; first increment is an opt-in read bridge.",
+  "state": "draft_read_bridge_verified_locally_and_in_focused_ci",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/google-mcp-tools-20261203",
+  "base_branch": "hotfix/prod-snap-meta-final",
+  "base_sha": "9c16c50af02d14796f298480e40f8adf1d10d063",
+  "verified_source_sha": "0bc183bb0608ce958e2fbd5ceb50d0445af85c57",
+  "verified_source_tree": "db3993f5e185fb599e52023da01901d275b5734e",
+  "status_note": "This record is a documentation-only successor to verified_source_sha. Read the remote branch head and ledger entry for the final checkpoint SHA.",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2283",
+  "pr_state": "draft; not merged",
+  "completed": [
+    "Four opt-in tools: owned account list, paginated workspace performance/creative projections, campaign configuration, account conversion goals.",
+    "Separate OAuth read scope plus explicit issuer/subject/tenant-to-actor binding; revalidate current Mezan ads permissions and account ownership on each call.",
+    "Reuse native Google services; suppress workspace fact publication without changing the web route default.",
+    "Preserve provider source, dates, currency, timezone, completeness and gaps; label campaign totals and account daily series separately.",
+    "Preserve bounded deep creatives and Google IDs while sanitizing sensitive data; refuse oversize results instead of silent truncation.",
+    "Add focused CI, deployment verifier opt-in mode and operator documentation. Default remains the existing eight-tool read catalog."
+  ],
+  "changed_files": [
+    "backend/mezan_mcp/google_ads.py",
+    "backend/mezan_mcp/gateway.py",
+    "backend/mezan_mcp/security.py",
+    "backend/integrations_control_center/google_ads_workspace.py",
+    "backend/tests/test_mezan_mcp_google_ads.py",
+    ".github/workflows/mezan-mcp-gateway-tests.yml",
+    "scripts/verify_mezan_mcp_gateway.py",
+    "docs/integrations/mezan-mcp-gateway.md"
+  ],
+  "validation": [
+    {
+      "command": "PYTHONPATH=backend python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_google_ads_workspace.py",
+      "exit_status": 0,
+      "result": "127 passed; Python 3.12 isolated environment with production-compatible dependencies. MCP tests use native services with mongomock and mocked Google HTTP, not a live account."
+    },
+    {
+      "command": "python -m py_compile backend/mezan_mcp/google_ads.py backend/mezan_mcp/gateway.py backend/mezan_mcp/security.py backend/integrations_control_center/google_ads_workspace.py scripts/verify_mezan_mcp_gateway.py",
+      "exit_status": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_status": 0
+    },
+    {
+      "command": "python scripts/verify_mezan_mcp_gateway.py --help",
+      "exit_status": 0
+    }
+  ],
+  "ci": {
+    "focused_source_push_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47153343211",
+    "focused_source_push_conclusion": "success",
+    "pr_checks_at_checkpoint": "in progress or queued; no all-checks-pass claim"
+  },
+  "review": "Local code and boundary review completed; no independent human approval or merge authorization claimed.",
+  "production_changed": "no",
+  "deployment": "not performed; no release lease created; no feature flag or binding provisioned",
+  "remaining": [
+    "Complete PR CI and review before integration.",
+    "Configure OAuth scope and explicit binding in an authorized deployment, then prove native tool visibility in the intended ChatGPT account and live account/date parity.",
+    "Add bounded keyword/search-term performance and required optimization breakdowns.",
+    "Expose preview/proposal/execute/reconcile through the existing Google action gateway with separate write scope, digest approval, delegated limits, idempotency, audit and read-back verification.",
+    "Prove conversion/sales reconciliation and a specifically authorized reversible mutation before declaring replacement of the paid integration."
+  ],
+  "limitations": [
+    "No live Google read through the new MCP tools has been performed.",
+    "Server implementation does not establish ChatGPT client eligibility, app installation or consent.",
+    "Google-attributed conversion value is not reconciled store revenue or net profit.",
+    "Existing encrypted provider credential refresh may persist credentials during a read; campaign and financial mutations are not exposed."
+  ],
+  "unrelated_work_preserved": "All work is isolated on the task branch; no changes to other task branches, shared deployment workspace or existing production campaigns.",
+  "next_safe_action": "Fetch codex/google-mcp-tools-20261203, verify the ledger checkpoint SHA and clean status, inspect PR 2283 CI, then implement the next bounded Google reporting/action-gateway increment without enabling live writes or deploying."
+}
