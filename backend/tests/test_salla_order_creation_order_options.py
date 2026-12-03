@@ -422,3 +422,22 @@ def test_manual_district_wrong_city_context_fails_closed():
     with pytest.raises(OrderOptionsDenied, match="metadata_invalid"):
         asyncio.run(read_manual_district_choices(None, "owner", country_code="SA",
             country_id=100, city_id=200, request=provider, integration_reader=integration))
+
+
+def test_simplified_bank_options_do_not_read_receiving_accounts(db):
+    class NoBankProvider(Provider):
+        async def request(self, db, owner, method, path, **kwargs):
+            assert path != "/payment/banks", "no beneficiary lookup for receipt amount policy"
+            return await super().request(db, owner, method, path, **kwargs)
+
+    provider = NoBankProvider()
+    out = asyncio.run(read_private_order_options(
+        db, owner_id="owner", action=SignedOrderOptions.model_validate(action()),
+        enabled=True, request=provider.request, integration_reader=provider.integration,
+        now=NOW, bank_visible_amount_enabled=True,
+    ))
+    assert out["bank_receipt_policy"] == "receipt_amount_visible_v1"
+    assert out["payment_methods"] == ["bank", "mada"]
+    assert out["payment_bank_ids"] == out["payment_bank_choices"] == []
+    assert out["read_only"] is True and out["final_total_sar"] is None
+    assert all(path != "/payment/banks" for _, path, _ in provider.calls)

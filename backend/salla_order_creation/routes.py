@@ -534,6 +534,13 @@ def make_assisted_salla_order_router(
         try:
             return await read_private_order_options(
                 db, owner_id=owner_id, action=action, enabled=True,
+                **({"bank_visible_amount_enabled": True} if all(
+                    os.environ.get(flag, "0") == "1" for flag in (
+                        "MEZAN_ASSISTED_SALLA_BANK_RECEIPT_ENABLED",
+                        "MEZAN_ASSISTED_SALLA_BANK_CLASSIFICATION_ONLY_ENABLED",
+                        "MEZAN_ASSISTED_SALLA_BANK_SET_REVIEW_STATUS_ENABLED",
+                    )
+                ) else {}),
             )
         except OrderOptionsDenied as exc:
             raise HTTPException(status_code=409, detail={"code": str(exc)}) from None

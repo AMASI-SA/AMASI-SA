@@ -14,6 +14,7 @@ import asyncio
 import unicodedata
 
 from .options_action import SignedOrderOptions
+from .bank_receipt_source import CLASSIFICATION_POLICY
 from .private_fields import (
     PrivateOrderFieldDenied, load_private_order_fields, require_unchanged_private_vault,
 )
@@ -323,7 +324,7 @@ async def _public_bank_choices(db, owner_id, request):
 async def _read_private_order_options(
     db: Any, *, owner_id: str, action: SignedOrderOptions,
     enabled: bool = False, request=None, integration_reader=None,
-    now: datetime | None = None,
+    now: datetime | None = None, bank_visible_amount_enabled: bool = False,
 ) -> dict:
     if not enabled:
         raise OrderOptionsDenied("order_options_read_disabled")
@@ -370,8 +371,13 @@ async def _read_private_order_options(
                      if method in ("mada", "credit_card", "bank")]
         if not supported:
             raise OrderOptionsDenied("no_verified_payment_choices")
-        banks = await _public_bank_choices(db, owner_id, request) if "bank" in supported else []
-        if "bank" in supported and not banks:
+        # Explicitly enabled simplified bank intake requires no bank choice or
+        # beneficiary GET. The method itself must still come from the current
+        # provider or previously approved payment-history contract.
+        amount_policy = bank_visible_amount_enabled is True and "bank" in supported
+        banks = (await _public_bank_choices(db, owner_id, request)
+                 if "bank" in supported and not amount_policy else [])
+        if "bank" in supported and not banks and not amount_policy:
             supported.remove("bank")
         if not supported:
             raise OrderOptionsDenied("no_verified_payment_choices")
@@ -396,6 +402,7 @@ async def _read_private_order_options(
         "payment_methods": supported,
         "payment_bank_ids": [bank["bank_id"] for bank in banks],
         "payment_bank_choices": banks,
+        **({"bank_receipt_policy": CLASSIFICATION_POLICY} if amount_policy else {}),
         "vault_ref": private["vault_ref"], "vault_revision": private["revision"],
         "destination": destination,
         "final_total_sar": None, "pricing_mode": "salla_post_create",
