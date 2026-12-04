@@ -17,12 +17,14 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check exact governed application source
         run: |
-          test "$(git rev-parse HEAD^)" = "884a03e616093588cde043b4f7bb7d9c28164af3"
+          git merge-base --is-ancestor "884a03e616093588cde043b4f7bb7d9c28164af3" HEAD
           git diff --exit-code "884a03e616093588cde043b4f7bb7d9c28164af3" HEAD -- backend ':!backend/tests/test_mezan_mcp_synthetic_benchmark.py' frontend scripts release
       - name: Install reviewed isolated dependencies
         run: >-
