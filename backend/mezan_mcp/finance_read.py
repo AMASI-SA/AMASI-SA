@@ -139,6 +139,12 @@ async def invoke(db, name, principal, arguments):
             return await read_ready(db, principal, arguments)
         except TimeoutError:
             fail("read_timeout", 503)
+    from . import finance_evidence_model
+    if finance_evidence_model.enabled():
+        try:
+            return await finance_evidence_model.read_ready(db, principal, name, arguments)
+        except TimeoutError:
+            fail("read_timeout", 503)
     async with consistent_state(db, principal, arguments.get("expected_revision")) as (state, owner, release):
         result = await prepare_in_thread(response, state, owner, release, name, arguments)
     return result

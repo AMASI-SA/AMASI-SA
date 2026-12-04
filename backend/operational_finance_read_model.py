@@ -270,13 +270,20 @@ async def run(db):
                     await inventory_read.build_once(db)
             except (Exception, TimeoutError):
                 pass
+        from mezan_mcp import finance_evidence_model
+        if finance_evidence_model.enabled():
+            try:
+                async with asyncio.timeout(25):
+                    await finance_evidence_model.build_once(db)
+            except (Exception, TimeoutError):
+                pass
         await asyncio.sleep(POLL_SECONDS)
 
 
 def start(db):
     from background_worker_process import is_worker_process
-    from mezan_mcp import inventory_read
-    if (enabled() or inventory_read.enabled()) and is_worker_process():
+    from mezan_mcp import inventory_read, finance_evidence_model
+    if (enabled() or inventory_read.enabled() or finance_evidence_model.enabled()) and is_worker_process():
         return asyncio.create_task(run(db), name="operational-ready-balances")
     return None
 
