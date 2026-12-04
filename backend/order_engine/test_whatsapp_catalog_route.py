@@ -185,6 +185,69 @@ class SallaCatalogTest(unittest.TestCase):
         self.assertEqual(fake.await_args.args[2],"GET")
         self.assertIn("keyword=",fake.await_args.args[3])
 
+    def test_versioned_option_graph_preserves_inequality_and_v1_shape(self):
+        first=dict(id=11,name="اختر الطقم",type="radio",purpose="form",required=True,
+                   visibility="always",values=[dict(id=21,name="الأم",price={"amount":229,"currency":"SAR"},is_out_of_stock=False),
+                   dict(id=22,name="الأم والبنت",price={"amount":299,"currency":"SAR"},is_out_of_stock=False)])
+        second=dict(id=12,name="مقاس البنت",type="radio",purpose="form",required=True,
+                    visibility="on_condition",visibility_condition_option=11,visibility_condition_value=21,
+                    visibility_condition_type="!=",values=[dict(id=23,name="صغير",price={"amount":0,"currency":"SAR"},is_out_of_stock=False)])
+        row=product(skus=[],options=[first,second])
+        fake=AsyncMock(return_value={"success":True,"data":row})
+        app=FastAPI()
+        app.include_router(make_whatsapp_catalog_router(db=object(),fixed_owner_id="test_tenant",
+            active_keys={KID:KEY},claim_nonce=lambda *_:True,now_fn=lambda:NOW),prefix="/api")
+        client=TestClient(app)
+        with patch("backend.order_engine.whatsapp_catalog_route.call_salla",fake):
+            for action in ("product","product_pricing_v2"):
+                body=json.dumps({"action":action,"product_id":str(row["id"])}).encode()
+                response=client.post(CATALOG_PATH,content=body,headers=signed(body))
+                self.assertEqual(response.status_code,200,response.text)
+                result=response.json()
+                self.assertEqual(len(result["products"]),1)
+                item=result["products"][0]
+                expected={"option_id":"11","value_id":"21"}
+                if action=="product_pricing_v2":
+                    expected["operator"]="!="
+                    self.assertEqual(result["schema"],"amasi_verified_salla_option_graph_v2")
+                    self.assertEqual(item["source"],"verified_salla_mezan_option_graph_v2")
+                else:
+                    self.assertEqual(result["schema"],"amasi_verified_salla_catalog_v1")
+                self.assertEqual(item["options"][1]["condition"],expected)
+                self.assertEqual(item["options"][0]["values"][1]["price_delta_sar"],"299.00")
+                self.assertTrue(item["final_quote_required"])
+                self.assertNotIn("supplier_cost",str(item))
+        self.assertEqual(fake.await_count,2)
+        self.assertTrue(all(c.args[2]=="GET" and c.args[3]=="/products/"+str(row["id"])
+                            for c in fake.await_args_list))
+
+    def test_versioned_graph_rejects_missing_operator_cycles_and_advanced_prices(self):
+        from backend.order_engine.whatsapp_catalog_option_graph import conditional_option_graph
+        import copy
+        first=dict(id=11,name="اختر الطقم",type="radio",purpose="form",required=True,
+                   visibility="always",values=[dict(id=21,name="الأم",price={"amount":229,"currency":"SAR"},is_out_of_stock=False)])
+        second=dict(id=12,name="مقاس البنت",type="radio",purpose="form",required=True,
+                    visibility="on_condition",visibility_condition_option=11,visibility_condition_value=21,
+                    visibility_condition_type="!=",values=[dict(id=22,name="صغير",price={"amount":0,"currency":"SAR"},is_out_of_stock=False)])
+        valid=product(skus=[],options=[first,second])
+        cases=[]
+        for op in (None,"contains",">"):
+            bad=copy.deepcopy(valid)
+            bad["options"][1]["visibility_condition_type"]=op
+            cases.append(bad)
+        cyclic=copy.deepcopy(valid)
+        cyclic["options"][0].update(visibility="on_condition",visibility_condition_option=12,
+                                    visibility_condition_value=22,visibility_condition_type="==")
+        cases.append(cyclic)
+        advanced=copy.deepcopy(valid);advanced["options"][1]["advance"]=True;cases.append(advanced)
+        missing=copy.deepcopy(valid);del missing["options"][0]["values"][0]["price"];cases.append(missing)
+        unknown_stock=copy.deepcopy(valid);del unknown_stock["options"][0]["values"][0]["is_out_of_stock"];cases.append(unknown_stock)
+        wrong=copy.deepcopy(valid);wrong["options"][1]["visibility_condition_value"]=99;cases.append(wrong)
+        variant=copy.deepcopy(valid);variant["skus"]=[{"id":31}];cases.append(variant)
+        for bad in cases:
+            with self.subTest(bad=bad),self.assertRaises(InvalidProduct):
+                conditional_option_graph(bad,public_salla_product(bad,fetched_at=NOW,detailed=True))
+
     def test_signature_blocks_provider_lookup(self):
         fake=AsyncMock()
         app=FastAPI()
