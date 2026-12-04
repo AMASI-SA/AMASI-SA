@@ -228,6 +228,8 @@ async def build_once(db):
                 "ready_revision": revision, "producer_release_id": checked_release["release_id"],
                 "producer_source_sha": checked_release["source_git_sha"],
                 "updated_at": "$$NOW", "update_state": "ready", "last_error_code": None,
+                "last_capacity": None, "last_capacity_report_roots": None,
+                "capacity_diagnosis_release_id": None,
                 "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
             }}, {"$unset": "build_token"}])
         return "updated" if changed.matched_count == 1 else "claim_lost"
@@ -240,6 +242,9 @@ async def build_once(db):
             await db[COLLECTION].update_one(live_claim(owner, token), [{"$set": {
                 "update_state": "deferred" if deferred else "failed", "last_error_code": {"$literal": code},
                 "failed_at": "$$NOW", "lease_until": "$$NOW",
+                "last_capacity": {"$literal": reads.safe_capacity(exc.detail) if isinstance(exc, HTTPException) else None},
+                "last_capacity_report_roots": {"$literal": reads.safe_report_roots(exc.detail) if isinstance(exc, HTTPException) else None},
+                "capacity_diagnosis_release_id": {"$literal": release["release_id"]},
             }}, {"$unset": "build_token"}])
         return "deferred" if deferred else "failed"
 
@@ -310,6 +315,7 @@ async def read_ready(db, principal, arguments):
         projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
                       "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
                       "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
+                      "last_capacity": 1, "last_capacity_report_roots": 1, "capacity_diagnosis_release_id": 1,
                       "lease_until": 1, "retry_after": 1,
                       "build_metrics": 1,
                       "snapshot.source_as_of": 1, "snapshot.data_complete": 1,
@@ -363,6 +369,13 @@ async def read_ready(db, principal, arguments):
                   "financial_coverage_complete": False,
                   "coverage_gaps": ["inventory_requires_its_separate_native_read_boundary"],
                   "freshness_basis": "saved_mezan_evidence_not_live_provider_data"}
+        diagnostic_current = (state == "failed" and error == "finance_mcp_capacity_exceeded"
+                              and row.get("attempted_revision") == revision
+                              and row.get("capacity_diagnosis_release_id") == release["release_id"])
+        result["capacity_failure"] = (reads.safe_capacity({"capacity": row.get("last_capacity")})
+                                      if diagnostic_current else None)
+        result["capacity_report_roots"] = (reads.safe_report_roots({"report_roots": row.get("last_capacity_report_roots")})
+                                           if diagnostic_current and result["capacity_failure"] is not None else None)
         result["build_metrics"] = {key: value for key, value in (row.get("build_metrics") or {}).items()
             if key in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}
             and type(value) is int and value >= 0}
