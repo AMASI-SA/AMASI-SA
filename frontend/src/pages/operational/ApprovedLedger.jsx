@@ -172,7 +172,7 @@ function LedgerPage({ context, identity, resource: suppliedResource, target, onR
       }
     }
     return result;
-  }, key, readable, { singleAttemptTimeoutMs: 30000 });
+  }, key, readable);
   const result = read.data;
   const resource = ownerLedger ? result?.resource : suppliedResource;
   useEffect(() => {
