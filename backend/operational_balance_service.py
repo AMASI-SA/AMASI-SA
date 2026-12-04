@@ -1027,14 +1027,6 @@ def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=Fa
         obligation["available_to_pay"] = fmt(max(remaining + (Decimal(obligation.get("expected", "0")) if obligation.get("kind") == "recurring" else Decimal(0)), Decimal(0)))
         obligation["pending_confirmation"] = obligation.get("kind") == "recurring" and Decimal(obligation.get("expected", "0")) > 0
     external_claims = advance_obligations(state)
-    external_settled = {}
-    for movement in state["movements"]:
-        preparation_checkpoint()
-        for allocation in movement.get("allocations", []):
-            preparation_checkpoint()
-            key = allocation["obligation_id"]
-            if key in external_claims:
-                external_settled[key] = external_settled.get(key, Decimal(0)) + Decimal(allocation["amount"])
     for movement in state["movements"]:
         preparation_checkpoint()
         amount = Decimal(movement["amount"])
@@ -1130,7 +1122,7 @@ def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=Fa
                 field = "outstanding_receivable" if signed < 0 else "outstanding_payable"
                 if movement["party_type"] == "external_person":
                     identity = advance_id(movement)
-                    settled = external_settled.get(identity, Decimal(0))
+                    settled = allocated.get(identity, Decimal(0)) if identity in external_claims else Decimal(0)
                     if settled > unallocated:
                         raise ValueError("external_advance_settlement_exceeds_balance")
                     claim = copy_report_value(external_claims[identity])
