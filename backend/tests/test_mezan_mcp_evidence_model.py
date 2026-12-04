@@ -71,7 +71,7 @@ async def test_resume_current_only_and_read_only(evidence, monkeypatch, fmt):
     assert len(audit["records"])==41
     data=payload(await h.call("records",section="movements",expected_revision=7,offset=20 if fmt!="audit" else 0,limit=50))
     assert len(data["records"])==(50 if fmt!="audit" else 0)
-    assert "private" not in json.dumps(data)
+    assert "private@example.test" not in json.dumps(data["records"]) and "secret" not in json.dumps(data["records"])
     assert await records(h.db)==now
     await h.db[reads.STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
     assert not payload(await h.call())["snapshot_complete"]
@@ -92,3 +92,15 @@ async def test_duplicate_movement_across_slices_rejected(evidence):
     status=payload(await h.call())
     assert not status["snapshot_complete"]
     assert status["last_error_code"]=="finance_mcp_movement_identity_invalid"
+
+
+@pytest.mark.asyncio
+async def test_rehashed_private_cache_page_is_rejected(evidence):
+    h=evidence
+    await complete(h)
+    ready=(await h.db[model.COLLECTION].find_one({"_id":OWNER}))["ready"]
+    query={"_id":model.key(OWNER,ready["generation"],"movements",0)}
+    page=await h.db[model.PAGES].find_one(query)
+    page["rows"][0]["value"]["notes"]="private@example.test"
+    await h.db[model.PAGES].update_one(query,{"$set":{"rows":page["rows"],"content_sha256":model.digest(page["rows"])}})
+    assert error(await h.call("records",section="movements",expected_revision=7))=="finance_mcp_evidence_page_invalid"

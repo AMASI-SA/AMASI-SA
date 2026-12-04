@@ -173,7 +173,8 @@ def valid_meta(meta, *, complete=False):
     if complete and len(meta["sections"]) != len(NAMES):
         return False
     for i, section in enumerate(meta["sections"]):
-        if (not isinstance(section, dict) or section.get("section") != NAMES[i]
+        if (not isinstance(section, dict) or set(section)!={"section","present","readable_shape","records","projection"}
+                or section.get("section") != NAMES[i]
                 or type(section.get("present")) is not bool or type(section.get("readable_shape")) is not bool
                 or not valid_count(section.get("records"))
                 or not isinstance(section.get("projection"), dict)
@@ -251,8 +252,70 @@ async def finish_claim(db, owner, token, fields, unset=()):
     return result.matched_count == 1
 
 
+def validate_projected(value, depth=0):
+    from .finance_projection import NUMBERS, FLAGS, DATES, IDENTITIES, CONTAINERS, ENUM_KEYS, ENUM_VALUES, numeric
+    if depth > 24:
+        reads.fail("evidence_page_invalid", 503)
+    if isinstance(value, list):
+        for item in value:
+            validate_projected(item, depth+1)
+        return
+    if not isinstance(value, dict):
+        if value is None or type(value) is bool or isinstance(value, str) and numeric(value) is not None:
+            return
+        reads.fail("evidence_page_invalid", 503)
+    for field, item in value.items():
+        if field.endswith("_ref") and field[:-4] in IDENTITIES:
+            if item is None or isinstance(item,str) and re.fullmatch(r"ref_[a-f0-9]{64}",item):
+                continue
+        elif field in NUMBERS and isinstance(item,str) and numeric(item) is not None:
+            continue
+        elif field in FLAGS and (item is None or type(item) is bool):
+            continue
+        elif field in DATES:
+            if item is None:
+                continue
+            if isinstance(item,str) and re.fullmatch(r"[0-9T:+.Z-]{10,40}",item):
+                try:
+                    datetime.fromisoformat(item.replace("Z","+00:00"))
+                    continue
+                except ValueError:
+                    pass
+        elif field in ENUM_KEYS and (item is None or isinstance(item,str) and item in ENUM_VALUES):
+            continue
+        elif field in CONTAINERS:
+            validate_projected(item,depth+1)
+            continue
+        reads.fail("evidence_page_invalid",503)
+
+
+def validate_rows(section, rows, offset):
+    for i, row in enumerate(rows):
+        if not isinstance(row,dict):
+            reads.fail("evidence_page_invalid",503)
+        fields = {"value","index"} if "index" in row else {"value","key_ref"}
+        if section=="movements":
+            fields |= {"erpnext_source_key","source_movement_id","source_reference_ref","source_record_sha256"}
+        if set(row)!=fields or ("index" in row and (type(row["index"]) is not int or row["index"]!=offset+i)):
+            reads.fail("evidence_page_invalid",503)
+        if "key_ref" in row and not re.fullmatch(r"ref_[a-f0-9]{64}",str(row["key_ref"])):
+            reads.fail("evidence_page_invalid",503)
+        validate_projected(row["value"])
+        if section=="movements":
+            value=row["value"]
+            if ("index" not in row or not isinstance(value,dict)
+                    or row["erpnext_source_key"]!="mezan:movement:v1:"+str(value.get("id_ref"))
+                    or not re.fullmatch(r"mezan:movement:v1:ref_[a-f0-9]{64}",str(row["erpnext_source_key"]))
+                    or row["source_movement_id"] is not None and not re.fullmatch(
+                        r"[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}",str(row["source_movement_id"]))
+                    or row["source_reference_ref"] is not None and not re.fullmatch(r"ref_[a-f0-9]{64}",str(row["source_reference_ref"]))
+                    or row["source_record_sha256"]!=digest(value)):
+                reads.fail("evidence_page_invalid",503)
+
+
 async def stage_page(db, owner, staging, name, rows):
     generation, offset = staging["generation"], staging["offset"]
+    await prepare_in_thread(validate_rows,name,rows,offset)
     document = {"_id": key(owner, generation, name, offset // PAGE_SIZE), "owner_id": owner,
                 "generation": generation, "section": name, "offset": offset,
                 "rows": rows, "content_sha256": digest(rows)}
@@ -280,6 +343,12 @@ async def build_once(db):
     owner = await reads.authorize(db, identity, deadline=time.monotonic()+5)
     release = reads.release_identity()
     revision = await source_revision(db, owner, time.monotonic()+5)
+    prior = await reads.bounded_read(db[COLLECTION], {"_id":owner,"owner_id":owner},
+          {"schema":1,"ready":1,"retired":1,"staging":1},deadline=time.monotonic()+5)
+    if (prior and prior.get("schema")==SCHEMA and not prior.get("retired") and not prior.get("staging")
+            and valid_meta(prior.get("ready"),complete=True)
+            and prior["ready"]["revision"]==revision and prior["ready"]["release_id"]==release["release_id"]):
+        return "current"
     token = uuid.uuid4().hex
     with pymongo.timeout(5):
         if not await claim(db, owner, revision, token, collection=COLLECTION, interval=INTERVAL):
@@ -417,7 +486,12 @@ async def read_ready(db, principal, name, arguments):
             and type(v) is int and v >= 0}
         if name == "mezan_finance_manifest":
             result["sections"] = ready["sections"] if current else []
-            result["stored_metadata"] = ready["stored_metadata"] if current else None
+            metadata=ready.get("stored_metadata") if current else None
+            if current:
+                if not isinstance(metadata,dict) or set(metadata)-{"status","started_at","as_of"}:
+                    reads.fail("evidence_page_invalid",503)
+                await prepare_in_thread(validate_projected,metadata)
+            result["stored_metadata"] = metadata
         else:
             if not current:
                 reads.fail("evidence_snapshot_not_current")
@@ -441,6 +515,7 @@ async def read_ready(db, principal, name, arguments):
                     if (not isinstance(part,list) or len(part) != min(PAGE_SIZE,total-index*PAGE_SIZE)
                             or digest(part) != page.get("content_sha256")):
                         reads.fail("evidence_page_invalid",503)
+                    await prepare_in_thread(validate_rows,section,part,index*PAGE_SIZE)
                     rows.extend(part[max(0,offset-index*PAGE_SIZE):min(PAGE_SIZE,end-index*PAGE_SIZE)])
             if len(rows) != end-offset:
                 reads.fail("evidence_page_invalid",503)
