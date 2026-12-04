@@ -253,9 +253,13 @@ def project_rows(owner, section, rows, *, array, offset):
 
 
 async def bson_batch(source, owner, section, *, offset=0, cursor=None, nested=(), limit=PAGE_ROWS):
+    view = await container(source, nested)
+    return await view_batch(source, owner, section, view, offset=offset, cursor=cursor, limit=limit)
+
+
+async def view_batch(source, owner, section, view, *, offset=0, cursor=None, limit=PAGE_ROWS):
     if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= PAGE_ROWS:
         invalid()
-    view = await container(source, nested)
     if view is None or not view["readable_shape"]:
         if offset != 0 or cursor is not None:
             invalid()
@@ -341,3 +345,194 @@ async def read_legacy_audit_batch(db, owner, stored, *, deadline, offset=0, limi
             "done": end == total, "next_offset": end, "cursor": None, "projection": stats,
             "ordering": "native_storage_order", "metrics": {"native_pages_read": pages,
                  "native_wire_bytes": size, "native_decoded_bytes": size}}
+
+
+class PackedBytes:
+    """Forward streaming zlib reader with a bounded decompressed window.
+
+    The native compressed packet is bounded by the state document. No full
+    decompressed packet is created. The verified compressed-byte digest and
+    index can be saved as a checkpoint, never raw decompressed bytes.
+    """
+    CHUNK = 256 * 1024
+    INPUT = 64 * 1024
+
+    def __init__(self, packet):
+        import hashlib
+        import zlib
+        from operational_balance_archive import MAX_SNAPSHOT_BSON
+        self.data = packet["data"]
+        self.size = packet["size"]
+        self.expected_sha = packet["sha256"]
+        if type(self.size) is not int or not 0 < self.size <= MAX_SNAPSHOT_BSON or not isinstance(self.data, bytes):
+            invalid()
+        self.compressed_sha = hashlib.sha256(self.data).hexdigest()
+        self._reset()
+
+    def _reset(self):
+        import hashlib
+        import zlib
+        self.decoder = zlib.decompressobj()
+        self.digest = hashlib.sha256()
+        self.input_pos = self.generated = self.window_start = 0
+        self.pending = self.window = b""
+
+    def _next(self):
+        import zlib
+        preparation_checkpoint()
+        if self.decoder.eof:
+            if self.pending or self.input_pos != len(self.data) or self.decoder.unused_data:
+                invalid()
+            return False
+        while True:
+            preparation_checkpoint()
+            if not self.pending and self.input_pos < len(self.data):
+                self.pending = self.data[self.input_pos:self.input_pos + self.INPUT]
+                self.input_pos += len(self.pending)
+            before = len(self.pending)
+            try:
+                raw = self.decoder.decompress(self.pending, self.CHUNK)
+            except zlib.error as exc:
+                raise ArchiveError("unreadable native packed stream") from exc
+            self.pending = self.decoder.unconsumed_tail
+            if self.decoder.unused_data:
+                invalid()
+            if raw:
+                self.window_start, self.window = self.generated, raw
+                self.generated += len(raw)
+                if self.generated > self.size:
+                    invalid()
+                self.digest.update(raw)
+                return True
+            if self.decoder.eof:
+                if self.pending or self.input_pos != len(self.data):
+                    invalid()
+                return False
+            if not self.pending and self.input_pos >= len(self.data):
+                invalid()
+            if self.pending and len(self.pending) >= before:
+                invalid()
+
+    def _read(self, position, size):
+        if (type(position) is not int or type(size) is not int or position < 0 or size < 0
+                or position + size > self.size or size > MAX_RECORD_BYTES + 8):
+            invalid()
+        if size == 0:
+            return b""
+        if position < self.window_start:
+            self._reset()
+        result = bytearray()
+        while len(result) < size:
+            target = position + len(result)
+            while not self.window_start <= target < self.window_start + len(self.window):
+                if not self._next():
+                    invalid()
+            local = target - self.window_start
+            take = min(size - len(result), len(self.window) - local)
+            result.extend(self.window[local:local + take])
+        return bytes(result)
+
+    async def read(self, position, size):
+        return await prepare_in_thread(self._read, position, size)
+
+    def verify(self):
+        while self._next():
+            pass
+        if self.generated != self.size or self.digest.hexdigest() != self.expected_sha:
+            invalid()
+
+
+async def packet_index(source, owner, fields):
+    """Verify the native packed envelope and SHA in one streaming pass."""
+    from operational_balance_archive import SNAPSHOT_MARK
+    if await int32(source, 0) != source.size:
+        invalid()
+    pos, outer_end = 4, source.size - 1
+    kind, key, _, stop = await element(source, pos, outer_end)
+    if kind != 0x02 or key != "owner_id" or stop - pos > MAX_RECORD_BYTES:
+        invalid()
+    if await prepare_in_thread(decode_element, await source.read(pos, stop - pos), key) != owner:
+        invalid()
+    kind, key, payload, stop = await element(source, stop, outer_end)
+    if kind != 0x03 or key != "fields" or stop != outer_end:
+        invalid()
+    pos, field_end = payload + 4, stop - 1
+    result = {}
+    while pos < field_end:
+        kind, name, payload, stop = await element(source, pos, field_end)
+        if name not in fields or name in result:
+            invalid()
+        if kind in {0x03, 0x04}:
+            if kind == 0x03 and stop - payload == len(BSON.encode(SNAPSHOT_MARK)):
+                candidate = await prepare_in_thread(decode_element, await source.read(pos, stop - pos), name)
+                if candidate == SNAPSHOT_MARK:
+                    invalid()
+            result[name] = {"readable_shape": True, "array": kind == 0x04,
+                            "start": payload + 4, "end": stop - 1}
+            if await source.read(stop - 1, 1) != b"\0":
+                invalid()
+        else:
+            result[name] = {"readable_shape": False}
+        pos = stop
+    if pos != field_end or set(result) != set(fields):
+        invalid()
+    if await source.read(field_end, 2) != b"\0\0":
+        invalid()
+    await prepare_in_thread(source.verify)
+    return {"compressed_sha256": source.compressed_sha, "packet_sha256": source.expected_sha,
+            "size": source.size, "fields": result}
+
+
+def valid_packet_index(index, source, fields):
+    if (not isinstance(index, dict) or set(index) != {"compressed_sha256", "packet_sha256", "size", "fields"}
+            or index["compressed_sha256"] != source.compressed_sha
+            or index["packet_sha256"] != source.expected_sha or index["size"] != source.size
+            or not isinstance(index["fields"], dict) or set(index["fields"]) != set(fields)):
+        return False
+    for view in index["fields"].values():
+        if not isinstance(view, dict) or type(view.get("readable_shape")) is not bool:
+            return False
+        if view["readable_shape"]:
+            if (set(view) != {"readable_shape", "array", "start", "end"}
+                    or type(view["array"]) is not bool or type(view["start"]) is not int
+                    or type(view["end"]) is not int or not 0 < view["start"] <= view["end"] < source.size):
+                return False
+        elif set(view) != {"readable_shape"}:
+            return False
+    return True
+
+
+async def read_packed_batch(owner, stored, field, section, *, offset=0, cursor=None,
+                            verified_index=None, limit=PAGE_ROWS):
+    """Revalidate the exact packet identity and resume at a logical row boundary.
+
+    A restarted process may stream the compressed prefix again; decompressed
+    memory remains bounded and the packet index is verified once per identity.
+    """
+    import re
+    from operational_balance_archive import SNAPSHOT, SNAPSHOT_MARK, SNAPSHOT_FIELDS
+    packet = stored.get(SNAPSHOT)
+    fields = packet.get("fields") if isinstance(packet, dict) else None
+    engine = stored.get("engine")
+    if (stored.get("owner_id") != owner or stored.get("_id") != owner
+            or not isinstance(engine, dict) or not isinstance(packet, dict)
+            or type(packet.get("version")) is not int or packet["version"] != 1
+            or not isinstance(fields, list) or not fields or any(not isinstance(k, str) for k in fields)
+            or fields != sorted(set(fields)) or not set(fields) <= SNAPSHOT_FIELDS
+            or field not in fields or any(engine.get(k) != SNAPSHOT_MARK for k in fields)
+            or any(engine.get(k) == SNAPSHOT_MARK for k in SNAPSHOT_FIELDS - set(fields))
+            or not re.fullmatch(r"[a-f0-9]{64}", str(packet.get("sha256")))
+            or not isinstance(packet.get("data"), bytes) or type(packet.get("size")) is not int):
+        invalid()
+    source = PackedBytes(packet)
+    if verified_index is None:
+        verified_index = await packet_index(source, owner, fields)
+        source._reset()
+    elif not valid_packet_index(verified_index, source, fields):
+        invalid()
+    result = await view_batch(source, owner, section, verified_index["fields"][field],
+                              offset=offset, cursor=cursor, limit=limit)
+    return {**result, "packet_index": verified_index,
+            "metrics": {"native_pages_read": 0, "native_wire_bytes": len(source.data),
+                        "native_decoded_bytes": source.generated,
+                        "streaming_window_bytes": source.CHUNK}}

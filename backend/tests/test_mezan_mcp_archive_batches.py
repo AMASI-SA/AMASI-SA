@@ -65,3 +65,31 @@ async def test_native_map_and_nested_section_preserve_exact_values(h):
                 deadline=time.monotonic()+5, nested=("report",), limit=1,
                 offset=first["next_offset"], cursor=first["cursor"])
     assert last["done"] and last["records"][0]["value"]["amount"] == "4.99"
+
+
+@pytest.mark.asyncio
+async def test_large_packed_snapshot_streams_without_full_unpack():
+    from operational_balance_archive import compact_financial_snapshot, SNAPSHOT
+    from operational_balance_store import initial
+    state = initial(OWNER)
+    state["engine"]["facts"] = {"fact-" + str(i): {"id": str(i), "amount": "12.01",
+                               "notes": "private-" + "x" * 250000} for i in range(140)}
+    stored = compact_financial_snapshot(state, 12 * 1024 * 1024)
+    assert stored[SNAPSHOT]["size"] > reads.MAX_BYTES
+    del state
+    index, offset, cursor, result = None, 0, None, []
+    while True:
+        part = await batch.read_packed_batch(OWNER, stored, "facts", "facts",
+                        verified_index=index, offset=offset, cursor=cursor)
+        result.extend(part["records"])
+        index, offset, cursor = part["packet_index"], part["next_offset"], part["cursor"]
+        if part["done"]:
+            break
+    assert len(result) == 140 and offset == 140
+    assert "private-" not in json.dumps(result)
+    assert all(r["value"]["amount"] == "12.01" for r in result)
+    assert part["metrics"]["streaming_window_bytes"] == 256 * 1024
+    damaged = deepcopy(stored)
+    damaged[SNAPSHOT]["data"] += b"corruption"
+    with pytest.raises(ArchiveError):
+        await batch.read_packed_batch(OWNER, damaged, "facts", "facts", verified_index=index)
