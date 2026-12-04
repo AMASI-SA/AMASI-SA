@@ -7,9 +7,14 @@ No index changes or deletions occur during normal user requests.
 
 from __future__ import annotations
 
+import asyncio
+import logging
+import os
 from typing import Any
 
 INDEX_NAME = "salla_assisted_quote_purge_ttl_v1"
+MIGRATION_FLAG = "MEZAN_ASSISTED_SALLA_QUOTE_TTL_MIGRATION_ENABLED"
+logger = logging.getLogger(__name__)
 
 
 class RetentionNotReady(RuntimeError):
@@ -41,3 +46,17 @@ async def install_assisted_quote_ttl(db: Any) -> str:
     )
     await require_assisted_quote_ttl(db)
     return INDEX_NAME
+
+
+async def ensure_configured_quote_ttl(db: Any) -> None:
+    """Run the explicitly enabled migration during process startup."""
+    if os.environ.get(MIGRATION_FLAG) != "1":
+        return
+
+    try:
+        await asyncio.wait_for(install_assisted_quote_ttl(db), timeout=20)
+    except Exception as exc:
+        # The quote writer independently requires the verified TTL index.
+        logger.warning("Assisted order quote retention migration failed (%s)", type(exc).__name__)
+    else:
+        logger.info("Assisted order quote retention index verified")

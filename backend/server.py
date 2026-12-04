@@ -4439,6 +4439,9 @@ async def _global_startup() -> None:
 
 async def _local_startup() -> None:
     """Finish process-local readiness after global release work completes."""
+    # Secret changes can restart the same release without rerunning global startup.
+    from salla_order_creation.retention import ensure_configured_quote_ttl
+    await ensure_configured_quote_ttl(db)
     from review_acceptance_config_guard import ensure_acceptance_config_storage
     await ensure_acceptance_config_storage(db)
     from review_session_fence import ensure_review_session_storage
