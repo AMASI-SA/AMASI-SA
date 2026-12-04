@@ -85,10 +85,21 @@ function wait(ms, signal) {
 // request returns the HTTP response, not only its body. Only an explicit 202
 // preparation response can poll; a completed or failed read never refreshes.
 export async function demandRead(request, config = {}, options = {}) {
-  const { readDemand, ...network } = config;
+  const { readDemand, signal: parentSignal, ...network } = config;
   const owner = readDemand || createReadDemand();
   const demand = owner.begin();
-  const signal = network.signal;
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const cancel = () => controller.abort(parentSignal.reason);
+  if (parentSignal?.aborted) cancel();
+  else parentSignal?.addEventListener('abort', cancel, { once: true });
+  let timedOut = false;
+  const timeout = Number.isFinite(options.maxWaitMs) && options.maxWaitMs > 0
+    ? setTimeout(() => {
+      if (signal.aborted) return;
+      timedOut = true;
+      controller.abort();
+    }, options.maxWaitMs) : null;
   let polling = false, preparingResponses = 0;
   const release = () => demand.release();
   signal?.addEventListener('abort', release, { once: true });
@@ -98,7 +109,7 @@ export async function demandRead(request, config = {}, options = {}) {
   try {
     for (;;) {
       assertActive();
-      const response = await request({ ...network,
+      const response = await request({ ...network, signal,
         headers: { ...network.headers, 'X-Mezan-Read-Consumer': demand.consumerId, ...(polling && { 'X-Mezan-Read-Poll': '1' }) },
       });
       const value = response?.data;
@@ -128,9 +139,14 @@ export async function demandRead(request, config = {}, options = {}) {
     }
   } catch (error) {
     demand.release();
+    if (timedOut) throw Object.assign(new Error('Operational read timed out'), {
+      code: 'OPERATIONAL_VISIBLE_READ_TIMEOUT',
+    });
     throw error;
   } finally {
-    signal?.removeEventListener('abort', release);
+    if (timeout !== null) clearTimeout(timeout);
+    parentSignal?.removeEventListener('abort', cancel);
+    signal.removeEventListener('abort', release);
     owner.finish(demand);
     if (!readDemand) owner.dispose();
   }
