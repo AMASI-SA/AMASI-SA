@@ -655,6 +655,9 @@ def capture_after_balances(state, event):
 
 
 def attach_snapshots(state, rows):
+    if not rows:
+        return
+    activity_ids = {row["id"] for row in checked_rows(rows)}
     indexed = {}
     recorded = {}
     has_allocations = False
@@ -671,10 +674,11 @@ def attach_snapshots(state, rows):
         for identity in affected:
             # Old audit time is useful provenance for manual operations only;
             # worker audit stamps can be historical order completion times.
-            if event.get("actor_id") not in SYSTEM_ACTORS:
+            if identity in activity_ids and event.get("actor_id") not in SYSTEM_ACTORS:
                 recorded.setdefault(identity, _timestamp(event.get("at")))
         for snap in checked_rows(event.get("financial_activity_snapshots", [])):
-            if (snap.get("schema") == SNAPSHOT_SCHEMA and snap.get("owner_id") == state["owner_id"]
+            if (snap.get("activity_id") in activity_ids
+                    and snap.get("schema") == SNAPSHOT_SCHEMA and snap.get("owner_id") == state["owner_id"]
                     and snap.get("audit_id") == event["id"]
                     and snap.get("seal") == digest({k: v for k, v in snap.items() if k != "seal"})):
                 indexed.setdefault(snap.get("activity_id"), []).append(snap)
@@ -880,13 +884,14 @@ async def _activity_state(db, owner, header):
 def _prepare_rows(state, allowed, lower, upper, account):
     preparation_checkpoint()
     rows, issues = operational_rows(state, allowed)
-    attach_snapshots(state, rows)
-    rows = apply_account_scope(rows, allowed)
     if account is not None:
         rows = [row for row in checked_rows(rows) if (row["account_type"], row["account_id"]) == account]
-    undated = sum(row["activity_at"] is None for row in checked_rows(rows))
+    attach_snapshots(state, rows)
+    undated = sum(row["activity_at"] is None for row in checked_rows(rows)
+                  if allowed is None or (row["account_type"], row["account_id"]) in allowed)
     rows = [row for row in checked_rows(rows) if row["activity_at"] is not None
             and lower <= _instant(row["activity_at"]) < upper]
+    rows = apply_account_scope(rows, allowed)
     rows.sort(key=lambda row: (row["activity_at"], row["id"]), reverse=True)
     preparation_checkpoint()
     return rows, issues, undated
