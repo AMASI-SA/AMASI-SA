@@ -284,7 +284,8 @@ def resource_metadata_url() -> str:
 
 
 def protected_resource_metadata() -> dict[str, Any]:
-    from .google_ads import GOOGLE_READ_SCOPE, enabled as google_ads_enabled
+    from .google_ads import GOOGLE_READ_SCOPE, GOOGLE_WRITE_SCOPE, enabled as google_ads_enabled, write_enabled
+    from .finance_read import SCOPE as FINANCE_SCOPE, enabled as finance_enabled
     issuer = (os.environ.get("MEZAN_MCP_OAUTH_ISSUER") or "").strip()
     resource = _oauth_https_url("resource", resource_url())
     data: dict[str, Any] = {
@@ -300,6 +301,10 @@ def protected_resource_metadata() -> dict[str, Any]:
         ]
     if google_ads_enabled():
         data["scopes_supported"].append(GOOGLE_READ_SCOPE)
+    if write_enabled():
+        data["scopes_supported"].append(GOOGLE_WRITE_SCOPE)
+    if finance_enabled():
+        data["scopes_supported"].append(FINANCE_SCOPE)
     return data
 
 
