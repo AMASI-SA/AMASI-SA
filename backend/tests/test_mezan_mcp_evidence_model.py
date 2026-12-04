@@ -1,0 +1,195 @@
+"""Resume and publish tests on isolated real Mongo, with no source writes."""
+from copy import deepcopy
+import json
+import pytest
+import pytest_asyncio
+
+from tests.test_mezan_mcp_finance_read import h, OWNER, payload, error, records
+from tests.test_google_ads_management import mongo_uri
+from mezan_mcp import finance_evidence_model as model
+from mezan_mcp import finance_read as reads
+from operational_balance_store import initial
+import operational_finance_read_model as budgets
+
+
+@pytest_asyncio.fixture
+async def evidence(h, monkeypatch):
+    monkeypatch.setenv("MEZAN_FINANCE_EVIDENCE_READ_MODEL_ENABLED","true")
+    monkeypatch.setattr(model,"INTERVAL",0)
+    monkeypatch.setattr(budgets,"resource_sample",lambda:10000000)
+    return h
+
+
+async def complete(h):
+    for _ in range(100):
+        result = await model.build_once(h.db)
+        if result == "updated":
+            return
+        assert result in {"progress","cleanup","revision_restarted"}, (
+            result, await h.db[model.COLLECTION].find_one({"_id":OWNER}))
+    pytest.fail("evidence did not complete")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fmt",["inline","paged","packed","audit"])
+async def test_resume_current_only_and_read_only(evidence, monkeypatch, fmt):
+    h=evidence
+    state=deepcopy(h.state)
+    if fmt=="paged":
+        from operational_state_pages import prepare
+        stored,pages=prepare(OWNER,initial(OWNER),initial(OWNER),state,5000)
+    elif fmt=="packed":
+        from operational_balance_archive import compact_financial_snapshot
+        stored,pages=compact_financial_snapshot(state,1000000),[]
+    elif fmt=="audit":
+        import operational_balance_archive as archive
+        state["movements"]=[]
+        monkeypatch.setattr(archive,"PAGE_TARGET",2048)
+        stored,pages=archive.prepare(OWNER,initial(OWNER),initial(OWNER),state,5000)
+    else:
+        stored,pages=state,[]
+    await h.db[reads.STATES].replace_one({"_id":OWNER},stored)
+    if pages:
+        await h.db[reads.PAGES].insert_many(pages)
+    before=await records(h.db)
+    assert not payload(await h.call())["snapshot_complete"]
+    assert await model.build_once(h.db)=="progress"
+    assert error(await h.call("records",section="openings",expected_revision=7))=="finance_mcp_evidence_snapshot_not_current"
+    checkpoint=(await h.db[model.COLLECTION].find_one({"_id":OWNER}))["staging"]
+    assert checkpoint["section_index"]==1
+    await complete(h)
+    manifest=payload(await h.call())
+    assert manifest["snapshot_complete"] and manifest["revision"]==7
+    assert manifest["native_exported_sections_integrity_verified"] and not manifest["native_logical_state_verified"]
+    saved=(await h.db[model.COLLECTION].find_one({"_id":OWNER}))["ready"]
+    assert saved["generation"]==checkpoint["generation"]
+    now=await records(h.db)
+    assert {k:v for k,v in now.items() if k not in {model.COLLECTION,model.PAGES}}==before
+    opening=payload(await h.call("records",section="openings",expected_revision=7))["records"][0]["value"]
+    assert opening["amount"]=="9007199254740993.01"
+    audit=payload(await h.call("records",section="reconciliation_audit",expected_revision=7,limit=50))
+    assert len(audit["records"])==41
+    data=payload(await h.call("records",section="movements",expected_revision=7,offset=20 if fmt!="audit" else 0,limit=50))
+    assert len(data["records"])==(50 if fmt!="audit" else 0)
+    assert "private@example.test" not in json.dumps(data["records"]) and "secret" not in json.dumps(data["records"])
+    assert await records(h.db)==now
+    await h.db[reads.STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
+    assert not payload(await h.call())["snapshot_complete"]
+    assert error(await h.call("records",section="openings",expected_revision=7))=="finance_mcp_revision_changed"
+
+
+@pytest.mark.asyncio
+async def test_duplicate_movement_across_slices_rejected(evidence):
+    h=evidence
+    state=deepcopy(h.state)
+    state["movements"][30]["id"]=state["movements"][0]["id"]
+    await h.db[reads.STATES].replace_one({"_id":OWNER},state)
+    for _ in range(10):
+        if await model.build_once(h.db)=="failed":
+            break
+    else:
+        pytest.fail("duplicate movement accepted")
+    status=payload(await h.call())
+    assert not status["snapshot_complete"]
+    assert status["last_error_code"]=="finance_mcp_movement_identity_invalid"
+
+
+@pytest.mark.asyncio
+async def test_rehashed_private_cache_page_is_rejected(evidence):
+    h=evidence
+    await complete(h)
+    ready=(await h.db[model.COLLECTION].find_one({"_id":OWNER}))["ready"]
+    query={"_id":model.key(OWNER,ready["generation"],"movements",0)}
+    page=await h.db[model.PAGES].find_one(query)
+    page["rows"][0]["value"]["notes"]="private@example.test"
+    await h.db[model.PAGES].update_one(query,{"$set":{"rows":page["rows"],"content_sha256":model.digest(page["rows"])}})
+    assert error(await h.call("records",section="movements",expected_revision=7))=="finance_mcp_evidence_page_invalid"
+
+
+@pytest.mark.asyncio
+async def test_burst_persists_each_slice_and_uses_one_claim(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    checkpoints = []
+    async def observed(db, owner, revision, staging, deadline):
+        live = await db[model.COLLECTION].find_one({"_id": owner})
+        assert live["staging"] == staging
+        checkpoints.append((live["build_token"], staging["section_index"], staging["offset"]))
+        return await original(db, owner, revision, staging, deadline)
+    monkeypatch.setattr(model, "source_batch", observed)
+    before = await records(h.db)
+    assert await model.build_once(h.db, max_slices=4) == "progress"
+    assert len(checkpoints) == 4
+    assert len({token for token, _, _ in checkpoints}) == 1
+    assert [pair[1:] for pair in checkpoints] == [(0,0),(1,0),(1,25),(1,50)]
+    saved = await h.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["staging"]["section_index"] == 1 and saved["staging"]["offset"] == 75
+    assert saved["build_metrics"]["slices_completed"] == 4
+    assert saved["build_metrics"]["records_processed"] == 76
+    assert not payload(await h.call())["snapshot_complete"]
+    assert error(await h.call("records",section="movements",expected_revision=7)) == "finance_mcp_evidence_snapshot_not_current"
+    await complete(h)
+    assert payload(await h.call())["snapshot_complete"]
+    after = await records(h.db)
+    assert {k:v for k,v in after.items() if k not in {model.COLLECTION,model.PAGES}} == before
+
+
+@pytest.mark.asyncio
+async def test_burst_failure_resumes_from_last_durable_page(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    count = 0
+    async def interrupted(*args, **kwargs):
+        nonlocal count
+        count += 1
+        if count == 3:
+            reads.fail("test_interruption", 503)
+        return await original(*args, **kwargs)
+    monkeypatch.setattr(model, "source_batch", interrupted)
+    assert await model.build_once(h.db, max_slices=4) == "failed"
+    saved = await h.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["staging"]["section_index"] == 1 and saved["staging"]["offset"] == 25
+    assert not payload(await h.call())["snapshot_complete"]
+    monkeypatch.setattr(model, "source_batch", original)
+    await complete(h)
+    data = payload(await h.call("records",section="movements",expected_revision=7,limit=50))
+    assert [row["index"] for row in data["records"]] == list(range(50))
+    assert len({row["erpnext_source_key"] for row in data["records"]}) == 50
+
+
+@pytest.mark.asyncio
+async def test_burst_abandons_revision_that_changes_between_pages(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    count = 0
+    async def changed(*args, **kwargs):
+        nonlocal count
+        count += 1
+        result = await original(*args, **kwargs)
+        if count == 2:
+            await h.db[reads.STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
+        return result
+    monkeypatch.setattr(model, "source_batch", changed)
+    assert await model.build_once(h.db, max_slices=4) == "failed"
+    saved = await h.db[model.COLLECTION].find_one({"_id":OWNER})
+    assert saved["staging"]["revision"] == 7 and saved["staging"]["section_index"] == 1
+    assert not payload(await h.call())["snapshot_complete"]
+    monkeypatch.setattr(model, "source_batch", original)
+    await complete(h)
+    assert payload(await h.call())["revision"] == 8
+
+
+@pytest.mark.asyncio
+async def test_movement_page_persists_private_preparatory_fragment_not_mcp_output(evidence):
+    h = evidence
+    from mezan_mcp.finance_projection import alias
+    await complete(h)
+    ready = (await h.db[model.COLLECTION].find_one({"_id":OWNER}))["ready"]
+    page = await h.db[model.PAGES].find_one({"_id":model.key(OWNER,ready["generation"],"movements",0)})
+    fragment = page["report_fragment"]
+    assert fragment["supported"] and fragment["count"] == 25
+    assert fragment["allocations"] == [{"obligation_ref":alias(OWNER,"obligation-1"),"amount":"300.25"}]
+    assert page["report_fragment_sha256"] == model.digest(fragment)
+    assert "private@example.test" not in json.dumps(fragment)
+    public = payload(await h.call("records",section="movements",expected_revision=7,limit=25))
+    assert "report_fragment" not in json.dumps(public)

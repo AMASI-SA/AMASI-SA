@@ -126,6 +126,16 @@ def manifest(state):
     return result
 
 
+def movement_identity_fields(owner, source, row):
+    identity = source.get("id") if isinstance(source, dict) else None
+    if not isinstance(identity, str) or not identity or len(identity) > 512:
+        fail("movement_identity_invalid", 503)
+    row["erpnext_source_key"] = "mezan:movement:v1:" + alias(owner, identity)
+    row["source_movement_id"] = identity if re.fullmatch(r"[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identity) else None
+    row["source_reference_ref"] = alias(owner, source["reference"]) if isinstance(source.get("reference"), str) and source["reference"] else None
+    row["source_record_sha256"] = hashlib.sha256(json.dumps(row["value"], sort_keys=True, ensure_ascii=True).encode()).hexdigest()
+
+
 def page(state, owner, name, offset, limit):
     value = section(state, name)
     if value is None:
@@ -151,11 +161,7 @@ def page(state, owner, name, offset, limit):
             fail("movement_identity_invalid", 503)
         for row in rows:
             source = value[row["index"]]
-            identity = source["id"]
-            row["erpnext_source_key"] = "mezan:movement:v1:" + alias(owner, identity)
-            row["source_movement_id"] = identity if re.fullmatch(r"[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identity) else None
-            row["source_reference_ref"] = alias(owner, source["reference"]) if isinstance(source.get("reference"), str) and source["reference"] else None
-            row["source_record_sha256"] = hashlib.sha256(json.dumps(row["value"], sort_keys=True, ensure_ascii=True).encode()).hexdigest()
+            movement_identity_fields(owner, source, row)
     stats.pop("visited")
     end = offset + len(rows)
     return {"section": name, "records": rows, "total_records": len(value),
