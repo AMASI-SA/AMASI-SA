@@ -1,0 +1,62 @@
+{
+  "task_id": "MEZAN-MCP-FINANCIAL-READ-001",
+  "status": "RELEASE_INTEGRATION_TESTED_NOT_PUBLISHED",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/finance-mcp-final-20261204",
+  "base_sha": "45829e74d971c39e1f55793ea2f1edcadb5fdd38",
+  "depends_on": "Combined Google and finance source reapplied to current production; old frozen A/B preserved on original branches",
+  "scope": "Owner-scoped financial MCP reads plus explicitly approved derived ready-balance copy; original source writers and accounting rules unchanged",
+  "tools": [
+    "mezan_finance_manifest",
+    "mezan_finance_records",
+    "mezan_finance_balances"
+  ],
+  "validation": {
+    "focused_regression": "226 passed in 18.93s including finance, Google, gateway security, carrier-history and manual-order cases against integrated production base",
+    "storage": "real disposable MongoDB 7.0.14",
+    "prior_remote_ci": "MCP gateway, Qoyod freshness and stock eligibility passed on 120b238e587cf35058bb612b8ce6ed18457cbcf0",
+    "synthetic_benchmark": {
+      "parties": 1000,
+      "movements": 10000,
+      "wall_seconds": 0.2893,
+      "process_cpu_seconds": 0.2883,
+      "peak_rss_increase_bytes": 24911872,
+      "source_bson_bytes": 2843792,
+      "snapshot_bson_bytes": 691511,
+      "source_unchanged": true,
+      "production_load_tested": false
+    },
+    "production_financial_operations": 0,
+    "production_source_changed": false
+  },
+  "incomplete": [
+    "Combined source CI and governed release rehearsal",
+    "Full inventory read boundary and financial-field coverage certification",
+    "Production-like archive/size/performance acceptance; ready MCP reads are tested not to hydrate or calculate",
+    "New governed release source/build/intent on fresh production base, then scoped OAuth/runtime activation and live acceptance"
+  ],
+  "next_safe_action": "Push combined source, pass CI, create fresh governed build and intent; deployment requires shared guard inactive. Never clear another release lease.",
+  "financial_rules": [
+    "Amasi configured active owner only",
+    "MCP never writes, calculates, enqueues or renews copy work",
+    "Internal copy worker may write only operational_finance_read_models_v1",
+    "No original balance or financial ledger changes, posting, sync, source refresh, freeze or source commit hooks",
+    "No credentials or customer personal data",
+    "Missing/stale balances never represented as current zero",
+    "Stable movement ERP source key excludes revision and page"
+  ],
+  "owner_approval": "Approved internal derived snapshot persistence and automatic updates after successful original movements; MCP read-only, no original balance/ledger changes, no freezing; performance must not burden Mezan; stable financial movement references for ERP deduplication; explicit merge and publish authorization received",
+  "runtime_limits": {
+    "poll_seconds": 15,
+    "minimum_build_interval_seconds": 60,
+    "read_deadline_seconds": 15,
+    "process_cpu_budget_seconds": 3,
+    "minimum_container_headroom_bytes": 268435456,
+    "sampled_rss_growth_budget_bytes": 134217728,
+    "snapshot_max_bytes": 8388608,
+    "max_parties": 20000,
+    "admission": "background process only; native memory-warning deferral; one token-fenced derived build across replicas; fail closed if resource telemetry missing; cooperative limits, not OS quotas"
+  },
+  "production_base_observed": "45829e74d971c39e1f55793ea2f1edcadb5fdd38",
+  "release_preparation": "Fresh source branch directly from production 45829e74d971c39e1f55793ea2f1edcadb5fdd38; old frozen A/B and attempted merge-source preserved on PR #2292. Full-history release validation rejects old intent ancestry, so no frozen history is rewritten. Scoped financial configuration saved; shipping deployment has lease codex-2291. No deployment by this task."
+}
