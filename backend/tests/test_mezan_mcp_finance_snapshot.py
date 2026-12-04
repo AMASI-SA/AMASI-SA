@@ -146,18 +146,15 @@ async def test_copy_failure_does_not_fail_or_freeze_source_writer(ready, monkeyp
 
 @pytest.mark.asyncio
 async def test_source_changes_during_build_discard_derived_result(ready, monkeypatch):
-    import operational_balance_store as store
-    original = store.logical_state
+    import operational_financial_position_state as native
+    original = native.read_financial_position_state
     async def changing(*args):
         state = await original(*args)
         async def committed(source):
             source["movements"].append(deepcopy(MOVEMENT))
         await mutate(ready.db, OWNER, committed)
         return state
-    # Mutate itself uses logical_state; only intercept the read-only adapter.
-    async def intercepted(db, *args):
-        return await changing(db, *args) if isinstance(db, reads.NativeArchiveReads) else await original(db, *args)
-    monkeypatch.setattr(store, "logical_state", intercepted)
+    monkeypatch.setattr(native, "read_financial_position_state", changing)
     assert await model.build_once(ready.db) == "failed"
     status = payload(await ready.call("balances"))
     assert status["last_error_code"] == "finance_mcp_revision_changed" and status["snapshot_revision"] is None
@@ -303,6 +300,35 @@ async def test_cpu_budget_cancels_only_derived_work(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_report_copy_does_not_read_unneeded_audit_pages(ready, monkeypatch):
+    import operational_balance_archive as archive
+    state = deepcopy(ready.state)
+    state["engine"]["audit"] = [{"id": str(i), "note": "x" * 2000} for i in range(24)]
+    monkeypatch.setattr(archive, "PAGE_TARGET", 4096)
+    stored, pages = archive.prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    assert archive.MARKER in stored and len(pages) > 1
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    monkeypatch.setattr(reads, "MAX_PAGES", 1)
+    assert error(await ready.call()) == "finance_mcp_capacity_exceeded"
+    assert await model.build_once(ready.db) == "updated"
+    status = payload(await ready.call("balances"))
+    assert status["snapshot_complete"] and status["revision_lag"] == 0
+    assert payload(await ready.call("balances", section="parties", expected_revision=7))["records"][0]["actual"] == "1000.00"
+
+
+@pytest.mark.asyncio
+async def test_capacity_diagnostic_is_numeric_and_specific(ready, monkeypatch):
+    monkeypatch.setattr(reads, "MAX_BYTES", 1)
+    assert await model.build_once(ready.db) == "failed"
+    status = payload(await ready.call("balances"))
+    assert status["last_error_code"] == "finance_mcp_capacity_exceeded"
+    diagnostic = status["capacity_failure"]
+    assert diagnostic["reason"] == "stored_bson_bytes" and diagnostic["actual"] > diagnostic["limit"] == 1
+    assert not status["snapshot_complete"]
+
+
+@pytest.mark.asyncio
 async def test_capacity_diagnosis_exact_current_revision_without_source_writes(ready, monkeypatch):
     before = await records(ready.db)
     monkeypatch.setattr(reads, "MAX_BYTES", 1)
@@ -331,12 +357,14 @@ async def test_capacity_diagnostic_reports_excluded_history_sizes(ready, monkeyp
     await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
     await ready.db[reads.PAGES].insert_many(pages)
     monkeypatch.setattr(reads, "MAX_BYTES", root["size"]-1)
-    assert await model.build_once(ready.db) == "failed"
-    data = payload(await ready.call("balances"))
-    assert data["capacity_failure"]["reason"] == "paged_root_bytes"
-    assert data["capacity_report_roots"]["excluded_history_bytes"] == root["size"]
-    assert data["capacity_report_roots"]["paged_root_bytes"] == 0
-    assert "synthetic-" not in json.dumps(data)
+    with pytest.raises(HTTPException) as exc:
+        async with reads.consistent_state(ready.db, ready.identity, 7):
+            pytest.fail("original full read exceeded its capacity")
+    assert reads.safe_capacity(exc.value.detail)["reason"] == "paged_root_bytes"
+    assert reads.safe_report_roots(exc.value.detail)["excluded_history_bytes"] == root["size"]
+    assert reads.safe_report_roots(exc.value.detail)["paged_root_bytes"] == 0
+    assert "synthetic-" not in json.dumps(exc.value.detail)
+    assert await model.build_once(ready.db) == "updated"
 
 
 @pytest.mark.asyncio
@@ -349,3 +377,56 @@ async def test_corrupted_diagnostic_is_not_exported(ready, monkeypatch):
     data = payload(await ready.call("balances"))
     assert data["capacity_failure"] is None and data["capacity_report_roots"] is None
     assert "private@" not in json.dumps(data)
+
+
+@pytest.mark.asyncio
+async def test_report_copy_excludes_only_native_discarded_health_roots(ready, monkeypatch):
+    from operational_state_pages import prepare, PAGED
+    import operational_state_pages as pages_module
+    state = deepcopy(ready.state)
+    state["engine"]["automatic_source_coverage"] = {"proof": "synthetic-health" * 20000}
+    state["engine"]["recovery_proof_v1"] = {"proof": "synthetic-recovery" * 20000}
+    expected = model.build_snapshot(state, OWNER)
+    stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    fields = stored[PAGED]["fields"]
+    skipped = {k for k in fields if k in reads.REPORT_UNUSED_ROOTS}
+    assert skipped == reads.REPORT_UNUSED_ROOTS
+    total = sum(fields[k]["size"] for k in skipped)
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    before = await records(ready.db)
+    original = pages_module._read_value
+    async def checked(db, owner, path, root):
+        assert path not in skipped
+        return await original(db, owner, path, root)
+    monkeypatch.setattr(pages_module, "_read_value", checked)
+    monkeypatch.setattr(reads, "MAX_BYTES", total-1)
+    assert error(await ready.call()) == "finance_mcp_capacity_exceeded"
+    assert await model.build_once(ready.db) == "updated"
+    saved = await ready.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["snapshot"] == expected
+    after = await records(ready.db)
+    assert {k:v for k,v in after.items() if k != model.COLLECTION} == before
+
+
+@pytest.mark.asyncio
+async def test_report_copy_never_ignores_large_required_obligations(ready, monkeypatch):
+    from operational_state_pages import prepare, PAGED
+    state = deepcopy(ready.state)
+    state["engine"]["obligations"] = {
+        "claim-"+str(i): {"id": "claim-"+str(i), "party_type": "supplier",
+                         "party_id": "supplier-one", "kind": "supplier",
+                         "direction": "payable", "currency": "SAR",
+                         "confirmed": "1.00", "expected": "0.00",
+                         "name": "synthetic-"+"x"*3000}
+        for i in range(30)}
+    stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    root = stored[PAGED]["fields"]["engine.obligations"]
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    monkeypatch.setattr(reads, "MAX_BYTES", root["size"]-1)
+    assert await model.build_once(ready.db) == "failed"
+    result = payload(await ready.call("balances"))
+    assert result["capacity_failure"]["reason"] == "paged_root_bytes"
+    assert result["capacity_copy_roots"]["paged_root_bytes"] == root["size"]
+    assert not result["snapshot_complete"] and result["snapshot_revision"] is None
