@@ -7,7 +7,7 @@ const data = promise => promise.then(response => response.data);
 const read = config => ({ timeout: 30000, ...config });
 const demandGet = (path, params, config) => demandRead(request => http.get(`${workspace}/${path}`, {
   ...request, params: { ...params, demand: true },
-}), read(config));
+}), read(config), { maxWaitMs: 30000 });
 const optionalDemandGet = (path, params, config) => config?.demand
   ? demandGet(path, params, config)
   : data(http.get(`${workspace}/${path}`, { ...read(config), ...(params && { params }) }));
