@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-GOOGLE-MCP-WRITE-001",
-  "status": "RELEASE_REFRESH_ON_WHATSAPP_BASE_NOT_PUBLISHED",
-  "branch": "codex/finance-mcp-wa-base-20261204",
+  "status": "PUBLISHED_VERIFIED_SCOPED_LIVE_ACCEPTANCE_PENDING",
+  "branch": "docs/finance-google-2302-published-handoff-20261204",
   "base_sha": "fbd28dffcaf13ae672a7c4d474749f9c86cd8256",
   "scope": "Opt-in Google native draft, preview, execute, reconcile and proposal tools plus one explicit operator-configured owner binding",
   "verification": {
@@ -11,19 +11,38 @@
     "production_google_mutations": 0,
     "github_mcp_security": "both jobs passed on 6ad6766f070ca408bf5364b6f66d5c692baf509f; run 47207614904",
     "github_security_gate": "passed; run 47207615005",
-    "github_release_readiness": "passed; run 47207615213"
+    "github_release_readiness": "passed; run 47207615213",
+    "exact_b_mcp_security": "205 passed on B; run 47324753093",
+    "live_public_descriptors": "4 Google read and 5 Google management tools visible; no Google mutation performed"
   },
-  "pull_request": 2287,
+  "pull_request": 2302,
   "remaining": [
-    "Governed release on refreshed production base and all checks",
-    "Explicit owner read/write binding and runtime flag activation",
-    "Refresh current ChatGPT tool list and OAuth Google scopes",
-    "Live Google read acceptance and write readiness validation"
+    "Refresh current ChatGPT tool catalog and verify scoped OAuth",
+    "Authenticated Google account read acceptance and owner binding validation",
+    "Write readiness acceptance without executing unapproved campaign changes"
   ],
-  "production_source_changed": false,
-  "auth0_activation": "Approved owner tenant claim correction deployed; base, Google read and Google write scope definitions registered. No client write grant, actor binding or runtime flag activation.",
-  "account_capability": "Current personal ChatGPT Mezan plugin installed. Authenticated health and system status returned production/read-only and database reachable. Google read/write tools not yet exposed or live-tested.",
-  "release_preparation": "All required exact-B checks for PR2295 passed. Host and direct remote now contain WhatsApp PR2298, so unchanged finance/Google source reapplied to new base without rewriting previous frozen A/B; new governed build/intent and combined CI required.",
+  "production_source_changed": true,
+  "auth0_activation": "Base, Google read/write and financial read client scopes configured previously; refreshed connection consent and live authorized acceptance remain unverified.",
+  "account_capability": "Installed conversation connector still exposes eight diagnostic tools. Production health read succeeded 2026-12-04T12:28:46Z; public server exposes 20 tools.",
+  "release_preparation": "Completed: exact frozen-B CI passed; merge tree equals B; governed rehearsal, prepare, prepublish, Emergent publish and production guard verification passed. Do not republish this release.",
   "production_base_observed": "fbd28dffcaf13ae672a7c4d474749f9c86cd8256",
-  "next_safe_action": "Push fresh source on PR2298 base, pass combined CI and governed build; freeze new intent-only B and validate before authorized merge/publish. Shared guard must remain inactive until rehearsal passes."
+  "next_safe_action": "Refresh installed ChatGPT Mezan tool catalog and scoped OAuth connection, then use bounded authenticated reads to verify owner isolation, snapshot completeness/staleness, revision consistency and production resource usage. No production mutation or repeat publish.",
+  "release_task_branch": "codex/finance-mcp-wa-base-20261204",
+  "release": {
+    "source_git_sha": "a6e14fe0826d767d38c08a91e0a5468dc3c71b8b",
+    "intent_git_sha": "e24d9493a191b9a7126c720011cc2ea9f1b88afb",
+    "deployment_git_sha": "49fc8003f016ac447771a293ccf1e552ca2e293b",
+    "release_id": "rg5-31c4c5201ab8187f566e37b9cd377e4da5b09482ad20c0e964af1d5310c09ae6",
+    "protocol_version": 5,
+    "verified": true,
+    "checks": 3,
+    "frontend_checked_requests": 772,
+    "frontend_artifact_tree_sha256": "ac7cd084bb0c1073b14dd6c9bd7d34d2bb9a8c97db187d4ab613748ce5b4f7c2",
+    "guard_active_after_verify": false,
+    "emergent_version": "43b2d55",
+    "deployment_finished_riyadh": "2026-12-04T15:03:00+03:00",
+    "whatsapp_pr_preserved": 2298
+  },
+  "updated_at": "2026-12-04T12:29:00Z",
+  "handoff_only": true
 }

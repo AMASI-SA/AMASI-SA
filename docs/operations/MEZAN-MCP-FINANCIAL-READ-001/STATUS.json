@@ -1,8 +1,8 @@
 {
   "task_id": "MEZAN-MCP-FINANCIAL-READ-001",
-  "status": "RELEASE_REFRESH_ON_WHATSAPP_BASE_NOT_PUBLISHED",
+  "status": "PUBLISHED_VERIFIED_SCOPED_LIVE_ACCEPTANCE_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/finance-mcp-wa-base-20261204",
+  "branch": "docs/finance-google-2302-published-handoff-20261204",
   "base_sha": "fbd28dffcaf13ae672a7c4d474749f9c86cd8256",
   "depends_on": "Combined Google and finance source reapplied to current production; old frozen A/B preserved on original branches",
   "scope": "Owner-scoped financial MCP reads plus explicitly approved derived ready-balance copy; original source writers and accounting rules unchanged",
@@ -27,15 +27,28 @@
       "production_load_tested": false
     },
     "production_financial_operations": 0,
-    "production_source_changed": false
+    "production_source_changed": true,
+    "exact_b_ci": {
+      "mcp": "205 passed; run 47324753093",
+      "balances": "8599 passed +151 subtests; Mongo demand-read 113 passed; run 47324752818",
+      "stock": "7096 passed +97 subtests; run 47324753167",
+      "release_readiness": "PASS; run 47324752735"
+    },
+    "public_mcp": {
+      "tool_count": 20,
+      "finance_read_only_descriptors": 3,
+      "anonymous_finance_denials": 3,
+      "authenticated_finance_acceptance": "pending",
+      "installed_conversation_tool_count": 8
+    }
   },
   "incomplete": [
-    "Combined source CI and governed release rehearsal",
-    "Full inventory read boundary and financial-field coverage certification",
-    "Production-like archive/size/performance acceptance; ready MCP reads are tested not to hydrate or calculate",
-    "New governed release source/build/intent on fresh production base, then scoped OAuth/runtime activation and live acceptance"
+    "Installed ChatGPT catalog refresh and scoped OAuth acceptance",
+    "Authenticated Amasi snapshot/revision/movement-reference acceptance",
+    "Production archive-size/resource/performance measurement; no claim of zero load",
+    "Full inventory and financial-field coverage; financial_coverage_complete remains false"
   ],
-  "next_safe_action": "Push fresh source on PR2298 base, pass combined CI and governed build; freeze new intent-only B and validate before authorized merge/publish. Shared guard must remain inactive until rehearsal passes.",
+  "next_safe_action": "Refresh installed ChatGPT Mezan tool catalog and scoped OAuth connection, then use bounded authenticated reads to verify owner isolation, snapshot completeness/staleness, revision consistency and production resource usage. No production mutation or repeat publish.",
   "financial_rules": [
     "Amasi configured active owner only",
     "MCP never writes, calculates, enqueues or renews copy work",
@@ -58,5 +71,25 @@
     "admission": "background process only; native memory-warning deferral; one token-fenced derived build across replicas; fail closed if resource telemetry missing; cooperative limits, not OS quotas"
   },
   "production_base_observed": "fbd28dffcaf13ae672a7c4d474749f9c86cd8256",
-  "release_preparation": "All required exact-B checks for PR2295 passed. Host and direct remote now contain WhatsApp PR2298, so unchanged finance/Google source reapplied to new base without rewriting previous frozen A/B; new governed build/intent and combined CI required."
+  "release_preparation": "Completed: exact frozen-B CI passed; merge tree equals B; governed rehearsal, prepare, prepublish, Emergent publish and production guard verification passed. Do not republish this release.",
+  "release_task_branch": "codex/finance-mcp-wa-base-20261204",
+  "pull_request": 2302,
+  "production_source_changed": true,
+  "release": {
+    "source_git_sha": "a6e14fe0826d767d38c08a91e0a5468dc3c71b8b",
+    "intent_git_sha": "e24d9493a191b9a7126c720011cc2ea9f1b88afb",
+    "deployment_git_sha": "49fc8003f016ac447771a293ccf1e552ca2e293b",
+    "release_id": "rg5-31c4c5201ab8187f566e37b9cd377e4da5b09482ad20c0e964af1d5310c09ae6",
+    "protocol_version": 5,
+    "verified": true,
+    "checks": 3,
+    "frontend_checked_requests": 772,
+    "frontend_artifact_tree_sha256": "ac7cd084bb0c1073b14dd6c9bd7d34d2bb9a8c97db187d4ab613748ce5b4f7c2",
+    "guard_active_after_verify": false,
+    "emergent_version": "43b2d55",
+    "deployment_finished_riyadh": "2026-12-04T15:03:00+03:00",
+    "whatsapp_pr_preserved": 2298
+  },
+  "updated_at": "2026-12-04T12:29:00Z",
+  "handoff_only": true
 }
