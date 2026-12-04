@@ -20,7 +20,8 @@ import uuid
 from bson import BSON
 from fastapi import HTTPException
 import pymongo
-from pymongo.errors import DuplicateKeyError
+from pymongo import UpdateOne, DeleteOne
+from pymongo.errors import BulkWriteError, DuplicateKeyError
 
 from operational_balance_archive import (
     ArchiveError, MARKER, SNAPSHOT, SNAPSHOT_FIELDS, SNAPSHOT_MARK,
@@ -37,6 +38,9 @@ SCHEMA = "financial-evidence-pages-v1"
 NAMES = tuple(SECTIONS)
 PAGE_SIZE = batches.PAGE_ROWS
 INTERVAL = 5
+# Per-claim limits, in addition to the existing CPU/RSS admission budget.
+MAX_SLICES_PER_CLAIM = 4
+BURST_SOFT_SECONDS = 8
 GEN = re.compile(r"[a-f0-9]{32}")
 STATS = ("private_fields_omitted", "unsupported_fields_omitted", "redacted_values")
 MAX_SECTION_PAGES = (reads.MAX_ROWS + PAGE_SIZE - 1) // PAGE_SIZE
@@ -229,13 +233,16 @@ async def cleanup_step(db, owner, entry, ready_generation):
             rows = page.get("rows")
             if not isinstance(rows, list) or len(rows) > PAGE_SIZE:
                 reads.fail("evidence_page_invalid", 503)
+            deletions = []
             for row in rows:
                 identity = row.get("erpnext_source_key")
                 if not re.fullmatch(r"mezan:movement:v1:ref_[a-f0-9]{64}", str(identity)):
                     reads.fail("evidence_page_invalid", 503)
+                deletions.append(DeleteOne({"_id": key(owner, generation, "movement_identity", identity),
+                          "owner_id": owner, "generation": generation, "index": row["index"]}))
+            if deletions:
                 with pymongo.timeout(3):
-                    await db[PAGES].delete_one({"_id": key(owner, generation, "movement_identity", identity),
-                          "owner_id": owner, "generation": generation, "index": row["index"]})
+                    await db[PAGES].bulk_write(deletions, ordered=True)
         with pymongo.timeout(3):
             await db[PAGES].delete_one(query)
         index += 1
@@ -324,18 +331,29 @@ async def stage_page(db, owner, staging, name, rows):
         await db[PAGES].update_one({k: document[k] for k in ("_id", "owner_id", "generation", "content_sha256")},
                                    {"$setOnInsert": document}, upsert=True)
     if name == "movements":
+        markers = []
         for row in rows:
             identity = row["erpnext_source_key"]
             marker = {"_id": key(owner, generation, "movement_identity", identity),
                       "owner_id": owner, "generation": generation, "index": row["index"]}
-            try:
+            # A duplicate _id with a different ordinal fails even across pages;
+            # the same page retry remains an exact no-op.
+            markers.append(UpdateOne(marker, {"$setOnInsert": marker}, upsert=True))
+        try:
+            if markers:
                 with pymongo.timeout(5):
-                    await db[PAGES].update_one(marker, {"$setOnInsert": marker}, upsert=True)
-            except DuplicateKeyError:
-                reads.fail("movement_identity_invalid", 503)
+                    await db[PAGES].bulk_write(markers, ordered=True)
+        except (DuplicateKeyError, BulkWriteError) as exc:
+            if isinstance(exc, BulkWriteError):
+                errors = exc.details.get("writeErrors", [])
+                if not errors or any(entry.get("code") != 11000 for entry in errors):
+                    raise
+            reads.fail("movement_identity_invalid", 503)
 
 
-async def build_once(db):
+async def build_once(db, *, max_slices=1):
+    if type(max_slices) is not int or not 1 <= max_slices <= MAX_SLICES_PER_CLAIM:
+        raise ValueError("invalid evidence slice budget")
     from operational_finance_read_model import claim, configured_identity, live_claim, limited_build, resource_sample
     if not enabled():
         return "disabled"
@@ -382,40 +400,76 @@ async def build_once(db):
                 saved = await db[COLLECTION].update_one(live_claim(owner, token), {"$set": {"staging": staging}})
             if saved.matched_count != 1:
                 return "claim_lost"
-        name = NAMES[staging["section_index"]]
-        (part, metadata), metrics = await limited_build(
-            lambda: source_batch(db, owner, revision, staging, time.monotonic()+reads.MAX_SECONDS))
-        count, rows = part["next_offset"], part["records"]
-        if not valid_count(count):
-            reads.capacity_failure("section_rows", count, reads.MAX_ROWS)
-        if (not isinstance(rows, list) or len(rows) > PAGE_SIZE or count != staging["offset"] + len(rows)
-                or not part["done"] and len(rows) != PAGE_SIZE):
-            reads.fail("evidence_page_invalid", 503)
+        async def advance():
+            # One cooperative CPU/RSS budget covers the whole claim, not each
+            # slice independently. Durable checkpoint after every sealed page.
+            from operational_financial_activity_runtime import preparation_checkpoint
+            current_stage = staging
+            totals = {"native_pages_read": 0, "native_wire_bytes": 0, "native_decoded_bytes": 0,
+                      "slices_completed": 0, "records_processed": 0}
+            started = time.monotonic()
+            for _ in range(max_slices):
+                preparation_checkpoint()
+                name = NAMES[current_stage["section_index"]]
+                part, metadata = await source_batch(db, owner, revision, current_stage,
+                                                     time.monotonic()+reads.MAX_SECONDS)
+                count, rows = part["next_offset"], part["records"]
+                if not valid_count(count):
+                    reads.capacity_failure("section_rows", count, reads.MAX_ROWS)
+                if (not isinstance(rows, list) or len(rows) > PAGE_SIZE
+                        or count != current_stage["offset"] + len(rows)
+                        or not part["done"] and len(rows) != PAGE_SIZE):
+                    reads.fail("evidence_page_invalid", 503)
+                await fence(db, identity, owner, revision, release, time.monotonic()+5)
+                if not await reads.bounded_read(db[COLLECTION], live_claim(owner, token),
+                                                {"_id": 1}, deadline=time.monotonic()+3):
+                    return "claim_lost", None, totals
+                if rows:
+                    await stage_page(db, owner, current_stage, name, rows)
+                stats = {k: current_stage["stats"][k] + part["projection"].get(k, 0) for k in STATS}
+                updated = {**current_stage, "stats": stats, "offset": count, "cursor": part.get("cursor")}
+                if part.get("packet_index") is not None:
+                    updated["packet_index"] = part["packet_index"]
+                if part["done"]:
+                    updated["sections"] = current_stage["sections"] + [{"section": name, "present": part["present"],
+                        "readable_shape": part["readable_shape"], "records": count, "projection": stats}]
+                    updated.update(section_index=current_stage["section_index"] + 1, offset=0,
+                                   cursor=None, stats={k: 0 for k in STATS})
+                await fence(db, identity, owner, revision, release, time.monotonic()+5)
+                for k in ("native_pages_read", "native_wire_bytes", "native_decoded_bytes"):
+                    n = part.get("metrics", {}).get(k, 0)
+                    if type(n) is int and n >= 0:
+                        totals[k] += n
+                totals["slices_completed"] += 1
+                totals["records_processed"] += len(rows)
+                if updated["section_index"] == len(NAMES):
+                    final = {k: updated[k] for k in ("generation", "revision", "release_id", "sections")}
+                    final["stored_metadata"] = metadata
+                    return "updated", final, totals
+                # No lease extension. If interrupted here, exact immutable
+                # page replay and this persisted cursor prevent double counting.
+                with pymongo.timeout(5):
+                    saved = await db[COLLECTION].update_one(live_claim(owner, token),
+                        {"$set": {"staging": updated, "update_state": "building"}})
+                if saved.matched_count != 1:
+                    return "claim_lost", None, totals
+                current_stage = updated
+                if time.monotonic() - started >= BURST_SOFT_SECONDS:
+                    break
+                await asyncio.sleep(0)
+            return "progress", current_stage, totals
+
+        (outcome, value, totals), metrics = await limited_build(advance)
+        if outcome == "claim_lost":
+            return outcome
+        metrics.update(totals)
         await fence(db, identity, owner, revision, release, time.monotonic()+5)
-        if not await reads.bounded_read(db[COLLECTION], live_claim(owner, token), {"_id": 1}, deadline=time.monotonic()+3):
-            return "claim_lost"
-        if rows:
-            await stage_page(db, owner, staging, name, rows)
-        stats = {k: staging["stats"][k] + part["projection"].get(k, 0) for k in STATS}
-        updated = {**staging, "stats": stats, "offset": count, "cursor": part.get("cursor")}
-        if part.get("packet_index") is not None:
-            updated["packet_index"] = part["packet_index"]
-        if part["done"]:
-            updated["sections"] = staging["sections"] + [{"section": name, "present": part["present"],
-                "readable_shape": part["readable_shape"], "records": count, "projection": stats}]
-            updated.update(section_index=staging["section_index"] + 1, offset=0,
-                           cursor=None, stats={k: 0 for k in STATS})
-        await fence(db, identity, owner, revision, release, time.monotonic()+5)
-        metrics.update({k: v for k, v in part.get("metrics", {}).items() if type(v) is int and v >= 0})
-        if updated["section_index"] == len(NAMES):
-            final = {k: updated[k] for k in ("generation", "revision", "release_id", "sections")}
-            final["stored_metadata"] = metadata
-            # The pointer is published only after all immutable slices and fences.
-            fields = {"schema": SCHEMA, "ready": final, "retired": retired(ready) if ready else None,
+        if outcome == "updated":
+            fields = {"schema": SCHEMA, "ready": value, "retired": retired(ready) if ready else None,
                       "update_state": "ready", "updated_at": datetime.now(timezone.utc),
                       "last_error_code": None, "build_metrics": metrics}
             return "updated" if await finish_claim(db, owner, token, fields, ("staging",)) else "claim_lost"
-        fields = {"staging": updated, "update_state": "pending", "build_metrics": metrics}
+        fields = {"staging": value, "update_state": "pending", "build_metrics": metrics}
         return "progress" if await finish_claim(db, owner, token, fields) else "claim_lost"
     except Exception as exc:
         code = exc.detail.get("code") if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None
@@ -482,7 +536,8 @@ async def read_ready(db, principal, name, arguments):
                   "ordering": "native_storage_order"}
         result["build_metrics"] = {k:v for k,v in (row.get("build_metrics") or {}).items()
             if k in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes",
-                     "native_pages_read", "native_wire_bytes", "native_decoded_bytes", "streaming_window_bytes"}
+                     "native_pages_read", "native_wire_bytes", "native_decoded_bytes", "streaming_window_bytes",
+                     "slices_completed", "records_processed"}
             and type(v) is int and v >= 0}
         if name == "mezan_finance_manifest":
             result["sections"] = ready["sections"] if current else []

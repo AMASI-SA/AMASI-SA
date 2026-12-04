@@ -104,3 +104,76 @@ async def test_rehashed_private_cache_page_is_rejected(evidence):
     page["rows"][0]["value"]["notes"]="private@example.test"
     await h.db[model.PAGES].update_one(query,{"$set":{"rows":page["rows"],"content_sha256":model.digest(page["rows"])}})
     assert error(await h.call("records",section="movements",expected_revision=7))=="finance_mcp_evidence_page_invalid"
+
+
+@pytest.mark.asyncio
+async def test_burst_persists_each_slice_and_uses_one_claim(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    checkpoints = []
+    async def observed(db, owner, revision, staging, deadline):
+        live = await db[model.COLLECTION].find_one({"_id": owner})
+        assert live["staging"] == staging
+        checkpoints.append((live["build_token"], staging["section_index"], staging["offset"]))
+        return await original(db, owner, revision, staging, deadline)
+    monkeypatch.setattr(model, "source_batch", observed)
+    before = await records(h.db)
+    assert await model.build_once(h.db, max_slices=4) == "progress"
+    assert len(checkpoints) == 4
+    assert len({token for token, _, _ in checkpoints}) == 1
+    assert [pair[1:] for pair in checkpoints] == [(0,0),(1,0),(1,25),(1,50)]
+    saved = await h.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["staging"]["section_index"] == 1 and saved["staging"]["offset"] == 75
+    assert saved["build_metrics"]["slices_completed"] == 4
+    assert saved["build_metrics"]["records_processed"] == 76
+    assert not payload(await h.call())["snapshot_complete"]
+    assert error(await h.call("records",section="movements",expected_revision=7)) == "finance_mcp_evidence_snapshot_not_current"
+    await complete(h)
+    assert payload(await h.call())["snapshot_complete"]
+    after = await records(h.db)
+    assert {k:v for k,v in after.items() if k not in {model.COLLECTION,model.PAGES}} == before
+
+
+@pytest.mark.asyncio
+async def test_burst_failure_resumes_from_last_durable_page(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    count = 0
+    async def interrupted(*args, **kwargs):
+        nonlocal count
+        count += 1
+        if count == 3:
+            reads.fail("test_interruption", 503)
+        return await original(*args, **kwargs)
+    monkeypatch.setattr(model, "source_batch", interrupted)
+    assert await model.build_once(h.db, max_slices=4) == "failed"
+    saved = await h.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["staging"]["section_index"] == 1 and saved["staging"]["offset"] == 25
+    assert not payload(await h.call())["snapshot_complete"]
+    monkeypatch.setattr(model, "source_batch", original)
+    await complete(h)
+    data = payload(await h.call("records",section="movements",expected_revision=7,limit=50))
+    assert [row["index"] for row in data["records"]] == list(range(50))
+    assert len({row["erpnext_source_key"] for row in data["records"]}) == 50
+
+
+@pytest.mark.asyncio
+async def test_burst_abandons_revision_that_changes_between_pages(evidence, monkeypatch):
+    h = evidence
+    original = model.source_batch
+    count = 0
+    async def changed(*args, **kwargs):
+        nonlocal count
+        count += 1
+        result = await original(*args, **kwargs)
+        if count == 2:
+            await h.db[reads.STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
+        return result
+    monkeypatch.setattr(model, "source_batch", changed)
+    assert await model.build_once(h.db, max_slices=4) == "failed"
+    saved = await h.db[model.COLLECTION].find_one({"_id":OWNER})
+    assert saved["staging"]["revision"] == 7 and saved["staging"]["section_index"] == 1
+    assert not payload(await h.call())["snapshot_complete"]
+    monkeypatch.setattr(model, "source_batch", original)
+    await complete(h)
+    assert payload(await h.call())["revision"] == 8

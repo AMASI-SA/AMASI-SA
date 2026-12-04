@@ -278,7 +278,7 @@ async def run(db):
         if finance_evidence_model.enabled():
             try:
                 async with asyncio.timeout(25):
-                    await finance_evidence_model.build_once(db)
+                    await finance_evidence_model.build_once(db, max_slices=finance_evidence_model.MAX_SLICES_PER_CLAIM)
             except (Exception, TimeoutError):
                 pass
         await asyncio.sleep(POLL_SECONDS)

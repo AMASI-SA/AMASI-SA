@@ -146,15 +146,14 @@ async def test_copy_failure_does_not_fail_or_freeze_source_writer(ready, monkeyp
 
 @pytest.mark.asyncio
 async def test_source_changes_during_build_discard_derived_result(ready, monkeypatch):
-    import operational_financial_position_state as native
-    original = native.read_financial_position_state
+    original = reads.read_mcp_report_state
     async def changing(*args):
         state = await original(*args)
         async def committed(source):
             source["movements"].append(deepcopy(MOVEMENT))
         await mutate(ready.db, OWNER, committed)
         return state
-    monkeypatch.setattr(native, "read_financial_position_state", changing)
+    monkeypatch.setattr(reads, "read_mcp_report_state", changing)
     assert await model.build_once(ready.db) == "failed"
     status = payload(await ready.call("balances"))
     assert status["last_error_code"] == "finance_mcp_revision_changed" and status["snapshot_revision"] is None
