@@ -35,7 +35,9 @@ test('new workspace reads and opted-in ledger use demand transport without chang
     '/operational-balances/workspace/selection/bank/a%2Fb','/operational-balances/workspace/ledger/bank/a%2Fb',
   ]);
   for(const [,request] of http.get.mock.calls){
-    expect(request.signal).toBe(controller.signal);expect(request.params.demand).toBe(true);
+    expect(request.signal === controller.signal).toBe(false);
+    expect(request.signal.aborted).toBe(false);
+    expect(request.params.demand).toBe(true);
     expect(request.headers['X-Mezan-Read-Consumer']).toEqual(expect.any(String));
     expect(request.readDemand).toBeUndefined();
   }
