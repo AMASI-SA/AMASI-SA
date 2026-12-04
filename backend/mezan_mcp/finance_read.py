@@ -31,6 +31,43 @@ def fail(code, status=409):
     raise HTTPException(status, {"code": "finance_mcp_" + code})
 
 
+def capacity_failure(reason, actual, limit, *, report_roots=None):
+    # Numeric aggregate diagnostics only. Keep the existing public error code.
+    detail = {"code": "finance_mcp_capacity_exceeded",
+              "capacity": {"reason": reason, "actual": actual, "limit": limit}}
+    if report_roots is not None:
+        detail["report_roots"] = report_roots
+    raise HTTPException(503, detail)
+
+
+CAPACITY_REASONS = frozenset({
+    "stored_bson_bytes", "paged_root_bytes", "paged_leaf_count",
+    "packed_issues_bytes", "packed_snapshot_bytes", "audit_manifest_pages",
+    "archive_read_pages", "archive_read_bytes", "section_rows",
+})
+
+
+def safe_capacity(detail):
+    value = detail.get("capacity") if isinstance(detail, dict) else None
+    if (not isinstance(value, dict) or set(value) != {"reason", "actual", "limit"}
+            or not isinstance(value["reason"], str) or value["reason"] not in CAPACITY_REASONS
+            or type(value["actual"]) is not int or type(value["limit"]) is not int
+            or not 0 <= value["limit"] < value["actual"]):
+        return None
+    return dict(value)
+
+
+REPORT_ROOT_FIELDS = frozenset({"paged_root_bytes", "paged_leaf_count", "excluded_history_bytes", "excluded_history_leaves"})
+
+
+def safe_report_roots(detail):
+    value = detail.get("report_roots") if isinstance(detail, dict) else None
+    if (not isinstance(value, dict) or set(value) != REPORT_ROOT_FIELDS
+            or any(type(v) is not int or not 0 <= v <= 2**63-1 for v in value.values())):
+        return None
+    return dict(value)
+
+
 def enabled():
     return os.environ.get("MEZAN_MCP_FINANCE_READ_ENABLED", "").lower() == "true"
 
@@ -74,8 +111,9 @@ def descriptors(factory):
 def response(state, owner, release, name, arguments):
     from .finance_projection import manifest, page, project_record
     sections = manifest(state)
-    if any((row["records"] or 0) > MAX_ROWS for row in sections):
-        fail("capacity_exceeded", 503)
+    for row in sections:
+        if (row["records"] or 0) > MAX_ROWS:
+            capacity_failure("section_rows", row["records"], MAX_ROWS)
     metadata = project_record(owner, {"status": state.get("status"), "started_at": state.get("started_at"),
                                      "as_of": state.get("engine", {}).get("as_of")},
                               {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0})
@@ -202,14 +240,14 @@ class NativeArchiveReads:
                     fail("query_denied", 403)
                 parent.pages += 1
                 if parent.pages > MAX_PAGES:
-                    fail("capacity_exceeded", 503)
+                    capacity_failure("archive_read_pages", parent.pages, MAX_PAGES)
                 row = await bounded_read(parent._db[PAGES], query, deadline=parent.deadline)
                 from bson import BSON
                 from operational_financial_activity_runtime import prepare_in_thread
                 size = await prepare_in_thread(lambda: len(BSON.encode(row))) if row is not None else 0
                 parent.bytes += size
                 if parent.bytes > MAX_BYTES:
-                    fail("capacity_exceeded", 503)
+                    capacity_failure("archive_read_bytes", parent.bytes, MAX_BYTES)
                 return row
 
         return Collection()
@@ -220,17 +258,31 @@ def preflight(owner, stored):
     from operational_state_pages import storage_fields
     from operational_balance_archive import ISSUES, SNAPSHOT, MARKER
     fields = storage_fields(owner, stored)
-    if (len(BSON.encode(stored)) > MAX_BYTES
-            or sum(ref["size"] for ref in fields.values()) > MAX_BYTES
-            or sum(ref["leaves"] for ref in fields.values()) > MAX_PAGES):
-        fail("capacity_exceeded", 503)
-    for key in (ISSUES, SNAPSHOT):
+    # Numeric metadata only; original archive reader and limits remain unchanged.
+    report_fields = {k: v for k, v in fields.items()
+                     if k not in {"requests", "audit", "engine.audit"}}
+    total_bytes = sum(ref["size"] for ref in fields.values())
+    total_leaves = sum(ref["leaves"] for ref in fields.values())
+    report_roots = {"paged_root_bytes": sum(ref["size"] for ref in report_fields.values()),
+                    "paged_leaf_count": sum(ref["leaves"] for ref in report_fields.values())}
+    report_roots.update(excluded_history_bytes=total_bytes-report_roots["paged_root_bytes"],
+                        excluded_history_leaves=total_leaves-report_roots["paged_leaf_count"])
+    checks = [
+        ("stored_bson_bytes", len(BSON.encode(stored)), MAX_BYTES),
+        ("paged_root_bytes", total_bytes, MAX_BYTES),
+        ("paged_leaf_count", total_leaves, MAX_PAGES),
+    ]
+    for key, reason in ((ISSUES, "packed_issues_bytes"), (SNAPSHOT, "packed_snapshot_bytes")):
         packet = stored.get(key)
-        if isinstance(packet, dict) and isinstance(packet.get("size"), int) and packet["size"] > MAX_BYTES:
-            fail("capacity_exceeded", 503)
+        if isinstance(packet, dict) and isinstance(packet.get("size"), int):
+            checks.append((reason, packet["size"], MAX_BYTES))
     manifest = stored.get(MARKER)
-    if isinstance(manifest, dict) and isinstance(manifest.get("pages"), list) and len(manifest["pages"]) > MAX_PAGES:
-        fail("capacity_exceeded", 503)
+    if isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
+        checks.append(("audit_manifest_pages", len(manifest["pages"]), MAX_PAGES))
+    for reason, actual, limit in checks:
+        if actual > limit:
+            capacity_failure(reason, actual, limit, report_roots=report_roots)
+    return report_roots
 
 
 @asynccontextmanager
@@ -258,9 +310,14 @@ async def consistent_state(db, principal, expected_revision=None):
                     fail("state_invalid", 503)
                 if expected_revision is not None and revision != expected_revision:
                     fail("revision_changed")
-                await prepare_in_thread(preflight, owner, stored)
+                report_roots = await prepare_in_thread(preflight, owner, stored)
                 adapter = NativeArchiveReads(db, owner, deadline)
-                state = await logical_state(adapter, owner, stored)
+                try:
+                    state = await logical_state(adapter, owner, stored)
+                except HTTPException as exc:
+                    if safe_capacity(exc.detail) is not None:
+                        exc.detail["report_roots"] = report_roots
+                    raise
                 # Projection/serialization is performed before the final fresh fence.
                 yield state, owner, release
                 await authorize(db, principal, deadline=deadline)

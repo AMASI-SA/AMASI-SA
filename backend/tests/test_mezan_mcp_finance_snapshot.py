@@ -300,3 +300,52 @@ async def test_cpu_budget_cancels_only_derived_work(monkeypatch):
     with pytest.raises(HTTPException, match="cpu_budget_exceeded"):
         await model.limited_build(work)
     assert stopped.is_set()
+
+
+@pytest.mark.asyncio
+async def test_capacity_diagnosis_exact_current_revision_without_source_writes(ready, monkeypatch):
+    before = await records(ready.db)
+    monkeypatch.setattr(reads, "MAX_BYTES", 1)
+    assert await model.build_once(ready.db) == "failed"
+    after = await records(ready.db)
+    assert {k: v for k, v in after.items() if k != model.COLLECTION} == before
+    data = payload(await ready.call("balances"))
+    assert data["last_error_code"] == "finance_mcp_capacity_exceeded"
+    assert data["capacity_failure"]["reason"] == "stored_bson_bytes"
+    assert data["capacity_failure"]["actual"] > data["capacity_failure"]["limit"] == 1
+    assert data["capacity_report_roots"] == {"paged_root_bytes": 0, "paged_leaf_count": 0,
+                                              "excluded_history_bytes": 0, "excluded_history_leaves": 0}
+    assert await records(ready.db) == after
+    await ready.db[reads.STATES].update_one({"_id": OWNER}, {"$inc": {"revision": 1}})
+    stale = payload(await ready.call("balances"))
+    assert stale["capacity_failure"] is None and stale["capacity_report_roots"] is None
+
+
+@pytest.mark.asyncio
+async def test_capacity_diagnostic_reports_excluded_history_sizes(ready, monkeypatch):
+    from operational_state_pages import prepare, PAGED
+    state = deepcopy(ready.state)
+    state["engine"]["audit"] = [{"id": str(i), "note": "synthetic-" + "x"*3000} for i in range(30)]
+    stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    root = stored[PAGED]["fields"]["engine.audit"]
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    monkeypatch.setattr(reads, "MAX_BYTES", root["size"]-1)
+    assert await model.build_once(ready.db) == "failed"
+    data = payload(await ready.call("balances"))
+    assert data["capacity_failure"]["reason"] == "paged_root_bytes"
+    assert data["capacity_report_roots"]["excluded_history_bytes"] == root["size"]
+    assert data["capacity_report_roots"]["paged_root_bytes"] == 0
+    assert "synthetic-" not in json.dumps(data)
+
+
+@pytest.mark.asyncio
+async def test_corrupted_diagnostic_is_not_exported(ready, monkeypatch):
+    monkeypatch.setattr(reads, "MAX_BYTES", 1)
+    assert await model.build_once(ready.db) == "failed"
+    await ready.db[model.COLLECTION].update_one({"_id": OWNER}, {"$set": {
+        "last_capacity.reason": "private@example.test",
+        "last_capacity_report_roots.private": "private-data"}})
+    data = payload(await ready.call("balances"))
+    assert data["capacity_failure"] is None and data["capacity_report_roots"] is None
+    assert "private@" not in json.dumps(data)
