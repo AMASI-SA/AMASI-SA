@@ -93,3 +93,55 @@ async def test_large_packed_snapshot_streams_without_full_unpack():
     damaged[SNAPSHOT]["data"] += b"corruption"
     with pytest.raises(ArchiveError):
         await batch.read_packed_batch(OWNER, damaged, "facts", "facts", verified_index=index)
+
+
+@pytest.mark.asyncio
+async def test_production_size_movement_root_yields_native_allocation_fragments(h):
+    from decimal import Decimal
+    from mezan_mcp.finance_projection import alias
+    from mezan_mcp.finance_report_fragments import reduce_slice
+    from operational_balance_engine import allocation_totals
+    # 210 x 250 kB exceeds the measured 50,405,295-byte report-root sum.
+    # The known source shape is synthetic; this is not a production copy.
+    value = [{"id": "movement-" + str(i), "party_type": "supplier",
+              "amount": "12.01", "allocations": [{"obligation_id": "claim-" + str(i%7),
+              "amount": "12.01"}], "notes": "synthetic-private-" + "x" * 250000}
+             for i in range(210)]
+    value[42]["reverse_of"] = value[41]["id"]
+    native = {alias(OWNER, key): amount for key, amount in allocation_totals({"movements": value}).items()}
+    root, pages = _encode(OWNER, "movements", value, 12 * 1024 * 1024)
+    assert root["size"] > 50405295
+    await h.db[reads.PAGES].insert_many(pages)
+    del value, pages
+    offset, cursor, reduced, slices, peak_bytes = 0, None, None, 0, 0
+    while True:
+        result = await batch.read_paged_batch(h.db, OWNER, "movements", root, "movements",
+                         deadline=time.monotonic()+15, offset=offset, cursor=cursor, report_inputs=True)
+        fragment = result["report_fragment"]
+        assert fragment["supported"]
+        assert "synthetic-private-" not in json.dumps(fragment)
+        reduced = reduce_slice([fragment], offset=offset, previous=reduced)
+        peak_bytes = max(peak_bytes, result["metrics"]["native_decoded_bytes"])
+        assert peak_bytes <= batch.MAX_BATCH_BYTES
+        slices += 1
+        offset, cursor = result["next_offset"], result["cursor"]
+        if result["done"]:
+            break
+    assert reduced["next_offset"] == offset == 210
+    assert {key:Decimal(amount) for key,amount in reduced["totals"].items()} == native
+    assert reduced["reversed_debt_refs"] == sorted([alias(OWNER,"movement-41"),alias(OWNER,"movement-42")])
+    print("MCP_REPORT_INPUT_BENCHMARK", json.dumps({"root_bytes":root["size"], "slices":slices,
+            "max_decoded_bytes_per_slice":peak_bytes, "native_allocation_parity":True}))
+
+
+def test_allocation_fragment_rejects_unproven_values():
+    from mezan_mcp.finance_report_fragments import build, reduce_slice, UnsupportedFragment
+    rows = [("0", {"id":"m1", "allocations":[{"obligation_id":"claim","amount":0.1}]})]
+    fragment = build(OWNER,rows,0)
+    assert fragment["supported"] is False
+    with pytest.raises(UnsupportedFragment):
+        reduce_slice([fragment])
+    good = build(OWNER, [("0", {"id":"m1", "allocations":[{"obligation_id":"claim","amount":"1.00"}]})],0)
+    state = reduce_slice([good])
+    with pytest.raises(UnsupportedFragment):
+        reduce_slice([good], offset=1, previous=state)

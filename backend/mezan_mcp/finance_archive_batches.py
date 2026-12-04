@@ -252,12 +252,12 @@ def project_rows(owner, section, rows, *, array, offset):
     return result, stats
 
 
-async def bson_batch(source, owner, section, *, offset=0, cursor=None, nested=(), limit=PAGE_ROWS):
+async def bson_batch(source, owner, section, *, offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False):
     view = await container(source, nested)
-    return await view_batch(source, owner, section, view, offset=offset, cursor=cursor, limit=limit)
+    return await view_batch(source, owner, section, view, offset=offset, cursor=cursor, limit=limit, report_inputs=report_inputs)
 
 
-async def view_batch(source, owner, section, view, *, offset=0, cursor=None, limit=PAGE_ROWS):
+async def view_batch(source, owner, section, view, *, offset=0, cursor=None, limit=PAGE_ROWS, report_inputs=False):
     if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= PAGE_ROWS:
         invalid()
     if view is None or not view["readable_shape"]:
@@ -285,16 +285,20 @@ async def view_batch(source, owner, section, view, *, offset=0, cursor=None, lim
         invalid()
     projected, stats = await prepare_in_thread(project_rows, owner, section, rows,
                                                 array=view["array"], offset=offset)
-    return {"present": True, "readable_shape": True, "records": projected,
-            "done": pos == view["end"], "next_offset": offset + len(projected),
-            "cursor": pos, "projection": stats, "ordering": "native_storage_order"}
+    result = {"present": True, "readable_shape": True, "records": projected,
+              "done": pos == view["end"], "next_offset": offset + len(projected),
+              "cursor": pos, "projection": stats, "ordering": "native_storage_order"}
+    if report_inputs and section == "movements" and rows:
+        from .finance_report_fragments import build
+        result["report_fragment"] = await prepare_in_thread(build, owner, rows, offset)
+    return result
 
 
 async def read_paged_batch(db, owner, path, root, section, *, deadline,
-                           offset=0, cursor=None, nested=(), limit=PAGE_ROWS):
+                           offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False):
     source = PagedBytes(db, owner, path, root, deadline)
     result = await bson_batch(source, owner, section, offset=offset,
-                              cursor=cursor, nested=nested, limit=limit)
+                              cursor=cursor, nested=nested, limit=limit, report_inputs=report_inputs)
     return {**result, "metrics": source.metrics()}
 
 

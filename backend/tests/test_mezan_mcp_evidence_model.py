@@ -177,3 +177,19 @@ async def test_burst_abandons_revision_that_changes_between_pages(evidence, monk
     monkeypatch.setattr(model, "source_batch", original)
     await complete(h)
     assert payload(await h.call())["revision"] == 8
+
+
+@pytest.mark.asyncio
+async def test_movement_page_persists_private_preparatory_fragment_not_mcp_output(evidence):
+    h = evidence
+    from mezan_mcp.finance_projection import alias
+    await complete(h)
+    ready = (await h.db[model.COLLECTION].find_one({"_id":OWNER}))["ready"]
+    page = await h.db[model.PAGES].find_one({"_id":model.key(OWNER,ready["generation"],"movements",0)})
+    fragment = page["report_fragment"]
+    assert fragment["supported"] and fragment["count"] == 25
+    assert fragment["allocations"] == [{"obligation_ref":alias(OWNER,"obligation-1"),"amount":"300.25"}]
+    assert page["report_fragment_sha256"] == model.digest(fragment)
+    assert "private@example.test" not in json.dumps(fragment)
+    public = payload(await h.call("records",section="movements",expected_revision=7,limit=25))
+    assert "report_fragment" not in json.dumps(public)

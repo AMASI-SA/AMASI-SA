@@ -107,8 +107,12 @@ def inline_batch(owner, name, value, offset):
     projected, stats = batches.project_rows(owner, name, part, array=isinstance(value, list),
                                             offset=offset)
     end = offset + len(projected)
-    return {"present": True, "readable_shape": True, "records": projected, "done": end == size,
-            "next_offset": end, "cursor": None, "projection": stats, "ordering": "native_storage_order"}
+    result = {"present": True, "readable_shape": True, "records": projected, "done": end == size,
+              "next_offset": end, "cursor": None, "projection": stats, "ordering": "native_storage_order"}
+    if name == "movements" and part:
+        from .finance_report_fragments import build
+        result["report_fragment"] = build(owner, part, offset)
+    return result
 
 
 async def source_batch(db, owner, revision, staging, deadline):
@@ -133,7 +137,7 @@ async def source_batch(db, owner, revision, staging, deadline):
         if selected is None or get_path(selected, root_path.split(".")) != VALUE_MARK:
             raise ArchiveError("missing native storage marker")
         result = await batches.read_paged_batch(db, owner, root_path, fields[root_path], name,
-                     deadline=deadline, offset=offset, cursor=cursor, nested=nested)
+                     deadline=deadline, offset=offset, cursor=cursor, nested=nested, report_inputs=name == "movements")
     elif name == "reconciliation_audit" and MARKER in header:
         selected = await reads.bounded_read(db[reads.STATES], query,
             {"owner_id": 1, MARKER: 1, "engine.audit": 1}, deadline=deadline)
@@ -320,15 +324,26 @@ def validate_rows(section, rows, offset):
                 reads.fail("evidence_page_invalid",503)
 
 
-async def stage_page(db, owner, staging, name, rows):
+async def stage_page(db, owner, staging, name, rows, report_fragment=None):
     generation, offset = staging["generation"], staging["offset"]
     await prepare_in_thread(validate_rows,name,rows,offset)
     document = {"_id": key(owner, generation, name, offset // PAGE_SIZE), "owner_id": owner,
                 "generation": generation, "section": name, "offset": offset,
                 "rows": rows, "content_sha256": digest(rows)}
+    match_fields = ["_id", "owner_id", "generation", "content_sha256"]
+    if name == "movements":
+        from .finance_report_fragments import valid
+        if not valid(report_fragment, offset, len(rows)):
+            reads.fail("report_fragment_invalid", 503)
+        document["report_fragment"] = report_fragment
+        document["report_fragment_sha256"] = digest(report_fragment)
+        match_fields.append("report_fragment_sha256")
+    elif report_fragment is not None:
+        reads.fail("report_fragment_invalid", 503)
     # Exact content replay is idempotent; conflicting retries are rejected.
+    # The preparatory fragment is internal; MCP projects only rows/checksum.
     with pymongo.timeout(5):
-        await db[PAGES].update_one({k: document[k] for k in ("_id", "owner_id", "generation", "content_sha256")},
+        await db[PAGES].update_one({k: document[k] for k in match_fields},
                                    {"$setOnInsert": document}, upsert=True)
     if name == "movements":
         markers = []
@@ -425,7 +440,7 @@ async def build_once(db, *, max_slices=1):
                                                 {"_id": 1}, deadline=time.monotonic()+3):
                     return "claim_lost", None, totals
                 if rows:
-                    await stage_page(db, owner, current_stage, name, rows)
+                    await stage_page(db, owner, current_stage, name, rows, part.get("report_fragment"))
                 stats = {k: current_stage["stats"][k] + part["projection"].get(k, 0) for k in STATS}
                 updated = {**current_stage, "stats": stats, "offset": count, "cursor": part.get("cursor")}
                 if part.get("packet_index") is not None:
