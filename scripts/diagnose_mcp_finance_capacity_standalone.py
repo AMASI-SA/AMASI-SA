@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timezone, timedelta
 
 PAGED = "paged_operational_state_v1"
 SNAPSHOT = "packed_financial_snapshot_v1"
@@ -22,7 +23,8 @@ HISTORY = {"requests", "audit", "engine.audit"}
 MAX_BYTES = 32 * 1024 * 1024
 MAX_PAGES = 256
 REQUIRED = ("MONGO_URL", "DB_NAME", "MEZAN_MCP_FINANCE_OWNER_BINDING",
-            "MEZAN_MCP_OAUTH_ISSUER", "MEZAN_MCP_FINANCE_READ_ENABLED")
+            "MEZAN_MCP_OAUTH_ISSUER", "MEZAN_CAPACITY_EXPECTED_REVISION",
+            "MEZAN_CAPACITY_LIVE_ATTEMPT_AT")
 
 
 class Stop(Exception):
@@ -37,8 +39,8 @@ def require(condition, code):
 def binding_from_env():
     raw = os.environ["MEZAN_MCP_FINANCE_OWNER_BINDING"]
     issuer = os.environ["MEZAN_MCP_OAUTH_ISSUER"].strip()
-    require(os.environ["MEZAN_MCP_FINANCE_READ_ENABLED"].lower() == "true",
-            "finance_read_not_enabled_here")
+    # This is an owner-authorized administrative metadata probe, not the
+    # application MCP endpoint. Never enable or modify its local feature flag.
     require(0 < len(raw) <= 4096, "owner_binding_invalid")
     try:
         b = json.loads(raw)
@@ -72,6 +74,46 @@ def verify_owner(db, b):
     require(actor and actor.get("role") == "owner" and not actor.get("disabled")
             and not actor.get("deleted_at") and actor.get("is_active") is not False,
             "owner_inactive")
+
+
+def live_copy_witness(db, q):
+    """Require the shell's DB to match recent authenticated MCP failure evidence.
+
+    Compare the owner-bound revision and exact/latest attempt to the live
+    MCP sample, not the development shell's feature switches. A later
+    attempt is provisional evidence; the returned timestamp is checked
+    against MCP again before using the result for release decisions.
+    """
+    expected = int(os.environ["MEZAN_CAPACITY_EXPECTED_REVISION"])
+    sampled = datetime.fromisoformat(os.environ["MEZAN_CAPACITY_LIVE_ATTEMPT_AT"])
+    require(sampled.tzinfo is not None, "live_witness_invalid")
+    now = datetime.now(timezone.utc)
+    require(now - timedelta(minutes=30) <= sampled <= now + timedelta(seconds=30),
+            "live_witness_expired")
+    header = db[STATES].find_one(q, {"_id": 0, "revision": 1}, max_time_ms=2500)
+    require(header and type(header.get("revision")) is int
+            and header["revision"] >= expected, "database_revision_mismatch")
+    row = db[COPY].find_one(q, {"_id": 0, "attempted_revision": 1, "attempted_at": 1,
+                          "failed_at": 1, "ready_revision": 1,
+                          "update_state": 1, "last_error_code": 1}, max_time_ms=2500)
+    require(row and row.get("update_state") == "failed"
+            and row.get("last_error_code") == "finance_mcp_capacity_exceeded"
+            and row.get("ready_revision") is None
+            and row.get("attempted_revision") == header["revision"],
+            "database_copy_status_mismatch")
+    attempted = row.get("attempted_at")
+    failed = row.get("failed_at")
+    require(isinstance(attempted, datetime) and isinstance(failed, datetime),
+            "database_copy_timestamp_missing")
+    attempted = attempted.replace(tzinfo=timezone.utc) if attempted.tzinfo is None else attempted
+    failed = failed.replace(tzinfo=timezone.utc) if failed.tzinfo is None else failed
+    require(sampled <= attempted <= now + timedelta(seconds=30)
+            and now - timedelta(minutes=5) <= attempted <= failed
+            and failed <= now + timedelta(seconds=30),
+            "database_copy_timestamp_mismatch")
+    return {"revision": header["revision"], "attempted_at": attempted.isoformat(),
+            "failed_at": failed.isoformat(),
+            "matches_exact_live_sample": attempted == sampled and header["revision"] == expected}
 
 
 def classify(header, owner):
@@ -154,6 +196,7 @@ def main():
         q = {"_id": owner, "owner_id": owner}
         with timeout(5):
             verify_owner(db, b)
+            witness = live_copy_witness(db, q)
         with timeout(5):
             headers = list(db[STATES].aggregate([
                 {"$match": q}, {"$limit": 1},
@@ -167,6 +210,7 @@ def main():
                                   {"$size": "$" + MARKER + ".pages"}, 0]}}}
             ], maxTimeMS=4000))
         require(len(headers) == 1, "owner_finance_state_missing")
+        require(headers[0].get("revision") == witness["revision"], "revision_changed_retry")
         result = classify(headers[0], owner)
         with timeout(5):
             verify_owner(db, b)
@@ -174,6 +218,8 @@ def main():
             require(after and after.get("revision") == result["source_revision"],
                     "revision_changed_retry")
         print(json.dumps({"read_only": True, "diagnosis_scope": "committed_storage_metadata_only",
+                          "mcp_read_switch_changed": False,
+                          "live_copy_witness": witness,
                           **result}, indent=2))
         return 0
     except Stop as exc:
