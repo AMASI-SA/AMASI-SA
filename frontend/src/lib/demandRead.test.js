@@ -213,3 +213,22 @@ test('a late preparing response after cancellation releases interest without pol
   controller.abort(); finish(pending); await failure;
   expect(http.delete).toHaveBeenCalledTimes(1); expect(request).toHaveBeenCalledTimes(1);
 });
+
+test('a workspace read releases its lease when preparation exceeds its overall deadline', async () => {
+  const request = jest.fn().mockResolvedValue(pending);
+  const parent = new AbortController();
+  const result = demandRead(request, { signal: parent.signal }, { maxWaitMs: 750 });
+  const rejection = expect(result).rejects.toMatchObject({ code: 'OPERATIONAL_VISIBLE_READ_TIMEOUT' });
+  await flush();
+  jest.advanceTimersByTime(500);
+  await flush();
+  expect(request).toHaveBeenCalledTimes(2);
+  jest.advanceTimersByTime(250);
+  await rejection;
+  await flush();
+  expect(request.mock.calls[0][0].signal.aborted).toBe(true);
+  expect(parent.signal.aborted).toBe(false);
+  expect(http.delete).toHaveBeenCalledTimes(1);
+  jest.advanceTimersByTime(60000);
+  expect(request).toHaveBeenCalledTimes(2);
+});
