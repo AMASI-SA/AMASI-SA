@@ -93,10 +93,13 @@ export async function demandRead(request, config = {}, options = {}) {
   const cancel = () => controller.abort(parentSignal.reason);
   if (parentSignal?.aborted) cancel();
   else parentSignal?.addEventListener('abort', cancel, { once: true });
+  let timedOut = false;
   const timeout = Number.isFinite(options.maxWaitMs) && options.maxWaitMs > 0
-    ? setTimeout(() => controller.abort(Object.assign(new Error('Operational read timed out'), {
-      code: 'OPERATIONAL_VISIBLE_READ_TIMEOUT',
-    })), options.maxWaitMs) : null;
+    ? setTimeout(() => {
+      if (signal.aborted) return;
+      timedOut = true;
+      controller.abort();
+    }, options.maxWaitMs) : null;
   let polling = false, preparingResponses = 0;
   const release = () => demand.release();
   signal?.addEventListener('abort', release, { once: true });
@@ -136,7 +139,10 @@ export async function demandRead(request, config = {}, options = {}) {
     }
   } catch (error) {
     demand.release();
-    throw signal.reason?.code === 'OPERATIONAL_VISIBLE_READ_TIMEOUT' ? signal.reason : error;
+    if (timedOut) throw Object.assign(new Error('Operational read timed out'), {
+      code: 'OPERATIONAL_VISIBLE_READ_TIMEOUT',
+    });
+    throw error;
   } finally {
     if (timeout !== null) clearTimeout(timeout);
     parentSignal?.removeEventListener('abort', cancel);
