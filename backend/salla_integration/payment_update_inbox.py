@@ -9,7 +9,11 @@ import os
 import re
 import uuid
 from pymongo import ReturnDocument
-from .webhook_order_sync import _resolve_user_id, _order_payload, sync_order_from_verified_webhook
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+from .webhook_order_sync import (
+    _merchant_values, _order_payload, enforce_verified_webhook_owner,
+    sync_order_from_verified_webhook,
+)
 from .store_scope import is_attribution_pilot_store
 
 COLLECTION = "salla_payment_update_inbox"
@@ -60,6 +64,15 @@ async def _stage_or_post(db, item):
             raise ValueError("prospective_worker_outcome_invalid")
     from operational_payment_salla_event_capture import stage_verified_payment_update
     return "done" if await stage_verified_payment_update(db, item) else "pending"
+
+
+async def _resolve_user_id(db, merchant):
+    rows = await db.salla_integrations.find(
+        {"store_id": {"$in": _merchant_values(merchant)}},
+        BINDING_FIELDS, max_time_ms=1500,
+    ).limit(3).to_list(3)
+    binding = await select_merchant_binding(db, rows, owner=None)
+    return enforce_verified_webhook_owner(binding["user_id"] if binding else None)
 
 
 async def enqueue_verified_payment(db, event):

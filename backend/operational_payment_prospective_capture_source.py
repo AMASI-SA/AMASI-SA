@@ -91,12 +91,11 @@ def claim_scope(item, *, cutoff, at):
             "order_number": number, "event_ref": key, "claim": item["claim"]}
 
 
-async def _one(db, collection, query, projection, *, session=None):
+async def _one(db, collection, query, projection, code, *, session=None):
     kwargs = {"session": session} if session is not None else {}
     rows = await db[collection].find(query, projection, max_time_ms=1500,
                                       **kwargs).limit(2).to_list(2)
-    require(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict,
-            "prospective_source_identity_ambiguous")
+    require(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict, code)
     return rows[0]
 
 
@@ -120,13 +119,13 @@ async def read_binding(db, scope, *, session=None):
     # matching owner AND merchant record; a latest-row guess is unsafe.
     fields = {"_id": 1, "user_id": 1, "store_id": 1}
     by_owner = await _one(db, "salla_integrations", {"user_id": scope["owner"]},
-                          fields, session=session)
+                          fields, "prospective_owner_binding_missing_or_ambiguous", session=session)
     kwargs = {"session": session} if session is not None else {}
     rows = await db["salla_integrations"].find({
         "store_id": {"$in": _variants(scope["merchant"])}
     }, BINDING_FIELDS, max_time_ms=1500, **kwargs).limit(3).to_list(3)
     by_store = await select_merchant_binding(db, rows, scope["owner"], session=session)
-    require(by_store is not None, "prospective_source_identity_ambiguous")
+    require(by_store is not None, "prospective_store_binding_missing_or_ambiguous")
     require(all(by_store.get(field) == by_owner.get(field) for field in fields)
             and str(by_owner.get("store_id")) == scope["merchant"]
             and by_owner.get("_id") is not None,
@@ -141,10 +140,10 @@ async def read_source(db, scope, *, session=None):
     number, oid = scope["order_number"], scope["order_id"]
     by_number = await _one(db, "unified_orders", {
         "user_id": owner, "order_number": number
-    }, ORDER_FIELDS, session=session)
+    }, ORDER_FIELDS, "prospective_order_number_missing_or_ambiguous", session=session)
     by_id = await _one(db, "unified_orders", {
         "user_id": owner, "raw_by_source.salla_direct.id": {"$in": _variants(oid)}
-    }, ORDER_FIELDS, session=session)
+    }, ORDER_FIELDS, "prospective_order_native_id_missing_or_ambiguous", session=session)
     require(by_number == by_id and by_number.get("_id") is not None
             and by_number.get("user_id") == owner,
             "prospective_canonical_identity_conflict")
