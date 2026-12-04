@@ -119,10 +119,48 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
         await service.upsert_integration(self.db, "independent-owner", {"store_id": 42004})
         self.assertEqual(await coll.count_documents({"merchant_binding_key": "42004"}), 1)
 
+    async def test_quarantine_detaches_only_the_proven_dormant_predecessor(self):
+        from salla_integration.binding_quarantine import (
+            ARCHIVE_FIELD, BindingQuarantineRefused, quarantine_dormant_binding,
+        )
+
+        await service.ensure_merchant_binding_index(self.db)
+        coll = self.db.salla_integrations
+        owner = "quarantine-owner"
+        await self.db.users.insert_one({"id": owner, "email": "quarantine@example.invalid", "role": "owner"})
+        active = {"_id": "active", "user_id": owner, "store_id": "42018", "status": "connected",
+                  "install_mode": "easy_mode", "created_at": AT, "access_token_enc": b"active"}
+        dormant = {"_id": "dormant", "user_id": "former-owner", "store_id": 42018,
+                   "status": "needs_reauth", "install_mode": "easy_mode",
+                   "updated_at": AT - timedelta(days=2), "expires_at": AT - timedelta(days=1),
+                   "access_token_enc": b"dormant"}
+        await coll.insert_many([active, dormant])
+        args = {"merchant": "42018", "owner": owner, "active_id": "active", "dormant_id": "dormant"}
+        with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "quarantine@example.invalid"}):
+            self.assertEqual((await quarantine_dormant_binding(self.db, **args))["status"],
+                             "quarantine_ready")
+            self.assertEqual(await coll.find_one({"_id": "dormant"}), dormant)
+            await coll.update_one({"_id": "dormant"}, {"$set": {ARCHIVE_FIELD: {"previous": True}}})
+            with self.assertRaisesRegex(BindingQuarantineRefused, "dormant_binding_changed"):
+                await quarantine_dormant_binding(self.db, **args, apply=True)
+            self.assertEqual(await coll.find_one({"_id": "active"}), active)
+            await coll.update_one({"_id": "dormant"}, {"$unset": {ARCHIVE_FIELD: ""}})
+            self.assertEqual((await quarantine_dormant_binding(self.db, **args, apply=True))["status"],
+                             "quarantined")
+            archived = await coll.find_one({"_id": "dormant"})
+            self.assertEqual(archived.pop(ARCHIVE_FIELD)["original_store_id"], 42018)
+            self.assertEqual(archived, {k: v for k, v in dormant.items() if k != "store_id"})
+            self.assertEqual(await coll.find_one({"_id": "active"}), {
+                **active, "merchant_binding_key": "42018", "binding_quarantine_revision": 1,
+            })
+            self.assertEqual(await coll.count_documents({"store_id": {"$in": [42018, "42018"]}}), 1)
+            with self.assertRaises(BindingQuarantineRefused):
+                await quarantine_dormant_binding(self.db, **args, apply=True)
+
     async def test_dormant_predecessor_is_ignored_only_for_configured_owner(self):
         from operational_payment_prospective_capture_source import read_binding
         from operational_payment_direct_provider import InitialCaptureHold
-        from salla_integration import webhook_monitor_routes as monitor
+        from salla_integration import payment_update_inbox as payments, webhook_monitor_routes as monitor
 
         coll = self.db.salla_integrations
         await coll.create_index("user_id", unique=True)
@@ -137,10 +175,12 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
         ])
         scope = {"owner": owner, "merchant": "42019"}
         with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": ""}):
-            with self.assertRaises(InitialCaptureHold):
+            self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
+            with self.assertRaisesRegex(InitialCaptureHold, "prospective_store_binding_missing_or_ambiguous"):
                 await read_binding(self.db, scope)
         with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "a.b@example.invalid"}):
             snapshot = await coll.find_one({"_id": "former-binding"})
+            self.assertEqual(await payments._resolve_user_id(self.db, "42019"), owner)
             self.assertEqual((await read_binding(self.db, scope))["_id"], "current-binding")
             self.assertEqual((await monitor._binding(self.db, owner))[1], "42019")
             diagnostic = await monitor._diagnostic_binding(self.db, owner)
@@ -157,12 +197,14 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
                 {"expires_at": AT}, {"merchant_binding_key": "another-binding"},
             ):
                 await coll.replace_one({"_id": "former-binding"}, {**snapshot, **change})
+                self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
                 with self.assertRaises(InitialCaptureHold):
                     await read_binding(self.db, scope)
                 with self.assertRaises(service.SallaBindingConflict):
                     await service.upsert_integration(self.db, owner, {"store_id": "42019"})
             await coll.replace_one({"_id": "former-binding"}, snapshot)
             await coll.insert_one({"_id": "third-binding", "user_id": "third", "store_id": 42019})
+            self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
             with self.assertRaises(InitialCaptureHold):
                 await read_binding(self.db, scope)
 

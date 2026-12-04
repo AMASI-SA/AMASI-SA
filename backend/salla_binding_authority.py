@@ -41,11 +41,21 @@ def _utc(value):
 
 
 async def select_merchant_binding(db, rows, owner, *, session=None, for_write=False):
-    """Preserve unique lookups and admit only a proven dormant predecessor."""
+    """Return a unique binding, or the configured owner over a proven predecessor.
+
+    Webhook callers have only the merchant identity and pass owner=None.
+    Calls with a pinned owner can never select a different account.
+    """
     if len(rows) == 1:
-        return rows[0] if rows[0].get("user_id") == owner else None
+        row_owner = rows[0].get("user_id")
+        return rows[0] if row_owner and (owner is None or row_owner == owner) else None
     if len(rows) != 2:
         return None
+    if owner is None:
+        active = [row for row in rows if row.get("status") == "connected"]
+        if len(active) != 1 or not active[0].get("user_id"):
+            return None
+        owner = active[0]["user_id"]
     current = next((row for row in rows if row.get("user_id") == owner), None)
     if current is None:
         return None

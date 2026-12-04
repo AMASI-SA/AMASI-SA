@@ -15,7 +15,8 @@ def load_worker():
     package = types.ModuleType("salla_integration")
     package.__path__ = []
     order_sync = types.ModuleType("salla_integration.webhook_order_sync")
-    order_sync._resolve_user_id = AsyncMock(return_value="owner-1")
+    order_sync._merchant_values = lambda merchant: [merchant]
+    order_sync.enforce_verified_webhook_owner = lambda owner: owner
     order_sync._order_payload = lambda body: body.get("data", {})
     order_sync.sync_order_from_verified_webhook = AsyncMock(return_value={"synced": True})
     scope = types.ModuleType("salla_integration.store_scope")
@@ -33,6 +34,7 @@ def load_worker():
             "salla_integration._payment_update_inbox_test", MODULE_PATH)
         worker = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(worker)
+    worker._resolve_user_id = AsyncMock(return_value="owner-1")
     return worker, order_sync
 
 
