@@ -12,6 +12,7 @@ on:
       - "backend/server.py"
       - "docs/integrations/mezan-mcp-gateway.md"
       - "scripts/verify_mezan_mcp_gateway.py"
+      - "scripts/diagnose_mcp_finance_capacity.py"
       - ".github/workflows/mezan-mcp-gateway-tests.yml"
   push:
     branches:
@@ -28,6 +29,7 @@ on:
       - "backend/server.py"
       - "docs/integrations/mezan-mcp-gateway.md"
       - "scripts/verify_mezan_mcp_gateway.py"
+      - "scripts/diagnose_mcp_finance_capacity.py"
       - ".github/workflows/mezan-mcp-gateway-tests.yml"
 
 permissions:
@@ -104,6 +106,10 @@ jobs:
           backend/tests/test_mezan_mcp_google_ads_write.py
           backend/tests/test_mezan_mcp_finance_read.py
           backend/tests/test_mezan_mcp_finance_snapshot.py
+          backend/tests/test_mezan_mcp_inventory_snapshot.py
+          backend/tests/test_mezan_mcp_capacity_probe.py
+          backend/tests/test_mezan_mcp_archive_batches.py
+          backend/tests/test_mezan_mcp_evidence_model.py
           backend/tests/test_google_ads_management.py
           backend/tests/test_mezan_mcp_gateway.py
           backend/tests/test_inherited_security_mcp.py
