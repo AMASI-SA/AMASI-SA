@@ -1,0 +1,21 @@
+# MCP finance capacity and independent inventory — WIP
+
+Base: 49fc8003f016ac447771a293ccf1e552ca2e293b (published #2302; do not republish).
+Live authenticated MCP status: source_revision 17481, snapshot_revision null,
+update_state failed, last_error_code finance_mcp_capacity_exceeded.
+Manifest also failed with the same generic code. The exact failing capacity
+predicate is not observable from the current API. No raw production data
+or credentials were inspected.
+
+Checkpoint 1: preserve capacity bounds, report a sanitized reason/actual/limit,
+and use the existing native report-only decoder for the background balance
+copy instead of hydrating historical audit and request archives. The complete
+native ledger reader is not changed. Add regression tests for this separation.
+No source accounting mutation, refresh, ERP transfer or Google change.
+
+Pending: CI; native archive batch/resume design for manifest/records; independent
+native physical-stock and authoritative valuation read model; real production
+archive shape and resource measurement; exact A/B release intent; release guard
+status on Emergent /app, rehearsal, CI, merge, publication and verification.
+This is a draft source checkpoint, not a deployable release or approval of any
+balances. Production changed: no.

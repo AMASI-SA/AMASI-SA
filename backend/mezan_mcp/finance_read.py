@@ -31,6 +31,29 @@ def fail(code, status=409):
     raise HTTPException(status, {"code": "finance_mcp_" + code})
 
 
+def capacity_failure(reason, actual, limit):
+    # Numeric aggregate diagnostics only. Keep the existing public error code.
+    raise HTTPException(503, {"code": "finance_mcp_capacity_exceeded",
+                              "capacity": {"reason": reason, "actual": actual, "limit": limit}})
+
+
+CAPACITY_REASONS = frozenset({
+    "stored_bson_bytes", "paged_root_bytes", "paged_leaf_count",
+    "packed_issues_bytes", "packed_snapshot_bytes", "audit_manifest_pages",
+    "archive_read_pages", "archive_read_bytes", "section_rows",
+})
+
+
+def safe_capacity(detail):
+    value = detail.get("capacity") if isinstance(detail, dict) else None
+    if (not isinstance(value, dict) or set(value) != {"reason", "actual", "limit"}
+            or not isinstance(value["reason"], str) or value["reason"] not in CAPACITY_REASONS
+            or type(value["actual"]) is not int or type(value["limit"]) is not int
+            or not 0 <= value["limit"] < value["actual"]):
+        return None
+    return dict(value)
+
+
 def enabled():
     return os.environ.get("MEZAN_MCP_FINANCE_READ_ENABLED", "").lower() == "true"
 
@@ -74,8 +97,9 @@ def descriptors(factory):
 def response(state, owner, release, name, arguments):
     from .finance_projection import manifest, page, project_record
     sections = manifest(state)
-    if any((row["records"] or 0) > MAX_ROWS for row in sections):
-        fail("capacity_exceeded", 503)
+    for row in sections:
+        if (row["records"] or 0) > MAX_ROWS:
+            capacity_failure("section_rows", row["records"], MAX_ROWS)
     metadata = project_record(owner, {"status": state.get("status"), "started_at": state.get("started_at"),
                                      "as_of": state.get("engine", {}).get("as_of")},
                               {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0})
@@ -202,39 +226,71 @@ class NativeArchiveReads:
                     fail("query_denied", 403)
                 parent.pages += 1
                 if parent.pages > MAX_PAGES:
-                    fail("capacity_exceeded", 503)
+                    capacity_failure("archive_read_pages", parent.pages, MAX_PAGES)
                 row = await bounded_read(parent._db[PAGES], query, deadline=parent.deadline)
                 from bson import BSON
                 from operational_financial_activity_runtime import prepare_in_thread
                 size = await prepare_in_thread(lambda: len(BSON.encode(row))) if row is not None else 0
                 parent.bytes += size
                 if parent.bytes > MAX_BYTES:
-                    fail("capacity_exceeded", 503)
+                    capacity_failure("archive_read_bytes", parent.bytes, MAX_BYTES)
                 return row
 
         return Collection()
 
 
-def preflight(owner, stored):
+def preflight(owner, stored, *, report_only=False):
     from bson import BSON
     from operational_state_pages import storage_fields
     from operational_balance_archive import ISSUES, SNAPSHOT, MARKER
     fields = storage_fields(owner, stored)
-    if (len(BSON.encode(stored)) > MAX_BYTES
-            or sum(ref["size"] for ref in fields.values()) > MAX_BYTES
-            or sum(ref["leaves"] for ref in fields.values()) > MAX_PAGES):
-        fail("capacity_exceeded", 503)
-    for key in (ISSUES, SNAPSHOT):
+    if report_only:
+        # The native report-only reader verifies the sealed format metadata
+        # but deliberately does not hydrate write-only histories.
+        fields = {key: ref for key, ref in fields.items()
+                  if key not in {"requests", "audit", "engine.audit"}}
+    checks = [
+        ("stored_bson_bytes", len(BSON.encode(stored)), MAX_BYTES),
+        ("paged_root_bytes", sum(ref["size"] for ref in fields.values()), MAX_BYTES),
+        ("paged_leaf_count", sum(ref["leaves"] for ref in fields.values()), MAX_PAGES),
+    ]
+    for key, reason in ((ISSUES, "packed_issues_bytes"), (SNAPSHOT, "packed_snapshot_bytes")):
         packet = stored.get(key)
-        if isinstance(packet, dict) and isinstance(packet.get("size"), int) and packet["size"] > MAX_BYTES:
-            fail("capacity_exceeded", 503)
+        if isinstance(packet, dict) and type(packet.get("size")) is int:
+            checks.append((reason, packet["size"], MAX_BYTES))
     manifest = stored.get(MARKER)
-    if isinstance(manifest, dict) and isinstance(manifest.get("pages"), list) and len(manifest["pages"]) > MAX_PAGES:
-        fail("capacity_exceeded", 503)
+    if not report_only and isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
+        checks.append(("audit_manifest_pages", len(manifest["pages"]), MAX_PAGES))
+    for reason, actual, limit in checks:
+        if actual > limit:
+            capacity_failure(reason, actual, limit)
+
+
+class NativeReportReads(NativeArchiveReads):
+    """Exact owner-bound native report input, without write-only histories."""
+    def __getitem__(self, name):
+        if name != STATES:
+            return super().__getitem__(name)
+        parent = self
+
+        class Collection:
+            async def find_one(self, query, projection=None):
+                if (query != {"_id": parent.owner, "owner_id": parent.owner}
+                        or projection != {"requests": 0, "audit": 0}):
+                    fail("query_denied", 403)
+                stored = await bounded_read(parent._db[STATES], query, projection,
+                                            deadline=parent.deadline)
+                if stored is None:
+                    fail("state_missing", 404)
+                from operational_financial_activity_runtime import prepare_in_thread
+                await prepare_in_thread(lambda: preflight(parent.owner, stored, report_only=True))
+                return stored
+
+        return Collection()
 
 
 @asynccontextmanager
-async def consistent_state(db, principal, expected_revision=None):
+async def consistent_state(db, principal, expected_revision=None, *, report_only=False):
     """Fail fast when busy; never acquire an operational or financial lease."""
     global _busy
     from operational_balance_store import logical_state
@@ -250,7 +306,8 @@ async def consistent_state(db, principal, expected_revision=None):
                 owner = await authorize(db, principal, deadline=deadline)
                 release = release_identity()
                 query = {"_id": owner, "owner_id": owner}
-                stored = await bounded_read(db[STATES], query, deadline=deadline)
+                stored = await bounded_read(db[STATES], query,
+                    {"revision": 1, "owner_id": 1} if report_only else None, deadline=deadline)
                 if stored is None:
                     fail("state_missing", 404)
                 revision = stored.get("revision")
@@ -258,9 +315,16 @@ async def consistent_state(db, principal, expected_revision=None):
                     fail("state_invalid", 503)
                 if expected_revision is not None and revision != expected_revision:
                     fail("revision_changed")
-                await prepare_in_thread(preflight, owner, stored)
-                adapter = NativeArchiveReads(db, owner, deadline)
-                state = await logical_state(adapter, owner, stored)
+                if report_only:
+                    from operational_financial_position_state import read_financial_position_state
+                    adapter = NativeReportReads(db, owner, deadline)
+                    state = await read_financial_position_state(adapter, owner)
+                    if state.get("revision") != revision:
+                        fail("revision_changed")
+                else:
+                    await prepare_in_thread(preflight, owner, stored)
+                    adapter = NativeArchiveReads(db, owner, deadline)
+                    state = await logical_state(adapter, owner, stored)
                 # Projection/serialization is performed before the final fresh fence.
                 yield state, owner, release
                 await authorize(db, principal, deadline=deadline)
