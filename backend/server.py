@@ -92,6 +92,7 @@ from webhook_routes import attach_webhook_routes
 from product_costs import attach_product_costs_routes, attach_cost_to_order_doc
 from preparation_routes import attach_preparation_routes, ensure_preparation_indexes
 from salla_integration import attach_salla_routes, ensure_salla_indexes
+from salla_order_creation.retention import ensure_configured_quote_ttl
 from settlements_import import attach_payment_settlements_routes, ensure_settlements_indexes as ensure_payment_settlements_indexes
 from refunds_alert_routes import attach_refunds_alert_routes
 from payment_gateway_metrics import attach_payment_gateway_metrics_routes
@@ -4266,6 +4267,7 @@ async def _global_startup() -> None:
     # Indexes for the "تجهيز المنتجات" feature (iteration 34).
     await ensure_preparation_indexes(db)
     await ensure_salla_indexes(db)
+    await ensure_configured_quote_ttl(db)
     await ensure_payment_settlements_indexes(db)
     # Backfill: older salaries created before the country column existed are
     # treated as Saudi by default (most common merchant home country).

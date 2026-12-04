@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from salla_order_creation.retention import (
-    INDEX_NAME, RetentionNotReady,
+    INDEX_NAME, MIGRATION_FLAG, RetentionNotReady, ensure_configured_quote_ttl,
     install_assisted_quote_ttl, require_assisted_quote_ttl,
 )
 
@@ -77,3 +77,26 @@ def test_index_permission_failure_denies_quote_write():
     d=db(failure=True)
     with pytest.raises(RetentionNotReady,match="index_unreadable"):
         asyncio.run(require_assisted_quote_ttl(d))
+
+
+def test_startup_does_not_install_ttl_without_explicit_opt_in(monkeypatch):
+    monkeypatch.delenv(MIGRATION_FLAG, raising=False)
+    database = db()
+    asyncio.run(ensure_configured_quote_ttl(database))
+    assert database.salla_ai_order_quotes.created == []
+
+
+def test_opted_in_startup_provisions_the_required_quote_ttl(monkeypatch):
+    monkeypatch.setenv(MIGRATION_FLAG, "1")
+    database = db()
+    asyncio.run(ensure_configured_quote_ttl(database))
+    asyncio.run(require_assisted_quote_ttl(database))
+
+
+def test_startup_can_continue_when_ttl_validation_fails(monkeypatch, caplog):
+    monkeypatch.setenv(MIGRATION_FLAG, "1")
+    database = db(failure=True)
+    asyncio.run(ensure_configured_quote_ttl(database))
+    assert "quote retention migration failed" in caplog.text
+    with pytest.raises(RetentionNotReady, match="index_unreadable"):
+        asyncio.run(require_assisted_quote_ttl(database))
