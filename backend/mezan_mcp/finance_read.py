@@ -24,7 +24,7 @@ MAX_BYTES = 32 * 1024 * 1024
 MAX_SECONDS = 15
 MAX_ROWS = 100000
 _busy = False
-NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records", "mezan_finance_balances"})
+NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records", "mezan_finance_balances", "mezan_inventory_snapshot"})
 
 
 def fail(code, status=409):
@@ -87,6 +87,9 @@ def descriptors(factory):
                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 25}},
                 ["section", "expected_revision"]),
     ]
+    from . import inventory_read
+    if inventory_read.enabled():
+        result.append(inventory_read.descriptor(factory))
     for item in result:
         security = [{"type": "oauth2", "scopes": [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), SCOPE]}]
         item["securitySchemes"] = security
@@ -124,6 +127,12 @@ def response(state, owner, release, name, arguments):
 
 async def invoke(db, name, principal, arguments):
     from operational_financial_activity_runtime import prepare_in_thread
+    if name == "mezan_inventory_snapshot":
+        from .inventory_read import read_ready
+        try:
+            return await read_ready(db, principal, arguments)
+        except TimeoutError:
+            fail("read_timeout", 503)
     if name == "mezan_finance_balances":
         from operational_finance_read_model import read_ready
         try:

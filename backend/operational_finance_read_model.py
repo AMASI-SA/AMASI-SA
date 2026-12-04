@@ -124,7 +124,7 @@ def live_claim(owner, token):
             "$expr": {"$gt": ["$lease_until", "$$NOW"]}}
 
 
-async def claim(db, owner, revision, token):
+async def claim(db, owner, revision, token, *, collection=COLLECTION, interval=MIN_BUILD_INTERVAL_SECONDS):
     from pymongo import ReturnDocument
     from pymongo.errors import DuplicateKeyError
     query = {"_id": owner, "owner_id": owner}
@@ -132,13 +132,13 @@ async def claim(db, owner, revision, token):
         {"$lte": [{"$ifNull": ["$lease_until", "$$NOW"]}, "$$NOW"]},
         {"$lte": [{"$ifNull": ["$retry_after", "$$NOW"]}, "$$NOW"]}]}
     try:
-        row = await db[COLLECTION].find_one_and_update(query, [{"$replaceWith": {"$cond": [eligible, {"$mergeObjects": ["$$ROOT", {
+        row = await db[collection].find_one_and_update(query, [{"$replaceWith": {"$cond": [eligible, {"$mergeObjects": ["$$ROOT", {
             "owner_id": {"$literal": owner}, "build_token": {"$literal": token},
             "lease_until": {"$add": ["$$NOW", LEASE_SECONDS * 1000]},
             "attempted_revision": revision, "update_state": "building",
             "last_capacity": None,
             "attempted_at": "$$NOW", "last_error_code": None,
-            "retry_after": {"$add": ["$$NOW", MIN_BUILD_INTERVAL_SECONDS * 1000]},
+            "retry_after": {"$add": ["$NOW", interval * 1000]},
         }]}, "$$ROOT"]}}], upsert=True, return_document=ReturnDocument.AFTER, projection={"_id": 1, "build_token": 1})
         return row is not None and row.get("build_token") == token
     except DuplicateKeyError:
@@ -261,12 +261,22 @@ async def run(db):
                     await build_once(db)
             except (Exception, TimeoutError):
                 pass  # Failure detail, if admitted, belongs only to the copy.
+        # The independent inventory copy shares this optional worker loop,
+        # not the financial lease, so expensive builds never overlap here.
+        from mezan_mcp import inventory_read
+        if inventory_read.enabled():
+            try:
+                async with asyncio.timeout(30):
+                    await inventory_read.build_once(db)
+            except (Exception, TimeoutError):
+                pass
         await asyncio.sleep(POLL_SECONDS)
 
 
 def start(db):
     from background_worker_process import is_worker_process
-    if enabled() and is_worker_process():
+    from mezan_mcp import inventory_read
+    if (enabled() or inventory_read.enabled()) and is_worker_process():
         return asyncio.create_task(run(db), name="operational-ready-balances")
     return None
 

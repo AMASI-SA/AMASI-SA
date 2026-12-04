@@ -19,3 +19,5 @@ archive shape and resource measurement; exact A/B release intent; release guard
 status on Emergent /app, rehearsal, CI, merge, publication and verification.
 This is a draft source checkpoint, not a deployable release or approval of any
 balances. Production changed: no.
+
+Checkpoint 2: independent opt-in physical inventory snapshot generation, native read-only Mongo snapshot, fixed field projection, no customer text, authoritative and declared opening costs separate, nulls retained, derived 50-row pages and atomic generation pointer. MCP reads at most two pages with owner and generation checks. The producer shares the optional worker loop, resource admission and lease semantics, but uses separate derived collections and its own cadence. Inventory has no authoritative global source revision; its observed_at and generation do not prove live stock currency. Real source scale, replica-set support and resource use still need proof. Flag MEZAN_MCP_INVENTORY_READ_ENABLED is off by default. No deployment.
