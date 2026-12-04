@@ -146,18 +146,15 @@ async def test_copy_failure_does_not_fail_or_freeze_source_writer(ready, monkeyp
 
 @pytest.mark.asyncio
 async def test_source_changes_during_build_discard_derived_result(ready, monkeypatch):
-    import operational_balance_store as store
-    original = store.logical_state
+    import operational_financial_position_state as native
+    original = native.read_financial_position_state
     async def changing(*args):
         state = await original(*args)
         async def committed(source):
             source["movements"].append(deepcopy(MOVEMENT))
         await mutate(ready.db, OWNER, committed)
         return state
-    # Mutate itself uses logical_state; only intercept the read-only adapter.
-    async def intercepted(db, *args):
-        return await changing(db, *args) if isinstance(db, reads.NativeArchiveReads) else await original(db, *args)
-    monkeypatch.setattr(store, "logical_state", intercepted)
+    monkeypatch.setattr(native, "read_financial_position_state", changing)
     assert await model.build_once(ready.db) == "failed"
     status = payload(await ready.call("balances"))
     assert status["last_error_code"] == "finance_mcp_revision_changed" and status["snapshot_revision"] is None
@@ -300,3 +297,32 @@ async def test_cpu_budget_cancels_only_derived_work(monkeypatch):
     with pytest.raises(HTTPException, match="cpu_budget_exceeded"):
         await model.limited_build(work)
     assert stopped.is_set()
+
+
+@pytest.mark.asyncio
+async def test_report_copy_does_not_read_unneeded_audit_pages(ready, monkeypatch):
+    import operational_balance_archive as archive
+    state = deepcopy(ready.state)
+    state["engine"]["audit"] = [{"id": str(i), "note": "x" * 2000} for i in range(24)]
+    monkeypatch.setattr(archive, "PAGE_TARGET", 4096)
+    stored, pages = archive.prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    assert archive.MARKER in stored and len(pages) > 1
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    monkeypatch.setattr(reads, "MAX_PAGES", 1)
+    assert error(await ready.call()) == "finance_mcp_capacity_exceeded"
+    assert await model.build_once(ready.db) == "updated"
+    status = payload(await ready.call("balances"))
+    assert status["snapshot_complete"] and status["revision_lag"] == 0
+    assert payload(await ready.call("balances", section="parties", expected_revision=7))["records"][0]["actual"] == "1000.00"
+
+
+@pytest.mark.asyncio
+async def test_capacity_diagnostic_is_numeric_and_specific(ready, monkeypatch):
+    monkeypatch.setattr(reads, "MAX_BYTES", 1)
+    assert await model.build_once(ready.db) == "failed"
+    status = payload(await ready.call("balances"))
+    assert status["last_error_code"] == "finance_mcp_capacity_exceeded"
+    diagnostic = status["capacity_failure"]
+    assert diagnostic["reason"] == "stored_bson_bytes" and diagnostic["actual"] > diagnostic["limit"] == 1
+    assert not status["snapshot_complete"]
