@@ -138,7 +138,7 @@ async def claim(db, owner, revision, token, *, collection=COLLECTION, interval=M
             "attempted_revision": revision, "update_state": "building",
             "last_capacity": None,
             "attempted_at": "$$NOW", "last_error_code": None,
-            "retry_after": {"$add": ["$NOW", interval * 1000]},
+            "retry_after": {"$add": ["$$NOW", interval * 1000]},
         }]}, "$$ROOT"]}}], upsert=True, return_document=ReturnDocument.AFTER, projection={"_id": 1, "build_token": 1})
         return row is not None and row.get("build_token") == token
     except DuplicateKeyError:
@@ -228,7 +228,7 @@ async def build_once(db):
                 "schema": SCHEMA, "snapshot": {"$literal": snapshot},
                 "ready_revision": revision, "producer_release_id": checked_release["release_id"],
                 "producer_source_sha": checked_release["source_git_sha"],
-                "updated_at": "$NOW", "update_state": "ready", "last_error_code": None,
+                "updated_at": "$$NOW", "update_state": "ready", "last_error_code": None,
                 "last_capacity": None,
                 "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
             }}, {"$unset": "build_token"}])
@@ -241,7 +241,7 @@ async def build_once(db):
         with pymongo.timeout(5):
             await db[COLLECTION].update_one(live_claim(owner, token), [{"$set": {
                 "update_state": "deferred" if deferred else "failed", "last_error_code": {"$literal": code},
-                "failed_at": "$NOW", "lease_until": "$NOW",
+                "failed_at": "$$NOW", "lease_until": "$$NOW",
                 "last_capacity": {"$literal": reads.safe_capacity(exc.detail) if isinstance(exc, HTTPException) else None},
             }}, {"$unset": "build_token"}])
         return "deferred" if deferred else "failed"

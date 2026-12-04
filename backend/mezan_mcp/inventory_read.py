@@ -193,11 +193,15 @@ async def cleanup_generation(db, owner, meta, ready_generation):
         await asyncio.sleep(0)
 
 
+async def source_projection(db, owner):
+    from operational_inventory_projection import projection
+    return await projection(db, owner)
+
+
 async def build_once(db):
     from operational_finance_read_model import (claim, configured_identity, live_claim,
                                                   limited_build, resource_sample)
     from operational_financial_activity_runtime import prepare_in_thread
-    from operational_inventory_projection import projection
     import pymongo
     if not enabled():
         return "disabled"
@@ -220,7 +224,7 @@ async def build_once(db):
         for key in ("staging", "retired"):
             await cleanup_generation(db, owner, prior.get(key), ready.get("generation"))
         async def prepare():
-            return await prepare_in_thread(project_native, owner, await projection(db, owner))
+            return await prepare_in_thread(project_native, owner, await source_projection(db, owner))
         (meta, pages), metrics = await limited_build(prepare)
         meta["generation"] = token
         meta["release_id"] = release["release_id"]
@@ -325,7 +329,7 @@ async def read_ready(db, principal, arguments):
             error = None
         result = {"read_only": True, "source": "native_physical_inventory",
                   "snapshot_generation": generation if complete else None,
-                  "snapshot_complete": complete, "within_observation_age_limit": fresh,
+                  "snapshot_complete": fresh, "observation_complete": complete, "within_observation_age_limit": fresh,
                   "observed_at": observed.isoformat() if observed else None,
                   "observation_age_seconds": int(age) if age is not None else None,
                   "maximum_observation_age_seconds": MAX_AGE,
@@ -339,7 +343,7 @@ async def read_ready(db, principal, arguments):
                   "total_records": count, "warning_count": meta.get("warning_count") if complete else None,
                   "unknown_cost_count": meta.get("unknown_cost_count") if complete else None,
                   "unknown_availability_count": meta.get("unknown_availability_count") if complete else None,
-                  "data_complete": complete and not any(meta[k] for k in ("warning_count", "unknown_cost_count", "unknown_availability_count")) if complete else None,
+                  "data_complete": not any(meta[k] for k in ("warning_count", "unknown_cost_count", "unknown_availability_count")) if fresh else None,
                   "release": release,
                   "build_metrics": {k: v for k, v in (row.get("build_metrics") or {}).items()
                                     if k in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}

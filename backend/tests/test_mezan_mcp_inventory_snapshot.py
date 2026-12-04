@@ -26,14 +26,13 @@ def native_row(i):
 async def stock(h, monkeypatch):
     monkeypatch.setenv("MEZAN_MCP_INVENTORY_READ_ENABLED", "true")
     monkeypatch.setattr(model, "resource_sample", lambda: 10000000)
-    import operational_inventory_projection as native
     state = {"schema_version": 1, "source": "warehouse_locations", "read_only": True,
              "observed_at": datetime.now(timezone.utc).isoformat(),
              "items": [native_row(i) for i in range(121)], "warnings": []}
     async def project(db, owner):
         assert db is h.db and owner == OWNER
         return deepcopy(state)
-    monkeypatch.setattr(native, "projection", project)
+    monkeypatch.setattr(inventory, "source_projection", project)
     async def call(**args):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=h.app), base_url="https://test") as web:
             return (await web.post("/api/ai/mcp", headers={"Authorization": "Bearer synthetic"},
