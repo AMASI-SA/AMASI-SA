@@ -2,7 +2,7 @@
   "task_id": "MEZAN-GOOGLE-MCP-WRITE-001",
   "status": "RELEASE_INTEGRATION_TESTED_NOT_PUBLISHED",
   "branch": "codex/finance-mcp-release-20261204",
-  "base_sha": "d4d603aa08dcbe3b39e4faae81349b5b107f016c",
+  "base_sha": "45829e74d971c39e1f55793ea2f1edcadb5fdd38",
   "scope": "Opt-in Google native draft, preview, execute, reconcile and proposal tools plus one explicit operator-configured owner binding",
   "verification": {
     "focused_tests": "205 combined Google/finance tests passed in 19.78s on refreshed production source",
@@ -23,5 +23,5 @@
   "production_source_changed": false,
   "auth0_activation": "Approved owner tenant claim correction deployed; base, Google read and Google write scope definitions registered. No client write grant, actor binding or runtime flag activation.",
   "account_capability": "Current personal ChatGPT Mezan plugin installed. Authenticated health and system status returned production/read-only and database reachable. Google read/write tools not yet exposed or live-tested.",
-  "release_preparation": "Prior frozen Google source and intent remain unchanged; combined release candidate retains historical shipping changes. Fresh governed intent/rehearsal and inactive shared release guard required before publication."
+  "release_preparation": "Prior reviewed A1=11414d41688cf227a70470e45b748e54892be199 and B1=74678997b4862fa1163de51d3db09e899706a58e passed all CI and host rehearsal. Production advanced via #2291; integrating carrier recovery into a fresh A2/B2 without altering old commits. Current runtime configuration is staged; no deployment by this task yet."
 }

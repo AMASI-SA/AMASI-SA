@@ -3,7 +3,7 @@
   "status": "RELEASE_INTEGRATION_TESTED_NOT_PUBLISHED",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/finance-mcp-release-20261204",
-  "base_sha": "d4d603aa08dcbe3b39e4faae81349b5b107f016c",
+  "base_sha": "45829e74d971c39e1f55793ea2f1edcadb5fdd38",
   "depends_on": "Combined Google and finance source reapplied to current production; old frozen A/B preserved on original branches",
   "scope": "Owner-scoped financial MCP reads plus explicitly approved derived ready-balance copy; original source writers and accounting rules unchanged",
   "tools": [
@@ -57,5 +57,6 @@
     "max_parties": 20000,
     "admission": "background process only; native memory-warning deferral; one token-fenced derived build across replicas; fail closed if resource telemetry missing; cooperative limits, not OS quotas"
   },
-  "production_base_observed": "d4d603aa08dcbe3b39e4faae81349b5b107f016c; #2289 advanced production while work continued; old Google #2287 release intent cannot be reused"
+  "production_base_observed": "45829e74d971c39e1f55793ea2f1edcadb5fdd38",
+  "release_preparation": "Prior reviewed A1=11414d41688cf227a70470e45b748e54892be199 and B1=74678997b4862fa1163de51d3db09e899706a58e passed all CI and host rehearsal. Production advanced via #2291; integrating carrier recovery into a fresh A2/B2 without altering old commits. Current runtime configuration is staged; no deployment by this task yet."
 }

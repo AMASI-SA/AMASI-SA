@@ -52,7 +52,9 @@ class Rows:
 
 class DB:
     def __init__(self):
-        self.salla_shipment_snapshots = AsyncMongoMockClient().test.salla_shipment_snapshots
+        history = AsyncMongoMockClient().test
+        self.salla_shipment_snapshots = history.salla_shipment_snapshots
+        self.unified_orders = history.unified_orders
         self.salla_ai_order_quotes = Rows()
         self.salla_ai_order_confirmations = Rows()
         self.salla_ai_order_intents = Rows()
