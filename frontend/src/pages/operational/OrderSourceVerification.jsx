@@ -13,7 +13,7 @@ export default function OrderSourceVerification({ disabled }) {
         request.current = null;
     }, []);
 
-    async function run() {
+    async function run(readProgress = false) {
         if (disabled || request.current || document.visibilityState === "hidden") return;
         const controller = new AbortController();
         request.current = controller;
@@ -21,7 +21,7 @@ export default function OrderSourceVerification({ disabled }) {
         setError("");
         try {
             const config = { signal: controller.signal };
-            const result = progress ? await operationalApi.verifyNextOrderSourceBatch({
+            const result = progress && !readProgress ? await operationalApi.verifyNextOrderSourceBatch({
                 generation: progress.generation,
                 step: progress.step,
                 expected_session_scope: progress.session_scope,
@@ -35,11 +35,6 @@ export default function OrderSourceVerification({ disabled }) {
                 setBusy(false);
             }
         }
-    }
-
-    function refreshProgress() {
-        setProgress(null);
-        setError("");
     }
 
     const checked = progress?.checked ?? 0;
@@ -57,9 +52,9 @@ export default function OrderSourceVerification({ disabled }) {
             <p>هوية مطابقة {formatPositionCount(counts.canonical)} · مصدر مفقود {formatPositionCount(counts.missing_source)} · تعارض هوية {formatPositionCount(counts.identity_mismatch)} · يحتاج تحديث المصدر {formatPositionCount(counts.refresh_required)}</p>
         </div>}
         {error && <p role="alert">{error}</p>}
-        <button type="button" className="ofp-button" disabled={disabled || busy || Boolean(error)} onClick={run}>
+        <button type="button" className="ofp-button" disabled={disabled || busy || Boolean(error)} onClick={() => run()}>
             {busy ? "جارٍ قراءة تقدّم الفحص…" : label}
         </button>
-        {error && <button type="button" className="ofp-button" onClick={refreshProgress}>إعادة قراءة التقدّم</button>}
+        {error && <button type="button" className="ofp-button" onClick={() => run(true)}>إعادة قراءة التقدّم</button>}
     </section>;
 }
