@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-verified-archival-complete-actual-adapter-retry-pending",
-  "updated_at": "2026-12-05T21:01:32.724253+00:00",
+  "state": "merged-actual-adapter-passed-prepare-publish-pending",
+  "updated_at": "2026-12-05T21:05:15.618076+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,13 +69,12 @@
     }
   ],
   "pending": [
-    "Fresh inactive guard/current origin and successful actual adapter attempt2",
-    "Own prepare/prepublish, one publication, newer explicit success, official verify3/inactive",
+    "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3/inactive",
     "Live original-commission dashboard acceptance for2026-12-05"
   ],
-  "release_state": "Approved archival complete; source M and frozen A/B unchanged. No lease, prepare/prepublish or Republish click; production runtime unchanged.",
+  "release_state": "Actual configured adapter passed and exactly matches reviewed runtime identity; production M clean and guard inactive after build. No prepare/prepublish or Republish click yet; production runtime unchanged.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Fresh official guard inactive; fresh fetch origin and assert clean exact M. Run actual configured yarn build from /app/frontend with reviewed public origin; persist attempt2 log/result under the archive root. Require exact intent/runtime/artifact equality, then own prepare, immediate prepublish, one authorized publish, explicit newer success and verify3/inactive; dashboard acceptance for2026-12-05.",
+  "next_safe_action": "Run own official prepare with actor codex-payment-fees-edited-order-20261205-01a2474b and persist selected lease identity. Immediately before publication run official prepublish, then one authorized Emergent publication. Require newer explicit success and official verify3/inactive, then dashboard acceptance for2026-12-05.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -193,5 +192,24 @@
       "preserved": "All environment files, Git metadata and symlinks remain at original paths. Active P01 and other unselected candidates unchanged. Production M tracked source clean and official guard inactive at end."
     }
   },
-  "live_acceptance_baseline": "Before publication, authenticated advanced dashboard for2026-12-05 still shows incomplete Mada, credit card and total payment-fee rows. No financial or advertising mutation was performed."
+  "live_acceptance_baseline": "Before publication, authenticated advanced dashboard for2026-12-05 still shows incomplete Mada, credit card and total payment-fee rows. No financial or advertising mutation was performed.",
+  "actual_adapter_attempt_2": {
+    "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build",
+    "exit_code": 0,
+    "started_at": "2026-12-05T21:02:34.690000+00:00",
+    "finished_at": "2026-12-05T21:04:08.182063+00:00",
+    "elapsed_yarn_seconds": 93.35,
+    "deployment_git_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "source_git_sha": "d6f0a01e538c86a1b5d3dadb1cad8e95a66b154d",
+    "release_id": "rg5-7f62b59b132334f1d5a2611239e77e62fe0721e78711138d0e40fe662680ab0f",
+    "exact_reviewed_runtime_identity_equal": true,
+    "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "reproducibility": "frontend_two_clean_builds_v1; retained pass2",
+    "post_build_tracked_clean": true,
+    "post_build_guard_active": false,
+    "free_bytes_after": 979140608,
+    "persistent_log": "/app/.release-preserved/payment-fees-capacity-20261205/adapter-attempt-2.log",
+    "persistent_result": "/app/.release-preserved/payment-fees-capacity-20261205/adapter-attempt-2-result.json",
+    "log_sha256": "619ae550a71f9d2c6c2901f9f0bdb0457e3120d9849e78934aa3d8ef73264f10"
+  }
 }
