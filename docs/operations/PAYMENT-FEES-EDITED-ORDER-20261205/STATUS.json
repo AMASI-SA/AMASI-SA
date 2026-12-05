@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-own-v5-lease-prepared-no-publication-yet",
-  "updated_at": "2026-12-05T22:56:11.288075+00:00",
+  "state": "combined-first-prepublish-passed-final-dialog-open-not-published",
+  "updated_at": "2026-12-05T22:58:16.535002+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -88,9 +88,9 @@
     "Post-deploy WhatsApp read-only availability and disabled financial execution",
     "Final GitHub receipts and recovery handoff"
   ],
-  "release_state": "Own v5 lease active for exact M9a8686c5 / SourceA04440f3 / runtimef0d85d; prepared22:55:33UTC after successful actual adapter. No combined publication yet. Never clear this or another lease implicitly.",
+  "release_state": "Ownlease active M9a8686c5/runtimef0d85d. First prepublish passed and final publish dialog open. No actual combined publication yet; pending merge-head Python CodeQL must succeed before the final fresh prepublish/click.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Require no unresolved/failing automatic merge-head checks before publication. From /app run own reviewed helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-dialog immediately before Emergent Overview Republish. Inspect final dialog; run prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish immediately before final Publish changes. ONE combined publication only. Preserve newer successful UI completion, then execute saved official_verify_once.py ONCE; internally3full probes, aftersuccess statusinactive. Do not reset source or abort/clear lease unless exact owningactor and matching M/runtime after a demonstrated failure.",
+  "next_safe_action": "Final Emergent dialog is ALREADY OPEN: Make your website up to date, mezansalla.com, Free republishes, final buttonPublish changes. Do NOT click Republish again. Wait pending automatic merge-head Python CodeQL (run47578911860/job145858612552) to finish successfully; other10merge checks and all34exact-B required checks passed. Then run saved helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish immediately before final Publish changes click. ONE combined publication only. Next newer green successful completion plus official_verify_once.py ONCE/3probes/inactive, then read-only fee stability and WhatsApp readiness.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1474,6 +1474,26 @@
           "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612241"
         }
       ]
+    },
+    "prepublish_before_dialog": {
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "protocol_version": 5,
+      "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+      "prepared_at": "2026-12-05T22:55:33.489724+00:00",
+      "ready_to_publish": true,
+      "command_exit_code": 0,
+      "phase": "before-dialog",
+      "checked_at": "2026-12-05T22:57:15.018550+00:00"
+    },
+    "final_dialog_open": true,
+    "final_dialog": {
+      "heading": "Make your website up to date",
+      "URL": "https://mezansalla.com",
+      "price_text": "Free republishes",
+      "final_button": "Publish changes",
+      "final_button_clicked": false
     }
   },
   "release_helpers": {
