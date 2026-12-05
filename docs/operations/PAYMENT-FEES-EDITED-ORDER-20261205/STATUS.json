@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-verify-running-live-fees-reload-manual-refresh-passed",
-  "updated_at": "2026-12-05T23:22:48.888603+00:00",
+  "state": "combined-live-fees-stable-WA-readiness-inspected-official-verify-running",
+  "updated_at": "2026-12-05T23:27:22.022612+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -81,15 +81,12 @@
     }
   ],
   "pending": [
-    "Newer successful green UI completion for the single in-progress combined publication",
-    "Official verify ONCE with3complete probes and inactive own lease",
-    "Live5Dec fee stability after reload/refresh",
-    "Post-deploy WhatsApp read-only readiness and financial execution disabled",
-    "Final GitHub receipts and recovery handoff"
+    "Official3complete probes and inactive owned lease",
+    "Final GitHub deployment/readiness/acceptance handoff"
   ],
   "release_state": "Newer green combined UI successdf06c84/02:13Riyadh observed. Official verify started ONCE23:17:31.681UTC, childPID53854, exact owned source/M/runtime. Three internal full probes still running; ownlease active until successful CLI closes it. No financial/ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Official verify is STILL RUNNING in own Terminal4/PID53854; do not interrupt/repeat/guardstatus. Live5Dec fees passed full page reload and completed manual period GET refresh, numeric/stable/no incomplete rows and original commission explanation retained. Next inspect new optional WhatsApp endpoints by read-only GET and owner capabilities; sourcepaths /api/internal/whatsapp/commercial-summary/read and /api/internal/whatsapp/offer-economics/read, ownerGET /api/orders-v2/assisted-salla/capabilities. Workspace flags/keys absent; do not enable/configure scopes or create orders/payments. Observe fees after foreground auto-refresh interval too. Then official exact verified3/inactive receipt and final GitHub docs.",
+  "next_safe_action": "Only final official verification/closure and final documentation remain. Official verify childPID53854 in own Terminal4 was still running with480sec heartbeat; do not duplicate/interrupt/guardstatus. Wait for OFFICIAL_VERIFY_PASSED or inspect saved verify-summary.json ONLY using idle own Terminal5. Require exactA04440f3/M9a8686c5/runtimef0d85d, checks3, verifiedtrue and guardactivefalse. Iffailed inspect private stderr/result; do not republish or abort implicitly. Live5Dec reload/manual GET refresh passed; visible foreground49.4s>30sauto interval stable. WhatsApp readiness inspected: dedicated keys/owner absent in workspace, both optional routes return404; ownercap creationfalse. Connection/activation is separate, no engine/Chatwoot or financial activation. Do not claim real signed WhatsApp reads passed. Document these operational limits and final proofs in GitHub.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1258,7 +1255,59 @@
       "write_requests_sent": false,
       "recorded_at": "2026-12-05T22:32:58.349891+00:00"
     },
-    "whatsapp_readiness": "Code/contract tests passed; workspace optional service flags disabled and dedicated owner/keys absent. Runtime route readiness remains to verify after combined publication. Financial execution disabled in current Production owner capability response. No key, flag or engine/Chatwoot change performed.",
+    "whatsapp_readiness": {
+      "recorded_at": "2026-12-05T23:26:26.340890+00:00",
+      "origin": "https://mezansalla.com",
+      "optional_service_probes": [
+        {
+          "method": "GET",
+          "path": "/api/internal/whatsapp/commercial-summary/read",
+          "status": 404,
+          "content_type": "application/json",
+          "detail": "Not Found",
+          "authentication_credentials_supplied": false,
+          "request_body_supplied": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/internal/whatsapp/offer-economics/read",
+          "status": 404,
+          "content_type": "application/json",
+          "detail": "Not Found",
+          "authentication_credentials_supplied": false,
+          "request_body_supplied": false
+        }
+      ],
+      "new_read_services_mounted": false,
+      "no_order_or_payment_execution_invoked": true,
+      "purpose": "Read-only mount/readiness check; GET cannot enter the signed POST read handlers",
+      "real_signed_read_acceptance": "Not executed: optional dedicated owner/key settings absent in workspace and services not mounted",
+      "production_owner_capabilities": {
+        "connected": true,
+        "creation_feature_enabled": false,
+        "bank_review_read_feature_enabled": false,
+        "proof_writers_integrated": false,
+        "catalog_read_scope_claim": true,
+        "stored_scope_claims_only": true
+      },
+      "configuration_changed": false,
+      "AI_engine_changed": false,
+      "Chatwoot_moved": false,
+      "operational_readiness": "Code/contracts deployed; optional services remain disabled/unconfigured and signed real-data acceptance cannot run without dedicated owner/keys. Public GETs return404, consistent with opt-in gates. Do not present them as live-connected.",
+      "next_configuration_handoff": {
+        "required_for_each_scope": [
+          "OWNER_ID",
+          "KEY_ID",
+          "KEY_HEX"
+        ],
+        "prefixes": [
+          "AMASI_WHATSAPP_COMMERCIAL_",
+          "AMASI_WHATSAPP_OFFER_ECONOMICS_"
+        ],
+        "activation_flags": "Independently opt-in; leave disabled in this release. No new credential/access/engine/Chatwoot work authorized by readiness-only check.",
+        "key_contract": "Separate purpose-bound keys and merchant binding; existing stage/commercial/economics keys and IDs must be distinct; actual signed readback belongs to separately authorized connection work."
+      }
+    },
     "B_readiness_artifacts": {
       "run": 47576906984,
       "head": "f66135ac24dc4390bf1f476858465d1379f861e4",
@@ -1549,7 +1598,8 @@
       "progress": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/verify-running.json",
       "official_invocation_count": 1,
       "internal_full_probe_count_required": 3,
-      "result_yet_verified": false
+      "result_yet_verified": false,
+      "latest_observed_heartbeat_seconds": 480
     },
     "live_fee_acceptance": {
       "period": "2026-12-05",
@@ -1570,10 +1620,22 @@
         "original_commission_explanation_retained": true,
         "load_errors": false
       },
-      "automatic_refresh_exposure": "Still to observe after remaining readiness reads; no unobserved timer execution claimed",
+      "automatic_refresh_exposure": "Foreground49.413sec exceeded configured30sec interval; fee numeric/stable/no incomplete. Network trace not captured.",
       "customer_data_order_ids_and_financial_amounts_omitted": true,
       "financial_advertising_or_order_payment_writes": false,
-      "recorded_at": "2026-12-05T23:22:48.888603+00:00"
+      "recorded_at": "2026-12-05T23:22:48.888603+00:00",
+      "foreground_auto_interval_observation": {
+        "start": "2026-12-05T23:23:55.713Z",
+        "end": "2026-12-05T23:24:45.126Z",
+        "elapsed_ms": 49413,
+        "document_visibility_before": "visible",
+        "document_visibility_after": "visible",
+        "documented_auto_refresh_interval_ms": 30000,
+        "fee_total_numeric": true,
+        "fee_incomplete": false,
+        "same_displayed_total": true,
+        "evidence_limit": "Foreground UI exposure beyond the configured interval; not a captured network trace. Full reload and completed manual read refresh were independently exercised."
+      }
     }
   },
   "release_helpers": {

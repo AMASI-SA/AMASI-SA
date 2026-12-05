@@ -17,8 +17,20 @@
     "original_commission_explanation_retained": true,
     "load_errors": false
   },
-  "automatic_refresh_exposure": "Still to observe after remaining readiness reads; no unobserved timer execution claimed",
+  "automatic_refresh_exposure": "Foreground49.413sec exceeded configured30sec interval; fee numeric/stable/no incomplete. Network trace not captured.",
   "customer_data_order_ids_and_financial_amounts_omitted": true,
   "financial_advertising_or_order_payment_writes": false,
-  "recorded_at": "2026-12-05T23:22:48.888603+00:00"
+  "recorded_at": "2026-12-05T23:22:48.888603+00:00",
+  "foreground_auto_interval_observation": {
+    "start": "2026-12-05T23:23:55.713Z",
+    "end": "2026-12-05T23:24:45.126Z",
+    "elapsed_ms": 49413,
+    "document_visibility_before": "visible",
+    "document_visibility_after": "visible",
+    "documented_auto_refresh_interval_ms": 30000,
+    "fee_total_numeric": true,
+    "fee_incomplete": false,
+    "same_displayed_total": true,
+    "evidence_limit": "Foreground UI exposure beyond the configured interval; not a captured network trace. Full reload and completed manual read refresh were independently exercised."
+  }
 }

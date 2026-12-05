@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-12-05T23:26:26.340890+00:00",
+  "origin": "https://mezansalla.com",
+  "optional_service_probes": [
+    {
+      "method": "GET",
+      "path": "/api/internal/whatsapp/commercial-summary/read",
+      "status": 404,
+      "content_type": "application/json",
+      "detail": "Not Found",
+      "authentication_credentials_supplied": false,
+      "request_body_supplied": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/internal/whatsapp/offer-economics/read",
+      "status": 404,
+      "content_type": "application/json",
+      "detail": "Not Found",
+      "authentication_credentials_supplied": false,
+      "request_body_supplied": false
+    }
+  ],
+  "new_read_services_mounted": false,
+  "no_order_or_payment_execution_invoked": true,
+  "purpose": "Read-only mount/readiness check; GET cannot enter the signed POST read handlers",
+  "real_signed_read_acceptance": "Not executed: optional dedicated owner/key settings absent in workspace and services not mounted",
+  "production_owner_capabilities": {
+    "connected": true,
+    "creation_feature_enabled": false,
+    "bank_review_read_feature_enabled": false,
+    "proof_writers_integrated": false,
+    "catalog_read_scope_claim": true,
+    "stored_scope_claims_only": true
+  },
+  "configuration_changed": false,
+  "AI_engine_changed": false,
+  "Chatwoot_moved": false,
+  "operational_readiness": "Code/contracts deployed; optional services remain disabled/unconfigured and signed real-data acceptance cannot run without dedicated owner/keys. Public GETs return404, consistent with opt-in gates. Do not present them as live-connected.",
+  "next_configuration_handoff": {
+    "required_for_each_scope": [
+      "OWNER_ID",
+      "KEY_ID",
+      "KEY_HEX"
+    ],
+    "prefixes": [
+      "AMASI_WHATSAPP_COMMERCIAL_",
+      "AMASI_WHATSAPP_OFFER_ECONOMICS_"
+    ],
+    "activation_flags": "Independently opt-in; leave disabled in this release. No new credential/access/engine/Chatwoot work authorized by readiness-only check.",
+    "key_contract": "Separate purpose-bound keys and merchant binding; existing stage/commercial/economics keys and IDs must be distinct; actual signed readback belongs to separately authorized connection work."
+  }
+}
