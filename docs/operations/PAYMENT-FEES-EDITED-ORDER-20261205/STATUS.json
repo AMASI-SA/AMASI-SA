@@ -1,9 +1,9 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "verify3-running-original-fee-visible-residual-postperiod-date-diagnosed",
-  "updated_at": "2026-12-05T21:36:44.118797+00:00",
+  "state": "native-date-followup-source-tested-pushed-draft-pr-open",
+  "updated_at": "2026-12-05T21:46:18.348205+00:00",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/payment-fees-release-filelock-20261205",
+  "branch": "codex/payment-fees-salla-native-date-20261206",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
   "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
   "remote_checkpoint": "Release B797a42f7c2fe857617fbc30adfb0c3356e8bebba and normal merge fe74d6d391029636a54e374799a90f484dd17e57 are saved. This separate evidence-only branch records continuation; never deploy it.",
@@ -69,12 +69,14 @@
     }
   ],
   "pending": [
-    "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3/inactive",
-    "Live original-commission dashboard acceptance for2026-12-05"
+    "Inspect existing first-publication verify18576/result; never duplicate or interrupt it",
+    "New source9456 exact-source CI/candidate intent and intent-only B; all required B checks/review",
+    "After old lease closes, merge/date fix actual adapter and own prepare/prepublish/one publication/verify3-inactive",
+    "Final live2026-12-05 aggregate fees remain numeric across refresh"
   ],
   "release_state": "A newer green UI completion event and new published version are observed after the single authorized publication. Runtime identity and success remain unverified until official verify3. Own lease retained. No financial or ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "First inspect existing official verify PID18576/result in Terminal4 without another verify/status command. Separate read-only result inspection is in Terminal5. Require existing CLI verified/checks3/exact identity/inactive. Continue bounded native-date diagnosis for the one different post-period order; no live IDs/customer details/amounts in GitHub. Do not alter financial cutoffs or claim the original one-day aggregate complete.",
+  "next_safe_action": "Inspect existing first verify via Terminal5 result inspector (no extra verify/status while18576 runs). Source9456 and DraftPR2326 are saved and tested. Discover its official readiness workflow, retain candidate artifact, independently check source manifests/identity/proof and freeze a new intent-only B. Follow required checks and mandatory gates; do not mutate /app while old own lease is active. No financial/ad write.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -260,5 +262,26 @@
     "date_contract": "Current source raises this reason only for a native capture/order source day later than the report cutoff. Native timestamp still needs direct confirmation; do not guess a date or relax the historical/future-evidence guard.",
     "writes": "Only authenticated GET/display/filter actions; no sync/backfill/accounting/advertising write.",
     "scope_complete": false
+  },
+  "native_date_followup": {
+    "authorization": "The user confirms fees briefly become complete and disappear again. Existing authorization to fix, commit/push, merge and publish persists.",
+    "branch": "codex/payment-fees-salla-native-date-20261206",
+    "source_A": "9456a882a16477041b0b50358e30f5babee36d1b",
+    "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "draft_pr": 2326,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2326",
+    "root_cause": "The native order DTO/ingestion consistently prefers Salla date over created_at. Fee paths reversed that precedence. Read-only diagnostic shows a canonical native order day within the report, a later resource clock, no explicit capture/payment object, and the one-day fee error. Do not assert an actual later capture from the resource clock.",
+    "behavior": "Share native_order_created across ordinary, edited and split fee paths and historical split-policy context; same native order clock as Order Engine. Return malformed explicit native dates unchanged so strict parsers fail closed. Explicit captures/paid_at retain future-date rejection and actual statements retain precedence.",
+    "changed_files": [
+      "backend/dashboard_payment_fees.py",
+      "backend/dashboard_edited_payment_fees.py",
+      "backend/dashboard_split_payment_fees.py",
+      "backend/tests/test_dashboard_dated_payment_fees.py"
+    ],
+    "red_regression": "Before fix:2intended failures (ordinary and edited fee disappears after resource clock changes),1future-capture guard passed; exit1.",
+    "green_regression": "After fix: focused3passed. Expanded affected suites:396passed,5existing Pydantic deprecation warnings, exit0,12.54s. Eight new cases cover refresh stability, explicit future capture/paid_at and malformed/future native dates.",
+    "test_command": "PYTHONPATH=.;tests python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py tests/test_dashboard_split_payment_fees.py tests/test_dashboard_split_payment_cash_basis.py tests/test_dashboard_statement_payment_fees.py tests/test_dashboard_operational_statement_fees.py tests/test_dashboard_weekly_payment_fees.py tests/test_provider_fee_weekly_average.py -q --tb=short",
+    "diff_check": "git diff --check passed;4files101insertions5deletions",
+    "release_candidate": "New source A is frozen and pushed. Candidate intent/new B, exact-head CI, merge and second gated publication are pending. Do not change prior A/B/M or reuse old identity."
   }
 }
