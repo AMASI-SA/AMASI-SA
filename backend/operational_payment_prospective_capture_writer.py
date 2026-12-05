@@ -231,7 +231,7 @@ async def _save_batch(db, scope, batch, session, stamp):
                                       "last_seen_at": batch["last_seen_at"]}, session=session)
 
 
-async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_check=None):
+async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_check=None, pending_owner_check=None):
     """Internal only: called with the actual acquisition result, never HTTP."""
     from inventory_write_gate import fence
     from operational_balance_service import active_gate
@@ -245,6 +245,8 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
         at = _stamp_now(clock)
         require(activation_current(),
                 "prospective_activation_changed")
+        if pending_owner_check is not None:
+            await pending_owner_check()
         claim_reader = read_claim
         if recovery_owner_check is not None:
             from operational_completed_payment_recovery import read_completed_claim
@@ -268,9 +270,10 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
                 "prospective_owner_or_phase_invalid")
         await active_gate(scoped, owner, stored)
         before = await logical_state(scoped, owner, stored)
-        if recovery_owner_check is not None:
-            from operational_completed_payment_recovery import require_no_manual_overlap
-            await prepare_in_thread(require_no_manual_overlap, before, scope)
+        # Automatic retries must preserve an existing manual collection hold
+        # even when its financial reference differs from the native receipt.
+        from operational_completed_payment_recovery import require_no_manual_overlap
+        await prepare_in_thread(require_no_manual_overlap, before, scope)
         native = await _verify_native_history(db, scope, proof["transaction_batch"], session)
         stamp = at.isoformat()
         candidate, outcome = await prepare_in_thread(
@@ -319,11 +322,22 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
                   "amount": native["amount"], "currency": "SAR",
                   "captured_at": _instant(native["paid_at"]).isoformat(),
                   "event_ref": scope["event_ref"], "revision": candidate["revision"]}
+        if marker["provider"] == "salla":
+            from operational_fee_methods import order_fee_rail
+            marker["payment_method"] = order_fee_rail(source["raw_by_source"]["salla_direct"]) or "salla_unspecified"
+        else:
+            marker["payment_method"] = marker["provider"]
         if recovery_owner_check is not None:
             from operational_completed_payment_recovery import acknowledge_completed
             await recovery_owner_check()
             await acknowledge_completed(db, item, marker, source, finished, session)
         else:
+            if pending_owner_check is not None:
+                await pending_owner_check()
+                from operational_pending_payment_recovery import save_pending_receipt
+                await save_pending_receipt(db, item, marker, finished, session)
+                finished = _stamp_now(clock)
+                require(at <= finished < _db_stamp(deadline), "prospective_claim_lost")
             acknowledged = await db[INBOX].update_one({
                 "_id": scope["event_ref"], "user_id": owner, "merchant_id": scope["merchant"],
                 "state": "pending", "claim": scope["claim"], "lease_until": {"$gt": finished},
@@ -339,7 +353,7 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
             write_concern=WriteConcern("majority", j=True), read_preference=ReadPreference.PRIMARY)
 
 
-async def post_claimed_full_capture(db, item, *, clock=None):
+async def post_claimed_full_capture(db, item, *, clock=None, pending_owner_check=None, expected_cutoff=None):
     """Return not_applicable for legacy paths, held for an unresolved new payment.
 
     Only the worker's durable claim can enter this route; acquisition is
@@ -354,6 +368,9 @@ async def post_claimed_full_capture(db, item, *, clock=None):
     try:
         require(bool(cutoff), "prospective_activation_missing")
         _instant(cutoff)
+        if pending_owner_check is not None:
+            require(expected_cutoff == cutoff, "prospective_activation_changed")
+            await pending_owner_check()
         partial = os.environ.get(PARTIAL_FLAG) == "1"
         forecast = os.environ.get(FORECAST_FLAG) == "1"
         if not await _eligible(db, item, cutoff, _stamp_now(clock), allow_native_partial=partial):
@@ -361,6 +378,8 @@ async def post_claimed_full_capture(db, item, *, clock=None):
         proof = await acquire_claimed_capture(db, item, cutoff=cutoff, clock=clock,
                                               allow_native_partial=partial)
         proof["allow_zero_forecast"] = forecast
+        if pending_owner_check is not None:
+            return await _commit_acquired_capture(db, item, proof, clock=clock, pending_owner_check=pending_owner_check)
         return await _commit_acquired_capture(db, item, proof, clock=clock)
     except InitialCaptureHold as exc:
         reason = str(exc)

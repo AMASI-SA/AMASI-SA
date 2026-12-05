@@ -11,6 +11,9 @@ import math
 MAX_STAGES = 20
 MAX_READS = 4
 MAX_DURATION_MS = 300000
+# Telemetry bound, independent of the active reader. Includes every row that
+# can be buffered across the encrypted spool plus its final unflushed page.
+PRIMARY_ORDERS_ROW_LIMIT = 1_000_000
 
 STAGES = frozenset({
     "native_evidence", "aggregate", "source_collection", "source_collision",
@@ -62,7 +65,7 @@ def safe_failure_trace(payload):
             continue
         retained, checkpoint = entry.get("rows_retained"), entry.get("last_checkpoint_rows")
         if (type(retained) is not int or type(checkpoint) is not int
-                or not 0 <= checkpoint <= retained <= 20001):
+                or not 0 <= checkpoint <= retained <= PRIMARY_ORDERS_ROW_LIMIT):
             continue
         row = {"collection":"unified_orders", "outcome":entry["outcome"],
                "cursor_kind":entry["cursor_kind"],

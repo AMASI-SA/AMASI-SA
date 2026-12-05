@@ -47,3 +47,24 @@ test("a lost response stops the batch; rereading only fetches saved outcomes", a
     expect(http.post).toHaveBeenCalledTimes(1);
     expect(http.get).toHaveBeenCalledTimes(2);
 });
+
+test("a mixed page sends each expected state serially and leaves deferred work scheduled", async () => {
+    http.get.mockResolvedValue({data:{...page, rows:[
+        {event_id:"due", order_number:"1", state:"pending",status:"not_checked"},
+        {event_id:"delay", order_number:"2", state:"pending",status:"retry_scheduled",reason:"prospective_native_read_forbidden",retry_at:"2026-12-04T06:10:00Z"},
+        {event_id:"complete", order_number:"3", state:"done",status:"held"},
+        {event_id:"worker", order_number:"4", state:"done",status:"posted", receipt_origin:"worker",amount:"10.00"},
+    ]}});
+    let release;
+    http.post.mockImplementationOnce(() => new Promise(resolve => {release = () => resolve({data:{session_scope:scope,event_id:"due",status:"posted",
+        receipt_origin:"owner_pending",amount:"15.00",receipt_key:"opaque"}});}));
+    http.post.mockResolvedValueOnce({data:{session_scope:scope,event_id:"complete",status:"already_posted",receipt_origin:"owner_completed"}});
+    await click("عرض دفعة المدفوعات");
+    expect(host.textContent).toContain("صلاحية قراءة عمليات سلة غير متاحة");
+    expect(host.textContent).toContain("العامل التلقائي");
+    await click("تحقق وسجّل المدفوعات المثبتة لهذه الدفعة");
+    expect(http.post.mock.calls.map(([,p])=>[p.event_id,p.expected_state])).toEqual([["due","pending"]]);
+    await act(async () => release());
+    expect(http.post.mock.calls.map(([,p])=>[p.event_id,p.expected_state])).toEqual([["due","pending"],["complete","done"]]);
+    expect(host.textContent).toContain("تحقق يدوي لحدث معلّق");
+});

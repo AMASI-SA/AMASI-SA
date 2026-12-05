@@ -162,15 +162,32 @@ async def _apply(db, item):
     return "pending"
 
 
+async def claim_due_payment(db, claim_time, *, scope=None, request_id=None):
+    """Both worker and owner must acquire the same due, unleased real inbox job."""
+    claim = uuid.uuid4().hex
+    query = {"state": "pending", PROSPECTIVE_MARKER: {"$exists": False},
+             "next_attempt_at": {"$lte": claim_time}, "lease_until": {"$lte": claim_time}}
+    fields = {"claim": claim, "lease_until": claim_time + timedelta(seconds=60)}
+    if scope is not None:
+        query = {"$and": [query, scope, {"manual_payment_check.request_id": {"$ne": request_id}}]}
+        fields["manual_payment_check"] = {"request_id": request_id, "claim": claim, "checked_at": claim_time}
+    return await db[COLLECTION].find_one_and_update(query,
+        {"$set": fields, "$inc": {"attempts": 1}}, sort=[("next_attempt_at", 1)],
+        return_document=ReturnDocument.AFTER)
+
+
+def retry_fields(item, finished_at, state):
+    values = {"state": state, "lease_until": finished_at, "last_attempt_at": finished_at,
+              "next_attempt_at": finished_at + timedelta(seconds=min(300, 5 * 2 ** min(item["attempts"], 6)))}
+    if state == "done":
+        values["completed_at"] = finished_at
+    return values
+
+
 async def run_once(db, *, now=None, limit=10):
     for _ in range(limit):
         claim_time = now or datetime.now(timezone.utc)
-        claim = uuid.uuid4().hex
-        item = await db[COLLECTION].find_one_and_update({"state": "pending",
-            PROSPECTIVE_MARKER: {"$exists": False},
-            "next_attempt_at": {"$lte": claim_time}, "lease_until": {"$lte": claim_time}},
-            {"$set": {"claim": claim, "lease_until": claim_time + timedelta(seconds=60)},
-             "$inc": {"attempts": 1}}, sort=[("next_attempt_at", 1)], return_document=ReturnDocument.AFTER)
+        item = await claim_due_payment(db, claim_time)
         if not item:
             return
         try:
@@ -183,11 +200,8 @@ async def run_once(db, *, now=None, limit=10):
             log.warning("payment_update_inbox.retry_required")
             state = "pending"
         finished_at = now or datetime.now(timezone.utc)
-        values = {"state": state, "lease_until": finished_at, "last_attempt_at": finished_at,
-                  "next_attempt_at": finished_at + timedelta(seconds=min(300, 5 * 2 ** min(item["attempts"], 6)))}
-        if state == "done":
-            values["completed_at"] = finished_at
-        await db[COLLECTION].update_one(_claim_filter(item, claim), {"$set": values})
+        await db[COLLECTION].update_one(_claim_filter(item, item["claim"]),
+            {"$set": retry_fields(item, finished_at, state)})
 
 
 async def start_worker(db):

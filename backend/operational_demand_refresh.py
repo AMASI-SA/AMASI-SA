@@ -23,6 +23,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from operational_balance_store import AUTHORIZATION_GUARD, fail
+from operational_refresh_failure_trace import PRIMARY_ORDERS_ROW_LIMIT
 from operational_source_diagnostics import source_failure_detail
 
 
@@ -58,7 +59,6 @@ TIMING_OUTCOMES = frozenset({"complete", "cancelled", "failed"})
 TIMING_LIMIT = 64
 TIMING_MAX_MS = 300000
 PRIMARY_ORDERS_READ_LIMIT = 12
-PRIMARY_ORDERS_ROW_LIMIT = 20001
 PRIMARY_ORDERS_READ_TIMES = (
     "queue_ms", "budget_ms", "first_row_ms", "last_checkpoint_ms",
     "read_elapsed_ms", "cancel_join_ms", "close_ms",

@@ -1,4 +1,6 @@
-"""Owner-operated verification of a bounded page of previously completed jobs."""
+"""Owner-operated verification of pending and completed signed payment events."""
+from typing import Literal
+
 from fastapi import Depends, Query, Response
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import PyMongoError
@@ -12,6 +14,7 @@ class RecoveryRequest(BaseModel):
     expected_session_scope: str = Field(pattern=r"^[a-f0-9]{64}$")
     expected_cutoff: str = Field(min_length=16, max_length=45)
     event_id: str = Field(pattern=r"^[a-f0-9]{64}$")
+    expected_state: Literal["pending", "done"] = "done"
     request_id: str = Field(pattern=r"^[a-f0-9-]{32,36}$")
 
 
@@ -55,6 +58,9 @@ def attach_completed_payment_recovery(router, db, current_user, scope):
 
         await verify()
         try:
+            if payload.expected_state == "pending":
+                from operational_pending_payment_recovery import verify_pending
+                verify_one = verify_pending
             result = await verify_one(db, owner, payload.event_id, payload.request_id,
                                       expected_cutoff=payload.expected_cutoff, verify=verify)
         except InitialCaptureHold:

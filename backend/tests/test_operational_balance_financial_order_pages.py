@@ -137,3 +137,69 @@ async def test_next_attempt_reads_old_source_corrections_and_removals(db, monkey
     third = await sources.collect_sources(db, 'owner', START, NOW)
     assert {row['id'] for row in third['orders']} == {'101'}
     assert await db.operational_balance_states_v1.count_documents({}) == 0
+
+
+async def test_concurrent_owner_pages_do_not_share_payloads_or_cleanup(db, monkeypatch):
+    owners = ['first', 'second']
+    monkeypatch.setattr(pages, 'PAGE_ROWS', 1)
+    for owner in owners:
+        await db.unified_orders.insert_many([{'user_id': owner, 'order_number': str(n)} for n in range(3)])
+    opened = {owner: asyncio.Event() for owner in owners}
+    first_closed = asyncio.Event()
+    handles = {}
+
+    async def read(owner, other):
+        with pages.order_page_scope():
+            rows = await sources.refresh_source_rows(db, owner, 'unified_orders')
+            handles[owner] = rows.file
+            opened[owner].set()
+            await asyncio.wait_for(opened[other].wait(), 5)
+            assert handles[other] is not handles[owner]
+            if owner == 'second':
+                await asyncio.wait_for(first_closed.wait(), 5)
+                assert handles[other].closed
+            assert [row['user_id'] for row in rows] == [owner] * 3
+        assert handles[owner].closed
+        if owner == 'first':
+            first_closed.set()
+
+    await asyncio.gather(read('first', 'second'), read('second', 'first'))
+
+
+async def test_cancel_during_page_write_joins_before_file_close(db, monkeypatch):
+    from threading import Event
+    from operational_read_runtime import load_collections
+    await db.unified_orders.insert_many([{'user_id': 'owner', 'order_number': str(n)} for n in range(3)])
+    monkeypatch.setattr(pages, 'PAGE_ROWS', 1)
+    started, release = Event(), Event()
+    handles = []
+    original = pages.OrderPages._flush
+
+    def held_write(self):
+        original(self)
+        if not handles:
+            handles.append(self.file)
+            started.set()
+            assert release.wait(5)
+
+    monkeypatch.setattr(pages.OrderPages, '_flush', held_write)
+
+    async def read():
+        with pages.order_page_scope():
+            await load_collections(db, 'owner', ['unified_orders'], reader=sources.refresh_source_rows)
+
+    task = asyncio.create_task(read())
+    try:
+        assert await asyncio.to_thread(started.wait, 5)
+        task.cancel()
+        await asyncio.sleep(0)
+        # It is unsafe to close the spill before its owned writer has joined.
+        assert not task.done() and not handles[0].closed
+    finally:
+        release.set()
+        if not task.done():
+            task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    assert handles[0].closed
+    assert await db.operational_balance_states_v1.count_documents({}) == 0
