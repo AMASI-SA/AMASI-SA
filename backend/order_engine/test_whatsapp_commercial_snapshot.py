@@ -419,6 +419,29 @@ class SavedExecutiveProjectionTests(IsolatedAsyncioTestCase):
                     key=key, generation=generation, now=STAMP)
             cache.update_one.assert_not_awaited()
 
+    async def test_completed_generation_publisher_is_optional_and_scoped(self):
+        from whatsapp_dashboard_projection import publish_completed_executive
+        db, row, jobs, cache, key, generation = self.fixture()
+        for enabled, owner, claim in (
+            (False, "fixture-owner", row),
+            (True, "another-owner", row),
+            (True, "fixture-owner", {**row, "family": "operational_ledger"}),
+            (True, "fixture-owner", {**row, "actor_id": "other"}),
+            (True, "fixture-owner", {**row, "spec": {**row["spec"], "filters": {}}}),
+        ):
+            self.assertEqual(await publish_completed_executive(db, claim,
+                enabled=enabled, owner_id=owner, now=STAMP), "skipped")
+        jobs.find_one.assert_not_awaited()
+        cache.update_one.assert_not_awaited()
+        self.assertEqual(await publish_completed_executive(db, row,
+            enabled=True, owner_id="fixture-owner", now=STAMP), "partial")
+        jobs.find_one.assert_awaited_once()
+        cache.update_one.assert_awaited_once()
+        jobs.find_one.side_effect = OSError("synthetic-private-error")
+        self.assertEqual(await publish_completed_executive(db, row,
+            enabled=True, owner_id="fixture-owner", now=STAMP), "unavailable")
+        cache.update_one.assert_awaited_once()
+
     async def test_missing_saved_report_never_requests_recomputation(self):
         from whatsapp_dashboard_projection import publish_saved_executive
         db, row, jobs, cache, key, generation = self.fixture()
