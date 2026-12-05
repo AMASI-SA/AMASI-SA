@@ -8,7 +8,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.uri_parser import parse_uri
 from pytest import fixture, raises, fail
 
-from operational_order_source_batches import COLLECTION, scan_batch
+from operational_order_source_batches import COLLECTION, ensure_order_source_batch_indexes, scan_batch
 
 
 @fixture
@@ -24,6 +24,8 @@ async def db():
     database = client["operational_order_batches_test_" + uuid4().hex]
     try:
         await client.admin.command("ping")
+        await database.unified_orders.create_index([("user_id", 1), ("order_number", 1)], unique=True)
+        await ensure_order_source_batch_indexes(database)
         yield database
     finally:
         await client.drop_database(database.name)

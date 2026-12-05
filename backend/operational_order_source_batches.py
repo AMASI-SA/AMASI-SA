@@ -9,6 +9,9 @@ from pymongo.errors import DuplicateKeyError
 COLLECTION = "operational_order_source_verification_v1"
 BATCH_SIZE = 100
 READ_MS = 4000
+NATIVE_ID = "raw_by_source.salla_direct.id"
+PAGE_INDEX = "operational_order_verification_owner_cursor"
+NATIVE_INDEX = "operational_order_verification_owner_salla_id"
 PROJECTION = {
     "_id": 1, "user_id": 1, "order_number": 1,
     "raw_by_source.salla_direct.id": 1,
@@ -17,6 +20,12 @@ PROJECTION = {
     "g47_salla_snapshot.requires_authoritative_refresh": 1,
 }
 CATEGORIES = ("canonical", "missing_source", "identity_mismatch", "refresh_required")
+
+
+async def ensure_order_source_batch_indexes(db):
+    orders = db["unified_orders"]
+    await orders.create_index([("user_id", 1), ("_id", 1)], name=PAGE_INDEX)
+    await orders.create_index([("user_id", 1), (NATIVE_ID, 1)], name=NATIVE_INDEX)
 
 
 def public_progress(row):
@@ -68,7 +77,8 @@ async def identity_counts(collection, owner, field, ids):
     result = await collection.aggregate([
         {"$match": {"user_id": owner, field: {"$in": _variants(ids)}}},
         {"$group": {"_id": {"$toString": "$" + field}, "count": {"$sum": 1}}},
-    ], maxTimeMS=READ_MS).to_list(len(ids) + 1)
+    ], maxTimeMS=READ_MS, hint=NATIVE_INDEX if field == NATIVE_ID else {"user_id": 1, "order_number": 1}
+    ).to_list(len(ids) + 1)
     counts = {row["_id"]: row["count"] for row in result}
     if len(result) != len(ids) or counts.keys() != ids:
         raise ValueError("operational_order_scan_source_changed")
@@ -89,7 +99,7 @@ async def scan_batch(db, owner, *, generation, step, verify):
 
     if current is None or current["status"] == "completed":
         newest = await db["unified_orders"].find_one(
-            {"user_id": owner}, {"_id": 1}, sort=[("_id", -1)], max_time_ms=READ_MS
+            {"user_id": owner}, {"_id": 1}, sort=[("_id", -1)], hint=PAGE_INDEX, max_time_ms=READ_MS
         )
         scan = {"generation": uuid4().hex, "step": 0, "checked": 0,
                 "counts": dict.fromkeys(CATEGORIES, 0), "cursor": None,
@@ -105,7 +115,7 @@ async def scan_batch(db, owner, *, generation, step, verify):
         if scan["checked"]:
             bounds.append({"$gt": ["$_id", {"$literal": scan["cursor"]}]})
         query = {"user_id": owner, "$expr": {"$and": bounds}}
-        cursor = db["unified_orders"].find(query, PROJECTION, max_time_ms=READ_MS)
+        cursor = db["unified_orders"].find(query, PROJECTION, hint=PAGE_INDEX, max_time_ms=READ_MS)
         rows = await cursor.sort("_id", 1).limit(BATCH_SIZE + 1).to_list(BATCH_SIZE + 1)
         if any(row.get("user_id") != owner for row in rows):
             raise ValueError("operational_order_scan_owner_mismatch")
@@ -116,7 +126,7 @@ async def scan_batch(db, owner, *, generation, step, verify):
     numbers = {number for _, number, _ in identities if number is not None}
     native_ids = {native_id for _, _, native_id in identities if native_id is not None}
     by_number = await identity_counts(collection, owner, "order_number", numbers)
-    by_native_id = await identity_counts(collection, owner, "raw_by_source.salla_direct.id", native_ids)
+    by_native_id = await identity_counts(collection, owner, NATIVE_ID, native_ids)
     classified = Counter(
         "identity_mismatch" if number is not None and (
             by_number[number] != 1 or by_native_id[native_id] != 1
