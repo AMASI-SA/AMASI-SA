@@ -1,0 +1,17 @@
+{
+  "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+  "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+  "intent_only_git_relation_verified": true,
+  "candidate_sha256": "3640974e86fbe3c776cac9d9e709d3eb9fa0a0574d25d60dc2fc66d2618e13b9",
+  "runtime_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+  "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+  "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+  "B_tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+  "additional_capture_boundary": {
+    "passed": true,
+    "explicit_capture_tariff_day_retained": true,
+    "expected_fee_sar_synthetic": 3.45,
+    "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124"
+  }
+}

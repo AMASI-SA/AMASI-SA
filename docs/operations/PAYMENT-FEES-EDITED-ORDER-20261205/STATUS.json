@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "unified-candidate-reviewed-freeze-new-B-next",
-  "updated_at": "2026-12-05T22:25:42.968622+00:00",
+  "state": "combined-frozen-new-B-exact-head-CI-running",
+  "updated_at": "2026-12-05T22:26:47.851586+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -13,11 +13,12 @@
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2327",
     "draft": true,
     "merged": false,
-    "review": "Exact17-file Git union independently checked; integrated verification pending",
+    "review": "Full candidate Git manifests and official intent-only relation passed; production readiness pending",
     "supersedes": [
       2325,
       2326
-    ]
+    ],
+    "ci": "Fresh exact-B checks running"
   },
   "changed_files": [
     "backend/dashboard_edited_payment_fees.py",
@@ -87,9 +88,9 @@
     "One combined publication, newer green completion, official verify3/inactive",
     "Live5Dec fee stability and new WhatsApp read-only readiness; no automatic orders/payments"
   ],
-  "release_state": "Original #2324 runtime verified and lease closed. New combined PR2327 Source A saved; no new merge, lease or publication yet. Old standalone Bcfd and its planned transient Mongo retry are superseded; that retry was NOT issued.",
+  "release_state": "Unified Source A04440f3 and new intent-only Bf66135ac are remotely recoverable on PR2327. Official Git projection and A-to-B relation passed. New exact-B full CI/Host proofs pending. No combined production merge, lease or publish. Old #2324 publication remains verified3/inactive.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Freeze exact newly reviewed candidate3640974e on unified A04440f3 as intent-only B; official pure-Git manifest/ancestry validation then push and require all exact-B CI including real Host20/24 adapter/package/JSON-runtime proof. Linux and actual /app filesystem checks remain mandatory; no NTFS permission waiver.",
+  "next_safe_action": "Wait all exact-Bf66135ac checks; verify actual Linux Host20/24 critical steps ran and succeeded, including isolated clean checkout, Git-free adapter, package/identity/proof checks and real JSON routes. Reassess CodeQL aggregate once Python upload finishes. Fresh base must remainfe74, then normal merge only, exact reviewed B tree and official Git proof. Do not reuse old standalone artifacts.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -494,7 +495,7 @@
     "no_intent_history": true,
     "unchanged_production_paths": true,
     "no_engine_or_chatwoot_changes": true,
-    "intent_B": null,
+    "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
     "candidate": {
       "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
       "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -578,6 +579,24 @@
       "live_services_used": false,
       "production_writes": false
     },
-    "source_readiness_run": 47576439894
+    "source_readiness_run": 47576439894,
+    "release_pair": {
+      "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+      "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+      "intent_only_git_relation_verified": true,
+      "candidate_sha256": "3640974e86fbe3c776cac9d9e709d3eb9fa0a0574d25d60dc2fc66d2618e13b9",
+      "runtime_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+      "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+      "B_tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+      "additional_capture_boundary": {
+        "passed": true,
+        "explicit_capture_tariff_day_retained": true,
+        "expected_fee_sar_synthetic": 3.45,
+        "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124"
+      }
+    },
+    "B_CI": "running; no merge until all required checks complete and actual Host proofs pass"
   }
 }
