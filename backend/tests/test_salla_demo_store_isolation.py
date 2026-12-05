@@ -48,12 +48,19 @@ class IntegrationCollection:
     def __init__(self, rows):
         self.rows = rows
 
-    async def find_one(self, query, projection=None, **kwargs):
-        values = query.get("store_id", {}).get("$in", [])
-        for row in self.rows:
-            if row.get("store_id") in values:
-                return {"user_id": row.get("user_id")}
-        return None
+    def find(self, query, projection, **kwargs):
+        # Use the same cursor contract as the actual bounded lookup.
+        values = query["store_id"]["$in"]
+        matching = [r for r in self.rows if r["store_id"] in values]
+        class Cursor:
+            def limit(self, size):
+                self.size = size
+                return self
+
+            async def to_list(self, size):
+                return matching[:min(self.size, size)]
+        return Cursor()
+
 
 
 class BoundIntegrationCollection:
@@ -159,3 +166,10 @@ async def test_pilot_webhooks_cannot_create_or_enrich_orders_or_shipments():
     assert order["reason"] == "attribution_pilot_store_orders_blocked"
     assert payload_shipment["reason"] == "attribution_pilot_store_shipments_blocked"
     assert api_shipment["reason"] == "attribution_pilot_store_shipments_blocked"
+
+
+@pytest.mark.parametrize("merchant", ["0042", "+42", "4_2", "４２", "9223372036854775808"])
+def test_unverified_merchant_spelling_cannot_alias_a_different_store(merchant):
+    from salla_integration.webhook_order_sync import _merchant_values
+    assert _merchant_values(merchant) == [merchant]
+    assert _merchant_values("42") == ["42", 42]

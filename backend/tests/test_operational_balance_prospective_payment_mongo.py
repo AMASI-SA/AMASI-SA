@@ -46,9 +46,9 @@ def native(monkeypatch, row):
     monkeypatch.setattr("salla_integration.courier_delivery_sync._complete_pages", complete)
 
 
-def another_event(item):
+def another_event(item, kind="order.payment.updated"):
     event = deepcopy(item["event"])
-    event["event"] = "order.payment.updated"
+    event["event"] = kind
     return {**deepcopy(item), "event": event, "claim": "claim2",
             "_id": sha256(json.dumps(event, sort_keys=True, default=str).encode()).hexdigest()}
 
@@ -77,12 +77,13 @@ def test_post_commits_native_batch_money_and_inbox_receipt_despite_stale_global_
     run(scenario)
 
 
-def test_two_different_signed_events_for_same_capture_never_double_credit(monkeypatch):
+@pytest.mark.parametrize("second_kind", ["order.payment.updated", "order.updated"])
+def test_two_different_signed_events_for_same_capture_never_double_credit(monkeypatch, second_kind):
     async def scenario(db):
         original, args, item, row, now = await seed(db)
         enable(monkeypatch, args)
         native(monkeypatch, row)
-        second = another_event(item)
+        second = another_event(item, second_kind)
         await db[INBOX].insert_one(deepcopy(second))
         results = await asyncio.gather(
             post_claimed_full_capture(db, item, clock=lambda:now),
@@ -144,7 +145,7 @@ async def ready_job(db, item, now):
         {"$set":{"next_attempt_at":now, "lease_until":now, "attempts":0}})
 
 
-@pytest.mark.parametrize("kind", ["order.created", "order.payment.updated"])
+@pytest.mark.parametrize("kind", ["order.created", "order.payment.updated", "order.updated"])
 def test_worker_posts_new_paid_event_without_running_legacy_financial_path(monkeypatch, kind):
     async def scenario(db):
         original, args, item, row, now = await seed(db)
@@ -159,8 +160,8 @@ def test_worker_posts_new_paid_event_without_running_legacy_financial_path(monke
         monkeypatch.setattr(legacy, "stage_verified_payment_update", old)
         sync = AsyncMock(return_value={"synced":True})
         monkeypatch.setattr(worker, "sync_order_from_verified_webhook", sync)
-        if kind == "order.payment.updated":
-            second = another_event(item)
+        if kind != "order.created":
+            second = another_event(item, kind)
             await db[INBOX].delete_one({"_id":item["_id"]})
             await db[INBOX].insert_one(second)
             item = second
@@ -284,4 +285,117 @@ def test_new_order_first_payment_can_confirm_exact_zero_forecast(monkeypatch, us
         assert saved["engine"]["obligations"]["provider:580626783"]["confirmed"] == ("100.00" if use_partial else "173.99")
         assert saved["engine"]["as_of"] == original["engine"]["as_of"]
         assert await db[INBOX].count_documents({"state":"done"}) == 1
+    run(scenario)
+
+def test_changed_order_discovers_payment_once_and_never_posts_from_notice_alone(monkeypatch):
+    async def scenario(db):
+        from salla_integration import payment_update_inbox as worker
+        from operational_payment_prospective_capture_writer import eligible_order_update_notice
+        from unittest.mock import AsyncMock
+        original, args, item, native_row, now = await seed(db)
+        enable(monkeypatch, args)
+        raw = deepcopy(item["event"]["data"])
+        notice = {"event": "order.updated", "merchant": "100", "data": raw}
+        assert eligible_order_update_notice(raw, now)
+        assert not eligible_order_update_notice({**raw, "is_pending_payment": True}, now)
+        assert not eligible_order_update_notice({**raw, "created_at": "2020-01-01T00:00:00Z"}, now)
+        raw["payment_method"] = {"slug": raw["payment_method"], "unrelated": "private-method"}
+        raw["amounts"]["total"]["unrelated"] = "private-amount"
+        raw["customer"] = {"email": "private@example.invalid"}
+        raw["items"] = [{"engraving": "private"}]
+        raw.setdefault("payment", {})["receipt_url"] = "private-receipt"
+        first = await worker.enqueue_verified_payment(db, notice)
+        assert first
+        raw["updated_at"] = "2030-01-01T00:00:00Z"
+        raw["customer"]["email"] = "different@example.invalid"
+        assert await worker.enqueue_verified_payment(db, notice) == first
+        pending = await db[INBOX].find_one({"_id": first})
+        assert "private" not in repr(pending) and pending["state"] == "pending"
+        assert await read(db, "merchant1") == original
+        # Native permission loss or a disabled path must never enter legacy.
+        old = AsyncMock(side_effect=AssertionError("legacy path called"))
+        monkeypatch.setattr("operational_payment_salla_event_capture.stage_verified_payment_update", old)
+        monkeypatch.delenv(FLAG)
+        assert await worker._stage_or_post(db, pending) == "pending"
+        assert await read(db, "merchant1") == original
+        old.assert_not_awaited()
+    run(scenario)
+
+@pytest.mark.parametrize(("status", "reason"), [
+    (403, "prospective_native_read_forbidden"), (401, "prospective_native_authentication_required"),
+    (429, "prospective_native_rate_limited"), (503, "prospective_native_read_unavailable")])
+def test_native_read_denial_replaces_stale_hold_without_money_or_sensitive_body(monkeypatch, status, reason):
+    async def scenario(db):
+        original, args, item, row, now = await seed(db)
+        enable(monkeypatch, args)
+        from salla_integration import payment_update_inbox as worker
+        from salla_integration.service import SallaError
+        import operational_payment_prospective_capture_writer as writer
+        from unittest.mock import AsyncMock
+        monkeypatch.setattr(writer, "_clock", lambda: now)
+        monkeypatch.setattr("salla_integration.courier_delivery_sync._complete_pages",
+                            AsyncMock(side_effect=SallaError("private-response", status_code=status)))
+        await ready_job(db, item, now)
+        await db[INBOX].update_one({"_id": item["_id"]},
+            {"$set": {worker.PROSPECTIVE_HOLD: {"reason": "prospective_source_identity_ambiguous"}}})
+        await worker.run_once(db, now=now, limit=1)
+        saved = await db[INBOX].find_one({"_id": item["_id"]})
+        assert saved["state"] == "pending" and saved[worker.PROSPECTIVE_HOLD] == {"reason": reason}
+        assert MARKER not in saved and "private-response" not in repr(saved)
+        assert await read(db, "merchant1") == original
+    run(scenario)
+
+@pytest.mark.parametrize("collision", [False, True])
+def test_numeric_order_number_is_verified_across_bson_types(monkeypatch, collision):
+    async def scenario(db):
+        original, args, item, row, now = await seed(db)
+        enable(monkeypatch, args)
+        await db.unified_orders.update_one({"_id": "canonical"},
+            {"$set": {"order_number": int(item["order_number"])}})
+        if collision:
+            await db.unified_orders.insert_one({"user_id": "merchant1", "order_number": item["order_number"],
+                "raw_by_source": {"salla_direct": {"id": "999"}}})
+        native(monkeypatch, row)
+        result = await post_claimed_full_capture(db, item, clock=lambda: now)
+        if collision:
+            assert result == {"status": "held", "reason": "prospective_order_number_missing_or_ambiguous"}
+            assert await read(db, "merchant1") == original
+            assert await db[COLLECTION].count_documents({}) == 0
+        else:
+            assert result["status"] == "posted", result
+            assert result["amount"] == "173.99"
+    run(scenario)
+
+
+def test_updated_order_number_alias_admission(monkeypatch):
+    async def scenario(db):
+        from salla_integration import payment_update_inbox as worker
+        _, args, item, _, now = await seed(db)
+        enable(monkeypatch, args)
+        raw = deepcopy(item["event"]["data"])
+        raw["order_number"] = raw.pop("reference_id")
+        update = {"event": "order.updated", "merchant": "100", "data": raw}
+        key = await worker.enqueue_verified_payment(db, update)
+        assert key and (await db[INBOX].find_one({"_id": key}))["order_number"] == item["order_number"]
+        raw["reference_id"] = "999"
+        assert await worker.enqueue_verified_payment(db, update) is None
+        assert await db[INBOX].count_documents({}) == 2
+    run(scenario)
+
+@pytest.mark.parametrize("change", [{"status": "not_connected"}, {"token_revision": "next-revision"}])
+def test_changed_grant_before_commit_leaves_all_money_and_receipts_untouched(monkeypatch, change):
+    async def scenario(db):
+        from operational_payment_direct_provider import InitialCaptureHold
+        from operational_payment_prospective_capture_source import acquire_claimed_capture
+        from operational_payment_prospective_capture_writer import _commit_acquired_capture
+        original, args, item, row, now = await seed(db)
+        enable(monkeypatch, args)
+        native(monkeypatch, row)
+        proof = await acquire_claimed_capture(db, item, cutoff=args["cutoff"], clock=lambda: now)
+        await db.salla_integrations.update_one({"_id": "binding"}, {"$set": change})
+        with pytest.raises(InitialCaptureHold):
+            await _commit_acquired_capture(db, item, proof, clock=lambda: now)
+        assert await read(db, "merchant1") == original
+        assert await db[COLLECTION].count_documents({}) == 0
+        assert MARKER not in await db[INBOX].find_one({"_id": item["_id"]})
     run(scenario)

@@ -78,3 +78,14 @@ async def select_merchant_binding(db, rows, owner, *, session=None, for_write=Fa
         return None
     configured_owner, _ = await resolve_owner_user_id(db, session=session)
     return current if configured_owner == owner else None
+
+
+async def verified_merchant_owner(db, merchant_values):
+    """Use the same bounded merchant authority at webhook receipt and payment replay."""
+    if not merchant_values:
+        return None
+    rows = await db.salla_integrations.find(
+        {"store_id": {"$in": merchant_values}}, BINDING_FIELDS, max_time_ms=1500,
+    ).limit(3).to_list(3)
+    binding = await select_merchant_binding(db, rows, owner=None)
+    return binding["user_id"] if binding else None

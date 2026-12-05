@@ -1030,6 +1030,8 @@ async def ensure_salla_indexes(db) -> None:
     """Idempotent index creation called once at app startup."""
     await db.salla_integrations.create_index("user_id", unique=True)
     await ensure_merchant_binding_index(db)
+    from operational_completed_payment_recovery import ensure_indexes as ensure_payment_review_indexes
+    await ensure_payment_review_indexes(db)
     from operational_completed_capture import ensure_completed_capture_indexes
     await ensure_completed_capture_indexes(db)
     await db.salla_oauth_states.create_index("state", unique=True)

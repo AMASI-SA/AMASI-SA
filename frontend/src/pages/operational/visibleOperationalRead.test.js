@@ -460,10 +460,19 @@ test('primary read evidence is limited to twelve records even without stage timi
   expect(records[11].queue_ms).toBe(19);
 });
 
+test('paged order counts survive timeout logging without exposing extra fields', () => {
+  const logged = jest.spyOn(console, 'info').mockImplementation(() => {});
+  logOperationalRefreshTimeoutTimings({primary_orders_reads: [{...primaryReadSample(),
+    rows_retained: 20331, last_checkpoint_rows: 20224, unexpected: 'PRIVATE'}]});
+  expect(logged).toHaveBeenCalledTimes(1);
+  expect(logged.mock.calls[0][0]).toContain('"rows_retained":20331');
+  expect(logged.mock.calls[0][0]).not.toContain('PRIVATE');
+});
+
 test.each([
   ['collection', 'PRIVATE-COLLECTION'], ['cursor_kind', 'PRIVATE'], ['outcome', 'PRIVATE'],
   ['queue_ms', true], ['budget_ms', NaN], ['read_elapsed_ms', Infinity], ['close_ms', -1],
-  ['rows_retained', 20002], ['rows_retained', '1'], ['last_checkpoint_rows', 256],
+  ['rows_retained', 1000001], ['rows_retained', '1'], ['last_checkpoint_rows', 256],
 ])('invalid primary read field %s is omitted from diagnostic evidence', (key, value) => {
   const logged = jest.spyOn(console, 'info').mockImplementation(() => {});
   logOperationalRefreshTimeoutTimings({primary_orders_reads: [{...primaryReadSample(), [key]: value}]});

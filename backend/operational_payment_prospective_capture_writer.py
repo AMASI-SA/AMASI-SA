@@ -23,7 +23,7 @@ from operational_payment_evidence import _instant as source_stamp, normalize_pay
 from operational_payment_prospective_capture_plan import require, plan_prospective_full_capture, confirmed_principal
 from operational_payment_prospective_capture_source import (
     INBOX, acquire_claimed_capture, read_claim, read_binding, read_source,
-    _db_stamp, _stamp_now,
+    _db_stamp, _stamp_now, _variants,
 )
 from operational_provider_capture_batches import FIELD, expand_batches
 from operational_provider_transaction_evidence import COLLECTION
@@ -66,6 +66,19 @@ def _full_payment(raw, at, *, allow_native_partial=False):
         return True
     except (ValueError, TypeError, KeyError, ArithmeticError, AttributeError):
         return False
+
+
+def eligible_order_update_notice(raw, at):
+    """Discovery only. Native dated collection and all ledger gates still run in the worker."""
+    if not enabled() or not isinstance(raw, dict):
+        return False
+    cutoff = _instant(os.environ.get(CUTOFF))
+    try:
+        created = source_stamp(raw.get("created_at") or raw.get("date") or raw.get("order_date"))
+    except (TypeError, ValueError, KeyError):
+        return False
+    return cutoff <= created <= at and _full_payment(
+        raw, at, allow_native_partial=os.environ.get(PARTIAL_FLAG) == "1")
 
 
 async def _eligible(db, item, cutoff, at, *, allow_native_partial=False):
@@ -122,7 +135,8 @@ async def _verify_native_history(db, scope, batch, session):
     native = evidence[0]
     prior = await db[COLLECTION].find({
         "user_id": owner, "source": "salla_transactions",
-        "$or": [{"order_number": number}, {"provider_order_id": oid}],
+        "$or": [{"order_number": {"$in": _variants(number)}},
+                {"provider_order_id": {"$in": _variants(oid)}}],
     }, {"_id": 0, "user_id": 1, "source": 1, "order_number": 1,
         "provider_order_id": 1, "transaction_id": 1, "fingerprint": 1,
         "native_transaction_evidence": 1, FIELD: 1},
@@ -152,7 +166,7 @@ async def _verify_native_history(db, scope, batch, session):
     rv = _reference_values(ref)
     raw = "raw_by_source.salla_direct."
     other = await db["unified_orders"].find_one({
-        "user_id": owner, "order_number": {"$ne": number},
+        "user_id": owner, "order_number": {"$nin": _variants(number)},
         "$or": [{raw + path: {"$in": rv}} for path in (
             "payment.reference", "payment.transaction_reference",
             "payment_methods.transaction_reference", "payment_methods.reference")],
@@ -217,7 +231,7 @@ async def _save_batch(db, scope, batch, session, stamp):
                                       "last_seen_at": batch["last_seen_at"]}, session=session)
 
 
-async def _commit_acquired_capture(db, item, proof, *, clock):
+async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_check=None, pending_owner_check=None):
     """Internal only: called with the actual acquisition result, never HTTP."""
     from inventory_write_gate import fence
     from operational_balance_service import active_gate
@@ -231,7 +245,14 @@ async def _commit_acquired_capture(db, item, proof, *, clock):
         at = _stamp_now(clock)
         require(activation_current(),
                 "prospective_activation_changed")
-        scope = await read_claim(db, item, cutoff=proof["cutoff"], at=at, session=session)
+        if pending_owner_check is not None:
+            await pending_owner_check()
+        claim_reader = read_claim
+        if recovery_owner_check is not None:
+            from operational_completed_payment_recovery import read_completed_claim
+            await recovery_owner_check()
+            claim_reader = read_completed_claim
+        scope = await claim_reader(db, item, cutoff=proof["cutoff"], at=at, session=session)
         binding = await read_binding(db, scope, session=session)
         source = await read_source(db, scope, session=session)
         require(scope == proof["scope"] and binding == proof["binding"]
@@ -249,6 +270,10 @@ async def _commit_acquired_capture(db, item, proof, *, clock):
                 "prospective_owner_or_phase_invalid")
         await active_gate(scoped, owner, stored)
         before = await logical_state(scoped, owner, stored)
+        # Automatic retries must preserve an existing manual collection hold
+        # even when its financial reference differs from the native receipt.
+        from operational_completed_payment_recovery import require_no_manual_overlap
+        await prepare_in_thread(require_no_manual_overlap, before, scope)
         native = await _verify_native_history(db, scope, proof["transaction_batch"], session)
         stamp = at.isoformat()
         candidate, outcome = await prepare_in_thread(
@@ -288,7 +313,8 @@ async def _commit_acquired_capture(db, item, proof, *, clock):
         # A lease which expired during CPU preparation cannot authorize the
         # final inbox acknowledgement. Any earlier write rolls back with it.
         finished = _stamp_now(clock)
-        require(finished < _db_stamp(item["lease_until"])
+        deadline = item["recovery_until"] if recovery_owner_check is not None else item["lease_until"]
+        require(finished < _db_stamp(deadline)
                 and finished >= at, "prospective_claim_lost")
         marker = {"schema": 1, "status": "posted", "effect": effect["status"],
                   "order_id": scope["order_id"], "order_number": scope["order_number"],
@@ -296,14 +322,30 @@ async def _commit_acquired_capture(db, item, proof, *, clock):
                   "amount": native["amount"], "currency": "SAR",
                   "captured_at": _instant(native["paid_at"]).isoformat(),
                   "event_ref": scope["event_ref"], "revision": candidate["revision"]}
-        acknowledged = await db[INBOX].update_one({
-            "_id": scope["event_ref"], "user_id": owner, "merchant_id": scope["merchant"],
-            "state": "pending", "claim": scope["claim"], "lease_until": {"$gt": finished},
-            MARKER: {"$exists": False},
-        }, {"$set": {MARKER: marker, "state": "done", "completed_at": finished,
-                    "last_attempt_at": finished, "lease_until": finished},
-            "$unset": {"operational_prospective_hold": ""}}, session=session)
-        require(acknowledged.matched_count == 1, "prospective_claim_lost")
+        if marker["provider"] == "salla":
+            from operational_fee_methods import order_fee_rail
+            marker["payment_method"] = order_fee_rail(source["raw_by_source"]["salla_direct"]) or "salla_unspecified"
+        else:
+            marker["payment_method"] = marker["provider"]
+        if recovery_owner_check is not None:
+            from operational_completed_payment_recovery import acknowledge_completed
+            await recovery_owner_check()
+            await acknowledge_completed(db, item, marker, source, finished, session)
+        else:
+            if pending_owner_check is not None:
+                await pending_owner_check()
+                from operational_pending_payment_recovery import save_pending_receipt
+                await save_pending_receipt(db, item, marker, finished, session)
+                finished = _stamp_now(clock)
+                require(at <= finished < _db_stamp(deadline), "prospective_claim_lost")
+            acknowledged = await db[INBOX].update_one({
+                "_id": scope["event_ref"], "user_id": owner, "merchant_id": scope["merchant"],
+                "state": "pending", "claim": scope["claim"], "lease_until": {"$gt": finished},
+                MARKER: {"$exists": False},
+            }, {"$set": {MARKER: marker, "state": "done", "completed_at": finished,
+                        "last_attempt_at": finished, "lease_until": finished},
+                "$unset": {"operational_prospective_hold": ""}}, session=session)
+            require(acknowledged.matched_count == 1, "prospective_claim_lost")
         return {**marker, "status": effect["status"]}
 
     async with await db.client.start_session() as session:
@@ -311,7 +353,7 @@ async def _commit_acquired_capture(db, item, proof, *, clock):
             write_concern=WriteConcern("majority", j=True), read_preference=ReadPreference.PRIMARY)
 
 
-async def post_claimed_full_capture(db, item, *, clock=None):
+async def post_claimed_full_capture(db, item, *, clock=None, pending_owner_check=None, expected_cutoff=None):
     """Return not_applicable for legacy paths, held for an unresolved new payment.
 
     Only the worker's durable claim can enter this route; acquisition is
@@ -326,6 +368,9 @@ async def post_claimed_full_capture(db, item, *, clock=None):
     try:
         require(bool(cutoff), "prospective_activation_missing")
         _instant(cutoff)
+        if pending_owner_check is not None:
+            require(expected_cutoff == cutoff, "prospective_activation_changed")
+            await pending_owner_check()
         partial = os.environ.get(PARTIAL_FLAG) == "1"
         forecast = os.environ.get(FORECAST_FLAG) == "1"
         if not await _eligible(db, item, cutoff, _stamp_now(clock), allow_native_partial=partial):
@@ -333,6 +378,8 @@ async def post_claimed_full_capture(db, item, *, clock=None):
         proof = await acquire_claimed_capture(db, item, cutoff=cutoff, clock=clock,
                                               allow_native_partial=partial)
         proof["allow_zero_forecast"] = forecast
+        if pending_owner_check is not None:
+            return await _commit_acquired_capture(db, item, proof, clock=clock, pending_owner_check=pending_owner_check)
         return await _commit_acquired_capture(db, item, proof, clock=clock)
     except InitialCaptureHold as exc:
         reason = str(exc)

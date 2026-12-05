@@ -12,6 +12,7 @@ import {
     isAramexStatusFee, isPositionContract, PARTY_LABELS, paymentLabel, positionText, readableMessages, shippingFeeStatusLabel, shippingRecognitionLabel, UNAVAILABLE,
 } from "./financialPositionDisplay";
 import "./financialPosition.css";
+import OrderSourceVerification from "./OrderSourceVerification";
 import OperationalToolBack from './OperationalToolBack';
 import NativePurchaseReview from "./NativePurchaseReview";
 import HistoricalShippingFeeReview from "./HistoricalShippingFeeReview";
@@ -639,6 +640,7 @@ export default function OperationalFinancialPosition() {
             <button type="button" className="ofp-button ofp-export" onClick={exportReport} disabled={!data || Boolean(exporting)}><MicrosoftExcelLogo size={20} aria-hidden="true" />{exporting === "page" ? "جارٍ التصدير…" : "تصدير هذه الصفحة"}</button>
             <button type="button" className="ofp-button" onClick={exportAll} disabled={!data || Boolean(exporting) || loading || refreshing || !hasFinancialSnapshot(report)}>{fullExporting ? "جارٍ تحميل التقرير الكامل…" : `تصدير جميع الأقسام${activeCurrency ? ` · ${activeCurrency}` : ""}`}</button>
         </div></div>
+        {user?.role === "owner" && !authLoading && !authMissing && <OrderSourceVerification key={scope} disabled={refreshing} />}
         <div className="ofp-layout">
             <aside className="ofp-sidebar ofp-no-print"><h2>صفحات المركز المالي</h2><nav aria-label="صفحات المركز المالي">{FINANCIAL_PAGES.map(item =>
                 <a key={item.id} href={financialViewHref(item.id)} aria-current={view === item.id ? "page" : undefined}
