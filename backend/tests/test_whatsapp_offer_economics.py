@@ -10,6 +10,9 @@ from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, Mock, patch
 import json
 import sys
+import hashlib
+import hmac
+from datetime import datetime, timezone
 
 from whatsapp_offer_economics import (
     OfferUnavailable, cost_item, dialogue_projection, estimate_offers,
@@ -84,6 +87,14 @@ class OfferArithmeticTests(TestCase):
         self.assertIsNone(row["contribution_estimate_sar"])
         self.assertIsNone(row["profitable_estimate"])
         self.assertEqual(row["profit_quality"], "unknown")
+
+    def test_partial_margin_never_claims_unknown_expense_as_zero(self):
+        row = scenario(estimate(payment_percent_all_in=None,
+                                payment_fixed_all_in_sar=None), 10, True)
+        self.assertIsNone(row["contribution_estimate_sar"])
+        self.assertIsNone(row["profitable_estimate"])
+        self.assertEqual(row["recorded_component_margin_sar"], "79.00")
+        self.assertEqual(row["unverified_cost_components"], ["payment_fee"])
 
     def test_provisional_salla_fallback_keeps_estimate_quality(self):
         result = estimate(cost_evidence=evidence(
@@ -303,3 +314,107 @@ class CostBoundaryTests(IsolatedAsyncioTestCase):
     async def test_revision_change_prevents_mixing_cost_versions(self):
         with self.assertRaisesRegex(OfferUnavailable, "cost_revision_changed"):
             await self.run_reader(revision_after=8)
+
+
+class SignedEconomicsServiceTests(IsolatedAsyncioTestCase):
+    def request_data(self):
+        return {"action": "estimate", "destination": "SA", "carrier": "SMSA",
+                "payment_preference": "bank_transfer",
+                "merchandise_gross_estimate_sar": "460.00",
+                "lines": [{"product_id": "8", "quantity": 3, "choice_ids": ["12"],
+                           "filled_option_ids": ["20"]}]}
+
+    def service(self):
+        from whatsapp_offer_economics_service import OfferEconomicsService
+        stamp = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
+        nonce = Mock(return_value=True)
+        rate = Mock(return_value=True)
+        service = OfferEconomicsService(object(), fixed_owner_id="fixture-owner",
+            active_keys={"offer-fixture": b"synthetic-offer-economics-key-32!"},
+            claim_nonce=nonce, rate_limit=rate, clock=lambda: stamp,
+            vat_percent="15", extra_direct_cost_sar="5",
+            approved_fee_terms={"bank_transfer": ("2", "1")})
+        return service, nonce, rate, stamp
+
+    def signed(self, data, stamp, *, key=b"synthetic-offer-economics-key-32!"):
+        from whatsapp_offer_economics_service import OFFER_ECONOMICS_PATH
+        body = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+        timestamp = str(int(stamp.timestamp()))
+        nonce = "a"*32
+        kid = "offer-fixture"
+        message = "\n".join(("POST", OFFER_ECONOMICS_PATH, timestamp, nonce,
+                             kid, hashlib.sha256(body).hexdigest())).encode("ascii")
+        return dict(method="POST", path=OFFER_ECONOMICS_PATH, body=body,
+                    timestamp=timestamp, nonce=nonce, key_id=kid,
+                    signature=hmac.new(key, message, hashlib.sha256).hexdigest())
+
+    async def test_signed_read_only_current_cart_uses_native_source_and_approved_terms(self):
+        from whatsapp_offer_economics_service import parse_request
+        service, nonce, rate, stamp = self.service()
+        read_product = AsyncMock(return_value={"product_id": 8, "options": [
+            {"option_id": 10, "type": "select", "values": [{"value_id": 12}]},
+            {"option_id": 20, "type": "text", "values": []}]})
+        readers = ModuleType("salla_order_creation.readers")
+        readers.read_exact_product = read_product
+        payload = ModuleType("salla_order_creation.payload")
+        payload.Product = lambda **kwargs: SimpleNamespace(**kwargs)
+        request = self.signed(self.request_data(), stamp)
+        costs = AsyncMock(return_value=evidence({"status": "complete", "cost_sar": "250",
+                            "product_id": "8", "variant_id": None, "quantity": 3}))
+        with patch.dict(sys.modules, {"salla_order_creation.readers": readers,
+                                      "salla_order_creation.payload": payload}), \
+             patch("whatsapp_offer_economics_service.read_selected_cart_costs", costs), \
+             patch("whatsapp_offer_economics_service.configured_carrier_expense",
+                   AsyncMock(return_value=26)):
+            result = await service.read(**request)
+        self.assertEqual(result["schema"], "whatsapp_offer_economics_v1")
+        self.assertEqual(result["request_digest"], hashlib.sha256(request["body"]).hexdigest())
+        self.assertEqual(scenario(result, 10, True)["contribution_estimate_sar"], "69.72")
+        self.assertEqual(result["payment_fee_basis"], "reviewed_estimate")
+        self.assertFalse(result["can_create_order"])
+        read_product.assert_awaited_once_with(service.db, "fixture-owner", 8)
+        products = costs.await_args.args[2]
+        self.assertEqual(products[0].quantity, 3)
+        self.assertEqual(products[0].options, [{"id": 10, "value": ["12"]},
+                                                {"id": 20, "value": ["x"]}])
+        nonce.assert_called_once()
+        rate.assert_called_once_with("offer-fixture")
+
+    async def test_wrong_scope_replay_private_or_model_fields_do_not_reach_source(self):
+        from whatsapp_offer_economics_service import StageServiceUnauthorized
+        service, nonce, rate, stamp = self.service()
+        service._estimate = AsyncMock(side_effect=AssertionError("must not read"))
+        bad = self.request_data()
+        bad["recipient_phone"] = "synthetic-private"
+        self.assertEqual(await service.read(**self.signed(bad, stamp)), {"status": "unavailable"})
+        with self.assertRaises(StageServiceUnauthorized):
+            await service.read(**self.signed(self.request_data(), stamp,
+                         key=b"different-synthetic-economics-key-32!"))
+        nonce.return_value = False
+        with self.assertRaises(StageServiceUnauthorized):
+            await service.read(**self.signed(self.request_data(), stamp))
+        service._estimate.assert_not_awaited()
+
+    async def test_source_failure_or_rate_limit_is_optional(self):
+        service, nonce, rate, stamp = self.service()
+        service._estimate = AsyncMock(side_effect=OSError("synthetic-private-error"))
+        self.assertEqual(await service.read(**self.signed(self.request_data(), stamp)),
+                         {"status": "unavailable"})
+        rate.return_value = False
+        self.assertEqual(await service.read(**self.signed(self.request_data(), stamp)),
+                         {"status": "unavailable"})
+        service._estimate.assert_awaited_once()
+
+    async def test_only_explicit_unique_carrier_tariff_is_used(self):
+        from whatsapp_offer_economics_service import configured_carrier_expense
+        cfg = {"name": "SMSA", "cost_per_order": 20, "vat_percent": 15}
+        settings = SimpleNamespace(find_one=AsyncMock(return_value={"shipping_companies": [cfg]}))
+        db = SimpleNamespace(settings=settings)
+        self.assertEqual(str(await configured_carrier_expense(db, "fixture-owner", "SMSA")), "23.0")
+        settings.find_one.assert_awaited_once_with({"user_id": "fixture-owner"},
+                         {"_id": 0, "shipping_companies": 1})
+        for rows in ([{"name": "SMSA", "cost_per_order": 20}],
+                     [cfg, {**cfg, "name": "سمسا"}],
+                     [{**cfg, "vat_rate": 0.05}]):
+            settings.find_one.return_value = {"shipping_companies": rows}
+            self.assertIsNone(await configured_carrier_expense(db, "fixture-owner", "SMSA"))
