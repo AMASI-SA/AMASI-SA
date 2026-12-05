@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-actual-adapter-refused-full-disk-archive-scope-approval-pending",
-  "updated_at": "2026-12-05T19:58:47.550676+00:00",
+  "state": "merged-archive-approved-inactive-inventory-pending",
+  "updated_at": "2026-12-05T20:41:48.222903+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,7 +69,6 @@
     }
   ],
   "pending": [
-    "Explicit authorization for old inactive test-checkout archival, or external workspace capacity increase",
     "Preserve/verify old data before any approved archival; exclude active workspaces and preserve source M",
     "Fresh inactive guard/current origin, successful actual adapter rehearsal",
     "Own prepare/prepublish, one publication, newer explicit success, official verify3/inactive",
@@ -77,13 +76,13 @@
   ],
   "release_state": "Normal merge is saved and /app remains Mfe74d6d391029636a54e374799a90f484dd17e57; actual adapter failed for disk capacity. No lease, prepare/prepublish, Republish click, runtime publication or production financial/advertising write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Await archival-scope approval while performing read-only inventory. If approved, recheck guard/source/ref and active-process references, prepare and verify persistent recoverable archives, then free only the approved inactive copies. Do not touch active P01 Mongo. Resume actual adapter only after adequate space; never bypass release gates.",
+  "next_safe_action": "Fresh /app official guard active:false, exact clean M and current origin; inventory untracked/ignored inactive candidates and process references. Exclude active P01 Mongo, tracked source, private environments and locked worktrees. Preserve verified persistent recoverable archives before freeing approved expanded copies; then retry actual adapter and mandatory publication gates.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
   "shared_workspace_status": "Fresh official guard active:false; source fast-forwarded from J to fe74d6d391029636a54e374799a90f484dd17e57, exact frozen B tree. Tracked files clean; all1311 original untracked files retain exact content/mode fingerprints, digest unchanged.",
-  "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch.",
+  "continuation_ledger": "Issue1006 is at comment/body capacity. Replace only this task entry with the latest evidence link. Full continuation is this evidence-only STATUS and PR2324 comments.",
   "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
     "source_A": "5e831570349d187584fc3c113860ff2eefa68e3b",
@@ -167,6 +166,6 @@
     "archives_created": false,
     "hosting_resources": "UI lists CPU/RAM tiers; no disk capacity control observed. No resource/billing change performed.",
     "proposed_scope": "Archive only historical inactive checkouts under /app/.worktrees, with verified recoverable backups stored persistently in the project; exclude every active workspace.",
-    "authorization": "Async question is pending; do not mutate old checkouts until explicit approval arrives."
+    "authorization": "User explicitly approved the presented scope with ارشفه: archive only old inactive /app/.worktrees copies, preserve verified recoverable archives persistently in the project, and exclude every active workspace. No further approval needed within that scope."
   }
 }
