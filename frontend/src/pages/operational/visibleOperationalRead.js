@@ -165,12 +165,15 @@ function logOperationalRefreshTimings(detail, label) {
     }
 }
 
+// Matches the bounded count accepted by operational_refresh_failure_trace.
+export const validPrimaryOrderRowCount = n => Number.isInteger(n) && n >= 0 && n <= 1000000;
+
 function safePrimaryOrdersRead(row) {
     if (!row || row.collection !== "unified_orders" || !["complete", "cancelled", "failed"].includes(row.outcome)
         || !["motor", "coroutine", "unknown"].includes(row.cursor_kind)) return null;
     const result = {collection: "unified_orders", outcome: row.outcome, cursor_kind: row.cursor_kind};
     for (const key of ["rows_retained", "last_checkpoint_rows"]) {
-        if (!Number.isInteger(row[key]) || row[key] < 0 || row[key] > 20001) return null;
+        if (!validPrimaryOrderRowCount(row[key])) return null;
         result[key] = row[key];
     }
     if (result.last_checkpoint_rows > result.rows_retained) return null;

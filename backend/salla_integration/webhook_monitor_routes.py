@@ -348,7 +348,7 @@ async def _diagnostic_payment_inbox(db: Any, owner: str, order_number: str) -> d
         hold = row.get("operational_prospective_hold")
         reason = hold.get("reason") if isinstance(hold, dict) else None
         safe.append({
-            "event": event_type if event_type in {"order.created", "order.payment.updated"} else None,
+            "event": event_type if event_type in {"order.created", "order.payment.updated", "order.updated"} else None,
             "state": row.get("state") if row.get("state") in states else None,
             "attempts": row["attempts"] if type(row.get("attempts")) is int
                         and row["attempts"] >= 0 else None,
