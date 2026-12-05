@@ -1,0 +1,28 @@
+{
+  "prepublish": {
+    "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "protocol_version": 5,
+    "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+    "prepared_at": "2026-12-05T22:55:33.489724+00:00",
+    "ready_to_publish": true,
+    "command_exit_code": 0,
+    "phase": "before-publish",
+    "checked_at": "2026-12-05T23:00:50.597065+00:00"
+  },
+  "publication": {
+    "publication_count": 1,
+    "final_button": "Publish changes",
+    "clicked_at": "2026-12-05T23:01:01.885Z",
+    "visible_start_text": "Deployment Started",
+    "visible_start_local": "2026-12-06 02:01 Asia/Riyadh",
+    "visible_pending_text": "Publishing...",
+    "new_successful_completion_observed": false,
+    "official_verify_started": false,
+    "baseline_publish_version": "3f62707",
+    "baseline_success_local": "2026-12-06 00:19 Asia/Riyadh",
+    "repeat_final_click_allowed": false,
+    "no_resource_billing_config_or_financial_change": true
+  }
+}

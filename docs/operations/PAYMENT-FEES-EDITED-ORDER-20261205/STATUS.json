@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-all-B-and-M-CI-green-final-prepublish-click-next",
-  "updated_at": "2026-12-05T22:59:18.764588+00:00",
+  "state": "combined-single-publication-started-wait-newer-successful-UI",
+  "updated_at": "2026-12-05T23:01:54.768873+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -81,16 +81,15 @@
     }
   ],
   "pending": [
-    "Own prepare and immediately-before-click prepublish gates",
-    "One combined Emergent publication with newer successful UI completion",
-    "Official verify3/inactive",
-    "Live5Dec fees stable after reload/manual and automatic refresh",
-    "Post-deploy WhatsApp read-only availability and disabled financial execution",
+    "Newer successful green UI completion for the single in-progress combined publication",
+    "Official verify ONCE with3complete probes and inactive own lease",
+    "Live5Dec fee stability after reload/refresh",
+    "Post-deploy WhatsApp read-only readiness and financial execution disabled",
     "Final GitHub receipts and recovery handoff"
   ],
-  "release_state": "Ownlease active M9a8686c5/runtimef0d85d. First prepublish passed and final publish dialog open. No actual combined publication yet; pending merge-head Python CodeQL must succeed before the final fresh prepublish/click.",
+  "release_state": "ONE combined publication has started. Final fresh prepublish passed23:00:50.597UTC, final Publish changes clicked ONCE23:01:01.885UTC; UI Deployment Started Dec6 02:01Riyadh / Publishing. Ownlease remains active. This is NOT completed deployment proof; no official verify yet.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Final dialog already open. All40B checks completed34success/6expectedskips and all11M checks success, no pending/failure. From /app run python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/remote_release_tools.py prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish; require0/readytrue exactf0d identity. Immediately click ONLY final Publish changes ONCE on existing mezansalla.com Free republishes dialog. Do NOT reopen Republish. Preserve receipt/start/newgreencompletion, then run saved official_verify_once.py ONCE (internally3probes)/inactive. No source/config/financial changes.",
+  "next_safe_action": "DO NOT click Republish/Publish changes again. Monitor existing Emergent tab5/project salla-analytics until a newer explicit successful green Deployment finished (actual UI wording) than baseline Dec6 00:19Riyadh/version3f62707. Capture new version/time and exact observed wording. Only after newer success run from /app PYTHONDONTWRITEBYTECODE=1 python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py ONCE. It invokes official guard verify with3internal full probes, saves private progress/JSON/stderr and checks inactive status aftersuccess. Expect about772publicrequests/probe,16minutes; do not duplicate or interrupt. While waiting only authorized read-only acceptance is allowed; no financial/ad writes. Finish stable5Dec fee reload/manual+auto refresh and WhatsApp route/capability readiness, document disabled/unconfigured state honestly; no engine/Chatwoot/config activation.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -549,7 +548,7 @@
       "artifact_id": 15956043038,
       "reviewed_on_source_A": true
     },
-    "publication_count": 0,
+    "publication_count": 1,
     "automatic_financial_activation": "not authorized; flags and authority must remain unchanged",
     "AI_engine_and_Chatwoot": "Outside scope; no changes",
     "new_source_CI": "Pending on04440f3739e694bb08ca9ba70f168b791a73d124",
@@ -1486,7 +1485,7 @@
       "phase": "before-dialog",
       "checked_at": "2026-12-05T22:57:15.018550+00:00"
     },
-    "final_dialog_open": true,
+    "final_dialog_open": false,
     "final_dialog": {
       "heading": "Make your website up to date",
       "URL": "https://mezansalla.com",
@@ -1494,7 +1493,34 @@
       "final_button": "Publish changes",
       "final_button_clicked": false
     },
-    "all_required_prepublication_CI_passed": true
+    "all_required_prepublication_CI_passed": true,
+    "prepublish_before_publish": {
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "protocol_version": 5,
+      "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+      "prepared_at": "2026-12-05T22:55:33.489724+00:00",
+      "ready_to_publish": true,
+      "command_exit_code": 0,
+      "phase": "before-publish",
+      "checked_at": "2026-12-05T23:00:50.597065+00:00"
+    },
+    "publication": {
+      "publication_count": 1,
+      "final_button": "Publish changes",
+      "clicked_at": "2026-12-05T23:01:01.885Z",
+      "visible_start_text": "Deployment Started",
+      "visible_start_local": "2026-12-06 02:01 Asia/Riyadh",
+      "visible_pending_text": "Publishing...",
+      "new_successful_completion_observed": false,
+      "official_verify_started": false,
+      "baseline_publish_version": "3f62707",
+      "baseline_success_local": "2026-12-06 00:19 Asia/Riyadh",
+      "repeat_final_click_allowed": false,
+      "no_resource_billing_config_or_financial_change": true
+    },
+    "production_runtime_state": "publication started; not yet accepted"
   },
   "release_helpers": {
     "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
