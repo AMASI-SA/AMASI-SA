@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-newer-green-UI-success-official-verify-next",
-  "updated_at": "2026-12-05T23:16:56.431919+00:00",
+  "state": "combined-official-verify-running-readonly-acceptance-next",
+  "updated_at": "2026-12-05T23:18:22.203957+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -87,9 +87,9 @@
     "Post-deploy WhatsApp read-only readiness and financial execution disabled",
     "Final GitHub receipts and recovery handoff"
   ],
-  "release_state": "Single combined publication visibly completed successfully: newer green UI Deployment finished Dec6 02:13Riyadh, versiondf06c84 versusbaseline3f62707/00:19. Exact runtime/full frontend proof still pending official verify. Ownlease active; no financial/ad writes.",
+  "release_state": "Newer green combined UI successdf06c84/02:13Riyadh observed. Official verify started ONCE23:17:31.681UTC, childPID53854, exact owned source/M/runtime. Three internal full probes still running; ownlease active until successful CLI closes it. No financial/ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "DO NOT publish again. From /app in own idle Terminal4 run PYTHONDONTWRITEBYTECODE=1 python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py ONCE. It checks ownactor/M/source/runtime, invokes official verify CLI with3internal full probes, writes private stdout/stderr and verify-running.json every30sec, summary and status aftersuccess. Expect about16min/772publicrequests perprobe. Do not duplicate/interrupt, and do not invoke guard status while verify holds operation lock. Aftergreen UI, authorized read-only fee/WhatsApp acceptance can proceed while official verify runs. Require final verifiedtrue/checks3/exactA04440f3/M9a8686c5/runtimef0d85d and guardactivefalse. Then final GitHub documentation. No automatic financial activation, engine/Chatwoot changes, source reset or implicit lease abort.",
+  "next_safe_action": "DO NOT republish, duplicate verify, interrupt own Terminal4/PID53854, change source or invoke guard status while verify holds operation lock. Observe Terminal4 heartbeat/result or read private verify-running.json using idle OWN Terminal5. Official3probe CLI may take~16min/772publicrequests perprobe; stdout can remain0 until completion. Concurrent authorized read-only acceptance: Mezan dashboard actual5Dec2026 numeric payment fees across page reload, manual GET refresh and auto refresh; new WhatsApp route availability and owner capability GET, keep order/payment execution disabled and no key/config/AIengine/Chatwoot changes. On verify summary exactA04440f3/M9a8686c5/runtimef0d85d/checks3/verifiedtrue/guardfalse document final. Browser tab5 raw Playwright CDP focus became unreliable during polling; native cua.getTab/getAXState/screenshot works. UI reload synchronized newer green completion; no duplicate publish.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1538,9 +1538,18 @@
       "recorded_at": "2026-12-05T23:16:56.431919+00:00"
     },
     "official_verify": {
-      "state": "not-yet-started",
-      "must_run_once": true,
-      "wrapper": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py"
+      "started_at": "2026-12-05T23:17:31.681395+00:00",
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "state": "running",
+      "official_child_pid": 53854,
+      "terminal": "Own Terminal4; do not type/interrupt while running",
+      "wrapper": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py",
+      "progress": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/verify-running.json",
+      "official_invocation_count": 1,
+      "internal_full_probe_count_required": 3,
+      "result_yet_verified": false
     }
   },
   "release_helpers": {

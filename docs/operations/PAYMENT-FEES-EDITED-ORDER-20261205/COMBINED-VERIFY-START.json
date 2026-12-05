@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-05T23:17:31.681395+00:00",
+  "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+  "state": "running",
+  "official_child_pid": 53854,
+  "terminal": "Own Terminal4; do not type/interrupt while running",
+  "wrapper": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py",
+  "progress": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/verify-running.json",
+  "official_invocation_count": 1,
+  "internal_full_probe_count_required": 3,
+  "result_yet_verified": false
+}
