@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-archive-approved-persistent-plan-saved",
-  "updated_at": "2026-12-05T20:55:44.613872+00:00",
+  "state": "merged-verified-archival-complete-actual-adapter-retry-pending",
+  "updated_at": "2026-12-05T21:01:32.724253+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,14 +69,13 @@
     }
   ],
   "pending": [
-    "Preserve/verify old data before any approved archival; exclude active workspaces and preserve source M",
-    "Fresh inactive guard/current origin, successful actual adapter rehearsal",
+    "Fresh inactive guard/current origin and successful actual adapter attempt2",
     "Own prepare/prepublish, one publication, newer explicit success, official verify3/inactive",
-    "Live original-commission dashboard acceptance"
+    "Live original-commission dashboard acceptance for2026-12-05"
   ],
-  "release_state": "Normal merge is saved and /app remains Mfe74d6d391029636a54e374799a90f484dd17e57; actual adapter failed for disk capacity. No lease, prepare/prepublish, Republish click, runtime publication or production financial/advertising write.",
+  "release_state": "Approved archival complete; source M and frozen A/B unchanged. No lease, prepare/prepublish or Republish click; production runtime unchanged.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Create the private persistent archive/restore tool and run verified source-file archival until at least1.5GiB free. Each tar and manifest must be stored persistently and SHA-verified, real restored-copy content/mode verified, source unchanged and inactive immediately before removing only the selected regular files. Leave Git/env/symlinks and active P01 untouched. Then official adapter attempt2.",
+  "next_safe_action": "Fresh official guard inactive; fresh fetch origin and assert clean exact M. Run actual configured yarn build from /app/frontend with reviewed public origin; persist attempt2 log/result under the archive root. Require exact intent/runtime/artifact equality, then own prepare, immediate prepublish, one authorized publish, explicit newer success and verify3/inactive; dashboard acceptance for2026-12-05.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -146,8 +145,8 @@
     "inodes": "72% used, not exhausted",
     "observed_error": "git fetch: unable to write loose object; No space left on device; unpack-objects failed",
     "action_so_far": "Read-only disk usage diagnostics; no cleanup, source reset, lease or publish click.",
-    "resolved": false,
-    "resolution": "Generated node_modules preservation freed space for successful source update, but the actual frozen install subsequently filled /app again. No republish is permitted before actual rehearsal and prepare/prepublish pass.",
+    "resolved": true,
+    "resolution": "Approved verified archival recovered1.5GiB; exact actual adapter retry remains required before publication.",
     "current_observation": "9.8GiB volume100% used at failure, partial node_modules208MiB. Later free space fluctuated to305729536bytes. Visible /app4.4GiB, root overlay223GiB free; no large deleted-open /app file found in this namespace."
   },
   "actual_adapter": {
@@ -163,7 +162,7 @@
     "old_fixture": "/app/.worktrees/p01-acceptance-state-20260919/mongo",
     "old_fixture_size": "795MiB",
     "active_fixture": "A mongod was observed; attempted read-only archive preparation refused before creating a backup. Later process changed to95826 on127.0.0.1:27018. Do not stop or archive active workspaces.",
-    "archives_created": false,
+    "archives_created": true,
     "hosting_resources": "UI lists CPU/RAM tiers; no disk capacity control observed. No resource/billing change performed.",
     "proposed_scope": "Archive only historical inactive checkouts under /app/.worktrees, with verified recoverable backups stored persistently in the project; exclude every active workspace.",
     "authorization": "User explicitly approved the presented scope with ارشفه: archive only old inactive /app/.worktrees copies, preserve verified recoverable archives persistently in the project, and exclude every active workspace. No further approval needed within that scope.",
@@ -181,6 +180,18 @@
     "temporary_storage": "After preview resumed, the old /tmp predeploy-node_modules backup and untracked-before.json were absent. Those temporary backups are no longer claimed available. Persistent archives are required before old test source is removed.",
     "persistent_archive_root": "/app/.release-preserved/payment-fees-capacity-20261205",
     "plan_saved": "archive-inventory-1.json, archive-plan-1.json and headroom-result.json saved privately in the persistent project archive root. Guard inactive, M clean. No old test-source files removed yet.",
-    "headroom": "Inactive ignored failed-install frontend/node_modules preserved at /tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-partial-node_modules; /app free223768576 bytes. Generated files are reproducible; temporary copy is not durable old-source archival."
-  }
+    "headroom": "Inactive ignored failed-install frontend/node_modules preserved at /tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-partial-node_modules; /app free223768576 bytes. Generated files are reproducible; temporary copy is not durable old-source archival.",
+    "archival_result": {
+      "archived_copies": 39,
+      "eligible_unneeded_copies_left_intact": 4,
+      "regular_files": 115949,
+      "source_bytes": 1915523330,
+      "archive_bytes": 704637089,
+      "free_bytes": 1636790272,
+      "index_sha256": "51eee75b9097de1835917953f9ce3d1071a9503f135e252e4571123f32eac03a",
+      "verification": "Each private persistent archive SHA matches the archive used for real restoration; all restored file hashes, modes, ownership and timestamps match. Original manifest and process activity rechecked before removing only selected regular files. Every candidate has a visible restore instruction; persistent archive_tool.py supports recovery without overwriting changed files.",
+      "preserved": "All environment files, Git metadata and symlinks remain at original paths. Active P01 and other unselected candidates unchanged. Production M tracked source clean and official guard inactive at end."
+    }
+  },
+  "live_acceptance_baseline": "Before publication, authenticated advanced dashboard for2026-12-05 still shows incomplete Mada, credit card and total payment-fee rows. No financial or advertising mutation was performed."
 }
