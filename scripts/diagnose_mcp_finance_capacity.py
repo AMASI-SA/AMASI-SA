@@ -24,16 +24,7 @@ def classify(header, owner):
     fields = storage_fields(owner, header)
     report_fields = {k: v for k, v in fields.items()
                      if k not in {"requests", "audit", "engine.audit"}}
-    # Fixed labels only. Unrecognized storage keys are never returned.
-    groups = {
-        "movements": {"movements"}, "openings": {"openings"},
-        "obligations": {"engine.obligations"}, "facts": {"engine.facts"},
-        "provider": {"engine.provider_reports", "engine.provider_fee_inputs"},
-        "coverage_and_recovery": {"engine.automatic_source_coverage", "engine.recovery_proof_v1"},
-    }
-    grouped = {label: sum(report_fields[k]["size"] for k in keys if k in report_fields)
-               for label, keys in groups.items()}
-    grouped["other_report_inputs"] = sum(v["size"] for v in report_fields.values()) - sum(grouped.values())
+    grouped = reads.report_input_sizes(report_fields)
 
     def size(key):
         value = (header.get(key) or {}).get("size")

@@ -428,6 +428,7 @@ async def test_report_copy_never_ignores_large_required_obligations(ready, monke
     result = payload(await ready.call("balances"))
     assert result["capacity_failure"]["reason"] == "paged_root_bytes"
     assert result["capacity_copy_roots"]["paged_root_bytes"] == root["size"]
+    assert result["capacity_copy_roots"]["obligations_bytes"] == root["size"]
     assert not result["snapshot_complete"] and result["snapshot_revision"] is None
 
 

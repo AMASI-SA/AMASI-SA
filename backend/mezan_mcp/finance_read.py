@@ -79,9 +79,25 @@ COPY_ROOT_FIELDS = frozenset({"paged_root_bytes", "paged_leaf_count",
                               "excluded_nonfinancial_bytes", "excluded_nonfinancial_leaves"})
 
 
+REPORT_SIZE_GROUPS = {
+    "movements": {"movements"}, "openings": {"openings"},
+    "obligations": {"engine.obligations"}, "facts": {"engine.facts"},
+    "provider": {"engine.provider_reports", "engine.provider_fee_inputs"},
+    "coverage_and_recovery": {"engine.automatic_source_coverage", "engine.recovery_proof_v1"},
+}
+
+
+def report_input_sizes(report_fields):
+    grouped = {label: sum(report_fields[key]["size"] for key in keys if key in report_fields)
+               for label, keys in REPORT_SIZE_GROUPS.items()}
+    grouped["other_report_inputs"] = sum(ref["size"] for ref in report_fields.values()) - sum(grouped.values())
+    return grouped
+
+
 def safe_copy_roots(detail):
     value = detail.get("copy_roots") if isinstance(detail, dict) else None
-    if (not isinstance(value, dict) or set(value) != COPY_ROOT_FIELDS
+    group_fields = {name + "_bytes" for name in (*REPORT_SIZE_GROUPS, "other_report_inputs")}
+    if (not isinstance(value, dict) or set(value) not in (COPY_ROOT_FIELDS, COPY_ROOT_FIELDS | group_fields)
             or any(type(v) is not int or not 0 <= v <= 2**63-1 for v in value.values())):
         return None
     return dict(value)
@@ -96,10 +112,12 @@ def capacity_root_counts(fields):
     history_bytes, history_leaves = counts(lambda k: k in HISTORY_ROOTS)
     copy_bytes, copy_leaves = counts(lambda k: k not in REPORT_EXCLUDED_ROOTS)
     unused_bytes, unused_leaves = counts(lambda k: k in REPORT_UNUSED_ROOTS)
+    sizes = report_input_sizes({k: ref for k, ref in fields.items() if k not in HISTORY_ROOTS})
     return ({"paged_root_bytes": report_bytes, "paged_leaf_count": report_leaves,
              "excluded_history_bytes": history_bytes, "excluded_history_leaves": history_leaves},
             {"paged_root_bytes": copy_bytes, "paged_leaf_count": copy_leaves,
-             "excluded_nonfinancial_bytes": unused_bytes, "excluded_nonfinancial_leaves": unused_leaves})
+             "excluded_nonfinancial_bytes": unused_bytes, "excluded_nonfinancial_leaves": unused_leaves,
+             **{name + "_bytes": value for name, value in sizes.items()}})
 
 
 def enabled():
