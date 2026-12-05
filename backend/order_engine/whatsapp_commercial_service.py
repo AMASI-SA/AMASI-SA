@@ -68,18 +68,20 @@ def _wire(value):
 class CommercialReadService:
     """Only a fixed merchant, one cache lookup, a separate signed read scope."""
 
-    def __init__(self, collection, *, fixed_owner_id, active_keys, claim_nonce, clock):
+    def __init__(self, collection, *, fixed_owner_id, active_keys, claim_nonce, clock, rate_limit=None):
         if (type(fixed_owner_id) is not str or not 1 <= len(fixed_owner_id) <= 200
                 or type(active_keys) is not dict or not active_keys
                 or any(type(key) is not str or type(secret) is not bytes or len(secret) < 32
                        for key, secret in active_keys.items())
-                or not callable(claim_nonce) or not callable(clock)):
+                or not callable(claim_nonce) or not callable(clock)
+                or (rate_limit is not None and not callable(rate_limit))):
             raise ValueError("commercial_service_unconfigured")
         self.collection = collection
         self.owner = fixed_owner_id
         self.keys = dict(active_keys)
         self.claim_nonce = claim_nonce
         self.clock = clock
+        self.rate_limit = rate_limit
 
     async def read(self, *, method, path, body, timestamp, nonce, key_id, signature):
         now = self.clock()
@@ -94,6 +96,10 @@ class CommercialReadService:
             now=int(now.timestamp()), expected_path=COMMERCIAL_PATH,
         )
         try:
+            if self.rate_limit is not None:
+                allowed = await asyncio.to_thread(self.rate_limit, key_id)
+                if allowed is not True:
+                    raise CommercialReadUnavailable("commercial_summary_unavailable")
             result = await asyncio.wait_for(
                 read_latest_snapshot(self.collection, owner_id=self.owner, now=now),
                 timeout=1.5,
