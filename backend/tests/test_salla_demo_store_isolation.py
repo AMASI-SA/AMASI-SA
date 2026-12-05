@@ -48,12 +48,19 @@ class IntegrationCollection:
     def __init__(self, rows):
         self.rows = rows
 
-    async def find_one(self, query, projection=None, **kwargs):
-        values = query.get("store_id", {}).get("$in", [])
-        for row in self.rows:
-            if row.get("store_id") in values:
-                return {"user_id": row.get("user_id")}
-        return None
+    def find(self, query, projection, **kwargs):
+        # Use the same cursor contract as the actual bounded lookup.
+        values = query["store_id"]["$in"]
+        matching = [r for r in self.rows if r["store_id"] in values]
+        class Cursor:
+            def limit(self, size):
+                self.size = size
+                return self
+
+            async def to_list(self, size):
+                return matching[:min(self.size, size)]
+        return Cursor()
+
 
 
 class BoundIntegrationCollection:

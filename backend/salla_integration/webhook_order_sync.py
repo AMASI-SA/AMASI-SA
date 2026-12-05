@@ -11,6 +11,7 @@ from contextvars import ContextVar
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from salla_binding_authority import verified_merchant_owner
 from orders_db import upsert_order
 from salla_shipping import (
     CURRENT_SHIPPING, accept_shipping, extract_shipping, outbound_shipment, shipping_root_fields,
@@ -105,16 +106,8 @@ def _merchant_values(merchant_id: Optional[str]) -> list[Any]:
 
 
 async def _resolve_user_id(db: Any, merchant_id: Optional[str]) -> Optional[str]:
-    values = _merchant_values(merchant_id)
-    user_id = None
-    if values:
-        doc = await db.salla_integrations.find_one(
-            {"store_id": {"$in": values}},
-            {"user_id": 1},
-            sort=[("updated_at", -1)],
-        )
-        user_id = _text((doc or {}).get("user_id"))
-    return enforce_verified_webhook_owner(user_id)
+    owner = await verified_merchant_owner(db, _merchant_values(merchant_id))
+    return enforce_verified_webhook_owner(owner)
 
 
 def _event_data(event_body: dict[str, Any]) -> dict[str, Any]:
@@ -474,6 +467,18 @@ async def sync_order_from_verified_webhook(
         if event_name in {"order.created", "order.updated", "order.status.updated"} and not result.get("stale"):
             from operational_balance_automation import notify_courier_delivery
             await notify_courier_delivery(db, user_id, shipping_snapshot, payload.get("status"))
+        if event_name == "order.updated":
+            # Admit only a signed paid order within the fixed activation period.
+            # This also runs on a redelivery after canonical persistence to recover
+            # a failed enqueue; the inbox event digest makes that retry idempotent.
+            from .payment_update_inbox import _prospective_enabled
+            if _prospective_enabled():
+                from operational_payment_prospective_capture_writer import eligible_order_update_notice
+                if eligible_order_update_notice(payload, datetime.now(timezone.utc)):
+                    from .payment_update_inbox import enqueue_verified_payment
+                    with verified_webhook_owner(user_id):
+                        if not await enqueue_verified_payment(db, event_body):
+                            raise ValueError("operational_updated_payment_evidence_enqueue_failed")
         if event_name == "order.created":
             # Initial electronically paid orders can arrive already awaiting
             # review. The signed order.created event is a payment-evidence
@@ -485,7 +490,8 @@ async def sync_order_from_verified_webhook(
                 # Durable, idempotent enqueue for the source inbox. A failed
                 # write must retry the verified event rather than silently
                 # pretend the original payment proof was staged.
-                payment_key = await enqueue_verified_payment(db, event_body)
+                with verified_webhook_owner(user_id):
+                    payment_key = await enqueue_verified_payment(db, event_body)
                 if not payment_key:
                     raise ValueError("operational_initial_payment_evidence_enqueue_failed")
         if result.get("stale"):

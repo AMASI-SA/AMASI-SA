@@ -68,6 +68,19 @@ def _full_payment(raw, at, *, allow_native_partial=False):
         return False
 
 
+def eligible_order_update_notice(raw, at):
+    """Discovery only. Native dated collection and all ledger gates still run in the worker."""
+    if not enabled() or not isinstance(raw, dict):
+        return False
+    cutoff = _instant(os.environ.get(CUTOFF))
+    try:
+        created = source_stamp(raw.get("created_at") or raw.get("date") or raw.get("order_date"))
+    except (TypeError, ValueError, KeyError):
+        return False
+    return cutoff <= created <= at and _full_payment(
+        raw, at, allow_native_partial=os.environ.get(PARTIAL_FLAG) == "1")
+
+
 async def _eligible(db, item, cutoff, at, *, allow_native_partial=False):
     # A previously queued job does not acquire a new financial authority merely
     # because a worker retries it after activation. Legacy behavior is unchanged.

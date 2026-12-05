@@ -9,7 +9,7 @@ import os
 import re
 import uuid
 from pymongo import ReturnDocument
-from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+from salla_binding_authority import verified_merchant_owner
 from .webhook_order_sync import (
     _merchant_values, _order_payload, enforce_verified_webhook_owner,
     sync_order_from_verified_webhook,
@@ -40,6 +40,7 @@ def _claim_filter(item, claim):
 
 
 async def _stage_or_post(db, item):
+    status = "disabled"
     if _prospective_enabled():
         from operational_payment_prospective_capture_writer import post_claimed_full_capture
         outcome = await post_claimed_full_capture(db, item)
@@ -62,27 +63,65 @@ async def _stage_or_post(db, item):
             return "pending"
         if status not in {"disabled", "not_applicable"}:
             raise ValueError("prospective_worker_outcome_invalid")
+    if item["event"].get("event") == "order.updated":
+        # This discovery route never enters the legacy evidence/financial path.
+        return "done" if status == "not_applicable" else "pending"
     from operational_payment_salla_event_capture import stage_verified_payment_update
     return "done" if await stage_verified_payment_update(db, item) else "pending"
 
 
 async def _resolve_user_id(db, merchant):
-    rows = await db.salla_integrations.find(
-        {"store_id": {"$in": _merchant_values(merchant)}},
-        BINDING_FIELDS, max_time_ms=1500,
-    ).limit(3).to_list(3)
-    binding = await select_merchant_binding(db, rows, owner=None)
-    return enforce_verified_webhook_owner(binding["user_id"] if binding else None)
+    owner = await verified_merchant_owner(db, _merchant_values(merchant))
+    return enforce_verified_webhook_owner(owner)
+
+
+def _changed_payment_fields(raw):
+    """Keep only the signed inputs used by the first-capture verifier.
+
+    Unrelated address/item edits, update clocks and attachments are excluded
+    from the durable identity. A changed financial observation gets a new key.
+    The full canonical source will be re-read before any monetary write.
+    """
+    def pick(value, names):
+        return {k: value[k] for k in names if k in value} if isinstance(value, dict) else value
+
+    result = pick(raw, ("id", "reference_id", "order_number", "created_at", "date", "order_date",
+                        "status", "payment_method", "is_pending_payment", "refunded_amount", "total"))
+    if "amounts" in raw:
+        result["amounts"] = pick(raw["amounts"], ("total",))
+    if "payment" in raw:
+        result["payment"] = pick(raw["payment"], ("method", "status", "paid_amount", "paid_at",
+            "reference", "transaction_reference", "refunded_amount", "plan_id"))
+    if "payment_methods" in raw:
+        rows = raw["payment_methods"]
+        result["payment_methods"] = [pick(r, ("payment_method", "currency", "amount",
+            "transaction_reference", "plan_id")) for r in rows] if isinstance(rows, list) else rows
+    if "payment_actions" in raw:
+        actions = pick(raw["payment_actions"], ("remaining_action", "refund_action"))
+        if isinstance(actions, dict):
+            if "remaining_action" in actions:
+                actions["remaining_action"] = pick(actions["remaining_action"], (
+                    "paid_amount", "remaining_amount", "has_remaining_amount"))
+            if "refund_action" in actions:
+                actions["refund_action"] = pick(actions["refund_action"], (
+                    "paid_amount", "refund_amount", "refunded_transactions"))
+        result["payment_actions"] = actions
+    return result
 
 
 async def enqueue_verified_payment(db, event):
-    if event.get("event") not in {"order.created", "order.payment.updated"}:
+    if event.get("event") not in {"order.created", "order.payment.updated", "order.updated"}:
         return None
     merchant = str(event.get("merchant") or "").strip()
     if not merchant or is_attribution_pilot_store(merchant):
         return None
-    owner = await _resolve_user_id(db, merchant)
     payload = _order_payload(event)
+    if event["event"] == "order.updated":
+        from operational_payment_prospective_capture_writer import eligible_order_update_notice
+        if not eligible_order_update_notice(payload, datetime.now(timezone.utc)):
+            return None
+        payload = _changed_payment_fields(payload)
+    owner = await _resolve_user_id(db, merchant)
     if not owner or not payload.get("reference_id") or not payload.get("id"):
         return None
     # Only the verified order payload needed for replay, no headers or secrets.
@@ -104,7 +143,7 @@ async def _apply(db, item):
     # handler has persisted (or classified stale) its snapshot. Do not replay
     # that full sync from the evidence worker: it may re-run fulfillment and
     # create unnecessary work. The proof stage itself is idempotent.
-    if item["event"].get("event") == "order.created":
+    if item["event"].get("event") in {"order.created", "order.updated"}:
         return await _stage_or_post(db, item)
     result = await sync_order_from_verified_webhook(db, item["event"])
     if result.get("synced") or result.get("reason") == "stale_salla_snapshot":

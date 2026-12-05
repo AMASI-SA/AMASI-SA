@@ -67,7 +67,7 @@ def claim_scope(item, *, cutoff, at):
     require(type(item) is dict, "prospective_claim_invalid")
     event = item.get("event")
     require(type(event) is dict and set(event) == {"event", "merchant", "data"}
-            and event["event"] in {"order.created", "order.payment.updated"}
+            and event["event"] in {"order.created", "order.payment.updated", "order.updated"}
             and type(event["data"]) is dict,
             "prospective_event_invalid")
     raw = event["data"]
@@ -200,6 +200,23 @@ def expected_signed_capture(item, created, *, at):
     return {**normalized, "order_created_at": created.isoformat()}
 
 
+async def read_native_payment_rows(db, scope):
+    from salla_integration.courier_delivery_sync import _complete_pages
+    try:
+        return await _complete_pages(db, scope["owner"], "/transactions",
+                                     {"order_id": scope["order_id"]}, max_pages=3)
+    except Exception as exc:
+        from salla_integration.service import SallaError
+        if not isinstance(exc, SallaError):
+            raise
+        # Do not persist provider response bodies, credentials, or URLs.
+        reason = {401: "prospective_native_authentication_required",
+                  403: "prospective_native_read_forbidden",
+                  429: "prospective_native_rate_limited"}.get(
+                      exc.status_code, "prospective_native_read_unavailable")
+        raise InitialCaptureHold(reason) from None
+
+
 async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_partial=False):
     """Transient exact proof; zero scans, no aggregate/financial writes.
 
@@ -217,9 +234,7 @@ async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_
             basis, created = paid_basis(source, scope, cutoff=cutoff, at=at,
                                         allow_native_partial=allow_native_partial)
             # Lazy import keeps default-off/unrelated ingestion unchanged.
-            from salla_integration.courier_delivery_sync import _complete_pages
-            rows = await _complete_pages(db, scope["owner"], "/transactions",
-                                        {"order_id": scope["order_id"]}, max_pages=3)
+            rows = await read_native_payment_rows(db, scope)
             require(type(rows) is list and len(rows) == 1,
                     "prospective_native_single_capture_required")
             ev = native_transaction_evidence(rows[0], scope["order_id"])
@@ -256,6 +271,8 @@ async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_
                     "allow_native_partial": allow_native_partial is True}
     except InitialCaptureHold:
         raise
+    except TimeoutError:
+        raise InitialCaptureHold("prospective_acquisition_timeout") from None
     except (KeyError, ValueError, TypeError, AttributeError, ArithmeticError, OverflowError):
         raise InitialCaptureHold("prospective_acquisition_evidence_invalid") from None
 
