@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-actual-adapter-passed-own-lease-prepared",
-  "updated_at": "2026-12-05T21:06:25.271147+00:00",
+  "state": "publication-started-awaiting-explicit-success-and-verify3",
+  "updated_at": "2026-12-05T21:08:25.775245+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -28,7 +28,7 @@
     "backend/requirements.txt",
     "scripts/release_backend_requirements.lock"
   ],
-  "production_changed": false,
+  "production_changed": "unverified",
   "requirement": "Retain the full original Salla capture commission when a native partial refund reconciles an edited order; keep reduced sales unchanged.",
   "business_rule": "User confirmed that Salla does not return any capture commission after item removal.",
   "completed": [
@@ -72,9 +72,9 @@
     "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3/inactive",
     "Live original-commission dashboard acceptance for2026-12-05"
   ],
-  "release_state": "Official prepare passed; own v5 lease holds exact A/M/runtime identity and6critical-file hashes. No prepublish or Republish click yet; runtime unchanged. Never clear another owner or change source.",
+  "release_state": "One authorized publication started. Own prepared v5 lease remains active. Publishing is not completion. Await explicit newer success and official verify3/inactive; no financial, advertising or other irreversible production operation.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Re-read exact own active lease, open Emergent Manage overview without publishing, then run official prepublish immediately before Republish. If final Publish changes dialog requires another click, run prepublish again immediately before it. One publication only. Await newer explicit success, then official verify3 and status inactive. Complete2026-12-05 dashboard acceptance.",
+  "next_safe_action": "Monitor existing Emergent publication, never click Publish again. Require explicit newer success, then run official production_release_guard.py verify --url https://mezansalla.com, retaining full output and verifying all3probes with exact identity/source/critical hashes/frontend JSON MIME. Confirm status inactive after successful verification. Then2026-12-05 live fee acceptance. On failure inspect first; only owner may abort this exact own A/release ID through official guard.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -130,7 +130,7 @@
     "host24_job": 145794449721
   },
   "production_source_changed": true,
-  "production_runtime_changed": false,
+  "production_runtime_changed": "unverified while publication is in progress",
   "untracked_preservation": {
     "count": 1311,
     "manifest_sha256": "6c3dd2c6d09873e45519e696b4848e455ba529de307e69d6184efdf528574233",
@@ -223,5 +223,15 @@
     "critical_hashes_sha256": "70d2afaf815bce2f5eca1005066037da81d9a8fbd2fb769bfc8a2ce619969dac",
     "full_persistent_prepare": "/app/.release-preserved/payment-fees-capacity-20261205/prepare.json",
     "active_owned_lease": true
+  },
+  "publication": {
+    "authorization": "User explicitly authorized merge and publish, and approved the filelock update and necessary verified archival.",
+    "prepublish": "Official prepublish passed before Republish, then passed again immediately before final Publish changes. Both bind exact prepared A/M/release ID. Outputs persist as prepublish-before-dialog.json and prepublish-before-publish.json under private archive root.",
+    "publish_clicks": 1,
+    "billing": "Dialog explicitly showed Free republishes; no tier change, topup, credit purchase or new terms.",
+    "ui_start": "Deployment Started Dec6,12:07AM Riyadh; Publishing...",
+    "baseline": "100th publish01b16d7; Deployment finished Dec5,07:58PM Riyadh",
+    "completed": false,
+    "verified": false
   }
 }
