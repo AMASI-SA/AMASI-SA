@@ -134,7 +134,9 @@ def _with_freshness(value, now):
                 ads_freshness=ads_state, caveats=caveats,
                 profit_quality="provisional" if caveats else "reported",
                 profit_before_ads_quality="provisional" if
-                (not value["product_costs_complete"] or snapshot_state == "delayed")
+                (not value["product_costs_complete"] or snapshot_state == "delayed"
+                 or not value["shipping_breakdown_reconciled"]
+                 or not value["payment_breakdown_reconciled"])
                 else "reported")
 
 
