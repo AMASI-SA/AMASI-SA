@@ -13,7 +13,8 @@ from shipping_companies import normalize_shipping_company
 
 SCHEMA = "whatsapp_commercial_snapshot_v1"
 RIYADH = timezone(timedelta(hours=3))
-MAX_AGE = timedelta(minutes=30)  # proposed freshness bound; no refresh job here
+MAX_AGE = timedelta(minutes=30)  # soft snapshot freshness indicator, not a read cutoff
+ADS_EXPECTED_DELAY = timedelta(minutes=15)  # advisory only
 CENT = Decimal("0.01")
 MONEY = ("total_sales", "total_product_cost", "total_shipping_cost",
          "total_payment_fees", "total_ads_cost", "operating_expenses_total",
@@ -104,7 +105,41 @@ def _rows(report, field, kind, total):
     return result, reconciled
 
 
-def build_snapshot(report, *, day, source_revision, source_as_of, coverage_verified):
+def _with_freshness(value, now):
+    """Annotate age; never hide a same-day report solely because it is delayed."""
+    stamp = _stamp(datetime.fromisoformat(value["source_as_of"]))
+    age = now - stamp
+    ads_stamp = value.get("ads_source_as_of")
+    ads_age = None if ads_stamp is None else now - _stamp(datetime.fromisoformat(ads_stamp))
+    if age < timedelta(0) or (ads_age is not None and ads_age < timedelta(0)):
+        raise SnapshotError("future_source_time")
+    ads_state = ("unknown" if ads_age is None else
+                 "delayed" if ads_age > ADS_EXPECTED_DELAY else "recent")
+    snapshot_state = "delayed" if age > MAX_AGE else "recent"
+    caveats = []
+    if not value["product_costs_complete"]:
+        caveats.append("product_costs_incomplete")
+    if ads_state != "recent":
+        caveats.append("advertising_freshness_" + ads_state)
+    if snapshot_state == "delayed":
+        caveats.append("snapshot_delayed")
+    if not value["shipping_breakdown_reconciled"]:
+        caveats.append("shipping_breakdown_unreconciled")
+    if not value["payment_breakdown_reconciled"]:
+        caveats.append("payment_breakdown_unreconciled")
+    return dict(value, status="partial" if caveats else "ready",
+                snapshot_age_seconds=int(age.total_seconds()),
+                snapshot_freshness=snapshot_state,
+                ads_age_seconds=None if ads_age is None else int(ads_age.total_seconds()),
+                ads_freshness=ads_state, caveats=caveats,
+                profit_quality="provisional" if caveats else "reported",
+                profit_before_ads_quality="provisional" if
+                (not value["product_costs_complete"] or snapshot_state == "delayed")
+                else "reported")
+
+
+def build_snapshot(report, *, day, source_revision, source_as_of, coverage_verified,
+                   ads_source_as_of=None):
     """Project only allowlisted aggregates from an already-computed report."""
     day = _day(day)
     revision = _revision(source_revision)
@@ -122,8 +157,13 @@ def build_snapshot(report, *, day, source_revision, source_as_of, coverage_verif
     if type(t) is not dict:
         raise SnapshotError("missing_report_totals")
     counts = {key: _count(t.get(key)) for key in COUNTS}
-    if any(counts[key] for key in COUNTS[1:]):
-        return dict(base, status="incomplete", reason="product_costs_incomplete", counts=counts)
+    # Missing individual costs affect confidence, not availability. The
+    # reported aggregate remains an estimate from recorded costs, not proof
+    # that the missing products cost zero or that the impact is immaterial.
+    costs_complete = not any(counts[key] for key in COUNTS[1:])
+    ads_stamp = None if ads_source_as_of is None else _stamp(ads_source_as_of)
+    if ads_stamp is not None and ads_stamp > stamp:
+        raise SnapshotError("future_ads_source_time")
     money = {key: _money(t.get(key), signed=key in ("net_profit", "total_sales")) for key in MONEY}
     # Same P&L definition as executive dashboard; retain the dashboard basis.
     # Do not call this settled cash or profit from paid/fulfilled-only orders.
@@ -133,12 +173,14 @@ def build_snapshot(report, *, day, source_revision, source_as_of, coverage_verif
         return dict(base, status="incomplete", reason="profit_reconciliation_failed", counts=counts)
     shipping, ship_ok = _rows(report, "shipping_breakdown", "shipping", money["total_shipping_cost"])
     payments, pay_ok = _rows(report, "payment_breakdown", "payment", money["total_payment_fees"])
-    return dict(base, status="ready", counts=counts,
-                totals_sar={key: str(value) for key, value in money.items()},
-                profit_before_operating_sar=str(before_operating),
-                profit_before_ads_and_operating_sar=str(direct),
-                shipping=shipping, payments=payments,
-                shipping_breakdown_reconciled=ship_ok, payment_breakdown_reconciled=pay_ok)
+    value = dict(base, counts=counts, product_costs_complete=costs_complete,
+                 ads_source_as_of=None if ads_stamp is None else ads_stamp.isoformat(),
+                 totals_sar={key: str(value) for key, value in money.items()},
+                 profit_before_operating_sar=str(before_operating),
+                 profit_before_ads_and_operating_sar=str(direct),
+                 shipping=shipping, payments=payments,
+                 shipping_breakdown_reconciled=ship_ok, payment_breakdown_reconciled=pay_ok)
+    return _with_freshness(value, stamp)
 
 
 def snapshot_key(owner_id, day, source_revision):
@@ -150,20 +192,25 @@ def snapshot_key(owner_id, day, source_revision):
 
 
 async def save_completed_snapshot(collection, report, *, owner_id, day,
-                                  source_revision, source_as_of, coverage_verified, now):
+                                  source_revision, source_as_of, coverage_verified, now,
+                                  ads_source_as_of=None):
     """Refresh-producer adapter for a dedicated derived cache collection.
 
     The producer must supply a unique all-source refresh revision and ensure
     a TTL index on expires_at. No accounting collections are used here.
-    Incomplete revisions are stored as unavailable, never replaced by old data.
+    Partial reports remain usable with explicit caveats; unverified source
+    coverage is unavailable, never silently replaced by old data.
     """
     current, stamp = _stamp(now), _stamp(source_as_of)
-    if not timedelta(0) <= current - stamp <= MAX_AGE:
-        raise SnapshotError("stale_or_future_source")
+    if current < stamp:
+        raise SnapshotError("future_source")
     if current.astimezone(RIYADH).date().isoformat() != _day(day):
         raise SnapshotError("not_current_business_day")
     value = build_snapshot(report, day=day, source_revision=source_revision,
-                           source_as_of=stamp, coverage_verified=coverage_verified)
+                           source_as_of=stamp, coverage_verified=coverage_verified,
+                           ads_source_as_of=ads_source_as_of)
+    if value["status"] in ("ready", "partial"):
+        value = _with_freshness(value, current)
     key = snapshot_key(owner_id, day, source_revision)
     await collection.update_one({"_id": key}, {"$setOnInsert": {
         "snapshot": value, "expires_at": stamp + timedelta(days=1)
@@ -180,14 +227,14 @@ async def read_ready_snapshot(collection, *, owner_id, day, source_revision, now
                                     {"_id": 0, "snapshot": 1})
     value = row.get("snapshot") if type(row) is dict else None
     if (type(value) is not dict or value.get("schema") != SCHEMA
-            or value.get("status") != "ready" or value.get("day") != day
+            or value.get("status") not in ("ready", "partial") or value.get("day") != day
             or value.get("source_revision") != source_revision
             or value.get("internal_only") is not True):
         return None
     try:
         stamp = _stamp(datetime.fromisoformat(value["source_as_of"]))
+        if stamp.astimezone(RIYADH).date().isoformat() != day:
+            return None
+        return _with_freshness(value, current)
     except (KeyError, TypeError, ValueError):
         return None
-    if not timedelta(0) <= current - stamp <= MAX_AGE:
-        return None
-    return value
