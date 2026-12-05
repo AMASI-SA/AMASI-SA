@@ -1,20 +1,20 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "new-A-B-frozen-exact-B-gates-pending",
-  "updated_at": "2026-12-05T19:15:55.440835+00:00",
+  "state": "merged-shared-fetch-refused-disk-capacity",
+  "updated_at": "2026-12-05T19:37:16.052589+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
   "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
-  "remote_checkpoint": "Frozen release branch head797a42f7c2fe857617fbc30adfb0c3356e8bebba is saved. This status is on the separate evidence-only branch; never deploy it.",
+  "remote_checkpoint": "Release B797a42f7c2fe857617fbc30adfb0c3356e8bebba and normal merge fe74d6d391029636a54e374799a90f484dd17e57 are saved. This separate evidence-only branch records continuation; never deploy it.",
   "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
   "pull_request": {
     "number": 2324,
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2324",
     "draft": false,
-    "merged": false,
-    "review": "Root independently reviewed source/manifests and dependency replacement",
-    "ci": "Source security audit/compatibility and readiness passed. At freeze source had21 success/3 running/no failure; exact-B all applicable gates and Host20/24 clean-clone rehearsals are pending.",
+    "merged": true,
+    "review": "Root verified exact B tree and official ancestry on normal merge",
+    "ci": "All32 exact-B checks complete:26 success,6 expected scope/branch skips, no pending/failure. Both Host20/24 adapter/package/JSON-runtime proof jobs ran successfully.",
     "supersedes": 2323
   },
   "changed_files": [
@@ -69,19 +69,20 @@
     }
   ],
   "pending": [
-    "All exact-B required gates and Host20/24 clean-clone adapter rehearsals",
-    "Fresh official inactive /app guard, current Production ref and normal merge with exact B tree",
-    "Preserve unrelated platform files during shared fast-forward and actual adapter rehearsal",
-    "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3 and inactive lease"
+    "Resolve shared /app capacity without losing unrelated files",
+    "Fresh inactive guard and preserved-file check, ff-only to exact reviewed merge",
+    "Actual configured adapter rehearsal, own prepare/prepublish",
+    "One authorized publication, newer explicit success, official verify3 and inactive lease",
+    "Live dashboard acceptance of original commission after order edit"
   ],
-  "release_state": "Replacement frozen pair is remotely recoverable on PR2324; old PR2323 is closed as superseded. No merge, shared source change, lease or publication.",
+  "release_state": "PR2324 merged normally; merge tree equals frozen B exactly and official verify_release_intent_git passed for merge. Production runtime not published. No financial/advertising writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Require all latest-head B checks, then re-read shared guard/ref/ledger. Preserve frozen A/B through normal tree-equivalent merge and follow actual adapter/prepare/prepublish/publish/verify protocol.",
+  "next_safe_action": "Read disk-usage diagnostics; inspect only known generated build outputs or verified backup material for reversible capacity recovery. Preserve unrelated/untracked files and never clear another lease. Retry official fetch/ff only after space is available, then actual adapter and all release gates.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
-  "shared_workspace_status": "Fresh official /app guard returned active:false; branch hotfix/prod-snap-meta-final at8ea735bf21680866593211ad5dd2dfbd6d95ba48; tracked files clean. No shared source mutation, lease or publication.",
+  "shared_workspace_status": "Fresh official guard active:false, clean tracked J8ea735bf2;1311 unrelated untracked files fingerprinted. Shared git fetch refused No space left on device before fast-forward; /app remains J, no source update or lease.",
   "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch.",
   "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -124,6 +125,27 @@
     "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
     "reproducibility_proof_sha256": "9a7ac34209758ed7e6f1fb5d469fda4154803f2e7464c9034b5a54cf6f45403a",
     "git_manifest_review": "All1464 frontend,1513 backend and343 control records match Git; backend1added/2modified, control1modified. Critical hashes, mirrored requirements, identity and proof verified.",
-    "intent_only_relation": "Official verify_release_intent_git and exact candidate bytes passed, exit0; A..B changes only the release intent."
+    "intent_only_relation": "Official verify_release_intent_git and exact candidate bytes passed, exit0; A..B changes only the release intent.",
+    "deployment_merge": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "merge_tree": "360a0471e8cf75b3dd92d4116aefad4f067dc0a3",
+    "B_readiness_run": 47558496840,
+    "host20_job": 145794449722,
+    "host24_job": 145794449721
+  },
+  "production_source_changed": true,
+  "production_runtime_changed": false,
+  "untracked_preservation": {
+    "count": 1311,
+    "manifest_sha256": "6c3dd2c6d09873e45519e696b4848e455ba529de307e69d6184efdf528574233",
+    "environment_files": "metadata only; never opened/hashed",
+    "remote_snapshot": "/tmp/mezan-payment-fees-20261205-01a2474b/untracked-before.json"
+  },
+  "deployment_blocker": {
+    "reason": "Shared /app volume capacity",
+    "app_volume": "9.8GiB,99% used,about100MiB available",
+    "root_and_tmp_overlay": "223GiB available",
+    "inodes": "72% used, not exhausted",
+    "observed_error": "git fetch: unable to write loose object; No space left on device; unpack-objects failed",
+    "action_so_far": "Read-only disk usage diagnostics; no cleanup, source reset, lease or publish click."
   }
 }
