@@ -149,6 +149,28 @@ def snapshot_key(owner_id, day, source_revision):
     return f"{SCHEMA}:{digest}:{_day(day)}:{_revision(source_revision)}"
 
 
+async def save_completed_snapshot(collection, report, *, owner_id, day,
+                                  source_revision, source_as_of, coverage_verified, now):
+    """Refresh-producer adapter for a dedicated derived cache collection.
+
+    The producer must supply a unique all-source refresh revision and ensure
+    a TTL index on expires_at. No accounting collections are used here.
+    Incomplete revisions are stored as unavailable, never replaced by old data.
+    """
+    current, stamp = _stamp(now), _stamp(source_as_of)
+    if not timedelta(0) <= current - stamp <= MAX_AGE:
+        raise SnapshotError("stale_or_future_source")
+    if current.astimezone(RIYADH).date().isoformat() != _day(day):
+        raise SnapshotError("not_current_business_day")
+    value = build_snapshot(report, day=day, source_revision=source_revision,
+                           source_as_of=stamp, coverage_verified=coverage_verified)
+    key = snapshot_key(owner_id, day, source_revision)
+    await collection.update_one({"_id": key}, {"$setOnInsert": {
+        "snapshot": value, "expires_at": stamp + timedelta(days=1)
+    }}, upsert=True)
+    return value["status"]
+
+
 async def read_ready_snapshot(collection, *, owner_id, day, source_revision, now):
     """One indexed cache lookup only. No automatic refresh/fallback computation."""
     current = _stamp(now)
