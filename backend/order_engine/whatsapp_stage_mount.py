@@ -19,6 +19,7 @@ from .whatsapp_catalog_route import make_whatsapp_catalog_router
 from .whatsapp_sender_reader import ChatwootVerifiedSenderReader
 
 FRESH_SECONDS = 24 * 3600
+COMMERCIAL_COLLECTION = "wa_commercial_summary_v1"
 
 
 class MongoNonceClaim:
@@ -81,6 +82,42 @@ async def _fresh_salla_source(dto) -> bool:
     return -300<=age<=FRESH_SECONDS
 
 
+def _mount_commercial(api_router, db):
+    """Independent commercial-only route; no customer or dashboard permissions."""
+    from .whatsapp_commercial_service import CommercialReadService, make_commercial_router
+
+    mode = os.environ.get("AMASI_WHATSAPP_COMMERCIAL_ENABLED", "0")
+    if mode not in ("0", "1"):
+        raise RuntimeError("invalid_whatsapp_commercial_flag")
+    if mode == "0":
+        return False
+    names = ("AMASI_WHATSAPP_COMMERCIAL_OWNER_ID", "AMASI_WHATSAPP_COMMERCIAL_KEY_ID",
+             "AMASI_WHATSAPP_COMMERCIAL_KEY_HEX", "MONGO_URL", "DB_NAME")
+    fields = {name: os.environ.get(name, "") for name in names}
+    if any(not value for value in fields.values()):
+        raise RuntimeError("missing_whatsapp_commercial_configuration")
+    try:
+        key = bytes.fromhex(fields["AMASI_WHATSAPP_COMMERCIAL_KEY_HEX"])
+        stage_key = bytes.fromhex(os.environ.get("AMASI_WHATSAPP_STAGE_KEY_HEX", ""))
+    except ValueError:
+        raise RuntimeError("invalid_whatsapp_commercial_key") from None
+    key_id = fields["AMASI_WHATSAPP_COMMERCIAL_KEY_ID"]
+    if (not 32 <= len(key) <= 128
+            or re.fullmatch(r"[A-Za-z0-9_-]{1,64}", key_id) is None
+            or key == stage_key
+            or key_id == os.environ.get("AMASI_WHATSAPP_STAGE_KEY_ID")):
+        raise RuntimeError("distinct_whatsapp_commercial_key_required")
+    service = CommercialReadService(
+        db[COMMERCIAL_COLLECTION], fixed_owner_id=fields["AMASI_WHATSAPP_COMMERCIAL_OWNER_ID"],
+        active_keys={key_id: key},
+        claim_nonce=MongoNonceClaim(fields["MONGO_URL"], fields["DB_NAME"]),
+        rate_limit=MongoAssistantRateLimit(fields["MONGO_URL"], fields["DB_NAME"]),
+        clock=lambda: datetime.now(timezone.utc),
+    )
+    api_router.include_router(make_commercial_router(service))
+    return True
+
+
 def mount_if_enabled(api_router, db):
     """Register read-only endpoints independently, preserving strict auth.
 
@@ -91,7 +128,7 @@ def mount_if_enabled(api_router, db):
     stage_mode=os.environ.get("AMASI_WHATSAPP_ORDER_STAGE_ENABLED","0")
     catalog_mode=os.environ.get("AMASI_WHATSAPP_CATALOG_ENABLED","0")
     if stage_mode=="0" and catalog_mode=="0":
-        return False
+        return _mount_commercial(api_router, db)
     if stage_mode not in ("0","1") or catalog_mode not in ("0","1"):
         raise RuntimeError("invalid_whatsapp_readonly_flag")
     stage_on=stage_mode=="1"
@@ -140,4 +177,5 @@ def mount_if_enabled(api_router, db):
             source_freshness=_fresh_salla_source,
         )
         api_router.include_router(router)
+    _mount_commercial(api_router, db)
     return True
