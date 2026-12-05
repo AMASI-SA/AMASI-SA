@@ -317,3 +317,19 @@ Root cause: `backend/tests/test_operational_payment_real_reducer_parity.py::run_
 GitHub connector's `fetch_commit_workflow_runs` only lists PR-triggered runs, while these newest tests are push-triggered on branch `codex/operational-payment-events-current-20261124`. A follow-up attempt to inspect the new push CI run via TinyFish was blocked by insufficient connected browser credit; **there is no verified GREEN reducer-parity result yet**. This must remain a release blocker. Never claim amount/fees parity passed solely from correcting the import.
 
 All payment/posting flags OFF, PR Draft, no deploy, no real money changed.
+
+### Reading the integrity preview for a large saved snapshot
+
+The owner GET accepts an optional `expected_revision`. A revision mismatch returns HTTP 409.
+The reader verifies the selected financial archive sections and does not load historical audit pages.
+Only canonical capture facts count toward the capture limit. Other facts remain available for exact
+identity lookups. A genuine section or byte limit yields `status=incomplete` and null counts.
+An invalid financial packet or unavailable read returns HTTP 503.
+
+A complete enumeration reports the number of distinct captured orders and groups gross facts
+by provider and original currency. Unverified, conflicting and unsupported units are counted
+separately. Multiple installments remain distinct. Repeated inbox observations do not add to
+the amount. Opening and movement counts and digests support before-and-after comparison.
+These numbers describe one committed snapshot. They do not establish balances in SAR, payout
+to a bank, external transaction completeness, or permission to post. Signed event replays
+from the completed-recovery endpoint are checked separately by their stable receipt key.
