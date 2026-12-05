@@ -105,14 +105,112 @@ def project_native_cost(result, *, quantity):
     return {"status": status, "cost_sar": _text(amount)}
 
 
+MAX_BUNDLE_PRODUCTS = 64
+MAX_BUNDLE_DEPTH = 5
+MAX_BUNDLE_RECIPE_ROWS = 500
+
+
+async def _selected_bundle_inputs(db, owner_id, roots, initial_definitions,
+                                  catalog_map, profile_map, option_rows, product_rows):
+    """Bound the native current-recipe estimator to the selected graph.
+
+    No order number, history, historical-cost snapshots or all-tenant recipe
+    scan. Incomplete identity/advanced recipes remain unknown rather than
+    being replaced with the parent product's ordinary cost.
+    """
+    from collections import defaultdict
+    from product_catalog_cost_resolution import enrich_current_salla_cost
+
+    products = dict(catalog_map)
+    profiles = dict(profile_map)
+    definitions = _one_by(initial_definitions, "product_id")
+    # The native reporting estimate uses canonical Salla product keys.
+    # Unsupported local aliases are explicitly unavailable.
+    if any(pid not in definitions or pid not in products for pid in roots):
+        raise OfferUnavailable("bundle_root_identity_unverified")
+    frontier = set(roots)
+    visited = set()
+    recipe_count = 0
+    all_options, all_bindings = list(option_rows), list(product_rows)
+    for depth in range(MAX_BUNDLE_DEPTH):
+        if not frontier:
+            break
+        if len(visited | frontier) > MAX_BUNDLE_PRODUCTS:
+            raise OfferUnavailable("bundle_graph_limit")
+        missing = sorted(frontier - products.keys())
+        if missing:
+            scope = {"user_id": owner_id, "salla_product_id": {"$in": missing}}
+            found = _one_by(await _bounded(db, "mezan_products_v2", scope, len(missing)),
+                            "salla_product_id")
+            if set(found) != set(missing):
+                raise OfferUnavailable("bundle_child_identity_unverified")
+            products.update(found)
+            profiles.update(_one_by(await _bounded(db, "mezan_product_cost_profiles_v2",
+                                                  scope, len(missing)), "salla_product_id"))
+            all_options.extend(await _bounded(db, "mezan_product_option_cost_bindings_v2",
+                                              scope, MAX_BINDINGS))
+            all_bindings.extend(await _bounded(db, "mezan_product_resource_bindings_v2",
+                                               scope, MAX_BINDINGS))
+        # Roots have already been checked for definitions. A child might be
+        # another composite or an ordinary product; request only these IDs.
+        new_keys = sorted(frontier - set(roots))
+        if new_keys:
+            found = _one_by(await _bounded(db, "mezan_bundle_definitions_v2", {
+                "user_id": owner_id, "product_type": "composite",
+                "product_id": {"$in": new_keys}}, len(new_keys)), "product_id")
+            if not set(found) <= set(new_keys):
+                raise OfferUnavailable("bundle_definition_scope_unverified")
+            definitions.update(found)
+        if len(all_options) > MAX_BINDINGS or len(all_bindings) > MAX_BINDINGS:
+            raise OfferUnavailable("bundle_bindings_limit")
+        children = set()
+        for pid in frontier:
+            definition = definitions.get(pid)
+            if definition is None:
+                continue
+            rows = definition.get("items")
+            if type(rows) is not list or not 1 <= len(rows) <= 100:
+                raise OfferUnavailable("bundle_recipe_invalid")
+            recipe_count += len(rows)
+            if recipe_count > MAX_BUNDLE_RECIPE_ROWS:
+                raise OfferUnavailable("bundle_recipe_limit")
+            for row in rows:
+                if type(row) is not dict:
+                    raise OfferUnavailable("bundle_recipe_invalid")
+                if row.get("kind") == "product":
+                    children.add(_pid(row.get("product_id")))
+        visited.update(frontier)
+        frontier = children - visited
+    if frontier:
+        raise OfferUnavailable("bundle_depth_limit")
+    # The existing native estimator detects cycles, missing or unresolved
+    # choices, component scope, overlapping recipes and unsupported mappings.
+    options, bindings = defaultdict(list), defaultdict(list)
+    for row in all_options:
+        options[str(row.get("salla_product_id"))].append(row)
+    for row in all_bindings:
+        bindings[str(row.get("salla_product_id"))].append(row)
+    resource_ids = {str(row["resource_id"]) for row in all_options + all_bindings
+                    if row.get("resource_id")}
+    resource_ids.update(str(row["resource_id"]) for pid in visited
+                        for row in (definitions.get(pid) or {}).get("items", [])
+                        if row.get("kind") == "resource" and row.get("resource_id"))
+    if len(resource_ids) > MAX_BINDINGS:
+        raise OfferUnavailable("bundle_resource_limit")
+    resources = _one_by(await _bounded(db, "mezan_cost_resources_v2", {
+        "user_id": owner_id, "id": {"$in": sorted(resource_ids)}},
+        len(resource_ids)), "id") if resource_ids else {}
+    return definitions, {pid: enrich_current_salla_cost(row) for pid, row in products.items()}, profiles, options, bindings, resources
+
+
 async def read_selected_cart_costs(db, owner_id, products, *, catalog_by_product_id,
                                    checked_at, now):
     """Trusted server boundary: native cart validation + bounded cost reads.
 
     No caller/model-provided price or cost, no full report and no ledger writes.
-    Bundles need their own authoritative current composition resolver; do not
-    approximate them as ordinary products. The quote remains usable without
-    a cost result, but profit is then unknown.
+    Supported bundles reuse the native current-recipe cost estimator over a
+    bounded selected dependency graph. Unsupported recipes are unknown, not
+    ordinary-product prices. Sales dialogue remains independent of costs.
     """
     from salla_order_creation.catalog_validation import validate_catalog_products
     from order_cost_authority import calculate_catalog_line_cost
@@ -147,6 +245,16 @@ async def read_selected_cart_costs(db, owner_id, products, *, catalog_by_product
                            if row.get("resource_id")})
     resources = _one_by(await _bounded(db, "mezan_cost_resources_v2", {
         "user_id": owner_id, "id": {"$in": resource_ids}}, len(resource_ids)), "id") if resource_ids else {}
+    bundle_inputs = None
+    bundle_roots = {pid for pid in ids if pid in composite}
+    if bundle_roots:
+        try:
+            bundle_inputs = await _selected_bundle_inputs(
+                db, owner_id, bundle_roots, definitions, catalog_map, profile_map,
+                option_rows, product_rows)
+        except (ValueError, TypeError, KeyError, OverflowError):
+            # Do not invalidate independent ordinary product costs.
+            bundle_inputs = None
     results = []
     for item in items:
         pid = item["product_id"]
@@ -154,9 +262,21 @@ async def read_selected_cart_costs(db, owner_id, products, *, catalog_by_product
         identifiers = {pid}
         if product is not None:
             identifiers.update(str(product[key]) for key in ("id", "mezan_product_id") if product.get(key))
-        if product is None or identifiers & composite:
+        if identifiers & composite:
             projected = {"status": "unavailable", "cost_sar": None,
-                         "reason": "composite_cost_required" if identifiers & composite else "catalog_cost_missing"}
+                         "reason": "composite_cost_required"}
+            if bundle_inputs is not None and pid in bundle_roots:
+                from current_bundle_reporting_estimate import _build_line_cost
+                try:
+                    native = _build_line_cost(item, pid, *bundle_inputs)
+                    projected = project_native_cost(native, quantity=item["quantity"])
+                    if projected["status"] == "unavailable":
+                        projected["reason"] = "composite_cost_incomplete"
+                except (ValueError, TypeError, KeyError, OverflowError):
+                    pass
+        elif product is None:
+            projected = {"status": "unavailable", "cost_sar": None,
+                         "reason": "catalog_cost_missing"}
         else:
             native = calculate_catalog_line_cost(
                 item, product=enrich_current_salla_cost(product), profile=profile_map.get(pid),
