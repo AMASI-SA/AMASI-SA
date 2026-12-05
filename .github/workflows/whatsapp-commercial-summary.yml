@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'backend/order_engine/whatsapp_commercial_snapshot.py'
+      - 'backend/order_engine/whatsapp_commercial_service.py'
+      - 'backend/order_engine/whatsapp_stage_service_auth.py'
       - 'backend/order_engine/test_whatsapp_commercial_snapshot.py'
       - 'backend/shipping_companies.py'
       - '.github/workflows/whatsapp-commercial-summary.yml'
