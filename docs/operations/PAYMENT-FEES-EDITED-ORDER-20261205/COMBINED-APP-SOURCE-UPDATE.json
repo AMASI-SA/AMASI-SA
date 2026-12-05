@@ -1,0 +1,15 @@
+{
+  "finished_at": "2026-12-05T22:49:56.543438+00:00",
+  "mode": "update",
+  "guard_active_initial": false,
+  "previous_HEAD": "fe74d6d391029636a54e374799a90f484dd17e57",
+  "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+  "tracked_clean": true,
+  "untracked_records_preserved": 1366,
+  "untracked_manifest_sha256": "e6e64263af8ba8e1327951a0ce0de51943c86024f90821cc9a87637a82337f05",
+  "snapshot_exclusions": "Active/historical .worktrees and this release evidence directory; no command changes either. Ignored generated adapter outputs are separately governed.",
+  "environment_values_opened_or_hashed": false,
+  "private_receipt": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/source-update.json"
+}

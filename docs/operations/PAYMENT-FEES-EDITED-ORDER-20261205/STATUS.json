@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-normal-merge-verified-not-yet-published",
-  "updated_at": "2026-12-05T22:48:54.121767+00:00",
+  "state": "combined-app-source-fast-forwarded-actual-adapter-next",
+  "updated_at": "2026-12-05T22:50:40.033365+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -89,14 +89,14 @@
     "One combined publication, newer green completion, official verify3/inactive",
     "Live5Dec fee stability and new WhatsApp read-only readiness; no automatic orders/payments"
   ],
-  "release_state": "Combined PR2327 normal-merged as9a8686c5 after all exact-B checks passed; tree and official relation verified. Runtime has NOT changed for this combined release. No new own lease or publication.",
+  "release_state": "Combined source normal merge9a8686c5 is now in /app, with inactive guard and preservation proof. Actual adapter has not yet run for new identity. Production runtime remains previous verified release; combined publication count0.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "From /app run the reviewed private helper with fresh inactive original guard: python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/remote_release_tools.py update 9a8686c5aa59d5e336cca08554f1f4bf66354f84. It requires oldHEADfe74, freshoriginM and exact Btree; preserve unrelated/untracked files. Then same helper adapter 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before any own lease. Checkpoint actual source-update/adapter receipts. Prepare/prepublish/one publication/new successful UI completion/official verify3/inactive remain mandatory.",
+  "next_safe_action": "From /app run PYTHONDONTWRITEBYTECODE=1 python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/remote_release_tools.py adapter 9a8686c5aa59d5e336cca08554f1f4bf66354f84. It fresh-checks inactive guard and origin/head, invokes actual /app/frontend yarn build and saves private log/result. Do NOT prepare or publish before exit0 and exact NEW runtime/proof match. Preserve backups and active Mongo; no further cleanup authorized or needed by current evidence.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
-  "shared_workspace_status": "Fresh official guard active:false; source fast-forwarded from J to fe74d6d391029636a54e374799a90f484dd17e57, exact frozen B tree. Tracked files clean; all1311 original untracked files retain exact content/mode fingerprints, digest unchanged.",
+  "shared_workspace_status": "Fresh official inactive guard, exact Production normal merge9a8686c5, reviewed Btree6d48, tracked clean;1366 audited untracked records preserved, env metadata only. Active/historical worktrees and this release evidence path excluded from fingerprint but untouched.",
   "continuation_ledger": "Issue1006 is at comment/body capacity. Replace only this task entry with the latest evidence link. Full continuation is this evidence-only STATUS and PR2324 comments.",
   "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -1326,7 +1326,32 @@
       "normal_merge_not_squash_or_rebase": true,
       "verified_at": "2026-12-05T22:48:54.121767+00:00"
     },
-    "app_source_updated": false
+    "app_source_updated": true,
+    "app_source_update": {
+      "finished_at": "2026-12-05T22:49:56.543438+00:00",
+      "mode": "update",
+      "guard_active_initial": false,
+      "previous_HEAD": "fe74d6d391029636a54e374799a90f484dd17e57",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+      "tracked_clean": true,
+      "untracked_records_preserved": 1366,
+      "untracked_manifest_sha256": "e6e64263af8ba8e1327951a0ce0de51943c86024f90821cc9a87637a82337f05",
+      "snapshot_exclusions": "Active/historical .worktrees and this release evidence directory; no command changes either. Ignored generated adapter outputs are separately governed.",
+      "environment_values_opened_or_hashed": false,
+      "private_receipt": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/source-update.json"
+    },
+    "actual_adapter": {
+      "state": "pending"
+    },
+    "UI_baseline": {
+      "version": "3f62707",
+      "status_text": "Deployment finished",
+      "completed_local": "2026-12-06 00:19 Asia/Riyadh",
+      "published_versions_list_capped_at": 100,
+      "new_publication_not_started": true
+    }
   },
   "release_helpers": {
     "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
