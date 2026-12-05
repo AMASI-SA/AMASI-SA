@@ -1,32 +1,42 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "exact-B-hosts-passed-transient-isolated-mongo-retry-planned",
-  "updated_at": "2026-12-05T22:07:35.113263+00:00",
+  "state": "combined-source-A-preserved-exact17-files",
+  "updated_at": "2026-12-05T22:21:57.879795+00:00",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/payment-fees-salla-native-date-20261206",
-  "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
-  "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
-  "remote_checkpoint": "Release B797a42f7c2fe857617fbc30adfb0c3356e8bebba and normal merge fe74d6d391029636a54e374799a90f484dd17e57 are saved. This separate evidence-only branch records continuation; never deploy it.",
-  "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
+  "branch": "codex/payment-fees-whatsapp-combined-20261206",
+  "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
+  "source_commit": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "remote_checkpoint": "Combined Source A04440f3739e694bb08ca9ba70f168b791a73d124 pushed on codex/payment-fees-whatsapp-combined-20261206. Evidence-only branch records continuation; never deploy it.",
+  "github_authorization": "Owner explicitly approved combining #2325 and #2326, new unified v5 package, normal merge and one Emergent publication after checks, followed by official verify3/inactive and read-only WhatsApp readiness. GitHub documentation authorized.",
   "pull_request": {
-    "number": 2324,
-    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2324",
-    "draft": false,
-    "merged": true,
-    "review": "Root verified exact B tree and official ancestry on normal merge",
-    "ci": "All32 exact-B checks complete:26 success,6 expected scope/branch skips, no pending/failure. Both Host20/24 adapter/package/JSON-runtime proof jobs ran successfully.",
-    "supersedes": 2323
+    "number": 2327,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2327",
+    "draft": true,
+    "merged": false,
+    "review": "Exact17-file Git union independently checked; integrated verification pending",
+    "supersedes": [
+      2325,
+      2326
+    ]
   },
   "changed_files": [
     "backend/dashboard_edited_payment_fees.py",
     "backend/dashboard_payment_fees.py",
     "backend/dashboard_split_payment_fees.py",
     "backend/tests/test_dashboard_dated_payment_fees.py",
-    "frontend/src/lib/paymentFeeRows.js",
-    "frontend/src/components/ProfitSummaryCard.paymentFees.test.jsx",
-    "docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
-    "backend/requirements.txt",
-    "scripts/release_backend_requirements.lock"
+    ".github/workflows/whatsapp-commercial-summary.yml",
+    ".github/workflows/whatsapp-offer-economics.yml",
+    "backend/demand_read_jobs.py",
+    "backend/order_engine/test_whatsapp_commercial_snapshot.py",
+    "backend/order_engine/test_whatsapp_stage_mount.py",
+    "backend/order_engine/whatsapp_commercial_service.py",
+    "backend/order_engine/whatsapp_commercial_snapshot.py",
+    "backend/order_engine/whatsapp_dashboard_projection.py",
+    "backend/order_engine/whatsapp_offer_economics_service.py",
+    "backend/order_engine/whatsapp_stage_mount.py",
+    "backend/order_engine/whatsapp_stage_service_auth.py",
+    "backend/tests/test_whatsapp_offer_economics.py",
+    "backend/whatsapp_offer_economics.py"
   ],
   "production_changed": true,
   "requirement": "Retain the full original Salla capture commission when a native partial refund reconciles an edited order; keep reduced sales unchanged.",
@@ -69,15 +79,17 @@
     }
   ],
   "pending": [
-    "Exact-B CI and review including both Host20/24 actual adapter/package/JSON runtime proofs",
-    "Fresh production base and normal merge with tree equal reviewed B",
-    "Fresh inactive /app guard, ff-only exact production merge, actual new adapter identity",
-    "Second own prepare/prepublish/one publication/new green completion/official verify3-inactive",
-    "Live2026-12-05 payment totals remain numeric across reload/refresh"
+    "Integrated fee and WhatsApp tests",
+    "Fresh unified Source A candidate and reviewed intent-only B",
+    "Exact-B full CI with actual Host20/24 proofs",
+    "Normal merge with fresh unchanged Production base and exact B tree",
+    "Fresh inactive /app gate, exact Production source and actual adapter",
+    "One combined publication, newer green completion, official verify3/inactive",
+    "Live5Dec fee stability and new WhatsApp read-only readiness; no automatic orders/payments"
   ],
-  "release_state": "First #2324 publication fully verified: new green UI completion plus official3complete probes and inactive own lease. Native-date follow-up source9456/PR2326 is not yet merged or published. Overall task remains active; no financial/ad writes.",
+  "release_state": "Original #2324 runtime verified and lease closed. New combined PR2327 Source A saved; no new merge, lease or publication yet. Old standalone Bcfd and its planned transient Mongo retry are superseded; that retry was NOT issued.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Re-run only failed G47 job145843376528 once on immutable B via GitHub job retry; record retry outcome. Require real436cases passing without skips. If the same failure repeats, investigate before any further retry. Wait all required exact-B checks and reassess CodeQL neutral after Python upload. No merge until gates pass. Fresh production base then normal merge/tree-B proof and standard second-publication gates remain required.",
+  "next_safe_action": "Run integrated affected fee, WhatsApp commercial-summary/economics/stage boundary tests on unified A. Await fresh exact-source readiness candidate; independently review all manifest blobs/identity/proof, freeze NEW intent-only B, push and require fresh exact-B CI plus actual Linux Host20/24 adapter/package/JSON-runtime proofs. Do not deploy standalone #2325/#2326 packages.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -362,5 +374,133 @@
       "codeql_neutral": "Aggregate currently says Python configuration missing while CodeQL Python job is still running. Reassess after its final upload; do not waive this warning."
     },
     "ready_for_review": true
+  },
+  "combined_release": {
+    "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "branch": "codex/payment-fees-whatsapp-combined-20261206",
+    "accounting_source_A": "9456a882a16477041b0b50358e30f5babee36d1b",
+    "whatsapp_source_A": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+    "parents": [
+      "9456a882a16477041b0b50358e30f5babee36d1b",
+      "ee84bedb8a531b589b4a195eb9bd54357cb5333e"
+    ],
+    "source_tree": "08a3d4cfd126cc473f24fd25ba001f30232cfefc",
+    "changed_file_count": 17,
+    "files": [
+      {
+        "path": "backend/dashboard_edited_payment_fees.py",
+        "source": "9456a882a16477041b0b50358e30f5babee36d1b",
+        "git_blob": "04069144477c297a7d9b5f24532fd1f03515de2b",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/dashboard_payment_fees.py",
+        "source": "9456a882a16477041b0b50358e30f5babee36d1b",
+        "git_blob": "a415c63c1027e63e12490ca97e5203b48676ff0c",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/dashboard_split_payment_fees.py",
+        "source": "9456a882a16477041b0b50358e30f5babee36d1b",
+        "git_blob": "5140da70e13ff3274ce3d7465f843b66b011a921",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/tests/test_dashboard_dated_payment_fees.py",
+        "source": "9456a882a16477041b0b50358e30f5babee36d1b",
+        "git_blob": "7dbcc6ece1957ba76573f9b81ed508c3abff2fb9",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": ".github/workflows/whatsapp-commercial-summary.yml",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "8d43b31b01587e4f3351ca8d9898be931efc8b71",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": ".github/workflows/whatsapp-offer-economics.yml",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "184d9c637abda9afaca51fa08bef5765eb3ea81a",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/demand_read_jobs.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "0058f079ec22c363e616be4b14a6e070f15d289a",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/test_whatsapp_commercial_snapshot.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "b10bbe6e2f3b1801007feee701a40bfce4d03ca0",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/test_whatsapp_stage_mount.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "2978aeb64a2f101e0926d05dcb9b76d7e8f5083a",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_commercial_service.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "bbf755277ec8726cf1541e75699599f601f9dcf5",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_commercial_snapshot.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "3ffb6f7ea92a91ccc59cbd1a09c6f895f1a70021",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_dashboard_projection.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "46a72a16264a916faa3e8736262fe3f525fc77ae",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_offer_economics_service.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "eb275fa81c9f3a957485a50fa6bf7014b167b659",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_stage_mount.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "173a3f1b82a0c0c7aae8a28e03ca578010d842c9",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/order_engine/whatsapp_stage_service_auth.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "d21c1915871f454b7be6094265cbb5f0b7ec1d83",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/tests/test_whatsapp_offer_economics.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "02a4c09a634178e188db7fe4640936f371709e49",
+        "exact_source_blob_and_mode": true
+      },
+      {
+        "path": "backend/whatsapp_offer_economics.py",
+        "source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+        "git_blob": "4ded836136d70d5391178ab3237e6b690bdaf4af",
+        "exact_source_blob_and_mode": true
+      }
+    ],
+    "no_intent_history": true,
+    "unchanged_production_paths": true,
+    "no_engine_or_chatwoot_changes": true,
+    "intent_B": null,
+    "candidate": null,
+    "publication_count": 0,
+    "automatic_financial_activation": "not authorized; flags and authority must remain unchanged",
+    "AI_engine_and_Chatwoot": "Outside scope; no changes",
+    "new_source_CI": "Pending on04440f3739e694bb08ca9ba70f168b791a73d124",
+    "superseded_standalone_B": "cfd3e00744d03fc0f9f34bf57ced51196abdf09a",
+    "old_transient_mongo_retry_issued": false
   }
 }
