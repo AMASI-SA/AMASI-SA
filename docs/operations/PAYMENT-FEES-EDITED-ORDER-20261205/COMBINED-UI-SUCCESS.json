@@ -1,0 +1,16 @@
+{
+  "new_successful_completion_observed": true,
+  "exact_UI_text": "Deployment finished",
+  "green_completion_visually_observed": true,
+  "displayed_local_time": "2026-12-06 02:13 Asia/Riyadh",
+  "publish_version": "df06c84",
+  "baseline_UI_time": "2026-12-06 00:19 Asia/Riyadh",
+  "baseline_version": "3f62707",
+  "version_is_newer": true,
+  "UI_history_synchronized_by_readonly_page_reload": true,
+  "publication_count": 1,
+  "official_verify_started": false,
+  "runtime_identity_acceptance": "pending official three-probe guard",
+  "no_second_publish_click": true,
+  "recorded_at": "2026-12-05T23:16:56.431919+00:00"
+}
