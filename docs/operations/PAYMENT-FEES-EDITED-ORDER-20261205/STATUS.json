@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "newer-green-ui-completion-observed-official-verify3-pending",
-  "updated_at": "2026-12-05T21:22:16.183068+00:00",
+  "state": "official-verify3-running-with-live-io",
+  "updated_at": "2026-12-05T21:27:58.786422+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -74,7 +74,7 @@
   ],
   "release_state": "A newer green UI completion event and new published version are observed after the single authorized publication. Runtime identity and success remain unverified until official verify3. Own lease retained. No financial or ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Read exact own lease and run official verify --url https://mezansalla.com once; CLI performs3complete consecutive probes and closes matching lease only on success. Save full stdout/stderr privately and require checks3/exactA/M/runtime/artifact, then official status inactive. Finally reload authenticated dashboard and select2026-12-05 explicitly for live fee acceptance.",
+  "next_safe_action": "Inspect existing official verify process/result in Terminal4; do not run verify/status concurrently or interrupt it. On exit inspect full result, require exit0, verified true, checks3, exactA/M/runtime/artifact and status inactive. If it fails, preserve stderr and active lease for diagnosis. Then2026-12-05 live dashboard acceptance. Source A/B/M remain frozen.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -239,5 +239,17 @@
     "new_version": "3f62707",
     "ui_completion": "Observed fresh green completion event: Deployment finished Dec6,12:19AM Riyadh, newer than baselineDec5,07:58PM. This UI uses Deployment finished for its green completion label. Latest published version changed from01b16d7 to3f62707. View more reveals the list is capped at100versions; do not infer deployment identity from publish ordinal/hash.",
     "observed_ui_label": "Deployment finished (green), not the literal words Deployment Succeeded."
+  },
+  "official_verification": {
+    "command": "cd /app; python scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "status": "running",
+    "terminal": "Code Server Terminal4; do not interrupt",
+    "process_pid": 18576,
+    "observed_elapsed_seconds": 270,
+    "observed_read_call_bytes": 183177721,
+    "previous_read_call_bytes": 152627618,
+    "evidence": "Read-only /proc counters increased; existing official process is actively checking. Exact own lease was checked before starting. No duplicate verification command.",
+    "scope": "Reviewed frontend public_files382; official verification checks all public bytes with canonical/cache-busted variants and build-meta JSON MIME in each of3consecutive probes. This is longer than3health-only requests.",
+    "output_contract": "Wrapper captures full stdout/stderr and writes verify-attempt-1.json and verify-attempt-1.stderr.txt only after CLI exits, then verify-summary.json and post-verify-status.json on success, all in the persistent private archive root. Absence of those files while PID18576 runs does not authorize another invocation."
   }
 }
