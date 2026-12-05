@@ -1,0 +1,148 @@
+"""Synthetic executive report fixtures; no database or merchant records."""
+import json
+from datetime import datetime, timedelta, timezone
+from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest.mock import AsyncMock
+
+from order_engine.whatsapp_commercial_snapshot import (
+    SnapshotError, build_snapshot, read_ready_snapshot, snapshot_key,
+)
+
+DAY = "2026-12-05"
+STAMP = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
+REV = "synthetic-revision-1"
+
+
+def report():
+    return {
+        "range": {"from_date": DAY, "to_date": DAY},
+        "totals": {
+            "total_sales": 1000, "total_product_cost": 400,
+            "total_shipping_cost": 100, "total_payment_fees": 50,
+            "total_ads_cost": 150, "operating_expenses_total": 80,
+            "net_profit": 220, "total_orders": 10,
+            "missing_product_cost_count": 0,
+            "incomplete_profit_orders_count": 0, "no_products_orders_count": 0,
+            "unapproved_extra": "synthetic-private-marker",
+        },
+        "shipping_breakdown": [
+            {"name": "iMile", "orders_count": 3, "total_cost": 30},
+            {"name": "i-mile", "orders_count": 2, "total_cost": 20},
+            {"name": "SMSA", "orders_count": 4, "total_cost": 40},
+            {"name": "synthetic-private-carrier-label", "orders_count": 1, "total_cost": 10},
+        ],
+        "payment_breakdown": [
+            {"key": "salla", "orders_count": 5, "fee_amount": 20},
+            {"key": "tamara", "orders_count": 5, "fee_amount": 30},
+        ],
+        "recent_orders": ["synthetic-private-order-marker"],
+    }
+
+
+def build(value=None, **kwargs):
+    params = dict(day=DAY, source_revision=REV, source_as_of=STAMP,
+                  coverage_verified=True)
+    params.update(kwargs)
+    return build_snapshot(report() if value is None else value, **params)
+
+
+class ProjectionTests(TestCase):
+    def test_projection_matches_dashboard_and_has_no_raw_records(self):
+        result = build()
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["profit_before_operating_sar"], "300.00")
+        self.assertEqual(result["profit_before_ads_and_operating_sar"], "450.00")
+        self.assertTrue(result["shipping_breakdown_reconciled"])
+        self.assertTrue(result["payment_breakdown_reconciled"])
+        by_key = {row["key"]: row for row in result["shipping"]}
+        self.assertEqual(by_key["imile"]["orders_count"], 5)
+        self.assertEqual(by_key["imile"]["reported_cost_sar"], "50.00")
+        self.assertEqual(by_key["imile"]["observed_cost_per_order_sar"], "10.00")
+        self.assertNotIn("synthetic-private", json.dumps(result))
+
+    def test_unknown_cost_is_not_zero(self):
+        value = report()
+        value["totals"]["missing_product_cost_count"] = 1
+        result = build(value)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertNotIn("totals_sar", result)
+        del value["totals"]["missing_product_cost_count"]
+        with self.assertRaises(SnapshotError):
+            build(value)
+
+    def test_unverified_coverage_does_not_produce_profit(self):
+        result = build(coverage_verified=False)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertNotIn("profit_before_operating_sar", result)
+
+    def test_missing_amount_and_nonfinite_rejected(self):
+        for bad in (None, True, float("nan"), float("inf")):
+            with self.subTest(bad=bad):
+                value = report()
+                value["totals"]["total_shipping_cost"] = bad
+                with self.assertRaises(SnapshotError):
+                    build(value)
+
+    def test_report_profit_mismatch_fails_closed(self):
+        value = report()
+        value["totals"]["net_profit"] += 10
+        self.assertEqual(build(value)["reason"], "profit_reconciliation_failed")
+
+    def test_breakdown_mismatch_explicit(self):
+        value = report()
+        value["payment_breakdown"] = []
+        result = build(value)
+        self.assertFalse(result["payment_breakdown_reconciled"])
+        self.assertTrue(result["shipping_breakdown_reconciled"])
+
+    def test_date_boundary_and_report_range(self):
+        with self.assertRaises(SnapshotError):
+            build(source_as_of=STAMP.replace(hour=22))
+        value = report()
+        value["range"]["to_date"] = "2026-12-06"
+        with self.assertRaises(SnapshotError):
+            build(value)
+
+    def test_negative_profit_is_not_hidden(self):
+        value = report()
+        value["totals"]["total_product_cost"] = 800
+        value["totals"]["net_profit"] = -180
+        self.assertEqual(build(value)["profit_before_operating_sar"], "-100.00")
+
+    def test_cache_key_separates_tenants_and_revisions(self):
+        self.assertNotEqual(snapshot_key("merchant-one", DAY, REV),
+                            snapshot_key("merchant-two", DAY, REV))
+        self.assertNotEqual(snapshot_key("merchant-one", DAY, REV),
+                            snapshot_key("merchant-one", DAY, "other-revision"))
+
+
+class CacheTests(IsolatedAsyncioTestCase):
+    async def test_one_indexed_read_only(self):
+        collection = AsyncMock()
+        collection.find_one.return_value = {"snapshot": build()}
+        result = await read_ready_snapshot(collection, owner_id="synthetic-owner",
+            day=DAY, source_revision=REV, now=STAMP + timedelta(minutes=2))
+        self.assertEqual(result["status"], "ready")
+        collection.find_one.assert_awaited_once_with(
+            {"_id": snapshot_key("synthetic-owner", DAY, REV)},
+            {"_id": 0, "snapshot": 1})
+        self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_missing_stale_wrong_revision_or_incomplete_no_fallback(self):
+        for value, offset in ((None, 0), ({"snapshot": build()}, 31),
+            ({"snapshot": build(source_revision="old")}, 0),
+            ({"snapshot": build(coverage_verified=False)}, 0),
+            ({"snapshot": build()}, -1)):
+            collection = AsyncMock()
+            collection.find_one.return_value = value
+            result = await read_ready_snapshot(collection, owner_id="synthetic-owner",
+                day=DAY, source_revision=REV, now=STAMP + timedelta(minutes=offset))
+            self.assertIsNone(result)
+            self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_riyadh_rollover_no_read(self):
+        collection = AsyncMock()
+        result = await read_ready_snapshot(collection, owner_id="synthetic-owner",
+            day=DAY, source_revision=REV, now=STAMP.replace(hour=21))
+        self.assertIsNone(result)
+        collection.find_one.assert_not_awaited()
