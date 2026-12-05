@@ -110,6 +110,7 @@ jobs:
           backend/tests/test_operational_ad_and_entry_latency.py
           backend/tests/test_operational_completed_shipping*.py
           backend/tests/test_operational_read_runtime.py
+          backend/tests/test_operational_payment_integrity_scale.py
           backend/tests/test_operational_financial_review_groups.py
           backend/tests/test_operational_financial_position_state.py
           backend/tests/test_operational_context_snapshot_reader.py

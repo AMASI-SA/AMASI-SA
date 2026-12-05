@@ -2,6 +2,8 @@
 import asyncio
 from copy import deepcopy
 import logging
+from time import monotonic
+from types import SimpleNamespace
 import traceback
 
 from fastapi import FastAPI
@@ -154,11 +156,17 @@ async def test_observability_failure_cannot_replace_source_exception(
 @pytest.mark.asyncio
 async def test_actual_read_deadline_and_cleanup_are_preserved(monkeypatch, caplog):
     budgets, stopped = [], asyncio.Event()
+    # The fixture needs exactly one source that can expire. Under a shared
+    # deadline any queued sibling can correctly report its own admission timeout.
+    monkeypatch.setattr(exposure, "READS", ("unified_orders",))
+    # Give source-budget creation and admission the same deterministic instant.
+    # Only runtime's admission clock is fixed. asyncio and PyMongo still measure
+    # the actual 50 ms read deadline with their independent monotonic clocks.
+    monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=lambda: 0.0))
 
     async def reader(database, owner, name, *, fields=None):
-        if name != "unified_orders":
-            return []
-        budgets.append(pymongo._csot.remaining())
+        assert name == "unified_orders" and runtime.source_read_is_owned()
+        budgets.append((pymongo._csot.get_timeout(), pymongo._csot.get_deadline()))
         try:
             await asyncio.Event().wait()
         finally:
@@ -170,7 +178,8 @@ async def test_actual_read_deadline_and_cleanup_are_preserved(monkeypatch, caplo
             await exposure._project(object(), OWNER, operating_state(), as_of=NOW)
     assert caught.value.code == CODE and caught.value.collection == "unified_orders"
     assert caught.value.__notes__ == [message("unified_orders")]
-    assert stopped.is_set() and len(budgets) == 1 and 0 < budgets[0] <= .05
+    (configured, driver_deadline), = budgets
+    assert stopped.is_set() and configured == .05 and monotonic() >= driver_deadline
     assert pymongo._csot.remaining() is None and not runtime.source_read_is_owned()
     assert runtime._DEADLINE.get() is None
 
