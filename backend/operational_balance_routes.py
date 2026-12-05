@@ -898,6 +898,25 @@ def make_operational_balance_router(db, current_user):
         actor, owner, _ = await scope(db, user, 'bank_manage')
         return await configure_pos(db, owner, actor['id'], payload.existing_id, payload.expected_session_scope)
 
+    @router.get("/erp-opening-masters/{section}")
+    async def erp_opening_masters(section: str, after: str | None = None, limit: int = Query(25, ge=1, le=50),
+                                  user=Depends(current_user)):
+        from erp_opening_masters import enabled, page
+        from fastapi.responses import JSONResponse
+        if not enabled():
+            fail("erp_opening_masters_disabled", "مسار تعريفات ERP غير مفعل", 404)
+        actor, owner, source = await scope(db, user, "workspace")
+        if source != "mezan2" or actor.get("role") != "owner" or actor.get("id") != owner:
+            fail("erp_opening_masters_owner_required", "قراءة تعريفات ERP متاحة للمالك فقط", 403)
+        try:
+            result = await page(db, owner, section, after=after, limit=limit)
+        except (ValueError, TimeoutError):
+            fail("erp_opening_masters_incomplete", "تعذر التحقق من صفحة التعريفات", 409)
+        fresh_actor, fresh_owner, fresh_source = await scope(db, user, "workspace")
+        if (fresh_actor.get("id"),fresh_actor.get("role"),fresh_owner,fresh_source)!=(actor["id"],"owner",owner,"mezan2"):
+            fail("erp_opening_masters_owner_required", "تغير نطاق الوصول", 403)
+        return JSONResponse(result,headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
+
     @router.get("/entities/{kind}")
     async def entities_route(request: HttpRequest, kind: PartyType, user=Depends(current_user)):
         async def read_page():
