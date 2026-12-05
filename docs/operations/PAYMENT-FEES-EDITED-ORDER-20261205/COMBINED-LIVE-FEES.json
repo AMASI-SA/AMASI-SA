@@ -1,0 +1,24 @@
+{
+  "period": "2026-12-05",
+  "source": "Authenticated owner live Advanced Dashboard, deployed new versiondf06c84",
+  "after_full_page_reload": {
+    "fee_total_numeric": true,
+    "fee_incomplete": false,
+    "estimate_label_retained": true
+  },
+  "retained_original_commission_explanation_present": true,
+  "mada_and_credit_card_present": true,
+  "no_incomplete_fee_rows": true,
+  "after_manual_period_read_refresh": {
+    "refresh_completed": true,
+    "fee_total_numeric": true,
+    "fee_incomplete": false,
+    "same_displayed_total": true,
+    "original_commission_explanation_retained": true,
+    "load_errors": false
+  },
+  "automatic_refresh_exposure": "Still to observe after remaining readiness reads; no unobserved timer execution claimed",
+  "customer_data_order_ids_and_financial_amounts_omitted": true,
+  "financial_advertising_or_order_payment_writes": false,
+  "recorded_at": "2026-12-05T23:22:48.888603+00:00"
+}

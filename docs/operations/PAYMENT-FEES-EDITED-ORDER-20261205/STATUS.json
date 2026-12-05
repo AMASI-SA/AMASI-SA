@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-official-verify-running-readonly-acceptance-next",
-  "updated_at": "2026-12-05T23:18:22.203957+00:00",
+  "state": "combined-verify-running-live-fees-reload-manual-refresh-passed",
+  "updated_at": "2026-12-05T23:22:48.888603+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -89,7 +89,7 @@
   ],
   "release_state": "Newer green combined UI successdf06c84/02:13Riyadh observed. Official verify started ONCE23:17:31.681UTC, childPID53854, exact owned source/M/runtime. Three internal full probes still running; ownlease active until successful CLI closes it. No financial/ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "DO NOT republish, duplicate verify, interrupt own Terminal4/PID53854, change source or invoke guard status while verify holds operation lock. Observe Terminal4 heartbeat/result or read private verify-running.json using idle OWN Terminal5. Official3probe CLI may take~16min/772publicrequests perprobe; stdout can remain0 until completion. Concurrent authorized read-only acceptance: Mezan dashboard actual5Dec2026 numeric payment fees across page reload, manual GET refresh and auto refresh; new WhatsApp route availability and owner capability GET, keep order/payment execution disabled and no key/config/AIengine/Chatwoot changes. On verify summary exactA04440f3/M9a8686c5/runtimef0d85d/checks3/verifiedtrue/guardfalse document final. Browser tab5 raw Playwright CDP focus became unreliable during polling; native cua.getTab/getAXState/screenshot works. UI reload synchronized newer green completion; no duplicate publish.",
+  "next_safe_action": "Official verify is STILL RUNNING in own Terminal4/PID53854; do not interrupt/repeat/guardstatus. Live5Dec fees passed full page reload and completed manual period GET refresh, numeric/stable/no incomplete rows and original commission explanation retained. Next inspect new optional WhatsApp endpoints by read-only GET and owner capabilities; sourcepaths /api/internal/whatsapp/commercial-summary/read and /api/internal/whatsapp/offer-economics/read, ownerGET /api/orders-v2/assisted-salla/capabilities. Workspace flags/keys absent; do not enable/configure scopes or create orders/payments. Observe fees after foreground auto-refresh interval too. Then official exact verified3/inactive receipt and final GitHub docs.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1550,6 +1550,30 @@
       "official_invocation_count": 1,
       "internal_full_probe_count_required": 3,
       "result_yet_verified": false
+    },
+    "live_fee_acceptance": {
+      "period": "2026-12-05",
+      "source": "Authenticated owner live Advanced Dashboard, deployed new versiondf06c84",
+      "after_full_page_reload": {
+        "fee_total_numeric": true,
+        "fee_incomplete": false,
+        "estimate_label_retained": true
+      },
+      "retained_original_commission_explanation_present": true,
+      "mada_and_credit_card_present": true,
+      "no_incomplete_fee_rows": true,
+      "after_manual_period_read_refresh": {
+        "refresh_completed": true,
+        "fee_total_numeric": true,
+        "fee_incomplete": false,
+        "same_displayed_total": true,
+        "original_commission_explanation_retained": true,
+        "load_errors": false
+      },
+      "automatic_refresh_exposure": "Still to observe after remaining readiness reads; no unobserved timer execution claimed",
+      "customer_data_order_ids_and_financial_amounts_omitted": true,
+      "financial_advertising_or_order_payment_writes": false,
+      "recorded_at": "2026-12-05T23:22:48.888603+00:00"
     }
   },
   "release_helpers": {
