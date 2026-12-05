@@ -429,3 +429,36 @@ async def test_report_copy_never_ignores_large_required_obligations(ready, monke
     assert result["capacity_failure"]["reason"] == "paged_root_bytes"
     assert result["capacity_copy_roots"]["paged_root_bytes"] == root["size"]
     assert not result["snapshot_complete"] and result["snapshot_revision"] is None
+
+
+@pytest.mark.asyncio
+async def test_ready_balances_consume_matching_movement_checkpoint(ready, monkeypatch):
+    from mezan_mcp import finance_evidence_model as evidence
+    from tests.test_mezan_mcp_evidence_model import complete
+    import operational_balance_service as service
+
+    monkeypatch.setenv("MEZAN_FINANCE_EVIDENCE_READ_MODEL_ENABLED", "true")
+    monkeypatch.setattr(evidence, "INTERVAL", 0)
+    state = ready.state
+    state["engine"]["obligations"]["supplier-claim"] = {
+        "id": "supplier-claim", "kind": "supplier", "party_type": "supplier",
+        "party_id": "supplier-one", "currency": "SAR", "direction": "payable",
+        "confirmed": "20.00", "expected": "0.00", "business_date": "2026-12-03",
+    }
+    state["movements"] = [
+        {**MOVEMENT, "id": f"{i:064x}", "party_type": "supplier", "party_id": "supplier-one",
+         "bank_id": "bank-one", "bank_kind": "bank", "direction": "outgoing", "kind": "payment",
+         "amount": "1.00", "allocations": [{"obligation_id": "supplier-claim", "amount": "1.00"}]}
+        for i in range(26)]
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, state)
+    expected = model.build_snapshot(state, OWNER)
+    await complete(ready)
+    def forbidden(*args):
+        pytest.fail("repeated allocation scan after matching evidence generation")
+    monkeypatch.setattr(service, "_movement_report_inputs", forbidden)
+    assert await model.build_once(ready.db) == "updated"
+    saved = await ready.db[model.COLLECTION].find_one({"_id": OWNER})
+    assert saved["snapshot"] == expected
+    release = reads.release_identity()["release_id"]
+    assert await evidence.ready_report_inputs(ready.db, OWNER, 8, release, 26, time.monotonic()+5) is None
+    assert await evidence.ready_report_inputs(ready.db, OWNER, 7, "rg5-"+"0"*64, 26, time.monotonic()+5) is None

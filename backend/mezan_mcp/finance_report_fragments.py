@@ -173,3 +173,40 @@ def reduce_slice(fragments, *, offset=0, previous=None, max_keys=10000):
               "reversed_debt_refs": sorted(reversed_refs)}
     require(len(json.dumps(result, ensure_ascii=True).encode()) <= MAX_BYTES)
     return result
+
+
+class AllocationLookup:
+    def __init__(self, owner, totals):
+        self.owner = owner
+        self.totals = totals
+
+    def get(self, key, default):
+        if type(key) is not str:
+            return default
+        return self.totals.get(alias(self.owner, key), default)
+
+
+class ReversalLookup:
+    def __init__(self, owner, refs):
+        self.owner = owner
+        self.refs = refs
+
+    def __contains__(self, key):
+        return type(key) is str and alias(self.owner, key) in self.refs
+
+
+def report_inputs(owner, checkpoint, count):
+    require(isinstance(checkpoint, dict) and set(checkpoint) == {"next_offset", "totals", "reversed_debt_refs"})
+    require(type(checkpoint["next_offset"]) is int and checkpoint["next_offset"] == count)
+    amounts, refs = checkpoint["totals"], checkpoint["reversed_debt_refs"]
+    require(isinstance(amounts, dict) and len(amounts) <= MAX_ALLOCATIONS)
+    require(isinstance(refs, list) and len(refs) <= MAX_ALLOCATIONS)
+    require(len(json.dumps(checkpoint, ensure_ascii=True).encode()) <= MAX_BYTES)
+    require(all(isinstance(ref, str) and REF.fullmatch(ref) for ref in refs))
+    require(refs == sorted(set(refs)))
+    totals = {}
+    for ref, value in amounts.items():
+        preparation_checkpoint()
+        require(isinstance(ref, str) and REF.fullmatch(ref) and type(value) is str)
+        totals[ref] = exact_amount(value)
+    return AllocationLookup(owner, totals), ReversalLookup(owner, set(refs))

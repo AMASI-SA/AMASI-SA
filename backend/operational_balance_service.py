@@ -923,21 +923,8 @@ def paypal_available(computed):
     return Decimal(summary["net"]) if summary.get("complete") and summary.get("net") is not None else None
 
 
-def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=False, provider_balances_net=False, paypal_sar=False, workspace_provider=None):
+def _movement_report_inputs(state):
     from operational_financial_activity_runtime import preparation_checkpoint
-    from operational_report_copy import copy_report_value
-    preparation_checkpoint()
-    # Revision-bound health and recovery receipts have their own owner-only
-    # readers. They are not financial report data, and copying/returning them
-    # would change an otherwise identical report on every successful refresh.
-    state = {**state, "engine": {key: value for key, value in state.get("engine", {}).items()
-             if key not in {"automatic_source_coverage", "recovery_proof_v1"}}}
-    state = reconcile_credits(copy_report_value(state))
-    from operational_provider_balance_sar import convert_claim, convert_projection, unavailable, usable_bases
-    valuations = usable_bases(state) if provider_balances_sar or paypal_sar else {}
-    if paypal_sar and not provider_balances_sar:
-        valuations = {key: value for key, value in valuations.items() if value["provider"] == "paypal"}
-    valuation_issues = []
     allocated = {}
     reversed_debt_entries = set()
     for movement in state["movements"]:
@@ -948,6 +935,30 @@ def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=Fa
             preparation_checkpoint()
             key = entry["obligation_id"]
             allocated[key] = allocated.get(key, Decimal(0)) + Decimal(entry["amount"])
+    return allocated, reversed_debt_entries
+
+
+def report(state, *, as_of=None, provider_balances_sar=False, ad_balances_sar=False, provider_balances_net=False, paypal_sar=False, workspace_provider=None, prepared_movements=None):
+    from operational_financial_activity_runtime import preparation_checkpoint
+    from operational_report_copy import copy_report_value
+    preparation_checkpoint()
+    # Revision-bound health and recovery receipts have their own owner-only
+    # readers. They are not financial report data, and copying/returning them
+    # would change an otherwise identical report on every successful refresh.
+    state = {**state, "engine": {key: value for key, value in state.get("engine", {}).items()
+             if key not in {"automatic_source_coverage", "recovery_proof_v1"}}}
+    state = copy_report_value(state)
+    if prepared_movements is None:
+        state = reconcile_credits(state)
+        allocated, reversed_debt_entries = _movement_report_inputs(state)
+    else:
+        allocated, reversed_debt_entries = prepared_movements
+        state = reconcile_credits(state, used=allocated)
+    from operational_provider_balance_sar import convert_claim, convert_projection, unavailable, usable_bases
+    valuations = usable_bases(state) if provider_balances_sar or paypal_sar else {}
+    if paypal_sar and not provider_balances_sar:
+        valuations = {key: value for key, value in valuations.items() if value["provider"] == "paypal"}
+    valuation_issues = []
     parties = {}
     # Saved histories revisit the same parties on every money movement. Keep
     # only canonical string identities in this bounded, report-local memo;

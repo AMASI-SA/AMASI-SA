@@ -535,6 +535,43 @@ def date_string(value):
     return None
 
 
+async def ready_report_inputs(db, owner, revision, release_id, count, deadline):
+    """Read only the last movement page of a published, matching generation."""
+    if not enabled() or not count:
+        return None
+    row = await reads.bounded_read(db[COLLECTION], {"_id": owner, "owner_id": owner,
+        "schema": SCHEMA, "ready.revision": revision, "ready.release_id": release_id},
+        {"ready": 1}, deadline=deadline)
+    if row is None:
+        return None
+    ready = row.get("ready")
+    if not valid_meta(ready, complete=True):
+        reads.fail("evidence_checkpoint_invalid", 503)
+    section = ready["sections"][NAMES.index("movements")]
+    if not section["present"] or not section["readable_shape"] or section["records"] != count:
+        reads.fail("evidence_checkpoint_invalid", 503)
+    generation = ready["generation"]
+    last = (count - 1) // PAGE_SIZE
+    page = await reads.bounded_read(db[PAGES], {
+        "_id": key(owner, generation, "movements", last), "owner_id": owner,
+        "generation": generation, "section": "movements", "offset": last * PAGE_SIZE},
+        {"final_allocations": 1, "final_allocations_sha256": 1}, deadline=deadline)
+    if not page or "final_allocations" not in page:
+        return None
+    def decode():
+        from .finance_report_fragments import report_inputs, UnsupportedFragment
+        checkpoint = page["final_allocations"]
+        if digest(checkpoint) != page.get("final_allocations_sha256"):
+            reads.fail("report_fragment_invalid", 503)
+        if checkpoint is False:
+            return None
+        try:
+            return report_inputs(owner, checkpoint, count)
+        except UnsupportedFragment:
+            reads.fail("report_fragment_invalid", 503)
+    return await prepare_in_thread(decode)
+
+
 async def read_ready(db, principal, name, arguments):
     """Consumer only: indexed exact lookups; revision and generation checked again."""
     async with asyncio.timeout(reads.MAX_SECONDS):

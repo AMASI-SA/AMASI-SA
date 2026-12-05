@@ -54,7 +54,7 @@ def configured_identity():
         reads.fail("owner_binding_required", 403)
 
 
-def build_snapshot(state, owner):
+def build_snapshot(state, owner, prepared_movements=None):
     """Reuse the native pure report; never reconcile/refresh its source state."""
     from bson import BSON
     from mezan_mcp.finance_projection import alias, numeric, ENUM_VALUES
@@ -69,7 +69,8 @@ def build_snapshot(state, owner):
     # The native report-only view validates financial inputs and archive
     # metadata. Historical audit contents are not needed for the balance report.
     result = annotate_report_coverage(report(_report_state(state, owner), provider_balances_sar=True,
-                                            provider_balances_net=True, ad_balances_sar=True))
+                                            provider_balances_net=True, ad_balances_sar=True,
+                                            **({"prepared_movements": prepared_movements} if prepared_movements is not None else {})))
     parties = result.get("parties", [])
     if len(parties) > MAX_PARTIES:
         fail("snapshot_capacity", 503)
@@ -215,7 +216,10 @@ async def build_once(db):
     try:
         async def prepare():
             async with reads.consistent_state(db, identity, revision, report_only=True) as (state, checked_owner, checked_release):
-                snapshot = await prepare_in_thread(build_snapshot, state, checked_owner)
+                from mezan_mcp.finance_evidence_model import ready_report_inputs
+                prepared = await ready_report_inputs(db, checked_owner, revision, checked_release["release_id"],
+                                                     len(state["movements"]), deadline)
+                snapshot = await prepare_in_thread(build_snapshot, state, checked_owner, prepared)
             return snapshot, checked_release
         (snapshot, checked_release), metrics = await limited_build(prepare)
         # The final source/identity fence completed. A later source revision is
