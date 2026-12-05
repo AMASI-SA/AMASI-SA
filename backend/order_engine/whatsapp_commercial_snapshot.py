@@ -88,20 +88,26 @@ def _rows(report, field, kind, total):
             key, _ = normalize_shipping_company(raw)
             if key.startswith("other:"):
                 key = "other"
-            amount = _money(row.get("total_cost"))
+            raw_amount = row.get("total_cost")
         else:
             raw = row.get("key")
             key = raw if type(raw) is str and raw in PAYMENT_KEYS else "other"
-            amount = _money(row.get("fee_amount"))
+            raw_amount = row.get("fee_amount")
+        # Current executive fee rows can deliberately contain null, while
+        # unrelated providers remain useful. Preserve unknown, never zero.
+        amount = None if raw_amount is None else _money(raw_amount)
         count = _count(row.get("orders_count"))
         old_count, old_amount = grouped.get(key, (0, Decimal("0")))
-        grouped[key] = (old_count + count, old_amount + amount)
-    result = [{"key": key, "orders_count": count, "reported_cost_sar": str(amount),
+        grouped[key] = (old_count + count, old_amount + amount
+                        if old_amount is not None and amount is not None else None)
+    result = [{"key": key, "orders_count": count,
+               "reported_cost_sar": None if amount is None else str(amount),
                "observed_cost_per_order_sar": str((amount / count).quantize(CENT, rounding=ROUND_HALF_UP))
-               if count else None}
+               if count and amount is not None else None}
               for key, (count, amount) in sorted(grouped.items())]
     # Historical observed cost, not a provider tariff or a future-order quote.
-    reconciled = abs(sum((a for _, a in grouped.values()), Decimal("0")) - total) <= CENT
+    reconciled = (total is not None and all(a is not None for _, a in grouped.values())
+                  and abs(sum((a for _, a in grouped.values()), Decimal("0")) - total) <= CENT)
     return result, reconciled
 
 
@@ -116,7 +122,7 @@ def _with_freshness(value, now):
     ads_state = ("unknown" if ads_age is None else
                  "delayed" if ads_age > ADS_EXPECTED_DELAY else "recent")
     snapshot_state = "delayed" if age > MAX_AGE else "recent"
-    caveats = []
+    caveats = list(value.get("source_caveats", ()))
     if not value["product_costs_complete"]:
         caveats.append("product_costs_incomplete")
     if ads_state != "recent":
@@ -136,7 +142,10 @@ def _with_freshness(value, now):
                 profit_before_ads_quality="provisional" if
                 (not value["product_costs_complete"] or snapshot_state == "delayed"
                  or not value["shipping_breakdown_reconciled"]
-                 or not value["payment_breakdown_reconciled"])
+                 or not value["payment_breakdown_reconciled"]
+                 or value.get("profit_before_ads_and_operating_sar") is None
+                 or any(x in caveats for x in ("sales_currency_incomplete", "financial_cohort_incomplete",
+                                               "payment_fees_incomplete", "recorded_components_incomplete")))
                 else "reported")
 
 
@@ -166,20 +175,54 @@ def build_snapshot(report, *, day, source_revision, source_as_of, coverage_verif
     ads_stamp = None if ads_source_as_of is None else _stamp(ads_source_as_of)
     if ads_stamp is not None and ads_stamp > stamp:
         raise SnapshotError("future_ads_source_time")
-    money = {key: _money(t.get(key), signed=key in ("net_profit", "total_sales")) for key in MONEY}
-    # Same P&L definition as executive dashboard; retain the dashboard basis.
-    # Do not call this settled cash or profit from paid/fulfilled-only orders.
-    before_operating = money["net_profit"] + money["operating_expenses_total"]
-    direct = money["total_sales"] - money["total_product_cost"] - money["total_shipping_cost"] - money["total_payment_fees"]
-    if abs(direct - money["total_ads_cost"] - before_operating) > Decimal("0.05"):
-        return dict(base, status="incomplete", reason="profit_reconciliation_failed", counts=counts)
+    money = {key: None if t.get(key) is None else
+             _money(t[key], signed=key in ("net_profit", "total_sales")) for key in MONEY}
+    source_caveats = []
+    if t.get("sales_currency_conversion_complete") is False:
+        source_caveats.append("sales_currency_incomplete")
+    if t.get("financial_cohort_complete") is False:
+        source_caveats.append("financial_cohort_incomplete")
+    if t.get("payment_fees_complete") is False or t.get("total_payment_fees_complete") is False:
+        source_caveats.append("payment_fees_incomplete")
+    if t.get("ads_spend_data_complete") is False:
+        source_caveats.append("advertising_amount_incomplete")
+    if any(money[key] is None for key in MONEY if key != "net_profit"):
+        source_caveats.append("recorded_components_incomplete")
+    # The current dashboard intentionally hides net_profit when even one
+    # source is incomplete. Keep its official null; derive a separate,
+    # provisional contribution from recorded components only when available.
+    direct_keys = ("total_sales", "total_product_cost", "total_shipping_cost", "total_payment_fees")
+    direct = None
+    if all(money[k] is not None for k in direct_keys):
+        direct = money["total_sales"] - money["total_product_cost"] - money["total_shipping_cost"] - money["total_payment_fees"]
+    if money["net_profit"] is not None and money["operating_expenses_total"] is not None:
+        before_operating = money["net_profit"] + money["operating_expenses_total"]
+        if direct is not None and money["total_ads_cost"] is not None and abs(
+                direct - money["total_ads_cost"] - before_operating) > Decimal("0.05"):
+            return dict(base, status="incomplete", reason="profit_reconciliation_failed", counts=counts)
+        profit_basis = "reported_dashboard_profit"
+    else:
+        source_caveats.append("dashboard_net_profit_unavailable")
+        before_operating = (direct - money["total_ads_cost"]
+                            if direct is not None and money["total_ads_cost"] is not None else None)
+        profit_basis = "provisional_recorded_components" if before_operating is not None else "unavailable"
+    # An explicit native subtotal is useful evidence but not total spend.
+    ads = report.get("ads_v2")
+    quality = ads.get("spend_quality") if type(ads) is dict else None
+    known_ads = None
+    if type(quality) is dict and quality.get("known_subtotal_sar") is not None:
+        known_ads = _money(quality["known_subtotal_sar"])
+    # Do not substitute an incomplete ad subtotal for the full expense.
+    # The pre-ad contribution remains independently available.
     shipping, ship_ok = _rows(report, "shipping_breakdown", "shipping", money["total_shipping_cost"])
     payments, pay_ok = _rows(report, "payment_breakdown", "payment", money["total_payment_fees"])
     value = dict(base, counts=counts, product_costs_complete=costs_complete,
                  ads_source_as_of=None if ads_stamp is None else ads_stamp.isoformat(),
-                 totals_sar={key: str(value) for key, value in money.items()},
-                 profit_before_operating_sar=str(before_operating),
-                 profit_before_ads_and_operating_sar=str(direct),
+                 totals_sar={key: None if value is None else str(value) for key, value in money.items()},
+                 source_caveats=source_caveats, profit_basis=profit_basis,
+                 known_ads_subtotal_sar=None if known_ads is None else str(known_ads),
+                 profit_before_operating_sar=None if before_operating is None else str(before_operating),
+                 profit_before_ads_and_operating_sar=None if direct is None else str(direct),
                  shipping=shipping, payments=payments,
                  shipping_breakdown_reconciled=ship_ok, payment_breakdown_reconciled=pay_ok)
     return _with_freshness(value, stamp)
