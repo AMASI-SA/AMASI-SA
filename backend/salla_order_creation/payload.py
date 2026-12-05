@@ -10,9 +10,9 @@ National address update: https://docs.salla.dev/orders/update (2026-10-08)
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 
 class _Strict(BaseModel):
@@ -91,7 +91,13 @@ class Product(_Strict):
 PaymentMethod = Literal["credit_card", "mada", "bank", "cod"]
 
 
+# Exact V2 spelling is part of customer consent. Never trim or case-fold it.
+DiscountCode = Annotated[str, StringConstraints(strict=True, strip_whitespace=False,
+    min_length=1, max_length=32, pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,31}$")]
+
+
 class PendingOrder(_Strict):
+    discount_code: DiscountCode | None = None
     customer: Customer
     receiver: Recipient
     courier_id: int | str
@@ -150,6 +156,8 @@ def build_pending_order_payload(order: PendingOrder) -> dict:
             for item in order.products
         ],
     }
+    if order.discount_code is not None:
+        payload["coupon_code"] = order.discount_code
     if order.branch_id is not None:
         payload["branch_id"] = order.branch_id
     return payload

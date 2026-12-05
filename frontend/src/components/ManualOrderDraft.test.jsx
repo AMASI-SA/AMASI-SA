@@ -76,7 +76,11 @@ test("manual bank receipt requires only a supported file and positive displayed 
     expect(validManualReceipt(new File(["x"], "x.svg", { type: "image/svg+xml" }), "165", "SAR")).toBe(false);
 });
 
-test.each([[true, false, false], [false, false, false], [true, true, false], [true, true, true]])("five-step wizard carrier available: %s, owner creation pilot: %s, bank: %s", async (available, pilot, bank) => {
+test.each([
+    [true, false, false, undefined, false], [false, false, false, undefined, false],
+    [true, true, false, undefined, false], [true, true, true, undefined, false],
+    [true, true, false, "Am_5", false], [true, true, false, "Am_5", true],
+])("five-step wizard carrier available: %s, owner creation pilot: %s, bank: %s, coupon: %s, omitted binding: %s", async (available, pilot, bank, coupon, dropCoupon) => {
     const host = document.createElement("div");
     document.body.appendChild(host);
     const root = createRoot(host);
@@ -132,6 +136,8 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         } };
         if (path === base + "/prepare" && pilot) return { data: {
             state: "ready_for_owner_confirmation", intent_id: body.intent_id,
+            ...(body.order.discount_code && !dropCoupon ? { discount_code: body.order.discount_code,
+                discount_state: "bound_pending_provider_verification" } : {}),
             quote_ref: "quote." + "a".repeat(32), quote_digest: "b".repeat(64), quote_version: 1,
             pricing_mode: bank ? "salla_bank_review" : "salla_post_create", verified_total_sar: null, checkout_url: null,
             ...(bank ? { bank_review_required: true } : {}),
@@ -281,12 +287,20 @@ test.each([[true, false, false], [false, false, false], [true, true, false], [tr
         ]);
 
         if (pilot) {
+            if (coupon) await fill("كود الخصم", coupon);
             await click("تجهيز الطلب للإنشاء");
+            if (dropCoupon) {
+                expect(host.querySelector("[role='alert']")).not.toBeNull();
+                expect(host.querySelector("input[type=checkbox]")).toBeNull();
+                expect(api.post.mock.calls.filter(([path]) => path === base + "/confirm")).toHaveLength(0);
+                return;
+            }
             expect(host.querySelector("[role='alert']")).toBeNull();
             const prepareCall = api.post.mock.calls.find(([path]) => path === base + "/prepare");
             expect(prepareCall).toBeDefined();
             const sentPrepare = prepareCall[1];
             expect(sentPrepare.intent_id).toMatch(/^manual-[0-9a-f]{32}$/);
+            expect(sentPrepare.order.discount_code).toBe(coupon);
             expect(sentPrepare.order.courier_id).toBe(6002);
             expect(sentPrepare.order.ship_to.geo_coordinates).toEqual({ lat: 24.7, lng: 46.7 });
             expect(sentPrepare.order.products[0].options[2]).toEqual({ id: 30, value: ["نورة"] });
