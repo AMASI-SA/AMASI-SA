@@ -406,6 +406,17 @@ async def run_claim(db, row, *, launcher=None):
         cleaning.result()
         if cancelled:
             raise asyncio.CancelledError
+    # The original job is already published and its lease released. Reuse
+    # only that saved generation; no extra demand or finance computation.
+    if (outcome == "ready" and row.get("family") == "dashboard_card"
+            and os.environ.get("AMASI_WHATSAPP_COMMERCIAL_ENABLED") == "1"
+            and row.get("owner_id") == os.environ.get("AMASI_WHATSAPP_COMMERCIAL_OWNER_ID")):
+        with suppress(Exception):
+            from datetime import datetime, timezone
+            from order_engine.whatsapp_dashboard_projection import publish_completed_executive
+            await publish_completed_executive(
+                db, row, enabled=True, owner_id=os.environ["AMASI_WHATSAPP_COMMERCIAL_OWNER_ID"],
+                now=datetime.now(timezone.utc))
 
 
 async def run(db, *, wake_event=None):
