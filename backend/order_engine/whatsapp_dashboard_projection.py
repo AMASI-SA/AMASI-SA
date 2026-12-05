@@ -5,6 +5,7 @@ adapter never requests a dashboard job, recomputes a report, scans orders,
 changes dashboard settings, or reads customer-level records into the result.
 """
 from datetime import datetime, timezone
+import asyncio
 import hashlib
 import json
 import re
@@ -117,3 +118,32 @@ async def publish_saved_executive(db, *, owner_id, key, generation, now):
         source_revision=generation, source_as_of=stamp,
         coverage_verified=True, now=current, ads_source_as_of=None,
     )
+
+
+async def publish_completed_executive(db, claim, *, enabled, owner_id, now):
+    """Bounded optional consumer of a successfully published read generation.
+
+    The demand supervisor supplies a previously authorized claim only after
+    observing its ready result. Recheck the saved generation and exact scope.
+    Failure is advisory: it cannot fail or requeue the original dashboard job.
+    No scheduler, dashboard recalculation or refresh request is added.
+    """
+    if enabled is not True or type(owner_id) is not str or not owner_id:
+        return "skipped"
+    if type(claim) is not dict or not isinstance(now, datetime) or now.tzinfo is None:
+        return "skipped"
+    spec = claim.get("spec")
+    day = now.astimezone(RIYADH).date().isoformat()
+    if (type(spec) is not dict or claim.get("family") != "dashboard_card"
+            or claim.get("owner_id") != owner_id or claim.get("actor_id") != owner_id
+            or spec.get("owner_id") != owner_id or spec.get("actor_id") != owner_id
+            or spec.get("resource") != "executive"
+            or spec.get("filters") != {"from_date": day, "to_date": day}
+            or spec.get("period") != [day, day]):
+        return "skipped"
+    try:
+        return await asyncio.wait_for(publish_saved_executive(
+            db, owner_id=owner_id, key=claim["_id"], generation=claim["generation"],
+            now=now), timeout=1.5)
+    except Exception:
+        return "unavailable"
