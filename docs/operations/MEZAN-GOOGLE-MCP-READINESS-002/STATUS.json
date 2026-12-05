@@ -1,30 +1,134 @@
 {
   "task_id": "MEZAN-GOOGLE-MCP-READINESS-002",
-  "status": "FOCUSED_VERIFIED_CI_PENDING",
-  "branch": "codex/google-mcp-readiness-20261205",
-  "base_sha": "75142477d436203fb93ad624db018301639e3ad0",
+  "status": "FROZEN_V5_CI_REHEARSAL_PASSED_PUBLICATION_ACCESS_BLOCKED",
+  "handoff_only": true,
+  "branch": "docs/google-mcp-2320-handoff-20261205",
+  "release_branch": "codex/google-mcp-readiness-20261205",
+  "pull_request": 2320,
+  "source_git_sha": "9c08328429a942c4c97b9540f2c629e09636fe29",
+  "source_base_git_sha": "75142477d436203fb93ad624db018301639e3ad0",
+  "intent_git_sha": "54ea67ab05cb1edeb71e3df848b1f66ea6c11088",
+  "release_id": "rg5-66e9df0ba2f3cd95abe160a65f9ab3374fa26666bf081045cd5566ea26b7c360",
+  "frontend_artifact_tree_sha256": "60f2455c0706910abb9b146345c9c16ee56ff111f327b64d0dffde60e03f6361",
   "scope": [
-    "Typed Google metrics preservation",
-    "Read-only conversion/action/search/PMax diagnostics",
-    "MCP configuration coverage without mutation snapshot changes"
+    "Canonical metric decimals survive PII sanitizer only in typed metrics/totals/daily containers",
+    "One scoped read tool with conversion settings, daily actions, Search/PMax terms",
+    "Requested configuration child coverage without changes to native mutation snapshots"
   ],
   "verification": {
-    "red_tests": "5 expected failures reproduced including decimal phone redaction",
-    "green_tests": "184 passed in 9.41s: MCP reads/writes, native Google gateway, diagnostic gateway and inherited security. Mock Google HTTP; real disposable MongoDB 7.0.14 for native mutations.",
-    "live": "Google scoped reads succeeded; Nov28-Dec4: 999 clicks and zero reported conversions. Tracking accuracy remains unproved.",
-    "command": "PYTHONPATH=backend GOOGLE_ADS_TEST_MONGOD=<isolated MongoDB7 binary> python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_google_ads_write.py backend/tests/test_google_ads_management.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_inherited_security_mcp.py",
-    "live_validate_only": "2026-12-05T16:54Z: existing winter Search campaign unchanged-name preview succeeded; status previewed, provider_write_reached=false, submission_started=false. No execute. This proves scoped preflight, not completed live mutations.",
-    "prior_checkpoint_ci": "Mezan MCP Gateway security tests passed; run 47544544893 on 0fc86474daa7e9195300f2c886b70f421d057b5f"
+    "local": "184 tests passed, 9.41s; disposable real MongoDB 7.0.14 for native mutations, Google HTTP simulated. Compile and diff check passed.",
+    "source_ci": "47544750050 release readiness and 47544750099 MCP jobs passed.",
+    "frozen_b_ci_rehearsal": "47545548755 passed: Node20.20.2 and24.19.0 clean clone adapter/package boundary rehearsals; source compiled and frontend deterministic build passed.",
+    "frozen_b_mcp_ci": "47545548759 passed both jobs.",
+    "artifact": {
+      "id": 15943182913,
+      "zip_sha256": "020ce3c2dbfb6cf10495be88484f3473a79e5b1ecea9aa411f7901a0e055d5d4",
+      "intent_blob_sha": "bfaa80858c6ecaa5dad3b11d411ec61d6fa4aaef",
+      "external_candidate_validation": "passed against exact A/J",
+      "frozen_B_validation": "load_release_intent passed"
+    },
+    "live_preflight": "2026-12-05T16:54Z unchanged-name existing winter Search campaign preview succeeded; no execute, provider_write_reached=false, submission_started=false.",
+    "live_performance": "Nov28-Dec4 account report: 999 clicks, 660.363853 SAR, zero reported conversions; attribution not proved.",
+    "local_rehearsal": "Local duplicate dependency install and adapter run interrupted; do not claim local adapter success. CI exact-B rehearsals are successful.",
+    "workflow_states": [
+      {
+        "id": 47545928860,
+        "name": "Snapchat Direct Active Publication",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545928896,
+        "name": "Snapchat Settings Management V2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548857,
+        "name": "TikTok Creator Release Candidate",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 47545548846,
+        "name": "Snapchat Settings Management V2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548885,
+        "name": "CodeQL",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47545548804,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47545548782,
+        "name": "Qoyod Payment Freshness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548771,
+        "name": "G47 Focused Integration",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47545548826,
+        "name": "Snapchat Direct Active Publication",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548776,
+        "name": "Operational Balance Web",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47545548759,
+        "name": "Mezan MCP Gateway security tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548755,
+        "name": "Mezan Release Readiness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548778,
+        "name": "Security Gate",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   },
   "production_changed": false,
-  "remaining": [
-    "Exact final CI/review",
-    "Governed v5 release then live diagnostics",
-    "Purchase tracking/order attribution investigation before budget expansion"
+  "merged": false,
+  "lease_acquired": false,
+  "production_observed": {
+    "source_git_sha": "23100098b2f5cb30fe821a29cdd689b901e25c29",
+    "release_id": "rg5-d89802f37a90caf3217f6c7eb53268e001e24ecd43f63cdd6a96d6115b9e2060",
+    "identity_verified": true
+  },
+  "blockers": [
+    "Cloud browser inventory briefly recovered but all target tabs/Page.enable and fresh-tab open timed out. No shared /app lease read possible.",
+    "TinyFish Mezan deployment profile prof_05f0111350ef4e28 has no recorded signed-in site; user confirmation pending. Do not assume it is authenticated.",
+    "Remaining exact-B general CI checks still running; inspect fresh results before merge."
   ],
-  "next_safe_action": "Publish final checkpoint to PR2320, verify exact-head CI, then follow v5 preparation. No live campaign execute.",
-  "prior_release_evidence": "PR2302 comment 7411518680 and handoff commit 6040410829fd1b31c9fdf5e7b03c7d32a011a817; do not repeat that deployment.",
-  "ledger": "Issue1006 reached GitHub 2500-comment cap; use task PR continuation comments.",
-  "remote_checkpoint": "0fc86474daa7e9195300f2c886b70f421d057b5f",
-  "pull_request": 2320
+  "next_safe_action": "Inspect current remote production and exact B checks. Restore authenticated Emergent access and read shared /app guard status without altering another lease. Require compatible latest base, exact-B successful checks and reviewed rehearsal. Merge only without squash/rebase and verify merge tree equals B. Prepare/prepublish on shared host, publish, then guard verify 3 times and active=false. Refresh Mezan tool catalog and test new reports read-only. Diagnose purchases/attribution before budget expansion. Never execute the unchanged-name readiness proposal.",
+  "preserved": [
+    "Financial/inventory PR2316",
+    "Native approval/digest/epoch/idempotency protections",
+    "All live campaigns/budgets and original financial balances"
+  ],
+  "ledger": "Use PR2320 continuation comments; Issue1006 at 2500-comment cap."
 }
