@@ -193,3 +193,17 @@ async def test_movement_page_persists_private_preparatory_fragment_not_mcp_outpu
     assert "private@example.test" not in json.dumps(fragment)
     public = payload(await h.call("records",section="movements",expected_revision=7,limit=25))
     assert "report_fragment" not in json.dumps(public)
+    section = next(s for s in ready["sections"] if s["section"] == "movements")
+    count = section["records"]
+    from mezan_mcp.finance_report_fragments import reduce_slice
+    expected = None
+    for offset in range(0, count, model.PAGE_SIZE):
+        stored = await h.db[model.PAGES].find_one(
+            {"_id": model.key(OWNER, ready["generation"], "movements", offset // model.PAGE_SIZE)})
+        expected = reduce_slice([stored["report_fragment"]], offset=offset, previous=expected)
+    assert expected["next_offset"] == count
+    assert stored["final_allocations"] == expected
+    assert stored["final_allocations_sha256"] == model.digest(expected)
+    last = payload(await h.call("records", section="movements", expected_revision=7,
+                                offset=offset, limit=model.PAGE_SIZE))
+    assert "final_allocations" not in json.dumps(last)
