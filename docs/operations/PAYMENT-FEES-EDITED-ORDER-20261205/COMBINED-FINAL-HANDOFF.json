@@ -1,0 +1,77 @@
+{
+  "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
+  "completed_at": "2026-12-05T23:37:11.915811+00:00",
+  "scope_complete": true,
+  "acceptance": {
+    "exact_source_union": {
+      "passed": true,
+      "whatsapp_source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+      "whatsapp_file_count": 13,
+      "accounting_source": "9456a882a16477041b0b50358e30f5babee36d1b",
+      "accounting_file_count": 4,
+      "all_blobs_and_modes_exact": true,
+      "other_production_paths_preserved": true
+    },
+    "new_unified_v5_pair": {
+      "passed": true,
+      "Source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+      "normal_merge_M": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "reviewed_tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+      "old_standalone_package_reused": false
+    },
+    "checks_merge_one_publication": {
+      "passed": true,
+      "local_tests": 535,
+      "local_subtests": 152,
+      "B_checks_success": 34,
+      "B_expected_scope_skips": 6,
+      "M_checks_success": 11,
+      "actual_Host20_and_Host24_all21steps_success": true,
+      "actual_app_adapter_passed": true,
+      "publication_count": 1,
+      "version": "df06c84",
+      "newer_green_UI": "Deployment finished Dec6 02:13Riyadh"
+    },
+    "official_three_probes_and_released_lease": {
+      "passed": true,
+      "verified": true,
+      "checks": 3,
+      "exit_code": 0,
+      "guard_active_after": false,
+      "guard_active_fresh": false,
+      "exact_A_M_runtime": true,
+      "verified_at": "2026-12-05T23:32:15.337257+00:00",
+      "official_stdout_sha256": "0426d5cc51230580db0a23dca78d44cbd8e0903876267feec3dcbd3cb516e2b3"
+    },
+    "live_fee_stability": {
+      "passed": true,
+      "period": "2026-12-05",
+      "full_page_reload": true,
+      "completed_manual_period_GET_refresh": true,
+      "numeric_no_incomplete_fee_rows": true,
+      "original_commission_explanation_retained": true,
+      "visible_foreground_auto_interval_observation_ms": 49413,
+      "configured_interval_ms": 30000,
+      "network_trace_not_claimed": true
+    },
+    "whatsapp_readiness_inspection": {
+      "completed": true,
+      "code_and_contracts_deployed": true,
+      "operational_services_ready": false,
+      "finding": "Optional commercial/economics scopes disabled/unconfigured; dedicated owner/key settings absent in workspace, both production public GETs404. Real signed reads not verified.",
+      "order_creation_feature_enabled": false,
+      "key_or_flag_change_performed": false,
+      "automatic_financial_activation_performed": false,
+      "configuration_and_real_signed_readback_handoff": "Separate authorized connection workstream; not requested activation in this deployment task"
+    },
+    "engine_Chatwoot_boundary": {
+      "passed": true,
+      "AI_engine_changed": false,
+      "Chatwoot_moved": false,
+      "order_payment_or_ad_execution_invoked": false
+    }
+  },
+  "private_receipts": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206",
+  "evidence_branch_deployable": false
+}

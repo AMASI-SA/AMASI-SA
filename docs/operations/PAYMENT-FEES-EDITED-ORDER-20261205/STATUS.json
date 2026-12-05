@@ -1,12 +1,12 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-deployment-accepted-official3-inactive-final-GitHub-handoff-next",
-  "updated_at": "2026-12-05T23:34:48.758409+00:00",
+  "state": "complete-single-combined-release-accepted-with-explicit-WA-connection-handoff",
+  "updated_at": "2026-12-05T23:37:11.915811+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
   "source_commit": "04440f3739e694bb08ca9ba70f168b791a73d124",
-  "remote_checkpoint": "Combined Source A04440f3739e694bb08ca9ba70f168b791a73d124 pushed on codex/payment-fees-whatsapp-combined-20261206. Evidence-only branch records continuation; never deploy it.",
+  "remote_checkpoint": "Approved source pair A04440f3/Bf661 and Production M9a8686c5 remain remotely recoverable. This evidence-only branch records final proof and must never be deployed. Issue1006 links the exact final evidence commit.",
   "github_authorization": "Owner explicitly approved combining #2325 and #2326, new unified v5 package, normal merge and one Emergent publication after checks, followed by official verify3/inactive and read-only WhatsApp readiness. GitHub documentation authorized.",
   "pull_request": {
     "number": 2327,
@@ -80,17 +80,15 @@
       "result": "Two optional live-Mongo integration checks could not connect to the dedicated local Mongo port; no production database was used."
     }
   ],
-  "pending": [
-    "Final GitHub PR/ledger/crosslink documentation and final user report"
-  ],
-  "release_state": "Single combined publicationdf06c84 accepted: newer green UI02:13Riyadh plus official verifytrue/checks3/exit0 at23:32:15.337257UTC, exact SourceA04440f3/M9a8686c5/runtimef0d85d, all governed source/frontend checks. Matching own lease automatically closed and a separate fresh status returnedactivefalse. Live5Dec fee stability passed; WhatsApp optional services deployed but unconfigured/disabled, no real signed read claimed.",
+  "pending": [],
+  "release_state": "Completed: new SourceA04440f3/Bf661/M9a8686c5 published once asdf06c84, newer green02:13Riyadh, official verified3/exit0/exact identity/frontend/source and freshguardinactive at23:32:15UTC. Live5Dec fee reload/manual/foreground interval acceptance passed. WhatsApp readiness inspection found code deployed but optional scopes unconfigured/disabled; this limitation is disclosed, no activation/engine/Chatwoot/financial action performed.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Only final GitHub documentation/handoff remains: update PR2327 body and concise Issue1006 ledger to this accepted proof, crosslink exact13WhatsApp source preservation/publication in PR2325 and closed supersededPR2326. Do not republish/reverify or modify source. Clearly disclose optional WhatsApp owner/key configuration and real signed-read acceptance remain separate unactivated connection work, with no AIengine/Chatwoot changes and no automatic financial activation.",
+  "next_safe_action": "No further action is required for this approved combined deployment and readiness-inspection scope. Do NOT republish, repeat successful verify or reset source. For any later separately authorized WhatsApp connection/credential/activation work, first read this final handoff and applicable AGENTS, fresh production source and lease state; keep AIengine/Chatwoot separate and automatic order/payment execution disabled unless independently authorized. Optional services are not live-connected yet; dedicated owner/keys and protected signed-read acceptance remain that separate workstream.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
-  "shared_workspace_status": "Fresh official inactive guard, exact Production normal merge9a8686c5, reviewed Btree6d48, tracked clean;1366 audited untracked records preserved, env metadata only. Active/historical worktrees and this release evidence path excluded from fingerprint but untouched.",
+  "shared_workspace_status": "Final /app tracked source clean at reviewed M9a8686c5; matching own lease automatically closed, wrapper and separate fresh official statusactivefalse. Private full receipts persist under /app/.release-preserved/payment-fees-whatsapp-combined-20261206. Last remote Production read also exactlyM9a8686c5.",
   "continuation_ledger": "Issue1006 is at comment/body capacity. Replace only this task entry with the latest evidence link. Full continuation is this evidence-only STATUS and PR2324 comments.",
   "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -1618,7 +1616,8 @@
       "post_status": "post-verify-status.json",
       "fresh_status": "final-readonly-status.json",
       "newer_green_UI_completion": "Deployment finished Dec6 02:13Riyadh /df06c84",
-      "combined_publication_count": 1
+      "combined_publication_count": 1,
+      "state": "passed"
     },
     "live_fee_acceptance": {
       "period": "2026-12-05",
@@ -1655,7 +1654,8 @@
         "same_displayed_total": true,
         "evidence_limit": "Foreground UI exposure beyond the configured interval; not a captured network trace. Full reload and completed manual read refresh were independently exercised."
       }
-    }
+    },
+    "scope_complete": true
   },
   "release_helpers": {
     "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
@@ -1698,5 +1698,84 @@
     "protocol_version": 5,
     "command_exit_code": 0,
     "active_after_verification": false
-  }
+  },
+  "scope_complete": true,
+  "final_acceptance": {
+    "exact_source_union": {
+      "passed": true,
+      "whatsapp_source": "ee84bedb8a531b589b4a195eb9bd54357cb5333e",
+      "whatsapp_file_count": 13,
+      "accounting_source": "9456a882a16477041b0b50358e30f5babee36d1b",
+      "accounting_file_count": 4,
+      "all_blobs_and_modes_exact": true,
+      "other_production_paths_preserved": true
+    },
+    "new_unified_v5_pair": {
+      "passed": true,
+      "Source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+      "normal_merge_M": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "reviewed_tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+      "old_standalone_package_reused": false
+    },
+    "checks_merge_one_publication": {
+      "passed": true,
+      "local_tests": 535,
+      "local_subtests": 152,
+      "B_checks_success": 34,
+      "B_expected_scope_skips": 6,
+      "M_checks_success": 11,
+      "actual_Host20_and_Host24_all21steps_success": true,
+      "actual_app_adapter_passed": true,
+      "publication_count": 1,
+      "version": "df06c84",
+      "newer_green_UI": "Deployment finished Dec6 02:13Riyadh"
+    },
+    "official_three_probes_and_released_lease": {
+      "passed": true,
+      "verified": true,
+      "checks": 3,
+      "exit_code": 0,
+      "guard_active_after": false,
+      "guard_active_fresh": false,
+      "exact_A_M_runtime": true,
+      "verified_at": "2026-12-05T23:32:15.337257+00:00",
+      "official_stdout_sha256": "0426d5cc51230580db0a23dca78d44cbd8e0903876267feec3dcbd3cb516e2b3"
+    },
+    "live_fee_stability": {
+      "passed": true,
+      "period": "2026-12-05",
+      "full_page_reload": true,
+      "completed_manual_period_GET_refresh": true,
+      "numeric_no_incomplete_fee_rows": true,
+      "original_commission_explanation_retained": true,
+      "visible_foreground_auto_interval_observation_ms": 49413,
+      "configured_interval_ms": 30000,
+      "network_trace_not_claimed": true
+    },
+    "whatsapp_readiness_inspection": {
+      "completed": true,
+      "code_and_contracts_deployed": true,
+      "operational_services_ready": false,
+      "finding": "Optional commercial/economics scopes disabled/unconfigured; dedicated owner/key settings absent in workspace, both production public GETs404. Real signed reads not verified.",
+      "order_creation_feature_enabled": false,
+      "key_or_flag_change_performed": false,
+      "automatic_financial_activation_performed": false,
+      "configuration_and_real_signed_readback_handoff": "Separate authorized connection workstream; not requested activation in this deployment task"
+    },
+    "engine_Chatwoot_boundary": {
+      "passed": true,
+      "AI_engine_changed": false,
+      "Chatwoot_moved": false,
+      "order_payment_or_ad_execution_invoked": false
+    }
+  },
+  "final_github_documentation": {
+    "PR2327": "Final self-contained problem/change/release/proof/readiness body and accepted-deployment receipt posted",
+    "PR2325": "GitHub indirectly merged via unified A04440; exact13blobs, single publication, official3/inactive and configuration limits crosslinked",
+    "PR2326": "Closed as superseded; all4sourceblobs preserved, old Bcfd never published, accepted combined release crosslinked",
+    "Issue1006": "Final concise entry will point to this immutable completion checkpoint; only own entry is replaced",
+    "production_origin_head_final_read": "9a8686c5aa59d5e336cca08554f1f4bf66354f84"
+  },
+  "completed_at": "2026-12-05T23:37:11.915811+00:00"
 }
