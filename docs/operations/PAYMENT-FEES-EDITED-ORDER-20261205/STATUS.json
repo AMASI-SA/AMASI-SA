@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "publication-started-awaiting-explicit-success-and-verify3",
-  "updated_at": "2026-12-05T21:08:25.775245+00:00",
+  "state": "cloud-build-completed-rollout-awaiting-explicit-success",
+  "updated_at": "2026-12-05T21:17:57.932968+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -72,9 +72,9 @@
     "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3/inactive",
     "Live original-commission dashboard acceptance for2026-12-05"
   ],
-  "release_state": "One authorized publication started. Own prepared v5 lease remains active. Publishing is not completion. Await explicit newer success and official verify3/inactive; no financial, advertising or other irreversible production operation.",
+  "release_state": "Cloud build stage is visibly complete; current single publication is rolling out. Completion still requires newer explicit success and official verify3/inactive. No financial/ad/irreversible production operation.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Monitor existing Emergent publication, never click Publish again. Require explicit newer success, then run official production_release_guard.py verify --url https://mezansalla.com, retaining full output and verifying all3probes with exact identity/source/critical hashes/frontend JSON MIME. Confirm status inactive after successful verification. Then2026-12-05 live fee acceptance. On failure inspect first; only owner may abort this exact own A/release ID through official guard.",
+  "next_safe_action": "Continue monitoring the same Emergent rollout without another publication. On explicit newer success run official verify once (internally3probes) and confirm inactive status. Preserve full verify output privately. Then validate fees on2026-12-05 dashboard; do not mark complete from Website built or a new publish number.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -232,6 +232,9 @@
     "ui_start": "Deployment Started Dec6,12:07AM Riyadh; Publishing...",
     "baseline": "100th publish01b16d7; Deployment finished Dec5,07:58PM Riyadh",
     "completed": false,
-    "verified": false
+    "verified": false,
+    "ui_progress": "After a deliberate status-page reload, the same publication progressed to Publishing your website to cloud at9m41s. Expanded UI explicitly lists Workspace ready; Changes packaged; Website built; Database ready; Keys & settings applied. Installing website on Emergent servers. No extra publish click.",
+    "recent_lease_check": "At2026-12-05T21:14:18.938271+00:00, exact own lease still active; /app free976969728bytes.",
+    "cloud_build_argv": "The UI proves Website built, but does not expose the full Cloud Build install/build argv or package snapshot transcript; do not claim those unknowns observed."
   }
 }
