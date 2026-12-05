@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-archive-approved-inactive-inventory-pending",
-  "updated_at": "2026-12-05T20:41:48.222903+00:00",
+  "state": "merged-archive-approved-inventory-verified",
+  "updated_at": "2026-12-05T20:47:51.908601+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -76,7 +76,7 @@
   ],
   "release_state": "Normal merge is saved and /app remains Mfe74d6d391029636a54e374799a90f484dd17e57; actual adapter failed for disk capacity. No lease, prepare/prepublish, Republish click, runtime publication or production financial/advertising write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Fresh /app official guard active:false, exact clean M and current origin; inventory untracked/ignored inactive candidates and process references. Exclude active P01 Mongo, tracked source, private environments and locked worktrees. Preserve verified persistent recoverable archives before freeing approved expanded copies; then retry actual adapter and mandatory publication gates.",
+  "next_safe_action": "Fresh inactive guard and clean exact M. Preserve inactive ignored failed-install frontend/node_modules outside /app to make archive headroom; store approved archival plan persistently. For each candidate recheck process references and tracked source, archive only selected regular files excluding Git/env/symlinks, verify persistent archive and real restoration, recheck source unchanged and no activity, then free only selected expanded files. Never touch P01 Mongo. Then actual adapter attempt2.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -166,6 +166,18 @@
     "archives_created": false,
     "hosting_resources": "UI lists CPU/RAM tiers; no disk capacity control observed. No resource/billing change performed.",
     "proposed_scope": "Archive only historical inactive checkouts under /app/.worktrees, with verified recoverable backups stored persistently in the project; exclude every active workspace.",
-    "authorization": "User explicitly approved the presented scope with ارشفه: archive only old inactive /app/.worktrees copies, preserve verified recoverable archives persistently in the project, and exclude every active workspace. No further approval needed within that scope."
+    "authorization": "User explicitly approved the presented scope with ارشفه: archive only old inactive /app/.worktrees copies, preserve verified recoverable archives persistently in the project, and exclude every active workspace. No further approval needed within that scope.",
+    "fresh_inventory": {
+      "checkouts": 46,
+      "eligible_source_copies": 43,
+      "selected_allocated_bytes": 2266345472,
+      "app_free_bytes": 6975488,
+      "tracked_files_in_candidates": 0,
+      "active_excluded": "p01-acceptance-state-20260919; process references observed (140,313)",
+      "preservation": "Leave all Git metadata, environment files and symlinks at their original paths; exclude locked worktrees, special files and any stateful Mongo candidate. Archive regular source/build files only.",
+      "verification_plan": "Private persistent archives and manifests; verify a real restored copy including hashes/modes and unchanged original immediately before freeing only selected expanded regular files. Stop after adequate capacity."
+    },
+    "workspace_reconnection": "IDE connection was lost. Used official Wake up servers link, then normal editor reload; connection returned. Re-read official guard active:false, prod branch M and tracked clean. No publication or production action.",
+    "temporary_storage": "After preview resumed, the old /tmp predeploy-node_modules backup and untracked-before.json were absent. Those temporary backups are no longer claimed available. Persistent archives are required before old test source is removed."
   }
 }
