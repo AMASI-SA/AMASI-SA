@@ -207,3 +207,54 @@ async def test_movement_page_persists_private_preparatory_fragment_not_mcp_outpu
     last = payload(await h.call("records", section="movements", expected_revision=7,
                                 offset=offset, limit=model.PAGE_SIZE))
     assert "final_allocations" not in json.dumps(last)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("storage", ["paged", "packed", "inline"])
+async def test_provider_fee_children_resume_by_order_and_parent_does_not_decode_map(evidence, storage):
+    from mezan_mcp import finance_archive_batches as batches
+    from mezan_mcp.finance_projection import alias
+    from operational_balance_archive import compact_financial_snapshot
+    from operational_state_pages import PAGED, prepare
+    import time
+    h = evidence
+    state = deepcopy(h.state)
+    # Paged case exceeds the 13,214,044-byte production fee input group.
+    size = 205_000 if storage == "paged" else 8000
+    orders = {str(i): {"currency":"SAR", "confirmed":str(i), "note":"x"*size}
+              for i in range(67)}
+    state["engine"]["provider_fee_inputs"] = {"orders":orders,"policies":[],"source_mode":"legacy_settings"}
+    stored, pages = state, []
+    if storage == "paged":
+        stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 1024 * 1024)
+        assert stored[PAGED]["fields"]["engine.provider_fee_inputs"]["size"] > 13_214_044
+    elif storage == "packed":
+        stored = compact_financial_snapshot(state, 1024 * 1024)
+        from operational_balance_archive import SNAPSHOT
+        assert "provider_fee_inputs" in stored[SNAPSHOT]["fields"]
+    await h.db[reads.STATES].replace_one({"_id":OWNER}, stored)
+    if pages:
+        await h.db[reads.PAGES].insert_many(pages)
+    parent = {"section_index":model.NAMES.index("provider_fees"),"offset":0}
+    part,_ = await model.source_batch(h.db, OWNER, 7, parent, time.monotonic()+8)
+    assert part["done"]
+    marker = next(r for r in part["records"] if r.get("nested_section") == "provider_fee_orders")
+    assert marker == {"key_ref":alias(OWNER,"orders"),"value":None,"nested_section":"provider_fee_orders"}
+    model.validate_rows("provider_fees",part["records"],0)
+    from fastapi import HTTPException
+    with pytest.raises(HTTPException) as rejected:
+        model.validate_rows("facts", [marker], 0)
+    assert rejected.value.detail["code"] == "finance_mcp_evidence_page_invalid"
+    checkpoint={"section_index":model.NAMES.index("provider_fee_orders"),"offset":0}
+    found=[]
+    for _ in range(4):
+        part,_ = await model.source_batch(h.db, OWNER, 7, checkpoint, time.monotonic()+12)
+        assert 0 < len(part["records"]) <= batches.PAGE_ROWS
+        assert part.get("metrics",{}).get("native_decoded_bytes",0) <= batches.MAX_BATCH_BYTES
+        assert all(set(r["value"]) == {"currency","confirmed"} for r in part["records"])
+        found += [(r["key_ref"], r["value"]["confirmed"]) for r in part["records"]]
+        checkpoint = {**checkpoint,"offset":part["next_offset"],"cursor":part["cursor"],
+                      "packet_index":part.get("packet_index")}
+        if part["done"]:
+            break
+    assert len(found) == 67 and found == [(alias(OWNER,str(i)),str(i)) for i in range(67)]

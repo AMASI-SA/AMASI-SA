@@ -19,7 +19,7 @@ from operational_state_pages import (
 )
 from operational_financial_activity_runtime import prepare_in_thread, preparation_checkpoint
 from . import finance_read as reads
-from .finance_projection import alias, project_record, movement_identity_fields
+from .finance_projection import alias, project_record, movement_identity_fields, FEE_CHILD_SECTIONS, fee_reference
 
 PAGE_ROWS = 25
 MAX_BATCH_PAGES = 64
@@ -239,6 +239,9 @@ def project_rows(owner, section, rows, *, array, offset):
     result = []
     for i, (key, source) in enumerate(rows):
         preparation_checkpoint()
+        if section == "provider_fees" and not array and key in FEE_CHILD_SECTIONS and isinstance(source, (dict, list)):
+            result.append(fee_reference(owner, key))
+            continue
         row = {"index": offset + i} if array else {"key_ref": alias(owner, key)}
         row["value"] = project_record(owner, source, stats)
         if section == "movements":
@@ -272,7 +275,14 @@ async def view_batch(source, owner, section, view, *, offset=0, cursor=None, lim
         invalid()
     rows = []
     while len(rows) < limit and pos < view["end"]:
-        _, key, _, stop = await element(source, pos, view["end"])
+        kind, key, payload, stop = await element(source, pos, view["end"])
+        if section == "provider_fees" and not view["array"] and key in FEE_CHILD_SECTIONS and kind in (0x03, 0x04):
+            # Validate framing without decoding or treating a complete order map as one row.
+            if await int32(source, payload) != stop - payload or await source.read(stop - 1, 1) != b"\0":
+                invalid()
+            rows.append((key, {}))
+            pos = stop
+            continue
         if stop - pos > MAX_RECORD_BYTES:
             reads.fail("archive_record_capacity", 503)
         if view["array"] and key != str(offset + len(rows)):
@@ -506,8 +516,31 @@ def valid_packet_index(index, source, fields):
     return True
 
 
+async def nested_view(source, view, nested):
+    for name in nested:
+        if view is None or not view["readable_shape"] or view["array"]:
+            return None
+        p, end, found = view["start"], view["end"], None
+        while p < end:
+            kind, key, payload, stop = await element(source, p, end)
+            if key == name:
+                if found is not None:
+                    invalid()
+                if kind in (0x03, 0x04):
+                    if await int32(source, payload) != stop - payload or await source.read(stop - 1, 1) != b"\0":
+                        invalid()
+                    found = {"readable_shape": True, "array": kind == 0x04, "start": payload + 4, "end": stop - 1}
+                else:
+                    found = {"readable_shape": False}
+            p = stop
+        if p != end:
+            invalid()
+        view = found
+    return view
+
+
 async def read_packed_batch(owner, stored, field, section, *, offset=0, cursor=None,
-                            verified_index=None, limit=PAGE_ROWS):
+                            verified_index=None, limit=PAGE_ROWS, nested=()):
     """Revalidate the exact packet identity and resume at a logical row boundary.
 
     A restarted process may stream the compressed prefix again; decompressed
@@ -534,7 +567,8 @@ async def read_packed_batch(owner, stored, field, section, *, offset=0, cursor=N
         source._reset()
     elif not valid_packet_index(verified_index, source, fields):
         invalid()
-    result = await view_batch(source, owner, section, verified_index["fields"][field],
+    view = await nested_view(source, verified_index["fields"][field], nested)
+    result = await view_batch(source, owner, section, view,
                               offset=offset, cursor=cursor, limit=limit)
     return {**result, "packet_index": verified_index,
             "metrics": {"native_pages_read": 0, "native_wire_bytes": len(source.data),

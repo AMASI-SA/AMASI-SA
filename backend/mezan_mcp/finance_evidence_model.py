@@ -30,7 +30,7 @@ from operational_state_pages import PAGED, VALUE_MARK, storage_fields
 from operational_financial_activity_runtime import prepare_in_thread
 from . import finance_read as reads
 from . import finance_archive_batches as batches
-from .finance_projection import SECTIONS, project_record
+from .finance_projection import SECTIONS, FEE_CHILD_SECTIONS, project_record
 
 COLLECTION = "operational_finance_evidence_models_v1"
 PAGES = "operational_finance_evidence_pages_v1"
@@ -150,9 +150,10 @@ async def source_batch(db, owner, revision, staging, deadline):
         if selected is None:
             reads.fail("revision_changed")
         result = await batches.read_packed_batch(owner, selected, path[1], name,
-                    offset=offset, cursor=cursor, verified_index=staging.get("packet_index"))
+                    offset=offset, cursor=cursor, verified_index=staging.get("packet_index"), nested=nested)
     else:
-        selected = await reads.bounded_read(db[reads.STATES], query, {root_path: 1}, deadline=deadline)
+        inline_path = ".".join(path)
+        selected = await reads.bounded_read(db[reads.STATES], query, {inline_path: 1}, deadline=deadline)
         if selected is None:
             reads.fail("revision_changed")
         if cursor is not None:
@@ -305,6 +306,11 @@ def validate_rows(section, rows, offset):
         if not isinstance(row,dict):
             reads.fail("evidence_page_invalid",503)
         fields = {"value","index"} if "index" in row else {"value","key_ref"}
+        if "nested_section" in row:
+            if (section != "provider_fees" or "key_ref" not in row or row.get("value") is not None
+                    or row["nested_section"] not in FEE_CHILD_SECTIONS.values()):
+                reads.fail("evidence_page_invalid", 503)
+            fields.add("nested_section")
         if section=="movements":
             fields |= {"erpnext_source_key","source_movement_id","source_reference_ref","source_record_sha256"}
         if set(row)!=fields or ("index" in row and (type(row["index"]) is not int or row["index"]!=offset+i)):

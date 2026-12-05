@@ -23,6 +23,17 @@ SECTIONS = {
     "profit_snapshot": ("engine", "profit_snapshot"), "source_baselines": ("source_baselines",),
     "saved_balance_report": ("snapshot", "report"),
 }
+# Report fee evidence contains growing maps/lists. Publish a safe reference in
+# the parent manifest and page each known nested collection independently.
+FEE_CHILD_SECTIONS = {k: "provider_fee_" + k for k in (
+    "orders", "policies", "statement_events", "statement_payment_events", "average_profiles")}
+SECTIONS.update({name: ("engine", "provider_fee_inputs", key) for key, name in FEE_CHILD_SECTIONS.items()})
+
+
+def fee_reference(owner, key):
+    return {"key_ref": alias(owner, key), "value": None, "nested_section": FEE_CHILD_SECTIONS[key]}
+
+
 NUMBERS = frozenset("amount expected confirmed remaining balance opening closing debit credit gross net fee fees vat tax total subtotal quantity cost unit_cost average_cost total_cost inventory_value physical reserved held available rate fx_rate exchange_rate_to_sar sar_amount bank_amount bank_fee_amount actual_fee_amount source_cumulative_amount baseline_amount wallet_fraction ad_total_amount refund_amount paid_amount outstanding_amount fee_amount fee_rate tax_rate salary advance settled allocated allocated_amount unallocated_amount revision version count expected_amount confirmed_amount total_amount discount discount_amount shipping_amount shipping_fee payment_fee sales cost_of_goods payment_fees shipping advertising salaries profit known pending_orders known_orders orders order_count".split())
 IDENTITIES = frozenset("id party_id account_id bank_id source_id target_id obligation_id movement_id order_id order_number product_id variant_id resource_id supplier_id employee_id customer_id courier_id driver_id actor_id reference source_ref payment_id transaction_id receipt_id lot_id warehouse_id location_id invoice_id source_invoice_id allocation_id reversal_of reverse_of reversed_by evidence_id request_id".split())
 DATES = frozenset("at as_of date business_date occurred_at created_at updated_at approved_at confirmed_at recorded_at started_at cutoff_at effective_from effective_to period_start period_end fx_at fx_date".split())
@@ -147,7 +158,8 @@ def page(state, owner, name, offset, limit):
     stats = {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0}
     if isinstance(value, dict):
         keys = sorted(value)
-        rows = [{"key_ref": alias(owner, key), "value": project_record(owner, value[key], stats)}
+        rows = [fee_reference(owner, key) if name == "provider_fees" and key in FEE_CHILD_SECTIONS and isinstance(value[key], (dict, list)) else
+                {"key_ref": alias(owner, key), "value": project_record(owner, value[key], stats)}
                 for key in keys[offset:offset + limit]]
     else:
         rows = [{"index": index, "value": project_record(owner, value[index], stats)}
