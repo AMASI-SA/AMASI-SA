@@ -6,7 +6,10 @@ from uuid import uuid4
 from bson import ObjectId
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.uri_parser import parse_uri
-from pytest import fixture, raises, fail
+from pytest import mark, raises, fail
+from pytest_asyncio import fixture
+
+pytestmark = mark.asyncio
 
 from operational_order_source_batches import COLLECTION, ensure_order_source_batch_indexes, scan_batch
 
