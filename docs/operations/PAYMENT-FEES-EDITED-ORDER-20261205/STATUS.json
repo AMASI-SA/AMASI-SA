@@ -1,0 +1,77 @@
+{
+  "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
+  "state": "draft-pr-open-review-and-ci-pending",
+  "updated_at": "2026-12-05T18:32:56+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/payment-fees-edited-order-20261205",
+  "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+  "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
+  "remote_checkpoint": "Source commit pushed to the dedicated task branch; this status checkpoint follows on the same branch. The exact checkpoint head is recorded in Issue #1006.",
+  "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
+  "pull_request": {
+    "number": 2323,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2323",
+    "draft": true,
+    "merged": false,
+    "review": "pending",
+    "ci": "At source commit 620fa427ed8c982890e56b913a2fba7f038c3631, 22 checks are queued or running. No CI success is claimed; recheck the latest task-branch head before review or merge."
+  },
+  "changed_files": [
+    "backend/dashboard_edited_payment_fees.py",
+    "backend/dashboard_payment_fees.py",
+    "backend/dashboard_split_payment_fees.py",
+    "backend/tests/test_dashboard_dated_payment_fees.py",
+    "frontend/src/lib/paymentFeeRows.js",
+    "frontend/src/components/ProfitSummaryCard.paymentFees.test.jsx",
+    "docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json"
+  ],
+  "production_changed": false,
+  "requirement": "Retain the full original Salla capture commission when a native partial refund reconciles an edited order; keep reduced sales unchanged.",
+  "business_rule": "User confirmed that Salla does not return any capture commission after item removal.",
+  "completed": [
+    "Synthetic reproduction failed on the baseline and now passes.",
+    "Dashboard-only original-tender tariff estimate with explicit metadata.",
+    "Contradictory amounts, currencies, identities, statuses and tariff periods remain incomplete.",
+    "Actual statement fees retain precedence.",
+    "Native zoned date and multiple partial-refund summaries retain one capture commission.",
+    "Real dashboard regression proves reduced sales, original fee, correct net profit and no database writes.",
+    "Both profit-summary frontend suites pass with the retained-original-commission explanation."
+  ],
+  "validation": [
+    {
+      "command": "python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py -k salla_item_deletion_or_edited_salla_order_does",
+      "exit_code": 1,
+      "result": "Before implementation: two intended regression failures (incomplete fee)."
+    },
+    {
+      "command": "PYTHONPATH=.;tests python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py tests/test_dashboard_split_payment_fees.py tests/test_dashboard_split_payment_cash_basis.py tests/test_dashboard_statement_payment_fees.py tests/test_dashboard_operational_statement_fees.py tests/test_dashboard_weekly_payment_fees.py tests/test_provider_fee_weekly_average.py -q --tb=short",
+      "exit_code": 0,
+      "result": "387 passed; five existing Pydantic deprecation warnings."
+    },
+    {
+      "command": "python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py -k edited_salla_native_zoned -q --tb=short",
+      "exit_code": 0,
+      "result": "One additional native-date/multiple-refund regression passed; 388 distinct backend checks in total."
+    },
+    {
+      "command": "CI=true node ./node_modules/react-scripts/scripts/test.js --resolver ./scripts/jest-package-exports.cjs --watchAll=false --runInBand --testMatch **/src/**/*.test.{js,jsx} --runTestsByPath src/components/ProfitSummaryCard.paymentFees.test.jsx src/pages/AdvancedDashboard.paymentFees.test.jsx",
+      "exit_code": 0,
+      "result": "Two suites, 68 tests passed. Explicit testMatch avoids CRA Windows escaping of the .codex checkout path."
+    },
+    {
+      "command": "pytest tests/test_operational_balance_provider_refund_components_integration.py (as part of broader regression run)",
+      "exit_code": 1,
+      "classification": "environment limitation",
+      "result": "Two optional live-Mongo integration checks could not connect to the dedicated local Mongo port; no production database was used."
+    }
+  ],
+  "pending": [
+    "Latest-head CI completion and human review of draft PR #2323",
+    "Optional real-Mongo integration verification when a local test Mongo is available",
+    "Separately authorized production release under the release protocol"
+  ],
+  "release_state": "Task source committed and pushed; draft PR #2323 targets hotfix/prod-snap-meta-final. No merge, Release Guard lease, /app change, release preparation, deployment or production write performed.",
+  "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
+  "next_safe_action": "Review draft PR #2323 and its latest-head CI results; run the optional real-Mongo checks when a dedicated test database is available. Merge and production release require a separate authorized handoff. Do not deploy this checkpoint.",
+  "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch"
+}
