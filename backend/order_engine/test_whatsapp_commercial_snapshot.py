@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock
 
-from order_engine.whatsapp_commercial_snapshot import (
+from whatsapp_commercial_snapshot import (
     SnapshotError, build_snapshot, read_ready_snapshot, snapshot_key,
 )
 
