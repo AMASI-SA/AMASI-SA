@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-GOOGLE-MCP-READINESS-002",
-  "status": "FROZEN_V5_CI_REHEARSAL_PASSED_PUBLICATION_ACCESS_BLOCKED",
+  "status": "CLOUD_BROWSER_RECOVERED_HOST_REHEARSAL_RUNNING",
   "handoff_only": true,
   "branch": "docs/google-mcp-2320-handoff-20261205",
   "release_branch": "codex/google-mcp-readiness-20261205",
@@ -32,14 +32,14 @@
     "local_rehearsal": "Local duplicate dependency install and adapter run interrupted; do not claim local adapter success. CI exact-B rehearsals are successful.",
     "workflow_states": [
       {
-        "id": 47545928860,
-        "name": "Snapchat Direct Active Publication",
+        "id": 47545928896,
+        "name": "Snapchat Settings Management V2",
         "status": "completed",
         "conclusion": "success"
       },
       {
-        "id": 47545928896,
-        "name": "Snapchat Settings Management V2",
+        "id": 47545928860,
+        "name": "Snapchat Direct Active Publication",
         "status": "completed",
         "conclusion": "success"
       },
@@ -56,28 +56,10 @@
         "conclusion": "success"
       },
       {
-        "id": 47545548885,
-        "name": "CodeQL",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "id": 47545548804,
-        "name": "Operational Stock Eligibility",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
         "id": 47545548782,
         "name": "Qoyod Payment Freshness",
         "status": "completed",
         "conclusion": "success"
-      },
-      {
-        "id": 47545548771,
-        "name": "G47 Focused Integration",
-        "status": "in_progress",
-        "conclusion": null
       },
       {
         "id": 47545548826,
@@ -98,18 +80,44 @@
         "conclusion": "success"
       },
       {
+        "id": 47545548778,
+        "name": "Security Gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548771,
+        "name": "G47 Focused Integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
         "id": 47545548755,
         "name": "Mezan Release Readiness",
         "status": "completed",
         "conclusion": "success"
       },
       {
-        "id": 47545548778,
-        "name": "Security Gate",
+        "id": 47545548885,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47545548804,
+        "name": "Operational Stock Eligibility",
         "status": "completed",
         "conclusion": "success"
       }
-    ]
+    ],
+    "shared_guard": "Observed active=false via shared /app production_release_guard.py status on 2026-12-05 after browser recovery. Must check again before modifications.",
+    "host_rehearsal": {
+      "state": "running",
+      "directory": "/tmp/mezan-google-2320.VpTWmn",
+      "terminal": "cloud tab49 Terminal3; monitoring Terminal4",
+      "phase": "dependency install completed; governed frontend build started",
+      "caution": "Do not infer success from marker alone: shell's outer || disables errexit. Independently require exact source/tree/intent match, verifier exit0 and expected backend identity after completion."
+    }
   },
   "production_changed": false,
   "merged": false,
@@ -120,15 +128,15 @@
     "identity_verified": true
   },
   "blockers": [
-    "Cloud browser inventory briefly recovered but all target tabs/Page.enable and fresh-tab open timed out. No shared /app lease read possible.",
-    "TinyFish Mezan deployment profile prof_05f0111350ef4e28 has no recorded signed-in site; user confirmation pending. Do not assume it is authenticated.",
-    "Remaining exact-B general CI checks still running; inspect fresh results before merge."
+    "One exact-B CI job still running: Operational Balance Backend (47545548776).",
+    "Host isolated rehearsal running; no merge/lease/publish yet."
   ],
-  "next_safe_action": "Inspect current remote production and exact B checks. Restore authenticated Emergent access and read shared /app guard status without altering another lease. Require compatible latest base, exact-B successful checks and reviewed rehearsal. Merge only without squash/rebase and verify merge tree equals B. Prepare/prepublish on shared host, publish, then guard verify 3 times and active=false. Refresh Mezan tool catalog and test new reports read-only. Diagnose purchases/attribution before budget expansion. Never execute the unchanged-name readiness proposal.",
+  "next_safe_action": "Wait for host rehearsal completion; inspect log and independently verify exact B/tree, expected source A, reviewed frontend intent and runtime release identity. Fresh check exact-B final backend CI and current production head before any merge. Shared /app active=false observed but must recheck; preserve other conversation's terminals. Merge only after all checks then separately authorized v5 prepare/prepublish/publish/verify. New Google diagnostics acceptance remains pending.",
   "preserved": [
     "Financial/inventory PR2316",
     "Native approval/digest/epoch/idempotency protections",
     "All live campaigns/budgets and original financial balances"
   ],
-  "ledger": "Use PR2320 continuation comments; Issue1006 at 2500-comment cap."
+  "ledger": "Use PR2320 continuation comments; Issue1006 at 2500-comment cap.",
+  "browser_recovered": true
 }
