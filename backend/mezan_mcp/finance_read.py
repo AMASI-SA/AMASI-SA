@@ -31,14 +31,14 @@ def fail(code, status=409):
     raise HTTPException(status, {"code": "finance_mcp_" + code})
 
 
-def capacity_failure(reason, actual, limit, *, report_roots=None, report_groups=None):
+def capacity_failure(reason, actual, limit, *, report_roots=None, copy_roots=None):
     # Numeric aggregate diagnostics only. Keep the existing public error code.
     detail = {"code": "finance_mcp_capacity_exceeded",
               "capacity": {"reason": reason, "actual": actual, "limit": limit}}
     if report_roots is not None:
         detail["report_roots"] = report_roots
-    if report_groups is not None:
-        detail["report_groups"] = report_groups
+    if copy_roots is not None:
+        detail["copy_roots"] = copy_roots
     raise HTTPException(503, detail)
 
 
@@ -68,6 +68,15 @@ def safe_report_roots(detail):
             or any(type(v) is not int or not 0 <= v <= 2**63-1 for v in value.values())):
         return None
     return dict(value)
+
+
+# Keep the native report's established exclusion list and additionally omit
+# only fields that operational_balance_service.report explicitly discards.
+HISTORY_ROOTS = frozenset({"requests", "audit", "engine.audit"})
+REPORT_UNUSED_ROOTS = frozenset({"engine.automatic_source_coverage", "engine.recovery_proof_v1"})
+REPORT_EXCLUDED_ROOTS = HISTORY_ROOTS | REPORT_UNUSED_ROOTS
+COPY_ROOT_FIELDS = frozenset({"paged_root_bytes", "paged_leaf_count",
+                              "excluded_nonfinancial_bytes", "excluded_nonfinancial_leaves"})
 
 
 # Only fixed public labels and aggregate sizes may enter a diagnostic.
@@ -100,6 +109,41 @@ def safe_grouped_sizes(groups, roots):
             or sum(groups.values()) != roots["paged_root_bytes"]):
         return None
     return dict(groups)
+
+
+def report_input_sizes(report_fields):
+    # Preserve the published seven-group contract of the earlier operator CLI.
+    detailed = grouped_sizes(report_fields)
+    broad = {key: detailed[key] for key in ("movements", "openings", "obligations", "facts", "coverage_and_recovery")}
+    broad["provider"] = detailed["provider_reports"] + detailed["provider_fee_inputs"]
+    broad["other_report_inputs"] = sum(detailed.values()) - sum(broad.values())
+    return broad
+
+
+def safe_copy_roots(detail):
+    value = detail.get("copy_roots") if isinstance(detail, dict) else None
+    group_fields = {name + "_bytes" for name in (*REPORT_SIZE_GROUPS, "other_report_inputs")}
+    if (not isinstance(value, dict) or set(value) not in (COPY_ROOT_FIELDS, COPY_ROOT_FIELDS | group_fields)
+            or any(type(v) is not int or not 0 <= v <= 2**63-1 for v in value.values())):
+        return None
+    return dict(value)
+
+
+def capacity_root_counts(fields):
+    # Materialize only the compact, validated root references, not archive values.
+    def counts(include):
+        selected = [r for k, r in fields.items() if include(k)]
+        return sum(r["size"] for r in selected), sum(r["leaves"] for r in selected)
+    report_bytes, report_leaves = counts(lambda k: k not in HISTORY_ROOTS)
+    history_bytes, history_leaves = counts(lambda k: k in HISTORY_ROOTS)
+    copy_bytes, copy_leaves = counts(lambda k: k not in REPORT_EXCLUDED_ROOTS)
+    unused_bytes, unused_leaves = counts(lambda k: k in REPORT_UNUSED_ROOTS)
+    sizes = grouped_sizes({k: ref for k, ref in fields.items() if k not in HISTORY_ROOTS})
+    return ({"paged_root_bytes": report_bytes, "paged_leaf_count": report_leaves,
+             "excluded_history_bytes": history_bytes, "excluded_history_leaves": history_leaves},
+            {"paged_root_bytes": copy_bytes, "paged_leaf_count": copy_leaves,
+             "excluded_nonfinancial_bytes": unused_bytes, "excluded_nonfinancial_leaves": unused_leaves,
+             **{name + "_bytes": value for name, value in sizes.items()}})
 
 
 def enabled():
@@ -185,6 +229,12 @@ async def invoke(db, name, principal, arguments):
         from operational_finance_read_model import read_ready
         try:
             return await read_ready(db, principal, arguments)
+        except TimeoutError:
+            fail("read_timeout", 503)
+    from . import finance_evidence_model
+    if finance_evidence_model.enabled():
+        try:
+            return await finance_evidence_model.read_ready(db, principal, name, arguments)
         except TimeoutError:
             fail("read_timeout", 503)
     async with consistent_state(db, principal, arguments.get("expected_revision")) as (state, owner, release):
@@ -296,40 +346,89 @@ class NativeArchiveReads:
         return Collection()
 
 
-def preflight(owner, stored):
+def preflight(owner, stored, *, report_only=False):
     from bson import BSON
     from operational_state_pages import storage_fields
     from operational_balance_archive import ISSUES, SNAPSHOT, MARKER
     fields = storage_fields(owner, stored)
-    # Numeric metadata only; original archive reader and limits remain unchanged.
-    report_fields = {k: v for k, v in fields.items()
-                     if k not in {"requests", "audit", "engine.audit"}}
-    total_bytes = sum(ref["size"] for ref in fields.values())
-    total_leaves = sum(ref["leaves"] for ref in fields.values())
-    report_roots = {"paged_root_bytes": sum(ref["size"] for ref in report_fields.values()),
-                    "paged_leaf_count": sum(ref["leaves"] for ref in report_fields.values())}
-    report_roots.update(excluded_history_bytes=total_bytes-report_roots["paged_root_bytes"],
-                        excluded_history_leaves=total_leaves-report_roots["paged_leaf_count"])
+    report_roots, copy_roots = capacity_root_counts(fields)
+    if report_only:
+        fields = {key: ref for key, ref in fields.items() if key not in REPORT_EXCLUDED_ROOTS}
     checks = [
         ("stored_bson_bytes", len(BSON.encode(stored)), MAX_BYTES),
-        ("paged_root_bytes", total_bytes, MAX_BYTES),
-        ("paged_leaf_count", total_leaves, MAX_PAGES),
+        ("paged_root_bytes", sum(ref["size"] for ref in fields.values()), MAX_BYTES),
+        ("paged_leaf_count", sum(ref["leaves"] for ref in fields.values()), MAX_PAGES),
     ]
     for key, reason in ((ISSUES, "packed_issues_bytes"), (SNAPSHOT, "packed_snapshot_bytes")):
         packet = stored.get(key)
-        if isinstance(packet, dict) and isinstance(packet.get("size"), int):
+        if isinstance(packet, dict) and type(packet.get("size")) is int:
             checks.append((reason, packet["size"], MAX_BYTES))
     manifest = stored.get(MARKER)
-    if isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
+    if not report_only and isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
         checks.append(("audit_manifest_pages", len(manifest["pages"]), MAX_PAGES))
     for reason, actual, limit in checks:
         if actual > limit:
-            capacity_failure(reason, actual, limit, report_roots=report_roots, report_groups=grouped_sizes(report_fields))
-    return report_roots
+            capacity_failure(reason, actual, limit, report_roots=report_roots, copy_roots=copy_roots)
+    return report_roots, copy_roots
+
+
+class NativeReportReads(NativeArchiveReads):
+    """Exact owner-bound native report input, without write-only histories."""
+    def __getitem__(self, name):
+        if name != STATES:
+            return super().__getitem__(name)
+        parent = self
+
+        class Collection:
+            async def find_one(self, query, projection=None):
+                if (query != {"_id": parent.owner, "owner_id": parent.owner}
+                        or projection != {"requests": 0, "audit": 0}):
+                    fail("query_denied", 403)
+                stored = await bounded_read(parent._db[STATES], query, projection,
+                                            deadline=parent.deadline)
+                if stored is None:
+                    fail("state_missing", 404)
+                from operational_financial_activity_runtime import prepare_in_thread
+                parent.root_counts = await prepare_in_thread(lambda: preflight(parent.owner, stored, report_only=True))
+                return stored
+
+        return Collection()
+
+
+async def read_mcp_report_state(adapter, owner):
+    """Private MCP-only input; no original state/financial report path changes.
+
+    Keep the native manifest/marker checks. Do not fetch sealed roots that the
+    original report would immediately drop. Packed legacy values still follow
+    the native complete decoder and original capacity limits.
+    """
+    from operational_state_pages import PAGED, hydrate, storage_fields
+    from operational_financial_position_state import _report_state
+    from operational_financial_activity_runtime import prepare_in_thread
+    from operational_balance_archive import ArchiveError
+    stored = await adapter[STATES].find_one({"_id": owner, "owner_id": owner},
+                                            {"requests": 0, "audit": 0})
+    try:
+        if PAGED in stored:
+            fields = set(storage_fields(owner, stored))
+            selected = fields - REPORT_EXCLUDED_ROOTS
+            stored = await hydrate(adapter, owner, stored, selected=selected,
+                                   require_markers=fields - {"requests", "audit"})
+            # Omit markers, not fabricated values. Legacy audit manifest is
+            # handled unchanged by the native _report_state below.
+            for path in REPORT_EXCLUDED_ROOTS & fields:
+                if path.startswith("engine."):
+                    stored["engine"].pop(path[7:], None)
+        state = await prepare_in_thread(_report_state, stored, owner)
+        for path in REPORT_UNUSED_ROOTS:
+            state["engine"].pop(path[7:], None)
+        return state
+    except ArchiveError:
+        fail("operational_audit_archive_invalid", 503)
 
 
 @asynccontextmanager
-async def consistent_state(db, principal, expected_revision=None):
+async def consistent_state(db, principal, expected_revision=None, *, report_only=False):
     """Fail fast when busy; never acquire an operational or financial lease."""
     global _busy
     from operational_balance_store import logical_state
@@ -345,7 +444,8 @@ async def consistent_state(db, principal, expected_revision=None):
                 owner = await authorize(db, principal, deadline=deadline)
                 release = release_identity()
                 query = {"_id": owner, "owner_id": owner}
-                stored = await bounded_read(db[STATES], query, deadline=deadline)
+                stored = await bounded_read(db[STATES], query,
+                    {"revision": 1, "owner_id": 1} if report_only else None, deadline=deadline)
                 if stored is None:
                     fail("state_missing", 404)
                 revision = stored.get("revision")
@@ -353,14 +453,25 @@ async def consistent_state(db, principal, expected_revision=None):
                     fail("state_invalid", 503)
                 if expected_revision is not None and revision != expected_revision:
                     fail("revision_changed")
-                report_roots = await prepare_in_thread(preflight, owner, stored)
-                adapter = NativeArchiveReads(db, owner, deadline)
-                try:
-                    state = await logical_state(adapter, owner, stored)
-                except HTTPException as exc:
-                    if safe_capacity(exc.detail) is not None:
-                        exc.detail["report_roots"] = report_roots
-                    raise
+                if report_only:
+                    adapter = NativeReportReads(db, owner, deadline)
+                    try:
+                        state = await read_mcp_report_state(adapter, owner)
+                    except HTTPException as exc:
+                        if safe_capacity(exc.detail) is not None and hasattr(adapter, "root_counts"):
+                            exc.detail["report_roots"], exc.detail["copy_roots"] = adapter.root_counts
+                        raise
+                    if state.get("revision") != revision:
+                        fail("revision_changed")
+                else:
+                    counts = await prepare_in_thread(preflight, owner, stored)
+                    adapter = NativeArchiveReads(db, owner, deadline)
+                    try:
+                        state = await logical_state(adapter, owner, stored)
+                    except HTTPException as exc:
+                        if safe_capacity(exc.detail) is not None:
+                            exc.detail["report_roots"], exc.detail["copy_roots"] = counts
+                        raise
                 # Projection/serialization is performed before the final fresh fence.
                 yield state, owner, release
                 await authorize(db, principal, deadline=deadline)

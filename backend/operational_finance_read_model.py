@@ -54,7 +54,7 @@ def configured_identity():
         reads.fail("owner_binding_required", 403)
 
 
-def build_snapshot(state, owner):
+def build_snapshot(state, owner, prepared_movements=None):
     """Reuse the native pure report; never reconcile/refresh its source state."""
     from bson import BSON
     from mezan_mcp.finance_projection import alias, numeric, ENUM_VALUES
@@ -66,10 +66,11 @@ def build_snapshot(state, owner):
 
     if state.get("status") != "active":
         fail("source_not_active")
-    # logical_state already verified the complete history. Reuse the native
-    # report-only view so report() does not duplicate audit/idempotency history.
+    # The native report-only view validates financial inputs and archive
+    # metadata. Historical audit contents are not needed for the balance report.
     result = annotate_report_coverage(report(_report_state(state, owner), provider_balances_sar=True,
-                                            provider_balances_net=True, ad_balances_sar=True))
+                                            provider_balances_net=True, ad_balances_sar=True,
+                                            **({"prepared_movements": prepared_movements} if prepared_movements is not None else {})))
     parties = result.get("parties", [])
     if len(parties) > MAX_PARTIES:
         fail("snapshot_capacity", 503)
@@ -136,6 +137,7 @@ async def claim(db, owner, revision, token, *, collection=COLLECTION, interval=M
             "owner_id": {"$literal": owner}, "build_token": {"$literal": token},
             "lease_until": {"$add": ["$$NOW", LEASE_SECONDS * 1000]},
             "attempted_revision": revision, "update_state": "building",
+            "last_capacity": None,
             "attempted_at": "$$NOW", "last_error_code": None,
             "retry_after": {"$add": ["$$NOW", interval * 1000]},
         }]}, "$$ROOT"]}}], upsert=True, return_document=ReturnDocument.AFTER, projection={"_id": 1, "build_token": 1})
@@ -213,8 +215,11 @@ async def build_once(db):
             return "busy"
     try:
         async def prepare():
-            async with reads.consistent_state(db, identity, revision) as (state, checked_owner, checked_release):
-                snapshot = await prepare_in_thread(build_snapshot, state, checked_owner)
+            async with reads.consistent_state(db, identity, revision, report_only=True) as (state, checked_owner, checked_release):
+                from mezan_mcp.finance_evidence_model import ready_report_inputs
+                prepared = await ready_report_inputs(db, checked_owner, revision, checked_release["release_id"],
+                                                     len(state["movements"]), deadline)
+                snapshot = await prepare_in_thread(build_snapshot, state, checked_owner, prepared)
             return snapshot, checked_release
         (snapshot, checked_release), metrics = await limited_build(prepare)
         # The final source/identity fence completed. A later source revision is
@@ -228,7 +233,7 @@ async def build_once(db):
                 "ready_revision": revision, "producer_release_id": checked_release["release_id"],
                 "producer_source_sha": checked_release["source_git_sha"],
                 "updated_at": "$$NOW", "update_state": "ready", "last_error_code": None,
-                "last_capacity": None, "last_capacity_report_roots": None, "last_report_groups": None,
+                "last_capacity": None, "last_capacity_report_roots": None, "last_capacity_copy_roots": None, "last_report_groups": None,
                 "capacity_diagnosis_release_id": None,
                 "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
             }}, {"$unset": "build_token"}])
@@ -237,6 +242,9 @@ async def build_once(db):
         code = exc.detail.get("code") if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None
         if not isinstance(code, str) or not re.fullmatch(r"finance_mcp_[a-z_]+|operational_audit_archive_invalid", code):
             code = "finance_mcp_snapshot_build_failed"
+        safe_copy = reads.safe_copy_roots(exc.detail) if isinstance(exc, HTTPException) else None
+        groups = ({k: safe_copy.get(k + "_bytes") for k in (*reads.REPORT_SIZE_GROUPS, "other_report_inputs")}
+                  if safe_copy else None)
         deferred = code in {"finance_mcp_resource_pressure", "finance_mcp_resource_budget_unavailable", "finance_mcp_cpu_budget_exceeded"}
         with pymongo.timeout(5):
             await db[COLLECTION].update_one(live_claim(owner, token), [{"$set": {
@@ -244,7 +252,7 @@ async def build_once(db):
                 "failed_at": "$$NOW", "lease_until": "$$NOW",
                 "last_capacity": {"$literal": reads.safe_capacity(exc.detail) if isinstance(exc, HTTPException) else None},
                 "last_capacity_report_roots": {"$literal": reads.safe_report_roots(exc.detail) if isinstance(exc, HTTPException) else None},
-                "last_report_groups": {"$literal": reads.safe_grouped_sizes(exc.detail.get("report_groups"), reads.safe_report_roots(exc.detail)) if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None},
+                "last_capacity_copy_roots": {"$literal": safe_copy}, "last_report_groups": {"$literal": groups},
                 "capacity_diagnosis_release_id": {"$literal": release["release_id"]},
             }}, {"$unset": "build_token"}])
         return "deferred" if deferred else "failed"
@@ -264,6 +272,8 @@ async def run(db):
                     await build_once(db)
             except (Exception, TimeoutError):
                 pass  # Failure detail, if admitted, belongs only to the copy.
+        # The independent inventory copy shares this optional worker loop,
+        # not the financial lease, so expensive builds never overlap here.
         from mezan_mcp import inventory_read
         if inventory_read.enabled():
             try:
@@ -271,13 +281,20 @@ async def run(db):
                     await inventory_read.build_once(db)
             except (Exception, TimeoutError):
                 pass
+        from mezan_mcp import finance_evidence_model
+        if finance_evidence_model.enabled():
+            try:
+                async with asyncio.timeout(25):
+                    await finance_evidence_model.build_once(db, max_slices=finance_evidence_model.MAX_SLICES_PER_CLAIM)
+            except (Exception, TimeoutError):
+                pass
         await asyncio.sleep(POLL_SECONDS)
 
 
 def start(db):
     from background_worker_process import is_worker_process
-    from mezan_mcp import inventory_read
-    if (enabled() or inventory_read.enabled()) and is_worker_process():
+    from mezan_mcp import inventory_read, finance_evidence_model
+    if (enabled() or inventory_read.enabled() or finance_evidence_model.enabled()) and is_worker_process():
         return asyncio.create_task(run(db), name="operational-ready-balances")
     return None
 
@@ -324,7 +341,7 @@ async def read_ready(db, principal, arguments):
         projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
                       "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
                       "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
-                      "last_capacity": 1, "last_capacity_report_roots": 1, "last_report_groups": 1, "capacity_diagnosis_release_id": 1,
+                      "last_capacity": 1, "last_capacity_report_roots": 1, "last_capacity_copy_roots": 1, "last_report_groups": 1, "capacity_diagnosis_release_id": 1,
                       "lease_until": 1, "retry_after": 1,
                       "build_metrics": 1,
                       "snapshot.source_as_of": 1, "snapshot.data_complete": 1,
@@ -372,6 +389,9 @@ async def read_ready(db, principal, arguments):
                   "updated_at": timestamp("updated_at"), "attempted_at": timestamp("attempted_at"),
                   "failed_at": timestamp("failed_at"), "last_error_code": error,
                   "source_as_of": as_of,
+                  "snapshot_complete": current,
+                  "revision_lag": revision - row["ready_revision"] if type(row.get("ready_revision")) is int
+                                  and 0 <= row["ready_revision"] <= revision else None,
                   "data_complete": saved.get("data_complete") is True if current else None,
                   "source_issue_count": saved.get("source_issue_count") if current else None,
                   "release": release, "consistency": "committed_revision_checked_before_and_after",
@@ -385,6 +405,8 @@ async def read_ready(db, principal, arguments):
                                       if diagnostic_current else None)
         result["capacity_report_roots"] = (reads.safe_report_roots({"report_roots": row.get("last_capacity_report_roots")})
                                            if diagnostic_current and result["capacity_failure"] is not None else None)
+        result["capacity_copy_roots"] = (reads.safe_copy_roots({"copy_roots": row.get("last_capacity_copy_roots")})
+                                         if diagnostic_current and result["capacity_failure"] is not None else None)
         result["report_paged_bytes_by_group"] = reads.safe_grouped_sizes(row.get("last_report_groups"), result["capacity_report_roots"])
         result["build_metrics"] = {key: value for key, value in (row.get("build_metrics") or {}).items()
             if key in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}
