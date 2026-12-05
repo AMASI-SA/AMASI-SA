@@ -24,19 +24,21 @@ MAX_BYTES = 32 * 1024 * 1024
 MAX_SECONDS = 15
 MAX_ROWS = 100000
 _busy = False
-NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records", "mezan_finance_balances"})
+NAMES = frozenset({"mezan_finance_manifest", "mezan_finance_records", "mezan_finance_balances", "mezan_inventory_snapshot"})
 
 
 def fail(code, status=409):
     raise HTTPException(status, {"code": "finance_mcp_" + code})
 
 
-def capacity_failure(reason, actual, limit, *, report_roots=None):
+def capacity_failure(reason, actual, limit, *, report_roots=None, report_groups=None):
     # Numeric aggregate diagnostics only. Keep the existing public error code.
     detail = {"code": "finance_mcp_capacity_exceeded",
               "capacity": {"reason": reason, "actual": actual, "limit": limit}}
     if report_roots is not None:
         detail["report_roots"] = report_roots
+    if report_groups is not None:
+        detail["report_groups"] = report_groups
     raise HTTPException(503, detail)
 
 
@@ -66,6 +68,38 @@ def safe_report_roots(detail):
             or any(type(v) is not int or not 0 <= v <= 2**63-1 for v in value.values())):
         return None
     return dict(value)
+
+
+# Only fixed public labels and aggregate sizes may enter a diagnostic.
+# Unknown storage keys are counted together and are never disclosed.
+REPORT_SIZE_GROUPS = {
+    "movements": {"movements"}, "openings": {"openings"},
+    "obligations": {"engine.obligations"}, "facts": {"engine.facts"},
+    "provider_reports": {"engine.provider_reports"}, "provider_fee_inputs": {"engine.provider_fee_inputs"},
+    "provider_valuation": {"engine.provider_sar_basis"},
+    "coverage_and_recovery": {"engine.automatic_source_coverage", "engine.recovery_proof_v1"},
+    "delivery": {"engine.delivery_register", "driver_payment_review_facts"},
+    "diagnostic_issues": {"engine.issues"}, "courier_reports": {"engine.cod_reports"},
+    "customer_activity": {"customer_returns", "customer_collections", "engine.customer_tender_coverage"},
+    "salary_ads": {"engine.salary_days", "engine.ad_days", "engine.ad_balance_sar_basis"},
+    "source_baselines": {"source_baselines"}, "profit": {"engine.profit_snapshot"}, "frozen_snapshot": {"snapshot"},
+}
+
+
+def grouped_sizes(report_fields):
+    totals = {group: sum(report_fields[k]["size"] for k in keys if k in report_fields)
+              for group, keys in REPORT_SIZE_GROUPS.items()}
+    totals["other_report_inputs"] = sum(ref["size"] for ref in report_fields.values()) - sum(totals.values())
+    return totals
+
+
+def safe_grouped_sizes(groups, roots):
+    if (not isinstance(roots, dict) or type(roots.get("paged_root_bytes")) is not int
+            or not isinstance(groups, dict) or set(groups) != set(REPORT_SIZE_GROUPS) | {"other_report_inputs"}
+            or any(type(n) is not int or not 0 <= n <= 2**63-1 for n in groups.values())
+            or sum(groups.values()) != roots["paged_root_bytes"]):
+        return None
+    return dict(groups)
 
 
 def enabled():
@@ -101,6 +135,9 @@ def descriptors(factory):
                  "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 25}},
                 ["section", "expected_revision"]),
     ]
+    from . import inventory_read
+    if inventory_read.enabled():
+        result.append(inventory_read.descriptor(factory))
     for item in result:
         security = [{"type": "oauth2", "scopes": [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), SCOPE]}]
         item["securitySchemes"] = security
@@ -138,6 +175,12 @@ def response(state, owner, release, name, arguments):
 
 async def invoke(db, name, principal, arguments):
     from operational_financial_activity_runtime import prepare_in_thread
+    if name == "mezan_inventory_snapshot":
+        from .inventory_read import read_ready
+        try:
+            return await read_ready(db, principal, arguments)
+        except TimeoutError:
+            fail("read_timeout", 503)
     if name == "mezan_finance_balances":
         from operational_finance_read_model import read_ready
         try:
@@ -281,7 +324,7 @@ def preflight(owner, stored):
         checks.append(("audit_manifest_pages", len(manifest["pages"]), MAX_PAGES))
     for reason, actual, limit in checks:
         if actual > limit:
-            capacity_failure(reason, actual, limit, report_roots=report_roots)
+            capacity_failure(reason, actual, limit, report_roots=report_roots, report_groups=grouped_sizes(report_fields))
     return report_roots
 
 

@@ -349,3 +349,26 @@ async def test_corrupted_diagnostic_is_not_exported(ready, monkeypatch):
     data = payload(await ready.call("balances"))
     assert data["capacity_failure"] is None and data["capacity_report_roots"] is None
     assert "private@" not in json.dumps(data)
+
+@pytest.mark.asyncio
+async def test_capacity_group_sizes_only_on_matching_failure(ready, monkeypatch):
+    from operational_state_pages import prepare, PAGED
+    state = deepcopy(ready.state)
+    state["engine"]["facts"] = {"fixture": "x" * 24000}
+    state["engine"]["synthetic_private_source"] = ["y" * 12000]
+    stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 8000)
+    roots = stored[PAGED]["fields"]
+    await ready.db[reads.STATES].replace_one({"_id": OWNER}, stored)
+    await ready.db[reads.PAGES].insert_many(pages)
+    monkeypatch.setattr(reads, "MAX_BYTES", 16000)
+    assert await model.build_once(ready.db) == "failed"
+    status = payload(await ready.call("balances"))
+    groups = status["report_paged_bytes_by_group"]
+    assert groups["facts"] == roots["engine.facts"]["size"]
+    assert groups["other_report_inputs"] == roots["engine.synthetic_private_source"]["size"]
+    assert sum(groups.values()) == status["capacity_report_roots"]["paged_root_bytes"]
+    assert "synthetic_private_source" not in json.dumps(status)
+    assert reads.safe_grouped_sizes({**groups, "owner": 0}, status["capacity_report_roots"]) is None
+    assert reads.safe_grouped_sizes({**groups, "facts": True}, status["capacity_report_roots"]) is None
+    await ready.db[reads.STATES].update_one({"_id": OWNER}, {"$inc": {"revision": 1}})
+    assert payload(await ready.call("balances"))["report_paged_bytes_by_group"] is None

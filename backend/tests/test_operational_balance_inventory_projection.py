@@ -91,3 +91,120 @@ def test_unknown_cost_and_other_owner_do_not_leak():
   result=await projection(db,'owner');assert all(r['unit_cost'] is None and r['inventory_value'] is None for r in result['items'])
   assert (await projection(db,'other'))['items']==[]
  run(scenario)
+
+
+@pytest.mark.parametrize("extra_rows", [0, 1000])
+def test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_writes(monkeypatch, extra_rows):
+    """Native transaction, real warehouse data and actual MCP page producer.
+
+    The only stubs are the deployment identity and sampled process RSS
+    admission (CI has no production release/cgroup identity).
+    """
+    import json
+    import os
+    import time
+    from decimal import Decimal
+    from mezan_mcp import inventory_read as inventory, finance_read as reads
+    import operational_finance_read_model as budgets
+    from mezan_mcp.finance_projection import alias
+
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_INVENTORY_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", "https://synthetic-mcp.example.test/")
+    monkeypatch.setenv("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read")
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({
+        "schema_version": 1, "issuer": "https://synthetic-mcp.example.test/",
+        "subject": "synthetic-owner", "tenant_id": "owner", "actor_id": "owner", "enabled": True
+    }))
+    release = {"source_git_sha": "a" * 40, "release_id": "rg5-" + "b" * 64,
+               "protocol_version": 5, "verified_identity_available": True}
+    monkeypatch.setattr(reads, "release_identity", lambda: dict(release))
+
+    def rss():
+        with open("/proc/self/statm", encoding="ascii") as stream:
+            return int(stream.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+
+    monkeypatch.setattr(budgets, "resource_sample", rss)
+
+    async def source_snapshot(db):
+        names = sorted(await db.list_collection_names())
+        return {name: await db[name].find().sort("_id", 1).to_list(10000)
+                for name in names if name not in {inventory.COLLECTION, inventory.PAGES}}
+
+    async def scenario(db):
+        await setup(db)
+        # Show the stock copy is independent even if the entire financial
+        # aggregate is absent. No read of logical_state or report is needed.
+        await db[reads.STATES].delete_many({})
+        if extra_rows:
+            loc = await db.warehouse_locations.find_one({"id": "loc", "user_id": "owner"})
+            original_item = loc["occupancy"]["items"][1]
+            original_receipt = await db.mezan_inventory_receipts_v2.find_one({"id": "ready"})
+            items, receipts = [], []
+            for i in range(extra_rows):
+                ref = "synthetic-lot-" + str(i)
+                item = {**deepcopy(original_item), "receipt_id": ref, "quantity": 1}
+                receipt = {**deepcopy(original_receipt), **item, "id": ref,
+                           "source_line_id": "synthetic-line-" + str(i)}
+                receipt.pop("_id", None)
+                items.append(item)
+                receipts.append(receipt)
+            await db.warehouse_locations.update_one({"id": "loc"}, {
+                "$push": {"occupancy.items": {"$each": items}},
+                "$inc": {"occupancy.total_quantity": extra_rows}})
+            await db.mezan_inventory_receipts_v2.insert_many(receipts)
+        # Foreign cost must not contaminate the native owner-scoped valuation.
+        await db.mz2_inventory_cost_states.insert_one({
+            "user_id": "other", "inventory_identity": {"item_type": "product", "product_id": "product"},
+            "authoritative": True, "cost_policy_version": "moving-weighted-average-v1", "average_cost": "999.00"})
+        before = await source_snapshot(db)
+        start, cpu = time.monotonic(), time.process_time()
+        outcome = await inventory.build_once(db)
+        wall_ms = round((time.monotonic()-start)*1000)
+        cpu_ms = round((time.process_time()-cpu)*1000)
+        assert outcome == "updated", await db[inventory.COLLECTION].find_one({"_id": "owner"})
+        principal = budgets.configured_identity()
+        status = await inventory.read_ready(db, principal, {"section": "status"})
+        assert status["observation_complete"] and status["snapshot_complete"]
+        assert status["total_records"] == 2 + extra_rows
+        assert status["financial_revision"] is None and status["source_current"] is None
+        generation = status["snapshot_generation"]
+        offset, items = 0, []
+        while offset is not None:
+            data = await inventory.read_ready(db, principal, {"section": "items",
+                "expected_generation": generation, "offset": offset, "limit": 50})
+            assert len(data["records"]) <= 50
+            items.extend(data["records"])
+            offset = data["next_offset"]
+        assert len({row["row_ref"] for row in items}) == len(items) == 2 + extra_rows
+        assert all(row["product_id_ref"] == alias("owner", "product") for row in items)
+        assert sum(Decimal(row["physical"]) for row in items) == 110 + extra_rows
+        assert sum(Decimal(row["reserved"]) for row in items) == 1
+        assert sum(Decimal(row["available"]) for row in items) == 109 + extra_rows
+        assert all(Decimal(row["unit_cost"]) == Decimal("12.50") for row in items)
+        assert sum(Decimal(row["inventory_value"]) for row in items) == Decimal("12.50")*(110+extra_rows)
+        assert all(row["cost_basis"] == "moving-weighted-average-v1" for row in items)
+        serialized = json.dumps(items, ensure_ascii=False)
+        assert "عبير" not in serialized and "specifications" not in serialized
+        assert "synthetic-lot-" not in serialized
+        assert await source_snapshot(db) == before
+        assert await db[reads.STATES].count_documents({}) == 0
+        print("MCP_NATIVE_STOCK_BENCHMARK", json.dumps({
+            "rows": len(items), "wall_ms": wall_ms, "cpu_ms": cpu_ms,
+            "build_metrics": status["build_metrics"], "native_replica_set": True,
+            "original_collections_unchanged": True}))
+
+    run(scenario)
+
+def test_mcp_inventory_source_byte_limit_preserves_originals(monkeypatch):
+    from fastapi import HTTPException
+    from mezan_mcp import finance_read, inventory_read
+    async def scenario(db):
+        await setup(db)
+        before = await snapshot(db)
+        monkeypatch.setattr(finance_read, "MAX_BYTES", 50)
+        with pytest.raises(HTTPException) as error:
+            await inventory_read.source_projection(db, "owner")
+        assert error.value.detail["code"] == "finance_mcp_inventory_source_capacity"
+        assert await snapshot(db) == before
+    run(scenario)

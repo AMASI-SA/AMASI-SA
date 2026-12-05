@@ -34,7 +34,7 @@ def identity(item,products,resources):
         if not resource or not resource.get('name') or resource.get('kind')=='service' or resource.get('track_inventory') is not True:return None
         return resource,'component',None,resource['id'],None
     keys={str(item.get(k)) for k in ('mezan_product_id','product_id') if item.get(k)}
-    matches=[p for k,p in checked_rows(products.items()) if k in keys]
+    matches = [products[key] for key in keys if key in products]
     if len(matches)!=1:return None
     product=matches[0]
     if not product.get('name'):return None
@@ -45,25 +45,26 @@ def identity(item,products,resources):
 
 class _SnapshotReads:
     """Expose only find: projection cannot mutate through this adapter."""
-    def __init__(self, db, session):
-        self.db, self.session = db, session
+    def __init__(self, db, session, cursor_wrapper=None):
+        self.db, self.session, self.cursor_wrapper = db, session, cursor_wrapper
 
     def __getitem__(self, name):
         if name not in SOURCES | {"mezan_inventory_receipts_v2"}:
             raise ValueError("inventory_projection_source_not_allowed")
-        collection, session = self.db[name], self.session
+        collection, session, wrap = self.db[name], self.session, self.cursor_wrapper
         class ReadCollection:
             def find(self, *args, **kwargs):
-                return collection.find(*args, **kwargs, session=session)
+                cursor = collection.find(*args, **kwargs, session=session)
+                return wrap(cursor) if wrap else cursor
         return ReadCollection()
 
 
-async def projection(db,owner):
+async def projection(db,owner, *, cursor_wrapper=None):
     # One read-only snapshot: receipts, occupancy and reservations must describe
     # the same instant even when consumption or receipt status commits midway.
     async with await db.client.start_session() as session:
         async with session.start_transaction(read_concern=ReadConcern("snapshot")):
-            return await _projection(_SnapshotReads(db,session),owner)
+            return await _projection(_SnapshotReads(db,session,cursor_wrapper),owner)
 
 
 async def _projection(db,owner):
@@ -86,8 +87,30 @@ def _metadata(data):
     return products, resources, warehouses, locations, warnings
 
 
+def _authoritative_costs(cost_states):
+    costs = {}
+    for cost in checked_rows(cost_states):
+        if cost.get("authoritative") is not True or cost.get("cost_policy_version") != POLICY:
+            continue
+        identity = cost.get("inventory_identity") or {}
+        kind = identity.get("item_type")
+        if kind == "stock_component":
+            key = ("component", identity.get("resource_id"), None)
+        elif kind == "product":
+            key = ("product", identity.get("product_id"), identity.get("variant_id") or None)
+        else:
+            continue
+        # A nested identity cannot match a resolved catalog key. Multiple
+        # authoritative states deliberately leave the row without a cost.
+        if any(isinstance(part, (dict, list)) for part in key):
+            continue
+        costs[key] = None if key in costs else number(cost.get("average_cost"))
+    return costs
+
+
 def _project_rows(owner, data, products, resources, warehouses, locations, evidence, warnings):
     preparation_checkpoint()
+    costs = _authoritative_costs(data['mz2_inventory_cost_states'])
     result=[];internal=[]
     for location in checked_rows(locations.values()):
         occupancy=location.get('occupancy') or {};items=occupancy.get('items') or []
@@ -115,13 +138,9 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             record["financially_pending"] = float(q) if financially_pending else 0.0
             from operational_opening_inventory import projected_evidence
             record.update(projected_evidence(location, item, witnesses))
-            matches=[]
-            for cost in checked_rows(data['mz2_inventory_cost_states']):
-                ci=cost.get('inventory_identity') or {}
-                match=(kind=='component' and ci.get('item_type')=='stock_component' and ci.get('resource_id')==resource_id) or (kind=='product' and ci.get('item_type')=='product' and ci.get('product_id')==product_id and (ci.get('variant_id') or None)==variant)
-                if match and cost.get('authoritative') is True and cost.get('cost_policy_version')==POLICY:matches.append(cost)
-            if len(matches)==1 and number(matches[0].get('average_cost')) is not None:
-                unit=number(matches[0]['average_cost'])
+            cost_id = resource_id if kind == "component" else product_id
+            unit = costs.get((kind, cost_id, variant))
+            if unit is not None:
                 with localcontext() as ctx:
                     ctx.prec=60
                     value=format((unit*q).quantize(Decimal('.01')),'f')
