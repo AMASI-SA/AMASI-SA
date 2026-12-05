@@ -4244,6 +4244,8 @@ async def _global_startup() -> None:
     await db.webhook_tokens.create_index("user_id", unique=True)
     await db.webhook_tokens.create_index("token", unique=True)
     await db.unified_orders.create_index([("user_id", 1), ("order_number", 1)], unique=True)
+    from operational_order_source_batches import ensure_order_source_batch_indexes
+    await ensure_order_source_batch_indexes(db)
     # Read only the owner's saved Salla transaction evidence for the scoped orders.
     await db.order_payment_transactions_v2.create_index([("user_id", 1), ("order_number", 1), ("source", 1)])
     await db.unified_orders.create_index([("user_id", 1), ("order_date", -1)])

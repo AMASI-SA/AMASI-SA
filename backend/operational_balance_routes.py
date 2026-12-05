@@ -1490,6 +1490,8 @@ def make_operational_balance_router(db, current_user):
     install_customer_collection_routes(router, db, current_user, scope)
     from operational_workspace_pending import install_pending_command_routes
     install_pending_command_routes(router, db, current_user, scope)
+    from operational_completed_payment_recovery_routes import attach_completed_payment_recovery
+    attach_completed_payment_recovery(router, db, current_user, scope)
     from operational_payment_integrity_routes import attach_payment_integrity_routes
     attach_payment_integrity_routes(router, db, current_user, scope)
     from operational_salla_schedule_health_routes import attach_salla_schedule_diagnostics

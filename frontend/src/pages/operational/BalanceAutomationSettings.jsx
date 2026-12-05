@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import http from '../../lib/api';
 import { calculationTime } from './visibleBalanceFreshness';
 
+import { validPrimaryOrderRowCount } from './visibleOperationalRead';
+
 const path = '/operational-balances/automation';
 const timestamp = value => value === null || calculationTime(value) !== null;
 function checked(value, scope) {
@@ -24,7 +26,7 @@ function AttemptDetails({ trace, error }) {
     && ['complete', 'cancelled', 'failed'].includes(row.outcome) && elapsed(row.duration_ms)) : [];
   const reads = Array.isArray(trace?.primary_orders_reads) ? trace.primary_orders_reads.slice(-12).filter(row =>
     row?.collection === 'unified_orders' && elapsed(row.queue_ms) && elapsed(row.budget_ms)
-    && Number.isInteger(row.rows_retained) && row.rows_retained >= 0 && row.rows_retained <= 20001) : [];
+    && validPrimaryOrderRowCount(row.rows_retained)) : [];
   const code = typeof error === 'string' && /^operational_[a-z_]{1,100}$/.test(error) ? error : null;
   const outcome = { complete: 'اكتملت', cancelled: 'توقفت', failed: 'فشلت' };
   if (!stages.length && !reads.length && !code) return null;

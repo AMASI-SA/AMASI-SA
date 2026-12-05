@@ -9,7 +9,7 @@ import os
 import re
 import uuid
 from pymongo import ReturnDocument
-from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+from salla_binding_authority import verified_merchant_owner
 from .webhook_order_sync import (
     _merchant_values, _order_payload, enforce_verified_webhook_owner,
     sync_order_from_verified_webhook,
@@ -40,6 +40,7 @@ def _claim_filter(item, claim):
 
 
 async def _stage_or_post(db, item):
+    status = "disabled"
     if _prospective_enabled():
         from operational_payment_prospective_capture_writer import post_claimed_full_capture
         outcome = await post_claimed_full_capture(db, item)
@@ -62,35 +63,81 @@ async def _stage_or_post(db, item):
             return "pending"
         if status not in {"disabled", "not_applicable"}:
             raise ValueError("prospective_worker_outcome_invalid")
+    if item["event"].get("event") == "order.updated":
+        # This discovery route never enters the legacy evidence/financial path.
+        return "done" if status == "not_applicable" else "pending"
     from operational_payment_salla_event_capture import stage_verified_payment_update
     return "done" if await stage_verified_payment_update(db, item) else "pending"
 
 
 async def _resolve_user_id(db, merchant):
-    rows = await db.salla_integrations.find(
-        {"store_id": {"$in": _merchant_values(merchant)}},
-        BINDING_FIELDS, max_time_ms=1500,
-    ).limit(3).to_list(3)
-    binding = await select_merchant_binding(db, rows, owner=None)
-    return enforce_verified_webhook_owner(binding["user_id"] if binding else None)
+    owner = await verified_merchant_owner(db, _merchant_values(merchant))
+    return enforce_verified_webhook_owner(owner)
+
+
+def _changed_payment_fields(raw):
+    """Keep only the signed inputs used by the first-capture verifier.
+
+    Unrelated address/item edits, update clocks and attachments are excluded
+    from the durable identity. A changed financial observation gets a new key.
+    The full canonical source will be re-read before any monetary write.
+    """
+    money = {"amount": None, "currency": None}
+    method = {"slug": None, "code": None}
+    stamp = {"date": None, "timezone": None}
+    shape = {"id": None, "reference_id": None, "order_number": None, "created_at": stamp,
+             "date": stamp, "order_date": stamp, "is_pending_payment": None,
+             "status": {"slug": None, "name": None}, "payment_method": method,
+             "amounts": {"total": money}, "total": money, "refunded_amount": money,
+             "payment": {"method": method, "status": None, "paid_amount": money,
+                         "paid_at": stamp, "reference": None, "transaction_reference": None,
+                         "refunded_amount": money, "plan_id": None},
+             "payment_methods": [{"payment_method": method, "currency": None, "amount": money,
+                                  "transaction_reference": None, "plan_id": None}],
+             "payment_actions": {
+                 "remaining_action": {"paid_amount": money, "remaining_amount": money,
+                                      "has_remaining_amount": None},
+                 "refund_action": {"paid_amount": money, "refund_amount": money,
+                                   "refunded_transactions": []}}}
+
+    def narrow(value, spec):
+        if isinstance(value, dict):
+            if not isinstance(spec, dict):
+                raise ValueError("operational_updated_payment_shape_invalid")
+            return {k: narrow(value[k], allowed) for k, allowed in spec.items() if k in value}
+        if isinstance(value, list):
+            if not isinstance(spec, list) or (value and not spec):
+                raise ValueError("operational_updated_payment_shape_invalid")
+            return [narrow(v, spec[0]) for v in value]
+        return value
+
+    return narrow(raw, shape)
 
 
 async def enqueue_verified_payment(db, event):
-    if event.get("event") not in {"order.created", "order.payment.updated"}:
+    if event.get("event") not in {"order.created", "order.payment.updated", "order.updated"}:
         return None
     merchant = str(event.get("merchant") or "").strip()
     if not merchant or is_attribution_pilot_store(merchant):
         return None
-    owner = await _resolve_user_id(db, merchant)
     payload = _order_payload(event)
-    if not owner or not payload.get("reference_id") or not payload.get("id"):
+    if event["event"] == "order.updated":
+        from operational_payment_prospective_capture_writer import eligible_order_update_notice
+        if not eligible_order_update_notice(payload, datetime.now(timezone.utc)):
+            return None
+        payload = _changed_payment_fields(payload)
+    owner = await _resolve_user_id(db, merchant)
+    number = payload.get("reference_id") or payload.get("order_number")
+    if (not owner or not number or not payload.get("id")
+            or any(str(payload[k]) != str(number) for k in ("reference_id", "order_number")
+                   if payload.get(k) is not None)):
         return None
     # Only the verified order payload needed for replay, no headers or secrets.
     safe_event = {"event": event["event"], "merchant": merchant, "data": deepcopy(payload)}
     key = hashlib.sha256(json.dumps(safe_event, sort_keys=True, default=str).encode()).hexdigest()
     now = datetime.now(timezone.utc)
     await db[COLLECTION].update_one({"_id": key}, {"$setOnInsert": {
-        "user_id": owner, "merchant_id": merchant, "order_number": str(payload["reference_id"]),
+        "user_id": owner, "merchant_id": merchant, "order_number": str(number),
         "event": safe_event, "state": "pending", "attempts": 0,
         "next_attempt_at": now, "created_at": now, "lease_until": now,
     }}, upsert=True)
@@ -104,7 +151,7 @@ async def _apply(db, item):
     # handler has persisted (or classified stale) its snapshot. Do not replay
     # that full sync from the evidence worker: it may re-run fulfillment and
     # create unnecessary work. The proof stage itself is idempotent.
-    if item["event"].get("event") == "order.created":
+    if item["event"].get("event") in {"order.created", "order.updated"}:
         return await _stage_or_post(db, item)
     result = await sync_order_from_verified_webhook(db, item["event"])
     if result.get("synced") or result.get("reason") == "stale_salla_snapshot":
@@ -115,15 +162,32 @@ async def _apply(db, item):
     return "pending"
 
 
+async def claim_due_payment(db, claim_time, *, scope=None, request_id=None):
+    """Both worker and owner must acquire the same due, unleased real inbox job."""
+    claim = uuid.uuid4().hex
+    query = {"state": "pending", PROSPECTIVE_MARKER: {"$exists": False},
+             "next_attempt_at": {"$lte": claim_time}, "lease_until": {"$lte": claim_time}}
+    fields = {"claim": claim, "lease_until": claim_time + timedelta(seconds=60)}
+    if scope is not None:
+        query = {"$and": [query, scope, {"manual_payment_check.request_id": {"$ne": request_id}}]}
+        fields["manual_payment_check"] = {"request_id": request_id, "claim": claim, "checked_at": claim_time}
+    return await db[COLLECTION].find_one_and_update(query,
+        {"$set": fields, "$inc": {"attempts": 1}}, sort=[("next_attempt_at", 1)],
+        return_document=ReturnDocument.AFTER)
+
+
+def retry_fields(item, finished_at, state):
+    values = {"state": state, "lease_until": finished_at, "last_attempt_at": finished_at,
+              "next_attempt_at": finished_at + timedelta(seconds=min(300, 5 * 2 ** min(item["attempts"], 6)))}
+    if state == "done":
+        values["completed_at"] = finished_at
+    return values
+
+
 async def run_once(db, *, now=None, limit=10):
     for _ in range(limit):
         claim_time = now or datetime.now(timezone.utc)
-        claim = uuid.uuid4().hex
-        item = await db[COLLECTION].find_one_and_update({"state": "pending",
-            PROSPECTIVE_MARKER: {"$exists": False},
-            "next_attempt_at": {"$lte": claim_time}, "lease_until": {"$lte": claim_time}},
-            {"$set": {"claim": claim, "lease_until": claim_time + timedelta(seconds=60)},
-             "$inc": {"attempts": 1}}, sort=[("next_attempt_at", 1)], return_document=ReturnDocument.AFTER)
+        item = await claim_due_payment(db, claim_time)
         if not item:
             return
         try:
@@ -136,11 +200,8 @@ async def run_once(db, *, now=None, limit=10):
             log.warning("payment_update_inbox.retry_required")
             state = "pending"
         finished_at = now or datetime.now(timezone.utc)
-        values = {"state": state, "lease_until": finished_at, "last_attempt_at": finished_at,
-                  "next_attempt_at": finished_at + timedelta(seconds=min(300, 5 * 2 ** min(item["attempts"], 6)))}
-        if state == "done":
-            values["completed_at"] = finished_at
-        await db[COLLECTION].update_one(_claim_filter(item, claim), {"$set": values})
+        await db[COLLECTION].update_one(_claim_filter(item, item["claim"]),
+            {"$set": retry_fields(item, finished_at, state)})
 
 
 async def start_worker(db):

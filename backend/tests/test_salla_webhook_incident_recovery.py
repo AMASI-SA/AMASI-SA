@@ -66,7 +66,16 @@ def apply_request(preview):
 
 async def seed_binding(db):
     await db.salla_integrations.insert_one({"store_id": recovery.MERCHANT_ID,
-        "user_id": USER["id"], "updated_at": CREATED})
+        "user_id": USER["id"], "updated_at": CREATED, "created_at": CREATED,
+        "status": "connected", "install_mode": "easy_mode"})
+
+
+async def seed_proven_predecessor(db):
+    await db.users.insert_one({"email": "owner@example.test", **USER})
+    return await db.salla_integrations.insert_one({
+        "user_id": "historical-owner", "store_id": int(recovery.MERCHANT_ID),
+        "status": "needs_reauth", "install_mode": "easy_mode",
+        "updated_at": CREATED - timedelta(days=2), "expires_at": CREATED - timedelta(days=1)})
 
 
 @pytest.mark.parametrize("value,expected", [
@@ -185,35 +194,33 @@ class PlanningTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(before, await self.db[inbox.COLLECTION].find({}).to_list(None))
         self.assertNotIn("payload_ciphertext", json.dumps(metadata))
 
-    async def test_unique_canonical_owner_with_older_bindings_can_read_without_writes(self):
-        await self.db.salla_integrations.update_one({"user_id": USER["id"]}, {"$set": {
-            "status": "not_connected", "access_token_enc": b"synthetic-opaque-token"}})
-        await self.db.salla_integrations.insert_many([
-            {"store_id": int(recovery.MERCHANT_ID), "user_id": "older-owner",
-             "status": "connected", "updated_at": CREATED - timedelta(seconds=1)},
-            {"store_id": recovery.MERCHANT_ID, "user_id": USER["id"],
-             "updated_at": CREATED - timedelta(seconds=2)},
-        ])
+    async def test_proven_expired_predecessor_matches_worker_and_cannot_authorize_former_owner(self):
+        await seed_proven_predecessor(self.db)
         before = await self.db.salla_integrations.find({}).sort("_id").to_list(None)
-        self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), USER["id"])
-        self.assertEqual((await self.svc.config(USER))["queue"]["counts"]["quarantined"], 2)
-        self.assertEqual((await self.svc.dry_run(USER, REQUEST))["summary"]["selected_count"], 2)
-        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
-            await self.svc.dry_run({"id": "older-owner", "role": "owner"}, REQUEST)
+        with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "owner@example.test"}):
+            self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), USER["id"])
+            self.assertEqual((await self.svc.config(USER))["queue"]["counts"]["quarantined"], 2)
+            self.assertEqual((await self.svc.dry_run(USER, REQUEST))["summary"]["selected_count"], 2)
+            with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+                await self.svc.dry_run({"id": "historical-owner", "role": "owner"}, REQUEST)
+        with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "unrelated@example.test"}):
+            self.assertIsNone(await _resolve_user_id(self.db, recovery.MERCHANT_ID))
+            with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
+                await self.svc.dry_run(USER, REQUEST)
         self.assertEqual(before, await self.db.salla_integrations.find({}).sort("_id").to_list(None))
         self.assertEqual(await self.db[inbox.LEASES_COLLECTION].count_documents({}), 0)
 
-    async def test_legacy_scalar_history_uses_bson_order_without_parsing_text_dates(self):
-        for history in ({}, {"updated_at": None}, {"updated_at": "2099-01-01T00:00:00Z"}):
-            with self.subTest(history=history):
-                inserted = await self.db.salla_integrations.insert_one({
-                    "store_id": int(recovery.MERCHANT_ID), "user_id": "legacy-owner", **history})
-                before = await self.db.salla_integrations.find({}).sort("_id").to_list(None)
-                self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), USER["id"])
-                self.assertEqual((await self.svc.dry_run(USER, REQUEST))["summary"]["selected_count"], 2)
-                self.assertTrue((await self.svc.config(USER))["runtime_validated"])
-                self.assertEqual(before, await self.db.salla_integrations.find({}).sort("_id").to_list(None))
-                await self.db.salla_integrations.delete_one({"_id": inserted.inserted_id})
+    async def test_inactive_or_missing_connected_status_refuses_maintenance(self):
+        for change in ({"$set": {"status": "not_connected"}},
+                       {"$set": {"status": "needs_reauth"}},
+                       {"$unset": {"status": ""}}):
+            with self.subTest(change=change):
+                await self.db.salla_integrations.update_one({"user_id": USER["id"]}, change)
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+                    await self.svc.config(USER)
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+                    await self.svc.dry_run(USER, REQUEST)
+        self.assertEqual(await self.db[inbox.LEASES_COLLECTION].count_documents({}), 0)
 
     async def test_singleton_legacy_rank_retains_exact_owner_behavior(self):
         for change in ({"$unset": {"updated_at": ""}},
@@ -231,11 +238,11 @@ class PlanningTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(owner=owner):
                 inserted = await self.db.salla_integrations.insert_one({
                     "store_id": int(recovery.MERCHANT_ID), "user_id": owner, "updated_at": NOW})
-                self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), owner or None)
+                self.assertIsNone(await _resolve_user_id(self.db, recovery.MERCHANT_ID))
                 before = await self.db.salla_integrations.find({}).sort("_id").to_list(None)
-                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
                     await self.svc.config(USER)
-                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
                     await self.svc.dry_run(USER, REQUEST)
                 self.assertEqual(before, await self.db.salla_integrations.find({}).sort("_id").to_list(None))
                 await self.db.salla_integrations.delete_one({"_id": inserted.inserted_id})
@@ -272,15 +279,15 @@ class PlanningTests(unittest.IsolatedAsyncioTestCase):
                     await self.svc.dry_run(USER, REQUEST)
                 await self.db.salla_integrations.delete_one({"_id": inserted.inserted_id})
 
-    async def test_naive_mongo_datetime_codec_preserves_canonical_ranking(self):
+    async def test_naive_mongo_datetime_codec_does_not_authorize_by_recency(self):
         client = AsyncMongoMockClient(tz_aware=False)
         db = client.test_naive_binding_ranks
         await seed_binding(db)
         await db.salla_integrations.insert_one({"store_id": int(recovery.MERCHANT_ID),
             "user_id": "older-owner", "updated_at": CREATED - timedelta(seconds=1)})
-        selected = await recovery._binding(db, USER["id"])
-        self.assertIsNone(selected["updated_at"].tzinfo)
-        self.assertEqual(selected["user_id"], await _resolve_user_id(db, recovery.MERCHANT_ID))
+        self.assertIsNone(await _resolve_user_id(db, recovery.MERCHANT_ID))
+        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
+            await recovery._binding(db, USER["id"])
 
     async def test_large_ciphertext_batch_is_bounded_without_decryption_or_writes(self):
         before = await self.db[inbox.COLLECTION].find({}).to_list(None)
@@ -450,12 +457,10 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.db[inbox.LEASES_COLLECTION].count_documents({}), 0)
 
     async def test_batch_commit_preserves_identity_payload_history_and_grants_once(self):
-        await self.db.salla_integrations.insert_many([
-            {"store_id": int(recovery.MERCHANT_ID), "user_id": "historical-owner",
-             "updated_at": CREATED - timedelta(days=1), "access_token_enc": b"synthetic-old-token"},
-            {"store_id": recovery.MERCHANT_ID, "user_id": "legacy-owner",
-             "updated_at": "2099-01-01T00:00:00Z"},
-        ])
+        await seed_proven_predecessor(self.db)
+        owner_environment = patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "owner@example.test"})
+        owner_environment.start()
+        self.addCleanup(owner_environment.stop)
         preview = await self.seeded_plan()
         before = {row["_id"]: row async for row in self.db[inbox.COLLECTION].find({})}
         old_binding = await self.db.salla_integrations.find_one({"user_id": USER["id"]})
@@ -491,7 +496,7 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
         empty = await self.svc.dry_run(USER, REQUEST)
         self.assertEqual(empty["summary"]["eligible_total"], 0)
 
-    async def test_real_mongo_legacy_scalar_history_matches_canonical_owner_without_writes(self):
+    async def test_real_mongo_unproven_legacy_history_refuses_without_writes(self):
         await self.db[inbox.COLLECTION].insert_one(document())
         for history in ({}, {"updated_at": None}, {"updated_at": "2099-01-01T00:00:00Z"},
                         {"updated_at": CREATED - timedelta(milliseconds=1)}):
@@ -499,9 +504,11 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
                 inserted = await self.db.salla_integrations.insert_one({
                     "store_id": int(recovery.MERCHANT_ID), "user_id": "historical-owner", **history})
                 before = await self.db.salla_integrations.find({}).sort("_id").to_list(None)
-                self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), USER["id"])
-                self.assertEqual((await self.svc.dry_run(USER, REQUEST))["summary"]["selected_count"], 1)
-                self.assertEqual((await self.svc.config(USER))["queue"]["counts"]["quarantined"], 1)
+                self.assertIsNone(await _resolve_user_id(self.db, recovery.MERCHANT_ID))
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
+                    await self.svc.dry_run(USER, REQUEST)
+                with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
+                    await self.svc.config(USER)
                 self.assertEqual(before, await self.db.salla_integrations.find({}).sort("_id").to_list(None))
                 self.assertEqual(await self.db[inbox.LEASES_COLLECTION].count_documents({}), 0)
                 await self.assert_no_grants()
@@ -613,6 +620,17 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
             await self.svc.apply(USER, apply_request(preview))
         await self.assert_no_grants()
 
+    async def test_revoked_binding_after_preview_refuses_before_lease_or_grant(self):
+        preview = await self.seeded_plan()
+        await self.other_db.salla_integrations.update_one({"user_id": USER["id"]},
+            {"$set": {"status": "not_connected"}})
+        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+            await self.svc.apply(USER, apply_request(preview))
+        self.assertEqual(await self.db[inbox.LEASES_COLLECTION].count_documents({}), 0)
+        await self.assert_no_grants()
+        current = await self.db.salla_integrations.find_one({"user_id": USER["id"]})
+        self.assertNotIn(recovery.BINDING_FENCE, current)
+
     async def test_concurrent_same_document_rebind_conflicts_and_rolls_back_grants(self):
         preview = await self.seeded_plan()
         other = self.other_db
@@ -633,7 +651,7 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(binding["user_id"], "new-owner")
         self.assertNotIn(recovery.BINDING_FENCE, binding)
 
-    async def test_newer_binding_committed_during_snapshot_is_seen_by_fresh_final_check(self):
+    async def test_competing_binding_committed_during_snapshot_is_seen_by_fresh_final_check(self):
         preview = await self.seeded_plan()
         other = self.other_db
         class NewBindingRecovery(recovery.IncidentRecovery):
@@ -644,16 +662,17 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
                         "user_id": "new-owner", "updated_at": NOW})
                 return result
         racing = NewBindingRecovery(self.db, clock=lambda: NOW, runtime_reader=lambda: RUNTIME.copy())
-        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
             await racing.apply(USER, apply_request(preview))
         await self.assert_no_grants()
         old_binding = await self.db.salla_integrations.find_one({"user_id": USER["id"]})
         self.assertNotIn(recovery.BINDING_FENCE, old_binding)
 
-    async def test_historical_binding_updated_to_new_winner_aborts_snapshot_grants(self):
-        historical = await self.db.salla_integrations.insert_one({
-            "store_id": int(recovery.MERCHANT_ID), "user_id": "historical-owner",
-            "updated_at": CREATED - timedelta(days=1)})
+    async def test_predecessor_reactivation_aborts_snapshot_grants(self):
+        historical = await seed_proven_predecessor(self.db)
+        owner_environment = patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "owner@example.test"})
+        owner_environment.start()
+        self.addCleanup(owner_environment.stop)
         preview = await self.seeded_plan()
         other = self.other_db
         class HistoricalWinnerRecovery(recovery.IncidentRecovery):
@@ -661,13 +680,13 @@ class IncidentRecoveryMongoTests(unittest.IsolatedAsyncioTestCase):
                 result = await super()._make_plan(*args, **kwargs)
                 if kwargs.get("session") is not None:
                     await other.salla_integrations.update_one({"_id": historical.inserted_id},
-                        {"$set": {"updated_at": NOW}})
+                        {"$set": {"updated_at": NOW, "status": "connected"}})
                 return result
         racing = HistoricalWinnerRecovery(self.db, clock=lambda: NOW, runtime_reader=lambda: RUNTIME.copy())
-        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_owner_mismatch"):
+        with self.assertRaisesRegex(recovery.RecoveryError, "merchant_binding_ambiguous"):
             await racing.apply(USER, apply_request(preview))
         await self.assert_no_grants()
-        self.assertEqual(await _resolve_user_id(self.db, recovery.MERCHANT_ID), "historical-owner")
+        self.assertIsNone(await _resolve_user_id(self.db, recovery.MERCHANT_ID))
         current = await self.db.salla_integrations.find_one({"user_id": USER["id"]})
         self.assertNotIn(recovery.BINDING_FENCE, current)
 

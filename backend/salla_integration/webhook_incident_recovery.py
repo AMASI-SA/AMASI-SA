@@ -25,6 +25,8 @@ from pymongo.errors import PyMongoError
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
 
+from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+
 from . import webhook_inbox as inbox
 
 
@@ -143,28 +145,18 @@ def _owner(user: Any) -> str:
 
 
 async def _binding(db: Any, owner: str, *, session=None) -> dict:
+    # Use the same merchant-first authority as verified ingress without
+    # filtering by the requesting owner, status or recency. Three rows already
+    # disprove the only supported duplicate case (a proven expired predecessor).
+    options = {"session": session} if session is not None else {}
     candidates = await db.salla_integrations.find(
-        {"store_id": {"$in": [MERCHANT_ID, int(MERCHANT_ID)]}},
-        {"user_id": 1, "updated_at": 1},
-        session=session,
-    ).sort("updated_at", -1).limit(2).to_list(length=2)
-    if len(candidates) > 1:
-        # Match the canonical resolver's unfiltered ordering. Historical rows
-        # do not obscure a unique newest Date, but a tie cannot choose an owner.
-        newest, runner = (row.get("updated_at") for row in candidates)
-        if not isinstance(newest, datetime):
-            raise RecoveryError("merchant_binding_ambiguous")
-        if isinstance(runner, datetime):
-            newest = newest.replace(tzinfo=newest.tzinfo or timezone.utc)
-            runner = runner.replace(tzinfo=runner.tzinfo or timezone.utc)
-            if newest <= runner:
-                raise RecoveryError("merchant_binding_ambiguous")
-        elif runner is not None and type(runner) is not str:
-            raise RecoveryError("merchant_binding_ambiguous")
-        # Mongo sorts scalar String and null/missing below Date. Do not parse
-        # legacy text dates, filter by caller/status, or infer an array sort key.
-    current = candidates[0] if candidates else None
-    if not current or current.get("user_id") != owner:
+        {"store_id": {"$in": [MERCHANT_ID, int(MERCHANT_ID)]}}, BINDING_FIELDS,
+        max_time_ms=1500, **options,
+    ).limit(3).to_list(3)
+    current = await select_merchant_binding(db, candidates, owner=None, **options)
+    if current is None and len(candidates) > 1:
+        raise RecoveryError("merchant_binding_ambiguous")
+    if not current or current.get("user_id") != owner or current.get("status") != "connected":
         raise RecoveryError("merchant_owner_mismatch", 403)
     return current
 
@@ -327,14 +319,14 @@ class IncidentRecovery:
         if current["_id"] != binding_id:
             raise RecoveryError("merchant_owner_mismatch", 403)
         changed = await self.db.salla_integrations.update_one(
-            {"_id": binding_id, "user_id": owner,
+            {"_id": binding_id, "user_id": owner, "status": "connected",
              "store_id": {"$in": [MERCHANT_ID, int(MERCHANT_ID)]}},
             {"$inc": {BINDING_FENCE: 1}}, session=session,
         )
         if changed.matched_count != 1:
             raise RecoveryError("merchant_owner_mismatch", 403)
-        # This dedicated field must not alter updated_at, whose ordering decides
-        # the current owner. A same-document transfer now conflicts/serializes.
+        # Do not alter the business timestamps. A same-document transfer or
+        # disconnection conflicts with this write.
 
     async def apply(self, user: dict, request: dict) -> dict:
         owner, runtime = self._context(user)
@@ -390,10 +382,9 @@ class IncidentRecovery:
                             raise RecoveryError("recovery_disabled")
                         if self.runtime_reader() != runtime:
                             raise RecoveryError("runtime_changed")
-                        # Also observe a different newly winning binding outside
-                        # the transaction snapshot. Canonical binding writers do
-                        # not share a merchant mutex: inserting or promoting a
-                        # different document after this check cannot be excluded.
+                        # Also observe a new conflict or invalidated predecessor
+                        # outside the transaction snapshot. A different document
+                        # can still change after this check.
                         # The worker still revalidates ownership before dispatch.
                         fresh_binding = await _binding(self.db, owner)
                         if fresh_binding["_id"] != binding["_id"]:

@@ -221,6 +221,20 @@ async def test_observation_cannot_prune_overflow_or_foreign_evidence(violation):
     assert 'SYNTHETIC-FOREIGN' not in json.dumps(raised.value.detail)
 
 
+def test_paged_order_counts_survive_visible_and_persisted_failure_traces():
+    from operational_refresh_failure_trace import safe_failure_trace
+    context = demand.DemandRefreshContext(Request(), DB(), 'owner', 'owner', allowed)
+    observation = {**sample_observation(), 'rows_retained': 20331, 'last_checkpoint_rows': 20224}
+    context.record_primary_orders_read(observation)
+    visible = context.primary_read_details()
+    assert visible['primary_orders_reads'] == [observation]
+    assert safe_failure_trace(visible)['primary_orders_reads'] == [observation]
+    assert safe_failure_trace({'primary_orders_reads': [
+        {**observation, 'rows_retained': 1_000_001},
+        {**observation, 'last_checkpoint_rows': 20332},
+    ]})['primary_orders_reads'] == []
+
+
 def test_primary_read_records_are_fixed_schema_bounded_and_request_local():
     first = demand.DemandRefreshContext(Request(), DB(), 'PRIVATE-OWNER', 'PRIVATE-ACTOR', allowed)
     other = demand.DemandRefreshContext(Request(), DB(), 'OTHER-OWNER', 'OTHER-ACTOR', allowed)
@@ -232,7 +246,7 @@ def test_primary_read_records_are_fixed_schema_bounded_and_request_local():
     assert all(set(record) == set(sample_observation()) for record in records)
     assert 'PRIVATE' not in json.dumps(records) and other.primary_read_details() == {}
     for key, invalid in [('budget_ms', float('nan')), ('read_elapsed_ms', float('inf')),
-                         ('queue_ms', True), ('close_ms', -1), ('rows_retained', 20002),
+                         ('queue_ms', True), ('close_ms', -1), ('rows_retained', 1_000_001),
                          ('rows_retained', '1'), ('collection', 'PRIVATE-COLLECTION'),
                          ('cursor_kind', 'PRIVATE'), ('outcome', 'PRIVATE')]:
         first.record_primary_orders_read({**sample_observation(), key: invalid})

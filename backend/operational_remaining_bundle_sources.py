@@ -294,8 +294,13 @@ async def load_remaining_bundles(db, owner, raw_orders, as_of, *, preparation_pi
     # Observe pure normalization separately from authoritative DB reads.
     # The same source cohort, full history and proofs are still processed.
     with refresh_stage("bundle_order_normalization"):
-        orders = (_normalized_orders(raw_orders, _copy_item_read_view) if _read_only_items
-                  else normalized_orders(raw_orders))
+        from operational_order_read_pages import BundleOrders, RawOrders
+        if isinstance(raw_orders, RawOrders):
+            orders = BundleOrders(raw_orders, lambda raw: _normalized_orders(
+                [raw], _copy_item_read_view if _read_only_items else deepcopy)[0])
+        else:
+            orders = (_normalized_orders(raw_orders, _copy_item_read_view) if _read_only_items
+                      else normalized_orders(raw_orders))
     if not orders:
         return {}
     with refresh_stage("bundle_cost_authority"):
@@ -303,11 +308,14 @@ async def load_remaining_bundles(db, owner, raw_orders, as_of, *, preparation_pi
             include_frozen_metadata=True, parallel_reads=True)
     selected, result = {}, {}
     for order in orders:
-        for item in order['items']:
+        for item_ix, item in enumerate(order['items']):
             key = (order['order_number'], line_id(item))
             record = authority['lines'].get(key) or {}
             if record.get('bundle_snapshot') or item['product_id'] in authority['composite_products']:
-                selected[key] = (order, item, record)
+                # Keep only its position for paged input. Holding the order parent
+                # here would retain all items for every historical bundle sale.
+                selected[key] = ((None, item_ix, record) if isinstance(orders, BundleOrders)
+                                 else (order, item, record))
     if not selected:
         return result
     if preparation_pieces is None:
@@ -387,9 +395,15 @@ async def load_remaining_bundles(db, owner, raw_orders, as_of, *, preparation_pi
     # fully in scope. Only the final unused cost expansion may be omitted for
     # the financial refresh; full-history exposure keeps the default behavior.
     preperiod = _preperiod_cost_orders(raw_orders, cost_started_at) if cost_started_at is not None else set()
+    last_order = None
     for key, (order, item, record) in selected.items():
         if key[0] in preperiod:
             continue
+        if isinstance(orders, BundleOrders):
+            if last_order is None or last_order['order_number'] != key[0]:
+                last_order = orders.batch([key[0]])[key[0]]
+            order = last_order
+            item = order['items'][item]
         problems, normalized = [], []
         result[key] = {'items': normalized, 'issues': problems, 'complete': False}
         native = units.get(key)
