@@ -339,6 +339,96 @@ class LatestCacheTests(IsolatedAsyncioTestCase):
                             latest_snapshot_key("other-owner", DAY))
 
 
+class SavedExecutiveProjectionTests(IsolatedAsyncioTestCase):
+    def fixture(self, *, filters=None):
+        from whatsapp_dashboard_projection import JOBS, CACHE, EXECUTIVE_PATH
+        scope = {"from_date": DAY, "to_date": DAY}
+        if filters is not None:
+            scope.update(filters)
+        spec = {
+            "family": "dashboard_card", "owner_id": "fixture-owner",
+            "actor_id": "fixture-owner", "client_kind": "web",
+            "permission_fingerprint": "synthetic-permission",
+            "projection_version": "dashboard-card-v1",
+            "resource": "executive", "currency": "SAR",
+            "period": [DAY, DAY], "filters": scope,
+            "request": {"path": EXECUTIVE_PATH, "method": "GET", "query": scope},
+            "source_revision": {"known_binding": "synthetic-binding",
+                                "freshness": "dated_display"},
+            "cache_seconds": 60,
+        }
+        key = hashlib.sha256(json.dumps(["demand-read-v1", spec],
+            sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            allow_nan=False).encode("utf-8")).hexdigest()
+        generation = "c"*32
+        header = report()
+        header["totals"]["accounting_currency"] = "SAR"
+        header.update(dashboard_source="mezan_v2", source_only=True,
+                      accounting_write_reached=False, qoyod_write_reached=False)
+        row = {"_id": key, "generation": generation, "owner_id": "fixture-owner",
+               "actor_id": "fixture-owner", "family": "dashboard_card",
+               "status": "ready", "spec": spec, "paged": False,
+               "code_version": "demand-read-v1", "generated_at": STAMP,
+               "header": header}
+        jobs = Mock()
+        jobs.find_one = AsyncMock(return_value=row)
+        cache = Mock()
+        cache.update_one = AsyncMock()
+        return {JOBS: jobs, CACHE: cache}, row, jobs, cache, key, generation
+
+    async def test_exact_saved_owner_daily_report_projects_to_derived_cache(self):
+        from whatsapp_dashboard_projection import publish_saved_executive
+        db, row, jobs, cache, key, generation = self.fixture()
+        state = await publish_saved_executive(db, owner_id="fixture-owner",
+            key=key, generation=generation, now=STAMP + timedelta(minutes=40))
+        self.assertEqual(state, "partial")  # old report + unknown ad timestamp
+        jobs.find_one.assert_awaited_once()
+        query, projection = jobs.find_one.await_args.args
+        self.assertEqual(query["_id"], key)
+        self.assertEqual(query["generation"], generation)
+        self.assertEqual(query["owner_id"], "fixture-owner")
+        self.assertEqual(query["status"], "ready")
+        self.assertNotIn("header", projection)
+        self.assertNotIn("header.recent_orders", projection)
+        cache.update_one.assert_awaited_once()
+        cache_query, pipeline = cache.update_one.await_args.args
+        self.assertEqual(cache_query, {"_id": latest_snapshot_key("fixture-owner", DAY)})
+        value = pipeline[0]["$set"]["snapshot"]["$cond"][1]["$literal"]
+        self.assertEqual(value["profit_before_operating_sar"], "300.00")
+        self.assertEqual(value["source_revision"], generation)
+        self.assertEqual(value["ads_freshness"], "unknown")
+        self.assertNotIn("synthetic-private", json.dumps(value))
+
+    async def test_filtered_foreign_or_unfinished_saved_card_never_writes(self):
+        from whatsapp_dashboard_projection import publish_saved_executive
+        for mode in ("filtered", "foreign", "running", "superseded", "wrong_source", "wrong_key"):
+            db, row, jobs, cache, key, generation = self.fixture(
+                filters={"payment_methods": "salla"} if mode == "filtered" else None)
+            if mode == "foreign":
+                row["owner_id"] = "other-owner"
+            elif mode == "running":
+                row["status"] = "running"
+            elif mode == "superseded":
+                row["generation"] = "d"*32
+            elif mode == "wrong_source":
+                row["header"]["source_only"] = False
+            elif mode == "wrong_key":
+                row["spec"]["cache_seconds"] = 120
+            with self.subTest(mode=mode), self.assertRaises(SnapshotError):
+                await publish_saved_executive(db, owner_id="fixture-owner",
+                    key=key, generation=generation, now=STAMP)
+            cache.update_one.assert_not_awaited()
+
+    async def test_missing_saved_report_never_requests_recomputation(self):
+        from whatsapp_dashboard_projection import publish_saved_executive
+        db, row, jobs, cache, key, generation = self.fixture()
+        jobs.find_one.return_value = None
+        self.assertEqual(await publish_saved_executive(db, owner_id="fixture-owner",
+            key=key, generation=generation, now=STAMP), "unavailable")
+        jobs.find_one.assert_awaited_once()
+        cache.update_one.assert_not_awaited()
+
+
 class SignedCommercialServiceTests(IsolatedAsyncioTestCase):
     def service(self, *, value=None, nonce_ok=True):
         collection = Mock()
