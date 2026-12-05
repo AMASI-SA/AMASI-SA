@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-actual-Emergent-adapter-passed-no-own-lease-yet",
-  "updated_at": "2026-12-05T22:54:45.214737+00:00",
+  "state": "combined-own-v5-lease-prepared-no-publication-yet",
+  "updated_at": "2026-12-05T22:56:11.288075+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -88,9 +88,9 @@
     "Post-deploy WhatsApp read-only availability and disabled financial execution",
     "Final GitHub receipts and recovery handoff"
   ],
-  "release_state": "Combined exact Production source M9a8686c5 and actual configured /app/frontend yarn build succeeded with exact NEW A04440f3/runtimef0d85d/proof7c75. No own combined lease or publication yet. Previous #2324 runtime remains the deployed baseline.",
+  "release_state": "Own v5 lease active for exact M9a8686c5 / SourceA04440f3 / runtimef0d85d; prepared22:55:33UTC after successful actual adapter. No combined publication yet. Never clear this or another lease implicitly.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Review merge-head automatic checks for any fresh failures. Exact-B full CI and actual /app adapter have passed. Then run reviewed private helper prepare 9a8686c5aa59d5e336cca08554f1f4bf66354f84; ownactor codex-payment-whatsapp-combined-20261206-01a2474b. Immediately before UI Republish run helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-dialog, then again before final Publish changes using phasebefore-publish. ONE combined publication only; newer successful UI completion then official verify ONCE (internally3probes), inactive status, stable5Dec fees and read-only WhatsApp readiness.",
+  "next_safe_action": "Require no unresolved/failing automatic merge-head checks before publication. From /app run own reviewed helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-dialog immediately before Emergent Overview Republish. Inspect final dialog; run prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish immediately before final Publish changes. ONE combined publication only. Preserve newer successful UI completion, then execute saved official_verify_once.py ONCE; internally3full probes, aftersuccess statusinactive. Do not reset source or abort/clear lease unless exact owningactor and matching M/runtime after a demonstrated failure.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1376,6 +1376,104 @@
       "completed_local": "2026-12-06 00:19 Asia/Riyadh",
       "published_versions_list_capped_at": 100,
       "new_publication_not_started": true
+    },
+    "prepare": {
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+      "prepared_at": "2026-12-05T22:55:33.489724+00:00",
+      "protocol_version": 5,
+      "command_exit_code": 0
+    },
+    "guard_active": true,
+    "lease_owner": "codex-payment-whatsapp-combined-20261206-01a2474b",
+    "M_CI": {
+      "head": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "recorded_at": "2026-12-05T22:56:11.288075+00:00",
+      "states": {
+        "in_progress": 1,
+        "success": 10
+      },
+      "checks": [
+        {
+          "id": 145859558621,
+          "name": "Emergent manual redeploy required",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145859558621"
+        },
+        {
+          "id": 145858871021,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858871021"
+        },
+        {
+          "id": 145858871012,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858871012"
+        },
+        {
+          "id": 145858613354,
+          "name": "Backend security contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911917/job/145858613354"
+        },
+        {
+          "id": 145858613072,
+          "name": "Frontend dependency and CSP checks",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911917/job/145858613072"
+        },
+        {
+          "id": 145858612947,
+          "name": "Backend preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612947"
+        },
+        {
+          "id": 145858612910,
+          "name": "Frontend build",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612910"
+        },
+        {
+          "id": 145858612833,
+          "name": "Host Node 20.20.2 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612833"
+        },
+        {
+          "id": 145858612653,
+          "name": "Host Node 24.19.0 engine and dispatcher contract",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612653"
+        },
+        {
+          "id": 145858612552,
+          "name": "CodeQL (python)",
+          "status": "in_progress",
+          "conclusion": null,
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612552"
+        },
+        {
+          "id": 145858612241,
+          "name": "CodeQL (javascript-typescript)",
+          "status": "completed",
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612241"
+        }
+      ]
     }
   },
   "release_helpers": {
@@ -1409,5 +1507,14 @@
     "B_readiness_run": 47558496840,
     "host20_job": 145794449722,
     "host24_job": 145794449721
+  },
+  "prepared_lease": {
+    "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+    "prepared_at": "2026-12-05T22:55:33.489724+00:00",
+    "protocol_version": 5,
+    "command_exit_code": 0
   }
 }
