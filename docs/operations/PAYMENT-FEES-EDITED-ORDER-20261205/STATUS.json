@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-app-source-fast-forwarded-actual-adapter-next",
-  "updated_at": "2026-12-05T22:50:40.033365+00:00",
+  "state": "combined-actual-Emergent-adapter-passed-no-own-lease-yet",
+  "updated_at": "2026-12-05T22:54:45.214737+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -81,17 +81,16 @@
     }
   ],
   "pending": [
-    "Integrated fee and WhatsApp tests",
-    "Fresh unified Source A candidate and reviewed intent-only B",
-    "Exact-B full CI with actual Host20/24 proofs",
-    "Normal merge with fresh unchanged Production base and exact B tree",
-    "Fresh inactive /app gate, exact Production source and actual adapter",
-    "One combined publication, newer green completion, official verify3/inactive",
-    "Live5Dec fee stability and new WhatsApp read-only readiness; no automatic orders/payments"
+    "Own prepare and immediately-before-click prepublish gates",
+    "One combined Emergent publication with newer successful UI completion",
+    "Official verify3/inactive",
+    "Live5Dec fees stable after reload/manual and automatic refresh",
+    "Post-deploy WhatsApp read-only availability and disabled financial execution",
+    "Final GitHub receipts and recovery handoff"
   ],
-  "release_state": "Combined source normal merge9a8686c5 is now in /app, with inactive guard and preservation proof. Actual adapter has not yet run for new identity. Production runtime remains previous verified release; combined publication count0.",
+  "release_state": "Combined exact Production source M9a8686c5 and actual configured /app/frontend yarn build succeeded with exact NEW A04440f3/runtimef0d85d/proof7c75. No own combined lease or publication yet. Previous #2324 runtime remains the deployed baseline.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "From /app run PYTHONDONTWRITEBYTECODE=1 python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/remote_release_tools.py adapter 9a8686c5aa59d5e336cca08554f1f4bf66354f84. It fresh-checks inactive guard and origin/head, invokes actual /app/frontend yarn build and saves private log/result. Do NOT prepare or publish before exit0 and exact NEW runtime/proof match. Preserve backups and active Mongo; no further cleanup authorized or needed by current evidence.",
+  "next_safe_action": "Review merge-head automatic checks for any fresh failures. Exact-B full CI and actual /app adapter have passed. Then run reviewed private helper prepare 9a8686c5aa59d5e336cca08554f1f4bf66354f84; ownactor codex-payment-whatsapp-combined-20261206-01a2474b. Immediately before UI Republish run helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-dialog, then again before final Publish changes using phasebefore-publish. ONE combined publication only; newer successful UI completion then official verify ONCE (internally3probes), inactive status, stable5Dec fees and read-only WhatsApp readiness.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -129,22 +128,28 @@
     "result": "Exact-source Security Gate145791879794 completed successfully: strict audit, full dependency closure, compatibility, security and logging checks passed. Checkout/CI verified; not yet deployed."
   },
   "release_candidate": {
-    "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
-    "source_A": "d6f0a01e538c86a1b5d3dadb1cad8e95a66b154d",
-    "intent_B": "797a42f7c2fe857617fbc30adfb0c3356e8bebba",
-    "source_readiness_run": 47557783254,
-    "candidate_artifact": 15947464525,
-    "candidate_sha256": "2a680403b240764092240bdbdeb539798a271196046605855a4ab50ee374da88",
-    "runtime_release_id": "rg5-7f62b59b132334f1d5a2611239e77e62fe0721e78711138d0e40fe662680ab0f",
-    "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
-    "reproducibility_proof_sha256": "9a7ac34209758ed7e6f1fb5d469fda4154803f2e7464c9034b5a54cf6f45403a",
-    "git_manifest_review": "All1464 frontend,1513 backend and343 control records match Git; backend1added/2modified, control1modified. Critical hashes, mirrored requirements, identity and proof verified.",
-    "intent_only_relation": "Official verify_release_intent_git and exact candidate bytes passed, exit0; A..B changes only the release intent.",
-    "deployment_merge": "fe74d6d391029636a54e374799a90f484dd17e57",
-    "merge_tree": "360a0471e8cf75b3dd92d4116aefad4f067dc0a3",
-    "B_readiness_run": 47558496840,
-    "host20_job": 145794449722,
-    "host24_job": 145794449721
+    "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+    "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "intent_only_git_relation_verified": true,
+    "candidate_sha256": "3640974e86fbe3c776cac9d9e709d3eb9fa0a0574d25d60dc2fc66d2618e13b9",
+    "runtime_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+    "B_tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+    "additional_capture_boundary": {
+      "passed": true,
+      "explicit_capture_tariff_day_retained": true,
+      "expected_fee_sar_synthetic": 3.45,
+      "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124"
+    },
+    "source_readiness_run": 47576439894,
+    "candidate_artifact": 15956043038,
+    "B_readiness_run": 47576906984,
+    "deployment_merge": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "host20_job": 145852578505,
+    "host24_job": 145852578265,
+    "merge_tree": "6d48b876c20ada07a485dca97baaca21a480b63c"
   },
   "production_source_changed": true,
   "production_runtime_changed": true,
@@ -166,13 +171,20 @@
     "current_observation": "9.8GiB volume100% used at failure, partial node_modules208MiB. Later free space fluctuated to305729536bytes. Visible /app4.4GiB, root overlay223GiB free; no large deleted-open /app file found in this namespace."
   },
   "actual_adapter": {
-    "attempt": 1,
-    "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build",
-    "result": "failed during frozen Yarn install with ENOSPC; no identity minted or publication",
-    "log": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1.log",
-    "result_json": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-result.json",
-    "observed_host": "Linux aarch64; Node24.19.0; Python3.11.18; Yarn1.22.22",
-    "requirements_materialization": "restored:false; matching reviewed lock; no tracked source change claimed by adapter"
+    "started_at": "2026-12-05T22:51:28.841072+00:00",
+    "finished_at": "2026-12-05T22:52:51.362591+00:00",
+    "exit_code": 0,
+    "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "log": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/actual-adapter.log",
+    "app_free_bytes_after": 968302592,
+    "guard_active_initial": false,
+    "status": "passed",
+    "exact_reviewed_runtime_identity_equal": true,
+    "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+    "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build"
   },
   "capacity_diagnostics": {
     "old_fixture": "/app/.worktrees/p01-acceptance-state-20260919/mongo",
@@ -1343,7 +1355,20 @@
       "private_receipt": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/source-update.json"
     },
     "actual_adapter": {
-      "state": "pending"
+      "started_at": "2026-12-05T22:51:28.841072+00:00",
+      "finished_at": "2026-12-05T22:52:51.362591+00:00",
+      "exit_code": 0,
+      "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+      "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+      "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+      "log": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/actual-adapter.log",
+      "app_free_bytes_after": 968302592,
+      "guard_active_initial": false,
+      "status": "passed",
+      "exact_reviewed_runtime_identity_equal": true,
+      "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+      "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+      "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build"
     },
     "UI_baseline": {
       "version": "3f62707",
@@ -1357,5 +1382,32 @@
     "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
     "REMOTE_RELEASE_TOOLS.py": "Reviewed wrapper only; invokes current official guard, exact source fast-forward, actual yarn build, own prepare and separate immediately-before-click prepublish gates. No publication API, deletion, reset, config modification or automatic abort. Syntax checked; prepublish summary matches official return schema. Not executed yet.",
     "OFFICIAL_VERIFY_ONCE.py": "After newer successful UI completion ONLY. One official verify invocation already performs3full probes; captures private stdout/stderr/progress and verifies own actor/source/runtime, exact prepared merge and inactive guard after success. Do not repeat successful verification."
+  },
+  "original_release_initial_adapter_attempt": {
+    "attempt": 1,
+    "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build",
+    "result": "failed during frozen Yarn install with ENOSPC; no identity minted or publication",
+    "log": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1.log",
+    "result_json": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-result.json",
+    "observed_host": "Linux aarch64; Node24.19.0; Python3.11.18; Yarn1.22.22",
+    "requirements_materialization": "restored:false; matching reviewed lock; no tracked source change claimed by adapter"
+  },
+  "original_verified_release_candidate": {
+    "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+    "source_A": "d6f0a01e538c86a1b5d3dadb1cad8e95a66b154d",
+    "intent_B": "797a42f7c2fe857617fbc30adfb0c3356e8bebba",
+    "source_readiness_run": 47557783254,
+    "candidate_artifact": 15947464525,
+    "candidate_sha256": "2a680403b240764092240bdbdeb539798a271196046605855a4ab50ee374da88",
+    "runtime_release_id": "rg5-7f62b59b132334f1d5a2611239e77e62fe0721e78711138d0e40fe662680ab0f",
+    "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "reproducibility_proof_sha256": "9a7ac34209758ed7e6f1fb5d469fda4154803f2e7464c9034b5a54cf6f45403a",
+    "git_manifest_review": "All1464 frontend,1513 backend and343 control records match Git; backend1added/2modified, control1modified. Critical hashes, mirrored requirements, identity and proof verified.",
+    "intent_only_relation": "Official verify_release_intent_git and exact candidate bytes passed, exit0; A..B changes only the release intent.",
+    "deployment_merge": "fe74d6d391029636a54e374799a90f484dd17e57",
+    "merge_tree": "360a0471e8cf75b3dd92d4116aefad4f067dc0a3",
+    "B_readiness_run": 47558496840,
+    "host20_job": 145794449722,
+    "host24_job": 145794449721
   }
 }

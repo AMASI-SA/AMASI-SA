@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-05T22:51:28.841072+00:00",
+  "finished_at": "2026-12-05T22:52:51.362591+00:00",
+  "exit_code": 0,
+  "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+  "log": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/actual-adapter.log",
+  "app_free_bytes_after": 968302592,
+  "guard_active_initial": false,
+  "status": "passed",
+  "exact_reviewed_runtime_identity_equal": true,
+  "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+  "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+  "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build"
+}
