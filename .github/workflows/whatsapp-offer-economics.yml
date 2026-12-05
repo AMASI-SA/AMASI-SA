@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'backend/whatsapp_offer_economics.py'
+      - 'backend/order_engine/whatsapp_offer_economics_service.py'
+      - 'backend/order_engine/whatsapp_stage_service_auth.py'
+      - 'backend/shipping_cost_ssot.py'
       - 'backend/tests/test_whatsapp_offer_economics.py'
       - '.github/workflows/whatsapp-offer-economics.yml'
 permissions:
@@ -17,5 +20,5 @@ jobs:
           persist-credentials: false
       - name: Run synthetic order economics checks
         env:
-          PYTHONPATH: backend
+          PYTHONPATH: backend:backend/order_engine
         run: python3 -B -m unittest discover -s backend/tests -p 'test_whatsapp_offer_economics.py' -v
