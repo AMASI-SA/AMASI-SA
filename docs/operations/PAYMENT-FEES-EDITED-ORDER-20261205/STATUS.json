@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "shared-workspace-at-reviewed-merge-actual-adapter-next",
-  "updated_at": "2026-12-05T19:40:11.429050+00:00",
+  "state": "merged-actual-adapter-refused-full-disk-archive-scope-approval-pending",
+  "updated_at": "2026-12-05T19:58:47.550676+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,14 +69,15 @@
     }
   ],
   "pending": [
-    "Actual configured /app/frontend yarn build adapter must succeed and match tracked intent",
-    "Own official prepare then immediate prepublish",
-    "One authorized publication, newer explicit success, official verify3 and inactive lease",
-    "Live dashboard acceptance of original commission after order edit"
+    "Explicit authorization for old inactive test-checkout archival, or external workspace capacity increase",
+    "Preserve/verify old data before any approved archival; exclude active workspaces and preserve source M",
+    "Fresh inactive guard/current origin, successful actual adapter rehearsal",
+    "Own prepare/prepublish, one publication, newer explicit success, official verify3/inactive",
+    "Live original-commission dashboard acceptance"
   ],
-  "release_state": "Merged and shared /app updated to reviewed merge; actual adapter rehearsal is next. No lease, republish click, runtime publication or financial/advertising write.",
+  "release_state": "Normal merge is saved and /app remains Mfe74d6d391029636a54e374799a90f484dd17e57; actual adapter failed for disk capacity. No lease, prepare/prepublish, Republish click, runtime publication or production financial/advertising write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "From /app require inactive official guard, then run the configured frontend yarn build with reviewed public origin and bytecode disabled, retaining sanitized log outside /app. Only after success run own prepare/prepublish and publish once. Preserve exact A/B/M and never deploy this evidence branch.",
+  "next_safe_action": "Await archival-scope approval while performing read-only inventory. If approved, recheck guard/source/ref and active-process references, prepare and verify persistent recoverable archives, then free only the approved inactive copies. Do not touch active P01 Mongo. Resume actual adapter only after adequate space; never bypass release gates.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -146,7 +147,26 @@
     "inodes": "72% used, not exhausted",
     "observed_error": "git fetch: unable to write loose object; No space left on device; unpack-objects failed",
     "action_so_far": "Read-only disk usage diagnostics; no cleanup, source reset, lease or publish click.",
-    "resolved": true,
-    "resolution": "Preserved only ignored frontend/node_modules at /tmp/mezan-payment-fees-20261205-01a2474b/predeploy-node_modules; made421224448bytes available, then official fetch and ff-only succeeded. Source and unrelated files were not deleted."
+    "resolved": false,
+    "resolution": "Generated node_modules preservation freed space for successful source update, but the actual frozen install subsequently filled /app again. No republish is permitted before actual rehearsal and prepare/prepublish pass.",
+    "current_observation": "9.8GiB volume100% used at failure, partial node_modules208MiB. Later free space fluctuated to305729536bytes. Visible /app4.4GiB, root overlay223GiB free; no large deleted-open /app file found in this namespace."
+  },
+  "actual_adapter": {
+    "attempt": 1,
+    "command": "cd /app/frontend; PYTHONDONTWRITEBYTECODE=1 REACT_APP_BACKEND_URL=https://mezansalla.com yarn build",
+    "result": "failed during frozen Yarn install with ENOSPC; no identity minted or publication",
+    "log": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1.log",
+    "result_json": "/tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-result.json",
+    "observed_host": "Linux aarch64; Node24.19.0; Python3.11.18; Yarn1.22.22",
+    "requirements_materialization": "restored:false; matching reviewed lock; no tracked source change claimed by adapter"
+  },
+  "capacity_diagnostics": {
+    "old_fixture": "/app/.worktrees/p01-acceptance-state-20260919/mongo",
+    "old_fixture_size": "795MiB",
+    "active_fixture": "A mongod was observed; attempted read-only archive preparation refused before creating a backup. Later process changed to95826 on127.0.0.1:27018. Do not stop or archive active workspaces.",
+    "archives_created": false,
+    "hosting_resources": "UI lists CPU/RAM tiers; no disk capacity control observed. No resource/billing change performed.",
+    "proposed_scope": "Archive only historical inactive checkouts under /app/.worktrees, with verified recoverable backups stored persistently in the project; exclude every active workspace.",
+    "authorization": "Async question is pending; do not mutate old checkouts until explicit approval arrives."
   }
 }
