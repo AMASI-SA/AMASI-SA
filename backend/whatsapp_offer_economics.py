@@ -351,6 +351,16 @@ def estimate_offers(*, merchandise_gross_sar, cost_evidence, carrier_expense_sar
             profit = (_round(net - product_cost - shipping - fee - extra)
                       if all(value is not None for value in (net, product_cost, shipping, fee, extra)) else None)
             quality = "unknown" if profit is None else "provisional" if provisional else "estimated"
+            # A useful intermediate margin even if the payment rail or a
+            # direct expense has not yet been verified. Unknown amounts
+            # remain null; this is expressly NOT the full contribution.
+            missing = [key for key, value in (
+                ("product_cost", product_cost), ("carrier_cost", shipping),
+                ("payment_fee", fee), ("other_direct_cost", extra), ("tax_basis", tax),
+            ) if value is None]
+            recorded_margin = (_round(net - product_cost - sum(
+                (x for x in (shipping, fee, extra) if x is not None), Decimal(0)))
+                if net is not None and product_cost is not None else None)
             scenarios.append({"discount_percent": rate, "free_shipping": free,
                               "discount_sar": _text(discount),
                               "customer_shipping_sar": _text(customer_shipping),
@@ -358,6 +368,8 @@ def estimate_offers(*, merchandise_gross_sar, cost_evidence, carrier_expense_sar
                               "net_revenue_sar": _text(net),
                               "payment_fee_estimate_sar": _text(fee),
                               "contribution_estimate_sar": _text(profit),
+                              "recorded_component_margin_sar": _text(recorded_margin),
+                              "unverified_cost_components": missing,
                               "profit_quality": quality,
                               "profitable_estimate": None if profit is None else profit > 0,
                               "can_commit_offer": False})
