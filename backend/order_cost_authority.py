@@ -759,8 +759,9 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
     definitions = await _read(db, BUNDLES, {"user_id": user_id, "product_type": "composite"},
                               {"_id": 0, "product_id": 1}, 100000, **read_options)
     result["composite_products"] = {str(row["product_id"]) for row in definitions}
-    for offset in range(0, len(numbers), CHUNK_SIZE):
-        selected = numbers[offset:offset + CHUNK_SIZE]
+    batches = orders.number_batches(numbers, CHUNK_SIZE) if paged else (
+        numbers[offset:offset + CHUNK_SIZE] for offset in range(0, len(numbers), CHUNK_SIZE))
+    for selected in batches:
         if paged:
             order_map = orders.batch(selected)
         keys = {"user_id": user_id, "order_number": {"$in": selected}}

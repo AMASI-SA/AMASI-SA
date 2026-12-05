@@ -5,6 +5,7 @@ ephemeral key. Neither a path, a reusable cache nor a financial checkpoint is
 published. Every pass sees exactly the bytes the cursor originally supplied.
 """
 import asyncio
+from array import array
 from bisect import bisect_right
 from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
@@ -20,6 +21,7 @@ MAX_BSON_BYTES = 16 * 1024 * 1024
 MAX_STORED_BYTES = 256 * 1024 * 1024
 MAX_INPUT_BYTES = 2 * 1024 * 1024 * 1024
 MAX_PAGES = 2048
+AUTHORITY_BATCH_BYTES = 8 * 1024 * 1024
 
 
 @contextmanager
@@ -52,6 +54,7 @@ class OrderPages:
     def __init__(self, owner, options=None):
         self.owner, self.options = owner, options
         self.starts, self.offsets = [], []
+        self.row_bytes = array("I")
         self.rows = self.size = self.raw_size = self.pending_count = 0
         self.pending = bytearray()
         self.file = self.cipher = None
@@ -73,6 +76,7 @@ class OrderPages:
             # the file cannot be closed while the one owned write is running.
             await asyncio.to_thread(self._flush)
         self.pending.extend(data)
+        self.row_bytes.append(len(data))
         self.rows += 1
         self.raw_size += len(data)
         self.pending_count += 1
@@ -147,6 +151,7 @@ class OrderPages:
             self.file.close()
         self.file = self.cipher = None
         self.last_page = (None, None)
+        del self.row_bytes[:]
         self.pending.clear()
 
 
@@ -191,6 +196,20 @@ class BundleOrders:
             number = str(raw.get('reference_id') or raw.get('order_number') or '')
             if number in self.raw.by_number:
                 yield self.normalize(raw)
+
+    def number_batches(self, numbers, max_count):
+        # Keep the original key order while limiting how much native data is
+        # normalized at once. One valid BSON order may exceed this soft size.
+        keys, size = [], 0
+        for number in numbers:
+            item_bytes = self.raw.pages.row_bytes[self.raw.by_number[number]]
+            if keys and (len(keys) >= max_count or size + item_bytes > AUTHORITY_BATCH_BYTES):
+                yield keys
+                keys, size = [], 0
+            keys.append(number)
+            size += item_bytes
+        if keys:
+            yield keys
 
     def batch(self, numbers):
         indices = [self.raw.by_number[number] for number in numbers]

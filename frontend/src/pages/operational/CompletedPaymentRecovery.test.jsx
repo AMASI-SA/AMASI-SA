@@ -68,3 +68,18 @@ test("a mixed page sends each expected state serially and leaves deferred work s
     expect(http.post.mock.calls.map(([,p])=>[p.event_id,p.expected_state])).toEqual([["due","pending"],["complete","done"]]);
     expect(host.textContent).toContain("تحقق يدوي لحدث معلّق");
 });
+
+test("only proven receipts expose the stable accounting ID, funding method and original capture clock", async () => {
+    const receipt = "a".repeat(64);
+    const proof = {receipt_key:receipt, captured_at:"2026-12-03T08:10:00Z", payment_method:"mada", revision:17};
+    http.get.mockResolvedValue({data:{...page,rows:[
+        {...rows[0],status:"already_posted",...proof},
+        {...rows[2],status:"held",...proof,receipt_key:"b".repeat(64)}]}});
+    await click("عرض دفعة المدفوعات");
+    expect(host.querySelectorAll("details")).toHaveLength(1);
+    expect(host.textContent).toContain(receipt);
+    expect(host.textContent).toContain("مدى");
+    expect(host.querySelector("details time").getAttribute("datetime")).toBe(proof.captured_at);
+    expect(host.textContent).not.toContain("b".repeat(64));
+    expect(http.post).not.toHaveBeenCalled();
+});

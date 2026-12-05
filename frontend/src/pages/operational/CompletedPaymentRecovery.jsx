@@ -23,6 +23,20 @@ const reasons = { prospective_native_read_forbidden: "صلاحية قراءة ع
     historical_capture_requires_reconciliation: "يتداخل مع فترة محتسبة سابقًا",
     provider_pooled_settlement_review_required: "يجب مطابقة التسوية أو الرصيد الافتتاحي",
     prospective_payment_basis_unverified: "حالة الدفع أو مبلغ التحصيل غير مكتمل" };
+const methods = {mada: "مدى", credit_card: "بطاقة ائتمانية", visa: "فيزا", mastercard: "ماستركارد",
+    apple_pay: "Apple Pay", stc_pay: "STC Pay", tamara: "تمارا", tabby: "تابي", emkan: "إمكان",
+    salla_unspecified: "سلة · وسيلة الدفع غير محددة"};
+function ReceiptDetails({ row }) {
+    if (!["posted", "already_posted"].includes(row.status) || !/^[a-f0-9]{64}$/.test(row.receipt_key || "")) return null;
+    const dt = new Date(row.captured_at);
+    return <details><summary>تفاصيل إيصال التسجيل</summary>
+        {row.payment_method && <div>طريقة الدفع · {methods[row.payment_method] || <bdi>{row.payment_method}</bdi>}</div>}
+        {row.captured_at && Number.isFinite(dt.getTime()) && <div>وقت التحصيل · <time dateTime={row.captured_at}>
+            {dt.toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", calendar: "gregory" })}</time> بتوقيت الرياض</div>}
+        {Number.isSafeInteger(row.revision) && <div>نسخة السجل · <bdi>{row.revision}</bdi></div>}
+        <div>معرّف الإيصال في ميزان · <bdi style={{overflowWrap: "anywhere"}}>{row.receipt_key}</bdi></div>
+    </details>;
+}
 const actionable = row => ["not_checked", "held", "checking"].includes(row.status);
 const origins = {worker: "العامل التلقائي", owner_pending: "تحقق يدوي لحدث معلّق", owner_completed: "استدراك يدوي لحدث مكتمل"};
 
@@ -77,7 +91,7 @@ export default function CompletedPaymentRecovery({ context }) {
                 {r.receipt_origin && <> · {origins[r.receipt_origin]}</>}
                 {r.retry_at && <> · <time dateTime={r.retry_at}>{new Date(r.retry_at).toLocaleTimeString("ar-SA", {timeZone:"Asia/Riyadh"})}</time> بتوقيت السعودية</>}
                 {r.amount && <> · <bdi>{r.amount}</bdi> ريال</>}
-                {r.reason && <> · {reasons[r.reason] || <bdi>{r.reason}</bdi>}</>}</li>)}</ul>
+                {r.reason && <> · {reasons[r.reason] || <bdi>{r.reason}</bdi>}</>}<ReceiptDetails row={r}/></li>)}</ul>
             {!data.rows.length && <p>لا توجد إشعارات في هذه الدفعة.</p>}
             <button type="button" disabled={busy || !!error || !data.rows.some(actionable)} onClick={verify}>تحقق وسجّل المدفوعات المثبتة لهذه الدفعة</button>
             {data.next && <button type="button" disabled={busy || !!error} onClick={() => load({ until: data.until, ...data.next })}>عرض الدفعة التالية</button>}

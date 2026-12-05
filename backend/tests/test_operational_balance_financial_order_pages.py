@@ -203,3 +203,40 @@ async def test_cancel_during_page_write_joins_before_file_close(db, monkeypatch)
             await task
     assert handles[0].closed
     assert await db.operational_balance_states_v1.count_documents({}) == 0
+
+
+async def test_cost_authority_caps_rehydrated_bytes_and_preserves_large_single_order(db, monkeypatch):
+    from bson import BSON
+    import order_cost_authority as authority
+    from operational_remaining_bundle_sources import _normalized_orders, _copy_item_read_view
+    monkeypatch.setattr(pages, 'PAGE_ROWS', 1)
+    byte_limit = 12 * 1024
+    monkeypatch.setattr(pages, 'AUTHORITY_BATCH_BYTES', byte_limit, raising=False)
+    docs = [
+        {"user_id": "owner", "order_number": str(n), "raw_by_source": {"salla_direct": {"id": str(n), "reference_id": str(n),
+            "items": [{"id": n, "product_id": n, "description": "X" * size}]}}}
+        for n, size in ((4, 8000), (2, 4000), (1, 15000), (3, 4000), (5, 1800))
+    ]
+    await db.unified_orders.insert_many(deepcopy(docs))
+    await db[authority.SNAPSHOTS].insert_one({
+        "user_id": "owner", "order_number": "4", "order_item_id": "salla:4:4",
+        "status": "frozen", "quantity": 1})
+    seen = []
+    materialize = pages.BundleOrders.batch
+    def tracked(self, numbers):
+        seen.append(list(numbers))
+        return materialize(self, numbers)
+    monkeypatch.setattr(pages.BundleOrders, 'batch', tracked)
+    normalize = lambda raws: _normalized_orders(raws, _copy_item_read_view)
+    with pages.order_page_scope():
+        order_rows = await sources.refresh_source_rows(db, 'owner', 'unified_orders')
+        raw = pages.RawOrders(order_rows)
+        batches = pages.BundleOrders(raw, lambda r: normalize([r])[0])
+        actual = await authority.load_order_cost_authority(db, 'owner', batches)
+        expected = await authority.load_order_cost_authority(db, 'owner', normalize(list(raw)))
+    assert ('4', 'salla:4:4') in actual['lines']
+    assert actual['lines'] == expected['lines'] and actual['composite_products'] == expected['composite_products']
+    assert [number for batch in seen for number in batch] == ['1', '2', '3', '4', '5']
+    sizes = {d['raw_by_source']['salla_direct']['reference_id']: len(BSON.encode(d)) for d in docs}
+    assert all(len(batch) == 1 or sum(sizes[n] for n in batch) <= byte_limit for batch in seen)
+    assert any(len(batch) > 1 for batch in seen)  # small orders still share DB queries
