@@ -19,6 +19,7 @@ from operational_state_pages import (
 )
 from operational_financial_activity_runtime import prepare_in_thread, preparation_checkpoint
 from . import finance_read as reads
+from . import finance_order_pages as order_pages
 from .finance_projection import alias, project_record, movement_identity_fields, FEE_CHILD_SECTIONS, fee_reference
 
 PAGE_ROWS = 25
@@ -255,12 +256,12 @@ def project_rows(owner, section, rows, *, array, offset):
     return result, stats
 
 
-async def bson_batch(source, owner, section, *, offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False):
+async def bson_batch(source, owner, section, *, offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False, native_visit=False):
     view = await container(source, nested)
-    return await view_batch(source, owner, section, view, offset=offset, cursor=cursor, limit=limit, report_inputs=report_inputs)
+    return await view_batch(source, owner, section, view, offset=offset, cursor=cursor, limit=limit, report_inputs=report_inputs, native_visit=native_visit)
 
 
-async def view_batch(source, owner, section, view, *, offset=0, cursor=None, limit=PAGE_ROWS, report_inputs=False):
+async def view_batch(source, owner, section, view, *, offset=0, cursor=None, limit=PAGE_ROWS, report_inputs=False, native_visit=False):
     if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= PAGE_ROWS:
         invalid()
     if view is None or not view["readable_shape"]:
@@ -301,14 +302,18 @@ async def view_batch(source, owner, section, view, *, offset=0, cursor=None, lim
     if report_inputs and section == "movements" and rows:
         from .finance_report_fragments import build
         result["report_fragment"] = await prepare_in_thread(build, owner, rows, offset)
+    if report_inputs and section in order_pages.SECTIONS and rows:
+        result["report_order_refs"] = await prepare_in_thread(order_pages.order_refs, owner, section, rows)
+        if native_visit:
+            result["_native_pairs"] = rows
     return result
 
 
 async def read_paged_batch(db, owner, path, root, section, *, deadline,
-                           offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False):
+                           offset=0, cursor=None, nested=(), limit=PAGE_ROWS, report_inputs=False, native_visit=False):
     source = PagedBytes(db, owner, path, root, deadline)
     result = await bson_batch(source, owner, section, offset=offset,
-                              cursor=cursor, nested=nested, limit=limit, report_inputs=report_inputs)
+                              cursor=cursor, nested=nested, limit=limit, report_inputs=report_inputs, native_visit=native_visit)
     return {**result, "metrics": source.metrics()}
 
 
@@ -540,7 +545,7 @@ async def nested_view(source, view, nested):
 
 
 async def read_packed_batch(owner, stored, field, section, *, offset=0, cursor=None,
-                            verified_index=None, limit=PAGE_ROWS, nested=()):
+                            verified_index=None, limit=PAGE_ROWS, nested=(), report_inputs=False, native_visit=False):
     """Revalidate the exact packet identity and resume at a logical row boundary.
 
     A restarted process may stream the compressed prefix again; decompressed
@@ -569,7 +574,7 @@ async def read_packed_batch(owner, stored, field, section, *, offset=0, cursor=N
         invalid()
     view = await nested_view(source, verified_index["fields"][field], nested)
     result = await view_batch(source, owner, section, view,
-                              offset=offset, cursor=cursor, limit=limit)
+                              offset=offset, cursor=cursor, limit=limit, report_inputs=report_inputs, native_visit=native_visit)
     return {**result, "packet_index": verified_index,
             "metrics": {"native_pages_read": 0, "native_wire_bytes": len(source.data),
                         "native_decoded_bytes": source.generated,

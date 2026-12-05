@@ -30,6 +30,7 @@ from operational_state_pages import PAGED, VALUE_MARK, storage_fields
 from operational_financial_activity_runtime import prepare_in_thread
 from . import finance_read as reads
 from . import finance_archive_batches as batches
+from . import finance_order_pages as order_pages
 from .finance_projection import SECTIONS, FEE_CHILD_SECTIONS, project_record
 
 COLLECTION = "operational_finance_evidence_models_v1"
@@ -87,7 +88,7 @@ async def fence(db, identity, owner, revision, release, deadline):
         reads.fail("release_unverified", 503)
 
 
-def inline_batch(owner, name, value, offset):
+def inline_batch(owner, name, value, offset, *, native_visit=False):
     if value in (VALUE_MARK, SNAPSHOT_MARK):
         raise ArchiveError("unresolved storage marker")
     if not isinstance(value, (list, dict)):
@@ -112,10 +113,14 @@ def inline_batch(owner, name, value, offset):
     if name == "movements" and part:
         from .finance_report_fragments import build
         result["report_fragment"] = build(owner, part, offset)
+    if name in order_pages.SECTIONS and part:
+        result["report_order_refs"] = order_pages.order_refs(owner, name, part)
+        if native_visit:
+            result["_native_pairs"] = part
     return result
 
 
-async def source_batch(db, owner, revision, staging, deadline):
+async def source_batch(db, owner, revision, staging, deadline, *, native_visit=False):
     name = NAMES[staging["section_index"]]
     path = SECTIONS[name]
     root_path = ".".join(path[:2] if path[0] == "engine" else path[:1])
@@ -137,7 +142,7 @@ async def source_batch(db, owner, revision, staging, deadline):
         if selected is None or get_path(selected, root_path.split(".")) != VALUE_MARK:
             raise ArchiveError("missing native storage marker")
         result = await batches.read_paged_batch(db, owner, root_path, fields[root_path], name,
-                     deadline=deadline, offset=offset, cursor=cursor, nested=nested, report_inputs=name == "movements")
+                     deadline=deadline, offset=offset, cursor=cursor, nested=nested, report_inputs=name == "movements" or name in order_pages.SECTIONS, native_visit=native_visit)
     elif name == "reconciliation_audit" and MARKER in header:
         selected = await reads.bounded_read(db[reads.STATES], query,
             {"owner_id": 1, MARKER: 1, "engine.audit": 1}, deadline=deadline)
@@ -150,7 +155,8 @@ async def source_batch(db, owner, revision, staging, deadline):
         if selected is None:
             reads.fail("revision_changed")
         result = await batches.read_packed_batch(owner, selected, path[1], name,
-                    offset=offset, cursor=cursor, verified_index=staging.get("packet_index"), nested=nested)
+                    offset=offset, cursor=cursor, verified_index=staging.get("packet_index"), nested=nested,
+                    report_inputs=name == "movements" or name in order_pages.SECTIONS, native_visit=native_visit)
     else:
         inline_path = ".".join(path)
         selected = await reads.bounded_read(db[reads.STATES], query, {inline_path: 1}, deadline=deadline)
@@ -161,7 +167,7 @@ async def source_batch(db, owner, revision, staging, deadline):
         value = get_path(selected, root_path.split("."))
         if value in (VALUE_MARK, SNAPSHOT_MARK):
             raise ArchiveError("unresolved storage marker")
-        result = await prepare_in_thread(inline_batch, owner, name, get_path(value, nested), offset)
+        result = await prepare_in_thread(inline_batch, owner, name, get_path(value, nested), offset, native_visit=native_visit)
     metadata = await prepare_in_thread(project_record, owner,
         {"status": header.get("status"), "started_at": header.get("started_at"),
          "as_of": get_path(header, ("engine", "as_of"))},
@@ -343,13 +349,19 @@ def advance_allocations(fragment, offset, previous):
         return False
 
 
-async def stage_page(db, owner, staging, name, rows, report_fragment=None):
+async def stage_page(db, owner, staging, name, rows, report_fragment=None, *, order_refs=None):
     generation, offset = staging["generation"], staging["offset"]
     await prepare_in_thread(validate_rows,name,rows,offset)
     document = {"_id": key(owner, generation, name, offset // PAGE_SIZE), "owner_id": owner,
                 "generation": generation, "section": name, "offset": offset,
                 "rows": rows, "content_sha256": digest(rows)}
     match_fields = ["_id", "owner_id", "generation", "content_sha256"]
+    if name in order_pages.SECTIONS:
+        order_pages.check_refs(order_refs, len(rows))
+        cursor = staging.get("cursor")
+        document.update(report_order_refs=order_refs, report_order_cursor=cursor,
+                        report_order_digest=digest([document["_id"], cursor, order_refs]))
+        match_fields.append("report_order_digest")
     if name == "movements":
         from .finance_report_fragments import valid
         if not valid(report_fragment, offset, len(rows)):
@@ -432,6 +444,7 @@ async def build_once(db, *, max_slices=1):
             await finish_claim(db, owner, token, {"retired": retired(staging), "update_state": "pending"}, ("staging",))
             return "revision_restarted"
         if staging is None:
+            await order_pages.ensure_index(db[PAGES])
             staging = {"generation": uuid.uuid4().hex, "revision": revision,
                        "release_id": release["release_id"], "sections": [], "section_index": 0,
                        "offset": 0, "cursor": None, "stats": {k: 0 for k in STATS}}
@@ -472,7 +485,8 @@ async def build_once(db, *, max_slices=1):
                     if part["done"]:
                         page_stage = {**current_stage, "final_allocations": allocations}
                 if rows:
-                    await stage_page(db, owner, page_stage, name, rows, part.get("report_fragment"))
+                    await stage_page(db, owner, page_stage, name, rows, part.get("report_fragment"),
+                                     order_refs=part.get("report_order_refs"))
                 stats = {k: current_stage["stats"][k] + part["projection"].get(k, 0) for k in STATS}
                 updated = {**current_stage, "stats": stats, "offset": count, "cursor": part.get("cursor")}
                 if allocations is not None:
@@ -496,6 +510,7 @@ async def build_once(db, *, max_slices=1):
                 totals["records_processed"] += len(rows)
                 if updated["section_index"] == len(NAMES):
                     final = {k: updated[k] for k in ("generation", "revision", "release_id", "sections")}
+                    final["order_page_schema"] = order_pages.SCHEMA
                     final["stored_metadata"] = metadata
                     return "updated", final, totals
                 # No lease extension. If interrupted here, exact immutable

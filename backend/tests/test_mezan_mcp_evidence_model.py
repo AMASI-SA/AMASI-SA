@@ -258,3 +258,80 @@ async def test_provider_fee_children_resume_by_order_and_parent_does_not_decode_
         if part["done"]:
             break
     assert len(found) == 67 and found == [(alias(OWNER,str(i)),str(i)) for i in range(67)]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("storage", ["inline", "paged", "packed", "tiny_leaves"])
+async def test_native_order_join_resumes_and_fences(evidence, storage):
+    from decimal import Decimal
+    from fastapi import HTTPException
+    from mezan_mcp import finance_order_pages as join
+    from mezan_mcp.finance_projection import alias
+    from operational_balance_archive import compact_financial_snapshot
+    from operational_state_pages import prepare
+    h = evidence
+    state = deepcopy(h.state)
+    # Only two of the four pages contain this order. Positions are not adjacent.
+    oid = "sensitive-test-order"
+    mark = "PII-DO-NOT-PERSIST"
+    engine = state["engine"]
+    engine["facts"] = {"capture:fixture:"+str(i): {"evidence":{"order_id":oid if i in {4,8,66} else "other"},
+                        "provider":"tamara","amount":"1.27","note":mark*150} for i in range(80)}
+    engine["obligations"] = {"provider:"+oid+":tamara":{"id":"provider:"+oid+":tamara",
+                             "kind":"provider","party_id":"tamara","confirmed":"3.81"},
+                             "credit:provider:"+oid:{"id":"credit:provider:"+oid,"kind":"provider",
+                             "party_id":"tamara","derived_credit":True}}
+    engine["provider_fee_inputs"] = {"orders":{oid:{"currency":"SAR","payment":{"provider":"tamara","gross":"3.81"}}}}
+    stored, pages = state, []
+    if storage in {"paged", "tiny_leaves"}:
+        stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state,
+                                5000 if storage == "tiny_leaves" else 64*1024)
+    elif storage == "packed":
+        stored = compact_financial_snapshot(state, 1000000)
+    await h.db[reads.STATES].replace_one({"_id":OWNER},stored)
+    if pages:
+        await h.db[reads.PAGES].insert_many(pages)
+    for _ in range(100):
+        built = await model.build_once(h.db, max_slices=4)
+        if built == "updated":
+            break
+        status = await h.db[model.COLLECTION].find_one({"_id":OWNER})
+        if storage == "tiny_leaves" and built == "failed":
+            assert status["last_error_code"] == "finance_mcp_archive_batch_page_capacity"
+            assert status.get("ready") is None
+            return
+        assert built == "progress", (status.get("last_error_code"), status["staging"]["section_index"], status["staging"]["offset"])
+    else:
+        pytest.fail("index incomplete")
+    assert storage != "tiny_leaves"
+    ref = alias(OWNER, oid)
+    seen = []
+    def visit(key, row):
+        seen.append((key, Decimal(row["amount"])))
+    first = await join.visit_order(h.db,h.identity,7,ref,"facts",visit)
+    assert first["next_after"] == 0 and first["visited"] == 2
+    with pytest.raises(HTTPException):
+        await join.visit_order(h.db,h.identity,7,ref,"facts",visit,after=0,generation="0"*32)
+    last = await join.visit_order(h.db,h.identity,7,ref,"facts",visit,after=0,generation=first["generation"])
+    assert last["next_after"] is None and last["visited"] == 1
+    assert [k for k,_ in seen] == ["capture:fixture:"+str(i) for i in (4,8,66)]
+    assert sum(v for _,v in seen) == Decimal("3.81")
+    fees, claims = [], []
+    await join.visit_order(h.db,h.identity,7,ref,"provider_fee_orders",lambda k,v:fees.append(v["payment"]["gross"]))
+    await join.visit_order(h.db,h.identity,7,ref,"obligations",lambda k,v:claims.append(v["confirmed"]))
+    assert fees == claims == ["3.81"]
+    public = payload(await h.call("records",section="facts",expected_revision=7))
+    assert "report_order" not in json.dumps(public) and oid not in json.dumps(public)
+    for page in await h.db[model.PAGES].find({"report_order_refs":ref}).to_list(length=10):
+        assert mark not in repr(page) and oid not in repr(page) and "_native_pairs" not in page
+    pointer = (await join.for_order(h.db,h.identity,7,ref,"facts"))["pages"][-1]
+    assert pointer["positions"] == [66]
+    await h.db[model.PAGES].update_one({"_id":model.key(OWNER,first["generation"],"facts",2)},
+                                         {"$set":{"report_order_cursor":300}})
+    with pytest.raises(HTTPException) as bad:
+        await join.for_order(h.db,h.identity,7,ref,"facts",after=0,generation=first["generation"])
+    assert bad.value.detail["code"] == "finance_mcp_report_order_page_invalid"
+    await h.db[reads.STATES].update_one({"_id":OWNER},{"$inc":{"revision":1}})
+    with pytest.raises(HTTPException) as stale:
+        await join.for_order(h.db,h.identity,7,ref,"facts")
+    assert stale.value.detail["code"] == "finance_mcp_revision_changed"
