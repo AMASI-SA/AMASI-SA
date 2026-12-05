@@ -69,6 +69,29 @@ const weeklyRow = {
     fee_sources: ["statement", "weekly_statement_average"], fee_estimate_sources: [weeklySource],
 };
 
+test("retained original commission remains visible after an item deletion", () => {
+    const source = { provider: "salla", native_currency: "SAR", basis: "retained_original_payment_after_edit",
+        original_payment_amount: "409.34", observed_refund_amount: "102.60", current_order_amount: "306.74" };
+    act(() => root.render(<ProfitSummaryCard totals={{
+        total_sales: 306.74, total_payment_fees: 5.85, net_profit: 300.89,
+        payment_fees_complete: true, payment_fees_estimated: true, payment_fee_estimate_sources: [source],
+    }} paymentBreakdown={[{key: "salla", name: "سلة", total_sales: 306.74, fee_amount: 5.85,
+        sub_methods: [{key: "mada", display: "مدى", orders_count: 1, total_sales: 306.74, fee_amount: 5.85,
+            fees_estimated: true, estimated_orders_count: 1, fee_estimate_sources: [source]}]}]} />));
+    const fee = container.querySelector('[data-testid="profit-line-payment-fees"]');
+    expect(fee.textContent).toContain("5.85");
+    expect(fee.textContent).toContain("تقديري · عمولة الدفع الأصلية");
+    expect(container.querySelector('[data-testid="profit-summary-net"]').textContent).toBe("300.89 ر.س");
+    act(() => fee.click());
+    const details = container.querySelector('[data-testid="payment-fees-tooltip-content"]').textContent;
+    expect(details).toContain("العمولة الأصلية بعد تعديل الطلب");
+    expect(details).toContain("مبلغ الدفع الأصلي: 409.34 SAR");
+    expect(details).toContain("المبلغ المسترجع: 102.60 SAR");
+    expect(details).toContain("قيمة الطلب الحالية: 306.74 SAR");
+    expect(details).toContain("الطلبات المقدّرة: 1 من 1");
+    expect(details).not.toContain("غير مكتمل");
+});
+
 let container;
 let root;
 

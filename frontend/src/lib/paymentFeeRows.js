@@ -11,6 +11,13 @@ export function paymentFeeEstimateLabel(sources = []) {
     const bases = new Set((Array.isArray(sources) ? sources : []).map((source) => source?.basis));
     const weekly = bases.has("weekly_statement_average");
     const operational = bases.has("operational_balance_average");
+    if (bases.has("retained_original_payment_after_edit")) {
+        const labels = [];
+        if (weekly) labels.push("متوسط أسبوعي");
+        if (operational) labels.push("نسبة الأرصدة التشغيلية");
+        labels.push("عمولة الدفع الأصلية");
+        return `تقديري · ${labels.join(" و")}`;
+    }
     if (weekly && operational) return "تقديري · متوسط أسبوعي ونسبة الأرصدة التشغيلية";
     if (weekly) return WEEKLY_PAYMENT_FEE_ESTIMATE_LABEL;
     if (operational) return OPERATIONAL_PAYMENT_FEE_ESTIMATE_LABEL;
@@ -23,6 +30,16 @@ export function paymentFeeSourceNotes(sources = []) {
         .map((source) => {
             const notes = [];
             if (source.provider === "tabby") notes.push("تابي");
+            if (source.basis === "retained_original_payment_after_edit") {
+                notes.push("سلة", "العمولة الأصلية بعد تعديل الطلب");
+                for (const [key, label] of [["original_payment_amount", "مبلغ الدفع الأصلي"],
+                    ["observed_refund_amount", "المبلغ المسترجع"], ["current_order_amount", "قيمة الطلب الحالية"]]) {
+                    const amount = optionalNumber(source[key]);
+                    if (amount != null) notes.push(`${label}: ${amount.toLocaleString("en-US", {
+                        minimumFractionDigits: 2, maximumFractionDigits: 2,
+                    })}${source.native_currency ? ` ${source.native_currency}` : ""}`);
+                }
+            }
             const weekly = source.basis === "weekly_statement_average";
             const operational = source.basis === "operational_balance_average";
             if (weekly) {
