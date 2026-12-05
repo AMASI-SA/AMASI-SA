@@ -27,19 +27,52 @@ def public_progress(row):
     )}
 
 
-def source_category(row):
+def canonical_id(value):
+    if not isinstance(value, (str, int)) or isinstance(value, bool):
+        return None
+    result = str(value)
+    if (not result.isascii() or not result.isdecimal() or len(result) > 32
+            or result.startswith("0")):
+        return None
+    return result
+
+
+def source_identity(row):
     sources = row.get("raw_by_source")
     raw = sources.get("salla_direct") if isinstance(sources, dict) else None
     if not isinstance(raw, dict) or not raw.get("id"):
-        return "missing_source"
-    number = row.get("order_number")
-    reference = raw.get("reference_id") or raw.get("order_number")
-    if not number or not reference or str(number) != str(reference):
-        return "identity_mismatch"
+        return "missing_source", None, None
+    native_id = canonical_id(raw["id"])
+    number = canonical_id(row.get("order_number"))
+    reference = canonical_id(raw.get("reference_id") or raw.get("order_number"))
+    if native_id is None or number is None or number != reference:
+        return "identity_mismatch", None, None
     summary = row.get("g47_salla_snapshot")
     if isinstance(summary, dict) and summary.get("requires_authoritative_refresh"):
-        return "refresh_required"
-    return "canonical"
+        return "refresh_required", number, native_id
+    return "canonical", number, native_id
+
+
+def _variants(ids):
+    keys = sorted(ids)
+    numbers = map(int, keys)
+    return keys + [number for number in numbers if number <= 2**63 - 1]
+
+
+async def identity_counts(collection, owner, field, ids):
+    if not ids:
+        return {}
+    # Match both stored forms and count after canonicalizing them. The two
+    # independent indexes logically include siblings outside this scan page
+    # and rows whose other identifying field is itself invalid.
+    result = await collection.aggregate([
+        {"$match": {"user_id": owner, field: {"$in": _variants(ids)}}},
+        {"$group": {"_id": {"$toString": "$" + field}, "count": {"$sum": 1}}},
+    ], maxTimeMS=READ_MS).to_list(len(ids) + 1)
+    counts = {row["_id"]: row["count"] for row in result}
+    if len(result) != len(ids) or counts.keys() != ids:
+        raise ValueError("operational_order_scan_source_changed")
+    return counts
 
 
 async def scan_batch(db, owner, *, generation, step, verify):
@@ -78,7 +111,18 @@ async def scan_batch(db, owner, *, generation, step, verify):
             raise ValueError("operational_order_scan_owner_mismatch")
 
     page = rows[:BATCH_SIZE]
-    classified = Counter(source_category(row) for row in page)
+    identities = [source_identity(row) for row in page]
+    collection = db["unified_orders"]
+    numbers = {number for _, number, _ in identities if number is not None}
+    native_ids = {native_id for _, _, native_id in identities if native_id is not None}
+    by_number = await identity_counts(collection, owner, "order_number", numbers)
+    by_native_id = await identity_counts(collection, owner, "raw_by_source.salla_direct.id", native_ids)
+    classified = Counter(
+        "identity_mismatch" if number is not None and (
+            by_number[number] != 1 or by_native_id[native_id] != 1
+        ) else category
+        for category, number, native_id in identities
+    )
     batch_counts = {key: classified[key] for key in CATEGORIES}
     replacement = {
         "_id": owner,

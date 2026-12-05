@@ -133,3 +133,23 @@ async def test_manual_route_uses_owner_and_expected_tenant_scope(db):
         assert batch.status_code == 200
         assert batch.json()["last_batch"]["checked"] == 1
         assert (await client.post(url, json=payload)).json() == batch.json()
+
+
+async def test_conflicts_across_pages_and_numeric_string_forms(db):
+    await db.unified_orders.insert_many([record(i) for i in range(1, 103)])
+    # Different type, same order number, beyond the first page.
+    await db.unified_orders.update_one({"_id": ObjectId(f"{101:024x}")},
+        {"$set": {"order_number": 1, "raw_by_source.salla_direct.reference_id": 1}})
+    # A native reference conflict across pages, even though references differ.
+    await db.unified_orders.update_one({"_id": ObjectId(f"{102:024x}")},
+        {"$set": {"raw_by_source.salla_direct.id": "2"}})
+    await db.unified_orders.insert_one(record(4999, owner="neighbor"))
+    await db.unified_orders.update_one({"_id": ObjectId(f"{4999:024x}")},
+        {"$set": {"raw_by_source.salla_direct.id": 3}})
+    first = await scan(db)
+    assert first["counts"]["identity_mismatch"] == 2
+    assert first["counts"]["canonical"] == 98
+    second = await scan(db, first)
+    assert second["status"] == "completed"
+    assert second["counts"]["identity_mismatch"] == 4
+    assert second["counts"]["canonical"] == 98

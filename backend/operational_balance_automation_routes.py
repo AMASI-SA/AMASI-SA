@@ -1,4 +1,5 @@
 """Owner-only automation settings; these routes never calculate balances."""
+import pymongo
 from pymongo.errors import PyMongoError
 
 from fastapi import Depends, HTTPException, Query, Response
@@ -105,8 +106,9 @@ def attach_automation_routes(router, db, current_user, scope):
                 fail("operational_actor_scope_changed", "تغير ارتباط الحساب؛ أعد فتح الصفحة", 403)
 
         try:
-            result = await scan_batch(db, owner, generation=payload.generation,
-                                      step=payload.step, verify=verify)
+            with pymongo.timeout(8):
+                result = await scan_batch(db, owner, generation=payload.generation,
+                                          step=payload.step, verify=verify)
         except (ValueError, PyMongoError):
             fail("operational_order_scan_unavailable",
                  "تعذّر فحص الدفعة؛ تحقّق من التقدّم المحفوظ قبل المتابعة", 503)
