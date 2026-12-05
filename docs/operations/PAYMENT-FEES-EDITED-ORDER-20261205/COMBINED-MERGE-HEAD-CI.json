@@ -1,0 +1,86 @@
+{
+  "head": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "recorded_at": "2026-12-05T22:59:18.764588+00:00",
+  "success": 11,
+  "pending": 0,
+  "failure": 0,
+  "checks": [
+    {
+      "id": 145859558621,
+      "name": "Emergent manual redeploy required",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145859558621"
+    },
+    {
+      "id": 145858871021,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858871021"
+    },
+    {
+      "id": 145858871012,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858871012"
+    },
+    {
+      "id": 145858613354,
+      "name": "Backend security contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911917/job/145858613354"
+    },
+    {
+      "id": 145858613072,
+      "name": "Frontend dependency and CSP checks",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911917/job/145858613072"
+    },
+    {
+      "id": 145858612947,
+      "name": "Backend preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612947"
+    },
+    {
+      "id": 145858612910,
+      "name": "Frontend build",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612910"
+    },
+    {
+      "id": 145858612833,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612833"
+    },
+    {
+      "id": 145858612653,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911858/job/145858612653"
+    },
+    {
+      "id": 145858612552,
+      "name": "CodeQL (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612552"
+    },
+    {
+      "id": 145858612241,
+      "name": "CodeQL (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612241"
+    }
+  ]
+}

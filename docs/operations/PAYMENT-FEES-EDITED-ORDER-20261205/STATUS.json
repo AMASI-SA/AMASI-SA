@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-first-prepublish-passed-final-dialog-open-not-published",
-  "updated_at": "2026-12-05T22:58:16.535002+00:00",
+  "state": "combined-all-B-and-M-CI-green-final-prepublish-click-next",
+  "updated_at": "2026-12-05T22:59:18.764588+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -90,7 +90,7 @@
   ],
   "release_state": "Ownlease active M9a8686c5/runtimef0d85d. First prepublish passed and final publish dialog open. No actual combined publication yet; pending merge-head Python CodeQL must succeed before the final fresh prepublish/click.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Final Emergent dialog is ALREADY OPEN: Make your website up to date, mezansalla.com, Free republishes, final buttonPublish changes. Do NOT click Republish again. Wait pending automatic merge-head Python CodeQL (run47578911860/job145858612552) to finish successfully; other10merge checks and all34exact-B required checks passed. Then run saved helper prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish immediately before final Publish changes click. ONE combined publication only. Next newer green successful completion plus official_verify_once.py ONCE/3probes/inactive, then read-only fee stability and WhatsApp readiness.",
+  "next_safe_action": "Final dialog already open. All40B checks completed34success/6expectedskips and all11M checks success, no pending/failure. From /app run python /app/.release-preserved/payment-fees-whatsapp-combined-20261206/remote_release_tools.py prepublish 9a8686c5aa59d5e336cca08554f1f4bf66354f84 before-publish; require0/readytrue exactf0d identity. Immediately click ONLY final Publish changes ONCE on existing mezansalla.com Free republishes dialog. Do NOT reopen Republish. Preserve receipt/start/newgreencompletion, then run saved official_verify_once.py ONCE (internally3probes)/inactive. No source/config/financial changes.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -1390,11 +1390,10 @@
     "lease_owner": "codex-payment-whatsapp-combined-20261206-01a2474b",
     "M_CI": {
       "head": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
-      "recorded_at": "2026-12-05T22:56:11.288075+00:00",
-      "states": {
-        "in_progress": 1,
-        "success": 10
-      },
+      "recorded_at": "2026-12-05T22:59:18.764588+00:00",
+      "success": 11,
+      "pending": 0,
+      "failure": 0,
       "checks": [
         {
           "id": 145859558621,
@@ -1462,8 +1461,8 @@
         {
           "id": 145858612552,
           "name": "CodeQL (python)",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/47578911860/job/145858612552"
         },
         {
@@ -1494,7 +1493,8 @@
       "price_text": "Free republishes",
       "final_button": "Publish changes",
       "final_button_clicked": false
-    }
+    },
+    "all_required_prepublication_CI_passed": true
   },
   "release_helpers": {
     "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
