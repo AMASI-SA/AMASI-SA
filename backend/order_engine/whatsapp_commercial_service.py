@@ -30,12 +30,16 @@ TOP_FIELDS = (
     "shipping_breakdown_reconciled", "payment_breakdown_reconciled",
     "snapshot_age_seconds", "snapshot_freshness", "ads_age_seconds",
     "ads_freshness", "profit_quality", "profit_before_ads_quality",
+    "profit_basis", "known_ads_subtotal_sar",
 )
 ROW_FIELDS = ("key", "orders_count", "reported_cost_sar", "observed_cost_per_order_sar")
 CAVEATS = frozenset((
     "product_costs_incomplete", "advertising_freshness_unknown",
     "advertising_freshness_delayed", "snapshot_delayed",
     "shipping_breakdown_unreconciled", "payment_breakdown_unreconciled",
+    "dashboard_net_profit_unavailable", "advertising_amount_incomplete",
+    "recorded_components_incomplete", "sales_currency_incomplete",
+    "financial_cohort_incomplete", "payment_fees_incomplete",
 ))
 
 
