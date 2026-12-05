@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-exact-B-host-proofs-passed-full-CI-running",
-  "updated_at": "2026-12-05T22:32:58.979096+00:00",
+  "state": "combined-B31green-three-real-Mongo-checks-pending",
+  "updated_at": "2026-12-05T22:38:06.206959+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -90,7 +90,7 @@
   ],
   "release_state": "Unified Source A04440f3 and new intent-only Bf66135ac are remotely recoverable on PR2327. Official Git projection and A-to-B relation passed. New exact-B full CI/Host proofs pending. No combined production merge, lease or publish. Old #2324 publication remains verified3/inactive.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Wait remaining exact-B financial real-Mongo and Python CodeQL checks. Actual Host20/24 all21steps passed each. No merge while checks pending or CodeQL missing-configuration neutral remains. Then fresh unchanged Production base, normal merge, exact B tree and official relation, fresh /app inactive gate and actual adapter before own lease/publication.",
+  "next_safe_action": "Wait the remaining three exact-B real-Mongo checks; require40completed/34success/6expectedskips and all actual Host critical steps green. Then fresh unchanged basefe74 and normal merge only; require merge parents[fe74,Bf661] and exact Btree6d48, official Git proof. Before changing /app run original official status inactive, fetch reviewed production/evidence helper commit, copy helpers privately, run update expectedM then actual adapter. Prepare only after actual adapter success. No publish until those gates.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -597,7 +597,7 @@
         "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124"
       }
     },
-    "B_CI": "Host20/24 actual proof and other completed contracts passed; remaining real-Mongo/Python CodeQL checks in progress. Source A obsolete jobs cancelled by fresh B run; not misrepresented as full source-A CI success.",
+    "B_CI": "Latest40checks:31success,6expected scope/push skips,3real-Mongo checks in progress. Python CodeQL/aggregate now successful. No failed checks and no retries issued.",
     "host_proofs": {
       "head": "f66135ac24dc4390bf1f476858465d1379f861e4",
       "run": 47576906984,
@@ -862,7 +862,6 @@
       "note": "Initial stdlib Python lacked dotenv; no action executed before that import failure. Repeated using read-only shlex parsing of selected configuration names only; no secret values were printed."
     },
     "production_prepublication_capabilities": {
-      "observed_at": "2026-12-05T22:32:58.349891+00:00",
       "endpoint": "GET /api/orders-v2/assisted-salla/capabilities",
       "scope": "authenticated owner, deployed Production baseline before combined release",
       "connected": true,
@@ -870,8 +869,61 @@
       "bank_review_read_feature_enabled": false,
       "proof_writers_integrated": false,
       "stored_scope_claims_only": true,
-      "write_requests_sent": false
+      "write_requests_sent": false,
+      "recorded_at": "2026-12-05T22:32:58.349891+00:00"
     },
-    "whatsapp_readiness": "Code/contract tests passed; workspace optional service flags disabled and dedicated owner/keys absent. Runtime route readiness remains to verify after combined publication. Financial execution disabled in current Production owner capability response. No key, flag or engine/Chatwoot change performed."
+    "whatsapp_readiness": "Code/contract tests passed; workspace optional service flags disabled and dedicated owner/keys absent. Runtime route readiness remains to verify after combined publication. Financial execution disabled in current Production owner capability response. No key, flag or engine/Chatwoot change performed.",
+    "B_readiness_artifacts": {
+      "run": 47576906984,
+      "head": "f66135ac24dc4390bf1f476858465d1379f861e4",
+      "artifacts": [
+        {
+          "id": 15956661522,
+          "name": "release-v5-clean-clone-evidence-host-20.20.2",
+          "size": 64046,
+          "expired": false
+        },
+        {
+          "id": 15956522629,
+          "name": "release-v5-clean-clone-evidence-host-24.19.0",
+          "size": 64042,
+          "expired": false
+        },
+        {
+          "id": 15956284847,
+          "name": "release-v5-generated-outputs-host-24.19.0",
+          "size": 3961154,
+          "expired": false
+        },
+        {
+          "id": 15955909428,
+          "name": "release-v5-generated-outputs-host-20.20.2",
+          "size": 3961782,
+          "expired": false
+        }
+      ]
+    },
+    "G47_real_mongo": {
+      "run": 47576906928,
+      "job": 145852293022,
+      "conclusion": "success",
+      "stage_pass_counts": [
+        262,
+        359,
+        65,
+        120,
+        436
+      ],
+      "retry_count": 0,
+      "previous_transient_case_now_green": true
+    },
+    "old_PR2326": "Closed as superseded by combined PR2327; immutable standalone pair preserved; no independent release.",
+    "next_publication_actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
+    "private_release_evidence_root": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206"
+  },
+  "release_helpers": {
+    "location": "Evidence-only docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205; never deploy this branch",
+    "REMOTE_RELEASE_TOOLS.py": "Reviewed wrapper only; invokes current official guard, exact source fast-forward, actual yarn build, own prepare and separate immediately-before-click prepublish gates. No publication API, deletion, reset, config modification or automatic abort. Syntax checked; prepublish summary matches official return schema. Not executed yet.",
+    "OFFICIAL_VERIFY_ONCE.py": "After newer successful UI completion ONLY. One official verify invocation already performs3full probes; captures private stdout/stderr/progress and verifies own actor/source/runtime, exact prepared merge and inactive guard after success. Do not repeat successful verification."
   }
 }
