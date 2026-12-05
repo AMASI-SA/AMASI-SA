@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "first-publication-verified-native-date-followup-candidate-ready-for-review",
-  "updated_at": "2026-12-05T21:49:54.326405+00:00",
+  "state": "native-date-reviewed-A-B-frozen-exact-B-ci-pending",
+  "updated_at": "2026-12-05T21:58:34.103104+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-salla-native-date-20261206",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,14 +69,15 @@
     }
   ],
   "pending": [
-    "Review new source9456 candidate intent, freeze intent-only B and pass exact-B checks/review",
-    "Fresh /app guard status before any change; first lease closed at21:38 but another owner may since have prepared",
-    "Merge date fix, actual adapter, own prepare/prepublish/one second publication/verify3-inactive",
-    "Final live2026-12-05 aggregate fees remain numeric across refresh"
+    "Exact-B CI and review including both Host20/24 actual adapter/package/JSON runtime proofs",
+    "Fresh production base and normal merge with tree equal reviewed B",
+    "Fresh inactive /app guard, ff-only exact production merge, actual new adapter identity",
+    "Second own prepare/prepublish/one publication/new green completion/official verify3-inactive",
+    "Live2026-12-05 payment totals remain numeric across reload/refresh"
   ],
   "release_state": "First #2324 publication fully verified: new green UI completion plus official3complete probes and inactive own lease. Native-date follow-up source9456/PR2326 is not yet merged or published. Overall task remains active; no financial/ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Download artifact15955385105 from source readiness47572995781; compare full manifests against exact9456Git source, client origin, deterministic identity/artifact/proof, then freeze a new intent-only B and push. Require exact-B Host20/24 actual rehearsals and all required checks. Fresh guard before later /app updates; never reuse old prepared identity or modify prior A/B/M.",
+  "next_safe_action": "Read PR2326 exact-B checks. Require all required success plus real Host20/24 clone/adapter/package/JSON-runtime proof steps. Fresh origin must still be base fe74 before normal merge; never squash/rebase frozen A/B. After merge verify parents/tree and official Git contract. Fresh guard status before /app mutation; first own lease closed21:38 but never clear a later owner. Use a separate native-date release evidence subdirectory, never overwrite first publication proof. No financial/ad writes.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -298,10 +299,25 @@
     "green_regression": "After fix: focused3passed. Expanded affected suites:396passed,5existing Pydantic deprecation warnings, exit0,12.54s. Eight new cases cover refresh stability, explicit future capture/paid_at and malformed/future native dates.",
     "test_command": "PYTHONPATH=.;tests python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py tests/test_dashboard_split_payment_fees.py tests/test_dashboard_split_payment_cash_basis.py tests/test_dashboard_statement_payment_fees.py tests/test_dashboard_operational_statement_fees.py tests/test_dashboard_weekly_payment_fees.py tests/test_provider_fee_weekly_average.py -q --tb=short",
     "diff_check": "git diff --check passed;4files101insertions5deletions",
-    "release_candidate": "New source A is frozen and pushed. Candidate intent/new B, exact-head CI, merge and second gated publication are pending. Do not change prior A/B/M or reuse old identity.",
+    "release_candidate": {
+      "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+      "source_A": "9456a882a16477041b0b50358e30f5babee36d1b",
+      "intent_B": "cfd3e00744d03fc0f9f34bf57ced51196abdf09a",
+      "source_readiness_run": 47572995781,
+      "candidate_artifact": 15955385105,
+      "candidate_sha256": "88010cd515a35cf52812000c6164a7e43dfc51c53228478c659ad6534012d644",
+      "runtime_release_id": "rg5-137792959e7eb46dd63ef60dbe39e4dff157d1f846f7711ec1df3f1b52e39c43",
+      "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+      "proof_sha256": "e0f2651e6a565ea3c83d48d23dec6329f33695d8e5ccb41be360370eadd4a0a6",
+      "review": "All1464frontend1513backend343control Git modes/blob IDs/bytes/SHA256 match; backend3modified/control0. Deterministic runtime ID,6critical hashes and two-clean-build proof verified. Official verify_release_intent_git passed on exact B; only intent changes A..B and bytes match reviewed artifact.",
+      "windows_mode_limit": "Full workspace loader refused NTFS0666 .env mode. No guard waiver. Independent immutable Git review passed; exact-B Linux CI and actual /app adapter are mandatory.",
+      "additional_boundary_check": "Passed: a known later explicit capture selects its own later tariff despite original order date and later resource clock. SourceA unchanged.",
+      "local_evidence": "D:/codex-artifacts/payment-fees-native-date-20261206/source-A-9456/candidate-review.json and release-pair.json"
+    },
     "source_readiness_run": 47572995781,
     "candidate_artifact": 15955385105,
     "candidate_artifact_name": "release-v5-reviewed-intent-candidate",
-    "candidate_review": "Artifact generated; exact bytes and manifests not yet independently reviewed. Frozen new B remains pending."
+    "candidate_review": "Complete; new B frozen and pushed. Exact-B required CI and actual Linux adapter validation remain pending.",
+    "ci": "Await exact cfd3e00744d03fc0f9f34bf57ced51196abdf09a checks; require actual Host20/24 adapter/package/runtime-proof jobs, not skipped placeholders."
   }
 }
