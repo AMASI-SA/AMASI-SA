@@ -1,20 +1,21 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "authorized-release-exact-B-ci-and-shared-guard-pending",
-  "updated_at": "2026-12-05T19:03:42.807299+00:00",
+  "state": "new-A-B-frozen-exact-B-gates-pending",
+  "updated_at": "2026-12-05T19:15:55.440835+00:00",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/payment-fees-edited-order-20261205",
+  "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
   "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
-  "remote_checkpoint": "Source and frozen intent-only B are remotely saved on the release task branch. This separate evidence branch updates status only and must never be deployed.",
+  "remote_checkpoint": "Frozen release branch head797a42f7c2fe857617fbc30adfb0c3356e8bebba is saved. This status is on the separate evidence-only branch; never deploy it.",
   "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
   "pull_request": {
-    "number": 2323,
-    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2323",
+    "number": 2324,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2324",
     "draft": false,
     "merged": false,
-    "review": "Root source/manifests reviewed; exact-B gates pending",
-    "ci": "Source A: 23 success and 6 scope/branch skips, no failure. Exact-B required CI, including Host20/24 clean-clone rehearsals, is pending."
+    "review": "Root independently reviewed source/manifests and dependency replacement",
+    "ci": "Source security audit/compatibility and readiness passed. At freeze source had21 success/3 running/no failure; exact-B all applicable gates and Host20/24 clean-clone rehearsals are pending.",
+    "supersedes": 2323
   },
   "changed_files": [
     "backend/dashboard_edited_payment_fees.py",
@@ -23,7 +24,9 @@
     "backend/tests/test_dashboard_dated_payment_fees.py",
     "frontend/src/lib/paymentFeeRows.js",
     "frontend/src/components/ProfitSummaryCard.paymentFees.test.jsx",
-    "docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json"
+    "docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
+    "backend/requirements.txt",
+    "scripts/release_backend_requirements.lock"
   ],
   "production_changed": false,
   "requirement": "Retain the full original Salla capture commission when a native partial refund reconciles an edited order; keep reduced sales unchanged.",
@@ -66,20 +69,21 @@
     }
   ],
   "pending": [
-    "Exact-B required CI and Host20/24 clean-clone adapter rehearsals",
-    "Official inactive /app guard, fresh production ref and normal merge with tree B",
-    "Preserve unrelated shared files during fast-forward; actual configured adapter rehearsal",
-    "Own prepare/prepublish, one authorized publication, newer explicit success and official verify three probes/inactive",
-    "Optional local real-Mongo module when dedicated test database is available"
+    "All exact-B required gates and Host20/24 clean-clone adapter rehearsals",
+    "Fresh official inactive /app guard, current Production ref and normal merge with exact B tree",
+    "Preserve unrelated platform files during shared fast-forward and actual adapter rehearsal",
+    "Own prepare/prepublish, one authorized publication, newer explicit success, official verify3 and inactive lease"
   ],
-  "release_state": "Frozen A/B saved, PR2323 ready for review; not merged. No /app source change, guard lease, publication or production write.",
+  "release_state": "Replacement frozen pair is remotely recoverable on PR2324; old PR2323 is closed as superseded. No merge, shared source change, lease or publication.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Recheck exact-B CI and official /app guard status. Require inactive guard and green required gates before normal merge. Preserve frozen A/B and never deploy this evidence branch. Follow the current production release protocol for actual adapter/prepare/prepublish/publish/verify.",
+  "next_safe_action": "Require all latest-head B checks, then re-read shared guard/ref/ledger. Preserve frozen A/B through normal tree-equivalent merge and follow actual adapter/prepare/prepublish/publish/verify protocol.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
-  "release_candidate": {
+  "shared_workspace_status": "Fresh official /app guard returned active:false; branch hotfix/prod-snap-meta-final at8ea735bf21680866593211ad5dd2dfbd6d95ba48; tracked files clean. No shared source mutation, lease or publication.",
+  "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch.",
+  "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
     "source_A": "5e831570349d187584fc3c113860ff2eefa68e3b",
     "intent_B": "9c61714e066e74a4f5b1250ff0361172c2db9621",
@@ -90,8 +94,36 @@
     "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
     "reproducibility_proof_sha256": "3b3063bb81deaf90b0772106c6075b4bb7476691dc89ed2ef8e08969fc5d3444",
     "git_manifest_review": "All 1464 frontend, 1513 backend and 343 control records match Git. Backend delta one added/two modified; control unchanged. Critical hashes, deterministic release ID and two-clean-build proof verified.",
-    "intent_only_relation": "Official verify_release_intent_git passed; A..B changes only release/release-intent-v5.json, with exact downloaded candidate bytes."
+    "intent_only_relation": "Official verify_release_intent_git passed; A..B changes only release/release-intent-v5.json, with exact downloaded candidate bytes.",
+    "reason": "Exact-B Security Gate failed: pip-audit reports 30 advisories in pinned filelock4.2.1. Pair is preserved and must not be deployed."
   },
-  "shared_workspace_status": "Emergent project opened; Code Server loaded after startup fallback, old temporary folder was absent. Selected /app through Open Folder. No terminal command, guard result, lease or mutation yet.",
-  "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch."
+  "dependency_upgrade": {
+    "authorization": "User explicitly approved filelock4.2.1 to4.3.3 in both pinned requirement files and continuation of merge/publication.",
+    "affected_files": [
+      "backend/requirements.txt",
+      "scripts/release_backend_requirements.lock"
+    ],
+    "failed_run": 47557176145,
+    "failed_job": 145789967298,
+    "trigger": "pip-audit --strict: 30 known vulnerabilities in filelock4.2.1, exit1.",
+    "baseline_requirements_sha256": "fb55d1ba17bf751127aa4515c24c7ce876381e912b75874fc888739a9e7e6efc",
+    "advisory": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c",
+    "proposed_release": "https://pypi.org/project/filelock/4.3.3/",
+    "compatibility": "PyPI requires Python>=3.11, matching Production/CI Python3.11. No direct filelock import was found in backend/scripts. Dependency audit, compatibility tests and exact-source CI remain required.",
+    "verification_mode": "fix-finding standard",
+    "result": "Exact-source Security Gate145791879794 completed successfully: strict audit, full dependency closure, compatibility, security and logging checks passed. Checkout/CI verified; not yet deployed."
+  },
+  "release_candidate": {
+    "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+    "source_A": "d6f0a01e538c86a1b5d3dadb1cad8e95a66b154d",
+    "intent_B": "797a42f7c2fe857617fbc30adfb0c3356e8bebba",
+    "source_readiness_run": 47557783254,
+    "candidate_artifact": 15947464525,
+    "candidate_sha256": "2a680403b240764092240bdbdeb539798a271196046605855a4ab50ee374da88",
+    "runtime_release_id": "rg5-7f62b59b132334f1d5a2611239e77e62fe0721e78711138d0e40fe662680ab0f",
+    "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "reproducibility_proof_sha256": "9a7ac34209758ed7e6f1fb5d469fda4154803f2e7464c9034b5a54cf6f45403a",
+    "git_manifest_review": "All1464 frontend,1513 backend and343 control records match Git; backend1added/2modified, control1modified. Critical hashes, mirrored requirements, identity and proof verified.",
+    "intent_only_relation": "Official verify_release_intent_git and exact candidate bytes passed, exit0; A..B changes only the release intent."
+  }
 }
