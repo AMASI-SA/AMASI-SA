@@ -25,6 +25,11 @@ async def test_metadata_probe_identifies_limit_without_hydrating(h, monkeypatch)
     assert failure["reason"] == "paged_leaf_count"
     assert failure["actual"] > failure["limit"] == 1
     assert probe["source_revision"] == 7 and not probe["hydration_capacity_measured"]
+    sizes = probe["report_paged_bytes_by_group"]
+    assert set(sizes) == {"movements", "openings", "obligations", "facts", "provider",
+                          "coverage_and_recovery", "other_report_inputs"}
+    assert all(type(n) is int and n >= 0 for n in sizes.values())
+    assert sum(sizes.values()) == probe["report_only_paged_root_bytes"]
     assert probe["report_only_excluded_paged_bytes"] > 0
     assert "private" not in str(probe) and OWNER not in str(probe)
     assert await records(h.db) == before

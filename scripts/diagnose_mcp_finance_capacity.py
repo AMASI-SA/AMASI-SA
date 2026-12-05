@@ -24,6 +24,17 @@ def classify(header, owner):
     fields = storage_fields(owner, header)
     report_fields = {k: v for k, v in fields.items()
                      if k not in {"requests", "audit", "engine.audit"}}
+    # Fixed labels only. Unrecognized storage keys are never returned.
+    groups = {
+        "movements": {"movements"}, "openings": {"openings"},
+        "obligations": {"engine.obligations"}, "facts": {"engine.facts"},
+        "provider": {"engine.provider_reports", "engine.provider_fee_inputs"},
+        "coverage_and_recovery": {"engine.automatic_source_coverage", "engine.recovery_proof_v1"},
+    }
+    grouped = {label: sum(report_fields[k]["size"] for k in keys if k in report_fields)
+               for label, keys in groups.items()}
+    grouped["other_report_inputs"] = sum(v["size"] for v in report_fields.values()) - sum(grouped.values())
+
     def size(key):
         value = (header.get(key) or {}).get("size")
         return value if type(value) is int and value >= 0 else None
@@ -50,6 +61,7 @@ def classify(header, owner):
         "original_preflight_checks": rows,
         "first_original_preflight_failure": next((row for row in rows if row["exceeded"]), None),
         "report_only_paged_root_bytes": sum(r["size"] for r in report_fields.values()),
+        "report_paged_bytes_by_group": grouped,
         "report_only_paged_leaf_count": sum(r["leaves"] for r in report_fields.values()),
         "report_only_excluded_paged_bytes": sum(r["size"] for r in fields.values()) -
                                           sum(r["size"] for r in report_fields.values()),
