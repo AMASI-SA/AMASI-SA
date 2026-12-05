@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-archive-approved-inventory-verified",
-  "updated_at": "2026-12-05T20:47:51.908601+00:00",
+  "state": "merged-archive-approved-persistent-plan-saved",
+  "updated_at": "2026-12-05T20:55:44.613872+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -76,7 +76,7 @@
   ],
   "release_state": "Normal merge is saved and /app remains Mfe74d6d391029636a54e374799a90f484dd17e57; actual adapter failed for disk capacity. No lease, prepare/prepublish, Republish click, runtime publication or production financial/advertising write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Fresh inactive guard and clean exact M. Preserve inactive ignored failed-install frontend/node_modules outside /app to make archive headroom; store approved archival plan persistently. For each candidate recheck process references and tracked source, archive only selected regular files excluding Git/env/symlinks, verify persistent archive and real restoration, recheck source unchanged and no activity, then free only selected expanded files. Never touch P01 Mongo. Then actual adapter attempt2.",
+  "next_safe_action": "Create the private persistent archive/restore tool and run verified source-file archival until at least1.5GiB free. Each tar and manifest must be stored persistently and SHA-verified, real restored-copy content/mode verified, source unchanged and inactive immediately before removing only the selected regular files. Leave Git/env/symlinks and active P01 untouched. Then official adapter attempt2.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -178,6 +178,9 @@
       "verification_plan": "Private persistent archives and manifests; verify a real restored copy including hashes/modes and unchanged original immediately before freeing only selected expanded regular files. Stop after adequate capacity."
     },
     "workspace_reconnection": "IDE connection was lost. Used official Wake up servers link, then normal editor reload; connection returned. Re-read official guard active:false, prod branch M and tracked clean. No publication or production action.",
-    "temporary_storage": "After preview resumed, the old /tmp predeploy-node_modules backup and untracked-before.json were absent. Those temporary backups are no longer claimed available. Persistent archives are required before old test source is removed."
+    "temporary_storage": "After preview resumed, the old /tmp predeploy-node_modules backup and untracked-before.json were absent. Those temporary backups are no longer claimed available. Persistent archives are required before old test source is removed.",
+    "persistent_archive_root": "/app/.release-preserved/payment-fees-capacity-20261205",
+    "plan_saved": "archive-inventory-1.json, archive-plan-1.json and headroom-result.json saved privately in the persistent project archive root. Guard inactive, M clean. No old test-source files removed yet.",
+    "headroom": "Inactive ignored failed-install frontend/node_modules preserved at /tmp/mezan-payment-fees-20261205-01a2474b/adapter-attempt-1-partial-node_modules; /app free223768576 bytes. Generated files are reproducible; temporary copy is not durable old-source archival."
   }
 }
