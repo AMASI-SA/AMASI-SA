@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "merged-shared-fetch-refused-disk-capacity",
-  "updated_at": "2026-12-05T19:37:16.052589+00:00",
+  "state": "shared-workspace-at-reviewed-merge-actual-adapter-next",
+  "updated_at": "2026-12-05T19:40:11.429050+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -69,20 +69,19 @@
     }
   ],
   "pending": [
-    "Resolve shared /app capacity without losing unrelated files",
-    "Fresh inactive guard and preserved-file check, ff-only to exact reviewed merge",
-    "Actual configured adapter rehearsal, own prepare/prepublish",
+    "Actual configured /app/frontend yarn build adapter must succeed and match tracked intent",
+    "Own official prepare then immediate prepublish",
     "One authorized publication, newer explicit success, official verify3 and inactive lease",
     "Live dashboard acceptance of original commission after order edit"
   ],
-  "release_state": "PR2324 merged normally; merge tree equals frozen B exactly and official verify_release_intent_git passed for merge. Production runtime not published. No financial/advertising writes.",
+  "release_state": "Merged and shared /app updated to reviewed merge; actual adapter rehearsal is next. No lease, republish click, runtime publication or financial/advertising write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Read disk-usage diagnostics; inspect only known generated build outputs or verified backup material for reversible capacity recovery. Preserve unrelated/untracked files and never clear another lease. Retry official fetch/ff only after space is available, then actual adapter and all release gates.",
+  "next_safe_action": "From /app require inactive official guard, then run the configured frontend yarn build with reviewed public origin and bytecode disabled, retaining sanitized log outside /app. Only after success run own prepare/prepublish and publish once. Preserve exact A/B/M and never deploy this evidence branch.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
   "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
-  "shared_workspace_status": "Fresh official guard active:false, clean tracked J8ea735bf2;1311 unrelated untracked files fingerprinted. Shared git fetch refused No space left on device before fast-forward; /app remains J, no source update or lease.",
+  "shared_workspace_status": "Fresh official guard active:false; source fast-forwarded from J to fe74d6d391029636a54e374799a90f484dd17e57, exact frozen B tree. Tracked files clean; all1311 original untracked files retain exact content/mode fingerprints, digest unchanged.",
   "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch.",
   "superseded_release_candidate": {
     "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -146,6 +145,8 @@
     "root_and_tmp_overlay": "223GiB available",
     "inodes": "72% used, not exhausted",
     "observed_error": "git fetch: unable to write loose object; No space left on device; unpack-objects failed",
-    "action_so_far": "Read-only disk usage diagnostics; no cleanup, source reset, lease or publish click."
+    "action_so_far": "Read-only disk usage diagnostics; no cleanup, source reset, lease or publish click.",
+    "resolved": true,
+    "resolution": "Preserved only ignored frontend/node_modules at /tmp/mezan-payment-fees-20261205-01a2474b/predeploy-node_modules; made421224448bytes available, then official fetch and ff-only succeeded. Source and unrelated files were not deleted."
   }
 }
