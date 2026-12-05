@@ -5,7 +5,7 @@ from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock
 
 from whatsapp_commercial_snapshot import (
-    SnapshotError, build_snapshot, read_ready_snapshot, snapshot_key,
+    SnapshotError, build_snapshot, read_ready_snapshot, save_completed_snapshot, snapshot_key,
 )
 
 DAY = "2026-12-05"
@@ -117,6 +117,28 @@ class ProjectionTests(TestCase):
 
 
 class CacheTests(IsolatedAsyncioTestCase):
+    async def test_producer_stores_projection_once_without_accounting_writes(self):
+        collection = AsyncMock()
+        status = await save_completed_snapshot(collection, report(),
+            owner_id="synthetic-owner", day=DAY, source_revision=REV,
+            source_as_of=STAMP, coverage_verified=True, now=STAMP)
+        self.assertEqual(status, "ready")
+        query, update = collection.update_one.await_args.args
+        self.assertEqual(query, {"_id": snapshot_key("synthetic-owner", DAY, REV)})
+        self.assertEqual(update["$setOnInsert"]["snapshot"], build())
+        self.assertEqual(update["$setOnInsert"]["expires_at"], STAMP + timedelta(days=1))
+        self.assertEqual(collection.update_one.await_args.kwargs, {"upsert": True})
+        self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_stale_producer_cannot_write(self):
+        collection = AsyncMock()
+        with self.assertRaises(SnapshotError):
+            await save_completed_snapshot(collection, report(),
+                owner_id="synthetic-owner", day=DAY, source_revision=REV,
+                source_as_of=STAMP, coverage_verified=True,
+                now=STAMP + timedelta(minutes=31))
+        self.assertEqual(collection.mock_calls, [])
+
     async def test_one_indexed_read_only(self):
         collection = AsyncMock()
         collection.find_one.return_value = {"snapshot": build()}
