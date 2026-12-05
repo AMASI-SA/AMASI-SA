@@ -1,20 +1,20 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "draft-pr-open-review-and-ci-pending",
-  "updated_at": "2026-12-05T18:32:56+00:00",
+  "state": "authorized-release-exact-B-ci-and-shared-guard-pending",
+  "updated_at": "2026-12-05T19:03:42.807299+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-edited-order-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
   "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
-  "remote_checkpoint": "Source commit pushed to the dedicated task branch; this status checkpoint follows on the same branch. The exact checkpoint head is recorded in Issue #1006.",
+  "remote_checkpoint": "Source and frozen intent-only B are remotely saved on the release task branch. This separate evidence branch updates status only and must never be deployed.",
   "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
   "pull_request": {
     "number": 2323,
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2323",
-    "draft": true,
+    "draft": false,
     "merged": false,
-    "review": "pending",
-    "ci": "At source commit 620fa427ed8c982890e56b913a2fba7f038c3631, 22 checks are queued or running. No CI success is claimed; recheck the latest task-branch head before review or merge."
+    "review": "Root source/manifests reviewed; exact-B gates pending",
+    "ci": "Source A: 23 success and 6 scope/branch skips, no failure. Exact-B required CI, including Host20/24 clean-clone rehearsals, is pending."
   },
   "changed_files": [
     "backend/dashboard_edited_payment_fees.py",
@@ -66,12 +66,32 @@
     }
   ],
   "pending": [
-    "Latest-head CI completion and human review of draft PR #2323",
-    "Optional real-Mongo integration verification when a local test Mongo is available",
-    "Separately authorized production release under the release protocol"
+    "Exact-B required CI and Host20/24 clean-clone adapter rehearsals",
+    "Official inactive /app guard, fresh production ref and normal merge with tree B",
+    "Preserve unrelated shared files during fast-forward; actual configured adapter rehearsal",
+    "Own prepare/prepublish, one authorized publication, newer explicit success and official verify three probes/inactive",
+    "Optional local real-Mongo module when dedicated test database is available"
   ],
-  "release_state": "Task source committed and pushed; draft PR #2323 targets hotfix/prod-snap-meta-final. No merge, Release Guard lease, /app change, release preparation, deployment or production write performed.",
+  "release_state": "Frozen A/B saved, PR2323 ready for review; not merged. No /app source change, guard lease, publication or production write.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Review draft PR #2323 and its latest-head CI results; run the optional real-Mongo checks when a dedicated test database is available. Merge and production release require a separate authorized handoff. Do not deploy this checkpoint.",
-  "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch"
+  "next_safe_action": "Recheck exact-B CI and official /app guard status. Require inactive guard and green required gates before normal merge. Preserve frozen A/B and never deploy this evidence branch. Follow the current production release protocol for actual adapter/prepare/prepublish/publish/verify.",
+  "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
+  "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
+  "evidence_branch_deployable": false,
+  "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
+  "release_candidate": {
+    "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+    "source_A": "5e831570349d187584fc3c113860ff2eefa68e3b",
+    "intent_B": "9c61714e066e74a4f5b1250ff0361172c2db9621",
+    "source_readiness_run": 47554423944,
+    "candidate_artifact": 15947305910,
+    "candidate_sha256": "823f997b26d6706b02e17876d08b0d3961f13541642145a6d33e819ba8ad340e",
+    "runtime_release_id": "rg5-4050eb27c372bf23f3a4110710d7e5561ee8ad2eb789d7d9dd29542ea1096fa2",
+    "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "reproducibility_proof_sha256": "3b3063bb81deaf90b0772106c6075b4bb7476691dc89ed2ef8e08969fc5d3444",
+    "git_manifest_review": "All 1464 frontend, 1513 backend and 343 control records match Git. Backend delta one added/two modified; control unchanged. Critical hashes, deterministic release ID and two-clean-build proof verified.",
+    "intent_only_relation": "Official verify_release_intent_git passed; A..B changes only release/release-intent-v5.json, with exact downloaded candidate bytes."
+  },
+  "shared_workspace_status": "Emergent project opened; Code Server loaded after startup fallback, old temporary folder was absent. Selected /app through Open Folder. No terminal command, guard result, lease or mutation yet.",
+  "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch."
 }
