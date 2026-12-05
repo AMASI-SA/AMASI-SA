@@ -5,6 +5,7 @@ source mutation or root-level unified-order financial value is used here.
 Unsupported or ambiguous evidence is reported as incomplete, never as zero.
 """
 from operational_state_pages import read_view
+from operational_order_read_pages import OrderPages, RawOrders, native_order, order_page_scope, order_page_sink
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
@@ -426,19 +427,20 @@ async def rows(db, owner, collection, *, fields=None, selected_ids=None):
 
 
 async def refresh_source_rows(db, owner, collection):
-    """Own each primary read; preserve its cohort, proof projection and cap."""
+    """Read the complete order cohort with bounded replay; keep other source limits."""
     from operational_read_runtime import read_source_cursor
     if collection != 'unified_orders':
         cursor = _source_cursor(db, owner, collection, refresh=True)
         return _checked_source_rows(await read_source_cursor(cursor, MAX_ROWS + 1), owner)
-    # Construction is synchronous; the find is delivered by the existing
-    # cursor iteration. These observations do not change the query or cap.
+    # The same owner-only projection is delivered by one owned DB cursor.
     with refresh_stage('orders_cursor_build'):
         cursor = _source_cursor(db, owner, collection, refresh=True)
+    sink = order_page_sink(cursor, owner)
     with refresh_stage('orders_cursor_read'):
-        result = await read_source_cursor(cursor, MAX_ROWS + 1)
+        result = (await read_source_cursor(cursor, None, sink=sink) if sink is not None
+                  else await read_source_cursor(cursor, MAX_ROWS + 1))
     with refresh_stage('orders_rows_validate'):
-        return _checked_source_rows(result, owner)
+        return await prepare_in_thread(sink.finish) if sink is not None else _checked_source_rows(result, owner)
 
 
 async def entities(db, owner, kind, *, include_unready=False, operational_state=None, selected_ids=None):
@@ -1350,6 +1352,15 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
 
 async def collect_sources(db, owner, started_at, as_of, baselines=None, operational_state=None,
                           historical_fee_order=None, *, on_primary_reads_complete=None):
+    # Closed on success, source failure, cancellation, or a sibling read failing.
+    # All owned cursor/CPU tasks have joined before exiting this scope.
+    with order_page_scope():
+        return await _collect_sources(db, owner, started_at, as_of, baselines, operational_state,
+                                      historical_fee_order, on_primary_reads_complete=on_primary_reads_complete)
+
+
+async def _collect_sources(db, owner, started_at, as_of, baselines=None, operational_state=None,
+                          historical_fee_order=None, *, on_primary_reads_complete=None):
     calculation_checkpoint()
     cpu_budget = CPUWorkBudget(PARSER_BUDGET_MS)
     start, now = instant(started_at), instant(as_of)
@@ -1439,8 +1450,11 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
         pieces = [r for r in data['mezan_preparation_pieces_v1'] if not r.get('experiment_mode') and not r.get('experiment_run_id')]
         pieces_by_order_item = await prepare_in_thread(index_preparation_pieces, pieces, physical_order_item_id)
         order_numbers = {}
-        raw_orders = [(r.get('raw_by_source') or {}).get('salla_direct') for r in data['unified_orders']]
-        raw_orders = [r for r in raw_orders if isinstance(r, dict)]
+        order_rows = data['unified_orders']
+        if isinstance(order_rows, OrderPages):
+            raw_orders = await prepare_in_thread(RawOrders, order_rows)
+        else:
+            raw_orders = [raw for row in order_rows if isinstance((raw := native_order(row)), dict)]
     with refresh_stage('source_statements'):
         if operational_state and operational_state.get('status') in {'active', 'ACTIVE'}:
             out['provider_statements'] = await load_statement_documents(db, owner, operational_state)
@@ -1470,7 +1484,8 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
         manual_driver_numbers = {str(record.get('order_number')) for key, record in confirmation_facts.items()
                                 if key.startswith(DELIVERY_CONFIRMATION_PREFIX) and isinstance(record, dict)
                                 and record.get('party_type') == 'store_driver'}
-        shipment_conflicts = conflicting_shipments(data['unified_orders'], operational_state)
+        shipment_conflicts = (await prepare_in_thread(conflicting_shipments, order_rows, operational_state)
+                              if isinstance(order_rows, OrderPages) else conflicting_shipments(order_rows, operational_state))
         status_shipment_conflicts = await prepare_in_thread(status_reference_conflicts, data['unified_orders'], operational_state)
         undated_drivers = {str(a.get('order_number')) for a in data['store_delivery_assignments']
                            if a.get('active') is True and a.get('delivered_at') in (None, '')
@@ -1543,8 +1558,11 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
         with refresh_stage('source_order_indexes'):
             statement_refund_index = statement_refund_order_index(operational_state)
             completion_review_index = build_review_index(operational_state) if operational_state else None
-            source_ids = Counter(str(r.get('id') or '') for r in raw_orders)
-            source_numbers = Counter(str(r.get('reference_id') or r.get('order_number') or '') for r in raw_orders)
+            if isinstance(raw_orders, RawOrders):
+                source_ids, source_numbers = raw_orders.ids, raw_orders.numbers
+            else:
+                source_ids = Counter(str(r.get('id') or '') for r in raw_orders)
+                source_numbers = Counter(str(r.get('reference_id') or r.get('order_number') or '') for r in raw_orders)
             from operational_bank_credit_recognition import BankCreditRecognition, BankReceiptStatusHold, REVIEW_ACTIONS
             bank_receipts = BankCreditRecognition(db, owner, operational_state, data, as_of)
             recorded_fee_lookup = await prepare_in_thread(build_recorded_courier_fee_lookup, operational_state)
@@ -1559,7 +1577,7 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
             courier_hold_lookup = await prepare_in_thread(build_courier_hold_lookup, operational_state)
             retained_fact_index = await prepare_in_thread(retained_fact_scope.build)
         service_candidates = {}
-        for source in data['unified_orders']:
+        for row_ix, source in enumerate(order_rows):
             await cpu_budget.checkpoint()
             calculation_checkpoint()
             raw = (source.get('raw_by_source') or {}).get('salla_direct')
@@ -1578,7 +1596,7 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
                                        driver_groups.get(order_number, ()), setup, confirmation_facts, previous_register)
                 if register:
                     out['delivery_register'][identity] = register
-                    service_candidates[identity] = (raw, register)
+                    service_candidates[identity] = (row_ix if isinstance(order_rows, OrderPages) else raw, register)
                 elif retained and start < created and identity and order_number:
                     version = history_version(raw)
                     if notice_category(*order_status(raw)):
@@ -1967,6 +1985,9 @@ async def collect_sources(db, owner, started_at, as_of, baselines=None, operatio
         # another component (items, payment, freshness) could not be normalized.
         for oid, (raw, record) in service_candidates.items():
             await cpu_budget.checkpoint()
+            if isinstance(order_rows, OrderPages):
+                _, row = next(order_rows.get_rows([raw]))
+                raw = native_order(row)
             event = service_event(record, raw, confirmation_facts)
             if not event:
                 continue

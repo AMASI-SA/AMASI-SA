@@ -80,3 +80,13 @@ test('attempt details distinguish no first row from a measured zero and never cl
   expect(host.textContent).toContain('السجلات المقروءة 0'); expect(host.textContent).toContain('source_primary_reads');
   expect(host.textContent).toContain('راجع تنبيهات الجهات'); expect(http.post).not.toHaveBeenCalled();
 });
+
+test('attempt details display a complete bounded count above the old order limit', async () => {
+  http.get.mockResolvedValueOnce({ data: setting({ last_trace: { primary_orders_reads: [
+    { collection: 'unified_orders', queue_ms: 0, budget_ms: 20000, rows_retained: 20331 },
+    { collection: 'unified_orders', queue_ms: 0, budget_ms: 20000, rows_retained: 1000001 },
+  ] } }) });
+  await render();
+  expect(host.textContent).toContain('السجلات المقروءة 20331');
+  expect(host.textContent).not.toContain('1000001');
+});

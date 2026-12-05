@@ -69,6 +69,11 @@ async def test_granted_diagnostics_remove_raw_payloads_and_require_provider_scop
         await db[COLLECTION].insert_one({"user_id": who, "merchant_id": MERCHANT_ID, "state": "quarantined", "payload": "SECRET"})
         await db.payment_transactions.insert_many([{"user_id": who, "provider": p, "amount": 44, "raw_data": "SECRET"} for p in ("tabby", "tamara")])
     async with client:
+        # An employee page grant alone cannot stand in for a connected
+        # merchant installation. Check both sides of the actual route.
+        assert (await client.get("extra.salla_recovery")).status_code == 403
+        await db.salla_integrations.update_one(
+            {"user_id": "owner", "store_id": MERCHANT_ID}, {"$set": {"status": "connected"}})
         queue = await client.get("extra.salla_recovery")
         assert queue.status_code == 200 and "SECRET" not in queue.text
         assert next(row for row in queue.json()["rows"] if row["state"] == "متوقفة")["count"] == 1

@@ -160,6 +160,7 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
     async def test_dormant_predecessor_is_ignored_only_for_configured_owner(self):
         from operational_payment_prospective_capture_source import read_binding
         from operational_payment_direct_provider import InitialCaptureHold
+        from salla_integration.webhook_order_sync import _resolve_user_id as ingress_owner
         from salla_integration import payment_update_inbox as payments, webhook_monitor_routes as monitor
 
         coll = self.db.salla_integrations
@@ -176,11 +177,13 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
         scope = {"owner": owner, "merchant": "42019"}
         with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": ""}):
             self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
+            self.assertIsNone(await ingress_owner(self.db, "42019"))
             with self.assertRaisesRegex(InitialCaptureHold, "prospective_store_binding_missing_or_ambiguous"):
                 await read_binding(self.db, scope)
         with patch.dict(os.environ, {"SALLA_OWNER_EMAIL": "a.b@example.invalid"}):
             snapshot = await coll.find_one({"_id": "former-binding"})
             self.assertEqual(await payments._resolve_user_id(self.db, "42019"), owner)
+            self.assertEqual(await ingress_owner(self.db, "42019"), owner)
             self.assertEqual((await read_binding(self.db, scope))["_id"], "current-binding")
             self.assertEqual((await monitor._binding(self.db, owner))[1], "42019")
             diagnostic = await monitor._diagnostic_binding(self.db, owner)
@@ -198,6 +201,7 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
             ):
                 await coll.replace_one({"_id": "former-binding"}, {**snapshot, **change})
                 self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
+                self.assertIsNone(await ingress_owner(self.db, "42019"))
                 with self.assertRaises(InitialCaptureHold):
                     await read_binding(self.db, scope)
                 with self.assertRaises(service.SallaBindingConflict):
@@ -205,6 +209,7 @@ class SallaWebhookInboxMongoTests(unittest.IsolatedAsyncioTestCase):
             await coll.replace_one({"_id": "former-binding"}, snapshot)
             await coll.insert_one({"_id": "third-binding", "user_id": "third", "store_id": 42019})
             self.assertIsNone(await payments._resolve_user_id(self.db, "42019"))
+            self.assertIsNone(await ingress_owner(self.db, "42019"))
             with self.assertRaises(InitialCaptureHold):
                 await read_binding(self.db, scope)
 

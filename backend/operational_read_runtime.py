@@ -102,13 +102,15 @@ def source_read_is_owned():
     return _OWNED_SOURCE_READ.get()
 
 
-async def read_source_cursor(cursor, count):
+async def read_source_cursor(cursor, count, *, sink=None):
     """Own Motor's active batch until it settles, then close the cursor.
 
     Cancelling Motor's to_list Future does not join the executor read behind
     it. Keep iteration shielded instead; cancellation requests a stop before
     another advance and waits for the active read and sequential close.
     """
+    if count is None and (sink is None or not isinstance(cursor, AgnosticBaseCursor)):
+        raise ValueError('operational_source_cursor_unsupported')
     observation = _PRIMARY_ORDERS_READ.get()
     read_started = _observation_clock(observation)
     if not isinstance(cursor, AgnosticBaseCursor):
@@ -133,16 +135,19 @@ async def read_source_cursor(cursor, count):
     stop = asyncio.Event()
 
     async def consume():
-        result = []
+        result = sink if sink is not None else []
         try:
-            while len(result) < count and not stop.is_set():
+            while (count is None or len(result) < count) and not stop.is_set():
                 try:
                     row = await cursor.__anext__()
                 except StopAsyncIteration:
                     break
                 if stop.is_set():
                     break
-                result.append(row)
+                if sink is None:
+                    result.append(row)
+                else:
+                    await sink.append(row)
                 if observation is not None and len(result) == 1:
                     _observe_elapsed(observation, 'first_row_ms', read_started)
                 if len(result) % 256 == 0:
