@@ -28,6 +28,7 @@ from provider_fee_statement_actual_sources import load_operational_statement_fee
 from dashboard_split_payment_fees import (
     estimate_split_fees, external_wallet_tenders, split_reference_conflicts,
     internal_wallet_paid_sar, statement_payment_basis,
+    native_order_created,
 )
 from operational_statement_payment import BASIS as STATEMENT_PAYMENT_BASIS
 from dashboard_edited_payment_fees import retained_edited_payment_fee, SOURCE as EDITED_PAYMENT_SOURCE
@@ -198,7 +199,7 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
             if not isinstance(methods, list) or not 2 <= len(methods) <= 100:
                 continue
             try:
-                created = _instant(raw.get("created_at") or raw.get("date"))
+                created = _instant(native_order_created(raw))
                 updated = _instant(raw.get("updated_at") or raw.get("date_updated"))
                 beginning, ending = created.astimezone(RIYADH).date(), updated.astimezone(RIYADH).date()
                 if beginning >= ending:
@@ -692,7 +693,9 @@ def _override(order, context):
     if (payment.get("cancellations") or _decimal(payment.get("cancelled", 0)) != 0
             or _decimal(order.get("actual_canceled_amount", 0)) != 0):
         raise ValueError("provider_cancellation_execution_evidence_required")
-    created = raw.get("created_at") or raw.get("date") or order.get("order_date_raw") or order.get("order_date")
+    created = native_order_created(raw)
+    if created is None or created == "":
+        created = order.get("order_date_raw") or order.get("order_date")
     incomplete_capture = False
     if not payment.get("captures") and (
             payment.get("paid_at") is not None or payment.get("paid_amount") is not None

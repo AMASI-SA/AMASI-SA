@@ -22,6 +22,17 @@ SOURCE_CAPTURE = "native_capture_dated_provider_policy_split_tenders"
 RIYADH = ZoneInfo("Asia/Riyadh")
 
 
+def native_order_created(raw):
+    """Use the same Salla order clock as ingestion and Order Engine V2.
+
+    Their canonical `date` precedes a resource `created_at`, which may be
+    later. Return the original value for strict validation: an explicitly
+    malformed native date must not fall through to another usable clock.
+    """
+    native = raw.get("date")
+    return raw.get("created_at") if native is None or native == "" else native
+
+
 def _raw(order):
     source = order.get("_dashboard_fee_source")
     if source is None:
@@ -131,7 +142,7 @@ already one transaction there and must not acquire a second fixed charge.
                 value = money_decimal(container[field])
                 if value is None or value != 0 or scalar and isinstance(container[field], dict):
                     raise ValueError(reason)
-    created = raw.get("created_at") or raw.get("date")
+    created = native_order_created(raw)
     updated = raw.get("updated_at") or raw.get("date_updated")
     if not created or not updated:
         raise ValueError("provider_fee_transaction_date_required")

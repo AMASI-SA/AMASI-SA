@@ -7,7 +7,7 @@ reference/date or a ledger fact. Actual statement fees retain precedence.
 """
 from decimal import Decimal
 
-from dashboard_split_payment_fees import _cutoff
+from dashboard_split_payment_fees import _cutoff, native_order_created
 from operational_configured_provider_fees import configured_projection, _policy_day
 from operational_fee_methods import fee_rail
 from operational_payment_evidence import _instant, _method_rows
@@ -126,7 +126,7 @@ def retained_edited_payment_fee(order, context, raw, payment, rail):
     if raw.get("is_pending_payment") is True or any(str(s or "").strip().lower() in blocked for s in (
             *statuses, payment.get("status"), raw.get("payment_status"), raw.get("payment_collection_status"))):
         raise ValueError("provider_capture_status_conflict")
-    created, updated = raw.get("created_at") or raw.get("date"), raw.get("updated_at") or raw.get("date_updated")
+    created, updated = native_order_created(raw), raw.get("updated_at") or raw.get("date_updated")
     start, end = _instant(created), _instant(updated)
     if not start <= end <= _cutoff(context.get("evidence_as_of") or context["as_of"]) or start > _cutoff(context["as_of"]):
         raise ValueError("provider_order_page_version_conflict")

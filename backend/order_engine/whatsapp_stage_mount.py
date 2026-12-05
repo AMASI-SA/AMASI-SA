@@ -85,6 +85,82 @@ async def _fresh_salla_source(dto) -> bool:
     return -300<=age<=FRESH_SECONDS
 
 
+COMMERCIAL_COLLECTION = "wa_commercial_summary_v1"
+OPTIONAL_SALES_SCOPES = ("COMMERCIAL", "OFFER_ECONOMICS")
+
+
+def _mount_optional_sales_reads(api_router, db):
+    """Read-only sales context is independently opt-in and merchant-bound.
+
+    Separate keys for tracking, commercial aggregates and cart economics.
+    No new order, payment, dashboard refresh or customer identity authority.
+    The two optional routes can be enabled without legacy Chatwoot credentials.
+    """
+    modes = {name: os.environ.get("AMASI_WHATSAPP_" + name + "_ENABLED", "0")
+             for name in OPTIONAL_SALES_SCOPES}
+    if any(value not in ("0", "1") for value in modes.values()):
+        raise RuntimeError("invalid_whatsapp_sales_context_flag")
+    enabled = [name for name, value in modes.items() if value == "1"]
+    if not enabled:
+        return False
+
+    mongo_url, db_name = os.environ.get("MONGO_URL"), os.environ.get("DB_NAME")
+    if not mongo_url or not db_name:
+        raise RuntimeError("missing_whatsapp_sales_context_configuration")
+    stage_prefix = "AMASI_WHATSAPP_STAGE_"
+    stage_id = os.environ.get(stage_prefix + "KEY_ID", "")
+    stage_owner = os.environ.get(stage_prefix + "OWNER_ID", "")
+    try:
+        stage_key = bytes.fromhex(os.environ.get(stage_prefix + "KEY_HEX", ""))
+    except ValueError:
+        raise RuntimeError("invalid_whatsapp_sales_context_key") from None
+    used_keys = {stage_key} if stage_key else set()
+    used_ids = {stage_id} if stage_id else set()
+    owner = stage_owner or None
+    settings = []
+    for name in enabled:
+        prefix = "AMASI_WHATSAPP_" + name + "_"
+        current_owner = os.environ.get(prefix + "OWNER_ID", "")
+        kid = os.environ.get(prefix + "KEY_ID", "")
+        try:
+            key = bytes.fromhex(os.environ.get(prefix + "KEY_HEX", ""))
+        except ValueError:
+            raise RuntimeError("invalid_whatsapp_sales_context_key") from None
+        if (not 1 <= len(current_owner) <= 200 or not 32 <= len(key) <= 128
+                or re.fullmatch(r"[A-Za-z0-9_-]{1,64}", kid) is None):
+            raise RuntimeError("missing_whatsapp_sales_context_configuration")
+        if key in used_keys or kid in used_ids:
+            raise RuntimeError("distinct_whatsapp_sales_context_keys_required")
+        if owner is not None and owner != current_owner:
+            raise RuntimeError("whatsapp_sales_context_owner_mismatch")
+        owner = current_owner
+        used_keys.add(key)
+        used_ids.add(kid)
+        settings.append((name, current_owner, kid, key))
+
+    nonce = MongoNonceClaim(mongo_url, db_name)
+    limit = MongoAssistantRateLimit(mongo_url, db_name)
+    for name, current_owner, kid, key in settings:
+        common = dict(fixed_owner_id=current_owner, active_keys={kid: key},
+                      claim_nonce=nonce, rate_limit=limit,
+                      clock=lambda: datetime.now(timezone.utc))
+        if name == "COMMERCIAL":
+            from .whatsapp_commercial_service import CommercialReadService, make_commercial_router
+            # An explicit opt-in cache, not an accounting collection.
+            with MongoClient(mongo_url, serverSelectionTimeoutMS=1500,
+                             socketTimeoutMS=1500) as client:
+                client[db_name][COMMERCIAL_COLLECTION].create_index("expires_at", expireAfterSeconds=0)
+            service = CommercialReadService(db[COMMERCIAL_COLLECTION], **common)
+            api_router.include_router(make_commercial_router(service))
+        else:
+            from .whatsapp_offer_economics_service import OfferEconomicsService, make_offer_economics_router
+            # Owner-approved standard Saudi VAT. Unknown payment rails and
+            # unconfigured direct expenses stay unknown, not zero.
+            service = OfferEconomicsService(db, vat_percent="15", **common)
+            api_router.include_router(make_offer_economics_router(service))
+    return True
+
+
 def mount_if_enabled(api_router, db):
     """Register read-only endpoints independently, preserving strict auth.
 
@@ -97,7 +173,7 @@ def mount_if_enabled(api_router, db):
     attested_mode=os.environ.get("AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED","0")
     sender_mode=os.environ.get("AMASI_WHATSAPP_SENDER_ORDERS_ENABLED","0")
     if stage_mode=="0" and catalog_mode=="0" and attested_mode=="0" and sender_mode=="0":
-        return False
+        return _mount_optional_sales_reads(api_router, db)
     if any(value not in ("0","1") for value in (
             stage_mode,catalog_mode,attested_mode,sender_mode)):
         raise RuntimeError("invalid_whatsapp_readonly_flag")
@@ -188,4 +264,5 @@ def mount_if_enabled(api_router, db):
                 source_freshness=_fresh_salla_source,
                 live_stage_reader=live_stage_reader,
             ))
+    _mount_optional_sales_reads(api_router, db)
     return True
