@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock
 
 from whatsapp_commercial_snapshot import (
     SnapshotError, build_snapshot, read_ready_snapshot, save_completed_snapshot, snapshot_key,
+    latest_snapshot_key, publish_latest_snapshot, read_latest_snapshot,
 )
 
 DAY = "2026-12-05"
@@ -221,3 +222,60 @@ class CacheTests(IsolatedAsyncioTestCase):
             day=DAY, source_revision=REV, now=STAMP.replace(hour=21))
         self.assertIsNone(result)
         collection.find_one.assert_not_awaited()
+
+class LatestCacheTests(IsolatedAsyncioTestCase):
+    async def test_latest_partial_read_one_query_without_revision_input(self):
+        collection = AsyncMock()
+        source = report()
+        source["totals"]["missing_product_cost_count"] = 1
+        collection.find_one.return_value = {"snapshot": build(source)}
+        result = await read_latest_snapshot(collection, owner_id="synthetic-owner",
+                                            now=STAMP + timedelta(minutes=40))
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["snapshot_freshness"], "delayed")
+        self.assertEqual(result["profit_before_operating_sar"], "300.00")
+        collection.find_one.assert_awaited_once_with(
+            {"_id": latest_snapshot_key("synthetic-owner", DAY)},
+            {"_id": 0, "snapshot": 1})
+        self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_publication_is_time_ordered_and_keeps_only_projection(self):
+        collection = AsyncMock()
+        status = await publish_latest_snapshot(collection, report(),
+            owner_id="synthetic-owner", day=DAY, source_revision=REV,
+            source_as_of=STAMP, now=STAMP, coverage_verified=True,
+            ads_source_as_of=STAMP)
+        self.assertEqual(status, "ready")
+        query, pipeline = collection.update_one.await_args.args
+        self.assertEqual(query, {"_id": latest_snapshot_key("synthetic-owner", DAY)})
+        update = pipeline[0]["$set"]
+        conditional = update["snapshot"]["$cond"]
+        self.assertEqual(conditional[0]["$lt"][1], STAMP)
+        self.assertEqual(conditional[2], "$snapshot")
+        self.assertEqual(conditional[1]["$literal"], build())
+        self.assertNotIn("synthetic-private", json.dumps(conditional[1]))
+        self.assertEqual(update["published_source_time"]["$cond"][0], conditional[0])
+        self.assertEqual(collection.update_one.await_args.kwargs, {"upsert": True})
+        self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_unusable_refresh_preserves_last_useful_summary(self):
+        collection = AsyncMock()
+        status = await publish_latest_snapshot(collection, report(),
+            owner_id="synthetic-owner", day=DAY, source_revision=REV,
+            source_as_of=STAMP, now=STAMP, coverage_verified=False)
+        self.assertEqual(status, "unavailable")
+        collection.update_one.assert_not_awaited()
+
+    async def test_old_day_or_future_snapshot_is_not_returned(self):
+        for now in (STAMP.replace(hour=21), STAMP - timedelta(seconds=1)):
+            collection = AsyncMock()
+            collection.find_one.return_value = {"snapshot": build()}
+            self.assertIsNone(await read_latest_snapshot(
+                collection, owner_id="synthetic-owner", now=now))
+            self.assertEqual(len(collection.mock_calls), 1)
+
+    def test_latest_key_cannot_overlap_revision_key(self):
+        self.assertNotEqual(latest_snapshot_key("synthetic-owner", DAY),
+                            snapshot_key("synthetic-owner", DAY, "pointer"))
+        self.assertNotEqual(latest_snapshot_key("synthetic-owner", DAY),
+                            latest_snapshot_key("other-owner", DAY))
