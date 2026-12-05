@@ -24,6 +24,7 @@ from tests.test_salla_order_creation_service import salla_pending_order
 def coupon(**changes):
     return dict({
         "id": 55, "code": "Am_5", "status": "active", "is_group": False, "applied_in": "all",
+        "type": "percentage", "amount": {"currency": "SAR", "amount": 5},
         "start_date": None, "expiry_date": None, "usage_limit": None, "usage_limit_per_user": None,
         "minimum_amount": None, "include_product_ids": [], "exclude_product_ids": [],
         "include_category_ids": [], "exclude_category_ids": [], "exclude_brands_ids": [],
@@ -47,6 +48,8 @@ def test_coupon_terms_use_cart_and_merchant_clock():
 
 
 @pytest.mark.parametrize("edit", [
+    {"type": "other"}, {"amount": {"currency": "USD", "amount": 5}},
+    {"amount": {"currency": "SAR", "amount": 101}}, {"amount": {"currency": "SAR", "amount": 0}},
     {"status": "inactive"}, {"code": "am_5"}, {"expiry_date": NOW.isoformat()},
     {"start_date": (NOW + timedelta(seconds=1)).isoformat()}, {"expiry_date": "bad date"},
     {"usage_limit": 5, "statistics": {"num_of_usage": 5}}, {"usage_limit_per_user": 1},
@@ -234,3 +237,18 @@ def test_lookup_uses_coupon_statistics_only_when_limits_are_present():
     row = asyncio.run(read_coupon(None, "owner", "Am_5", request=request, integration_reader=integration))
     eligibility(**row)
     assert calls[-1] == ("GET", "/coupons/statistics/55")
+
+
+def test_keyword_lookup_continues_to_the_exact_code_on_the_next_page():
+    calls = []
+    async def request(db, owner, method, path, **kw):
+        calls.append((path, kw))
+        if path == "/coupons/55":
+            return {"success": True, "data": coupon()}
+        page = kw["params"].get("page", 1)
+        return {"success": True, "data": [coupon(code="Am_50")] if page == 1 else [coupon()],
+                "pagination": {"currentPage": page, "totalPages": 2}}
+    async def integration(*_):
+        return {"status": "connected", "scope": "marketing.read"}
+    assert asyncio.run(read_coupon(None, "owner", "Am_5", request=request, integration_reader=integration))["id"] == 55
+    assert len(calls) == 3 and calls[1][1]["params"] == {"keyword": "Am_5", "page": 2}

@@ -41,11 +41,21 @@ async def read_coupon(db, owner, code, *, request=None, integration_reader=None)
         request, integration_reader = _resolve_salla_readers(request, integration_reader)
         await _scope(db, owner, "marketing.read", integration_reader)
         with private_http_request_logs():
-            listing = await request(db, owner, "GET", "/coupons", params={"keyword": code})
-            _require(listing.get("success") is True and isinstance(listing.get("data"), list))
-            matches = [r for r in listing["data"] if isinstance(r, dict) and r.get("code") == code]
-            _require(len(matches) == 1 and type(matches[0].get("id")) is int and matches[0]["id"] > 0)
-            cid = matches[0]["id"]
+            page, cid = 1, None
+            while page <= 5:
+                params = {"keyword": code, **({"page": page} if page > 1 else {})}
+                listing = await request(db, owner, "GET", "/coupons", params=params)
+                _require(listing.get("success") is True and isinstance(listing.get("data"), list))
+                matches = [r for r in listing["data"] if isinstance(r, dict) and r.get("code") == code]
+                if matches:
+                    _require(len(matches) == 1 and type(matches[0].get("id")) is int and matches[0]["id"] > 0)
+                    cid = matches[0]["id"]
+                    break
+                pages = listing.get("pagination") or {}
+                if pages.get("currentPage") != page or type(pages.get("totalPages")) is not int or page >= pages["totalPages"]:
+                    break
+                page += 1
+            _require(cid is not None)
             detail = await request(db, owner, "GET", f"/coupons/{cid}")
         row = detail.get("data")
         _require(detail.get("success") is True and isinstance(row, dict)
@@ -84,6 +94,11 @@ def check_eligibility(row, order, lines, catalog, now):
     """Evaluate available basket rules. Never estimate the final discount."""
     _require(row.get("code") == order.discount_code and row.get("status") == "active"
              and row.get("is_group") is False and row.get("applied_in") == "all")
+    kind = row.get("type")
+    _require(type(kind) is str and kind.lower() in ("fixed", "f", "percentage", "p"))
+    amount = _sar(row.get("amount"))
+    _require(amount is not None and (amount > 0 or row.get("free_shipping") is True)
+             and (kind.lower() not in ("percentage", "p") or amount <= 100))
     # Unknown restriction data is not equivalent to an unrestricted coupon.
     _require(all(k in row for k in ("start_date", "expiry_date", "usage_limit",
                                     "usage_limit_per_user", "minimum_amount")))
