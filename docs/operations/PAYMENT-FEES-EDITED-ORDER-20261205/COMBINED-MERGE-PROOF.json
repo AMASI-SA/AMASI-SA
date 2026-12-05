@@ -1,0 +1,17 @@
+{
+  "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+  "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "intent_B": "f66135ac24dc4390bf1f476858465d1379f861e4",
+  "deployment_merge": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "parents": [
+    "fe74d6d391029636a54e374799a90f484dd17e57",
+    "f66135ac24dc4390bf1f476858465d1379f861e4"
+  ],
+  "tree": "6d48b876c20ada07a485dca97baaca21a480b63c",
+  "tree_equals_reviewed_B": true,
+  "official_Git_manifest_and_intent_only_relation_passed": true,
+  "all17_source_files_match_supplied_sources": true,
+  "other_production_files_preserved": true,
+  "normal_merge_not_squash_or_rebase": true,
+  "verified_at": "2026-12-05T22:48:54.121767+00:00"
+}
