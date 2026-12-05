@@ -1,0 +1,37 @@
+{
+  "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "production_base": "fe74d6d391029636a54e374799a90f484dd17e57",
+  "candidate_sha256": "3640974e86fbe3c776cac9d9e709d3eb9fa0a0574d25d60dc2fc66d2618e13b9",
+  "git_record_counts": {
+    "frontend_source": 1464,
+    "backend_runtime_source": 1519,
+    "release_control_source": 345
+  },
+  "all_git_modes_blobs_bytes_and_sha256_match": true,
+  "runtime_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+  "deterministic_identity_verified": true,
+  "critical_file_hashes_verified": 6,
+  "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+  "proof_sha256": "7c75f9f364dfa2a0db6b7b0bbb128050c74ee35d1015f9d2562a61fbfe4ae1d8",
+  "two_clean_build_proof_valid": true,
+  "changed_files": [
+    ".github/workflows/whatsapp-commercial-summary.yml",
+    ".github/workflows/whatsapp-offer-economics.yml",
+    "backend/dashboard_edited_payment_fees.py",
+    "backend/dashboard_payment_fees.py",
+    "backend/dashboard_split_payment_fees.py",
+    "backend/demand_read_jobs.py",
+    "backend/order_engine/test_whatsapp_commercial_snapshot.py",
+    "backend/order_engine/test_whatsapp_stage_mount.py",
+    "backend/order_engine/whatsapp_commercial_service.py",
+    "backend/order_engine/whatsapp_commercial_snapshot.py",
+    "backend/order_engine/whatsapp_dashboard_projection.py",
+    "backend/order_engine/whatsapp_offer_economics_service.py",
+    "backend/order_engine/whatsapp_stage_mount.py",
+    "backend/order_engine/whatsapp_stage_service_auth.py",
+    "backend/tests/test_dashboard_dated_payment_fees.py",
+    "backend/tests/test_whatsapp_offer_economics.py",
+    "backend/whatsapp_offer_economics.py"
+  ],
+  "host_filesystem_validation": "Windows reports tracked frontend .env as0666; no permission waiver. Independent immutable Git-object review passed. Required Linux exact-B CI and actual /app adapter must enforce real filesystem modes."
+}
