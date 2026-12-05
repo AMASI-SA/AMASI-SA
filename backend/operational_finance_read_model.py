@@ -124,7 +124,7 @@ def live_claim(owner, token):
             "$expr": {"$gt": ["$lease_until", "$$NOW"]}}
 
 
-async def claim(db, owner, revision, token):
+async def claim(db, owner, revision, token, *, collection=COLLECTION, interval=MIN_BUILD_INTERVAL_SECONDS):
     from pymongo import ReturnDocument
     from pymongo.errors import DuplicateKeyError
     query = {"_id": owner, "owner_id": owner}
@@ -132,12 +132,12 @@ async def claim(db, owner, revision, token):
         {"$lte": [{"$ifNull": ["$lease_until", "$$NOW"]}, "$$NOW"]},
         {"$lte": [{"$ifNull": ["$retry_after", "$$NOW"]}, "$$NOW"]}]}
     try:
-        row = await db[COLLECTION].find_one_and_update(query, [{"$replaceWith": {"$cond": [eligible, {"$mergeObjects": ["$$ROOT", {
+        row = await db[collection].find_one_and_update(query, [{"$replaceWith": {"$cond": [eligible, {"$mergeObjects": ["$$ROOT", {
             "owner_id": {"$literal": owner}, "build_token": {"$literal": token},
             "lease_until": {"$add": ["$$NOW", LEASE_SECONDS * 1000]},
             "attempted_revision": revision, "update_state": "building",
             "attempted_at": "$$NOW", "last_error_code": None,
-            "retry_after": {"$add": ["$$NOW", MIN_BUILD_INTERVAL_SECONDS * 1000]},
+            "retry_after": {"$add": ["$$NOW", interval * 1000]},
         }]}, "$$ROOT"]}}], upsert=True, return_document=ReturnDocument.AFTER, projection={"_id": 1, "build_token": 1})
         return row is not None and row.get("build_token") == token
     except DuplicateKeyError:
@@ -228,7 +228,7 @@ async def build_once(db):
                 "ready_revision": revision, "producer_release_id": checked_release["release_id"],
                 "producer_source_sha": checked_release["source_git_sha"],
                 "updated_at": "$$NOW", "update_state": "ready", "last_error_code": None,
-                "last_capacity": None, "last_capacity_report_roots": None,
+                "last_capacity": None, "last_capacity_report_roots": None, "last_report_groups": None,
                 "capacity_diagnosis_release_id": None,
                 "lease_until": "$$NOW", "build_metrics": {"$literal": metrics},
             }}, {"$unset": "build_token"}])
@@ -244,6 +244,7 @@ async def build_once(db):
                 "failed_at": "$$NOW", "lease_until": "$$NOW",
                 "last_capacity": {"$literal": reads.safe_capacity(exc.detail) if isinstance(exc, HTTPException) else None},
                 "last_capacity_report_roots": {"$literal": reads.safe_report_roots(exc.detail) if isinstance(exc, HTTPException) else None},
+                "last_report_groups": {"$literal": reads.safe_grouped_sizes(exc.detail.get("report_groups"), reads.safe_report_roots(exc.detail)) if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None},
                 "capacity_diagnosis_release_id": {"$literal": release["release_id"]},
             }}, {"$unset": "build_token"}])
         return "deferred" if deferred else "failed"
@@ -263,12 +264,20 @@ async def run(db):
                     await build_once(db)
             except (Exception, TimeoutError):
                 pass  # Failure detail, if admitted, belongs only to the copy.
+        from mezan_mcp import inventory_read
+        if inventory_read.enabled():
+            try:
+                async with asyncio.timeout(30):
+                    await inventory_read.build_once(db)
+            except (Exception, TimeoutError):
+                pass
         await asyncio.sleep(POLL_SECONDS)
 
 
 def start(db):
     from background_worker_process import is_worker_process
-    if enabled() and is_worker_process():
+    from mezan_mcp import inventory_read
+    if (enabled() or inventory_read.enabled()) and is_worker_process():
         return asyncio.create_task(run(db), name="operational-ready-balances")
     return None
 
@@ -315,7 +324,7 @@ async def read_ready(db, principal, arguments):
         projection = {"schema": 1, "ready_revision": 1, "producer_release_id": 1,
                       "producer_source_sha": 1, "update_state": 1, "attempted_revision": 1,
                       "updated_at": 1, "attempted_at": 1, "failed_at": 1, "last_error_code": 1,
-                      "last_capacity": 1, "last_capacity_report_roots": 1, "capacity_diagnosis_release_id": 1,
+                      "last_capacity": 1, "last_capacity_report_roots": 1, "last_report_groups": 1, "capacity_diagnosis_release_id": 1,
                       "lease_until": 1, "retry_after": 1,
                       "build_metrics": 1,
                       "snapshot.source_as_of": 1, "snapshot.data_complete": 1,
@@ -376,6 +385,7 @@ async def read_ready(db, principal, arguments):
                                       if diagnostic_current else None)
         result["capacity_report_roots"] = (reads.safe_report_roots({"report_roots": row.get("last_capacity_report_roots")})
                                            if diagnostic_current and result["capacity_failure"] is not None else None)
+        result["report_paged_bytes_by_group"] = reads.safe_grouped_sizes(row.get("last_report_groups"), result["capacity_report_roots"])
         result["build_metrics"] = {key: value for key, value in (row.get("build_metrics") or {}).items()
             if key in {"build_duration_ms", "build_cpu_ms", "sampled_peak_rss_growth_bytes"}
             and type(value) is int and value >= 0}
