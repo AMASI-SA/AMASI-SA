@@ -19,6 +19,60 @@ class MountTest(unittest.TestCase):
                 self.assertEqual(router.routes,[])
                 nonce.assert_not_called()
 
+    def test_commercial_only_mount_uses_separate_key_and_no_buyer_reader(self):
+        env = {
+            "AMASI_WHATSAPP_COMMERCIAL_ENABLED": "1",
+            "AMASI_WHATSAPP_COMMERCIAL_OWNER_ID": "fixture-owner",
+            "AMASI_WHATSAPP_COMMERCIAL_KEY_ID": "commercial-fixture",
+            "AMASI_WHATSAPP_COMMERCIAL_KEY_HEX": "bc"*32,
+            "MONGO_URL": "mongodb://example.invalid:27017",
+            "DB_NAME": "fixture",
+        }
+        with patch.dict(os.environ, env, clear=True), \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoNonceClaim") as nonce, \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoAssistantRateLimit") as limit, \
+             patch("backend.order_engine.whatsapp_stage_mount.ChatwootVerifiedSenderReader") as sender:
+            db = {"wa_commercial_summary_v1": object()}
+            router = APIRouter(prefix="/api")
+            self.assertTrue(mount_if_enabled(router, db))
+            app = FastAPI()
+            app.include_router(router)
+            paths = set(app.openapi()["paths"])
+            endpoint = "/api/internal/whatsapp/commercial-summary/read"
+            self.assertIn(endpoint, paths)
+            self.assertNotIn("/api/internal/whatsapp/catalog/read", paths)
+            self.assertNotIn("/api/internal/whatsapp/order-stage/read", paths)
+            with TestClient(app) as client:
+                response = client.post(endpoint, content=b'{"action":"latest"}')
+                self.assertEqual(response.status_code, 401)
+                self.assertEqual(response.headers["Cache-Control"], "no-store")
+            nonce.assert_called_once()
+            limit.assert_called_once()
+            sender.assert_not_called()
+
+    def test_commercial_scope_rejects_stage_key_reuse(self):
+        env = {
+            "AMASI_WHATSAPP_COMMERCIAL_ENABLED": "1",
+            "AMASI_WHATSAPP_COMMERCIAL_OWNER_ID": "fixture-owner",
+            "AMASI_WHATSAPP_COMMERCIAL_KEY_ID": "commercial-fixture",
+            "AMASI_WHATSAPP_COMMERCIAL_KEY_HEX": "bc"*32,
+            "AMASI_WHATSAPP_STAGE_KEY_HEX": "bc"*32,
+            "MONGO_URL": "mongodb://example.invalid:27017",
+            "DB_NAME": "fixture",
+        }
+        with patch.dict(os.environ, env, clear=True), \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoNonceClaim") as nonce:
+            with self.assertRaisesRegex(RuntimeError, "distinct_whatsapp_commercial_key_required"):
+                mount_if_enabled(APIRouter(), object())
+            nonce.assert_not_called()
+
+    def test_commercial_disabled_by_default_and_invalid_flag_rejected(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(mount_if_enabled(APIRouter(), object()))
+        with patch.dict(os.environ, {"AMASI_WHATSAPP_COMMERCIAL_ENABLED": "true"}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "invalid_whatsapp_commercial_flag"):
+                mount_if_enabled(APIRouter(), object())
+
     def test_catalog_only_does_not_require_chatwoot_buyer_credentials(self):
         env={
             "AMASI_WHATSAPP_ORDER_STAGE_ENABLED":"0",
