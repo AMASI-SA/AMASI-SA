@@ -203,9 +203,7 @@ mutation to retry it. The execute tool declares destructive effects, including
 possible spending and entity removal. Saving/preflighting/reconciling are local
 writes and are not mislabeled read-only. Legacy diagnostics stay read-only.
 
-## Required secret configuration
-
-### Google diagnostics and coverage
+## Google diagnostics and coverage
 
 `mezan_google_ads_diagnostics` uses the existing Google read scope, live actor
 binding and account ownership checks. Four fixed reports are supported:
@@ -240,7 +238,7 @@ Official contracts: [conversion reporting](https://developers.google.com/google-
 [v25 search terms](https://developers.google.com/google-ads/api/fields/v25/search_term_view),
 [v25 campaign search terms](https://developers.google.com/google-ads/api/fields/v25/campaign_search_term_view).
 
-## Required secret configuration (continued)
+## Required secret configuration
 
 Configure these values in the deployment secret manager. Never commit them or
 paste them into ChatGPT:

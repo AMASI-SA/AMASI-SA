@@ -49,7 +49,7 @@ def safe_output(value):
         if isinstance(item, (list, tuple)):
             if len(item) > 2000:
                 raise HTTPException(422, {"code": "google_ads_mcp_response_limit"})
-            return [clean(child, key=key, depth=depth + 1, parent=parent) for child in item]
+            return [clean(child, key=key if isinstance(child, dict) else "", depth=depth + 1, parent=parent) for child in item]
         if isinstance(item, str):
             # Only typed performance values, never names, terms or ad text.
             # Canonical decimal syntax excludes phone-style leading zeroes.
