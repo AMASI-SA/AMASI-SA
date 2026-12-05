@@ -434,7 +434,6 @@ async def test_report_copy_never_ignores_large_required_obligations(ready, monke
 @pytest.mark.asyncio
 async def test_ready_balances_consume_matching_movement_checkpoint(ready, monkeypatch):
     from mezan_mcp import finance_evidence_model as evidence
-    from tests.test_mezan_mcp_evidence_model import complete
     import operational_balance_service as service
 
     monkeypatch.setenv("MEZAN_FINANCE_EVIDENCE_READ_MODEL_ENABLED", "true")
@@ -452,7 +451,13 @@ async def test_ready_balances_consume_matching_movement_checkpoint(ready, monkey
         for i in range(26)]
     await ready.db[reads.STATES].replace_one({"_id": OWNER}, state)
     expected = model.build_snapshot(state, OWNER)
-    await complete(ready)
+    # Opening and first movement page alone cannot supply a full checkpoint.
+    assert await evidence.build_once(ready.db, max_slices=2) == "progress"
+    release = reads.release_identity()["release_id"]
+    assert await evidence.ready_report_inputs(ready.db, OWNER, 7, release, 26, time.monotonic()+5) is None
+    assert await evidence.build_once(ready.db) == "progress"
+    staged = await ready.db[evidence.COLLECTION].find_one({"_id": OWNER})
+    assert "ready" not in staged and staged["movement_checkpoint"]["count"] == 26
     def forbidden(*args):
         pytest.fail("repeated allocation scan after matching evidence generation")
     monkeypatch.setattr(service, "_movement_report_inputs", forbidden)

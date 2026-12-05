@@ -494,9 +494,17 @@ async def build_once(db, *, max_slices=1):
                     return "updated", final, totals
                 # No lease extension. If interrupted here, exact immutable
                 # page replay and this persisted cursor prevent double counting.
+                progress = {"staging": updated, "update_state": "building"}
+                if name == "movements" and part["done"] and count:
+                    # This sealed section is complete even while unrelated
+                    # evidence sections (including audit history) are pending.
+                    progress["movement_checkpoint"] = {
+                        "generation": updated["generation"], "revision": revision,
+                        "release_id": release["release_id"], "count": count,
+                    }
                 with pymongo.timeout(5):
                     saved = await db[COLLECTION].update_one(live_claim(owner, token),
-                        {"$set": {"staging": updated, "update_state": "building"}})
+                        {"$set": progress})
                 if saved.matched_count != 1:
                     return "claim_lost", None, totals
                 current_stage = updated
@@ -536,21 +544,19 @@ def date_string(value):
 
 
 async def ready_report_inputs(db, owner, revision, release_id, count, deadline):
-    """Read only the last movement page of a published, matching generation."""
+    """Use a sealed movement section without waiting for audit exports."""
     if not enabled() or not count:
         return None
     row = await reads.bounded_read(db[COLLECTION], {"_id": owner, "owner_id": owner,
-        "schema": SCHEMA, "ready.revision": revision, "ready.release_id": release_id},
-        {"ready": 1}, deadline=deadline)
+        "movement_checkpoint.revision": revision, "movement_checkpoint.release_id": release_id},
+        {"movement_checkpoint": 1}, deadline=deadline)
     if row is None:
         return None
-    ready = row.get("ready")
-    if not valid_meta(ready, complete=True):
+    checkpoint = row["movement_checkpoint"]
+    generation = checkpoint.get("generation")
+    if (not isinstance(generation, str) or not GEN.fullmatch(generation)
+            or not valid_count(checkpoint.get("count")) or checkpoint["count"] != count):
         reads.fail("evidence_checkpoint_invalid", 503)
-    section = ready["sections"][NAMES.index("movements")]
-    if not section["present"] or not section["readable_shape"] or section["records"] != count:
-        reads.fail("evidence_checkpoint_invalid", 503)
-    generation = ready["generation"]
     last = (count - 1) // PAGE_SIZE
     page = await reads.bounded_read(db[PAGES], {
         "_id": key(owner, generation, "movements", last), "owner_id": owner,
