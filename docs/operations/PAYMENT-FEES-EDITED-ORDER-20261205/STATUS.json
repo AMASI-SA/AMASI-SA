@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "native-date-reviewed-A-B-frozen-exact-B-ci-pending",
-  "updated_at": "2026-12-05T21:58:34.103104+00:00",
+  "state": "exact-B-hosts-passed-transient-isolated-mongo-retry-planned",
+  "updated_at": "2026-12-05T22:07:35.113263+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-salla-native-date-20261206",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -77,7 +77,7 @@
   ],
   "release_state": "First #2324 publication fully verified: new green UI completion plus official3complete probes and inactive own lease. Native-date follow-up source9456/PR2326 is not yet merged or published. Overall task remains active; no financial/ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Read PR2326 exact-B checks. Require all required success plus real Host20/24 clone/adapter/package/JSON-runtime proof steps. Fresh origin must still be base fe74 before normal merge; never squash/rebase frozen A/B. After merge verify parents/tree and official Git contract. Fresh guard status before /app mutation; first own lease closed21:38 but never clear a later owner. Use a separate native-date release evidence subdirectory, never overwrite first publication proof. No financial/ad writes.",
+  "next_safe_action": "Re-run only failed G47 job145843376528 once on immutable B via GitHub job retry; record retry outcome. Require real436cases passing without skips. If the same failure repeats, investigate before any further retry. Wait all required exact-B checks and reassess CodeQL neutral after Python upload. No merge until gates pass. Fresh production base then normal merge/tree-B proof and standard second-publication gates remain required.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -318,6 +318,49 @@
     "candidate_artifact": 15955385105,
     "candidate_artifact_name": "release-v5-reviewed-intent-candidate",
     "candidate_review": "Complete; new B frozen and pushed. Exact-B required CI and actual Linux adapter validation remain pending.",
-    "ci": "Await exact cfd3e00744d03fc0f9f34bf57ced51196abdf09a checks; require actual Host20/24 adapter/package/runtime-proof jobs, not skipped placeholders."
+    "ci": {
+      "head": "cfd3e00744d03fc0f9f34bf57ced51196abdf09a",
+      "readiness_run": 47574099086,
+      "host20_job": 145843725215,
+      "host24_job": 145843725191,
+      "host_proof": "Both exact-B jobs completed success. Every clean-source clone, inherited-output absence, conservative Host install, Git-free checkout, actual package adapter, artifact/proof/identity/package-boundary verification, governed JSON runtime and evidence-upload step explicitly completed success. Linux filesystem validation is confirmed; no permission waiver.",
+      "generated_artifacts": {
+        "host20": 15955107782,
+        "host24": 15955616212
+      },
+      "sanitized_evidence_artifacts": {
+        "host20": 15955536646,
+        "host24": 15956115045
+      },
+      "mongo_failure": {
+        "run": 47574099017,
+        "job": 145843376528,
+        "test": "test_bundle_financial_lifecycle.py::BundleFinancialLifecycleTests::test_concurrent_replay_creates_one_lifecycle_and_keeps_first_financial_proof",
+        "result": "1failed435passed; commitTransaction first-use catalog namespace already in use",
+        "code": 112,
+        "code_name": "WriteConflict",
+        "error_labels": [
+          "TransientTransactionError"
+        ],
+        "source_A_same_code_job": 145839867826,
+        "source_A_same_code_result": "success",
+        "unchanged_call_path": [
+          "backend/fulfillment_v2_routes.py",
+          "backend/operational_atomic.py",
+          "backend/tests/test_bundle_financial_lifecycle.py"
+        ],
+        "classification": "Transient isolated-Mongo concurrency conflict; no fee/date assertion failed. Preserve trace; one targeted retry justified by explicit transient label and same-code prior success. No production or test-source workaround.",
+        "retry_requested": false,
+        "local_log": "D:/codex-artifacts/payment-fees-native-date-20261206/B-cfd-ci/g47-job-145843376528-failed.log"
+      },
+      "remaining": [
+        "Operational Balance Backend",
+        "Stock eligibility, reservation and consumption on isolated Mongo",
+        "CodeQL python",
+        "G47 targeted retry"
+      ],
+      "codeql_neutral": "Aggregate currently says Python configuration missing while CodeQL Python job is still running. Reassess after its final upload; do not waive this warning."
+    },
+    "ready_for_review": true
   }
 }
