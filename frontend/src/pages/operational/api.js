@@ -3,6 +3,8 @@ import { demandRead } from '../../lib/demandRead';
 const base = '/operational-balances';
 const data = promise => promise.then(response => response.data);
 export const operationalApi = {
+  orderSourceVerification: (config = {}) => data(api.get(`${base}/order-source-verification`, {timeout: 12000, ...config})),
+  verifyNextOrderSourceBatch: (body, config = {}) => data(api.post(`${base}/order-source-verification`, body, {timeout: 12000, ...config})),
   adCorrectionPreview: (params, config = {}) => data(api.get(`${base}/ad-spend-corrections/preview`, {timeout: 30000, ...config, params})),
   adCorrectionReceipt: (id, params, config = {}) => data(api.get(`${base}/ad-spend-corrections/receipts/${encodeURIComponent(id)}`, {timeout: 15000, ...config, params})),
   previewDeliveryAfterStart: (body, config = {}) => data(api.post(`${base}/delivery-after-start/preview`, body, {timeout: 30000, ...config})),
