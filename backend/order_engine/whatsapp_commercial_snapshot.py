@@ -220,6 +220,64 @@ async def save_completed_snapshot(collection, report, *, owner_id, day,
     return value["status"]
 
 
+def latest_snapshot_key(owner_id, day):
+    """Stable tenant/day slot, separate from immutable revision evidence."""
+    return "latest:" + snapshot_key(owner_id, day, "pointer")
+
+
+async def publish_latest_snapshot(collection, report, *, owner_id, day,
+                                  source_revision, source_as_of, coverage_verified,
+                                  now, ads_source_as_of=None):
+    """Publish a compact current-day view from an existing completed refresh.
+
+    Atomic time-ordered replacement of one tenant/day document. No reads from
+    order, finance or advertising collections. An older refresh cannot replace
+    a newer one; an unavailable refresh preserves the last usable snapshot.
+    The trusted producer must ensure the TTL index and own revision provenance.
+    """
+    current, stamp = _stamp(now), _stamp(source_as_of)
+    if current < stamp or current.astimezone(RIYADH).date().isoformat() != _day(day):
+        raise SnapshotError("invalid_publication_time")
+    value = build_snapshot(report, day=day, source_revision=source_revision,
+                           source_as_of=stamp, coverage_verified=coverage_verified,
+                           ads_source_as_of=ads_source_as_of)
+    if value["status"] not in ("ready", "partial"):
+        return "unavailable"
+    value = _with_freshness(value, current)
+    # One atomic pipeline update, keyed by the unique _id. Use literal values
+    # so even trusted input cannot be interpreted as a MongoDB expression.
+    newer = {"$lt": [{"$ifNull": ["$published_source_time", datetime(1970, 1, 1, tzinfo=timezone.utc)]}, stamp]}
+    await collection.update_one({"_id": latest_snapshot_key(owner_id, day)}, [
+        {"$set": {
+            "snapshot": {"$cond": [newer, {"$literal": value}, "$snapshot"]},
+            "published_source_time": {"$cond": [newer, stamp, "$published_source_time"]},
+            "expires_at": {"$cond": [newer, stamp + timedelta(days=1), "$expires_at"]},
+        }}
+    ], upsert=True)
+    return value["status"]
+
+
+async def read_latest_snapshot(collection, *, owner_id, now):
+    """Read last useful same-day aggregate with one indexed query."""
+    current = _stamp(now)
+    day = current.astimezone(RIYADH).date().isoformat()
+    row = await collection.find_one({"_id": latest_snapshot_key(owner_id, day)},
+                                    {"_id": 0, "snapshot": 1})
+    value = row.get("snapshot") if type(row) is dict else None
+    if (type(value) is not dict or value.get("schema") != SCHEMA
+            or value.get("day") != day or value.get("internal_only") is not True
+            or value.get("status") not in ("ready", "partial")):
+        return None
+    try:
+        _revision(value["source_revision"])
+        stamp = _stamp(datetime.fromisoformat(value["source_as_of"]))
+        if stamp.astimezone(RIYADH).date().isoformat() != day:
+            return None
+        return _with_freshness(value, current)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 async def read_ready_snapshot(collection, *, owner_id, day, source_revision, now):
     """One indexed cache lookup only. No automatic refresh/fallback computation."""
     current = _stamp(now)
