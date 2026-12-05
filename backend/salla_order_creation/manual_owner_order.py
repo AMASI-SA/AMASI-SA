@@ -120,7 +120,8 @@ async def _request_json(request):
 def parse_manual_order(raw, *, allow_bank=False):
     """Only the actual owner's selected/input fields; never an inferred total."""
     try:
-        if (type(raw) is not dict or set(raw) != {
+        if (type(raw) is not dict or ("discount_code" in raw and raw["discount_code"] is None)
+                or set(raw) - {"discount_code"} != {
                 "customer", "receiver", "courier_id", "ship_to", "accepted_methods", "products"}):
             raise ValueError("order shape")
         buyer, receiver, address = (raw[x] for x in ("customer", "receiver", "ship_to"))
@@ -166,6 +167,7 @@ def parse_manual_order(raw, *, allow_bank=False):
             "receiver": {**receiver, "phone": normalized_mobile(receiver["phone"])},
             "courier_id": raw["courier_id"], "ship_to": address,
             "accepted_methods": raw["accepted_methods"],
+            "discount_code": raw.get("discount_code"),
             "products": [product.model_dump() for product in products],
         })
     except (ValueError, TypeError, KeyError):
@@ -328,7 +330,11 @@ def mount_manual_owner_routes(router, db, current_user):
         try:
             await _integration_check(db, owner_id)
             result = await asyncio.wait_for(_prepare(db, owner_id, intent_id, order), timeout=120)
-        except (PrepareDenied, CreationDenied, ManualApprovalDenied):
+        except PrepareDenied as exc:
+            code = str(exc)
+            raise _fail(409, code if code in {"discount_lookup_unavailable_or_code_invalid",
+                                             "discount_eligibility_unverified"} else "manual_prepare_unverified") from None
+        except (CreationDenied, ManualApprovalDenied):
             raise _fail(409, "manual_prepare_unverified") from None
         except asyncio.TimeoutError:
             raise _fail(504, "manual_prepare_timeout") from None

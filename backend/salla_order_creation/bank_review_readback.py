@@ -12,6 +12,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any, Awaitable, Callable
 
 from .bank_staff_review import assess_bank_order_total
+from .discounts import verify_created_discount
 from .service import intent_storage_id
 
 ReadOrder = Callable[[str, str], Awaitable[Any]]
@@ -37,6 +38,7 @@ async def read_synced_bank_review(
     user_id: str, intent_id: str,
     load_order: ReadOrder,
     expected_review_customized_id: int | None = None,
+    discount_request=None,
 ) -> dict:
     if not user_id or not intent_id:
         return _not_ready("authenticated_scope_missing")
@@ -114,11 +116,19 @@ async def read_synced_bank_review(
     )
     total=getattr(totals,"total",None)
     currency=str(getattr(totals,"currency","")).upper()
+    discount_proof = {}
+    if intent.get("discount_code"):
+        discount_proof = await verify_created_discount(
+            db, user_id, order_id, reference, intent["discount_code"], total, request=discount_request, online=False,
+        )
+        if not discount_proof:
+            return {**_not_ready("waiting_for_verified_discount"), **navigation, "checkout_url": None}
     assessment=assess_bank_order_total(
         case,actual_total_sar=total,actual_currency=currency,
         actual_method="bank",is_pending_review=pending,
     )
     return {
+        **discount_proof,
         **assessment,
         **navigation,
         "receipt_message_id":case["source_message_id"],

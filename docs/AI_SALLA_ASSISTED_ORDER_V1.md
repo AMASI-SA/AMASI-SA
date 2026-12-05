@@ -270,3 +270,19 @@ Additional implementation on PR #2140:
 - OAuth audit confirmed current _DEFAULT_SCOPES_FALLBACK excludes products.read and payments.read *intentionally* (see backend/tests/test_salla_oauth_scopes_iter291.py): adding unauthorized permissions to the default scope breaks Salla OAuth with invalid_scope. No default scopes were modified. Owner-side Salla Partners Portal consent + read-only actual-token inspection must precede changes. Tracked in Mezan #2149.
 
 Remaining: CSA secure native PII field capture (CSA #124); staged signed prepare + actual approved Salla test; real checkout host and link source; private data TTL migration, exact-head CI, owner go-live. No production activation.
+
+## Optional coupon in the WhatsApp V2 and owner order flows
+
+Companion contract: [MEZAN-CUSTOMER-SERVICE #195](https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/195), verified against `05ee76b32944cca3b18bc66bd8acdf28c51a9a55`. No companion source changes or runtime activation are part of this Mezan change.
+
+| Stage | Contract |
+| --- | --- |
+| Signed private preparation | Optional top-level `discount_code` in the existing HMAC body. Exact spelling, starting with an ASCII letter, up to 32 ASCII letters, digits, underscores or hyphens. Omit the field for an ordinary order. No client-supplied discount amount, rate, total or verification state. |
+| Owner preparation | Optional `order.discount_code` from the order review screen. Both entry points use the same eligibility and persistence code. |
+| Successful preparation | Echo the exact code with `discount_state=bound_pending_provider_verification`. No payable total or URL at this stage. The encrypted order, quote digest and independent confirmation bind the code. Changing or removing it requires a new quote and confirmation. |
+| Creation | A single reserved `POST /orders` includes the top-level `coupon_code` from the confirmed payload. An ambiguous result stays on the same attempt for reconciliation. No fallback to creating a full-price order or another checkout link. |
+| Payment readback | For a coupon order, read the stored Salla order ID, match its human reference, require an exact positive SAR coupon row (merchandise or shipping), and match its final total with the synchronized order. Only an eligible unpaid order may expose its existing official checkout URL. Unverified coupons withhold the URL. Bank orders retain independent staff review and no checkout URL. |
+
+The optional coupon lookup requires the merchant's existing `marketing.read` or `marketing.read_write` grant. No changes to OAuth defaults are required for orders without a coupon. Mezan checks the exact active coupon, effective dates, selected lines, supported customer, shipping, payment and usage restrictions. It rejects a restriction it cannot establish, including unproven group membership or buyer-specific usage. Salla makes the final decision on availability and pricing, including concurrent redemptions and combinations with offers. The preparation response never promises a percentage or an amount.
+
+Provider contracts: [create-order OpenAPI request including coupon_code](https://docs.salla.dev/5394145e0.md), [coupon lookup](https://docs.salla.dev/coupon/list), [coupon details](https://docs.salla.dev/coupon/details), [usage statistics](https://docs.salla.dev/coupon/stats-details), [order details, amounts.discounts and amounts.total](https://docs.salla.dev/orders/details.md).

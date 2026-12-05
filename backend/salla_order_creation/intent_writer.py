@@ -19,6 +19,7 @@ from uuid import uuid4
 
 from .carrier_history import read_historical_shipping_company_preview
 from .catalog_validation import CartUnverified, validate_selected_cart
+from .discounts import BOUND, DiscountUnavailable, check_eligibility, read_coupon
 from .payload import PendingOrder
 from .manual_confirmation import MANUAL_INBOX, MANUAL_CHANNEL
 from .quote_cipher import EncryptedOrderUnavailable, encrypt_order_payload
@@ -259,6 +260,21 @@ async def prepare_salla_unpaid_order_intent(
         # No provider payload/PII is returned to the chat client.
         raise PrepareDenied("salla_cart_inputs_unverified") from exc
 
+    discount_binding = {}
+    expires_at = timestamp + QUOTE_MAX_AGE
+    if order.discount_code is not None:
+        try:
+            coupon = await read_coupon(db, user_id, order.discount_code)
+            current = now or datetime.now(timezone.utc)
+            end = check_eligibility(coupon, order, product_evidence, products, current)
+            if end is not None:
+                expires_at = min(expires_at, end)
+            if current >= expires_at:
+                raise DiscountUnavailable("discount_eligibility_unverified")
+        except DiscountUnavailable as exc:
+            raise PrepareDenied(str(exc)) from None
+        discount_binding = {"discount_code": order.discount_code, "discount_state": BOUND}
+
     digest = order_digest(order)
     try:
         encrypted_payload = encrypt_order_payload(
@@ -281,6 +297,7 @@ async def prepare_salla_unpaid_order_intent(
         "quote_ref": "quote." + uuid4().hex,
         "version": 1,
         "payload_digest": digest,
+        **discount_binding,
         # Keep required nullable Salla address fields (district/block/postal_code)
         # so the persisted payload survives PendingOrder.model_validate() later.
         # Only the Salla POST formatter decides which optional fields to omit.
@@ -321,7 +338,7 @@ async def prepare_salla_unpaid_order_intent(
         **({"payment_method_evidence": payment_method_evidence}
            if payment_method_evidence is not None else {}),
         "verified_at": timestamp,
-        "expires_at": timestamp + QUOTE_MAX_AGE,
+        "expires_at": expires_at,
         "purge_after": timestamp + QUOTE_RETENTION,
         "created_at": timestamp,
     }
@@ -337,6 +354,7 @@ async def prepare_salla_unpaid_order_intent(
         if not isinstance(previous, dict):
             raise  # Persistence failure, not a duplicate.
         if (previous.get("payload_digest") != digest or
+                any(previous.get(k) != v for k, v in discount_binding.items()) or
                 previous.get("inbox_id") != inbox_id or
                 previous.get("conversation_id") != conversation_id or
                 previous.get("source_message_id") != source_message_id or
@@ -368,6 +386,7 @@ async def prepare_salla_unpaid_order_intent(
         "quote_ref": record["quote_ref"],
         "quote_version": record["version"],
         "quote_digest": digest,
+        **discount_binding,
         "pricing_mode": pricing_mode,
         "bank_review_required": is_bank_review,
         "verified_total_sar": None,

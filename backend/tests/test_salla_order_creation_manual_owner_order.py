@@ -428,3 +428,27 @@ def test_manual_bank_tampered_encrypted_attachment_blocks_creation(scenario, mon
     result = c.post(BASE + "/confirm", json=data)
     assert result.status_code == 409
     assert not any(method == "POST" for method, _, _ in calls)
+
+
+def test_owner_coupon_goes_through_authoritative_check_and_one_pending_order(scenario, monkeypatch):
+    from tests.test_salla_order_creation_discounts import coupon
+    db, calls, state, make = scenario
+    c = make()
+    o = dict(order(), discount_code="Am_5")
+    denied = c.post(BASE + "/prepare", json={"intent_id": INTENT, "order": o})
+    assert denied.status_code == 409 and not db.salla_ai_order_quotes.rows
+    state["scope"] += " marketing.read"
+    old_request = provider.call_salla
+    async def request(database, owner, method, path, **kwargs):
+        if method == "GET" and path in ("/coupons", "/coupons/55"):
+            return {"success": True, "data": [coupon()] if path == "/coupons" else coupon()}
+        return await old_request(database, owner, method, path, **kwargs)
+    monkeypatch.setattr(provider, "call_salla", request)
+    data = prepare(c, o)
+    assert db.salla_ai_order_quotes.rows[0]["discount_code"] == "Am_5"
+    assert c.post(BASE + "/confirm", json=data).status_code == 200
+    assert c.post(BASE + "/confirm", json=data).json()["replayed"] is True
+    posts = [kw for method, path, kw in calls if method == "POST" and path == "/orders"]
+    assert len(posts) == 1 and posts[0]["single_post_attempt"] is True
+    assert posts[0]["json"]["coupon_code"] == "Am_5"
+    assert posts[0]["json"]["payment"]["status"] == "pending_payment"

@@ -147,6 +147,7 @@ async def read_exact_product(
             stock = int(stock)
         variant_facts.append({
             "variant_id": variant["id"],
+            **({"on_sale": variant["has_special_price"]} if type(variant.get("has_special_price")) is bool else {}),
             "selected_option_value_ids": sorted(values),
             "available_quantity": None if sku_unlimited else stock,
             "provider_variant_price_sar": _money_sar(variant.get("price")),
@@ -155,6 +156,13 @@ async def read_exact_product(
         "product_id": identifier,
         "name": str(product.get("name") or "")[:250],
         "taxed_base_price_sar": amount,
+        "sale_price": product.get("sale_price"),
+        "category_ids": ([c["id"] for c in product["categories"]]
+                         if isinstance(product.get("categories"), list) and
+                         all(isinstance(c, dict) and type(c.get("id")) is int
+                             for c in product["categories"]) else None),
+        "brand_id": ((product.get("brand") or {}).get("id")
+                     if isinstance(product.get("brand"), dict) else None),
         "available_quantity": None if unlimited else int(inventory),
         "options": option_facts,
         "variants": variant_facts,

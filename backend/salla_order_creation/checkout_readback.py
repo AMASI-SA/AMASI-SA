@@ -18,6 +18,7 @@ from .signature import verify_signed_json, SignatureDenied, DIGEST, ID, REF
 from urllib.parse import parse_qsl, urlsplit
 import unicodedata
 
+from .discounts import verify_created_discount
 from .service import intent_storage_id, quote_pricing_mode
 from .manual_confirmation import MANUAL_CHANNEL, MANUAL_INBOX, manual_context_matches
 
@@ -175,6 +176,7 @@ async def resolve_synced_checkout(
     load_order: ReadOrder,
     allowed_hosts: frozenset[str],
     manual_approval_ref: str | None = None,
+    discount_request=None,
 ) -> dict:
     """Return URL *only* when the newly created Salla order matches Mezan.
 
@@ -238,6 +240,9 @@ async def resolve_synced_checkout(
             or (not manual and quote.get("confirmation_channel") is not None)):
         return _not_ready("original_quote_not_verified", salla_order_id=order_id,
                           reference_id=ref_id)
+    code = quote.get("discount_code")
+    if code != intent.get("discount_code"):
+        return _not_ready("original_discount_binding_mismatch", salla_order_id=order_id, reference_id=ref_id)
     approved_total = None
     if pricing_mode == "preverified":
         approved_total = _money(quote.get("total_sar"))
@@ -310,7 +315,17 @@ async def resolve_synced_checkout(
     if not url:
         return {**_not_ready("waiting_for_verified_mezan_checkout_url",
                             salla_order_id=order_id, reference_id=ref_id), **payment_evidence}
+    proof = {}
+    if code:
+        proof = await verify_created_discount(
+            db, owner_id, order_id, ref_id, code, total, request=discount_request, checkout_url=url,
+        )
+        if not proof:
+            return {**_not_ready("waiting_for_verified_mezan_checkout_url", salla_order_id=order_id,
+                                 reference_id=ref_id), "reason": "discount_not_verified",
+                    "needs_reconciliation": True}
     return {
+        **proof,
         "state": "ready",
         "salla_order_id": order_id,
         "reference_id": ref_id,
