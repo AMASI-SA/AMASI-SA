@@ -35,6 +35,7 @@ class Harness:
         self.requests = []
         self.clients = []
         self.incomplete = False
+        self.incomplete_roots = set()
         self.fail = False
         self.gaps = set()
         self.rows = {
@@ -69,6 +70,8 @@ class Harness:
             rows = deepcopy(self.rows.get(root, []))
         response = {"results": rows}
         if self.incomplete and "metrics.cost_micros" in query and " FROM campaign " in query:
+            response["nextPageToken"] = "more-results"
+        if any(" FROM " + root + " " in query for root in self.incomplete_roots):
             response["nextPageToken"] = "more-results"
         return httpx.Response(200, json=response)
 
@@ -116,7 +119,7 @@ def payload(result):
 async def test_opt_in_catalog_metadata_and_revocation(h, monkeypatch):
     result = (await h.rpc("tools/list", authorization=False)).json()["result"]["tools"]
     google = [tool for tool in result if tool["name"].startswith("mezan_google_ads_")]
-    assert len(result) == 12 and len(google) == 4
+    assert len(result) == 13 and len(google) == 5
     for tool in google:
         assert tool["annotations"]["readOnlyHint"] is True
         assert GOOGLE_READ_SCOPE in tool["securitySchemes"][0]["scopes"]
@@ -282,6 +285,156 @@ async def test_optional_field_gaps_are_exposed(h):
     report = payload(await h.call("workspace", PERIOD))
     assert "campaign.primary_status" in report["field_gaps"]
     assert report["items"][0]["effective_status"] is None
+
+
+@pytest.mark.asyncio
+async def test_decimal_metrics_are_not_mistaken_for_phone_numbers(h):
+    h.rows["campaign"][0]["metrics"] = {**METRICS, "conversionsValue": "1817.512345678"}
+    h.rows["customer"][0]["metrics"] = {**METRICS, "conversionsValue": "1817.512345678"}
+    h.rows["campaign"][0]["campaign"]["name"] = "Contact 0512345678"
+    report = payload(await h.call("workspace", PERIOD))
+    assert report["items"][0]["metrics"]["conversion_value"] == "1817.512345678"
+    assert report["daily"][0]["conversion_value"] == "1817.512345678"
+    assert report["totals"]["conversion_value_native"] == "1817.512345678"
+    assert "0512345678" not in report["items"][0]["name"]
+
+
+def test_numeric_exception_is_confined_to_metric_paths():
+    from mezan_mcp.google_ads import safe_output
+    result = safe_output({"metrics": {"conversions": "1817.512345678", "clicks": "0512345678", "note": "0512345678"},
+                          "text": "1817.512345678", "unknown": {"conversions": "1817.512345678"}})
+    assert result["metrics"]["conversions"] == "1817.512345678"
+    assert "0512345678" not in result["metrics"]["clicks"]
+    assert "0512345678" not in result["metrics"]["note"]
+    assert "512345678" not in result["text"]
+    assert "512345678" not in result["unknown"]["conversions"]
+
+
+@pytest.mark.asyncio
+async def test_configuration_reports_child_coverage_gaps_without_changing_native_snapshot(h):
+    h.gaps = {"campaign.network_settings", "ad_group_ad.ad.final_urls"}
+    report = payload(await h.call("campaign", {"account_id": ACCOUNT, "campaign_id": "900"}))
+    assert report["rows_complete"] is True and report["complete"] is False
+    assert "ad_group_ad.ad.final_urls" in report["field_gaps"]
+    assert "campaign.network_settings" in report["coverage"]["parent_fields_with_selected_children"]
+    assert report["configuration"]["field_gaps"] == ["campaign.network_settings"]
+
+
+@pytest.mark.asyncio
+async def test_conversion_diagnostics_return_status_primary_and_daily_without_writes(h):
+    collections = await h.db.list_collection_names()
+    before = {name: await h.db[name].find().to_list(None) for name in collections}
+    h.rows["conversion_action"] = [{"conversionAction": {"id": "777", "resourceName": f"customers/{ACCOUNT}/conversionActions/777",
+        "name": "Purchase", "status": "ENABLED", "type": "WEBPAGE", "category": "PURCHASE", "primaryForGoal": True}}]
+    actions = payload(await h.call("diagnostics", {**PERIOD, "report": "conversion_actions"}))
+    assert actions["items"][0]["primary_for_goal"] is True
+    assert actions["items"][0]["category"] == "PURCHASE"
+    h.rows["campaign"] = [{"campaign": {"id": "900", "name": "Winter"}, "segments": {"date": "2026-12-01",
+        "conversionAction": f"customers/{ACCOUNT}/conversionActions/777"},
+        "metrics": {"conversions": "0", "allConversions": "2", "allConversionsValue": "1817.512345678", "conversionsValue": "0"}}]
+    daily = payload(await h.call("diagnostics", {**PERIOD, "report": "conversion_daily", "campaign_id": "900"}))
+    assert daily["items"][0]["metrics"]["all_conversions"] == "2"
+    assert daily["items"][0]["metrics"]["all_conversion_value"] == "1817.512345678"
+    assert daily["date_basis"] == "ad_interaction_date"
+    assert daily["zero_rows_may_be_omitted"] is True
+    assert all(client.client.is_closed for client in h.clients)
+    assert set(await h.db.list_collection_names()) == set(collections)
+    assert {name: await h.db[name].find().to_list(None) for name in collections} == before
+
+
+@pytest.mark.asyncio
+async def test_search_terms_omit_encoded_resource_and_redact_pii(h):
+    h.rows["search_term_view"] = [{"searchTermView": {"searchTerm": "gift customer@example.test 0512345678", "resourceName": "encoded-private-term", "status": "NONE"},
+        "campaign": {"id": "900"}, "adGroup": {"id": "901"}, "metrics": METRICS}]
+    report = payload(await h.call("diagnostics", {**PERIOD, "report": "search_terms"}))
+    assert report["items"][0]["metrics"]["spend"] == "12.5"
+    assert report["coverage"]["performance_max_included"] is False
+    raw = json.dumps(report)
+    assert all(value not in raw for value in ("encoded-private-term", "customer@example.test", "0512345678"))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("arguments", [
+    {**PERIOD, "report": "conversion_actions", "campaign_id": "900"},
+    {**PERIOD, "report": "conversion_daily", "campaign_id": "900 OR 1=1"},
+    {**PERIOD, "report": "conversion_daily", "query": "SELECT secret"},
+    {**PERIOD, "report": "search_terms", "from_date": "2026-01-01"},
+    {**PERIOD, "report": "unknown"},
+])
+async def test_diagnostics_invalid_requests_do_not_reach_provider(h, arguments):
+    result = await h.call("diagnostics", arguments)
+    assert "error" in result or result["result"]["isError"]
+    assert not h.requests
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("report", ["conversion_actions", "conversion_daily", "search_terms", "pmax_search_terms"])
+@pytest.mark.parametrize("failure", ["scope", "revoked", "other_account"])
+async def test_all_diagnostic_reports_enforce_scope_binding_and_account(h, report, failure):
+    arguments = {**PERIOD, "report": report}
+    if failure == "scope":
+        h.identity = Principal(h.identity.subject, h.identity.tenant_id, frozenset({"mezan:read"}))
+    elif failure == "revoked":
+        await h.db[BINDINGS].update_many({}, {"$set": {"enabled": False}})
+    else:
+        arguments["account_id"] = OTHER
+    assert (await h.call("diagnostics", arguments))["result"]["isError"]
+    assert not h.requests
+
+
+@pytest.mark.asyncio
+async def test_pmax_report_is_separate_and_bounded_with_explicit_incompleteness(h):
+    h.rows["campaign_search_term_view"] = [{"campaign": {"id": "900"}, "campaignSearchTermView": {"searchTerm": term}, "metrics": METRICS} for term in ("winter shawl", "winter gift")]
+    arguments = {**PERIOD, "report": "pmax_search_terms", "campaign_id": "900", "limit": 1}
+    first = payload(await h.call("diagnostics", arguments))
+    second = payload(await h.call("diagnostics", {**arguments, "page": 2}))
+    assert first["pagination"]["has_more"] and not second["pagination"]["has_more"]
+    assert first["items"][0]["search_term"] == "winter shawl"
+    assert second["items"][0]["search_term"] == "winter gift"
+    queries = [body["query"] for path, body in h.requests if path.endswith("/googleAds:search") and "campaign_search_term_view" in body["query"]]
+    assert queries and all("PERFORMANCE_MAX" in q and "campaign.id = 900" in q and "ad_group" not in q and "keyword" not in q for q in queries)
+    h.incomplete_roots = {"campaign_search_term_view"}
+    report = payload(await h.call("diagnostics", arguments))
+    assert report["complete"] is False and report["pagination"]["truncated"]
+    assert report["pagination"]["total"] is None
+    assert report["pagination"]["narrow_period_or_campaign_required"]
+    h.incomplete_roots = set()
+    h.rows["campaign_search_term_view"] *= 1100
+    report = payload(await h.call("diagnostics", arguments))
+    assert not report["complete"] and report["pagination"]["row_cap"] == 2000
+
+
+@pytest.mark.asyncio
+async def test_diagnostics_missing_metrics_and_provider_error_fail_safely(h):
+    arguments = {**PERIOD, "report": "conversion_daily"}
+    h.gaps = {"metrics.all_conversions"}
+    assert (await h.call("diagnostics", arguments))["result"]["structuredContent"]["error"] == "google_ads_read_contract_unavailable"
+    h.gaps = set()
+    h.fail = True
+    result = await h.call("diagnostics", arguments)
+    assert result["result"]["isError"] and "private-provider-secret" not in json.dumps(result)
+    assert all(client.client.is_closed for client in h.clients)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mismatch", ["campaign", "date", "resource"])
+async def test_conversion_report_rejects_wrong_provider_scope(h, mismatch):
+    h.rows["campaign"] = [{"campaign": {"id": "901" if mismatch == "campaign" else "900"},
+        "segments": {"date": "2026-11-01" if mismatch == "date" else "2026-12-01",
+        "conversionAction": "not-a-resource" if mismatch == "resource" else f"customers/{ACCOUNT}/conversionActions/777"}, "metrics": {}}]
+    result = await h.call("diagnostics", {**PERIOD, "report": "conversion_daily", "campaign_id": "900"})
+    assert result["result"]["isError"]
+    assert all(client.client.is_closed for client in h.clients)
+
+
+@pytest.mark.asyncio
+async def test_conversion_actions_optional_gaps_and_false_primary_are_distinct(h):
+    h.rows["conversion_action"] = [{"conversionAction": {"id": "777", "name": "Checkout", "status": "ENABLED", "type": "WEBPAGE", "category": "BEGIN_CHECKOUT"}}]
+    h.gaps = {"conversion_action.google_analytics_4_settings.event_name"}
+    report = payload(await h.call("diagnostics", {**PERIOD, "report": "conversion_actions"}))
+    assert report["items"][0]["primary_for_goal"] is False
+    assert report["rows_complete"] and not report["complete"]
+    assert report["field_gaps"] == list(h.gaps)
 
 
 @pytest.mark.asyncio

@@ -28,6 +28,7 @@ EXPECTED_TOOLS = {
 GOOGLE_READ_TOOLS = {
     "mezan_google_ads_accounts", "mezan_google_ads_workspace",
     "mezan_google_ads_campaign", "mezan_google_ads_conversion_goals",
+    "mezan_google_ads_diagnostics",
 }
 GOOGLE_WRITE_TOOLS = {"mezan_google_ads_" + name for name in
                       ("save_draft", "preview", "execute", "reconcile", "proposal")}

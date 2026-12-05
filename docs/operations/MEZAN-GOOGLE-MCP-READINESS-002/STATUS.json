@@ -1,0 +1,30 @@
+{
+  "task_id": "MEZAN-GOOGLE-MCP-READINESS-002",
+  "status": "FOCUSED_VERIFIED_CI_PENDING",
+  "branch": "codex/google-mcp-readiness-20261205",
+  "base_sha": "75142477d436203fb93ad624db018301639e3ad0",
+  "scope": [
+    "Typed Google metrics preservation",
+    "Read-only conversion/action/search/PMax diagnostics",
+    "MCP configuration coverage without mutation snapshot changes"
+  ],
+  "verification": {
+    "red_tests": "5 expected failures reproduced including decimal phone redaction",
+    "green_tests": "184 passed in 9.41s: MCP reads/writes, native Google gateway, diagnostic gateway and inherited security. Mock Google HTTP; real disposable MongoDB 7.0.14 for native mutations.",
+    "live": "Google scoped reads succeeded; Nov28-Dec4: 999 clicks and zero reported conversions. Tracking accuracy remains unproved.",
+    "command": "PYTHONPATH=backend GOOGLE_ADS_TEST_MONGOD=<isolated MongoDB7 binary> python -m pytest --noconftest -q backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_google_ads_write.py backend/tests/test_google_ads_management.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_inherited_security_mcp.py",
+    "live_validate_only": "2026-12-05T16:54Z: existing winter Search campaign unchanged-name preview succeeded; status previewed, provider_write_reached=false, submission_started=false. No execute. This proves scoped preflight, not completed live mutations.",
+    "prior_checkpoint_ci": "Mezan MCP Gateway security tests passed; run 47544544893 on 0fc86474daa7e9195300f2c886b70f421d057b5f"
+  },
+  "production_changed": false,
+  "remaining": [
+    "Exact final CI/review",
+    "Governed v5 release then live diagnostics",
+    "Purchase tracking/order attribution investigation before budget expansion"
+  ],
+  "next_safe_action": "Publish final checkpoint to PR2320, verify exact-head CI, then follow v5 preparation. No live campaign execute.",
+  "prior_release_evidence": "PR2302 comment 7411518680 and handoff commit 6040410829fd1b31c9fdf5e7b03c7d32a011a817; do not repeat that deployment.",
+  "ledger": "Issue1006 reached GitHub 2500-comment cap; use task PR continuation comments.",
+  "remote_checkpoint": "0fc86474daa7e9195300f2c886b70f421d057b5f",
+  "pull_request": 2320
+}

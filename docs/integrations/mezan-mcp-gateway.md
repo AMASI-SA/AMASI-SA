@@ -181,7 +181,7 @@ Activation is a separate reviewed operation:
 3. Explicitly enable `google_ads_write_enabled: true` on that binding and set
    `MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED=true` after reviewing this release.
 4. Run `verify_mezan_mcp_gateway.py ENDPOINT --google-write` in the secure runner.
-   It checks 17 exact descriptors, effect annotations, scope metadata and the
+   It checks 18 exact descriptors (without optional finance tools), effect annotations, scope metadata and the
    existing read boundary. It **never** calls a write tool; it does **not** prove
    live write consent, write binding, execution, or provider readiness.
 5. In the intended ChatGPT account, review a concrete proposal and perform one
@@ -202,6 +202,41 @@ provider outcome, inspect/reconcile the existing proposal; never create a new
 mutation to retry it. The execute tool declares destructive effects, including
 possible spending and entity removal. Saving/preflighting/reconciling are local
 writes and are not mislabeled read-only. Legacy diagnostics stay read-only.
+
+## Google diagnostics and coverage
+
+`mezan_google_ads_diagnostics` uses the existing Google read scope, live actor
+binding and account ownership checks. Four fixed reports are supported:
+
+- `conversion_actions`: current account-level action status, category,
+  primary-for-goal, attribution model and lookback settings. The supplied dates
+  do not turn current settings into historical settings; campaign filters are rejected.
+- `conversion_daily`: campaign/day/action conversion and all-conversion values,
+  by ad interaction date. Missing rows do not prove no sales: Google can omit
+  all-zero conversion rows and reporting can lag.
+- `search_terms`: ad-group search terms, excluding Performance Max.
+- `pmax_search_terms`: campaign-level terms with an explicit Performance Max
+  filter and no keyword/ad-group segmentation that could exclude PMax rows.
+
+Dates are account-local, inclusive and limited to 93 days. Each request reads at
+most 2,000 provider rows, returning pages of at most 100; a provider continuation
+or cap is explicit (`truncated`, `narrow_period_or_campaign_required`). No
+background work, cache writes, refresh, sync, arbitrary GAQL or mutations are
+introduced. `complete` applies to requested fields/returned provider rows, not
+to private search terms omitted by Google. Search-term resource names encode
+raw queries and are omitted so text redaction cannot be bypassed.
+
+Campaign configuration now reports child-field coverage as well as campaign
+coverage. Nonselectable parents with selectable children are distinguished from
+unavailable fields. Coverage is limited to requested fields, not an exhaustive
+provider schema. The native mutation snapshot and confirmation digest are
+unchanged. Canonical numeric metrics survive phone redaction only in projected
+metric containers; free text and unknown fields retain PII filtering.
+
+Official contracts: [conversion reporting](https://developers.google.com/google-ads/api/docs/conversions/reporting),
+[v25 conversion actions](https://developers.google.com/google-ads/api/fields/v25/conversion_action),
+[v25 search terms](https://developers.google.com/google-ads/api/fields/v25/search_term_view),
+[v25 campaign search terms](https://developers.google.com/google-ads/api/fields/v25/campaign_search_term_view).
 
 ## Required secret configuration
 
