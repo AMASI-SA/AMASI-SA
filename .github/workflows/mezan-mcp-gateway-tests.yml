@@ -106,6 +106,7 @@ jobs:
           backend/tests/test_mezan_mcp_google_ads_write.py
           backend/tests/test_mezan_mcp_finance_read.py
           backend/tests/test_mezan_mcp_finance_snapshot.py
+          backend/tests/test_mezan_mcp_large_report_parity.py
           backend/tests/test_mezan_mcp_inventory_snapshot.py
           backend/tests/test_mezan_mcp_capacity_probe.py
           backend/tests/test_mezan_mcp_archive_batches.py
