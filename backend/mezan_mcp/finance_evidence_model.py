@@ -324,6 +324,19 @@ def validate_rows(section, rows, offset):
                 reads.fail("evidence_page_invalid",503)
 
 
+def advance_allocations(fragment, offset, previous):
+    from decimal import DecimalException
+    from .finance_report_fragments import UnsupportedFragment, reduce_slice
+
+    if previous is False:
+        return False
+    try:
+        return reduce_slice([fragment], offset=offset, previous=previous)
+    except (UnsupportedFragment, DecimalException):
+        # Evidence exports also cover movements outside the exact report subset.
+        return False
+
+
 async def stage_page(db, owner, staging, name, rows, report_fragment=None):
     generation, offset = staging["generation"], staging["offset"]
     await prepare_in_thread(validate_rows,name,rows,offset)
@@ -338,6 +351,11 @@ async def stage_page(db, owner, staging, name, rows, report_fragment=None):
         document["report_fragment"] = report_fragment
         document["report_fragment_sha256"] = digest(report_fragment)
         match_fields.append("report_fragment_sha256")
+        if "final_allocations" in staging:
+            final_allocations = staging["final_allocations"]
+            document["final_allocations"] = final_allocations
+            document["final_allocations_sha256"] = digest(final_allocations)
+            match_fields.append("final_allocations_sha256")
     elif report_fragment is not None:
         reads.fail("report_fragment_invalid", 503)
     # Exact content replay is idempotent; conflicting retries are rejected.
@@ -439,10 +457,23 @@ async def build_once(db, *, max_slices=1):
                 if not await reads.bounded_read(db[COLLECTION], live_claim(owner, token),
                                                 {"_id": 1}, deadline=time.monotonic()+3):
                     return "claim_lost", None, totals
+                allocations = None
+                page_stage = current_stage
+                if name == "movements" and rows:
+                    allocations = await prepare_in_thread(
+                        advance_allocations, part.get("report_fragment"), current_stage["offset"],
+                        current_stage.get("allocation_checkpoint"))
+                    if part["done"]:
+                        page_stage = {**current_stage, "final_allocations": allocations}
                 if rows:
-                    await stage_page(db, owner, current_stage, name, rows, part.get("report_fragment"))
+                    await stage_page(db, owner, page_stage, name, rows, part.get("report_fragment"))
                 stats = {k: current_stage["stats"][k] + part["projection"].get(k, 0) for k in STATS}
                 updated = {**current_stage, "stats": stats, "offset": count, "cursor": part.get("cursor")}
+                if allocations is not None:
+                    if part["done"]:
+                        updated.pop("allocation_checkpoint", None)
+                    else:
+                        updated["allocation_checkpoint"] = allocations
                 if part.get("packet_index") is not None:
                     updated["packet_index"] = part["packet_index"]
                 if part["done"]:
