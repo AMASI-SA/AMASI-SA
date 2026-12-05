@@ -72,6 +72,88 @@ def edited_salla_context():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("edited,expected", [(False, 3.68), (True, 5.85)])
+async def test_salla_native_order_day_survives_a_later_resource_creation_clock(edited, expected):
+    source, ctx = edited_salla_order(), edited_salla_context()
+    raw = source["_dashboard_fee_source"]
+    raw["date"] = {"date": "2026-11-15 23:23:29.000000", "timezone": "Asia/Riyadh"}
+    raw["created_at"] = "2026-11-15T20:23:29Z"
+    raw["updated_at"] = "2026-11-15T20:26:44Z"
+    ctx.update(as_of="2026-11-15", evidence_as_of="2026-11-16T00:30:00+03:00")
+    if not edited:
+        source.update(order_number="ordinary-clock", payment_method="credit_card", total_amount=100)
+        raw.update(id="native-ordinary-clock", reference_id="ordinary-clock", payment_method="credit_card")
+        raw["amounts"]["total"]["amount"] = 100
+        raw["payment_methods"] = [{"payment_method": "credit_card", "amount": "100",
+                                   "transaction_reference": "ordinary-clock-capture"}]
+        for action in raw["payment_actions"].values():
+            action["paid_amount"]["amount"] = 100
+        raw["payment_actions"]["refund_action"]["refunded_transactions"] = []
+        terms = ctx["policies"][0]
+        terms["payment_method"] = "credit_card"
+        terms["components"][0]["percentage"] = "2.2"
+    first = await dashboard_fee_breakdown([source], [], ctx)
+    assert first["payment_fees_complete"] is True
+    assert first["total_payment_fees"] == expected
+    # Salla's canonical `date` still proves the original order day. A later
+    # resource/snapshot `created_at` must not make a previously numeric fee
+    # disappear from that cohort. This does not invent a payment event date.
+    raw["created_at"] = "2026-11-16T00:19:23+03:00"
+    raw["updated_at"] = "2026-11-16T00:21:40+03:00"
+    before = deepcopy((source, ctx))
+    refreshed = await dashboard_fee_breakdown([source], [], ctx)
+    assert refreshed["payment_fees_complete"] is True
+    assert refreshed["total_payment_fees"] == expected
+    assert refreshed["payment_breakdown"][0]["total_sales"] == source["total_amount"]
+    assert (source, ctx) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("proof", ["capture", "paid_at"])
+async def test_native_order_day_never_moves_an_explicit_future_capture_into_the_report(proof):
+    source, ctx = edited_salla_order(), edited_salla_context()
+    source["total_amount"] = 100
+    raw = source["_dashboard_fee_source"]
+    raw["amounts"]["total"]["amount"] = 100
+    raw["payment_methods"][0]["amount"] = "100"
+    for action in raw["payment_actions"].values():
+        action["paid_amount"]["amount"] = 100
+    raw["payment_actions"]["refund_action"]["refunded_transactions"] = []
+    raw["date"] = {"date": "2026-11-15 23:23:29.000000", "timezone": "Asia/Riyadh"}
+    future = "2026-11-16T00:02:00+03:00"
+    raw["payment"] = ({"captures": [{"id": "future-capture", "amount": "100", "currency": "SAR",
+                                     "captured_at": future}]} if proof == "capture"
+                      else {"status": "paid", "paid_amount": "100", "currency": "SAR", "paid_at": future})
+    ctx.update(as_of="2026-11-15", evidence_as_of="2026-11-16T00:30:00+03:00")
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is False
+    assert result["total_payment_fees"] == 0
+    assert result["fee_review_reasons"]
+    if proof == "capture":
+        assert "provider_fee_transaction_date_invalid" in result["fee_review_reasons"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("native_day", ["not-a-date", {}, 0,
+    {"date": "2026-11-16 00:01:00.000000", "timezone": "Asia/Riyadh"}])
+async def test_invalid_or_future_native_order_day_never_borrows_a_usable_resource_clock(native_day):
+    source, ctx = edited_salla_order(), edited_salla_context()
+    source["total_amount"] = 100
+    raw = source["_dashboard_fee_source"]
+    raw["amounts"]["total"]["amount"] = 100
+    raw["payment_methods"][0]["amount"] = "100"
+    for action in raw["payment_actions"].values():
+        action["paid_amount"]["amount"] = 100
+    raw["payment_actions"]["refund_action"]["refunded_transactions"] = []
+    raw["date"] = native_day
+    ctx.update(as_of="2026-11-15", evidence_as_of="2026-11-16T00:30:00+03:00")
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is False
+    assert result["total_payment_fees"] == 0
+    assert result["fee_review_reasons"]
+
+
+@pytest.mark.asyncio
 async def test_salla_item_deletion_retains_original_commission_and_current_sales():
     source, ctx = edited_salla_order(), edited_salla_context()
     before = deepcopy((source, ctx))
