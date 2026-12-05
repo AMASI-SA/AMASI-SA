@@ -25,7 +25,9 @@ USER_PROJECTION = {"_id": 0, "id": 1, "role": 1, "created_by": 1,
 ID = {"type": "string", "pattern": "^[0-9]{1,30}$", "minLength": 1, "maxLength": 30}
 DATE = {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10}
 IDENTITY_FIELDS = {"id", "account_id", "customer_id", "campaign_id", "created_campaign_id", "group_id"}
-RESOURCE_FIELDS = {"resource_name", "resourceName", "campaign", "campaignBudget", "adGroup", "asset"}
+RESOURCE_FIELDS = {"resource_name", "resourceName", "campaign", "campaignBudget", "adGroup", "asset", "conversion_action"}
+METRIC_FIELDS = {"spend_native", "spend", "impressions", "clicks", "conversions", "conversion_value_native",
+                 "conversion_value", "ctr", "cpc_native", "roas", "all_conversions", "all_conversion_value"}
 
 
 def safe_output(value):
@@ -36,19 +38,23 @@ def safe_output(value):
     responses instead of silently declaring truncated configuration complete.
     """
     visited = 0
-    def clean(item, key="", depth=0):
+    def clean(item, key="", depth=0, parent=""):
         nonlocal visited
         visited += 1
         if depth > 20 or visited > 50000:
             raise HTTPException(422, {"code": "google_ads_mcp_response_limit"})
         if isinstance(item, dict):
             allowed = sanitize_output({name: None for name in item})
-            return {name: clean(child, name, depth + 1) for name, child in item.items() if name in allowed}
+            return {name: clean(child, name, depth + 1, key) for name, child in item.items() if name in allowed}
         if isinstance(item, (list, tuple)):
             if len(item) > 2000:
                 raise HTTPException(422, {"code": "google_ads_mcp_response_limit"})
-            return [clean(child, depth=depth + 1) for child in item]
+            return [clean(child, key=key, depth=depth + 1, parent=parent) for child in item]
         if isinstance(item, str):
+            # Only typed performance values, never names, terms or ad text.
+            # Canonical decimal syntax excludes phone-style leading zeroes.
+            if parent in {"metrics", "totals", "daily"} and key in METRIC_FIELDS and re.fullmatch(r"-?(?:0|[1-9][0-9]{0,29})(?:\.[0-9]{1,40})?(?:E[+-]?[0-9]{1,3})?", item):
+                return item
             # Approval identifiers are opaque digests, not contact details.
             # Redacting digit runs inside them would invalidate user approval.
             if key in {"proposal_id", "draft_id", "confirmation_digest"} and re.fullmatch(r"[a-f0-9]{32}|[a-f0-9]{64}", item):
@@ -97,6 +103,13 @@ def descriptors(tool_factory):
         tool_factory("mezan_google_ads_conversion_goals", "Google Ads conversion goals",
                      "Read account conversion goals and whether they are used for bidding. This does not prove tracking accuracy or order attribution.",
                      {"account_id": ID}, ["account_id"], open_world=True),
+        tool_factory("mezan_google_ads_diagnostics", "Google Ads conversion and search diagnostics",
+                     "Read bounded conversion action settings, daily conversions by action, Search terms or Performance Max terms. Explicit account-local dates, up to 93 days. Check complete, field_gaps and pagination. Zero conversion rows and private search terms may be omitted by Google; absence does not prove no sales. No tracking or campaign changes.",
+                     {"account_id": ID, "from_date": DATE, "to_date": DATE, "campaign_id": ID,
+                      "report": {"type": "string", "enum": ["conversion_actions", "conversion_daily", "search_terms", "pmax_search_terms"]},
+                      "page": {"type": "integer", "minimum": 1, "maximum": 2000, "default": 1},
+                      "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}},
+                     ["account_id", "from_date", "to_date", "report"], open_world=True),
     ]
     for tool in tools:
         security = [{"type": "oauth2", "scopes": [os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", "mezan:read"), GOOGLE_READ_SCOPE]}]
@@ -180,6 +193,9 @@ async def invoke(db, name, principal, arguments, *, client_factory=None):
         return {"accounts": await available_accounts(db, actor["user_id"]),
                 "source": "mezan_google_ads_connections", "observed_at": datetime.now(timezone.utc).isoformat()}
     factory = client_factory or GoogleAdsClient
+    if name == "mezan_google_ads_diagnostics":
+        from .google_ads_reports import validate_report
+        validate_report(arguments)
     if name == "mezan_google_ads_workspace":
         if arguments.get("group_id") and arguments.get("entity_type", "campaigns") == "campaigns":
             raise ValueError("group_id cannot filter campaign performance")
@@ -198,9 +214,13 @@ async def invoke(db, name, principal, arguments, *, client_factory=None):
     try:
         metadata = await client.account_metadata()
         if name == "mezan_google_ads_campaign":
-            data = {"configuration": await client.campaign_snapshot(arguments["campaign_id"], children=True), "complete": True}
+            from .google_ads_reports import read_configuration
+            data = await read_configuration(client, arguments["campaign_id"])
         elif name == "mezan_google_ads_conversion_goals":
             data = await google_lookup(client, "conversion_goals")
+        elif name == "mezan_google_ads_diagnostics":
+            from .google_ads_reports import read_report
+            data = await read_report(client, arguments)
         else:
             raise ValueError("Unknown Google Ads tool")
         return {**data, **metadata, "source": "google_ads_api", "observed_at": datetime.now(timezone.utc).isoformat()}

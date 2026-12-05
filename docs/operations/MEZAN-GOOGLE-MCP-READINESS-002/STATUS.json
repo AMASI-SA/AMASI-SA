@@ -1,0 +1,26 @@
+{
+  "task_id": "MEZAN-GOOGLE-MCP-READINESS-002",
+  "status": "WIP_READ_REPORTS_LOCAL_TESTED",
+  "branch": "codex/google-mcp-readiness-20261205",
+  "base_sha": "75142477d436203fb93ad624db018301639e3ad0",
+  "scope": [
+    "Typed Google metrics preservation",
+    "Read-only conversion/action/search/PMax diagnostics",
+    "MCP configuration coverage without mutation snapshot changes"
+  ],
+  "verification": {
+    "red_tests": "5 expected failures reproduced including decimal phone redaction",
+    "green_tests": "49 MCP Google read tests passed with simulated Google transport and mongomock",
+    "live": "Google scoped reads succeeded; Nov28-Dec4: 999 clicks and zero reported conversions. Tracking accuracy remains unproved."
+  },
+  "production_changed": false,
+  "remaining": [
+    "Additional boundary/PMax/truncation tests",
+    "Native mutation regression tests with disposable Mongo",
+    "PR CI/review",
+    "Governed v5 release then live diagnostics and purchase attribution validation"
+  ],
+  "next_safe_action": "Complete focused boundaries, push checkpoint and run CI. Do not execute any live campaign proposal or change financial data.",
+  "prior_release_evidence": "PR2302 comment 7411518680 and handoff commit 6040410829fd1b31c9fdf5e7b03c7d32a011a817; do not repeat that deployment.",
+  "ledger": "Issue1006 reached GitHub 2500-comment cap; use task PR continuation comments."
+}
