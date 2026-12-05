@@ -1,12 +1,19 @@
 """Synthetic executive report fixtures; no database or merchant records."""
 import json
+import hashlib
+import hmac
 from datetime import datetime, timedelta, timezone
 from unittest import IsolatedAsyncioTestCase, TestCase
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 from whatsapp_commercial_snapshot import (
     SnapshotError, build_snapshot, read_ready_snapshot, save_completed_snapshot, snapshot_key,
     latest_snapshot_key, publish_latest_snapshot, read_latest_snapshot,
+)
+
+from whatsapp_commercial_service import (
+    BODY, COMMERCIAL_PATH, CommercialReadService, CommercialReadUnavailable,
+    StageServiceUnauthorized,
 )
 
 DAY = "2026-12-05"
@@ -279,3 +286,66 @@ class LatestCacheTests(IsolatedAsyncioTestCase):
                             snapshot_key("synthetic-owner", DAY, "pointer"))
         self.assertNotEqual(latest_snapshot_key("synthetic-owner", DAY),
                             latest_snapshot_key("other-owner", DAY))
+
+
+class SignedCommercialServiceTests(IsolatedAsyncioTestCase):
+    def service(self, *, value=None, nonce_ok=True):
+        collection = Mock()
+        collection.find_one = AsyncMock(return_value={"snapshot": build() if value is None else value})
+        claim = Mock(return_value=nonce_ok)
+        service = CommercialReadService(collection, fixed_owner_id="fixture-owner",
+            active_keys={"commercial-fixture": b"synthetic-commercial-key-32-bytes!"},
+            claim_nonce=claim, clock=lambda: STAMP)
+        return service, collection, claim
+
+    def request(self, *, path=COMMERCIAL_PATH, body=BODY, nonce="b"*32,
+                timestamp=str(int(STAMP.timestamp())), key_id="commercial-fixture",
+                secret=b"synthetic-commercial-key-32-bytes!"):
+        digest = hashlib.sha256(body).hexdigest()
+        message = "\n".join(("POST", path, timestamp, nonce, key_id, digest)).encode("ascii")
+        return dict(method="POST", path=path, body=body, timestamp=timestamp,
+                    nonce=nonce, key_id=key_id,
+                    signature=hmac.new(secret, message, hashlib.sha256).hexdigest())
+
+    async def test_signed_latest_read_projects_only_fixed_merchant_data(self):
+        snapshot = build()
+        snapshot["customer_records"] = ["synthetic-private-marker"]
+        snapshot["totals_sar"]["private_extra"] = "synthetic-private-marker"
+        snapshot["shipping"][0]["private_extra"] = "synthetic-private-marker"
+        service, collection, claim = self.service(value=snapshot)
+        value = await service.read(**self.request())
+        self.assertEqual(value["profit_before_operating_sar"], "300.00")
+        self.assertEqual(value["schema"], "whatsapp_commercial_snapshot_v1")
+        self.assertNotIn("synthetic-private-marker", json.dumps(value))
+        collection.find_one.assert_awaited_once_with(
+            {"_id": latest_snapshot_key("fixture-owner", DAY)}, {"_id": 0, "snapshot": 1})
+        claim.assert_called_once()
+
+    async def test_unknown_owner_field_wrong_purpose_and_bad_signature_denied_before_read(self):
+        for request in (
+            self.request(body=b'{"action":"latest","owner":"other"}'),
+            self.request(path="/api/internal/whatsapp/catalog/read"),
+            self.request(secret=b"other-synthetic-commercial-key-32"),
+            self.request(timestamp=str(int(STAMP.timestamp()) - 301)),
+            self.request(key_id="unknown-key"),
+        ):
+            service, collection, claim = self.service()
+            with self.subTest(request=request), self.assertRaises(StageServiceUnauthorized):
+                await service.read(**request)
+            collection.find_one.assert_not_awaited()
+            claim.assert_not_called()
+
+    async def test_replayed_nonce_fails_before_cache_access(self):
+        service, collection, claim = self.service(nonce_ok=False)
+        with self.assertRaises(StageServiceUnauthorized):
+            await service.read(**self.request())
+        collection.find_one.assert_not_awaited()
+        claim.assert_called_once()
+
+    async def test_no_snapshot_and_database_failure_are_optional_unavailable(self):
+        service, collection, claim = self.service()
+        collection.find_one.return_value = None
+        self.assertEqual(await service.read(**self.request()), {"status": "unavailable"})
+        collection.find_one.side_effect = OSError("synthetic-private-error")
+        with self.assertRaisesRegex(CommercialReadUnavailable, "^commercial_summary_unavailable$"):
+            await service.read(**self.request(nonce="c"*32))
