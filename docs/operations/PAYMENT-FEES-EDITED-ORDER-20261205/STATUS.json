@@ -1,0 +1,116 @@
+{
+  "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
+  "state": "authorized-filelock-upgrade-new-source-ci-pending",
+  "updated_at": "2026-12-05T19:07:11.537283+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/payment-fees-release-filelock-20261205",
+  "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+  "source_commit": "620fa427ed8c982890e56b913a2fba7f038c3631",
+  "remote_checkpoint": "New task source checkpoint will be pushed before waiting on CI; exact SHA and replacement PR are recorded in PR discussion.",
+  "github_authorization": "User explicitly approved commit, push, draft review request and Issue #1006 handoff on 2026-12-05.",
+  "pull_request": {
+    "number": null,
+    "url": null,
+    "draft": true,
+    "merged": false,
+    "review": "Replacement source review pending",
+    "ci": "Fresh source-A checks required after the two approved filelock pin updates.",
+    "supersedes": 2323
+  },
+  "changed_files": [
+    "backend/dashboard_edited_payment_fees.py",
+    "backend/dashboard_payment_fees.py",
+    "backend/dashboard_split_payment_fees.py",
+    "backend/tests/test_dashboard_dated_payment_fees.py",
+    "frontend/src/lib/paymentFeeRows.js",
+    "frontend/src/components/ProfitSummaryCard.paymentFees.test.jsx",
+    "docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
+    "backend/requirements.txt",
+    "scripts/release_backend_requirements.lock"
+  ],
+  "production_changed": false,
+  "requirement": "Retain the full original Salla capture commission when a native partial refund reconciles an edited order; keep reduced sales unchanged.",
+  "business_rule": "User confirmed that Salla does not return any capture commission after item removal.",
+  "completed": [
+    "Synthetic reproduction failed on the baseline and now passes.",
+    "Dashboard-only original-tender tariff estimate with explicit metadata.",
+    "Contradictory amounts, currencies, identities, statuses and tariff periods remain incomplete.",
+    "Actual statement fees retain precedence.",
+    "Native zoned date and multiple partial-refund summaries retain one capture commission.",
+    "Real dashboard regression proves reduced sales, original fee, correct net profit and no database writes.",
+    "Both profit-summary frontend suites pass with the retained-original-commission explanation."
+  ],
+  "validation": [
+    {
+      "command": "python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py -k salla_item_deletion_or_edited_salla_order_does",
+      "exit_code": 1,
+      "result": "Before implementation: two intended regression failures (incomplete fee)."
+    },
+    {
+      "command": "PYTHONPATH=.;tests python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py tests/test_dashboard_split_payment_fees.py tests/test_dashboard_split_payment_cash_basis.py tests/test_dashboard_statement_payment_fees.py tests/test_dashboard_operational_statement_fees.py tests/test_dashboard_weekly_payment_fees.py tests/test_provider_fee_weekly_average.py -q --tb=short",
+      "exit_code": 0,
+      "result": "387 passed; five existing Pydantic deprecation warnings."
+    },
+    {
+      "command": "python -m pytest --noconftest tests/test_dashboard_dated_payment_fees.py -k edited_salla_native_zoned -q --tb=short",
+      "exit_code": 0,
+      "result": "One additional native-date/multiple-refund regression passed; 388 distinct backend checks in total."
+    },
+    {
+      "command": "CI=true node ./node_modules/react-scripts/scripts/test.js --resolver ./scripts/jest-package-exports.cjs --watchAll=false --runInBand --testMatch **/src/**/*.test.{js,jsx} --runTestsByPath src/components/ProfitSummaryCard.paymentFees.test.jsx src/pages/AdvancedDashboard.paymentFees.test.jsx",
+      "exit_code": 0,
+      "result": "Two suites, 68 tests passed. Explicit testMatch avoids CRA Windows escaping of the .codex checkout path."
+    },
+    {
+      "command": "pytest tests/test_operational_balance_provider_refund_components_integration.py (as part of broader regression run)",
+      "exit_code": 1,
+      "classification": "environment limitation",
+      "result": "Two optional live-Mongo integration checks could not connect to the dedicated local Mongo port; no production database was used."
+    }
+  ],
+  "pending": [
+    "New source-A CI including strict dependency audit and compatibility checks",
+    "Freeze a fresh intent-only B from new source A; exact-B Host20/24 rehearsals and applicable CI",
+    "Fresh official inactive /app guard and current Production ref before normal tree-equivalent merge",
+    "Preserve unrelated shared files during fast-forward and actual adapter rehearsal",
+    "Own prepare/prepublish, one authorized publication, newer explicit success, official verify three probes and inactive lease"
+  ],
+  "release_state": "Old frozen pair not merged or deployed. Replacement branch starts from its original source A, retaining J intent with no intent-path changes in J..new-A. Only approved dependency pins and task status added to existing commission fix.",
+  "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
+  "next_safe_action": "Push replacement source checkpoint, open replacement Draft PR to Production, require all fresh applicable source gates, then freeze a fresh intent-only B. Do not deploy the superseded A/B or documentation-only evidence branch.",
+  "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
+  "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
+  "evidence_branch_deployable": false,
+  "release_authorization": "User explicitly requested merge and publish on 2026-12-05. Authorization persists; gates are mandatory.",
+  "shared_workspace_status": "Fresh official /app guard returned active:false; branch hotfix/prod-snap-meta-final at8ea735bf21680866593211ad5dd2dfbd6d95ba48; tracked files clean. No shared source mutation, lease or publication.",
+  "continuation_ledger": "Issue1006 is at comment/body capacity. Its existing task entry links PR2323 and STATUS; detailed release checkpoints are PR2323 comments and this evidence branch.",
+  "superseded_release_candidate": {
+    "production_base_J": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
+    "source_A": "5e831570349d187584fc3c113860ff2eefa68e3b",
+    "intent_B": "9c61714e066e74a4f5b1250ff0361172c2db9621",
+    "source_readiness_run": 47554423944,
+    "candidate_artifact": 15947305910,
+    "candidate_sha256": "823f997b26d6706b02e17876d08b0d3961f13541642145a6d33e819ba8ad340e",
+    "runtime_release_id": "rg5-4050eb27c372bf23f3a4110710d7e5561ee8ad2eb789d7d9dd29542ea1096fa2",
+    "frontend_artifact_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "reproducibility_proof_sha256": "3b3063bb81deaf90b0772106c6075b4bb7476691dc89ed2ef8e08969fc5d3444",
+    "git_manifest_review": "All 1464 frontend, 1513 backend and 343 control records match Git. Backend delta one added/two modified; control unchanged. Critical hashes, deterministic release ID and two-clean-build proof verified.",
+    "intent_only_relation": "Official verify_release_intent_git passed; A..B changes only release/release-intent-v5.json, with exact downloaded candidate bytes.",
+    "reason": "Exact-B Security Gate failed: pip-audit reports 30 advisories in pinned filelock4.2.1. Pair is preserved and must not be deployed."
+  },
+  "dependency_upgrade": {
+    "authorization": "User explicitly approved filelock4.2.1 to4.3.3 in both pinned requirement files and continuation of merge/publication.",
+    "affected_files": [
+      "backend/requirements.txt",
+      "scripts/release_backend_requirements.lock"
+    ],
+    "failed_run": 47557176145,
+    "failed_job": 145789967298,
+    "trigger": "pip-audit --strict: 30 known vulnerabilities in filelock4.2.1, exit1.",
+    "baseline_requirements_sha256": "fb55d1ba17bf751127aa4515c24c7ce876381e912b75874fc888739a9e7e6efc",
+    "advisory": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c",
+    "proposed_release": "https://pypi.org/project/filelock/4.3.3/",
+    "compatibility": "PyPI requires Python>=3.11, matching Production/CI Python3.11. No direct filelock import was found in backend/scripts. Dependency audit, compatibility tests and exact-source CI remain required.",
+    "verification_mode": "fix-finding standard"
+  }
+}

@@ -39,6 +39,190 @@ def legacy(rate=50):
     return [{"name": "إمكان", "commission_percent": rate, "fixed_fee": 8, "vat_percent": 15}]
 
 
+def edited_salla_order():
+    """Synthetic native shape: original tender, reduced total and refund summary."""
+    raw = {
+        "id": "native-edited-order", "reference_id": "edited-order", "currency": "SAR",
+        "created_at": "2026-11-15T06:19:29Z", "updated_at": "2026-11-15T17:26:44Z",
+        "status": {"slug": "in_progress"}, "payment_method": "mada",
+        "amounts": {"total": {"amount": 306.74, "currency": "SAR"}},
+        "payment_methods": [{"payment_method": "mada", "provider": "apple_pay",
+                             "amount": "409.34", "transaction_reference": "capture-edited"}],
+        "payment_actions": {
+            "refund_action": {"paid_amount": {"amount": 306.74, "currency": "SAR"},
+                "refunded_transactions": [{"payment_method": "mada",
+                    "amount": {"amount": 102.60, "currency": "SAR"}}],
+                "pending_refund_amount": None, "refund_amount": {"amount": 0, "currency": "SAR"}},
+            "remaining_action": {"paid_amount": {"amount": 306.74, "currency": "SAR"},
+                "has_remaining_amount": False, "remaining_amount": None},
+        },
+    }
+    return order(user_id="owner", order_number="edited-order", payment_method="mada",
+                 total_amount=306.74, _dashboard_fee_source=raw)
+
+
+def edited_salla_context():
+    terms = policy(id="salla-mada", provider="salla", payment_method="mada")
+    terms["components"][0]["percentage"] = "1"
+    terms["components"][0]["fixed_amount"] = "1"
+    # The existing tariff may omit return-credit terms. The requested Salla
+    # behavior retains the original capture commission after an item deletion.
+    terms["components"][0].pop("refund_fee_treatment")
+    return context(owner_id="owner", policies=[terms])
+
+
+@pytest.mark.asyncio
+async def test_salla_item_deletion_retains_original_commission_and_current_sales():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    before = deepcopy((source, ctx))
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is True
+    # Original principal 409.34: percentage 4.09 + fixed 1.00 + VAT .76.
+    # The reduced 306.74 order would incorrectly charge just 4.68.
+    assert result["total_payment_fees"] == 5.85
+    row, = result["payment_breakdown"]
+    assert row["total_sales"] == 306.74 and row["net_amount"] == 300.89
+    assert row["fee_sources"] == ["retained_original_payment_after_edit"]
+    assert row["fees_estimated"] is True and row["estimated_orders_count"] == 1
+    estimate, = row["fee_estimate_sources"]
+    assert estimate["original_payment_amount"] == "409.34"
+    assert estimate["observed_refund_amount"] == "102.60"
+    assert estimate["current_order_amount"] == "306.74"
+    assert "capture-edited" not in str(estimate)
+    assert (source, ctx) == before
+    assert await dashboard_fee_breakdown([source], [], ctx) == result
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_order_does_not_hide_or_double_other_commissions():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    ordinary = order(user_id="owner", order_number="ordinary", payment_method="mada")
+    result = await dashboard_fee_breakdown([source, ordinary], [], ctx)
+    assert result["payment_fees_complete"] is True
+    assert result["total_payment_fees"] == 8.15  # 5.85 + ordinary 100 SAR fee 2.30.
+    assert result["payment_breakdown"][0]["total_sales"] == 406.74
+    assert result["estimated_orders_count"] == 1
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_native_zoned_dates_and_multiple_item_refunds_charge_once():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    raw = source["_dashboard_fee_source"]
+    raw["date"] = {"date": "2026-11-15 09:19:29.000000", "timezone": "Asia/Riyadh"}
+    raw.pop("created_at")
+    raw["updated_at"] = {"date": "2026-11-15 20:26:44.000000", "timezone": "Asia/Riyadh"}
+    raw["payment_actions"]["refund_action"]["refunded_transactions"] = [
+        {"payment_method": "mada", "amount": {"amount": value, "currency": "SAR"}}
+        for value in (60, 42.60)]
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is True
+    assert result["total_payment_fees"] == 5.85
+    assert result["estimated_orders_count"] == 1
+    assert result["payment_breakdown"][0]["total_sales"] == 306.74
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("path,value", [
+    ("payment_methods.0.amount", "409.35"),
+    ("payment_methods.0.amount", "409.341"),
+    ("payment_methods.0.transaction_reference", ""),
+    ("payment_methods.0.transaction_reference", True),
+    ("payment_methods.0.currency", "USD"),
+    ("payment_actions.refund_action.refunded_transactions.0.amount.amount", 102.61),
+    ("payment_actions.refund_action.refunded_transactions.0.amount.amount", -102.6),
+    ("payment_actions.refund_action.refunded_transactions.0.amount.currency", "USD"),
+    ("payment_actions.refund_action.refunded_transactions.0.payment_method", "credit_card"),
+    ("payment_actions.refund_action.refunded_transactions.0.status", "pending"),
+    ("payment_actions.refund_action.paid_amount.amount", 305.74),
+    ("payment_actions.refund_action.pending_refund_amount", 1),
+    ("payment_actions.remaining_action.paid_amount.amount", 305.74),
+    ("payment_actions.remaining_action.has_remaining_amount", True),
+    ("payment_actions.remaining_action.remaining_amount", 1),
+    ("amounts.total.amount", 305.74),
+    ("reference_id", "another-order"),
+    ("id", None),
+    ("id", True),
+    ("updated_at", "2026-11-22T12:00:00Z"),
+    ("updated_at", "2026-11-14T12:00:00Z"),
+    ("updated_at", "2026-11-15T12:00:00"),
+    ("created_at", None),
+    ("is_pending_payment", True),
+    ("payment_status", "authorized"),
+    ("status.slug", "cancelled"),
+])
+async def test_edited_salla_estimate_never_hides_conflicting_or_missing_proof(path, value):
+    source, ctx = edited_salla_order(), edited_salla_context()
+    target = source["_dashboard_fee_source"]
+    parts = path.split(".")
+    for part in parts[:-1]:
+        target = target[int(part)] if isinstance(target, list) else target[part]
+    target[int(parts[-1]) if isinstance(target, list) else parts[-1]] = value
+    before = deepcopy((source, ctx))
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is False
+    assert result["total_payment_fees"] == 0
+    assert result["fee_review_reasons"]
+    assert (source, ctx) == before
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_does_not_override_explicit_return_credit_or_processing_policy():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    ctx["policies"][0]["components"][0]["refund_fee_treatment"] = "recalculate"
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert not result["payment_fees_complete"]
+    assert result["fee_review_reasons"] == ["provider_refund_fee_policy_conflict"]
+    ctx = edited_salla_context()
+    ctx["policies"].append(policy(id="refund-processing", provider="salla", payment_method="mada", event_type="refund"))
+    assert not (await dashboard_fee_breakdown([source], [], ctx))["payment_fees_complete"]
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_requires_owner_and_one_unchanged_historical_tariff():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    source["user_id"] = "other-owner"
+    assert not (await dashboard_fee_breakdown([source], [], ctx))["payment_fees_complete"]
+    source["user_id"] = "owner"
+    previous = deepcopy(ctx["policies"][0]); previous.update(id="previous", effective_to="2026-11-15")
+    current = deepcopy(ctx["policies"][0]); current.update(id="current", effective_from="2026-11-16")
+    current["components"][0]["percentage"] = "2"
+    ctx["policies"] = [previous, current]
+    source["_dashboard_fee_source"]["updated_at"] = "2026-11-17T12:00:00Z"
+    assert not (await dashboard_fee_breakdown([source], [], ctx))["payment_fees_complete"]
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_tender_reference_cannot_charge_two_different_orders():
+    first, ctx = edited_salla_order(), edited_salla_context()
+    second = deepcopy(first)
+    second["order_number"] = second["_dashboard_fee_source"]["reference_id"] = "second-order"
+    second["_dashboard_fee_source"]["id"] = "second-native-order"
+    result = await dashboard_fee_breakdown([first, second], [], ctx)
+    assert result["payment_fees_complete"] is False
+    assert result["fee_review_reasons"] == ["provider_payment_reference_conflict"]
+    assert result["total_payment_fees"] == 0
+
+
+@pytest.mark.asyncio
+async def test_edited_salla_actual_statement_replaces_estimate_and_collector_agrees():
+    source, ctx = edited_salla_order(), edited_salla_context()
+    collector = DashboardAdsCostCollector()
+    collector.capture_settings({"payment_methods": [], "shipping_companies": [{"name": "carrier", "cost_per_order": 0}]})
+    collector.capture_fee_context(ctx)
+    collector.begin_order(source)
+    collector.observe_line(source, source["products"][0], {"base_complete": True, "quantity": 1})
+    collector.finish_order(source, 10)
+    summary = await collector.summary([source], scope_complete=True)
+    assert summary["payment_fees_sar"] == 5.85 and summary["payment_fees_complete"]
+    assert summary["payment_fees_estimated"] is True
+    assert summary["total_cost_sar"] == 15.85
+    source.update(payment_fee_status="actual", actual_payment_fee=5.08, actual_payment_vat=.76)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["total_payment_fees"] == 5.84
+    assert result["payment_breakdown"][0]["fee_sources"] == ["actual_statement"]
+    assert not result.get("payment_fees_estimated")
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("name", ["إمكان", "امكان", "Emkan", "EmkanInstallment", "emkan_installment", "imkan"])
 async def test_emkan_alias_uses_dated_fee_even_without_legacy_row(name):
@@ -394,6 +578,35 @@ async def test_actual_payment_identity_drives_electronic_subset_without_mutating
     assert result["totals"]["electronic_net"] == 197.70
     assert result["totals"]["other_payment_fees"] == 2.30
     assert result["totals"]["electronic_net_breakdown"]["included_count"] == 2
+
+
+@pytest.mark.asyncio
+async def test_real_dashboard_keeps_edited_sale_original_fee_and_profit_without_database_writes():
+    from mongomock_motor import AsyncMongoMockClient
+    db = AsyncMongoMockClient().dashboard_edited_salla_commission
+    await db.settings.insert_one({"user_id": "owner", "payment_methods": [],
+        "shipping_companies": [{"name": "carrier", "cost_per_order": 0}], "net_sales_config": {}})
+    source = edited_salla_order()
+    source["raw_by_source"] = {"salla_direct": source.pop("_dashboard_fee_source")}
+    source["total_product_cost"] = 10
+    await db.unified_orders.insert_one(source)
+    before = {name: await db[name].find({}).to_list(100) for name in await db.list_collection_names()}
+    report = await real_server_dashboard_without_bootstrap()(
+        database=db, owner_id="owner", from_date="2026-11-01", to_date="2026-11-21",
+        include_legacy_analyses=False, allow_self_heal=False, persist_settings=False,
+        fee_context=edited_salla_context())
+    after = {name: await db[name].find({}).to_list(100) for name in await db.list_collection_names()}
+    assert after == before
+    assert report["totals"]["total_sales"] == 306.74
+    assert report["totals"]["total_payment_fees"] == 5.85
+    assert report["totals"]["other_payment_fees"] == 5.85
+    assert report["totals"]["payment_fees_complete"] is True
+    assert report["totals"]["payment_fees_estimated"] is True
+    assert report["totals"]["net_profit"] == 290.89
+    group, = report["payment_breakdown"]
+    assert group["key"] == "salla" and group["fee_amount"] == 5.85
+    assert group["sub_methods"][0]["fees_estimated"] is True
+    assert group["sub_methods"][0]["fee_amount"] == 5.85
 
 
 @pytest.mark.asyncio

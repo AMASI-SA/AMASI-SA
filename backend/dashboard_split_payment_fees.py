@@ -42,8 +42,12 @@ async def split_reference_conflicts(orders, owner):
         await budget.checkpoint()
         if not owner or order.get("user_id") != owner:
             continue
-        methods = _raw(order).get("payment_methods")
-        if not isinstance(methods, list) or not 2 <= len(methods) <= 100:
+        raw = _raw(order)
+        methods = raw.get("payment_methods")
+        actions = raw.get("payment_actions") or {}
+        refund = actions.get("refund_action") if isinstance(actions, dict) else None
+        edited = isinstance(refund, dict) and bool(refund.get("refunded_transactions"))
+        if not isinstance(methods, list) or not (2 <= len(methods) <= 100 or len(methods) == 1 and edited):
             continue
         for method in methods:
             await budget.checkpoint()

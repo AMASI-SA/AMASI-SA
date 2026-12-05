@@ -30,6 +30,7 @@ from dashboard_split_payment_fees import (
     internal_wallet_paid_sar, statement_payment_basis,
 )
 from operational_statement_payment import BASIS as STATEMENT_PAYMENT_BASIS
+from dashboard_edited_payment_fees import retained_edited_payment_fee, SOURCE as EDITED_PAYMENT_SOURCE
 
 BASIS = "actual_statement_then_dated_provider_policy_then_legacy_settings"
 AVERAGE_BASIS = "actual_statement_then_dated_provider_policy_then_weekly_statement_average_then_operational_balance_average_then_legacy_settings"
@@ -256,6 +257,11 @@ def merge_statement_estimate_metadata(target, source):
     sources = {json.dumps(row, sort_keys=True, separators=(",", ":")): row
                for row in [*target.get("fee_estimate_sources", []), *source.get("fee_estimate_sources", [])]}
     target["fee_estimate_sources"] = [deepcopy(sources[key]) for key in sorted(sources)]
+
+
+def _estimate_calculation_basis(metadata):
+    averages = {"weekly_statement_average", "operational_balance_average"}
+    return AVERAGE_BASIS if any(row.get("basis") in averages for row in metadata.get("fee_estimate_sources", [])) else BASIS
 
 
 def _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded,
@@ -655,6 +661,10 @@ def _override(order, context):
     if provider == "salla" and rail is None:
         # A normalized top-level label cannot resolve conflicting native rails.
         raise ValueError("provider_payment_method_required_for_fee")
+    if provider == "salla":
+        retained_fee = retained_edited_payment_fee(order, context, raw, payment, rail)
+        if retained_fee is not None:
+            return retained_fee
     native_currency = currency_code(order.get("original_currency") or order.get("currency"), default="SAR")
     if any(currency_code(value) != native_currency for value in (raw.get("currency"), payment.get("currency")) if value is not None):
         raise ValueError("provider_payment_currency_conflict")
@@ -990,7 +1000,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             net += fee
             vat += tax
             sources.add(source)
-            if source in {"weekly_statement_average", "operational_balance_average"}:
+            if source in {"weekly_statement_average", "operational_balance_average", EDITED_PAYMENT_SOURCE}:
                 merge_statement_estimate_metadata(row, {"fees_estimated": True, "estimated_orders_count": 1,
                                                 "fee_estimate_sources": [override[3]]})
         complete = not errors.get(name)
@@ -1000,7 +1010,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             "internal_wallet_paid_sar": wallet_principal.get(name, 0.0),
             "fees_complete": complete, "fee_review_reasons": sorted(errors.get(name, [])),
             "fee_sources": sorted(sources),
-            "fee_calculation_basis": AVERAGE_BASIS if row.get("fees_estimated") else BASIS if overrides.get(name) or errors.get(name) else row.get("fee_calculation_basis")})
+            "fee_calculation_basis": _estimate_calculation_basis(row) if row.get("fees_estimated") else BASIS if overrides.get(name) or errors.get(name) else row.get("fee_calculation_basis")})
     estimates = {}
     for row in output:
         merge_statement_estimate_metadata(estimates, row)
@@ -1013,7 +1023,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             "fee_review_orders": review_rows,
             "fee_review_order_count": len(review_order_numbers),
             "fee_review_rows_truncated": max(0, len(review_keys) - len(review_rows)),
-            "basis": AVERAGE_BASIS if estimates else BASIS,
+            "basis": _estimate_calculation_basis(estimates),
             **({"payment_fees_estimated": True, "payment_fee_estimate_sources": estimates["fee_estimate_sources"],
                 "estimated_orders_count": estimates["estimated_orders_count"]} if estimates else {})}
 
