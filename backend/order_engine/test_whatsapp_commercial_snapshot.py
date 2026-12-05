@@ -112,12 +112,63 @@ class ProjectionTests(TestCase):
         self.assertNotIn("profit_before_operating_sar", result)
 
     def test_missing_amount_and_nonfinite_rejected(self):
-        for bad in (None, True, float("nan"), float("inf")):
+        for bad in (True, float("nan"), float("inf")):
             with self.subTest(bad=bad):
                 value = report()
                 value["totals"]["total_shipping_cost"] = bad
                 with self.assertRaises(SnapshotError):
                     build(value)
+
+    def test_hidden_dashboard_profit_keeps_recorded_contribution(self):
+        value = report()
+        value["totals"]["net_profit"] = None
+        value["totals"]["missing_product_cost_count"] = 1
+        value["totals"]["incomplete_profit_orders_count"] = 1
+        result = build(value)
+        self.assertEqual(result["status"], "partial")
+        self.assertIsNone(result["totals_sar"]["net_profit"])
+        self.assertEqual(result["profit_before_operating_sar"], "300.00")
+        self.assertEqual(result["profit_basis"], "provisional_recorded_components")
+        self.assertIn("dashboard_net_profit_unavailable", result["caveats"])
+        self.assertIn("product_costs_incomplete", result["caveats"])
+
+    def test_missing_ad_total_keeps_pre_ad_profit_and_known_subtotal(self):
+        value = report()
+        value["totals"].update(net_profit=None, total_ads_cost=None,
+                               ads_spend_data_complete=False)
+        value["ads_v2"] = {"spend_quality": {"known_subtotal_sar": 80}}
+        result = build(value)
+        self.assertEqual(result["status"], "partial")
+        self.assertIsNone(result["profit_before_operating_sar"])
+        self.assertIsNone(result["totals_sar"]["total_ads_cost"])
+        self.assertEqual(result["profit_before_ads_and_operating_sar"], "450.00")
+        self.assertEqual(result["known_ads_subtotal_sar"], "80.00")
+        self.assertIn("advertising_amount_incomplete", result["caveats"])
+
+    def test_unknown_payment_fee_retains_unrelated_payment_and_sales_facts(self):
+        value = report()
+        value["totals"].update(net_profit=None, total_payment_fees=None,
+                               payment_fees_complete=False)
+        value["payment_breakdown"][1]["fee_amount"] = None
+        result = build(value)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["totals_sar"]["total_sales"], "1000.00")
+        self.assertIsNone(result["profit_before_ads_and_operating_sar"])
+        self.assertIsNone(result["profit_before_operating_sar"])
+        self.assertFalse(result["payment_breakdown_reconciled"])
+        payments = {x["key"]: x for x in result["payments"]}
+        self.assertEqual(payments["salla"]["reported_cost_sar"], "20.00")
+        self.assertIsNone(payments["tamara"]["reported_cost_sar"])
+        self.assertIn("payment_fees_incomplete", result["caveats"])
+
+    def test_unknown_shipping_is_not_zero_and_does_not_hide_sales(self):
+        value = report()
+        value["totals"].update(net_profit=None, total_shipping_cost=None)
+        result = build(value)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["totals_sar"]["total_sales"], "1000.00")
+        self.assertIsNone(result["totals_sar"]["total_shipping_cost"])
+        self.assertIsNone(result["profit_before_ads_and_operating_sar"])
 
     def test_report_profit_mismatch_fails_closed(self):
         value = report()
