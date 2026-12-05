@@ -41,7 +41,7 @@ def report():
 
 def build(value=None, **kwargs):
     params = dict(day=DAY, source_revision=REV, source_as_of=STAMP,
-                  coverage_verified=True)
+                  coverage_verified=True, ads_source_as_of=STAMP)
     params.update(kwargs)
     return build_snapshot(report() if value is None else value, **params)
 
@@ -63,12 +63,40 @@ class ProjectionTests(TestCase):
     def test_unknown_cost_is_not_zero(self):
         value = report()
         value["totals"]["missing_product_cost_count"] = 1
+        value["totals"]["incomplete_profit_orders_count"] = 1
         result = build(value)
-        self.assertEqual(result["status"], "incomplete")
-        self.assertNotIn("totals_sar", result)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["profit_quality"], "provisional")
+        self.assertEqual(result["profit_before_ads_quality"], "provisional")
+        self.assertFalse(result["product_costs_complete"])
+        self.assertEqual(result["counts"]["incomplete_profit_orders_count"], 1)
+        self.assertEqual(result["profit_before_operating_sar"], "300.00")
+        self.assertEqual(result["totals_sar"]["total_sales"], "1000.00")
+        self.assertIn("product_costs_incomplete", result["caveats"])
         del value["totals"]["missing_product_cost_count"]
         with self.assertRaises(SnapshotError):
             build(value)
+
+    def test_delayed_advertising_retains_both_profit_views(self):
+        result = build(ads_source_as_of=STAMP - timedelta(minutes=16))
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["ads_freshness"], "delayed")
+        self.assertEqual(result["ads_age_seconds"], 960)
+        self.assertEqual(result["profit_quality"], "provisional")
+        self.assertEqual(result["profit_before_ads_quality"], "reported")
+        self.assertEqual(result["profit_before_operating_sar"], "300.00")
+        self.assertEqual(result["profit_before_ads_and_operating_sar"], "450.00")
+
+    def test_unknown_advertising_time_is_not_assumed_current(self):
+        result = build(ads_source_as_of=None)
+        self.assertEqual(result["ads_freshness"], "unknown")
+        self.assertIsNone(result["ads_age_seconds"])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["totals_sar"]["total_ads_cost"], "150.00")
+
+    def test_future_advertising_time_rejected(self):
+        with self.assertRaises(SnapshotError):
+            build(ads_source_as_of=STAMP + timedelta(seconds=1))
 
     def test_unverified_coverage_does_not_produce_profit(self):
         result = build(coverage_verified=False)
@@ -121,7 +149,8 @@ class CacheTests(IsolatedAsyncioTestCase):
         collection = AsyncMock()
         status = await save_completed_snapshot(collection, report(),
             owner_id="synthetic-owner", day=DAY, source_revision=REV,
-            source_as_of=STAMP, coverage_verified=True, now=STAMP)
+            source_as_of=STAMP, coverage_verified=True, now=STAMP,
+            ads_source_as_of=STAMP)
         self.assertEqual(status, "ready")
         query, update = collection.update_one.await_args.args
         self.assertEqual(query, {"_id": snapshot_key("synthetic-owner", DAY, REV)})
@@ -130,13 +159,24 @@ class CacheTests(IsolatedAsyncioTestCase):
         self.assertEqual(collection.update_one.await_args.kwargs, {"upsert": True})
         self.assertEqual(len(collection.mock_calls), 1)
 
-    async def test_stale_producer_cannot_write(self):
+    async def test_delayed_same_day_producer_writes_partial(self):
+        collection = AsyncMock()
+        status = await save_completed_snapshot(collection, report(),
+            owner_id="synthetic-owner", day=DAY, source_revision=REV,
+            source_as_of=STAMP, coverage_verified=True,
+            now=STAMP + timedelta(minutes=31), ads_source_as_of=STAMP)
+        self.assertEqual(status, "partial")
+        value = collection.update_one.await_args.args[1]["$setOnInsert"]["snapshot"]
+        self.assertEqual(value["snapshot_freshness"], "delayed")
+        self.assertEqual(value["snapshot_age_seconds"], 1860)
+
+    async def test_future_producer_cannot_write(self):
         collection = AsyncMock()
         with self.assertRaises(SnapshotError):
             await save_completed_snapshot(collection, report(),
                 owner_id="synthetic-owner", day=DAY, source_revision=REV,
                 source_as_of=STAMP, coverage_verified=True,
-                now=STAMP + timedelta(minutes=31))
+                now=STAMP - timedelta(seconds=1))
         self.assertEqual(collection.mock_calls, [])
 
     async def test_one_indexed_read_only(self):
@@ -150,8 +190,21 @@ class CacheTests(IsolatedAsyncioTestCase):
             {"_id": 0, "snapshot": 1})
         self.assertEqual(len(collection.mock_calls), 1)
 
-    async def test_missing_stale_wrong_revision_or_incomplete_no_fallback(self):
-        for value, offset in ((None, 0), ({"snapshot": build()}, 31),
+    async def test_partial_or_delayed_snapshot_still_readable(self):
+        value = report()
+        value["totals"]["missing_product_cost_count"] = 1
+        for snapshot, offset in ((build(value), 0), (build(), 31)):
+            collection = AsyncMock()
+            collection.find_one.return_value = {"snapshot": snapshot}
+            result = await read_ready_snapshot(collection, owner_id="synthetic-owner",
+                day=DAY, source_revision=REV, now=STAMP + timedelta(minutes=offset))
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(result["profit_quality"], "provisional")
+            self.assertEqual(result["totals_sar"]["total_sales"], "1000.00")
+            self.assertEqual(len(collection.mock_calls), 1)
+
+    async def test_missing_wrong_revision_or_unverified_coverage_no_fallback(self):
+        for value, offset in ((None, 0),
             ({"snapshot": build(source_revision="old")}, 0),
             ({"snapshot": build(coverage_verified=False)}, 0),
             ({"snapshot": build()}, -1)):
