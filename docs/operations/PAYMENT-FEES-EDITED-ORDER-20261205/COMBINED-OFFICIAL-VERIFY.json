@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "checks": 3,
+  "exit_code": 0,
+  "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+  "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+  "verified_at": "2026-12-05T23:32:15.337257+00:00",
+  "guard_active_after": false,
+  "guard_active_fresh": false,
+  "verify_output_sha256": "0426d5cc51230580db0a23dca78d44cbd8e0903876267feec3dcbd3cb516e2b3",
+  "frontend_requests_per_probe": 772,
+  "frontend_total_requests_three_probes": 2316,
+  "boot_started_at_observations": [
+    "2026-12-05T23:13:22.526660+00:00",
+    "2026-12-05T23:13:11.928188+00:00"
+  ],
+  "backend_file_count": 1519,
+  "control_file_count": 345,
+  "tracked_clean": true,
+  "official_invocation_count": 1,
+  "source_M_runtime_exact_matches_asserted": true,
+  "identity_critical_hashes_full_frontend_JSON_MIME_proven_by_official_CLI": true,
+  "private_evidence_root": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206",
+  "official_stdout": "verify-attempt-1.json",
+  "official_stderr": "verify-attempt-1.stderr.txt",
+  "summary": "verify-summary.json",
+  "post_status": "post-verify-status.json",
+  "fresh_status": "final-readonly-status.json",
+  "newer_green_UI_completion": "Deployment finished Dec6 02:13Riyadh /df06c84",
+  "combined_publication_count": 1
+}

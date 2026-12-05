@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-live-fees-stable-WA-readiness-inspected-official-verify-running",
-  "updated_at": "2026-12-05T23:27:22.022612+00:00",
+  "state": "combined-deployment-accepted-official3-inactive-final-GitHub-handoff-next",
+  "updated_at": "2026-12-05T23:34:48.758409+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -81,12 +81,11 @@
     }
   ],
   "pending": [
-    "Official3complete probes and inactive owned lease",
-    "Final GitHub deployment/readiness/acceptance handoff"
+    "Final GitHub PR/ledger/crosslink documentation and final user report"
   ],
-  "release_state": "Newer green combined UI successdf06c84/02:13Riyadh observed. Official verify started ONCE23:17:31.681UTC, childPID53854, exact owned source/M/runtime. Three internal full probes still running; ownlease active until successful CLI closes it. No financial/ad writes.",
+  "release_state": "Single combined publicationdf06c84 accepted: newer green UI02:13Riyadh plus official verifytrue/checks3/exit0 at23:32:15.337257UTC, exact SourceA04440f3/M9a8686c5/runtimef0d85d, all governed source/frontend checks. Matching own lease automatically closed and a separate fresh status returnedactivefalse. Live5Dec fee stability passed; WhatsApp optional services deployed but unconfigured/disabled, no real signed read claimed.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Only final official verification/closure and final documentation remain. Official verify childPID53854 in own Terminal4 was still running with480sec heartbeat; do not duplicate/interrupt/guardstatus. Wait for OFFICIAL_VERIFY_PASSED or inspect saved verify-summary.json ONLY using idle own Terminal5. Require exactA04440f3/M9a8686c5/runtimef0d85d, checks3, verifiedtrue and guardactivefalse. Iffailed inspect private stderr/result; do not republish or abort implicitly. Live5Dec reload/manual GET refresh passed; visible foreground49.4s>30sauto interval stable. WhatsApp readiness inspected: dedicated keys/owner absent in workspace, both optional routes return404; ownercap creationfalse. Connection/activation is separate, no engine/Chatwoot or financial activation. Do not claim real signed WhatsApp reads passed. Document these operational limits and final proofs in GitHub.",
+  "next_safe_action": "Only final GitHub documentation/handoff remains: update PR2327 body and concise Issue1006 ledger to this accepted proof, crosslink exact13WhatsApp source preservation/publication in PR2325 and closed supersededPR2326. Do not republish/reverify or modify source. Clearly disclose optional WhatsApp owner/key configuration and real signed-read acceptance remain separate unactivated connection work, with no AIengine/Chatwoot changes and no automatic financial activation.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -266,33 +265,36 @@
     "observed_ui_label": "Deployment finished (green), not the literal words Deployment Succeeded."
   },
   "official_verification": {
-    "command": "cd /app; python scripts/production_release_guard.py verify --url https://mezansalla.com",
-    "status": "passed",
-    "terminal": "Code Server Terminal4; do not interrupt",
-    "process_pid": 18576,
-    "observed_elapsed_seconds": 270,
-    "observed_read_call_bytes": 183177721,
-    "previous_read_call_bytes": 152627618,
-    "evidence": "Read-only /proc counters increased; existing official process is actively checking. Exact own lease was checked before starting. No duplicate verification command.",
-    "scope": "Reviewed frontend public_files382; official verification checks all public bytes with canonical/cache-busted variants and build-meta JSON MIME in each of3consecutive probes. This is longer than3health-only requests.",
-    "output_contract": "Wrapper captures full stdout/stderr and writes verify-attempt-1.json and verify-attempt-1.stderr.txt only after CLI exits, then verify-summary.json and post-verify-status.json on success, all in the persistent private archive root. Absence of those files while PID18576 runs does not authorize another invocation.",
-    "latest_read_call_bytes": 504401251,
-    "exit_code": 0,
     "verified": true,
     "checks": 3,
-    "verified_at": "2026-12-05T21:38:37.870387+00:00",
+    "exit_code": 0,
+    "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "verified_at": "2026-12-05T23:32:15.337257+00:00",
     "guard_active_after": false,
-    "source_git_sha": "d6f0a01e538c86a1b5d3dadb1cad8e95a66b154d",
-    "deployment_git_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
-    "release_id": "rg5-7f62b59b132334f1d5a2611239e77e62fe0721e78711138d0e40fe662680ab0f",
-    "frontend_artifact_tree_sha256": "b696a2b9fe55b506187ec065df76ecc09813d849033ed588cdb84a547d3faa8f",
+    "guard_active_fresh": false,
+    "verify_output_sha256": "0426d5cc51230580db0a23dca78d44cbd8e0903876267feec3dcbd3cb516e2b3",
     "frontend_requests_per_probe": 772,
-    "verify_output_sha256": "031c4829a68386bd65ac37e43f7797acb773e6e139b77408ed5492312bc850d1",
+    "frontend_total_requests_three_probes": 2316,
     "boot_started_at_observations": [
-      "2026-12-05T21:18:52.813278+00:00",
-      "2026-12-05T21:19:09.618763+00:00"
+      "2026-12-05T23:13:22.526660+00:00",
+      "2026-12-05T23:13:11.928188+00:00"
     ],
-    "conditions": "Official command enforces verified runtime identity, full Backend/control binding, exact6critical hashes, frontend artifact/public bytes and build-meta JSON MIME in all3probes. Full output and summary persist privately in archive root."
+    "backend_file_count": 1519,
+    "control_file_count": 345,
+    "tracked_clean": true,
+    "official_invocation_count": 1,
+    "source_M_runtime_exact_matches_asserted": true,
+    "identity_critical_hashes_full_frontend_JSON_MIME_proven_by_official_CLI": true,
+    "private_evidence_root": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206",
+    "official_stdout": "verify-attempt-1.json",
+    "official_stderr": "verify-attempt-1.stderr.txt",
+    "summary": "verify-summary.json",
+    "post_status": "post-verify-status.json",
+    "fresh_status": "final-readonly-status.json",
+    "newer_green_UI_completion": "Deployment finished Dec6 02:13Riyadh /df06c84",
+    "combined_publication_count": 1
   },
   "live_acceptance": {
     "original_edit_fix": "Authenticated dashboard explicitly displays original-payment commission retained after item removal, with estimated-original-fee label. The original case is visibly repaired.",
@@ -1356,7 +1358,7 @@
     "next_publication_actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
     "private_release_evidence_root": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206",
     "production_source_changed": true,
-    "production_runtime_changed": false,
+    "production_runtime_changed": true,
     "helper_setup": {
       "recorded_at": "2026-12-05T22:42:09.717507+00:00",
       "guard_active": false,
@@ -1434,7 +1436,7 @@
       "protocol_version": 5,
       "command_exit_code": 0
     },
-    "guard_active": true,
+    "guard_active": false,
     "lease_owner": "codex-payment-whatsapp-combined-20261206-01a2474b",
     "M_CI": {
       "head": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -1569,7 +1571,7 @@
       "repeat_final_click_allowed": false,
       "no_resource_billing_config_or_financial_change": true
     },
-    "production_runtime_state": "Newer successful UI completion observed; exact official runtime acceptance pending",
+    "production_runtime_state": "accepted by newer green UI and official three-probe verification",
     "UI_success": {
       "new_successful_completion_observed": true,
       "exact_UI_text": "Deployment finished",
@@ -1587,19 +1589,36 @@
       "recorded_at": "2026-12-05T23:16:56.431919+00:00"
     },
     "official_verify": {
-      "started_at": "2026-12-05T23:17:31.681395+00:00",
+      "verified": true,
+      "checks": 3,
+      "exit_code": 0,
       "source_git_sha": "04440f3739e694bb08ca9ba70f168b791a73d124",
       "deployment_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
       "release_id": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
-      "state": "running",
-      "official_child_pid": 53854,
-      "terminal": "Own Terminal4; do not type/interrupt while running",
-      "wrapper": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/official_verify_once.py",
-      "progress": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/verify-running.json",
+      "verified_at": "2026-12-05T23:32:15.337257+00:00",
+      "guard_active_after": false,
+      "guard_active_fresh": false,
+      "verify_output_sha256": "0426d5cc51230580db0a23dca78d44cbd8e0903876267feec3dcbd3cb516e2b3",
+      "frontend_requests_per_probe": 772,
+      "frontend_total_requests_three_probes": 2316,
+      "boot_started_at_observations": [
+        "2026-12-05T23:13:22.526660+00:00",
+        "2026-12-05T23:13:11.928188+00:00"
+      ],
+      "backend_file_count": 1519,
+      "control_file_count": 345,
+      "tracked_clean": true,
       "official_invocation_count": 1,
-      "internal_full_probe_count_required": 3,
-      "result_yet_verified": false,
-      "latest_observed_heartbeat_seconds": 480
+      "source_M_runtime_exact_matches_asserted": true,
+      "identity_critical_hashes_full_frontend_JSON_MIME_proven_by_official_CLI": true,
+      "private_evidence_root": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206",
+      "official_stdout": "verify-attempt-1.json",
+      "official_stderr": "verify-attempt-1.stderr.txt",
+      "summary": "verify-summary.json",
+      "post_status": "post-verify-status.json",
+      "fresh_status": "final-readonly-status.json",
+      "newer_green_UI_completion": "Deployment finished Dec6 02:13Riyadh /df06c84",
+      "combined_publication_count": 1
     },
     "live_fee_acceptance": {
       "period": "2026-12-05",
@@ -1677,6 +1696,7 @@
     "actor": "codex-payment-whatsapp-combined-20261206-01a2474b",
     "prepared_at": "2026-12-05T22:55:33.489724+00:00",
     "protocol_version": 5,
-    "command_exit_code": 0
+    "command_exit_code": 0,
+    "active_after_verification": false
   }
 }
