@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "official-verify3-running-with-live-io",
-  "updated_at": "2026-12-05T21:27:58.786422+00:00",
+  "state": "verify3-running-original-fee-visible-residual-postperiod-date-diagnosed",
+  "updated_at": "2026-12-05T21:36:44.118797+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-release-filelock-20261205",
   "base_sha": "8ea735bf21680866593211ad5dd2dfbd6d95ba48",
@@ -74,7 +74,7 @@
   ],
   "release_state": "A newer green UI completion event and new published version are observed after the single authorized publication. Runtime identity and success remain unverified until official verify3. Own lease retained. No financial or ad writes.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Inspect existing official verify process/result in Terminal4; do not run verify/status concurrently or interrupt it. On exit inspect full result, require exit0, verified true, checks3, exactA/M/runtime/artifact and status inactive. If it fails, preserve stderr and active lease for diagnosis. Then2026-12-05 live dashboard acceptance. Source A/B/M remain frozen.",
+  "next_safe_action": "First inspect existing official verify PID18576/result in Terminal4 without another verify/status command. Separate read-only result inspection is in Terminal5. Require existing CLI verified/checks3/exact identity/inactive. Continue bounded native-date diagnosis for the one different post-period order; no live IDs/customer details/amounts in GitHub. Do not alter financial cutoffs or claim the original one-day aggregate complete.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -242,7 +242,7 @@
   },
   "official_verification": {
     "command": "cd /app; python scripts/production_release_guard.py verify --url https://mezansalla.com",
-    "status": "running",
+    "status": "still running on latest observation; no result file yet",
     "terminal": "Code Server Terminal4; do not interrupt",
     "process_pid": 18576,
     "observed_elapsed_seconds": 270,
@@ -250,6 +250,15 @@
     "previous_read_call_bytes": 152627618,
     "evidence": "Read-only /proc counters increased; existing official process is actively checking. Exact own lease was checked before starting. No duplicate verification command.",
     "scope": "Reviewed frontend public_files382; official verification checks all public bytes with canonical/cache-busted variants and build-meta JSON MIME in each of3consecutive probes. This is longer than3health-only requests.",
-    "output_contract": "Wrapper captures full stdout/stderr and writes verify-attempt-1.json and verify-attempt-1.stderr.txt only after CLI exits, then verify-summary.json and post-verify-status.json on success, all in the persistent private archive root. Absence of those files while PID18576 runs does not authorize another invocation."
+    "output_contract": "Wrapper captures full stdout/stderr and writes verify-attempt-1.json and verify-attempt-1.stderr.txt only after CLI exits, then verify-summary.json and post-verify-status.json on success, all in the persistent private archive root. Absence of those files while PID18576 runs does not authorize another invocation.",
+    "latest_read_call_bytes": 504401251
+  },
+  "live_acceptance": {
+    "original_edit_fix": "Authenticated dashboard explicitly displays original-payment commission retained after item removal, with estimated-original-fee label. The original case is visibly repaired.",
+    "single_day": "Explicit2026-12-05 dashboard still shows Salla/total incomplete. Read-only executive response narrows this to exactly1other review order with provider_fee_transaction_date_invalid, incomplete bucket salla. No missing tariff or original-edit error is reported.",
+    "bounded_comparison": "Read-only same executive endpoint for2026-12-05 through2026-12-06 returns payment_fee_authority.complete true, reason_codes empty, review_order_count0, numeric fees for every payment/account bucket. This is diagnostic evidence, not a change to financial date policy or a substitute for the original period.",
+    "date_contract": "Current source raises this reason only for a native capture/order source day later than the report cutoff. Native timestamp still needs direct confirmation; do not guess a date or relax the historical/future-evidence guard.",
+    "writes": "Only authenticated GET/display/filter actions; no sync/backfill/accounting/advertising write.",
+    "scope_complete": false
   }
 }
