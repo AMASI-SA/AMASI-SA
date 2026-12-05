@@ -229,6 +229,77 @@ class CostBoundaryTests(IsolatedAsyncioTestCase):
         self.assertEqual(result["lines"][0]["reason"], "composite_cost_required")
         self.assertIsNone(result["lines"][0]["cost_sar"])
 
+    async def test_selected_nested_bundle_reuses_native_estimator(self):
+        # Only the selected root and child are read. No all-store recipes,
+        # historical orders or writes are accessible in this fixture.
+        fixture = {
+            "mezan_products_v2": [
+                {"salla_product_id": "8", "id": "root", "name": "root"},
+                {"salla_product_id": "9", "id": "child", "name": "child"},
+                {"salla_product_id": "77", "id": "unrelated", "name": "unrelated"},
+            ],
+            "mezan_product_cost_profiles_v2": [
+                {"salla_product_id": "8"}, {"salla_product_id": "9"}],
+            "mezan_product_option_cost_bindings_v2": [
+                {"salla_product_id": "8", "resource_id": "r1"}],
+            "mezan_product_resource_bindings_v2": [
+                {"salla_product_id": "9", "resource_id": "r2"}],
+            "mezan_bundle_definitions_v2": [
+                {"product_id": "8", "items": [{"kind": "product", "product_id": "9"},
+                    {"kind": "resource", "resource_id": "r3"}]},
+                {"product_id": "77", "items": [{"kind": "resource", "resource_id": "r4"}]},
+            ],
+            "mezan_cost_resources_v2": [{"id": f"r{i}"} for i in range(1, 5)],
+        }
+        queries = []
+        class Collection:
+            def __init__(self, name):
+                self.name = name
+            def find(self, query, projection):
+                self_outer.assertEqual(query["user_id"], "fixture-owner")
+                key = next(k for k, v in query.items() if type(v) is dict and "$in" in v)
+                ids = query[key]["$in"]
+                self_outer.assertNotIn("77", ids)
+                self_outer.assertNotIn("r4", ids)
+                queries.append((self.name, key, ids))
+                return SimpleNamespace(to_list=AsyncMock(return_value=[
+                    deepcopy(row) for row in fixture[self.name] if row.get(key) in ids
+                ]))
+        self_outer = self
+        class DB:
+            def __getitem__(self, key):
+                return Collection(key)
+        native = Mock(side_effect=AssertionError("ordinary engine must not price a bundle"))
+        bundle = Mock(return_value=native_result(amount=180))
+        revision = AsyncMock(side_effect=[7, 7])
+        modules = {}
+        for name, attr, value in (
+            ("salla_order_creation.catalog_validation", "validate_catalog_products", Mock(return_value=[fact()])),
+            ("order_cost_authority", "calculate_catalog_line_cost", native),
+            ("current_bundle_reporting_estimate", "_build_line_cost", bundle),
+            ("product_catalog_cost_resolution", "enrich_current_salla_cost", lambda x: x),
+            ("product_cost_revision", "get_product_cost_revision", revision),
+        ):
+            module = ModuleType(name)
+            setattr(module, attr, value)
+            modules[name] = module
+        with patch.dict(sys.modules, modules):
+            result = await read_selected_cart_costs(DB(), "fixture-owner", [product()],
+                catalog_by_product_id={}, checked_at=None, now=None)
+        native.assert_not_called()
+        bundle.assert_called_once()
+        item, root, definitions, products, profiles, options, bindings, resources = bundle.call_args.args
+        self.assertEqual(root, "8")
+        self.assertEqual(item["quantity"], 3)
+        self.assertEqual(set(products), {"8", "9"})
+        self.assertEqual(set(definitions), {"8"})
+        self.assertEqual(set(resources), {"r1", "r2", "r3"})
+        self.assertNotIn("synthetic-private-marker", json.dumps(item))
+        self.assertEqual(result["lines"][0]["cost_sar"], "180.00")
+        self.assertEqual(result["lines"][0]["status"], "complete")
+        self.assertEqual(revision.await_count, 2)
+        self.assertLessEqual(len(queries), 12)
+
     async def test_revision_change_prevents_mixing_cost_versions(self):
         with self.assertRaisesRegex(OfferUnavailable, "cost_revision_changed"):
             await self.run_reader(revision_after=8)
