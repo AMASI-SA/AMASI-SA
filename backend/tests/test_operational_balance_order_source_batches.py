@@ -158,3 +158,94 @@ async def test_conflicts_across_pages_and_numeric_string_forms(db):
     assert second["status"] == "completed"
     assert second["counts"]["identity_mismatch"] == 4
     assert second["counts"]["canonical"] == 98
+
+
+async def finish(db, current, max_pages=25):
+    for _ in range(max_pages):
+        current = await scan(db, current)
+        if current["status"] == "completed":
+            return current
+    fail("Expected change stream to reach the explicit end boundary")
+
+
+async def test_incremental_recaptures_old_orders_and_local_writes_once(db):
+    await db.unified_orders.insert_many([record(i) for i in range(1, 153)])
+    await db.unified_orders.insert_one(record(1000, owner="other"))
+    baseline = await finish(db, None)
+    assert baseline["changes_available"] and baseline["checked"] == 152
+    # These edits have no Salla clock and no order-created webhook.
+    for i in range(1, 105):
+        await db.unified_orders.update_one({"order_number": str(i)}, {"$set": {"local_revision": 1}})
+    for i in range(1, 23):
+        await db.unified_orders.update_one({"order_number": str(i)}, {"$inc": {"local_revision": 1}})
+    await db.unified_orders.update_one({"order_number": "1000"}, {"$set": {"local_revision": 1}})
+    await db.unified_orders.update_one({"order_number": "1"}, {"$set": {
+        "g47_salla_snapshot.requires_authoritative_refresh": True,
+        "raw_by_source.salla_direct.customer": {"phone": "unrelated-private-data"}}})
+    first = await scan(db, baseline)
+    # Retry a lost acknowledgement. It must not issue a second logical scan.
+    assert first == await scan(db, baseline)
+    assert first["mode"] == "changes" and first["status"] == "pending"
+    await db.unified_orders.update_one({"order_number": "140"}, {"$set": {"local_revision": 1}})
+    second = await finish(db, first)
+    assert second["mode"] == "changes" and second["checked"] == 104
+    assert second["counts"] == {"canonical": 103, "missing_source": 0,
+                                "identity_mismatch": 0, "refresh_required": 1}
+    from operational_order_change_verification import WORK
+    staged = await db[WORK].find({"owner": "owner", "run": second["generation"]}).to_list(500)
+    assert len(staged) == 104 and all(set(row) == {"_id", "run", "owner", "source", "expires_at"} for row in staged)
+    assert "unrelated-private-data" not in repr(staged)
+    after_boundary = await finish(db, second)
+    assert after_boundary["checked"] == 1 and after_boundary["counts"]["canonical"] == 1
+    empty = await finish(db, after_boundary)
+    assert empty["checked"] == 0 and empty["mode"] == "changes"
+
+
+async def test_changed_owner_or_delete_requires_fresh_complete_owner_scan(db):
+    await db.unified_orders.insert_many([record(i) for i in range(1, 8)])
+    baseline = await finish(db, None)
+    await db.unified_orders.update_one({"order_number": "1"}, {"$set": {"user_id": "other"}})
+    moved = await finish(db, baseline)
+    assert moved["mode"] == "full" and moved["full_recheck"] and moved["checked"] == 6
+    await db.unified_orders.delete_one({"order_number": "3"})
+    deleted = await finish(db, moved)
+    assert deleted["mode"] == "full" and deleted["checked"] == 5
+    assert (await finish(db, deleted))["checked"] == 0
+
+
+async def test_history_gap_restarts_without_reusing_partial_run(db, monkeypatch):
+    from pymongo.errors import OperationFailure
+    from motor.motor_asyncio import AsyncIOMotorDatabase
+    await db.unified_orders.insert_many([record(i) for i in range(1, 4)])
+    baseline = await finish(db, None)
+    class ExpiredStream:
+        async def __aenter__(self):
+            raise OperationFailure("history is unavailable", 286)
+        async def __aexit__(self, *args):
+            pass
+    monkeypatch.setattr(AsyncIOMotorDatabase, "watch", lambda *a, **kw: ExpiredStream())
+    await db.unified_orders.update_one({"order_number": "1"}, {"$unset": {"raw_by_source": ""}})
+    restored = await finish(db, baseline)
+    assert restored["full_recheck"] and restored["mode"] == "full"
+    assert restored["checked"] == 3 and restored["counts"]["missing_source"] == 1
+
+
+async def test_owner_can_request_new_full_scan_after_incremental_baseline(db):
+    await db.unified_orders.insert_many([record(i) for i in range(1, 4)])
+    baseline = await finish(db, None)
+    repeated = await scan_batch(db, "owner", generation=baseline["generation"], step=baseline["step"],
+                                verify=allowed, full_scan=True)
+    assert repeated["mode"] == "full" and repeated["checked"] == 3
+    assert (await finish(db, repeated))["checked"] == 0
+
+
+async def test_malformed_multikey_and_decimal_claims_cannot_block_whole_batch(db):
+    from bson.decimal128 import Decimal128
+    await db.unified_orders.insert_many([record(i) for i in range(1, 6)])
+    await db.unified_orders.update_one({"order_number": "3"},
+        {"$set": {"raw_by_source.salla_direct.id": [1, 2, {"junk": True}]}})
+    await db.unified_orders.update_one({"order_number": "4"},
+        {"$set": {"raw_by_source.salla_direct.id": Decimal128("5.00")}})
+    result = await finish(db, None)
+    assert result["checked"] == 5
+    assert result["counts"]["identity_mismatch"] == 5 and result["counts"]["canonical"] == 0

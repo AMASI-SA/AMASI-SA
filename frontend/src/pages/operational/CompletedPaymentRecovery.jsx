@@ -1,0 +1,77 @@
+import React, { useEffect, useRef, useState } from "react";
+import http from "../../lib/api";
+
+const endpoint = "/operational-balances/payment-events/completed-recovery";
+const labels = { not_checked: "لم يُفحص", not_eligible: "خرج من نطاق الفحص",
+    checking: "قيد التحقق", posted: "سُجّل مستحق المنصة", already_posted: "طابق قيدًا موجودًا",
+    worker_receipt: "سبق للعامل حفظ إيصال", held: "يحتاج إلى متابعة" };
+const reasons = { prospective_native_single_capture_required: "لم توجد عملية تحصيل واحدة مطابقة",
+    prospective_native_capture_unverified: "دليل سلة لا يثبت المبلغ وتاريخ التحصيل",
+    prospective_currency_unsupported: "العملة تحتاج مطابقة مستقلة",
+    prospective_order_before_activation: "الطلب قبل التفعيل",
+    prospective_order_clock_or_cutoff_invalid: "تاريخ الطلب خارج النطاق أو غير مثبت",
+    capture_manual_collection_overlap: "يوجد تحصيل يدوي مسجل لهذا الطلب",
+    preexisting_order_financial_effect: "يوجد أثر مالي سابق يحتاج مراجعة",
+    historical_capture_requires_reconciliation: "يتداخل مع فترة محتسبة سابقًا",
+    provider_pooled_settlement_review_required: "يجب مطابقة التسوية أو الرصيد الافتتاحي",
+    prospective_payment_basis_unverified: "حالة الدفع أو مبلغ التحصيل غير مكتمل" };
+const actionable = row => ["not_checked", "held", "checking"].includes(row.status);
+
+export default function CompletedPaymentRecovery({ context }) {
+    const [data, setData] = useState(null), [pageCursor, setPageCursor] = useState(null);
+    const [busy, setBusy] = useState(false), [error, setError] = useState("");
+    const active = useRef(null);
+    const session = context?.session_scope;
+    const owner = context?.actor?.is_owner === true && Boolean(session);
+    useEffect(() => {
+        const stop = () => { if (document.visibilityState === "hidden" || navigator.onLine === false) active.current?.abort(); };
+        document.addEventListener("visibilitychange", stop);
+        window.addEventListener("offline", stop);
+        return () => { active.current?.abort(); active.current = null;
+            document.removeEventListener("visibilitychange", stop); window.removeEventListener("offline", stop); };
+    }, [session, owner]);
+    if (!owner) return null;
+    async function run(fn) {
+        if (active.current || document.visibilityState === "hidden" || navigator.onLine === false) return;
+        const control = new AbortController(); active.current = control; setError(""); setBusy(true);
+        try { await fn(control); }
+        catch { if (active.current === control) setError("توقف الفحص. أعد قراءة الدفعة لاستعادة النتيجة المحفوظة قبل المتابعة."); }
+        finally { if (active.current === control) { active.current = null; setBusy(false); } }
+    }
+    function load(cursor) {
+        return run(async c => {
+            const response = (await http.get(endpoint, { params: cursor || {}, signal: c.signal, timeout: 8000 })).data;
+            if (response.session_scope !== session || !Array.isArray(response.rows) || response.rows.length > 5) throw Error();
+            if (!c.signal.aborted) { setData(response); setPageCursor({ ...cursor, until: response.until }); }
+        });
+    }
+    function verify() {
+        return run(async c => {
+            for (const row of data.rows.filter(actionable)) {
+                if (c.signal.aborted || document.visibilityState === "hidden" || navigator.onLine === false) break;
+                const result = (await http.post(endpoint, { expected_session_scope: session,
+                    expected_cutoff: data.cutoff, event_id: row.event_id, request_id: crypto.randomUUID() },
+                    { signal: c.signal, timeout: 85000 })).data;
+                if (result.session_scope !== session || result.event_id !== row.event_id || !labels[result.status]) throw Error();
+                if (c.signal.aborted) break;
+                setData(d => ({...d, rows: d.rows.map(r => r.event_id === row.event_id ? {...r, ...result} : r)}));
+            }
+        });
+    }
+    return <section aria-label="استدراك المدفوعات">
+        <h3>التحقق من المدفوعات التي انتهت معالجتها</h3>
+        <p>كل دفعة تعرض حتى خمسة إشعارات بعد تاريخ التفعيل. يتحقق ميزان من عملية سلة والقيد الموجود قبل تسجيل أي مبلغ.</p>
+        <button type="button" disabled={busy} onClick={() => load(pageCursor)}>{data ? "إعادة قراءة الدفعة" : "عرض دفعة المدفوعات"}</button>
+        {data && <>
+            <ul>{data.rows.map(r => <li key={r.event_id}>طلب <bdi>{r.order_number}</bdi> · {labels[r.status]}
+                {r.amount && <> · <bdi>{r.amount}</bdi> ريال</>}
+                {r.reason && <> · {reasons[r.reason] || <bdi>{r.reason}</bdi>}</>}</li>)}</ul>
+            {!data.rows.length && <p>لا توجد إشعارات مكتملة في هذه الدفعة.</p>}
+            <button type="button" disabled={busy || !!error || !data.rows.some(actionable)} onClick={verify}>تحقق وسجّل المدفوعات المثبتة لهذه الدفعة</button>
+            {data.next && <button type="button" disabled={busy || !!error} onClick={() => load({ until: data.until, ...data.next })}>عرض الدفعة التالية</button>}
+            {!data.next && <button type="button" disabled={busy} onClick={() => load(null)}>بدء جولة جديدة</button>}
+            {busy && <button type="button" onClick={() => active.current?.abort()}>إيقاف المتابعة بعد الطلب الجاري</button>}
+        </>}
+        {error && <p role="alert">{error}</p>}
+    </section>;
+}

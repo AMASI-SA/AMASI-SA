@@ -82,31 +82,36 @@ def _changed_payment_fields(raw):
     from the durable identity. A changed financial observation gets a new key.
     The full canonical source will be re-read before any monetary write.
     """
-    def pick(value, names):
-        return {k: value[k] for k in names if k in value} if isinstance(value, dict) else value
+    money = {"amount": None, "currency": None}
+    method = {"slug": None, "code": None}
+    stamp = {"date": None, "timezone": None}
+    shape = {"id": None, "reference_id": None, "order_number": None, "created_at": stamp,
+             "date": stamp, "order_date": stamp, "is_pending_payment": None,
+             "status": {"slug": None, "name": None}, "payment_method": method,
+             "amounts": {"total": money}, "total": money, "refunded_amount": money,
+             "payment": {"method": method, "status": None, "paid_amount": money,
+                         "paid_at": stamp, "reference": None, "transaction_reference": None,
+                         "refunded_amount": money, "plan_id": None},
+             "payment_methods": [{"payment_method": method, "currency": None, "amount": money,
+                                  "transaction_reference": None, "plan_id": None}],
+             "payment_actions": {
+                 "remaining_action": {"paid_amount": money, "remaining_amount": money,
+                                      "has_remaining_amount": None},
+                 "refund_action": {"paid_amount": money, "refund_amount": money,
+                                   "refunded_transactions": []}}}
 
-    result = pick(raw, ("id", "reference_id", "order_number", "created_at", "date", "order_date",
-                        "status", "payment_method", "is_pending_payment", "refunded_amount", "total"))
-    if "amounts" in raw:
-        result["amounts"] = pick(raw["amounts"], ("total",))
-    if "payment" in raw:
-        result["payment"] = pick(raw["payment"], ("method", "status", "paid_amount", "paid_at",
-            "reference", "transaction_reference", "refunded_amount", "plan_id"))
-    if "payment_methods" in raw:
-        rows = raw["payment_methods"]
-        result["payment_methods"] = [pick(r, ("payment_method", "currency", "amount",
-            "transaction_reference", "plan_id")) for r in rows] if isinstance(rows, list) else rows
-    if "payment_actions" in raw:
-        actions = pick(raw["payment_actions"], ("remaining_action", "refund_action"))
-        if isinstance(actions, dict):
-            if "remaining_action" in actions:
-                actions["remaining_action"] = pick(actions["remaining_action"], (
-                    "paid_amount", "remaining_amount", "has_remaining_amount"))
-            if "refund_action" in actions:
-                actions["refund_action"] = pick(actions["refund_action"], (
-                    "paid_amount", "refund_amount", "refunded_transactions"))
-        result["payment_actions"] = actions
-    return result
+    def narrow(value, spec):
+        if isinstance(value, dict):
+            if not isinstance(spec, dict):
+                raise ValueError("operational_updated_payment_shape_invalid")
+            return {k: narrow(value[k], allowed) for k, allowed in spec.items() if k in value}
+        if isinstance(value, list):
+            if not isinstance(spec, list) or (value and not spec):
+                raise ValueError("operational_updated_payment_shape_invalid")
+            return [narrow(v, spec[0]) for v in value]
+        return value
+
+    return narrow(raw, shape)
 
 
 async def enqueue_verified_payment(db, event):
@@ -122,14 +127,17 @@ async def enqueue_verified_payment(db, event):
             return None
         payload = _changed_payment_fields(payload)
     owner = await _resolve_user_id(db, merchant)
-    if not owner or not payload.get("reference_id") or not payload.get("id"):
+    number = payload.get("reference_id") or payload.get("order_number")
+    if (not owner or not number or not payload.get("id")
+            or any(str(payload[k]) != str(number) for k in ("reference_id", "order_number")
+                   if payload.get(k) is not None)):
         return None
     # Only the verified order payload needed for replay, no headers or secrets.
     safe_event = {"event": event["event"], "merchant": merchant, "data": deepcopy(payload)}
     key = hashlib.sha256(json.dumps(safe_event, sort_keys=True, default=str).encode()).hexdigest()
     now = datetime.now(timezone.utc)
     await db[COLLECTION].update_one({"_id": key}, {"$setOnInsert": {
-        "user_id": owner, "merchant_id": merchant, "order_number": str(payload["reference_id"]),
+        "user_id": owner, "merchant_id": merchant, "order_number": str(number),
         "event": safe_event, "state": "pending", "attempts": 0,
         "next_attempt_at": now, "created_at": now, "lease_until": now,
     }}, upsert=True)

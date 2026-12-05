@@ -19,6 +19,7 @@ class OrderSourceVerificationInput(BaseModel):
     expected_session_scope: str = Field(pattern=r"^[a-f0-9]{64}$")
     generation: str | None = Field(pattern=r"^[a-f0-9]{32}$")
     step: int = Field(strict=True, ge=0)
+    full_scan: bool = Field(default=False, strict=True)
 
 
 def attach_automation_routes(router, db, current_user, scope):
@@ -108,7 +109,7 @@ def attach_automation_routes(router, db, current_user, scope):
         try:
             with pymongo.timeout(8):
                 result = await scan_batch(db, owner, generation=payload.generation,
-                                          step=payload.step, verify=verify)
+                                          step=payload.step, verify=verify, full_scan=payload.full_scan)
         except (ValueError, PyMongoError):
             fail("operational_order_scan_unavailable",
                  "تعذّر فحص الدفعة؛ تحقّق من التقدّم المحفوظ قبل المتابعة", 503)

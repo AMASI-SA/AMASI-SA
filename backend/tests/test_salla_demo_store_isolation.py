@@ -166,3 +166,10 @@ async def test_pilot_webhooks_cannot_create_or_enrich_orders_or_shipments():
     assert order["reason"] == "attribution_pilot_store_orders_blocked"
     assert payload_shipment["reason"] == "attribution_pilot_store_shipments_blocked"
     assert api_shipment["reason"] == "attribution_pilot_store_shipments_blocked"
+
+
+@pytest.mark.parametrize("merchant", ["0042", "+42", "4_2", "４２", "9223372036854775808"])
+def test_unverified_merchant_spelling_cannot_alias_a_different_store(merchant):
+    from salla_integration.webhook_order_sync import _merchant_values
+    assert _merchant_values(merchant) == [merchant]
+    assert _merchant_values("42") == ["42", 42]

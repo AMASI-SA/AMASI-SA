@@ -65,3 +65,23 @@ test("checks saved progress after a lost response without repeating the write", 
     expect(operationalApi.orderSourceVerification).toHaveBeenCalledTimes(2);
     expect(button("فحص الدفعة التالية")).toBeTruthy();
 });
+
+test("distinguishes unique changed orders from the previous full scan", async () => {
+    operationalApi.orderSourceVerification.mockResolvedValue({...pending, status: "completed", changes_available: true});
+    operationalApi.verifyNextOrderSourceBatch.mockResolvedValue({...pending, mode: "changes", phase: "verify", status: "completed", changes_available: true});
+    await act(async () => button("فتح فحص الطلبات على دفعات").click());
+    await act(async () => button("فحص الطلبات المتغيّرة").click());
+    expect(host.querySelector('[role="status"]').textContent).toContain("تخص الطلبات المتغيّرة فقط");
+});
+
+test("can explicitly repeat a full verification after a completed run", async () => {
+    const complete = {...pending, status: "completed", changes_available: true};
+    operationalApi.orderSourceVerification.mockResolvedValue(complete);
+    operationalApi.verifyNextOrderSourceBatch.mockResolvedValue(pending);
+    await act(async () => button("فتح فحص الطلبات على دفعات").click());
+    await act(async () => button("إعادة فحص جميع مصادر الطلبات").click());
+    expect(operationalApi.verifyNextOrderSourceBatch.mock.calls[0][0]).toEqual({
+        generation: complete.generation, step: complete.step, expected_session_scope: complete.session_scope,
+        full_scan: true,
+    });
+});

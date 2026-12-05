@@ -98,10 +98,10 @@ def _merchant_values(merchant_id: Optional[str]) -> list[Any]:
     if not text:
         return values
     values.append(text)
-    try:
-        values.append(int(text))
-    except (TypeError, ValueError, OverflowError):
-        pass
+    if text.isascii() and text.isdecimal() and len(text) <= 19:
+        number = int(text)
+        if str(number) == text and number <= 2**63 - 1:
+            values.append(number)
     return values
 
 

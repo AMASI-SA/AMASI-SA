@@ -746,8 +746,11 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
     from bundle_catalog_v2 import BUNDLES
     from stock_component_consumption_service import PLANS, UNITS
     result: dict[str, Any] = {"lines": {}, "composite_products": set(), "read_batches": 0}
-    order_map = {str(order.get("order_number") or ""): order for order in orders if order.get("order_number")}
-    if not order_map:
+    from operational_order_read_pages import BundleOrders
+    paged = isinstance(orders, BundleOrders)
+    order_map = {} if paged else {str(order.get("order_number") or ""): order for order in orders if order.get("order_number")}
+    numbers = sorted(orders.raw.by_number if paged else order_map)
+    if not numbers:
         return result
     parallel_reads = _request_parallel_reads(db, user_id, parallel_reads)
     read_options = {'owned': True} if parallel_reads else {}
@@ -756,9 +759,10 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
     definitions = await _read(db, BUNDLES, {"user_id": user_id, "product_type": "composite"},
                               {"_id": 0, "product_id": 1}, 100000, **read_options)
     result["composite_products"] = {str(row["product_id"]) for row in definitions}
-    numbers = sorted(order_map)
     for offset in range(0, len(numbers), CHUNK_SIZE):
         selected = numbers[offset:offset + CHUNK_SIZE]
+        if paged:
+            order_map = orders.batch(selected)
         keys = {"user_id": user_id, "order_number": {"$in": selected}}
         limit = max(1, sum(len(order_items(order_map[number])) for number in selected))
         aliases = {alias for number in selected for item in order_items(order_map[number]) for alias in line_aliases(item)}

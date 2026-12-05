@@ -1,0 +1,201 @@
+"""Attempt-local, bounded replay of a single owned financial order cursor.
+
+Only the requesting calculation owns the anonymous encrypted file and its
+ephemeral key. Neither a path, a reusable cache nor a financial checkpoint is
+published. Every pass sees exactly the bytes the cursor originally supplied.
+"""
+import asyncio
+from bisect import bisect_right
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
+import os
+import tempfile
+import zlib
+
+
+_SCOPE = ContextVar('operational_order_page_scope', default=None)
+PAGE_ROWS = 100
+PAGE_BYTES = 512 * 1024
+MAX_BSON_BYTES = 16 * 1024 * 1024
+MAX_STORED_BYTES = 256 * 1024 * 1024
+MAX_INPUT_BYTES = 2 * 1024 * 1024 * 1024
+MAX_PAGES = 2048
+
+
+@contextmanager
+def order_page_scope():
+    with ExitStack() as scope:
+        token = _SCOPE.set(scope)
+        try:
+            yield
+        finally:
+            _SCOPE.reset(token)
+
+
+def order_page_sink(cursor, owner):
+    from bson.codec_options import CodecOptions
+    from motor.core import AgnosticBaseCursor
+    scope = _SCOPE.get()
+    if scope is None or not isinstance(cursor, AgnosticBaseCursor):
+        return None
+    options = getattr(getattr(cursor, 'collection', None), 'codec_options', None)
+    if not isinstance(options, CodecOptions):
+        # Offline adapters that only emulate a cursor retain their capped path.
+        return None
+    cursor.batch_size(PAGE_ROWS)
+    pages = OrderPages(owner, options)
+    scope.callback(pages.close)
+    return pages
+
+
+class OrderPages:
+    def __init__(self, owner, options=None):
+        self.owner, self.options = owner, options
+        self.starts, self.offsets = [], []
+        self.rows = self.size = self.raw_size = self.pending_count = 0
+        self.pending = bytearray()
+        self.file = self.cipher = None
+        self.sealed = False
+        self.last_page = (None, None)
+
+    def __len__(self):
+        return self.rows
+
+    async def append(self, row):
+        if self.sealed or not isinstance(row, dict) or row.get('user_id') != self.owner:
+            raise ValueError('operational_source_owner_mismatch')
+        from bson import BSON
+        data = BSON.encode(row, codec_options=self.options) if self.options else BSON.encode(row)
+        if len(data) > MAX_BSON_BYTES or self.raw_size + len(data) > MAX_INPUT_BYTES:
+            raise ValueError('operational_source_scope_too_large')
+        if self.pending_count and (self.pending_count >= PAGE_ROWS or len(self.pending) + len(data) > PAGE_BYTES):
+            # The cursor consumer is shielded and joined on cancellation, so
+            # the file cannot be closed while the one owned write is running.
+            await asyncio.to_thread(self._flush)
+        self.pending.extend(data)
+        self.rows += 1
+        self.raw_size += len(data)
+        self.pending_count += 1
+
+    def _flush(self):
+        if not self.pending_count:
+            return
+        if len(self.starts) >= MAX_PAGES:
+            raise ValueError('operational_source_scope_too_large')
+        if self.file is None:
+            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+            self.file = tempfile.TemporaryFile(mode='w+b', buffering=0)
+            self.cipher = AESGCM(AESGCM.generate_key(bit_length=256))
+        index = len(self.starts)
+        payload = self.cipher.encrypt(index.to_bytes(12, 'big'), zlib.compress(self.pending, level=1), None)
+        if self.size + len(payload) > MAX_STORED_BYTES:
+            raise ValueError('operational_source_scope_too_large')
+        if self.file.write(payload) != len(payload):
+            raise ValueError('operational_source_read_invalid')
+        self.offsets.append((self.size, len(payload)))
+        self.starts.append(self.rows - self.pending_count)
+        self.size += len(payload)
+        self.pending_count = 0
+        self.pending.clear()
+
+    def finish(self):
+        # Small cohorts retain the ordinary list contract and need no file.
+        if self.file is None:
+            result = self._decode(self.pending)
+            self.pending.clear()
+            self.sealed = True
+            return result
+        self._flush()
+        self.sealed = True
+        return self
+
+    def _decode(self, data):
+        from bson import decode_all
+        return decode_all(data, codec_options=self.options) if self.options else decode_all(data)
+
+    def _page(self, index):
+        if not self.sealed or self.file is None:
+            raise ValueError('operational_source_read_invalid')
+        offset, length = self.offsets[index]
+        block = os.pread(self.file.fileno(), length, offset)
+        compressed = self.cipher.decrypt(index.to_bytes(12, 'big'), block, None)
+        return self._decode(zlib.decompress(compressed))
+
+    def __iter__(self):
+        from operational_demand_refresh import calculation_checkpoint
+        for p in range(len(self.starts)):
+            calculation_checkpoint()
+            yield from self._page(p)
+
+    def get_rows(self, indices):
+        """Read each touched page once, including when order numbers are unordered."""
+        groups = {}
+        for ix in indices:
+            if not 0 <= ix < len(self):
+                raise ValueError('operational_source_read_invalid')
+            page = bisect_right(self.starts, ix) - 1
+            groups.setdefault(page, []).append(ix)
+        for page, selected in groups.items():
+            if self.last_page[0] != page:
+                self.last_page = (page, self._page(page))
+            rows = self.last_page[1]
+            for ix in selected:
+                yield ix, rows[ix - self.starts[page]]
+
+    def close(self):
+        if self.file is not None:
+            self.file.close()
+        self.file = self.cipher = None
+        self.last_page = (None, None)
+        self.pending.clear()
+
+
+def native_order(row):
+    return (row.get('raw_by_source') or {}).get('salla_direct')
+
+
+class RawOrders:
+    """Reiterable view; retain global identity counts without retaining order payloads."""
+    def __init__(self, pages):
+        from collections import Counter
+        self.pages = pages
+        self.by_number, self.ids, self.numbers = {}, Counter(), Counter()
+        for ix, source in enumerate(pages):
+            raw = native_order(source)
+            if isinstance(raw, dict):
+                number = str(raw.get('reference_id') or raw.get('order_number') or '')
+                self.ids[str(raw.get('id') or '')] += 1
+                self.numbers[number] += 1
+                if number:
+                    if self.numbers[number] == 1:
+                        self.by_number[number] = ix
+                    else:
+                        self.by_number.pop(number, None)
+
+    def __iter__(self):
+        for source in self.pages:
+            raw = native_order(source)
+            if isinstance(raw, dict):
+                yield raw
+
+
+class BundleOrders:
+    def __init__(self, raw, normalize):
+        self.raw, self.normalize = raw, normalize
+
+    def __bool__(self):
+        return bool(self.raw.by_number)
+
+    def __iter__(self):
+        for raw in self.raw:
+            number = str(raw.get('reference_id') or raw.get('order_number') or '')
+            if number in self.raw.by_number:
+                yield self.normalize(raw)
+
+    def batch(self, numbers):
+        indices = [self.raw.by_number[number] for number in numbers]
+        result = {}
+        for _, source in self.raw.pages.get_rows(indices):
+            order = self.normalize(native_order(source))
+            result[order['order_number']] = order
+        return result

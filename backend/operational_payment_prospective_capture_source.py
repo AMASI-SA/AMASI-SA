@@ -52,7 +52,8 @@ def _identity(value):
 
 
 def _variants(value):
-    return [value, int(value)]
+    numeric = int(value)
+    return [value, numeric] if str(numeric) == value and numeric <= 2**63 - 1 else [value]
 
 
 def _stamp_now(clock):
@@ -62,8 +63,8 @@ def _stamp_now(clock):
     return value.astimezone(timezone.utc)
 
 
-def claim_scope(item, *, cutoff, at):
-    """Accept only a claimed durable payment-inbox record, not a raw webhook."""
+def event_scope(item, *, cutoff, at):
+    """Verify the persisted signed-event identity and activation period, independent of its lease."""
     require(type(item) is dict, "prospective_claim_invalid")
     event = item.get("event")
     require(type(event) is dict and set(event) == {"event", "merchant", "data"}
@@ -72,23 +73,31 @@ def claim_scope(item, *, cutoff, at):
             "prospective_event_invalid")
     raw = event["data"]
     owner = item.get("user_id")
-    require(type(owner) is str and 0 < len(owner) <= 200
-            and type(item.get("claim")) is str and 0 < len(item["claim"]) <= 128
-            and item.get("state") == "pending",
+    require(type(owner) is str and 0 < len(owner) <= 200,
             "prospective_claim_invalid")
     merchant = _identity(item.get("merchant_id"))
     number = _identity(item.get("order_number"))
     oid = _identity(str(raw.get("id") or ""))
     require(event["merchant"] == merchant
-            and str(raw.get("reference_id") or raw.get("order_number") or "") == number,
+            and str(raw.get("reference_id") or raw.get("order_number") or "") == number
+            and all(str(raw[k]) == number for k in ("reference_id", "order_number")
+                    if raw.get(k) is not None),
             "prospective_event_identity_invalid")
     key = sha256(json.dumps(event, sort_keys=True, default=str).encode()).hexdigest()
     require(item.get("_id") == key, "prospective_event_digest_invalid")
-    require(utc_stamp(cutoff) <= _db_stamp(item.get("created_at")) <= at
-            < _db_stamp(item.get("lease_until")),
+    require(utc_stamp(cutoff) <= _db_stamp(item.get("created_at")) <= at,
             "prospective_event_outside_live_claim")
     return {"owner": owner, "merchant": merchant, "order_id": oid,
-            "order_number": number, "event_ref": key, "claim": item["claim"]}
+            "order_number": number, "event_ref": key}
+
+
+def claim_scope(item, *, cutoff, at):
+    """Require the ordinary worker's actual pending and unexpired claim."""
+    scope = event_scope(item, cutoff=cutoff, at=at)
+    require(item.get("state") == "pending" and type(item.get("claim")) is str
+            and 0 < len(item["claim"]) <= 128, "prospective_claim_invalid")
+    require(at < _db_stamp(item.get("lease_until")), "prospective_event_outside_live_claim")
+    return {**scope, "claim": item["claim"]}
 
 
 async def _one(db, collection, query, projection, code, *, session=None):
@@ -117,9 +126,9 @@ async def read_claim(db, item, *, cutoff, at, session=None):
 async def read_binding(db, scope, *, session=None):
     # The authenticated API chooses an integration by owner. Require a UNIQUE
     # matching owner AND merchant record; a latest-row guess is unsafe.
-    fields = {"_id": 1, "user_id": 1, "store_id": 1}
+    fields = {"_id": 1, "user_id": 1, "store_id": 1, "status": 1}
     by_owner = await _one(db, "salla_integrations", {"user_id": scope["owner"]},
-                          fields, "prospective_owner_binding_missing_or_ambiguous", session=session)
+                          {**fields, "token_revision": 1}, "prospective_owner_binding_missing_or_ambiguous", session=session)
     kwargs = {"session": session} if session is not None else {}
     rows = await db["salla_integrations"].find({
         "store_id": {"$in": _variants(scope["merchant"])}
@@ -130,6 +139,7 @@ async def read_binding(db, scope, *, session=None):
             and str(by_owner.get("store_id")) == scope["merchant"]
             and by_owner.get("_id") is not None,
             "prospective_merchant_binding_invalid")
+    require(by_owner.get("status") == "connected", "prospective_merchant_not_connected")
     return by_owner
 
 
@@ -139,7 +149,7 @@ async def read_source(db, scope, *, session=None):
     owner = scope["owner"]
     number, oid = scope["order_number"], scope["order_id"]
     by_number = await _one(db, "unified_orders", {
-        "user_id": owner, "order_number": number
+        "user_id": owner, "order_number": {"$in": _variants(number)}
     }, ORDER_FIELDS, "prospective_order_number_missing_or_ambiguous", session=session)
     by_id = await _one(db, "unified_orders", {
         "user_id": owner, "raw_by_source.salla_direct.id": {"$in": _variants(oid)}
@@ -217,7 +227,8 @@ async def read_native_payment_rows(db, scope):
         raise InitialCaptureHold(reason) from None
 
 
-async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_partial=False):
+async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_partial=False,
+                                  completed_recovery=False):
     """Transient exact proof; zero scans, no aggregate/financial writes.
 
     Uses the authenticated Salla transport (which retains its existing token
@@ -225,10 +236,14 @@ async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_
     is requested, at most three pages, within the existing worker budget.
     """
     clock = clock or (lambda: datetime.now(timezone.utc))
+    claim_reader = read_claim
+    if completed_recovery:
+        from operational_completed_payment_recovery import read_completed_claim
+        claim_reader = read_completed_claim
     try:
         async with asyncio.timeout(22):
             at = _stamp_now(clock)
-            scope = await read_claim(db, item, cutoff=cutoff, at=at)
+            scope = await claim_reader(db, item, cutoff=cutoff, at=at)
             binding = await read_binding(db, scope)
             source = await read_source(db, scope)
             basis, created = paid_basis(source, scope, cutoff=cutoff, at=at,
@@ -257,7 +272,7 @@ async def acquire_claimed_capture(db, item, *, cutoff, clock=None, allow_native_
             # Created by THIS completed provider read, never from a cached DB
             # row's last_seen_at, the queue creation time, or the order date.
             batch["last_seen_at"] = observed.isoformat()
-            scope_after = await read_claim(db, item, cutoff=cutoff, at=_stamp_now(clock))
+            scope_after = await claim_reader(db, item, cutoff=cutoff, at=_stamp_now(clock))
             require(scope_after == scope and await read_binding(db, scope) == binding
                     and await read_source(db, scope) == source,
                     "prospective_source_changed_during_acquisition")

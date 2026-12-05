@@ -3,6 +3,7 @@
 from collections import Counter
 from uuid import uuid4
 
+import operational_order_change_verification as change_feed
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
@@ -26,14 +27,16 @@ async def ensure_order_source_batch_indexes(db):
     orders = db["unified_orders"]
     await orders.create_index([("user_id", 1), ("_id", 1)], name=PAGE_INDEX)
     await orders.create_index([("user_id", 1), (NATIVE_ID, 1)], name=NATIVE_INDEX)
+    await change_feed.ensure_indexes(db)
 
 
 def public_progress(row):
     if row is None:
         return {"status": "idle", "generation": None, "step": 0}
-    return {key: row[key] for key in (
+    return {**{key: row[key] for key in (
         "status", "generation", "step", "checked", "counts", "last_batch"
-    )}
+    )}, "mode": row.get("mode", "full"), "phase": row.get("phase", "verify"),
+        "changes_available": bool(row.get("anchor")), "full_recheck": bool(row.get("full_recheck"))}
 
 
 def canonical_id(value):
@@ -74,9 +77,18 @@ async def identity_counts(collection, owner, field, ids):
     # Match both stored forms and count after canonicalizing them. The two
     # independent indexes logically include siblings outside this scan page
     # and rows whose other identifying field is itself invalid.
+    variants = _variants(ids)
     result = await collection.aggregate([
-        {"$match": {"user_id": owner, field: {"$in": _variants(ids)}}},
-        {"$group": {"_id": {"$toString": "$" + field}, "count": {"$sum": 1}}},
+        {"$match": {"user_id": owner, field: {"$in": variants}}},
+        # A multikey or noncanonical numeric BSON claim can collide with a
+        # scalar key. Count it against all affected scalar candidates rather
+        # than throwing on conversion (or granting the good-looking sibling).
+        {"$project": {"value": "$" + field}},
+        {"$unwind": "$value"},
+        {"$match": {"$expr": {"$in": ["$value", {"$literal": variants}]}}},
+        {"$group": {"_id": {"$toString": {"$cond": [
+            {"$isNumber": "$value"}, {"$toLong": "$value"}, "$value"]}},
+            "count": {"$sum": 1}}},
     ], maxTimeMS=READ_MS, hint=NATIVE_INDEX if field == NATIVE_ID else {"user_id": 1, "order_number": 1}
     ).to_list(len(ids) + 1)
     counts = {row["_id"]: row["count"] for row in result}
@@ -85,23 +97,29 @@ async def identity_counts(collection, owner, field, ids):
     return counts
 
 
-async def scan_batch(db, owner, *, generation, step, verify):
-    """Check one batch and compare-and-swap its progress across clients.
+async def classify(collection, owner, page):
+    identities = [source_identity(row) for row in page]
+    numbers = {number for _, number, _ in identities if number is not None}
+    native_ids = {native_id for _, _, native_id in identities if native_id is not None}
+    by_number = await identity_counts(collection, owner, "order_number", numbers)
+    by_native_id = await identity_counts(collection, owner, NATIVE_ID, native_ids)
+    classified = Counter(
+        "identity_mismatch" if number is not None and (
+            by_number[number] != 1 or by_native_id[native_id] != 1
+        ) else category
+        for category, number, native_id in identities
+    )
+    return {key: classified[key] for key in CATEGORIES}
 
-    The high-water mark describes the scan's key range, not a financial
-    snapshot. Retried requests return the saved progress without advancing it.
-    """
-    progress = db[COLLECTION]
-    current = await progress.find_one({"_id": owner}, max_time_ms=READ_MS)
-    current_position = (current["generation"], current["step"]) if current else (None, 0)
-    if (generation, step) != current_position:
-        return public_progress(current)
 
-    if current is None or current["status"] == "completed":
+async def _full_batch(db, owner, current, verify, *, full_recheck):
+    if current is None or current["status"] == "completed" or full_recheck:
+        anchor = await change_feed.initial_anchor(db, owner, verify)
         newest = await db["unified_orders"].find_one(
             {"user_id": owner}, {"_id": 1}, sort=[("_id", -1)], hint=PAGE_INDEX, max_time_ms=READ_MS
         )
-        scan = {"generation": uuid4().hex, "step": 0, "checked": 0,
+        scan = {"mode": "full", "anchor": anchor, "full_recheck": full_recheck,
+                "generation": uuid4().hex, "step": 0, "checked": 0,
                 "counts": dict.fromkeys(CATEGORIES, 0), "cursor": None,
                 "upper": newest}
     else:
@@ -121,21 +139,10 @@ async def scan_batch(db, owner, *, generation, step, verify):
             raise ValueError("operational_order_scan_owner_mismatch")
 
     page = rows[:BATCH_SIZE]
-    identities = [source_identity(row) for row in page]
-    collection = db["unified_orders"]
-    numbers = {number for _, number, _ in identities if number is not None}
-    native_ids = {native_id for _, _, native_id in identities if native_id is not None}
-    by_number = await identity_counts(collection, owner, "order_number", numbers)
-    by_native_id = await identity_counts(collection, owner, NATIVE_ID, native_ids)
-    classified = Counter(
-        "identity_mismatch" if number is not None and (
-            by_number[number] != 1 or by_native_id[native_id] != 1
-        ) else category
-        for category, number, native_id in identities
-    )
-    batch_counts = {key: classified[key] for key in CATEGORIES}
-    replacement = {
-        "_id": owner,
+    batch_counts = await classify(db["unified_orders"], owner, page)
+    return {
+        "_id": owner, "mode": "full", "anchor": scan.get("anchor"),
+        "full_recheck": scan.get("full_recheck", False),
         "generation": scan["generation"], "step": scan["step"] + 1,
         "status": "pending" if len(rows) > BATCH_SIZE else "completed",
         "checked": scan["checked"] + len(page),
@@ -143,6 +150,34 @@ async def scan_batch(db, owner, *, generation, step, verify):
         "last_batch": {"checked": len(page), "counts": batch_counts},
         "cursor": page[-1]["_id"] if page else scan["cursor"], "upper": scan["upper"],
     }
+
+
+async def scan_batch(db, owner, *, generation, step, verify, full_scan=False):
+    """Check one batch and compare-and-swap its progress across clients.
+
+    The high-water mark describes the scan's key range, not a financial
+    snapshot. Retried requests return the saved progress without advancing it.
+    """
+    progress = db[COLLECTION]
+    current = await progress.find_one({"_id": owner}, max_time_ms=READ_MS)
+    current_position = (current["generation"], current["step"]) if current else (None, 0)
+    if (generation, step) != current_position:
+        return public_progress(current)
+
+    replacement = None
+    use_changes = current and (current["status"] == "completed" and current.get("anchor")
+                               or current["status"] != "completed" and current.get("mode") == "changes")
+    if full_scan and (current is None or current["status"] != "completed"):
+        # Do not interrupt a running generation or discard its saved progress.
+        return public_progress(current)
+    if use_changes and not full_scan:
+        try:
+            replacement = await change_feed.next_batch(db, owner, current, verify, classify=classify,
+                fields=PROJECTION, limit=BATCH_SIZE, categories=CATEGORIES)
+        except change_feed.RebuildRequired:
+            pass
+    if replacement is None:
+        replacement = await _full_batch(db, owner, current, verify, full_recheck=bool(use_changes and not full_scan))
     await verify()
     try:
         if current is None:

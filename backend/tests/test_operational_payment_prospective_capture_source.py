@@ -70,7 +70,7 @@ def sources():
             "lease_until": now + timedelta(seconds=30), "event": event}
     db = {
         INBOX: Collection([deepcopy(item)]),
-        "salla_integrations": Collection([{"_id": "binding", "user_id": "merchant1", "store_id": 100}]),
+        "salla_integrations": Collection([{"_id": "binding", "user_id": "merchant1", "store_id": 100, "status": "connected"}]),
         "unified_orders": Collection([canonical]),
         "mz2_provider_fee_policies_v2": Collection(args["fee_documents"]),
     }
