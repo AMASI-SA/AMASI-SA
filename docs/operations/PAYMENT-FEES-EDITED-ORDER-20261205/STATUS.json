@@ -1,7 +1,7 @@
 {
   "task_id": "PAYMENT-FEES-EDITED-ORDER-20261205",
-  "state": "combined-frozen-new-B-exact-head-CI-running",
-  "updated_at": "2026-12-05T22:26:47.851586+00:00",
+  "state": "combined-exact-B-host-proofs-passed-full-CI-running",
+  "updated_at": "2026-12-05T22:32:58.979096+00:00",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/payment-fees-whatsapp-combined-20261206",
   "base_sha": "fe74d6d391029636a54e374799a90f484dd17e57",
@@ -90,7 +90,7 @@
   ],
   "release_state": "Unified Source A04440f3 and new intent-only Bf66135ac are remotely recoverable on PR2327. Official Git projection and A-to-B relation passed. New exact-B full CI/Host proofs pending. No combined production merge, lease or publish. Old #2324 publication remains verified3/inactive.",
   "unrelated_work_preserved": "Original checkout and its unrelated Qoyod changes remain untouched; this work uses a separate worktree.",
-  "next_safe_action": "Wait all exact-Bf66135ac checks; verify actual Linux Host20/24 critical steps ran and succeeded, including isolated clean checkout, Git-free adapter, package/identity/proof checks and real JSON routes. Reassess CodeQL aggregate once Python upload finishes. Fresh base must remainfe74, then normal merge only, exact reviewed B tree and official Git proof. Do not reuse old standalone artifacts.",
+  "next_safe_action": "Wait remaining exact-B financial real-Mongo and Python CodeQL checks. Actual Host20/24 all21steps passed each. No merge while checks pending or CodeQL missing-configuration neutral remains. Then fresh unchanged Production base, normal merge, exact B tree and official relation, fresh /app inactive gate and actual adapter before own lease/publication.",
   "patch_artifact": "D:/codex-artifacts/payment-fees-edited-order-20261205/verified-local.patch",
   "evidence_branch": "codex/payment-fees-edited-order-evidence-20261205",
   "evidence_branch_deployable": false,
@@ -597,6 +597,281 @@
         "source_A": "04440f3739e694bb08ca9ba70f168b791a73d124"
       }
     },
-    "B_CI": "running; no merge until all required checks complete and actual Host proofs pass"
+    "B_CI": "Host20/24 actual proof and other completed contracts passed; remaining real-Mongo/Python CodeQL checks in progress. Source A obsolete jobs cancelled by fresh B run; not misrepresented as full source-A CI success.",
+    "host_proofs": {
+      "head": "f66135ac24dc4390bf1f476858465d1379f861e4",
+      "run": 47576906984,
+      "hosts": [
+        {
+          "id": 145852578265,
+          "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select an isolated release toolchain cache",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the runtime-observed Host Yarn version",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Create a clean tracked-source clone",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove generated release inputs are absent",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record sanitized Host adapter evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rehearse a conservative outer Host frozen install",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Emulate a Cloud Build checkout without Git metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Invoke the Emergent package adapter under the selected Host Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify artifact, proof, identity, and package boundaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove the governed runtime returns build metadata as JSON",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Archive verified generated release outputs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain verified generated release outputs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain sanitized rehearsal evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145852578505,
+          "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select an isolated release toolchain cache",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable the runtime-observed Host Yarn version",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Create a clean tracked-source clone",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove generated release inputs are absent",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record sanitized Host adapter evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rehearse a conservative outer Host frozen install",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Emulate a Cloud Build checkout without Git metadata",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Invoke the Emergent package adapter under the selected Host Node",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify artifact, proof, identity, and package boundaries",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prove the governed runtime returns build metadata as JSON",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Archive verified generated release outputs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain verified generated release outputs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain sanitized rehearsal evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "workspace_preflight": {
+      "observed_at": "2026-12-05T22:28:27.049894+00:00",
+      "scope": "shared /app workspace configuration only; production runtime not yet attested",
+      "guard_active": false,
+      "HEAD": "fe74d6d391029636a54e374799a90f484dd17e57",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "app_free_bytes": 972976128,
+      "optional_whatsapp_services": {
+        "COMMERCIAL": {
+          "enabled": false,
+          "owner_configured": false,
+          "key_id_configured": false,
+          "key_configured": false
+        },
+        "OFFER_ECONOMICS": {
+          "enabled": false,
+          "owner_configured": false,
+          "key_id_configured": false,
+          "key_configured": false
+        }
+      },
+      "automatic_execution_flags": {
+        "MEZAN_ASSISTED_SALLA_SIGNED_PREPARE_ENABLED": false,
+        "MEZAN_ASSISTED_SALLA_QUOTE_WRITE_ENABLED": false,
+        "MEZAN_ASSISTED_SALLA_ORDER_POST_ENABLED": false,
+        "MEZAN_ASSISTED_SALLA_BANK_SET_REVIEW_STATUS_ENABLED": false,
+        "MEZAN_ASSISTED_SALLA_CONFIRMATION_ENABLED": false
+      },
+      "configuration_changed": false,
+      "private_receipt": "/app/.release-preserved/payment-fees-whatsapp-combined-20261206/pre-combined-audit.json",
+      "note": "Initial stdlib Python lacked dotenv; no action executed before that import failure. Repeated using read-only shlex parsing of selected configuration names only; no secret values were printed."
+    },
+    "production_prepublication_capabilities": {
+      "observed_at": "2026-12-05T22:32:58.349891+00:00",
+      "endpoint": "GET /api/orders-v2/assisted-salla/capabilities",
+      "scope": "authenticated owner, deployed Production baseline before combined release",
+      "connected": true,
+      "creation_feature_enabled": false,
+      "bank_review_read_feature_enabled": false,
+      "proof_writers_integrated": false,
+      "stored_scope_claims_only": true,
+      "write_requests_sent": false
+    },
+    "whatsapp_readiness": "Code/contract tests passed; workspace optional service flags disabled and dedicated owner/keys absent. Runtime route readiness remains to verify after combined publication. Financial execution disabled in current Production owner capability response. No key, flag or engine/Chatwoot change performed."
   }
 }
