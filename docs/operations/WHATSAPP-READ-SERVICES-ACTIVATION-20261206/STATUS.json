@@ -1,6 +1,6 @@
 {
   "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
-  "state": "WIP-configuration-publication-started-awaiting-success",
+  "state": "WIP-new-deployment-visibly-succeeded-before-official-verification",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-read-services-activation-20261206",
   "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -34,18 +34,22 @@
     "OVH signed catalog search returned five real products; one detail read produced a source-derived economics seed without customer personalization text",
     "User supplied explicit browser action-time activation/publication confirmation",
     "Fresh own prepare succeeded; two fresh prepublish gates succeeded directly before both publication controls",
-    "Exactly one Publish changes click; platform shows Deployment Started at 03:27 Riyadh; not yet a completion claim"
+    "Exactly one Publish changes click; platform shows Deployment Started at 03:27 Riyadh; not yet a completion claim",
+    "Platform completed Website built, Database ready, Keys & settings applied and cloud installation",
+    "Readonly platform reload showed a newer green Deployment finished at 03:39 Riyadh, version a2882f0 (prior df06c84)",
+    "One bounded public health preflight confirms intended source/runtime identity, critical hashes, Frontend proof and fresh timezone-aware boot within prepared window",
+    "Prepared root-protected OVH standalone signed probe and Mezan one-shot official verify wrapper; neither AI engine nor Chatwoot was edited or restarted"
   ],
   "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
-  "production_changed": "configuration-publication-started-not-yet-accepted",
+  "production_changed": "yes-configuration-only-publication-a2882f0",
   "secrets_created": true,
   "pending": [
-    "Newer explicit successful platform deployment",
-    "One official internal three-probe verification followed by inactive guard",
-    "Signed real-data, negative scope/replay, catalog preservation and source-quality checks from OVH",
+    "Official internal three-probe verification and inactive guard",
+    "Signed real-data and negative scope/replay tests from OVH",
+    "Product/shipping/commission source-quality results",
     "Final sanitized durable receipt"
   ],
-  "next_safe_action": "Observe newer explicit Deployment finished success and new version before one official internal three-probe verify; keep this exact lease; never click Publish again",
+  "next_safe_action": "Run the prepared own official verifier wrapper exactly once, then inspect its internal checks=3 and inactive guard. Complete signed OVH reads and source-quality tests. No repeat Publish.",
   "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA.",
   "private_receipts": {
     "mezan": "/app/.release-preserved/whatsapp-read-services-activation-20261206",
@@ -71,7 +75,18 @@
     "publication_count": 1,
     "publication_clicked_at": "2026-12-06T00:27:33.189Z",
     "previous_platform_version": "df06c84",
-    "platform_status": "Deployment Started Dec 6, 03:27 AM"
+    "platform_status": "Deployment finished Dec 6, 03:39 AM",
+    "platform_version": "a2882f0",
+    "newer_green_success_visually_observed": true,
+    "public_health_preflight": {
+      "ok": true,
+      "identity_matches": true,
+      "critical_hashes_match": true,
+      "frontend_verified": true,
+      "boot_timezone_aware": true,
+      "boot_within_prepared_window": true,
+      "boot_started_at": "2026-12-06T00:38:42.278141+00:00"
+    }
   },
   "test_invocation_note": "Initial ad-hoc unittest calls lacked repo/backend/order_engine import paths; corrected canonical path setup then all 75 tests passed. No source change was required."
 }
