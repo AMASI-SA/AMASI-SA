@@ -1,6 +1,6 @@
 {
   "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
-  "state": "WIP-independent-credentials-securely-staged-production-activation-unverified",
+  "state": "WIP-ready-for-configuration-publication",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-read-services-activation-20261206",
   "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -26,18 +26,24 @@
     "Two independent 32-byte HMAC keys and independent IDs created on OVH in root-owned mode-0600 files under existing mode-0700 secret directory",
     "Existing OVH catalog credential content preserved exactly",
     "Encrypted RSA-OAEP-SHA256 transport to Mezan completed without plaintext credential values in conversation or GitHub",
-    "Exactly eight new read-scope settings staged in protected backend .env; all previous values preserved; existing financial switches unchanged"
+    "Exactly eight new read-scope settings staged in protected backend .env; all previous values preserved; existing financial switches unchanged",
+    "Platform Secrets visibly discovered all eight settings with Added, not live yet status and explicit instruction that republish activates them; no UI credential form was used",
+    "Focused source/auth/mount/economics regression suites pass: 75 tests, exit 0 using repository/backend/order_engine import paths",
+    "Fresh actual /app/frontend yarn build adapter passed exit 0 at 2026-12-06T00:23:46.657843+00:00 (68.06 seconds)",
+    "Current reviewed source A, deployment M and deterministic runtime identity preserved; configuration-only activation does not alter governed sources",
+    "OVH signed catalog search returned five real products; one detail read produced a source-derived economics seed without customer personalization text"
   ],
   "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
   "production_changed": "no",
   "secrets_created": true,
   "pending": [
-    "Verify production secret export mechanism and activate the two new scopes",
-    "Run necessary current-release gates before any required configuration publication",
-    "Verify signed real-data reads, catalog preservation and product/shipping/commission source quality",
-    "Confirm financial creation remains disabled and leave final sanitized receipt"
+    "Final browser action-time confirmation for activation of new security-sensitive read credentials",
+    "Fresh own prepare and prepublish gates, one configuration publication",
+    "Newer explicit platform deployment success plus official internal three-probe verification and inactive guard",
+    "Signed real-data reads and negative scope/replay tests from OVH",
+    "Product/shipping/commission source-quality findings and final sanitized receipt"
   ],
-  "next_safe_action": "Determine whether platform exports the eight new backend .env settings to Live; keep existing catalog keys untouched; run actual current v5 adapter before any lease or publication",
+  "next_safe_action": "After required browser action-time confirmation, run own fresh v5 prepare then prepublish immediately before each publication control; do not regenerate keys or alter catalog credentials",
   "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA.",
   "private_receipts": {
     "mezan": "/app/.release-preserved/whatsapp-read-services-activation-20261206",
@@ -47,5 +53,15 @@
     "Preview MongoDB is separate and does not contain production merchant; do not use preview data to certify owner or economics",
     "Current OFFER_ECONOMICS mount intentionally leaves unspecified payment rails and direct expenses unknown; verify this honestly rather than inventing zero fees",
     "OVH AI engine and Chatwoot code/services have not been changed or restarted"
-  ]
+  ],
+  "release": {
+    "source_a": "04440f3739e694bb08ca9ba70f168b791a73d124",
+    "deployment_m": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+    "runtime_identity": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
+    "actual_adapter_exit": 0,
+    "lease_prepared": false,
+    "publication_clicked": false,
+    "official_verification_run": false
+  },
+  "test_invocation_note": "Initial ad-hoc unittest calls lacked repo/backend/order_engine import paths; corrected canonical path setup then all 75 tests passed. No source change was required."
 }
