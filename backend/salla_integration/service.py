@@ -44,6 +44,13 @@ TOKEN_MAINTENANCE_INTERVAL_SEC = 6 * 60 * 60
 
 log = logging.getLogger("salla.oauth")
 
+# Salla incident 2026-12-06: these collection reads were repeatedly rejected
+# for missing app permissions. Stop every caller before OAuth or HTTP, including
+# different workers, page refreshes and scheduled retries. Token rotation and
+# elapsed time cannot grant a scope; reopening requires a separately verified
+# permission change. Keep order sync and all other endpoint policies unchanged.
+_PAUSED_COLLECTION_READS = frozenset({"/transactions", "/shipments"})
+
 # Required scopes — official Salla format per docs.salla.dev.
 #
 # IMPORTANT (Iter-291): every scope listed here MUST
@@ -794,6 +801,14 @@ async def call_salla(
     ``single_post_attempt`` disables auth replay and redirects for POST only.
     Its caller owns durable dispatch reservation and readback reconciliation.
     """
+    collection_path = path.split("?", 1)[0].rstrip("/")
+    if method.upper() == "GET" and collection_path in _PAUSED_COLLECTION_READS:
+        raise SallaError(
+            f"Salla GET {collection_path} is paused pending verified read permission",
+            needs_reauth=False,
+            status_code=403,
+        )
+
     single_post_attempt = single_post_attempt and method.upper() == "POST"
     token = await ensure_fresh_access_token(
         db,

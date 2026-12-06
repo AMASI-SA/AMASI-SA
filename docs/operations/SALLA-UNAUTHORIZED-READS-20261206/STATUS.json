@@ -1,0 +1,27 @@
+{
+  "task_id": "SALLA-UNAUTHORIZED-READS-20261206",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/salla-permission-stop-20261206",
+  "source_base_git_sha": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "scope": "Pause only Salla GET /transactions and GET /shipments before OAuth and HTTP; preserve order synchronization and existing permissions.",
+  "implementation": "A process-independent source policy rejects the two collection reads with SallaError 403 and needs_reauth=false. Repeated calls, concurrent calls, token rotation and elapsed time cannot reopen them. A separately verified change is required before restoring acquisition.",
+  "verification": {
+    "baseline": "Six regression cases failed because each emitted nine HTTP requests despite permission rejection; eight neighboring transport cases passed.",
+    "focused": "36 tests and 19 subtests passed, exit 0: paused reads, OAuth resilience, order activity, prospective capture source, OAuth scope configuration.",
+    "shipping_compatibility": "58 tests and 59 subtests passed in a separate process, exit 0. One existing fitz API deprecation warning. Combined collection reloads the OAuth service and invalidates previously imported exception class identities; isolated execution avoids that test isolation issue. Missing local test dependencies were installed without source changes.",
+    "diff_check": "Passed, exit 0."
+  },
+  "permission_check": {
+    "app_id": "945168084",
+    "app_name": "نظام اماسي المحاسبي",
+    "portal": "https://portal.salla.partners/apps/945168084",
+    "observed_date_riyadh": "2026-12-06",
+    "transactions_read": "Selected in the saved Partners scope-card-transactions, read-only option. No permission changes made.",
+    "shippings": "Neither read nor read_write selected; both disabled. No shipping scope added.",
+    "production_token_grant": "Not yet independently verified. Portal configuration alone is not proof of the production token grant."
+  },
+  "production_changed": false,
+  "release_state": "Source checkpoint ready; no lease, intent freeze, merge or publish yet. Emergent /app is at the source base, tracked files clean, protocol 5 status active=false; 15 existing untracked entries preserved.",
+  "next_safe_action": "Checkpoint source A remotely, run release readiness and freeze a fresh intent-only B; follow AGENTS.md gates before authorized production publication. The PR checkpoint records the exact source SHA.",
+  "unrelated_work": "Original checkout and all unrelated Qoyod changes preserved. No financial or advertising writes; no email sent."
+}
