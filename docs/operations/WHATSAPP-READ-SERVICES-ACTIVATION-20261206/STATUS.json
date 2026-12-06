@@ -1,6 +1,6 @@
 {
   "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
-  "state": "WIP-ready-for-configuration-publication",
+  "state": "WIP-configuration-publication-started-awaiting-success",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-read-services-activation-20261206",
   "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -31,19 +31,21 @@
     "Focused source/auth/mount/economics regression suites pass: 75 tests, exit 0 using repository/backend/order_engine import paths",
     "Fresh actual /app/frontend yarn build adapter passed exit 0 at 2026-12-06T00:23:46.657843+00:00 (68.06 seconds)",
     "Current reviewed source A, deployment M and deterministic runtime identity preserved; configuration-only activation does not alter governed sources",
-    "OVH signed catalog search returned five real products; one detail read produced a source-derived economics seed without customer personalization text"
+    "OVH signed catalog search returned five real products; one detail read produced a source-derived economics seed without customer personalization text",
+    "User supplied explicit browser action-time activation/publication confirmation",
+    "Fresh own prepare succeeded; two fresh prepublish gates succeeded directly before both publication controls",
+    "Exactly one Publish changes click; platform shows Deployment Started at 03:27 Riyadh; not yet a completion claim"
   ],
   "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
-  "production_changed": "no",
+  "production_changed": "configuration-publication-started-not-yet-accepted",
   "secrets_created": true,
   "pending": [
-    "Final browser action-time confirmation for activation of new security-sensitive read credentials",
-    "Fresh own prepare and prepublish gates, one configuration publication",
-    "Newer explicit platform deployment success plus official internal three-probe verification and inactive guard",
-    "Signed real-data reads and negative scope/replay tests from OVH",
-    "Product/shipping/commission source-quality findings and final sanitized receipt"
+    "Newer explicit successful platform deployment",
+    "One official internal three-probe verification followed by inactive guard",
+    "Signed real-data, negative scope/replay, catalog preservation and source-quality checks from OVH",
+    "Final sanitized durable receipt"
   ],
-  "next_safe_action": "After required browser action-time confirmation, run own fresh v5 prepare then prepublish immediately before each publication control; do not regenerate keys or alter catalog credentials",
+  "next_safe_action": "Observe newer explicit Deployment finished success and new version before one official internal three-probe verify; keep this exact lease; never click Publish again",
   "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA.",
   "private_receipts": {
     "mezan": "/app/.release-preserved/whatsapp-read-services-activation-20261206",
@@ -59,9 +61,17 @@
     "deployment_m": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
     "runtime_identity": "rg5-f0d85d52aa5378173d4ed2238f57c1da978880faa5fa7062bbf0146538a7770c",
     "actual_adapter_exit": 0,
-    "lease_prepared": false,
-    "publication_clicked": false,
-    "official_verification_run": false
+    "lease_prepared": true,
+    "publication_clicked": true,
+    "official_verification_run": false,
+    "lease_actor": "codex-wa-read-activation-20261206-01a2474b",
+    "prepared_at": "2026-12-06T00:26:13.130885+00:00",
+    "prepublish_before_dialog_exit": 0,
+    "prepublish_before_final_click_exit": 0,
+    "publication_count": 1,
+    "publication_clicked_at": "2026-12-06T00:27:33.189Z",
+    "previous_platform_version": "df06c84",
+    "platform_status": "Deployment Started Dec 6, 03:27 AM"
   },
   "test_invocation_note": "Initial ad-hoc unittest calls lacked repo/backend/order_engine import paths; corrected canonical path setup then all 75 tests passed. No source change was required."
 }
