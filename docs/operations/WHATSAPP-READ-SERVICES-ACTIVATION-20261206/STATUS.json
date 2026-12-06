@@ -1,0 +1,37 @@
+{
+  "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
+  "state": "WIP-discovery-verified-no-secrets-created",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/whatsapp-read-services-activation-20261206",
+  "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
+  "scope": [
+    "Independent merchant-bound COMMERCIAL and OFFER_ECONOMICS HMAC read credentials",
+    "Matching root-protected OVH credential files",
+    "Signed real-data and product/shipping/commission source verification"
+  ],
+  "constraints": [
+    "Preserve catalog key and ID",
+    "No automatic order or payment creation",
+    "No AI engine or Chatwoot changes",
+    "Never record secret values, signatures, private identifiers or environment values in GitHub"
+  ],
+  "verified": [
+    "Fresh production origin unchanged",
+    "Shared /app official guard inactive and tracked clean",
+    "Existing OVH-protected catalog credential successfully reads current production catalog (HTTP 200)",
+    "OVH secret sources are root-owned mode 0600; systemd LoadCredential currently loads catalog-stage key",
+    "New scopes absent in preview .env; production catalog configuration differs from preview .env"
+  ],
+  "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
+  "production_changed": "no",
+  "secrets_created": false,
+  "pending": [
+    "Locate production secret mechanism and validate exact Mezan merchant owner privately",
+    "Generate and install independent protected keys without logging values",
+    "Activate only two new read routes",
+    "Verify signed real-data reads, catalog preservation, source quality and disabled financial creation",
+    "If publication is required, perform all fresh release gates and official completion proof"
+  ],
+  "next_safe_action": "Inspect production secret controls and owner binding read-only before preparing credentials",
+  "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA."
+}
