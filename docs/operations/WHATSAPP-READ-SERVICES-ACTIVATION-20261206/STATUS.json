@@ -1,6 +1,6 @@
 {
   "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
-  "state": "WIP-new-deployment-visibly-succeeded-before-official-verification",
+  "state": "WIP-signed-read-services-and-sources-verified-official-release-verification-running",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-read-services-activation-20261206",
   "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -38,18 +38,23 @@
     "Platform completed Website built, Database ready, Keys & settings applied and cloud installation",
     "Readonly platform reload showed a newer green Deployment finished at 03:39 Riyadh, version a2882f0 (prior df06c84)",
     "One bounded public health preflight confirms intended source/runtime identity, critical hashes, Frontend proof and fresh timezone-aware boot within prepared window",
-    "Prepared root-protected OVH standalone signed probe and Mezan one-shot official verify wrapper; neither AI engine nor Chatwoot was edited or restarted"
+    "Prepared root-protected OVH standalone signed probe and Mezan one-shot official verify wrapper; neither AI engine nor Chatwoot was edited or restarted",
+    "OVH production signed tests confirm both optional read services return real current data with correct schema and no-store headers",
+    "Seven of seven live negative signature/scope/replay tests pass; old catalog key and ID are byte-preserved and signed catalog remains HTTP 200",
+    "Current-day source executive GET reports source_only=true, accounting/qoyod writes false and complete financial cohort/payment fees with zero missing-product-cost orders for that day",
+    "Production selected product cost GET privately confirms Salla fallback availability and absence of explicit Mezan base/variant costs, consistent with provisional estimate",
+    "Native assisted-Salla capabilities keep creation_feature_enabled=false and proof_writers_integrated=false",
+    "Official full three-probe verifier is running once; no failure output at last observation. Lease must remain until its success"
   ],
   "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
   "production_changed": "yes-configuration-only-publication-a2882f0",
   "secrets_created": true,
   "pending": [
-    "Official internal three-probe verification and inactive guard",
-    "Signed real-data and negative scope/replay tests from OVH",
-    "Product/shipping/commission source-quality results",
+    "Official one-shot internal three-probe verification must finish and release the matching lease",
+    "Remove only the temporary private transport key after acceptance; retain service/catalog secrets",
     "Final sanitized durable receipt"
   ],
-  "next_safe_action": "Run the prepared own official verifier wrapper exactly once, then inspect its internal checks=3 and inactive guard. Complete signed OVH reads and source-quality tests. No repeat Publish.",
+  "next_safe_action": "Inspect /app private official-verify-summary.json without invoking guard status while verify holds its operation lock. Do not start a second verify or publication. On verified=true/checks=3/guard_inactive=true leave final source-quality receipt.",
   "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA.",
   "private_receipts": {
     "mezan": "/app/.release-preserved/whatsapp-read-services-activation-20261206",
@@ -67,7 +72,7 @@
     "actual_adapter_exit": 0,
     "lease_prepared": true,
     "publication_clicked": true,
-    "official_verification_run": false,
+    "official_verification_run": true,
     "lease_actor": "codex-wa-read-activation-20261206-01a2474b",
     "prepared_at": "2026-12-06T00:26:13.130885+00:00",
     "prepublish_before_dialog_exit": 0,
@@ -88,5 +93,68 @@
       "boot_started_at": "2026-12-06T00:38:42.278141+00:00"
     }
   },
-  "test_invocation_note": "Initial ad-hoc unittest calls lacked repo/backend/order_engine import paths; corrected canonical path setup then all 75 tests passed. No source change was required."
+  "test_invocation_note": "Initial ad-hoc unittest calls lacked repo/backend/order_engine import paths; corrected canonical path setup then all 75 tests passed. No source change was required.",
+  "signed_tests": {
+    "origin": "OVH",
+    "commercial_http": 200,
+    "commercial_schema_valid": true,
+    "commercial_actual_data_available": true,
+    "commercial_source_revision_present": true,
+    "commercial_freshness": "recent",
+    "commercial_status": "partial",
+    "commercial_product_costs_complete": true,
+    "commercial_shipping_breakdown_reconciled": true,
+    "commercial_payment_breakdown_reconciled": true,
+    "economics_imile_http": 200,
+    "economics_smsa_http": 200,
+    "economics_both_schema_valid": true,
+    "economics_both_actual_data_available": true,
+    "economics_cost_revision_present": true,
+    "economics_product_cost_status": "provisional",
+    "economics_both_carrier_cost_available": true,
+    "economics_can_create_order": false,
+    "economics_can_commit_offer": false,
+    "economics_internal_only": true,
+    "new_service_responses_no_store": true,
+    "negative_tests_passed": 7,
+    "negative_tests_total": 7,
+    "negative_cases": [
+      "commercial replay",
+      "economics replay",
+      "economics key on commercial",
+      "commercial key on economics",
+      "new key on catalog",
+      "tampered signature",
+      "missing signature"
+    ],
+    "catalog_existing_signed_read_http": 200,
+    "catalog_key_and_id_content_unchanged": true,
+    "financial_writes_performed": false
+  },
+  "source_quality": {
+    "product_source": "Native merchant-bound current Mezan catalog cost authority; selected real product has Salla cost present but no Mezan base cost or variant-cost profile, matching the provisional estimate classification. No invented cost.",
+    "shipping_source": "Current owner shipping_companies settings via native shipping SSOT; both configured carriers have explicit cost and VAT, and both signed economics reads return a carrier cost.",
+    "commercial_payment_fees_source": "Existing saved current-day Mezan executive read projection; accounting/source-only and both payment fee completeness flags true; signed commercial payment breakdown reconciles.",
+    "offer_payment_fees_source": "Native payment tariff settings contain 21 methods, including explicit zero-fee bank transfer. Current economics mount does not inject approved_fee_terms, so its fee basis remains unknown even with bank preference; do not claim a verified full contribution or substitute zero.",
+    "other_direct_cost": "Unconfigured and explicitly unknown in offer estimates.",
+    "advertising": "Commercial snapshot is partial because advertising amount completeness/freshness is not established. This is honestly exposed as caveats, not fabricated."
+  },
+  "runtime_constraints_verified": {
+    "native_creation_feature_enabled": false,
+    "native_bank_review_read_feature_enabled": false,
+    "native_proof_writers_integrated": false,
+    "offer_order_creation_disabled": true,
+    "all_offer_commits_disabled": true,
+    "ai_engine_edited_or_restarted_by_this_task": false,
+    "chatwoot_edited_moved_or_restarted_by_this_task": false,
+    "financial_writes_performed": false
+  },
+  "official_verification": {
+    "started_at": "2026-12-06T00:41:29.987990+00:00",
+    "official_cli_invocations": 1,
+    "internal_required_checks": 3,
+    "summary_present_at_last_observation": false,
+    "runner_alive_at_last_observation": true,
+    "stderr_bytes_at_last_observation": 0
+  }
 }
