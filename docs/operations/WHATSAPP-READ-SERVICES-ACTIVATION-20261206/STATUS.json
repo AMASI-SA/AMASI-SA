@@ -1,6 +1,6 @@
 {
   "task_id": "WHATSAPP-READ-SERVICES-ACTIVATION-20261206",
-  "state": "WIP-discovery-verified-no-secrets-created",
+  "state": "WIP-independent-credentials-securely-staged-production-activation-unverified",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-read-services-activation-20261206",
   "production_base": "9a8686c5aa59d5e336cca08554f1f4bf66354f84",
@@ -20,18 +20,32 @@
     "Shared /app official guard inactive and tracked clean",
     "Existing OVH-protected catalog credential successfully reads current production catalog (HTTP 200)",
     "OVH secret sources are root-owned mode 0600; systemd LoadCredential currently loads catalog-stage key",
-    "New scopes absent in preview .env; production catalog configuration differs from preview .env"
+    "New scopes absent in preview .env; production catalog configuration differs from preview .env",
+    "Production authenticated owner ID equals existing fixed catalog owner (private comparison)",
+    "Production Salla status is connected and store matches the requested AMASI merchant",
+    "Two independent 32-byte HMAC keys and independent IDs created on OVH in root-owned mode-0600 files under existing mode-0700 secret directory",
+    "Existing OVH catalog credential content preserved exactly",
+    "Encrypted RSA-OAEP-SHA256 transport to Mezan completed without plaintext credential values in conversation or GitHub",
+    "Exactly eight new read-scope settings staged in protected backend .env; all previous values preserved; existing financial switches unchanged"
   ],
   "previous_completed_release_status": "https://github.com/AMASI-SA/AMASI-SA/blob/07ad51f56516add880b32334d5e3320e0dbc8b36/docs/operations/PAYMENT-FEES-EDITED-ORDER-20261205/STATUS.json",
   "production_changed": "no",
-  "secrets_created": false,
+  "secrets_created": true,
   "pending": [
-    "Locate production secret mechanism and validate exact Mezan merchant owner privately",
-    "Generate and install independent protected keys without logging values",
-    "Activate only two new read routes",
-    "Verify signed real-data reads, catalog preservation, source quality and disabled financial creation",
-    "If publication is required, perform all fresh release gates and official completion proof"
+    "Verify production secret export mechanism and activate the two new scopes",
+    "Run necessary current-release gates before any required configuration publication",
+    "Verify signed real-data reads, catalog preservation and product/shipping/commission source quality",
+    "Confirm financial creation remains disabled and leave final sanitized receipt"
   ],
-  "next_safe_action": "Inspect production secret controls and owner binding read-only before preparing credentials",
-  "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA."
+  "next_safe_action": "Determine whether platform exports the eight new backend .env settings to Live; keep existing catalog keys untouched; run actual current v5 adapter before any lease or publication",
+  "checkpoint_commit": "See the commit containing this immutable document; no self-referential SHA.",
+  "private_receipts": {
+    "mezan": "/app/.release-preserved/whatsapp-read-services-activation-20261206",
+    "ovh": "/srv/mezan-data/agentbot-private/whatsapp-read-activation-20261206"
+  },
+  "risks": [
+    "Preview MongoDB is separate and does not contain production merchant; do not use preview data to certify owner or economics",
+    "Current OFFER_ECONOMICS mount intentionally leaves unspecified payment rails and direct expenses unknown; verify this honestly rather than inventing zero fees",
+    "OVH AI engine and Chatwoot code/services have not been changed or restarted"
+  ]
 }
