@@ -23,11 +23,14 @@
     "event_subscriptions": "Read-only Portal inspection: create, update, status, refund and cancellation order events selected; no Portal changes."
   },
   "production_changed": false,
-  "release_state": "Frozen A/B preserved remotely. Source readiness 47678905413 PASS, candidate artifact 16000456128 source/base/critical hashes verified against Git. Final central readiness 47679197371 PASS, including both clean-clone Node 20 and Node 24 rehearsals. Other applicable PR checks still pending; no failed checks observed. No merge, lease, /app source change or publish. Local /app toolchain ensure succeeded with pinned Node 22.23.2 and Yarn 1.22.22; status active=false and all existing untracked files retained.",
-  "next_safe_action": "Wait for all applicable PR checks to finish green, fetch Production and require unchanged J. Mark PR ready and merge normally with exact frozen head B; never squash/rebase/amend. Fresh /app status, preserve files, ff-only pull, governed adapter rehearsal, prepare/prepublish, one publish, explicit Deployment Succeeded plus three-probe Release Guard verification. Evidence branch is documentation only: never merge or deploy it.",
+  "release_state": "PR2328 normal MERGE at c6df3f9955e47d5800801062ed4ae320f1ffb713, exact frozen B tree; A..D changes intent only. All 29 applicable PR checks passed, no pending/failed checks. Clean-clone ARM adapter built=true with isolated backend health and frontend JSON route proof. /app ff-only synchronized to D; verified candidate outputs materialized and package verification exit 0. Existing generated outputs and two bytecode cache directories preserved under /app/.release-preserved/salla-2328-before-c6df3f995 and salla-2328-bytecode; PYTHONDONTWRITEBYTECODE=1 retained. Prepare and prepublish exit 0 with exact deterministic identity. One Emergent Republish clicked at 20:47 Riyadh; UI reported Deployment Started, packaging complete, building in progress. This is not completion proof.",
+  "next_safe_action": "Do not publish again or alter Production source. Retain this owned lease until a newer explicit Deployment Succeeded, then run python scripts/production_release_guard.py verify --url https://mezansalla.com from /app. It must pass all three internal probes with exact source/release identity and hashes, then status active=false. On confirmed failed deployment, only this lease owner may abort with expected deployment SHA and release ID above. Evidence branch is documentation only: never merge or deploy it.",
   "unrelated_work": "Original checkout and all unrelated Qoyod changes preserved. No financial or advertising writes; no email sent.",
   "source_git_sha": "44fd9b8e46c908297f709b1bc25abd51a67c131a",
   "intent_git_sha": "178cfbe0b59c06d0d33e83a44d5db1d2c26875b2",
   "release_id": "rg5-d9590cd6b397cc96bfe3f46d31fbdc61d87c8ffc68fc2848d32817dff77e65dc",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2328"
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2328",
+  "deployment_git_sha": "c6df3f9955e47d5800801062ed4ae320f1ffb713",
+  "release_actor": "chat-01a24c50-salla-webhook-only-20261206",
+  "prepared_at": "2026-12-06T17:46:28.638123+00:00"
 }
