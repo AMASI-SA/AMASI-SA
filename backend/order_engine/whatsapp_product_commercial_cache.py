@@ -249,6 +249,7 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
     projection.update({"dashboard_stock.as_of": 1, "dashboard_stock.dashboard_generation": 1,
                        "dashboard_stock.inventory_generation": 1})
     projection.update({"dashboard_stock.products." + pid: 1 for pid in product_ids})
+    projection.update({"dashboard_stock.age_by_product." + pid: 1 for pid in product_ids})
     row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
     if (type(row) is not dict or row.get("schema") != SCHEMA
             or row.get("window_end_riyadh") != day):
@@ -279,6 +280,14 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                 if observed_stock is not None:
                     value["physical_stock_signal"] = observed_stock
                     value["physical_stock_basis"] = "native_inventory_observation_not_saleability"
+                    age_rows = row["dashboard_stock"].get("age_by_product")
+                    age = age_rows.get(pid) if type(age_rows) is dict else None
+                    if observed_stock == "observed_positive" and type(age) is dict:
+                        weighted = _number(age.get("weighted_age_days"))
+                        oldest = age.get("oldest_available_lot_days")
+                        if weighted is not None and type(oldest) is int and 0 <= weighted <= oldest <= 36500:
+                            value["observed_stock_age_days"] = int(weighted)
+                            value["stock_age_basis"] = "original_posted_intake_weighted_available_units"
         if value is not None:
             result.append(value)
     return {"status": "advisory_only" if result else "unavailable", "products": result}
