@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Awaitable, Callable
 
+from .discounts import BOUND, applied_discount
 from .payload import PendingOrder, build_pending_order_payload
 from .bank_receipt_review import bank_pending_payload
 from .bank_receipt_source import (
@@ -217,6 +218,9 @@ async def create_confirmed_salla_order(
     # Post-create Salla pricing is allowed ONLY for electronically payable
     # unpaid orders. COD/bank require a separately verified financial flow.
     pricing_mode = quote_pricing_mode(quote)
+    if (quote.get("discount_code") != order.discount_code or
+            (order.discount_code and (quote.get("discount_state") != BOUND or pricing_mode == "preverified"))):
+        raise CreationDenied("confirmed_discount_binding_required")
     manual = manual_owner_pilot is True
     if manual:
         if (actor_id != user_id or pricing_mode not in ("salla_post_create", "salla_bank_review")
@@ -304,6 +308,7 @@ async def create_confirmed_salla_order(
         "actor_id": actor_id, "state": "sending", "payload_digest": digest,
         "quote_version": quote["version"],
         "pricing_mode": pricing_mode,
+        **({"discount_code": order.discount_code, "discount_state": BOUND} if order.discount_code else {}),
         "receipt_ref": quote.get("receipt_ref") if bank_receipt else None,
         "bank_id": quote.get("bank_id") if bank_receipt else None,
         **({"receipt_screening_policy": CLASSIFICATION_POLICY,
@@ -357,6 +362,8 @@ async def create_confirmed_salla_order(
     try:
         result = await post_salla(
             db, user_id, "POST", "/orders",
+            # The owner's manual transport already enforces single_post_attempt.
+            **({"single_post_attempt": True} if order.discount_code and not manual else {}),
             json=(
                 bank_pending_payload(order) if pricing_mode == "salla_bank_review"
                 else build_pending_order_payload(order)
@@ -412,6 +419,8 @@ async def create_confirmed_salla_order(
     # In salla_post_create mode, even a total returned by POST is not enough
     # to release payment; the same order must be read back via Mezan sync.
 
+    discount_proof = (applied_discount(data, order.discount_code)
+                      if order.discount_code and result.get("success") is True else None)
     final_state = (
         "created_bank_review_pending" if pricing_mode == "salla_bank_review"
         else ("created" if amount_confirmed else "created_amount_unverified")
@@ -420,6 +429,8 @@ async def create_confirmed_salla_order(
         {"_id": storage_id, "state": "sending"},
         {"$set": {
             "state": final_state, "salla_order_id": int(order_id),
+            **({"discount_state": "provider_verified", "provider_discount": discount_proof}
+               if discount_proof else {}),
             "reference_id": int(reference) if reference is not None else None,
             "updated_at": datetime.now(timezone.utc),
         }},

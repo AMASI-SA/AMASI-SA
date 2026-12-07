@@ -34,6 +34,7 @@ def assemble_pending_from_private_fields(
     courier_id: int,
     products: list[dict],
     accepted_methods: list[str],
+    discount_code: str | None = None,
     branch_id: int | None = None,
 ) -> PendingOrder:
     """Return full Pydantic payload privately inside Mezan, never to bot."""
@@ -118,6 +119,7 @@ def assemble_pending_from_private_fields(
             "additional_number": data.get("additional_number"),
         },
         "accepted_methods": accepted_methods,
+        "discount_code": discount_code,
         "products": resolved_products,
     }
     if receiver_country_code == "SA":
@@ -158,6 +160,7 @@ async def prepare_from_private_vault(
     selected_rate_id: int,
     products: list[dict],
     accepted_methods: list[str],
+    discount_code: str | None = None,
     branch_id: int | None = None,
     enabled: bool = False,
     product_reader: Callable[..., Awaitable[dict]] | None = None,
@@ -193,7 +196,7 @@ async def prepare_from_private_vault(
         private["fields"], receiver_country_code=receiver_country_code,
         country_id=country_id, city_id=city_id, district_id=district_id,
         courier_id=courier_id, products=products,
-        accepted_methods=accepted_methods, branch_id=branch_id,
+        accepted_methods=accepted_methods, branch_id=branch_id, discount_code=discount_code,
     )
     return await prepare_salla_unpaid_order_intent(
         db, user_id=owner_id,

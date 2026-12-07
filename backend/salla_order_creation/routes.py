@@ -307,6 +307,7 @@ def make_assisted_salla_order_router(
                 country_id=action.country_id,city_id=action.city_id,
                 district_id=action.district_id,courier_id=action.courier_id,
                 selected_rate_id=action.selected_rate_id,
+                discount_code=action.discount_code,
                 products=[p.model_dump(exclude_none=True) for p in action.products],
                 accepted_methods=list(action.accepted_methods),
                 branch_id=action.branch_id,
