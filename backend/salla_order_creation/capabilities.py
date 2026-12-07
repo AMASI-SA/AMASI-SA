@@ -52,6 +52,9 @@ def assisted_salla_scope_report(
         "connected": bool(connected),
         **found,
         "destination_metadata_read_scope": "metadata.read" in claims,
+        "special_offers_read_scope": bool(claims & {"specialoffers.read", "specialoffers.read_write"}),
+        "special_offers_live_permission_verified": False,
+        "gift_execution_verified": False,
         "missing_required_scope_groups": sorted(
             name for name, okay in found.items() if not okay
         ),
