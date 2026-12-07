@@ -86,3 +86,24 @@ class StockProjectionTests(unittest.IsolatedAsyncioTestCase):
             doc["dashboard_stock"].update(change)
             result = await read_product_advisory(collection, owner_id="fixture-owner", product_ids=["123"], now=NOW)
             self.assertEqual(result["products"][0]["physical_stock_signal"], "unknown")
+
+    async def test_age_bound_to_positive_stock_and_current_generation(self):
+        doc = {"_id": _owner_key("fixture-owner", _closed_day(NOW)), "schema":SCHEMA,
+               "window_end_riyadh":_closed_day(NOW), "expires_at":NOW+timedelta(hours=1),
+               "dashboard_30":project(saved())}
+        collection = Collection(doc)
+        ages = {"m1":{"weighted_age_days":"25.50","oldest_available_lot_days":30}}
+        result = await publish_completed_stock({CACHE:collection},owner="fixture-owner",
+                         meta=meta(),pages=[[evidence()]],alias=alias,now=NOW,ages=ages)
+        self.assertEqual(result,"updated")
+        doc["dashboard_stock"] = collection.writes[-1][1]["$set"]["dashboard_stock"]
+        result = await read_product_advisory(collection,owner_id="fixture-owner",
+                                             product_ids=["123"],now=NOW)
+        row=result["products"][0]
+        self.assertEqual(row["observed_stock_age_days"],25)
+        self.assertEqual(row["stock_age_basis"],"original_posted_intake_weighted_available_units")
+        self.assertNotIn("m1",str(row))
+        self.assertNotIn("oldest_available_lot_days",str(row))
+        result = await read_product_advisory(collection,owner_id="fixture-owner",
+                                             product_ids=["123"],now=NOW+timedelta(minutes=11))
+        self.assertNotIn("observed_stock_age_days",result["products"][0])
