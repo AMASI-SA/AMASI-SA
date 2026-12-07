@@ -107,3 +107,37 @@ class StockProjectionTests(unittest.IsolatedAsyncioTestCase):
         result = await read_product_advisory(collection,owner_id="fixture-owner",
                                              product_ids=["123"],now=NOW+timedelta(minutes=11))
         self.assertNotIn("observed_stock_age_days",result["products"][0])
+
+    async def test_native_catalog_stock_without_sales_report(self):
+        from types import SimpleNamespace
+        if __package__:
+            from .whatsapp_product_inventory_projection import native_stock_identity_map, publish_native_catalog_stock
+        else:
+            from whatsapp_product_inventory_projection import native_stock_identity_map, publish_native_catalog_stock
+        catalog=[{"mezan_product_id":"m1","salla_product_id":123},
+                 {"mezan_product_id":"m2","salla_product_id":"456"}]
+        items=[{"kind":"product","product_id":"m1"}]
+        self.assertEqual(native_stock_identity_map(catalog,items),{"123":"m1"})
+        self.assertEqual(native_stock_identity_map(catalog+[{"salla_product_id":123}],items),{})
+        self.assertEqual(native_stock_identity_map(catalog+[{"mezan_product_id":"m1"}],items),{})
+        collection=Collection()
+        result=await publish_native_catalog_stock({CACHE:collection},owner="fixture-owner",
+            identities={"123":"m1"},meta=meta(),pages=[[evidence()]],alias=alias,now=NOW,
+            ages={"m1":{"weighted_age_days":"25.50","oldest_available_lot_days":30}})
+        self.assertEqual(result,"published_or_unchanged")
+        obs=collection.writes[0][1][0]["$set"]["catalog_stock"]["$cond"][1]["$literal"]
+        doc={"_id":_owner_key("fixture-owner",_closed_day(NOW)),"schema":SCHEMA,
+             "window_end_riyadh":_closed_day(NOW),"expires_at":NOW+timedelta(hours=1),
+             "catalog_stock":obs}
+        result=await read_product_advisory(Collection(doc),owner_id="fixture-owner",
+                                           product_ids=["123"],now=NOW)
+        row=result["products"][0]
+        self.assertEqual(row["sales_history_basis"],"native_inventory_only_not_sales")
+        self.assertEqual(row["physical_stock_basis"],"native_catalog_inventory_observation_not_saleability")
+        self.assertEqual(row["observed_sales_windows"],{"7":"unknown","30":"unknown","90":"unknown"})
+        self.assertEqual(row["observed_stock_age_days"],25)
+        self.assertFalse(row["saleability_verified"])
+        self.assertNotIn("m1",str(row))
+        self.assertEqual(await read_product_advisory(Collection(doc),owner_id="fixture-owner",
+                         product_ids=["123"],now=NOW+timedelta(minutes=11)),
+                         {"status":"unavailable","products":[]})
