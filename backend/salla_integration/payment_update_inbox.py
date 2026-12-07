@@ -202,6 +202,14 @@ async def run_once(db, *, now=None, limit=10):
         finished_at = now or datetime.now(timezone.utc)
         await db[COLLECTION].update_one(_claim_filter(item, item["claim"]),
             {"$set": retry_fields(item, finished_at, state)})
+        # Optional commercial observation after the native payment job has
+        # completed. Never change the result, retry or reopen a financial job.
+        if state == "done" and os.environ.get("AMASI_WHATSAPP_OUTCOME_OBSERVATION_ENABLED") == "1":
+            try:
+                from order_engine.whatsapp_payment_observation_refresh import after_completed_payment
+                await after_completed_payment(db, item, now=datetime.now(timezone.utc))
+            except Exception:
+                pass
 
 
 async def start_worker(db):
