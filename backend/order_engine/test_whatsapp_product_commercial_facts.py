@@ -1,7 +1,10 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from order_engine.whatsapp_product_commercial_facts import build_product_facts
+if __package__:
+    from .whatsapp_product_commercial_facts import build_product_facts
+else:
+    from whatsapp_product_commercial_facts import build_product_facts
 
 NOW = datetime(2026, 12, 7, 19, tzinfo=timezone.utc)
 IDS = {"123": "m1", "456": "m2"}
