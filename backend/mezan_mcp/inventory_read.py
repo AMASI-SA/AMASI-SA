@@ -255,11 +255,12 @@ async def build_once(db):
             await cleanup_generation(db, owner, prior.get(key), ready.get("generation"))
         commercial_enabled = (os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED") == "1"
                               and owner == os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID"))
-        ages = {}
+        ages, stock_identities = {}, {}
         async def prepare():
             source = (await source_projection(db, owner, include_commercial_age=True)
                       if commercial_enabled else await source_projection(db, owner))
             ages.update(source.pop("_commercial_age_by_product", {}))
+            stock_identities.update(source.pop("_commercial_stock_identity_map", {}))
             return await prepare_in_thread(project_native, owner, source)
         (meta, pages), metrics = await limited_build(prepare)
         meta["generation"] = token
@@ -311,10 +312,10 @@ async def build_once(db):
                     and owner == os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID")):
                 try:
                     from .finance_projection import alias
-                    from order_engine.whatsapp_product_inventory_projection import publish_completed_stock
-                    await asyncio.wait_for(publish_completed_stock(
-                        db, owner=owner, meta=meta, pages=pages, alias=alias,
-                        ages=ages, now=datetime.now(timezone.utc)), timeout=1.5)
+                    from order_engine.whatsapp_product_inventory_projection import publish_native_catalog_stock
+                    await asyncio.wait_for(publish_native_catalog_stock(
+                        db, owner=owner, identities=stock_identities, meta=meta, pages=pages,
+                        alias=alias, ages=ages, now=datetime.now(timezone.utc)), timeout=1.5)
                 except Exception:
                     pass
             return "updated"
