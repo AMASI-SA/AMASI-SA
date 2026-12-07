@@ -19,6 +19,8 @@ on:
       - 'backend/order_engine/whatsapp_sales_outcome_evidence.py'
       - 'backend/order_engine/whatsapp_assisted_outcome_read.py'
       - 'backend/order_engine/whatsapp_payment_observation_journal.py'
+      - 'backend/order_engine/whatsapp_payment_observation_report.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_payment_report.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_payment_journal.py'
       - 'backend/salla_order_creation/routes.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_assisted_outcome.py'
