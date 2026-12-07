@@ -118,7 +118,8 @@ async def publish_completed_facts(collection, **inputs):
     newer_stock = {"$and": [same_scope, {"$gt": [
         {"$ifNull": ["$inventory_as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
         doc["inventory_as_of"] or datetime(1970, 1, 1, tzinfo=timezone.utc)]}]}
-    replacement = {"$mergeObjects": [{"$literal": doc}, {"$cond": [
+    replacement = {"$mergeObjects": [{"$literal": doc},
+        {"dashboard_30": {"$ifNull": ["$dashboard_30", None]}}, {"$cond": [
         newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
     ]}]}
     await collection.update_one({"_id": doc["_id"]}, [
@@ -199,6 +200,21 @@ def _project_row(row, *, stock, pid, day, now):
             "can_commit_offer": False}
 
 
+def _dashboard_signal(observation, pid, now):
+    if type(observation) is not dict or not _revision(observation.get("generation")):
+        return None
+    stamp = _db_stamp(observation.get("as_of"))
+    if (stamp is None or stamp > now
+            or stamp.astimezone(RIYADH).date() != now.astimezone(RIYADH).date()
+            or type(observation.get("products")) is not dict):
+        return None
+    row = observation["products"].get(pid)
+    if (type(row) is not dict or row.get("reported_volume_observed") is not True
+            or row.get("reported_product_margin") not in ("positive", "negative", "break_even", "unknown")):
+        return None
+    return row["reported_product_margin"]
+
+
 async def read_product_advisory(collection, *, owner_id, product_ids, now):
     """One indexed lookup of selected product keys; no raw document returned."""
     current = _stamp(now)
@@ -212,21 +228,33 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                                      "cohort_revision", "history_as_of", "expires_at")}
     projection.update({"products." + pid: 1 for pid in product_ids})
     projection.update({"stock." + pid: 1 for pid in product_ids})
+    projection.update({"dashboard_30.as_of": 1, "dashboard_30.generation": 1})
+    projection.update({"dashboard_30.products." + pid: 1 for pid in product_ids})
     row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
     if (type(row) is not dict or row.get("schema") != SCHEMA
-            or row.get("window_end_riyadh") != day
-            or not _revision(row.get("history_revision")) or not _revision(row.get("cohort_revision"))):
+            or row.get("window_end_riyadh") != day):
         return {"status": "unavailable", "products": []}
     source, expiry = _db_stamp(row.get("history_as_of")), _db_stamp(row.get("expires_at"))
-    if (source is None or expiry is None or source > current or expiry <= current
-            or source.astimezone(RIYADH).date() != current.astimezone(RIYADH).date()
-            or type(row.get("products")) is not dict):
+    if expiry is None or expiry <= current:
         return {"status": "unavailable", "products": []}
+    coherent = (source is not None and source <= current
+                and source.astimezone(RIYADH).date() == current.astimezone(RIYADH).date()
+                and _revision(row.get("history_revision")) and _revision(row.get("cohort_revision"))
+                and type(row.get("products")) is dict)
     result = []
     stock = row.get("stock")
     stock = stock if type(stock) is dict else {}
     for pid in product_ids:
-        value = _project_row(row["products"].get(pid), stock=stock.get(pid), pid=pid, day=day, now=current)
+        value = (_project_row(row["products"].get(pid), stock=stock.get(pid), pid=pid, day=day, now=current)
+                 if coherent else None)
+        margin = _dashboard_signal(row.get("dashboard_30"), pid, current)
+        if margin is not None:
+            if value is None:
+                value = {"product_id": pid, "sales_history_basis": "dashboard_financial_cohort_not_paid_net",
+                         "observed_sales_windows": {"7": "unknown", "30": "observed", "90": "unknown"},
+                         "recent_sales_rate": "unknown", "physical_stock_signal": "unknown",
+                         "saleability_verified": False, "profit_verified": False, "can_commit_offer": False}
+            value["reported_30d_margin_before_other_costs"] = margin
         if value is not None:
             result.append(value)
     return {"status": "advisory_only" if result else "unavailable", "products": result}
