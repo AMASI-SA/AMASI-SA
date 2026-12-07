@@ -20,10 +20,14 @@ def _number(value):
     if type(value) not in (str, int, float, Decimal):
         return None
     try:
-        result = Decimal(str(value))
+        text = str(value)
+        if len(text) > 48:
+            return None
+        result = Decimal(text)
     except (InvalidOperation, ValueError):
         return None
-    return result if result.is_finite() and 0 <= result <= Decimal("1000000000000") else None
+    return result if (result.is_finite() and 0 <= result <= Decimal("1000000000000")
+                      and result.as_tuple().exponent >= -8) else None
 
 
 def _stamp(value):
@@ -113,7 +117,7 @@ def _stock(source, now, identities):
             continue
         totals[pid] = totals.get(pid, Decimal(0)) + q
     for pid, total in totals.items():
-        if pid not in invalid:
+        if pid not in invalid and total <= Decimal("1000000000000"):
             unavailable[pid] = {"available_pieces_observed": _text(total),
                                 "source_as_of": stamp.isoformat(),
                                 "basis": "all_observed_variants_not_saleability_proof"}
