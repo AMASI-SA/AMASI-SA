@@ -119,7 +119,8 @@ async def publish_completed_facts(collection, **inputs):
         {"$ifNull": ["$inventory_as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
         doc["inventory_as_of"] or datetime(1970, 1, 1, tzinfo=timezone.utc)]}]}
     replacement = {"$mergeObjects": [{"$literal": doc},
-        {"dashboard_30": {"$ifNull": ["$dashboard_30", None]}}, {"$cond": [
+        {"dashboard_30": {"$ifNull": ["$dashboard_30", None]},
+         "dashboard_stock": {"$ifNull": ["$dashboard_stock", None]}}, {"$cond": [
         newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
     ]}]}
     await collection.update_one({"_id": doc["_id"]}, [
@@ -215,6 +216,21 @@ def _dashboard_signal(observation, pid, now):
     return row["reported_product_margin"]
 
 
+def _dashboard_stock_signal(row, pid, now):
+    stock, dashboard = row.get("dashboard_stock"), row.get("dashboard_30")
+    if (type(stock) is not dict or type(dashboard) is not dict
+            or not _revision(stock.get("inventory_generation"))
+            or not _revision(dashboard.get("generation"))
+            or stock.get("dashboard_generation") != dashboard.get("generation")
+            or type(stock.get("products")) is not dict):
+        return None
+    stamp = _db_stamp(stock.get("as_of"))
+    if stamp is None or not timedelta(0) <= now-stamp <= timedelta(minutes=10):
+        return None
+    value = stock["products"].get(pid)
+    return value if value in ("observed_positive", "observed_zero", "unknown") else None
+
+
 async def read_product_advisory(collection, *, owner_id, product_ids, now):
     """One indexed lookup of selected product keys; no raw document returned."""
     current = _stamp(now)
@@ -230,6 +246,9 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
     projection.update({"stock." + pid: 1 for pid in product_ids})
     projection.update({"dashboard_30.as_of": 1, "dashboard_30.generation": 1})
     projection.update({"dashboard_30.products." + pid: 1 for pid in product_ids})
+    projection.update({"dashboard_stock.as_of": 1, "dashboard_stock.dashboard_generation": 1,
+                       "dashboard_stock.inventory_generation": 1})
+    projection.update({"dashboard_stock.products." + pid: 1 for pid in product_ids})
     row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
     if (type(row) is not dict or row.get("schema") != SCHEMA
             or row.get("window_end_riyadh") != day):
@@ -255,6 +274,11 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                          "recent_sales_rate": "unknown", "physical_stock_signal": "unknown",
                          "saleability_verified": False, "profit_verified": False, "can_commit_offer": False}
             value["reported_30d_margin_before_other_costs"] = margin
+            if not coherent:
+                observed_stock = _dashboard_stock_signal(row, pid, current)
+                if observed_stock is not None:
+                    value["physical_stock_signal"] = observed_stock
+                    value["physical_stock_basis"] = "native_inventory_observation_not_saleability"
         if value is not None:
             result.append(value)
     return {"status": "advisory_only" if result else "unavailable", "products": result}
