@@ -17,6 +17,8 @@ on:
       - 'backend/order_engine/test_whatsapp_product_commercial_inventory.py'
       - 'backend/order_engine/whatsapp_sales_outcomes.py'
       - 'backend/order_engine/whatsapp_sales_outcome_evidence.py'
+      - 'backend/order_engine/whatsapp_assisted_outcome_read.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_assisted_outcome.py'
       - 'backend/order_engine/whatsapp_product_stock_age.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_stock_age.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_mongo.py'
