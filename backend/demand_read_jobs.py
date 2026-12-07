@@ -420,12 +420,12 @@ async def run_claim(db, row, *, launcher=None):
 
     if (outcome == "ready" and row.get("family") == "dashboard_card"
             and os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED") == "1"
-            and row.get("owner_id") == os.environ.get("AMASI_WHATSAPP_COMMERCIAL_OWNER_ID")):
+            and row.get("owner_id") == os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID")):
         with suppress(Exception):
             from datetime import datetime, timezone
             from order_engine.whatsapp_product_dashboard_projection import publish_completed_product_card
             await publish_completed_product_card(
-                db, row, enabled=True, owner=os.environ["AMASI_WHATSAPP_COMMERCIAL_OWNER_ID"],
+                db, row, enabled=True, owner=os.environ["AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID"],
                 now=datetime.now(timezone.utc))
 
 
