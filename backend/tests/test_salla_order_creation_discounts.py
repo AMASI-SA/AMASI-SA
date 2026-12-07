@@ -252,3 +252,45 @@ def test_keyword_lookup_continues_to_the_exact_code_on_the_next_page():
         return {"status": "connected", "scope": "marketing.read"}
     assert asyncio.run(read_coupon(None, "owner", "Am_5", request=request, integration_reader=integration))["id"] == 55
     assert len(calls) == 3 and calls[1][1]["params"] == {"keyword": "Am_5", "page": 2}
+
+
+def test_combined_coupon_checkout_and_private_payment_observation_are_independent():
+    """The real discount readback feeds a private payment signal, never a sale."""
+    from datetime import datetime, timezone
+    from order_engine.whatsapp_payment_observation_journal import build_observation
+    db=checkout.DB()
+    for row in (db.salla_ai_order_quotes.rows[0],db.salla_ai_order_intents.rows[0]):
+        row["discount_code"]="Am_5"
+    calls=[]
+    async def provider(_db,owner,method,path):
+        assert (owner,method,path)==("owner","GET","/orders/9876")
+        calls.append(path)
+        return {"success":True,"data":details()}
+    async def wrong_coupon(_db,owner,method,path):
+        return {"success":True,"data":details(amounts={"total":{"amount":"165.00","currency":"SAR"},
+                    "discounts":[{"code":"OTHER","discount":"5.00","currency":"SAR"}]})}
+    order=checkout.mezan_order()
+    order.payment.method="mada"
+    order.payment.method_native="mada"
+    def observe(result):
+        return build_observation(secret=b"synthetic-distinct-commercial-key",owner="owner",
+            intent_id="intent-1234",result=result,observed_at=datetime.now(timezone.utc))
+    denied=checkout.check(db=db,result=order,discount_request=wrong_coupon)
+    assert denied["checkout_url"] is None and observe(denied) is None
+    result=checkout.check(db=db,result=order,discount_request=provider)
+    assert result["discount_state"]=="provider_verified" and result["payment_state"]=="pending"
+    first=observe(result)
+    assert first["payment_observation"]=="pending"
+    assert not first["retained_outcome_verified"] and not first["contribution_verified"]
+    assert "Am_5" not in str(first) and "checkout_url" not in first
+    order.status="completed"
+    order.status_native="تم التوصيل"
+    order.payment.status="paid"
+    order.payment.collection_status="paid"
+    order.payment.paid_amount=165.00
+    paid=checkout.check(db=db,result=order,discount_request=provider)
+    assert paid["checkout_url"] is None and paid["payment_state"]=="paid"
+    second=observe(paid)
+    assert first["_id"]==second["_id"] and first["opportunity_ref"]==second["opportunity_ref"]
+    assert not second["retained_outcome_verified"] and not second["contribution_verified"]
+    assert calls==["/orders/9876"]  # no second discount/provider request after payment
