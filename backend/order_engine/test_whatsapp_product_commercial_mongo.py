@@ -175,3 +175,37 @@ class RealMongoCacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(report["conversion_percent"])
         other=await read_observation_report(self.db,secret=SECRET,owner="another-owner",days=7,now=current)
         self.assertEqual(other["observed_created_orders"],1)
+
+    async def test_native_payment_refresh_keeps_binding_and_expiry(self):
+        if __package__:
+            from .whatsapp_payment_observation_journal import install_observation_indexes, save_observation, COLLECTION
+            from .whatsapp_payment_observation_refresh import refresh_existing_observation
+            from .test_whatsapp_product_commercial_payment_journal import observation, result, SECRET
+        else:
+            from whatsapp_payment_observation_journal import install_observation_indexes, save_observation, COLLECTION
+            from whatsapp_payment_observation_refresh import refresh_existing_observation
+            from test_whatsapp_product_commercial_payment_journal import observation, result, SECRET
+        from datetime import datetime,timezone
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock
+        start=datetime.now(timezone.utc).replace(microsecond=0)
+        c=self.db[COLLECTION]
+        await install_observation_indexes(c)
+        first=observation(observed_at=start,result=result(payment_state="pending"))
+        self.assertEqual(await save_observation(c,first),"recorded")
+        env={"AMASI_WHATSAPP_OUTCOME_OBSERVATION_ENABLED":"1",
+             "AMASI_WHATSAPP_OUTCOME_OWNER_ID":"fixture-owner",
+             "AMASI_WHATSAPP_OUTCOME_KEY_HEX":SECRET.hex()}
+        loader=AsyncMock(return_value=SimpleNamespace(order_id="123",order_number="456"))
+        args=dict(item={"user_id":"fixture-owner","order_number":"456","event":{
+                  "event":"order.payment.updated","data":{"id":123,"reference_id":456}}},
+                  load_order=loader,environ=env,now=start+timedelta(seconds=2),
+                  payment_evidence=lambda _:{"payment_state":"paid","payment_state_verified":True})
+        self.assertEqual(await refresh_existing_observation(self.db,**args),"updated")
+        self.assertEqual(await refresh_existing_observation(self.db,**dict(args,now=start)),"unchanged")
+        row=await c.find_one({"_id":first["_id"]})
+        self.assertEqual(row["payment_observation"],"paid")
+        self.assertEqual(row["opportunity_ref"],first["opportunity_ref"])
+        self.assertEqual(row["expires_at"],(start+timedelta(days=90)).replace(tzinfo=None))
+        self.assertFalse(row["retained_outcome_verified"])
+        self.assertEqual(await c.count_documents({}),1)
