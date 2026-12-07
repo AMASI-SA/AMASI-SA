@@ -101,3 +101,30 @@ class RealMongoCacheTests(unittest.IsolatedAsyncioTestCase):
         await publish_saved_product_card(self.db,owner="fixture-owner",key=card["_id"],
                                          generation=card["generation"],now=NOW+timedelta(minutes=1))
         self.assertEqual((await self.advice(now=NOW+timedelta(minutes=1)))["products"][0]["physical_stock_signal"],"unknown")
+
+    async def test_payment_observation_unique_binding_and_fixed_retention(self):
+        if __package__:
+            from .whatsapp_payment_observation_journal import install_observation_indexes, save_observation
+            from .test_whatsapp_product_commercial_payment_journal import observation, result
+        else:
+            from whatsapp_payment_observation_journal import install_observation_indexes, save_observation
+            from test_whatsapp_product_commercial_payment_journal import observation, result
+        c=self.db["wa_assisted_payment_observations_v1"]
+        await install_observation_indexes(c)
+        # Use current fixture time for TTL, not the historical commercial test clock.
+        from datetime import datetime, timezone
+        start=datetime.now(timezone.utc)
+        first=observation(observed_at=start,result=result(payment_state="pending"))
+        self.assertEqual(await save_observation(c,first),"recorded")
+        second=observation(observed_at=start+timedelta(seconds=2))
+        self.assertEqual(await save_observation(c,second),"recorded")
+        await save_observation(c,first)
+        await save_observation(c,observation(observed_at=start+timedelta(seconds=3),intent_id="other-intent"))
+        await save_observation(c,observation(observed_at=start+timedelta(seconds=3),
+                                            result=result(salla_order_id=999)))
+        self.assertEqual(await c.count_documents({}),1)
+        saved=await c.find_one({"_id":first["_id"]})
+        self.assertEqual(saved["payment_observation"],"paid")
+        self.assertEqual(saved["expires_at"],(start+timedelta(days=90)).replace(
+                         tzinfo=None,microsecond=(start.microsecond//1000)*1000))
+        self.assertFalse(saved["retained_outcome_verified"])
