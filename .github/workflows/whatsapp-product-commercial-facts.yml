@@ -1,0 +1,22 @@
+name: WhatsApp product commercial facts offline
+on:
+  pull_request:
+    paths:
+      - 'backend/order_engine/whatsapp_product_commercial_facts.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_facts.py'
+      - '.github/workflows/whatsapp-product-commercial-facts.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest order_engine.test_whatsapp_product_commercial_facts -v
