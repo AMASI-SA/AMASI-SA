@@ -119,7 +119,9 @@ async def publish_completed_facts(collection, **inputs):
         {"$ifNull": ["$inventory_as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
         doc["inventory_as_of"] or datetime(1970, 1, 1, tzinfo=timezone.utc)]}]}
     replacement = {"$mergeObjects": [{"$literal": doc},
-        {"dashboard_30": {"$ifNull": ["$dashboard_30", None]},
+        {"dashboard_7": {"$ifNull": ["$dashboard_7", None]},
+         "dashboard_30": {"$ifNull": ["$dashboard_30", None]},
+         "dashboard_90": {"$ifNull": ["$dashboard_90", None]},
          "dashboard_stock": {"$ifNull": ["$dashboard_stock", None]}}, {"$cond": [
         newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
     ]}]}
@@ -201,8 +203,10 @@ def _project_row(row, *, stock, pid, day, now):
             "can_commit_offer": False}
 
 
-def _dashboard_signal(observation, pid, now):
+def _dashboard_signal(observation, pid, now, *, days=30):
     if type(observation) is not dict or not _revision(observation.get("generation")):
+        return None
+    if observation.get("window_days", 30) != days:
         return None
     stamp = _db_stamp(observation.get("as_of"))
     if (stamp is None or stamp > now
@@ -244,8 +248,10 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                                      "cohort_revision", "history_as_of", "expires_at")}
     projection.update({"products." + pid: 1 for pid in product_ids})
     projection.update({"stock." + pid: 1 for pid in product_ids})
-    projection.update({"dashboard_30.as_of": 1, "dashboard_30.generation": 1})
-    projection.update({"dashboard_30.products." + pid: 1 for pid in product_ids})
+    for days in WINDOWS:
+        prefix = "dashboard_" + str(days) + "."
+        projection.update({prefix + key: 1 for key in ("as_of", "generation", "window_days")})
+        projection.update({prefix + "products." + pid: 1 for pid in product_ids})
     projection.update({"dashboard_stock.as_of": 1, "dashboard_stock.dashboard_generation": 1,
                        "dashboard_stock.inventory_generation": 1})
     projection.update({"dashboard_stock.products." + pid: 1 for pid in product_ids})
@@ -267,15 +273,21 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
     for pid in product_ids:
         value = (_project_row(row["products"].get(pid), stock=stock.get(pid), pid=pid, day=day, now=current)
                  if coherent else None)
-        margin = _dashboard_signal(row.get("dashboard_30"), pid, current)
+        observed = {str(days): _dashboard_signal(row.get("dashboard_" + str(days)), pid, current, days=days)
+                    for days in WINDOWS}
+        margin = observed["30"]
+        if value is None and any(v is not None for v in observed.values()):
+            value = {"product_id": pid, "sales_history_basis": "dashboard_financial_cohort_not_paid_net",
+                     "observed_sales_windows": {k: "observed" if v is not None else "unknown"
+                                                for k,v in observed.items()},
+                     "recent_sales_rate": "unknown", "physical_stock_signal": "unknown",
+                     "saleability_verified": False, "profit_verified": False, "can_commit_offer": False}
+            if observed["7"] is not None or observed["90"] is not None:
+                value["history_observation_basis"] = "independent_completed_windows_not_common_revision"
+                value["reported_margin_before_other_costs_by_window"] = {k:v for k,v in observed.items() if v is not None}
         if margin is not None:
-            if value is None:
-                value = {"product_id": pid, "sales_history_basis": "dashboard_financial_cohort_not_paid_net",
-                         "observed_sales_windows": {"7": "unknown", "30": "observed", "90": "unknown"},
-                         "recent_sales_rate": "unknown", "physical_stock_signal": "unknown",
-                         "saleability_verified": False, "profit_verified": False, "can_commit_offer": False}
             value["reported_30d_margin_before_other_costs"] = margin
-            if not coherent:
+            if value["sales_history_basis"] == "dashboard_financial_cohort_not_paid_net":
                 observed_stock = _dashboard_stock_signal(row, pid, current)
                 if observed_stock is not None:
                     value["physical_stock_signal"] = observed_stock
