@@ -22,19 +22,31 @@ CACHE = "wa_product_commercial_facts_v1"
 MAX_ROWS = 1000
 
 
-def filters_for(now):
+WINDOWS = (7, 30, 90)
+
+
+def filters_for(now, days=30):
+    if type(days) is not int or days not in WINDOWS:
+        raise ValueError("invalid_dashboard_window")
     end = now.astimezone(RIYADH).date() - timedelta(days=1)
-    return {"from_date": (end-timedelta(days=29)).isoformat(), "to_date": end.isoformat()}
+    return {"from_date": (end-timedelta(days=days-1)).isoformat(), "to_date": end.isoformat()}
+
+
+def window_for(filters, now):
+    return next((days for days in WINDOWS if filters == filters_for(now, days)), None)
 
 
 def _scope(row, owner, key, generation, now):
-    filters = filters_for(now)
     if (type(row) is not dict or row.get("_id") != key or row.get("generation") != generation
             or row.get("status") != "ready" or row.get("family") != "dashboard_card"
             or row.get("code_version") != "demand-read-v1" or row.get("paged") is not False
             or row.get("owner_id") != owner or row.get("actor_id") != owner):
         return False
     spec = row.get("spec")
+    days = window_for(spec.get("filters"), now) if type(spec) is dict else None
+    if days is None:
+        return False
+    filters = filters_for(now, days)
     if (type(spec) is not dict or spec.get("family") != "dashboard_card"
             or spec.get("owner_id") != owner or spec.get("actor_id") != owner
             or spec.get("resource") != "top-products" or spec.get("projection_version") != "dashboard-card-v1"
@@ -98,7 +110,7 @@ def project_saved_card(row, *, owner, key, generation, now):
     counts = Counter(identities.values())
     identities = {pid: mid for pid, mid in identities.items() if counts[mid] == 1}
     return {"as_of": stamp, "generation": generation, "products": products,
-            "identity_map": identities}
+            "identity_map": identities, "window_days": window_for(row["spec"]["filters"], now)}
 
 
 async def publish_saved_product_card(db, *, owner, key, generation, now):
@@ -123,14 +135,15 @@ async def publish_saved_product_card(db, *, owner, key, generation, now):
     day = _closed_day(now)
     expiry = datetime.combine(now.astimezone(RIYADH).date()+timedelta(days=1),
                               datetime.min.time(), tzinfo=RIYADH).astimezone(timezone.utc)
-    newer = {"$lt": [{"$ifNull": ["$dashboard_30.as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
+    field = "dashboard_" + str(observation["window_days"])
+    newer = {"$lt": [{"$ifNull": ["$" + field + ".as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
                      observation["as_of"]]}
     # Single derived document. Preserve coherent history/stock if already saved.
     await db[CACHE].update_one({"_id": _owner_key(owner, day)}, [{"$set": {
         "schema": {"$ifNull": ["$schema", SCHEMA]},
         "window_end_riyadh": {"$ifNull": ["$window_end_riyadh", day]},
         "expires_at": {"$ifNull": ["$expires_at", expiry]},
-        "dashboard_30": {"$cond": [newer, {"$literal": observation}, "$dashboard_30"]},
+        field: {"$cond": [newer, {"$literal": observation}, "$" + field]},
     }}], upsert=True)
     return "published_or_unchanged"
 
@@ -141,7 +154,7 @@ async def publish_completed_product_card(db, claim, *, enabled, owner, now):
     spec = claim.get("spec")
     if (type(spec) is not dict or claim.get("family") != "dashboard_card"
             or claim.get("owner_id") != owner or claim.get("actor_id") != owner
-            or spec.get("resource") != "top-products" or spec.get("filters") != filters_for(now)):
+            or spec.get("resource") != "top-products" or window_for(spec.get("filters"), now) is None):
         return "skipped"
     try:
         return await asyncio.wait_for(publish_saved_product_card(
