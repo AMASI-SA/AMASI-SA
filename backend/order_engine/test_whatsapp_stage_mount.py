@@ -49,6 +49,26 @@ class MountTest(unittest.TestCase):
             sender.assert_not_called()
             mongo.assert_called_once()
 
+    def test_product_commercial_only_mount_and_ttl(self):
+        env = {"MONGO_URL":"mongodb://example.invalid:27017", "DB_NAME":"fixture",
+               "AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED":"1",
+               "AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID":"fixture-owner",
+               "AMASI_WHATSAPP_PRODUCT_COMMERCIAL_KEY_ID":"product-fixture",
+               "AMASI_WHATSAPP_PRODUCT_COMMERCIAL_KEY_HEX":"ef"*32}
+        with patch.dict(os.environ,env,clear=True), \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoNonceClaim"), \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoAssistantRateLimit"), \
+             patch("backend.order_engine.whatsapp_stage_mount.MongoClient") as mongo:
+            router=APIRouter(prefix="/api")
+            self.assertTrue(mount_if_enabled(router,{"wa_product_commercial_facts_v1":object()}))
+            app=FastAPI()
+            app.include_router(router)
+            self.assertEqual(set(app.openapi()["paths"]),{"/api/internal/whatsapp/product-commercial/read"})
+            with TestClient(app) as client:
+                self.assertEqual(client.post("/api/internal/whatsapp/product-commercial/read",
+                                             content=b'{}').status_code,401)
+            mongo.assert_called_once()
+
     def test_optional_sales_key_reuse_and_cross_merchant_configuration_rejected(self):
         common = {"MONGO_URL": "mongodb://example.invalid:27017", "DB_NAME": "fixture",
                   "AMASI_WHATSAPP_COMMERCIAL_ENABLED": "1",
