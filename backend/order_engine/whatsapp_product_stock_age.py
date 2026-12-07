@@ -36,12 +36,17 @@ def summarize_lot_age(lots, receipts, *, now, coverage_verified):
     total, weighted = Decimal(0), Decimal(0)
     oldest = None
     seen = set()
+    product_scope = None
     for lot in lots:
         if (type(lot) is not dict or type(lot.get("lot_id")) is not str
                 or not lot["lot_id"] or lot["lot_id"] in seen
                 or lot.get("unit") != "piece" or lot.get("availability_verified") is not True):
             return None
         seen.add(lot["lot_id"])
+        product = lot.get("product_id")
+        if type(product) is not str or not product or (product_scope is not None and product != product_scope):
+            return None
+        product_scope = product
         quantity = _number(lot.get("available"))
         if quantity is None:
             return None
