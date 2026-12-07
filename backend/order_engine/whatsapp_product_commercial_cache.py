@@ -122,7 +122,7 @@ async def publish_completed_facts(collection, **inputs):
         newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
     ]}]}
     await collection.update_one({"_id": doc["_id"]}, [
-        {"$replaceWith": {"$cond": [newer, replacement, "$ROOT"]}},
+        {"$replaceWith": {"$cond": [newer, replacement, "$$ROOT"]}},
     ], upsert=True)
     return "published_or_unchanged"
 
