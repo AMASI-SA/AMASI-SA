@@ -193,7 +193,7 @@ async def cleanup_generation(db, owner, meta, ready_generation):
         await asyncio.sleep(0)
 
 
-async def source_projection(db, owner):
+async def source_projection(db, owner, *, include_commercial_age=False):
     from operational_inventory_projection import projection
     # A single budget covers all source collections and receipt chunks in the
     # native read-only transaction. Do not materialize a large cursor to find
@@ -223,6 +223,8 @@ async def source_projection(db, owner):
             finally:
                 await self.cursor.close()
 
+    if include_commercial_age:
+        return await projection(db, owner, cursor_wrapper=Cursor, include_commercial_age=True)
     return await projection(db, owner, cursor_wrapper=Cursor)
 
 
@@ -251,8 +253,14 @@ async def build_once(db):
         # Remove only disposable pages from recorded previous attempts.
         for key in ("staging", "retired"):
             await cleanup_generation(db, owner, prior.get(key), ready.get("generation"))
+        commercial_enabled = (os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED") == "1"
+                              and owner == os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID"))
+        ages = {}
         async def prepare():
-            return await prepare_in_thread(project_native, owner, await source_projection(db, owner))
+            source = (await source_projection(db, owner, include_commercial_age=True)
+                      if commercial_enabled else await source_projection(db, owner))
+            ages.update(source.pop("_commercial_age_by_product", {}))
+            return await prepare_in_thread(project_native, owner, source)
         (meta, pages), metrics = await limited_build(prepare)
         meta["generation"] = token
         meta["release_id"] = release["release_id"]
@@ -306,7 +314,7 @@ async def build_once(db):
                     from order_engine.whatsapp_product_inventory_projection import publish_completed_stock
                     await asyncio.wait_for(publish_completed_stock(
                         db, owner=owner, meta=meta, pages=pages, alias=alias,
-                        now=datetime.now(timezone.utc)), timeout=1.5)
+                        ages=ages, now=datetime.now(timezone.utc)), timeout=1.5)
                 except Exception:
                     pass
             return "updated"
