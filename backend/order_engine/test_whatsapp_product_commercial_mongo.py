@@ -1,0 +1,103 @@
+"""Real local Mongo acceptance of derived cache update/read semantics.
+
+No production connection: the fixture URI is exactly loopback and the database
+is unique per test. Source records are synthetic, no provider or order writes.
+"""
+import asyncio
+import os
+import unittest
+from datetime import timedelta
+from uuid import uuid4
+
+if __package__:
+    from .test_whatsapp_product_commercial_cache import NOW, inputs
+    from .test_whatsapp_product_commercial_dashboard import saved
+    from .test_whatsapp_product_commercial_inventory import meta, evidence, alias
+    from .whatsapp_product_commercial_cache import (
+        COLLECTION, _owner_key, _closed_day, publish_completed_facts, read_product_advisory,
+    )
+    from .whatsapp_product_dashboard_projection import JOBS, publish_saved_product_card
+    from .whatsapp_product_inventory_projection import publish_completed_stock
+else:
+    from test_whatsapp_product_commercial_cache import NOW, inputs
+    from test_whatsapp_product_commercial_dashboard import saved
+    from test_whatsapp_product_commercial_inventory import meta, evidence, alias
+    from whatsapp_product_commercial_cache import (
+        COLLECTION, _owner_key, _closed_day, publish_completed_facts, read_product_advisory,
+    )
+    from whatsapp_product_dashboard_projection import JOBS, publish_saved_product_card
+    from whatsapp_product_inventory_projection import publish_completed_stock
+
+URI = os.environ.get("WA_PRODUCT_TEST_MONGO_URI")
+
+
+@unittest.skipUnless(URI, "disposable Mongo fixture not configured")
+class RealMongoCacheTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        if URI != "mongodb://127.0.0.1:27017":
+            raise AssertionError("only disposable loopback Mongo permitted")
+        from pymongo import AsyncMongoClient
+        self.client = AsyncMongoClient(URI, serverSelectionTimeoutMS=3000)
+        self.db = self.client["wa_product_fixture_" + uuid4().hex]
+        self.collection = self.db[COLLECTION]
+        await self.client.admin.command("ping")
+
+    async def asyncTearDown(self):
+        if hasattr(self, "db"):
+            await self.client.drop_database(self.db.name)
+        if hasattr(self, "client"):
+            await self.client.close()
+
+    async def advice(self, owner="fixture-owner", now=NOW, ids=None):
+        return await read_product_advisory(self.collection, owner_id=owner,
+                                           product_ids=ids or ["123"], now=now)
+
+    async def test_atomic_history_and_native_dashboard_numeric_key_projection(self):
+        card = saved()
+        await self.db[JOBS].insert_one(card)
+        args = inputs()
+        self.assertEqual(await publish_saved_product_card(
+            self.db, owner="fixture-owner", key=card["_id"], generation=card["generation"], now=NOW),
+            "published_or_unchanged")
+        first = (await self.advice())["products"][0]
+        self.assertEqual(first["reported_30d_margin_before_other_costs"], "positive")
+        self.assertEqual(first["recent_sales_rate"], "unknown")
+        # Atomic replacement preserves dashboard observation and rejects older history.
+        await publish_completed_facts(self.collection, **args)
+        merged = (await self.advice())["products"][0]
+        self.assertEqual(merged["recent_sales_rate"], "higher_recent_rate")
+        self.assertEqual(merged["reported_30d_margin_before_other_costs"], "positive")
+        old = dict(args, history_as_of=NOW-timedelta(seconds=10))
+        await publish_completed_facts(self.collection, **old)
+        raw = await self.collection.find_one({"_id":_owner_key("fixture-owner",_closed_day(NOW))})
+        self.assertEqual(raw["history_as_of"], NOW.replace(tzinfo=None))
+        self.assertEqual(await self.advice(owner="another-owner"), {"status":"unavailable","products":[]})
+        self.assertEqual(await self.advice(ids=["999"]), {"status":"unavailable","products":[]})
+
+    async def test_concurrent_history_and_dashboard_writes_preserve_both(self):
+        card = saved()
+        await self.db[JOBS].insert_one(card)
+        await asyncio.gather(
+            publish_completed_facts(self.collection, **inputs()),
+            publish_saved_product_card(self.db,owner="fixture-owner",key=card["_id"],
+                                       generation=card["generation"],now=NOW))
+        rows = (await self.advice())["products"]
+        self.assertEqual(rows[0]["recent_sales_rate"],"higher_recent_rate")
+        self.assertEqual(rows[0]["reported_30d_margin_before_other_costs"],"positive")
+
+    async def test_inventory_generation_fence_and_independent_expiry(self):
+        card = saved()
+        await self.db[JOBS].insert_one(card)
+        await publish_saved_product_card(self.db,owner="fixture-owner",key=card["_id"],
+                                         generation=card["generation"],now=NOW)
+        self.assertEqual(await publish_completed_stock(self.db,owner="fixture-owner",meta=meta(),
+                           pages=[[evidence()]],alias=alias,now=NOW),"updated")
+        self.assertEqual((await self.advice())["products"][0]["physical_stock_signal"],"observed_positive")
+        self.assertEqual((await self.advice(now=NOW+timedelta(minutes=11)))["products"][0]["physical_stock_signal"],"unknown")
+        # A replacement card generation cannot reuse stock bound to its predecessor.
+        card["generation"]="c"*32
+        card["generated_at"]=NOW+timedelta(minutes=1)
+        await self.db[JOBS].replace_one({"_id":card["_id"]},card)
+        await publish_saved_product_card(self.db,owner="fixture-owner",key=card["_id"],
+                                         generation=card["generation"],now=NOW+timedelta(minutes=1))
+        self.assertEqual((await self.advice(now=NOW+timedelta(minutes=1)))["products"][0]["physical_stock_signal"],"unknown")
