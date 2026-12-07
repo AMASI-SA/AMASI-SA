@@ -65,7 +65,7 @@ def project_saved_card(row, *, owner, key, generation, now):
     rows = cost.get("product_rows")
     if type(rows) is not list or len(rows) > MAX_ROWS:
         return None
-    products, seen = {}, set()
+    products, identities, seen = {}, {}, set()
     for product in rows:
         if type(product) is not dict:
             return None
@@ -74,6 +74,7 @@ def project_saved_card(row, *, owner, key, generation, now):
             continue
         if pid in seen:
             products.pop(pid, None)
+            identities.pop(pid, None)
             continue
         seen.add(pid)
         if (product.get("identity") != pid or product.get("catalog_product_found") is not True
@@ -90,7 +91,14 @@ def project_saved_card(row, *, owner, key, generation, now):
                 and sales is not None and expense is not None):
             margin = "positive" if sales > expense else "negative" if sales < expense else "break_even"
         products[pid] = {"reported_volume_observed": True, "reported_product_margin": margin}
-    return {"as_of": stamp, "generation": generation, "products": products}
+        mid = product["mezan_product_id"]
+        if len(mid) <= 200:
+            identities[pid] = mid
+    from collections import Counter
+    counts = Counter(identities.values())
+    identities = {pid: mid for pid, mid in identities.items() if counts[mid] == 1}
+    return {"as_of": stamp, "generation": generation, "products": products,
+            "identity_map": identities}
 
 
 async def publish_saved_product_card(db, *, owner, key, generation, now):
