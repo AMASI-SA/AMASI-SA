@@ -297,7 +297,20 @@ async def build_once(db):
                 "build_metrics": {"$literal": metrics},
                 "retired": {"$literal": {"generation": ready.get("generation"), "page_count": ready.get("page_count")}},
             }}, {"$unset": ["build_token", "staging", "staged_pages"]}])
-        return "updated" if changed.matched_count == 1 else "claim_lost"
+        if changed.matched_count == 1:
+            # Reuse completed in-memory pages only; never delay or fail native stock on optional advice.
+            if (os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED") == "1"
+                    and owner == os.environ.get("AMASI_WHATSAPP_COMMERCIAL_OWNER_ID")):
+                try:
+                    from .finance_projection import alias
+                    from order_engine.whatsapp_product_inventory_projection import publish_completed_stock
+                    await asyncio.wait_for(publish_completed_stock(
+                        db, owner=owner, meta=meta, pages=pages, alias=alias,
+                        now=datetime.now(timezone.utc)), timeout=1.5)
+                except Exception:
+                    pass
+            return "updated"
+        return "claim_lost"
     except Exception as exc:
         code = exc.detail.get("code") if isinstance(exc, HTTPException) and isinstance(exc.detail, dict) else None
         if not isinstance(code, str) or not re.fullmatch(r"finance_mcp_(?:inventory_[a-z_]+|resource_[a-z_]+|cpu_budget_exceeded|read_timeout|release_unverified)", code):
