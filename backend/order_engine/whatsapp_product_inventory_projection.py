@@ -24,7 +24,7 @@ def project_stock(identities, meta, pages, *, owner, alias, now):
     """Known physical evidence only; never infer zero from missing lots."""
     current = _stamp(now)
     if (current is None or type(meta) is not dict or type(pages) is not list
-            or type(identities) is not dict or not 1 <= len(identities) <= MAX_PRODUCTS
+            or type(identities) is not dict or len(identities) > MAX_PRODUCTS
             or any(type(pid) is not str or ID.fullmatch(pid) is None
                    or type(mid) is not str or not 1 <= len(mid) <= 200
                    for pid, mid in identities.items())
