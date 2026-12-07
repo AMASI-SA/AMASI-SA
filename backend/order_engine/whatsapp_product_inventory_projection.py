@@ -5,7 +5,7 @@ supplies its own pages, metadata and owner-scoped alias function after its
 publication fence succeeds. Join only a verified dashboard identity map.
 """
 import asyncio
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 if __package__:
@@ -128,3 +128,62 @@ async def publish_completed_stock(db, *, owner, meta, pages, alias, now, ages=No
              "inventory_generation": inventory_generation, "as_of": stamp,
              "products": signals, "age_by_product": age_by_id}}}, upsert=False)
     return "updated" if result.matched_count == 1 else "unchanged"
+
+
+def native_stock_identity_map(catalog_rows, items):
+    """Use exact unique parent IDs from the same native snapshot, including unsold stock."""
+    if type(catalog_rows) is not list or type(items) is not list or len(catalog_rows)>MAX_ROWS or len(items)>MAX_ROWS:
+        return {}
+    from collections import Counter
+    pairs=[]
+    for row in catalog_rows:
+        if type(row) is not dict:
+            return {}
+        mid=row.get("mezan_product_id")
+        sid=row.get("salla_product_id")
+        if type(sid) is int:
+            sid=str(sid)
+        if type(mid) is str and 1 <= len(mid) <= 200 and type(sid) is str and ID.fullmatch(sid):
+            pairs.append((sid,mid))
+    sids,mids=Counter(s for s,m in pairs),Counter(m for s,m in pairs)
+    present={r.get("product_id") for r in items if type(r) is dict and r.get("kind")=="product"
+             and type(r.get("product_id")) is str}
+    result={s:m for s,m in pairs if sids[s]==mids[m]==1 and m in present}
+    return result if len(result)<=MAX_PRODUCTS else {}
+
+
+async def publish_native_catalog_stock(db, *, owner, identities, meta, pages, alias, now, ages=None):
+    """Publish a separate stock-only observation; no dependence on a sales report."""
+    current=_stamp(now)
+    if current is None:
+        return "unavailable"
+    generation=meta.get("generation") if type(meta) is dict else None
+    if type(generation) is not str or len(generation)!=32 or any(c not in "0123456789abcdef" for c in generation):
+        return "unavailable"
+    signals=await asyncio.to_thread(project_stock,identities,meta,pages,owner=owner,alias=alias,now=current)
+    if signals is None:
+        # Do not replace independently verified history with an incomplete stock source.
+        return "unavailable"
+    age_rows={}
+    if type(ages) is dict:
+        for pid,mid in identities.items():
+            value=ages.get(mid)
+            if signals.get(pid)!="observed_positive" or type(value) is not dict:
+                continue
+            weighted=_number(value.get("weighted_age_days"))
+            oldest=value.get("oldest_available_lot_days")
+            if weighted is not None and type(oldest) is int and 0<=weighted<=oldest<=36500:
+                age_rows[pid]={"weighted_age_days":format(weighted,"f"),"oldest_available_lot_days":oldest}
+    stamp=_stamp(meta["observed_at"])
+    day=_closed_day(current)
+    expiry=datetime.combine(current.astimezone(RIYADH).date()+timedelta(days=1),
+                            datetime.min.time(),tzinfo=RIYADH).astimezone(timezone.utc)
+    observation={"inventory_generation":generation,"as_of":stamp,"products":signals,"age_by_product":age_rows}
+    newer={"$lt":[{"$ifNull":["$catalog_stock.as_of",datetime(1970,1,1,tzinfo=timezone.utc)]},stamp]}
+    await db[CACHE].update_one({"_id":_owner_key(owner,day)},[{"$set":{
+        "schema":{"$ifNull":["$schema",SCHEMA]},
+        "window_end_riyadh":{"$ifNull":["$window_end_riyadh",day]},
+        "expires_at":{"$ifNull":["$expires_at",expiry]},
+        "catalog_stock":{"$cond":[newer,{"$literal":observation},"$catalog_stock"]},
+    }}],upsert=True)
+    return "published_or_unchanged"
