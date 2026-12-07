@@ -122,7 +122,8 @@ async def publish_completed_facts(collection, **inputs):
         {"dashboard_7": {"$ifNull": ["$dashboard_7", None]},
          "dashboard_30": {"$ifNull": ["$dashboard_30", None]},
          "dashboard_90": {"$ifNull": ["$dashboard_90", None]},
-         "dashboard_stock": {"$ifNull": ["$dashboard_stock", None]}}, {"$cond": [
+         "dashboard_stock": {"$ifNull": ["$dashboard_stock", None]},
+         "catalog_stock": {"$ifNull": ["$catalog_stock", None]}}, {"$cond": [
         newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
     ]}]}
     await collection.update_one({"_id": doc["_id"]}, [
@@ -235,6 +236,19 @@ def _dashboard_stock_signal(row, pid, now):
     return value if value in ("observed_positive", "observed_zero", "unknown") else None
 
 
+def _catalog_stock_evidence(observation, pid, now):
+    if type(observation) is not dict or not _revision(observation.get("inventory_generation")):
+        return None
+    stamp = _db_stamp(observation.get("as_of"))
+    if (stamp is None or not timedelta(0) <= now-stamp <= timedelta(minutes=10)
+            or type(observation.get("products")) is not dict):
+        return None
+    state = observation["products"].get(pid)
+    if state not in ("observed_positive", "observed_zero", "unknown"):
+        return None
+    return state
+
+
 async def read_product_advisory(collection, *, owner_id, product_ids, now):
     """One indexed lookup of selected product keys; no raw document returned."""
     current = _stamp(now)
@@ -256,6 +270,9 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                        "dashboard_stock.inventory_generation": 1})
     projection.update({"dashboard_stock.products." + pid: 1 for pid in product_ids})
     projection.update({"dashboard_stock.age_by_product." + pid: 1 for pid in product_ids})
+    projection.update({"catalog_stock.as_of": 1, "catalog_stock.inventory_generation": 1})
+    projection.update({"catalog_stock.products." + pid: 1 for pid in product_ids})
+    projection.update({"catalog_stock.age_by_product." + pid: 1 for pid in product_ids})
     row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
     if (type(row) is not dict or row.get("schema") != SCHEMA
             or row.get("window_end_riyadh") != day):
@@ -300,6 +317,27 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
                         if weighted is not None and type(oldest) is int and 0 <= weighted <= oldest <= 36500:
                             value["observed_stock_age_days"] = int(weighted)
                             value["stock_age_basis"] = "original_posted_intake_weighted_available_units"
+        catalog = row.get("catalog_stock")
+        if catalog is not None:
+            state = _catalog_stock_evidence(catalog, pid, current)
+            if state is not None:
+                if value is None:
+                    value = {"product_id": pid, "sales_history_basis": "native_inventory_only_not_sales",
+                             "observed_sales_windows": {str(days): "unknown" for days in WINDOWS},
+                             "recent_sales_rate": "unknown", "physical_stock_signal": "unknown",
+                             "saleability_verified": False, "profit_verified": False, "can_commit_offer": False}
+                value["physical_stock_signal"] = state
+                value["physical_stock_basis"] = "native_catalog_inventory_observation_not_saleability"
+                value.pop("observed_stock_age_days", None)
+                value.pop("stock_age_basis", None)
+                ages = catalog.get("age_by_product")
+                age = ages.get(pid) if type(ages) is dict else None
+                if state == "observed_positive" and type(age) is dict:
+                    weighted = _number(age.get("weighted_age_days"))
+                    oldest = age.get("oldest_available_lot_days")
+                    if weighted is not None and type(oldest) is int and 0 <= weighted <= oldest <= 36500:
+                        value["observed_stock_age_days"] = int(weighted)
+                        value["stock_age_basis"] = "original_posted_intake_weighted_available_units"
         if value is not None:
             result.append(value)
     return {"status": "advisory_only" if result else "unavailable", "products": result}
