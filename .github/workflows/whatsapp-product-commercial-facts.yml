@@ -4,6 +4,8 @@ on:
     paths:
       - 'backend/order_engine/whatsapp_product_commercial_facts.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_facts.py'
+      - 'backend/order_engine/whatsapp_product_commercial_cache.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_cache.py'
       - '.github/workflows/whatsapp-product-commercial-facts.yml'
 permissions:
   contents: read
@@ -19,4 +21,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s order_engine -p test_whatsapp_product_commercial_facts.py -v
+      - run: python -m unittest discover -s order_engine -p 'test_whatsapp_product_commercial_*.py' -v
