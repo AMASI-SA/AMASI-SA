@@ -12,6 +12,11 @@ on:
       - 'backend/order_engine/whatsapp_product_dashboard_projection.py'
       - 'backend/order_engine/test_whatsapp_product_commercial_dashboard.py'
       - 'backend/demand_read_jobs.py'
+      - 'backend/mezan_mcp/inventory_read.py'
+      - 'backend/order_engine/whatsapp_product_inventory_projection.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_inventory.py'
+      - 'backend/order_engine/whatsapp_sales_outcomes.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_outcomes.py'
       - '.github/workflows/whatsapp-product-commercial-facts.yml'
 permissions:
   contents: read
