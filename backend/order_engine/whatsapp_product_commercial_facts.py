@@ -110,9 +110,10 @@ def _stock(source, now, identities):
             continue
         seen[identity] = pid
         q, physical = _number(row.get("available")), _number(row.get("physical"))
-        if (q is None or physical is None or q > physical or row.get("unit") != "piece"
-                or type(row.get("availability_issues")) is not list or row["availability_issues"]
-                or _number(row.get("reserved")) is None or _number(row.get("held")) is None):
+        reserved, held = _number(row.get("reserved")), _number(row.get("held"))
+        if (any(x is None for x in (q, physical, reserved, held))
+                or q + reserved + held != physical or row.get("unit") != "piece"
+                or type(row.get("availability_issues")) is not list or row["availability_issues"]):
             invalid.add(pid)
             continue
         totals[pid] = totals.get(pid, Decimal(0)) + q
