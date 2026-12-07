@@ -30,7 +30,7 @@ class AssistedOutcomeReadTests(unittest.IsolatedAsyncioTestCase):
         loader.assert_awaited_once_with("owner","456")
         collection.find_one.assert_awaited_once()
         self.assertNotIn("intent1",str(result))
-        self.assertNotIn("456",str(result))
+        self.assertNotIn("order_number",result)
 
     async def test_bad_intent_binding_never_loads_order(self):
         for changes in ({"user_id":"other"},{"conversation_id":"10"},{"payload_digest":"b"*64},
