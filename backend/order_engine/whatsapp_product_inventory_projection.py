@@ -75,7 +75,7 @@ def project_stock(identities, meta, pages, *, owner, alias, now):
     return unknown
 
 
-async def publish_completed_stock(db, *, owner, meta, pages, alias, now):
+async def publish_completed_stock(db, *, owner, meta, pages, alias, now, ages=None):
     """Derived cache update only, fenced to the exact dashboard generation."""
     current = _stamp(now)
     if current is None:
@@ -103,6 +103,17 @@ async def publish_completed_stock(db, *, owner, meta, pages, alias, now):
                                       owner=owner, alias=alias, now=current)
     if signals is None:
         return "unavailable"
+    age_by_id = {}
+    if type(ages) is dict:
+        for pid, mid in obs["identity_map"].items():
+            value = ages.get(mid)
+            if signals.get(pid) != "observed_positive" or type(value) is not dict:
+                continue
+            weighted = _number(value.get("weighted_age_days"))
+            oldest = value.get("oldest_available_lot_days")
+            if weighted is not None and type(oldest) is int and 0 <= weighted <= oldest <= 36500:
+                age_by_id[pid] = {"weighted_age_days": format(weighted, "f"),
+                                  "oldest_available_lot_days": oldest}
     stamp = _stamp(meta["observed_at"])
     inventory_generation = meta.get("generation")
     if (type(inventory_generation) is not str or len(inventory_generation) != 32
@@ -115,5 +126,5 @@ async def publish_completed_stock(db, *, owner, meta, pages, alias, now):
                  {"dashboard_stock.as_of": {"$lt": stamp}}]},
         {"$set": {"dashboard_stock": {"dashboard_generation": generation,
              "inventory_generation": inventory_generation, "as_of": stamp,
-             "products": signals}}}, upsert=False)
+             "products": signals, "age_by_product": age_by_id}}}, upsert=False)
     return "updated" if result.matched_count == 1 else "unchanged"
