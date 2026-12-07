@@ -128,3 +128,24 @@ class RealMongoCacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(saved["expires_at"],(start+timedelta(days=90)).replace(
                          tzinfo=None,microsecond=(start.microsecond//1000)*1000))
         self.assertFalse(saved["retained_outcome_verified"])
+
+    async def test_native_catalog_stock_survives_history_and_clears_with_new_empty_scope(self):
+        if __package__:
+            from .whatsapp_product_inventory_projection import publish_native_catalog_stock
+        else:
+            from whatsapp_product_inventory_projection import publish_native_catalog_stock
+        result=await publish_native_catalog_stock(self.db,owner="fixture-owner",identities={"123":"m1"},
+            meta=meta(),pages=[[evidence()]],alias=alias,now=NOW)
+        self.assertEqual(result,"published_or_unchanged")
+        first=(await self.advice())["products"][0]
+        self.assertEqual(first["sales_history_basis"],"native_inventory_only_not_sales")
+        await publish_completed_facts(self.collection,**inputs())
+        merged=(await self.advice())["products"][0]
+        self.assertEqual(merged["physical_stock_basis"],"native_catalog_inventory_observation_not_saleability")
+        self.assertEqual(merged["recent_sales_rate"],"higher_recent_rate")
+        newer=NOW+timedelta(minutes=1)
+        md=meta(observed_at=newer.isoformat(),generation="c"*32)
+        await publish_native_catalog_stock(self.db,owner="fixture-owner",identities={},
+                    meta=md,pages=[[evidence()]],alias=alias,now=newer)
+        raw=await self.collection.find_one({"_id":_owner_key("fixture-owner",_closed_day(NOW))})
+        self.assertEqual(raw["catalog_stock"]["products"],{})
