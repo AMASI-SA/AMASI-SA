@@ -870,7 +870,8 @@ def make_assisted_salla_order_router(
             except OrderNotFoundError as exc:
                 raise LookupError("mezan_order_not_synced") from exc
 
-        return await resolve_synced_checkout(
+        observation_started = datetime.now(timezone.utc)
+        result = await resolve_synced_checkout(
             db,
             owner_id=owner_id,
             intent_id=action.intent_id,
@@ -883,6 +884,17 @@ def make_assisted_salla_order_router(
             load_order=read_existing_mezan_order,
             allowed_hosts=allowed_hosts,
         )
+        # Optional private commercial observation only after native readback.
+        # No second order/provider read; never alter checkout response.
+        if os.environ.get("AMASI_WHATSAPP_OUTCOME_OBSERVATION_ENABLED") == "1":
+            try:
+                from order_engine.whatsapp_payment_observation_journal import capture_verified_checkout
+                await capture_verified_checkout(
+                    db, owner=owner_id, intent_id=action.intent_id, result=result,
+                    observed_at=observation_started, checkout_secret=secret)
+            except Exception:
+                pass
+        return result
 
     @router.post("/signed-action")
     async def signed_action(request: Request) -> dict:
