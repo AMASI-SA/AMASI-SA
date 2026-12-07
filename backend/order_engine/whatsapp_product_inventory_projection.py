@@ -136,6 +136,7 @@ def native_stock_identity_map(catalog_rows, items):
         return {}
     from collections import Counter
     pairs=[]
+    sids,mids=Counter(),Counter()
     for row in catalog_rows:
         if type(row) is not dict:
             return {}
@@ -143,9 +144,14 @@ def native_stock_identity_map(catalog_rows, items):
         sid=row.get("salla_product_id")
         if type(sid) is int:
             sid=str(sid)
-        if type(mid) is str and 1 <= len(mid) <= 200 and type(sid) is str and ID.fullmatch(sid):
+        valid_mid=type(mid) is str and 1 <= len(mid) <= 200
+        valid_sid=type(sid) is str and ID.fullmatch(sid) is not None
+        if valid_mid:
+            mids[mid]+=1
+        if valid_sid:
+            sids[sid]+=1
+        if valid_mid and valid_sid:
             pairs.append((sid,mid))
-    sids,mids=Counter(s for s,m in pairs),Counter(m for s,m in pairs)
     present={r.get("product_id") for r in items if type(r) is dict and r.get("kind")=="product"
              and type(r.get("product_id")) is str}
     result={s:m for s,m in pairs if sids[s]==mids[m]==1 and m in present}
