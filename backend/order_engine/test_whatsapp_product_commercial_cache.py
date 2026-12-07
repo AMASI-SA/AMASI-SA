@@ -4,12 +4,12 @@ from datetime import timedelta
 if __package__:
     from .test_whatsapp_product_commercial_facts import NOW, IDS, report, inventory
     from .whatsapp_product_commercial_cache import (
-        prepare_document, publish_completed_facts, read_product_advisory,
+        prepare_document, publish_completed_facts, read_product_advisory, refresh_stock_observation,
     )
 else:
     from test_whatsapp_product_commercial_facts import NOW, IDS, report, inventory
     from whatsapp_product_commercial_cache import (
-        prepare_document, publish_completed_facts, read_product_advisory,
+        prepare_document, publish_completed_facts, read_product_advisory, refresh_stock_observation,
     )
 
 
@@ -36,6 +36,8 @@ class Collection:
 
     async def update_one(self, query, pipeline, *, upsert):
         self.writes.append((query, pipeline, upsert))
+        from types import SimpleNamespace
+        return SimpleNamespace(matched_count=1)
 
 
 class CacheTests(unittest.IsolatedAsyncioTestCase):
@@ -108,7 +110,10 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(upsert)
         condition, replacement, original = pipeline[0]["$replaceWith"]["$cond"]
         self.assertEqual(condition["$lt"][1], NOW)
-        self.assertEqual(replacement["$literal"]["_id"], query["_id"])
+        self.assertEqual(replacement["$mergeObjects"][0]["$literal"]["_id"], query["_id"])
+        preserve = replacement["$mergeObjects"][1]["$cond"]
+        self.assertIn("$and", preserve[0])
+        self.assertEqual(preserve[1]["stock"], "$stock")
         self.assertEqual(original, "$$ROOT")
 
     async def test_corrupt_cache_and_inconsistent_windows(self):
@@ -126,3 +131,31 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
         result = await read_product_advisory(collection, owner_id="fixture-owner",
                                              product_ids=["123"], now=NOW)
         self.assertEqual(result["status"], "unavailable")
+
+    async def test_independent_stock_refresh_is_scope_bound_and_no_upsert(self):
+        collection = Collection()
+        stamp = NOW + timedelta(minutes=5)
+        source = dict(inventory(), observed_at=stamp.isoformat())
+        result = await refresh_stock_observation(collection, owner_id="fixture-owner",
+                                                  identities=IDS, inventory=source, now=stamp)
+        self.assertEqual(result, "updated")
+        query, update, upsert = collection.writes[0]
+        self.assertFalse(upsert)
+        self.assertEqual(query["scope_digest"], prepare_document(**inputs())["scope_digest"])
+        self.assertEqual(query["$or"][1]["inventory_as_of"]["$lt"], stamp)
+        self.assertEqual(update["$set"]["stock"]["123"]["available_pieces_observed"], "8")
+        self.assertIsNone(update["$set"]["stock"]["456"])
+        self.assertNotIn("products", update["$set"])
+
+    async def test_unusable_new_stock_does_not_create_false_availability(self):
+        collection = Collection()
+        source = dict(inventory(), warnings=["unresolved"])
+        await refresh_stock_observation(collection, owner_id="fixture-owner",
+                                        identities=IDS, inventory=source, now=NOW)
+        self.assertIsNone(collection.writes[0][1]["$set"]["stock"]["123"])
+        collection.writes.clear()
+        result = await refresh_stock_observation(collection, owner_id="fixture-owner",
+                                                  identities=IDS, inventory=inventory(),
+                                                  now=NOW+timedelta(minutes=16))
+        self.assertEqual(result, "unavailable")
+        self.assertEqual(collection.writes, [])
