@@ -86,7 +86,7 @@ async def _fresh_salla_source(dto) -> bool:
 
 
 COMMERCIAL_COLLECTION = "wa_commercial_summary_v1"
-OPTIONAL_SALES_SCOPES = ("COMMERCIAL", "OFFER_ECONOMICS")
+OPTIONAL_SALES_SCOPES = ("COMMERCIAL", "OFFER_ECONOMICS", "PRODUCT_COMMERCIAL")
 
 
 def _mount_optional_sales_reads(api_router, db):
@@ -94,7 +94,7 @@ def _mount_optional_sales_reads(api_router, db):
 
     Separate keys for tracking, commercial aggregates and cart economics.
     No new order, payment, dashboard refresh or customer identity authority.
-    The two optional routes can be enabled without legacy Chatwoot credentials.
+    The optional routes can be enabled without legacy Chatwoot credentials.
     """
     modes = {name: os.environ.get("AMASI_WHATSAPP_" + name + "_ENABLED", "0")
              for name in OPTIONAL_SALES_SCOPES}
@@ -152,6 +152,14 @@ def _mount_optional_sales_reads(api_router, db):
                 client[db_name][COMMERCIAL_COLLECTION].create_index("expires_at", expireAfterSeconds=0)
             service = CommercialReadService(db[COMMERCIAL_COLLECTION], **common)
             api_router.include_router(make_commercial_router(service))
+        elif name == "PRODUCT_COMMERCIAL":
+            from .whatsapp_product_commercial_cache import COLLECTION as PRODUCT_COLLECTION
+            from .whatsapp_product_commercial_service import ProductCommercialReadService, make_product_commercial_router
+            with MongoClient(mongo_url, serverSelectionTimeoutMS=1500,
+                             socketTimeoutMS=1500) as client:
+                client[db_name][PRODUCT_COLLECTION].create_index("expires_at", expireAfterSeconds=0)
+            service = ProductCommercialReadService(db[PRODUCT_COLLECTION], **common)
+            api_router.include_router(make_product_commercial_router(service))
         else:
             from .whatsapp_offer_economics_service import OfferEconomicsService, make_offer_economics_router
             # Owner-approved standard Saudi VAT. Unknown payment rails and
