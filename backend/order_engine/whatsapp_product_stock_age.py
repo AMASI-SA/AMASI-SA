@@ -78,3 +78,59 @@ def summarize_lot_age(lots, receipts, *, now, coverage_verified):
             "oldest_available_lot_days": oldest,
             "inventory_age_verified": True,
             "saleability_verified": False, "can_commit_offer": False}
+
+
+def original_posted_at(item, witnesses, *, now):
+    """Only direct posted purchase/preparation intake, not an opening adoption.
+
+    Called after native receipt eligibility. Never use location placement,
+    adjustment, opening balance, or current modified time as intake age.
+    """
+    if (type(item) is not dict or type(witnesses) is not list or len(witnesses) != 1
+            or type(witnesses[0]) is not dict):
+        return None
+    receipt = witnesses[0]
+    source = receipt.get("source_type")
+    if (source not in ("purchase_invoice", "stock_preparation_order")
+            or receipt.get("status") != "posted"
+            or not item.get("receipt_id") or item["receipt_id"] != receipt.get("id")
+            or any(not receipt.get(k) or receipt.get(k) != item.get(k)
+                   for k in ("source_type", "source_id", "source_line_id"))):
+        return None
+    stamp, current = _stamp(receipt.get("posted_at")), _stamp(now)
+    if stamp is None or current is None or stamp > current:
+        return None
+    return stamp.isoformat()
+
+
+def summarize_native_ages(items, *, now, warnings):
+    """Reduce optional private intake stamps after native reservation processing."""
+    current = _stamp(now)
+    if current is None or warnings or type(items) is not list or len(items) > MAX_ROWS:
+        return {}
+    totals, invalid = {}, set()
+    for row in items:
+        if type(row) is not dict:
+            return {}
+        if row.get("kind") != "product":
+            continue
+        pid = row.get("product_id")
+        if type(pid) is not str or not pid:
+            return {}
+        available = _number(row.get("available"))
+        if (row.get("unit") != "piece" or available is None
+                or type(row.get("availability_issues")) is not list or row["availability_issues"]):
+            invalid.add(pid)
+            continue
+        if not available:
+            continue
+        stamp = _stamp(row.get("_commercial_original_posted_at"))
+        if stamp is None or stamp > current:
+            invalid.add(pid)
+            continue
+        age = (current-stamp).days
+        total, weighted, oldest = totals.get(pid, (Decimal(0), Decimal(0), 0))
+        totals[pid] = (total+available, weighted+available*age, max(oldest,age))
+    return {pid: {"weighted_age_days": str((weighted/total).quantize(Decimal("0.01"))),
+                  "oldest_available_lot_days": oldest}
+            for pid,(total,weighted,oldest) in totals.items() if pid not in invalid and total > 0}
