@@ -196,6 +196,8 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             record['available']=0.0 if row['blocked'] else float(row['quantity']-row['reserved'])
     output = {'schema_version':1,'source':'warehouse_locations','read_only':True,'observed_at':observed_at or now(),'items':result,'warnings':list(dict.fromkeys(warnings))}
     if include_commercial_age:
+        from order_engine.whatsapp_product_inventory_projection import native_stock_identity_map
+        output["_commercial_stock_identity_map"] = native_stock_identity_map(data["mezan_products_v2"], result)
         output['_commercial_age_by_product'] = summarize_native_ages(result, now=observed_at, warnings=warnings)
         for record in result:
             record.pop('_commercial_original_posted_at', None)
