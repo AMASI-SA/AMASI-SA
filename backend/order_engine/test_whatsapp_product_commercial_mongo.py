@@ -149,3 +149,29 @@ class RealMongoCacheTests(unittest.IsolatedAsyncioTestCase):
                     meta=md,pages=[[evidence()]],alias=alias,now=newer)
         raw=await self.collection.find_one({"_id":_owner_key("fixture-owner",_closed_day(NOW))})
         self.assertEqual(raw["catalog_stock"]["products"],{})
+
+    async def test_payment_observation_report_owner_scope_real_index(self):
+        if __package__:
+            from .whatsapp_payment_observation_journal import install_observation_indexes, save_observation, COLLECTION
+            from .whatsapp_payment_observation_report import install_report_index, read_observation_report
+            from .test_whatsapp_product_commercial_payment_journal import observation, result, SECRET
+        else:
+            from whatsapp_payment_observation_journal import install_observation_indexes, save_observation, COLLECTION
+            from whatsapp_payment_observation_report import install_report_index, read_observation_report
+            from test_whatsapp_product_commercial_payment_journal import observation, result, SECRET
+        from datetime import datetime, timezone
+        current=datetime.now(timezone.utc)
+        c=self.db[COLLECTION]
+        await install_observation_indexes(c)
+        await install_report_index(c)
+        first=current-timedelta(hours=1)
+        for data in (observation(observed_at=first),
+                     observation(observed_at=first,intent_id="other",result=result(salla_order_id=999,payment_state="partial")),
+                     observation(observed_at=first,owner="another-owner")):
+            self.assertEqual(await save_observation(c,data),"recorded")
+        report=await read_observation_report(self.db,secret=SECRET,owner="fixture-owner",days=7,now=current)
+        self.assertEqual(report["observed_created_orders"],2)
+        self.assertEqual(report["payment_states"],{"paid":1,"partial":1,"pending":0})
+        self.assertIsNone(report["conversion_percent"])
+        other=await read_observation_report(self.db,secret=SECRET,owner="another-owner",days=7,now=current)
+        self.assertEqual(other["observed_created_orders"],1)
