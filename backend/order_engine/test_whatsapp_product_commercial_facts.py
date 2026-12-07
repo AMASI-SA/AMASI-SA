@@ -84,7 +84,7 @@ class ProductFactsTests(unittest.TestCase):
         stock = inventory()
         stock["items"].append(dict(stock["items"][0]))
         self.assertIsNone(build(stock=stock)["123"]["inventory"])
-        self.assertEqual(build(stock=inventory(available=0))["123"]["inventory"]["available_pieces_observed"], "0")
+        self.assertEqual(build(stock=inventory(available=0, reserved=10))["123"]["inventory"]["available_pieces_observed"], "0")
 
     def test_malformed_and_pathological_numeric_inputs(self):
         for value in (True, "NaN", "-1", "1e-100000000", "Infinity"):
