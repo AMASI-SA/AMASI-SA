@@ -300,7 +300,7 @@ async def build_once(db):
         if changed.matched_count == 1:
             # Reuse completed in-memory pages only; never delay or fail native stock on optional advice.
             if (os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_ENABLED") == "1"
-                    and owner == os.environ.get("AMASI_WHATSAPP_COMMERCIAL_OWNER_ID")):
+                    and owner == os.environ.get("AMASI_WHATSAPP_PRODUCT_COMMERCIAL_OWNER_ID")):
                 try:
                     from .finance_projection import alias
                     from order_engine.whatsapp_product_inventory_projection import publish_completed_stock
