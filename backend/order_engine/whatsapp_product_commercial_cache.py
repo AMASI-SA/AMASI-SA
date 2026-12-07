@@ -1,0 +1,173 @@
+"""Private derived product-facts cache; explicit host adapter, no scheduler.
+
+The caller must bind three completed native reports to one verified cohort
+and source revision before publication. This is not a coverage verifier.
+One atomic owner/day document; one indexed projected read for <=5 products.
+No customer data, pricing authority, raw report reads or fallback computation.
+"""
+from datetime import datetime, timedelta, timezone
+import hashlib
+import re
+
+if __package__:
+    from .whatsapp_product_commercial_facts import (
+        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, build_product_facts,
+    )
+else:
+    from whatsapp_product_commercial_facts import (
+        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, build_product_facts,
+    )
+
+COLLECTION = "wa_product_commercial_facts_v1"
+SCHEMA = "whatsapp_product_commercial_cache_v1"
+REVISION = re.compile(r"[a-zA-Z0-9_-]{1,128}\Z", re.ASCII)
+MAX_READ = 5
+
+
+def _owner_key(owner_id, day):
+    if type(owner_id) is not str or not 1 <= len(owner_id) <= 200:
+        raise ValueError("invalid_product_cache_owner")
+    return hashlib.sha256((SCHEMA + "\n" + owner_id + "\n" + day).encode()).hexdigest()
+
+
+def _closed_day(now):
+    return (now.astimezone(RIYADH).date() - timedelta(days=1)).isoformat()
+
+
+def _revision(value):
+    return type(value) is str and REVISION.fullmatch(value) is not None
+
+
+def _db_stamp(value):
+    # Only used on BSON timestamps in a trusted database response.
+    if isinstance(value, datetime) and value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return _stamp(value)
+
+
+def prepare_document(*, owner_id, identities, reports, inventory, now,
+                     history_revision, cohort_revision, history_as_of):
+    """Prepare the full reviewed product scope once, not a chat-triggered subset.
+
+    Revisions describe the report observation/cohort, not a ledger revision.
+    Every input report must attest the same revisions and exact coverage.
+    A new authoritative generation may contain unknown facts; don't fill them
+    with older numbers. The inventory observation can expire independently.
+    """
+    current, source = _stamp(now), _stamp(history_as_of)
+    if (current is None or source is None or source > current
+            or not _revision(history_revision) or not _revision(cohort_revision)
+            or source.astimezone(RIYADH).date() != current.astimezone(RIYADH).date()
+            or type(reports) is not dict or set(reports) != set(WINDOWS)):
+        raise ValueError("invalid_product_cache_provenance")
+    for report in reports.values():
+        if (type(report) is not dict or report.get("coverage_verified") is not True
+                or report.get("source_revision") != history_revision
+                or report.get("cohort_revision") != cohort_revision):
+            raise ValueError("unverified_product_history_cohort")
+    rows = build_product_facts(identities=identities, reports=reports,
+                               inventory=inventory, now=current)
+    day = _closed_day(current)
+    # Expire immediately at next Riyadh midnight, not relative to request time.
+    expiry = datetime.combine(current.astimezone(RIYADH).date() + timedelta(days=1),
+                              datetime.min.time(), tzinfo=RIYADH).astimezone(timezone.utc)
+    return {"_id": _owner_key(owner_id, day), "schema": SCHEMA,
+            "window_end_riyadh": day, "history_revision": history_revision,
+            "cohort_revision": cohort_revision, "history_as_of": source,
+            "expires_at": expiry, "products": rows}
+
+
+async def publish_completed_facts(collection, **inputs):
+    """Use only the derived collection. A single atomic replacement pipeline.
+
+    No upsert from a customer or model; only a trusted completed producer may
+    invoke this adapter. Older/equal history times cannot replace newer facts.
+    Require a TTL index on expires_at at deployment; reads also enforce expiry.
+    """
+    doc = prepare_document(**inputs)
+    newer = {"$lt": [{"$ifNull": ["$history_as_of",
+                                 datetime(1970, 1, 1, tzinfo=timezone.utc)]},
+                     doc["history_as_of"]]}
+    await collection.update_one({"_id": doc["_id"]}, [
+        {"$replaceWith": {"$cond": [newer, {"$literal": doc}, "$$ROOT"]}},
+    ], upsert=True)
+    return "published_or_unchanged"
+
+
+def _project_row(row, *, pid, day, now):
+    """Validate even cached values; never forward arbitrary stored fields."""
+    if (type(row) is not dict or row.get("schema") != "whatsapp_product_commercial_facts_v1"
+            or row.get("internal_only") is not True or row.get("product_id") != pid
+            or row.get("window_end_riyadh") != day or row.get("can_commit_offer") is not False
+            or row.get("sales_basis") != "native_selected_status_not_net_paid_sales"):
+        return None
+    windows = row.get("sales_windows")
+    if type(windows) is not dict or set(windows) != {str(x) for x in WINDOWS}:
+        return None
+    volumes = {}
+    for days in WINDOWS:
+        value = windows[str(days)]
+        if value is None:
+            volumes[str(days)] = None
+            continue
+        if type(value) is not dict:
+            return None
+        units = _number(value.get("reported_units"))
+        if units is None or units <= 0:
+            return None
+        volumes[str(days)] = format(units, "f")
+    known = [_number(x) for x in volumes.values() if x is not None]
+    if any(a > b for a, b in zip(known, known[1:])):
+        return None
+    stock = row.get("inventory")
+    stock_signal = "unknown"
+    if type(stock) is dict and stock.get("basis") == "all_observed_variants_not_saleability_proof":
+        stamp = _stamp(stock.get("source_as_of"))
+        quantity = _number(stock.get("available_pieces_observed"))
+        if stamp is not None and timedelta(0) <= now - stamp <= timedelta(minutes=15) and quantity is not None:
+            stock_signal = "observed_positive" if quantity > 0 else "observed_zero"
+    # No numeric stock or cost/margin amounts in the dialogue advisory.
+    # Sales volume comparison is also qualitative; not a demand forecast.
+    recent, month = volumes["7"], volumes["30"]
+    trend = "unknown"
+    if recent is not None and month is not None:
+        recent, month = _number(recent), _number(month)
+        previous = month - recent
+        trend = ("higher_recent_rate" if recent * 23 > previous * 7 else
+                 "lower_recent_rate" if recent * 23 < previous * 7 else "similar_rate")
+    return {"product_id": pid, "sales_history_basis": "selected_status_not_paid_net",
+            "observed_sales_windows": {k: "observed" if v is not None else "unknown"
+                                       for k, v in volumes.items()},
+            "recent_sales_rate": trend, "physical_stock_signal": stock_signal,
+            "saleability_verified": False, "profit_verified": False,
+            "can_commit_offer": False}
+
+
+async def read_product_advisory(collection, *, owner_id, product_ids, now):
+    """One indexed lookup of selected product keys; no raw document returned."""
+    current = _stamp(now)
+    if (current is None or type(product_ids) not in (list, tuple)
+            or not 1 <= len(product_ids) <= MAX_READ
+            or any(type(pid) is not str or ID.fullmatch(pid) is None for pid in product_ids)
+            or len(set(product_ids)) != len(product_ids)):
+        raise ValueError("invalid_product_cache_read")
+    day = _closed_day(current)
+    projection = {key: 1 for key in ("schema", "window_end_riyadh", "history_revision",
+                                     "cohort_revision", "history_as_of", "expires_at")}
+    projection.update({"products." + pid: 1 for pid in product_ids})
+    row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
+    if (type(row) is not dict or row.get("schema") != SCHEMA
+            or row.get("window_end_riyadh") != day
+            or not _revision(row.get("history_revision")) or not _revision(row.get("cohort_revision"))):
+        return {"status": "unavailable", "products": []}
+    source, expiry = _db_stamp(row.get("history_as_of")), _db_stamp(row.get("expires_at"))
+    if (source is None or expiry is None or source > current or expiry <= current
+            or source.astimezone(RIYADH).date() != current.astimezone(RIYADH).date()
+            or type(row.get("products")) is not dict):
+        return {"status": "unavailable", "products": []}
+    result = []
+    for pid in product_ids:
+        value = _project_row(row["products"].get(pid), pid=pid, day=day, now=current)
+        if value is not None:
+            result.append(value)
+    return {"status": "advisory_only" if result else "unavailable", "products": result}
