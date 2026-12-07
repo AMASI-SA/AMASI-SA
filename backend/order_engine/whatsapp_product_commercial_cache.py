@@ -7,15 +7,16 @@ No customer data, pricing authority, raw report reads or fallback computation.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
+import json
 import re
 
 if __package__:
     from .whatsapp_product_commercial_facts import (
-        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, build_product_facts,
+        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, _stock, build_product_facts,
     )
 else:
     from whatsapp_product_commercial_facts import (
-        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, build_product_facts,
+        ID, MAX_PRODUCTS, RIYADH, WINDOWS, _number, _stamp, _stock, build_product_facts,
     )
 
 COLLECTION = "wa_product_commercial_facts_v1"
@@ -32,6 +33,26 @@ def _owner_key(owner_id, day):
 
 def _closed_day(now):
     return (now.astimezone(RIYADH).date() - timedelta(days=1)).isoformat()
+
+
+def _scope_digest(identities):
+    if (type(identities) is not dict or not 1 <= len(identities) <= MAX_PRODUCTS
+            or any(type(pid) is not str or ID.fullmatch(pid) is None
+                   or type(mid) is not str or not 1 <= len(mid) <= 200
+                   for pid, mid in identities.items())
+            or len(set(identities.values())) != len(identities)):
+        raise ValueError("invalid_product_cache_scope")
+    return hashlib.sha256(json.dumps(identities, sort_keys=True, ensure_ascii=True,
+                                    separators=(",", ":")).encode()).hexdigest()
+
+
+def _inventory_time(inventory, current):
+    if (type(inventory) is not dict or inventory.get("schema_version") != 1
+            or inventory.get("source") != "warehouse_locations"
+            or inventory.get("read_only") is not True):
+        return None
+    stamp = _stamp(inventory.get("observed_at"))
+    return stamp if stamp is not None and timedelta(0) <= current-stamp <= timedelta(minutes=15) else None
 
 
 def _revision(value):
@@ -65,8 +86,11 @@ def prepare_document(*, owner_id, identities, reports, inventory, now,
                 or report.get("source_revision") != history_revision
                 or report.get("cohort_revision") != cohort_revision):
             raise ValueError("unverified_product_history_cohort")
+    scope = _scope_digest(identities)
     rows = build_product_facts(identities=identities, reports=reports,
                                inventory=inventory, now=current)
+    inventory_time = _inventory_time(inventory, current)
+    stock = {pid: row.pop("inventory") for pid, row in rows.items()}
     day = _closed_day(current)
     # Expire immediately at next Riyadh midnight, not relative to request time.
     expiry = datetime.combine(current.astimezone(RIYADH).date() + timedelta(days=1),
@@ -74,7 +98,8 @@ def prepare_document(*, owner_id, identities, reports, inventory, now,
     return {"_id": _owner_key(owner_id, day), "schema": SCHEMA,
             "window_end_riyadh": day, "history_revision": history_revision,
             "cohort_revision": cohort_revision, "history_as_of": source,
-            "expires_at": expiry, "products": rows}
+            "expires_at": expiry, "scope_digest": scope,
+            "inventory_as_of": inventory_time, "stock": stock, "products": rows}
 
 
 async def publish_completed_facts(collection, **inputs):
@@ -88,13 +113,45 @@ async def publish_completed_facts(collection, **inputs):
     newer = {"$lt": [{"$ifNull": ["$history_as_of",
                                  datetime(1970, 1, 1, tzinfo=timezone.utc)]},
                      doc["history_as_of"]]}
+    # Preserve a more recent stock observation only for the exact same scope.
+    same_scope = {"$eq": ["$scope_digest", doc["scope_digest"]]}
+    newer_stock = {"$and": [same_scope, {"$gt": [
+        {"$ifNull": ["$inventory_as_of", datetime(1970, 1, 1, tzinfo=timezone.utc)]},
+        doc["inventory_as_of"] or datetime(1970, 1, 1, tzinfo=timezone.utc)]}]}
+    replacement = {"$mergeObjects": [{"$literal": doc}, {"$cond": [
+        newer_stock, {"stock": "$stock", "inventory_as_of": "$inventory_as_of"}, {}
+    ]}]}
     await collection.update_one({"_id": doc["_id"]}, [
-        {"$replaceWith": {"$cond": [newer, {"$literal": doc}, "$$ROOT"]}},
+        {"$replaceWith": {"$cond": [newer, replacement, "$ROOT"]}},
     ], upsert=True)
     return "published_or_unchanged"
 
 
-def _project_row(row, *, pid, day, now):
+async def refresh_stock_observation(collection, *, owner_id, identities, inventory, now):
+    """Consume an existing native stock observation; never run the stock engine.
+
+    Scope-bound update only; no insertion, no history recomputation. A fresh
+    observation with incomplete quantity evidence explicitly clears the signal.
+    """
+    current = _stamp(now)
+    if current is None:
+        raise ValueError("invalid_product_cache_clock")
+    scope = _scope_digest(identities)
+    stamp = _inventory_time(inventory, current)
+    if stamp is None:
+        return "unavailable"
+    day = _closed_day(current)
+    values = _stock(inventory, current, identities)
+    result = await collection.update_one(
+        {"_id": _owner_key(owner_id, day), "schema": SCHEMA,
+         "scope_digest": scope, "window_end_riyadh": day,
+         "expires_at": {"$gt": current},
+         "$or": [{"inventory_as_of": None}, {"inventory_as_of": {"$lt": stamp}}]},
+        {"$set": {"inventory_as_of": stamp, "stock": values}}, upsert=False)
+    return "updated" if result.matched_count == 1 else "unchanged"
+
+
+def _project_row(row, *, stock, pid, day, now):
     """Validate even cached values; never forward arbitrary stored fields."""
     if (type(row) is not dict or row.get("schema") != "whatsapp_product_commercial_facts_v1"
             or row.get("internal_only") is not True or row.get("product_id") != pid
@@ -119,7 +176,6 @@ def _project_row(row, *, pid, day, now):
     known = [_number(x) for x in volumes.values() if x is not None]
     if any(a > b for a, b in zip(known, known[1:])):
         return None
-    stock = row.get("inventory")
     stock_signal = "unknown"
     if type(stock) is dict and stock.get("basis") == "all_observed_variants_not_saleability_proof":
         stamp = _stamp(stock.get("source_as_of"))
@@ -155,6 +211,7 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
     projection = {key: 1 for key in ("schema", "window_end_riyadh", "history_revision",
                                      "cohort_revision", "history_as_of", "expires_at")}
     projection.update({"products." + pid: 1 for pid in product_ids})
+    projection.update({"stock." + pid: 1 for pid in product_ids})
     row = await collection.find_one({"_id": _owner_key(owner_id, day)}, projection)
     if (type(row) is not dict or row.get("schema") != SCHEMA
             or row.get("window_end_riyadh") != day
@@ -166,8 +223,10 @@ async def read_product_advisory(collection, *, owner_id, product_ids, now):
             or type(row.get("products")) is not dict):
         return {"status": "unavailable", "products": []}
     result = []
+    stock = row.get("stock")
+    stock = stock if type(stock) is dict else {}
     for pid in product_ids:
-        value = _project_row(row["products"].get(pid), pid=pid, day=day, now=current)
+        value = _project_row(row["products"].get(pid), stock=stock.get(pid), pid=pid, day=day, now=current)
         if value is not None:
             result.append(value)
     return {"status": "advisory_only" if result else "unavailable", "products": result}
