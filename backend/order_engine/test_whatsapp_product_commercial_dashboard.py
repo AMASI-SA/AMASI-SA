@@ -27,8 +27,8 @@ def product(**changes):
     return row
 
 
-def saved():
-    filters = filters_for(NOW)
+def saved(days=30):
+    filters = filters_for(NOW, days)
     spec = {"owner_id": "fixture-owner", "actor_id": "fixture-owner",
             "family": "dashboard_card", "resource": "top-products", "currency": "SAR",
             "projection_version": "dashboard-card-v1", "filters": filters,
@@ -110,3 +110,32 @@ class DashboardProjectionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(result["can_commit_offer"])
         self.assertEqual(len(collection.reads), 1)
         self.assertNotIn("total_sales", str(answer))
+
+    async def test_independent_completed_windows_and_scope(self):
+        doc = {"_id":_owner_key("fixture-owner",_closed_day(NOW)), "schema":SCHEMA,
+               "window_end_riyadh":_closed_day(NOW), "expires_at":NOW+timedelta(hours=1)}
+        for days in (7,30,90):
+            row=saved(days)
+            observation=project(row)
+            self.assertEqual(observation["window_days"],days)
+            collection=Collection()
+            result=await publish_completed_product_card({JOBS:Collection(row),CACHE:collection},
+                         row,enabled=True,owner="fixture-owner",now=NOW)
+            self.assertEqual(result,"published_or_unchanged")
+            self.assertIn("dashboard_"+str(days),collection.writes[0][1][0]["$set"])
+            doc["dashboard_"+str(days)]=observation
+        result=await read_product_advisory(Collection(doc),owner_id="fixture-owner",
+                                           product_ids=["123"],now=NOW)
+        advice=result["products"][0]
+        self.assertEqual(advice["observed_sales_windows"],{"7":"observed","30":"observed","90":"observed"})
+        self.assertEqual(advice["recent_sales_rate"],"unknown")
+        self.assertEqual(advice["history_observation_basis"],"independent_completed_windows_not_common_revision")
+        self.assertEqual(advice["reported_margin_before_other_costs_by_window"],
+                         {"7":"positive","30":"positive","90":"positive"})
+        doc["dashboard_30"]=None
+        doc["dashboard_90"]["as_of"]=NOW-timedelta(days=1)
+        advice=(await read_product_advisory(Collection(doc),owner_id="fixture-owner",
+                  product_ids=["123"],now=NOW))["products"][0]
+        self.assertEqual(advice["observed_sales_windows"],{"7":"observed","30":"unknown","90":"unknown"})
+        self.assertNotIn("reported_30d_margin_before_other_costs",advice)
+        self.assertFalse(advice["profit_verified"])
