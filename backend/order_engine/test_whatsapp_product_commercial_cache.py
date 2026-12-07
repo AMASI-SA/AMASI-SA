@@ -111,7 +111,7 @@ class CacheTests(unittest.IsolatedAsyncioTestCase):
         condition, replacement, original = pipeline[0]["$replaceWith"]["$cond"]
         self.assertEqual(condition["$lt"][1], NOW)
         self.assertEqual(replacement["$mergeObjects"][0]["$literal"]["_id"], query["_id"])
-        preserve = replacement["$mergeObjects"][1]["$cond"]
+        preserve = replacement["$mergeObjects"][2]["$cond"]
         self.assertIn("$and", preserve[0])
         self.assertEqual(preserve[1]["stock"], "$stock")
         self.assertEqual(original, "$$ROOT")
