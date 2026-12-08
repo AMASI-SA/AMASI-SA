@@ -117,17 +117,17 @@ def _instant(value):
 
 
 async def _journal(db, owner, group_id, expected, *, now):
-    from accounting_ledger_v2 import GROUPS_COLLECTION, OPERATION_ID
-    from order_cost_bounded_reads import bounded_read, bounded_verified_journal
+    from accounting_ledger_v2 import (
+        has_bounded_journal_reversal_v2, read_bounded_verified_journal_v2,
+    )
     if not isinstance(group_id, str) or not group_id or len(group_id) > 200:
         raise EvidenceUnavailable("financial_journal_unverified")
     try:
-        journal = await bounded_verified_journal(db, user_id=owner, txn_group_id=group_id)
+        journal = await read_bounded_verified_journal_v2(db, user_id=owner, txn_group_id=group_id)
         group = journal["group"]
         if _instant(group.get("effective_at")) > now:
             raise EvidenceUnavailable("financial_event_time_conflict")
-        reversal = await bounded_read(db, GROUPS_COLLECTION, {"user_id": owner,
-            "operation_id": OPERATION_ID, "reversal_of_txn_group_id": group_id}, {"_id": 1}, 1)
+        reversal = await has_bounded_journal_reversal_v2(db, user_id=owner, txn_group_id=group_id)
         if group.get("reversal_of_txn_group_id") or reversal:
             raise EvidenceUnavailable("financial_journal_reversed")
         metadata = group.get("metadata") or {}

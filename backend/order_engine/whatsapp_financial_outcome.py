@@ -126,7 +126,10 @@ async def _read(db, *, owner, order_id, order_number, binding_ref, secret,
     if evidence["gross_sales_sar"] is not None:
         if payment in {"pending", "partial"} and state != "fully_refunded":
             reasons.append("outcome_payment_source_conflict")
-        else:
+        elif payment == "unknown" and evidence["proof"].get("fees"):
+            # Revenue recognition can establish a receivable without cash.
+            # Only the reconciled, original-file-backed posted settlement may
+            # supply payment evidence missing from canonical online readback.
             payment = "paid"
     candidate = evidence["candidate_contribution_sar"] if not reasons else None
     components = {field: evidence[field] for field in ("gross_sales_sar", "refunded_gross_sar",

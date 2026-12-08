@@ -19,10 +19,6 @@ INDEXES = {
     "mezan_supplier_receiving_events_v1": [[("user_id", 1), ("piece_id", 1)]],
     "mezan_supplier_invoices_v2": [[("user_id", 1), ("id", 1)]],
     "mezan_supplier_receiving_sessions_v1": [[("user_id", 1), ("id", 1)]],
-    "accounting_journal_groups_v2": [[("user_id", 1), ("txn_group_id", 1)],
-                                     [("user_id", 1), ("reversal_of_txn_group_id", 1)]],
-    "accounting_general_ledger_v2": [[("user_id", 1), ("operation_id", 1), ("txn_group_id", 1)]],
-    "accounting_audit_log_v2": [[("user_id", 1), ("operation_id", 1), ("txn_group_id", 1)]],
 }
 
 
@@ -33,6 +29,7 @@ def matching_index(info, keys):
 
 
 async def bounded_indexes(db, *, install=False):
+    from accounting_ledger_v2 import bounded_order_evidence_indexes_v2
     result = {}
     for collection, definitions in INDEXES.items():
         info = await db[collection].index_information()
@@ -45,6 +42,7 @@ async def bounded_indexes(db, *, install=False):
             if not name:
                 raise ValueError("single_order_evidence_indexes_missing")
             result[collection].append(name)
+    result.update(await bounded_order_evidence_indexes_v2(db, install=install))
     return result
 
 
@@ -83,42 +81,12 @@ async def bounded_read(db, collection, query, projection, limit, *, aggregate_pr
 
 
 async def bounded_supplier_journal_headers(db, *, user_id, txn_group_ids):
-    if not txn_group_ids:
-        return []
-    if len(txn_group_ids) > 100:
-        raise ValueError("single_order_read_scope_too_large")
-    projection = {"_id": 0, "txn_group_id": 1, "reversal_of_txn_group_id": 1,
-        "status": 1, "metadata.invoice_digest": 1, "metadata.supplier_invoice_id": 1}
-    rows = []
-    for key in ("txn_group_id", "reversal_of_txn_group_id"):
-        rows.extend(await bounded_read(db, "accounting_journal_groups_v2",
-            {"user_id": user_id, key: {"$in": txn_group_ids}}, projection, MAX_ROWS))
-    if len(rows) > MAX_ROWS:
-        raise ValueError("order_cost_authority_read_limit:supplier_journal_evidence")
-    # Realized contribution has a stricter boundary than a reporting header:
-    # re-check the complete native seal before trusting an actual invoice.
-    for row in rows:
-        if not row.get("reversal_of_txn_group_id"):
-            journal = await bounded_verified_journal(db, user_id=user_id, txn_group_id=row.get("txn_group_id"))
-            metadata = journal["group"].get("metadata") or {}
-            if any(metadata.get(key) != (row.get("metadata") or {}).get(key)
-                   for key in ("invoice_digest", "supplier_invoice_id")):
-                raise ValueError("single_order_invoice_journal_conflict")
-    return rows
+    from accounting_ledger_v2 import read_bounded_supplier_invoice_journal_evidence_v2
+    return await read_bounded_supplier_invoice_journal_evidence_v2(
+        db, user_id=user_id, txn_group_ids=txn_group_ids)
 
 
 async def bounded_verified_journal(db, *, user_id, txn_group_id):
-    """The native verifier with exact-group reads and a server budget on each."""
-    from accounting_ledger_v2 import (
-        _verify_loaded, GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION, AUDIT_COLLECTION, OPERATION_ID,
-    )
-    if not isinstance(txn_group_id, str) or not 1 <= len(txn_group_id) <= 200:
-        raise ValueError("single_order_journal_identity_invalid")
-    selector = {"user_id": user_id, "operation_id": OPERATION_ID, "txn_group_id": txn_group_id}
-    headers = await bounded_read(db, GROUPS_COLLECTION, {**selector, "_id": txn_group_id}, {"_id": 0}, 1)
-    entries = await bounded_read(db, GENERAL_LEDGER_COLLECTION, selector, {"_id": 0}, MAX_ROWS, sort=[("leg_no", 1)])
-    audits = await bounded_read(db, AUDIT_COLLECTION, selector, {"_id": 0}, 2)
-    journal = {"group": headers[0] if len(headers) == 1 else None, "entries": entries, "audit": audits}
-    if not _verify_loaded(journal)["verified"]:
-        raise ValueError("single_order_journal_integrity_failure")
-    return journal
+    """Compatibility entry point; sealed ledger storage stays behind its API."""
+    from accounting_ledger_v2 import read_bounded_verified_journal_v2
+    return await read_bounded_verified_journal_v2(db, user_id=user_id, txn_group_id=txn_group_id)

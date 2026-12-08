@@ -153,6 +153,48 @@ async def test_native_producer_review_and_existing_outcome_consumer_are_connecte
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("settlement_verified", [False, True])
+async def test_receivable_recognition_alone_does_not_prove_customer_payment(settlement_verified):
+    db, scope, _ = await fixture()
+    payment = scope["load_order"].return_value.payment
+    payment.method = payment.method_native = "bank_transfer"
+    payment.status, payment.collection_status, payment.paid_amount = "pending", "unknown", 0
+    if not settlement_verified:
+        await db.accounting_source_files.delete_many({})
+    preview = await read_financial_outcome(db, **scope)
+    assert preview["components"]["gross_sales_sar"] == "115.00"
+    assert preview["payment_observation"] == ("paid" if settlement_verified else "unknown")
+    if not settlement_verified:
+        assert "payment_statement_original_missing" in preview["reasons"]
+        assert preview["realized_contribution_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("state, paid, collection", [("pending", 0, "unpaid"), ("partial", 50, "partial")])
+@pytest.mark.parametrize("settlement_verified", [False, True])
+async def test_canonical_pending_or_partial_amounts_are_preserved(state, paid, collection, settlement_verified):
+    db, scope, _ = await fixture()
+    payment = scope["load_order"].return_value.payment
+    payment.status, payment.collection_status, payment.paid_amount = state, collection, paid
+    if not settlement_verified:
+        await db.accounting_source_files.delete_many({})
+    preview = await read_financial_outcome(db, **scope)
+    assert preview["payment_observation"] == state
+    assert "outcome_payment_source_conflict" in preview["reasons"]
+    assert preview["realized_contribution_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
+async def test_canonical_confirmed_payment_remains_known_without_fee_proof():
+    db, scope, _ = await fixture()
+    await db.accounting_source_files.delete_many({})
+    preview = await read_financial_outcome(db, **scope)
+    assert preview["payment_observation"] == "paid"
+    assert preview["components"]["payment_fees_sar"] is None
+    assert preview["realized_contribution_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
 async def test_a_changed_fee_invalidates_the_review_and_stale_digest_cannot_be_approved():
     db, scope, _ = await fixture()
     preview = await read_financial_outcome(db, **scope)

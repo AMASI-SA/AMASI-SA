@@ -34,7 +34,7 @@ expiry, old/future evidence and missing proof prevent a verified result.
 
 | Suite | Result |
 |---|---:|
-| Mezan owner routes, recovery, signed auth, financial evidence and cost regressions | 110 passed + 10 subtests |
+| Mezan owner/auth/financial/cost and full native ledger regressions | 159 passed + 10 subtests |
 | Existing manual-order UI, new handoff UI and financial panel | 21 passed in 3 suites |
 | Private credential preparation / operator defaults | 8 passed |
 | WhatsApp AI runtime full regression | 1,336 passed, zero skips |
@@ -63,3 +63,28 @@ orders stays unknown until native per-order inventory-value recovery is proven.
 The current native system has no such authoritative source. Missing costs,
 fees, source files or bounded evidence also stay unknown; none becomes zero.
 No automatic strategy learning or cohort conversion rate was activated.
+
+## Final source correction checkpoint
+
+The prior actual paired run [48142350889](https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48142350889)
+passed 4/4 tests on real isolated Mongo8.0.26 plus 193/193 runtime/updater tests
+using CSA `86da4928f5e8f102e409c6d113631e92eec09a52` and Mezan
+`27c4b342c44850cd2e82694e1f739bac5b5cdf6b`. The latter's two broad accounting CI
+failures exposed the protected ledger-collection boundary. This correction
+moves those bounded reads behind public APIs inside the sealed ledger core;
+no guard or allowlist was relaxed. The literal-name guard and six bounded-core
+API tests are now included in the focused workflow.
+
+A second correction prevents posted recognition alone from upgrading unknown
+payment to paid. Canonical verified payment or the reconciled original posted
+settlement is required. Seven new negative/positive cases cover this boundary.
+
+Corrected local backend result: 159 passed +10 subtests. UI remains 21 passed,
+operator 8 passed; the changed source passed all four paired development tests.
+The final immutable paired pin and hosted acceptance receipts are maintained in
+the two PR descriptions, avoiding changes to a source after compiled acceptance.
+
+The repository-wide private-access checker still reports seven pre-existing
+violations in five unrelated modules. These were reproduced using the baseline
+M's own checker in an isolated archive. No new consumer violates that checker;
+this is not represented as a clean repository-wide checker result.
