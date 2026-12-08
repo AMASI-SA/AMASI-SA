@@ -132,3 +132,14 @@ The coordinator freshly re-read all 24 applicable source-A workflows: completed/
 Source-A completed evidence: Security Gate 500 suites/5792 tests with zero production dependency advisories; commercial facts 91 tests; manual link 5 tests; paired CSA run48092855925 used exact Mezan A and passed 12 tests. Operational Balance Backend 8799 tests/169 subtests, frontend1886 tests; Review Completion1682 tests/728 subtests; Stock Eligibility7167 tests/97 subtests. These counts are separate suites and may overlap; they are not a unique-test total.
 
 Next: final B gates and clean adapter rehearsals, normal merge preserving the B tree, actual /app adapter, owned prepare/prepublish, one publication, explicit newer deployment success, three-probe verify and inactive guard. Evidence branch is `evidence/pr2334-whatsapp-commercial-20261208`; never deploy this documentation branch.
+
+
+## Reviewed B rehearsal accepted; deployment host preflight
+
+Readiness B run 48101786142 completed successfully. Both clean-clone jobs actually executed and passed: 147604654442 on Host Node20.20.2 and 147604654417 on Host Node24.19.0. The coordinator independently verified the downloaded evidence ZIP digests, parsed the package-boundary JSON, and checked exact source/release identity and artifact tree in both build logs. Results are retained in `ci-rehearsal-summary.json` beside this record.
+
+The package proof verifies isolated Backend health without Git or a sibling Frontend; runtime package1549 files includes the generated identity in addition to1548 governed Backend source files. Frontend package1849 files serves the governed metadata as application/json. These are CI rehearsals, not an observed Emergent Cloud Build transcript or a live deployment.
+
+Final B Security Gate run48101785817/job147602759257 passed500 suites/5792 tests and zero production dependency vulnerabilities, no audit exceptions. Latest observed B status21/24 applicable workflows successful; Stock, Review Completion and Operational Balance remain in progress. The branch-restricted TikTok candidate workflow is intentionally not applicable.
+
+Fresh actual shared /app preflight in a separate terminal: guard inactive, HEAD=J, branch=hotfix/prod-snap-meta-final, tracked tree clean, Host Node=v24.19.0, Yarn1.22.22, free disk2401169408 bytes. No /app source change, lease, merge or publication occurred at this checkpoint.
