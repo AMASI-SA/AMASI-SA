@@ -255,3 +255,12 @@ Next safe action: official `prepare --actor mezan-whatsapp-commercial-2334-20261
 ## Cloud build completed; platform rollout pending
 
 Emergent advanced from `Building your website…` to `Publishing your website to cloud…` for the same single publication started at 19:38 Asia/Riyadh. Expanded details explicitly showed `Website built`, `Database ready`, and `Keys & settings applied`. No second publication, setting edit or resource purchase was performed. Explicit deployment success and official live verification remain pending; the task-owned lease is retained for verification.
+
+
+## New platform deployment observed — 2026-12-08 19:53 Asia/Riyadh
+
+- The single publication advanced to a new `Deployment finished Dec 8, 07:53 PM` event.
+- Emergent's newest entry under `Published versions` changed from the previous `2c20d95` to `94e8df1` (`Few seconds ago`, then `1 min ago`). The UI caps its display at `100th publish`; acceptance uses the new timestamp/version, not that ordinal.
+- The current UI names the completion event `Deployment finished`; this record does not substitute a fabricated `Deployment Succeeded` literal.
+- Runtime logs for the new release show Backend startup completing and `/health` returning 200 after readiness initialization. Transient pre-readiness 503/upstream messages preceded ready state.
+- Official `verify --url https://mezansalla.com` is now running against this task's exact prepared A/M/release ID. It will close the matching lease only if all three probes and complete frontend/backend/control checks pass. No live acceptance claim is made yet.
