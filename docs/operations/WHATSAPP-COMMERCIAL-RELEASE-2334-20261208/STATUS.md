@@ -1,8 +1,65 @@
-# PR #2334 — Mezan commercial release continuation
+# PR #2334 — Mezan commercial release: published and verified
 
 Date: 2026-12-08. Scope: authorized continuation, merge, and publication of the
 Mezan commercial release. This is an evidence-only checkpoint; it must not be
 added to the frozen release A/B history or used as a deployment source.
+
+## Final acceptance — published and verified
+
+**Release complete.** PR #2334 was merged normally and published once to Mezan.
+The platform recorded a new deployment at **2026-12-08 19:53 Asia/Riyadh**.
+Official Production verification finished successfully at
+**2026-12-08T17:10:22.860655+00:00** (20:10 Asia/Riyadh), and fresh guard status
+at 17:10:43Z reported **active=false**.
+
+| Acceptance item | Result |
+| --- | --- |
+| A workflows | 24/24 applicable passed |
+| B workflows | 24/24 applicable passed |
+| M push workflows | 4/4 passed |
+| Actual /app governed adapter | Exit 0; exact reviewed artifact/package identities |
+| Prepare and prepublish | Same A/M/release identity; ready_to_publish=true |
+| Emergent | One publication; new Published version 94e8df1; Deployment finished Dec 8, 07:53 PM |
+| Official production verifier | Exit 0; verified=true; checks=3 |
+| Frontend requests | 772 per probe, 2316 across all three probes |
+| Release lease | Closed by successful verifier; fresh status active=false |
+
+- Source A: `5c967cdda826c4a95d7f25d86a99d2a8b847e230`.
+- Intent B: `8cec824943b9e471785fc55f583ed76180c97f04`.
+- Production merge M: `fbfc103ef6a8941af4ef0ffa6b2dad545941a24f`.
+- B/M tree: `0f32fa49227b9b666f87edd5bf3e3c70efa3775f`.
+- Runtime release: `rg5-f311c90db934787e39d3f60ded7f69885ba3e04ab82892ecf138d38da8745863`.
+- Observed boot: `2026-12-08T16:52:42.931605+00:00`.
+- Frontend artifact tree: `270428672cf5195b4ef246f5cb23cae29a28580de2b9bef3cc514793eecf4523`.
+
+The complete, unmodified [official Production receipt](production-verify.json)
+is preserved alongside this record. It was transferred from the deployment
+workspace and verified byte-for-byte:
+**43197 bytes**, SHA256
+`c9ddccdac4d434d00b8c10992659ea08bf7a6fef3c33203b6257f423c10cc515`,
+Git blob `d9105eb06740894731a4ff439698ac6d0f37617c`.
+
+An independent read-only review matched the receipt's source/control summaries
+to the reviewed intent (Backend 1548 files, release-control 347 files), checked
+metadata request variants, shell cache headers and retirement service-worker
+proof, and found no missing release acceptance gate.
+
+**Runtime scope:** publishing the reviewed code does not activate the optional
+commercial/payment features or wire the manual staff-link helper. That helper
+still needs its actual approval UI/caller, scoped key and index setup. Final
+cart-to-order matching, retained sale evidence after cancellations/returns, and
+realized profit after actual costs remain separate development/acceptance work.
+No live test order was created by this release task.
+
+**Next safe action:** release work is complete. Continue any functional
+activation or remaining sales-outcome development in a separate task branch.
+Do not republish this already verified release or deploy this evidence branch.
+
+## Historical checkpoint trail
+
+The sections below retain earlier observations in chronological order.
+Statements such as “not yet published” describe those past checkpoints and are
+superseded by the final acceptance above.
 
 ## Repository and immutable source
 
