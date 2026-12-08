@@ -1,7 +1,7 @@
 # WhatsApp–Mezan connection activation — current checkpoint
 
-Date: 2026-12-08. Status: PARTIAL — Mezan production reads verified; current OVH runtime access pending.
-User instruction: activate the Mezan connection for the WhatsApp bot.
+Date: 2026-12-08. Status: Mezan production reads verified; remaining operator kit prepared under review. The other conversation owns the unified WhatsApp deployment.
+User instruction: activate the Mezan connection for the WhatsApp bot. Latest steering: the other conversation publishes the unified repair; this conversation prepares the remaining Mezan connection work.
 Task branch: `ops/whatsapp-mezan-connection-20261208`.
 This branch contains operational evidence only. Do not deploy it or merge it into the frozen release.
 
@@ -24,17 +24,30 @@ Historical accepted OVH configuration explicitly enabled `mezan_catalog_enabled`
 
 The last documented R8 source `1d35fbfada134aad5536b3caad4cce9b7807cd64` lacks `v2_product_commercial_enabled`. Unified PR #242 source `23f377083f6369b8efebe2a8fe46672bea12c142` contains it, but was still unmerged at this checkpoint. Its finite composition rehearsal rejects commercial/economics/product-commercial readers when evidence_composition is enabled. Respect the current OVH operational acceptance; do not run historical R7/R8 activation scripts against a different source.
 
-This session has no configured SSH identity, Tailscale access or OVH connector. The approved SSH route exists on the owner's Windows computer. A bounded read-only PowerShell/SSH preflight was requested asynchronously. It reports service state, accepted working directory, whitelisted runtime flags and credential-file presence; it prints no secrets and changes no service.
+This session has no configured SSH identity, Tailscale access or OVH connector. The earlier owner-side read-only preflight is retained for the deployment owner; the latest instruction assigns unified publication to the other conversation. This task is no longer waiting for the user to run the SSH preflight. It prepares the Mezan-side operator bundle and hands actual host/configuration acceptance to that conversation.
 
 A full [read-only preflight script](ovh_readonly_preflight.py) is preserved here. Syntax was checked with Python ast.parse (exit 0). It has not executed on OVH and must not be labelled a host verification.
 
+## Current preparation handoff
+
+Draft PR: https://github.com/AMASI-SA/AMASI-SA/pull/2335
+Branch: `ops/whatsapp-commercial-readiness-20261208`.
+Source checkpoint: `6e0503665d0b96f24e2a00e5f4ed399ab82f1575`.
+Operator instructions: `ops/whatsapp_commercial/README.md`.
+Canonical preparation status: `ops/whatsapp_commercial/STATUS.md`.
+
+The kit provides an offline credential plan/private bundle preparer, a bounded signed product endpoint check, and read-only cache readiness with explicit bounded priming from existing completed jobs. It does not publish, restart, create reports, rebuild inventory, or alter live credentials. Its source import is pinned to six verified files from the accepted Mezan deployment.
+
+Local independent review passed 68 tests, with two Mongo tests intentionally skipped locally. The actual isolated Mongo CI at run 48128992121 executed all 70 tests and found one failure on the first index-metadata read; that incompatibility is being fixed before handoff acceptance. Do not use this checkpoint as proof of complete operational readiness. The preparation PR/status will hold the final corrected source and CI evidence.
+
+Read-only GitHub refresh also confirmed unified WhatsApp #242 is merged at `b29cf4c5b7558c7bf8685c067d5b270a30c196c8`, retaining reviewed candidate head `23f377083f6369b8efebe2a8fe46672bea12c142`. This does not establish its OVH deployment state.
+
 ## Next exact action
 
-1. Obtain the current OVH preflight output over the existing `ssh -o BatchMode=yes amasi-ovh` route.
-2. Reconcile the current accepted source, loaded runtime configuration and operational ownership before any config mutation. If existing commercial/economics flags are already true, verify their signed reads from the actual host; do not rotate working keys.
-3. Enable new product-commercial scope only against a compatible accepted bot source, a distinct matching purpose-bound credential on both sides, and actual current product/inventory cache evidence. If the deployed bot is still R8, carry this activation into the coordinated unified release.
-4. Any necessary Mezan configuration-only publication must use the existing production guard and preserve the accepted source; no publication is needed for the already-working scopes verified here.
-5. Confirm real bot usage separately. No live customer message, model call, order, payment or accounting mutation was performed.
+1. Finish and verify the operator kit's real Mongo compatibility on the corrected exact source; preserve its manifest and passing CI evidence.
+2. The unified deployment owner consumes the reviewed handoff, verifies the actual accepted source/configuration, retains existing commercial/economics keys, and activates the new product pair only if absent on both sides.
+3. Preview existing derived observations; prime only explicitly selected eligible completed jobs if needed, then prove a signed read from the actual bot host and controlled bot usage. An authenticated Mezan read is not proof that the bot invoked the tool.
+4. Respect the active deployment ownership and Mezan release guard for any configuration publication. This preparation does not own publication and requires no new approval for its remaining offline work.
 
 ## Durable references
 
