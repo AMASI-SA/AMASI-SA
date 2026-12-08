@@ -9,8 +9,8 @@ the unified WhatsApp repair. This task does not own that deployment.
 - Accepted production base: `fbfc103ef6a8941af4ef0ffa6b2dad545941a24f`.
 - PR: https://github.com/AMASI-SA/AMASI-SA/pull/2335 (Draft, not merged).
 - Recoverable initial checkpoint: `4dc35e2a1c2aa532d4afb86f94192479f36be5f7`.
-- State: source preparation and independent review complete; isolated Mongo CI
-  pending. This is not an application release or merge/deployment approval.
+- State: source preparation and independent review complete; corrected isolated
+  Mongo CI pending. This is not an application release or merge/deployment approval.
 - Production changes by this preparation: **no**. No live keys generated,
   exported or replaced; no config changes, cache writes, host restarts, customer
   messages, release leases or publication actions performed.
@@ -43,6 +43,15 @@ All commands ran locally against synthetic data, with no production requests.
   Mongo projection tests, and is not live host/production acceptance.
 - The Mongo fixtures use the current Riyadh date at synthetic noon, so expiry
   remains in the future without midnight or fixed-date fixture failures.
+- Initial real Mongo run `48128992121` on
+  `6e0503665d0b96f24e2a00e5f4ed399ab82f1575` executed all 70 tests and failed one
+  on the first index read. Exact Motor 3.7.1/PyMongo 4.18.3 inspection reproduced
+  the unsupported `maxTimeMS` keyword in `list_indexes`; the call now uses the
+  supported signature while keeping asyncio/socket/overall bounds. PyMongo's
+  BSON `SON` index rows are accepted as mappings without loosening TTL checks.
+  The fake signature and existing TTL test now catch both incompatibilities.
+  The superseded-generation Mongo test also requires its specific source blocker,
+  so it cannot pass because of an unrelated database-read error.
 
 ## Remaining and next safe action
 

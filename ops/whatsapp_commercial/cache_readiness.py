@@ -230,7 +230,10 @@ class BoundedDB:
             raise ReadinessError("index_scope_invalid")
         async def read():
             try:
-                return await self.db[name].list_indexes(maxTimeMS=1500).to_list(length=MAX_INDEXES + 1)
+                # PyMongo list_indexes accepts session/comment only. Keep the
+                # existing async deadline, client socket limit and row cap;
+                # forwarding maxTimeMS through Motor raises before any read.
+                return await self.db[name].list_indexes().to_list(length=MAX_INDEXES + 1)
             except Exception as exc:
                 if getattr(exc, "code", None) == 26:  # Collection absent, never create it here.
                     return []
@@ -238,7 +241,7 @@ class BoundedDB:
         rows = await self.bounded(read)
         if type(rows) is not list or len(rows) > MAX_INDEXES:
             raise ReadinessError("index_capacity")
-        found = any(type(row) is dict and list((row.get("key") or {}).items()) == [("expires_at", 1)]
+        found = any(isinstance(row, dict) and list((row.get("key") or {}).items()) == [("expires_at", 1)]
                     and isinstance(row.get("expireAfterSeconds"), (int, float))
                     and not isinstance(row.get("expireAfterSeconds"), bool)
                     and row["expireAfterSeconds"] == 0 and "partialFilterExpression" not in row for row in rows)

@@ -1,14 +1,14 @@
 {
   "accepted_mezan_deployment_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
-  "bundle_digest_sha256": "2784552a3ae5b87ade6c89e37d1b766245bf84af52b3b767f12ae8cbc69aff75",
+  "bundle_digest_sha256": "6d600156098fb4f8b054020690c81ea285804ac26138be5d7278a836b92f1302",
   "digest_contract": "SHA256 of UTF-8 compact sorted-key JSON of file_sha256, with separators comma and colon; excludes manifest, mutable status and validation receipts",
   "file_sha256": {
     ".github/workflows/whatsapp-commercial-readiness.yml": "620269c66963626a73aee579b30e9a0cf71521a4a6f99b3ff9877553d7a30a9e",
     "ops/whatsapp_commercial/README.md": "93f977786da512f000387629e945804d0031cecebd1e94bbc762f6e4f10bdba6",
-    "ops/whatsapp_commercial/cache_readiness.py": "acae3db6265bcaa326bf2dd9aa45374d33a5fa2ea34229478bee3df9bfe7bbee",
+    "ops/whatsapp_commercial/cache_readiness.py": "062d06c67f4c6e54cb613fdf75b5da26ac982b02c5a3acc8aaaed8660c07ba1e",
     "ops/whatsapp_commercial/connection_check.py": "71849b1ea9963ab7181fcf2367a888d0f797d429567f9d58a65b9a28be5fc266",
     "ops/whatsapp_commercial/prepare_credentials.py": "1a44c78640f9adb8b217d1209942da97b1cde54b970deb652686e3ffe6a5dafd",
-    "ops/whatsapp_commercial/test_cache_readiness.py": "50c376150edf29365d8808b8095576db2a92c853e8191a501d5cac40d2810d77",
+    "ops/whatsapp_commercial/test_cache_readiness.py": "debed361c067fef347758ef850ad4557d63994ac5bb09a345729b655bae3f122",
     "ops/whatsapp_commercial/test_connection_check.py": "7fca81f875963fb986f4dc011c6e62992d47f6e806b4e8d7b54ca6342e110683",
     "ops/whatsapp_commercial/test_prepare_credentials.py": "be5f2437a4c76971bac6aa18811f3b53279b3f1b877054c5b5426ce5a3a8224c"
   },

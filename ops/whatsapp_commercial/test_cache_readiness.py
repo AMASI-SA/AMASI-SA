@@ -117,8 +117,10 @@ class Collection:
         self.reads, self.writes, self.index_reads = [], [], []
         self.indexes, self.delay, self.on_read, self.on_write = deepcopy(TTL), 0, None, None
 
-    def list_indexes(self, **kwargs):
-        self.index_reads.append(kwargs)
+    def list_indexes(self, session=None, comment=None):
+        # Match PyMongo 4.18.3, not Motor's forwarding **kwargs signature:
+        # accepting arbitrary options here hid the real maxTimeMS failure.
+        self.index_reads.append({"session": session, "comment": comment})
         return Cursor(self.indexes, self.delay)
 
     async def find_one(self, query, projection, **kwargs):
@@ -231,9 +233,13 @@ class ReadinessTests(unittest.IsolatedAsyncioTestCase):
     async def test_ttl_accepts_bson_integer_subclass_but_not_boolean(self):
         class Int64(int):
             pass
+        class SON(dict):
+            pass
         row = saved("product")
         for value, expected in ((Int64(0), True), (False, False), (Int64(60), False)):
             db = DB([row])
+            # list_indexes uses PyMongo CodecOptions(SON), unlike find_one.
+            db[tool.PRODUCT].indexes[0] = SON(db[tool.PRODUCT].indexes[0])
             db[tool.PRODUCT].indexes[0]["expireAfterSeconds"] = value
             answer = await self.run_tool(db, [job(row, "product")])
             self.assertEqual(answer["apply_ready"], expected)
@@ -540,6 +546,8 @@ class MongoIntegrationTests(unittest.IsolatedAsyncioTestCase):
         await self.db[tool.JOBS].update_one({"_id": self.rows[1]["_id"]}, {"$set": {"generation": "f" * 32}})
         answer = await tool.inspect(self.db, SOURCE, environment(), jobs=[self.jobs[1]], apply=True, clock=lambda: self.now)
         self.assertFalse(answer["ok"])
+        self.assertIn("selected_source_unavailable", answer["blockers"])
+        self.assertNotIn("database_read_failed", answer["blockers"])
         self.assertEqual(answer["writes_attempted"], 0)
         self.assertEqual(await self.db[tool.PRODUCT].count_documents({}), 0)
 
