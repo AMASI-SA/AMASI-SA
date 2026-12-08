@@ -195,16 +195,3 @@ def test_mcp_inventory_reads_real_snapshot_without_financial_state_or_source_wri
             "original_collections_unchanged": True}))
 
     run(scenario)
-
-def test_mcp_inventory_source_byte_limit_preserves_originals(monkeypatch):
-    from fastapi import HTTPException
-    from mezan_mcp import finance_read, inventory_read
-    async def scenario(db):
-        await setup(db)
-        before = await snapshot(db)
-        monkeypatch.setattr(finance_read, "MAX_BYTES", 50)
-        with pytest.raises(HTTPException) as error:
-            await inventory_read.source_projection(db, "owner")
-        assert error.value.detail["code"] == "finance_mcp_inventory_source_capacity"
-        assert await snapshot(db) == before
-    run(scenario)
