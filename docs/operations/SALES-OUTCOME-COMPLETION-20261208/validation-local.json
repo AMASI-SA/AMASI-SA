@@ -1,0 +1,50 @@
+{
+  "backend": {
+    "passed": 110,
+    "subtests_passed": 10
+  },
+  "deployed": false,
+  "frontend": {
+    "passed": 21,
+    "suites": 3
+  },
+  "live_messages": false,
+  "mode": "synthetic_local_only",
+  "node": "24.22.3",
+  "operator": {
+    "passed": 8
+  },
+  "paired_development": {
+    "passed": 4
+  },
+  "python": "3.12",
+  "real_mongo_paired_verified": false,
+  "schema": "sales_outcome_local_validation_v1",
+  "sha256_by_file": {
+    ".github/workflows/whatsapp-sales-outcome-completion.yml": "4c6e098f43e1ebf3a39ab7a6c8997bafc499604eac30bc458e3533962cfb38ab",
+    "backend/bundle_supplier_pieces.py": "a29f85a361ff34bd984bdc944f429fd72060b6e08c40d504a84f2759e5cf9290",
+    "backend/order_cost_authority.py": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
+    "backend/order_cost_bounded_reads.py": "09193b404fbca2a7a2db271ca5729c3a01520123341f82e2031ac5eefa9ba4b2",
+    "backend/order_engine/whatsapp_financial_outcome.py": "a4bdb01d6abfc6d3ffbdea113ea06fe4ea6e41e50adc4ebec4f84f0c2f958d15",
+    "backend/order_engine/whatsapp_financial_outcome_sources.py": "89e55d170356500bc37d1abf0025a9a313747f170045ce3a67774856d22c7651",
+    "backend/order_engine/whatsapp_financial_outcome_statement.py": "1fe3fc33cbcb3fd6207283d00cc83318e1b156b1f02ef6fdb919c5afec1ae634",
+    "backend/order_engine/whatsapp_stage_service_auth.py": "5540ba721448e6e7c351d05fd4dea39c13edd63471aaa4bbb8596b1073f23efe",
+    "backend/salla_order_creation/manual_handoff.py": "a81a1341fd0c28d3b1c902b9d7411f4310b18537431e505fab3e05ab423856f5",
+    "backend/salla_order_creation/manual_handoff_contract.py": "019d10ba7ceeaf1e79ee83e109332b8b38d6c11f74d6c96c5238406ea841c7df",
+    "backend/salla_order_creation/manual_handoff_routes.py": "8b48df0c9108fac4e4cc4940a8ec17400822faec4fe5684d76341e20ca99bd79",
+    "backend/salla_order_creation/manual_owner_order.py": "332d096cb3e9fdf73541efb6418559413f1b083af1b467a72f7899aa11be29b8",
+    "backend/server.py": "6905ea85b3a09964ed7e6c4d7b3d2650f519011def5271f8d0101c7b73854e93",
+    "backend/tests/test_salla_order_creation_manual_handoff.py": "faddc88f0e8134930e95bf02a40a5fcad3acc026be28688bc611329a9ae479f1",
+    "backend/tests/test_whatsapp_financial_outcome.py": "d5afc96afd7085717db4a57d49149ee926701d987f4037f9af8d169060eb70ad",
+    "frontend/src/components/ManualOrderDraft.jsx": "3f1ef998e95f933a5792fcd9f46358e78b060addde99bb3d4b9fe0bcc51d5757",
+    "frontend/src/components/ManualSalesHandoff.jsx": "eb5b5458bedf7975cad62506a6ae59b76a6e67ffc675e152a3e8b0dd936cd375",
+    "frontend/src/components/ManualSalesHandoff.test.jsx": "538f9f0cd469bb1019ebdeddc6c439495a9396673ca126990da9509daee48c64",
+    "frontend/src/components/orders/WhatsAppSalesOutcomePanel.jsx": "ef46a0fd615aa2fb2f5fa2c56457abc4bd527d8a2b906591b7596a64bcd3def9",
+    "frontend/src/components/orders/WhatsAppSalesOutcomePanel.test.jsx": "0959a8d0658369099d748537819b1cf3350db9c8669b882b67ac3ebacdcc4f5e",
+    "ops/whatsapp_sales_outcomes/credential_support.py": "903df60b8a8dace5e53d5ff13066462c7d0fd1f53db3d5349d5d8565445cc63c",
+    "ops/whatsapp_sales_outcomes/prepare_credentials.py": "7a10d53c87961c677b13a5c4f072ece1a8b901b55a1d628f12a6067192cf2720",
+    "ops/whatsapp_sales_outcomes/readiness.py": "d56d7da34d5289d8a088ebce0ab250bf10b3a96175c210d4e66b450af1b28c38",
+    "ops/whatsapp_sales_outcomes/test_readiness.py": "ffab226bbdc0cefc3a21c841c11872f0b948b1691815cfaad5dad12f4a08df6b"
+  },
+  "yarn": "1.22.22"
+}

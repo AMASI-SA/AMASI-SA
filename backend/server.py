@@ -3713,6 +3713,9 @@ api.include_router(make_instruction_comments_router(db, current_user))
 # Explicit opt-in, signed read-only Mezan→WhatsApp bridge; default OFF.
 from order_engine.whatsapp_stage_mount import mount_if_enabled as mount_whatsapp_stage_if_enabled
 app.state.whatsapp_readonly_routes_mounted = mount_whatsapp_stage_if_enabled(api, db)
+# A separate, default-off scope records acknowledged staff handoffs only.
+from salla_order_creation.manual_handoff_routes import mount_internal_if_enabled as mount_sales_handoffs
+app.state.whatsapp_sales_handoff_routes_mounted = mount_sales_handoffs(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.

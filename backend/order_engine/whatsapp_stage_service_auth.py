@@ -28,6 +28,8 @@ NUMBER_STAGE_PATH = "/api/internal/whatsapp/order-stage/by-number"
 OFFER_ECONOMICS_PATH = "/api/internal/whatsapp/offer-economics/read"
 COMMERCIAL_PATH = "/api/internal/whatsapp/commercial-summary/read"
 PRODUCT_COMMERCIAL_PATH = "/api/internal/whatsapp/product-commercial/read"
+SALES_HANDOFF_PATH = "/api/internal/whatsapp/sales-handoffs/record"
+SALES_HANDOFF_MAX_BODY_BYTES = 16384
 EXPECTED_METHOD = "POST"
 
 
@@ -63,10 +65,11 @@ def verify_stage_service_request(
         raise StageServiceUnauthorized("service_unauthorized")
 
     if (type(method) is not str or method != EXPECTED_METHOD
-            or expected_path not in (EXPECTED_PATH, CATALOG_PATH, ATTESTED_PATH, SENDER_ORDERS_PATH, NUMBER_STAGE_PATH, OFFER_ECONOMICS_PATH, COMMERCIAL_PATH, PRODUCT_COMMERCIAL_PATH)
+            or expected_path not in (EXPECTED_PATH, CATALOG_PATH, ATTESTED_PATH, SENDER_ORDERS_PATH, NUMBER_STAGE_PATH, OFFER_ECONOMICS_PATH, COMMERCIAL_PATH, PRODUCT_COMMERCIAL_PATH, SALES_HANDOFF_PATH)
             or type(path) is not str or path != expected_path
             or type(body) is not bytes or len(body) > (
-                CATALOG_MAX_BODY_BYTES if expected_path == CATALOG_PATH else MAX_BODY_BYTES)
+                CATALOG_MAX_BODY_BYTES if expected_path == CATALOG_PATH else
+                SALES_HANDOFF_MAX_BODY_BYTES if expected_path == SALES_HANDOFF_PATH else MAX_BODY_BYTES)
             or type(timestamp) is not str or not re.fullmatch(r"[0-9]{10,11}", timestamp)
             or type(nonce) is not str or NONCE.fullmatch(nonce) is None
             or type(key_id) is not str or KEY_ID.fullmatch(key_id) is None

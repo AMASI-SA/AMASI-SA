@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import api from "../lib/api";
+import ManualSalesHandoff, { bindManualSalesHandoff, ManualSalesHandoffRecovery, readySalesHandoff, manualSalesHandoffError } from "./ManualSalesHandoff";
 
 const BASE = "/orders-v2/assisted-salla/manual-draft";
 const STEPS = ["بيانات العميل", "عنوان التوصيل", "الشحن والدفع", "المنتجات والخيارات", "مراجعة الطلب"];
@@ -305,6 +306,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     const [discountCode, setDiscountCode] = useState("");
     const [prepared, setPrepared] = useState(null);
     const [approved, setApproved] = useState(false);
+    const [salesHandoff, setSalesHandoff] = useState(null);
     const recoveryKey = manualRecoveryKey(ownerId);
     const [recovery, setRecovery] = useState(() => recoverySnapshot(recoveryKey));
     const [dispatch, setDispatch] = useState(null);
@@ -325,7 +327,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         } catch (err) {
             if (!controller.signal.aborted) {
                 const code = err?.response?.data?.detail?.code;
-                setError(uncertainMessage || ERROR[code] || (err?.message === "secure_manual_intent_unavailable" ?
+                setError((typeof uncertainMessage === "function" ? uncertainMessage(err) : uncertainMessage) || ERROR[code] || (err?.message === "secure_manual_intent_unavailable" ?
                     "المتصفح لا يدعم توليد معرّف آمن للطلب. استخدم متصفحًا حديثًا عبر اتصال HTTPS." :
                     "تعذر إكمال الفحص. لم يُرسل طلب من هذه المعاينة."));
             }
@@ -339,6 +341,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
 
     function clearPreparation() {
         setPrepared(null); setApproved(false); preparationIntent.current = null;
+        setSalesHandoff(old => old ? { ...old, source_summary_reviewed: false, private_options_reviewed: false } : null);
     }
     function updateCustomer(key, value) { setCustomer(old => ({ ...old, [key]: value })); setProof(null); clearPreparation(); }
     function clearReceipt() {
@@ -589,7 +592,8 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     }
 
     function confirmOrder() {
-        if (!canPrepare || !prepared || !approved) return;
+        if (!canPrepare || !prepared || !approved || !readySalesHandoff(salesHandoff)) return;
+        let dispatchRequested = false;
         return run(async config => {
             // Keep ONLY the opaque attempt identifier, not customer data,
             // address, quote or checkout URL. Survives a lost HTTP response
@@ -599,17 +603,23 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                 setRecovery(current);
                 throw Error("another attempt");
             }
+            // Bind the owner's explicit source selection to this server quote
+            // before the existing single-dispatch path. Selection failure must
+            // never reach the provider order POST.
+            await bindManualSalesHandoff(prepared, salesHandoff, config);
             localStorage.setItem(recoveryKey, prepared.intent_id);
             if (localStorage.getItem(recoveryKey) !== prepared.intent_id) throw Error("recovery storage");
             setRecovery({ id: prepared.intent_id, available: true });
             setDispatch({ state: "sending" });
+            dispatchRequested = true;
             const { data } = await api.post(BASE + "/confirm", {
                 intent_id: prepared.intent_id, quote_ref: prepared.quote_ref,
                 quote_digest: prepared.quote_digest, quote_version: prepared.quote_version,
                 authorize_unpaid_creation: true,
             }, { ...config, timeout: 65000 });
             if (!config.signal.aborted) setDispatch(data);
-        }, "نتيجة الحفظ غير مؤكدة. استخدم التحقق من نفس المحاولة، ولا تنشئ طلبًا ثانيًا.");
+        }, err => dispatchRequested ? "نتيجة الحفظ غير مؤكدة. استخدم التحقق من نفس المحاولة، ولا تنشئ طلبًا ثانيًا." :
+            salesHandoff ? manualSalesHandoffError(err) + " لم تُرسل محاولة الإنشاء إلى سلة." : "تعذر تجهيز سجل الاستعادة. لم تُرسل محاولة الإنشاء إلى سلة.");
     }
 
     function refreshDispatch() {
@@ -645,6 +655,16 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
         }
     }
 
+    function restartReleasedAttempt() {
+        try {
+            const stored = localStorage.getItem(recoveryKey);
+            if (stored && stored !== recovery.id) throw Error("recovery changed");
+            localStorage.removeItem(recoveryKey);
+            setRecovery({ id: null, available: true }); setDispatch(null); setPaymentLink(null);
+            setSalesHandoff(null); clearPreparation(); setProof(null); setStep(0); setError("");
+        } catch { setError("تعذر تحديث سجل المحاولة على هذا المتصفح."); }
+    }
+
     if (recovery.id) return (
         <section dir="rtl" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6" data-testid="manual-order-recovery">
             <header className="flex flex-wrap items-center justify-between gap-3">
@@ -654,7 +674,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             {error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
             <div className="rounded-xl border p-4 text-sm space-y-2">
                 <p><b>معرّف المحاولة:</b> <bdi className="break-all">{recovery.id}</bdi></p>
-                {knownCreated(dispatch) ? <>
+                {dispatch?.state === "aborted_before_dispatch" ? <p className="font-bold text-teal-800">أُغلقت هذه المحاولة قبل إرسال الطلب إلى سلة.</p> : knownCreated(dispatch) ? <>
                     <p className="font-bold text-teal-800">أُنشئ الطلب في سلة — لم يُسجل دفع.</p>
                     {dispatch.state === "created_bank_review_pending" && <p>التحويل البنكي بانتظار مراجعة الموظف. لا يبدأ التنفيذ قبل الاعتماد.</p>}
                     {["created_bank_review_unqueued", "created_bank_review_status_unverified"].includes(dispatch.state) &&
@@ -675,6 +695,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                     <button type="button" className={BUTTON} disabled={busy || !knownCreated(dispatch)} onClick={readPaymentLink}>قراءة الإجمالي ورابط الدفع</button>}
                 <button type="button" className={SECONDARY} disabled={busy || !knownCreated(dispatch)} onClick={finishCreated}>إنهاء والعودة للطلبات</button>
             </div>
+            <ManualSalesHandoffRecovery intentId={recovery.id} handoffRef={salesHandoff?.handoff_ref} onReleased={restartReleasedAttempt} />
         </section>
     );
 
@@ -799,6 +820,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                 </>}
                 {step === 4 && proof && <>
                     <h2 className="text-lg font-bold">مراجعة المسودة</h2>
+                    <ManualSalesHandoff value={salesHandoff} disabled={busy} onReleased={clearPreparation} onChange={value => { setSalesHandoff(value); setApproved(false); }} />
                     <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-900">نجح فحص خيارات السلة والمخزون من المصدر عند المعاينة. لا يمثل هذا اعتمادًا للسعر النهائي أو إنشاءً للطلب.</div>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="rounded-xl border p-3"><b>العميل والمستلم</b><p>{customer.name} — <bdi>{customer.mobile}</bdi></p><p>{customer.receiverName || customer.name} — <bdi>{customer.receiverMobile || customer.mobile}</bdi></p></div>
@@ -842,7 +864,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                                 <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={approved} onChange={e => setApproved(e.target.checked)} />
                                     {payment === "bank" ? "أؤكد أن العميل طلب الشراء، وأن الإيصال المرفق يظهر مبلغ تحويل. أنشئ الطلب للمراجعة فقط دون اعتماد الدفع." :
                                         "أؤكد بصفتي مالك المتجر إنشاء هذا الطلب غير المدفوع بهذه البيانات. سيُعرض المبلغ الفعلي ورابط سلة بعد الإنشاء."}</label>
-                                <button type="button" className={BUTTON} disabled={!approved || !canPrepare} onClick={confirmOrder}>حفظ وإنشاء الطلب في سلة</button>
+                                <button type="button" className={BUTTON} disabled={!approved || !canPrepare || !readySalesHandoff(salesHandoff)} onClick={confirmOrder}>حفظ وإنشاء الطلب في سلة</button>
                             </div>}
                     </>}
                 </>}

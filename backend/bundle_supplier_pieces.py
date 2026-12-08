@@ -568,7 +568,7 @@ async def collapse_ready_supplier_leaves(db, owner, pieces):
     return ordinary
 
 
-async def verify_reporting_supplier_units(db, owner, units, plans, *, read, budget=None):
+async def verify_reporting_supplier_units(db, owner, units, plans, *, read, budget=None, journal_reader=None):
     """Revalidate consumed leaf proofs in bounded batches, with no writes.
 
     Reporting shares the existing invoice arithmetic and native journal-header
@@ -630,7 +630,8 @@ async def verify_reporting_supplier_units(db, owner, units, plans, *, read, budg
         for row in rows:
             groups[(kind, row.get(key))].append(row)
     journal_ids = sorted({gid for row in invoice_rows if (gid := _journal_id(row.get("mz2_txn_group_id")))})
-    journals = (await read_supplier_invoice_journal_evidence_v2(db, user_id=owner, txn_group_ids=journal_ids)) if journal_ids else []
+    journal_reader = journal_reader or read_supplier_invoice_journal_evidence_v2
+    journals = (await journal_reader(db, user_id=owner, txn_group_ids=journal_ids)) if journal_ids else []
     reversed_ids = set()
     for row in journals:
         groups[("journal", row.get("txn_group_id"))].append(row)

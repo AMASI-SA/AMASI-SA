@@ -1,15 +1,65 @@
-# Sales outcome completion — active source task
+# Sales outcome completion — 8 December 2026
 
-Date: 2026-12-08 (Asia/Riyadh). State: IN_PROGRESS, not deployed.
+**REVIEW / application implementation complete; hosted verification pending.**
 
-Owner request: complete the remaining commercial/financial integration so that deployment and live bot activation are the remaining operational steps. Another conversation owns the unified WhatsApp publication.
+The owner instructed this conversation to finish its application work and leave
+activation/publication to the other conversation. No runtime flag, production
+key, customer order, accounting record, live message or deployment was changed.
 
-Scope: acknowledged cart/staff-summary outbox and signed handoff ingest; explicit authorized Mezan selection and quote/final-order matching; bounded authoritative financial outcome preview and reviewed finality; connected UI and paired-source tests. Text customization uses explicit owner review where raw private text is not exported, and that basis is kept distinct from machine equality. Report realized direct-order contribution separately from advertising/shared expenses. No model-led financial/order/refund writes or invented profit.
+## Sources and delivery
 
-Baselines: Mezan fbfc103ef6a8941af4ef0ffa6b2dad545941a24f; WhatsApp b29cf4c5b7558c7bf8685c067d5b270a30c196c8. Previous operator kit #2335 remains preserved and its 70-test result does not cover this new source work.
+- Mezan base: `fbfc103ef6a8941af4ef0ffa6b2dad545941a24f`.
+- Mezan Draft PR: [#2336](https://github.com/AMASI-SA/AMASI-SA/pull/2336).
+- Private WhatsApp base: `b29cf4c5b7558c7bf8685c067d5b270a30c196c8`.
+- Paired private WhatsApp Draft PR: [#245](https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/pull/245).
+- Existing commercial-readiness kit #2335 remains independently verified (70/70)
+  and does not supply acceptance evidence for this new application source.
 
-Task branches: Mezan feature/whatsapp-sales-outcome-completion-20261208; WhatsApp feature/sales-outcome-completion-20261208. Implementation split across three exclusive writers; root owns integration, docs, global server mount and final verification. No live source, lease, key, configuration, message, financial data or publication changes by this task.
+## Completed application behavior
 
-Acceptance: real acknowledged handoff reaches durable Mezan source once; unknown/failed sends excluded; authorized cart/quote/order binding with concurrency-safe uniqueness; exact-scoped financial evidence and source-change invalidation; UI exercises real route contracts; independent review and complete offline plus isolated Mongo/paired-source checks; recoverable source and single deployment handoff.
+The actual bot runtime records an acknowledged staff note in a durable,
+retryable, purpose-signed handoff. Mezan's actual manual-order wizard selects
+that reference, verifies the final quote and exact native cart, supports safe
+recovery before dispatch, and stores unique explicit order attribution.
+Private option applicability/text require human review; exact final text is
+checked internally and committed with a purpose-derived HMAC.
 
-Current validation: implementation in progress; no new pass/merge/deployment claim. Next: integrate, run meaningful focused and paired tests, preserve exact tested commits and final readiness evidence. Any missing production evidence remains unknown rather than assumed.
+The linked-order financial panel reconstructs posted/sealed revenue, refunds,
+actual historical costs and fees. Payment fees are verified against the original
+immutable statement and posted totals. The owner reviews an evidence digest,
+not a manually entered profit amount. Changed cart/data, revocation, reversal,
+expiry, old/future evidence and missing proof prevent a verified result.
+
+## Local verification on the frozen implementation
+
+| Suite | Result |
+|---|---:|
+| Mezan owner routes, recovery, signed auth, financial evidence and cost regressions | 110 passed + 10 subtests |
+| Existing manual-order UI, new handoff UI and financial panel | 21 passed in 3 suites |
+| Private credential preparation / operator defaults | 8 passed |
+| WhatsApp AI runtime full regression | 1,336 passed, zero skips |
+| WhatsApp intelligence lab full regression | 320 passed, zero skips |
+| WhatsApp accepted updater/publisher | 55 passed |
+| New paired actual-application ASGI integration (development Mongo mock) | 4 passed |
+
+The paired hosted workflow requires real isolated Mongo8.0.26 and a clean,
+immutable pin of this public source. That hosted result is pending at this
+checkpoint; local mock acceptance is not claimed as real-Mongo acceptance.
+
+## Exact operational handover
+
+The reviewed [activation package](../../../ops/whatsapp_sales_outcomes/README.md)
+contains offline missing-key preparation, actual flag names, raw/hex key pairing,
+owner prerequisites, read-only readiness and explicit idempotent index install.
+Source changes require a fresh governed Mezan release identity and the combined
+WhatsApp source's accepted artifact; do not reuse an older release intent or
+compiled receipt. Publication remains with the other conversation.
+
+## Financial evidence boundary
+
+This is direct order contribution before advertising and shared operating
+expenses. Actual refunds/net revenue are read, but contribution for refunded
+orders stays unknown until native per-order inventory-value recovery is proven.
+The current native system has no such authoritative source. Missing costs,
+fees, source files or bounded evidence also stay unknown; none becomes zero.
+No automatic strategy learning or cohort conversion rate was activated.
