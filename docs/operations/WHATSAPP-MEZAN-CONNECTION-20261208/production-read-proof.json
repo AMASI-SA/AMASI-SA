@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "task": "WHATSAPP-MEZAN-CONNECTION-20261208",
+  "production_target": "https://mezansalla.com",
+  "probe_origin": "Emergent workspace; not the OVH bot process",
+  "configuration_changed_by_this_task": false,
+  "model_calls": 0,
+  "outbound_whatsapp_messages": 0,
+  "production_source_deployment_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
+  "workspace_tracked_dirty_count": 0,
+  "release_guard_active": false,
+  "initial_signed_read": {
+    "checked_at_utc": "2026-12-08T17:38:11.000Z",
+    "commercial": {
+      "http_status": 200,
+      "json_mime": true,
+      "schema": "whatsapp_commercial_snapshot_v1",
+      "status": "partial"
+    },
+    "offer_economics": {
+      "http_status": 200,
+      "json_mime": true,
+      "status": "unavailable",
+      "probe": "Deliberately incomplete {} body after signature authentication; connectivity only, not an accepted priced estimate"
+    }
+  },
+  "current_commercial_read": {
+    "checked_at_utc": "2026-12-08T17:43:57.691117+00:00",
+    "http_status": 200,
+    "elapsed_seconds": 0.474,
+    "schema": "whatsapp_commercial_snapshot_v1",
+    "day": "2026-12-08",
+    "status": "partial",
+    "snapshot_age_seconds": 552,
+    "snapshot_freshness": "recent",
+    "ads_freshness": "unknown",
+    "profit_quality": "provisional",
+    "profit_before_ads_quality": "reported",
+    "internal_only": true,
+    "caveats": [
+      "advertising_amount_incomplete",
+      "advertising_freshness_unknown"
+    ],
+    "invalid_signature_http_status": 401
+  },
+  "production_configuration_inventory": {
+    "COMMERCIAL": "enabled; existing owner and key pair present",
+    "OFFER_ECONOMICS": "enabled; existing owner and key pair present",
+    "PRODUCT_COMMERCIAL": "settings not present at inspection",
+    "credentials_disclosed_in_this_record": false
+  },
+  "limitations": [
+    "Current OVH active source, loaded flags and loaded credentials have not been read in this task.",
+    "No SSH identity, Tailscale or OVH connector is available to this session.",
+    "The approved private SSH route is on the owner's Windows computer.",
+    "The newer product-commercial capability requires a compatible accepted bot source and its own matching scoped key pair.",
+    "No end-to-end WhatsApp dialogue behavior was exercised."
+  ]
+}
