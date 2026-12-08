@@ -114,3 +114,21 @@ Continuation sources:
 Issue #1006 has reached its 2500-comment limit. Persist this checkpoint on an
 evidence-only branch/appropriate task record and link it from the task PR.
 Do not append it to another task's comment or alter the frozen release source.
+
+
+## Source accepted and intent-only B frozen — 2026-12-08
+
+The coordinator freshly re-read all 24 applicable source-A workflows: completed/success. The Production base remained J and the PR head remained A immediately before freezing B.
+
+- B: `8cec824943b9e471785fc55f583ed76180c97f04`.
+- B tree: `0f32fa49227b9b666f87edd5bf3e3c70efa3775f`.
+- Exactly one changed path A..B: `release/release-intent-v5.json`.
+- Remote candidate blob matches `288c977150550338d0735a131efa8db104ee4df4`.
+- Local official `load_release_intent` and `verify_release_intent_git` completed successfully, exit 0, against fetched B. Worktree clean and intent SHA256 unchanged.
+- The bootstrap import logs that the ignored local runtime identity has not yet been materialized. This is not an adapter-build acceptance; the intent validation itself passed.
+- Final B Readiness: https://github.com/AMASI-SA/AMASI-SA/actions/runs/48101786142 (started, completion not yet established).
+- All B gates and clean-clone rehearsals still require completion. No merge, lease, /app source change or publication yet.
+
+Source-A completed evidence: Security Gate 500 suites/5792 tests with zero production dependency advisories; commercial facts 91 tests; manual link 5 tests; paired CSA run48092855925 used exact Mezan A and passed 12 tests. Operational Balance Backend 8799 tests/169 subtests, frontend1886 tests; Review Completion1682 tests/728 subtests; Stock Eligibility7167 tests/97 subtests. These counts are separate suites and may overlap; they are not a unique-test total.
+
+Next: final B gates and clean adapter rehearsals, normal merge preserving the B tree, actual /app adapter, owned prepare/prepublish, one publication, explicit newer deployment success, three-probe verify and inactive guard. Evidence branch is `evidence/pr2334-whatsapp-commercial-20261208`; never deploy this documentation branch.
