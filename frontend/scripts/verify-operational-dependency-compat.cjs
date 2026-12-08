@@ -16,7 +16,7 @@ const { version: routerDomVersion } = require("react-router-dom/package.json");
 const { version: redirectVersion } = require("follow-redirects/package.json");
 
 async function main() {
-  assert.equal(minimatchVersion, "11.0.8", "unexpected minimatch version");
+  assert.equal(minimatchVersion, "11.0.10", "unexpected minimatch version");
   assert.equal(globVersion, "14.0.6", "unexpected glob version");
   assert.equal(routerVersion, "7.18.5", "unexpected React Router version");
   assert.equal(routerDomVersion, routerVersion, "React Router DOM version mismatch");
