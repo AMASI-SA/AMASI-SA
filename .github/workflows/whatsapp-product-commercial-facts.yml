@@ -1,0 +1,63 @@
+name: WhatsApp product commercial facts offline
+on:
+  pull_request:
+    paths:
+      - 'backend/order_engine/whatsapp_product_commercial_facts.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_facts.py'
+      - 'backend/order_engine/whatsapp_product_commercial_cache.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_cache.py'
+      - 'backend/order_engine/whatsapp_product_commercial_service.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_service.py'
+      - 'backend/order_engine/whatsapp_stage_service_auth.py'
+      - 'backend/order_engine/whatsapp_product_dashboard_projection.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_dashboard.py'
+      - 'backend/demand_read_jobs.py'
+      - 'backend/mezan_mcp/inventory_read.py'
+      - 'backend/order_engine/whatsapp_product_inventory_projection.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_inventory.py'
+      - 'backend/order_engine/whatsapp_sales_outcomes.py'
+      - 'backend/order_engine/whatsapp_sales_outcome_evidence.py'
+      - 'backend/order_engine/whatsapp_assisted_outcome_read.py'
+      - 'backend/order_engine/whatsapp_payment_observation_journal.py'
+      - 'backend/order_engine/whatsapp_payment_observation_report.py'
+      - 'backend/order_engine/whatsapp_payment_observation_refresh.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_payment_refresh.py'
+      - 'backend/salla_integration/payment_update_inbox.py'
+      - 'backend/salla_order_creation/capabilities.py'
+      - 'backend/salla_order_creation/special_offer_read.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_special_offer.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_payment_report.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_payment_journal.py'
+      - 'backend/salla_order_creation/routes.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_assisted_outcome.py'
+      - 'backend/order_engine/whatsapp_product_stock_age.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_stock_age.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_mongo.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_outcome_evidence.py'
+      - 'backend/order_engine/test_whatsapp_product_commercial_outcomes.py'
+      - '.github/workflows/whatsapp-product-commercial-facts.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 6
+    services:
+      mongo:
+        image: mongo:8.0.26
+        ports: [27017:27017]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pymongo==4.18.3
+      - env:
+          WA_PRODUCT_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+        run: python -m unittest discover -s order_engine -p 'test_whatsapp_product_commercial_*.py' -v

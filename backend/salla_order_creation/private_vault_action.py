@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from .payload import Product, PaymentMethod
+from .payload import DiscountCode, Product, PaymentMethod
 from .signature import ID, SignatureDenied, verify_signed_json
 
 
@@ -36,6 +36,7 @@ class SignedPrivateVaultPrepare(BaseModel):
     selected_rate_id: int = Field(gt=0)
     branch_id: int | None = Field(default=None, gt=0)
     accepted_methods: list[PaymentMethod] = Field(min_length=1, max_length=2)
+    discount_code: DiscountCode | None = None
     products: list[Product] = Field(min_length=1, max_length=50)
 
 
@@ -46,6 +47,8 @@ def verify_private_vault_prepare(
     parsed = verify_signed_json(
         raw, stamp, delivery, signature, secret, now=now,
     )
+    if "discount_code" in parsed and parsed["discount_code"] is None:
+        raise SignatureDenied("invalid_private_vault_prepare")
     try:
         return SignedPrivateVaultPrepare.model_validate(parsed)
     except ValidationError as exc:

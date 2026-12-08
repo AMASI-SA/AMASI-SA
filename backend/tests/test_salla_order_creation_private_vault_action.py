@@ -98,3 +98,10 @@ def test_explicitly_unsupported_payment_mode_must_be_rejected_in_server_writer()
     # writer validates Mada/card ONLY and must deny bank/COD pre-POST.
     out=signed(message(accepted_methods=["cod"]))
     assert out.accepted_methods==["cod"]
+
+
+def test_v2_signed_discount_is_exact_and_not_a_price_claim():
+    assert signed(message(discount_code="Am_5")).discount_code == "Am_5"
+    for value in (None, "", " am", "am ", "am\n", "5am", "a"*33, True, {"code": "am"}):
+        with pytest.raises(SignatureDenied):
+            signed(message(discount_code=value))

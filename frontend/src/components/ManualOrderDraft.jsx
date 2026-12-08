@@ -24,6 +24,8 @@ const ERROR = {
     manual_order_pilot_disabled: "إنشاء الطلب اليدوي غير مفعّل للمالك.",
     manual_order_scope_unavailable: "لم يثبت تفويض سلة اللازم للإنشاء.",
     invalid_or_incomplete_manual_order: "راجع بيانات العميل والعنوان وخيارات الطلب.",
+    discount_lookup_unavailable_or_code_invalid: "لم يتمكن ميزان من التحقق من الكود في سلة. تحقق من كتابته وصلاحية قراءة الكوبونات.",
+    discount_eligibility_unverified: "تعذر إثبات أهلية هذا الطلب للكوبون. راجع شروطه قبل متابعة الطلب.",
     manual_prepare_unverified: "لم يعتمد الخادم جميع اختيارات الطلب. لم يُرسل طلب إلى سلة.",
     manual_prepare_timeout: "لم يكتمل تجهيز المسودة. لم يُرسل طلب إلى سلة.",
     manual_prepare_unavailable: "تعذر تجهيز المسودة. لم يُرسل طلب إلى سلة.",
@@ -111,7 +113,7 @@ export function newManualIntent(source = globalThis.crypto) {
     return "manual-" + Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
 }
 
-export function manualOrderPayload({ customer, address, destination, carrier, payment, lines }) {
+export function manualOrderPayload({ customer, address, destination, carrier, payment, lines, discountCode = "" }) {
     const nullable = value => value.trim() || null;
     return {
         customer: { name: customer.name.trim(), mobile: customer.mobile.trim(), email: customer.email.trim() },
@@ -130,12 +132,15 @@ export function manualOrderPayload({ customer, address, destination, carrier, pa
             } : {}),
         },
         accepted_methods: [payment],
+        ...(discountCode ? { discount_code: discountCode } : {}),
         ...manualCartPayload(lines),
     };
 }
 
-function verifiedManualQuote(data, intentId, payment) {
+function verifiedManualQuote(data, intentId, payment, discountCode) {
     return data?.state === "ready_for_owner_confirmation" && data.intent_id === intentId &&
+        (discountCode ? data.discount_code === discountCode && data.discount_state === "bound_pending_provider_verification"
+            : data.discount_code == null) &&
         typeof data.quote_ref === "string" && /^quote\.[0-9a-f]{32}$/.test(data.quote_ref) &&
         typeof data.quote_digest === "string" && /^[0-9a-f]{64}$/.test(data.quote_digest) &&
         Number.isSafeInteger(data.quote_version) && data.quote_version > 0 &&
@@ -297,6 +302,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
     const [receiptFile, setReceiptFile] = useState(null);
     const [receiptAmount, setReceiptAmount] = useState("");
     const [receiptCurrency, setReceiptCurrency] = useState("");
+    const [discountCode, setDiscountCode] = useState("");
     const [prepared, setPrepared] = useState(null);
     const [approved, setApproved] = useState(false);
     const recoveryKey = manualRecoveryKey(ownerId);
@@ -564,7 +570,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             }
             const id = preparationIntent.current || newManualIntent();
             preparationIntent.current = id;
-            const order = manualOrderPayload({ customer, address, destination, carrier: selectedCarrier, payment, lines });
+            const order = manualOrderPayload({ customer, address, destination, carrier: selectedCarrier, payment, lines, discountCode });
             if (payment === "bank") {
                 const uploaded = await api.post(BASE + "/" + encodeURIComponent(id) + "/receipt", receiptFile, {
                     ...config, timeout: 35000, headers: {
@@ -577,7 +583,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                     !/^receipt\.[0-9a-f]{32}$/.test(uploaded.data?.receipt_ref || "")) throw Error("receipt");
             }
             const { data } = await api.post(BASE + "/prepare", { intent_id: id, order }, { ...config, timeout: 125000 });
-            if (!verifiedManualQuote(data, id, payment)) throw Error("quote");
+            if (!verifiedManualQuote(data, id, payment, discountCode)) throw Error("quote");
             if (!config.signal.aborted) { setPrepared(data); setApproved(false); }
         });
     }
@@ -623,6 +629,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             const { data } = await api.get(BASE + "/intent/" + encodeURIComponent(recovery.id) + "/checkout", { ...config, timeout: 65000 });
             if (config.signal.aborted) return;
             if (verifiedCheckout(data, dispatch)) setPaymentLink(data);
+            else if (data?.reason === "discount_not_verified") setError("لم تؤكد سلة الكوبون والإجمالي لهذا الطلب. راجع نفس الطلب قبل مشاركة الرابط.");
             else setError("لم يصل الإجمالي ورابط الدفع الموثوقان من مزامنة سلة بعد. لا يلزم إنشاء طلب جديد.");
         }, "تعذر قراءة الإجمالي ورابط الدفع من الطلب نفسه. أعد التحقق فقط.");
     }
@@ -658,6 +665,7 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
             </div>
             {paymentLink && <div className="rounded-xl border border-teal-200 p-4" data-testid="manual-checkout-ready">
                 <b>الإجمالي الفعلي من سلة: {paymentLink.total_sar} ر.س</b>
+                {paymentLink.discount_state === "provider_verified" && <p>طبّقت سلة كود <bdi>{paymentLink.discount_code}</bdi> على هذا الطلب.</p>}
                 <a href={paymentLink.checkout_url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-teal-800 underline">فتح رابط الدفع الصادر من سلة</a>
                 <p className="text-sm text-slate-600">الرابط للطلب نفسه؛ لم يُرسل للعميل تلقائيًا.</p>
             </div>}
@@ -823,6 +831,9 @@ export default function ManualOrderDraft({ onClose, ownerId }) {
                         <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">الحفظ غير مفعّل في بيئة المعاينة. تُحدد سلة الإجمالي الفعلي بعد إنشاء الطلب.</div>
                         <button type="button" disabled className={BUTTON} data-testid="manual-order-save-disabled">حفظ وإنشاء الطلب في سلة (غير مفعّل)</button>
                     </> : <>
+                        <Field label="كود الخصم (اختياري)" value={discountCode} maxLength={32}
+                            onChange={value => { setDiscountCode(value); clearPreparation(); }} />
+                        {prepared?.discount_code && <p>الكود المؤكد مع الطلب: <b dir="ltr">{prepared.discount_code}</b>. ستحدد سلة قيمة الخصم.</p>}
                         <p className="text-sm text-slate-600">سيُنشأ طلب غير مدفوع. سلة تحتسب تكلفة الشحن والإجمالي؛ لا تحصيل مالي من ميزان.</p>
                         {!canPrepare && <p className="text-sm text-amber-800">أكمل البريد الإلكتروني الحقيقي، العنوان، شركة الشحن وطريقة الدفع. يلزم توفر سجل استعادة المحاولة على هذا المتصفح.</p>}
                         {!prepared ? <button type="button" className={BUTTON} disabled={!canPrepare} onClick={prepareOrder}>تجهيز الطلب للإنشاء</button> :
