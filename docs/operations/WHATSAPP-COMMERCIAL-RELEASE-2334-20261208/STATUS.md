@@ -229,3 +229,24 @@ The unchanged official adapter completed successfully at exact M after bounded b
 ```
 
 Next safe action: official `prepare --actor mezan-whatsapp-commercial-2334-20261208`, official `prepublish`, one authorized Emergent republish, explicit newer successful deployment, then official production `verify` and inactive guard status.
+
+
+## Authorized publication started — 2026-12-08 19:38 Asia/Riyadh
+
+- Official `prepare` succeeded after accepted actual build. Lease actor and exact identity:
+
+```json
+{
+  "actor": "mezan-whatsapp-commercial-2334-20261208",
+  "prepared_at": "2026-12-08T16:38:14.487645+00:00",
+  "source_git_sha": "5c967cdda826c4a95d7f25d86a99d2a8b847e230",
+  "deployment_git_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
+  "release_id": "rg5-f311c90db934787e39d3f60ded7f69885ba3e04ab82892ecf138d38da8745863",
+  "protocol_version": 5
+}
+```
+
+- Official `prepublish` returned `ready_to_publish: true` for the same A, M, deterministic release ID and protocol 5.
+- Executed one Emergent `Publish changes` action, following the Republish confirmation dialog (displayed `Free republishes`). UI showed `Publishing…`, `Deployment Started Dec 8, 07:38 PM`, and `Packaging your latest changes…`.
+- No resource/billing/feature setting was changed. No repeat publish was triggered.
+- Live acceptance is still pending. The active lease belongs to this task; do not remove or supersede it. Next: observe explicit new deployment success, then run official `python -B scripts/production_release_guard.py verify --url https://mezansalla.com` and confirm inactive status.
