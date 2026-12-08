@@ -250,3 +250,8 @@ Next safe action: official `prepare --actor mezan-whatsapp-commercial-2334-20261
 - Executed one Emergent `Publish changes` action, following the Republish confirmation dialog (displayed `Free republishes`). UI showed `Publishing…`, `Deployment Started Dec 8, 07:38 PM`, and `Packaging your latest changes…`.
 - No resource/billing/feature setting was changed. No repeat publish was triggered.
 - Live acceptance is still pending. The active lease belongs to this task; do not remove or supersede it. Next: observe explicit new deployment success, then run official `python -B scripts/production_release_guard.py verify --url https://mezansalla.com` and confirm inactive status.
+
+
+## Cloud build completed; platform rollout pending
+
+Emergent advanced from `Building your website…` to `Publishing your website to cloud…` for the same single publication started at 19:38 Asia/Riyadh. Expanded details explicitly showed `Website built`, `Database ready`, and `Keys & settings applied`. No second publication, setting edit or resource purchase was performed. Explicit deployment success and official live verification remain pending; the task-owned lease is retained for verification.
