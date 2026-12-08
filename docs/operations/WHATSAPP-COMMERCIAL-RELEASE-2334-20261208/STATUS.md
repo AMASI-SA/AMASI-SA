@@ -1,0 +1,116 @@
+# PR #2334 — Mezan commercial release continuation
+
+Date: 2026-12-08. Scope: authorized continuation, merge, and publication of the
+Mezan commercial release. This is an evidence-only checkpoint; it must not be
+added to the frozen release A/B history or used as a deployment source.
+
+## Repository and immutable source
+
+- Repository: `AMASI-SA/AMASI-SA`.
+- Release PR: https://github.com/AMASI-SA/AMASI-SA/pull/2334
+- Release branch: `release/whatsapp-commercial-mezan-20261208`.
+- Production branch: `hotfix/prod-snap-meta-final`.
+- Reviewed Production base J: `c6df3f9955e47d5800801062ed4ae320f1ffb713`.
+- Source A: `5c967cdda826c4a95d7f25d86a99d2a8b847e230`.
+- Intent commit B: **not yet created at this checkpoint**.
+- Production merge M: **not yet performed at this checkpoint**.
+
+The source combines the commercial knowledge/coupon work reviewed in #2331,
+the audited dependency correction from #2332, and the manual staff attribution
+verifier from #2333. Existing feature configuration is preserved. The separate
+WhatsApp architecture/runtime work is outside this release.
+
+## Verified candidate artifact
+
+Readiness run: https://github.com/AMASI-SA/AMASI-SA/actions/runs/48097856260
+
+- Artifact: `release-v5-reviewed-intent-candidate`, ID `16185027184`.
+- Archive size: `471886` bytes.
+- Archive SHA256: `4d8031bc06cf10cce932e0f19e3b4446a7b15016faeda5c11df97389ec5aab31`.
+- Candidate intent SHA256: `9843385d55e1b9c7efcfbe80e25238114d8af76d52f1bac8c3bc62f1535cafd9`.
+- Candidate Git blob: `288c977150550338d0735a131efa8db104ee4df4`.
+- Intended runtime release ID: `rg5-f311c90db934787e39d3f60ded7f69885ba3e04ab82892ecf138d38da8745863`.
+- Frontend artifact tree SHA256: `270428672cf5195b4ef246f5cb23cae29a28580de2b9bef3cc514793eecf4523`.
+- Bound backend runtime source: `1548` files.
+- Bound release-control source: `347` files.
+
+The release owner verified the downloaded archive digest and successfully ran
+the repository's `load_candidate_release_intent` against exact A/J. This proves
+candidate validation; it does not prove B, merged-source acceptance, actual
+Cloud publication, or live runtime identity.
+
+## Verification and live state at this checkpoint
+
+- Latest exact-A CI readback: **21 of 24 workflows succeeded**, three Mongo
+  suites still running; no completed failure reported. Re-read live CI before
+  proceeding; this checkpoint is not an all-green claim.
+- Source-A Release Readiness succeeded. Its Node 20/24 clean-clone adapter
+  rehearsals are conditional on reviewed B and are not accepted merely because
+  the candidate-A workflow succeeded.
+- Local repository readback: HEAD equals A; `git status --short` empty.
+- Actual shared `/app` readback reported by the release owner: official guard
+  `active=false`; HEAD equals J; tracked working tree clean.
+- Live site still reports previous governed source
+  `44fd9b8e46c908297f709b1bc25abd51a67c131a`, release
+  `rg5-d9590cd6b397cc96bfe3f46d31fbdc61d87c8ffc68fc2848d32817dff77e65dc`.
+- No new lease, publication, or live identity verification for this release has
+  been performed. **Production runtime changed by this task: no.**
+
+Direct local Git push has no configured authentication. The release owner is
+using the authorized GitHub connector for repository mutations; no credentials
+are recorded here.
+
+## Required next actions
+
+1. Require every applicable exact-A workflow to finish successfully and recheck
+   the production branch remains J. Preserve any newer concurrent release.
+2. Commit the reviewed candidate bytes as B, changing only
+   `release/release-intent-v5.json`. Verify exact remote blob and A-to-B diff.
+   Do not squash, rebase, or add source/documentation changes after A.
+3. Require complete exact-B CI and both Host Node `20.20.2` and `24.19.0`
+   clean-clone adapter rehearsals. The governed build toolchain remains Node
+   `22.23.2` and Yarn `1.22.22`.
+4. Merge normally with an expected-head check. Verify M preserves A/B ancestry,
+   its tree equals B, and A-to-M changes only the reviewed intent.
+5. In the actual shared `/app`, re-read official guard status and continue only
+   with `active=false`. Preserve unrelated files; fast-forward the production
+   branch to the reviewed merge. Never use `git reset --hard`.
+6. Before creating a lease, run the actual configured adapter from
+   `/app/frontend` with reviewed public client origin:
+   `REACT_APP_BACKEND_URL=https://mezansalla.com yarn build`.
+   Require exact intent, package-boundary and generated-artifact verification.
+7. After that adapter succeeds, run official `prepare --actor <current-task>`,
+   then `prepublish` immediately before the single authorized
+   **Manage Publishing → Re-publish changes** action.
+8. Preserve sanitized build evidence and observe an explicitly newer
+   **Deployment Succeeded**. Do not treat the GitHub merge or CI as deployment.
+9. Run `python scripts/production_release_guard.py verify --url https://mezansalla.com`.
+   Require all three consecutive probes to match intended source and runtime
+   identity, all required backend/control/frontend verification fields, and
+   exact JSON bytes/MIME for canonical and cache-busted `/build-meta.json`.
+   Then require official `status` to return `active=false`.
+
+## Functional limits and retained work
+
+The manual attribution addition is a verified helper with explicit owner
+selection checks and bounded unique linkage. It does not add an authenticated
+selection UI, launcher, route, runtime hook, key provisioning, index migration,
+or activation. Publishing this source does not establish real order linkage.
+
+Paid observation is not a retained sale or realized contribution. The complete
+nonbuyer opportunity cohort, returns/cancellations and verified actual costs
+remain necessary before claiming conversion or realized profit. No real test
+order, financial/provider write, customer message, or optional feature
+activation is authorized by this evidence record or performed by its author.
+
+Continuation sources:
+
+- Applicable source-A `AGENTS.md`: production Protocol v5 and continuity rules.
+- `docs/operations/WHATSAPP-PRODUCT-COMMERCIAL-20261207/STATUS.md`.
+- `docs/operations/WHATSAPP-MANUAL-STAFF-LINK-20261208.md`.
+- `.github/workflows/mezan-production-release.yml`.
+- `scripts/production_release_guard.py`.
+
+Issue #1006 has reached its 2500-comment limit. Persist this checkpoint on an
+evidence-only branch/appropriate task record and link it from the task PR.
+Do not append it to another task's comment or alter the frozen release source.
