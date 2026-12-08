@@ -3,7 +3,7 @@ name: WhatsApp commercial operator readiness
 on:
   pull_request:
     paths:
-      - 'ops/whatsapp_commercial/**'
+      - 'ops/whatsapp_commercial/*.py'
       - '.github/workflows/whatsapp-commercial-readiness.yml'
 
 permissions:

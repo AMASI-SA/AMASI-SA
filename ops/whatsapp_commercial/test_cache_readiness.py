@@ -4,13 +4,18 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
+import ipaddress
 import io
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import types
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qsl, urlsplit
+import uuid
 
 FILE = Path(__file__).with_name("cache_readiness.py")
 SPEC = importlib.util.spec_from_file_location("wa_cache_readiness_tested", FILE)
@@ -33,7 +38,8 @@ def environment():
 
 
 def saved(kind, days=30):
-    filters = ({"from_date": "2026-12-08", "to_date": "2026-12-08"} if kind == "executive"
+    day = NOW.astimezone(tool.RIYADH).date().isoformat()
+    filters = ({"from_date": day, "to_date": day} if kind == "executive"
                else SOURCE.product.filters_for(NOW, days))
     resource = "executive" if kind == "executive" else "top-products"
     spec = {"owner_id": OWNER, "actor_id": OWNER, "family": "dashboard_card",
@@ -345,6 +351,52 @@ class ReadinessTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(answer["before"]["inventory"]["cache_available"], expected)
             self.assertFalse(answer["before"]["inventory"]["saleability_verified"])
 
+    async def test_readback_rejects_naive_iso_strings_and_invalid_product_ids(self):
+        row = saved("product")
+        observation = SOURCE.product.project_saved_card(row, owner=OWNER, key=row["_id"],
+                                                      generation=row["generation"], now=NOW)
+        for bad in ("naive_string", "invalid_id"):
+            key = SOURCE.cache._owner_key(OWNER, SOURCE.cache._closed_day(NOW))
+            value = deepcopy(observation)
+            stock = {"as_of": NOW, "inventory_generation": "a" * 32, "products": {"123": "observed_positive"}}
+            if bad == "naive_string":
+                value["as_of"] = NOW.replace(tzinfo=None).isoformat()
+                stock["as_of"] = NOW.replace(tzinfo=None).isoformat()
+            else:
+                value["products"] = {"not-a-canonical-product": next(iter(value["products"].values()))}
+                stock["products"] = {"0": "observed_positive"}
+            db = DB()
+            db[tool.PRODUCT].rows[key] = {"_id": key, "schema": SOURCE.cache.SCHEMA,
+                "window_end_riyadh": "2026-12-07", "expires_at": NOW+timedelta(hours=1),
+                "dashboard_30": value, "catalog_stock": stock}
+            answer = await self.run_tool(db)
+            self.assertFalse(answer["before"]["product_windows"][1]["available"])
+            self.assertFalse(answer["before"]["inventory"]["cache_available"])
+        self.assertEqual(tool._stamp(NOW.replace(tzinfo=None)), NOW)
+
+    def test_source_pin_rejects_modified_missing_foreign_and_symlink_before_import(self):
+        for change in ("modified", "missing", "foreign", "symlink"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for relative in tool.SOURCE_HASHES:
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes((ROOT / relative).read_bytes())
+                target = root / "backend/order_engine/whatsapp_product_commercial_facts.py"
+                if change == "modified":
+                    target.write_bytes(target.read_bytes() + b"\nraise RuntimeError('unreviewed')\n")
+                elif change == "missing":
+                    target.unlink()
+                elif change == "foreign":
+                    target.write_bytes(b"raise RuntimeError('unreviewed foreign source')\n")
+                else:
+                    target.unlink()
+                    target.symlink_to(ROOT / "backend/order_engine/whatsapp_product_commercial_facts.py")
+                with patch("builtins.compile", side_effect=AssertionError("source executed before pins checked")) as compiler:
+                    with self.assertRaises(tool.ReadinessError):
+                        tool.load_source(root)
+                    compiler.assert_not_called()
+
     async def test_index_timeout_is_bounded_and_sanitized(self):
         db = DB()
         db[tool.COMMERCIAL].delay = 1
@@ -391,6 +443,105 @@ class ReadinessTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(code, 2)
         self.assertNotIn(OWNER, out.getvalue())
         self.assertNotIn("secret-fixture", out.getvalue())
+
+    def test_integration_uri_rejects_nonloopback_credentials_srv_and_options(self):
+        for value in ("mongodb://203.0.113.1:27017", "mongodb://localhost:27017",
+                      "mongodb://user:password@127.0.0.1", "mongodb+srv://127.0.0.1",
+                      "mongodb://127.0.0.1/production", "mongodb://127.0.0.1/?replicaSet=untrusted",
+                      "mongodb://127.0.0.1,203.0.113.1"):
+            with self.subTest(value=value), self.assertRaises(AssertionError):
+                loopback_test_uri(value)
+        self.assertEqual(loopback_test_uri("mongodb://127.0.0.1:27017"), "mongodb://127.0.0.1:27017")
+
+
+def loopback_test_uri(value):
+    """No DNS, credentials, external peer discovery, or operator database."""
+    try:
+        uri = urlsplit(value)
+        if (uri.scheme != "mongodb" or uri.username is not None or uri.password is not None
+                or uri.path not in ("", "/") or uri.fragment or "," in uri.netloc
+                or parse_qsl(uri.query) not in ([], [("directConnection", "true")])
+                or not ipaddress.ip_address(uri.hostname).is_loopback
+                or (uri.port is not None and not 1 <= uri.port <= 65535)):
+            raise ValueError
+    except (ValueError, TypeError):
+        raise AssertionError("integration_requires_literal_loopback_mongodb") from None
+    return value
+
+
+@unittest.skipUnless(os.environ.get("WA_READINESS_TEST_MONGO_URI"), "isolated Mongo integration opt-in not set")
+class MongoIntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        uri = loopback_test_uri(os.environ["WA_READINESS_TEST_MONGO_URI"])
+        from motor.motor_asyncio import AsyncIOMotorClient
+        from pymongo.monitoring import CommandListener
+        class Commands(CommandListener):
+            def __init__(self): self.names = []
+            def started(self, event): self.names.append(event.command_name)
+            def succeeded(self, event): pass
+            def failed(self, event): pass
+        self.commands = Commands()
+        self.client = AsyncIOMotorClient(uri, directConnection=True, tz_aware=True,
+            serverSelectionTimeoutMS=2000, socketTimeoutMS=2500, maxPoolSize=2,
+            event_listeners=[self.commands])
+        await self.client.admin.command("ping")
+        self.database_name = "wa_readiness_test_" + uuid.uuid4().hex
+        self.db = self.client[self.database_name]
+        # Synthetic source clock: noon of the current Riyadh day keeps the
+        # five-minute fixture age within that day and its TTL in the future.
+        self.now = datetime.now(timezone.utc).astimezone(tool.RIYADH).replace(
+            hour=12, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+        with patch.object(sys.modules[__name__], "NOW", self.now):
+            self.rows = [saved("executive")] + [saved("product", days) for days in tool.WINDOWS]
+        await self.db[tool.JOBS].insert_many(deepcopy(self.rows))
+        for name in (tool.COMMERCIAL, tool.PRODUCT):
+            await self.db[name].create_index("expires_at", expireAfterSeconds=0)
+        self.jobs = [job(row, "executive" if i == 0 else "product") for i, row in enumerate(self.rows)]
+        self.commands.names.clear()
+
+    async def asyncTearDown(self):
+        if hasattr(self, "database_name"):
+            self.assertRegex(self.database_name, r"^wa_readiness_test_[a-f0-9]{32}$")
+            await self.client.drop_database(self.database_name)
+        if hasattr(self, "client"):
+            self.client.close()
+
+    async def test_real_projection_preview_apply_and_readback(self):
+        # The production query must bound arrays without fetching extra fields.
+        extra = {"name": "SMSA", "orders_count": 1, "total_cost": 1,
+                 "private_extra": "must-not-be-projected"}
+        await self.db[tool.JOBS].update_one({"_id": self.rows[0]["_id"]},
+            {"$set": {"header.shipping_breakdown": [extra] * 120}})
+        projection = tool._bounded_job_projection({"header.shipping_breakdown.name": 1,
+            "header.shipping_breakdown.orders_count": 1, "header.shipping_breakdown.total_cost": 1})
+        observed = await self.db[tool.JOBS].find_one({"_id": self.rows[0]["_id"]}, projection, max_time_ms=1500)
+        self.assertEqual(len(observed["header"]["shipping_breakdown"]), 101)
+        self.assertEqual(set(observed["header"]["shipping_breakdown"][0]), {"name", "orders_count", "total_cost"})
+        await self.db[tool.JOBS].replace_one({"_id": self.rows[0]["_id"]}, deepcopy(self.rows[0]))
+        self.commands.names.clear()
+        preview = await tool.inspect(self.db, SOURCE, environment(), jobs=self.jobs, clock=lambda: self.now)
+        self.assertTrue(preview["ok"], preview)
+        self.assertTrue(preview["apply_ready"], preview)
+        self.assertEqual(preview["writes_attempted"], 0)
+        self.assertFalse(set(self.commands.names) & {"insert", "update", "delete", "findAndModify", "createIndexes"})
+        self.assertEqual(await self.db[tool.COMMERCIAL].count_documents({}), 0)
+        self.assertEqual(await self.db[tool.PRODUCT].count_documents({}), 0)
+        applied = await tool.inspect(self.db, SOURCE, environment(), jobs=self.jobs, apply=True, clock=lambda: self.now)
+        self.assertTrue(applied["ok"], applied)
+        self.assertEqual(applied["writes_completed"], 4)
+        self.assertTrue(applied["after"]["commercial"]["available"])
+        self.assertEqual([row["observed_product_count"] for row in applied["after"]["product_windows"]], [1, 1, 1])
+        self.assertEqual(await self.db[tool.COMMERCIAL].count_documents({}), 1)
+        self.assertEqual(await self.db[tool.PRODUCT].count_documents({}), 1)
+        self.assertEqual(set(await self.db.list_collection_names()), {tool.JOBS, tool.COMMERCIAL, tool.PRODUCT})
+        self.assertEqual(await self.db[tool.JOBS].count_documents({"status": "ready"}), 4)
+
+    async def test_real_superseded_generation_is_never_applied(self):
+        await self.db[tool.JOBS].update_one({"_id": self.rows[1]["_id"]}, {"$set": {"generation": "f" * 32}})
+        answer = await tool.inspect(self.db, SOURCE, environment(), jobs=[self.jobs[1]], apply=True, clock=lambda: self.now)
+        self.assertFalse(answer["ok"])
+        self.assertEqual(answer["writes_attempted"], 0)
+        self.assertEqual(await self.db[tool.PRODUCT].count_documents({}), 0)
 
 
 if __name__ == "__main__":

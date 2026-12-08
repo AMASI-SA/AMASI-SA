@@ -1,0 +1,18 @@
+{
+  "accepted_mezan_deployment_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
+  "bundle_digest_sha256": "2784552a3ae5b87ade6c89e37d1b766245bf84af52b3b767f12ae8cbc69aff75",
+  "cache_unit_passed": 22,
+  "command": "python3 -B -m unittest discover -s ops/whatsapp_commercial -p 'test_*.py' -v",
+  "connection_passed": 30,
+  "credential_passed": 16,
+  "discovered": 70,
+  "exit_code": 0,
+  "independent_review": "source and boundary review passed; six source hashes verified against accepted deployment; live acceptance not implied",
+  "live_credential_generation": false,
+  "passed": 68,
+  "production_calls": false,
+  "production_mutation": false,
+  "schema": "whatsapp_readiness_local_verification_v1",
+  "skipped": 2,
+  "skips": "isolated Mongo opt-in absent locally; CI must execute both tests"
+}
