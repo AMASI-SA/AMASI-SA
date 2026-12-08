@@ -1,10 +1,15 @@
 {
   "backend": {
     "includes_full_native_ledger": true,
-    "passed": 159,
+    "passed": 179,
     "subtests_passed": 10
   },
   "deployed": false,
+  "financial_emkan_correction": {
+    "additional_cases": 20,
+    "passed": 46,
+    "regression_failed_before_fix": true
+  },
   "frontend": {
     "passed": 21,
     "suites": 3
@@ -20,11 +25,12 @@
   },
   "prior_real_mongo_pair": {
     "applies_to_prior_source_only": true,
-    "mezan_sha": "27c4b342c44850cd2e82694e1f739bac5b5cdf6b",
+    "compiled_acceptance": "cancelled_for_identified_correction",
+    "mezan_sha": "ba6c3c1a1e2aa08622f36ff6116a525cd0299ad5",
     "paired_passed": 4,
-    "run_id": 48142350889,
+    "run_id": 48145444148,
     "runtime_passed": 193,
-    "wa_sha": "86da4928f5e8f102e409c6d113631e92eec09a52"
+    "wa_sha": "e686fb51fe77a3fc2ff65adf8e958428ed286814"
   },
   "python": "3.12",
   "real_mongo_paired_verified": false,
@@ -36,8 +42,8 @@
     "backend/order_cost_authority.py": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1",
     "backend/order_cost_bounded_reads.py": "18d45ead6cb76eda454a72f696aeaa48cbe59f2bfffc3b8b345a36e20c476d72",
     "backend/order_engine/whatsapp_financial_outcome.py": "053f833a5dcbe9e7afeeaa5dc2c492f3c443032b8aa312564f7779e67eea94d6",
-    "backend/order_engine/whatsapp_financial_outcome_sources.py": "cad1bbe1de196ee2cd89b96e6e4926a7f3464df2dfde51994af72a1e71f94f4b",
-    "backend/order_engine/whatsapp_financial_outcome_statement.py": "1fe3fc33cbcb3fd6207283d00cc83318e1b156b1f02ef6fdb919c5afec1ae634",
+    "backend/order_engine/whatsapp_financial_outcome_sources.py": "1ccd56e23a548c0dfd80238542a9eec4f741a8327d0dacdb94c2d9c7efd11d69",
+    "backend/order_engine/whatsapp_financial_outcome_statement.py": "b1cd9492d3336d14dedbd6a016eba1448fa8e6c470eb084d3cfd71a4c6e9f430",
     "backend/order_engine/whatsapp_stage_service_auth.py": "5540ba721448e6e7c351d05fd4dea39c13edd63471aaa4bbb8596b1073f23efe",
     "backend/salla_order_creation/manual_handoff.py": "a81a1341fd0c28d3b1c902b9d7411f4310b18537431e505fab3e05ab423856f5",
     "backend/salla_order_creation/manual_handoff_contract.py": "019d10ba7ceeaf1e79ee83e109332b8b38d6c11f74d6c96c5238406ea841c7df",
@@ -46,7 +52,7 @@
     "backend/server.py": "6905ea85b3a09964ed7e6c4d7b3d2650f519011def5271f8d0101c7b73854e93",
     "backend/tests/test_accounting_ledger_v2_bounded_evidence.py": "d4e7d7c8d11b9faef740584ecb52c5d20402518297480b35e0f495112b48f504",
     "backend/tests/test_salla_order_creation_manual_handoff.py": "faddc88f0e8134930e95bf02a40a5fcad3acc026be28688bc611329a9ae479f1",
-    "backend/tests/test_whatsapp_financial_outcome.py": "1585aaaafbfa25af47b84c617048afffb0ed3efb79e7795970842c5b580b8438",
+    "backend/tests/test_whatsapp_financial_outcome.py": "a684b52524bb02e4ca05dc266d5f20ac7785e21c4d70f7a87140d9755c64ec63",
     "frontend/src/components/ManualOrderDraft.jsx": "3f1ef998e95f933a5792fcd9f46358e78b060addde99bb3d4b9fe0bcc51d5757",
     "frontend/src/components/ManualSalesHandoff.jsx": "eb5b5458bedf7975cad62506a6ae59b76a6e67ffc675e152a3e8b0dd936cd375",
     "frontend/src/components/ManualSalesHandoff.test.jsx": "538f9f0cd469bb1019ebdeddc6c439495a9396673ca126990da9509daee48c64",

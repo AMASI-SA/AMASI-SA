@@ -70,8 +70,25 @@ def _identity(row):
             *(text_money(money(row.get(field), signed=field in AMOUNTS[:3])) for field in AMOUNTS))
 
 
-async def verify_statement_order_rows(db, *, owner, number, file_id, file_hash, provider, rows, metadata):
+async def verify_statement_order_rows(db, *, owner, number, file_id, file_hash, provider, rows, metadata,
+                                      recognition_identity=None):
     from order_cost_bounded_reads import bounded_read
+    source_number = number
+    if provider == "emkan":
+        # Only the caller's sealed, tenant-verified recognition journal binds
+        # Emkan's UUID to this merchant order. Importer analytics are checks,
+        # never authority to select another order's immutable statement rows.
+        if (not isinstance(recognition_identity, dict)
+                or recognition_identity.get("provider") != provider
+                or recognition_identity.get("order_number") != number
+                or not recognition_identity.get("journal")
+                or type(recognition_identity.get("provider_id")) is not str
+                or not recognition_identity["provider_id"]):
+            raise EvidenceUnavailable("payment_fee_order_identity_unverified")
+        source_number = recognition_identity["provider_id"]
+        if any(row.get("provider_order_id") != source_number
+               or row.get("source_order_number") != source_number for row in rows):
+            raise EvidenceUnavailable("payment_statement_order_rows_changed")
     key = hashlib.sha256((owner + ":" + file_id).encode()).hexdigest()
     description = await bounded_read(db, "accounting_source_files", {"_id": key, "user_id": owner},
         {"_id": 0, "sha256": 1, "size": 1, "file_id": 1}, 1)
@@ -91,7 +108,11 @@ async def verify_statement_order_rows(db, *, owner, number, file_id, file_hash, 
     if len(content) != info["size"] or hashlib.sha256(content).hexdigest() != file_hash:
         raise EvidenceUnavailable("payment_statement_original_conflict")
     parsed = await asyncio.to_thread(_parse, content, provider)
-    source_rows = [row for row in parsed["entries"] if _identity(row)[0] == number]
+    source_rows = [row for row in parsed["entries"] if _identity(row)[0] == source_number]
+    if provider == "emkan":
+        if any(row.get("provider_order_id") != source_number for row in source_rows):
+            raise EvidenceUnavailable("payment_statement_order_rows_changed")
+        source_rows = [{**row, "order_number": number} for row in source_rows]
     if sorted(_identity(row) for row in source_rows) != sorted(_identity(row) for row in rows):
         raise EvidenceUnavailable("payment_statement_order_rows_changed")
     # A reviewed draft may include manual adjustments. Those are not an
@@ -102,4 +123,7 @@ async def verify_statement_order_rows(db, *, owner, number, file_id, file_hash, 
     for posted, original in source_fields.items():
         if money(metadata.get("amounts", {}).get(posted), signed=True) != money(parsed["totals"].get(original), signed=True):
             raise EvidenceUnavailable("payment_statement_posted_amount_conflict")
-    return {"file_id": file_id, "file_hash": file_hash, "parser": provider, "order_rows": len(source_rows)}
+    proof = {"file_id": file_id, "file_hash": file_hash, "parser": provider, "order_rows": len(source_rows)}
+    if provider == "emkan":
+        proof["order_identity"] = recognition_identity
+    return proof

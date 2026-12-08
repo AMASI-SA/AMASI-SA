@@ -23,6 +23,7 @@ from tests.test_accounting_ledger_v2 import _DB, _open, _atomic
 
 NOW = datetime(2026, 12, 8, tzinfo=timezone.utc)
 OWNER = "owner-1"
+EMKAN_ID = "3ce7e0dc-1234-4567-89ab-0123456789ab"
 
 
 async def native_post(native, key, metadata, entries, txn_type="bnpl_sale"):
@@ -52,7 +53,8 @@ def order_fixture():
             collection_status="paid", remaining_amount=0)), item
 
 
-async def fixture(refund=0, event_at=None):
+async def fixture(refund=0, event_at=None, *, provider="salla", recognition_identity=None,
+                  statement_provider_id=EMKAN_ID):
     db = AsyncMongoMockClient(tz_aware=True)["wa_outcome"]
     await install_financial_outcome_indexes(db)
     native = _DB()
@@ -60,16 +62,22 @@ async def fixture(refund=0, event_at=None):
         native._fixture_event_at = event_at.isoformat() if isinstance(event_at, datetime) else event_at
     await _open(native)
     tax = {"gross": "115.00", "net": "100.00", "tax": "15.00"}
-    sale = await native_post(native, "sale-1", {"recognition_event_key": "sale-1",
-        "order_reference_id": "456", "sales_tax": tax, "original_recognition_key": None}, [
-        {"entity_type": "payment_gateway", "entity_id": "salla", "sub_account": "receivable", "side": "debit", "amount": "115.00"},
+    sale_metadata = {"recognition_event_key": "sale-1", "order_reference_id": "456",
+        "sales_tax": tax, "original_recognition_key": None}
+    if provider == "emkan":
+        sale_metadata.update(provider=provider, provider_id=EMKAN_ID)
+    if recognition_identity is not None:
+        sale_metadata.update(recognition_identity)
+    sale = await native_post(native, "sale-1", sale_metadata, [
+        {"entity_type": "payment_gateway", "entity_id": provider, "sub_account": "receivable", "side": "debit", "amount": "115.00"},
         {"entity_type": "revenue", "entity_id": "bnpl_sales", "side": "credit", "amount": "100.00"},
         {"entity_type": "tax", "entity_id": "sales_vat_payable", "side": "credit", "amount": "15.00"},
     ])
     await db.mz2_recognition_events.insert_one({"_id": "sale-1", "user_id": OWNER, "status": "posted",
         "txn_group_id": sale["group"]["txn_group_id"], "original_key": None, "proposal": {"tax": tax,
             "event": {"kind": "sale", "currency": "SAR", "order_number": "456", "amount": "115.00",
-                      "provider": "salla", "canonical_event_id": "capture-1"}}})
+                      "provider": provider, "canonical_event_id": EMKAN_ID if provider == "emkan" else "capture-1",
+                      **({"provider_payment_id": EMKAN_ID} if provider == "emkan" else {})}}})
     shipping = await native_post(native, "shipping-1", {"shipping_event_id": "shipping-1",
         "shipping_event_kind": "courier_fee", "order_reference_id": "456", "tax_treatment": "gross_expense_no_input_vat"}, [
         {"entity_type": "expense", "entity_id": "shipping", "side": "debit", "amount": "10.00"},
@@ -84,34 +92,49 @@ async def fixture(refund=0, event_at=None):
     from accounting_source_files import preserve_original
     workbook = openpyxl.Workbook()
     workbook.active.title = "Invoice # 1"
-    workbook.active.append(list(SALLA_AR_HEADERS.values()))
-    workbook.active.append([456, 115, "مدى", 5, 110, 0.75, 109.25])
-    if refund:
-        workbook.active.append([456, -refund, "مدى", 0, -refund, 0, -refund])
+    if provider == "emkan":
+        workbook.active.append(["Date:", "2026-12-01", "Settlement Fees:", 0])
+        workbook.active.append(["Order ID", "Original bill Amount", "REFUND STATUS",
+            "Refunded amount", "Net bill amount", "Total Fee", "VAT amount",
+            "Total deduction for EMKAN", "Settelment:"])
+        workbook.active.append([statement_provider_id, 115, "PARTIAL REFUND" if refund else "NO REFUND",
+            refund, 115 - refund, 5, 0.75, 5.75, 109.25 - refund])
+    else:
+        workbook.active.append(list(SALLA_AR_HEADERS.values()))
+        workbook.active.append([456, 115, "مدى", 5, 110, 0.75, 109.25])
+        if refund:
+            workbook.active.append([456, -refund, "مدى", 0, -refund, 0, -refund])
     stream = io.BytesIO()
     workbook.save(stream)
     content = stream.getvalue()
     file_hash = hashlib.sha256(content).hexdigest()
-    parsed = _parse(content, "salla")
+    parsed = _parse(content, provider)
     await preserve_original(db, OWNER, "file-1", content)
     settlement = await native_post(native, "fees-1", {"settlement_draft_id": "draft-1",
-        "source_file_id": "file-1", "source_file_hash": file_hash, "provider": "salla",
+        "source_file_id": "file-1", "source_file_hash": file_hash, "provider": provider,
         "amounts": {"settlement_fee": "0.00", "settlement_fee_vat": "0.00", "wallet_purchases": "0.00", "other_deductions": "0.00",
             "gross_sales": "115.00", "commission": "5.00", "commission_vat": "0.75",
             "refund_full": "0.00", "refund_partial": format(Decimal(str(refund)), ".2f")}}, [
         {"entity_type": "bank", "entity_id": "bank-1", "sub_account": "main", "side": "debit", "amount": format(Decimal("109.25") - Decimal(str(refund)), ".2f")},
         {"entity_type": "expense", "entity_id": "provider_commission", "side": "debit", "amount": "5.00"},
         {"entity_type": "expense", "entity_id": "provider_commission_vat", "side": "debit", "amount": "0.75"},
-        {"entity_type": "payment_gateway", "entity_id": "salla", "sub_account": "receivable", "side": "credit", "amount": format(Decimal("115.00") - Decimal(str(refund)), ".2f")},
+        {"entity_type": "payment_gateway", "entity_id": provider, "sub_account": "receivable", "side": "credit", "amount": format(Decimal("115.00") - Decimal(str(refund)), ".2f")},
     ], txn_type="provider_settlement_v2")
     await db.accounting_settlements_v2.insert_one({"id": "draft-1", "user_id": OWNER,
-        "source_file_id": "file-1", "source_file_hash": file_hash, "provider": "salla", "status": "posted",
+        "source_file_id": "file-1", "source_file_hash": file_hash, "provider": provider, "status": "posted",
         "ledger_txn_group_id": settlement["group"]["txn_group_id"]})
-    await db.settlement_files.insert_one({"id": "file-1", "user_id": OWNER, "provider": "salla", "file_hash": file_hash})
+    await db.settlement_files.insert_one({"id": "file-1", "user_id": OWNER, "provider": provider, "file_hash": file_hash})
+    if provider == "emkan":
+        # The native importer keeps both original UUID fields when it stores
+        # the resolved merchant order; these fields alone are not proof.
+        parsed["entries"] = [{**row, "source_order_number": row["order_number"],
+            "order_number": "456"} for row in parsed["entries"]]
     await db.settlement_entries.insert_many([{**row, "id": "entry-" + str(i + 1), "user_id": OWNER,
         "file_id": "file-1", "matched": True} for i, row in enumerate(parsed["entries"])])
     await copy_journals(native, db)
     order, item = order_fixture()
+    if provider == "emkan":
+        order.payment.method = order.payment.method_native = "emkan"
     await db[PLANS].insert_one({"_id": "plan-1", "user_id": OWNER, "order_id": "456",
         "bundle_snapshots": {"line-1": {"product_id": "501", "estimated_cost": "40.00"}}})
     await db[UNITS].insert_one({"user_id": OWNER, "plan_id": "plan-1", "order_line_id": "line-1",
@@ -150,6 +173,142 @@ async def test_native_producer_review_and_existing_outcome_consumer_are_connecte
     assert "order_id" not in audit and "actor_id" not in audit
     assert "capture-1" not in str(result) and "bank-1" not in str(result)
     assert result["scope"] == "order_contribution_before_advertising_and_shared_operating_expenses"
+
+
+@pytest.mark.asyncio
+async def test_emkan_original_uuid_is_bound_by_the_sealed_recognition_to_this_merchant_order():
+    db, scope, _ = await fixture(provider="emkan")
+    # No mutable transaction mapping is available to the outcome reader.
+    assert await db.payment_transactions.count_documents({}) == 0
+    preview = await read_financial_outcome(db, **scope)
+    assert preview["reasons"] == []
+    assert preview["payment_observation"] == "paid"
+    assert preview["components"]["payment_fees_sar"] == "5.75"
+    assert preview["candidate_contribution_sar"] == "44.25"
+    result = await certify(db, scope, preview)
+    assert result["review_status"] == "verified"
+    assert result["realized_contribution_sar"] == "44.25"
+    assert EMKAN_ID not in str(result)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("identity, reason", [
+    ({"provider": "tamara"}, "payment_fee_order_identity_unverified"),
+    ({"provider": None}, "payment_fee_order_identity_unverified"),
+    ({"provider_id": "another-provider-uuid"}, "payment_fee_order_identity_unverified"),
+    ({"provider_id": None}, "payment_fee_order_identity_unverified"),
+    ({"order_reference_id": "999"}, "financial_journal_source_conflict"),
+])
+async def test_emkan_requires_the_matching_sealed_provider_uuid_and_order(identity, reason):
+    db, scope, _ = await fixture(provider="emkan", recognition_identity=identity)
+    # A correct mutable importer map cannot repair a missing/conflicting seal.
+    await db.payment_transactions.insert_one({"user_id": OWNER, "provider": "emkan",
+        "provider_id": EMKAN_ID, "order_reference_id": "456"})
+    preview = await read_financial_outcome(db, **scope)
+    assert reason in preview["reasons"]
+    assert preview["payment_observation"] == "unknown"
+    assert preview["components"]["payment_fees_sar"] is None
+    assert not preview["can_certify"] and preview["realized_contribution_sar"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field, value", [
+    ("provider", "tamara"), ("provider_payment_id", "another-uuid"),
+    ("canonical_event_id", "another-uuid"), ("order_number", "999"),
+])
+async def test_emkan_mutable_recognition_proposal_cannot_replace_the_sealed_identity(field, value):
+    db, scope, _ = await fixture(provider="emkan")
+    preview = await read_financial_outcome(db, **scope)
+    await certify(db, scope, preview)
+    await db.mz2_recognition_events.update_one({"_id": "sale-1"},
+        {"$set": {"proposal.event." + field: value}})
+    changed = await read_financial_outcome(db, **scope)
+    assert changed["review_status"] == "invalidated"
+    assert changed["evidence_digest"] != preview["evidence_digest"]
+    assert changed["realized_contribution_sar"] is None and not changed["can_certify"]
+    with pytest.raises(EvidenceUnavailable, match="changed_review_again"):
+        await certify(db, scope, preview)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation", ["missing_seal", "reversed", "tampered_identity"])
+async def test_emkan_identity_requires_a_current_verified_native_seal(mutation):
+    db, scope, _ = await fixture(provider="emkan")
+    preview = await read_financial_outcome(db, **scope)
+    await certify(db, scope, preview)
+    recognition = await db.mz2_recognition_events.find_one({"_id": "sale-1"})
+    query = {"txn_group_id": recognition["txn_group_id"]}
+    if mutation == "missing_seal":
+        await db[GROUPS_COLLECTION].update_one(query, {"$unset": {"content_hash": 1}})
+    elif mutation == "tampered_identity":
+        await db[GROUPS_COLLECTION].update_one(query, {"$set": {"metadata.provider_id": "another-uuid"}})
+    else:
+        from accounting_ledger_v2 import OPERATION_ID
+        await db[GROUPS_COLLECTION].insert_one({"user_id": OWNER, "operation_id": OPERATION_ID,
+            "reversal_of_txn_group_id": recognition["txn_group_id"]})
+    changed = await read_financial_outcome(db, **scope)
+    assert changed["review_status"] == "invalidated"
+    assert changed["realized_contribution_sar"] is None and not changed["can_certify"]
+    assert changed["payment_observation"] == "unknown"
+    assert any(reason in changed["reasons"] for reason in
+        ("financial_journal_unverified", "financial_journal_reversed"))
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field", ["provider_order_id", "source_order_number"])
+async def test_emkan_imported_uuid_fields_cannot_claim_another_orders_statement(field):
+    db, scope, _ = await fixture(provider="emkan")
+    await db.settlement_entries.update_one({"id": "entry-1"}, {"$set": {field: "another-uuid"}})
+    preview = await read_financial_outcome(db, **scope)
+    assert "payment_statement_order_rows_changed" in preview["reasons"]
+    assert preview["components"]["payment_fees_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
+async def test_emkan_another_orders_identical_amounts_cannot_supply_this_orders_fees():
+    db, scope, _ = await fixture(provider="emkan", statement_provider_id="another-uuid")
+    # Both mutable UUID columns can be made to agree, but the original file
+    # still contains a different order even when every amount is identical.
+    await db.settlement_entries.update_one({"id": "entry-1"}, {"$set": {
+        "provider_order_id": EMKAN_ID, "source_order_number": EMKAN_ID}})
+    preview = await read_financial_outcome(db, **scope)
+    assert "payment_statement_order_rows_changed" in preview["reasons"]
+    assert preview["components"]["payment_fees_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field, value", [
+    ("actual_gross_amount", "116.00"), ("actual_partial_refund_amount", "1.00"),
+])
+async def test_emkan_identity_mapping_does_not_relax_principal_or_refund_reconciliation(field, value):
+    db, scope, _ = await fixture(provider="emkan")
+    await db.settlement_entries.update_one({"id": "entry-1"}, {"$set": {field: value}})
+    preview = await read_financial_outcome(db, **scope)
+    assert "payment_settlement_order_reconciliation" in preview["reasons"]
+    assert preview["components"]["gross_sales_sar"] == "115.00"
+    assert preview["components"]["refunded_gross_sar"] == "0.00"
+    assert preview["components"]["payment_fees_sar"] is None and not preview["can_certify"]
+
+
+@pytest.mark.asyncio
+async def test_emkan_identity_mapping_keeps_original_statement_and_posted_totals_equal():
+    db, scope, native = await fixture(provider="emkan")
+    draft = await db.accounting_settlements_v2.find_one({"id": "draft-1"})
+    group = await db[GROUPS_COLLECTION].find_one({"txn_group_id": draft["ledger_txn_group_id"]})
+    metadata = deepcopy(group["metadata"])
+    metadata["amounts"]["commission"] = "6.00"
+    changed = await native_post(native, "different-posted-fees", metadata, [
+        {"entity_type": "bank", "entity_id": "bank-1", "sub_account": "main", "side": "debit", "amount": "108.25"},
+        {"entity_type": "expense", "entity_id": "provider_commission", "side": "debit", "amount": "6.00"},
+        {"entity_type": "expense", "entity_id": "provider_commission_vat", "side": "debit", "amount": "0.75"},
+        {"entity_type": "payment_gateway", "entity_id": "emkan", "sub_account": "receivable", "side": "credit", "amount": "115.00"},
+    ], txn_type="provider_settlement_v2")
+    await copy_journals(native, db)
+    await db.accounting_settlements_v2.update_one({"id": "draft-1"},
+        {"$set": {"ledger_txn_group_id": changed["group"]["txn_group_id"]}})
+    preview = await read_financial_outcome(db, **scope)
+    assert "payment_statement_posted_amount_conflict" in preview["reasons"]
+    assert preview["components"]["payment_fees_sar"] is None and not preview["can_certify"]
 
 
 @pytest.mark.asyncio
@@ -232,22 +391,25 @@ async def test_native_journal_tampering_and_reversal_never_survive_review():
 
 
 @pytest.mark.asyncio
-async def test_verified_partial_refund_reduces_revenue_but_missing_inventory_recovery_blocks_profit():
-    db, scope, native = await fixture(refund=57.5)
+@pytest.mark.parametrize("provider", ["salla", "emkan"])
+async def test_verified_partial_refund_reduces_revenue_but_missing_inventory_recovery_blocks_profit(provider):
+    db, scope, native = await fixture(refund=57.5, provider=provider)
     tax = {"gross": "57.50", "net": "50.00", "tax": "7.50"}
     refund = await native_post(native, "refund-1", {"recognition_event_key": "refund-1",
         "order_reference_id": "456", "sales_tax": tax, "original_recognition_key": "sale-1"}, [
         {"entity_type": "revenue", "entity_id": "bnpl_sales", "side": "debit", "amount": "50.00"},
         {"entity_type": "tax", "entity_id": "sales_vat_payable", "side": "debit", "amount": "7.50"},
-        {"entity_type": "payment_gateway", "entity_id": "salla", "sub_account": "receivable", "side": "credit", "amount": "57.50"},
+        {"entity_type": "payment_gateway", "entity_id": provider, "sub_account": "receivable", "side": "credit", "amount": "57.50"},
     ], txn_type="bnpl_refund")
     await copy_journals(native, db)
     await db.mz2_recognition_events.insert_one({"_id": "refund-1", "user_id": OWNER, "status": "posted",
         "txn_group_id": refund["group"]["txn_group_id"], "original_key": "sale-1", "proposal": {"tax": tax,
             "event": {"kind": "refund", "currency": "SAR", "order_number": "456", "amount": "57.50",
-                      "provider": "salla", "canonical_event_id": "provider-refund-1"}}})
+                      "provider": provider, "canonical_event_id": "provider-refund-1"}}})
     preview = await read_financial_outcome(db, **scope)
-    assert preview["reasons"] == ["refund_inventory_recovery_unverified"]
+    assert preview["reasons"] == (["refund_inventory_recovery_unverified"] if provider == "salla" else
+        ["payment_fee_evidence_conflict", "refund_inventory_recovery_unverified"])
+    assert preview["components"]["refunded_gross_sar"] == "57.50"
     assert preview["components"]["net_revenue_sar"] == "50.00"
     assert preview["candidate_contribution_sar"] is None
     assert preview["realized_contribution_sar"] is None

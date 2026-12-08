@@ -123,6 +123,12 @@ native evidence. Payment fees must match the immutable original statement and
 its posted totals. Manual review accepts an evidence digest and two explicit
 attestations, never an entered profit number.
 
+Emkan statement rows use a provider payment UUID. The verifier links that UUID
+to the merchant order only through the already verified, sealed native sale
+recognition journal. Current importer mappings and mutable payment rows cannot
+authorize this link. Missing or conflicting identities keep the fee unverified;
+the original statement rows and posted totals must still match exactly.
+
 Every read rebuilds the evidence. Changed cart, changed fees, reversed journals,
 expired linkage, revoked owner access, unposted costs, oversized evidence or a
 different digest prevent an old review from producing a verified result.

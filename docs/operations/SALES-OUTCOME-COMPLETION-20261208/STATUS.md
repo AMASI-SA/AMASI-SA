@@ -34,7 +34,7 @@ expiry, old/future evidence and missing proof prevent a verified result.
 
 | Suite | Result |
 |---|---:|
-| Mezan owner/auth/financial/cost and full native ledger regressions | 159 passed + 10 subtests |
+| Mezan owner/auth/financial/cost and full native ledger regressions | 179 passed + 10 subtests |
 | Existing manual-order UI, new handoff UI and financial panel | 21 passed in 3 suites |
 | Private credential preparation / operator defaults | 8 passed |
 | WhatsApp AI runtime full regression | 1,336 passed, zero skips |
@@ -88,3 +88,25 @@ The repository-wide private-access checker still reports seven pre-existing
 violations in five unrelated modules. These were reproduced using the baseline
 M's own checker in an isolated archive. No new consumer violates that checker;
 this is not represented as a clean repository-wide checker result.
+
+## Final Emkan identity correction
+
+Final handover review found that Emkan originals identify payments by provider
+UUID while imported order rows use the merchant order number. The native sealed
+sale-recognition journal already carries that identity link. The adapter now
+uses only that verified journal identity and requires the original/provider IDs
+and all posted monetary totals to agree; mutable importer mappings cannot
+authorize another order's fees. The identity enters the evidence digest.
+
+The missing-support regression failed before the implementation change and
+passed afterward. Financial tests: 46 passed, including 20 additional positive
+and negative cases. Combined backend/ledger regression: 179 passed plus 10
+subtests. Actual-application paired development tests: 4 passed. No new database
+read, index, payment operation, or refund-profit assumption was introduced.
+
+Predecessor pair CSA `e686fb51fe77a3fc2ff65adf8e958428ed286814` / Mezan
+`ba6c3c1a1e2aa08622f36ff6116a525cd0299ad5` passed real-Mongo run
+[48145444148](https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48145444148)
+with 4 paired and 193 runtime/updater tests. Its compiled run was cancelled when
+this concrete correction reopened source freeze; it is not a compiled receipt.
+Final corrected source/run identities remain in the PR descriptions.

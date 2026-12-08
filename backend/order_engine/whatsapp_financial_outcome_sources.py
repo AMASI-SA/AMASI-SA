@@ -37,6 +37,7 @@ PROJECTIONS = {
         "facts.tax_treatment": 1, "txn_group_id": 1},
     "settlement_entries": {"_id": 0, "id": 1, "user_id": 1, "file_id": 1,
         "provider": 1, "order_number": 1, "matched": 1, "event_type": 1,
+        "provider_order_id": 1, "source_order_number": 1,
         "actual_gross_amount": 1, "actual_payment_fee": 1, "actual_payment_vat": 1,
         "actual_refund_amount": 1, "actual_partial_refund_amount": 1},
     "accounting_settlements_v2": {"_id": 0, "id": 1, "user_id": 1, "provider": 1,
@@ -149,6 +150,28 @@ def _tax(value):
     return gross, net, tax
 
 
+def _emkan_recognition_identity(event, journal):
+    """Bind the provider UUID using only the already verified native journal.
+
+    The mutable proposal must agree with that identity but cannot supply it.
+    Missing/legacy identities remain unusable for an Emkan statement remap.
+    """
+    group = journal["group"]
+    metadata = group.get("metadata") or {}
+    provider_id = metadata.get("provider_id")
+    if (event.get("kind") != "sale" or metadata.get("provider") != "emkan"
+            or type(provider_id) is not str or not 1 <= len(provider_id) <= 200
+            or provider_id.strip() != provider_id
+            or provider_id.startswith(("synthetic:", "aggregate:", "payout-fee:"))
+            or event.get("provider") != "emkan"
+            or event.get("provider_payment_id") != provider_id
+            or event.get("canonical_event_id") != provider_id
+            or event.get("order_number") != metadata.get("order_reference_id")):
+        return None
+    return {"provider": "emkan", "provider_id": provider_id,
+        "order_number": metadata["order_reference_id"], "journal": group["txn_group_id"]}
+
+
 async def _recognition(db, owner, number, indexes, *, created_at, now):
     rows = await _rows(db, "mz2_recognition_events",
         {"user_id": owner, "proposal.event.order_number": number}, indexes)
@@ -184,6 +207,9 @@ async def _recognition(db, owner, number, indexes, *, created_at, now):
                 if not created <= _instant(native_source.get(field)) <= now:
                     raise EvidenceUnavailable("financial_event_precedes_order")
         row = {**row, "journal_effective_at": posted.isoformat()}
+        identity = _emkan_recognition_identity(event, journal)
+        if identity is not None:
+            row["verified_provider_identity"] = identity
         (sales if event["kind"] == "sale" else refunds).append((row, values))
     if len(sales) != 1:
         raise EvidenceUnavailable("unique_posted_sale_required")
@@ -246,7 +272,7 @@ async def _refunds(db, owner, number, indexes, sale, legacy, used, *, now):
     return gross, net, cases, payments
 
 
-async def _fees(db, owner, number, indexes, principal, refunded, *, now):
+async def _fees(db, owner, number, indexes, principal, refunded, *, now, recognition_identity):
     rows = await _rows(db, "settlement_entries", {"user_id": owner, "order_number": number}, indexes)
     if not rows:
         raise EvidenceUnavailable("posted_payment_fees_missing")
@@ -302,7 +328,8 @@ async def _fees(db, owner, number, indexes, principal, refunded, *, now):
     for fid, (source, metadata) in files.items():
         proof.append(await verify_statement_order_rows(db, owner=owner, number=number, file_id=fid,
             file_hash=source["file_hash"], provider=source["provider"],
-            rows=[row for row in rows if row["file_id"] == fid], metadata=metadata))
+            rows=[row for row in rows if row["file_id"] == fid], metadata=metadata,
+            recognition_identity=recognition_identity))
     return fees, {"rows": rows, "files": proof}
 
 
@@ -381,7 +408,8 @@ async def collect_financial_evidence(db, *, owner, number, order, now):
             result["reasons"].append(str(exc) if isinstance(exc, EvidenceUnavailable) else field + "_unverified")
     if principal is not None and refunded is not None:
         try:
-            amount, proof = await _fees(db, owner, number, indexes, principal, refunded, now=now)
+            amount, proof = await _fees(db, owner, number, indexes, principal, refunded, now=now,
+                recognition_identity=sale.get("verified_provider_identity"))
             result["payment_fees_sar"], result["proof"]["fees"] = text_money(amount), proof
         except EvidenceUnavailable as exc:
             result["reasons"].append(str(exc))
