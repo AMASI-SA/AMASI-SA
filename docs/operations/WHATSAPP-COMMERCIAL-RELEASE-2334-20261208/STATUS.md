@@ -174,3 +174,58 @@ Production branch changed=yes. Live Production runtime changed=no at this checkp
 - The actual runtime-source inventory found exactly two untracked generated files in `backend/__pycache__` (120563 bytes) and no additional bytecode locations in Backend/control scan roots. The directory was moved reversibly outside `/app` to `/tmp/mezan-pr2334-bytecode-24m8xs_c/backend__pycache__`; no tracked source was edited.
 - The first rename-only attempt was rejected by the filesystem boundary (EXDEV) before any move; the subsequent standard move succeeded. Prior failed adapter log/result were retained with `.first-attempt` suffix.
 - The same official adapter retry is now running at exact M, using `PYTHONDONTWRITEBYTECODE=1` to prevent diagnostic imports from recreating generated cache files. Guard status was inactive immediately before this retry. Publication has not started.
+
+
+## Actual /app build accepted — 2026-12-08T16:36:01Z
+
+The unchanged official adapter completed successfully at exact M after bounded bytecode housekeeping. Its deterministic source/release identity, frontend artifact digest, backend package digest and frontend package digest exactly match reviewed B and both accepted Node-host rehearsals. Tracked status remained clean. No lease or publish action had been taken at this checkpoint.
+
+```json
+{
+  "observed_from": "Actual /app governed adapter output and result receipt",
+  "execution": {
+    "deployment_git_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
+    "build_exit_code": 0,
+    "finished_at": "2026-12-08T16:36:01.641872+00:00",
+    "yarn_elapsed_seconds": 96.65,
+    "tracked_status_clean": true
+  },
+  "built": true,
+  "protocol_version": 5,
+  "source_git_sha": "5c967cdda826c4a95d7f25d86a99d2a8b847e230",
+  "release_id": "rg5-f311c90db934787e39d3f60ded7f69885ba3e04ab82892ecf138d38da8745863",
+  "frontend_artifact_tree_sha256": "270428672cf5195b4ef246f5cb23cae29a28580de2b9bef3cc514793eecf4523",
+  "package_boundary": {
+    "backend": {
+      "file_count": 1549,
+      "git_directory_present": false,
+      "health_verified": true,
+      "identity": {
+        "bytes": 557395,
+        "path": "release_identity.json",
+        "sha256": "ecc69623f870b45fd0087df4aa82e5c03bd72677c2cae0720009676efeeafd24"
+      },
+      "isolated_verified": true,
+      "package_tree_sha256": "9c02dddd835be58300f643b9d0453048ef3a9fbc3a5b185b86d2fc84222c8ca4",
+      "runtime_root": "backend",
+      "sibling_frontend_present": false
+    },
+    "frontend": {
+      "artifact_tree_sha256": "270428672cf5195b4ef246f5cb23cae29a28580de2b9bef3cc514793eecf4523",
+      "build_meta": {
+        "bytes": 596529,
+        "path": "build/build-meta.json",
+        "sha256": "e4b3637e3318d6215484f9651602a1a011ccd4f5d1a841059df1fa98f8191ae1"
+      },
+      "content_type_contract": "application/json",
+      "file_count": 1849,
+      "isolated_runtime_artifact_verified": true,
+      "package_tree_sha256": "ad82665bad5be1adbf366d9d57f4acc6b71575a62ccc408add13b8877ba088cc",
+      "runtime_root": "frontend",
+      "static_root": "frontend/build"
+    }
+  }
+}
+```
+
+Next safe action: official `prepare --actor mezan-whatsapp-commercial-2334-20261208`, official `prepublish`, one authorized Emergent republish, explicit newer successful deployment, then official production `verify` and inactive guard status.
