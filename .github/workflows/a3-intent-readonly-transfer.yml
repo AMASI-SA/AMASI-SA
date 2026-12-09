@@ -1,0 +1,54 @@
+name: A3 verified intent transfer (read only; no release)
+on:
+  push:
+    branches:
+      - ops/a3-intent-readonly-transfer-20261209
+    paths:
+      - .github/workflows/a3-intent-readonly-transfer.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  transfer:
+    if: github.repository == 'AMASI-SA/AMASI-SA' && github.ref == 'refs/heads/ops/a3-intent-readonly-transfer-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify accepted source artifact and emit exact public release intent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/48148227579")"
+          test "$(jq -r .head_sha <<<"$run")" = '63fc1ab62ca7dbb553ef0c822673f09e178fcfb1'
+          test "$(jq -r .conclusion <<<"$run")" = success
+          test "$(jq -r .status <<<"$run")" = completed
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16210880114")"
+          test "$(jq -r .name <<<"$artifact")" = release-v5-reviewed-intent-candidate
+          test "$(jq -r .workflow_run.id <<<"$artifact")" = 48148227579
+          test "$(jq -r .digest <<<"$artifact")" = 'sha256:fc8307b5ee5fc98b215d355c6d0f6cc0ac283d9725e6f38cd6b033ea78f91206'
+          test "$(jq -r .expired <<<"$artifact")" = false
+          gh run download 48148227579 --repo "$GITHUB_REPOSITORY" --name release-v5-reviewed-intent-candidate --dir "$work"
+          python3 -B - "$work/release-intent-v5.json" <<'PY'
+          import base64, hashlib, json, sys
+          from pathlib import Path
+          raw = Path(sys.argv[1]).read_bytes()
+          assert len(raw) == 1654301
+          assert hashlib.sha256(raw).hexdigest() == "60d089fc77161b8fe70b0d1271cdce234764e2c4ab67416f4051b76556baed7b"
+          assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "666a9da6f02c2f757784ec4322c16d75569425a9"
+          v = json.loads(raw)
+          assert v["schema_version"] == 2
+          assert v["source_git_sha"] == "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1"
+          assert v["source_base_git_sha"] == "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f"
+          assert v["runtime_identity"]["release_id"] == "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f"
+          # This is the reviewed tracked-release manifest, not host configuration.
+          # No source changes, keys, user data, host actions or publication.
+          data = base64.b64encode(raw).decode("ascii")
+          chunks = [data[i:i+4000] for i in range(0, len(data), 4000)]
+          for i, chunk in enumerate(chunks):
+              print(f"A3_INTENT_CHUNK:{i:05d}:{chunk}")
+          print(f"A3_INTENT_TRANSFER_COMPLETE:{len(chunks)}:{len(data)}")
+          PY
