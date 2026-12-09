@@ -280,6 +280,8 @@ async def _confirm(db, owner_id, data):
 
 
 def mount_manual_owner_routes(router, db, current_user):
+    from .manual_handoff_routes import mount_owner_routes
+    mount_owner_routes(router, db, current_user)
     @router.get("/manual-draft/creation-capability")
     async def capability(response: Response, user: dict = Depends(current_user)):
         owner_id = _owner(user)

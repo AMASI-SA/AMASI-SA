@@ -39,6 +39,14 @@ MAX_JOURNAL_LEGS = 10_000
 MAX_LEGACY_SCAN_SAMPLE = 100
 MAX_AGGREGATE_GROUPS = 10_000
 MAX_SUPPLIER_INVOICE_PROOF_GROUPS = 50_000
+_BOUNDED_EVIDENCE_MAX_ROWS = 200
+_BOUNDED_EVIDENCE_MAX_TIME_MS = 1000
+_BOUNDED_EVIDENCE_INDEXES = {
+    GROUPS_COLLECTION: [[("user_id", 1), ("txn_group_id", 1)],
+                        [("user_id", 1), ("reversal_of_txn_group_id", 1)]],
+    GENERAL_LEDGER_COLLECTION: [[("user_id", 1), ("operation_id", 1), ("txn_group_id", 1)]],
+    AUDIT_COLLECTION: [[("user_id", 1), ("operation_id", 1), ("txn_group_id", 1)]],
+}
 MAX_AMOUNT_MINOR = (2**63) - 1
 _CENT = Decimal("0.01")
 _HEX_64 = re.compile(r"^[0-9a-f]{64}$")
@@ -1252,6 +1260,136 @@ async def read_supplier_invoice_journal_evidence_v2(
     return [_public(row) for row in rows]
 
 
+def _bounded_evidence_matching_index(info: Mapping[str, Any], keys: list) -> str | None:
+    return next((name for name, value in info.items()
+        if list(value.get("key", []))[:len(keys)] == keys
+        and not value.get("partialFilterExpression") and not value.get("sparse")), None)
+
+
+async def bounded_order_evidence_indexes_v2(db: Any, *, install: bool = False) -> dict:
+    """Verify indexes for opt-in one-order evidence reads.
+
+    Installation is an explicit operator action. Read paths use the default
+    and never create indexes. Existing general reporting indexes/contracts
+    are unchanged; physical ledger collections remain private to this core.
+    """
+    result = {}
+    for collection, definitions in _BOUNDED_EVIDENCE_INDEXES.items():
+        info = await db[collection].index_information()
+        result[collection] = []
+        for keys in definitions:
+            name = _bounded_evidence_matching_index(info, keys)
+            if not name and install:
+                suffix = hashlib.sha256(json.dumps(keys).encode()).hexdigest()[:12]
+                name = await db[collection].create_index(keys, name="wa_one_order_" + suffix)
+            if not name:
+                raise ValueError("single_order_evidence_indexes_missing")
+            result[collection].append(name)
+    return result
+
+
+async def _bounded_evidence_rows(
+    db: Any, collection: str, query: dict, projection: dict, limit: int, *, sort=None,
+) -> list:
+    """Private fixed-selector helper; callers cannot supply storage selectors."""
+    if (not isinstance(query.get("user_id"), str) or not query["user_id"]
+            or not isinstance(limit, int) or not 1 <= limit <= _BOUNDED_EVIDENCE_MAX_ROWS):
+        raise ValueError("single_order_read_scope_invalid")
+    for value in query.values():
+        if isinstance(value, dict) and "$in" in value:
+            if not value["$in"]:
+                return []
+            if len(value["$in"]) > _BOUNDED_EVIDENCE_MAX_ROWS:
+                raise ValueError("single_order_read_scope_too_large")
+    if isinstance(query.get("_id"), str):
+        hint = "_id_"
+    else:
+        keys = next((keys for keys in _BOUNDED_EVIDENCE_INDEXES.get(collection, [])
+                     if all(key in query for key, _ in keys)), None)
+        hint = _bounded_evidence_matching_index(await db[collection].index_information(), keys) if keys else None
+        if not hint:
+            raise ValueError("single_order_evidence_indexes_missing")
+    cursor = db[collection].find(query, projection).hint(hint).max_time_ms(
+        _BOUNDED_EVIDENCE_MAX_TIME_MS).limit(limit + 1)
+    if sort:
+        cursor = cursor.sort(sort)
+    try:
+        rows = await cursor.to_list(length=limit + 1)
+    finally:
+        await cursor.close()
+    if len(rows) > limit:
+        raise ValueError("order_cost_authority_read_limit:" + collection)
+    return rows
+
+
+async def read_bounded_verified_journal_v2(
+    db: Any, *, user_id: str, txn_group_id: str,
+) -> dict:
+    """Verify one exact native journal with indexed, budgeted, bounded reads.
+
+    This stricter, opt-in evidence path permits at most 200 legs and returns
+    the same sealed journal shape as the general reader. It does not change
+    the journal write limit or general reporting/read contracts.
+    """
+    if not isinstance(txn_group_id, str) or not 1 <= len(txn_group_id) <= 200:
+        raise ValueError("single_order_journal_identity_invalid")
+    selector = {"user_id": user_id, "operation_id": OPERATION_ID, "txn_group_id": txn_group_id}
+    headers = await _bounded_evidence_rows(db, GROUPS_COLLECTION,
+        {**selector, "_id": txn_group_id}, {"_id": 0}, 1)
+    entries = await _bounded_evidence_rows(db, GENERAL_LEDGER_COLLECTION,
+        selector, {"_id": 0}, _BOUNDED_EVIDENCE_MAX_ROWS, sort=[("leg_no", 1)])
+    audits = await _bounded_evidence_rows(db, AUDIT_COLLECTION, selector, {"_id": 0}, 2)
+    journal = {"group": headers[0] if len(headers) == 1 else None, "entries": entries, "audit": audits}
+    if not journal["group"] or not _verify_loaded(journal)["verified"]:
+        raise ValueError("single_order_journal_integrity_failure")
+    return journal
+
+
+async def has_bounded_journal_reversal_v2(
+    db: Any, *, user_id: str, txn_group_id: str,
+) -> bool:
+    """Check one owner's exact reversal link without unbounded collection access."""
+    if not isinstance(txn_group_id, str) or not 1 <= len(txn_group_id) <= 200:
+        raise ValueError("single_order_journal_identity_invalid")
+    rows = await _bounded_evidence_rows(db, GROUPS_COLLECTION,
+        {"user_id": user_id, "operation_id": OPERATION_ID,
+         "reversal_of_txn_group_id": txn_group_id}, {"_id": 1}, 1)
+    return bool(rows)
+
+
+async def read_bounded_supplier_invoice_journal_evidence_v2(
+    db: Any, *, user_id: str, txn_group_ids: Sequence[str],
+) -> list[dict[str, Any]]:
+    """Read one order's supplier headers/reversals and verify each native seal.
+
+    Preserve all conflicting headers for the cost authority to evaluate;
+    do not hide a reversal or malformed header using a posted-state filter.
+    Fixed index hints, selectors, projections, limits and budgets are owned
+    here rather than supplied by a financial evidence consumer.
+    """
+    if not txn_group_ids:
+        return []
+    if len(txn_group_ids) > 100:
+        raise ValueError("single_order_read_scope_too_large")
+    projection = {"_id": 0, "txn_group_id": 1, "reversal_of_txn_group_id": 1,
+        "status": 1, "metadata.invoice_digest": 1, "metadata.supplier_invoice_id": 1}
+    rows = []
+    for key in ("txn_group_id", "reversal_of_txn_group_id"):
+        rows.extend(await _bounded_evidence_rows(db, GROUPS_COLLECTION,
+            {"user_id": user_id, key: {"$in": txn_group_ids}}, projection, _BOUNDED_EVIDENCE_MAX_ROWS))
+    if len(rows) > _BOUNDED_EVIDENCE_MAX_ROWS:
+        raise ValueError("order_cost_authority_read_limit:supplier_journal_evidence")
+    for row in rows:
+        if not row.get("reversal_of_txn_group_id"):
+            journal = await read_bounded_verified_journal_v2(
+                db, user_id=user_id, txn_group_id=row.get("txn_group_id"))
+            metadata = journal["group"].get("metadata") or {}
+            if any(metadata.get(key) != (row.get("metadata") or {}).get(key)
+                   for key in ("invoice_digest", "supplier_invoice_id")):
+                raise ValueError("single_order_invoice_journal_conflict")
+    return rows
+
+
 async def _post_prepared_v2(
     db: Any,
     *,
@@ -2296,12 +2434,16 @@ __all__ = [
     "AccountingLedgerV2Error",
     "aggregate_balances_v2",
     "assert_no_mz2_rows_in_legacy_ledger",
+    "bounded_order_evidence_indexes_v2",
     "compute_balance_v2",
     "ensure_accounting_ledger_v2_indexes",
     "get_journal_v2",
+    "has_bounded_journal_reversal_v2",
     "post_journal_v2",
     "post_opening_journal_v2",
     "query_entries_v2",
+    "read_bounded_supplier_invoice_journal_evidence_v2",
+    "read_bounded_verified_journal_v2",
     "read_reporting_entries_v2",
     "read_supplier_invoice_journal_evidence_v2",
     "reverse_journal_v2",

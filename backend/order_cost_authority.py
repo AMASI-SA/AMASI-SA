@@ -741,7 +741,8 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
                                     include_corrections: bool = True,
                                     include_frozen_metadata: bool = False,
                                     current_profitability_estimate: bool | None = None,
-                                    parallel_reads: bool = False) -> dict:
+                                    parallel_reads: bool = False,
+                                    bounded_single_order: bool = False) -> dict:
     """Bounded, tenant-scoped batches, never one DB query per order/component."""
     from bundle_catalog_v2 import BUNDLES
     from stock_component_consumption_service import PLANS, UNITS
@@ -752,11 +753,45 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
     numbers = sorted(orders.raw.by_number if paged else order_map)
     if not numbers:
         return result
+    # The explicit one-order outcome review must not scan the merchant's
+    # catalog or silently truncate cost evidence. Existing report callers keep
+    # their original limits and source semantics.
+    product_ids = None
+    if bounded_single_order:
+        items = order_items(orders[0]) if not paged and len(orders) == 1 else []
+        quantities = [decimal(item.get("quantity", 1)) for item in items]
+        if (len(numbers) != 1 or not items or len(items) > 100
+                or any(q is None or q <= 0 or q != q.to_integral_value() for q in quantities)
+                or sum(quantities, Decimal(0)) > 100):
+            raise ValueError("single_order_cost_scope_too_large")
+        product_ids = sorted({str(item.get("parent_product_id") or item.get("product_id")
+                                  or item.get("salla_product_id") or "") for item in items} - {""})
+        if not product_ids:
+            raise ValueError("single_order_product_identity_required")
+        current_profitability_estimate = False
+
+    async def read(collection, query, projection, limit, **options):
+        if bounded_single_order:
+            from order_cost_bounded_reads import bounded_read
+            return await bounded_read(db, collection, query, projection, min(limit, 200))
+        return await _read(db, collection, query, projection,
+                           limit, **options)
+
+    async def read_snapshots(collection, query, projection, field, limit, **options):
+        if bounded_single_order:
+            from order_cost_bounded_reads import bounded_read
+            if not include_frozen_metadata:
+                projection = {**projection, field: _compact_snapshot_map(field)}
+            return await bounded_read(db, collection, query, projection, min(limit, 200),
+                                      aggregate_projection=not include_frozen_metadata)
+        return await _read_snapshots(db, collection, query, projection, field, limit,
+                                     full=include_frozen_metadata, **options)
     parallel_reads = _request_parallel_reads(db, user_id, parallel_reads)
     read_options = {'owned': True} if parallel_reads else {}
     # This small metadata read is tenant scoped. It only guards unknown bundles;
     # current catalog composition is never used as historical price evidence.
-    definitions = await _read(db, BUNDLES, {"user_id": user_id, "product_type": "composite"},
+    definitions = await read(BUNDLES, {"user_id": user_id, "product_type": "composite",
+                              **({"product_id": {"$in": product_ids}} if product_ids is not None else {})},
                               {"_id": 0, "product_id": 1}, 100000, **read_options)
     result["composite_products"] = {str(row["product_id"]) for row in definitions}
     batches = orders.number_batches(numbers, CHUNK_SIZE) if paged else (
@@ -768,20 +803,20 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
         limit = max(1, sum(len(order_items(order_map[number])) for number in selected))
         aliases = {alias for number in selected for item in order_items(order_map[number]) for alias in line_aliases(item)}
         async def read_stored():
-            return await _read(db, SNAPSHOTS, {**keys, "order_item_id": {"$in": sorted(aliases)}},
+            return await read(SNAPSHOTS, {**keys, "order_item_id": {"$in": sorted(aliases)}},
                 {"_id": 0}, max(1, limit * 4), **read_options)
 
         async def read_lifecycle():
-            return await _read_snapshots(db, LIFECYCLES, keys,
+            return await read_snapshots(LIFECYCLES, keys,
                 {"_id": 0, "order_number": 1, "bundle_intake_snapshots": 1,
                  "reporting_cost_snapshots": 1, "source_fingerprint": 1}, "bundle_intake_snapshots", len(selected),
-                full=include_frozen_metadata, **read_options)
+                **read_options)
 
         async def read_plans():
-            return await _read_snapshots(db, PLANS, {"user_id": user_id, "order_id": {"$in": selected},
+            return await read_snapshots(PLANS, {"user_id": user_id, "order_id": {"$in": selected},
                 "bundle_snapshots": {"$exists": True}},
                 {"_id": 1, "user_id": 1, "order_id": 1, "state": 1, "bundle_snapshots": 1, "reconciliation_required": 1, "lines": 1},
-                "bundle_snapshots", len(selected), full=include_frozen_metadata, **read_options)
+                "bundle_snapshots", len(selected), **read_options)
 
         if parallel_reads:
             stored, lifecycle, plans = await _parallel_inputs((read_stored, read_lifecycle, read_plans))
@@ -789,7 +824,7 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
             stored, lifecycle, plans = await read_stored(), await read_lifecycle(), await read_plans()
         # Default readers and session wrappers retain their audited read shape.
         # Only the positively owned visible path may omit a provably empty read.
-        units = await _read(db, UNITS, {"user_id": user_id, "plan_id": {"$in": [p["_id"] for p in plans]},
+        units = await read(UNITS, {"user_id": user_id, "plan_id": {"$in": [p["_id"] for p in plans]},
             "state": {"$ne": "released"}, "order_line_id": {"$in": sorted(aliases)}}, {"_id": 1, "user_id": 1, "order_id": 1,
             "plan_id": 1, "order_line_id": 1, "product_id": 1, "variant_id": 1, "bundle_revision": 1,
             "bundle_supplier_bridge_version": 1, "unit_index": 1, "state": 1, "selected_context": 1, "bundle_leaves": 1},
@@ -797,9 +832,11 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
             **read_options) if plans or not parallel_reads else []
         from bundle_supplier_pieces import verify_reporting_supplier_units
         async def read_bundle_proof(collection, query, projection, maximum):
-            return await _read(db, collection, query, projection, maximum, **read_options)
-        await verify_reporting_supplier_units(db, user_id, units, plans, read=read_bundle_proof, budget=budget)
-        corrections = await _read(db, CORRECTIONS, {**keys, "state": "applied", "order_item_id": {"$in": sorted(aliases)}},
+            return await read(collection, query, projection, maximum, **read_options)
+        from order_cost_bounded_reads import bounded_supplier_journal_headers
+        await verify_reporting_supplier_units(db, user_id, units, plans, read=read_bundle_proof, budget=budget,
+            **({"journal_reader": bounded_supplier_journal_headers} if bounded_single_order else {}))
+        corrections = await read(CORRECTIONS, {**keys, "state": "applied", "order_item_id": {"$in": sorted(aliases)}},
                                   {"_id": 0}, max(1, limit * 4), **read_options) if include_corrections else []
         item_maps = {}
         for number in selected:
