@@ -27,8 +27,8 @@ HOST_NAME = "resume267_rubyopt_host.py"
 PAIR_NAME = "pair267_rubyopt_live_host.py"
 PUBLICATION_NAME = "mezan2340-publication-proof.json"
 BUILD_NAME = "AMASI-267-Rubyopt-Continuation-Build.json"
-OWNER_TEMPLATE = {"bytes": 44841,
-    "sha256": "df6cf1c34b9a1c4d74276a749539eb3959240a97e3d59f41f5aaacf628af0155"}
+OWNER_TEMPLATE = {"bytes": 45411,
+    "sha256": "59e1c143f498f27044d86715bd6610b82585f54af4aacbbe55a60adf0bc138e0"}
 HOST_TEMPLATE = {"bytes": 31052,
     "sha256": "d25d270fdee98d0b402dc66c2577f3cad5e9006873b4f2f3051f0ede052f7283"}
 BASE_SOURCES = {

@@ -1,0 +1,35 @@
+{
+  "activation_performed": false,
+  "artifact": {
+    "bytes": 1176389,
+    "sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b"
+  },
+  "blocking_findings": [],
+  "changed_surface": "Only read_plain changes in the generated owner; exact original artifact restored byte-for-byte by replacing this function.",
+  "checks": [
+    "All eight metadata fields stable within each API; seven non-ctime fields equal across APIs.",
+    "Bounded bytes, original hashes, plain-file and single-link/reparse protection retained.",
+    "Attempt namespace, exclusive claim, source/profile/evidence and no-retry controls unchanged.",
+    "Original generated owner reproduces OWNER_INPUT_CHANGED on stable ctime-only fixture; exact new owner accepts fixture.",
+    "44 focused offline tests passed, plus all 10 identity tests against exact generated WinStat artifact.",
+    "All 8 files reproduced byte-for-byte by authentic finalizer with actual observation/capability inputs; process/network entry points blocked.",
+    "Launcher filename/hash/flags match exact reviewed owner."
+  ],
+  "evidence_retimed": false,
+  "freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
+  "limitations": [
+    "Linux offline checks using synthetic Windows metadata snapshots and temporary fixtures.",
+    "No live Windows or OVH activation, provider operation, signed live pair, loaded bank or handset acceptance."
+  ],
+  "result": "ACCEPTED_FOR_OWNER_DELIVERY",
+  "reviewed_at_utc": "2026-12-10T19:09:55.384688+00:00",
+  "reviewer": "independent review_winstat subagent",
+  "schema": "amasi267_windows_reader_independent_review_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "tests": {
+    "counts_overlap": true,
+    "exit_code": 0,
+    "focused_count": 44,
+    "generated_owner_identity_count": 10
+  }
+}

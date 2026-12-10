@@ -1,0 +1,34 @@
+{
+  "command": "python -B -m unittest test_continue267_windows_identity test_continue267_rubyopt_owner test_build_continue267_rubyopt_owner test_finalize_continue267_rubyopt_owner -v",
+  "duration_seconds": 3.885,
+  "exit_code": 0,
+  "groups": {
+    "builder": 10,
+    "finalizer": 6,
+    "owner": 18,
+    "windows_identity": 10
+  },
+  "independent_review": "WINSTAT-INDEPENDENT-REVIEW.json",
+  "initial_local_test_attempt": {
+    "cause": "New scratch snapshot lacked the existing generated preparer at the test fixture relative path.",
+    "resolution": "Staged original preparer fixture after checking pinned SHA256 c7d9b6d58814c52721452f0a3ef17ab545e42fbcd0a7cf3935ef63b17f5a4e3d; no test or implementation changes. Full rerun passed.",
+    "result": "43 passed; one environment error"
+  },
+  "live_ovh_activation_verified": false,
+  "live_windows_execution_verified": false,
+  "production_changed": false,
+  "remote_baseline": "676d2267b663a70c5ac20048fc6a51a667ea30d8",
+  "root_delivery_checks": {
+    "activation_performed": false,
+    "actual_attachment_diagnostic_matches": true,
+    "deterministic_rebuild_files": 8,
+    "full_original_restored_by_read_plain_reversal": true,
+    "owner_bytes": 1176389,
+    "owner_sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "schema": "amasi267_windows_reader_verification_v1",
+  "skips": 0,
+  "test_count": 44,
+  "verified_at_utc": "2026-12-10T19:09:55.384688+00:00"
+}

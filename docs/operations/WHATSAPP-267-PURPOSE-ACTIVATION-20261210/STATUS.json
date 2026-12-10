@@ -28,8 +28,27 @@
     "successful_checks": 38
   },
   "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
-  "actual_local_failure_cause_proven": false,
+  "actual_local_failure_cause_proven": true,
   "actual_owner_diagnostic_passed": 14,
+  "actual_owner_input_diagnostic": {
+    "activation_performed": false,
+    "canonical_representation_sha256": "f33a5456b089bfbe7c202b36e42669f02ff21ec4c101edd193c36457719b9d47",
+    "ctime_only_cross_api_mismatch_files": 8,
+    "diagnostic_time_supplied": false,
+    "file": "ACTUAL-RUBYOPT-267-WINDOWS-INPUT-DIAGNOSTIC.json",
+    "known_hashes_matched": 9,
+    "new_attempt_absent": true,
+    "new_windows_bundle_absent": true,
+    "observed_files": 12,
+    "origin": "Owner-pasted complete redacted JSON; not a recovered Windows file-byte hash",
+    "previous_seven_fields_match_files": 12,
+    "python_version": [
+      3,
+      13,
+      15
+    ],
+    "same_api_stable_files": 12
+  },
   "actual_owner_input_failure": "ACTUAL-RUBYOPT-267-OWNER-INPUT-FAILURE.json",
   "actual_owner_recovery_observation_file": "ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json",
   "actual_preflight": {
@@ -307,9 +326,9 @@
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_continuation_review": "CURRENT-CONTINUATION-REVIEW.json",
-  "current_final_delivery_review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
-  "current_finalizer_review": "CURRENT-FINALIZER-REVIEW.json",
-  "current_finalizer_sha256": "02da200b45190d0e3b02ccbc7577154465a6b17c610dfb9b5c554e1fbbf9e8a1",
+  "current_final_delivery_review": "WINSTAT-INDEPENDENT-REVIEW.json",
+  "current_finalizer_review": "WINSTAT-INDEPENDENT-REVIEW.json",
+  "current_finalizer_sha256": "000df0db43d127c1921181c8eadc8905a6129dcc512fdb08d669eba0fa78efd3",
   "current_finalizer_source": "finalize_continue267_rubyopt_owner.py",
   "current_mezan_observation": {
     "capability": {
@@ -383,23 +402,24 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
-  "evidence_gap": "User returned an admission-only OWNER_INPUT_CHANGED receipt. Source review narrows it to the new local reader metadata/length comparison. Possible Windows cross-stat ctime mismatch requires actual local-only observation; no bytes-changed claim or retry is authorized by this receipt.",
+  "evidence_gap": "Corrected owner passes focused offline and generated-artifact verification. Fresh actual Windows execution, signed live OVH pairing, activation, loaded 34-bank/Meta, new off-host backup proof and handset check remain pending.",
   "final_rubyopt_delivery": {
     "activation_performed": false,
-    "directory": "delivery-rubyopt-current",
+    "directory": "delivery-rubyopt-winstat",
+    "evidence_retimed": false,
     "existing_download_inputs_required": 6,
     "files": {
       "AMASI-267-Rubyopt-Continuation-Build.json": {
         "bytes": 2694,
-        "sha256": "88b7ffb4f59c325d664e8873e3b04f3a9a4df98f28f7e9714c523bb086fc5ff5"
+        "sha256": "2611ef9931338e45a457aa2c3159e9f423f258b23ba6cd1dcffddbd727568a51"
       },
       "AMASI-267-Rubyopt-Continuation-Finalization.json": {
         "bytes": 1911,
-        "sha256": "7e85195b391d4b7c177e1cc09d2484722c08eee3f2f7e18aec5c5fa523d14271"
+        "sha256": "fd08700d845b29ff5da37a06fdf981a71c684a454d3ab26d010f8506d4a0d828"
       },
       "Continue-AMASI-267-Rubyopt.py": {
-        "bytes": 1175819,
-        "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+        "bytes": 1176389,
+        "sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b"
       },
       "mezan2340-current-observation.json": {
         "bytes": 2889,
@@ -425,17 +445,20 @@
     "freshness_ends_at_riyadh": "2026-12-11T03:24:00.800126+03:00",
     "freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
     "handset_verified": false,
-    "instructions": "RUBYOPT-CURRENT-DELIVERY.md",
+    "instructions": "RUBYOPT-WINSTAT-DELIVERY.md",
     "one_new_download": true,
     "owner": {
-      "bytes": 1175819,
-      "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+      "bytes": 1176389,
+      "sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b"
     },
-    "owner_execution_paused_after_admission_failure": true,
-    "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
-    "powershell_command": "Start-AMASI-267-Rubyopt-Continuation.ps1",
-    "review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
-    "signed_live_pairs_verified": false
+    "owner_execution_paused_after_admission_failure": false,
+    "owner_execution_pending": true,
+    "owner_file": "Continue-AMASI-267-Rubyopt-WinStat.py",
+    "powershell_command": "Start-AMASI-267-Rubyopt-WinStat.ps1",
+    "review": "WINSTAT-INDEPENDENT-REVIEW.json",
+    "same_attempt_namespace_as_original": true,
+    "signed_live_pairs_verified": false,
+    "test_report": "WINSTAT-TESTS.json"
   },
   "generated_activation_delivery": true,
   "guard": {
@@ -488,10 +511,63 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Owner runs exact hash-checked Inspect-AMASI-267-Owner-Inputs.ps1 command, which invokes the local diagnostic with --inspect-owner-inputs. Return complete redacted JSON. Do not retry activation or change retained inputs.",
+  "next_safe_action": "On the same owner Windows machine, save Continue-AMASI-267-Rubyopt-WinStat.py beside prior inputs in Downloads, verify SHA256 1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b, and run the reviewed Start-AMASI-267-Rubyopt-WinStat.ps1 command once before unchanged proof expiry. Return complete final sanitized JSON. Do not rerun old owner or successful preparer; retain all journals and backups. Any stop or interruption requires receipt review before further action.",
   "official_verifier_started_once": true,
+  "original_rubyopt_delivery": {
+    "activation_performed": false,
+    "directory": "delivery-rubyopt-current",
+    "existing_download_inputs_required": 6,
+    "files": {
+      "AMASI-267-Rubyopt-Continuation-Build.json": {
+        "bytes": 2694,
+        "sha256": "88b7ffb4f59c325d664e8873e3b04f3a9a4df98f28f7e9714c523bb086fc5ff5"
+      },
+      "AMASI-267-Rubyopt-Continuation-Finalization.json": {
+        "bytes": 1911,
+        "sha256": "7e85195b391d4b7c177e1cc09d2484722c08eee3f2f7e18aec5c5fa523d14271"
+      },
+      "Continue-AMASI-267-Rubyopt.py": {
+        "bytes": 1175819,
+        "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+      },
+      "mezan2340-current-observation.json": {
+        "bytes": 2889,
+        "sha256": "4e57008cc799d7e51bf4c60eaa9b9e5fd6ecfbce7df0a57af60cdb7daf3f01a2"
+      },
+      "mezan2340-owner-capability.json": {
+        "bytes": 322,
+        "sha256": "a259dfa1795b47ad06594b67a9df5862ca58d01aa99ddcb6481aecbfa45ef8e8"
+      },
+      "mezan2340-publication-proof.json": {
+        "bytes": 3308,
+        "sha256": "d60b7f9abca47ca560a8ed6698d24b997e939dc41093104cd19b5de2df132f73"
+      },
+      "pair267_rubyopt_live_host.py": {
+        "bytes": 42928,
+        "sha256": "0c21c188cb56cd0d348805d93c92ccc95607fee4cf3e4221355705aa3f7a5dcd"
+      },
+      "resume267_rubyopt_host.py": {
+        "bytes": 36870,
+        "sha256": "01c8b802ae1d7bb6b76421140eb137fee92a726eb19a7750a4549e4027113293"
+      }
+    },
+    "freshness_ends_at_riyadh": "2026-12-11T03:24:00.800126+03:00",
+    "freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
+    "handset_verified": false,
+    "instructions": "RUBYOPT-CURRENT-DELIVERY.md",
+    "one_new_download": true,
+    "owner": {
+      "bytes": 1175819,
+      "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+    },
+    "owner_execution_paused_after_admission_failure": true,
+    "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
+    "powershell_command": "Start-AMASI-267-Rubyopt-Continuation.ps1",
+    "review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
+    "signed_live_pairs_verified": false
+  },
   "owner_capability_verified": true,
-  "owner_execution_ready": false,
+  "owner_execution_ready": true,
   "owner_final_click_observed": true,
   "owner_input_diagnostic": {
     "bytes": 6566,
@@ -501,7 +577,7 @@
     "independent_review_accepted": true,
     "known_pins": 9,
     "local_only": true,
-    "owner_execution_pending": true,
+    "owner_execution_pending": false,
     "read_only": true,
     "review": "OWNER-INPUT-DIAGNOSTIC-REVIEW.json",
     "sha256": "edf49763a7958961cb6e3bf80142e214523722393cd23e3fd5b8d3ebd53e4729",
@@ -979,24 +1055,33 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "OWNER_LOCAL_ADMISSION_STOPPED_DIAGNOSTIC_READY",
+  "state": "WINDOWS_CTIME_COMPATIBILITY_REPAIR_REVIEWED_READY_FOR_OWNER_EXECUTION",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "verification": {
-    "current_observation_checks": 3,
     "exit_code": 0,
-    "focused_tests": 70,
-    "frontend_requests_per_round": [
-      772,
-      772,
-      772
-    ],
+    "focused_tests": 44,
     "independent_actual_delivery_byte_rebuild_verified": true,
-    "independent_review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
-    "root_manifest_and_compile_verified": true,
+    "independent_review": "WINSTAT-INDEPENDENT-REVIEW.json",
+    "live_windows_ovh_verified": false,
+    "prior_70_test_evidence_preserved": true,
+    "report": "WINSTAT-TESTS.json",
+    "root_actual_delivery_byte_rebuild_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "824e82485f1420cc10baaac78184db594dd52fdb"
+  "verified_remote_parent_sha": "676d2267b663a70c5ac20048fc6a51a667ea30d8",
+  "windows_compatibility_repair": {
+    "all_prior_hash_pins_and_attempt_names_unchanged": true,
+    "cross_api_exception": "st_ctime_ns only",
+    "cross_api_fields": 7,
+    "generated_artifact": {
+      "bytes": 1176389,
+      "sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b"
+    },
+    "only_runtime_change": "read_plain owner input read",
+    "runtime_source_unchanged": true,
+    "same_api_fields": 8
+  }
 }

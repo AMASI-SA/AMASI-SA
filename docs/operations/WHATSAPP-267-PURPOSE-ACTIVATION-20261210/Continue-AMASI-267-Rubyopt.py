@@ -136,7 +136,15 @@ def read_plain(path, limit=MAX_FILE):
         opened = os.fstat(stream.fileno())
         raw = stream.read(limit + 1)
         after = os.fstat(stream.fileno())
-    need(identity(before) == identity(opened) == identity(after) == identity(plain(path))
+    final = plain(path)
+    path_identity, handle_identity = identity(before), identity(opened)
+    # This Windows-only owner observed stable but different st_ctime_ns values
+    # from lstat/fstat on CPython 3.13.15. Windows ctime is deprecated:
+    # https://docs.python.org/3.13/library/os.html#os.stat_result.st_ctime_ns
+    # Keep all eight fields stable within each API; compare the other seven
+    # across APIs. identity() retains ctime at index 6 for both stability checks.
+    need(path_identity == identity(final) and handle_identity == identity(after)
+         and path_identity[:6] + path_identity[7:] == handle_identity[:6] + handle_identity[7:]
          and len(raw) == before.st_size, "OWNER_INPUT_CHANGED")
     return raw
 
