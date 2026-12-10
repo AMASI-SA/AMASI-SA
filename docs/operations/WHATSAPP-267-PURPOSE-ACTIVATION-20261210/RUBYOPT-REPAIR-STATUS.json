@@ -5,7 +5,7 @@
   "actual_stages_passed": 24,
   "frozen_original_sources_changed": false,
   "ledger_fallback": "Issue1006 previously hit comment cap; update owned coordinator comments and task status.",
-  "next_safe_action": "Implement and independently verify a separately pinned operational Meta revision accepting only the proved two identical RUBYOPT entries, retaining occurrence counts in full-profile comparison. Design a versioned prepared-profile/controller/maintenance handoff and reviewed continuation; preserve original stopped records and archives. Reconcile newer Mezan publication evidence before any live pairing/activation.",
+  "next_safe_action": "Finish reviewed revision builder/host receiver, bind exact new package and receiver into the Windows template, test/review the complete closure, then deliver one-shot prepare/full-preflight only. Existing records and parent213a remain immutable. Later activation still requires new Mezan official publication/capability evidence.",
   "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
   "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
   "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
@@ -25,7 +25,7 @@
     "test_report": "RUBYOPT-SEMANTIC-TESTS.json"
   },
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "WIP_REVIEWED_RUBYOPT_COMPATIBILITY_REPAIR",
+  "state": "WIP_OWNER_TRANSPORT_VERIFIED_REVISION_INTEGRATION_PENDING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "validated_with_owner_sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080",
@@ -35,5 +35,15 @@
     "live_repair_executed": false,
     "semantic_tests_exit_code": 0
   },
-  "verified_remote_base_sha": "74ed973d2a81aa3e88bb8950bc125dde16591eb5"
+  "verified_remote_base_sha": "c394387ae397c3d553b6875ae074d27e78797944",
+  "windows_owner_template": {
+    "delivery_state": "Unbound template only; not executable delivery.",
+    "file": "prepare267_rubyopt_owner_template.py",
+    "independent_review": "One success/failure reason consistency finding fixed; final generated integration review pending.",
+    "sha256": "49c66395389ca115bf01dc6decbd0197920b430d892419046c071775f7ffcfca",
+    "test_command": "python -B -m unittest discover -s ops267 -p test_prepare267_rubyopt_owner.py -v",
+    "test_exit_code": 0,
+    "tests": "test_prepare267_rubyopt_owner.py",
+    "tests_passed": 15
+  }
 }
