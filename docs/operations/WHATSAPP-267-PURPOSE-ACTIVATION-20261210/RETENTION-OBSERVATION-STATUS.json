@@ -3,6 +3,7 @@
   "actual_backup_capacity_evidence": "Owner-returned exact observer JSON; root has no direct OVH session",
   "actual_backup_capacity_receipt_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
   "actual_capacity_inventory_observed": true,
+  "actual_observed_at_utc": "2026-12-10T15:10:38.875386+00:00",
   "delivery_build": {
     "activation_performed": false,
     "embedded_source_roundtrip_verified": true,
@@ -26,7 +27,7 @@
     "schema": "amasi267_capacity_observer_build_v1",
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
   },
-  "diagnosis": "Original controller capacity gate rejected before its own backup-service start; count >=20 or ciphertext bytes >3GiB; prior latest reuse failure still unknown",
+  "diagnosis": "Host complete count 20 reached the unchanged active count limit. Host ciphertext bytes remain below 3 GiB. Latest expected-prior backup is stale; a fresh capture is required.",
   "diagnostic_limits": [
     "Observation is not recovery admission or activation readiness",
     "Windows private ACLs not checked",
@@ -35,7 +36,7 @@
   ],
   "host_ovh_execution_performed": false,
   "independent_owner_review": "Accepted after renaming stopped_continuation_record_untouched; five narrow synthetic checks reported exit0",
-  "next_safe_action": "Complete and review bounded paired-copy archival preserving bytes, original20/3GiB active limits and exclusive stopped-attempt evidence; then build one-time recovery owner that retains existing pair journal and original activation sequence. No runnable repair has been delivered yet.",
+  "next_safe_action": "On the same owner Windows machine, retain all prior exact Downloads dependencies; verify both new delivery SHA256 values and run Recover-AMASI-267-After-Retention.py --recover-reviewed-release once. Return the final sanitized JSON. Do not rerun any old launcher, remove a record, or retry after an owned recovery attempt.",
   "owner_readback": {
     "failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
     "ok": false,
@@ -49,12 +50,13 @@
   "resumed_from_checkpoint_commit": "735f7d5cc481c900fd3d6a5716b007b726b3dea8",
   "resumed_from_commit": "41d363a1b4b93f52c979832cc3aedbc92029bb80",
   "retention_changed": false,
-  "retention_operation_selected": false,
+  "retention_operation_selected": true,
+  "retention_recovery_status_file": "RETENTION-RECOVERY-STATUS.json",
   "root_host_tests_command": "python -B -m unittest discover -s ops267 -p 'test_inspect267_retention_host.py' -v",
   "root_host_tests_exit": 0,
   "root_host_tests_passed": 14,
   "schema": "amasi267_retention_coordination_v1",
-  "state": "ACTUAL_COUNT_CAP_ONLY_SAFE_ARCHIVAL_AND_RECOVERY_PREPARING",
+  "state": "ACTUAL_COUNT_CAP_ONLY_OBSERVED_RECOVERY_READY",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

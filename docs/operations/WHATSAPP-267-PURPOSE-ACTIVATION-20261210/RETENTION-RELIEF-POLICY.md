@@ -1,8 +1,8 @@
 # #267 bounded paired-copy archival and recovery
 
-Status: WIP implementation; no operation delivered or performed yet.
+Status: implemented, independently reviewed, and packaged for one owner execution; no live archival or activation performed by this checkpoint.
 Task branch: `codex/whatsapp-267-purpose-activation-20261210`.
-Baseline: `735f7d5cc481c900fd3d6a5716b007b726b3dea8`.
+Verified remote base: `132e3814b94624d250720f85a0e378fe5a09e2b6`.
 
 ## Actual basis
 
@@ -74,3 +74,23 @@ attestation. Retain an exact private move manifest and documented reversible
 restore-to-active procedure under the original capacity/identity checks.
 
 Production and retention changed so far: no. Root is sole external writer.
+
+## Verified delivery and interruption handling
+
+See `RETENTION-RECOVERY-STATUS.json`, `RETENTION-RECOVERY-TESTS.json` and
+`delivery-recovery/AMASI-267-Retention-Recovery-Build.json` for all frozen pins.
+The three focused suites passed 36 tests, exit 0. The actual host planner,
+Windows validator and host apply were exercised together on temporary fixtures.
+This is not a live Windows/NTFS or OVH execution claim.
+
+A partial move is preserved with its original plan, per-file intent, and
+completion records. Do not delete a journal, rerun the recovery owner, invoke
+the old launcher, or move files back by a generic command. Return the sanitized
+owner receipt. A separate recovery must read both vault journals, identify each
+file by its original name and hash, verify source/destination existence, retain
+private metadata, and prove the unchanged active count/byte and original
+profile/helper identity constraints before any no-overwrite same-filesystem
+reverse rename. When active capacity does not admit a complete group, use the
+original exact restore workflow with a separately verified preserved ciphertext;
+do not overwrite an active anchor or bypass its gates. No automatic rollback of
+archive files, deletion, decryption, or restore attestation is supplied here.

@@ -1,0 +1,139 @@
+{
+  "activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
+  "activation_performed": false,
+  "actual_observation_basis": "Owner-returned read-only receipt; not root direct OVH execution.",
+  "actual_observation_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
+  "actual_observed_at_utc": "2026-12-10T15:10:38.875386+00:00",
+  "checkpoint_sha_record": "Exact resulting commit is recorded in existing CSA265/Mezan2335 coordinator comments; no self-referential tracked SHA.",
+  "ci_state": "Focused offline verification completed; no GitHub Actions or production gate claim for these owner tools.",
+  "delivery_build": {
+    "activation_performed": false,
+    "credentials_or_private_records_included": false,
+    "failed_continuation_sha256": "cdf5b8ab969fca4d680909861f58cc0124ba75998b08d05d735a021e3067d916",
+    "network_called": false,
+    "only_three_constants_changed": true,
+    "owner": {
+      "bytes": 34740,
+      "name": "Recover-AMASI-267-After-Retention.py",
+      "sha256": "af55de9964a408047cff81f06e331fb880fc17d50eb2ea7d3656deb91d171bef"
+    },
+    "owner_template_sha256": "7fd80c31486f80876ed78447bc29ae8424f53f9e7c775a129b649f69644bc954",
+    "package": {
+      "bytes": 14241,
+      "members": {
+        "retention267_archive_host.py": {
+          "bytes": 26330,
+          "sha256": "928864e93fb5cf1cbdd91a7c690ece73cdddb1a37846e47dc369d68c88555fd2"
+        },
+        "retention267_archive_windows.py": {
+          "bytes": 24448,
+          "sha256": "9026509c4bcf505bb975c57c72d4f9bc8b7868c5585e4fcb977755d0aaf0c185"
+        }
+      },
+      "name": "AMASI-267-Retention-Recovery.zip",
+      "sha256": "3a4c33d18ca917ebe8ec97e78a895a6b8c6601816e9d70482e1fe9ca51a2bd1b"
+    },
+    "package_roundtrip_verified": true,
+    "prepared_profile_sha256": "213a619d65029366f2bb051f248241d457dcd5c720727bffcec0c8756a67d7fd",
+    "publication_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+    "required_renewed_owner": {
+      "name": "Continue-AMASI-267-Renewed.py",
+      "sha256": "2c84600154339fdc60496650b9a8d77be363abfdaef034d0c98107a7e6679d28"
+    },
+    "retention_changed": false,
+    "schema": "amasi267_retention_recovery_build_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "deployment_state": "Existing Mezan publication preserved; OVH #267 activation still pending.",
+  "diagnosis": "Host complete count 20 reached the unchanged active count limit. Host ciphertext bytes remain below 3 GiB. Latest expected-prior backup is stale; a fresh capture is required.",
+  "freshness_gates_unchanged": true,
+  "github_pr_state": "Operations-only task branch; no new release-source PR or merge required by this checkpoint.",
+  "ledger_update": {
+    "fallback": "Existing owned CSA265 and Mezan2335 coordinator comments plus task status",
+    "issue": 1006,
+    "posted": false,
+    "reason": "Previously observed GitHub HTTP403: commenting disabled above 2500 comments"
+  },
+  "live_ovh_execution_by_root": false,
+  "live_windows_execution_by_root": false,
+  "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
+  "next_safe_action": "On the same owner Windows machine, retain all prior exact Downloads dependencies; verify both new delivery SHA256 values and run Recover-AMASI-267-After-Retention.py --recover-reviewed-release once. Return the final sanitized JSON. Do not rerun any old launcher, remove a record, or retry after an owned recovery attempt.",
+  "pending": [
+    "Actual eligible group selection and byte-preserving archival on both devices",
+    "Actual fresh prior capture and off-host export",
+    "Actual signed live pairing and #267 activation",
+    "Original final loaded real34/Meta and new off-host backup proof",
+    "Controlled WhatsApp handset verification"
+  ],
+  "prior_records_immutable": true,
+  "production_changed_this_checkpoint": false,
+  "release_cache_reused": true,
+  "release_guard_state": "No lease or guard change by this checkpoint; prior actual Mezan read-only renewal observed inactive.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "retention_changed": false,
+  "retention_policy": {
+    "active_limits_unchanged": true,
+    "combined_bytes_each": 4294967296,
+    "max_groups": 8,
+    "min_groups": 4,
+    "minimum_free_bytes_each": 3221225472,
+    "no_deletion": true,
+    "no_overwrite": true,
+    "paired_live_hashes_required": true,
+    "preserve_anchors_and_partials": true,
+    "vault_bytes_each": 1073741824
+  },
+  "retry_permitted": false,
+  "reviewed_sources": {
+    "Recover-AMASI-267-After-Retention.py": {
+      "bytes": 34478,
+      "sha256": "7fd80c31486f80876ed78447bc29ae8424f53f9e7c775a129b649f69644bc954"
+    },
+    "build_retention267_package.py": {
+      "bytes": 5236,
+      "sha256": "8f3082c7301fe2023e3d5fb2ee1eaa284bdb453c7dc4e6d6f1559c1477a43f2b"
+    },
+    "retention267_archive_host.py": {
+      "bytes": 26330,
+      "sha256": "928864e93fb5cf1cbdd91a7c690ece73cdddb1a37846e47dc369d68c88555fd2"
+    },
+    "retention267_archive_windows.py": {
+      "bytes": 24448,
+      "sha256": "9026509c4bcf505bb975c57c72d4f9bc8b7868c5585e4fcb977755d0aaf0c185"
+    },
+    "test_archive_windows.py": {
+      "bytes": 17761,
+      "sha256": "bff2e7b9729222b1be10ffc2dbb8bb5d3f84446e83d22c6f1ca728497ab8cc67"
+    },
+    "test_recover267_owner.py": {
+      "bytes": 19860,
+      "sha256": "ca0bf04f70471dcdaa1dbd3c5e3b36e123f3a17cb0ba1cd65a9b90e6009bed01"
+    },
+    "test_retention267_archive_host.py": {
+      "bytes": 14701,
+      "sha256": "33c0da508dcd6c965dbde391e07b4727b104b0fa13eb321b37eceecf3c4bf206"
+    }
+  },
+  "schema": "amasi267_retention_recovery_coordination_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "state": "REVIEWED_PAIRED_ARCHIVAL_RECOVERY_READY_AWAITING_OWNER_EXECUTION",
+  "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "unrelated_preserved": [
+    "Mezan production source and release identity",
+    "All earlier operations history and task branches",
+    "Original failed activation/continuation records and pairing journal",
+    "Credentials and real34 approved bank",
+    "Latest backup anchors and incomplete Windows ciphertext"
+  ],
+  "verification": {
+    "exit_code": 0,
+    "generated_binding_only_three_constants": true,
+    "independent_builder_review": "Accepted: exact three-line reversal and AST match, complete two-member ZIP, generated load roundtrip, exact renewed-owner dependency, and fresh-directory rebuild reproduced all three output files byte for byte.",
+    "independent_review": "Accepted frozen host/Windows/owner sources and cross-module contract; no remaining blocker. Windows tests are synthetic POSIX fixtures, not live Windows/NTFS.",
+    "package_roundtrip_verified": true,
+    "report_file": "RETENTION-RECOVERY-TESTS.json",
+    "tests_passed": 36
+  },
+  "verified_remote_base_sha": "132e3814b94624d250720f85a0e378fe5a09e2b6"
+}

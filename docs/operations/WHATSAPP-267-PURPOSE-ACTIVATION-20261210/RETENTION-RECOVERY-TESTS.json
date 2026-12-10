@@ -1,0 +1,46 @@
+{
+  "schema": "amasi267_retention_recovery_test_report_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "tests_passed": 36,
+  "exit_code": 0,
+  "suites": [
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_retention267_archive_host.py' -v",
+      "tests": 13,
+      "chunk_id": "dceb60",
+      "wall_time_seconds": 0.730020237,
+      "exit_code": 0,
+      "original_token_count": 569,
+      "output": "test_anchor_to_oldest_candidate_and_partials_are_kept (test_retention267_archive_host.ArchivalTests.test_anchor_to_oldest_candidate_and_partials_are_kept) ... ok\ntest_apply_preserves_all_bytes_and_root_anchors_with_real_noreplace (test_retention267_archive_host.ArchivalTests.test_apply_preserves_all_bytes_and_root_anchors_with_real_noreplace) ... ok\ntest_crash_after_rename_retains_intent_and_destination (test_retention267_archive_host.ArchivalTests.test_crash_after_rename_retains_intent_and_destination) ... ok\ntest_crash_between_group_members_retains_bytes_and_disallows_retry (test_retention267_archive_host.ArchivalTests.test_crash_between_group_members_retains_bytes_and_disallows_retry) ... ok\ntest_forged_plan_and_binding_are_rejected (test_retention267_archive_host.ArchivalTests.test_forged_plan_and_binding_are_rejected) ... ok\ntest_namespace_change_refused_before_any_claim (test_retention267_archive_host.ArchivalTests.test_namespace_change_refused_before_any_claim) ... ok\ntest_plan_is_read_only_oldest_eight_and_serialization_independent (test_retention267_archive_host.ArchivalTests.test_plan_is_read_only_oldest_eight_and_serialization_independent) ... ok\ntest_prior_operation_blocks_plan_and_apply_no_retry (test_retention267_archive_host.ArchivalTests.test_prior_operation_blocks_plan_and_apply_no_retry) ... ok\ntest_real_noreplace_collision_preserves_both_existing_files (test_retention267_archive_host.ArchivalTests.test_real_noreplace_collision_preserves_both_existing_files) ... ok\ntest_stale_plan_missing_lock_symlink_and_low_space_reject (test_retention267_archive_host.ArchivalTests.test_stale_plan_missing_lock_symlink_and_low_space_reject) ... ok\ntest_tampered_selected_cipher_fails_before_mutation (test_retention267_archive_host.ArchivalTests.test_tampered_selected_cipher_fails_before_mutation) ... ok\ntest_unknown_group_suffix_and_unexported_group_are_preserved (test_retention267_archive_host.ArchivalTests.test_unknown_group_suffix_and_unexported_group_are_preserved) ... ok\ntest_vault_limit_requires_four_complete_oldest_groups (test_retention267_archive_host.ArchivalTests.test_vault_limit_requires_four_complete_oldest_groups) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.571s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_recover267_owner.py' -v",
+      "tests": 14,
+      "chunk_id": "4e55b4",
+      "wall_time_seconds": 0.502687124,
+      "exit_code": 0,
+      "original_token_count": 551,
+      "output": "test_exact_frozen_dependency_matches (test_recover267_owner.Admission.test_exact_frozen_dependency_matches) ... ok\ntest_exact_package_inventory_and_tamper (test_recover267_owner.Admission.test_exact_package_inventory_and_tamper) ... ok\ntest_known_failed_record_shape_and_original_binding (test_recover267_owner.Admission.test_known_failed_record_shape_and_original_binding) ... ok\ntest_later_phase_unknown_flags_extra_fields_and_changed_proof_rejected (test_recover267_owner.Admission.test_later_phase_unknown_flags_extra_fields_and_changed_proof_rejected) ... ok\ntest_unbound_package_refuses_before_read (test_recover267_owner.Admission.test_unbound_package_refuses_before_read) ... ok\ntest_embedded_control_is_prepared_frontier_not_old_begin_or_activation (test_recover267_owner.HostControl.test_embedded_control_is_prepared_frontier_not_old_begin_or_activation) ... ok\ntest_archive_or_capture_failure_cannot_disable_or_activate (test_recover267_owner.Sequence.test_archive_or_capture_failure_cannot_disable_or_activate) ... ok\ntest_existing_recovery_record_never_overwritten (test_recover267_owner.Sequence.test_existing_recovery_record_never_overwritten) ... ok\ntest_expired_publication_stops_before_attempt_or_remote (test_recover267_owner.Sequence.test_expired_publication_stops_before_attempt_or_remote) ... ok\ntest_new_export_or_bank_proof_failure_never_enables_successor (test_recover267_owner.Sequence.test_new_export_or_bank_proof_failure_never_enables_successor) ... ok\ntest_only_original_controller_verified_rollback_restores_old_task (test_recover267_owner.Sequence.test_only_original_controller_verified_rollback_restores_old_task) ... ok\ntest_retention_outcome_is_reported_separately_from_activation (test_recover267_owner.Sequence.test_retention_outcome_is_reported_separately_from_activation) ... ok\ntest_success_keeps_original_tail_and_old_records (test_recover267_owner.Sequence.test_success_keeps_original_tail_and_old_records) ... ok\ntest_unknown_outcomes_are_retained_and_never_retried (test_recover267_owner.Sequence.test_unknown_outcomes_are_retained_and_never_retried) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.290s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_archive_windows.py' -v",
+      "tests": 9,
+      "chunk_id": "379a9b",
+      "wall_time_seconds": 0.238308976,
+      "exit_code": 0,
+      "original_token_count": 403,
+      "output": "test_real_host_plan_is_accepted_and_same_groups_move_on_both_sides (test_archive_windows.CrossModuleChecks.test_real_host_plan_is_accepted_and_same_groups_move_on_both_sides) ... ok\ntest_actual_40_character_sources_and_canonical_metadata (test_archive_windows.FilesystemChecks.test_actual_40_character_sources_and_canonical_metadata) ... ok\ntest_collision_preserves_source_and_existing_destination (test_archive_windows.FilesystemChecks.test_collision_preserves_source_and_existing_destination) ... ok\ntest_interruption_between_members_retains_disposition_and_refuses_retry (test_archive_windows.FilesystemChecks.test_interruption_between_members_retains_disposition_and_refuses_retry) ... ok\ntest_real_file_moves_preserve_all_bytes_proof_partial_and_anchors (test_archive_windows.FilesystemChecks.test_real_file_moves_preserve_all_bytes_proof_partial_and_anchors) ... ok\ntest_tampered_copy_or_latest_anchor_rejected (test_archive_windows.FilesystemChecks.test_tampered_copy_or_latest_anchor_rejected) ... ok\ntest_disable_uncertainty_is_inspected_and_original_task_restored (test_archive_windows.TaskBarrierChecks.test_disable_uncertainty_is_inspected_and_original_task_restored) ... ok\ntest_unknown_host_archive_never_claims_completion_or_retries_apply (test_archive_windows.TaskBarrierChecks.test_unknown_host_archive_never_claims_completion_or_retries_apply) ... ok\ntest_unknown_host_frontier_does_not_enable_task (test_archive_windows.TaskBarrierChecks.test_unknown_host_frontier_does_not_enable_task) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.143s\n\nOK\n"
+    }
+  ],
+  "build_command": "python -B ops267/build_retention267_package.py --output /workspace/scratch/b328692a5686/delivery-recovery",
+  "build_exit_code": 0,
+  "source_review": "Independent reviewer accepted all three frozen modules; no blocking findings; 91 downstream activation-tail statements match original after qualification normalization.",
+  "limitations": [
+    "Host tests use temporary fixtures with real Linux renameat2(RENAME_NOREPLACE); no live OVH execution.",
+    "Windows tests use temporary POSIX files with explicit Windows rename shim and synthetic ACL/task/SSH responses; no live Windows or NTFS execution.",
+    "Actual paired archival, signed live pairing, activation and final backup/loaded bank proof are pending owner execution."
+  ],
+  "activation_performed": false,
+  "retention_changed": false,
+  "production_changed": false
+}

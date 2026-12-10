@@ -1,0 +1,38 @@
+{
+  "activation_performed": false,
+  "credentials_or_private_records_included": false,
+  "failed_continuation_sha256": "cdf5b8ab969fca4d680909861f58cc0124ba75998b08d05d735a021e3067d916",
+  "network_called": false,
+  "only_three_constants_changed": true,
+  "owner": {
+    "bytes": 34740,
+    "name": "Recover-AMASI-267-After-Retention.py",
+    "sha256": "af55de9964a408047cff81f06e331fb880fc17d50eb2ea7d3656deb91d171bef"
+  },
+  "owner_template_sha256": "7fd80c31486f80876ed78447bc29ae8424f53f9e7c775a129b649f69644bc954",
+  "package": {
+    "bytes": 14241,
+    "members": {
+      "retention267_archive_host.py": {
+        "bytes": 26330,
+        "sha256": "928864e93fb5cf1cbdd91a7c690ece73cdddb1a37846e47dc369d68c88555fd2"
+      },
+      "retention267_archive_windows.py": {
+        "bytes": 24448,
+        "sha256": "9026509c4bcf505bb975c57c72d4f9bc8b7868c5585e4fcb977755d0aaf0c185"
+      }
+    },
+    "name": "AMASI-267-Retention-Recovery.zip",
+    "sha256": "3a4c33d18ca917ebe8ec97e78a895a6b8c6601816e9d70482e1fe9ca51a2bd1b"
+  },
+  "package_roundtrip_verified": true,
+  "prepared_profile_sha256": "213a619d65029366f2bb051f248241d457dcd5c720727bffcec0c8756a67d7fd",
+  "publication_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+  "required_renewed_owner": {
+    "name": "Continue-AMASI-267-Renewed.py",
+    "sha256": "2c84600154339fdc60496650b9a8d77be363abfdaef034d0c98107a7e6679d28"
+  },
+  "retention_changed": false,
+  "schema": "amasi267_retention_recovery_build_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}
