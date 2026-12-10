@@ -18,6 +18,8 @@ from .whatsapp_stage_route import make_whatsapp_stage_router
 from .whatsapp_stage_attested_route import make_whatsapp_attested_stage_router
 from .whatsapp_order_number_stage_route import make_whatsapp_order_number_stage_router
 from .whatsapp_order_number_stage_live import make_live_stage_reader
+from .whatsapp_order_details_route import make_whatsapp_order_details_router
+from .whatsapp_order_details_live import make_live_order_details_reader
 from .whatsapp_sender_orders_route import make_whatsapp_sender_orders_router, MongoSenderOrderNumbers
 from .whatsapp_catalog_route import make_whatsapp_catalog_router
 from .whatsapp_sender_reader import ChatwootVerifiedSenderReader
@@ -180,14 +182,16 @@ def mount_if_enabled(api_router, db):
     catalog_mode=os.environ.get("AMASI_WHATSAPP_CATALOG_ENABLED","0")
     attested_mode=os.environ.get("AMASI_WHATSAPP_ORDER_STAGE_ATTESTED_ENABLED","0")
     sender_mode=os.environ.get("AMASI_WHATSAPP_SENDER_ORDERS_ENABLED","0")
-    if stage_mode=="0" and catalog_mode=="0" and attested_mode=="0" and sender_mode=="0":
+    details_mode=os.environ.get("AMASI_WHATSAPP_ORDER_DETAILS_ENABLED","0")
+    if stage_mode=="0" and catalog_mode=="0" and attested_mode=="0" and sender_mode=="0" and details_mode=="0":
         return _mount_optional_sales_reads(api_router, db)
     if any(value not in ("0","1") for value in (
-            stage_mode,catalog_mode,attested_mode,sender_mode)):
+            stage_mode,catalog_mode,attested_mode,sender_mode,details_mode)):
         raise RuntimeError("invalid_whatsapp_readonly_flag")
     stage_on=stage_mode=="1"
     attested_on=attested_mode=="1"
     sender_orders_on=sender_mode=="1"
+    details_on=details_mode=="1"
     if sender_orders_on and not attested_on:
         raise RuntimeError("sender_orders_requires_attested_stage")
     # Never run the broken reverse-Chatwoot and new one-way verification
@@ -216,6 +220,13 @@ def mount_if_enabled(api_router, db):
     active_keys={fields["AMASI_WHATSAPP_STAGE_KEY_ID"]:key}
     nonce=MongoNonceClaim(fields["MONGO_URL"],fields["DB_NAME"])
     limit=MongoAssistantRateLimit(fields["MONGO_URL"],fields["DB_NAME"])
+    if details_on:
+        api_router.include_router(make_whatsapp_order_details_router(
+            repository=MongoOrderRepository(db),
+            fixed_owner_id=fields["AMASI_WHATSAPP_STAGE_OWNER_ID"],
+            active_keys=active_keys, claim_nonce=nonce, rate_limit=limit,
+            live_details_reader=make_live_order_details_reader(db, fields["AMASI_WHATSAPP_STAGE_OWNER_ID"]),
+        ))
     if catalog_on:
         api_router.include_router(make_whatsapp_catalog_router(
             db=db,
