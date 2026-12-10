@@ -1,0 +1,66 @@
+{
+  "activation_performed": false,
+  "actual_owner_diagnostic_passed": 14,
+  "actual_preflight": {
+    "env_baseline_matches": true,
+    "existing_mutex_root_0600_single_link_zero_bytes": true,
+    "interpreter": "/opt/plugins-venv/bin/python",
+    "lease_absent": true,
+    "official_status": {
+      "active": false
+    },
+    "tracked_clean": true
+  },
+  "actual_private_inspection": {
+    "activation_performed": false,
+    "baseline_env_verified": true,
+    "ciphertext_decrypted": true,
+    "current_owner_verified": true,
+    "env_modified": false,
+    "existing_workspace_pairs_verified": 2,
+    "known_workspace_collisions_checked": true,
+    "live_pair_verified": false,
+    "new_pair_shapes_verified": true,
+    "new_purpose_pairs": 2,
+    "ok": true,
+    "origin_macs_verified": 2,
+    "payload_authenticated": true,
+    "protected_inputs_unchanged": true,
+    "provider_called": false,
+    "read_only": true,
+    "recipient_verified": true,
+    "schema": "amasi267_purpose_mezan_inspection_v1",
+    "source_verified": true,
+    "stage_pair_verified": false,
+    "timestamp_verified": true,
+    "tracked_tree_clean": true,
+    "workspace_only": true
+  },
+  "bot_source": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "configuration_applied": false,
+  "constraints": [
+    "Task branch is archival operations evidence and must not become the deployment source",
+    "Do not rerun purpose provisioning or original activation launcher",
+    "Preserve original Windows state and all private journals",
+    "No plaintext credential, owner ID, environment, private key or encrypted packet committed"
+  ],
+  "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
+  "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+  "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
+  "importer_tests_passed": 19,
+  "live_pair_verified": false,
+  "pending": [
+    "Apply exact eight settings in protected workspace after revalidation",
+    "Fresh actual adapter and Release Guard v5 preparation/prepublish",
+    "Single authorized configuration publication and official three-round verification",
+    "Signed Live pair proof",
+    "Separately reviewed one-time OVH activation continuation, loaded real34 and WhatsApp check"
+  ],
+  "production_changed": false,
+  "publication_performed": false,
+  "root_tests_exit": 0,
+  "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
+  "state": "AUTHENTICATED_PACKET_INSPECTED_IMPORTER_TESTED_NOT_APPLIED",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
+}
