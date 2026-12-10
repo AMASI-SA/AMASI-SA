@@ -1,5 +1,6 @@
 {
   "active_whatsapp_runtime_changed": false,
+  "actual_current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
   "actual_mezan_publisher_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7590620977",
   "actual_preparation_result": "ACTUAL-RUBYOPT-267-PREPARE-PASS.json",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
@@ -12,13 +13,14 @@
   ],
   "continuation_contract_bound": false,
   "current_mezan_proof_recovered": false,
-  "evidence_gap": "Original #2340 official verifier bytes and fresh capability/current lease readback not recovered; no platform workspace/tab/terminal access in this session. Publisher reports successful official verification; this is not a failed-deployment claim.",
+  "evidence_gap": "Actual original stdout and stderr are absent in the publisher workspace. Current exact M/intent/runtime, tracked-clean state, inactive guard under existing mutex, healthy A2 runtime and owner capability were observed. A separately dated complete three-round current observation remains pending.",
   "evidence_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127",
   "generated_activation_delivery": false,
   "handset_verified": false,
   "inactive_preparation_already_completed_by_owner": true,
   "ledger_fallback": "Issue1006 has reached comment capacity; update owned CSA265/271 and Mezan2335/2340 comments with exact checkpoint.",
-  "next_safe_action": "Recover actual #2340 evidence from its existing publisher; review and bind a new pairing contract/module, generate and verify one concrete continuation delivery. Do not rerun successful prepare or stopped launchers. If historical output is lost, record that fact and review a truthful current-attestation contract before proceeding.",
+  "next_safe_action": "Review and checkpoint a distinct current three-round Mezan observer and successor pairing contract, run the current observer through the existing authorized terminal without a lease or application mutation, refresh owner capability, then bind and generate one verified owner continuation. Do not rerun successful preparation or stopped launchers.",
+  "outer_execution_exception_preserves_unknown": true,
   "owner_execution_ready": false,
   "pr_ci_merge": "Operations WIP checkpoint only; no new release-source PR, hosted CI or merge claimed.",
   "preserved": [
@@ -29,18 +31,18 @@
   ],
   "production_changed": false,
   "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
-  "release_guard": "No shared /app access, lease change, new publication or old lease reuse.",
+  "release_guard": "Existing mutex opened without creation for read-only inspection; guard lease absent. No lease lifecycle, publication or app mutation.",
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact full resulting SHA and tree are recorded in the owned GitHub coordination comments.",
   "schema": "amasi267_rubyopt_continuation_status_v1",
-  "state": "ACTUAL_PREPARE_PREFLIGHT_PASS_CONTINUATION_WIP_UNBOUND",
+  "state": "ACTUAL_PREPARE_PASS_CURRENT_MEZAN_OBSERVER_REVIEW_PENDING",
   "successor_pair_module_built": false,
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "verification": {
     "exit_code": 0,
     "receipt": "RUBYOPT-CONTINUATION-TESTS.json",
     "skips": 0,
-    "tests": 28
+    "tests": 29
   },
-  "verified_remote_parent_sha": "748a4d27317da20794f136747048b9abd7e6a5f9"
+  "verified_remote_parent_sha": "4cc676cbab91de1a3f30bdaba17c56e36d40bfea"
 }

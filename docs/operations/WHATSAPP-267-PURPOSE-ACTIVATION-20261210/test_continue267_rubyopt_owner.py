@@ -360,6 +360,19 @@ class OwnerContinuationTests(unittest.TestCase):
 
 
 class AdmissionAndTransportTests(unittest.TestCase):
+    def test_unexpected_execution_escape_is_unknown_not_a_false_admission_receipt(self):
+        output = io.StringIO()
+        with patch.object(owner.os, "name", "nt"), patch.object(owner, "Path"), \
+                patch.object(owner, "load_inputs", return_value=object()) as load, \
+                patch.object(owner, "execute", side_effect=RuntimeError("private transport detail")) as execute, \
+                contextlib.redirect_stdout(output):
+            self.assertEqual(owner.main(["--continue-reviewed-rubyopt-release"]), 2)
+        load.assert_called_once()
+        execute.assert_called_once()
+        self.assertEqual(output.getvalue(), "AMASI267_RUBYOPT_ACTIVATION_OUTCOME_UNKNOWN_NO_RETRY\n")
+        self.assertNotIn("activation_performed", output.getvalue())
+        self.assertNotIn("private transport detail", output.getvalue())
+
     def test_actual_success_record_readback_hash_and_begin_binding_are_required(self):
         path = ROOT.parent / "delivery-rubyopt/Prepare-AMASI-267-Rubyopt-Revision.py"
         spec = importlib.util.spec_from_file_location("frozen_preparer_read_only", path)

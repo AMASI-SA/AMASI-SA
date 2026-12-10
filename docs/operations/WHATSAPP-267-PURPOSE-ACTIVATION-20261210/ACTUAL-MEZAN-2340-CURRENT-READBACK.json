@@ -1,0 +1,77 @@
+{
+  "schema": "amasi267_mezan2340_actual_browser_and_terminal_readback_v1",
+  "recorded_at_utc": "2026-12-10T17:56:27Z",
+  "recorded_at_is_probe_timestamp": false,
+  "production_changed": false,
+  "activation_performed": false,
+  "settings_changed": false,
+  "historical_publication_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7590620977",
+  "platform_observation": {
+    "url": "https://app.emergent.sh/chat",
+    "project": "salla-analytics",
+    "explicit_chat_event": "Deployment finished Dec 10, 05:40 PM",
+    "display_timezone": "Asia/Riyadh",
+    "chat_event_container_id": "fcc696ed-d44f-5457-a407-aef7fda0593d",
+    "latest_manage_publish": {"ordinal": 100, "version": "2222049"},
+    "previous_manage_publish": {"ordinal": 99, "version": "72ff1c3"},
+    "relationship_of_new_version_to_old_event_proven": false
+  },
+  "live_health_observation": {
+    "url": "https://mezansalla.com/api/health",
+    "ok": true,
+    "source_git_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358",
+    "source_base_git_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "release_id": "rg5-e27b43a52a808f51bff58ced0882736ce95ddb1bebe1f4bdd5173530cfda4fb9",
+    "protocol_version": 5,
+    "boot_started_at": "2026-12-10T16:05:22.726672+00:00",
+    "verified_identity_available": true,
+    "backend_runtime_source_verified": true,
+    "release_control_source_bound": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+    "new_complete_three_round_guard_observation": false
+  },
+  "owner_capability_observation": {
+    "observed_at": "2026-12-10T17:51:36.802Z",
+    "url": "https://mezansalla.com/api/orders-v2/assisted-salla/manual-draft/handoffs/capability",
+    "response": {"sales_handoff_enabled": true},
+    "proves_private_ovh_pair": false
+  },
+  "existing_evidence_reader": {
+    "source_sha256": "ededd931393f27d3cd34c12539759e3a13380db76503140a398093aefddf0366",
+    "executed_after_exact_byte_authentication": true,
+    "guard_source_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "existing_operation_mutex_acquired_without_creation": true,
+    "guard_before": {"active": false, "lease_directory_present": false},
+    "ok": false,
+    "reason_code": "FIXED_FILE_ABSENT",
+    "historical_stdout_present": false,
+    "historical_stderr_present": false,
+    "historical_stdout_sha256": null,
+    "historical_verifier_exit_independently_observed": false,
+    "historical_verification_completion_independently_observed": false,
+    "transport_note": "Initial base64 transport typo stopped before reader execution; corrected transport passed the immutable source hash before running. No host mutation occurred."
+  },
+  "source_observation": {
+    "head": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+    "reviewed_target_git_object_present": true,
+    "tracked_changes": 0,
+    "untracked_files": 1411,
+    "untracked_nul_inventory_bytes": 102278,
+    "untracked_nul_inventory_sha256": "65a8ba147eee1bca8b18aae236c8d500cfac905c62e53fd41afe610b0a8dc17b",
+    "untracked_files_preserved": true,
+    "intent": {
+      "bytes": 1656599,
+      "git_blob": "44f6a9d63bf0ad61e0fd418091d868e464737b16",
+      "sha256": "d8e61c7dd55aa0d96844b472d384c15b19163dfd9cb767a71a8ba0062abf683f"
+    },
+    "runtime_identity": {
+      "bytes": 560465,
+      "git_blob": "515261fef46f516a0ca7e5f1ee1a93660dd61d7d",
+      "sha256": "61d1b4a04bde1d8e97d79fc002e21e999ac85ae480909760478f5e875bb1afd0"
+    }
+  },
+  "decision": "Preserve unavailable historical output as unavailable. Build and review a separately dated current three-round public observer using the unchanged authenticated guard helpers; do not synthesize a historical official receipt or reuse a release lease.",
+  "owner_execution_ready": false
+}

@@ -1,3 +1,9 @@
+## Current readback update — 10 December 2026
+
+The authenticated publisher workspace is now accessible. Actual fixed-path reads prove both reported historical verifier stdout/stderr files are absent, while HEAD is exact M, tracked source is clean, and the exact reviewed intent/runtime hashes are present. The existing operation mutex was acquired without creation and the release lease was absent. The current public health has exact A2/runtime identity and a later boot; the owner capability returns `sales_handoff_enabled=true`. See `ACTUAL-MEZAN-2340-CURRENT-READBACK.json`. No production state changed.
+
+The continuation remains unbound. A distinct current three-round observer and successor pairing contract are under review; no historical timestamp, stdout digest or verification receipt will be reconstructed. The owner outer handler was corrected to retain an unknown result if execution unexpectedly escapes. Root reran owner18 plus host11 tests, all29 passed. The following sections preserve the earlier review and its then-available evidence.
+
 # CSA267 rubyopt continuation — unbound checkpoint
 
 ## Actual owner result

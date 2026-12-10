@@ -8,6 +8,7 @@
   "actual_stability_passed": true,
   "actual_stages_passed": 24,
   "continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
+  "current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
   "delivery": {
     "directory": "delivery-rubyopt",
     "files": {
@@ -57,12 +58,12 @@
     "source_contract_compatible": true,
     "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358"
   },
-  "next_safe_action": "Recover actual #2340 evidence from its existing publisher; review and bind a new pairing contract/module, generate and verify one concrete continuation delivery. Do not rerun successful prepare or stopped launchers. If historical output is lost, record that fact and review a truthful current-attestation contract before proceeding.",
+  "next_safe_action": "Review and checkpoint a distinct current three-round Mezan observer and successor pairing contract, run the current observer through the existing authorized terminal without a lease or application mutation, refresh owner capability, then bind and generate one verified owner continuation. Do not rerun successful preparation or stopped launchers.",
   "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
   "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
   "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
   "production_changed": false,
-  "release_guard_state": "No lease, Emergent production workspace or publication touched.",
+  "release_guard_state": "Existing mutex opened without creation for read-only inspection; guard lease absent. No lease lifecycle, publication or app mutation.",
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact resulting checkpoint SHA is recorded in owned coordinator comments.",
   "revision_builder": {

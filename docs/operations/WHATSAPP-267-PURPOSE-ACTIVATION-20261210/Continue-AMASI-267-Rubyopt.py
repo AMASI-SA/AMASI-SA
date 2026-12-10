@@ -788,12 +788,21 @@ def main(argv=None):
     sys.dont_write_bytecode = True
     try:
         need(os.name == "nt", "WINDOWS_OWNER_REQUIRED")
-        result = execute(load_inputs(Path(__file__).absolute().parent))
+        context = load_inputs(Path(__file__).absolute().parent)
     except BaseException as error:
         code = str(error) if type(error) is Blocked and CODE.fullmatch(str(error)) else "CONTINUATION_ADMISSION_REVIEW_REQUIRED"
         result = {"schema": SCHEMA, "source_sha": SOURCE, "ok": False, "reason_code": code,
             "activation_requested": False, "activation_performed": False, "activation_outcome_unknown": False,
             "retry_permitted": False}
+    else:
+        try:
+            result = execute(context)
+        except BaseException:
+            # Execution may have passed the activating request. An unexpected
+            # escape must never be converted into a no-activation admission
+            # receipt; preserve all attempt files for a separate readback.
+            print("AMASI267_RUBYOPT_ACTIVATION_OUTCOME_UNKNOWN_NO_RETRY", flush=True)
+            return 2
     print(json.dumps(result, sort_keys=True, ensure_ascii=True, allow_nan=False))
     return 0 if result["ok"] else 2
 

@@ -309,6 +309,7 @@
     "old_publication_freshness_window_not_authority_for_new_deployment": true,
     "request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127"
   },
+  "current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
   "current_rubyopt_preparation": {
     "activation_performed": false,
     "active_runtime_switched": false,
@@ -382,7 +383,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Recover actual #2340 evidence from its existing publisher; review and bind a new pairing contract/module, generate and verify one concrete continuation delivery. Do not rerun successful prepare or stopped launchers. If historical output is lost, record that fact and review a truthful current-attestation contract before proceeding.",
+  "next_safe_action": "Review and checkpoint a distinct current three-round Mezan observer and successor pairing contract, run the current observer through the existing authorized terminal without a lease or application mutation, refresh owner capability, then bind and generate one verified owner continuation. Do not rerun successful preparation or stopped launchers.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -856,7 +857,7 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "ACTUAL_PREPARE_PREFLIGHT_PASS_CONTINUATION_WIP_UNBOUND",
+  "state": "ACTUAL_PREPARE_PASS_CURRENT_MEZAN_OBSERVER_REVIEW_PENDING",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
