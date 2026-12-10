@@ -1,0 +1,40 @@
+{
+  "schema": "amasi280_offline_adapter_verification_v1",
+  "source_sha": "a7ed578e9e202f2dc11b28751b888e9812d3f044",
+  "source_tree": "1ed0c4d3d02a6cd8c528c0eb7896356bab524189",
+  "tests": 36,
+  "skipped": 0,
+  "exit_code": 0,
+  "seconds": 22.16,
+  "test_log": "TESTS.log",
+  "test_log_sha256": "a6c538046f4ce9ad06e900ac6705fdb1aae96fae1662cb3435201417bfb1ae65",
+  "python_files": {
+    "successor280_contract.py": {
+      "bytes": 22007,
+      "sha256": "79c02003f627d2fbd3d602f42c03e0e698ed19842aee9e98873be532ada415d4"
+    },
+    "successor280_native.py": {
+      "bytes": 21245,
+      "sha256": "c1da339bb132335a119e0202cd0b02c2e6ce93ebc2a9b8a352bbfc7bffa6a10c"
+    },
+    "successor280_prepare.py": {
+      "bytes": 15093,
+      "sha256": "4fa9298cefded64e7d1a86709480906d7f44c50658ea20f33c8f2a900893847a"
+    },
+    "test_successor280_native.py": {
+      "bytes": 18899,
+      "sha256": "28e9e83572a37f39f0e98b57cfc0b6bcc04957b75703fcdde217326f30e2bec7"
+    },
+    "test_successor280_prepare.py": {
+      "bytes": 23880,
+      "sha256": "7eb4781be54bf752f7a0f1c17dd731951a741b4394aa33b03fbd69dbd6eed39f"
+    }
+  },
+  "independent_review": "No blocking findings after fixing native account/inbox/bot correspondence; original updater compile/exec, UTF8 H0 and current operation review checked.",
+  "real_worker_source_files": 121,
+  "artifact": "synthetic archive and receipts using actual source updater/worker/profile files",
+  "host_called": false,
+  "provider_called": false,
+  "production_changed": false,
+  "ready_for_activation": false
+}

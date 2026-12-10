@@ -1,0 +1,51 @@
+{
+  "schema": "amasi280_ovh_successor_preparation_status_v1",
+  "task_id": "WHATSAPP-280-UNIFIED-SUCCESSOR-20261210",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/whatsapp-280-unified-successor-20261210",
+  "base_checkpoint": "197ef59c2b1514f77b68da8efb1ce56cb845728a",
+  "owned_directory": "docs/operations/WHATSAPP-280-UNIFIED-SUCCESSOR-20261210",
+  "state": "OFFLINE_ADAPTER_REVIEWED_RUNTIME_ACCEPTANCE_PENDING_OPERATION_UNBOUND",
+  "candidate_source": "a7ed578e9e202f2dc11b28751b888e9812d3f044",
+  "candidate_tree": "1ed0c4d3d02a6cd8c528c0eb7896356bab524189",
+  "canonical_run": 48641171065,
+  "accepted_artifact": null,
+  "receipt_sha256": null,
+  "image_id": null,
+  "actual_prior_operation": {
+    "state": "OWNER_STOPPED_BEFORE_ACTIVATION_PRIOR_EXPORT_FAILURE_READOUT_READY",
+    "reason": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
+    "activation_requested": false,
+    "activation_performed": false,
+    "activation_outcome_unknown": false,
+    "exporter_inner_cause_observed": false,
+    "evidence_basis": "Owner-returned final receipt in independently read operations checkpoint; no direct Windows or OVH observation by this lane"
+  },
+  "latest_direct_owner_report": {
+    "current_window_finished": false,
+    "correlated_with_197ef59c_stopped_receipt": false,
+    "current_operational_frontier": "UNRESOLVED_OWNER_REPORTS_RUNNING",
+    "requested_evidence": "Current window last line or screenshot; no restart, stop or second activation"
+  },
+  "verification": {
+    "tests": 36,
+    "skipped": 0,
+    "exit_code": 0,
+    "seconds": 22.16,
+    "report": "VERIFICATION.json",
+    "independent_review": "accepted_no_blocking_findings",
+    "host_verification": false,
+    "actual_bundle_verification": false
+  },
+  "production_changed": false,
+  "host_contacted": false,
+  "activation_performed": false,
+  "handset_verified": false,
+  "next_safe_action": "Retain exact source during canonical CI; verify its original accepted bundle when available. Correlate the currently running owner window before the existing publisher can bind any real predecessor/profile/native plan or perform its reviewed lifecycle.",
+  "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7592595198",
+  "ledger_fallback": "Issue1006 reached 2500 comments; use dedicated status and existing owned CSA265/271 handoffs",
+  "resulting_commit_record": "Exact resulting commit is recorded in the coordination comment; no self-referential tracked SHA",
+  "host_hooks_bound": false,
+  "executable_successor_controller": false,
+  "ready_for_activation": false
+}
