@@ -24,8 +24,11 @@
   ],
   "live_observed_progress": [
     "AMASI267_ORIGINAL_ATTESTATION_AND_SOURCE_AUTHENTICATED",
-    "AMASI267_READ_ONLY_ROUND_1_STARTED"
+    "AMASI267_READ_ONLY_ROUND_1_STARTED",
+    "AMASI267_READ_ONLY_ROUND_1_PASS_772_REQUESTS",
+    "AMASI267_READ_ONLY_ROUND_2_STARTED"
   ],
+  "live_rounds_completed_observed": 1,
   "live_workspace_preflight": {
     "branch": "hotfix/prod-snap-meta-final",
     "guard_active": false,
@@ -49,6 +52,12 @@
   "production_changed_by_renewal": false,
   "publication_performed_by_renewal": false,
   "read_only_helper_started_once": true,
+  "review_archive_builder": {
+    "bytes": 18705,
+    "file": "build_renewed267_review_archive.py",
+    "root_source_review": "Explicit51-source allowlist, deterministic52memberZIP, actual proof/delivery bound, isolated116tests before output; build not yet performed.",
+    "sha256": "cf7fd0b4d0c02ae1ca4ecac78b3bd8bdfbc15b55aaf8e824775cffe9f6a3732d"
+  },
   "reviewed_sources": {
     "Continue-AMASI-267.py": {
       "bytes": 48993,
