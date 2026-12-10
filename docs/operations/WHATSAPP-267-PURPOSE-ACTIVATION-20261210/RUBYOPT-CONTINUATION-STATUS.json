@@ -1,4 +1,6 @@
 {
+  "activation_freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
+  "activation_performed": false,
   "active_whatsapp_runtime_changed": false,
   "actual_current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
   "actual_mezan_publisher_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7590620977",
@@ -11,25 +13,111 @@
     "28 focused tests and independent review",
     "Current-proof acquisition design without synthetic historical proof"
   ],
-  "continuation_contract_bound": false,
+  "continuation_contract_bound": true,
+  "current_final_delivery_review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
   "current_finalizer_review": "CURRENT-FINALIZER-REVIEW.json",
   "current_finalizer_sha256": "02da200b45190d0e3b02ccbc7577154465a6b17c610dfb9b5c554e1fbbf9e8a1",
   "current_finalizer_source": "finalize_continue267_rubyopt_owner.py",
-  "current_mezan_proof_recovered": false,
-  "current_observer_complete": false,
+  "current_mezan_observation": {
+    "capability": {
+      "bytes": 322,
+      "sha256": "a259dfa1795b47ad06594b67a9df5862ca58d01aa99ddcb6481aecbfa45ef8e8"
+    },
+    "capability_file": "ACTUAL-MEZAN-2340-OWNER-CAPABILITY.json",
+    "checks": 3,
+    "completed_at": "2026-12-10T18:24:00.800126+00:00",
+    "deployment_sha": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+    "frontend_checked_requests_per_round": [
+      772,
+      772,
+      772
+    ],
+    "guard_inactive_after": true,
+    "guard_inactive_before": true,
+    "historical_verifier_stdout_recovered": false,
+    "observer_exit_code_observed": false,
+    "owner_capability_observed_at": "2026-12-10T18:25:42.378Z",
+    "owner_capability_response": {
+      "sales_handoff_enabled": true
+    },
+    "production_changed": false,
+    "release_id": "rg5-e27b43a52a808f51bff58ced0882736ce95ddb1bebe1f4bdd5173530cfda4fb9",
+    "report": {
+      "bytes": 2889,
+      "sha256": "4e57008cc799d7e51bf4c60eaa9b9e5fd6ecfbce7df0a57af60cdb7daf3f01a2"
+    },
+    "report_file": "ACTUAL-MEZAN-2340-CURRENT-OBSERVATION.json",
+    "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358",
+    "source_unchanged": true,
+    "state": "CURRENT_OBSERVATION_PASS_FINAL_DELIVERY_READY_OWNER_EXECUTION_PENDING"
+  },
+  "current_mezan_proof_recovered": true,
+  "current_observer_complete": true,
   "current_observer_review": "CURRENT-CONTINUATION-REVIEW.json",
   "current_observer_sha256": "fc5dcc8d608532e681966fb5fe7222d887b8a108a2d1d9a2597361d719348193",
   "current_observer_source": "observe2340_mezan_current.py",
-  "current_observer_state": "RUNNING_ROUND_1_PASS_772_ROUND_2_STARTED",
-  "evidence_gap": "Actual original stdout and stderr are absent in the publisher workspace. Current exact M/intent/runtime, tracked-clean state, inactive guard under existing mutex, healthy A2 runtime and owner capability were observed. A separately dated complete three-round current observation remains pending.",
+  "current_observer_state": "COMPLETE_PASS",
+  "evidence_gap": "Current complete three-round observation and later authenticated capability are now preserved and bound. Historical publisher stdout/stderr remain absent. Actual signed OVH pairing, activation, loaded bank readback and handset acceptance are still pending owner execution.",
   "evidence_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127",
-  "generated_activation_delivery": false,
+  "final_rubyopt_delivery": {
+    "activation_performed": false,
+    "directory": "delivery-rubyopt-current",
+    "existing_download_inputs_required": 6,
+    "files": {
+      "AMASI-267-Rubyopt-Continuation-Build.json": {
+        "bytes": 2694,
+        "sha256": "88b7ffb4f59c325d664e8873e3b04f3a9a4df98f28f7e9714c523bb086fc5ff5"
+      },
+      "AMASI-267-Rubyopt-Continuation-Finalization.json": {
+        "bytes": 1911,
+        "sha256": "7e85195b391d4b7c177e1cc09d2484722c08eee3f2f7e18aec5c5fa523d14271"
+      },
+      "Continue-AMASI-267-Rubyopt.py": {
+        "bytes": 1175819,
+        "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+      },
+      "mezan2340-current-observation.json": {
+        "bytes": 2889,
+        "sha256": "4e57008cc799d7e51bf4c60eaa9b9e5fd6ecfbce7df0a57af60cdb7daf3f01a2"
+      },
+      "mezan2340-owner-capability.json": {
+        "bytes": 322,
+        "sha256": "a259dfa1795b47ad06594b67a9df5862ca58d01aa99ddcb6481aecbfa45ef8e8"
+      },
+      "mezan2340-publication-proof.json": {
+        "bytes": 3308,
+        "sha256": "d60b7f9abca47ca560a8ed6698d24b997e939dc41093104cd19b5de2df132f73"
+      },
+      "pair267_rubyopt_live_host.py": {
+        "bytes": 42928,
+        "sha256": "0c21c188cb56cd0d348805d93c92ccc95607fee4cf3e4221355705aa3f7a5dcd"
+      },
+      "resume267_rubyopt_host.py": {
+        "bytes": 36870,
+        "sha256": "01c8b802ae1d7bb6b76421140eb137fee92a726eb19a7750a4549e4027113293"
+      }
+    },
+    "freshness_ends_at_riyadh": "2026-12-11T03:24:00.800126+03:00",
+    "freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
+    "handset_verified": false,
+    "instructions": "RUBYOPT-CURRENT-DELIVERY.md",
+    "one_new_download": true,
+    "owner": {
+      "bytes": 1175819,
+      "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
+    },
+    "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
+    "powershell_command": "Start-AMASI-267-Rubyopt-Continuation.ps1",
+    "review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
+    "signed_live_pairs_verified": false
+  },
+  "generated_activation_delivery": true,
   "handset_verified": false,
   "inactive_preparation_already_completed_by_owner": true,
   "ledger_fallback": "Issue1006 has reached comment capacity; update owned CSA265/271 and Mezan2335/2340 comments with exact checkpoint.",
-  "next_safe_action": "Monitor the existing once-started live observer, preserve actual result, then refresh authenticated owner capability; only on success invoke the reviewed finalizer with explicit evidence hashes.",
+  "next_safe_action": "On the same owner Windows device/account, download the final Continue-AMASI-267-Rubyopt.py beside the six existing original Downloads inputs and run the exact hash-checked Start-AMASI-267-Rubyopt-Continuation.ps1 command once, with --continue-reviewed-rubyopt-release. It validates existing prepared state and all runtime gates. Send the complete result before any retry. Do not rerun old launchers or preparation.",
   "outer_execution_exception_preserves_unknown": true,
-  "owner_execution_ready": false,
+  "owner_execution_ready": true,
   "pr_ci_merge": "Operations WIP checkpoint only; no new release-source PR, hosted CI or merge claimed.",
   "preserved": [
     "Original source/image/receipt and frozen helpers",
@@ -43,15 +131,23 @@
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact full resulting SHA and tree are recorded in the owned GitHub coordination comments.",
   "schema": "amasi267_rubyopt_continuation_status_v1",
-  "state": "CURRENT_OBSERVER_RUNNING_AWAITING_ACTUAL_RESULT",
-  "successor_pair_module_bound": false,
+  "state": "CURRENT_OBSERVATION_PASS_FINAL_DELIVERY_READY_OWNER_EXECUTION_PENDING",
+  "successor_pair_module_bound": true,
   "successor_pair_module_built": true,
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "verification": {
+    "current_observation_checks": 3,
     "exit_code": 0,
-    "receipt": "RUBYOPT-CONTINUATION-TESTS.json",
-    "skips": 0,
-    "tests": 29
+    "focused_tests": 70,
+    "frontend_requests_per_round": [
+      772,
+      772,
+      772
+    ],
+    "independent_actual_delivery_byte_rebuild_verified": true,
+    "independent_review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
+    "root_manifest_and_compile_verified": true,
+    "skips": 0
   },
-  "verified_remote_parent_sha": "86006e5eef1d302e60ea059bb6497cafcd5eee83"
+  "verified_remote_parent_sha": "95d9a4a5bac3dbeff725a03a1e7071b1141086f7"
 }

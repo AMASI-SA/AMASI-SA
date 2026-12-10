@@ -1,0 +1,1 @@
+{"observation_method":"authenticated_browser_navigation","observed_at":"2026-12-10T18:25:42.378Z","origin":"https://mezansalla.com","path":"/api/orders-v2/assisted-salla/manual-draft/handoffs/capability","read_only":true,"response":{"sales_handoff_enabled":true},"schema":"amasi267_mezan_owner_capability_observation_v1"}
