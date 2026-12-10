@@ -1,0 +1,52 @@
+name: ERP independent order-period source
+on:
+  pull_request:
+    paths:
+      - 'backend/erp_order_source/**'
+      - 'backend/tests/test_erp_order_period*.py'
+      - 'backend/tests/test_erp_order_source*.py'
+      - '.github/workflows/erp-order-period-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  period-and-real-mongo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: .:backend
+      MEZAN_ERP_SOURCE_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+    services:
+      mongo:
+        image: mongo:7.0.14
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install isolated acceptance dependencies
+        run: >-
+          python -m pip install
+          'fastapi==0.141.1' 'httpx==0.28.1' 'pytest==9.2.0'
+          'cryptography>=42,<50' 'pymongo==4.18.3' 'motor==3.7.1'
+      - name: Exercise independent enumeration and actual Mongo race boundaries
+        run: >-
+          python -m pytest -q backend/tests/test_erp_order_period.py
+          backend/tests/test_erp_order_period_mongo.py backend/tests/test_erp_order_source.py
+          backend/tests/test_erp_order_source_mongo.py --junitxml=/tmp/period-source.xml
+      - name: Require every boundary and database test to run
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root=ET.parse('/tmp/period-source.xml').getroot()
+          assert len(list(root.iter('testcase')))>=118
+          assert not any(list(root.iter(k)) for k in ('skipped','error','failure'))
+          print('ERP_PERIOD_SOURCE_AND_REAL_MONGO_ZERO_SKIP_PASS')
+          PY
+          git diff --check

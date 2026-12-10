@@ -1,6 +1,6 @@
 """Real Mongo concurrency at the actual ASGI/loopback provider boundary."""
 import asyncio
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 import hashlib
 import os
 from urllib.parse import urlsplit
@@ -12,11 +12,14 @@ import pytest
 
 from erp_order_source.metadata import MongoSourceMetadata, NONCES, RATES, SourceRateLimited
 from test_erp_order_source import (
-    CONFIG, NOW, OWNER, STORE_ID, TOKEN, loopback_provider, make_app, request_bytes, send,
+    CONFIG, OWNER, STORE_ID, TOKEN, loopback_provider, make_app, request_bytes, send,
 )
 
 
 URI = os.environ.get("MEZAN_ERP_SOURCE_TEST_MONGO_URI")
+# Mongo's TTL monitor uses its real clock; signed fixture requests and token
+# expiry must use that same current instant, not the pure unit suite's date.
+NOW = datetime.now(timezone.utc)
 pytestmark = pytest.mark.skipif(not URI, reason="dedicated local Mongo acceptance service required")
 
 
@@ -59,8 +62,8 @@ def test_real_mongo_nonce_race_allows_exactly_one_actual_source_observation():
         await seed(db, fernet)
         before = await business_state(db)
         with loopback_provider() as (provider, factory):
-            apps = [make_app(db, factory, fernet), make_app(db, factory, fernet)]
-            _, body, headers = request_bytes()
+            apps = [make_app(db, factory, fernet, clock=lambda: NOW), make_app(db, factory, fernet, clock=lambda: NOW)]
+            _, body, headers = request_bytes(requested_at=NOW)
             responses = await asyncio.gather(*(send(apps[n % 2], body, headers) for n in range(16)))
             assert sorted(response.status_code for response in responses) == [200] + [401] * 15
             assert len(provider.requests) == 6
@@ -110,8 +113,8 @@ def test_real_mongo_token_revision_change_after_complete_provider_read_prevents_
                     _change_revision(db), event_loop)
                 future.result(timeout=3)
             provider.on_last_header = rotate_revision
-            _, body, headers = request_bytes()
-            response = await send(make_app(db, factory, fernet), body, headers)
+            _, body, headers = request_bytes(requested_at=NOW)
+            response = await send(make_app(db, factory, fernet, clock=lambda: NOW), body, headers)
             assert response.status_code == 503 and response.json() == {"detail": "erp_source_unavailable"}
             assert len(provider.requests) == 6 and '"signature"' not in response.text
         after = await business_state(db)

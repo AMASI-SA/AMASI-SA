@@ -1,0 +1,27 @@
+{
+  "task": 2342,
+  "branch": "codex/monitor-order-inventory-20261211",
+  "base_source": "f995a857974ba0035a270b590c74c65a5004a05f",
+  "production_source_at_start": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "phase": "candidate_independent_headers_inventory",
+  "scope": "Read-only independent Salla period enumeration, orders first; list headers are not complete orders or payment eligibility",
+  "local_tests": {
+    "period": 56,
+    "inherited_producer": 56,
+    "real_mongo": "pending hosted; no local Mongo URI"
+  },
+  "changes": [
+    "4 new period modules",
+    "2 new period test modules",
+    "Dedicated zero-skip118-test hosted Mongo acceptance",
+    "Correct inherited real Mongo fixture clock to current UTC while preserving pure frozen-time tests"
+  ],
+  "server_hook_added": false,
+  "production_changed": false,
+  "source_grant_provisioned": false,
+  "source_connected": false,
+  "financial_posting_performed": false,
+  "token_exported": false,
+  "old_consumer_6_failures": "retained unchanged; not used by period consumer",
+  "next": "Verify exact-source hosted real Mongo acceptance, review candidate; source mount/grant provision needs separate governed Mezan release."
+}
