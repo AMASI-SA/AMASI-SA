@@ -2,6 +2,10 @@
 
 ## Current state
 
+**Later owner execution:** archival completed on both devices, the original Windows task was restored, and fresh prior capture/off-host verification passed. The subsequent preflight stopped with NO_SWITCH_STARTED before activation. Do not run the historical command below again. The current next action is the read-only `Read-AMASI-267-Recovery-Preflight.ps1` projection; return its bounded failure code and record hash. See `ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json`.
+
+## Historical delivery state
+
 The owner's read-only observation at 2026-12-10T15:10:38.875386+00:00 established
 20 complete host ciphertexts, no host partials, and 2,118,776,092 ciphertext
 bytes. The count limit is reached; physical disk space is available. The latest

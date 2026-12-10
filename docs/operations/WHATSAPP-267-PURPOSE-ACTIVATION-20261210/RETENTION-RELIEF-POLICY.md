@@ -1,6 +1,6 @@
 # #267 bounded paired-copy archival and recovery
 
-Status: implemented, independently reviewed, and packaged for one owner execution; no live archival or activation performed by this checkpoint.
+Status: owner executed paired archival and fresh prior capture/export successfully; preflight then stopped before activation. Do not rerun the recovery owner. See ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json and the current recovery status.
 Task branch: `codex/whatsapp-267-purpose-activation-20261210`.
 Verified remote base: `132e3814b94624d250720f85a0e378fe5a09e2b6`.
 
@@ -73,7 +73,7 @@ The resulting archive is preserved ciphertext, not a new decryption/restore
 attestation. Retain an exact private move manifest and documented reversible
 restore-to-active procedure under the original capacity/identity checks.
 
-Production and retention changed so far: no. Root is sole external writer.
+Current owner-returned result: retention maintenance changed and completed; fresh prior capture/export verified. Production runtime activation has not been requested. Root is sole external writer. Earlier sections describe the reviewed operation that has now run.
 
 ## Verified delivery and interruption handling
 

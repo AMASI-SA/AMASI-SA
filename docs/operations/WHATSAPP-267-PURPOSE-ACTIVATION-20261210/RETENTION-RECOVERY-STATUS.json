@@ -4,6 +4,52 @@
   "actual_observation_basis": "Owner-returned read-only receipt; not root direct OVH execution.",
   "actual_observation_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
   "actual_observed_at_utc": "2026-12-10T15:10:38.875386+00:00",
+  "actual_owner_recovery_observation": {
+    "actual_inner_failure_reason_code": null,
+    "archived_group_count_observed": false,
+    "console_markers": [
+      "AMASI267_RECOVERY_PREPARED_FRONTIER_READING",
+      "AMASI267_RECOVERY_PREPARED_FRONTIER_VERIFIED",
+      "AMASI267_RETENTION_VERIFYING_EXISTING_COPIES",
+      "AMASI267_RETENTION_ARCHIVING_VERIFIED_WINDOWS_COPIES",
+      "AMASI267_RETENTION_ARCHIVING_VERIFIED_HOST_COPIES",
+      "AMASI267_RETENTION_COMPLETE_ORIGINAL_BACKUP_TASK_VERIFIED",
+      "AMASI267_RECOVERY_RETENTION_AND_ORIGINAL_TASK_VERIFIED",
+      "AMASI267_RECOVERY_CAPTURE_PRIOR_BACKUP_RUNNING",
+      "AMASI267_RECOVERY_CAPTURE_PRIOR_BACKUP_PASS",
+      "AMASI267_RECOVERY_PRIOR_BACKUP_EXPORT_RUNNING",
+      "AMASI267_RECOVERY_PRIOR_OFFHOST_BACKUP_VERIFIED"
+    ],
+    "deduced_stage_from_frozen_source": "preflight",
+    "deduction_basis": "After prior-offhost marker, a failed windows-bundle yields WINDOWS_BUNDLE_PROFILE_INVALID. Only the saved preflight failure propagates NO_SWITCH_STARTED before the live-pair marker and activation request.",
+    "evidence_source": "Owner-pasted console and final recovery receipt; no direct root OVH execution",
+    "execution_timestamp_supplied": false,
+    "fresh_prior_capture_pass_observed": true,
+    "new_recovery_automatic_retry_permitted": false,
+    "prior_offhost_verification_pass_observed": true,
+    "private_record_hash_observed": false,
+    "private_record_readback_pending": true,
+    "receipt": {
+      "activation_outcome_unknown": false,
+      "activation_performed": false,
+      "activation_requested": false,
+      "host_archive_outcome_unknown": false,
+      "local_archive_outcome_unknown": false,
+      "ok": false,
+      "original_task_restored": true,
+      "prior_windows_task_resumed": false,
+      "reason_code": "NO_SWITCH_STARTED",
+      "retention_completed": true,
+      "retry_permitted": false,
+      "schema": "amasi267_retention_recovery_owner_v1",
+      "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+    },
+    "retention_changed_by_owner_execution": true,
+    "runtime_activation_performed": false,
+    "schema": "amasi267_owner_returned_recovery_stop_observation_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "actual_owner_recovery_receipt_file": "ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json",
   "checkpoint_sha_record": "Exact resulting commit is recorded in existing CSA265/Mezan2335 coordinator comments; no self-referential tracked SHA.",
   "ci_state": "Focused offline verification completed; no GitHub Actions or production gate claim for these owner tools.",
   "delivery_build": {
@@ -44,7 +90,7 @@
     "schema": "amasi267_retention_recovery_build_v1",
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
   },
-  "deployment_state": "Existing Mezan publication preserved; OVH #267 activation still pending.",
+  "deployment_state": "Owner actually completed paired archival and fresh prior capture/export; no #267 activation requested. Preflight failed with outer NO_SWITCH_STARTED; inner reason awaiting bounded record readback.",
   "diagnosis": "Host complete count 20 reached the unchanged active count limit. Host ciphertext bytes remain below 3 GiB. Latest expected-prior backup is stale; a fresh capture is required.",
   "freshness_gates_unchanged": true,
   "github_pr_state": "Operations-only task branch; no new release-source PR or merge required by this checkpoint.",
@@ -57,10 +103,19 @@
   "live_ovh_execution_by_root": false,
   "live_windows_execution_by_root": false,
   "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
-  "next_safe_action": "On the same owner Windows machine, retain all prior exact Downloads dependencies; verify both new delivery SHA256 values and run Recover-AMASI-267-After-Retention.py --recover-reviewed-release once. Return the final sanitized JSON. Do not rerun any old launcher, remove a record, or retry after an owned recovery attempt.",
+  "next_safe_action": "Run the read-only Read-AMASI-267-Recovery-Preflight.ps1 projection on the same owner Windows user, return the bounded JSON including preflight.failure_reason_code and the recovery record hash. Preserve the completed archival, new prior backup/export, private records, original task and same pair journal. Do not rerun any prior launcher or activation/recovery.",
+  "original_task_restored": true,
+  "owner_readout": {
+    "bytes": 2186,
+    "host_called": false,
+    "name": "Read-AMASI-267-Recovery-Preflight.ps1",
+    "read_only": true,
+    "sha256": "b45b436632c4e85e960edaf1984fc57bcbe63a76df08539da92a1c7ddd95dacb",
+    "source_review": "Root and independent original-owner agent accepted exact field/schema projection; no live PowerShell execution claim."
+  },
   "pending": [
-    "Actual eligible group selection and byte-preserving archival on both devices",
-    "Actual fresh prior capture and off-host export",
+    "Bounded preflight inner-failure readback and exact failed recovery record hash",
+    "Specific reviewed correction and one-time admission from the new stopped frontier",
     "Actual signed live pairing and #267 activation",
     "Original final loaded real34/Meta and new off-host backup proof",
     "Controlled WhatsApp handset verification"
@@ -70,7 +125,8 @@
   "release_cache_reused": true,
   "release_guard_state": "No lease or guard change by this checkpoint; prior actual Mezan read-only renewal observed inactive.",
   "repository": "AMASI-SA/AMASI-SA",
-  "retention_changed": false,
+  "retention_changed": true,
+  "retention_completed": true,
   "retention_policy": {
     "active_limits_unchanged": true,
     "combined_bytes_each": 4294967296,
@@ -116,7 +172,7 @@
   },
   "schema": "amasi267_retention_recovery_coordination_v1",
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "REVIEWED_PAIRED_ARCHIVAL_RECOVERY_READY_AWAITING_OWNER_EXECUTION",
+  "state": "ACTUAL_RETENTION_AND_PRIOR_EXPORT_COMPLETE_PREFLIGHT_READBACK_PENDING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "unrelated_preserved": [
@@ -127,6 +183,7 @@
     "Latest backup anchors and incomplete Windows ciphertext"
   ],
   "verification": {
+    "current_milestone": "Existing 36-test reviewed delivery executed by owner through archival and prior export. New diagnostic is a source-reviewed read-only projection; no new activation-code or test-suite change.",
     "exit_code": 0,
     "generated_binding_only_three_constants": true,
     "independent_builder_review": "Accepted: exact three-line reversal and AST match, complete two-member ZIP, generated load roundtrip, exact renewed-owner dependency, and fresh-directory rebuild reproduced all three output files byte for byte.",
@@ -135,5 +192,5 @@
     "report_file": "RETENTION-RECOVERY-TESTS.json",
     "tests_passed": 36
   },
-  "verified_remote_base_sha": "132e3814b94624d250720f85a0e378fe5a09e2b6"
+  "verified_remote_base_sha": "7ffdbe263c875a1da1e6c8c8d5a69fd3504b35c1"
 }
