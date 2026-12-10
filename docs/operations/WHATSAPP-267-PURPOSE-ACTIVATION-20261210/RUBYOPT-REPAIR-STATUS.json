@@ -1,6 +1,10 @@
 {
   "activation_performed": false,
+  "active_runtime_switched": false,
+  "actual_new_profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
   "actual_observation_file": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
+  "actual_owner_result": "ACTUAL-RUBYOPT-267-PREPARE-PASS.json",
+  "actual_result_validation": "ACTUAL-RUBYOPT-267-VALIDATION.json",
   "actual_stability_passed": true,
   "actual_stages_passed": 24,
   "delivery": {
@@ -29,9 +33,10 @@
     },
     "final_independent_generated_check": "Accepted: all five files verified, exact byte reversal to templates, all dependency/program pins checked, fresh-directory rebuild byte-identical, exit0.",
     "owner_action": "python -X utf8 -B Prepare-AMASI-267-Rubyopt-Revision.py --prepare-reviewed-rubyopt-revision",
-    "owner_execution": "Pending; no new host outcome or profile hash exists yet."
+    "owner_execution": "Actual success returned: prepare and full preflight passed, original local/host records unchanged, safe prior task true, no unknown outcome, no activation/provider call."
   },
   "frozen_original_sources_changed": false,
+  "host_preparation_changed": true,
   "host_receiver": {
     "bytes": 58462,
     "early_admission": "Exact original20/profile213a/currentRUBYOPT/four-existing-locks/freshoffhostACK/existingprospectivecapacity before namespaceclaim.",
@@ -51,7 +56,7 @@
     "source_contract_compatible": true,
     "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358"
   },
-  "next_safe_action": "After verifying the two exact delivery hashes, run the reviewed Windows preparation command once and return its bounded JSON. Require full preflight/old-state proof and new profile hash; retain all records if stopped/unknown. Reconcile actual newer Mezan official verifier and live purpose evidence before a separately reviewed pairing/activation continuation. Never rerun old activation/retention launcher or change source to274.",
+  "next_safe_action": "Preserve successful rubyopt preparation records and exact newprofile1ec537. Authenticate owner begin/result plus host transition/complete lineage and reconcile actual #2340 official publication/capability evidence. Build a separately reviewed one-shot continuation using newprogram/newTOOLS and a newpair journal. Activation must rerun unchanged fullpreflight and require mountedpairs plus new offhostbackup ACK before finalize. Do not rerun successful prepare or old launchers.",
   "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
   "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
   "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
@@ -63,7 +68,7 @@
     "file": "build_rubyopt267_revision.py",
     "independent_review": "Accepted; deterministic20memberarchive,19MODULE_PINS,real7helper/3Windows/3maintenance/2units closure verified.",
     "manifest": "rubyopt-package/AMASI-267-Rubyopt-Revision-Build.json",
-    "not_installed": true,
+    "not_installed": false,
     "package": "rubyopt-package/AMASI-267-Rubyopt-Revision.zip",
     "package_bytes": 390169,
     "package_sha256": "ad6bf6bf7e4c8c359bb3798437bda98d0c50fc082e5a4115eeae9dcb84b19a24",
@@ -78,14 +83,14 @@
   "semantic_correction": {
     "behavior": "Only exactly two identical reviewed RUBYOPT occurrences are accepted; all occurrence counts stay in normalized profiles and other duplicates reject.",
     "bytes": 24340,
-    "deployment_state": "Bound into separate reviewed rubyopt-v1 operational package; not installed on host.",
+    "deployment_state": "Installed in separate inactive rubyopt-v1 operational namespace; full preflight passed. Active worker not switched.",
     "file": "rubyopt-compat/meta267_host.py",
     "root_tests_passed": 18,
     "sha256": "e0a3a64bd78c436781ca4ff4d05c569c30d47a457af7089e6189fb872e1a756d",
     "test_report": "RUBYOPT-SEMANTIC-TESTS.json"
   },
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "PREPARATION_DELIVERY_REVIEWED_OWNER_EXECUTION_PENDING",
+  "state": "ACTUAL_HOST_PREPARE_AND_FULL_PREFLIGHT_PASS_ACTIVATION_PENDING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "validated_with_owner_sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080",
@@ -94,11 +99,11 @@
     "aggregate_tests": 65,
     "command": "Exact generated owner validate_report plus bounded observed-count/provenance assertions on uploaded JSON",
     "exit_code": 0,
-    "live_repair_executed": false,
+    "live_repair_executed": true,
     "semantic_tests_exit_code": 0,
     "test_receipt": "RUBYOPT-PREPARATION-TESTS.json"
   },
-  "verified_remote_base_sha": "96187e9626e72bf6c8eea58cd24ceb22b22e5685",
+  "verified_remote_base_sha": "cf7d1a742cfa14aca3964834e193a7f9f9c422b4",
   "windows_owner_template": {
     "delivery_state": "Exact generated delivery ready; owner execution pending.",
     "file": "prepare267_rubyopt_owner_template.py",

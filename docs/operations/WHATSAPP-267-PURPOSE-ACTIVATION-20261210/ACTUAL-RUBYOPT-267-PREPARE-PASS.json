@@ -1,0 +1,30 @@
+{
+  "activation_performed": false,
+  "activation_requested": false,
+  "host_preparation_outcome_unknown": false,
+  "host_report": {
+    "activation_performed": false,
+    "activation_requested": false,
+    "host_transition_claimed": true,
+    "ok": true,
+    "old_records_untouched": true,
+    "partial_preparation_retained": false,
+    "preflight_passed": true,
+    "prepare_passed": true,
+    "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+    "provider_called": false,
+    "reason_code": "PREPARE_PREFLIGHT_PASS",
+    "retry_permitted": false,
+    "safe_to_resume_old_task": true,
+    "schema": "amasi267_rubyopt_prepare_host_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "stage": "verify"
+  },
+  "ok": true,
+  "original_local_records_untouched": true,
+  "provider_called": false,
+  "reason_code": "PREPARE_PREFLIGHT_PASS",
+  "retry_permitted": false,
+  "schema": "amasi267_rubyopt_prepare_owner_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}

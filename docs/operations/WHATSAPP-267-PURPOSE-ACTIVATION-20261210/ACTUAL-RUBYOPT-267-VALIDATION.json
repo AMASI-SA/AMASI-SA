@@ -1,0 +1,16 @@
+{
+  "activation_performed": false,
+  "active_runtime_switched": false,
+  "actual_report_file": "ACTUAL-RUBYOPT-267-PREPARE-PASS.json",
+  "actual_report_file_sha256": "99eba173431e31786e0a885b16fed54884a7b01c7db40f54b233abc5626efa1d",
+  "expected_windows_result_sha256": "3da2b370e8a2e4923275cac8d4eb88d3aa5fb1d08bf2abc6bad88ac01588e5f0",
+  "expected_windows_result_sha256_basis": "Derived from the exact reviewed owner exclusive_json encoding and user-returned object; later continuation must read back the local file before use.",
+  "host_preparation_changed": true,
+  "origin": "Exact user-pasted successful result of the reviewed generated owner",
+  "owner_sha256": "c7d9b6d58814c52721452f0a3ef17ab545e42fbcd0a7cf3935ef63b17f5a4e3d",
+  "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+  "provider_called": false,
+  "remote_source_checkpoint": "cf7d1a742cfa14aca3964834e193a7f9f9c422b4",
+  "schema": "amasi267_actual_rubyopt_validation_v1",
+  "validate_report_passed": true
+}
