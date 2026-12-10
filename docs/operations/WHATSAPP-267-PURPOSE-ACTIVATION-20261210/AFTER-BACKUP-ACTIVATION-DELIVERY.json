@@ -1,0 +1,56 @@
+{
+  "schema": "amasi267_after_backup_activation_delivery_v1",
+  "actual_owner_receipt": {
+    "activation_performed": false,
+    "activation_requested": false,
+    "backup_age_seconds": 229.267712,
+    "backup_bytes": 107220139,
+    "capture_outcome_unknown": false,
+    "offhost_backup_verified": true,
+    "ok": true,
+    "original_records_unchanged": true,
+    "reason_code": "PRIOR_BACKUP_AND_OFFHOST_EXPORT_VERIFIED",
+    "retry_permitted": false,
+    "schema": "amasi267_backup_only_recovery_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "receipt_canonical_sha256": "6f9222a372735a3c57a0eb8e8f1803ccd958c714b67ecd8f835e9280118e8f10",
+  "provenance": "Owner-pasted actual complete successful backup-only receipt; actual snapshot identity remains private on owner machine and host.",
+  "delivery": {
+    "file": "Activate-AMASI-267-After-Backup.py",
+    "bytes": 24564,
+    "sha256": "d17d97558cd916b8dd36109f8e4873d73e6dfcf8b5822750bd90c3b7b2bbb04f",
+    "argument": "--activate-after-verified-backup",
+    "location": "Chat attachment; repository checkpoint records delivery digest, not executable source bytes."
+  },
+  "pins": {
+    "original_owner": "586f1d8d906fd8c9228d6961950407c0ba0be7360e2a604c6dd62e3bf5b2717c",
+    "winstat": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b",
+    "backup_only": "ac292745530a84c51beb0e7201471b2ffbcba0a964c0f1a5fb00a302bd3fc4fa",
+    "original_execute_source": "3caaf9c32b81503339e36314bb3643933bb764f06f559495d2cec7bd792fac63",
+    "resumed_tail_source": "c3ccaf7d20959d51d7c98085cb33b52a2a9b0a8ac27d02e95da31b7cc91ad696"
+  },
+  "new_windows_attempt": "rubyopt-267-e478f145-final-activate-v1",
+  "host_binding_reused": true,
+  "completed_backup_reused": true,
+  "previous_release_reused": true,
+  "previous_capture_operation_repeated": false,
+  "prior_export_repeated": false,
+  "original_host_controller_changed": false,
+  "checks": [
+    "Exact stopped original owner and successful backup-only begin/state/result admission and canonical result pin; bind same old host attempt and original receipt hashes.",
+    "Rehash actual local encrypted backup, match metadata to exact snapshot and old profile, check estimated Windows capacity for post-switch backup; original frozen host verify-export observation revalidates full ciphertext and acknowledgement, old journal, locks, lineage and absence of later host stages.",
+    "Use original execute tail windows-bundle, preflight, pair, activate, mounted, successor helper install/task switch, original post-export, finalize and task enable; only remove completed prefix and add pre-switch margin/optional progress. No change to signed pair 120s or official 6h proof gate; stricter 1h prior backup age and 90min remaining publication time before pair to reduce expiry risk. Neither is a guarantee of timely completion.",
+    "Do not rerun on any failure or unknown switch. New independent local journal preserves both earlier attempts."
+  ],
+  "verification": {
+    "focused_tests": 22,
+    "passed": 22,
+    "scope": "Synthetic Linux fixtures; actual frozen owner/export projection, binding/admission, file/hash/capacity checks, tail order, failure guards and exact source reversal verified. Initial fixture omitted reason_code; corrected fixture then all tests passed. Exact embedded host verify-export payload compiled, no live SSH/Windows/OVH execution or independent review claim."
+  },
+  "publication_expires_utc": "2026-12-11T00:24:00.800126Z",
+  "activation_performed": false,
+  "production_changed": false,
+  "handset_verified": false,
+  "next": "Owner saves exact new file alongside previous two in Downloads, hash checks, runs once on faster network, returns full final receipt. If any stop, do not retry."
+}
