@@ -1,88 +1,160 @@
-# WhatsApp order details — prepared paired source
+# WhatsApp order details — current Salla provider contract
 
-## Owner decision and boundary
+## Owner scope and release ownership
 
 On 10 December 2026 the owner requested the root fix for WhatsApp asking for an
-order reference then denying access to the contents, and preparation for the
-next combined release. This authorizes this separate exact-reference read of
-customer-facing items, quantities, customization, current stage and shipping.
-It extends the earlier status-only policy only on the new details endpoint.
-It does not establish buyer identity or grant sender discovery, customer/contact
-or address disclosure, model export, payment operations or order mutations.
+order reference and then denying access to its contents. The owner subsequently
+authorized merging and publishing Mezan, with the WhatsApp contribution prepared
+for the other conversation's combined publisher.
 
-Source base: production branch `hotfix/prod-snap-meta-final` at
-`3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10`; task branch
-`draft/whatsapp-order-details-20261210`. Companion CSA branch:
-`AMASI-SA/MEZAN-CUSTOMER-SERVICE:draft/v2-order-details-20261210`, based on
-`bc029a74a3f021af13a629417364f9c8a4651fc3`. Combined release coordination is
-CSA issue #271. The existing first-release publisher is not replaced.
+The authorized operation reads customer-facing items, quantities, customization,
+current stage, carrier and tracking for an exact customer-supplied order reference.
+It does not establish buyer identity or permit sender discovery, contact/address
+disclosure, model export, payment operations or order changes.
 
-## Behavior
+Production base J is `3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10` on
+`hotfix/prod-snap-meta-final`. The corrected task branch is
+`fix/whatsapp-order-details-light-20261210`, based on the original source
+`ac21ba003209b1d091a5cda081d3ded94a7f01d1` with J's unchanged intent.
+Mezan PR #2339 and its frozen intent-only B
+`28d7a57b945f44b23ee18417244b65fbd503ee49` are superseded publication candidates:
+they must not be merged or reused as the complete fix.
 
-`POST /api/internal/whatsapp/order-details/by-number` is a read-only application
-operation. The request is authenticated with the existing scoped stage HMAC,
-exact body/path, nonce claim, service rate limit, fresh current-message scope
-and fixed merchant. Its schema is `amasi_order_details_by_number_request_v1`.
+The paired WhatsApp contribution is CSA PR #272 on
+`draft/v2-order-details-20261210`. Coordination remains CSA issue #271.
+The existing combined WhatsApp publisher is not replaced. Its producer pin
+must name the corrected governed source, as recorded in the new PR/CI evidence.
 
-The cached order is only a provider-ID locator (0.5-second limit). Current
-contents always come from an existing-token GET against the fixed Salla host.
-There is no token refresh/persistence, provider write, redirect, retry, fuzzy
-search or full-order scan. Missing cache uses one exact-reference query with
-unique complete results and then the full order GET. The complete provider
-sequence shares a four-second limit; the CSA request allows six seconds.
+## Root cause and current provider reads
 
-The response schema `amasi_order_details_by_number_v1` contains the exact order
-reference, fixed stage/description, actual source-check timestamp, bounded
-items with selected options, explicit completeness, carrier and tracking number,
-and `order_changes_allowed=false`. No tracking URL, invented ETA, monetary
-default, raw source record, customer object, contact/address, staff note or
-credential is returned. Note/contact-labelled or identifiable contact/URL option
-values are omitted and completeness is false. Legitimate customization such as
-an embroidered name is rendered locally by CSA, never sent to a model.
+Salla's current order-details response is light by default and omits item and
+shipment collections. The old expanded response ceased to be supported on
+1 September 2026. The original candidate's single order GET and expanded
+synthetic fixtures did not cover this boundary. A direct GET-only comparison
+for the owner-supplied reference exposed this omission before merge/publication;
+an empty projection did not prove that the order had no purchased products.
 
-A successful empty exact-reference provider result alone proves
-`404 {"detail":"order_not_found"}`. Cache absence, auth/provider errors,
-ambiguous results, generic missing routes and inconsistent identities remain
-unavailable. `Cache-Control: no-store` applies to every route outcome.
+Official contracts:
+
+- https://docs.salla.dev/5394147e0 — order header and light-response change.
+- https://docs.salla.dev/order-items/list — dedicated order-item collection.
+- https://docs.salla.dev/shipments/list — exact-order shipment collection.
+
+The cached canonical order is only a provider-ID locator, with a 0.5-second
+cache-read limit. The live reader verifies the provider ID and exact reference
+using GET /orders/{id}. Cache absence uses one exact-reference query with a
+unique complete result, followed by that verified header GET. A stale cached
+provider ID returning 404 is resolved once by exact reference.
+
+After verifying the header, the reader obtains:
+
+- GET /orders/items?order_id=<verified ID>, including selected option values;
+- GET /shipments?order_id=<verified ID>&per_page=30, concurrently with items.
+
+The complete provider sequence has one four-second deadline; CSA allows six
+seconds for its service request. Optional shipping has its own bounded timeout,
+at most one second and half the remaining provider budget. Its task is cancelled
+and drained when necessary. Shipping permission failure, timeout, malformed
+identity or incomplete pagination cannot erase verified items or revive a stale
+carrier/tracking value from the cached or embedded header.
+
+Only a valid dedicated item list is accepted. The documented unpaginated item
+response is supported; if pagination is present, it must prove completeness.
+Shipment records must all match the verified provider ID and exact reference.
+Collection IDs, pagination aliases, page counts and next-page indicators are
+validated. Salla's observed empty pagination links array is accepted. Partial,
+cross-order, duplicate or inconsistent collections are never presented as a
+complete result. Cancelled/return shipments and conflicting active tracking
+remain subject to the existing safe projection.
+
+Every provider request uses the fixed Salla host and an existing encrypted
+access token. There is no token refresh/persistence, provider write, redirect,
+retry, fuzzy lookup or full-order scan. Responses are size-bounded and parsed
+without duplicate JSON fields. No customer record is persisted by this reader.
+
+## Signed application endpoint and response
+
+POST /api/internal/whatsapp/order-details/by-number uses the existing scoped
+stage HMAC over the exact body/path, a nonce claim, service rate limiting, a
+fixed merchant and validated account/inbox/request fields. Request schema:
+`amasi_order_details_by_number_request_v1`.
+
+The backend validates the signed request's scope fields and timestamp; proof
+that the event is the actual latest, fresh, bot-owned native message belongs
+to CSA's existing before/after native checks. Historical message IDs must not
+be wrapped in a new timestamp and described as fresh-native acceptance.
+
+Response schema `amasi_order_details_by_number_v1` is unchanged. It includes
+the exact reference, fixed stage/description, actual source-check timestamp,
+bounded items/options, explicit completeness, carrier/tracking and
+`order_changes_allowed=false`. Contact/address objects, staff notes, raw
+records, tracking URLs, credentials, invented ETAs and monetary defaults are
+excluded. Contact/note-labelled or identifiable contact/URL option values are
+omitted with an explicit incomplete marker. Legitimate customization is rendered
+locally by CSA and is not sent to a model.
+
+Only a successful empty exact-reference provider query proves
+404 {"detail":"order_not_found"}. Cache absence, provider/auth failures, missing
+routes, ambiguous identities and item-source failures remain unavailable.
+Cache-Control: no-store applies to every route outcome.
 
 ## Integration and activation
 
-The new independently selected flag is
-`AMASI_WHATSAPP_ORDER_DETAILS_ENABLED=1`. It defaults to zero. The existing stage
-owner, key and key ID must already be valid; sender discovery and the old
-stage flags do not have to be enabled. Existing consumers and their exact
-schemas remain unchanged. The companion CSA flag is
-`v2_order_details_enabled: true`, accepted only for its evidence-composition
-profile. Neither source change enables a running service.
+Mezan uses the independent, default-off
+`AMASI_WHATSAPP_ORDER_DETAILS_ENABLED=1` flag and the already configured stage
+owner, key ID and key. Sender discovery and legacy stage flags need not be
+enabled. No credential rotation or database migration is needed.
 
-Release owner sequence: review and integrate both exact source revisions,
-complete the normal governed Mezan source/release protocol, deploy the backend
-with the selected flag, verify its signed source read, then include the CSA
-reader in the accepted combined image/worker and explicitly select its flag.
-Keep all existing native ownership, message freshness, privacy, budget, history,
-coaching, catalog, no-wait and receipt rules. Failure means an honest unavailable
-reply; it must not fall back to an older broader endpoint. Reverting the new
-flags disables this feature without a database migration or key rotation.
+CSA uses `v2_order_details_enabled: true` in its evidence-composition profile.
+The combined publisher must add this delta to the complete existing config,
+preserving native ownership, freshness, privacy, budget, history, catalog,
+coaching, no-wait and uncertain-send behavior. It must produce a fresh combined
+profile digest, image/worker receipt and acceptance, without reusing an older
+#267 publication receipt. Failure must give an honest unavailable response and
+must not fall back to an older broader endpoint.
 
-## Fresh verification
+Release sequence: publish the corrected Mezan source through Release Guard v5,
+verify the exact production identity, enable and verify the details handler,
+then let the combined WhatsApp publisher integrate the pinned producer/consumer
+pair and run fresh native/provider acceptance. Reverting the new feature flags
+disables the feature.
 
-Local details suite: 30 tests and 58 subtests passed. Details plus preserved
-stage/auth/sender/catalog/mount suite: 120 tests and 186 subtests passed.
-The original mount source fails the explicit-details registration regression;
-the new source passes. `git diff --check` passed. The CSA acceptance harness
-also exercised its real HMAC client through the real FastAPI route and live
-reader with only the native/cache/provider boundaries replaced by synthetic
-fixtures: six tests passed, including stale-cache status replacement, cache
-miss, exact missing, timeout, HMAC replay and option privacy.
+## Verification evidence
 
-Commands use the existing dependency set in
-`.github/workflows/whatsapp-order-stage-boundary.yml`; that workflow now includes
-the new route/projection/live tests. No real customer fixture or provider call
-was used. Hosted exact-source results are recorded on the PR separately.
+The corrected local ten-file WhatsApp boundary suite passed 132 tests and
+243 subtests. The existing sender-index/preflight unittest suites passed 20
+tests. A second reviewer ran the same suites and verified 123 untouched
+dependency/test files against exact source-A Git blobs. Local Python was
+3.12.16; the official Python 3.11 / MongoDB workflow remains the hosted gate.
 
-## Remaining operational evidence
+The updated real CSA signer -> FastAPI/auth -> live reader -> projection
+acceptance harness passed nine tests. Its synthetic provider now uses the
+current light header and dedicated item/shipment responses. Added cases reject
+unavailable/partial item sources while preserving items when shipping is
+unavailable. The original exact live-reader blob fails the new light-header
+regression; the corrected reader passes it. These are synthetic contract tests,
+not a substitute for the final fresh native-event acceptance.
 
-This is source preparation. Production configuration, source publication,
-governed release identity, OVH activation, and real signed/handset verification
-remain with the combined release owner. No live system, balance, payment,
-credential, message, schedule or release lease changed in this task.
+The earlier 120-test/186-subtest backend run and six paired tests belong to
+the superseded expanded-fixture candidate. Earlier CSA runtime/combined-peer
+suite counts remain historical; they are not relabelled as fresh results for
+this provider follow-up.
+
+## Operational evidence and continuation
+
+Source preparation and passing CI do not prove publication or activation.
+Record the corrected source SHA, intent-only deployment SHA, actual merge SHA,
+runtime release ID, guarded publish result and production probes in the PR
+and CSA issue #271. Repository issue #1006 has reached its comment limit; the
+task PR and #271 are the available durable continuation records.
+
+An unsigned empty-body production probe should return the handler's exact
+401 service_unauthorized with no-store, proving mount/auth rejection only.
+A signed empty-body probe may verify configured HMAC/nonce/rate behavior by
+returning 422 invalid_order_reference without inventing customer scope.
+A genuine signed order-data acceptance must use the real CSA reader and a fresh
+native event on OVH. A direct provider-reader diagnostic is separate evidence
+and must not be reported as that native acceptance.
+
+No customer data, secret values, raw provider responses or live credentials
+may be recorded in commits, CI artifacts, PR comments or the release ledger.

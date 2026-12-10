@@ -17,6 +17,8 @@ from .whatsapp_order_details_projection import DetailsUnavailable, order_details
 from .whatsapp_stage_projection import ORDER_REF
 
 MAX_PROVIDER_SECONDS = 4.0
+MAX_OPTIONAL_SHIPPING_SECONDS = 1.0
+MAX_SHIPMENTS = 30
 MAX_PROVIDER_RESPONSE_BYTES = 1024 * 1024
 SALLA_API_BASE = "https://api.salla.dev/admin/v2"
 _ID = re.compile(r"[1-9][0-9]{0,19}\Z", re.ASCII)
@@ -43,12 +45,20 @@ def _unique(pairs):
 
 async def _read_source(db, owner, method, path, *, params=None):
     if (method != "GET" or type(path) is not str
-            or (path != "/orders" and re.fullmatch(r"/orders/[1-9][0-9]{0,19}", path, re.ASCII) is None)):
+            or (path not in {"/orders", "/orders/items", "/shipments"}
+                and re.fullmatch(r"/orders/[1-9][0-9]{0,19}", path, re.ASCII) is None)):
         raise DetailsUnavailable("details_unavailable")
     if path == "/orders":
         if (type(params) is not dict or set(params) != {"reference_id", "per_page"}
                 or type(params["reference_id"]) is not str
                 or ORDER_REF.fullmatch(params["reference_id"]) is None or params["per_page"] != 2):
+            raise DetailsUnavailable("details_unavailable")
+    elif path in {"/orders/items", "/shipments"}:
+        fields = {"order_id"} if path == "/orders/items" else {"order_id", "per_page"}
+        if (type(params) is not dict or set(params) != fields
+                or type(params["order_id"]) is not str or _id(params["order_id"]) is None
+                or (path == "/shipments" and (type(params["per_page"]) is not int
+                                               or params["per_page"] != MAX_SHIPMENTS))):
             raise DetailsUnavailable("details_unavailable")
     elif params is not None:
         raise DetailsUnavailable("details_unavailable")
@@ -83,6 +93,64 @@ async def _read_source(db, owner, method, path, *, params=None):
                           parse_constant=lambda _: (_ for _ in ()).throw(ValueError("invalid_constant")))
     except (ValueError, UnicodeError, RecursionError):
         raise DetailsUnavailable("details_unavailable") from None
+
+
+def _collection_rows(response, *, pagination_required=False):
+    if type(response) is not dict or type(response.get("data")) is not list:
+        raise DetailsUnavailable("details_unavailable")
+    rows = response["data"]
+    if any(type(row) is not dict for row in rows):
+        raise DetailsUnavailable("details_unavailable")
+    # The order-items endpoint documents an unpaginated list. Shipments are
+    # paginated; never treat the first bounded page as the complete history.
+    if "pagination" not in response:
+        if pagination_required:
+            raise DetailsUnavailable("details_unavailable")
+        return rows
+    pagination = response["pagination"]
+    if (type(pagination) is not dict or type(pagination.get("total")) is not int
+            or pagination["total"] != len(rows)):
+        raise DetailsUnavailable("details_unavailable")
+    for field, allowed in (("count", {len(rows)}), ("currentPage", {1}), ("current_page", {1}),
+                           ("page", {1}), ("totalPages", {1} if rows else {0, 1}),
+                           ("total_pages", {1} if rows else {0, 1}),
+                           ("last_page", {1} if rows else {0, 1})):
+        if field in pagination and (type(pagination[field]) is not int or pagination[field] not in allowed):
+            raise DetailsUnavailable("details_unavailable")
+    for field in ("perPage", "per_page"):
+        if field in pagination and (type(pagination[field]) is not int
+                                    or pagination[field] < max(1, len(rows))):
+            raise DetailsUnavailable("details_unavailable")
+    for aliases in (("currentPage", "current_page", "page"),
+                    ("totalPages", "total_pages", "last_page"), ("perPage", "per_page")):
+        values = [pagination[key] for key in aliases if key in pagination]
+        if values and any(value != values[0] for value in values[1:]):
+            raise DetailsUnavailable("details_unavailable")
+    if any(pagination.get(field) not in (None, "") for field in (
+            "next_page_url", "prev_page_url", "previous_page_url", "nextPage", "next_page")):
+        raise DetailsUnavailable("details_unavailable")
+    if "links" in pagination:
+        links = pagination["links"]
+        # Salla also returns [] when no page link exists.
+        if not (type(links) is list and not links) and (type(links) is not dict
+                or any(links.get(key) not in (None, "") for key in ("next", "previous", "prev"))):
+            raise DetailsUnavailable("details_unavailable")
+    return rows
+
+
+def _verify_collection_identity(rows, locator, order_number, *, required=False):
+    seen = set()
+    for row in rows:
+        # Item responses do not document order identity, but any identity
+        # supplied must agree with the exact, already verified query target.
+        for field, expected in (("order_id", locator), ("order_reference_id", order_number)):
+            if (required or field in row) and _id(row.get(field)) != expected:
+                raise DetailsUnavailable("details_unavailable")
+        if required or "id" in row:
+            entry_id = _id(row.get("id"))
+            if entry_id is None or entry_id in seen:
+                raise DetailsUnavailable("details_unavailable")
+            seen.add(entry_id)
 
 
 def make_live_order_details_reader(db, fixed_owner_id, *, read_source=None, now_fn=None):
@@ -142,13 +210,51 @@ def make_live_order_details_reader(db, fixed_owner_id, *, read_source=None, now_
             raise DetailsUnavailable("details_unavailable")
         return row
 
+    async def optional_shipments(locator, order_number, deadline):
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 0:
+            return []
+        try:
+            response = await asyncio.wait_for(
+                fetch("/shipments", params={"order_id": locator, "per_page": MAX_SHIPMENTS}),
+                timeout=min(MAX_OPTIONAL_SHIPPING_SECONDS, remaining / 2))
+            rows = _collection_rows(response, pagination_required=True)
+            if len(rows) > MAX_SHIPMENTS:
+                raise DetailsUnavailable("details_unavailable")
+            _verify_collection_identity(rows, locator, order_number, required=True)
+            return rows
+        except Exception:
+            # Shipping has its own scope. An unavailable/partial shipment
+            # read cannot erase verified items or revive an embedded old AWB.
+            return []
+
+    async def obtain_details(dto, order_number, deadline):
+        row = await obtain(dto, order_number)
+        locator = _id(row["id"])
+        shipping_task = asyncio.create_task(optional_shipments(locator, order_number, deadline))
+        try:
+            response = await fetch("/orders/items", params={"order_id": locator})
+            items = _collection_rows(response)
+            _verify_collection_identity(items, locator, order_number)
+            shipments = await shipping_task
+        finally:
+            if not shipping_task.done():
+                shipping_task.cancel()
+            await asyncio.gather(shipping_task, return_exceptions=True)
+        # Since September 2026 the ordinary order GET is a light header.
+        # Only the dedicated current collections supply contents and shipping,
+        # even if an older/expanded envelope happens to include those fields.
+        return {"id": row["id"], "reference_id": row["reference_id"],
+                "status": row.get("status"), "items": items, "shipments": shipments}
+
     async def read(dto, *, order_number):
         if (type(order_number) is not str or ORDER_REF.fullmatch(order_number) is None
                 or (dto is not None and getattr(dto, "order_number", None) != order_number)):
             raise DetailsUnavailable("details_unavailable")
         started = clock()
+        deadline = asyncio.get_running_loop().time() + MAX_PROVIDER_SECONDS
         try:
-            row = await asyncio.wait_for(obtain(dto, order_number), timeout=MAX_PROVIDER_SECONDS)
+            row = await asyncio.wait_for(obtain_details(dto, order_number, deadline), timeout=MAX_PROVIDER_SECONDS)
             checked = clock()
             if (type(started) is not int or type(checked) is not int
                     or not 0 <= checked - started <= MAX_PROVIDER_SECONDS + 1):

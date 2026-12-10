@@ -57,6 +57,16 @@ def provider(row=None, *, status=200):
             "data": source() if row is None else row}
 
 
+def shipments_response(rows=None, **pagination):
+    if rows is None:
+        rows = [{"id": 601, "order_id": 901, "order_reference_id": int(ORDER),
+                 "type": "shipment", "status": "in_progress", "courier_name": "سمسا",
+                 "tracking_number": "SYNTH-123"}]
+    return {"success": True, "status": 200, "data": rows,
+            "pagination": {"total": len(rows), "count": len(rows),
+                           "currentPage": 1, "totalPages": 1, **pagination}}
+
+
 def request_data(**changes):
     body = {"schema": VERSION, "order_number": ORDER, "account_id": 1,
             "inbox_id": 2, "conversation_id": 25, "message_id": 70,
@@ -187,22 +197,70 @@ class DetailsLiveTest(unittest.IsolatedAsyncioTestCase):
         return make_live_order_details_reader(object(), "fixed-owner", read_source=source_read,
                                               now_fn=clock)
 
+    def provider_source(self, *, header=None, items_response=None, shipment_response=None, stale_id=False):
+        header = header if header is not None else {
+            "id": 901, "reference_id": int(ORDER), "status": {"name": "قيد التنفيذ"}}
+        async def read(db, owner, method, path, *, params=None):
+            if path == "/orders/900" and stale_id:
+                return provider(status=404)
+            if path == "/orders":
+                return {"success": True, "status": 200, "data": [{"id": 901, "reference_id": int(ORDER)}],
+                        "pagination": {"total": 1}}
+            if path == "/orders/901":
+                return provider(header)
+            if path == "/orders/items":
+                return items_response if items_response is not None else provider(source()["items"])
+            if path == "/shipments":
+                return shipment_response if shipment_response is not None else shipments_response()
+            raise AssertionError("unexpected provider endpoint")
+        return AsyncMock(side_effect=read)
+
+    async def test_light_header_reads_current_items_and_shipping_from_dedicated_endpoints(self):
+        # The current Salla order detail representation omits these objects.
+        header = {"id": 901, "reference_id": int(ORDER),
+                  "status": {"name": "قيد التنفيذ", "slug": "in_progress"}}
+        calls = []
+        async def current_provider(db, owner, method, path, *, params=None):
+            calls.append((owner, method, path, params))
+            if path == "/orders/901":
+                return provider(header)
+            if path == "/orders/items":
+                self.assertEqual(params, {"order_id": "901"})
+                return provider([{"id": 1001, "name": "شال شتوي بالاسم", "quantity": 1,
+                                  "options": [{"name": "الاسم", "type": "text",
+                                               "value": {"name": "اسم تجريبي"}}]}])
+            if path == "/shipments":
+                self.assertEqual(params, {"order_id": "901", "per_page": 30})
+                return {"status": 200, "success": True, "data": [
+                    {"id": 601, "order_id": 901, "order_reference_id": int(ORDER),
+                     "type": "shipment", "status": "in_progress", "courier_name": "سمسا",
+                     "tracking_number": "SYNTH-123"}],
+                    "pagination": {"total": 1, "count": 1, "currentPage": 1, "totalPages": 1}}
+            self.fail("unexpected provider endpoint")
+        dto = SimpleNamespace(order_number=ORDER, order_id="901")
+        result = await self.reader(current_provider)(dto, order_number=ORDER)
+        self.assertEqual(result["items"], [{"name": "شال شتوي بالاسم", "quantity": 1,
+                                           "options": [{"name": "الاسم", "value": "اسم تجريبي"}]}])
+        self.assertTrue(result["items_complete"])
+        self.assertEqual(result["shipping_company"], "سمسا")
+        self.assertEqual(result["tracking_number"], "SYNTH-123")
+        self.assertEqual({call[2] for call in calls}, {"/orders/901", "/orders/items", "/shipments"})
+        self.assertTrue(all(call[:2] == ("fixed-owner", "GET") for call in calls))
+
     async def test_exact_cached_id_is_locator_only_and_response_is_fresh(self):
-        read_source = AsyncMock(return_value=provider(source(status={"name": "تم الشحن"})))
+        read_source = self.provider_source(header=source(status={"name": "تم الشحن"}))
         dto = SimpleNamespace(order_number=ORDER, order_id="901", status_native="قيد التنفيذ")
         result = await self.reader(read_source)(dto, order_number=ORDER)
         self.assertEqual(result["stage"], "shipped")
-        self.assertEqual(read_source.await_args.args[1:], ("fixed-owner", "GET", "/orders/901"))
-        self.assertEqual(read_source.await_count, 1)
-        self.assertNotIn("light", str(read_source.await_args))
+        self.assertEqual(read_source.await_args_list[0].args[1:], ("fixed-owner", "GET", "/orders/901"))
+        self.assertEqual(read_source.await_count, 3)
+        self.assertEqual(result["items"][0]["name"], "شال شتوي بالاسم")
 
     async def test_missing_cache_uses_unique_exact_reference_then_full_get(self):
-        search = {"success": True, "status": 200, "data": [{"id": 901, "reference_id": int(ORDER)}],
-                  "pagination": {"total": 1}}
-        read_source = AsyncMock(side_effect=[search, provider()])
+        read_source = self.provider_source()
         result = await self.reader(read_source)(None, order_number=ORDER)
         self.assertEqual(result["items"][0]["name"], "شال شتوي بالاسم")
-        self.assertEqual(read_source.await_count, 2)
+        self.assertEqual(read_source.await_count, 4)
         self.assertEqual(read_source.await_args_list[0].args[3], "/orders")
         self.assertEqual(read_source.await_args_list[0].kwargs["params"]["reference_id"], ORDER)
         self.assertEqual(read_source.await_args_list[1].args[3], "/orders/901")
@@ -240,16 +298,15 @@ class DetailsLiveTest(unittest.IsolatedAsyncioTestCase):
             await self.reader(read_source)(dto, order_number=ORDER)
         values = iter([NOW, NOW - 1])
         with self.assertRaises(DetailsUnavailable):
-            await self.reader(AsyncMock(return_value=provider()), lambda: next(values))(dto, order_number=ORDER)
+            await self.reader(self.provider_source(), lambda: next(values))(dto, order_number=ORDER)
 
     async def test_stale_cached_id_404_resolves_reference_without_false_not_found(self):
         dto = SimpleNamespace(order_number=ORDER, order_id="900")
-        search = {"success": True, "status": 200, "data": [{"id": 901, "reference_id": int(ORDER)}],
-                  "pagination": {"total": 1}}
-        read_source = AsyncMock(side_effect=[provider(status=404), search, provider()])
+        read_source = self.provider_source(stale_id=True)
         result = await self.reader(read_source)(dto, order_number=ORDER)
         self.assertEqual(result["order_number"], ORDER)
-        self.assertEqual([c.args[3] for c in read_source.await_args_list], ["/orders/900", "/orders", "/orders/901"])
+        self.assertEqual([c.args[3] for c in read_source.await_args_list[:3]], ["/orders/900", "/orders", "/orders/901"])
+        self.assertEqual(read_source.await_count, 5)
 
     async def test_whole_provider_sequence_has_one_deadline(self):
         calls = []
@@ -262,6 +319,163 @@ class DetailsLiveTest(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(DetailsUnavailable):
                 await self.reader(slow)(None, order_number=ORDER)
         self.assertEqual(calls, ["/orders"])
+
+    async def test_dedicated_collection_reads_run_concurrently(self):
+        items_started, shipping_started = asyncio.Event(), asyncio.Event()
+        base = self.provider_source()
+        async def coordinated(*args, **kwargs):
+            if args[3] == "/orders/items":
+                items_started.set()
+                await shipping_started.wait()
+            if args[3] == "/shipments":
+                shipping_started.set()
+                await items_started.wait()
+            return await base(*args, **kwargs)
+        with patch(LIVE + ".MAX_PROVIDER_SECONDS", 0.5):
+            result = await self.reader(coordinated)(SimpleNamespace(order_number=ORDER, order_id="901"),
+                                                     order_number=ORDER)
+        self.assertTrue(result["items_complete"])
+        self.assertEqual(result["tracking_number"], "SYNTH-123")
+
+    async def test_optional_shipping_timeout_retains_items_and_cancels_request(self):
+        shipping_cancelled = asyncio.Event()
+        base = self.provider_source()
+        async def hanging_shipping(*args, **kwargs):
+            if args[3] == "/shipments":
+                try:
+                    await asyncio.Future()
+                finally:
+                    shipping_cancelled.set()
+            return await base(*args, **kwargs)
+        with patch(LIVE + ".MAX_PROVIDER_SECONDS", 0.5), \
+             patch(LIVE + ".MAX_OPTIONAL_SHIPPING_SECONDS", 0.02):
+            result = await self.reader(hanging_shipping)(SimpleNamespace(order_number=ORDER, order_id="901"),
+                                                         order_number=ORDER)
+        self.assertTrue(shipping_cancelled.is_set())
+        self.assertTrue(result["items_complete"])
+        self.assertIsNone(result["shipping_company"])
+        self.assertIsNone(result["tracking_number"])
+
+    async def test_items_failure_cancels_pending_shipping_and_never_uses_header_items(self):
+        shipping_started, shipping_cancelled = asyncio.Event(), asyncio.Event()
+        base = self.provider_source(header=source(items=[{"name": "PRIVATE_OLD_ITEM", "quantity": 1}]))
+        async def failing_items(*args, **kwargs):
+            if args[3] == "/orders/items":
+                await shipping_started.wait()
+                raise RuntimeError("PRIVATE_ITEMS_FAILURE")
+            if args[3] == "/shipments":
+                shipping_started.set()
+                try:
+                    await asyncio.Future()
+                finally:
+                    shipping_cancelled.set()
+            return await base(*args, **kwargs)
+        with self.assertRaisesRegex(DetailsUnavailable, "^details_unavailable$"):
+            await self.reader(failing_items)(SimpleNamespace(order_number=ORDER, order_id="901"),
+                                             order_number=ORDER)
+        self.assertTrue(shipping_cancelled.is_set())
+
+    async def test_collection_reads_share_the_header_deadline_and_leave_no_tasks(self):
+        items_cancelled, shipping_cancelled = asyncio.Event(), asyncio.Event()
+        base = self.provider_source()
+        async def hanging_collections(*args, **kwargs):
+            event = {"/orders/items": items_cancelled, "/shipments": shipping_cancelled}.get(args[3])
+            if event is not None:
+                try:
+                    await asyncio.Future()
+                finally:
+                    event.set()
+            return await base(*args, **kwargs)
+        with patch(LIVE + ".MAX_PROVIDER_SECONDS", 0.05):
+            with self.assertRaises(DetailsUnavailable):
+                await self.reader(hanging_collections)(SimpleNamespace(order_number=ORDER, order_id="901"),
+                                                      order_number=ORDER)
+        self.assertTrue(items_cancelled.is_set())
+        self.assertTrue(shipping_cancelled.is_set())
+
+    async def test_item_envelope_identity_and_pagination_fail_closed(self):
+        row = {"id": 1001, "name": "شال", "quantity": 1, "options": []}
+        bad_responses = [provider(status=404), provider(status=403), provider({}), provider([None]),
+                         provider([dict(row, order_id=902)]),
+                         provider([dict(row, order_reference_id=int(ORDER) + 1)]),
+                         provider([dict(row, id=True)]), provider([row, dict(row)])]
+        for pagination in ({"total": 2}, {"total": True}, {"total": 1, "currentPage": 2},
+                           {"total": 1, "totalPages": 2}, {"total": 1, "count": 0},
+                           {"total": 1, "links": {"next": "https://private.invalid"}},
+                           {"total": 1, "currentPage": 1, "current_page": 2},
+                           {"total": 1, "total_pages": 2}, {"total": 1, "last_page": 2},
+                           {"total": 1, "next_page_url": "https://private.invalid"},
+                           {"total": 1, "links": ["https://private.invalid"]}, None):
+            bad_responses.append({**provider([row]), "pagination": pagination})
+        for response in bad_responses:
+            with self.subTest(response=response), self.assertRaises(DetailsUnavailable):
+                await self.reader(self.provider_source(items_response=response))(
+                    SimpleNamespace(order_number=ORDER, order_id="901", items=["PRIVATE_CACHE"]),
+                    order_number=ORDER)
+
+    async def test_documented_unpaginated_and_complete_paginated_items_are_accepted(self):
+        rows = [{"id": 1001, "name": "شال", "quantity": 1, "options": []}]
+        for pagination in ({}, {"pagination": {"total": 1, "count": 1, "perPage": 30,
+                                               "currentPage": 1, "totalPages": 1,
+                                               "links": {"next": None}}}):
+            with self.subTest(pagination=pagination):
+                response = {**provider(rows), **pagination}
+                result = await self.reader(self.provider_source(items_response=response))(
+                    SimpleNamespace(order_number=ORDER, order_id="901"), order_number=ORDER)
+                self.assertEqual(result["items"], [{"name": "شال", "quantity": 1, "options": []}])
+                self.assertTrue(result["items_complete"])
+
+    async def test_empty_list_pagination_links_and_consistent_page_aliases_are_accepted(self):
+        response = shipments_response(links=[], perPage=30, current_page=1, total_pages=1, per_page=30)
+        result = await self.reader(self.provider_source(shipment_response=response))(
+            SimpleNamespace(order_number=ORDER, order_id="901"), order_number=ORDER)
+        self.assertEqual(result["shipping_company"], "سمسا")
+        self.assertEqual(result["tracking_number"], "SYNTH-123")
+        self.assertTrue(result["items_complete"])
+
+    async def test_shipping_permission_errors_do_not_erase_items_or_revive_embedded_shipping(self):
+        for response in (provider(status=401), provider(status=403), provider(status=404),
+                         provider(status=500), provider([]), provider({})):
+            with self.subTest(response=response):
+                result = await self.reader(self.provider_source(
+                    header=source(shipping={"company": {"name": "سمسا"}, "tracking_number": "PRIVATE-OLD"}),
+                    shipment_response=response))(SimpleNamespace(order_number=ORDER, order_id="901"),
+                                                 order_number=ORDER)
+                self.assertTrue(result["items_complete"])
+                self.assertIsNone(result["shipping_company"])
+                self.assertIsNone(result["tracking_number"])
+
+    async def test_incomplete_cross_order_or_duplicate_shipments_are_omitted(self):
+        row = shipments_response()["data"][0]
+        invalid = [shipments_response([dict(row, order_id=902)]),
+                   shipments_response([dict(row, order_reference_id=int(ORDER) + 1)]),
+                   shipments_response([{key: value for key, value in row.items() if key != "order_id"}]),
+                   shipments_response([dict(row, id=True)]), shipments_response([row, dict(row)]),
+                   shipments_response(total=2), shipments_response(currentPage=2),
+                   shipments_response(totalPages=2), shipments_response(total=True),
+                   shipments_response(links={"next": "https://private.invalid/next"}),
+                   shipments_response(links=["https://private.invalid/next"]),
+                   shipments_response(current_page=2), shipments_response(total_pages=2),
+                   shipments_response(last_page=2), shipments_response(next_page=2),
+                   shipments_response(perPage=30, per_page=40),
+                   shipments_response([], totalPages=0, total_pages=1)]
+        for response in invalid:
+            with self.subTest(response=response):
+                result = await self.reader(self.provider_source(shipment_response=response))(
+                    SimpleNamespace(order_number=ORDER, order_id="901"), order_number=ORDER)
+                self.assertTrue(result["items_complete"])
+                self.assertIsNone(result["shipping_company"])
+                self.assertIsNone(result["tracking_number"])
+
+    async def test_dedicated_shipments_preserve_cancelled_return_and_conflict_rules(self):
+        first = shipments_response()["data"][0]
+        for rows in ([dict(first, type="return")], [dict(first, status="cancelled")],
+                     [first, dict(first, id=602, tracking_number="SYNTH-222")]):
+            with self.subTest(rows=rows):
+                result = await self.reader(self.provider_source(shipment_response=shipments_response(rows)))(
+                    SimpleNamespace(order_number=ORDER, order_id="901"), order_number=ORDER)
+                self.assertIsNone(result["tracking_number"])
+                self.assertTrue(result["items_complete"])
 
 
 class DetailsProviderTransportTest(unittest.IsolatedAsyncioTestCase):
@@ -295,6 +509,44 @@ class DetailsProviderTransportTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["data"]["reference_id"], int(ORDER))
         self.assertEqual(len(calls), 1)
 
+    async def test_light_header_collections_use_the_real_transport_and_projection(self):
+        collection = SimpleNamespace(find_one=AsyncMock(return_value={
+            "status": "connected", "access_token_encrypted": b"synthetic-ciphertext"}))
+        db = SimpleNamespace(salla_integrations=collection)
+        calls = []
+        def handler(request):
+            calls.append(request)
+            self.assertEqual(request.method, "GET")
+            self.assertEqual(request.url.host, "api.salla.dev")
+            self.assertEqual(request.headers["authorization"], "Bearer synthetic-access")
+            if request.url.path == "/admin/v2/orders/901":
+                self.assertFalse(request.url.query)
+                return httpx.Response(200, json=provider({"id": 901, "reference_id": int(ORDER),
+                                                         "status": {"name": "قيد التنفيذ"}}))
+            if request.url.path == "/admin/v2/orders/items":
+                self.assertEqual(dict(request.url.params), {"order_id": "901"})
+                return httpx.Response(200, json=provider(source()["items"]))
+            if request.url.path == "/admin/v2/shipments":
+                self.assertEqual(dict(request.url.params), {"order_id": "901", "per_page": "30"})
+                return httpx.Response(200, json=shipments_response(links=[]))
+            self.fail("unexpected provider endpoint")
+        real_client = httpx.AsyncClient
+        def client(**kwargs):
+            self.assertFalse(kwargs["follow_redirects"])
+            return real_client(transport=httpx.MockTransport(handler), **kwargs)
+        with patch(LIVE + ".httpx.AsyncClient", side_effect=client), \
+             patch(LIVE + ".decrypt_token", return_value="synthetic-access"):
+            reader = make_live_order_details_reader(db, "fixed-owner", now_fn=lambda: NOW)
+            result = await reader(SimpleNamespace(order_number=ORDER, order_id="901"), order_number=ORDER)
+        self.assertEqual(result["items"][0]["options"][0]["value"], "اسم تجريبي")
+        self.assertEqual(result["tracking_number"], "SYNTH-123")
+        self.assertEqual(set(result), FIELDS)
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        for call in collection.find_one.await_args_list:
+            self.assertEqual(call.args[0], {"user_id": "fixed-owner"})
+            self.assertNotIn("refresh", str(call))
+
     async def test_auth_failure_and_redirect_never_refresh_or_retry(self):
         for status in (401, 403, 302, 429, 503):
             calls = []
@@ -314,7 +566,16 @@ class DetailsProviderTransportTest(unittest.IsolatedAsyncioTestCase):
         db = SimpleNamespace(salla_integrations=SimpleNamespace(find_one=AsyncMock()))
         for method, path, params in (("POST", "/orders/901", None), ("GET", "//evil.invalid", None),
                                      ("GET", "/orders/901?x=1", None), ("GET", "/orders/901", {"x": 1}),
-                                     ("GET", "/orders", {"reference_id": ORDER, "per_page": 100})):
+                                     ("GET", "/orders", {"reference_id": ORDER, "per_page": 100}),
+                                     ("GET", "/orders/901/items", None),
+                                     ("GET", "/orders/items", None),
+                                     ("GET", "/orders/items", {"order_id": True}),
+                                     ("GET", "/orders/items", {"order_id": "0901"}),
+                                     ("GET", "/orders/items", {"order_id": "901", "customer_id": "1"}),
+                                     ("GET", "/shipments", {"order_id": "901"}),
+                                     ("GET", "/shipments", {"order_id": "901", "per_page": True}),
+                                     ("GET", "/shipments", {"order_id": "901", "per_page": 31}),
+                                     ("GET", "/shipments", {"order_id": "901", "per_page": 30, "page": 2})):
             with self.subTest(path=path), self.assertRaises(DetailsUnavailable):
                 await _read_source(db, "fixed-owner", method, path, params=params)
         db.salla_integrations.find_one.assert_not_awaited()
