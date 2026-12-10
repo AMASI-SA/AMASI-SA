@@ -26,9 +26,21 @@
     "AMASI267_ORIGINAL_ATTESTATION_AND_SOURCE_AUTHENTICATED",
     "AMASI267_READ_ONLY_ROUND_1_STARTED",
     "AMASI267_READ_ONLY_ROUND_1_PASS_772_REQUESTS",
-    "AMASI267_READ_ONLY_ROUND_2_STARTED"
+    "AMASI267_READ_ONLY_ROUND_2_STARTED",
+    "AMASI267_READ_ONLY_ROUND_2_PASS_772_REQUESTS",
+    "AMASI267_READ_ONLY_ROUND_3_STARTED"
   ],
-  "live_rounds_completed_observed": 1,
+  "live_revalidation_process": {
+    "do_not_restart": true,
+    "failure_exists_at_last_check": false,
+    "pid": 9359,
+    "result_directory": "/root/amasi267-purpose-transfer-e478f145/revalidation-267-20261210-v1",
+    "result_exists_at_last_check": false,
+    "runner_directory": "/root/amasi267-purpose-transfer-e478f145/renewal-runner-20261210-v1",
+    "started_once": true,
+    "stderr_observed_empty": true
+  },
+  "live_rounds_completed_observed": 2,
   "live_workspace_preflight": {
     "branch": "hotfix/prod-snap-meta-final",
     "guard_active": false,
