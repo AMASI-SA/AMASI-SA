@@ -33,6 +33,33 @@ REQUEST = purpose_tests.REQUEST
 ATTEMPT = "a" * 32
 PUBLICATION_PIN = "f" * 64
 NOW = 1796880100
+RENEWED_NOW = 1796910000
+
+
+def iso(value):
+    return m.dt.datetime.fromtimestamp(value, m.dt.timezone.utc).isoformat()
+
+
+def renewed_publication(now=1796910000):
+    """Synthetic renewal around the immutable, public original attestation."""
+    original = json.loads((HERE / "mezan-publication-proof.json").read_bytes())
+    pin = "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+    stdout = "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484"
+    return {"schema": "amasi267_mezan_purpose_publication_v2", "origin": original["origin"],
+        "publication": original, "publication_sha256": pin, "official_stdout_sha256": stdout,
+        "owner_capability_verified": True, "owner_capability_observed_at": iso(now - 5),
+        "revalidation": {"schema": "amasi267_mezan_readonly_revalidation_v1",
+            "original_publication_sha256": pin, "original_official_stdout_sha256": stdout,
+            "source_sha": original["mezan_source_sha"], "deployment_sha": original["mezan_deployment_sha"],
+            "release_id": original["release_id"], "prepared_at": original["prepared_at"],
+            "started_at": iso(now - 100), "completed_at": iso(now - 10),
+            "boot_started_at_observations": list(original["boot_started_at_observations"]),
+            "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+            "frontend_checked_requests_per_round": [772, 772, 772],
+            "guard_inactive_before": True, "guard_inactive_after": True,
+            "guard_source_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+            "read_only": True, "configuration_changed": False, "publication_performed": False,
+            "activation_performed": False, "ok": True}}
 
 
 def fresh_publication(now=None):
@@ -138,9 +165,9 @@ def control_receipt(context, operation, attempt=ATTEMPT, *, outcome="success"):
 
 
 @contextlib.contextmanager
-def supplementary_package(folder):
+def supplementary_package(folder, *, publication=None):
     sources = {name: (HERE / name).read_bytes() for name in m.EXPECTED_MEMBERS if name != m.PUBLICATION_NAME}
-    publication = fresh_publication()
+    publication = fresh_publication() if publication is None else publication
     sources[m.PUBLICATION_NAME] = m.canonical(publication) + b"\n"
     path = folder / m.PACKAGE_NAME
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -275,6 +302,79 @@ class LocalAdmission(unittest.TestCase):
                 with self.subTest(text=text), self.assertRaises(m.Blocked):
                     m.validate_publication_freshness(value)
 
+    def test_renewal_keeps_original_expired_attestation_and_enforces_fresh_six_hour_boundary(self):
+        value = renewed_publication()
+        original_raw = m.canonical(value["publication"]) + b"\n"
+        self.assertEqual(m.sha(original_raw), m.ORIGINAL_PUBLICATION_SHA256)
+        with mock.patch.object(m.time, "time", return_value=RENEWED_NOW):
+            with self.assertRaisesRegex(m.Blocked, "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE"):
+                m.validate_publication_freshness(value["publication"])
+            m.validate_publication_freshness(value)
+        self.assertEqual(m.canonical(value["publication"]) + b"\n", original_raw)
+        boundary = renewed_publication(RENEWED_NOW - 21600 + 10)
+        with mock.patch.object(m.time, "time", return_value=RENEWED_NOW):
+            m.validate_publication_freshness(boundary)
+        with mock.patch.object(m.time, "time", return_value=RENEWED_NOW + 1), \
+             self.assertRaisesRegex(m.Blocked, "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE"):
+            m.validate_publication_freshness(boundary)
+
+    def test_renewal_rejects_original_rewrite_fake_hashes_and_contradictory_observations(self):
+        changes = (
+            ((), {"publication_sha256": "0" * 64}),
+            ((), {"official_stdout_sha256": "0" * 64}),
+            ((), {"owner_capability_verified": 1}),
+            ((), {"schema": "amasi267_mezan_purpose_publication_v3"}),
+            ((), {"unexpected": True}),
+            (("publication",), {"verified_at": iso(RENEWED_NOW - 1)}),
+            (("publication",), {"platform_version": "abcdef0"}),
+            (("revalidation",), {"original_publication_sha256": "0" * 64}),
+            (("revalidation",), {"original_official_stdout_sha256": "0" * 64}),
+            (("revalidation",), {"read_only": False}),
+            (("revalidation",), {"publication_performed": True}),
+            (("revalidation",), {"activation_performed": True}),
+            (("revalidation",), {"configuration_changed": True}),
+            (("revalidation",), {"guard_inactive_after": False}),
+            (("revalidation",), {"frontend_checked_requests_per_round": [772, 772, 771]}),
+            (("revalidation",), {"frontend_checked_requests_per_round": [772, True, 772]}),
+            (("revalidation",), {"started_at": "2026-12-10T13:00:00"}),
+            (("revalidation",), {"started_at": iso(RENEWED_NOW - 1)}),
+            (("revalidation",), {"boot_started_at_observations": []}),
+            (("revalidation",), {"boot_started_at_observations": [iso(RENEWED_NOW + 400)]}),
+        )
+        for path, change in changes:
+            value = renewed_publication(); target = value
+            for name in path:
+                target = target[name]
+            target.update(change)
+            with self.subTest(path=path, change=change), \
+                 mock.patch.object(m.time, "time", return_value=RENEWED_NOW), self.assertRaises(m.Blocked):
+                m.validate_publication_freshness(value)
+
+    def test_invalid_renewal_or_expired_original_is_rejected_by_admission_before_task_or_attempt(self):
+        invalid = renewed_publication(); invalid["publication"]["verified_at"] = iso(RENEWED_NOW - 1)
+        future = renewed_publication(RENEWED_NOW + 60)
+        old = renewed_publication(RENEWED_NOW - 21601)
+        cases = (renewed_publication()["publication"], old, future, invalid)
+        for value in cases:
+            with self.subTest(schema=value["schema"]), tempfile.TemporaryDirectory() as td:
+                folder = Path(td); parent = folder / "AMASI/OVH-Setup/chatwoot-migration"
+                parent.mkdir(parents=True)
+                original = owner_failure(fixture_task(parent / "old"))
+                original_path = parent / m.ORIGINAL_NAME; original_path.write_bytes(original)
+                (folder / m.OWNER_NAME).write_bytes((HERE / m.OWNER_NAME).read_bytes())
+                with supplementary_package(folder, publication=value), \
+                     mock.patch.object(owner, "WINDOWS_PARENT", parent), \
+                     mock.patch.dict(m.os.environ, {"LOCALAPPDATA": str(folder)}), \
+                     mock.patch.object(m.time, "time", return_value=RENEWED_NOW), \
+                     mock.patch.object(m, "module_from", return_value=owner), \
+                     mock.patch.object(owner, "task_operation", side_effect=AssertionError("task mutation")) as task, \
+                     mock.patch.object(m.subprocess, "run", side_effect=AssertionError("process")) as process, \
+                     self.assertRaises(m.Blocked):
+                    m.load_inputs(folder)
+                task.assert_not_called(); process.assert_not_called()
+                self.assertFalse((parent / m.ATTEMPT_NAME).exists())
+                self.assertEqual(original_path.read_bytes(), original)
+
     def test_admission_reuses_cache_with_no_download_transfer_or_original_main(self):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td); parent = folder / "AMASI/OVH-Setup/chatwoot-migration"
@@ -381,7 +481,7 @@ class ReceiptAndTransport(unittest.TestCase):
 
 
 class Sequence(unittest.TestCase):
-    def run_case(self, directory, outcome="success", *, preexisting=False):
+    def run_case(self, directory, outcome="success", *, preexisting=False, publication=None, now=NOW):
         parent = directory / "parent"; parent.mkdir()
         old, new = parent / "old", parent / "new"
         original_task = fixture_task(old)
@@ -396,7 +496,8 @@ class Sequence(unittest.TestCase):
         context = types.SimpleNamespace(owner=owner, original_task=original_task,
             original_raw=original, purpose_raw=purpose, transfer_raw=transfer, attempt_path=attempt_path,
             powershell="synthetic-powershell", ssh="synthetic-ssh",
-            publication=fresh_publication(NOW - 21601 if outcome == "publication_expired" else NOW + 2 if outcome == "publication_future" else NOW),
+            publication=publication if publication is not None else fresh_publication(
+                now - 21601 if outcome == "publication_expired" else now + 2 if outcome == "publication_future" else now),
             immutable=m.ImmutableInputs([(original_path, original), (purpose_path, purpose), (transfer_path, transfer)]))
         current = dict(original_task); calls = []; intents = []
         windows = dict(original_tests.stage_value("windows-bundle", safe=True), profile_sha256="a" * 64,
@@ -465,7 +566,7 @@ class Sequence(unittest.TestCase):
         stream = io.StringIO()
         with mock.patch.multiple(owner, WINDOWS_PARENT=parent, OLD_WINDOWS=old, NEW_WINDOWS=new), \
              mock.patch.object(m, "PUBLICATION_SHA256", PUBLICATION_PIN), \
-             mock.patch.object(m.time, "time", return_value=NOW), \
+             mock.patch.object(m.time, "time", return_value=now), \
              mock.patch.object(m, "remote_control", side_effect=control), \
              mock.patch.object(owner, "task_operation", side_effect=task), \
              mock.patch.object(owner, "host_stage", side_effect=stages), \
@@ -508,6 +609,33 @@ class Sequence(unittest.TestCase):
         self.assertEqual(result.calls, [])
         self.assertFalse(result.report["ok"])
         self.assertEqual(result.report["reason_code"], "CONTINUATION_ATTEMPT_EXISTS_NO_RETRY")
+
+    def test_fresh_renewal_completes_existing_sequence_without_changing_record_names(self):
+        value = renewed_publication()
+        original = copy.deepcopy(value["publication"])
+        with tempfile.TemporaryDirectory() as td:
+            result = self.run_case(Path(td), publication=value, now=RENEWED_NOW)
+        self.assertTrue(result.report["ok"], result.report)
+        self.assertEqual(result.record["phase"], "complete")
+        self.assertEqual(result.original_after, result.original)
+        self.assertEqual(result.purpose_after, result.purpose)
+        self.assertEqual(value["publication"], original)
+        self.assertEqual(m.ATTEMPT_NAME, "activation-267-e478f145-continuation-v1.json")
+        self.assertEqual(m.PACKAGE_NAME, "AMASI-267-Continuation-Renewed.zip")
+        self.assertEqual(m.MAX_PUBLICATION_AGE, 21600)
+
+    def test_stale_future_or_forged_renewal_stops_before_record_and_any_ssh(self):
+        altered = renewed_publication(); altered["publication"]["verified_at"] = iso(RENEWED_NOW - 1)
+        for value in (renewed_publication(RENEWED_NOW - 21601), renewed_publication(RENEWED_NOW + 60), altered):
+            with self.subTest(value=value["revalidation"]["completed_at"]), tempfile.TemporaryDirectory() as td:
+                result = self.run_case(Path(td), publication=value, now=RENEWED_NOW)
+            self.assertFalse(result.report["ok"])
+            self.assertFalse(result.report["activation_requested"])
+            self.assertFalse(result.report["activation_performed"])
+            self.assertEqual(result.calls, [])
+            self.assertEqual(result.raw, b"")
+            self.assertEqual(result.original_after, result.original)
+            self.assertEqual(result.purpose_after, result.purpose)
 
     def test_expired_or_future_publication_stops_before_record_and_any_ssh(self):
         for outcome in ("publication_expired", "publication_future"):

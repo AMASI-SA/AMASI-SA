@@ -25,24 +25,33 @@ spec = importlib.util.spec_from_file_location("continuation267_builder_under_tes
                                             HERE / "build_continuation267_package.py")
 b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
-NOW = 1796880100
+NOW = 1796910000
 
 
 def iso(value):
     return dt.datetime.fromtimestamp(value, dt.timezone.utc).isoformat()
 
 
-def synthetic_publication():
-    """Test-only proof shape; never retained as a production publication file."""
-    return {"schema": "amasi267_mezan_purpose_publication_v1", "origin": "https://mezansalla.com",
-        "mezan_source_sha": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-        "mezan_deployment_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
-        "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f",
-        "prepared_at": iso(NOW - 1200), "verified_at": iso(NOW - 20),
-        "boot_started_at_observations": [iso(NOW - 600)], "official_verified": True,
-        "official_checks": 3, "guard_inactive": True, "platform_version": "abcdef0",
-        "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
-        "owner_capability_verified": True, "owner_capability_observed_at": iso(NOW - 10)}
+def synthetic_publication(now=NOW):
+    """Synthetic renewal around the immutable, public original attestation."""
+    original = json.loads((HERE / "mezan-publication-proof.json").read_bytes())
+    pin = "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+    stdout = "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484"
+    return {"schema": "amasi267_mezan_purpose_publication_v2", "origin": original["origin"],
+        "publication": original, "publication_sha256": pin, "official_stdout_sha256": stdout,
+        "owner_capability_verified": True, "owner_capability_observed_at": iso(now - 5),
+        "revalidation": {"schema": "amasi267_mezan_readonly_revalidation_v1",
+            "original_publication_sha256": pin, "original_official_stdout_sha256": stdout,
+            "source_sha": original["mezan_source_sha"], "deployment_sha": original["mezan_deployment_sha"],
+            "release_id": original["release_id"], "prepared_at": original["prepared_at"],
+            "started_at": iso(now - 100), "completed_at": iso(now - 10),
+            "boot_started_at_observations": list(original["boot_started_at_observations"]),
+            "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+            "frontend_checked_requests_per_round": [772, 772, 772],
+            "guard_inactive_before": True, "guard_inactive_after": True,
+            "guard_source_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+            "read_only": True, "configuration_changed": False, "publication_performed": False,
+            "activation_performed": False, "ok": True}}
 
 
 @contextlib.contextmanager
@@ -73,9 +82,9 @@ class SourceAuthentication(unittest.TestCase):
     def test_any_frozen_source_change_stops_before_output_creation(self):
         with fixture() as (root, publication, pin, output):
             sources = root / "source-copy"; sources.mkdir()
-            for name in (b.OWNER_NAME, *b.SOURCE_PINS):
+            for name in (b.OWNER_TEMPLATE_NAME, *b.SOURCE_PINS):
                 shutil.copyfile(HERE / name, sources / name)
-            for name in (b.OWNER_NAME, *b.SOURCE_PINS):
+            for name in (b.OWNER_TEMPLATE_NAME, *b.SOURCE_PINS):
                 path = sources / name; original = path.read_bytes()
                 path.write_bytes(original + b"\n# unreviewed change\n")
                 with self.subTest(name=name), self.assertRaises(b.BuildRejected):
@@ -103,25 +112,52 @@ class SourceAuthentication(unittest.TestCase):
 
 class PublicationValidation(unittest.TestCase):
     def test_wrong_origin_source_counts_owner_capability_and_unknown_fields_rejected(self):
-        changes = ({"origin": "https://example.invalid"}, {"mezan_source_sha": "0" * 40},
-            {"mezan_deployment_sha": "0" * 40}, {"official_checks": 2}, {"official_checks": True},
-            {"official_verified": False}, {"guard_inactive": False}, {"owner_capability_verified": False},
-            {"private_key": "synthetic-secret-must-never-be-delivered"}, {"platform_version": "c35a3d6"},
-            {"platform_deployment_id": "dc8fd496-4d22-5198-8e79-d11fd490bd4c"})
-        for change in changes:
-            value = synthetic_publication(); value.update(change)
-            with self.subTest(change=change), fixture(value=value) as (root, publication, pin, output):
+        changes = (
+            (None, {"origin": "https://example.invalid"}),
+            (None, {"publication_sha256": "0" * 64}),
+            (None, {"official_stdout_sha256": "0" * 64}),
+            (None, {"owner_capability_verified": False}),
+            (None, {"private_key": "synthetic-secret-must-never-be-delivered"}),
+            ("publication", {"verified_at": iso(NOW - 1)}),
+            ("publication", {"official_verified": False}),
+            ("publication", {"platform_deployment_id": "dc8fd496-4d22-5198-8e79-d11fd490bd4c"}),
+            ("revalidation", {"source_sha": "0" * 40}),
+            ("revalidation", {"deployment_sha": "0" * 40}),
+            ("revalidation", {"frontend_checked_requests_per_round": [772, 772, 771]}),
+            ("revalidation", {"frontend_checked_requests_per_round": [772, True, 772]}),
+            ("revalidation", {"guard_inactive_before": False}),
+            ("revalidation", {"read_only": False}),
+            ("revalidation", {"configuration_changed": True}),
+            ("revalidation", {"activation_performed": True}),
+            ("revalidation", {"publication_performed": True}),
+        )
+        for target, change in changes:
+            value = synthetic_publication(); (value if target is None else value[target]).update(change)
+            with self.subTest(target=target, change=change), fixture(value=value) as (root, publication, pin, output):
                 with self.assertRaisesRegex(b.BuildRejected, "ACTUAL_CURRENT_PUBLICATION_PROOF_REJECTED"):
                     b.build(publication, pin, output)
                 self.assertFalse(output.exists())
 
     def test_expired_and_future_publication_fail_before_output(self):
-        changes = ({"verified_at": iso(NOW - 21601)}, {"owner_capability_observed_at": iso(NOW + 1)},
-            {"verified_at": "2026-12-10T00:00:00"}, {"boot_started_at_observations": []})
-        for change in changes:
-            value = synthetic_publication(); value.update(change)
-            with self.subTest(change=change), fixture(value=value) as (root, publication, pin, output):
+        cases = [synthetic_publication(NOW - 21601), synthetic_publication(NOW + 60)]
+        for target, change in ((None, {"owner_capability_observed_at": iso(NOW + 1)}),
+            (None, {"owner_capability_observed_at": iso(NOW - 11)}),
+            ("revalidation", {"completed_at": "2026-12-10T00:00:00"}),
+            ("revalidation", {"boot_started_at_observations": []})):
+            value = synthetic_publication(); (value if target is None else value[target]).update(change)
+            cases.append(value)
+        for value in cases:
+            with self.subTest(value=value["revalidation"]["completed_at"]), fixture(value=value) as (root, publication, pin, output):
                 with self.assertRaises(b.BuildRejected):
+                    b.build(publication, pin, output)
+                self.assertFalse(output.exists())
+
+    def test_renewed_builder_requires_v2_even_when_legacy_v1_is_fresh(self):
+        original = synthetic_publication()["publication"]
+        for value in (original, dict(original, verified_at=iso(NOW - 20),
+                                     owner_capability_observed_at=iso(NOW - 10))):
+            with fixture(value=value) as (root, publication, pin, output):
+                with self.assertRaisesRegex(b.BuildRejected, "ACTUAL_CURRENT_PUBLICATION_PROOF_REJECTED"):
                     b.build(publication, pin, output)
                 self.assertFalse(output.exists())
 
@@ -178,9 +214,15 @@ class DeterministicDelivery(unittest.TestCase):
             raw = (output / b.MANIFEST_NAME).read_bytes()
             self.assertLessEqual(len(raw), b.MAX_MANIFEST)
             manifest = json.loads(raw)
-            self.assertEqual(manifest["owner_template"], {"name": b.OWNER_NAME, **b.TEMPLATE_PIN})
+            self.assertEqual(manifest["owner_template"], {"name": b.OWNER_TEMPLATE_NAME, **b.TEMPLATE_PIN})
             self.assertEqual(manifest["publication"]["canonical_sha256"], pin)
             self.assertEqual(manifest["publication"]["input_sha256"], b.digest(publication.read_bytes()))
+            self.assertEqual(manifest["publication"]["original_publication_sha256"],
+                             synthetic_publication()["publication_sha256"])
+            self.assertEqual(manifest["publication"]["original_verified_at"],
+                             synthetic_publication()["publication"]["verified_at"])
+            self.assertEqual(manifest["publication"]["revalidated_at"],
+                             synthetic_publication()["revalidation"]["completed_at"])
             self.assertEqual(set(manifest["package"]["members"]), b.PACKAGE_MEMBERS)
             for section in ("owner", "package"):
                 row = manifest[section]
@@ -202,8 +244,12 @@ class DeterministicDelivery(unittest.TestCase):
             self.assertEqual(set(members), b.PACKAGE_MEMBERS)
             self.assertEqual(pub, synthetic_publication())
             self.assertEqual(generated.PUBLICATION_SHA256, pin)
+            generated.validate_publication_freshness(pub)
+            self.assertEqual(generated.ATTEMPT_NAME, "activation-267-e478f145-continuation-v1.json")
+            self.assertEqual(b.OWNER_NAME, "Continue-AMASI-267-Renewed.py")
+            self.assertEqual(generated.PACKAGE_NAME, "AMASI-267-Continuation-Renewed.zip")
             substitutions = {name: getattr(generated, name) for name in b.CONSTANTS}
-            template = (HERE / b.OWNER_NAME).read_bytes()
+            template = (HERE / b.OWNER_TEMPLATE_NAME).read_bytes()
             b.verify_owner_diff(template, generated_raw, substitutions)
             old_nodes, new_nodes = b.assignment_map(ast.parse(template)), b.assignment_map(ast.parse(generated_raw))
             self.assertEqual(set(old_nodes), set(new_nodes))
@@ -214,7 +260,7 @@ class DeterministicDelivery(unittest.TestCase):
                 generated.load_package(output / b.PACKAGE_NAME)
 
     def test_any_code_or_comment_change_outside_constants_is_rejected(self):
-        template = (HERE / b.OWNER_NAME).read_bytes()
+        template = (HERE / b.OWNER_TEMPLATE_NAME).read_bytes()
         substitutions = {"PACKAGE_SHA256": "a" * 64, "PACKAGE_BYTES": 10,
             "PACKAGE_MEMBERS": {name: "b" * 64 for name in sorted(b.PACKAGE_MEMBERS)},
             "PUBLICATION_SHA256": "c" * 64}

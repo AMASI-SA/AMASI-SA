@@ -36,7 +36,7 @@ ATTEMPT_NAME = "activation-267-e478f145-continuation-v1.json"
 TRANSFER_NAME = "AMASI-267-Purpose-Transfer.json"
 TRANSFER_SHA256 = "17a0a78fc7feb2a19e5ece25640535506ea713a6b886f73e2d1a8ed4c507f640"
 REQUEST_SHA256 = "ffb0377ef8420227a13f95ab0838313bb595b9e3dcb4ec65a768dbd145bec665"
-PACKAGE_NAME = "AMASI-267-Continuation-Package.zip"
+PACKAGE_NAME = "AMASI-267-Continuation-Renewed.zip"
 PACKAGE_SHA256 = "UNBUILT"
 PACKAGE_BYTES = 0
 PACKAGE_MEMBERS = {}
@@ -56,6 +56,35 @@ MAX_FILE = 2 * 1024 * 1024
 MAX_PACKAGE = 4 * 1024 * 1024
 MAX_CONTROL = 65536
 MAX_PUBLICATION_AGE = 6 * 3600
+PUBLICATION_SCHEMA = "amasi267_mezan_purpose_publication_v1"
+ORIGIN = "https://mezansalla.com"
+MEZAN_SOURCE = "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1"
+MEZAN_DEPLOYMENT = "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10"
+RELEASE_ID = "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f"
+PUBLICATION_FIELDS = frozenset({
+    "schema", "origin", "mezan_source_sha", "mezan_deployment_sha", "release_id",
+    "prepared_at", "verified_at", "boot_started_at_observations", "official_verified",
+    "official_checks", "guard_inactive", "platform_version", "platform_deployment_id",
+    "owner_capability_verified", "owner_capability_observed_at",
+})
+RENEWED_PUBLICATION_SCHEMA = "amasi267_mezan_purpose_publication_v2"
+ORIGINAL_PUBLICATION_SHA256 = "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+ORIGINAL_OFFICIAL_STDOUT_SHA256 = "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484"
+REVALIDATION_SCHEMA = "amasi267_mezan_readonly_revalidation_v1"
+GUARD_SOURCE_SHA256 = "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+FRONTEND_ARTIFACT_TREE_SHA256 = "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652"
+RENEWED_PUBLICATION_FIELDS = frozenset({
+    "schema", "origin", "publication", "publication_sha256", "official_stdout_sha256",
+    "revalidation", "owner_capability_verified", "owner_capability_observed_at",
+})
+REVALIDATION_FIELDS = frozenset({
+    "schema", "original_publication_sha256", "original_official_stdout_sha256",
+    "source_sha", "deployment_sha", "release_id", "prepared_at", "started_at",
+    "completed_at", "boot_started_at_observations", "frontend_artifact_tree_sha256",
+    "frontend_checked_requests_per_round", "guard_inactive_before", "guard_inactive_after",
+    "guard_source_sha256", "read_only", "configuration_changed", "publication_performed",
+    "activation_performed", "ok",
+})
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 CHECK_STAGES = (
     "program_authentication", "host_guard", "journal_absent", "existing_shared_locks",
@@ -173,9 +202,75 @@ def load_package(path):
     return result, request, publication, raw
 
 
+def utc_timestamp(value):
+    need(type(value) is str and len(value) <= 40, "PUBLICATION_REJECTED")
+    try:
+        result = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        need(result.tzinfo is not None and result.utcoffset() == dt.timedelta(0),
+             "PUBLICATION_REJECTED")
+        return result.timestamp()
+    except (ValueError, OverflowError):
+        raise Blocked("PUBLICATION_REJECTED") from None
+
+
+def validate_renewed_publication(value, *, expired_code="PUBLICATION_EXPIRED"):
+    """Bind a fresh read-only observation to the unchanged original attestation."""
+    need(type(value) is dict and set(value) == RENEWED_PUBLICATION_FIELDS
+         and value["schema"] == RENEWED_PUBLICATION_SCHEMA and value["origin"] == ORIGIN
+         and value["publication_sha256"] == ORIGINAL_PUBLICATION_SHA256
+         and value["official_stdout_sha256"] == ORIGINAL_OFFICIAL_STDOUT_SHA256
+         and value["owner_capability_verified"] is True, "PUBLICATION_REJECTED")
+    original = value["publication"]
+    need(type(original) is dict and set(original) == PUBLICATION_FIELDS,
+         "PUBLICATION_REJECTED")
+    original_raw = (json.dumps(original, sort_keys=True, separators=(",", ":"),
+                              ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
+    need(sha(original_raw) == ORIGINAL_PUBLICATION_SHA256, "PUBLICATION_REJECTED")
+    observed = value["revalidation"]
+    need(type(observed) is dict and set(observed) == REVALIDATION_FIELDS,
+         "PUBLICATION_REJECTED")
+    expected = {"schema": REVALIDATION_SCHEMA,
+        "original_publication_sha256": ORIGINAL_PUBLICATION_SHA256,
+        "original_official_stdout_sha256": ORIGINAL_OFFICIAL_STDOUT_SHA256,
+        "source_sha": MEZAN_SOURCE, "deployment_sha": MEZAN_DEPLOYMENT,
+        "release_id": RELEASE_ID, "prepared_at": original["prepared_at"],
+        "frontend_artifact_tree_sha256": FRONTEND_ARTIFACT_TREE_SHA256,
+        "guard_source_sha256": GUARD_SOURCE_SHA256,
+        "guard_inactive_before": True, "guard_inactive_after": True, "read_only": True,
+        "configuration_changed": False, "publication_performed": False,
+        "activation_performed": False, "ok": True}
+    need(all(type(observed[k]) is type(v) and observed[k] == v for k, v in expected.items()),
+         "PUBLICATION_REJECTED")
+    counts = observed["frontend_checked_requests_per_round"]
+    need(type(counts) is list and len(counts) == 3
+         and all(type(count) is int and count == 772 for count in counts),
+         "PUBLICATION_REJECTED")
+    prepared = utc_timestamp(original["prepared_at"])
+    old_verified = utc_timestamp(original["verified_at"])
+    started = utc_timestamp(observed["started_at"])
+    completed = utc_timestamp(observed["completed_at"])
+    owner = utc_timestamp(value["owner_capability_observed_at"])
+    need(prepared <= old_verified <= started <= completed <= owner
+         and completed - started <= MAX_PUBLICATION_AGE, "PUBLICATION_REJECTED")
+    boots = observed["boot_started_at_observations"]
+    need(type(boots) is list and 1 <= len(boots) <= 3
+         and all(type(boot) is str for boot in boots) and boots == sorted(set(boots))
+         and all(prepared - 300 <= utc_timestamp(boot) <= completed + 300 for boot in boots),
+         "PUBLICATION_REJECTED")
+    now = time.time()
+    need(0 <= now - completed <= MAX_PUBLICATION_AGE
+         and 0 <= now - owner <= MAX_PUBLICATION_AGE, expired_code)
+    return prepared
+
+
 def validate_publication_freshness(value):
     """Reject an expired reviewed proof locally before consuming the one attempt."""
     need(type(value) is dict, "REVIEWED_PUBLICATION_TIME_INVALID")
+    if value.get("schema") == RENEWED_PUBLICATION_SCHEMA:
+        validate_renewed_publication(value, expired_code="REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE")
+        return
+    need("schema" not in value or value["schema"] == PUBLICATION_SCHEMA,
+         "REVIEWED_PUBLICATION_TIME_INVALID")
     timestamps = []
     for key in ("verified_at", "owner_capability_observed_at"):
         text = value.get(key)

@@ -26,6 +26,8 @@ import pair267_live_host as pair
 
 
 NOW = 1796865000
+HERE = Path(__file__).resolve().parent
+RENEWED_NOW = 1796910000
 ORIGINAL = "a" * 64
 ATTEMPT = "b" * 32
 NEW_KEYS = {
@@ -36,6 +38,28 @@ NEW_KEYS = {
 
 def iso(value):
     return dt.datetime.fromtimestamp(value, dt.timezone.utc).isoformat()
+
+
+def renewed_publication(now=1796910000):
+    """Synthetic renewal around the immutable, public original attestation."""
+    original = json.loads((HERE / "mezan-publication-proof.json").read_bytes())
+    pin = "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+    stdout = "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484"
+    return {"schema": "amasi267_mezan_purpose_publication_v2", "origin": original["origin"],
+        "publication": original, "publication_sha256": pin, "official_stdout_sha256": stdout,
+        "owner_capability_verified": True, "owner_capability_observed_at": iso(now - 5),
+        "revalidation": {"schema": "amasi267_mezan_readonly_revalidation_v1",
+            "original_publication_sha256": pin, "original_official_stdout_sha256": stdout,
+            "source_sha": original["mezan_source_sha"], "deployment_sha": original["mezan_deployment_sha"],
+            "release_id": original["release_id"], "prepared_at": original["prepared_at"],
+            "started_at": iso(now - 100), "completed_at": iso(now - 10),
+            "boot_started_at_observations": list(original["boot_started_at_observations"]),
+            "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+            "frontend_checked_requests_per_round": [772, 772, 772],
+            "guard_inactive_before": True, "guard_inactive_after": True,
+            "guard_source_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+            "read_only": True, "configuration_changed": False, "publication_performed": False,
+            "activation_performed": False, "ok": True}}
 
 
 def publication():
@@ -248,6 +272,103 @@ def controller_fixture(f):
 
 
 class PairingTests(unittest.TestCase):
+    def test_fresh_renewal_preserves_expired_original_and_old_prepare_boot_floor(self):
+        value = renewed_publication()
+        original_raw = pair.canonical(value["publication"])
+        with mock.patch.object(pair.time, "time", return_value=RENEWED_NOW):
+            with self.assertRaisesRegex(pair.PairRejected, "PUBLICATION_EXPIRED"):
+                pair.validate_publication(value["publication"], pair.ORIGINAL_PUBLICATION_SHA256)
+            prepared = pair.validate_publication(value, pair.sha(pair.canonical(value)))
+            self.assertEqual(prepared, pair.utc_timestamp(value["publication"]["prepared_at"]))
+            observed = health()
+            observed["release"]["boot_started_at"] = value["publication"]["boot_started_at_observations"][0]
+            pair.verify_health(response(200, observed), value)
+            observed["release"]["boot_started_at"] = iso(prepared - 301)
+            with self.assertRaisesRegex(pair.PairRejected, "HEALTH_REJECTED"):
+                pair.verify_health(response(200, observed), value)
+        self.assertEqual(pair.sha(original_raw), pair.ORIGINAL_PUBLICATION_SHA256)
+        self.assertEqual(pair.canonical(value["publication"]), original_raw)
+
+    def test_renewal_strict_contract_rejects_before_creating_private_journal(self):
+        changes = (
+            ((), {"publication_sha256": "0" * 64}),
+            ((), {"official_stdout_sha256": "0" * 64}),
+            ((), {"owner_capability_verified": 1}),
+            ((), {"owner_capability_observed_at": iso(RENEWED_NOW + 1)}),
+            ((), {"owner_capability_observed_at": iso(RENEWED_NOW - 11)}),
+            ((), {"extra": True}),
+            (("publication",), {"verified_at": iso(RENEWED_NOW - 1)}),
+            (("publication",), {"owner_capability_observed_at": iso(RENEWED_NOW - 1)}),
+            (("revalidation",), {"schema": "wrong"}),
+            (("revalidation",), {"deployment_sha": "0" * 40}),
+            (("revalidation",), {"source_sha": "0" * 40}),
+            (("revalidation",), {"guard_source_sha256": "0" * 64}),
+            (("revalidation",), {"frontend_artifact_tree_sha256": "0" * 64}),
+            (("revalidation",), {"original_publication_sha256": "0" * 64}),
+            (("revalidation",), {"read_only": 1}),
+            (("revalidation",), {"guard_inactive_before": False}),
+            (("revalidation",), {"guard_inactive_after": False}),
+            (("revalidation",), {"configuration_changed": True}),
+            (("revalidation",), {"publication_performed": True}),
+            (("revalidation",), {"activation_performed": True}),
+            (("revalidation",), {"ok": False}),
+            (("revalidation",), {"frontend_checked_requests_per_round": [772, 772]}),
+            (("revalidation",), {"frontend_checked_requests_per_round": [772, True, 772]}),
+            (("revalidation",), {"started_at": "2026-12-10T13:00:00+03:00"}),
+            (("revalidation",), {"completed_at": iso(RENEWED_NOW - 21601)}),
+            (("revalidation",), {"started_at": iso(RENEWED_NOW - 21700)}),
+            (("revalidation",), {"boot_started_at_observations": []}),
+            (("revalidation",), {"boot_started_at_observations": [iso(RENEWED_NOW + 400)]}),
+            (("revalidation",), {"boot_started_at_observations": [iso(RENEWED_NOW - 12), iso(RENEWED_NOW - 12)]}),
+            (("revalidation",), {"boot_started_at_observations": [iso(RENEWED_NOW - 11), iso(RENEWED_NOW - 12)]}),
+            (("revalidation",), {"lease_mutated": False}),
+        )
+        for path, change in changes:
+            value = renewed_publication(); target = value
+            for name in path:
+                target = target[name]
+            target.update(change)
+            with self.subTest(path=path, change=change), mock.patch.dict(globals(), {"NOW": RENEWED_NOW}), fixture() as f:
+                out = pair.begin(f.snapshot, value, pair.sha(pair.canonical(value)), ORIGINAL, ATTEMPT)
+                self.assertFalse(out["ok"])
+                self.assertFalse(out["mezan_network_called"])
+                self.assertFalse(pair.JOURNAL.exists())
+
+    def test_renewal_six_hour_expiry_remains_exact_before_journal_creation(self):
+        boundary = renewed_publication(RENEWED_NOW - 21600 + 10)
+        with mock.patch.object(pair.time, "time", return_value=RENEWED_NOW):
+            pair.validate_publication(boundary, pair.sha(pair.canonical(boundary)))
+        for value in (renewed_publication(RENEWED_NOW - 21601), renewed_publication(RENEWED_NOW + 60)):
+            with mock.patch.dict(globals(), {"NOW": RENEWED_NOW}), fixture() as f:
+                out = pair.begin(f.snapshot, value, pair.sha(pair.canonical(value)), ORIGINAL, ATTEMPT)
+                self.assertFalse(out["ok"])
+                self.assertEqual(out["reason_code"], "PUBLICATION_EXPIRED")
+                self.assertFalse(pair.JOURNAL.exists())
+        with mock.patch.object(pair.time, "time", return_value=RENEWED_NOW + 1), \
+             self.assertRaisesRegex(pair.PairRejected, "PUBLICATION_EXPIRED"):
+            pair.validate_publication(boundary, pair.sha(pair.canonical(boundary)))
+
+    def test_fresh_renewal_keeps_full_pair_activation_mounted_path_and_120_second_gate(self):
+        for age in (120, 121):
+            with self.subTest(age=age), mock.patch.dict(globals(), {"NOW": RENEWED_NOW}), fixture() as f:
+                f.pub = renewed_publication(); f.pub_sha = pair.sha(pair.canonical(f.pub))
+                f.args = (f.pub, f.pub_sha, ORIGINAL, ATTEMPT)
+                start(f); paired(f); controller = controller_fixture(f)
+                self.assertEqual(pair.MAX_PAIR_AGE, 120)
+                with mock.patch.object(pair.time, "time", return_value=RENEWED_NOW + age):
+                    if age == 121:
+                        with self.assertRaisesRegex(pair.PairRejected, "PAIR_PROOF_EXPIRED"):
+                            with pair.activation_gate(f.frontier, f.provision, controller, *f.args):
+                                self.fail("stale pair reached controller")
+                        self.assertFalse((pair.JOURNAL / "activation-intent.json").exists())
+                    else:
+                        with pair.activation_gate(f.frontier, f.provision, controller, *f.args):
+                            pass
+                        out = pair.verify_mounted(f.frontier, f.provision, controller, *f.args)
+                        self.assertTrue(out["ok"], out)
+                        self.assertTrue(out["loaded_credentials_verified"])
+        self.assertEqual(str(pair.JOURNAL), "/root/amasi-ovh-setup/continuation-267-e478f145-v1")
+
     def test_closed_publication_receipt_required_before_creating_journal(self):
         cases = [dict(official_verified=False), dict(official_checks=True), dict(owner_capability_verified=False),
                  dict(platform_version="c35a3d6"), dict(mezan_deployment_sha="f" * 40),

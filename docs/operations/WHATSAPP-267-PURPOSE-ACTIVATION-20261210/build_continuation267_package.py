@@ -22,8 +22,9 @@ import zipfile
 
 SOURCE = "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
 SCHEMA = "amasi267_continuation_build_manifest_v1"
-OWNER_NAME = "Continue-AMASI-267.py"
-PACKAGE_NAME = "AMASI-267-Continuation-Package.zip"
+OWNER_TEMPLATE_NAME = "Continue-AMASI-267.py"
+OWNER_NAME = "Continue-AMASI-267-Renewed.py"
+PACKAGE_NAME = "AMASI-267-Continuation-Renewed.zip"
 MANIFEST_NAME = "AMASI-267-Continuation-Build.json"
 PUBLICATION_NAME = "mezan-publication-proof.json"
 REQUEST_NAME = "AMASI-267-Purpose-Public-Request.json"
@@ -34,11 +35,11 @@ MAX_PUBLICATION = 16384
 MAX_PACKAGE = 4 * 1024 * 1024
 MAX_MANIFEST = 16384
 HEX = re.compile(r"[0-9a-f]{64}\Z")
-TEMPLATE_PIN = {"bytes": 43349,
-    "sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49"}
+TEMPLATE_PIN = {"bytes": 48993,
+    "sha256": "d8dcfa7a17278e49b1a96e55905acc3b7e01fd89867bcf1c98226fc2ed17d7f3"}
 SOURCE_PINS = {
-    "pair267_live_host.py": {"bytes": 36537,
-        "sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"},
+    "pair267_live_host.py": {"bytes": 41046,
+        "sha256": "f2611c23fa7b44cc2a02d3cc94517d549da7db35fe537299616c1acfc5601cb8"},
     "resume267_postpurpose_host.py": {"bytes": 25272,
         "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8"},
     "resume267_frontier_host.py": {"bytes": 24658,
@@ -108,7 +109,7 @@ def load_module(raw, name):
 
 def authenticated_inputs(directory):
     directory = Path(directory)
-    template = read_plain(directory / OWNER_NAME)
+    template = read_plain(directory / OWNER_TEMPLATE_NAME)
     need(metadata(template) == TEMPLATE_PIN, "OWNER_TEMPLATE_HASH_CHANGED")
     result = {}
     for name, pin in SOURCE_PINS.items():
@@ -124,6 +125,8 @@ def validated_publication(pair, raw, expected_pin):
     need(type(expected_pin) is str and HEX.fullmatch(expected_pin), "PUBLICATION_PIN_REQUIRED")
     try:
         value = pair.parse(raw)
+        need(type(value) is dict and value.get("schema") == pair.RENEWED_PUBLICATION_SCHEMA,
+             "ACTUAL_CURRENT_PUBLICATION_PROOF_REJECTED")
         pair.validate_publication(value, expected_pin)
     except Exception:
         raise BuildRejected("ACTUAL_CURRENT_PUBLICATION_PROOF_REJECTED") from None
@@ -249,10 +252,12 @@ def build(publication_path, publication_pin, output, *, source_directory=None):
         need(loaded == members and loaded_request == request and loaded_publication == publication
              and loaded_package == package, "GENERATED_OWNER_PACKAGE_VALIDATION_FAILED")
     manifest = {"schema": SCHEMA, "source_sha": SOURCE,
-        "owner_template": {"name": OWNER_NAME, **TEMPLATE_PIN},
+        "owner_template": {"name": OWNER_TEMPLATE_NAME, **TEMPLATE_PIN},
         "publication": {"name": PUBLICATION_NAME, "input_bytes": len(publication_raw),
             "input_sha256": digest(publication_raw), "canonical_sha256": publication_pin,
-            "verified_at": publication["verified_at"],
+            "original_verified_at": publication["publication"]["verified_at"],
+            "revalidated_at": publication["revalidation"]["completed_at"],
+            "original_publication_sha256": publication["publication_sha256"],
             "owner_capability_observed_at": publication["owner_capability_observed_at"]},
         "package": {"name": PACKAGE_NAME, **metadata(package),
             "members": {name: metadata(members[name]) for name in sorted(members)}},
@@ -267,7 +272,7 @@ def build(publication_path, publication_pin, output, *, source_directory=None):
     artifacts = {OWNER_NAME: generated, PACKAGE_NAME: package, MANIFEST_NAME: manifest_raw}
     need(set(artifacts) == DELIVERY_FILES, "DELIVERY_CLOSURE_REJECTED")
     # No production output is created until every input, code diff and roundtrip passes.
-    need(read_plain(source_directory / OWNER_NAME) == template, "OWNER_TEMPLATE_CHANGED_DURING_BUILD")
+    need(read_plain(source_directory / OWNER_TEMPLATE_NAME) == template, "OWNER_TEMPLATE_CHANGED_DURING_BUILD")
     for name, raw in sources.items():
         need(read_plain(source_directory / name) == raw, "DEPENDENCY_CHANGED_DURING_BUILD")
     need(read_plain(publication_path, MAX_PUBLICATION) == publication_raw,

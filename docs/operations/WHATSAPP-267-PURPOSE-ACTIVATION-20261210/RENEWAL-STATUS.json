@@ -12,6 +12,8 @@
     "sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07",
     "test_command": "python -B -m unittest -v test_revalidate267_mezan_readonly"
   },
+  "independent_changed_suite_tests_passed": 99,
+  "independent_review": "No blockers; guard dependency pins verified; owner/pair validators AST-identical; activation sequence unchanged",
   "invariants": [
     "Keep original publication timestamps and pins unchanged",
     "Retain six-hour freshness and 120-second signed pair gate",
@@ -19,6 +21,10 @@
     "No deletion, retry, provisioning, rebuild, republish or repeated release download",
     "Root remains sole external writer and activation coordinator",
     "Operations branch is archival evidence and must not become a deployment source"
+  ],
+  "live_observed_progress": [
+    "AMASI267_ORIGINAL_ATTESTATION_AND_SOURCE_AUTHENTICATED",
+    "AMASI267_READ_ONLY_ROUND_1_STARTED"
   ],
   "live_workspace_preflight": {
     "branch": "hotfix/prod-snap-meta-final",
@@ -31,7 +37,7 @@
     "tracked_changes": 0,
     "untracked_files_preserved": 1411
   },
-  "next_safe_action": "Stage exact reviewed helper outside application checkout and perform three read-only rounds once under existing mutex; then fresh owner capability observation. Consumer v2 tests are in progress.",
+  "next_safe_action": "Observe original live revalidation process result without restarting; after all three rounds pass, observe authenticated owner capability, build unique Renewed delivery from exact v2 evidence, preserve and hand off.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
   "owner_capability_reobserved": false,
@@ -42,8 +48,29 @@
   "prior_checkpoint": "854fcced2846f065714de4b50455008a948c3d45",
   "production_changed_by_renewal": false,
   "publication_performed_by_renewal": false,
+  "read_only_helper_started_once": true,
+  "reviewed_sources": {
+    "Continue-AMASI-267.py": {
+      "bytes": 48993,
+      "sha256": "d8dcfa7a17278e49b1a96e55905acc3b7e01fd89867bcf1c98226fc2ed17d7f3"
+    },
+    "build_continuation267_package.py": {
+      "bytes": 14817,
+      "sha256": "e5a70b35654dfe8580abb8c217a80b47b2e2ad9b483e7e5447fa22828d69e785"
+    },
+    "pair267_live_host.py": {
+      "bytes": 41046,
+      "sha256": "f2611c23fa7b44cc2a02d3cc94517d549da7db35fe537299616c1acfc5601cb8"
+    },
+    "revalidate267_mezan_readonly.py": {
+      "bytes": 20796,
+      "sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07"
+    }
+  },
+  "root_selected_test_exit": 0,
+  "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
-  "state": "READONLY_REVALIDATOR_REVIEWED_TESTED_AWAITING_LIVE_EXECUTION",
+  "state": "ACTUAL_READONLY_REVALIDATION_RUNNING_CONSUMERS_REVIEWED",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

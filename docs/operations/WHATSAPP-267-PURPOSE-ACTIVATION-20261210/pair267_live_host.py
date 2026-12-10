@@ -49,6 +49,24 @@ HTTP_TIMEOUT = 10
 PAIR_SECONDS = 60
 MAX_PAIR_AGE = 120
 MAX_PUBLICATION_AGE = 6 * 3600
+RENEWED_PUBLICATION_SCHEMA = "amasi267_mezan_purpose_publication_v2"
+ORIGINAL_PUBLICATION_SHA256 = "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+ORIGINAL_OFFICIAL_STDOUT_SHA256 = "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484"
+REVALIDATION_SCHEMA = "amasi267_mezan_readonly_revalidation_v1"
+GUARD_SOURCE_SHA256 = "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a"
+FRONTEND_ARTIFACT_TREE_SHA256 = "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652"
+RENEWED_PUBLICATION_FIELDS = frozenset({
+    "schema", "origin", "publication", "publication_sha256", "official_stdout_sha256",
+    "revalidation", "owner_capability_verified", "owner_capability_observed_at",
+})
+REVALIDATION_FIELDS = frozenset({
+    "schema", "original_publication_sha256", "original_official_stdout_sha256",
+    "source_sha", "deployment_sha", "release_id", "prepared_at", "started_at",
+    "completed_at", "boot_started_at_observations", "frontend_artifact_tree_sha256",
+    "frontend_checked_requests_per_round", "guard_inactive_before", "guard_inactive_after",
+    "guard_source_sha256", "read_only", "configuration_changed", "publication_performed",
+    "activation_performed", "ok",
+})
 BASE_FILES = frozenset({"lock", "begin.json", "begin-complete.json"})
 PAIR_FILES = BASE_FILES | {"pair-intent.json", "pair-result.json"}
 ACTIVATION_FILES = PAIR_FILES | {"activation-intent.json", "activation-gate-complete.json"}
@@ -117,12 +135,64 @@ def utc_timestamp(value):
         raise PairRejected("PUBLICATION_REJECTED") from None
 
 
+def validate_renewed_publication(value, *, expired_code="PUBLICATION_EXPIRED"):
+    """Bind a fresh read-only observation to the unchanged original attestation."""
+    need(type(value) is dict and set(value) == RENEWED_PUBLICATION_FIELDS
+         and value["schema"] == RENEWED_PUBLICATION_SCHEMA and value["origin"] == ORIGIN
+         and value["publication_sha256"] == ORIGINAL_PUBLICATION_SHA256
+         and value["official_stdout_sha256"] == ORIGINAL_OFFICIAL_STDOUT_SHA256
+         and value["owner_capability_verified"] is True, "PUBLICATION_REJECTED")
+    original = value["publication"]
+    need(type(original) is dict and set(original) == PUBLICATION_FIELDS,
+         "PUBLICATION_REJECTED")
+    original_raw = (json.dumps(original, sort_keys=True, separators=(",", ":"),
+                              ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
+    need(sha(original_raw) == ORIGINAL_PUBLICATION_SHA256, "PUBLICATION_REJECTED")
+    observed = value["revalidation"]
+    need(type(observed) is dict and set(observed) == REVALIDATION_FIELDS,
+         "PUBLICATION_REJECTED")
+    expected = {"schema": REVALIDATION_SCHEMA,
+        "original_publication_sha256": ORIGINAL_PUBLICATION_SHA256,
+        "original_official_stdout_sha256": ORIGINAL_OFFICIAL_STDOUT_SHA256,
+        "source_sha": MEZAN_SOURCE, "deployment_sha": MEZAN_DEPLOYMENT,
+        "release_id": RELEASE_ID, "prepared_at": original["prepared_at"],
+        "frontend_artifact_tree_sha256": FRONTEND_ARTIFACT_TREE_SHA256,
+        "guard_source_sha256": GUARD_SOURCE_SHA256,
+        "guard_inactive_before": True, "guard_inactive_after": True, "read_only": True,
+        "configuration_changed": False, "publication_performed": False,
+        "activation_performed": False, "ok": True}
+    need(all(type(observed[k]) is type(v) and observed[k] == v for k, v in expected.items()),
+         "PUBLICATION_REJECTED")
+    counts = observed["frontend_checked_requests_per_round"]
+    need(type(counts) is list and len(counts) == 3
+         and all(type(count) is int and count == 772 for count in counts),
+         "PUBLICATION_REJECTED")
+    prepared = utc_timestamp(original["prepared_at"])
+    old_verified = utc_timestamp(original["verified_at"])
+    started = utc_timestamp(observed["started_at"])
+    completed = utc_timestamp(observed["completed_at"])
+    owner = utc_timestamp(value["owner_capability_observed_at"])
+    need(prepared <= old_verified <= started <= completed <= owner
+         and completed - started <= MAX_PUBLICATION_AGE, "PUBLICATION_REJECTED")
+    boots = observed["boot_started_at_observations"]
+    need(type(boots) is list and 1 <= len(boots) <= 3
+         and all(type(boot) is str for boot in boots) and boots == sorted(set(boots))
+         and all(prepared - 300 <= utc_timestamp(boot) <= completed + 300 for boot in boots),
+         "PUBLICATION_REJECTED")
+    now = time.time()
+    need(0 <= now - completed <= MAX_PUBLICATION_AGE
+         and 0 <= now - owner <= MAX_PUBLICATION_AGE, expired_code)
+    return prepared
+
+
 def validate_publication(value, expected_sha256):
     need(type(expected_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", expected_sha256),
          "PUBLICATION_REJECTED")
-    need(type(value) is dict and set(value) == PUBLICATION_FIELDS,
-         "PUBLICATION_REJECTED")
+    need(type(value) is dict, "PUBLICATION_REJECTED")
     need(sha(canonical(value)) == expected_sha256, "PUBLICATION_REJECTED")
+    if value.get("schema") == RENEWED_PUBLICATION_SCHEMA:
+        return validate_renewed_publication(value)
+    need(set(value) == PUBLICATION_FIELDS, "PUBLICATION_REJECTED")
     expected = {"schema": PUBLICATION_SCHEMA, "origin": ORIGIN,
         "mezan_source_sha": MEZAN_SOURCE, "mezan_deployment_sha": MEZAN_DEPLOYMENT,
         "release_id": RELEASE_ID, "official_verified": True, "guard_inactive": True,
@@ -533,7 +603,8 @@ def verify_health(response, publication):
              "backend_runtime_source_verified", "release_control_source_bound",
              "critical_file_hashes_match", "frontend_build_verified")), "HEALTH_REJECTED")
     boot = utc_timestamp(release.get("boot_started_at"))
-    need(utc_timestamp(publication["prepared_at"]) - 300 <= boot <= time.time() + 300,
+    original = publication["publication"] if publication.get("schema") == RENEWED_PUBLICATION_SCHEMA else publication
+    need(utc_timestamp(original["prepared_at"]) - 300 <= boot <= time.time() + 300,
          "HEALTH_REJECTED")
 
 
