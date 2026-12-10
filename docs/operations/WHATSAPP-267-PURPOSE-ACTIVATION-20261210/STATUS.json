@@ -1,7 +1,7 @@
 {
   "activation_freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
-  "activation_performed": false,
-  "active_whatsapp_runtime_changed": false,
+  "activation_performed": null,
+  "active_whatsapp_runtime_changed": null,
   "actual_adapter": {
     "ended_at_unix": 1796863254,
     "exit": 0,
@@ -326,6 +326,7 @@
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_continuation_review": "CURRENT-CONTINUATION-REVIEW.json",
+  "current_execution_outcome_unverified": true,
   "current_final_delivery_review": "WINSTAT-INDEPENDENT-REVIEW.json",
   "current_finalizer_review": "WINSTAT-INDEPENDENT-REVIEW.json",
   "current_finalizer_sha256": "000df0db43d127c1921181c8eadc8905a6129dcc512fdb08d669eba0fa78efd3",
@@ -402,7 +403,7 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
-  "evidence_gap": "Corrected owner passes focused offline and generated-artifact verification. Fresh actual Windows execution, signed live OVH pairing, activation, loaded 34-bank/Meta, new off-host backup proof and handset check remain pending.",
+  "evidence_gap": "Original owner has been started by the user. Current phase, file growth and final outcome need the local read-only observations; neither successful activation nor a failed/stalled transfer is established.",
   "final_rubyopt_delivery": {
     "activation_performed": false,
     "directory": "delivery-rubyopt-winstat",
@@ -452,7 +453,8 @@
       "sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b"
     },
     "owner_execution_paused_after_admission_failure": false,
-    "owner_execution_pending": true,
+    "owner_execution_pending": false,
+    "owner_execution_started_reported": true,
     "owner_file": "Continue-AMASI-267-Rubyopt-WinStat.py",
     "powershell_command": "Start-AMASI-267-Rubyopt-WinStat.ps1",
     "review": "WINSTAT-INDEPENDENT-REVIEW.json",
@@ -483,6 +485,21 @@
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
   "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
+  "latest_owner_execution_report": {
+    "actual_current_phase": "unverified",
+    "counter_visible_reported": false,
+    "final_result_received": false,
+    "last_visible_markers": [
+      "REVIEWED_PREPARATION_AND_NEW_BINDING_VERIFIED",
+      "BEGIN_RUNNING",
+      "CAPTURE_PRIOR_BACKUP_RUNNING"
+    ],
+    "provenance": "Owner screenshot followed by chat reports; no current local JSON result yet.",
+    "reported_elapsed_minutes_approx": 60,
+    "runtime_activation_status": "unverified",
+    "silent_prior_export_is_confirmed": false,
+    "silent_prior_export_is_possible": true
+  },
   "latest_owner_failure": {
     "activation_outcome_unknown": false,
     "activation_performed": false,
@@ -509,9 +526,19 @@
   },
   "live_pair_verified": false,
   "live_preflight_diagnostic_performed": false,
+  "local_progress_probe": {
+    "bytes": 7319,
+    "file": "Inspect-AMASI-267-Running.ps1",
+    "instructions": "README-RUNNING-PROBE.md",
+    "read_only": true,
+    "sample_interval_seconds": 30,
+    "sha256": "a3657d7efc56fffdd5ab22378179d49f0cba537fdec46d5166e3ad24370f4a58",
+    "source_review": "RUNNING-PROBE-REVIEW.json",
+    "windows_execution_verified": false
+  },
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "On the same owner Windows machine, save Continue-AMASI-267-Rubyopt-WinStat.py beside prior inputs in Downloads, verify SHA256 1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b, and run the reviewed Start-AMASI-267-Rubyopt-WinStat.ps1 command once before unchanged proof expiry. Return complete final sanitized JSON. Do not rerun old owner or successful preparer; retain all journals and backups. Any stop or interruption requires receipt review before further action.",
+  "next_safe_action": "Keep the existing owner untouched. In a second PowerShell window run the exact hash-checked Inspect-AMASI-267-Running.ps1 once and return both observations. Do not launch the owner, stop any process, modify journals, or assume a stalled transfer from elapsed time alone.",
   "official_verifier_started_once": true,
   "original_rubyopt_delivery": {
     "activation_performed": false,
@@ -567,7 +594,7 @@
     "signed_live_pairs_verified": false
   },
   "owner_capability_verified": true,
-  "owner_execution_ready": true,
+  "owner_execution_ready": false,
   "owner_final_click_observed": true,
   "owner_input_diagnostic": {
     "bytes": 6566,
@@ -1055,7 +1082,7 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "WINDOWS_CTIME_COMPATIBILITY_REPAIR_REVIEWED_READY_FOR_OWNER_EXECUTION",
+  "state": "OWNER_EXECUTION_STARTED_REPORTED_LOCAL_PROGRESS_OBSERVATION_READY",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
@@ -1071,7 +1098,7 @@
     "root_actual_delivery_byte_rebuild_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "676d2267b663a70c5ac20048fc6a51a667ea30d8",
+  "verified_remote_parent_sha": "f6c6327a3a444b485c6f4a696ade902195ed7275",
   "windows_compatibility_repair": {
     "all_prior_hash_pins_and_attempt_names_unchanged": true,
     "cross_api_exception": "st_ctime_ns only",

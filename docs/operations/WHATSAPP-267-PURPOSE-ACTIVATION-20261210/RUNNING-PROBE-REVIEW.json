@@ -1,0 +1,27 @@
+{
+  "blocking_findings": [],
+  "bytes": 7319,
+  "executed_test_count": 0,
+  "file": "Inspect-AMASI-267-Running.ps1",
+  "independent_reviewer": "review_winstat subagent",
+  "limits": [
+    "PowerShell/Windows execution not performed here.",
+    "File and process observations are not an atomic transaction.",
+    "No growth for30 seconds is inconclusive; process presence alone is not progress.",
+    "Archive size/rename alone does not prove remote acknowledgement or activation."
+  ],
+  "powershell_execution_available": false,
+  "production_changed": false,
+  "result": "SOURCE_REVIEW_ACCEPTED",
+  "review_scope": [
+    "Exact PS5.1 source semantics, local read-only paths, 2 MiB bounded state/result reads with delete sharing.",
+    "Exact encrypted partial patterns and private matching to prior-capture identifier.",
+    "Integer expected-size bounds; no source/profile/commandline/hash or customer data in normal output.",
+    "CIM exact owner filename count is visibility evidence only; unavailable command lines are counted.",
+    "Two point-in-time observations separated by30 seconds; no automatic stop/retry/activation.",
+    "File enumeration races handled and counted."
+  ],
+  "reviewed_at_utc": "2026-12-10T20:28:39.997714+00:00",
+  "schema": "amasi267_local_progress_probe_review_v1",
+  "sha256": "a3657d7efc56fffdd5ab22378179d49f0cba537fdec46d5166e3ad24370f4a58"
+}
