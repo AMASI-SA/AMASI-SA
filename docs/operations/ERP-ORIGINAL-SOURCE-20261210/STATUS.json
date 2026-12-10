@@ -1,0 +1,37 @@
+{
+  "schema": "mezan-erp-original-source-wip-v1",
+  "task": 2341,
+  "companion": "AMASI-SA/mezan-erp-core#426",
+  "branch": "codex/erp-original-order-source-20261210",
+  "base_commit": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "phase": "paused_for_monitoring_first",
+  "production_changed": false,
+  "server_hook_added": false,
+  "enabled": false,
+  "source_credentials_exported": false,
+  "owner_requirement": "Monitoring/review pages precede ERP posting; future bidirectional document, balance and report links",
+  "performance_proposal": "Mezan hosts a paginated UI; independent bridge/ERP host owns matching, staging queue, dispatch and heavy report computation",
+  "verification": {
+    "producer_tests": {
+      "passed": 56,
+      "skipped": 3,
+      "skip_reason": "no local dedicated Mongo test URI"
+    },
+    "hosted_acceptance": "not_run",
+    "vendor_equivalence": "verified by hashes"
+  },
+  "known_pending": [
+    "real Mongo nonce/rate acceptance and current-clock TTL fixture",
+    "full final cross-repository acceptance",
+    "default production crypto import coverage",
+    "ERP consumer slow-drip deadline and detached observation verification failures"
+  ],
+  "next_safe_action": "Implement the agreed monitoring page/read-model contract first. Preserve this unmounted source foundation; do not activate it.",
+  "release_guard": {
+    "lease_created": false,
+    "source_intent_frozen": false,
+    "published": false
+  },
+  "erp_wip_commit": "620d5f3d207003aa347bd633773615bdda69bd22",
+  "monitoring_contract": "https://github.com/AMASI-SA/mezan-erp-core/blob/620d5f3d207003aa347bd633773615bdda69bd22/docs/integration/MONITORING_GATEWAY_PRIORITY_20261210.md"
+}
