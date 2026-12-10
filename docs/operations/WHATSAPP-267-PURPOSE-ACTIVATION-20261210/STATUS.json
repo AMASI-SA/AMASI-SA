@@ -29,6 +29,7 @@
   },
   "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
   "actual_export_failure_file": "ACTUAL-RUBYOPT-267-EXPORT-FAILURE.json",
+  "actual_export_failure_readout": "ACTUAL-RUBYOPT-267-EXPORT-READOUT.json",
   "actual_local_failure_cause_proven": true,
   "actual_owner_diagnostic_passed": 14,
   "actual_owner_input_diagnostic": {
@@ -224,6 +225,17 @@
     "remote_baseline_commit": "ad80cdca4858939751e2a7e049334cf31321d68d",
     "windows_task_disable_reached": false
   },
+  "backup_transport_probe": {
+    "bytes": 22963,
+    "file": "Inspect-AMASI-267-Backup-Transport.py",
+    "live_ovh_verified": false,
+    "live_windows_verified": false,
+    "review": "BACKUP-TRANSPORT-PROBE-REVIEW.json",
+    "root_exit": 0,
+    "root_tests": 12,
+    "sample_limit_bytes": 1048576,
+    "sha256": "6bac77b426ab73b05e59732599c2abd4599ae60fab310142407175f81a451a68"
+  },
   "bot_source": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
   "browser_final_dialog_ready": true,
@@ -329,7 +341,7 @@
   "current_continuation_review": "CURRENT-CONTINUATION-REVIEW.json",
   "current_execution_outcome_basis": "Owner-returned exact final receipt; no direct root Windows/OVH execution.",
   "current_execution_outcome_unverified": false,
-  "current_exporter_inner_reason_observed": false,
+  "current_exporter_inner_reason_observed": true,
   "current_failure_cause_proven": false,
   "current_failure_reason_code": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
   "current_final_delivery_review": "WINSTAT-INDEPENDENT-REVIEW.json",
@@ -408,7 +420,7 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
-  "evidence_gap": "Actual final owner failure is known and activation did not start. Exporter inner failure, actual receipt timestamps and expected backup bytes still require the bounded local readout. Shared latest receipts are not owner-specific.",
+  "evidence_gap": "Known prior capture is verified and local export absent. Latest shared transport failure duration fits watchdog but received bytes/SSH exit/timer event were not retained. Current archive integrity/read latency, binary transport/EOF and true snapshot completion/latest status require this short read-only probe.",
   "export_failure_readout": {
     "bytes": 9361,
     "file": "Read-AMASI-267-Export-Failure.ps1",
@@ -485,6 +497,7 @@
     "signed_live_pairs_verified": false,
     "test_report": "WINSTAT-TESTS.json"
   },
+  "freshness_note": "Do not infer backup expiry from owner start. Controller needs actual snapshot completed_at age <=7200s and matching current latest + export acknowledgement; existing capture may have reused an older snapshot. Frozen Mezan proof endpoint remains2026-12-11T00:24:00.800126Z. No clocks or gates changed.",
   "generated_activation_delivery": true,
   "guard": {
     "active": false,
@@ -509,7 +522,10 @@
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
   "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
+  "latest_exporter_failure_code_observed": "ROUTINE_EXPORT_HASH_OR_TRANSPORT_FAILED",
+  "latest_exporter_failure_receipt_owner_attribution": "Timing supports association; shared latest receipts not owner-specific",
   "latest_owner_execution_report": {
+    "backup_capture_verified": true,
     "current_inner_failure_cause_known": false,
     "final_result": {
       "activation_outcome_unknown": false,
@@ -530,8 +546,11 @@
     },
     "final_result_received": true,
     "phase_inferred_from_frozen_source": "prior_offhost_export_requested",
+    "phase_observed": "prior_offhost_export_requested",
+    "prior_expected_bytes": 107220139,
     "provenance": "Owner-pasted console and final JSON receipt; no direct root Windows or OVH execution",
-    "state_file_readback_received": false,
+    "shared_latest_inner_error_observed": "ROUTINE_EXPORT_HASH_OR_TRANSPORT_FAILED",
+    "state_file_readback_received": true,
     "terminal_returned_to_prompt": true
   },
   "latest_owner_failure": {
@@ -572,7 +591,7 @@
   },
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Run only the exact hash-checked Read-AMASI-267-Export-Failure.ps1 on the same owner Windows machine and return its sanitized output. Review shared receipt timestamps and any inner error before preparing a separately reviewed continuation from the stopped frontier. Do not rerun the old owner/exporter, remove records, or infer timeout from elapsed time.",
+  "next_safe_action": "On the same owner Windows machine save and hash-check Inspect-AMASI-267-Backup-Transport.py (SHA256 6bac77b426ab73b05e59732599c2abd4599ae60fab310142407175f81a451a68), run python -X utf8 -B <file> --inspect-backup-transport once, and return sanitized output. This reads the exact captured host archive and samples 1 MiB to memory; it does not rerun the exporter/owner or acknowledge/capture/activate. Interpret current full-host-hash and bounded-transfer evidence, exact snapshot freshness and latest status before preparing any continuation.",
   "official_verifier_started_once": true,
   "original_rubyopt_delivery": {
     "activation_performed": false,
@@ -648,10 +667,10 @@
   "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
   "owner_retry_permitted": false,
   "pending": [
-    "Owner returns bounded export failure readout",
-    "Determine actual exporter cause and whether latest receipts are attributable",
-    "Review one-time continuation from this stopped frontier without overwriting/retrying it",
-    "Actual activation, final loaded real34/Meta/new off-host backup proof and handset verification"
+    "Actual bounded host hash and sample-transport observation",
+    "Evidence-based transport correction covering both prior and post-activation backups",
+    "Exact stopped-frontier recovery review; keep previous binding and journals immutable",
+    "Actual activation/final proof and handset verification"
   ],
   "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
   "platform_each_setting_added_not_live": false,
@@ -1131,11 +1150,13 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "OWNER_STOPPED_BEFORE_ACTIVATION_PRIOR_EXPORT_FAILURE_READOUT_READY",
+  "state": "ACTUAL_EXPORT_FAILURE_OBSERVED_READONLY_TRANSPORT_PROBE_READY",
+  "stopped_export_resume_plan": "STOPPED-EXPORT-RESUME-PLAN.md",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "transfer_watchdog_expiry_confirmed": false,
   "verification": {
     "exit_code": 0,
     "focused_tests": 44,
@@ -1147,7 +1168,7 @@
     "root_actual_delivery_byte_rebuild_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "7cfbec26c3535ae8303f7079fd9b83bb747c44b0",
+  "verified_remote_parent_sha": "197ef59c2b1514f77b68da8efb1ce56cb845728a",
   "windows_compatibility_repair": {
     "all_prior_hash_pins_and_attempt_names_unchanged": true,
     "cross_api_exception": "st_ctime_ns only",

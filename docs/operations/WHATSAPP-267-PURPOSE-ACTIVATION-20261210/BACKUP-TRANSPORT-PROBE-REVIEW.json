@@ -1,0 +1,47 @@
+{
+  "bytes": 22963,
+  "file": "Inspect-AMASI-267-Backup-Transport.py",
+  "independent_verification": {
+    "embedded_observer_fixture_checks": 4,
+    "exit_code": 0,
+    "fixture_checks": [
+      "Real temporary archive full hash/metadata accepted",
+      "Actual 1 MiB frame verified locally",
+      "One-byte sample mutation rejected",
+      "Archive mutation between inspection/sample rejected"
+    ],
+    "fixture_identity_note": "Only host identity/UID constraints simulated for temporary fixtures; no network or real host used",
+    "result": "No remaining blocking finding on exact final source/hash",
+    "reviewer": "review_winstat",
+    "seconds": 2.667,
+    "tests": 12
+  },
+  "limits": [
+    "One MiB success does not prove complete export or repair earlier failure",
+    "Explicit probe SSH arguments do not claim to reproduce frozen parent helper imported ssh_args exactly",
+    "No capture, exporter invocation, acknowledgement, decryption, activation or file writes",
+    "Original owner may not be retried; backup/publication/pair freshness remains enforced",
+    "Incomplete pipe cleanup is reported and cannot count as success"
+  ],
+  "local_wait_budget_seconds_each": 40,
+  "network_called_by_tests": false,
+  "original_owner_runtime_code_changed": false,
+  "os_process_start_hard_deadline_claimed": false,
+  "ovh_execution_performed_by_root": false,
+  "production_changed": false,
+  "read_only": true,
+  "remote_alarm_seconds_each": 25,
+  "root_verification": {
+    "command": "python -B -m unittest discover -s ops267 -p test_inspect267_backup_transport.py -v",
+    "exit_code": 0,
+    "log": "BACKUP-TRANSPORT-TEST-LOG.txt",
+    "seconds": 2.649,
+    "skips": 0,
+    "tests": 12
+  },
+  "sample_limit_bytes": 1048576,
+  "schema": "amasi267_backup_transport_probe_review_v1",
+  "sha256": "6bac77b426ab73b05e59732599c2abd4599ae60fab310142407175f81a451a68",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "windows_runtime_verified": false
+}
