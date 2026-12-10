@@ -45,4 +45,7 @@ release may activate.
   now been reported merged/accepted in the peer handoff; it is not substituted
   into #267's existing profile or receipts by this diagnostic work.
 
-This is a WIP design checkpoint. No new helper has been delivered or run yet.
+The companion is now implemented, reviewed and deterministically built. The
+new 27 focused tests pass. See `ENVIRONMENT-DIAGNOSTIC-TESTS.json` and the final
+status/build manifest for exact pins. Its actual Windows/OVH execution remains
+pending; no correction or activation has been performed by this work.

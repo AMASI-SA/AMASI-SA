@@ -4,6 +4,18 @@
   "actual_backup_capacity_evidence": "Owner-returned exact observer JSON; root has no direct OVH session",
   "actual_backup_capacity_receipt_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
   "actual_capacity_inventory_observed": true,
+  "actual_environment_rejection": {
+    "activation_performed": false,
+    "error_code": "environment_duplicate_or_invalid",
+    "exception_class": "HostRejected",
+    "failed_stage": "rails_environment",
+    "file": "ACTUAL-PREFLIGHT-267-ENVIRONMENT-REJECTION.json",
+    "origin": "Owner-pasted output of the exact reviewed preflight diagnostic",
+    "read_only": true,
+    "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+    "specific_category_known": false,
+    "successful_checks": 38
+  },
   "actual_owner_attempt": {
     "actual_failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
     "backup_capture_success_verified": false,
@@ -103,6 +115,13 @@
   "archive_builder_checkpoint": "3be880e76fc568d353ab110b8f7c67fd55d0ebc1",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_clock_observed_at_utc": "2026-12-10T13:11:37+00:00",
+  "environment_diagnostic_delivery": {
+    "bytes": 106299,
+    "name": "Inspect-AMASI-267-Environment.py",
+    "sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080"
+  },
+  "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
+  "environment_shape_observation_performed": false,
   "failure_boundary": "Owner actually completed paired archival and fresh prior capture/export; no #267 activation requested. Preflight failed with outer NO_SWITCH_STARTED; inner reason awaiting bounded record readback.",
   "fresh_revalidation_performed": true,
   "frozen_original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
@@ -127,6 +146,7 @@
     "Operations branch is archival evidence and must not become a deployment source"
   ],
   "last_progress_checkpoint": "49a46c79d9355cf62d77283899cfb6a7f4d12d67",
+  "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
   "live_observed_progress": [
     "AMASI267_ORIGINAL_ATTESTATION_AND_SOURCE_AUTHENTICATED",
     "AMASI267_READ_ONLY_ROUND_1_STARTED",
@@ -161,7 +181,7 @@
     "untracked_files_preserved": 1411
   },
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
+  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
   "owner_capability_reobserved": true,
@@ -642,7 +662,7 @@
   "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
   "source_checkpoint": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
-  "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
+  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

@@ -302,7 +302,13 @@
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "delivery_saved": true,
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+  "environment_diagnostic_delivery": {
+    "bytes": 106299,
+    "name": "Inspect-AMASI-267-Environment.py",
+    "sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080"
+  },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
+  "environment_shape_observation_performed": false,
   "guard": {
     "active": false,
     "actor": "mezan-267-purpose-20261210",
@@ -321,6 +327,7 @@
   "host_observation_performed": true,
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
+  "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
   "latest_owner_failure": {
     "activation_outcome_unknown": false,
     "activation_performed": false,
@@ -349,7 +356,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Complete and independently review the bounded value-free environment-shape companion, then collect one actual owner observation. Preserve all original records and completed retention/backup; no old activation or recovery retry.",
+  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -820,7 +827,7 @@
   },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "WIP_VALUE_FREE_ENVIRONMENT_DIAGNOSTIC",
+  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"

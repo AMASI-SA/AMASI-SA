@@ -12,24 +12,108 @@
     "specific_category_known": false,
     "successful_checks": 38
   },
+  "correction_performed": false,
+  "delivery_build": {
+    "activation_performed": false,
+    "changed_constants": [
+      "HOST_B64",
+      "HOST_SHA256",
+      "HOST_BYTES",
+      "REPORT_CONTRACT"
+    ],
+    "host_observation_performed": false,
+    "implemented_stages": 24,
+    "network_called": false,
+    "only_four_constants_changed": true,
+    "owner": {
+      "bytes": 106299,
+      "name": "Inspect-AMASI-267-Environment.py",
+      "sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080"
+    },
+    "private_inputs_included": false,
+    "publication_renewed": false,
+    "read_only": true,
+    "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+    "required_prior_delivery": {
+      "bytes": 145724,
+      "name": "Diagnose-AMASI-267-Preflight.py",
+      "sha256": "a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8"
+    },
+    "reviewed_inputs": {
+      "Inspect-AMASI-267-Environment.py": {
+        "bytes": 15512,
+        "sha256": "b5e32dfff7f7850c3dd422bdc3eda3b205c2156be88e906a35643f38dd27728c"
+      },
+      "inspect267_environment_host.py": {
+        "bytes": 47894,
+        "sha256": "d7e21d94b5b368a8c3d9b42e4e312c9f720f1be2fc4c848bdf2f46622191985d"
+      }
+    },
+    "schema": "amasi267_environment_diagnostic_build_v1",
+    "scope": "environment_shape_and_private_provenance_only",
+    "source_roundtrip_verified": true,
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "success_means_collection_not_activation_readiness": true
+  },
   "design": "ENVIRONMENT-DIAGNOSTIC-DESIGN.md",
-  "hosted_ci_state": "Remote checkpoint 7e767 has zero check runs; no hosted CI pass claimed.",
+  "environment_shape_observation_performed": false,
+  "hosted_ci_state": "No new hosted CI success claimed for this operations-only checkpoint.",
+  "implemented_stages": 24,
+  "later_gates": [
+    "Evidence-based reviewed correction after actual category/provenance is known",
+    "Newer Mezan compatibility/publication attestation",
+    "Reviewed continuation from preserved frontier",
+    "Actual activation, loaded real34/Meta, new off-host backup and handset proof"
+  ],
   "later_successor_handoff": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/271#issuecomment-7592588155",
   "ledger_update": {
     "issue": 1006,
     "posted": false,
     "reason": "Previously observed platform comment cap; use task status and existing owned coordinator comments."
   },
-  "next_safe_action": "Complete and independently review the bounded value-free environment-shape companion, then collect one actual owner observation. Preserve all original records and completed retention/backup; no old activation or recovery retry.",
+  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
   "original_frozen_sources_changed": false,
+  "pr_merge_state": "No release-source PR/merge; dedicated recoverable operations branch only.",
   "production_changed": false,
+  "readme": "README-ENVIRONMENT-DIAGNOSTIC.md",
+  "release_guard_state": "No release lease or production workspace changed.",
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_checkpoint_sha_record": "Exact resulting commit is recorded in the owned coordinator comments; no self-referential value in this file.",
+  "reviewed_sources": {
+    "Inspect-AMASI-267-Environment.py": {
+      "bytes": 15512,
+      "sha256": "b5e32dfff7f7850c3dd422bdc3eda3b205c2156be88e906a35643f38dd27728c"
+    },
+    "build_environment267_diagnostic.py": {
+      "bytes": 7669,
+      "sha256": "f67470bf6f68d7c5dc8349b2467b7f77c222885ac6d0cb1a8777c82e729fd5f4"
+    },
+    "inspect267_environment_host.py": {
+      "bytes": 47894,
+      "sha256": "d7e21d94b5b368a8c3d9b42e4e312c9f720f1be2fc4c848bdf2f46622191985d"
+    },
+    "test_inspect267_environment_host.py": {
+      "bytes": 16140,
+      "sha256": "5659451822e81648931f5afc905f2769a7c6f37bfb23f445684d8b8fdad83919"
+    },
+    "test_inspect267_environment_owner.py": {
+      "bytes": 14951,
+      "sha256": "62bc5e906730bb114e00740bf4206078783bda67511d80fd5ec061c272de39d4"
+    }
+  },
   "schema": "amasi267_environment_shape_coordination_v1",
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "WIP_VALUE_FREE_ENVIRONMENT_DIAGNOSTIC",
+  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
+  "subjects": [
+    "rails",
+    "sidekiq",
+    "old_image",
+    "new_image",
+    "active_env_file"
+  ],
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
-  "tests_state": "New companion not yet completed or verified; no new test success claimed.",
-  "verified_remote_base_sha": "7e767deb5d4395dccaa35fa3f4e8370c43e1e33a"
+  "test_report": "ENVIRONMENT-DIAGNOSTIC-TESTS.json",
+  "tests_state": "27 focused offline tests passed, owner13 and host14; both exit0. Independent final source/delivery and byte-identical rebuild review passed.",
+  "verified_remote_base_sha": "730b01a21d0bc562352310e65101d2cb313a80f8"
 }

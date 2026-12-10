@@ -68,13 +68,20 @@
     "source_roundtrip_verified": true,
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
   },
+  "environment_diagnostic_delivery": {
+    "bytes": 106299,
+    "name": "Inspect-AMASI-267-Environment.py",
+    "sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080"
+  },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
+  "environment_shape_observation_performed": false,
   "exact_failed_stage": "preflight",
   "exact_inner_reason": "environment_duplicate_or_invalid",
   "frozen_activation_or_pairing_source_changed": false,
   "generic_original_saved_preflight_reason": "STAGE_REJECTED_REVIEW_PRIVATE_STATE",
   "host_observation_performed": true,
   "implemented_checks": 48,
+  "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
   "ledger_update": {
     "fallback": "Task status and existing owned CSA265/Mezan2335 comments",
     "issue": 1006,
@@ -82,7 +89,7 @@
     "reason": "Previously observed >2500-comment platform cap"
   },
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Complete and independently review the bounded value-free environment-shape companion, then collect one actual owner observation. Preserve all original records and completed retention/backup; no old activation or recovery retry.",
+  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
   "omitted_checks": [
     "isolated_image_schema_scan_creates_and_removes_containers",
     "meta_rehearsal_creates_and_removes_containers",
@@ -141,7 +148,7 @@
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
   "specific_environment_rejection_category_known": false,
   "specific_original_failing_substep_known": true,
-  "state": "WIP_VALUE_FREE_ENVIRONMENT_DIAGNOSTIC",
+  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "verification": {

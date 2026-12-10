@@ -1,0 +1,41 @@
+{
+  "schema": "amasi267_environment_shape_test_report_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "tests_passed": 27,
+  "exit_code": 0,
+  "suites": [
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_inspect267_environment_owner.py' -v",
+      "tests": 13,
+      "chunk_id": "ceed11",
+      "wall_time_seconds": 0.287747863,
+      "exit_code": 0,
+      "original_token_count": 580,
+      "output": "test_changed_or_linked_dependency_refused_before_loading (test_inspect267_environment_owner.Admission.test_changed_or_linked_dependency_refused_before_loading) ... ok\ntest_exact_downloaded_dependency_import_has_no_entrypoint_execution (test_inspect267_environment_owner.Admission.test_exact_downloaded_dependency_import_has_no_entrypoint_execution) ... ok\ntest_existing_readonly_admission_is_reused_without_old_entrypoints (test_inspect267_environment_owner.Admission.test_existing_readonly_admission_is_reused_without_old_entrypoints) ... ok\ntest_failed_prior_admission_does_not_start_transport (test_inspect267_environment_owner.Admission.test_failed_prior_admission_does_not_start_transport) ... ok\ntest_host_binding_and_contract_cannot_change_silently (test_inspect267_environment_owner.Admission.test_host_binding_and_contract_cannot_change_silently) ... ok\ntest_unbuilt_template_stops_before_dependency_read (test_inspect267_environment_owner.Admission.test_unbuilt_template_stops_before_dependency_read) ... ok\ntest_actual_host_shape_and_provenance_contract_roundtrip (test_inspect267_environment_owner.Reports.test_actual_host_shape_and_provenance_contract_roundtrip) ... ok\ntest_arbitrary_values_names_hashes_and_unsafe_claims_are_rejected (test_inspect267_environment_owner.Reports.test_arbitrary_values_names_hashes_and_unsafe_claims_are_rejected) ... ok\ntest_collection_can_succeed_while_original_parser_rejects (test_inspect267_environment_owner.Reports.test_collection_can_succeed_while_original_parser_rejects) ... ok\ntest_dependency_change_after_transport_is_not_reported_as_success (test_inspect267_environment_owner.Reports.test_dependency_change_after_transport_is_not_reported_as_success) ... ok\ntest_failed_collection_keeps_only_fixed_error_metadata (test_inspect267_environment_owner.Reports.test_failed_collection_keeps_only_fixed_error_metadata) ... ok\ntest_main_returns_zero_for_valid_collected_problem_report (test_inspect267_environment_owner.Reports.test_main_returns_zero_for_valid_collected_problem_report) ... ok\ntest_single_transport_preserves_dependency_and_private_records (test_inspect267_environment_owner.Reports.test_single_transport_preserves_dependency_and_private_records) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.036s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_inspect267_environment_host.py' -v",
+      "tests": 14,
+      "chunk_id": "41a52c",
+      "wall_time_seconds": 0.664359789,
+      "exit_code": 0,
+      "original_token_count": 687,
+      "output": "test_all_malformed_and_duplicate_categories_match_frozen_parser (test_inspect267_environment_host.EnvironmentInspectionTests.test_all_malformed_and_duplicate_categories_match_frozen_parser) ... ok\ntest_complete_observation_can_collect_rejected_environments_without_mutation (test_inspect267_environment_host.EnvironmentInspectionTests.test_complete_observation_can_collect_rejected_environments_without_mutation) ... ok\ntest_current_file_and_frontier_drift_are_rejected (test_inspect267_environment_host.EnvironmentInspectionTests.test_current_file_and_frontier_drift_are_rejected) ... ok\ntest_exact_dependencies_cannot_be_substituted (test_inspect267_environment_host.EnvironmentInspectionTests.test_exact_dependencies_cannot_be_substituted) ... ok\ntest_existing_guard_blocks_accidental_write_inside_invoked_helper (test_inspect267_environment_host.EnvironmentInspectionTests.test_existing_guard_blocks_accidental_write_inside_invoked_helper) ... ok\ntest_first_equal_duplicate_does_not_hide_later_conflict (test_inspect267_environment_host.EnvironmentInspectionTests.test_first_equal_duplicate_does_not_hide_later_conflict) ... ok\ntest_late_deadline_never_reports_collection_success (test_inspect267_environment_host.EnvironmentInspectionTests.test_late_deadline_never_reports_collection_success) ... ok\ntest_main_emits_one_json_on_dependency_failure (test_inspect267_environment_host.EnvironmentInspectionTests.test_main_emits_one_json_on_dependency_failure) ... ok\ntest_oversize_and_nonlist_inputs_are_bounded_without_scanning (test_inspect267_environment_host.EnvironmentInspectionTests.test_oversize_and_nonlist_inputs_are_bounded_without_scanning) ... ok\ntest_private_parser_exception_is_not_returned_as_message (test_inspect267_environment_host.EnvironmentInspectionTests.test_private_parser_exception_is_not_returned_as_message) ... ok\ntest_provenance_never_returns_unknown_keys_values_or_value_hashes (test_inspect267_environment_host.EnvironmentInspectionTests.test_provenance_never_returns_unknown_keys_values_or_value_hashes) ... ok\ntest_role_or_image_profile_drift_fails_collection_with_sanitized_reason (test_inspect267_environment_host.EnvironmentInspectionTests.test_role_or_image_profile_drift_fails_collection_with_sanitized_reason) ... ok\ntest_rubyopt_construction_is_compared_without_selecting_precedence (test_inspect267_environment_host.EnvironmentInspectionTests.test_rubyopt_construction_is_compared_without_selecting_precedence) ... ok\ntest_seeded_parser_differential_and_first_rejection_index (test_inspect267_environment_host.EnvironmentInspectionTests.test_seeded_parser_differential_and_first_rejection_index) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.585s\n\nOK\n"
+    }
+  ],
+  "build": {
+    "command": "python -B ops267/build_environment267_diagnostic.py --output delivery-environment --preflight-delivery delivery-preflight/Diagnose-AMASI-267-Preflight.py",
+    "exit_code": 0,
+    "only_four_constants_changed": true,
+    "decoded_source_roundtrip": true
+  },
+  "independent_review": "Accepted final frozen sources and generated delivery. Exact byte/AST reversal, actual AST report contract, authenticated dependencies and stopped-record pins, manifest records and fresh-directory byte-identical owner/manifest rebuild verified.",
+  "limitations": [
+    "Offline fixtures and synthetic host/transport observations, not an actual environment-shape result from OVH.",
+    "The prior actual owner diagnostic establishes the parser rejection, but neither its duplicate/invalid-name category nor a corrective action is yet proved.",
+    "Successful collection is not full preflight acceptance or activation readiness."
+  ],
+  "activation_performed": false,
+  "live_environment_shape_observation_performed": false,
+  "production_changed": false
+}
