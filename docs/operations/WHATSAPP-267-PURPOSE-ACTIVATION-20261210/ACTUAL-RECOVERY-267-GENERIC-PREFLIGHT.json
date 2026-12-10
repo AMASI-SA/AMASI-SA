@@ -1,0 +1,26 @@
+{
+  "schema": "amasi267_bounded_preflight_readback_observation_v1",
+  "evidence_source": "Owner-pasted output of Read-AMASI-267-Recovery-Preflight.ps1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "readback": {
+    "phase": "preflight_requested",
+    "stage": "preflight",
+    "ok": false,
+    "reason_code": "NO_SWITCH_STARTED",
+    "failure_reason_code": "STAGE_REJECTED_REVIEW_PRIVATE_STATE",
+    "safe_to_resume_old_task": true,
+    "activation_requested": false,
+    "activation_performed": false,
+    "partial_state_retained": false,
+    "retention_completed": true,
+    "record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3"
+  },
+  "actual_inner_failure_reason_observed": true,
+  "specific_failing_substep_known": false,
+  "generic_reason_meaning": "The original host controller sanitizes non-uppercase fixed codes and ordinary exception messages to this generic code; exact substep and exception type are not retained in this public receipt.",
+  "recovery_record_unchanged_during_readback": true,
+  "next_safe_action": "Prepare a separately reviewed bounded current-state diagnostic that authenticates the frozen program and reports safe substep/error metadata without running the mutating full preflight or activation.",
+  "activation_retry_permitted": false,
+  "retention_reexecution_permitted": false,
+  "runtime_activation_performed": false
+}

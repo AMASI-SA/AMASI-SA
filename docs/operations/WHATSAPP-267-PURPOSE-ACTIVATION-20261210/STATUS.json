@@ -25,6 +25,7 @@
     },
     "tracked_clean": true
   },
+  "actual_preflight_readback_file": "ACTUAL-RECOVERY-267-GENERIC-PREFLIGHT.json",
   "actual_private_inspection": {
     "activation_performed": false,
     "baseline_env_verified": true,
@@ -286,7 +287,7 @@
     "signed_pair_sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"
   },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
-  "current_checkpoint_base_sha": "7ffdbe263c875a1da1e6c8c8d5a69fd3504b35c1",
+  "current_checkpoint_base_sha": "f20d553b2867c59bfda8a8ec315b9fe1443a489c",
   "delivery_saved": true,
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "guard": {
@@ -332,12 +333,12 @@
   },
   "live_pair_verified": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
-  "next_safe_action": "Run the read-only Read-AMASI-267-Recovery-Preflight.ps1 projection on the same owner Windows user, return the bounded JSON including preflight.failure_reason_code and the recovery record hash. Preserve the completed archival, new prior backup/export, private records, original task and same pair journal. Do not rerun any prior launcher or activation/recovery.",
+  "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
   "pending": [
-    "Bounded preflight inner-failure readback and exact failed recovery record hash",
+    "Reviewed current-state diagnostic to localize generic preflight exception without rerunning mutating preflight",
     "Specific reviewed correction and one-time admission from the new stopped frontier",
     "Actual signed live pairing and #267 activation",
     "Original final loaded real34/Meta and new off-host backup proof",
@@ -565,7 +566,7 @@
     "actual_observation_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
     "actual_observed_at_utc": "2026-12-10T15:10:38.875386+00:00",
     "actual_owner_recovery_observation": {
-      "actual_inner_failure_reason_code": null,
+      "actual_inner_failure_reason_code": "STAGE_REJECTED_REVIEW_PRIVATE_STATE",
       "archived_group_count_observed": false,
       "console_markers": [
         "AMASI267_RECOVERY_PREPARED_FRONTIER_READING",
@@ -587,8 +588,9 @@
       "fresh_prior_capture_pass_observed": true,
       "new_recovery_automatic_retry_permitted": false,
       "prior_offhost_verification_pass_observed": true,
-      "private_record_hash_observed": false,
-      "private_record_readback_pending": true,
+      "private_record_hash_observed": true,
+      "private_record_readback_pending": false,
+      "private_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
       "receipt": {
         "activation_outcome_unknown": false,
         "activation_performed": false,
@@ -610,6 +612,33 @@
       "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
     },
     "actual_owner_recovery_receipt_file": "ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json",
+    "actual_preflight_readback": {
+      "activation_retry_permitted": false,
+      "actual_inner_failure_reason_observed": true,
+      "evidence_source": "Owner-pasted output of Read-AMASI-267-Recovery-Preflight.ps1",
+      "generic_reason_meaning": "The original host controller sanitizes non-uppercase fixed codes and ordinary exception messages to this generic code; exact substep and exception type are not retained in this public receipt.",
+      "next_safe_action": "Prepare a separately reviewed bounded current-state diagnostic that authenticates the frozen program and reports safe substep/error metadata without running the mutating full preflight or activation.",
+      "readback": {
+        "activation_performed": false,
+        "activation_requested": false,
+        "failure_reason_code": "STAGE_REJECTED_REVIEW_PRIVATE_STATE",
+        "ok": false,
+        "partial_state_retained": false,
+        "phase": "preflight_requested",
+        "reason_code": "NO_SWITCH_STARTED",
+        "record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+        "retention_completed": true,
+        "safe_to_resume_old_task": true,
+        "stage": "preflight"
+      },
+      "recovery_record_unchanged_during_readback": true,
+      "retention_reexecution_permitted": false,
+      "runtime_activation_performed": false,
+      "schema": "amasi267_bounded_preflight_readback_observation_v1",
+      "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+      "specific_failing_substep_known": false
+    },
+    "actual_preflight_readback_file": "ACTUAL-RECOVERY-267-GENERIC-PREFLIGHT.json",
     "checkpoint_sha_record": "Exact resulting commit is recorded in existing CSA265/Mezan2335 coordinator comments; no self-referential tracked SHA.",
     "ci_state": "Focused offline verification completed; no GitHub Actions or production gate claim for these owner tools.",
     "delivery_build": {
@@ -663,7 +692,7 @@
     "live_ovh_execution_by_root": false,
     "live_windows_execution_by_root": false,
     "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
-    "next_safe_action": "Run the read-only Read-AMASI-267-Recovery-Preflight.ps1 projection on the same owner Windows user, return the bounded JSON including preflight.failure_reason_code and the recovery record hash. Preserve the completed archival, new prior backup/export, private records, original task and same pair journal. Do not rerun any prior launcher or activation/recovery.",
+    "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
     "original_task_restored": true,
     "owner_readout": {
       "bytes": 2186,
@@ -674,7 +703,7 @@
       "source_review": "Root and independent original-owner agent accepted exact field/schema projection; no live PowerShell execution claim."
     },
     "pending": [
-      "Bounded preflight inner-failure readback and exact failed recovery record hash",
+      "Reviewed current-state diagnostic to localize generic preflight exception without rerunning mutating preflight",
       "Specific reviewed correction and one-time admission from the new stopped frontier",
       "Actual signed live pairing and #267 activation",
       "Original final loaded real34/Meta and new off-host backup proof",
@@ -732,7 +761,7 @@
     },
     "schema": "amasi267_retention_recovery_coordination_v1",
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-    "state": "ACTUAL_RETENTION_AND_PRIOR_EXPORT_COMPLETE_PREFLIGHT_READBACK_PENDING",
+    "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
     "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
     "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
     "unrelated_preserved": [
@@ -752,7 +781,7 @@
       "report_file": "RETENTION-RECOVERY-TESTS.json",
       "tests_passed": 36
     },
-    "verified_remote_base_sha": "7ffdbe263c875a1da1e6c8c8d5a69fd3504b35c1"
+    "verified_remote_base_sha": "f20d553b2867c59bfda8a8ec315b9fe1443a489c"
   },
   "retention_recovery_status_file": "RETENTION-RECOVERY-STATUS.json",
   "review_archive": {
@@ -765,7 +794,7 @@
   },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "ACTUAL_RETENTION_AND_PRIOR_EXPORT_COMPLETE_PREFLIGHT_READBACK_PENDING",
+  "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
