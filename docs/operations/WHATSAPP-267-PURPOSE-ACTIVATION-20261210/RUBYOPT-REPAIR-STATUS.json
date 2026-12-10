@@ -7,6 +7,7 @@
   "actual_result_validation": "ACTUAL-RUBYOPT-267-VALIDATION.json",
   "actual_stability_passed": true,
   "actual_stages_passed": 24,
+  "continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "delivery": {
     "directory": "delivery-rubyopt",
     "files": {
@@ -56,7 +57,7 @@
     "source_contract_compatible": true,
     "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358"
   },
-  "next_safe_action": "Preserve successful rubyopt preparation records and exact newprofile1ec537. Authenticate owner begin/result plus host transition/complete lineage and reconcile actual #2340 official publication/capability evidence. Build a separately reviewed one-shot continuation using newprogram/newTOOLS and a newpair journal. Activation must rerun unchanged fullpreflight and require mountedpairs plus new offhostbackup ACK before finalize. Do not rerun successful prepare or old launchers.",
+  "next_safe_action": "Recover actual #2340 evidence from its existing publisher; review and bind a new pairing contract/module, generate and verify one concrete continuation delivery. Do not rerun successful prepare or stopped launchers. If historical output is lost, record that fact and review a truthful current-attestation contract before proceeding.",
   "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
   "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
   "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
@@ -105,7 +106,7 @@
   },
   "verified_remote_base_sha": "cf7d1a742cfa14aca3964834e193a7f9f9c422b4",
   "windows_owner_template": {
-    "delivery_state": "Exact generated delivery ready; owner execution pending.",
+    "delivery_state": "Actual owner preparation/full-preflight pass; successful delivery remains frozen.",
     "file": "prepare267_rubyopt_owner_template.py",
     "independent_review": "Accepted, including success/failure reason equivalence and bounded interrupted transport.",
     "sha256": "49c66395389ca115bf01dc6decbd0197920b430d892419046c071775f7ffcfca",

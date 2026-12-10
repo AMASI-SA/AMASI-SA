@@ -1,5 +1,5 @@
 {
-  "activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
+  "activation_freshness_ends_at_utc": null,
   "activation_performed": false,
   "actual_adapter": {
     "ended_at_unix": 1796863254,
@@ -303,6 +303,8 @@
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_mezan_pairing_gate": {
+    "current_activation_delivery_ready": false,
+    "evidence_review": "MEZAN-2340-CURRENT-EVIDENCE-REVIEW.md",
     "new_publication_proof_and_purpose_capability_pending": true,
     "old_publication_freshness_window_not_authority_for_new_deployment": true,
     "request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127"
@@ -346,6 +348,7 @@
     "verified_at": "2026-12-10T01:16:34.961114+00:00",
     "verify_exit": 0
   },
+  "historical_activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
   "historical_delivery_superseded_by_expiry": true,
   "host_observation_performed": true,
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
@@ -379,7 +382,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Preserve successful rubyopt preparation records and exact newprofile1ec537. Authenticate owner begin/result plus host transition/complete lineage and reconcile actual #2340 official publication/capability evidence. Build a separately reviewed one-shot continuation using newprogram/newTOOLS and a newpair journal. Activation must rerun unchanged fullpreflight and require mountedpairs plus new offhostbackup ACK before finalize. Do not rerun successful prepare or old launchers.",
+  "next_safe_action": "Recover actual #2340 evidence from its existing publisher; review and bind a new pairing contract/module, generate and verify one concrete continuation delivery. Do not rerun successful prepare or stopped launchers. If historical output is lost, record that fact and review a truthful current-attestation contract before proceeding.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -850,9 +853,10 @@
   },
   "root_cause": "Both old app containers contain exactly two identical reviewed RUBYOPT entries from the env-file plus explicit override; all other environment keys are valid and unique.",
   "root_tests_exit": 0,
+  "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "WIP_REVIEWED_RUBYOPT_COMPATIBILITY_REPAIR",
+  "state": "ACTUAL_PREPARE_PREFLIGHT_PASS_CONTINUATION_WIP_UNBOUND",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"

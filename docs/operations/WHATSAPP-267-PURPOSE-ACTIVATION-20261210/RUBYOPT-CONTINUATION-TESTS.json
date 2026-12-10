@@ -1,0 +1,56 @@
+{
+  "activation_performed": false,
+  "author_host_tests": 11,
+  "author_owner_tests": 17,
+  "contract_bound": false,
+  "evidence_scope": "Local synthetic admission/ordering/interruptions, exact frozen source review; no current Mezan proof, generated activation package, Windows/OVH execution, or handset acceptance.",
+  "files": {
+    "Continue-AMASI-267-Rubyopt.py": {
+      "bytes": 44422,
+      "sha256": "4a6be0060a8f962c4d45e272fb0a4a14f23a0bca1c0ffed6178c6f525a0c6131"
+    },
+    "MEZAN-2340-CURRENT-EVIDENCE-REVIEW.md": {
+      "bytes": 11077,
+      "sha256": "8ef436eb7d63a9f648129a7ec1202d0d834266dc8d8a624f904ab20ede8dd1b6"
+    },
+    "README-RUBYOPT-CONTINUATION-WIP.md": {
+      "bytes": 5028,
+      "sha256": "d6a2f1b75fdafbc8fd70775006902ecab38067bcb4ab6f4b4ef6b9ffe3bfa221"
+    },
+    "resume267_rubyopt_host.py": {
+      "bytes": 31052,
+      "sha256": "d25d270fdee98d0b402dc66c2577f3cad5e9006873b4f2f3051f0ede052f7283"
+    },
+    "test_continue267_rubyopt_owner.py": {
+      "bytes": 24406,
+      "sha256": "ea56fc994f74f9dd4e766616ec06b7c3eeae63d2cbffa5142408e3e50e86926f"
+    },
+    "test_resume267_rubyopt_host.py": {
+      "bytes": 22682,
+      "sha256": "eaaf1f6eb79e71142f44bc4e8dc4969b33fb522469fb982853269ce232fd4dea"
+    }
+  },
+  "frozen_prior_inputs_checked": 5,
+  "frozen_prior_inputs_unchanged": true,
+  "independent_host_review": "Ten tests plus source review accepted as unbound WIP; root subsequently ran all final eleven.",
+  "production_changed": false,
+  "provider_called": false,
+  "root_owner_review": "Fixed and regression-tested finalize gate mismatch and premature complete reporting; full final17 passed independently.",
+  "root_runner": {
+    "cwd": "/workspace/scratch/b328692a5686",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "interpreter": "python -B",
+    "python_steps": [
+      "sys.path.insert(0, 'ops267')",
+      "suite = unittest.defaultTestLoader.loadTestsFromNames(['test_continue267_rubyopt_owner', 'test_resume267_rubyopt_host'])",
+      "unittest.TextTestRunner(verbosity=2).run(suite)"
+    ],
+    "seconds": 0.846,
+    "skipped": 0,
+    "tests": 28
+  },
+  "schema": "amasi267_rubyopt_continuation_wip_tests_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}
