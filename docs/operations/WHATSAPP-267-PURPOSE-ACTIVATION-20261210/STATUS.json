@@ -28,7 +28,9 @@
     "successful_checks": 38
   },
   "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
+  "actual_local_failure_cause_proven": false,
   "actual_owner_diagnostic_passed": 14,
+  "actual_owner_input_failure": "ACTUAL-RUBYOPT-267-OWNER-INPUT-FAILURE.json",
   "actual_owner_recovery_observation_file": "ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json",
   "actual_preflight": {
     "env_baseline_matches": true,
@@ -344,7 +346,7 @@
   },
   "current_mezan_pairing_gate": {
     "actual_current_proof": "delivery-rubyopt-current/mezan2340-publication-proof.json",
-    "current_activation_delivery_ready": true,
+    "current_activation_delivery_ready": false,
     "current_evidence_file": "ACTUAL-MEZAN-2340-CURRENT-OBSERVATION.json",
     "new_publication_proof_and_purpose_capability_pending": false,
     "old_publication_freshness_window_not_authority_for_new_deployment": true,
@@ -381,7 +383,7 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
-  "evidence_gap": "Current complete three-round observation and later authenticated capability are now preserved and bound. Historical publisher stdout/stderr remain absent. Actual signed OVH pairing, activation, loaded bank readback and handset acceptance are still pending owner execution.",
+  "evidence_gap": "User returned an admission-only OWNER_INPUT_CHANGED receipt. Source review narrows it to the new local reader metadata/length comparison. Possible Windows cross-stat ctime mismatch requires actual local-only observation; no bytes-changed claim or retry is authorized by this receipt.",
   "final_rubyopt_delivery": {
     "activation_performed": false,
     "directory": "delivery-rubyopt-current",
@@ -429,6 +431,7 @@
       "bytes": 1175819,
       "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
     },
+    "owner_execution_paused_after_admission_failure": true,
     "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
     "powershell_command": "Start-AMASI-267-Rubyopt-Continuation.ps1",
     "review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
@@ -485,11 +488,12 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "On the same owner Windows device/account, download the final Continue-AMASI-267-Rubyopt.py beside the six existing original Downloads inputs and run the exact hash-checked Start-AMASI-267-Rubyopt-Continuation.ps1 command once, with --continue-reviewed-rubyopt-release. It validates existing prepared state and all runtime gates. Send the complete result before any retry. Do not rerun old launchers or preparation.",
+  "next_safe_action": "Run the reviewed local-only fixed-input metadata diagnostic; do not retry activation or edit/delete prior records.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
-  "owner_execution_ready": true,
+  "owner_execution_ready": false,
   "owner_final_click_observed": true,
+  "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
   "pending": [
     "Actual bounded current-state diagnostic output",
     "Evidence-based repair or additional observation if all performed checks pass",
@@ -960,7 +964,7 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "CURRENT_OBSERVATION_PASS_FINAL_DELIVERY_READY_OWNER_EXECUTION_PENDING",
+  "state": "OWNER_LOCAL_ADMISSION_STOPPED_INPUT_IDENTITY_DIAGNOSTIC_PENDING",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
@@ -979,5 +983,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "cda25a3a87eeb2ae89c063e8cbc92f76c712c6db"
+  "verified_remote_parent_sha": "6cb64f9142685bfa5f9c446db273a9bbd6705056"
 }

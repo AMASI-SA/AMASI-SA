@@ -3,7 +3,9 @@
   "activation_performed": false,
   "active_whatsapp_runtime_changed": false,
   "actual_current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
+  "actual_local_failure_cause_proven": false,
   "actual_mezan_publisher_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7590620977",
+  "actual_owner_input_failure": "ACTUAL-RUBYOPT-267-OWNER-INPUT-FAILURE.json",
   "actual_preparation_result": "ACTUAL-RUBYOPT-267-PREPARE-PASS.json",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
   "changes": [
@@ -58,7 +60,7 @@
   "current_observer_sha256": "fc5dcc8d608532e681966fb5fe7222d887b8a108a2d1d9a2597361d719348193",
   "current_observer_source": "observe2340_mezan_current.py",
   "current_observer_state": "COMPLETE_PASS",
-  "evidence_gap": "Current complete three-round observation and later authenticated capability are now preserved and bound. Historical publisher stdout/stderr remain absent. Actual signed OVH pairing, activation, loaded bank readback and handset acceptance are still pending owner execution.",
+  "evidence_gap": "User returned an admission-only OWNER_INPUT_CHANGED receipt. Source review narrows it to the new local reader metadata/length comparison. Possible Windows cross-stat ctime mismatch requires actual local-only observation; no bytes-changed claim or retry is authorized by this receipt.",
   "evidence_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127",
   "final_rubyopt_delivery": {
     "activation_performed": false,
@@ -107,6 +109,7 @@
       "bytes": 1175819,
       "sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e"
     },
+    "owner_execution_paused_after_admission_failure": true,
     "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
     "powershell_command": "Start-AMASI-267-Rubyopt-Continuation.ps1",
     "review": "REVIEW-RUBYOPT-CURRENT-DELIVERY-20261210.json",
@@ -116,9 +119,10 @@
   "handset_verified": false,
   "inactive_preparation_already_completed_by_owner": true,
   "ledger_fallback": "Issue1006 has reached comment capacity; update owned CSA265/271 and Mezan2335/2340 comments with exact checkpoint.",
-  "next_safe_action": "On the same owner Windows device/account, download the final Continue-AMASI-267-Rubyopt.py beside the six existing original Downloads inputs and run the exact hash-checked Start-AMASI-267-Rubyopt-Continuation.ps1 command once, with --continue-reviewed-rubyopt-release. It validates existing prepared state and all runtime gates. Send the complete result before any retry. Do not rerun old launchers or preparation.",
+  "next_safe_action": "Run the reviewed local-only fixed-input metadata diagnostic; do not retry activation or edit/delete prior records.",
   "outer_execution_exception_preserves_unknown": true,
-  "owner_execution_ready": true,
+  "owner_execution_ready": false,
+  "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
   "pr_ci_merge": "Operations WIP checkpoint only; no new release-source PR, hosted CI or merge claimed.",
   "preserved": [
     "Original source/image/receipt and frozen helpers",
@@ -132,7 +136,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact full resulting SHA and tree are recorded in the owned GitHub coordination comments.",
   "schema": "amasi267_rubyopt_continuation_status_v1",
-  "state": "CURRENT_OBSERVATION_PASS_FINAL_DELIVERY_READY_OWNER_EXECUTION_PENDING",
+  "state": "OWNER_LOCAL_ADMISSION_STOPPED_INPUT_IDENTITY_DIAGNOSTIC_PENDING",
   "successor_pair_module_bound": true,
   "successor_pair_module_built": true,
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
@@ -150,5 +154,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "cda25a3a87eeb2ae89c063e8cbc92f76c712c6db"
+  "verified_remote_parent_sha": "6cb64f9142685bfa5f9c446db273a9bbd6705056"
 }

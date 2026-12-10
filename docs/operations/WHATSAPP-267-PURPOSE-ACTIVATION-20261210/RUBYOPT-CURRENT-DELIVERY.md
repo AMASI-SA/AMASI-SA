@@ -1,5 +1,9 @@
 # CSA267: current evidence and reviewed activation continuation
 
+## Owner execution update: local admission stopped
+
+The owner returned the exact short admission receipt `OWNER_INPUT_CHANGED` with activation requested/performed/unknown all false. The frozen delivery below remains unchanged as evidence, but execution is paused. Do not retry it, remove an attempt, or modify prior records. The next step is the fixed-input local-only metadata diagnostic. A cross-API Windows change-time mismatch is a hypothesis, not yet an observed cause on this device. See `ACTUAL-RUBYOPT-267-OWNER-INPUT-FAILURE.json` and current STATUS.json.
+
 Task: `WHATSAPP-267-PURPOSE-ACTIVATION-20261210`.
 Repository: `AMASI-SA/AMASI-SA`.
 Task branch: `codex/whatsapp-267-purpose-activation-20261210`.

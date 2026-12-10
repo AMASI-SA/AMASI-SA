@@ -1,0 +1,25 @@
+{
+  "activation_attempt_path_observed": false,
+  "execution_time_supplied": false,
+  "local_file_contents_observed": false,
+  "next_safe_action": "Run the reviewed local-only fixed-input metadata diagnostic; do not retry activation or edit/delete prior records.",
+  "no_host_action_from_this_invocation": true,
+  "original_delivery_preserved": true,
+  "owner_bytes": 1175819,
+  "owner_file": "delivery-rubyopt-current/Continue-AMASI-267-Rubyopt.py",
+  "owner_sha256": "f1bfa89676215686d41446ff8392374d838713c041f498dbca520bd10397f37e",
+  "production_changed_by_this_invocation": false,
+  "receipt": {
+    "activation_outcome_unknown": false,
+    "activation_performed": false,
+    "activation_requested": false,
+    "ok": false,
+    "reason_code": "OWNER_INPUT_CHANGED",
+    "retry_permitted": false,
+    "schema": "amasi267_rubyopt_activation_owner_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "schema": "amasi267_actual_rubyopt_admission_failure_v1",
+  "source": "Owner-pasted console output from the exact hash-checked delivered continuation command",
+  "source_review": "Short admission-only receipt shape and exact reason identify the new owner read_plain identity/length check before execute(). The cause and specific file are not yet observed."
+}
