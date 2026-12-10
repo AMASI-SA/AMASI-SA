@@ -353,6 +353,7 @@
   },
   "current_mezan_proof_recovered": true,
   "current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
+  "current_observation_review": "CURRENT-DELIVERY-OBSERVATION-REVIEW.json",
   "current_observer_complete": true,
   "current_observer_state": "COMPLETE_PASS",
   "current_rubyopt_preparation": {
@@ -978,5 +979,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "95d9a4a5bac3dbeff725a03a1e7071b1141086f7"
+  "verified_remote_parent_sha": "cda25a3a87eeb2ae89c063e8cbc92f76c712c6db"
 }

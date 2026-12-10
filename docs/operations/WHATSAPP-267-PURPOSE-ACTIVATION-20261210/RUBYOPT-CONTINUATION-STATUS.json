@@ -52,6 +52,7 @@
     "state": "CURRENT_OBSERVATION_PASS_FINAL_DELIVERY_READY_OWNER_EXECUTION_PENDING"
   },
   "current_mezan_proof_recovered": true,
+  "current_observation_review": "CURRENT-DELIVERY-OBSERVATION-REVIEW.json",
   "current_observer_complete": true,
   "current_observer_review": "CURRENT-CONTINUATION-REVIEW.json",
   "current_observer_sha256": "fc5dcc8d608532e681966fb5fe7222d887b8a108a2d1d9a2597361d719348193",
@@ -149,5 +150,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "95d9a4a5bac3dbeff725a03a1e7071b1141086f7"
+  "verified_remote_parent_sha": "cda25a3a87eeb2ae89c063e8cbc92f76c712c6db"
 }
