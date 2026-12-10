@@ -138,3 +138,28 @@ acceptance. The resulting operations commit and test results are recorded in
 `STATUS.json` and the existing owned CSA #265/#271 handoffs. Mezan issue #1006
 has reached its 2500-comment capacity; these records are the documented
 continuation fallback.
+
+## Latest publication and predecessor observations
+
+The secure browser sign-in request was aborted by the user. No authenticated
+result or workflow dispatch was received; the connected GitHub app does not
+expose dispatch. A read-only check of the repository's manual workflow runs
+and Releases found no private persistent publication of #280. The exact six
+inputs remain in `ACCEPTED-RELEASE.json` for the existing official publisher.
+No authentication retry or alternate publication trigger was introduced.
+
+The separately owned #267 branch advanced to
+`2b1bd0c6f6f832c92a0f250885db9fef0c772e12`. Its newer focused receipts record a
+successful off-host backup, followed by an activation request which stopped
+at the effective-credential check with `PRESTART_ROLLBACK_VERIFIED` and no
+candidate start marker. The owner-returned read-only diagnostic reports the
+old native runtime, ingress and backup timer active. These later observations
+supersede the old export-failure snapshot for that recorded attempt; they do
+not establish which current user window produced it.
+
+The existing publisher's credential-gate repair has 21 mocked tests and is
+explicitly not activation-ready. It requires a separately admitted attempt,
+preserved rollback/journals and fresh backup/pairing evidence. This lane did
+not execute or modify that controller. #280's accepted source, profile pins
+and 36-test adapter result are unchanged. The sole publisher must bind the
+actual resolved predecessor and full lifecycle before any #280 switch.

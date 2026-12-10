@@ -37,7 +37,8 @@
     "activation_performed": false,
     "activation_outcome_unknown": false,
     "exporter_inner_cause_observed": false,
-    "evidence_basis": "Owner-returned final receipt in independently read operations checkpoint; no direct Windows or OVH observation by this lane"
+    "evidence_basis": "Owner-returned final receipt in independently read operations checkpoint; no direct Windows or OVH observation by this lane",
+    "superseded_by_later_recorded_attempt": "2b1bd0c6f6f832c92a0f250885db9fef0c772e12"
   },
   "latest_direct_owner_report": {
     "current_window_finished": false,
@@ -62,7 +63,7 @@
   "host_contacted": false,
   "activation_performed": false,
   "handset_verified": false,
-  "next_safe_action": "Use the exact accepted/merged pins in the existing official private publisher. Correlate the owner-reported current upload before any new host operation; obtain independent actual predecessor/backup/frontier and bind the existing OVH lifecycle. The offline adapter is not a host controller.",
+  "next_safe_action": "Persist the original accepted #280 release through the existing official workflow with the six pinned inputs. The sole publisher must correlate the actual current window, admit its credential-gate repair independently, verify the preserved rollback and fresh predecessor/backup/pairing, and bind the complete #280 profile to the existing durable lifecycle. Do not retry or repin the frozen #267 launcher.",
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7592595198",
   "ledger_fallback": "Issue1006 reached 2500 comments; use dedicated status and existing owned CSA265/271 handoffs",
   "resulting_commit_record": "Exact resulting commit is recorded in the coordination comment; no self-referential tracked SHA",
@@ -71,5 +72,38 @@
   "ready_for_activation": false,
   "candidate_merge": "1d68aebaee1281458d17be0bf0700679fd4d3278",
   "accepted_source_record": "ACCEPTED-RELEASE.json",
-  "private_persistent_release": "not_requested_yet"
+  "private_persistent_release": {
+    "state": "pending_authenticated_workflow_dispatch",
+    "workflow_dispatch_performed_by_this_lane": false,
+    "github_app_dispatch_capability_available": false,
+    "browser_auth_result": "User aborted secure sign-in request; no authenticated result received and no retry attempted",
+    "read_only_recheck": "Repository workflow_dispatch run collection and release collection contain no #280 publication",
+    "observed_at_utc": "2026-12-10T22:09:12Z"
+  },
+  "latest_recorded_publisher_operation": {
+    "checkpoint": "2b1bd0c6f6f832c92a0f250885db9fef0c772e12",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "scope": "Prior #267 operation, not the #280 release",
+    "backup_receipt": "docs/operations/WHATSAPP-267-PURPOSE-ACTIVATION-20261210/AFTER-BACKUP-ACTIVATION-DELIVERY.json",
+    "offhost_backup_verified_in_recorded_attempt": true,
+    "latest_receipt": "docs/operations/WHATSAPP-267-PURPOSE-ACTIVATION-20261210/CREDENTIAL-GATE-REPAIR-STATUS.json",
+    "activation_requested": true,
+    "activation_performed": false,
+    "controller_reason": "PRESTART_ROLLBACK_VERIFIED",
+    "failure_reason_code": "EFFECTIVE_CREDENTIAL_SCOPE_CHANGED",
+    "safe_old_verified": true,
+    "prior_task_restored": true,
+    "old_native_active": true,
+    "ingress_active": true,
+    "backup_timer_active": true,
+    "candidate_start_marker": false,
+    "repair_tests": 21,
+    "repair_test_scope": "Mocked typed D-Bus responses; no live repaired candidate execution",
+    "repair_activation_ready": false,
+    "retry_old_owner": false,
+    "candidate_dbus_during_failed_transition_captured": false,
+    "correlated_with_current_owner_window": false,
+    "provenance": "Independently read latest committed owner-returned receipts; this lane did not contact Windows or OVH",
+    "observed_at_utc": "2026-12-10T22:09:12Z"
+  }
 }
