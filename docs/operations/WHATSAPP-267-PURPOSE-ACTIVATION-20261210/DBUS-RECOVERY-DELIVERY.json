@@ -1,0 +1,56 @@
+{
+  "schema": "amasi267_dbus_recovery_delivery_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+  "observed_prestart_rollback": true,
+  "actual_diagnostic": {
+    "systemd_major": 255,
+    "systemctl_credential_shape": "UNPRINTABLE",
+    "candidate_expected_count": 14,
+    "candidate_native_scope_matches": true,
+    "dbus_old_count": 10,
+    "dbus_old_scope_matches": true,
+    "candidate_start_marker": false,
+    "old_native_active": true,
+    "ingress_active": true,
+    "backup_timer_active": true,
+    "rollback_marker": true,
+    "rollback_native_matches": true
+  },
+  "delivery": {
+    "file": "Activate-AMASI-267-Credential-Fixed.py",
+    "bytes": 76649,
+    "sha256": "f5b4bd61667aab2ea7aae8cb9c61497e16d0f5772d416ca1e2f62dc2abf99697",
+    "argument": "--activate-after-credential-rollback",
+    "location": "Delivered in chat; checkpoint records digest, not executable source bytes."
+  },
+  "source_pins": {
+    "original_controller": "932c30759ac352563fdf3b579cabbdc6e2ef96c1d8225e894788971774648fd4",
+    "corrected_controller": "1815c05293a78bd0bf6b2aa31cd5ef1806a4815b7ae20918d20a97dbd98c6721",
+    "original_host": "01c8b802ae1d7bb6b76421140eb137fee92a726eb19a7750a4549e4027113293",
+    "recovery_host": "2b7695a6943c9ed11b37a62814c5b88d03bdac1d0e511401dcec507e92a728ed"
+  },
+  "new_namespaces": {
+    "windows": "rubyopt-267-e478f145-dbus-activate-v1",
+    "host": "/root/amasi-ovh-setup/continuation-267-e478f145-dbus-recovery-v1",
+    "switch": "/srv/amasi/chatwoot/unified-267-activation-e478f1454ec6c8b28a5c9eb51e39ac53baf847dc-dbus-recovery-v1"
+  },
+  "design": [
+    "Preserve all prior Windows/host journals and original program/profile bytes; authenticate prior failed controller receipt and complete operation chain, original switch rollback and restored files, containers, database/ledger identities.",
+    "New independent one-shot wrapper, pair and switch journals. Bind original rollback inventory and exact corrected-controller hash; run corrected controller in memory from hash-pinned bytes. No rewrite of installed original controller.",
+    "Only controller code change is typed D-Bus LoadCredential reader. Keep exact 14-credential match and candidate start barrier. Fresh signed pairing, full preflight, original switch/rollback, mounted proof, post-activation backup and finalization remain required.",
+    "Reuse previously saved exact local/off-host backup only while current and verified; no repeated prior capture or export. Prior added one-hour margin revised to 90-minute admission maximum to preserve successful backup when possible; original 7200-second hard age gate remains. Original 90-minute remaining-publication margin and 120-second signed pairing limit retained."
+  ],
+  "verification": {
+    "new_focused_tests": 34,
+    "credential_gate_tests": 21,
+    "all_passed": true,
+    "scope": "Local Linux synthetic fixtures, exact previous-source pin checks, actual embedded bootstrap compilation, eight exact host-wrapper source transformations reversible, exact tail reversal, rollback record and guard tests. Initial fixture errors fixed before final rerun. No live Windows or OVH execution, independent review or hosted CI claimed."
+  },
+  "publication_expires_utc": "2026-12-11T00:24:00.800126Z",
+  "activation_performed": false,
+  "production_changed": false,
+  "retry_old_owner": false,
+  "handset_verified": false,
+  "requires_current_freshness_on_owner_execution": true
+}
