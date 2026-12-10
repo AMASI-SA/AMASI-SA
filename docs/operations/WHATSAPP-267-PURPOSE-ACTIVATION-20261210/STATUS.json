@@ -55,6 +55,14 @@
     "Preserve original Windows state and all private journals",
     "No plaintext credential, owner ID, environment, private key or encrypted packet committed"
   ],
+  "continuation_progress": {
+    "ovh_execution_performed": false,
+    "owner_wrapper": "local implementation under test; package/publication pins UNBUILT",
+    "postpurpose_frontier_sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8",
+    "root_test_exit": 0,
+    "root_tests_passed": 17,
+    "signed_pair_module": "local implementation and independent review ongoing"
+  },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "guard": {
@@ -77,21 +85,33 @@
   },
   "live_pair_verified": false,
   "manual_step_basis": "Browser confirmation policy: new authentication credential/security-sensitive access activation. Final control is prepared; no publication click has occurred.",
-  "next_safe_action": "Owner performs the prepared final Publish changes browser action once; then coordinator observes explicit new deployment completion, official verification and signed pairing. Do not clear or replace the owned lease. Do not run the old OVH activation launcher.",
+  "next_safe_action": "Observe explicit newer Deployment finished/success before running the official verifier once; preserve owned lease. No OVH continuation executable is delivered yet.",
+  "owner_final_click_observed": true,
   "pending": [
-    "Owner final Publish changes action in prepared Emergent dialog",
-    "Observe newer successful deployment and run official three-round verification",
-    "Signed Live pair proof",
-    "Separately reviewed one-time OVH activation continuation, loaded real34 and WhatsApp check"
+    "Explicit new platform success and official three-round verification",
+    "Authenticated owner capability plus signed OVH Live pair proof",
+    "Freeze/test/deliver one-time OVH continuation using cached release",
+    "Actual OVH activation and loaded real34/Meta/backup proof",
+    "Controlled WhatsApp check"
   ],
+  "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
   "platform_each_setting_added_not_live": true,
   "platform_pending_settings_count": 8,
+  "platform_steps_observed": [
+    "Workspace ready",
+    "Changes packaged",
+    "Website built",
+    "Database ready",
+    "Keys & settings applied"
+  ],
   "previous_verified_platform_version": "c35a3d6",
   "production_changed": false,
-  "publication_performed": false,
+  "publication_completion_verified": false,
+  "publication_performed": true,
+  "publication_started_display_riyadh": "Dec10 03:49 AM",
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "GUARD_PREPARED_AWAIT_OWNER_PUBLICATION_CLICK",
+  "state": "OWNER_PUBLICATION_STARTED_CLOUD_INSTALLING",
   "task_checkpoint_commit": "41a426e6a093192b670186feaea7fe2810ddcf2a",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
