@@ -1,0 +1,519 @@
+{
+  "archive": {
+    "bytes": 443815,
+    "name": "AMASI-267-Continuation-Review.zip",
+    "sha256": "01f807f999024813f4796fac799707a0cbe0b296c7450c12d8eba22a20c6c854"
+  },
+  "archive_uncompressed_member_bytes": 1186529,
+  "closure_files_roundtrip_verified": 35,
+  "closure_manifest": {
+    "bytes": 18820,
+    "sha256": "8f709ed5cab9ee6e98912e33e832619f80c5368ab36d50b6eff17c3c00794a1a"
+  },
+  "delivery_files": {
+    "AMASI-267-Continuation-Build.json": {
+      "bytes": 2118,
+      "sha256": "07688e11aafe95d58534e02c4200f1d61e34f72d04e2c9a2dd8fcc76e756b8d4"
+    },
+    "AMASI-267-Continuation-Package.zip": {
+      "bytes": 134090,
+      "sha256": "0d0a8faaa7d7fd91e59547b23d3767483d856c6471f199d39082a3f71a1705fb"
+    },
+    "Continue-AMASI-267.py": {
+      "bytes": 44165,
+      "sha256": "809dd89dc942742d7fa52d4c02501e7c45555bc9651badcfd4a68a5c85d23e48"
+    }
+  },
+  "deterministic": {
+    "compression": "ZIP_DEFLATED",
+    "compression_level": 9,
+    "fixed_zip_timestamp": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "member_order": "lexicographic",
+    "regular_file_mode": "0644",
+    "repeated_in_memory_build_identical": true
+  },
+  "embedded_manifest": {
+    "bytes": 7863,
+    "name": "review-manifest.json",
+    "sha256": "4ed90ad517df7c19243db9581c9a12d67a980e130685b5d6c7ca79c3cc628563"
+  },
+  "member_count": 46,
+  "members": {
+    "README-AMASI-267-Continuation.md": {
+      "bytes": 4258,
+      "sha256": "228ae0295936c4b3835eb7a8aba6d0c8f01d58998ccd60d7914075f3568c0490"
+    },
+    "TEST-REPORT-AMASI-267-Continuation.md": {
+      "bytes": 7288,
+      "sha256": "63aa9824a6761ae00cd48d9597673f76616822a22ef09e16c094344a54abde5e"
+    },
+    "delivery/AMASI-267-Continuation-Build.json": {
+      "bytes": 2118,
+      "sha256": "07688e11aafe95d58534e02c4200f1d61e34f72d04e2c9a2dd8fcc76e756b8d4"
+    },
+    "delivery/AMASI-267-Continuation-Package.zip": {
+      "bytes": 134090,
+      "sha256": "0d0a8faaa7d7fd91e59547b23d3767483d856c6471f199d39082a3f71a1705fb"
+    },
+    "delivery/Continue-AMASI-267.py": {
+      "bytes": 44165,
+      "sha256": "809dd89dc942742d7fa52d4c02501e7c45555bc9651badcfd4a68a5c85d23e48"
+    },
+    "ops267/AMASI-267-Activation-Package.zip": {
+      "bytes": 130423,
+      "sha256": "f43430f8b96fe8c333dae7fc43d480715b0ce3d10e35bdf6feba44c2d20947bb"
+    },
+    "ops267/AMASI-267-Purpose-Public-Request.json": {
+      "bytes": 1348,
+      "sha256": "5832ecef611115451b67f6dea8d47d51492a4ab810a1bdca6f6f68c6bbff4aed"
+    },
+    "ops267/Activate-AMASI-267.py": {
+      "bytes": 46836,
+      "sha256": "586f1d8d906fd8c9228d6961950407c0ba0be7360e2a604c6dd62e3bf5b2717c"
+    },
+    "ops267/Continue-AMASI-267.py": {
+      "bytes": 43349,
+      "sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49"
+    },
+    "ops267/Diagnose-AMASI-267-Prepare.py": {
+      "bytes": 34616,
+      "sha256": "e83e5a681bf5d492bf345520b097aa116952a3d462cae72a9e574ac60e668538"
+    },
+    "ops267/Prepare-AMASI-267-Purpose-Keys.py": {
+      "bytes": 51780,
+      "sha256": "1ac0e01b81ffdc3415b47855bcbb2b4670e142c35e519e73a5f236165a659947"
+    },
+    "ops267/activate267_host.py": {
+      "bytes": 82319,
+      "sha256": "6d91df2e1490649c5ae6b5d60eba7fa4fbab4b09806cb7ce8325363660b017df"
+    },
+    "ops267/build_continuation267_package.py": {
+      "bytes": 14408,
+      "sha256": "acc9fff13a2119aae53371b7bae0929790ec16e004e85b8cf65e8b71e457b927"
+    },
+    "ops267/continuation-review-closure.json": {
+      "bytes": 18820,
+      "sha256": "8f709ed5cab9ee6e98912e33e832619f80c5368ab36d50b6eff17c3c00794a1a"
+    },
+    "ops267/diagnose267_prepare_host.py": {
+      "bytes": 18756,
+      "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae"
+    },
+    "ops267/helper267_build.py": {
+      "bytes": 24474,
+      "sha256": "1fed922cfea4690f791c50b0f4d7a23c8a5bbedcf87df3bedd48d776bea00032"
+    },
+    "ops267/host-source/fixed/activate_stack_target.py": {
+      "bytes": 33025,
+      "sha256": "3574663a3a26757bc7143194efb43e8ad7126c2e62759c9a94b7f446b623bb44"
+    },
+    "ops267/host-source/fixed/observe_r7.py": {
+      "bytes": 14407,
+      "sha256": "49db052deb330dcb95253465ffb16474207e04d796945ffd10bb3bf2fbc45270"
+    },
+    "ops267/host-source/helpers/90-v2-profile.conf": {
+      "bytes": 220,
+      "sha256": "173d9506bbd4942231aacb58b277bdce4cf810d224907ab1cc11c17ae01dd37d"
+    },
+    "ops267/host-source/helpers/backup_status_active.py": {
+      "bytes": 5266,
+      "sha256": "055af8afbb7fee075b685734733803f4591b4895fa18441c1d7a739a75047e26"
+    },
+    "ops267/host-source/helpers/host_backup_active.py": {
+      "bytes": 21784,
+      "sha256": "4c0e243015992347575ce242227379904cb337f7ea7555765c4683d3df67ffb8"
+    },
+    "ops267/host-source/helpers/monitor_active.py": {
+      "bytes": 27312,
+      "sha256": "e8617cca15ce7e5d6ebb102401f483d8d041dffdbf322afed69667c938c1a67f"
+    },
+    "ops267/host-source/helpers/native_launch.py": {
+      "bytes": 14402,
+      "sha256": "8180c318bdf3de9dedc779e9e8d8d8a22fd897c2e8d610e695edc9834e39893d"
+    },
+    "ops267/host-source/helpers/routine_backup_active.py": {
+      "bytes": 37030,
+      "sha256": "3c21be7da64c7182c08a2343a329e5695ef8dc841de28c4fc655bf17bc99f048"
+    },
+    "ops267/host-source/helpers/verify_active_recovery_target.py": {
+      "bytes": 9339,
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe"
+    },
+    "ops267/host-source/manifest-metadata.json": {
+      "bytes": 2401,
+      "sha256": "f8d1cc3bafa526d8a91eebd877842845abc9f57db32715c062d483e907ca2e5c"
+    },
+    "ops267/host-source/windows/export_active_backup.py": {
+      "bytes": 13530,
+      "sha256": "1f3526407f31c981702ac06b0a856dfee509804ce384a208d92b362c3358290b"
+    },
+    "ops267/host-source/windows/verify_active_backup_owner.py": {
+      "bytes": 16735,
+      "sha256": "a37c0fe5502af5ce1c9949ebf1628903fc6168ee29bad616c69132aa0025b7cb"
+    },
+    "ops267/host-source/windows/verify_active_recovery_target.py": {
+      "bytes": 9339,
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe"
+    },
+    "ops267/mezan-publication-observation.json": {
+      "bytes": 1201,
+      "sha256": "eb92c834262f03fc9d7b1844e136478f5e63d1338826251610078754012d694c"
+    },
+    "ops267/mezan-publication-proof.json": {
+      "bytes": 715,
+      "sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+    },
+    "ops267/pair267_live_host.py": {
+      "bytes": 36537,
+      "sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"
+    },
+    "ops267/provision267_purpose_host.py": {
+      "bytes": 25860,
+      "sha256": "038307e1b07aeb0ddf37c2314c62bacca11524a15c7d93545eb21211597666f3"
+    },
+    "ops267/resume267_frontier_host.py": {
+      "bytes": 24658,
+      "sha256": "8315f3974a19eae394269994b58354892ed774510d80278a9e3d08349fad4291"
+    },
+    "ops267/resume267_postpurpose_host.py": {
+      "bytes": 25272,
+      "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8"
+    },
+    "ops267/test_activate_amasi_267_owner.py": {
+      "bytes": 21535,
+      "sha256": "c2abfdad51c47680abf1426ca01489a89901f769ebaccf928982a1ff18ce4070"
+    },
+    "ops267/test_build_continuation267_package.py": {
+      "bytes": 15464,
+      "sha256": "52bcd223115229be14962136eb09860cf6702d661ee99995a3895202e0480e2c"
+    },
+    "ops267/test_continue_amasi267_owner.py": {
+      "bytes": 41672,
+      "sha256": "ac0a3c968fe02ed56a38b171790a7cf20cd2bb8d3a22eb1023315ab166084455"
+    },
+    "ops267/test_helper267_build.py": {
+      "bytes": 17662,
+      "sha256": "e74866780d32ba4690d41f78eb2092f4ceece5cff447fb5beb5ca50eb20f4d50"
+    },
+    "ops267/test_pair267_live_host.py": {
+      "bytes": 38220,
+      "sha256": "52f18477e202c2fb21c47d4a9ab305cc546663ed508f29f7358f395b3718b4be"
+    },
+    "ops267/test_prepare267_purpose_owner.py": {
+      "bytes": 14166,
+      "sha256": "09da893073e80c09edef417cae54af73311c8785e34127c79c56397beda399df"
+    },
+    "ops267/test_resume267_frontier_host.py": {
+      "bytes": 20980,
+      "sha256": "15c0b6c50c69b80a7285f8460dc58c86ffd0bfddfd143e0c5b79d58b6c848066"
+    },
+    "ops267/test_resume267_postpurpose_host.py": {
+      "bytes": 22889,
+      "sha256": "ab13f2814090b30874595eb5a1ed69b3ea199a416285512d49bd26d5eabbb137"
+    },
+    "published-267-manifest-reconstructed.json": {
+      "bytes": 680,
+      "sha256": "5fe65c8f632fe4158ddb616a69695c8e29aae2e058aab58a07231e953239aa8d"
+    },
+    "published-267-release.json": {
+      "bytes": 7317,
+      "sha256": "aeb20758f2d5e7ebd7d168acb807085f72a2349fa970ce29f5f376637f6e8bbb"
+    },
+    "review-manifest.json": {
+      "bytes": 7863,
+      "sha256": "4ed90ad517df7c19243db9581c9a12d67a980e130685b5d6c7ca79c3cc628563"
+    }
+  },
+  "publication_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+  "recompression": {
+    "all_member_roundtrip_passed": true,
+    "compression_level": 9,
+    "embedded_execution_package_sha256": "0d0a8faaa7d7fd91e59547b23d3767483d856c6471f199d39082a3f71a1705fb",
+    "embedded_execution_package_unchanged": true,
+    "new_compression": "ZIP_DEFLATED",
+    "only_container_compression_changed": true,
+    "previous_archive_bytes": 1193627,
+    "previous_archive_sha256": "edd006744fff03cc872ac5431811c6d62a355f59855307a1abc633c51697e036",
+    "previous_compression": "ZIP_STORED",
+    "same_46_member_bytes_and_metadata": true,
+    "tests_rerun": false,
+    "zip_crc_passed": true,
+    "zlib_runtime_version": "1.3.2"
+  },
+  "schema": "amasi267_continuation_review_build_v1",
+  "scope": {
+    "activation_performed": false,
+    "network_called": false,
+    "original_activation_record_included": false,
+    "private_credentials_included": false,
+    "private_journals_included": false,
+    "real_encrypted_transfer_included": false,
+    "release_cache_included": false,
+    "review_archive_only": true
+  },
+  "source_inputs": {
+    "README-AMASI-267-Continuation.md": {
+      "bytes": 4258,
+      "sha256": "228ae0295936c4b3835eb7a8aba6d0c8f01d58998ccd60d7914075f3568c0490",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/README-AMASI-267-Continuation.md"
+    },
+    "TEST-REPORT-AMASI-267-Continuation.md": {
+      "bytes": 7288,
+      "sha256": "63aa9824a6761ae00cd48d9597673f76616822a22ef09e16c094344a54abde5e",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/TEST-REPORT-AMASI-267-Continuation.md"
+    },
+    "delivery/AMASI-267-Continuation-Build.json": {
+      "bytes": 2118,
+      "sha256": "07688e11aafe95d58534e02c4200f1d61e34f72d04e2c9a2dd8fcc76e756b8d4",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/continuation-delivery-v1/AMASI-267-Continuation-Build.json"
+    },
+    "delivery/AMASI-267-Continuation-Package.zip": {
+      "bytes": 134090,
+      "sha256": "0d0a8faaa7d7fd91e59547b23d3767483d856c6471f199d39082a3f71a1705fb",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/continuation-delivery-v1/AMASI-267-Continuation-Package.zip"
+    },
+    "delivery/Continue-AMASI-267.py": {
+      "bytes": 44165,
+      "sha256": "809dd89dc942742d7fa52d4c02501e7c45555bc9651badcfd4a68a5c85d23e48",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/continuation-delivery-v1/Continue-AMASI-267.py"
+    },
+    "ops267/AMASI-267-Activation-Package.zip": {
+      "bytes": 130423,
+      "sha256": "f43430f8b96fe8c333dae7fc43d480715b0ce3d10e35bdf6feba44c2d20947bb",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/AMASI-267-Activation-Package.zip"
+    },
+    "ops267/AMASI-267-Purpose-Public-Request.json": {
+      "bytes": 1348,
+      "sha256": "5832ecef611115451b67f6dea8d47d51492a4ab810a1bdca6f6f68c6bbff4aed",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/AMASI-267-Purpose-Public-Request.json"
+    },
+    "ops267/Activate-AMASI-267.py": {
+      "bytes": 46836,
+      "sha256": "586f1d8d906fd8c9228d6961950407c0ba0be7360e2a604c6dd62e3bf5b2717c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Activate-AMASI-267.py"
+    },
+    "ops267/Continue-AMASI-267.py": {
+      "bytes": 43349,
+      "sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Continue-AMASI-267.py"
+    },
+    "ops267/Diagnose-AMASI-267-Prepare.py": {
+      "bytes": 34616,
+      "sha256": "e83e5a681bf5d492bf345520b097aa116952a3d462cae72a9e574ac60e668538",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Diagnose-AMASI-267-Prepare.py"
+    },
+    "ops267/Prepare-AMASI-267-Purpose-Keys.py": {
+      "bytes": 51780,
+      "sha256": "1ac0e01b81ffdc3415b47855bcbb2b4670e142c35e519e73a5f236165a659947",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Prepare-AMASI-267-Purpose-Keys.py"
+    },
+    "ops267/activate267_host.py": {
+      "bytes": 82319,
+      "sha256": "6d91df2e1490649c5ae6b5d60eba7fa4fbab4b09806cb7ce8325363660b017df",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/activate267_host.py"
+    },
+    "ops267/build_continuation267_package.py": {
+      "bytes": 14408,
+      "sha256": "acc9fff13a2119aae53371b7bae0929790ec16e004e85b8cf65e8b71e457b927",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/build_continuation267_package.py"
+    },
+    "ops267/continuation-review-closure.json": {
+      "bytes": 18820,
+      "sha256": "8f709ed5cab9ee6e98912e33e832619f80c5368ab36d50b6eff17c3c00794a1a",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/continuation-review-closure.json"
+    },
+    "ops267/diagnose267_prepare_host.py": {
+      "bytes": 18756,
+      "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/diagnose267_prepare_host.py"
+    },
+    "ops267/helper267_build.py": {
+      "bytes": 24474,
+      "sha256": "1fed922cfea4690f791c50b0f4d7a23c8a5bbedcf87df3bedd48d776bea00032",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/helper267_build.py"
+    },
+    "ops267/host-source/fixed/activate_stack_target.py": {
+      "bytes": 33025,
+      "sha256": "3574663a3a26757bc7143194efb43e8ad7126c2e62759c9a94b7f446b623bb44",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/fixed/activate_stack_target.py"
+    },
+    "ops267/host-source/fixed/observe_r7.py": {
+      "bytes": 14407,
+      "sha256": "49db052deb330dcb95253465ffb16474207e04d796945ffd10bb3bf2fbc45270",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/fixed/observe_r7.py"
+    },
+    "ops267/host-source/helpers/90-v2-profile.conf": {
+      "bytes": 220,
+      "sha256": "173d9506bbd4942231aacb58b277bdce4cf810d224907ab1cc11c17ae01dd37d",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/90-v2-profile.conf"
+    },
+    "ops267/host-source/helpers/backup_status_active.py": {
+      "bytes": 5266,
+      "sha256": "055af8afbb7fee075b685734733803f4591b4895fa18441c1d7a739a75047e26",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/backup_status_active.py"
+    },
+    "ops267/host-source/helpers/host_backup_active.py": {
+      "bytes": 21784,
+      "sha256": "4c0e243015992347575ce242227379904cb337f7ea7555765c4683d3df67ffb8",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/host_backup_active.py"
+    },
+    "ops267/host-source/helpers/monitor_active.py": {
+      "bytes": 27312,
+      "sha256": "e8617cca15ce7e5d6ebb102401f483d8d041dffdbf322afed69667c938c1a67f",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/monitor_active.py"
+    },
+    "ops267/host-source/helpers/native_launch.py": {
+      "bytes": 14402,
+      "sha256": "8180c318bdf3de9dedc779e9e8d8d8a22fd897c2e8d610e695edc9834e39893d",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/native_launch.py"
+    },
+    "ops267/host-source/helpers/routine_backup_active.py": {
+      "bytes": 37030,
+      "sha256": "3c21be7da64c7182c08a2343a329e5695ef8dc841de28c4fc655bf17bc99f048",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/routine_backup_active.py"
+    },
+    "ops267/host-source/helpers/verify_active_recovery_target.py": {
+      "bytes": 9339,
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/verify_active_recovery_target.py"
+    },
+    "ops267/host-source/manifest-metadata.json": {
+      "bytes": 2401,
+      "sha256": "f8d1cc3bafa526d8a91eebd877842845abc9f57db32715c062d483e907ca2e5c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/manifest-metadata.json"
+    },
+    "ops267/host-source/windows/export_active_backup.py": {
+      "bytes": 13530,
+      "sha256": "1f3526407f31c981702ac06b0a856dfee509804ce384a208d92b362c3358290b",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/export_active_backup.py"
+    },
+    "ops267/host-source/windows/verify_active_backup_owner.py": {
+      "bytes": 16735,
+      "sha256": "a37c0fe5502af5ce1c9949ebf1628903fc6168ee29bad616c69132aa0025b7cb",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/verify_active_backup_owner.py"
+    },
+    "ops267/host-source/windows/verify_active_recovery_target.py": {
+      "bytes": 9339,
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/verify_active_recovery_target.py"
+    },
+    "ops267/mezan-publication-observation.json": {
+      "bytes": 1201,
+      "sha256": "eb92c834262f03fc9d7b1844e136478f5e63d1338826251610078754012d694c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/mezan-publication-observation.json"
+    },
+    "ops267/mezan-publication-proof.json": {
+      "bytes": 715,
+      "sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/mezan-publication-proof.json"
+    },
+    "ops267/pair267_live_host.py": {
+      "bytes": 36537,
+      "sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/pair267_live_host.py"
+    },
+    "ops267/provision267_purpose_host.py": {
+      "bytes": 25860,
+      "sha256": "038307e1b07aeb0ddf37c2314c62bacca11524a15c7d93545eb21211597666f3",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/provision267_purpose_host.py"
+    },
+    "ops267/resume267_frontier_host.py": {
+      "bytes": 24658,
+      "sha256": "8315f3974a19eae394269994b58354892ed774510d80278a9e3d08349fad4291",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/resume267_frontier_host.py"
+    },
+    "ops267/resume267_postpurpose_host.py": {
+      "bytes": 25272,
+      "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/resume267_postpurpose_host.py"
+    },
+    "ops267/test_activate_amasi_267_owner.py": {
+      "bytes": 21535,
+      "sha256": "c2abfdad51c47680abf1426ca01489a89901f769ebaccf928982a1ff18ce4070",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_activate_amasi_267_owner.py"
+    },
+    "ops267/test_build_continuation267_package.py": {
+      "bytes": 15464,
+      "sha256": "52bcd223115229be14962136eb09860cf6702d661ee99995a3895202e0480e2c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_build_continuation267_package.py"
+    },
+    "ops267/test_continue_amasi267_owner.py": {
+      "bytes": 41672,
+      "sha256": "ac0a3c968fe02ed56a38b171790a7cf20cd2bb8d3a22eb1023315ab166084455",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_continue_amasi267_owner.py"
+    },
+    "ops267/test_helper267_build.py": {
+      "bytes": 17662,
+      "sha256": "e74866780d32ba4690d41f78eb2092f4ceece5cff447fb5beb5ca50eb20f4d50",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_helper267_build.py"
+    },
+    "ops267/test_pair267_live_host.py": {
+      "bytes": 38220,
+      "sha256": "52f18477e202c2fb21c47d4a9ab305cc546663ed508f29f7358f395b3718b4be",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_pair267_live_host.py"
+    },
+    "ops267/test_prepare267_purpose_owner.py": {
+      "bytes": 14166,
+      "sha256": "09da893073e80c09edef417cae54af73311c8785e34127c79c56397beda399df",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_prepare267_purpose_owner.py"
+    },
+    "ops267/test_resume267_frontier_host.py": {
+      "bytes": 20980,
+      "sha256": "15c0b6c50c69b80a7285f8460dc58c86ffd0bfddfd143e0c5b79d58b6c848066",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_resume267_frontier_host.py"
+    },
+    "ops267/test_resume267_postpurpose_host.py": {
+      "bytes": 22889,
+      "sha256": "ab13f2814090b30874595eb5a1ed69b3ea199a416285512d49bd26d5eabbb137",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_resume267_postpurpose_host.py"
+    },
+    "published-267-manifest-reconstructed.json": {
+      "bytes": 680,
+      "sha256": "5fe65c8f632fe4158ddb616a69695c8e29aae2e058aab58a07231e953239aa8d",
+      "source_path": "/workspace/scratch/b328692a5686/published-267-manifest-reconstructed.json"
+    },
+    "published-267-release.json": {
+      "bytes": 7317,
+      "sha256": "aeb20758f2d5e7ebd7d168acb807085f72a2349fa970ce29f5f376637f6e8bbb",
+      "source_path": "/workspace/scratch/b328692a5686/published-267-release.json"
+    }
+  },
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "verification": {
+    "every_member_roundtrip_verified": true,
+    "extracted_sources_unchanged": true,
+    "fresh_extraction_test": {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "ops267",
+        "-p",
+        "test_build_continuation267_package.py",
+        "-v"
+      ],
+      "elapsed_seconds": 1.944,
+      "exit_code": 0,
+      "passed": true,
+      "suite": "test_build_continuation267_package.py",
+      "test_output_sha256": "3acc253a0f826a8d21d5a9d5650ce567aa4e12476a15c0811f3a0ace3d8ee791",
+      "tests": 16
+    },
+    "previous_frozen_closure_tests": 87,
+    "source_pins_rechecked": true,
+    "temporary_extraction_removed": true,
+    "total_distinct_selected_tests": 103,
+    "zip_crc_passed": true
+  }
+}

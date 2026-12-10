@@ -290,7 +290,7 @@ def begin(snapshot, publication, expected_pub_sha, original_record_sha, attempt_
         need(type(private_state) is dict
              and private_state.get("schema") == "amasi267_postpurpose_private_snapshot_v1",
              "SOURCE_CREDENTIALS_CHANGED")
-        parent_fd = open_directory(JOURNAL.parent, private=True)
+        parent_fd = open_directory(JOURNAL.parent)
         need(not os.path.lexists(JOURNAL), "JOURNAL_EXISTS")
         prior_umask = os.umask(0o077)
         os.mkdir(JOURNAL.name, mode=0o700, dir_fd=parent_fd)

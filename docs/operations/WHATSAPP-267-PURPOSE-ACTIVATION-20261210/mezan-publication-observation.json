@@ -1,0 +1,23 @@
+{
+  "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+  "frontend_checked_requests_per_round": 772,
+  "guard_inactive": true,
+  "observation_source": "root browser readback of official private result and authenticated capability route",
+  "official_checks": 3,
+  "official_completed_at": "2026-12-10T01:16:34.961114+00:00",
+  "official_exit": 0,
+  "official_started_at": "2026-12-10T01:04:19.099733+00:00",
+  "official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+  "official_verified": true,
+  "ovh_activation_performed": false,
+  "ovh_signed_pair_proof_performed": false,
+  "owner_capability_observed_at": "2026-12-10T01:18:19+00:00",
+  "owner_capability_response": {
+    "sales_handoff_enabled": true
+  },
+  "owner_capability_response_headers_observed": false,
+  "owner_capability_url": "https://mezansalla.com/api/orders-v2/assisted-salla/manual-draft/handoffs/capability",
+  "platform_publication_finished_display_riyadh": "2026-12-10 04:01",
+  "publication_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+  "schema": "amasi267_actual_mezan_publication_observation_v1"
+}

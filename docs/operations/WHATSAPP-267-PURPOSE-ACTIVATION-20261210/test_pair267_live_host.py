@@ -281,6 +281,35 @@ class PairingTests(unittest.TestCase):
             self.assertEqual(again["reason_code"], "JOURNAL_EXISTS")
             self.assertEqual(baseline, {p.name: p.read_bytes() for p in pair.JOURNAL.iterdir()})
 
+    def test_existing_safe_0755_parent_accepts_new_private_0700_journal(self):
+        with fixture() as f:
+            f.root.chmod(0o755)
+            result = start(f)
+            self.assertTrue(result["journal_created"])
+            self.assertEqual(stat.S_IMODE(f.root.stat().st_mode), 0o755)
+            self.assertEqual(stat.S_IMODE(pair.JOURNAL.stat().st_mode), 0o700)
+            paired(f)
+            self.assertEqual(stat.S_IMODE(pair.JOURNAL.stat().st_mode), 0o700)
+            self.assertTrue(all(stat.S_IMODE(p.stat().st_mode) == 0o600 for p in pair.JOURNAL.iterdir()))
+
+    def test_writable_or_symlink_journal_parent_rejects_before_creation(self):
+        for kind in ("group-writable", "other-writable", "symlink"):
+            with self.subTest(kind=kind), fixture() as f, contextlib.ExitStack() as stack:
+                if kind == "symlink":
+                    parent = f.root / "real-parent"
+                    parent.mkdir(mode=0o700)
+                    alias = f.root / "redirected-parent"
+                    alias.symlink_to(parent, target_is_directory=True)
+                    stack.enter_context(mock.patch.object(pair, "JOURNAL", alias / "continuation"))
+                else:
+                    f.root.chmod(0o775 if kind == "group-writable" else 0o757)
+                result = pair.begin(f.snapshot, *f.args)
+                self.assertFalse(result["ok"])
+                self.assertEqual(result["reason_code"], "JOURNAL_REJECTED")
+                self.assertFalse(result["journal_created"])
+                self.assertFalse(result["mezan_network_called"])
+                self.assertFalse(pair.JOURNAL.exists())
+
     def test_happy_path_has_five_fixed_requests_and_independent_authentication(self):
         with fixture() as f:
             start(f)

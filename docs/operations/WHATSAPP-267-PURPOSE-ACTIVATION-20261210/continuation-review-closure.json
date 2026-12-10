@@ -1,0 +1,382 @@
+{
+  "audit_date": "2026-12-10",
+  "dependency_notes": [
+    "The new owner suite imports unchanged original-owner and purpose-owner test fixture modules; those fixture imports require Prepare-AMASI-267-Purpose-Keys.py and Diagnose-AMASI-267-Prepare.py.",
+    "The pair suite imports the admission fixture; admission imports the earlier frontier fixture; that imports test_helper267_build.inputs, which reads all 13 pinned predecessor host-source files.",
+    "The original exact 20-member activation ZIP is required as an archive, but only activate267_host.py and helper267_build.py are required as loose original program modules for these selected tests.",
+    "No actual publication proof is required: the owner and pairing tests construct bounded synthetic publication fixtures.",
+    "The original release manifest and GitHub release metadata JSON are public test fixtures; the 760 MB release archive is not required."
+  ],
+  "file_count": 35,
+  "files": [
+    {
+      "bytes": 130423,
+      "reason": "Original exact 20-member source package, authenticated by owner tests and copied by the frontier fixture.",
+      "sha256": "f43430f8b96fe8c333dae7fc43d480715b0ce3d10e35bdf6feba44c2d20947bb",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/AMASI-267-Activation-Package.zip",
+      "target_path": "ops267/AMASI-267-Activation-Package.zip"
+    },
+    {
+      "bytes": 1348,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "5832ecef611115451b67f6dea8d47d51492a4ab810a1bdca6f6f68c6bbff4aed",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/AMASI-267-Purpose-Public-Request.json",
+      "target_path": "ops267/AMASI-267-Purpose-Public-Request.json"
+    },
+    {
+      "bytes": 46836,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "586f1d8d906fd8c9228d6961950407c0ba0be7360e2a604c6dd62e3bf5b2717c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Activate-AMASI-267.py",
+      "target_path": "ops267/Activate-AMASI-267.py"
+    },
+    {
+      "bytes": 43349,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Continue-AMASI-267.py",
+      "target_path": "ops267/Continue-AMASI-267.py"
+    },
+    {
+      "bytes": 34616,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "e83e5a681bf5d492bf345520b097aa116952a3d462cae72a9e574ac60e668538",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Diagnose-AMASI-267-Prepare.py",
+      "target_path": "ops267/Diagnose-AMASI-267-Prepare.py"
+    },
+    {
+      "bytes": 51780,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "1ac0e01b81ffdc3415b47855bcbb2b4670e142c35e519e73a5f236165a659947",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/Prepare-AMASI-267-Purpose-Keys.py",
+      "target_path": "ops267/Prepare-AMASI-267-Purpose-Keys.py"
+    },
+    {
+      "bytes": 82319,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "6d91df2e1490649c5ae6b5d60eba7fa4fbab4b09806cb7ce8325363660b017df",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/activate267_host.py",
+      "target_path": "ops267/activate267_host.py"
+    },
+    {
+      "bytes": 18756,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/diagnose267_prepare_host.py",
+      "target_path": "ops267/diagnose267_prepare_host.py"
+    },
+    {
+      "bytes": 24474,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "1fed922cfea4690f791c50b0f4d7a23c8a5bbedcf87df3bedd48d776bea00032",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/helper267_build.py",
+      "target_path": "ops267/helper267_build.py"
+    },
+    {
+      "bytes": 33025,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "3574663a3a26757bc7143194efb43e8ad7126c2e62759c9a94b7f446b623bb44",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/fixed/activate_stack_target.py",
+      "target_path": "ops267/host-source/fixed/activate_stack_target.py"
+    },
+    {
+      "bytes": 14407,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "49db052deb330dcb95253465ffb16474207e04d796945ffd10bb3bf2fbc45270",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/fixed/observe_r7.py",
+      "target_path": "ops267/host-source/fixed/observe_r7.py"
+    },
+    {
+      "bytes": 220,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "173d9506bbd4942231aacb58b277bdce4cf810d224907ab1cc11c17ae01dd37d",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/90-v2-profile.conf",
+      "target_path": "ops267/host-source/helpers/90-v2-profile.conf"
+    },
+    {
+      "bytes": 5266,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "055af8afbb7fee075b685734733803f4591b4895fa18441c1d7a739a75047e26",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/backup_status_active.py",
+      "target_path": "ops267/host-source/helpers/backup_status_active.py"
+    },
+    {
+      "bytes": 21784,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "4c0e243015992347575ce242227379904cb337f7ea7555765c4683d3df67ffb8",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/host_backup_active.py",
+      "target_path": "ops267/host-source/helpers/host_backup_active.py"
+    },
+    {
+      "bytes": 27312,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "e8617cca15ce7e5d6ebb102401f483d8d041dffdbf322afed69667c938c1a67f",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/monitor_active.py",
+      "target_path": "ops267/host-source/helpers/monitor_active.py"
+    },
+    {
+      "bytes": 14402,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "8180c318bdf3de9dedc779e9e8d8d8a22fd897c2e8d610e695edc9834e39893d",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/native_launch.py",
+      "target_path": "ops267/host-source/helpers/native_launch.py"
+    },
+    {
+      "bytes": 37030,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "3c21be7da64c7182c08a2343a329e5695ef8dc841de28c4fc655bf17bc99f048",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/routine_backup_active.py",
+      "target_path": "ops267/host-source/helpers/routine_backup_active.py"
+    },
+    {
+      "bytes": 9339,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/helpers/verify_active_recovery_target.py",
+      "target_path": "ops267/host-source/helpers/verify_active_recovery_target.py"
+    },
+    {
+      "bytes": 2401,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "f8d1cc3bafa526d8a91eebd877842845abc9f57db32715c062d483e907ca2e5c",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/manifest-metadata.json",
+      "target_path": "ops267/host-source/manifest-metadata.json"
+    },
+    {
+      "bytes": 13530,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "1f3526407f31c981702ac06b0a856dfee509804ce384a208d92b362c3358290b",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/export_active_backup.py",
+      "target_path": "ops267/host-source/windows/export_active_backup.py"
+    },
+    {
+      "bytes": 16735,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "a37c0fe5502af5ce1c9949ebf1628903fc6168ee29bad616c69132aa0025b7cb",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/verify_active_backup_owner.py",
+      "target_path": "ops267/host-source/windows/verify_active_backup_owner.py"
+    },
+    {
+      "bytes": 9339,
+      "reason": "Read by test_helper267_build.inputs via every helper267_build.SOURCE_PINS entry; needed by frontier/admission fixtures.",
+      "sha256": "8d432914a5c9952ca4cb6f5ebac3068bb3440ca62900f39b409025addcbe69fe",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/host-source/windows/verify_active_recovery_target.py",
+      "target_path": "ops267/host-source/windows/verify_active_recovery_target.py"
+    },
+    {
+      "bytes": 36537,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/pair267_live_host.py",
+      "target_path": "ops267/pair267_live_host.py"
+    },
+    {
+      "bytes": 25860,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "038307e1b07aeb0ddf37c2314c62bacca11524a15c7d93545eb21211597666f3",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/provision267_purpose_host.py",
+      "target_path": "ops267/provision267_purpose_host.py"
+    },
+    {
+      "bytes": 24658,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "8315f3974a19eae394269994b58354892ed774510d80278a9e3d08349fad4291",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/resume267_frontier_host.py",
+      "target_path": "ops267/resume267_frontier_host.py"
+    },
+    {
+      "bytes": 25272,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/resume267_postpurpose_host.py",
+      "target_path": "ops267/resume267_postpurpose_host.py"
+    },
+    {
+      "bytes": 21535,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "c2abfdad51c47680abf1426ca01489a89901f769ebaccf928982a1ff18ce4070",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_activate_amasi_267_owner.py",
+      "target_path": "ops267/test_activate_amasi_267_owner.py"
+    },
+    {
+      "bytes": 41672,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "ac0a3c968fe02ed56a38b171790a7cf20cd2bb8d3a22eb1023315ab166084455",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_continue_amasi267_owner.py",
+      "target_path": "ops267/test_continue_amasi267_owner.py"
+    },
+    {
+      "bytes": 17662,
+      "reason": "Frontier fixture imports inputs() to construct the exact 101-file receipt fixture.",
+      "sha256": "e74866780d32ba4690d41f78eb2092f4ceece5cff447fb5beb5ca50eb20f4d50",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_helper267_build.py",
+      "target_path": "ops267/test_helper267_build.py"
+    },
+    {
+      "bytes": 38220,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "52f18477e202c2fb21c47d4a9ab305cc546663ed508f29f7358f395b3718b4be",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_pair267_live_host.py",
+      "target_path": "ops267/test_pair267_live_host.py"
+    },
+    {
+      "bytes": 14166,
+      "reason": "New owner tests import its synthetic failure, completion and diagnostic fixture functions.",
+      "sha256": "09da893073e80c09edef417cae54af73311c8785e34127c79c56397beda399df",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_prepare267_purpose_owner.py",
+      "target_path": "ops267/test_prepare267_purpose_owner.py"
+    },
+    {
+      "bytes": 20980,
+      "reason": "Admission tests import its original failure and synthetic predecessor/101-file worker fixture.",
+      "sha256": "15c0b6c50c69b80a7285f8460dc58c86ffd0bfddfd143e0c5b79d58b6c848066",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_resume267_frontier_host.py",
+      "target_path": "ops267/test_resume267_frontier_host.py"
+    },
+    {
+      "bytes": 22889,
+      "reason": "Selected test suite, direct local import or authenticated source/public-request fixture in the recursive closure.",
+      "sha256": "ab13f2814090b30874595eb5a1ed69b3ea199a416285512d49bd26d5eabbb137",
+      "source_path": "/workspace/scratch/b328692a5686/ops267/test_resume267_postpurpose_host.py",
+      "target_path": "ops267/test_resume267_postpurpose_host.py"
+    },
+    {
+      "bytes": 680,
+      "reason": "Read via HERE.parent by the unchanged original owner tests; manifest is also used by new owner input fixtures.",
+      "sha256": "5fe65c8f632fe4158ddb616a69695c8e29aae2e058aab58a07231e953239aa8d",
+      "source_path": "/workspace/scratch/b328692a5686/published-267-manifest-reconstructed.json",
+      "target_path": "published-267-manifest-reconstructed.json"
+    },
+    {
+      "bytes": 7317,
+      "reason": "Read via HERE.parent by the unchanged original owner tests; manifest is also used by new owner input fixtures.",
+      "sha256": "aeb20758f2d5e7ebd7d168acb807085f72a2349fa970ce29f5f376637f6e8bbb",
+      "source_path": "/workspace/scratch/b328692a5686/published-267-release.json",
+      "target_path": "published-267-release.json"
+    }
+  ],
+  "reproduction": {
+    "all_passed": true,
+    "copied_sources_unchanged": true,
+    "fresh_temporary_directory": true,
+    "inherited_pythonpath_removed": true,
+    "isolated_python": true,
+    "source_pins_rechecked_after_tests": true,
+    "suites": [
+      {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "ops267",
+          "-p",
+          "test_continue_amasi267_owner.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.705,
+        "exit_code": 0,
+        "expected_tests": 30,
+        "observed_tests": 30,
+        "passed": true,
+        "runner_reported_seconds": 0.475,
+        "test_file": "ops267/test_continue_amasi267_owner.py",
+        "working_directory": "review_root"
+      },
+      {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "ops267",
+          "-p",
+          "test_pair267_live_host.py",
+          "-v"
+        ],
+        "elapsed_seconds": 3.092,
+        "exit_code": 0,
+        "expected_tests": 24,
+        "observed_tests": 24,
+        "passed": true,
+        "runner_reported_seconds": 2.919,
+        "test_file": "ops267/test_pair267_live_host.py",
+        "working_directory": "review_root"
+      },
+      {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "ops267",
+          "-p",
+          "test_resume267_postpurpose_host.py",
+          "-v"
+        ],
+        "elapsed_seconds": 3.282,
+        "exit_code": 0,
+        "expected_tests": 17,
+        "observed_tests": 17,
+        "passed": true,
+        "runner_reported_seconds": 3.087,
+        "test_file": "ops267/test_resume267_postpurpose_host.py",
+        "working_directory": "review_root"
+      },
+      {
+        "command": [
+          "python",
+          "-I",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "ops267",
+          "-p",
+          "test_activate_amasi_267_owner.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.183,
+        "exit_code": 0,
+        "expected_tests": 16,
+        "observed_tests": 16,
+        "passed": true,
+        "runner_reported_seconds": 0.035,
+        "test_file": "ops267/test_activate_amasi_267_owner.py",
+        "working_directory": "review_root"
+      }
+    ],
+    "temporary_directory_removed": true,
+    "total_tests": 87
+  },
+  "runtime_requirements": {
+    "platform": "POSIX Linux with fcntl, signals and /proc fixture support",
+    "third_party_python_packages": [],
+    "verified_python": "3.12.16"
+  },
+  "schema": "amasi267_continuation_review_closure_v1",
+  "scope": {
+    "credential_material_included": false,
+    "encrypted_transfer_included": false,
+    "final_delivery_built": false,
+    "only_selected_suites_run": true,
+    "original_source_package_included": true,
+    "private_journals_included": false,
+    "public_request_included": true,
+    "real_network_or_host_operations": false,
+    "release_bundle_cache_included": false
+  },
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "target_layout": "Copy each target_path relative to one standalone review_root. Keep ops267/ plus both published-267 JSON files immediately above it.",
+  "total_bytes": 936139
+}

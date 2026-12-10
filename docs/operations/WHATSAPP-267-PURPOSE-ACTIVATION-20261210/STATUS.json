@@ -45,6 +45,48 @@
     "tracked_tree_clean": true,
     "workspace_only": true
   },
+  "actual_publication": {
+    "boot_started_at_observations": [
+      "2026-12-10T01:01:18.644243+00:00"
+    ],
+    "guard_inactive": true,
+    "mezan_deployment_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "mezan_source_sha": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
+    "official_checks": 3,
+    "official_verified": true,
+    "origin": "https://mezansalla.com",
+    "owner_capability_observed_at": "2026-12-10T01:18:19+00:00",
+    "owner_capability_verified": true,
+    "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
+    "platform_version": "4de8ad0",
+    "prepared_at": "2026-12-10T00:43:47.450396+00:00",
+    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f",
+    "schema": "amasi267_mezan_purpose_publication_v1",
+    "verified_at": "2026-12-10T01:16:34.961114+00:00"
+  },
+  "actual_publication_observation": {
+    "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+    "frontend_checked_requests_per_round": 772,
+    "guard_inactive": true,
+    "observation_source": "root browser readback of official private result and authenticated capability route",
+    "official_checks": 3,
+    "official_completed_at": "2026-12-10T01:16:34.961114+00:00",
+    "official_exit": 0,
+    "official_started_at": "2026-12-10T01:04:19.099733+00:00",
+    "official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+    "official_verified": true,
+    "ovh_activation_performed": false,
+    "ovh_signed_pair_proof_performed": false,
+    "owner_capability_observed_at": "2026-12-10T01:18:19+00:00",
+    "owner_capability_response": {
+      "sales_handoff_enabled": true
+    },
+    "owner_capability_response_headers_observed": false,
+    "owner_capability_url": "https://mezansalla.com/api/orders-v2/assisted-salla/manual-draft/handoffs/capability",
+    "platform_publication_finished_display_riyadh": "2026-12-10 04:01",
+    "publication_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+    "schema": "amasi267_actual_mezan_publication_observation_v1"
+  },
   "bot_source": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
   "browser_final_dialog_ready": true,
@@ -55,29 +97,110 @@
     "Preserve original Windows state and all private journals",
     "No plaintext credential, owner ID, environment, private key or encrypted packet committed"
   ],
+  "continuation_build": {
+    "activation_performed": false,
+    "constant_substitutions": [
+      "PACKAGE_SHA256",
+      "PACKAGE_BYTES",
+      "PACKAGE_MEMBERS",
+      "PUBLICATION_SHA256"
+    ],
+    "credential_material_included": false,
+    "encrypted_transfer_included": false,
+    "generated_owner_package_verified": true,
+    "network_called": false,
+    "only_four_constants_changed": true,
+    "original_activation_record_included": false,
+    "owner": {
+      "bytes": 44165,
+      "name": "Continue-AMASI-267.py",
+      "sha256": "809dd89dc942742d7fa52d4c02501e7c45555bc9651badcfd4a68a5c85d23e48"
+    },
+    "owner_template": {
+      "bytes": 43349,
+      "name": "Continue-AMASI-267.py",
+      "sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49"
+    },
+    "package": {
+      "bytes": 134090,
+      "members": {
+        "AMASI-267-Purpose-Public-Request.json": {
+          "bytes": 1348,
+          "sha256": "5832ecef611115451b67f6dea8d47d51492a4ab810a1bdca6f6f68c6bbff4aed"
+        },
+        "diagnose267_prepare_host.py": {
+          "bytes": 18756,
+          "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae"
+        },
+        "mezan-publication-proof.json": {
+          "bytes": 715,
+          "sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65"
+        },
+        "pair267_live_host.py": {
+          "bytes": 36537,
+          "sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"
+        },
+        "provision267_purpose_host.py": {
+          "bytes": 25860,
+          "sha256": "038307e1b07aeb0ddf37c2314c62bacca11524a15c7d93545eb21211597666f3"
+        },
+        "resume267_frontier_host.py": {
+          "bytes": 24658,
+          "sha256": "8315f3974a19eae394269994b58354892ed774510d80278a9e3d08349fad4291"
+        },
+        "resume267_postpurpose_host.py": {
+          "bytes": 25272,
+          "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8"
+        }
+      },
+      "name": "AMASI-267-Continuation-Package.zip",
+      "sha256": "0d0a8faaa7d7fd91e59547b23d3767483d856c6471f199d39082a3f71a1705fb"
+    },
+    "publication": {
+      "canonical_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+      "input_bytes": 715,
+      "input_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+      "name": "mezan-publication-proof.json",
+      "owner_capability_observed_at": "2026-12-10T01:18:19+00:00",
+      "verified_at": "2026-12-10T01:16:34.961114+00:00"
+    },
+    "release_cache_included": false,
+    "schema": "amasi267_continuation_build_manifest_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
   "continuation_progress": {
+    "builder_root_tests": 16,
+    "builder_sha256": "acc9fff13a2119aae53371b7bae0929790ec16e004e85b8cf65e8b71e457b927",
+    "isolated_closure_includes_old_owner16": true,
+    "isolated_closure_tests": 87,
+    "new_test_total": 87,
     "ovh_execution_performed": false,
     "owner_root_tests": 30,
     "owner_template_sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49",
-    "owner_wrapper": "frozen source; exact package and actual publication pins intentionally UNBUILT",
+    "owner_wrapper": "built from frozen template; only four constants changed and load_package roundtrip verified",
     "postpurpose_frontier_sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8",
     "root_test_exit": 0,
     "root_tests_passed": 17,
     "signed_pair_module": "frozen and independently accepted",
-    "signed_pair_root_tests": 22,
-    "signed_pair_sha256": "d51191c00a4695b1d1f77b66cd0bbc5566b718f8d865beb46f18bb9c813ea0b7"
+    "signed_pair_root_tests": 24,
+    "signed_pair_sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"
   },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
+  "delivery_saved": true,
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "guard": {
-    "active": true,
+    "active": false,
     "actor": "mezan-267-purpose-20261210",
+    "checks": 3,
     "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
     "prepare_exit": 0,
     "prepared_at": "2026-12-10T00:43:47.450396+00:00",
     "prepublish_exit": 0,
     "ready_to_publish": true,
-    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f"
+    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f",
+    "verified": true,
+    "verified_at": "2026-12-10T01:16:34.961114+00:00",
+    "verify_exit": 0
   },
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
@@ -89,15 +212,14 @@
   },
   "live_pair_verified": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
-  "next_safe_action": "Await the single running official three-round verifier, then observe authenticated owner capability and freeze actual publication receipt before building continuation.",
+  "next_safe_action": "Owner executes the final two-file continuation once on the existing authorized Windows host, retaining all original records/cache. It performs fresh signed Live pairing before the original OVH controller.",
   "official_verifier_started_once": true,
+  "owner_capability_verified": true,
   "owner_final_click_observed": true,
   "pending": [
-    "Official three-round verification completion",
-    "Authenticated owner capability plus signed OVH Live pair proof",
-    "Build and deliver one-time continuation with exact publication proof",
-    "Actual OVH activation and loaded real34/Meta/backup proof",
-    "Controlled WhatsApp check"
+    "Actual signed OVH Live pair proof and one-time activation",
+    "Actual loaded real34/Meta/backup proof from the original final controller",
+    "Controlled WhatsApp handset check"
   ],
   "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
   "platform_each_setting_added_not_live": false,
@@ -113,13 +235,21 @@
   "platform_version": "4de8ad0",
   "previous_verified_platform_version": "c35a3d6",
   "production_changed": true,
-  "publication_completion_verified": false,
+  "publication_completion_verified": true,
   "publication_finished_display_riyadh": "Dec10 04:01 AM",
   "publication_performed": true,
   "publication_started_display_riyadh": "Dec10 03:49 AM",
+  "review_archive": {
+    "bytes": 443815,
+    "members": 46,
+    "name": "AMASI-267-Continuation-Review.zip",
+    "selected_tests_total": 103,
+    "sha256": "01f807f999024813f4796fac799707a0cbe0b296c7450c12d8eba22a20c6c854",
+    "test_fixtures_complete": true
+  },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "PLATFORM_PUBLICATION_FINISHED_OFFICIAL_VERIFY_RUNNING",
-  "task_checkpoint_commit": "d3a9ee0ddb66877f96d6903e13d84b42527ba3e7",
+  "state": "MEZAN_PUBLISHED_VERIFIED_CONTINUATION_BUILT_AWAITING_OWNER_OVH_EXECUTION",
+  "task_checkpoint_commit": "590bea51ddd7bf189ee833af6bcb9d71e7ec16e5",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
