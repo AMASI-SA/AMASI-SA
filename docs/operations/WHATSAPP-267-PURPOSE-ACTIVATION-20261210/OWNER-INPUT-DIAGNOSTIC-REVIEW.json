@@ -1,0 +1,41 @@
+{
+  "activation_performed": false,
+  "actual_device_cause_proven": false,
+  "files": {
+    "Diagnose-AMASI-267-Owner-Inputs.py": {
+      "bytes": 6566,
+      "sha256": "edf49763a7958961cb6e3bf80142e214523722393cd23e3fd5b8d3ebd53e4729"
+    },
+    "Inspect-AMASI-267-Owner-Inputs.ps1": {
+      "bytes": 650,
+      "sha256": "473f2ab708431c05bd8ed1531b3cb2076a74a9ceb8d51297e9323d885561efb4"
+    },
+    "test_diagnose267_owner_inputs.py": {
+      "bytes": 7444,
+      "sha256": "883949c069c2b2f7131e3cb829760032c496cd65297b8a21be3ac9d0bd45ebef"
+    }
+  },
+  "independent_review": {
+    "accepted": true,
+    "exit_code": 0,
+    "findings": [],
+    "fixed_paths_checked": 12,
+    "frozen_pins_checked": 9,
+    "reviewer": "retention267_contract",
+    "tests": 6
+  },
+  "next_safe_action": "Owner runs exact hash-checked Inspect-AMASI-267-Owner-Inputs.ps1 command, which invokes the local diagnostic with --inspect-owner-inputs. Return complete redacted JSON. Do not retry activation or change retained inputs.",
+  "parent_checkpoint": "824e82485f1420cc10baaac78184db594dd52fdb",
+  "production_changed": false,
+  "root_review": "Read source and tests. Fixed12input paths,9known pins; read-only os.open flags; no project imports, process/network/task/host operations, content/raw metadata/path emission or file writes. It reports field differences; it never authorizes activation.",
+  "root_verification": {
+    "command": "python -B -m unittest -v test_diagnose267_owner_inputs.py",
+    "exit_code": 0,
+    "skips": 0,
+    "tests": 6,
+    "working_directory": "ops267"
+  },
+  "schema": "amasi267_owner_input_diagnostic_review_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "windows_execution_performed": false
+}

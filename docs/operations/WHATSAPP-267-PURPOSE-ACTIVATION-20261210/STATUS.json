@@ -488,11 +488,26 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Run the reviewed local-only fixed-input metadata diagnostic; do not retry activation or edit/delete prior records.",
+  "next_safe_action": "Owner runs exact hash-checked Inspect-AMASI-267-Owner-Inputs.ps1 command, which invokes the local diagnostic with --inspect-owner-inputs. Return complete redacted JSON. Do not retry activation or change retained inputs.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_execution_ready": false,
   "owner_final_click_observed": true,
+  "owner_input_diagnostic": {
+    "bytes": 6566,
+    "command": "Inspect-AMASI-267-Owner-Inputs.ps1",
+    "file": "Diagnose-AMASI-267-Owner-Inputs.py",
+    "fixed_files": 12,
+    "independent_review_accepted": true,
+    "known_pins": 9,
+    "local_only": true,
+    "owner_execution_pending": true,
+    "read_only": true,
+    "review": "OWNER-INPUT-DIAGNOSTIC-REVIEW.json",
+    "sha256": "edf49763a7958961cb6e3bf80142e214523722393cd23e3fd5b8d3ebd53e4729",
+    "tests": 6,
+    "tests_exit_code": 0
+  },
   "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
   "pending": [
     "Actual bounded current-state diagnostic output",
@@ -964,7 +979,7 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "OWNER_LOCAL_ADMISSION_STOPPED_INPUT_IDENTITY_DIAGNOSTIC_PENDING",
+  "state": "OWNER_LOCAL_ADMISSION_STOPPED_DIAGNOSTIC_READY",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
@@ -983,5 +998,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "6cb64f9142685bfa5f9c446db273a9bbd6705056"
+  "verified_remote_parent_sha": "824e82485f1420cc10baaac78184db594dd52fdb"
 }

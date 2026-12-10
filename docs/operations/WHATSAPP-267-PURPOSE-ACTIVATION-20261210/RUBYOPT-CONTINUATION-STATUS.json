@@ -119,9 +119,24 @@
   "handset_verified": false,
   "inactive_preparation_already_completed_by_owner": true,
   "ledger_fallback": "Issue1006 has reached comment capacity; update owned CSA265/271 and Mezan2335/2340 comments with exact checkpoint.",
-  "next_safe_action": "Run the reviewed local-only fixed-input metadata diagnostic; do not retry activation or edit/delete prior records.",
+  "next_safe_action": "Owner runs exact hash-checked Inspect-AMASI-267-Owner-Inputs.ps1 command, which invokes the local diagnostic with --inspect-owner-inputs. Return complete redacted JSON. Do not retry activation or change retained inputs.",
   "outer_execution_exception_preserves_unknown": true,
   "owner_execution_ready": false,
+  "owner_input_diagnostic": {
+    "bytes": 6566,
+    "command": "Inspect-AMASI-267-Owner-Inputs.ps1",
+    "file": "Diagnose-AMASI-267-Owner-Inputs.py",
+    "fixed_files": 12,
+    "independent_review_accepted": true,
+    "known_pins": 9,
+    "local_only": true,
+    "owner_execution_pending": true,
+    "read_only": true,
+    "review": "OWNER-INPUT-DIAGNOSTIC-REVIEW.json",
+    "sha256": "edf49763a7958961cb6e3bf80142e214523722393cd23e3fd5b8d3ebd53e4729",
+    "tests": 6,
+    "tests_exit_code": 0
+  },
   "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
   "pr_ci_merge": "Operations WIP checkpoint only; no new release-source PR, hosted CI or merge claimed.",
   "preserved": [
@@ -136,7 +151,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact full resulting SHA and tree are recorded in the owned GitHub coordination comments.",
   "schema": "amasi267_rubyopt_continuation_status_v1",
-  "state": "OWNER_LOCAL_ADMISSION_STOPPED_INPUT_IDENTITY_DIAGNOSTIC_PENDING",
+  "state": "OWNER_LOCAL_ADMISSION_STOPPED_DIAGNOSTIC_READY",
   "successor_pair_module_bound": true,
   "successor_pair_module_built": true,
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
@@ -154,5 +169,5 @@
     "root_manifest_and_compile_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "6cb64f9142685bfa5f9c446db273a9bbd6705056"
+  "verified_remote_parent_sha": "824e82485f1420cc10baaac78184db594dd52fdb"
 }
