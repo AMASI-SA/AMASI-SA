@@ -101,7 +101,7 @@
     "started_at": "2026-12-10T13:29:14.635431+00:00"
   },
   "archive_builder_checkpoint": "3be880e76fc568d353ab110b8f7c67fd55d0ebc1",
-  "current_checkpoint_base_sha": "f20d553b2867c59bfda8a8ec315b9fe1443a489c",
+  "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_clock_observed_at_utc": "2026-12-10T13:11:37+00:00",
   "failure_boundary": "Owner actually completed paired archival and fresh prior capture/export; no #267 activation requested. Preflight failed with outer NO_SWITCH_STARTED; inner reason awaiting bounded record readback.",
   "fresh_revalidation_performed": true,
@@ -136,6 +136,7 @@
     "AMASI267_READ_ONLY_ROUND_3_STARTED",
     "AMASI267_READ_ONLY_ROUND_3_PASS_772_REQUESTS"
   ],
+  "live_preflight_diagnostic_performed": false,
   "live_revalidation_process": {
     "do_not_restart": true,
     "failure_exists_at_last_check": false,
@@ -159,7 +160,8 @@
     "tracked_changes": 0,
     "untracked_files_preserved": 1411
   },
-  "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
+  "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+  "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
   "owner_capability_reobserved": true,
@@ -169,13 +171,20 @@
   "owner_reported_inner_reason": "BACKUP_RETENTION_CAP_REACHED",
   "owner_reported_reason": "NO_SWITCH_STARTED",
   "pending": [
-    "Reviewed current-state diagnostic to localize generic preflight exception without rerunning mutating preflight",
-    "Specific reviewed correction and one-time admission from the new stopped frontier",
-    "Actual signed live pairing and #267 activation",
-    "Original final loaded real34/Meta and new off-host backup proof",
-    "Controlled WhatsApp handset verification"
+    "Actual bounded current-state diagnostic output",
+    "Evidence-based repair or additional observation if all performed checks pass",
+    "Separately reviewed newer Mezan compatibility/publication attestation",
+    "One-time continuation from preserved completed-retention/backup frontier",
+    "Actual loaded real34/Meta/new off-host backup proof and handset verification"
   ],
   "plan": "Authenticate the frozen guard and original result; perform three complete read-only health/frontend rounds with the existing operation mutex and no lease; obtain a new authenticated owner-capability observation; preserve the original proof inside a strict v2 envelope; build unique Renewed filenames.",
+  "preflight_diagnostic_delivery": {
+    "bytes": 145724,
+    "name": "Diagnose-AMASI-267-Preflight.py",
+    "sha256": "a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8"
+  },
+  "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
+  "preflight_diagnostic_tests_passed": 27,
   "prior_checkpoint": "854fcced2846f065714de4b50455008a948c3d45",
   "production_changed_by_renewal": false,
   "production_changed_this_checkpoint": false,
@@ -508,7 +517,9 @@
     "live_ovh_execution_by_root": false,
     "live_windows_execution_by_root": false,
     "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
-    "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
+    "newer_mezan_pairing_gate": "Later backend identity changed per independently read publisher handoff; old Mezan renewal does not attest that deployment. Separate compatibility/evidence review required before pairing; not the current preflight failure.",
+    "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+    "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
     "original_task_restored": true,
     "owner_readout": {
       "bytes": 2186,
@@ -525,6 +536,7 @@
       "Original final loaded real34/Meta and new off-host backup proof",
       "Controlled WhatsApp handset verification"
     ],
+    "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
     "prior_records_immutable": true,
     "production_changed_this_checkpoint": false,
     "release_cache_reused": true,
@@ -577,7 +589,7 @@
     },
     "schema": "amasi267_retention_recovery_coordination_v1",
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-    "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
+    "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
     "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
     "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
     "unrelated_preserved": [
@@ -630,7 +642,7 @@
   "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
   "source_checkpoint": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
-  "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
+  "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

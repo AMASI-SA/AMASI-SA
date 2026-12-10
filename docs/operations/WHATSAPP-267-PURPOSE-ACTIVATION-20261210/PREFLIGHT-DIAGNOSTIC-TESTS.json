@@ -1,0 +1,41 @@
+{
+  "schema": "amasi267_preflight_diagnostic_test_report_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "tests_passed": 27,
+  "exit_code": 0,
+  "suites": [
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_diagnose267_preflight_owner.py' -v",
+      "tests": 12,
+      "chunk_id": "013ced",
+      "wall_time_seconds": 0.126904904,
+      "exit_code": 0,
+      "original_token_count": 502,
+      "output": "test_bound_embedded_sources_and_exact_contract (test_diagnose267_preflight_owner.Admission.test_bound_embedded_sources_and_exact_contract) ... ok\ntest_exact_failed_record_and_no_clock_gate (test_diagnose267_preflight_owner.Admission.test_exact_failed_record_and_no_clock_gate) ... ok\ntest_load_admits_existing_record_and_binds_every_original_input (test_diagnose267_preflight_owner.Admission.test_load_admits_existing_record_and_binds_every_original_input) ... ok\ntest_original_owner_is_exact_and_template_fails_before_read (test_diagnose267_preflight_owner.Admission.test_original_owner_is_exact_and_template_fails_before_read) ... ok\ntest_symbolic_and_hardlinked_inputs_rejected (test_diagnose267_preflight_owner.Admission.test_symbolic_and_hardlinked_inputs_rejected) ... ok\ntest_unsafe_or_different_failure_record_rejected (test_diagnose267_preflight_owner.Admission.test_unsafe_or_different_failure_record_rejected) ... ok\ntest_bounded_transport_kills_oversized_output (test_diagnose267_preflight_owner.Results.test_bounded_transport_kills_oversized_output) ... ok\ntest_changed_record_and_transport_failure_do_not_retry (test_diagnose267_preflight_owner.Results.test_changed_record_and_transport_failure_do_not_retry) ... ok\ntest_failed_check_is_collected_once_without_activation_calls (test_diagnose267_preflight_owner.Results.test_failed_check_is_collected_once_without_activation_calls) ... ok\ntest_main_returns_success_for_collected_failed_check (test_diagnose267_preflight_owner.Results.test_main_returns_success_for_collected_failed_check) ... ok\ntest_report_is_sanitized_and_does_not_claim_omitted_checks (test_diagnose267_preflight_owner.Results.test_report_is_sanitized_and_does_not_claim_omitted_checks) ... ok\ntest_trailing_diagnostic_guard_preserves_partial_sanitized_report (test_diagnose267_preflight_owner.Results.test_trailing_diagnostic_guard_preserves_partial_sanitized_report) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.034s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest discover -s ops267 -p 'test_diagnose267_preflight_host.py' -v",
+      "tests": 15,
+      "chunk_id": "886c1c",
+      "wall_time_seconds": 0.465907674,
+      "exit_code": 0,
+      "original_token_count": 723,
+      "output": "test_audit_blocks_filesystem_socket_sqlite_and_direct_process_bypass (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_audit_blocks_filesystem_socket_sqlite_and_direct_process_bypass) ... ok\ntest_audit_rejects_pending_command_argv_cwd_and_environment_drift (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_audit_rejects_pending_command_argv_cwd_and_environment_drift) ... ok\ntest_bounded_pipe_broker_has_no_output_files (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_bounded_pipe_broker_has_no_output_files) ... ok\ntest_command_allowlist_rejects_mutations_exec_and_unobserved_identifiers (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_command_allowlist_rejects_mutations_exec_and_unobserved_identifiers) ... ok\ntest_deadline_is_reported_without_restarting_or_mutating (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_deadline_is_reported_without_restarting_or_mutating) ... ok\ntest_deadline_on_guard_exit_cannot_leave_ok_true_with_failed_row (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_deadline_on_guard_exit_cannot_leave_ok_true_with_failed_row) ... ok\ntest_dependency_is_exact_and_tampered_source_is_not_executed (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_dependency_is_exact_and_tampered_source_is_not_executed) ... ok\ntest_fixed_tokens_preserved_and_arbitrary_messages_redacted (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_fixed_tokens_preserved_and_arbitrary_messages_redacted) ... ok\ntest_frames_are_bounded_to_eight (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_frames_are_bounded_to_eight) ... ok\ntest_frames_require_authenticated_filename_function_and_line (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_frames_require_authenticated_filename_function_and_line) ... ok\ntest_full_observation_has_no_private_output_writes_or_omitted_calls (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_full_observation_has_no_private_output_writes_or_omitted_calls) ... ok\ntest_generic_private_exception_localizes_stage_and_stops (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_generic_private_exception_localizes_stage_and_stops) ... ok\ntest_main_returns_one_bounded_json_and_no_exception_details (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_main_returns_one_bounded_json_and_no_exception_details) ... ok\ntest_nonzero_read_command_never_passes_on_inactive_looking_stdout (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_nonzero_read_command_never_passes_on_inactive_looking_stdout) ... ok\ntest_pipe_limits_fail_closed_and_stderr_never_enters_error (test_diagnose267_preflight_host.PreflightDiagnosticTests.test_pipe_limits_fail_closed_and_stderr_never_enters_error) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.368s\n\nOK\n"
+    }
+  ],
+  "build": {
+    "command": "python -B ops267/build_preflight267_diagnostic.py --output delivery-preflight",
+    "exit_code": 0,
+    "only_five_constants_changed": true,
+    "decoded_source_roundtrip": true
+  },
+  "independent_review": "Accepted frozen sources and generated delivery; exact byte/AST reversal, both embedded source pins, actual report contract, and fresh-directory byte-identical owner/manifest reproduction verified.",
+  "limitations": [
+    "Offline temporary fixtures and synthetic host/task/transport responses; not live OVH or Windows execution.",
+    "All nine omitted checks remain unexecuted by the diagnostic; a complete current-state report is not full preflight approval.",
+    "Current-state observation cannot prove the exact historical cause if conditions changed."
+  ],
+  "activation_performed": false,
+  "live_diagnostic_performed": false,
+  "production_changed": false
+}

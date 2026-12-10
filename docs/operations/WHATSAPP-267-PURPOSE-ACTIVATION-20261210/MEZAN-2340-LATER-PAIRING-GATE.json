@@ -1,0 +1,34 @@
+{
+  "schema": "amasi267_newer_mezan_handoff_observation_v1",
+  "evidence_basis": "Root read GitHub PR2340 and its final publisher handoff; this is peer-reported production evidence, not a new root production probe.",
+  "publisher_handoff": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7590620977",
+  "peer_reported": {
+    "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358",
+    "intent_sha": "cb3851b551c92fe5df4b8a6a0f7c2b86bfec2a65",
+    "deployment_sha": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+    "tree_sha": "6f936066c7a5da0389617f2b0de28f59ca2ac79a",
+    "release_id": "rg5-e27b43a52a808f51bff58ced0882736ce95ddb1bebe1f4bdd5173530cfda4fb9",
+    "platform_version": "72ff1c3",
+    "published_display_riyadh": "2026-12-10 17:40",
+    "official_verifier_exit": 0,
+    "official_verifier_checks": 3,
+    "frontend_requests_per_round": 772,
+    "guard_active_after": false,
+    "boot_started_at": "2026-12-10T15:05:49.182140+00:00"
+  },
+  "existing_frozen267_pairing": {
+    "mezan_source_sha": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
+    "mezan_deployment_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f",
+    "health_identity_exact_match_required": true,
+    "frozen_code_changed": false
+  },
+  "interpretation": "The older publication/renewal attests the earlier Mezan identity. It cannot attest the reported newer deployment. This later pairing identity gate is separate from the current OVH preflight exception, which occurred before pairing.",
+  "coordination_comment": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/271#issuecomment-7592222506",
+  "next_action": "Retain recoverable sanitized official verification and unchanged product-commercial/sales-handoff contract/settings evidence for the newer Mezan release; review the compatibility/attestation transition before admitting267 pairing. No repeated Mezan publication or silent source-pin replacement.",
+  "second_release_remains_separate": true,
+  "new_source_substituted_into267": false,
+  "root_production_probe_performed": false,
+  "peer_acknowledgment_observed": false,
+  "activation_performed": false
+}

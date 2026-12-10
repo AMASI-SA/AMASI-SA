@@ -80,6 +80,7 @@
   "actual_preflight_readback_file": "ACTUAL-RECOVERY-267-GENERIC-PREFLIGHT.json",
   "checkpoint_sha_record": "Exact resulting commit is recorded in existing CSA265/Mezan2335 coordinator comments; no self-referential tracked SHA.",
   "ci_state": "Focused offline verification completed; no GitHub Actions or production gate claim for these owner tools.",
+  "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "delivery_build": {
     "activation_performed": false,
     "credentials_or_private_records_included": false,
@@ -129,9 +130,12 @@
     "reason": "Previously observed GitHub HTTP403: commenting disabled above 2500 comments"
   },
   "live_ovh_execution_by_root": false,
+  "live_preflight_diagnostic_performed": false,
   "live_windows_execution_by_root": false,
   "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
-  "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
+  "newer_mezan_pairing_gate": "Later backend identity changed per independently read publisher handoff; old Mezan renewal does not attest that deployment. Separate compatibility/evidence review required before pairing; not the current preflight failure.",
+  "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+  "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
   "original_task_restored": true,
   "owner_readout": {
     "bytes": 2186,
@@ -142,12 +146,19 @@
     "source_review": "Root and independent original-owner agent accepted exact field/schema projection; no live PowerShell execution claim."
   },
   "pending": [
-    "Reviewed current-state diagnostic to localize generic preflight exception without rerunning mutating preflight",
-    "Specific reviewed correction and one-time admission from the new stopped frontier",
-    "Actual signed live pairing and #267 activation",
-    "Original final loaded real34/Meta and new off-host backup proof",
-    "Controlled WhatsApp handset verification"
+    "Actual bounded current-state diagnostic output",
+    "Evidence-based repair or additional observation if all performed checks pass",
+    "Separately reviewed newer Mezan compatibility/publication attestation",
+    "One-time continuation from preserved completed-retention/backup frontier",
+    "Actual loaded real34/Meta/new off-host backup proof and handset verification"
   ],
+  "preflight_diagnostic_delivery": {
+    "bytes": 145724,
+    "name": "Diagnose-AMASI-267-Preflight.py",
+    "sha256": "a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8"
+  },
+  "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
+  "preflight_diagnostic_tests_passed": 27,
   "prior_records_immutable": true,
   "production_changed_this_checkpoint": false,
   "release_cache_reused": true,
@@ -200,7 +211,7 @@
   },
   "schema": "amasi267_retention_recovery_coordination_v1",
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
+  "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "unrelated_preserved": [
@@ -220,5 +231,5 @@
     "report_file": "RETENTION-RECOVERY-TESTS.json",
     "tests_passed": 36
   },
-  "verified_remote_base_sha": "f20d553b2867c59bfda8a8ec315b9fe1443a489c"
+  "verified_remote_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616"
 }

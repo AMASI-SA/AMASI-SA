@@ -1,6 +1,6 @@
 # #267 generic preflight diagnosis
 
-Status: WIP diagnostic implementation. No new runnable owner delivery yet.
+Status: reviewed single-file diagnostic built and ready for owner observation. No live diagnostic or activation executed by this preparation. See current PREFLIGHT-DIAGNOSTIC-STATUS.json and README-PREFLIGHT-DIAGNOSTIC.md.
 Verified base: `f20d553b2867c59bfda8a8ec315b9fe1443a489c` on
 `codex/whatsapp-267-purpose-activation-20261210` in `AMASI-SA/AMASI-SA`.
 

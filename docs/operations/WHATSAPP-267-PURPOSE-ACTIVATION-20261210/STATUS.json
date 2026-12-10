@@ -287,7 +287,7 @@
     "signed_pair_sha256": "567d0bbb75c177a77fa4be5b3be259eb8267f39d67435a992beb6c861d903116"
   },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
-  "current_checkpoint_base_sha": "f20d553b2867c59bfda8a8ec315b9fe1443a489c",
+  "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "delivery_saved": true,
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "guard": {
@@ -332,17 +332,19 @@
     "reason": "GitHub HTTP403: Commenting is disabled on issues with more than 2500 comments"
   },
   "live_pair_verified": false,
+  "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
-  "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
+  "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+  "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
   "pending": [
-    "Reviewed current-state diagnostic to localize generic preflight exception without rerunning mutating preflight",
-    "Specific reviewed correction and one-time admission from the new stopped frontier",
-    "Actual signed live pairing and #267 activation",
-    "Original final loaded real34/Meta and new off-host backup proof",
-    "Controlled WhatsApp handset verification"
+    "Actual bounded current-state diagnostic output",
+    "Evidence-based repair or additional observation if all performed checks pass",
+    "Separately reviewed newer Mezan compatibility/publication attestation",
+    "One-time continuation from preserved completed-retention/backup frontier",
+    "Actual loaded real34/Meta/new off-host backup proof and handset verification"
   ],
   "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
   "platform_each_setting_added_not_live": false,
@@ -356,6 +358,13 @@
     "Deployment finished"
   ],
   "platform_version": "4de8ad0",
+  "preflight_diagnostic_delivery": {
+    "bytes": 145724,
+    "name": "Diagnose-AMASI-267-Preflight.py",
+    "sha256": "a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8"
+  },
+  "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
+  "preflight_diagnostic_tests_passed": 27,
   "previous_verified_platform_version": "c35a3d6",
   "production_changed": true,
   "production_changed_this_checkpoint": false,
@@ -692,7 +701,9 @@
     "live_ovh_execution_by_root": false,
     "live_windows_execution_by_root": false,
     "new_recovery_record": "activation-267-e478f145-retention-recovery-v1.json",
-    "next_safe_action": "Complete and independently review a strictly read-only current-state preflight diagnostic bound to the exact recovery record. Report only safe stage/exception/fixed-code metadata; preserve all completed archival/backup and private records. No full-preflight or activation retry.",
+    "newer_mezan_pairing_gate": "Later backend identity changed per independently read publisher handoff; old Mezan renewal does not attest that deployment. Separate compatibility/evidence review required before pairing; not the current preflight failure.",
+    "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+    "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
     "original_task_restored": true,
     "owner_readout": {
       "bytes": 2186,
@@ -709,6 +720,7 @@
       "Original final loaded real34/Meta and new off-host backup proof",
       "Controlled WhatsApp handset verification"
     ],
+    "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
     "prior_records_immutable": true,
     "production_changed_this_checkpoint": false,
     "release_cache_reused": true,
@@ -761,7 +773,7 @@
     },
     "schema": "amasi267_retention_recovery_coordination_v1",
     "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-    "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
+    "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
     "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
     "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
     "unrelated_preserved": [
@@ -794,7 +806,7 @@
   },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "GENERIC_PREFLIGHT_CONFIRMED_READONLY_SUBSTEP_DIAGNOSTIC_PREPARING",
+  "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"

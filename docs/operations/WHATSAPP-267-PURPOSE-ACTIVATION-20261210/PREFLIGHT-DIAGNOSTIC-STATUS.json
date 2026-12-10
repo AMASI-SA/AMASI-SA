@@ -1,0 +1,140 @@
+{
+  "actual_preflight_readback_file": "ACTUAL-RECOVERY-267-GENERIC-PREFLIGHT.json",
+  "automatic_activation_retry_permitted": false,
+  "ci_state": "27 focused offline tests and independent review passed; no new hosted CI success is claimed.",
+  "coordination_comment": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/271#issuecomment-7592222506",
+  "delivery_build": {
+    "activation_performed": false,
+    "changed_constants": [
+      "HOST_B64",
+      "HOST_SHA256",
+      "HOST_BYTES",
+      "PREPARE_B64",
+      "REPORT_CONTRACT"
+    ],
+    "host_observation_performed": false,
+    "implemented_checks": 48,
+    "network_called": false,
+    "omitted_checks": [
+      "isolated_image_schema_scan_creates_and_removes_containers",
+      "meta_rehearsal_creates_and_removes_containers",
+      "live_sqlite_ledger_queries_can_write_wal_shared_memory",
+      "native_health_http_request",
+      "redis_queue_exec_probe",
+      "rails_owner_watermark_runner",
+      "rails_bot_configuration_snapshot_runner",
+      "inbox_and_attempt_stability_requires_omitted_live_queries",
+      "preflight_proof_directory_and_file_creation"
+    ],
+    "only_five_constants_changed": true,
+    "owner": {
+      "bytes": 145724,
+      "name": "Diagnose-AMASI-267-Preflight.py",
+      "sha256": "a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8"
+    },
+    "private_inputs_included": false,
+    "publication_renewed": false,
+    "read_only": true,
+    "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+    "required_original_owner_sha256": "586f1d8d906fd8c9228d6961950407c0ba0be7360e2a604c6dd62e3bf5b2717c",
+    "required_original_package_sha256": "f43430f8b96fe8c333dae7fc43d480715b0ce3d10e35bdf6feba44c2d20947bb",
+    "reviewed_inputs": {
+      "Diagnose-AMASI-267-Preflight.py": {
+        "bytes": 17371,
+        "sha256": "aafac2e01b16ac3648705f2256ae1443be69957a2593b3bfda65ac42d699393c"
+      },
+      "diagnose267_preflight_host.py": {
+        "bytes": 58155,
+        "sha256": "461e88a0b2e0915a5b5845965d6f73507e874837aecdc4d04ed3f982591ae9d4"
+      },
+      "diagnose267_prepare_host.py": {
+        "bytes": 18756,
+        "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae"
+      }
+    },
+    "schema": "amasi267_preflight_diagnostic_build_v1",
+    "source_roundtrip_verified": true,
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "exact_failed_stage": "preflight",
+  "exact_inner_reason": "STAGE_REJECTED_REVIEW_PRIVATE_STATE",
+  "frozen_activation_or_pairing_source_changed": false,
+  "host_observation_performed": false,
+  "implemented_checks": 48,
+  "ledger_update": {
+    "fallback": "Task status and existing owned CSA265/Mezan2335 comments",
+    "issue": 1006,
+    "posted": false,
+    "reason": "Previously observed >2500-comment platform cap"
+  },
+  "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
+  "next_safe_action": "Owner saves the single reviewed Diagnose-AMASI-267-Preflight.py next to the original owner/package in Downloads, verifies SHA256 a010bb9657f1e2c230214d303f4291d147f0f53cc32e0bfc9e38d187415151c8, runs python -X utf8 -B <file> --diagnose-preflight, and returns the sanitized JSON. Do not rerun old recovery/activation; original records and completed archival/backup stay preserved.",
+  "omitted_checks": [
+    "isolated_image_schema_scan_creates_and_removes_containers",
+    "meta_rehearsal_creates_and_removes_containers",
+    "live_sqlite_ledger_queries_can_write_wal_shared_memory",
+    "native_health_http_request",
+    "redis_queue_exec_probe",
+    "rails_owner_watermark_runner",
+    "rails_bot_configuration_snapshot_runner",
+    "inbox_and_attempt_stability_requires_omitted_live_queries",
+    "preflight_proof_directory_and_file_creation"
+  ],
+  "pending": [
+    "Actual bounded current-state diagnostic output",
+    "Evidence-based repair or additional observation if all performed checks pass",
+    "Separately reviewed newer Mezan compatibility/publication attestation",
+    "One-time continuation from preserved completed-retention/backup frontier",
+    "Actual loaded real34/Meta/new off-host backup proof and handset verification"
+  ],
+  "pr_merge_state": "No release-source PR or merge; recoverable operations branch only.",
+  "prior_owner_fresh_capture_export_observed": true,
+  "prior_owner_retention_completed": true,
+  "production_changed_this_checkpoint": false,
+  "readme": "README-PREFLIGHT-DIAGNOSTIC.md",
+  "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+  "release_guard_state": "No lease or production workspace touched by this diagnostic preparation.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "resulting_checkpoint_sha_record": "Exact resulting commit recorded in existing owned CSA265/Mezan2335 coordinator comments; not a self-referential tracked value.",
+  "reviewed_sources": {
+    "Diagnose-AMASI-267-Preflight.py": {
+      "bytes": 17371,
+      "sha256": "aafac2e01b16ac3648705f2256ae1443be69957a2593b3bfda65ac42d699393c"
+    },
+    "build_preflight267_diagnostic.py": {
+      "bytes": 6842,
+      "sha256": "bd4352e303f4a76a68f8a3a9facca431f2ec91abd634fb4dffe7ee42b70a6ace"
+    },
+    "diagnose267_preflight_host.py": {
+      "bytes": 58155,
+      "sha256": "461e88a0b2e0915a5b5845965d6f73507e874837aecdc4d04ed3f982591ae9d4"
+    },
+    "diagnose267_prepare_host.py": {
+      "bytes": 18756,
+      "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae"
+    },
+    "test_diagnose267_preflight_host.py": {
+      "bytes": 19567,
+      "sha256": "efd9ea122597d2817a0ddf5cd793c424734bfd522c3d81a8b7edc8242c874669"
+    },
+    "test_diagnose267_preflight_owner.py": {
+      "bytes": 14633,
+      "sha256": "92eafb57621b70d30e513bdfe17d7a44d4ee6156e77ef5e20265bdbe5f017bca"
+    }
+  },
+  "runtime_activation_performed": false,
+  "schema": "amasi267_preflight_diagnostic_coordination_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "specific_original_failing_substep_known": false,
+  "state": "READONLY_PREFLIGHT_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
+  "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "verification": {
+    "exit_code": 0,
+    "independent_review": "Accepted final frozen host/owner and generated file; actual contract integration, safe localized errors, late deadline, exact source reversal/roundtrip and independent byte-identical rebuild verified.",
+    "live_windows_or_ovh_execution": false,
+    "test_report": "PREFLIGHT-DIAGNOSTIC-TESTS.json",
+    "tests_passed": 27
+  },
+  "verified_remote_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616"
+}
