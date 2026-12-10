@@ -1,3 +1,13 @@
+# Latest: retention cap confirmed by the owner
+
+The owner returned the retained inner code `BACKUP_RETENTION_CAP_REACHED`,
+with `NO_SWITCH_STARTED` and `safe_to_resume_old_task:true`. The current
+checkpoint has a single read-only host/Windows capacity observer; see
+`README-BACKUP-CAPACITY.md` and `RETENTION-OBSERVATION-STATUS.json`.
+Actual capacity figures and a retention repair remain pending.
+
+## Historical checkpoint before the inner cause was returned
+
 # #267 continuation: prepare passed; prior capture requires diagnosis
 
 Task: WHATSAPP-267-PURPOSE-ACTIVATION-20261210.

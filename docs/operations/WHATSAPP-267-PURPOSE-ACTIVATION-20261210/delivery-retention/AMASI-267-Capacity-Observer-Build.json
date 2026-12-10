@@ -1,0 +1,23 @@
+{
+  "activation_performed": false,
+  "embedded_source_roundtrip_verified": true,
+  "host_observer": {
+    "bytes": 16834,
+    "sha256": "e02e31b196ccef9dc05269f91a7f46c027e6f50fc71819fc6fd0caee53aa2eaa"
+  },
+  "network_called": false,
+  "only_two_binding_constants_changed": true,
+  "owner": {
+    "bytes": 34539,
+    "name": "Inspect-AMASI-267-Backup-Capacity.py",
+    "sha256": "4c2419a28c4bf925f98dea6454b9c0568c490157078b0c50e6b767e2488a2836"
+  },
+  "owner_template": {
+    "bytes": 12041,
+    "sha256": "bb44084d361afda60fe64488196672f6f48aabec21d4d12c2ef6a919b39bf92f"
+  },
+  "private_inputs_included": false,
+  "retention_changed": false,
+  "schema": "amasi267_capacity_observer_build_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}

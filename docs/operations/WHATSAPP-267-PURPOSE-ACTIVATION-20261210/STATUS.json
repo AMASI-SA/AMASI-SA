@@ -147,9 +147,10 @@
     "stderr_observed_empty": true
   },
   "actual_renewed_owner_attempt": {
-    "actual_failure_reason_code": null,
+    "actual_failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
     "backup_capture_success_verified": false,
     "backup_side_writes_unknown": true,
+    "bounded_record_fields_read_back": true,
     "console_markers": [
       "AMASI267_CONTINUE_CACHED_RELEASE_VERIFIED",
       "AMASI267_CONTINUE_HOST_FRONTIER_VERIFIED",
@@ -161,7 +162,7 @@
     "continuation_record_read_back": false,
     "evidence_source": "Owner-returned console plus exact frozen-source review; private state readback pending",
     "execution_timestamp_supplied": false,
-    "failure_readback_pending": true,
+    "failure_readback_pending": false,
     "production_changed_by_this_checkpoint": false,
     "readout_bytes": 1462,
     "readout_file": "Read-AMASI-267-Continuation-Failure.ps1",
@@ -304,7 +305,8 @@
     "activation_outcome_unknown": false,
     "activation_performed": false,
     "activation_requested": false,
-    "failure_reason_code": null,
+    "bounded_private_record_read_back": true,
+    "failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
     "new_attempt_expected_from_source": true,
     "ok": false,
     "prepare_passed": true,
@@ -325,13 +327,13 @@
   },
   "live_pair_verified": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
-  "next_safe_action": "Run the bounded read-only Read-AMASI-267-Continuation-Failure.ps1 on the existing Windows host and return its nine scalar fields, especially capture-prior-backup.failure_reason_code. Do not rerun continuation or provisioning, delete records/journals, or initiate another activation.",
+  "next_safe_action": "Owner downloads the single capacity observer, verifies SHA256 and runs --observe-only on the same Windows host; return aggregate JSON. Preserve all backup files and stopped attempts. Select reviewed repair from actual inventory.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
   "pending": [
-    "Read retained inner capture-prior-backup failure code and diagnose that exact blocker",
-    "Reviewed continuation from the new retained attempt frontier",
+    "Actual host and Windows aggregate backup inventory",
+    "Concrete reviewed retention relief and continuation from the prepared frontier",
     "Actual signed OVH Live pair proof and activation",
     "Actual loaded real34/Meta/backup proof from the original final controller",
     "Controlled WhatsApp handset check"
@@ -487,7 +489,64 @@
     }
   },
   "renewed_selected_tests_passed": 116,
-  "resumed_from_checkpoint_commit": "ad80cdca4858939751e2a7e049334cf31321d68d",
+  "resumed_from_checkpoint_commit": "41d363a1b4b93f52c979832cc3aedbc92029bb80",
+  "retention_observation": {
+    "activation_performed": false,
+    "actual_capacity_inventory_observed": false,
+    "delivery_build": {
+      "activation_performed": false,
+      "embedded_source_roundtrip_verified": true,
+      "host_observer": {
+        "bytes": 16834,
+        "sha256": "e02e31b196ccef9dc05269f91a7f46c027e6f50fc71819fc6fd0caee53aa2eaa"
+      },
+      "network_called": false,
+      "only_two_binding_constants_changed": true,
+      "owner": {
+        "bytes": 34539,
+        "name": "Inspect-AMASI-267-Backup-Capacity.py",
+        "sha256": "4c2419a28c4bf925f98dea6454b9c0568c490157078b0c50e6b767e2488a2836"
+      },
+      "owner_template": {
+        "bytes": 12041,
+        "sha256": "bb44084d361afda60fe64488196672f6f48aabec21d4d12c2ef6a919b39bf92f"
+      },
+      "private_inputs_included": false,
+      "retention_changed": false,
+      "schema": "amasi267_capacity_observer_build_v1",
+      "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+    },
+    "diagnosis": "Original controller capacity gate rejected before its own backup-service start; count >=20 or ciphertext bytes >3GiB; prior latest reuse failure still unknown",
+    "diagnostic_limits": [
+      "Observation is not recovery admission or activation readiness",
+      "Windows private ACLs not checked",
+      "Stale host latest ciphertext not hashed after original freshness gate rejects",
+      "Only latest Windows saved success ciphertext verified; not all historical off-host copies"
+    ],
+    "host_ovh_execution_performed": false,
+    "independent_owner_review": "Accepted after renaming stopped_continuation_record_untouched; five narrow synthetic checks reported exit0",
+    "next_safe_action": "Owner downloads the single capacity observer, verifies SHA256 and runs --observe-only on the same Windows host; return aggregate JSON. Preserve all backup files and stopped attempts. Select reviewed repair from actual inventory.",
+    "owner_readback": {
+      "failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
+      "ok": false,
+      "reason_code": "NO_SWITCH_STARTED",
+      "safe_to_resume_old_task": true,
+      "stage": "capture-prior-backup"
+    },
+    "owner_windows_execution_performed": false,
+    "physical_disk_fullness_observed": false,
+    "production_changed": false,
+    "resumed_from_commit": "41d363a1b4b93f52c979832cc3aedbc92029bb80",
+    "retention_changed": false,
+    "retention_operation_selected": false,
+    "root_host_tests_command": "python -B -m unittest discover -s ops267 -p 'test_inspect267_retention_host.py' -v",
+    "root_host_tests_exit": 0,
+    "root_host_tests_passed": 14,
+    "schema": "amasi267_retention_coordination_v1",
+    "state": "RETENTION_CAP_CONFIRMED_AWAITING_HOST_AND_WINDOWS_INVENTORY",
+    "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+    "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
+  },
   "review_archive": {
     "bytes": 443815,
     "members": 46,
@@ -498,7 +557,7 @@
   },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "RENEWED_OWNER_PREPARE_PASSED_CAPTURE_PRIOR_FAILED_NO_SWITCH",
+  "state": "RETENTION_CAP_CONFIRMED_AWAITING_HOST_AND_WINDOWS_INVENTORY",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"

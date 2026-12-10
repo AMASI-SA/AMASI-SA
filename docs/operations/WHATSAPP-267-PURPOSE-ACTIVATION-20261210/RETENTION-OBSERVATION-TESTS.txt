@@ -1,0 +1,19 @@
+test_duplicate_keys_and_changed_file_are_rejected (test_inspect267_retention_host.RetentionObservationTests.test_duplicate_keys_and_changed_file_are_rejected) ... ok
+test_exact_capacity_bytes_boundary (test_inspect267_retention_host.RetentionObservationTests.test_exact_capacity_bytes_boundary) ... ok
+test_exact_capacity_count_boundary_and_partial_suffix (test_inspect267_retention_host.RetentionObservationTests.test_exact_capacity_count_boundary_and_partial_suffix) ... ok
+test_existing_capture_lock_busy_is_not_modified (test_inspect267_retention_host.RetentionObservationTests.test_existing_capture_lock_busy_is_not_modified) ... ok
+test_frontier_changes_are_reported_without_reading_new_contents (test_inspect267_retention_host.RetentionObservationTests.test_frontier_changes_are_reported_without_reading_new_contents) ... ok
+test_full_spool_still_can_have_reusable_latest (test_inspect267_retention_host.RetentionObservationTests.test_full_spool_still_can_have_reusable_latest) ... ok
+test_helper_pin_is_enforced_without_executing_helper (test_inspect267_retention_host.RetentionObservationTests.test_helper_pin_is_enforced_without_executing_helper) ... ok
+test_main_unknown_exception_is_sanitized_one_json (test_inspect267_retention_host.RetentionObservationTests.test_main_unknown_exception_is_sanitized_one_json) ... ok
+test_missing_capture_lock_is_not_created (test_inspect267_retention_host.RetentionObservationTests.test_missing_capture_lock_is_not_created) ... ok
+test_observation_is_read_only_and_does_not_emit_private_data (test_inspect267_retention_host.RetentionObservationTests.test_observation_is_read_only_and_does_not_emit_private_data) ... ok
+test_stale_snapshot_exposes_masked_reason_without_hash_claim (test_inspect267_retention_host.RetentionObservationTests.test_stale_snapshot_exposes_masked_reason_without_hash_claim) ... ok
+test_symlink_spool_member_is_rejected (test_inspect267_retention_host.RetentionObservationTests.test_symlink_spool_member_is_rejected) ... ok
+test_unrecognized_private_error_is_redacted (test_inspect267_retention_host.RetentionObservationTests.test_unrecognized_private_error_is_redacted) ... ok
+test_wrong_cipher_hash_reports_exact_problem (test_inspect267_retention_host.RetentionObservationTests.test_wrong_cipher_hash_reports_exact_problem) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.187s
+
+OK
