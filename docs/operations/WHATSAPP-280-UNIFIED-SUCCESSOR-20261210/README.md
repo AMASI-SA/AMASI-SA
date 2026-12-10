@@ -11,8 +11,12 @@ backup/export, credential mounts, loaded process identity and final readback.
 
 - CSA source: `a7ed578e9e202f2dc11b28751b888e9812d3f044`.
 - CSA tree: `1ed0c4d3d02a6cd8c528c0eb7896356bab524189`.
-- Canonical acceptance: run `48641171065`, attempt 1. Acceptance and original
-  artifact identities are recorded separately once that run completes.
+- Canonical acceptance: run `48641171065`, attempt 1, completed successfully
+  at `2026-12-10T21:02:54Z`; all 23 applicable source workflows succeeded.
+- Actual source merge: `1d68aebaee1281458d17be0bf0700679fd4d3278`, with the
+  identical accepted tree. `ACCEPTED-RELEASE.json` contains the original
+  artifact, independently recorded receipt/image pins and all six official
+  private-publisher inputs. It does not contain a real activation profile.
 - Operations predecessor reviewed for compatibility:
   `AMASI-SA/AMASI-SA@197ef59c2b1514f77b68da8efb1ce56cb845728a`.
 - Its owner-returned final result is
@@ -101,6 +105,14 @@ apply/restore. They do not execute Windows, Docker Engine, SSH, a provider,
 real customer messages or a production switch. The preparation file reader
 uses POSIX file metadata checks and is intended for the Linux preparation
 side; it is not a new Windows owner launcher.
+
+Root reran the final combined adapter suite: **36 tests passed, zero skips**.
+`VERIFICATION.json` and `TESTS.log` retain the result. A single connected-app
+download attempt for the original accepted artifact returned `UNKNOWN` with
+no file reference. Its cause is undetermined; no binary hash or actual-bundle
+adapter smoke is claimed locally. The source's canonical job independently
+exported and accepted the real image/121-file worker, and the official private
+publisher verifies the original artifact again inside GitHub before storage.
 
 ## Remaining live responsibilities
 

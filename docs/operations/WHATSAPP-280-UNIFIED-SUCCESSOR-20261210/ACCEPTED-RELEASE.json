@@ -1,0 +1,254 @@
+{
+  "schema": "amasi280_unified_release_handoff_v1",
+  "state": "SOURCE_ACCEPTED_AND_MERGED",
+  "repository": "AMASI-SA/MEZAN-CUSTOMER-SERVICE",
+  "pull_request": 280,
+  "source_sha": "a7ed578e9e202f2dc11b28751b888e9812d3f044",
+  "merge_sha": "1d68aebaee1281458d17be0bf0700679fd4d3278",
+  "tree_sha": "1ed0c4d3d02a6cd8c528c0eb7896356bab524189",
+  "merged_at": "2026-12-10T21:03:45Z",
+  "canonical": {
+    "run_id": 48641171065,
+    "job_id": 149490797965,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-10T21:02:54Z",
+    "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171065",
+    "worker_files": 121
+  },
+  "receipt_sha256": "cb85ed7f68061786cdb674f008870d8ffc4c014d43f714c47bb2359d588390b1",
+  "image_id": "sha256:6df95242c13d17ee501d66aa98a8c01ac2b91f01948259d9f2475fa80eb8f8cd",
+  "source_updater_sha256": "1f8ce7603e367ed18efca53e9cea3cb12da064029a233b8f7d0bfbd7fb5b9b76",
+  "original_artifact": {
+    "id": 16454744221,
+    "name": "accepted-csa-release-a7ed578e9e202f2dc11b28751b888e9812d3f044",
+    "size_in_bytes": 761077490,
+    "url": "https://api.github.com/repos/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/artifacts/16454744221",
+    "archive_download_url": "https://api.github.com/repos/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/artifacts/16454744221/zip",
+    "expired": false,
+    "created_at": "2026-12-10T21:02:50Z",
+    "expires_at": "2026-12-13T21:02:37Z",
+    "updated_at": "2026-12-10T21:02:50Z",
+    "digest": "sha256:921319b88bb8ca4f84d3fe491e839429076c9edd6b12976ad894e000dc484fba",
+    "workflow_run": {
+      "id": 48641171065,
+      "repository_id": 1470409316,
+      "head_repository_id": 1470409316,
+      "head_branch": "draft/unified-remaining-release-20261210",
+      "head_sha": "a7ed578e9e202f2dc11b28751b888e9812d3f044"
+    }
+  },
+  "workflows": {
+    "successful": 23,
+    "intentionally_skipped": 3,
+    "latest": [
+      {
+        "name": "V2 evidence composition architecture lab",
+        "id": 48641171126,
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171126"
+      },
+      {
+        "name": "Persistent Preview audit unit checks",
+        "id": 48641171066,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171066"
+      },
+      {
+        "name": "Paired V2 commercial contract acceptance",
+        "id": 48641171144,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171144"
+      },
+      {
+        "name": "Paired V2 product commercial acceptance",
+        "id": 48641171119,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171119"
+      },
+      {
+        "name": "General intelligence V2 offline baseline",
+        "id": 48641170948,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641170948"
+      },
+      {
+        "name": "Paired Mezan order-details contract acceptance",
+        "id": 48641171082,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171082"
+      },
+      {
+        "name": "Paired Mezan order-stage contract acceptance",
+        "id": 48641171035,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171035"
+      },
+      {
+        "name": "Unified handset catalog recovery review",
+        "id": 48641171023,
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171023"
+      },
+      {
+        "name": "Preview configuration checks",
+        "id": 48641171013,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171013"
+      },
+      {
+        "name": "Cross-component synthetic acceptance",
+        "id": 48641171014,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171014"
+      },
+      {
+        "name": "AI synthetic policy checks",
+        "id": 48641171135,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171135"
+      },
+      {
+        "name": "Assisted Salla order draft (synthetic)",
+        "id": 48641171025,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171025"
+      },
+      {
+        "name": "Native future-message cutover synthetic checks",
+        "id": 48641171050,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171050"
+      },
+      {
+        "name": "Durable inbox synthetic checks",
+        "id": 48641171127,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171127"
+      },
+      {
+        "name": "Staff workflow synthetic checks",
+        "id": 48641171115,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171115"
+      },
+      {
+        "name": "Synthetic model budget checks",
+        "id": 48641171037,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171037"
+      },
+      {
+        "name": "Native Meta commerce cards and pinned cart ingress review",
+        "id": 48641171094,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171094"
+      },
+      {
+        "name": "Synthetic local intent routing",
+        "id": 48641170992,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641170992"
+      },
+      {
+        "name": "Isolated Preview runtime smoke",
+        "id": 48641171092,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171092"
+      },
+      {
+        "name": "Unified handset compiled gallery review (no publication)",
+        "id": 48641171026,
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171026"
+      },
+      {
+        "name": "AI transactional candidate checks",
+        "id": 48641171011,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171011"
+      },
+      {
+        "name": "Independent one-way WhatsApp stage acceptance (source-only)",
+        "id": 48641171020,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171020"
+      },
+      {
+        "name": "Paired acknowledged sales handoff and realized evidence",
+        "id": 48641171005,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171005"
+      },
+      {
+        "name": "Compiled CE unified conversation view acceptance",
+        "id": 48641171065,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641171065"
+      },
+      {
+        "name": "Amasi AI commerce learning — offline privacy checks",
+        "id": 48641150132,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641150132"
+      },
+      {
+        "name": "Persist accepted CSA CE release in private GitHub Releases",
+        "id": 48641149812,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/runs/48641149812"
+      }
+    ]
+  },
+  "official_publish_inputs": {
+    "source_sha": "a7ed578e9e202f2dc11b28751b888e9812d3f044",
+    "merge_pr": "280",
+    "run_id": "48641171065",
+    "artifact_id": "16454744221",
+    "receipt_sha256": "cb85ed7f68061786cdb674f008870d8ffc4c014d43f714c47bb2359d588390b1",
+    "image_id": "sha256:6df95242c13d17ee501d66aa98a8c01ac2b91f01948259d9f2475fa80eb8f8cd"
+  },
+  "private_persistent_release": {
+    "state": "not_requested_yet"
+  },
+  "local_binary_download": {
+    "attempts": 1,
+    "tool": "github_download_workflow_artifact",
+    "result": "Action failed",
+    "error_code": "UNKNOWN",
+    "file_returned": false,
+    "binary_hash_verified_locally": false,
+    "reason_determined": false
+  },
+  "source_and_compiled_acceptance_basis": "Actual decoded final canonical log and original artifact metadata; merged Git tree independently equals the accepted source tree.",
+  "operational_state": "UNBOUND_CURRENT_OWNER_WINDOW_REPORTED_RUNNING",
+  "host_activation_performed": false,
+  "handset_verified": false
+}

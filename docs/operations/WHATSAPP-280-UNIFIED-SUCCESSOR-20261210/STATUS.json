@@ -5,13 +5,31 @@
   "branch": "codex/whatsapp-280-unified-successor-20261210",
   "base_checkpoint": "197ef59c2b1514f77b68da8efb1ce56cb845728a",
   "owned_directory": "docs/operations/WHATSAPP-280-UNIFIED-SUCCESSOR-20261210",
-  "state": "OFFLINE_ADAPTER_REVIEWED_RUNTIME_ACCEPTANCE_PENDING_OPERATION_UNBOUND",
+  "state": "OFFLINE_ADAPTER_REVIEWED_SOURCE_ACCEPTED_MERGED_OPERATION_UNBOUND",
   "candidate_source": "a7ed578e9e202f2dc11b28751b888e9812d3f044",
   "candidate_tree": "1ed0c4d3d02a6cd8c528c0eb7896356bab524189",
   "canonical_run": 48641171065,
-  "accepted_artifact": null,
-  "receipt_sha256": null,
-  "image_id": null,
+  "accepted_artifact": {
+    "id": 16454744221,
+    "name": "accepted-csa-release-a7ed578e9e202f2dc11b28751b888e9812d3f044",
+    "size_in_bytes": 761077490,
+    "url": "https://api.github.com/repos/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/artifacts/16454744221",
+    "archive_download_url": "https://api.github.com/repos/AMASI-SA/MEZAN-CUSTOMER-SERVICE/actions/artifacts/16454744221/zip",
+    "expired": false,
+    "created_at": "2026-12-10T21:02:50Z",
+    "expires_at": "2026-12-13T21:02:37Z",
+    "updated_at": "2026-12-10T21:02:50Z",
+    "digest": "sha256:921319b88bb8ca4f84d3fe491e839429076c9edd6b12976ad894e000dc484fba",
+    "workflow_run": {
+      "id": 48641171065,
+      "repository_id": 1470409316,
+      "head_repository_id": 1470409316,
+      "head_branch": "draft/unified-remaining-release-20261210",
+      "head_sha": "a7ed578e9e202f2dc11b28751b888e9812d3f044"
+    }
+  },
+  "receipt_sha256": "cb85ed7f68061786cdb674f008870d8ffc4c014d43f714c47bb2359d588390b1",
+  "image_id": "sha256:6df95242c13d17ee501d66aa98a8c01ac2b91f01948259d9f2475fa80eb8f8cd",
   "actual_prior_operation": {
     "state": "OWNER_STOPPED_BEFORE_ACTIVATION_PRIOR_EXPORT_FAILURE_READOUT_READY",
     "reason": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
@@ -35,17 +53,23 @@
     "report": "VERIFICATION.json",
     "independent_review": "accepted_no_blocking_findings",
     "host_verification": false,
-    "actual_bundle_verification": false
+    "actual_bundle_verification": false,
+    "source_canonical": "passed",
+    "source_applicable_workflows": 23,
+    "actual_bundle_download": "connector returned UNKNOWN with no file; no cause inferred"
   },
   "production_changed": false,
   "host_contacted": false,
   "activation_performed": false,
   "handset_verified": false,
-  "next_safe_action": "Retain exact source during canonical CI; verify its original accepted bundle when available. Correlate the currently running owner window before the existing publisher can bind any real predecessor/profile/native plan or perform its reviewed lifecycle.",
+  "next_safe_action": "Use the exact accepted/merged pins in the existing official private publisher. Correlate the owner-reported current upload before any new host operation; obtain independent actual predecessor/backup/frontier and bind the existing OVH lifecycle. The offline adapter is not a host controller.",
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7592595198",
   "ledger_fallback": "Issue1006 reached 2500 comments; use dedicated status and existing owned CSA265/271 handoffs",
   "resulting_commit_record": "Exact resulting commit is recorded in the coordination comment; no self-referential tracked SHA",
   "host_hooks_bound": false,
   "executable_successor_controller": false,
-  "ready_for_activation": false
+  "ready_for_activation": false,
+  "candidate_merge": "1d68aebaee1281458d17be0bf0700679fd4d3278",
+  "accepted_source_record": "ACCEPTED-RELEASE.json",
+  "private_persistent_release": "not_requested_yet"
 }
