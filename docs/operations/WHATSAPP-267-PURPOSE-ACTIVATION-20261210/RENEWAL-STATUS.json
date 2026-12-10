@@ -1,7 +1,67 @@
 {
+  "activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
+  "actual_owner_observation": {
+    "actual_result_bytes": 1114,
+    "actual_result_sha256": "4ec4e7459a3c583140a5ed27816794ec3fb03c77346677513d23a9ad12b9a71e",
+    "configuration_changed": false,
+    "failure_result_absent": true,
+    "frontend_checked_requests_per_round": [
+      772,
+      772,
+      772
+    ],
+    "helper_sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07",
+    "observation_source": "root browser readback of exact private revalidation result and authenticated owner capability after completion",
+    "original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+    "original_publication_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+    "os_exit_code_observed": false,
+    "ovh_activation_performed": false,
+    "ovh_signed_pair_proof_performed": false,
+    "owner_capability_observed_at": "2026-12-10T13:45:01+00:00",
+    "owner_capability_response": {
+      "sales_handoff_enabled": true
+    },
+    "owner_capability_response_headers_observed": false,
+    "owner_capability_url": "https://mezansalla.com/api/orders-v2/assisted-salla/manual-draft/handoffs/capability",
+    "publication_performed": false,
+    "revalidation_completed_at": "2026-12-10T13:43:54.693996+00:00",
+    "revalidation_started_at": "2026-12-10T13:29:14.635431+00:00",
+    "schema": "amasi267_renewal_browser_observation_v1",
+    "stderr_observed_empty": true
+  },
+  "actual_revalidation": {
+    "activation_performed": false,
+    "boot_started_at_observations": [
+      "2026-12-10T09:24:25.073339+00:00",
+      "2026-12-10T09:26:19.294381+00:00"
+    ],
+    "completed_at": "2026-12-10T13:43:54.693996+00:00",
+    "configuration_changed": false,
+    "deployment_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+    "frontend_checked_requests_per_round": [
+      772,
+      772,
+      772
+    ],
+    "guard_inactive_after": true,
+    "guard_inactive_before": true,
+    "guard_source_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "ok": true,
+    "original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+    "original_publication_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+    "prepared_at": "2026-12-10T00:43:47.450396+00:00",
+    "publication_performed": false,
+    "read_only": true,
+    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f",
+    "schema": "amasi267_mezan_readonly_revalidation_v1",
+    "source_sha": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
+    "started_at": "2026-12-10T13:29:14.635431+00:00"
+  },
+  "archive_builder_checkpoint": "3be880e76fc568d353ab110b8f7c67fd55d0ebc1",
   "current_clock_observed_at_utc": "2026-12-10T13:11:37+00:00",
   "failure_boundary": "load_inputs publication freshness; before new attempt record, task inspection, SSH or host mutation",
-  "fresh_revalidation_performed": false,
+  "fresh_revalidation_performed": true,
   "frozen_original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
   "frozen_original_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
   "helper": {
@@ -22,25 +82,28 @@
     "Root remains sole external writer and activation coordinator",
     "Operations branch is archival evidence and must not become a deployment source"
   ],
+  "last_progress_checkpoint": "49a46c79d9355cf62d77283899cfb6a7f4d12d67",
   "live_observed_progress": [
     "AMASI267_ORIGINAL_ATTESTATION_AND_SOURCE_AUTHENTICATED",
     "AMASI267_READ_ONLY_ROUND_1_STARTED",
     "AMASI267_READ_ONLY_ROUND_1_PASS_772_REQUESTS",
     "AMASI267_READ_ONLY_ROUND_2_STARTED",
     "AMASI267_READ_ONLY_ROUND_2_PASS_772_REQUESTS",
-    "AMASI267_READ_ONLY_ROUND_3_STARTED"
+    "AMASI267_READ_ONLY_ROUND_3_STARTED",
+    "AMASI267_READ_ONLY_ROUND_3_PASS_772_REQUESTS"
   ],
   "live_revalidation_process": {
     "do_not_restart": true,
     "failure_exists_at_last_check": false,
+    "finished_successfully_by_result": true,
     "pid": 9359,
     "result_directory": "/root/amasi267-purpose-transfer-e478f145/revalidation-267-20261210-v1",
-    "result_exists_at_last_check": false,
+    "result_exists_at_last_check": true,
     "runner_directory": "/root/amasi267-purpose-transfer-e478f145/renewal-runner-20261210-v1",
     "started_once": true,
     "stderr_observed_empty": true
   },
-  "live_rounds_completed_observed": 2,
+  "live_rounds_completed_observed": 3,
   "live_workspace_preflight": {
     "branch": "hotfix/prod-snap-meta-final",
     "guard_active": false,
@@ -52,10 +115,10 @@
     "tracked_changes": 0,
     "untracked_files_preserved": 1411
   },
-  "next_safe_action": "Observe original live revalidation process result without restarting; after all three rounds pass, observe authenticated owner capability, build unique Renewed delivery from exact v2 evidence, preserve and hand off.",
+  "next_safe_action": "Owner downloads the two Renewed files into existing Downloads, verifies delivered hashes and runs --continue-reviewed-release once before 2026-12-10 22:43:54 Asia/Riyadh. Retain original files/cache/records. Return console receipt before any further attempt. Actual OVH activation and handset proof remain pending.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
-  "owner_capability_reobserved": false,
+  "owner_capability_reobserved": true,
   "owner_reported_activation_performed": false,
   "owner_reported_activation_requested": false,
   "owner_reported_reason": "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE",
@@ -64,6 +127,136 @@
   "production_changed_by_renewal": false,
   "publication_performed_by_renewal": false,
   "read_only_helper_started_once": true,
+  "renewed_delivery": {
+    "activation_performed": false,
+    "constant_substitutions": [
+      "PACKAGE_SHA256",
+      "PACKAGE_BYTES",
+      "PACKAGE_MEMBERS",
+      "PUBLICATION_SHA256"
+    ],
+    "credential_material_included": false,
+    "encrypted_transfer_included": false,
+    "generated_owner_package_verified": true,
+    "network_called": false,
+    "only_four_constants_changed": true,
+    "original_activation_record_included": false,
+    "owner": {
+      "bytes": 49809,
+      "name": "Continue-AMASI-267-Renewed.py",
+      "sha256": "2c84600154339fdc60496650b9a8d77be363abfdaef034d0c98107a7e6679d28"
+    },
+    "owner_template": {
+      "bytes": 48993,
+      "name": "Continue-AMASI-267.py",
+      "sha256": "d8dcfa7a17278e49b1a96e55905acc3b7e01fd89867bcf1c98226fc2ed17d7f3"
+    },
+    "package": {
+      "bytes": 140099,
+      "members": {
+        "AMASI-267-Purpose-Public-Request.json": {
+          "bytes": 1348,
+          "sha256": "5832ecef611115451b67f6dea8d47d51492a4ab810a1bdca6f6f68c6bbff4aed"
+        },
+        "diagnose267_prepare_host.py": {
+          "bytes": 18756,
+          "sha256": "924cf9c9f1fdd46ecc3491c0dd8dc57df8c42faf9ae3a1cd6d8d7c582bb86aae"
+        },
+        "mezan-publication-proof.json": {
+          "bytes": 2215,
+          "sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1"
+        },
+        "pair267_live_host.py": {
+          "bytes": 41046,
+          "sha256": "f2611c23fa7b44cc2a02d3cc94517d549da7db35fe537299616c1acfc5601cb8"
+        },
+        "provision267_purpose_host.py": {
+          "bytes": 25860,
+          "sha256": "038307e1b07aeb0ddf37c2314c62bacca11524a15c7d93545eb21211597666f3"
+        },
+        "resume267_frontier_host.py": {
+          "bytes": 24658,
+          "sha256": "8315f3974a19eae394269994b58354892ed774510d80278a9e3d08349fad4291"
+        },
+        "resume267_postpurpose_host.py": {
+          "bytes": 25272,
+          "sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8"
+        }
+      },
+      "name": "AMASI-267-Continuation-Renewed.zip",
+      "sha256": "3b0e0eeacad6973b24b7d83567ec3117df6a835e0ad7cc35087760985c93aee4"
+    },
+    "publication": {
+      "canonical_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+      "input_bytes": 2215,
+      "input_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+      "name": "mezan-publication-proof.json",
+      "original_publication_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+      "original_verified_at": "2026-12-10T01:16:34.961114+00:00",
+      "owner_capability_observed_at": "2026-12-10T13:45:01+00:00",
+      "revalidated_at": "2026-12-10T13:43:54.693996+00:00"
+    },
+    "release_cache_included": false,
+    "schema": "amasi267_continuation_build_manifest_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+  },
+  "renewed_delivery_metadata_verified": true,
+  "renewed_delivery_saved": true,
+  "renewed_proof_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+  "renewed_review_archive": {
+    "activation_performed": false,
+    "archive": {
+      "bytes": 1371586,
+      "name": "AMASI-267-Continuation-Renewed-Review.zip",
+      "sha256": "fc978d383071fc3e4249b35bf2ac9965d3854648a681afa4e7afae038ea2b793"
+    },
+    "members": 52,
+    "network_called": false,
+    "ok": true,
+    "renewed_publication_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+    "schema": "amasi267_renewed_review_archive_v1",
+    "storage_wrapper": {
+      "bytes": 444597,
+      "format": "gzip containing the exact deterministic ZIP",
+      "git_blob_sha": "b767170f41b680e6ae0bc68c6b81888defbd393e",
+      "lossless_decompression_verified": true,
+      "name": "AMASI-267-Continuation-Renewed-Review.zip.gz",
+      "sha256": "56a96ec08b8bebcfb324c79ed0350347293d19f2bb45b298bb7834a62b866154"
+    },
+    "verification": {
+      "fresh_temporary_directory": true,
+      "isolated_python": true,
+      "source_hashes_rechecked": true,
+      "suites": [
+        {
+          "exit_code": 0,
+          "test_file": "test_continue_amasi267_owner.py",
+          "tests": 35
+        },
+        {
+          "exit_code": 0,
+          "test_file": "test_pair267_live_host.py",
+          "tests": 28
+        },
+        {
+          "exit_code": 0,
+          "test_file": "test_resume267_postpurpose_host.py",
+          "tests": 17
+        },
+        {
+          "exit_code": 0,
+          "test_file": "test_build_continuation267_package.py",
+          "tests": 17
+        },
+        {
+          "exit_code": 0,
+          "test_file": "test_revalidate267_mezan_readonly.py",
+          "tests": 19
+        }
+      ],
+      "tests_passed": 116
+    }
+  },
   "review_archive_builder": {
     "bytes": 18705,
     "file": "build_renewed267_review_archive.py",
@@ -88,10 +281,13 @@
       "sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07"
     }
   },
+  "root_isolated_archive_test_exit": 0,
+  "root_isolated_archive_tests_passed": 116,
   "root_selected_test_exit": 0,
   "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
-  "state": "ACTUAL_READONLY_REVALIDATION_RUNNING_CONSUMERS_REVIEWED",
+  "source_checkpoint": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
+  "state": "RENEWED_DELIVERY_SAVED_REVIEW_REPRODUCED_AWAITING_OWNER_OVH_EXECUTION",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

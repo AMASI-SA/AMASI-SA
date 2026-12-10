@@ -1,0 +1,29 @@
+{
+  "schema": "amasi267_renewal_browser_observation_v1",
+  "observation_source": "root browser readback of exact private revalidation result and authenticated owner capability after completion",
+  "actual_result_sha256": "4ec4e7459a3c583140a5ed27816794ec3fb03c77346677513d23a9ad12b9a71e",
+  "actual_result_bytes": 1114,
+  "revalidation_started_at": "2026-12-10T13:29:14.635431+00:00",
+  "revalidation_completed_at": "2026-12-10T13:43:54.693996+00:00",
+  "helper_sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07",
+  "frontend_checked_requests_per_round": [
+    772,
+    772,
+    772
+  ],
+  "stderr_observed_empty": true,
+  "failure_result_absent": true,
+  "os_exit_code_observed": false,
+  "owner_capability_url": "https://mezansalla.com/api/orders-v2/assisted-salla/manual-draft/handoffs/capability",
+  "owner_capability_response": {
+    "sales_handoff_enabled": true
+  },
+  "owner_capability_observed_at": "2026-12-10T13:45:01+00:00",
+  "owner_capability_response_headers_observed": false,
+  "original_publication_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+  "original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+  "publication_performed": false,
+  "configuration_changed": false,
+  "ovh_activation_performed": false,
+  "ovh_signed_pair_proof_performed": false
+}

@@ -1,0 +1,54 @@
+{
+  "activation_performed": false,
+  "archive": {
+    "bytes": 1371586,
+    "name": "AMASI-267-Continuation-Renewed-Review.zip",
+    "sha256": "fc978d383071fc3e4249b35bf2ac9965d3854648a681afa4e7afae038ea2b793"
+  },
+  "members": 52,
+  "network_called": false,
+  "ok": true,
+  "renewed_publication_sha256": "6677af5091d663ea10f3d32e5b3c9cc5ce89ce5e75c1e235fbe9124ad3e003f1",
+  "schema": "amasi267_renewed_review_archive_v1",
+  "verification": {
+    "fresh_temporary_directory": true,
+    "isolated_python": true,
+    "source_hashes_rechecked": true,
+    "suites": [
+      {
+        "exit_code": 0,
+        "test_file": "test_continue_amasi267_owner.py",
+        "tests": 35
+      },
+      {
+        "exit_code": 0,
+        "test_file": "test_pair267_live_host.py",
+        "tests": 28
+      },
+      {
+        "exit_code": 0,
+        "test_file": "test_resume267_postpurpose_host.py",
+        "tests": 17
+      },
+      {
+        "exit_code": 0,
+        "test_file": "test_build_continuation267_package.py",
+        "tests": 17
+      },
+      {
+        "exit_code": 0,
+        "test_file": "test_revalidate267_mezan_readonly.py",
+        "tests": 19
+      }
+    ],
+    "tests_passed": 116
+  },
+  "storage_wrapper": {
+    "name": "AMASI-267-Continuation-Renewed-Review.zip.gz",
+    "bytes": 444597,
+    "sha256": "56a96ec08b8bebcfb324c79ed0350347293d19f2bb45b298bb7834a62b866154",
+    "git_blob_sha": "b767170f41b680e6ae0bc68c6b81888defbd393e",
+    "format": "gzip containing the exact deterministic ZIP",
+    "lossless_decompression_verified": true
+  }
+}
