@@ -1,0 +1,39 @@
+{
+  "activation_performed": false,
+  "actual_observation_file": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
+  "actual_stability_passed": true,
+  "actual_stages_passed": 24,
+  "frozen_original_sources_changed": false,
+  "ledger_fallback": "Issue1006 previously hit comment cap; update owned coordinator comments and task status.",
+  "next_safe_action": "Implement and independently verify a separately pinned operational Meta revision accepting only the proved two identical RUBYOPT entries, retaining occurrence counts in full-profile comparison. Design a versioned prepared-profile/controller/maintenance handoff and reviewed continuation; preserve original stopped records and archives. Reconcile newer Mezan publication evidence before any live pairing/activation.",
+  "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
+  "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
+  "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
+  "production_changed": false,
+  "release_guard_state": "No lease, Emergent production workspace or publication touched.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "resulting_commit_record": "Exact resulting checkpoint SHA is recorded in owned coordinator comments.",
+  "root_cause": "Both old app containers contain exactly two identical reviewed RUBYOPT entries from the env-file plus explicit override; all other environment keys are valid and unique.",
+  "schema": "amasi267_rubyopt_repair_coordination_v1",
+  "semantic_correction": {
+    "behavior": "Only exactly two identical reviewed RUBYOPT occurrences are accepted; all occurrence counts stay in normalized profiles and other duplicates reject.",
+    "bytes": 24340,
+    "deployment_state": "Not installed; versioned operational closure remains WIP.",
+    "file": "rubyopt-compat/meta267_host.py",
+    "root_tests_passed": 18,
+    "sha256": "e0a3a64bd78c436781ca4ff4d05c569c30d47a457af7089e6189fb872e1a756d",
+    "test_report": "RUBYOPT-SEMANTIC-TESTS.json"
+  },
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "state": "WIP_REVIEWED_RUBYOPT_COMPATIBILITY_REPAIR",
+  "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "validated_with_owner_sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080",
+  "verification": {
+    "command": "Exact generated owner validate_report plus bounded observed-count/provenance assertions on uploaded JSON",
+    "exit_code": 0,
+    "live_repair_executed": false,
+    "semantic_tests_exit_code": 0
+  },
+  "verified_remote_base_sha": "74ed973d2a81aa3e88bb8950bc125dde16591eb5"
+}

@@ -1,0 +1,522 @@
+{
+  "activation_performed": false,
+  "checks": [
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "preflight_dependency"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prepare_dependency"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "program_authentication"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "host_guard"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "existing_shared_locks"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "frontier_before"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prepared_profile"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prior_profile"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prior_activation_binding"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "stack_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "stack_host_guard"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "environment_file"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "meta_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "container_observations"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "image_observations"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "classify_rails"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "classify_sidekiq"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "classify_old_image"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "classify_new_image"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "classify_active_env_file"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "provenance_rails"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "provenance_sidekiq"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "stable_observation"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "frontier_after"
+    }
+  ],
+  "observations": [
+    {
+      "shape": {
+        "distinct_key_count": 53,
+        "duplicate_conflicting_groups": 0,
+        "duplicate_extra_entries": 1,
+        "duplicate_groups": 1,
+        "duplicate_identical_groups": 1,
+        "empty_key_entries": 0,
+        "entry_count": 54,
+        "entry_count_truncated": false,
+        "first_rejection_category": "duplicate_identical",
+        "first_rejection_index": 53,
+        "invalid_continuation_entries": 0,
+        "invalid_initial_entries": 0,
+        "invalid_key_entries": 0,
+        "is_list": true,
+        "missing_separator_entries": 0,
+        "non_ascii_key_entries": 0,
+        "non_string_entries": 0,
+        "nul_entries": 0,
+        "original_parser_accepts": false,
+        "scanned_entry_count": 54
+      },
+      "subject": "rails"
+    },
+    {
+      "shape": {
+        "distinct_key_count": 53,
+        "duplicate_conflicting_groups": 0,
+        "duplicate_extra_entries": 1,
+        "duplicate_groups": 1,
+        "duplicate_identical_groups": 1,
+        "empty_key_entries": 0,
+        "entry_count": 54,
+        "entry_count_truncated": false,
+        "first_rejection_category": "duplicate_identical",
+        "first_rejection_index": 53,
+        "invalid_continuation_entries": 0,
+        "invalid_initial_entries": 0,
+        "invalid_key_entries": 0,
+        "is_list": true,
+        "missing_separator_entries": 0,
+        "non_ascii_key_entries": 0,
+        "non_string_entries": 0,
+        "nul_entries": 0,
+        "original_parser_accepts": false,
+        "scanned_entry_count": 54
+      },
+      "subject": "sidekiq"
+    },
+    {
+      "shape": {
+        "distinct_key_count": 19,
+        "duplicate_conflicting_groups": 0,
+        "duplicate_extra_entries": 0,
+        "duplicate_groups": 0,
+        "duplicate_identical_groups": 0,
+        "empty_key_entries": 0,
+        "entry_count": 19,
+        "entry_count_truncated": false,
+        "first_rejection_category": "none",
+        "first_rejection_index": null,
+        "invalid_continuation_entries": 0,
+        "invalid_initial_entries": 0,
+        "invalid_key_entries": 0,
+        "is_list": true,
+        "missing_separator_entries": 0,
+        "non_ascii_key_entries": 0,
+        "non_string_entries": 0,
+        "nul_entries": 0,
+        "original_parser_accepts": true,
+        "scanned_entry_count": 19
+      },
+      "subject": "old_image"
+    },
+    {
+      "shape": {
+        "distinct_key_count": 19,
+        "duplicate_conflicting_groups": 0,
+        "duplicate_extra_entries": 0,
+        "duplicate_groups": 0,
+        "duplicate_identical_groups": 0,
+        "empty_key_entries": 0,
+        "entry_count": 19,
+        "entry_count_truncated": false,
+        "first_rejection_category": "none",
+        "first_rejection_index": null,
+        "invalid_continuation_entries": 0,
+        "invalid_initial_entries": 0,
+        "invalid_key_entries": 0,
+        "is_list": true,
+        "missing_separator_entries": 0,
+        "non_ascii_key_entries": 0,
+        "non_string_entries": 0,
+        "nul_entries": 0,
+        "original_parser_accepts": true,
+        "scanned_entry_count": 19
+      },
+      "subject": "new_image"
+    },
+    {
+      "shape": {
+        "distinct_key_count": 53,
+        "duplicate_conflicting_groups": 0,
+        "duplicate_extra_entries": 0,
+        "duplicate_groups": 0,
+        "duplicate_identical_groups": 0,
+        "empty_key_entries": 0,
+        "entry_count": 53,
+        "entry_count_truncated": false,
+        "first_rejection_category": "none",
+        "first_rejection_index": null,
+        "invalid_continuation_entries": 0,
+        "invalid_initial_entries": 0,
+        "invalid_key_entries": 0,
+        "is_list": true,
+        "missing_separator_entries": 0,
+        "non_ascii_key_entries": 0,
+        "non_string_entries": 0,
+        "nul_entries": 0,
+        "original_parser_accepts": true,
+        "scanned_entry_count": 53
+      },
+      "subject": "active_env_file"
+    }
+  ],
+  "ok": true,
+  "provenance": [
+    {
+      "groups": [
+        {
+          "active_file_all_values_match_groups": 1,
+          "active_file_present_groups": 1,
+          "all_values_explained_by_reviewed_inputs": true,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 1,
+          "invalid_key_groups": 0,
+          "label": "RUBYOPT",
+          "matches_reviewed_file_then_override_sequence": true,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 2,
+          "problem_groups": 1,
+          "reviewed_override_present": true
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_META_CATALOG_READ",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_META_CATALOG_SEND",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_NATIVE_CART_INTAKE",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_NATIVE_CART_CATALOG_ID",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "other_redacted",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        }
+      ],
+      "subject": "rails"
+    },
+    {
+      "groups": [
+        {
+          "active_file_all_values_match_groups": 1,
+          "active_file_present_groups": 1,
+          "all_values_explained_by_reviewed_inputs": true,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 1,
+          "invalid_key_groups": 0,
+          "label": "RUBYOPT",
+          "matches_reviewed_file_then_override_sequence": true,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 2,
+          "problem_groups": 1,
+          "reviewed_override_present": true
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_META_CATALOG_READ",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_META_CATALOG_SEND",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_NATIVE_CART_INTAKE",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "MEZAN_NATIVE_CART_CATALOG_ID",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        },
+        {
+          "active_file_all_values_match_groups": 0,
+          "active_file_present_groups": 0,
+          "all_values_explained_by_reviewed_inputs": false,
+          "duplicate_conflicting_groups": 0,
+          "duplicate_identical_groups": 0,
+          "invalid_key_groups": 0,
+          "label": "other_redacted",
+          "matches_reviewed_file_then_override_sequence": false,
+          "new_image_same_sequence_groups": 0,
+          "new_image_same_values_groups": 0,
+          "old_image_same_sequence_groups": 0,
+          "old_image_same_values_groups": 0,
+          "problem_entries": 0,
+          "problem_groups": 0,
+          "reviewed_override_present": false
+        }
+      ],
+      "subject": "sidekiq"
+    }
+  ],
+  "provider_called": false,
+  "read_only": true,
+  "record_untouched": true,
+  "schema": "amasi267_environment_shape_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}

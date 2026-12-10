@@ -1,5 +1,6 @@
 {
   "activation_performed": false,
+  "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
   "actual_preflight_observation": {
     "activation_performed": false,
     "error_code": "environment_duplicate_or_invalid",
@@ -56,7 +57,7 @@
     "success_means_collection_not_activation_readiness": true
   },
   "design": "ENVIRONMENT-DIAGNOSTIC-DESIGN.md",
-  "environment_shape_observation_performed": false,
+  "environment_shape_observation_performed": true,
   "hosted_ci_state": "No new hosted CI success claimed for this operations-only checkpoint.",
   "implemented_stages": 24,
   "later_gates": [
@@ -71,7 +72,7 @@
     "posted": false,
     "reason": "Previously observed platform comment cap; use task status and existing owned coordinator comments."
   },
-  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
+  "next_safe_action": "Implement and independently verify a separately pinned operational Meta revision accepting only the proved two identical RUBYOPT entries, retaining occurrence counts in full-profile comparison. Design a versioned prepared-profile/controller/maintenance handoff and reviewed continuation; preserve original stopped records and archives. Reconcile newer Mezan publication evidence before any live pairing/activation.",
   "original_frozen_sources_changed": false,
   "pr_merge_state": "No release-source PR/merge; dedicated recoverable operations branch only.",
   "production_changed": false,
@@ -101,9 +102,11 @@
       "sha256": "62bc5e906730bb114e00740bf4206078783bda67511d80fd5ec061c272de39d4"
     }
   },
+  "root_cause": "Both old app containers contain exactly two identical reviewed RUBYOPT entries from the env-file plus explicit override; all other environment keys are valid and unique.",
+  "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "schema": "amasi267_environment_shape_coordination_v1",
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
+  "state": "WIP_REVIEWED_RUBYOPT_COMPATIBILITY_REPAIR",
   "subjects": [
     "rails",
     "sidekiq",

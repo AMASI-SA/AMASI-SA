@@ -1,0 +1,21 @@
+{
+  "schema": "amasi267_rubyopt_semantic_test_report_v1",
+  "tests_passed": 18,
+  "command": "python -B -m unittest discover -s ops267 -p 'test_meta267_rubyopt_compat.py' -v",
+  "chunk_id": "e845d4",
+  "wall_time_seconds": 0.102599866,
+  "exit_code": 0,
+  "original_token_count": 877,
+  "output": "test_allowed_pair_extension_does_not_admit_other_duplicates_under_permutation (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_allowed_pair_extension_does_not_admit_other_duplicates_under_permutation) ... ok\ntest_both_reviewed_create_commands_keep_all_existing_arguments (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_both_reviewed_create_commands_keep_all_existing_arguments) ... ok\ntest_candidate_start_intent_gate_is_unchanged (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_candidate_start_intent_gate_is_unchanged) ... ok\ntest_checked_container_keeps_counts_for_prior_and_accepted_profiles (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_checked_container_keeps_counts_for_prior_and_accepted_profiles) ... ok\ntest_exact_observed_pair_is_the_only_new_duplicate_case (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_exact_observed_pair_is_the_only_new_duplicate_case) ... ok\ntest_expected_candidate_adds_only_four_managed_counts_and_keeps_existing_counts (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_expected_candidate_adds_only_four_managed_counts_and_keeps_existing_counts) ... ok\ntest_full_profile_environment_and_resource_drift_still_fail (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_full_profile_environment_and_resource_drift_still_fail) ... ok\ntest_generated_ruby_sources_commands_and_service_bytes_are_unchanged (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_generated_ruby_sources_commands_and_service_bytes_are_unchanged) ... ok\ntest_input_bound_and_separated_pair_are_enforced (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_input_bound_and_separated_pair_are_enforced) ... ok\ntest_managed_conflict_remains_rejected (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_managed_conflict_remains_rejected) ... ok\ntest_original_invalid_type_key_and_nul_checks_are_preserved (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_original_invalid_type_key_and_nul_checks_are_preserved) ... ok\ntest_original_single_entry_behavior_is_preserved (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_original_single_entry_behavior_is_preserved) ... ok\ntest_profile_comparison_detects_loss_and_addition_of_duplicate_occurrences (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_profile_comparison_detects_loss_and_addition_of_duplicate_occurrences) ... ok\ntest_profile_retains_every_occurrence_and_does_not_modify_input (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_profile_retains_every_occurrence_and_does_not_modify_input) ... ok\ntest_runner_accepts_unchanged_count_and_returns_same_private_output (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_runner_accepts_unchanged_count_and_returns_same_private_output) ... ok\ntest_runner_identity_detects_count_drift_before_and_after_mock_execution (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_runner_identity_detects_count_drift_before_and_after_mock_execution) ... ok\ntest_source_diff_is_limited_to_three_functions_and_one_constant (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_source_diff_is_limited_to_three_functions_and_one_constant) ... ok\ntest_third_conflicting_wrong_literal_and_other_duplicate_cases_still_reject (test_meta267_rubyopt_compat.RubyoptCompatibilityTests.test_third_conflicting_wrong_literal_and_other_duplicate_cases_still_reject) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.056s\n\nOK\n",
+  "scope": "Corrective Meta module only; operational revision package and actual host execution are pending",
+  "source_changed_functions": [
+    "environment_map",
+    "normalized_profile",
+    "expected_candidate_profile"
+  ],
+  "source_added_constants": [
+    "REVIEWED_DUPLICATE_RUBYOPT"
+  ],
+  "activation_performed": false,
+  "production_changed": false
+}

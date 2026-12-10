@@ -25,6 +25,7 @@
     "specific_category_known": false,
     "successful_checks": 38
   },
+  "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
   "actual_owner_diagnostic_passed": 14,
   "actual_owner_recovery_observation_file": "ACTUAL-RECOVERY-267-PREFLIGHT-STOP.json",
   "actual_preflight": {
@@ -308,7 +309,7 @@
     "sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080"
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
-  "environment_shape_observation_performed": false,
+  "environment_shape_observation_performed": true,
   "guard": {
     "active": false,
     "actor": "mezan-267-purpose-20261210",
@@ -356,7 +357,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Save the reviewed Inspect-AMASI-267-Environment.py beside the existing diagnostic and original activation files in Downloads. Verify SHA256 e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080, run python -X utf8 -B <file> --inspect-environment once, and return the full sanitized JSON. Do not rerun old activation/recovery; preserve all completed archive/backup work and stopped records.",
+  "next_safe_action": "Implement and independently verify a separately pinned operational Meta revision accepting only the proved two identical RUBYOPT entries, retaining occurrence counts in full-profile comparison. Design a versioned prepared-profile/controller/maintenance handoff and reviewed continuation; preserve original stopped records and archives. Reconcile newer Mezan publication evidence before any live pairing/activation.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -825,9 +826,11 @@
     "sha256": "01f807f999024813f4796fac799707a0cbe0b296c7450c12d8eba22a20c6c854",
     "test_fixtures_complete": true
   },
+  "root_cause": "Both old app containers contain exactly two identical reviewed RUBYOPT entries from the env-file plus explicit override; all other environment keys are valid and unique.",
   "root_tests_exit": 0,
+  "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "ENVIRONMENT_SHAPE_DIAGNOSTIC_READY_AWAITING_OWNER_OBSERVATION",
+  "state": "WIP_REVIEWED_RUBYOPT_COMPATIBILITY_REPAIR",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
