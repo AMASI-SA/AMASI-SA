@@ -1,0 +1,32 @@
+{
+  "schema": "amasi267_backup_only_recovery_delivery_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+  "old_owner_sha256": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b",
+  "delivery": {
+    "file": "Resume-AMASI-267-Backup-First.py",
+    "bytes": 22168,
+    "sha256": "ac292745530a84c51beb0e7201471b2ffbcba0a964c0f1a5fb00a302bd3fc4fa",
+    "argument": "--recover-prior-backup-only",
+    "location": "Delivered as a chat attachment; this operations checkpoint records its hash, not the source bytes."
+  },
+  "user_decision": "Use the existing accepted release and original transfer on the faster network.",
+  "design": [
+    "Hash-pin the existing exact WinStat owner; use its reviewed admission, dependencies, host bootstrap and original exporter.",
+    "Admit exact stopped owner begin/state/result; bind same host attempt and compare prior host receipts, exact operation namespace, original locks, pair journal and lineage.",
+    "Use current routine backup service to refresh prior snapshot if older than five minutes; preserve current retention limits and room for next backup; never rerun recorded host capture operation.",
+    "Invoke existing pinned Windows exporter and verify exact snapshot receipt and remote acknowledgement; progress reads file metadata every 15s.",
+    "New exclusive local backup-only journal. No activation, pairing, task switch, source rebuild or repeat release download. Retain old journals. Capture outcome unknown stops for review.",
+    "Original two-hour backup and six-hour publication gates remain; require backup no older than one hour at handoff for downstream preflight margin."
+  ],
+  "tests": {
+    "count": 14,
+    "passed": 14,
+    "scope": "Local Linux synthetic controller and owner fixtures; exact WinStat pin and both generated host payload compilations checked. No live Windows/SSH/OVH execution and no independent review claim."
+  },
+  "next": "Owner runs the hash-checked file once on the faster network and returns final receipt. On success review backup-only journal and current freshness before separately admitting never-started windows-bundle/preflight/pair/activation operations under original host binding.",
+  "production_changed": false,
+  "activation_performed": false,
+  "backup_execution_verified": false,
+  "old_owner_retry_permitted": false
+}
