@@ -220,7 +220,7 @@
   },
   "live_pair_verified": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
-  "next_safe_action": "Complete, review and durably checkpoint read-only renewal helper; revalidate unchanged Mezan production then create fresh v2 proof and unique Renewed owner distribution. Do not rerun old files or alter retained attempts.",
+  "next_safe_action": "Execute the reviewed read-only renewal helper once, observe all three rounds and fresh owner capability before building unique Renewed continuation files.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -258,7 +258,7 @@
   },
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "EXPIRED_CONTINUATION_REJECTED_BEFORE_ATTEMPT_RENEWAL_PREPARING",
+  "state": "READONLY_RENEWAL_HELPER_TESTED_AWAITING_ACTUAL_THREE_ROUNDS",
   "task_checkpoint_commit": "590bea51ddd7bf189ee833af6bcb9d71e7ec16e5",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
