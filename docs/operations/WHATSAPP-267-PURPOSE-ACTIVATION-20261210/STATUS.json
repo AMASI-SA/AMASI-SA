@@ -47,6 +47,7 @@
   },
   "bot_source": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "browser_final_dialog_ready": true,
   "configuration_applied": true,
   "constraints": [
     "Task branch is archival operations evidence and must not become the deployment source",
@@ -56,6 +57,16 @@
   ],
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+  "guard": {
+    "active": true,
+    "actor": "mezan-267-purpose-20261210",
+    "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "prepare_exit": 0,
+    "prepared_at": "2026-12-10T00:43:47.450396+00:00",
+    "prepublish_exit": 0,
+    "ready_to_publish": true,
+    "release_id": "rg5-d48095bcf406ac7f11d6238ab163295e9307a637ffd5a5aacc5c99a74f20768f"
+  },
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
   "ledger_update": {
@@ -65,19 +76,22 @@
     "reason": "GitHub HTTP403: Commenting is disabled on issues with more than 2500 comments"
   },
   "live_pair_verified": false,
+  "manual_step_basis": "Browser confirmation policy: new authentication credential/security-sensitive access activation. Final control is prepared; no publication click has occurred.",
+  "next_safe_action": "Owner performs the prepared final Publish changes browser action once; then coordinator observes explicit new deployment completion, official verification and signed pairing. Do not clear or replace the owned lease. Do not run the old OVH activation launcher.",
   "pending": [
-    "Fresh own Release Guard v5 preparation/prepublish and final browser credential activation step",
-    "Single configuration publication and official three-round verification",
+    "Owner final Publish changes action in prepared Emergent dialog",
+    "Observe newer successful deployment and run official three-round verification",
     "Signed Live pair proof",
     "Separately reviewed one-time OVH activation continuation, loaded real34 and WhatsApp check"
   ],
   "platform_each_setting_added_not_live": true,
   "platform_pending_settings_count": 8,
+  "previous_verified_platform_version": "c35a3d6",
   "production_changed": false,
   "publication_performed": false,
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "PRIVATE_SETTINGS_APPLIED_ADAPTER_PASSED_AWAIT_CONFIG_PUBLICATION",
-  "task_checkpoint_commit": "ad6375f7d458907017e7b82b561d58587ba4a853",
+  "state": "GUARD_PREPARED_AWAIT_OWNER_PUBLICATION_CLICK",
+  "task_checkpoint_commit": "41a426e6a093192b670186feaea7fe2810ddcf2a",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
