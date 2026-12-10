@@ -1,5 +1,40 @@
 {
   "activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
+  "actual_owner_attempt": {
+    "actual_failure_reason_code": null,
+    "backup_capture_success_verified": false,
+    "backup_side_writes_unknown": true,
+    "console_markers": [
+      "AMASI267_CONTINUE_CACHED_RELEASE_VERIFIED",
+      "AMASI267_CONTINUE_HOST_FRONTIER_VERIFIED",
+      "AMASI267_CONTINUE_PREPARE_RUNNING",
+      "AMASI267_CONTINUE_PREPARE_PASS",
+      "AMASI267_CONTINUE_CAPTURE_PRIOR_BACKUP_RUNNING"
+    ],
+    "continuation_record_expected_from_source": true,
+    "continuation_record_read_back": false,
+    "evidence_source": "Owner-returned console plus exact frozen-source review; private state readback pending",
+    "execution_timestamp_supplied": false,
+    "failure_readback_pending": true,
+    "production_changed_by_this_checkpoint": false,
+    "readout_bytes": 1462,
+    "readout_file": "Read-AMASI-267-Continuation-Failure.ps1",
+    "readout_sha256": "f02c8ef19a5986cd118d80aaed4c9f54717964a59e2acb41ea6001024835871b",
+    "readout_validation": "Exact source review by root and two independent agents; not executed on owner Windows",
+    "receipt": {
+      "activation_outcome_unknown": false,
+      "activation_performed": false,
+      "activation_requested": false,
+      "ok": false,
+      "prior_windows_task_resumed": false,
+      "reason_code": "NO_SWITCH_STARTED",
+      "retry_permitted": false,
+      "schema": "amasi267_owner_continuation_v1",
+      "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+    },
+    "remote_baseline_commit": "ad80cdca4858939751e2a7e049334cf31321d68d",
+    "windows_task_disable_reached": false
+  },
   "actual_owner_observation": {
     "actual_result_bytes": 1114,
     "actual_result_sha256": "4ec4e7459a3c583140a5ed27816794ec3fb03c77346677513d23a9ad12b9a71e",
@@ -60,7 +95,7 @@
   },
   "archive_builder_checkpoint": "3be880e76fc568d353ab110b8f7c67fd55d0ebc1",
   "current_clock_observed_at_utc": "2026-12-10T13:11:37+00:00",
-  "failure_boundary": "load_inputs publication freshness; before new attempt record, task inspection, SSH or host mutation",
+  "failure_boundary": "Renewed owner passed admission and prepare, then original capture-prior-backup stage failed; inner failure_reason_code awaits bounded private-record readback",
   "fresh_revalidation_performed": true,
   "frozen_original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
   "frozen_original_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
@@ -72,6 +107,7 @@
     "sha256": "84d2aadf33a7594c5f0c5730ea8be356404ec9368e9cb32f4fbd8174fb09ee07",
     "test_command": "python -B -m unittest -v test_revalidate267_mezan_readonly"
   },
+  "historical_owner_reported_reason": "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE",
   "independent_changed_suite_tests_passed": 99,
   "independent_review": "No blockers; guard dependency pins verified; owner/pair validators AST-identical; activation sequence unchanged",
   "invariants": [
@@ -115,13 +151,14 @@
     "tracked_changes": 0,
     "untracked_files_preserved": 1411
   },
-  "next_safe_action": "Owner downloads the two Renewed files into existing Downloads, verifies delivered hashes and runs --continue-reviewed-release once before 2026-12-10 22:43:54 Asia/Riyadh. Retain original files/cache/records. Return console receipt before any further attempt. Actual OVH activation and handset proof remain pending.",
+  "next_safe_action": "Run the bounded read-only Read-AMASI-267-Continuation-Failure.ps1 on the existing Windows host and return its nine scalar fields, especially capture-prior-backup.failure_reason_code. Do not rerun continuation or provisioning, delete records/journals, or initiate another activation.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
   "owner_capability_reobserved": true,
+  "owner_reported_activation_outcome_unknown": false,
   "owner_reported_activation_performed": false,
   "owner_reported_activation_requested": false,
-  "owner_reported_reason": "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE",
+  "owner_reported_reason": "NO_SWITCH_STARTED",
   "plan": "Authenticate the frozen guard and original result; perform three complete read-only health/frontend rounds with the existing operation mutex and no lease; obtain a new authenticated owner-capability observation; preserve the original proof inside a strict v2 envelope; build unique Renewed filenames.",
   "prior_checkpoint": "854fcced2846f065714de4b50455008a948c3d45",
   "production_changed_by_renewal": false,
@@ -257,6 +294,7 @@
       "tests_passed": 116
     }
   },
+  "resumed_from_checkpoint_commit": "ad80cdca4858939751e2a7e049334cf31321d68d",
   "review_archive_builder": {
     "bytes": 18705,
     "file": "build_renewed267_review_archive.py",
@@ -287,7 +325,7 @@
   "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
   "source_checkpoint": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
-  "state": "RENEWED_DELIVERY_SAVED_REVIEW_REPRODUCED_AWAITING_OWNER_OVH_EXECUTION",
+  "state": "RENEWED_OWNER_PREPARE_PASSED_CAPTURE_PRIOR_FAILED_NO_SWITCH",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
