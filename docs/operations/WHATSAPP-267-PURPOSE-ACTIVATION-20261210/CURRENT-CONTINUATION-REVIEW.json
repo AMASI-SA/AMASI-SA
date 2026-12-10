@@ -1,0 +1,68 @@
+{
+  "activation_delivery_generated": false,
+  "current_observation_performed": false,
+  "files": {
+    "build_continue267_rubyopt_owner.py": {
+      "bytes": 17624,
+      "sha256": "8b66ee6fe4b242b35f58396b995bf036a35eaac73ffc492ade1bfd735d53995c"
+    },
+    "observe2340_mezan_current.py": {
+      "bytes": 27204,
+      "sha256": "fc5dcc8d608532e681966fb5fe7222d887b8a108a2d1d9a2597361d719348193"
+    },
+    "pair267_rubyopt_live_host.py": {
+      "bytes": 42700,
+      "sha256": "b41c496ff95803fe0208950f321bc318c41d77e26bd97573602454ae555249ff"
+    },
+    "test_build_continue267_rubyopt_owner.py": {
+      "bytes": 13978,
+      "sha256": "e3c75f4a4f510993c518dc0fa894e960f14bf7979140e53eb8261f75e6af8dea"
+    },
+    "test_observe2340_mezan_current.py": {
+      "bytes": 15574,
+      "sha256": "c3c26b866d8e2375cf25627dcaed92a338dab75770475b526fca102f3dae7697"
+    },
+    "test_pair267_rubyopt_live_host.py": {
+      "bytes": 19662,
+      "sha256": "08392b4b8a25eb5b9a1b0c333b115f4759dcf6cfb5b0c3939a1b64213b71a7a1"
+    }
+  },
+  "health_limit_reason": "Actual current browser health text contains104804 characters and382 frontend public file records; original32KiB limit would reject it. Only fixed health GET and health parser now admit256KiB; both signed POST responses retain32KiB.",
+  "historical_evidence": "Reported official stdout and stderr are absent; publisher report remains attributed. New CURRENT observation does not fabricate a historical completion, exit or stdout digest.",
+  "independent_review": "Observer and pairing independently reviewed; concrete audit-write and frontend Git-argv issues fixed before any live observation. Builder independently reviewed by root and its exact template reversal tested.",
+  "next_safe_action": "Run the exact reviewed current observer in the already authorized publisher terminal with python-I-B. It holds the existing mutex without creating a lease, performs three full official public sweeps, and writes only new exclusive private evidence outside/app. Require success before fresh capability read, binding pair and building the owner delivery.",
+  "production_changed": false,
+  "publication_contract_bound": false,
+  "root_tests": [
+    {
+      "exit_code": 0,
+      "module": "test_continue267_rubyopt_owner",
+      "tests": 18
+    },
+    {
+      "exit_code": 0,
+      "module": "test_resume267_rubyopt_host",
+      "tests": 11
+    },
+    {
+      "exit_code": 0,
+      "module": "test_observe2340_mezan_current",
+      "tests": 11
+    },
+    {
+      "exit_code": 0,
+      "module": "test_pair267_rubyopt_live_host",
+      "tests": 14
+    },
+    {
+      "exit_code": 0,
+      "module": "test_build_continue267_rubyopt_owner",
+      "tests": 10
+    }
+  ],
+  "root_total_tests": 64,
+  "schema": "amasi267_current_continuation_review_v1",
+  "skips": 0,
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "verified_parent": "3a6c9bed7a0a7b3acde76c4e4203b6862fcc8bab"
+}
