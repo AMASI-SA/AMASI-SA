@@ -1,0 +1,29 @@
+{
+  "admission": "Exact stopped source/profile/phase/reason/false activation and retry flags; correlate begin/state/capture attempt and binding digests; capture success and backup verification typed true.",
+  "bytes": 9361,
+  "ciphertext_hashed": false,
+  "executed_powershell_tests": false,
+  "exporter_called": false,
+  "file": "Read-AMASI-267-Export-Failure.ps1",
+  "host_contacted": false,
+  "independent_review": "review_winstat independently read final file and verified exact bytes/hash; no blocking finding.",
+  "limitations": [
+    "No live Windows execution",
+    "No direct OVH observation",
+    "File timestamps are filesystem observations",
+    "Archive presence/size does not verify hash or acknowledgement",
+    "No remaining partial does not mean no transfer occurred",
+    "Failure cause remains unknown until actual readout is returned"
+  ],
+  "owner_continuation_sha256_unchanged": "1a1f932b56ddcbaed8e448dc650f6c56ed9b8228cbe6c1dc9e30223e6d154c8b",
+  "powershell_execution_available": false,
+  "privacy": "Only fixed-format error codes, timestamps, byte counts, match booleans and selected flags. No raw snapshot IDs, bindings, ciphertext, commands, credentials or full JSON dumps.",
+  "read_only": true,
+  "receipt_attribution": "Shared latest exporter receipts may be overwritten by scheduled backup. Time window and successful snapshot equality do not uniquely prove process ownership.",
+  "reviewed_original_exporter_sha256": "1f3526407f31c981702ac06b0a856dfee509804ce384a208d92b362c3358290b",
+  "root_review": "Accepted exact source and frozen owner/exporter contract.",
+  "runtime_code_changed": false,
+  "schema": "amasi267_export_failure_readout_review_v1",
+  "sha256": "5714ec6d1d266cea789c96297e6b26d1b924f64596bba06f280be4c0dda10841",
+  "verification_level": "Source and PowerShell 5.1 semantics review only"
+}

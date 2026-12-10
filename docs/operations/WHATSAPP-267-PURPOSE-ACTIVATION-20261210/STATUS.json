@@ -1,7 +1,7 @@
 {
   "activation_freshness_ends_at_utc": "2026-12-11T00:24:00.800126+00:00",
-  "activation_performed": null,
-  "active_whatsapp_runtime_changed": null,
+  "activation_performed": false,
+  "active_whatsapp_runtime_changed": false,
   "actual_adapter": {
     "ended_at_unix": 1796863254,
     "exit": 0,
@@ -28,6 +28,7 @@
     "successful_checks": 38
   },
   "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
+  "actual_export_failure_file": "ACTUAL-RUBYOPT-267-EXPORT-FAILURE.json",
   "actual_local_failure_cause_proven": true,
   "actual_owner_diagnostic_passed": 14,
   "actual_owner_input_diagnostic": {
@@ -326,7 +327,11 @@
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_continuation_review": "CURRENT-CONTINUATION-REVIEW.json",
-  "current_execution_outcome_unverified": true,
+  "current_execution_outcome_basis": "Owner-returned exact final receipt; no direct root Windows/OVH execution.",
+  "current_execution_outcome_unverified": false,
+  "current_exporter_inner_reason_observed": false,
+  "current_failure_cause_proven": false,
+  "current_failure_reason_code": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
   "current_final_delivery_review": "WINSTAT-INDEPENDENT-REVIEW.json",
   "current_finalizer_review": "WINSTAT-INDEPENDENT-REVIEW.json",
   "current_finalizer_sha256": "000df0db43d127c1921181c8eadc8905a6129dcc512fdb08d669eba0fa78efd3",
@@ -403,7 +408,25 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
-  "evidence_gap": "Original owner has been started by the user. Current phase, file growth and final outcome need the local read-only observations; neither successful activation nor a failed/stalled transfer is established.",
+  "evidence_gap": "Actual final owner failure is known and activation did not start. Exporter inner failure, actual receipt timestamps and expected backup bytes still require the bounded local readout. Shared latest receipts are not owner-specific.",
+  "export_failure_readout": {
+    "bytes": 9361,
+    "file": "Read-AMASI-267-Export-Failure.ps1",
+    "limitations": [
+      "No live Windows execution",
+      "No direct OVH observation",
+      "File timestamps are filesystem observations",
+      "Archive presence/size does not verify hash or acknowledgement",
+      "No remaining partial does not mean no transfer occurred",
+      "Failure cause remains unknown until actual readout is returned"
+    ],
+    "powershell_execution_available": false,
+    "read_only": true,
+    "receipt_attribution": "Shared latest exporter receipts may be overwritten by scheduled backup. Time window and successful snapshot equality do not uniquely prove process ownership.",
+    "review_file": "EXPORT-FAILURE-READOUT-REVIEW.json",
+    "sha256": "5714ec6d1d266cea789c96297e6b26d1b924f64596bba06f280be4c0dda10841",
+    "verification_level": "Source and PowerShell 5.1 semantics review only"
+  },
   "final_rubyopt_delivery": {
     "activation_performed": false,
     "directory": "delivery-rubyopt-winstat",
@@ -480,25 +503,36 @@
   "handset_verified": false,
   "historical_activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
   "historical_delivery_superseded_by_expiry": true,
+  "historical_failure_note": "Earlier OWNER_INPUT_CHANGED and RUBYOPT environment diagnoses remain historical resolved evidence; current failure is OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED with inner cause unknown.",
   "historical_fields_note": "Older actual_publication, actual_publication_observation, actual_renewal and old delivery fields remain historical evidence. Current authority is current_mezan_observation plus final_rubyopt_delivery and latest owned coordination checkpoint.",
   "host_observation_performed": true,
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
   "latest_environment_checkpoint_base": "730b01a21d0bc562352310e65101d2cb313a80f8",
   "latest_owner_execution_report": {
-    "actual_current_phase": "unverified",
-    "counter_visible_reported": false,
-    "final_result_received": false,
-    "last_visible_markers": [
-      "REVIEWED_PREPARATION_AND_NEW_BINDING_VERIFIED",
-      "BEGIN_RUNNING",
-      "CAPTURE_PRIOR_BACKUP_RUNNING"
-    ],
-    "provenance": "Owner screenshot followed by chat reports; no current local JSON result yet.",
-    "reported_elapsed_minutes_approx": 60,
-    "runtime_activation_status": "unverified",
-    "silent_prior_export_is_confirmed": false,
-    "silent_prior_export_is_possible": true
+    "current_inner_failure_cause_known": false,
+    "final_result": {
+      "activation_outcome_unknown": false,
+      "activation_performed": false,
+      "activation_requested": false,
+      "final_proof": null,
+      "handset_verified": false,
+      "ok": false,
+      "original_local_records_untouched": true,
+      "prior_windows_task_resumed": false,
+      "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+      "reason_code": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
+      "retry_permitted": false,
+      "revision": "rubyopt-v1",
+      "schema": "amasi267_rubyopt_activation_owner_v1",
+      "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+      "windows_task_outcome_unknown": false
+    },
+    "final_result_received": true,
+    "phase_inferred_from_frozen_source": "prior_offhost_export_requested",
+    "provenance": "Owner-pasted console and final JSON receipt; no direct root Windows or OVH execution",
+    "state_file_readback_received": false,
+    "terminal_returned_to_prompt": true
   },
   "latest_owner_failure": {
     "activation_outcome_unknown": false,
@@ -538,7 +572,7 @@
   },
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Keep the existing owner untouched. In a second PowerShell window run the exact hash-checked Inspect-AMASI-267-Running.ps1 once and return both observations. Do not launch the owner, stop any process, modify journals, or assume a stalled transfer from elapsed time alone.",
+  "next_safe_action": "Run only the exact hash-checked Read-AMASI-267-Export-Failure.ps1 on the same owner Windows machine and return its sanitized output. Review shared receipt timestamps and any inner error before preparing a separately reviewed continuation from the stopped frontier. Do not rerun the old owner/exporter, remove records, or infer timeout from elapsed time.",
   "official_verifier_started_once": true,
   "original_rubyopt_delivery": {
     "activation_performed": false,
@@ -612,12 +646,12 @@
     "tests_exit_code": 0
   },
   "owner_input_failure_reason": "OWNER_INPUT_CHANGED",
+  "owner_retry_permitted": false,
   "pending": [
-    "Actual bounded current-state diagnostic output",
-    "Evidence-based repair or additional observation if all performed checks pass",
-    "Separately reviewed newer Mezan compatibility/publication attestation",
-    "One-time continuation from preserved completed-retention/backup frontier",
-    "Actual loaded real34/Meta/new off-host backup proof and handset verification"
+    "Owner returns bounded export failure readout",
+    "Determine actual exporter cause and whether latest receipts are attributable",
+    "Review one-time continuation from this stopped frontier without overwriting/retrying it",
+    "Actual activation, final loaded real34/Meta/new off-host backup proof and handset verification"
   ],
   "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
   "platform_each_setting_added_not_live": false,
@@ -639,6 +673,21 @@
   "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
   "preflight_diagnostic_tests_passed": 27,
   "previous_verified_platform_version": "c35a3d6",
+  "prior_progress_report": {
+    "actual_current_phase": "unverified",
+    "counter_visible_reported": false,
+    "final_result_received": false,
+    "last_visible_markers": [
+      "REVIEWED_PREPARATION_AND_NEW_BINDING_VERIFIED",
+      "BEGIN_RUNNING",
+      "CAPTURE_PRIOR_BACKUP_RUNNING"
+    ],
+    "provenance": "Owner screenshot followed by chat reports; no current local JSON result yet.",
+    "reported_elapsed_minutes_approx": 60,
+    "runtime_activation_status": "unverified",
+    "silent_prior_export_is_confirmed": false,
+    "silent_prior_export_is_possible": true
+  },
   "production_changed": false,
   "production_changed_this_checkpoint": false,
   "publication_completion_verified": true,
@@ -1082,7 +1131,7 @@
   "rubyopt_continuation_status": "RUBYOPT-CONTINUATION-STATUS.json",
   "rubyopt_repair_status": "RUBYOPT-REPAIR-STATUS.json",
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "OWNER_EXECUTION_STARTED_REPORTED_LOCAL_PROGRESS_OBSERVATION_READY",
+  "state": "OWNER_STOPPED_BEFORE_ACTIVATION_PRIOR_EXPORT_FAILURE_READOUT_READY",
   "successor_pair_module_bound": true,
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
@@ -1098,7 +1147,7 @@
     "root_actual_delivery_byte_rebuild_verified": true,
     "skips": 0
   },
-  "verified_remote_parent_sha": "f6c6327a3a444b485c6f4a696ade902195ed7275",
+  "verified_remote_parent_sha": "7cfbec26c3535ae8303f7079fd9b83bb747c44b0",
   "windows_compatibility_repair": {
     "all_prior_hash_pins_and_attempt_names_unchanged": true,
     "cross_api_exception": "st_ctime_ns only",

@@ -1,0 +1,37 @@
+{
+  "activation_not_started_basis": "Actual final receipt has activation_requested/performed/outcome_unknown all false; frozen control flow calls prior export before task disable and activation.",
+  "console_markers": [
+    "AMASI267_RUBYOPT_REVIEWED_PREPARATION_AND_NEW_BINDING_VERIFIED",
+    "AMASI267_RUBYOPT_BEGIN_RUNNING",
+    "AMASI267_RUBYOPT_CAPTURE_PRIOR_BACKUP_RUNNING"
+  ],
+  "current_exporter_inner_reason_observed": false,
+  "deduced_stage_from_frozen_source": "prior_offhost_export_requested",
+  "evidence_source": "Owner-pasted console and final JSON receipt; no direct root Windows or OVH execution",
+  "execution_timestamp_supplied": false,
+  "owner_retry_permitted": false,
+  "readout_file": "Read-AMASI-267-Export-Failure.ps1",
+  "reason_meaning": "Original export command wrapper covers OSError/SubprocessError including timeout, nonzero exit, or empty/oversized stdout; no individual cause follows from this code.",
+  "receipt": {
+    "activation_outcome_unknown": false,
+    "activation_performed": false,
+    "activation_requested": false,
+    "final_proof": null,
+    "handset_verified": false,
+    "ok": false,
+    "original_local_records_untouched": true,
+    "prior_windows_task_resumed": false,
+    "profile_sha256": "1ec5371a31adcc32b882a8fe50a6a44ed9be233ce4ae09c51a464a63d9d7c939",
+    "reason_code": "OFFHOST_BACKUP_EXPORT_REVIEW_REQUIRED",
+    "retry_permitted": false,
+    "revision": "rubyopt-v1",
+    "schema": "amasi267_rubyopt_activation_owner_v1",
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "windows_task_outcome_unknown": false
+  },
+  "schema": "amasi267_owner_returned_export_failure_v1",
+  "scope_note": "Current operation stays pinned to accepted #267 source; no later features are inserted into a running or stopped owner.",
+  "stage_read_from_actual_state_file": false,
+  "terminal_returned_to_prompt": true,
+  "timeout_proven": false
+}
