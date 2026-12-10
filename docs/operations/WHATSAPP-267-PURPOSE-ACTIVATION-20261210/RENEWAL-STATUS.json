@@ -1,5 +1,9 @@
 {
   "activation_freshness_ends_at_utc": "2026-12-10T19:43:54.693996+00:00",
+  "activation_performed": false,
+  "actual_backup_capacity_evidence": "Owner-returned exact observer JSON; root has no direct OVH session",
+  "actual_backup_capacity_receipt_file": "ACTUAL-BACKUP-CAPACITY-20261210.json",
+  "actual_capacity_inventory_observed": true,
   "actual_owner_attempt": {
     "actual_failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
     "backup_capture_success_verified": false,
@@ -152,7 +156,7 @@
     "tracked_changes": 0,
     "untracked_files_preserved": 1411
   },
-  "next_safe_action": "Owner downloads the single capacity observer, verifies SHA256 and runs --observe-only on the same Windows host; return aggregate JSON. Preserve all backup files and stopped attempts. Select reviewed repair from actual inventory.",
+  "next_safe_action": "Complete and review bounded paired-copy archival preserving bytes, original20/3GiB active limits and exclusive stopped-attempt evidence; then build one-time recovery owner that retains existing pair journal and original activation sequence. No runnable repair has been delivered yet.",
   "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
   "ovh_activation_performed": false,
   "owner_capability_reobserved": true,
@@ -296,7 +300,8 @@
       "tests_passed": 116
     }
   },
-  "resumed_from_checkpoint_commit": "41d363a1b4b93f52c979832cc3aedbc92029bb80",
+  "resumed_from_checkpoint_commit": "735f7d5cc481c900fd3d6a5716b007b726b3dea8",
+  "retention_changed": false,
   "retention_observation": {
     "activation_performed": false,
     "actual_capacity_inventory_observed": false,
@@ -384,7 +389,7 @@
   "root_selected_tests_passed": 116,
   "schema": "amasi267_renewal_coordination_v1",
   "source_checkpoint": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
-  "state": "RETENTION_CAP_CONFIRMED_AWAITING_HOST_AND_WINDOWS_INVENTORY",
+  "state": "ACTUAL_COUNT_CAP_ONLY_SAFE_ARCHIVAL_AND_RECOVERY_PREPARING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }

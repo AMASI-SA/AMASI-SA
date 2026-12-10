@@ -1,0 +1,106 @@
+{
+  "activation_performed": false,
+  "host": {
+    "activation_performed": false,
+    "anchors": {
+      "attempt_present": true,
+      "distinct_snapshot_references": 1,
+      "export_present": true,
+      "last_attempt_error": "BACKUP_RETENTION_CAP_REACHED",
+      "last_attempt_error_redacted": false,
+      "last_attempt_success": false,
+      "latest_and_export_same_snapshot": true,
+      "metadata_present": true,
+      "referenced_ciphertexts_present": true
+    },
+    "disk_free_bytes": 163656945664,
+    "existing_capture_lock_shared": true,
+    "frontier": {
+      "continuation_exact_base_files": true,
+      "continuation_private_file_metadata_verified": true,
+      "prepared_profile_sha256": "213a619d65029366f2bb051f248241d457dcd5c720727bffcec0c8756a67d7fd",
+      "prepared_profile_source_matches": true,
+      "switch_journal_absent": true
+    },
+    "helper_pin_verified": true,
+    "host_identity_verified": true,
+    "latest": {
+      "age_seconds": 136615,
+      "cipher_hash_checked": false,
+      "cipher_hash_matches": false,
+      "cipher_present": true,
+      "cipher_size_matches": true,
+      "image_matches_expected": true,
+      "metadata_alias_matches": true,
+      "present": true,
+      "reusable": false,
+      "reuse_reason": "FRESH_BACKUP_REQUIRED",
+      "scope_matches_expected": true,
+      "source_matches_expected": true
+    },
+    "limits": {
+      "ciphertext_bytes": 3221225472,
+      "snapshots": 20
+    },
+    "observed_at": "2026-12-10T15:10:37.457856+00:00",
+    "ok": true,
+    "private_payload_or_counts_emitted": false,
+    "read_only": true,
+    "retry_permitted": false,
+    "schema": "amasi267_retention_observation_v1",
+    "snapshot_names_emitted": false,
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "spool": {
+      "byte_limit_exceeded": false,
+      "capacity_gate_passes": false,
+      "ciphertext_bytes": 2118776092,
+      "complete_bytes": 2118776092,
+      "complete_count": 20,
+      "count": 20,
+      "count_limit_reached": true,
+      "current_prefix_complete_count": 2,
+      "other_complete_count": 18,
+      "partial_bytes": 0,
+      "partial_count": 0
+    },
+    "stable_observation": true
+  },
+  "observed_at_utc": "2026-12-10T15:10:38.875386+00:00",
+  "ok": true,
+  "read_only": true,
+  "retention_changed": false,
+  "retry_permitted": false,
+  "schema": "amasi267_backup_capacity_owner_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "stopped_attempt": {
+    "activation_performed": false,
+    "activation_requested": false,
+    "failure_reason_code": "BACKUP_RETENTION_CAP_REACHED",
+    "phase": "capture-prior-backup_requested",
+    "prepare_profile_sha256": "213a619d65029366f2bb051f248241d457dcd5c720727bffcec0c8756a67d7fd",
+    "record_sha256": "cdf5b8ab969fca4d680909861f58cc0124ba75998b08d05d735a021e3067d916",
+    "started_at_unix": 1796912774
+  },
+  "stopped_continuation_record_untouched": true,
+  "windows": {
+    "all_file_bytes": 1905464468,
+    "byte_limit": 3221225472,
+    "capacity_without_incoming_bytes": true,
+    "complete_count": 17,
+    "count_limit_reached": false,
+    "counted_snapshots": 18,
+    "disk_free_bytes": 15387815936,
+    "incoming_ciphertext_headroom_bytes": 1315629932,
+    "latest_success": {
+      "application_restore_verified": false,
+      "cipher_bytes": 106697771,
+      "ciphertext_copy_verified": true,
+      "expected_prior_source": true,
+      "present": true
+    },
+    "partial_count": 1,
+    "private_acl_check_performed": false,
+    "snapshot_limit": 20,
+    "stable_observation": true
+  }
+}
