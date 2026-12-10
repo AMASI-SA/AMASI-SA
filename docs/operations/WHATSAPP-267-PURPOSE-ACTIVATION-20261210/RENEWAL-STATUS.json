@@ -1,0 +1,41 @@
+{
+  "schema": "amasi267_renewal_coordination_v1",
+  "state": "WIP_EXPIRED_BEFORE_ATTEMPT_READONLY_REVALIDATION_PREPARING",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "prior_checkpoint": "854fcced2846f065714de4b50455008a948c3d45",
+  "owner_reported_reason": "REVIEWED_PUBLICATION_EXPIRED_OR_FUTURE",
+  "owner_reported_activation_requested": false,
+  "owner_reported_activation_performed": false,
+  "original_proof_expired_at_utc": "2026-12-10T07:16:34.961114+00:00",
+  "current_clock_observed_at_utc": "2026-12-10T13:11:37+00:00",
+  "failure_boundary": "load_inputs publication freshness; before new attempt record, task inspection, SSH or host mutation",
+  "frozen_original_proof_sha256": "974e16352ee2d81fb95625889e6303a35a9c00e45dd40384d5497e6094944a65",
+  "frozen_original_official_stdout_sha256": "95d48d3e55a7406281e39c6df6de2278a5508791bc5f118f7359430ca59af484",
+  "live_workspace_preflight": {
+    "head": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+    "branch": "hotfix/prod-snap-meta-final",
+    "guard_active": false,
+    "guard_status_exit": 0,
+    "guard_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "tracked_changes": 0,
+    "untracked_files_preserved": 1411,
+    "prior_private_result_present": true,
+    "runtime_identity_present": true
+  },
+  "fresh_revalidation_performed": false,
+  "owner_capability_reobserved": false,
+  "production_changed_by_renewal": false,
+  "publication_performed_by_renewal": false,
+  "ovh_activation_performed": false,
+  "plan": "Authenticate the frozen guard and original result; perform three complete read-only health/frontend rounds with the existing operation mutex and no lease; obtain a new authenticated owner-capability observation; preserve the original proof inside a strict v2 envelope; build unique Renewed filenames.",
+  "invariants": [
+    "Keep original publication timestamps and pins unchanged",
+    "Retain six-hour freshness and 120-second signed pair gate",
+    "Retain original exclusive Windows continuation attempt path and host journal",
+    "No deletion, retry, provisioning, rebuild, republish or repeated release download",
+    "Root remains sole external writer and activation coordinator",
+    "Operations branch is archival evidence and must not become a deployment source"
+  ],
+  "next_safe_action": "Complete local helper review/tests and checkpoint source, then run actual read-only revalidation once. No renewed owner package is ready yet."
+}
