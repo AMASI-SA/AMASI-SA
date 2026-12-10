@@ -57,11 +57,15 @@
   ],
   "continuation_progress": {
     "ovh_execution_performed": false,
-    "owner_wrapper": "local implementation under test; package/publication pins UNBUILT",
+    "owner_root_tests": 30,
+    "owner_template_sha256": "68c08e14bdd98df3d3fd86fc14e086afbbb1ecd22eb4af9e32de27e297ebfc49",
+    "owner_wrapper": "frozen source; exact package and actual publication pins intentionally UNBUILT",
     "postpurpose_frontier_sha256": "918ea123e158cd6abc3667a83136eab06f201af292d27999ba49daf9bf88aea8",
     "root_test_exit": 0,
     "root_tests_passed": 17,
-    "signed_pair_module": "local implementation and independent review ongoing"
+    "signed_pair_module": "frozen and independently accepted",
+    "signed_pair_root_tests": 22,
+    "signed_pair_sha256": "d51191c00a4695b1d1f77b66cd0bbc5566b718f8d865beb46f18bb9c813ea0b7"
   },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
@@ -84,34 +88,38 @@
     "reason": "GitHub HTTP403: Commenting is disabled on issues with more than 2500 comments"
   },
   "live_pair_verified": false,
-  "manual_step_basis": "Browser confirmation policy: new authentication credential/security-sensitive access activation. Final control is prepared; no publication click has occurred.",
-  "next_safe_action": "Observe explicit newer Deployment finished/success before running the official verifier once; preserve owned lease. No OVH continuation executable is delivered yet.",
+  "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
+  "next_safe_action": "Await the single running official three-round verifier, then observe authenticated owner capability and freeze actual publication receipt before building continuation.",
+  "official_verifier_started_once": true,
   "owner_final_click_observed": true,
   "pending": [
-    "Explicit new platform success and official three-round verification",
+    "Official three-round verification completion",
     "Authenticated owner capability plus signed OVH Live pair proof",
-    "Freeze/test/deliver one-time OVH continuation using cached release",
+    "Build and deliver one-time continuation with exact publication proof",
     "Actual OVH activation and loaded real34/Meta/backup proof",
     "Controlled WhatsApp check"
   ],
   "platform_deployment_id": "89ccc0e2-fe3c-5319-b6f3-63daa2354e25",
-  "platform_each_setting_added_not_live": true,
-  "platform_pending_settings_count": 8,
+  "platform_each_setting_added_not_live": false,
+  "platform_pending_settings_count": 0,
   "platform_steps_observed": [
     "Workspace ready",
     "Changes packaged",
     "Website built",
     "Database ready",
-    "Keys & settings applied"
+    "Keys & settings applied",
+    "Deployment finished"
   ],
+  "platform_version": "4de8ad0",
   "previous_verified_platform_version": "c35a3d6",
-  "production_changed": false,
+  "production_changed": true,
   "publication_completion_verified": false,
+  "publication_finished_display_riyadh": "Dec10 04:01 AM",
   "publication_performed": true,
   "publication_started_display_riyadh": "Dec10 03:49 AM",
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "OWNER_PUBLICATION_STARTED_CLOUD_INSTALLING",
-  "task_checkpoint_commit": "41a426e6a093192b670186feaea7fe2810ddcf2a",
+  "state": "PLATFORM_PUBLICATION_FINISHED_OFFICIAL_VERIFY_RUNNING",
+  "task_checkpoint_commit": "d3a9ee0ddb66877f96d6903e13d84b42527ba3e7",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
