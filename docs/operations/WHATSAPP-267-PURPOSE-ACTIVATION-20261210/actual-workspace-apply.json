@@ -1,0 +1,19 @@
+{
+  "activation_performed": false,
+  "added_settings_count": 8,
+  "config_may_have_changed": true,
+  "existing_settings_preserved": true,
+  "mezan_live_pair_verified": false,
+  "mezan_source_sha": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
+  "ok": true,
+  "original_bytes_preserved_in_backup": true,
+  "private_attempt_created": true,
+  "provider_called": false,
+  "publication_performed": false,
+  "reason_code": "WORKSPACE_PAIRS_APPLIED",
+  "retry_permitted": false,
+  "schema": "amasi267_purpose_workspace_apply_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "workspace_configuration_applied": true,
+  "workspace_only": true
+}

@@ -1,5 +1,14 @@
 {
   "activation_performed": false,
+  "actual_adapter": {
+    "ended_at_unix": 1796863254,
+    "exit": 0,
+    "seconds": 93,
+    "started_at_unix": 1796863161,
+    "tracked_clean": true,
+    "untracked_count": 1411,
+    "untracked_preserved": true
+  },
   "actual_owner_diagnostic_passed": 14,
   "actual_preflight": {
     "env_baseline_matches": true,
@@ -38,7 +47,7 @@
   },
   "bot_source": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
   "branch": "codex/whatsapp-267-purpose-activation-20261210",
-  "configuration_applied": false,
+  "configuration_applied": true,
   "constraints": [
     "Task branch is archival operations evidence and must not become the deployment source",
     "Do not rerun purpose provisioning or original activation launcher",
@@ -49,18 +58,26 @@
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "importer_sha256": "99d1fd9bfe6b14b5a0dd3284709a3ff756b9aa09266f3f282c3da56322c66093",
   "importer_tests_passed": 19,
+  "ledger_update": {
+    "fallback": "durable task branch STATUS plus existing CSA265 and Mezan2335 coordinator comments",
+    "issue": 1006,
+    "posted": false,
+    "reason": "GitHub HTTP403: Commenting is disabled on issues with more than 2500 comments"
+  },
   "live_pair_verified": false,
   "pending": [
-    "Apply exact eight settings in protected workspace after revalidation",
-    "Fresh actual adapter and Release Guard v5 preparation/prepublish",
-    "Single authorized configuration publication and official three-round verification",
+    "Fresh own Release Guard v5 preparation/prepublish and final browser credential activation step",
+    "Single configuration publication and official three-round verification",
     "Signed Live pair proof",
     "Separately reviewed one-time OVH activation continuation, loaded real34 and WhatsApp check"
   ],
+  "platform_each_setting_added_not_live": true,
+  "platform_pending_settings_count": 8,
   "production_changed": false,
   "publication_performed": false,
   "root_tests_exit": 0,
   "source_a": "63fc1ab62ca7dbb553ef0c822673f09e178fcfb1",
-  "state": "AUTHENTICATED_PACKET_INSPECTED_IMPORTER_TESTED_NOT_APPLIED",
+  "state": "PRIVATE_SETTINGS_APPLIED_ADAPTER_PASSED_AWAIT_CONFIG_PUBLICATION",
+  "task_checkpoint_commit": "ad6375f7d458907017e7b82b561d58587ba4a853",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
 }
