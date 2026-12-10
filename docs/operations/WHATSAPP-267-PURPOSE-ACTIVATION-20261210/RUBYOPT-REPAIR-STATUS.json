@@ -13,6 +13,20 @@
   "release_guard_state": "No lease, Emergent production workspace or publication touched.",
   "repository": "AMASI-SA/AMASI-SA",
   "resulting_commit_record": "Exact resulting checkpoint SHA is recorded in owned coordinator comments.",
+  "revision_builder": {
+    "file": "build_rubyopt267_revision.py",
+    "independent_review": "Accepted; deterministic20memberarchive,19MODULE_PINS,real7helper/3Windows/3maintenance/2units closure verified.",
+    "manifest": "rubyopt-package/AMASI-267-Rubyopt-Revision-Build.json",
+    "not_installed": true,
+    "package": "rubyopt-package/AMASI-267-Rubyopt-Revision.zip",
+    "package_bytes": 390169,
+    "package_sha256": "ad6bf6bf7e4c8c359bb3798437bda98d0c50fc082e5a4115eeae9dcb84b19a24",
+    "sha256": "2ded0634c218cd9828ffd3431c5505ef93601e5758c9a3143d495dac1eaa9f1b",
+    "test_command": "python -B -m unittest discover -s ops267 -p test_build_rubyopt267_revision.py -v",
+    "test_exit_code": 0,
+    "tests": "test_build_rubyopt267_revision.py",
+    "tests_passed": 12
+  },
   "root_cause": "Both old app containers contain exactly two identical reviewed RUBYOPT entries from the env-file plus explicit override; all other environment keys are valid and unique.",
   "schema": "amasi267_rubyopt_repair_coordination_v1",
   "semantic_correction": {
@@ -25,7 +39,7 @@
     "test_report": "RUBYOPT-SEMANTIC-TESTS.json"
   },
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "WIP_OWNER_TRANSPORT_VERIFIED_REVISION_INTEGRATION_PENDING",
+  "state": "WIP_PACKAGE_AND_OWNER_VERIFIED_HOST_RECEIVER_PENDING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "validated_with_owner_sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080",
@@ -35,7 +49,7 @@
     "live_repair_executed": false,
     "semantic_tests_exit_code": 0
   },
-  "verified_remote_base_sha": "c394387ae397c3d553b6875ae074d27e78797944",
+  "verified_remote_base_sha": "4b15a4044a33abd897b832a71fabbeaaa21a9169",
   "windows_owner_template": {
     "delivery_state": "Unbound template only; not executable delivery.",
     "file": "prepare267_rubyopt_owner_template.py",
