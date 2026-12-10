@@ -1,0 +1,67 @@
+{
+  "provenance": "Owner-pasted sanitized diagnostic output; no direct host access by assistant",
+  "receipt": {
+    "schema": "amasi267_backup_transport_observation_v1",
+    "read_only": true,
+    "ok": false,
+    "reason_code": "PROBE_SAMPLE_TRANSFER_NOT_COMPLETED",
+    "activation_requested": false,
+    "activation_performed": false,
+    "acknowledgement_written": false,
+    "exporter_invoked": false,
+    "full_archive_transferred": false,
+    "local_file_written": false,
+    "original_owner_records_unchanged": null,
+    "expected_cipher_bytes": 107220139,
+    "local_wait_budget_seconds_each": 40,
+    "remote_deadline_seconds_each": 25,
+    "sample_limit_bytes": 1048576,
+    "remote_archive": {
+      "cipher_bytes": 107220139,
+      "cipher_hash_matches": true,
+      "hash_read_seconds": 0.3023,
+      "matches_current_latest": true,
+      "snapshot_age_seconds": 5475.507836,
+      "snapshot_completed_at_utc": "2026-12-10T19:25:50.331594+00:00",
+      "within_controller_two_hour_age": true
+    },
+    "remote_check_transport": {
+      "incomplete_cleanup": false,
+      "local_deadline_reached": false,
+      "output_limit_exceeded": false,
+      "pipe_error": false,
+      "received_bytes": 547,
+      "seconds": 5.182,
+      "ssh_exit_code": 0,
+      "stderr_category": "NO_STDERR"
+    },
+    "sample_transport": {
+      "incomplete_cleanup": false,
+      "local_deadline_reached": true,
+      "output_limit_exceeded": false,
+      "pipe_error": false,
+      "received_bytes": 917504,
+      "seconds": 40.063,
+      "ssh_exit_code": 1,
+      "stderr_category": "NO_STDERR"
+    }
+  },
+  "progress": [
+    {
+      "probe_wait_seconds": 10,
+      "received_bytes": 360448
+    },
+    {
+      "probe_wait_seconds": 20,
+      "received_bytes": 557056
+    },
+    {
+      "probe_wait_seconds": 30,
+      "received_bytes": 720896
+    }
+  ],
+  "observed_average_mbps": 0.18321224072086462,
+  "linear_transfer_estimate_minutes": 78.02982200907753,
+  "backup_age_deadline_utc": "2026-12-10T21:25:50.331594Z",
+  "interpretation": "Host archive integrity verified, 1MiB sample not completed, local wait deadline reached. Slow observed path is sufficient to explain prior 3600s watchdog failure, but cannot prove historical timer firing or distinguish ISP, relay, congestion, SSH path or remote buffering. Prior backup freshness expires independently of publication proof. No activation or change permitted by this observation."
+}
