@@ -111,7 +111,10 @@ def public_description(text):
         parser.feed(text)
     except (ValueError,TypeError):
         fail("description")
-    return " ".join(" ".join(parser.parts).split())[:1600]
+    # Salla rich-text descriptions can contain an embedded BOM/ZWNBSP.
+    # Normalize only that editor artifact in public description text; never
+    # weaken product IDs, option labels, URLs or downstream text validation.
+    return " ".join(" ".join(parser.parts).replace("\ufeff", "").split())[:1600]
 
 
 def _option(row):
