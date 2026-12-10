@@ -1,0 +1,38 @@
+{
+  "schema": "amasi267_alternate_network_observation_v1",
+  "provenance": "Owner-pasted successful diagnostics and owner confirmed network change. No direct OVH access by assistant.",
+  "ssh_random_sample": {
+    "received_bytes": 1048576,
+    "seconds": 12.22,
+    "speed_mbps": 0.687,
+    "exit_code": 0
+  },
+  "archive_sample": {
+    "ok": true,
+    "reason_code": "BOUNDED_ARCHIVE_AND_SAMPLE_CHECK_PASSED",
+    "sample_hash_matches": true,
+    "sample_verified_bytes": 1048576,
+    "expected_cipher_bytes": 107220139,
+    "received_bytes_with_frame": 1048880,
+    "seconds": 11.933,
+    "ssh_exit_code": 0,
+    "hash_read_seconds": 0.2993,
+    "cipher_hash_matches": true,
+    "matches_current_latest": true,
+    "snapshot_age_seconds": 6086.200388,
+    "snapshot_completed_at_utc": "2026-12-10T19:25:50.331594+00:00",
+    "original_owner_records_unchanged": true,
+    "full_archive_transferred": false,
+    "acknowledgement_written": false,
+    "activation_requested": false,
+    "activation_performed": false
+  },
+  "backup_freshness_remaining_at_sample_seconds": 1113.7996119999998,
+  "backup_age_limit_at_utc": "2026-12-10T21:25:50.331594Z",
+  "linear_estimate_seconds": 1220.1861559743882,
+  "previous_source_reused": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "decision": "Owner prefers trying existing verified version on faster network. Preserve frozen release and original exporter implementation for immediate recovery if full transfer readiness and reviewed continuation permit; no requirement to wait for a permanent resumable transporter. Original owner cannot be rerun: exclusive attempt already exists. Fresh backup and separately reviewed recovery admission required; no freshness bypass or deleting journals.",
+  "activation_ready": false,
+  "retry_old_owner": false,
+  "production_changed": false
+}
