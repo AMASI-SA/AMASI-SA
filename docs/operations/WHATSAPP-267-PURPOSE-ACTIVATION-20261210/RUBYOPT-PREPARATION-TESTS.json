@@ -1,0 +1,83 @@
+{
+  "activation_performed": false,
+  "command": "python -B -m unittest discover -s ops267 -p 'test_*rubyopt*.py' -v",
+  "delivered_files": {
+    "AMASI-267-Rubyopt-Preparation-Build.json": {
+      "bytes": 949,
+      "sha256": "fef5eefa3a77b68de422690692340ca17e44e230ad994110f4e43eedc84f2405"
+    },
+    "AMASI-267-Rubyopt-Revision-Build.json": {
+      "bytes": 4419,
+      "sha256": "f8a9306b8c758a13d7fdf7bfd84bd2ba6fcba05fb58b0f6e6b10292742ec8499"
+    },
+    "AMASI-267-Rubyopt-Revision.zip": {
+      "bytes": 390169,
+      "sha256": "ad6bf6bf7e4c8c359bb3798437bda98d0c50fc082e5a4115eeae9dcb84b19a24"
+    },
+    "Prepare-AMASI-267-Rubyopt-Revision.py": {
+      "bytes": 133464,
+      "sha256": "c7d9b6d58814c52721452f0a3ef17ab545e42fbcd0a7cf3935ef63b17f5a4e3d"
+    },
+    "prepare267_rubyopt_host.py": {
+      "bytes": 63042,
+      "sha256": "9f1a1321507ff6274cfcfa2ccca852ade7c8a90514176c902b4f745ff875ec72"
+    }
+  },
+  "evidence_scope": "Synthetic filesystem/locks/transport boundaries plus actual pinned source transformations and helper closure; no live OVH/Windows/Docker/Mezan operation.",
+  "exit_code": 0,
+  "independent_review": "All five suites independently reviewed and rerun. Final five delivery files, source byte reversal, dependency/program pins and fresh-directory byte-identical rebuild accepted; no remaining blocker.",
+  "production_changed": false,
+  "schema": "amasi267_rubyopt_preparation_test_receipt_v1",
+  "source_files": {
+    "build_prepare267_rubyopt_owner.py": {
+      "bytes": 6360,
+      "sha256": "0cd0d8d29ffdfdc4ea227b9ca25e81986a7804dac0fd915002e166cd94bafa51"
+    },
+    "build_rubyopt267_revision.py": {
+      "bytes": 20552,
+      "sha256": "2ded0634c218cd9828ffd3431c5505ef93601e5758c9a3143d495dac1eaa9f1b"
+    },
+    "prepare267_rubyopt_host.py": {
+      "bytes": 58462,
+      "sha256": "dfc60223e4b1c5815cbc71806621e1d69e9e8db36d13b829475dde31fbe75532"
+    },
+    "prepare267_rubyopt_owner_template.py": {
+      "bytes": 16800,
+      "sha256": "49c66395389ca115bf01dc6decbd0197920b430d892419046c071775f7ffcfca"
+    },
+    "rubyopt-compat/meta267_host.py": {
+      "bytes": 24340,
+      "sha256": "e0a3a64bd78c436781ca4ff4d05c569c30d47a457af7089e6189fb872e1a756d"
+    },
+    "test_build_prepare267_rubyopt_owner.py": {
+      "bytes": 7101,
+      "sha256": "aa2510e2d3ea75545838050081b12303adaac6ddddb8867947d1ea2303f357c8"
+    },
+    "test_build_rubyopt267_revision.py": {
+      "bytes": 21089,
+      "sha256": "360a3e1788b53fbd1047cd4e66871082db3f2d20a7abfc6ea3027793d9fb9502"
+    },
+    "test_meta267_rubyopt_compat.py": {
+      "bytes": 15920,
+      "sha256": "358a2b02776aa63d44f441ec033fc66fd3864f7c14f16c23420682f229152f59"
+    },
+    "test_prepare267_rubyopt_host.py": {
+      "bytes": 27963,
+      "sha256": "4a2f98d2c94e844408337fee175c128f630660ecb62ad11fbc99d2fef5494ad1"
+    },
+    "test_prepare267_rubyopt_owner.py": {
+      "bytes": 11788,
+      "sha256": "9f9372cc6b9c24c8514e1931b034414de457f4f15f012caeb2b933a2e29e85e8"
+    }
+  },
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "suites": {
+    "delivery_generation": 6,
+    "host_receiver": 14,
+    "revision_builder": 12,
+    "semantic_correction": 18,
+    "windows_owner": 15
+  },
+  "test_seconds": 10.619,
+  "tests_run": 65
+}

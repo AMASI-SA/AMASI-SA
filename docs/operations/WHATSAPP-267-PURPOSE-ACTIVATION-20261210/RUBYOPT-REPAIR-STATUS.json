@@ -3,9 +3,55 @@
   "actual_observation_file": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
   "actual_stability_passed": true,
   "actual_stages_passed": 24,
+  "delivery": {
+    "directory": "delivery-rubyopt",
+    "files": {
+      "AMASI-267-Rubyopt-Preparation-Build.json": {
+        "bytes": 949,
+        "sha256": "fef5eefa3a77b68de422690692340ca17e44e230ad994110f4e43eedc84f2405"
+      },
+      "AMASI-267-Rubyopt-Revision-Build.json": {
+        "bytes": 4419,
+        "sha256": "f8a9306b8c758a13d7fdf7bfd84bd2ba6fcba05fb58b0f6e6b10292742ec8499"
+      },
+      "AMASI-267-Rubyopt-Revision.zip": {
+        "bytes": 390169,
+        "sha256": "ad6bf6bf7e4c8c359bb3798437bda98d0c50fc082e5a4115eeae9dcb84b19a24"
+      },
+      "Prepare-AMASI-267-Rubyopt-Revision.py": {
+        "bytes": 133464,
+        "sha256": "c7d9b6d58814c52721452f0a3ef17ab545e42fbcd0a7cf3935ef63b17f5a4e3d"
+      },
+      "prepare267_rubyopt_host.py": {
+        "bytes": 63042,
+        "sha256": "9f1a1321507ff6274cfcfa2ccca852ade7c8a90514176c902b4f745ff875ec72"
+      }
+    },
+    "final_independent_generated_check": "Accepted: all five files verified, exact byte reversal to templates, all dependency/program pins checked, fresh-directory rebuild byte-identical, exit0.",
+    "owner_action": "python -X utf8 -B Prepare-AMASI-267-Rubyopt-Revision.py --prepare-reviewed-rubyopt-revision",
+    "owner_execution": "Pending; no new host outcome or profile hash exists yet."
+  },
   "frozen_original_sources_changed": false,
+  "host_receiver": {
+    "bytes": 58462,
+    "early_admission": "Exact original20/profile213a/currentRUBYOPT/four-existing-locks/freshoffhostACK/existingprospectivecapacity before namespaceclaim.",
+    "file": "prepare267_rubyopt_host.py",
+    "independent_review": "Accepted; root and independent reviewer each passed14 tests.",
+    "operation_scope": "One-shot install/prepare/full-preflight in new namespace; no activation/pairing/backup capture/export.",
+    "sha256": "dfc60223e4b1c5815cbc71806621e1d69e9e8db36d13b829475dde31fbe75532",
+    "tests_passed": 14
+  },
   "ledger_fallback": "Issue1006 previously hit comment cap; update owned coordinator comments and task status.",
-  "next_safe_action": "Finish reviewed revision builder/host receiver, bind exact new package and receiver into the Windows template, test/review the complete closure, then deliver one-shot prepare/full-preflight only. Existing records and parent213a remain immutable. Later activation still requires new Mezan official publication/capability evidence.",
+  "newer_mezan_gate": {
+    "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127",
+    "deployment_sha": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+    "fresh_purpose_capability_evidence_recovered": false,
+    "official_verifier_bytes_recovered": false,
+    "runtime_id": "rg5-e27b43a52a808f51bff58ced0882736ce95ddb1bebe1f4bdd5173530cfda4fb9",
+    "source_contract_compatible": true,
+    "source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358"
+  },
+  "next_safe_action": "After verifying the two exact delivery hashes, run the reviewed Windows preparation command once and return its bounded JSON. Require full preflight/old-state proof and new profile hash; retain all records if stopped/unknown. Reconcile actual newer Mezan official verifier and live purpose evidence before a separately reviewed pairing/activation continuation. Never rerun old activation/retention launcher or change source to274.",
   "observation_file_sha256": "08b832973316ecb8d2c468aaa349ac63c88cd36d67003b3b9d16f1feaeef962b",
   "owner_attachment_sha256": "46268dc2192c0fe02eb8628c8c4bc51f114d98c670036f46420b403eae463b87",
   "pr_ci_merge_state": "No new release-source PR, hosted CI or merge is claimed.",
@@ -32,28 +78,31 @@
   "semantic_correction": {
     "behavior": "Only exactly two identical reviewed RUBYOPT occurrences are accepted; all occurrence counts stay in normalized profiles and other duplicates reject.",
     "bytes": 24340,
-    "deployment_state": "Not installed; versioned operational closure remains WIP.",
+    "deployment_state": "Bound into separate reviewed rubyopt-v1 operational package; not installed on host.",
     "file": "rubyopt-compat/meta267_host.py",
     "root_tests_passed": 18,
     "sha256": "e0a3a64bd78c436781ca4ff4d05c569c30d47a457af7089e6189fb872e1a756d",
     "test_report": "RUBYOPT-SEMANTIC-TESTS.json"
   },
   "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
-  "state": "WIP_PACKAGE_AND_OWNER_VERIFIED_HOST_RECEIVER_PENDING",
+  "state": "PREPARATION_DELIVERY_REVIEWED_OWNER_EXECUTION_PENDING",
   "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
   "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
   "validated_with_owner_sha256": "e3569408bc40eb417e5e66fe06d3185ecdbfbda189c421b827ddc4103fc4f080",
   "verification": {
+    "aggregate_exit_code": 0,
+    "aggregate_tests": 65,
     "command": "Exact generated owner validate_report plus bounded observed-count/provenance assertions on uploaded JSON",
     "exit_code": 0,
     "live_repair_executed": false,
-    "semantic_tests_exit_code": 0
+    "semantic_tests_exit_code": 0,
+    "test_receipt": "RUBYOPT-PREPARATION-TESTS.json"
   },
-  "verified_remote_base_sha": "4b15a4044a33abd897b832a71fabbeaaa21a9169",
+  "verified_remote_base_sha": "96187e9626e72bf6c8eea58cd24ceb22b22e5685",
   "windows_owner_template": {
-    "delivery_state": "Unbound template only; not executable delivery.",
+    "delivery_state": "Exact generated delivery ready; owner execution pending.",
     "file": "prepare267_rubyopt_owner_template.py",
-    "independent_review": "One success/failure reason consistency finding fixed; final generated integration review pending.",
+    "independent_review": "Accepted, including success/failure reason equivalence and bounded interrupted transport.",
     "sha256": "49c66395389ca115bf01dc6decbd0197920b430d892419046c071775f7ffcfca",
     "test_command": "python -B -m unittest discover -s ops267 -p test_prepare267_rubyopt_owner.py -v",
     "test_exit_code": 0,

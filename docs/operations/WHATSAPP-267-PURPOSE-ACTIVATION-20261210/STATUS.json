@@ -22,7 +22,8 @@
     "origin": "Owner-pasted output of the exact reviewed preflight diagnostic",
     "read_only": true,
     "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
-    "specific_category_known": false,
+    "specific_category": "Only two identical reviewed RUBYOPT entries in both app containers; original strict parser rejects second occurrence.",
+    "specific_category_known": true,
     "successful_checks": 38
   },
   "actual_environment_shape": "ACTUAL-ENVIRONMENT-267-RUBYOPT-IDENTICAL.json",
@@ -301,6 +302,23 @@
   },
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
+  "current_mezan_pairing_gate": {
+    "new_publication_proof_and_purpose_capability_pending": true,
+    "old_publication_freshness_window_not_authority_for_new_deployment": true,
+    "request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127"
+  },
+  "current_rubyopt_preparation": {
+    "activation_performed": false,
+    "host_execution_pending": true,
+    "owner_file": "delivery-rubyopt/Prepare-AMASI-267-Rubyopt-Revision.py",
+    "owner_sha256": "c7d9b6d58814c52721452f0a3ef17ab545e42fbcd0a7cf3935ef63b17f5a4e3d",
+    "package_sha256": "ad6bf6bf7e4c8c359bb3798437bda98d0c50fc082e5a4115eeae9dcb84b19a24",
+    "runtime_release_changed": false,
+    "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+    "state": "PREPARATION_DELIVERY_REVIEWED_OWNER_EXECUTION_PENDING",
+    "status": "RUBYOPT-REPAIR-STATUS.json",
+    "tests_passed": 65
+  },
   "delivery_saved": true,
   "deployment_m": "3de3df2dc2f4f524bcde1ec43cf44c2e3e712e10",
   "environment_diagnostic_delivery": {
@@ -357,7 +375,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Implement and independently verify a separately pinned operational Meta revision accepting only the proved two identical RUBYOPT entries, retaining occurrence counts in full-profile comparison. Design a versioned prepared-profile/controller/maintenance handoff and reviewed continuation; preserve original stopped records and archives. Reconcile newer Mezan publication evidence before any live pairing/activation.",
+  "next_safe_action": "After verifying the two exact delivery hashes, run the reviewed Windows preparation command once and return its bounded JSON. Require full preflight/old-state proof and new profile hash; retain all records if stopped/unknown. Reconcile actual newer Mezan official verifier and live purpose evidence before a separately reviewed pairing/activation continuation. Never rerun old activation/retention launcher or change source to274.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
