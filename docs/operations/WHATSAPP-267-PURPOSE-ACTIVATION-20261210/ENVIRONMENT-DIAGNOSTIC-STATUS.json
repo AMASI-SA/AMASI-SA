@@ -1,0 +1,35 @@
+{
+  "activation_performed": false,
+  "actual_preflight_observation": {
+    "activation_performed": false,
+    "error_code": "environment_duplicate_or_invalid",
+    "exception_class": "HostRejected",
+    "failed_stage": "rails_environment",
+    "file": "ACTUAL-PREFLIGHT-267-ENVIRONMENT-REJECTION.json",
+    "origin": "Owner-pasted output of the exact reviewed preflight diagnostic",
+    "read_only": true,
+    "recovery_record_sha256": "2d68ff3e0de90aab089743acac0388e6ee151d1ab1e4467ea859efc106e29ac3",
+    "specific_category_known": false,
+    "successful_checks": 38
+  },
+  "design": "ENVIRONMENT-DIAGNOSTIC-DESIGN.md",
+  "hosted_ci_state": "Remote checkpoint 7e767 has zero check runs; no hosted CI pass claimed.",
+  "later_successor_handoff": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/271#issuecomment-7592588155",
+  "ledger_update": {
+    "issue": 1006,
+    "posted": false,
+    "reason": "Previously observed platform comment cap; use task status and existing owned coordinator comments."
+  },
+  "next_safe_action": "Complete and independently review the bounded value-free environment-shape companion, then collect one actual owner observation. Preserve all original records and completed retention/backup; no old activation or recovery retry.",
+  "original_frozen_sources_changed": false,
+  "production_changed": false,
+  "repository": "AMASI-SA/AMASI-SA",
+  "resulting_checkpoint_sha_record": "Exact resulting commit is recorded in the owned coordinator comments; no self-referential value in this file.",
+  "schema": "amasi267_environment_shape_coordination_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc",
+  "state": "WIP_VALUE_FREE_ENVIRONMENT_DIAGNOSTIC",
+  "task_branch": "codex/whatsapp-267-purpose-activation-20261210",
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "tests_state": "New companion not yet completed or verified; no new test success claimed.",
+  "verified_remote_base_sha": "7e767deb5d4395dccaa35fa3f4e8370c43e1e33a"
+}

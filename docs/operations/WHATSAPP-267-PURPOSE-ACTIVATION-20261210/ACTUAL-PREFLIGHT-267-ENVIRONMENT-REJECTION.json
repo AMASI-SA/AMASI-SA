@@ -1,0 +1,306 @@
+{
+  "activation_performed": false,
+  "checks": [
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "diagnostic_dependency"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "program_authentication"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "host_guard"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "existing_shared_locks"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "unchanged_frontier_before"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prepared_profile_pin"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prepared_profile_validation"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prior_profile"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prior_activation_binding"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "probe_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "stack_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "successor_backup_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "stack_host_guard"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "network_guards"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "environment_guard"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "database_mount_proof"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "ownership"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "maintenance_services"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "catalog_services"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "successor_native_release"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "spool_capacity"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "accepted_runtime_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "planner_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "candidate_plan"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "successor_runtime_validation"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "candidate_config"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "updater_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "credential_metadata"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "credential_validation"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "acknowledged_latest_backup"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prospective_backup_capacity"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "ledger_file_metadata"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "database_container_identity"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "cgroup_version"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "prior_image_identity"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "successor_image_identity"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "meta_import"
+    },
+    {
+      "error_code": null,
+      "exception_class": null,
+      "frames": [],
+      "ok": true,
+      "stage": "rails_container_profile"
+    },
+    {
+      "error_code": "environment_duplicate_or_invalid",
+      "exception_class": "HostRejected",
+      "frames": [
+        {
+          "function": "environment_map",
+          "line": 49,
+          "module": "meta267_host.py"
+        },
+        {
+          "function": "need",
+          "line": 38,
+          "module": "meta267_host.py"
+        }
+      ],
+      "ok": false,
+      "stage": "rails_environment"
+    }
+  ],
+  "ok": false,
+  "omitted_checks": [
+    "isolated_image_schema_scan_creates_and_removes_containers",
+    "meta_rehearsal_creates_and_removes_containers",
+    "live_sqlite_ledger_queries_can_write_wal_shared_memory",
+    "native_health_http_request",
+    "redis_queue_exec_probe",
+    "rails_owner_watermark_runner",
+    "rails_bot_configuration_snapshot_runner",
+    "inbox_and_attempt_stability_requires_omitted_live_queries",
+    "preflight_proof_directory_and_file_creation"
+  ],
+  "provider_called": false,
+  "read_only": true,
+  "record_untouched": true,
+  "schema": "amasi267_preflight_diagnostic_v1",
+  "source_sha": "e478f1454ec6c8b28a5c9eb51e39ac53baf847dc"
+}
