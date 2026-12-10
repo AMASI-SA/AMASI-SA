@@ -303,6 +303,9 @@
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/265#issuecomment-7566277595",
   "current_checkpoint_base_sha": "21b92828a67d0bdc5a53c1f2f335103365fe1616",
   "current_continuation_review": "CURRENT-CONTINUATION-REVIEW.json",
+  "current_finalizer_review": "CURRENT-FINALIZER-REVIEW.json",
+  "current_finalizer_sha256": "02da200b45190d0e3b02ccbc7577154465a6b17c610dfb9b5c554e1fbbf9e8a1",
+  "current_finalizer_source": "finalize_continue267_rubyopt_owner.py",
   "current_mezan_pairing_gate": {
     "current_activation_delivery_ready": false,
     "evidence_review": "MEZAN-2340-CURRENT-EVIDENCE-REVIEW.md",
@@ -311,6 +314,8 @@
     "request": "https://github.com/AMASI-SA/AMASI-SA/pull/2340#issuecomment-7594084127"
   },
   "current_mezan_readback": "ACTUAL-MEZAN-2340-CURRENT-READBACK.json",
+  "current_observer_complete": false,
+  "current_observer_state": "RUNNING_ROUND_1_PASS_772_ROUND_2_STARTED",
   "current_rubyopt_preparation": {
     "activation_performed": false,
     "active_runtime_switched": false,
@@ -336,6 +341,7 @@
   },
   "environment_diagnostic_status": "ENVIRONMENT-DIAGNOSTIC-STATUS.json",
   "environment_shape_observation_performed": true,
+  "generated_activation_delivery": false,
   "guard": {
     "active": false,
     "actor": "mezan-267-purpose-20261210",
@@ -384,7 +390,7 @@
   "live_preflight_diagnostic_performed": false,
   "manual_step_basis": "Owner performed final credential publication; explicit platform completion observed. No further final publication click is pending.",
   "newer_mezan_pairing_gate_file": "MEZAN-2340-LATER-PAIRING-GATE.json",
-  "next_safe_action": "Run the exact reviewed current observer in the already authorized publisher terminal with python-I-B. It holds the existing mutex without creating a lease, performs three full official public sweeps, and writes only new exclusive private evidence outside/app. Require success before fresh capability read, binding pair and building the owner delivery.",
+  "next_safe_action": "Monitor the existing once-started live observer, preserve actual result, then refresh authenticated owner capability; only on success invoke the reviewed finalizer with explicit evidence hashes.",
   "official_verifier_started_once": true,
   "owner_capability_verified": true,
   "owner_final_click_observed": true,
@@ -415,7 +421,7 @@
   "preflight_diagnostic_status_file": "PREFLIGHT-DIAGNOSTIC-STATUS.json",
   "preflight_diagnostic_tests_passed": 27,
   "previous_verified_platform_version": "c35a3d6",
-  "production_changed": true,
+  "production_changed": false,
   "production_changed_this_checkpoint": false,
   "publication_completion_verified": true,
   "publication_finished_display_riyadh": "Dec10 04:01 AM",
@@ -861,5 +867,6 @@
   "state": "CURRENT_OBSERVER_REVIEWED_AWAITING_LIVE_RESULT",
   "task_checkpoint_commit": "827a3ce5bdaea352fa4ddae27fb4af8cce074230",
   "task_checkpoint_commit_meaning": "Frozen reviewed renewal code checkpoint; final handoff comment records the later delivery checkpoint",
-  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210"
+  "task_id": "WHATSAPP-267-PURPOSE-ACTIVATION-20261210",
+  "verified_remote_parent_sha": "86006e5eef1d302e60ea059bb6497cafcd5eee83"
 }
