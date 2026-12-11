@@ -214,9 +214,15 @@ def retained_confirmed_paid_basis(raw, currency, total, created_at, as_of, *, ow
             return None
         engine = state.get("engine") or {}
         facts = engine.get("facts") or {}
-        if "provider_split:" + provider_order_id in facts:
+        from operational_order_payment_events import entries, registry
+        saved_payments = registry(state, provider_order_id)
+        if saved_payments and (len(saved_payments["obligation_ids"]) != 1
+                or saved_payments["currency"] != currency or provider not in saved_payments["obligation_ids"]):
             return None
-        claim = (engine.get("obligations") or {}).get("provider:" + provider_order_id)
+        if "provider_split:" + provider_order_id in facts and not saved_payments:
+            return None
+        claim_id = saved_payments["obligation_ids"][provider] if saved_payments else "provider:" + provider_order_id
+        claim = (engine.get("obligations") or {}).get(claim_id)
         if (not isinstance(claim, dict) or (claim.get("party_type"), claim.get("party_id"), claim.get("currency"))
                 != ("provider", provider, currency)):
             return None
@@ -239,6 +245,8 @@ def retained_confirmed_paid_basis(raw, currency, total, created_at, as_of, *, ow
                 return None
             page_paid = _amount(page["paid"], currency)
         paid = max(sum(frozen.values(), ZERO), page_paid)
+        if saved_payments:
+            paid = sum((_amount(row["amount"], currency) for row in entries(state, provider_order_id)), ZERO)
         if paid <= ZERO:
             return None
         refund_rows = retained_fact_rows(fact_index, state, facts, provider_order_id, 'refund:')
@@ -257,7 +265,7 @@ def retained_confirmed_paid_basis(raw, currency, total, created_at, as_of, *, ow
         references = set(frozen)
         if page and page.get("transaction_reference"):
             references.add(_identity(page["transaction_reference"], "provider_payment_reference_missing"))
-        if any(reference not in references for reference in current_refs):
+        if not saved_payments and any(reference not in references for reference in current_refs):
             return None
         hint = _refund_observation(raw, payment, refund, currency)
         if hint > paid:

@@ -159,6 +159,23 @@ def test_manual_additional_receipt_and_later_page_are_one_principal():
     assert balance(value)["known_gross"] == "150.00"
 
 
+def test_executed_refund_is_separate_from_immutable_payment_and_duplicate_refund_replays_once():
+    first = calculate(state(), inputs(documents=[statement()]))
+    source = inputs()
+    refund = {"id": "executed-refund", "amount": "20.00", "status": "executed", "refunded_at": NOW}
+    source["orders"][0]["payment"] = {"provider": "salla", "currency": "SAR", "gross": "100.00", "refunds": [refund, deepcopy(refund)]}
+    value = calculate(first, source)
+    assert entries(value, "order-one") == entries(first, "order-one")
+    assert value["engine"]["obligations"]["provider:order-one"]["confirmed"] == "80.00"
+    assert len([key for key in value["engine"]["facts"] if key.startswith("refund:")]) == 1
+    assert net(rows(value)) == Decimal("76.55") == Decimal(balance(value)["known_net"])
+    assert rows(value, indexed=True) == rows(value)
+    replay = calculate(value, source)
+    assert replay["engine"]["obligations"] == value["engine"]["obligations"]
+    assert replay["engine"]["facts"] == value["engine"]["facts"]
+    assert not replay["movements"]
+
+
 def test_native_payment_currency_is_preserved_in_the_journal():
     source = inputs()
     order = source["orders"][0]

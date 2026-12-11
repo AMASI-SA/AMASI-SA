@@ -37,7 +37,12 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
         if displayed == "بانتظار الدفع":
             return None
         canonical = raw.get("payment") or {}
-        refund_action = (raw.get("payment_actions") or {}).get("refund_action") or {}
+        actions = raw.get("payment_actions") or {}
+        if not isinstance(canonical, dict) or not isinstance(actions, dict):
+            return None
+        refund_action = actions.get("refund_action") or {}
+        if not isinstance(refund_action, dict):
+            return None
         if (any(canonical.get(key) for key in ("refunds", "cancellations"))
                 or _amount(canonical.get("cancelled", 0), currency)
                 or any(_amount(item["pending_refund_amount"], currency) > 0

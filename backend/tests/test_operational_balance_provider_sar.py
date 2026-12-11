@@ -165,15 +165,16 @@ def test_foreign_order_sar_pool_holds_its_first_claim_only_and_preserves_source_
     payout(s,"11.00","SAR",key=None)
     s["movements"][0]["occurred_at"] = T1
     held = apply(s)
-    assert ID not in held["engine"]["obligations"]
+    assert held["engine"]["obligations"][ID]["confirmed"] == "12.00"
     held_report = report(held, provider_balances_sar=True)
-    assert any(i["code"]=="provider_historical_capture_review_required" for i in held_report["issues"])
+    assert not any(i["code"]=="provider_historical_capture_review_required" for i in held_report["issues"])
+    assert held["movements"] == s["movements"]  # A paid page never allocates or rewrites bank cash.
     assert held_report["details"]["provider_paid_totals"]["KWD"][0]["paid"] == "12.00"
 
     s["movements"][0]["occurred_at"] = "2026-10-02T00:00:00Z"
     assert apply(s)["engine"]["obligations"][ID]["confirmed"] == "12.00"
     s["movements"][0]["order_number"] = "r"
-    assert ID not in apply(s)["engine"]["obligations"]
+    assert apply(s)["engine"]["obligations"][ID]["confirmed"] == "12.00"
     del s["movements"][0]["order_number"]
     s["movements"][0]["occurred_at"] = T1
     obligation(s,"provider:other","provider","provider","11.00",direction="receivable",party=PARTY)

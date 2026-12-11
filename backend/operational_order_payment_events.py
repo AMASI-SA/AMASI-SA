@@ -5,6 +5,7 @@ An increase is booked on its current payment platform without moving earlier
 money. Commissions belong to accepted collection statements, not this reducer.
 """
 from collections import defaultdict
+from datetime import date
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
@@ -28,20 +29,30 @@ def registry(state, oid):
     if saved is None:
         return None
     if (not isinstance(saved, dict) or saved.get("schema") != BASIS
+            or not isinstance(saved.get("owner_id"), str) or not saved["owner_id"]
+            or not isinstance(saved.get("order_number"), str) or not saved["order_number"]
+            or not isinstance(saved.get("currency"), str) or len(saved["currency"]) != 3
+            or not saved["currency"].isascii() or not saved["currency"].isalpha() or not saved["currency"].isupper()
             or saved.get("owner_id") != state.get("owner_id") or saved.get("order_id") != str(oid)
             or not isinstance(saved.get("entries"), list) or len(saved["entries"]) > 1024
             or any(not isinstance(key, str) for key in saved["entries"])
             or len(set(saved["entries"])) != len(saved["entries"])
-            or not isinstance(saved.get("obligation_ids"), dict)):
+            or not isinstance(saved.get("obligation_ids"), dict)
+            or any(party not in PROVIDERS or identity not in {"provider:" + str(oid), "provider:" + str(oid) + ":" + party}
+                   for party, identity in saved["obligation_ids"].items())):
         raise ValueError("provider_payment_registry_invalid")
     for key in saved["entries"]:
         event = facts.get(key)
         if (not isinstance(key, str) or not key.startswith(EVENT) or not isinstance(event, dict)
                 or event.get("schema") != BASIS or event.get("owner_id") != state["owner_id"]
+                or event.get("id") != key
                 or event.get("order_id") != str(oid) or event.get("currency") != saved.get("currency")
                 or event.get("order_number") != saved.get("order_number") or event.get("provider") not in PROVIDERS
                 or _amount(event.get("amount"), saved["currency"]) <= 0):
             raise ValueError("provider_payment_registry_invalid")
+        date.fromisoformat(event["business_date"])
+        _instant(event["order_created_at"])
+        _instant(event["recorded_at"])
     return saved
 
 
@@ -52,7 +63,8 @@ def entries(state, oid):
 
 def grouped_receipts(facts):
     """Read native totals from a report's already owner-scoped immutable facts."""
-    for key, saved in facts.items():
+    from operational_financial_activity_runtime import checked_rows
+    for key, saved in checked_rows(facts.items()):
         if not key.startswith(REGISTRY):
             continue
         oid = key.removeprefix(REGISTRY)
@@ -226,3 +238,101 @@ def verified_claim(state, order, identity, claim, as_of):
     latest = _instant(as_of).astimezone(ZoneInfo("Asia/Riyadh")).date().isoformat()
     return all(row["business_date"] <= latest and row["order_created_at"] == order["created_at"]
                for row in party_entries)
+
+
+def apply_retained_payment(state, order, now, put, *, fact_items=()):
+    """A net/terminal re-observation cannot replace immutable receipt entries.
+
+    Only already normalized executed refunds can reduce the aggregate claim;
+    they retain separate refund identities. Commercial edits change no money.
+    """
+    payment = order.get("payment") or {}
+    page = payment.get("order_page_balance") or {}
+    if not payment or page.get("recognition_basis") in {"order_page_paid_v1", "order_page_increment_v1"}:
+        return False
+    oid, currency = str(order["id"]), order["currency"]
+    saved = registry(state, oid)
+    if not saved:
+        return False
+    if saved["currency"] != currency or saved["order_number"] != order["order_number"]:
+        raise ValueError("provider_order_page_identity_conflict")
+    if payment.get("refund_allocation_unresolved"):
+        raise ValueError("provider_refund_execution_evidence_required")
+    facts, obligations = state["engine"]["facts"], state["engine"]["obligations"]
+    totals, refunded = defaultdict(Decimal), defaultdict(Decimal)
+    for receipt in entries(state, oid):
+        totals[receipt["provider"]] += _amount(receipt["amount"], currency)
+    for key, item in fact_items:
+        if key.startswith("refund:") and item.get("order_id") == oid:
+            refunded[key.split(":", 2)[1]] += _amount(item["amount"], currency)
+    updates = {}
+    for refund in payment.get("refunds", []):
+        if refund.get("status") not in {"executed", "settled", "Refund Executed", "Settled"}:
+            continue
+        party = refund.get("provider") or payment.get("provider")
+        if party not in saved["obligation_ids"] or len(totals) > 1 and not refund.get("provider"):
+            raise ValueError("provider_refund_execution_evidence_required")
+        from operational_payment_evidence import _identity
+        key = "refund:" + party + ":" + _identity(refund.get("id"), "provider_refund_execution_evidence_required")
+        fact = {"order_id": oid, "amount": money(refund["amount"], currency)}
+        previous_fact = facts.get(key) or updates.get(key)
+        if previous_fact is not None:
+            if previous_fact != fact:
+                raise ValueError("provider_capture_amount_conflict")
+            continue
+        if _amount(fact["amount"], currency) <= 0:
+            raise ValueError("provider_capture_amount_conflict")
+        claim_id = saved["obligation_ids"][party]
+        if any(line.get("obligation_id") == claim_id and _amount(line["amount"], currency) > 0
+               for movement in state.get("movements", []) for line in movement.get("allocations", [])):
+            raise ValueError("provider_postsettlement_refund_review_required")
+        refunded[party] += _amount(fact["amount"], currency)
+        if refunded[party] > totals[party]:
+            raise ValueError("provider_capture_amount_conflict")
+        updates[key] = fact
+    for key, fact in updates.items():
+        facts[key] = fact
+    for party, gross in totals.items():
+        claim_id = saved["obligation_ids"][party]
+        previous = obligations[claim_id]
+        confirmed = money(gross - refunded[party], currency)
+        if previous["confirmed"] != confirmed:
+            obligations[claim_id] = {**previous, "confirmed": confirmed}
+    return True
+
+
+def refund_entries(state):
+    """Refund facts reduce paid-page money separately from immutable receipts."""
+    from operational_financial_activity_runtime import checked_rows
+    facts = state.get("engine", {}).get("facts", {})
+    payments = {key.removeprefix(REGISTRY): registry(state, key.removeprefix(REGISTRY))
+                for key in checked_rows(facts) if key.startswith(REGISTRY)}
+    if not payments:
+        return []
+    represented = {"refund:" + str(case.get("refund_source_id")) + ":" + str(case.get("refund_reference"))
+        for case in state.get("customer_returns", []) if case.get("refund_source_type") == "provider"
+        and case.get("status") in {"refunded", "salla_refund_confirmed"}}
+    result = []
+    orders = state.get("engine", {}).get("provider_fee_inputs", {}).get("orders", {})
+    for key, fact in checked_rows(facts.items()):
+        if not key.startswith("refund:") or key in represented or not isinstance(fact, dict):
+            continue
+        oid = str(fact.get("order_id") or "")
+        saved = payments.get(oid)
+        if not saved:
+            continue
+        _, party, reference = key.split(":", 2)
+        if party not in saved["obligation_ids"]:
+            continue
+        source = next((row for row in (orders.get(oid, {}).get("payment") or {}).get("refunds", [])
+                       if str(row.get("id")) == reference), {})
+        stamp = source.get("refunded_at") or source.get("executed_at")
+        try:
+            day = _instant(stamp).astimezone(ZoneInfo("Asia/Riyadh")).date().isoformat() if stamp else ""
+        except ValueError:
+            stamp, day = None, ""
+        result.append({"id": key, "kind": "provider_refund", "party_type": "provider", "party_id": party,
+            "currency": saved["currency"], "amount": fact["amount"], "order_id": oid,
+            "order_number": saved["order_number"], "business_date": day, "occurred_at": stamp,
+            "actor_id": "operational_worker"})
+    return result
