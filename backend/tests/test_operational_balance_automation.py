@@ -153,6 +153,186 @@ def test_long_scheduled_job_renews_short_lease_and_rechecks_revocation(monkeypat
     asyncio.run(scenario())
 
 
+def test_scheduled_source_phase_outlives_both_short_leases_without_checkpoints(monkeypatch):
+    monkeypatch.setattr(demand, 'LEASE_SECONDS', .2)
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', 1.5)
+    monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .02, raising=False)
+
+    async def scenario():
+        db = DB()
+        serial_until = datetime.now(timezone.utc) + timedelta(seconds=.2)
+
+        async def verify():
+            nonlocal serial_until
+            stamp = datetime.now(timezone.utc)
+            if stamp >= serial_until:
+                raise HTTPException(409, {'code': 'operational_automation_lease_lost'})
+            serial_until = stamp + timedelta(seconds=.2)
+
+        async def operation():
+            # The live source phase took 155s without an authorization checkpoint.
+            # A source cannot be required to renew its caller's scheduler lease.
+            await asyncio.sleep(.6)
+            return await update(db)
+
+        result = await demand.run_scheduled_refresh(db, 'owner', 'owner', verify, operation)
+        assert result['revision'] == 2
+        assert [op for name, op, _ in db.writes if name == STATES] == ['replace']
+        assert not db.data[demand.LEASES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
+def test_periodic_revocation_stops_and_joins_an_uncheckpointed_source(monkeypatch):
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', .6)
+    monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .02, raising=False)
+
+    async def scenario():
+        db, entered, joined = DB(), asyncio.Event(), asyncio.Event()
+        revoked = False
+
+        async def verify():
+            if revoked:
+                raise HTTPException(403, {'code': 'operational_automation_disabled'})
+
+        async def operation():
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                joined.set()
+
+        task = asyncio.create_task(demand.run_scheduled_refresh(db, 'owner', 'owner', verify, operation))
+        await entered.wait()
+        revoked = True
+        with pytest.raises(HTTPException) as failure:
+            await asyncio.wait_for(task, 1.5)
+        assert failure.value.detail['code'] == 'operational_automation_disabled'
+        assert joined.is_set() and not db.data[demand.LEASES]
+        assert not [op for name, op, _ in db.writes if name == STATES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
+def test_renewal_revocation_preserves_an_already_admitted_atomic_commit(monkeypatch):
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', 1.5)
+    monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .02, raising=False)
+
+    async def scenario():
+        db, revoked, observed = DB(), False, asyncio.Event()
+        db.delay_cas = True
+
+        async def verify():
+            if revoked:
+                observed.set()
+                raise HTTPException(403, {'code': 'operational_automation_disabled'})
+
+        task = asyncio.create_task(demand.run_scheduled_refresh(
+            db, 'owner', 'owner', verify, lambda: update(db)))
+        try:
+            await db.cas_entered.wait()
+            revoked = True
+            await asyncio.wait_for(observed.wait(), .5)
+            assert not task.done()
+            db.cas_allowed.set()
+            assert (await task)['revision'] == 2
+            assert [op for name, op, _ in db.writes if name == STATES] == ['replace']
+            assert not db.data[demand.LEASES]
+        finally:
+            db.cas_allowed.set()
+            await asyncio.gather(task, return_exceptions=True)
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('stolen', ['owner', 'serial'])
+def test_periodic_renewal_cannot_reclaim_a_successor_lease(monkeypatch, stolen):
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', 1)
+    monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .02, raising=False)
+
+    async def scenario():
+        db, entered, joined = DB(), asyncio.Event(), asyncio.Event()
+        serial_owned = True
+
+        async def verify():
+            if not serial_owned:
+                raise HTTPException(409, {'code': 'operational_automation_lease_lost'})
+
+        async def operation():
+            entered.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                joined.set()
+
+        task = asyncio.create_task(demand.run_scheduled_refresh(db, 'owner', 'owner', verify, operation))
+        await entered.wait()
+        if stolen == 'owner':
+            db.data[demand.LEASES]['owner']['token'] = 'successor'
+        else:
+            serial_owned = False
+        with pytest.raises(HTTPException) as failure:
+            await asyncio.wait_for(task, 1.5)
+        assert failure.value.detail['code'] == (
+            'operational_refresh_lease_lost' if stolen == 'owner' else 'operational_automation_lease_lost')
+        assert joined.is_set()
+        assert not [op for name, op, _ in db.writes if name == STATES]
+        if stolen == 'owner':
+            assert db.data[demand.LEASES]['owner']['token'] == 'successor'
+        else:
+            assert not db.data[demand.LEASES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
+def test_parent_stop_joins_source_and_inflight_renewal_before_lease_release(monkeypatch):
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', 1.5)
+    monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .02, raising=False)
+
+    async def scenario():
+        source_started, source_joined = asyncio.Event(), asyncio.Event()
+        renewal_started, renewal_joined, stop = asyncio.Event(), asyncio.Event(), asyncio.Event()
+
+        class JoiningDB(DB):
+            def __getitem__(self, name):
+                collection = super().__getitem__(name)
+                if name == demand.LEASES:
+                    original = collection.delete_one
+                    async def checked_release(query):
+                        assert source_joined.is_set() and renewal_joined.is_set()
+                        return await original(query)
+                    collection.delete_one = checked_release
+                return collection
+
+        db = JoiningDB()
+
+        async def verify():
+            if source_started.is_set():
+                renewal_started.set()
+                try:
+                    await asyncio.Event().wait()
+                finally:
+                    renewal_joined.set()
+
+        async def operation():
+            source_started.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                source_joined.set()
+
+        task = asyncio.create_task(demand.run_scheduled_refresh(
+            db, 'owner', 'owner', verify, operation, stop_event=stop))
+        await asyncio.wait_for(renewal_started.wait(), .5)
+        stop.set()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert not db.data[demand.LEASES]
+        assert not [op for name, op, _ in db.writes if name == STATES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
 def test_scheduler_rechecks_revocation_before_financial_commit():
     async def scenario():
         db, revoked = DB(), False

@@ -37,6 +37,7 @@ REQUEST_SECONDS = 85
 # cohorts before their atomic save. Each DB read keeps its existing short limit;
 # lease ownership and current authorization are still renewed at checkpoints.
 SCHEDULED_SECONDS = 300
+SCHEDULED_RENEWAL_SECONDS = 30
 _CURRENT = ContextVar("operational_visible_refresh", default=None)
 _LOG = logging.getLogger(__name__)
 
@@ -461,6 +462,8 @@ async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_eve
 
     This is a private worker seam. Its caller supplies current persisted owner
     authorization at every checkpoint; it cannot confer permission by itself.
+    One owned renewal task invokes that same guard throughout long source work;
+    it is cancelled and joined before the calculation lease is released.
     A cancelled source is joined, while an already admitted atomic commit is
     observed before releasing the same lease used by visible manual refresh.
     """
@@ -469,6 +472,28 @@ async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_eve
     context = ScheduledRefreshContext(db, owner, actor, verify, stop_event=stop_event)
     token = _CURRENT.set(context)
     guard_token = AUTHORIZATION_GUARD.set(context.checkpoint)
+    lease_ready = asyncio.Event()
+    renewal = None
+    renewal_failure = None
+
+    async def renew_while_owned():
+        nonlocal renewal_failure
+        await lease_ready.wait()
+        try:
+            while True:
+                await asyncio.sleep(SCHEDULED_RENEWAL_SECONDS)
+                # The existing guard refreshes owner/generation/accounting
+                # authority and both exact lease tokens, including while a
+                # long source read or joined CPU preparation has no checkpoint.
+                await context.checkpoint()
+        except Exception as error:
+            if context.work.done() or context.committed:
+                return
+            renewal_failure = error
+            # Cancellation joins unfinished work. An already admitted atomic
+            # commit remains shielded and its actual result must be observed.
+            context.cancel()
+
     try:
         context.require_connected()
 
@@ -477,6 +502,7 @@ async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_eve
                 context.read_deadline = time.monotonic() + SCHEDULED_SECONDS
                 async with asyncio.timeout(SCHEDULED_SECONDS):
                     await context.acquire()
+                    lease_ready.set()
                     return await operation()
             except TimeoutError:
                 context.cancelled.set()
@@ -498,19 +524,39 @@ async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_eve
                 raise
 
         context.work = asyncio.create_task(work())
+        renewal = asyncio.create_task(renew_while_owned(), name='operational-scheduled-lease-renewal')
         if stop_event is not None:
             context.listener = asyncio.create_task(context.listen())
         try:
             result = await asyncio.shield(context.work)
         except asyncio.CancelledError:
             context.cancel()
-            result = await _join(context.work)
-            if not context.committed:
+            try:
+                result = await _join(context.work)
+            except asyncio.CancelledError:
+                if renewal_failure is not None and not context.committed:
+                    raise renewal_failure from None
                 raise
+            if not context.committed:
+                if renewal_failure is not None:
+                    raise renewal_failure from None
+                raise
+        except Exception:
+            if renewal_failure is not None and not context.committed:
+                raise renewal_failure from None
+            raise
         if context.cancelled.is_set() and not context.committed:
+            if renewal_failure is not None:
+                raise renewal_failure from None
             raise asyncio.CancelledError
         return result
     finally:
+        if renewal is not None:
+            renewal.cancel()
+            try:
+                await _join(renewal)
+            except asyncio.CancelledError:
+                pass
         if context.listener is not None:
             context.listener.cancel()
             try:
