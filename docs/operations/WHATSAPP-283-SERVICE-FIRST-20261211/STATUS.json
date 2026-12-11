@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "HOST_RETENTION_ROTATION_SUCCEEDED_WINDOWS_ARCHIVE_NOT_MOVED_CONFIRMATION_PENDING",
+  "state": "OWNER_OFFHOST_CONFIRMATION_PASSED_SINGLE_SWITCH_CONTROLLER_DELIVERED_NOT_EXECUTED",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,8 @@
     "publisher_success": true
   },
   "remaining": [
-    "Do not repeat archive tool. Windows copies remain in active private destination; Windows already had three count slots and sufficient bytes at observed snapshot. Existing new Windows archive directory failed privacy verification before any file movement; do not use it.",
-    "Run existing exact Confirm-AMASI-283-Offhost.py --confirm-offhost to re-admit current backup and staged materials; may export only newer already-captured snapshot if needed.",
-    "Complete tested durable switch/finalize/rollback controller; no activation readiness claim."
+    "Execute owner-authorized one switch; do not retry --activate after intent",
+    "Verify host new backup export, final live profile, Windows scheduled task and handset"
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -271,5 +270,36 @@
     "activation_performed": false,
     "inactive_materials_verified": true,
     "predecessor_verified": true
+  },
+  "actual_offhost_final": {
+    "evidence": "owner pasted successful inspect and owner receipts",
+    "reason_code": "CUTOVER_BACKUP_CONFIRMED_NOT_ACTIVATED",
+    "backup": {
+      "snapshot_id": "cw-v2open-20261211T162713Z-02a216c5af50",
+      "cipher_bytes": 107005051,
+      "cipher_sha256": "82433e74a8c71064e73d9bd243b04f6c3a7e84697ae5481c58b4e61383ed6494",
+      "completed_at": "2026-12-11T16:27:27.464200+00:00"
+    },
+    "offhost_export_verified": true,
+    "latest_windows_ciphertext_verified": true,
+    "latest_ack_verified": true,
+    "latest_fresh_at_observation": true,
+    "predecessor_verified": true,
+    "inactive_materials_verified": true,
+    "meta_timer_off": true,
+    "activation_performed": false,
+    "production_services_changed": false
+  },
+  "owner_activation_tool": {
+    "filename": "Activate-AMASI-283-Service-First.py",
+    "sha256": "e5837c1b006470364f11f866a56549ee479fa0d36195264eaabcc945cdf10476",
+    "mode": "--activate",
+    "local_unittest_passed": 12,
+    "python_compile_passed": true,
+    "scope": "Single detached switch, separately loaded exact original SwitchCore, new journal, current prior backup admission, fresh accepted prospective plan, unchanged old/new schema-source and read-only live column/migration fingerprint, exact accepted native bot CAS with nil Meta binding, verified mounted purpose credentials, single sender and new encrypted offhost capture before ingress, versioned Windows task migration. Original historical journals and shared data retained. Verified prestart rollback only where original guard allows; post-start or uncertain failure fenced for reconciliation, no blind automatic rollback/retry.",
+    "tests_scope": "Local exact-file/compile checks and focused synthetic/mocked tests; no full end-to-end lifecycle test or live host validation claimed.",
+    "live_execution": false,
+    "delivery": "conversation attachment",
+    "continue_mode": "--continue-activation finishes existing captured switch only; --status read-only"
   }
 }
