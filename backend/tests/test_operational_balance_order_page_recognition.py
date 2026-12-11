@@ -75,17 +75,17 @@ def test_capture_after_page_corroborates_without_rebooking_same_claim():
     assert not r["movements"]
 
 
-def test_capture_first_then_undated_increase_is_held_after_an_allocated_payout():
+def test_capture_first_then_fully_paid_page_increases_only_the_receivable_after_payout():
     s=apply(state(),raw_document(),T1,rows=[source_txn()])
     assert FACT not in s["engine"]["facts"]
     assert s["engine"]["obligations"][KEY]["confirmed"]=="45.00"
     s["movements"]=[payout("45.00")]
     full = apply(s,raw_document("100.00","0.00"),T2)
-    assert full["engine"]["obligations"][KEY]["confirmed"]=="45.00"
+    assert full["engine"]["obligations"][KEY]["confirmed"]=="100.00"
     assert full["engine"]["facts"]["capture:capture-A"]["amount"]=="45.00"
-    assert FACT not in full["engine"]["facts"] and full["movements"] == s["movements"]
+    assert full["engine"]["facts"][FACT]["paid"] == "100.00" and full["movements"] == s["movements"]
     assert full["engine"]["obligations"][KEY]["business_date"] == "2026-10-05"
-    assert any(i["code"] == "provider_original_capture_date_unproven" for i in full["engine"]["issues"])
+    assert not any(i["code"] == "provider_original_capture_date_unproven" for i in full["engine"]["issues"])
 
 
 @pytest.mark.parametrize("allocated,key,held", [
@@ -96,21 +96,27 @@ def test_partial_order_amount_then_new_full_does_not_add_or_allocate_bank_money(
     s["movements"]=[payout(allocated,key)]
     full=apply(s,raw_document("100.00","0.00"),T2)
     assert full["movements"]==s["movements"]
-    assert full["engine"]["obligations"][KEY]["confirmed"] == "45.00"
+    assert full["engine"]["obligations"][KEY]["confirmed"] == ("45.00" if held else "100.00")
     if held:
         candidate=next(i for i in full["engine"]["issues"] if i["code"]=="provider_settled_capture_review_required")
         assert candidate["order_page_balance_review"]["paid"]=="100.00"
     else:
-        assert any(i["code"] == "provider_original_capture_date_unproven" for i in full["engine"]["issues"])
+        assert full["engine"]["facts"][FACT]["paid"] == "100.00"
+        assert full["engine"]["obligations"][KEY]["business_date"] == s["engine"]["obligations"][KEY]["business_date"]
 
 
 @pytest.mark.parametrize("amount,due,version", [("30.00","70.00",T2),("100.00","0.00",T1)])
-def test_reduced_or_conflicting_same_version_page_never_reverses_a_receivable(amount,due,version):
+def test_reduced_page_never_reverses_a_claim_but_current_full_payment_needs_no_extra_version_proof(amount,due,version):
     s=legacy_page_state()
     r=apply(s,raw_document(amount,due),version,stamp=T2)
-    assert r["engine"]["facts"][FACT]==s["engine"]["facts"][FACT]
-    assert r["engine"]["obligations"][KEY]["confirmed"]=="45.00"
-    assert any(i["code"]=="provider_order_page_version_conflict" for i in r["engine"]["issues"])
+    if due == "0.00":
+        assert r["engine"]["obligations"][KEY]["confirmed"] == "100.00"
+        assert r["engine"]["facts"][FACT]["paid"] == "100.00"
+        assert r["engine"]["obligations"][KEY]["business_date"] == s["engine"]["obligations"][KEY]["business_date"]
+    else:
+        assert r["engine"]["facts"][FACT]==s["engine"]["facts"][FACT]
+        assert r["engine"]["obligations"][KEY]["confirmed"]=="45.00"
+        assert any(i["code"]=="provider_order_page_version_conflict" for i in r["engine"]["issues"])
 
 
 @pytest.mark.parametrize("method_amount,ccy,allowed",[("45.00","SAR",True),("22.00","SAR",False),("45.00","QAR",False)])

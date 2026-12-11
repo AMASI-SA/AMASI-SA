@@ -22,6 +22,10 @@ MAX_STORED_BYTES = 256 * 1024 * 1024
 MAX_INPUT_BYTES = 2 * 1024 * 1024 * 1024
 MAX_PAGES = 2048
 AUTHORITY_BATCH_BYTES = 8 * 1024 * 1024
+# An optional local lookup view may fall back to the original spool. It never
+# limits the admitted financial cohort or keeps the complete decoded orders.
+LOOKUP_INPUT_BYTES = 32 * 1024 * 1024
+LOOKUP_STORED_BYTES = 8 * 1024 * 1024
 
 
 @contextmanager
@@ -60,21 +64,40 @@ class OrderPages:
         self.file = self.cipher = None
         self.sealed = False
         self.last_page = (None, None)
+        self.derived_pages = []
 
     def __len__(self):
         return self.rows
 
     async def append(self, row):
+        data = self._encode_row(row)
+        if self.pending_count and (self.pending_count >= PAGE_ROWS or len(self.pending) + len(data) > PAGE_BYTES):
+            # The cursor consumer is shielded and joined on cancellation, so
+            # the file cannot be closed while the one owned write is running.
+            await asyncio.to_thread(self._flush)
+        self._retain(data)
+
+    def _encode_row(self, row):
         if self.sealed or not isinstance(row, dict) or row.get('user_id') != self.owner:
             raise ValueError('operational_source_owner_mismatch')
         from bson import BSON
         data = BSON.encode(row, codec_options=self.options) if self.options else BSON.encode(row)
         if len(data) > MAX_BSON_BYTES or self.raw_size + len(data) > MAX_INPUT_BYTES:
             raise ValueError('operational_source_scope_too_large')
+        return data
+
+    def append_in_worker(self, row):
+        """Build a derived view only in the joined source-preparation worker."""
+        data = self._encode_row(row)
+        if self.raw_size + len(data) > LOOKUP_INPUT_BYTES:
+            raise ValueError('operational_lookup_view_capacity')
         if self.pending_count and (self.pending_count >= PAGE_ROWS or len(self.pending) + len(data) > PAGE_BYTES):
-            # The cursor consumer is shielded and joined on cancellation, so
-            # the file cannot be closed while the one owned write is running.
-            await asyncio.to_thread(self._flush)
+            self._flush()
+            if self.size > LOOKUP_STORED_BYTES:
+                raise ValueError('operational_lookup_view_capacity')
+        self._retain(data)
+
+    def _retain(self, data):
         self.pending.extend(data)
         self.row_bytes.append(len(data))
         self.rows += 1
@@ -147,6 +170,9 @@ class OrderPages:
                 yield ix, rows[ix - self.starts[page]]
 
     def close(self):
+        for view in self.derived_pages:
+            view.close()
+        self.derived_pages.clear()
         if self.file is not None:
             self.file.close()
         self.file = self.cipher = None
@@ -159,14 +185,59 @@ def native_order(row):
     return (row.get('raw_by_source') or {}).get('salla_direct')
 
 
+def native_orders(rows):
+    for source in rows:
+        raw = native_order(source)
+        if isinstance(raw, dict):
+            yield raw
+
+
+# Only the shipment/history candidate and transaction-query builders use this
+# view. Full payment, item, freshness and financial validation reads the original
+# spool. Preserve whole referenced containers, including malformed values.
+_LOOKUP_NATIVE_FIELDS = (
+    'id', 'reference_id', 'order_number', 'date', 'created_at', 'order_date', 'status',
+    'payment', 'payment_method', 'payment_methods', 'shipping', 'shipments', 'shipment',
+    'payment_actions', 'payment_status', 'payment_collection_status', 'paid_amount',
+    'remaining_amount', 'has_remaining_amount', 'refunded_amount', 'is_pending_payment',
+    'total', 'total_amount', 'amounts', 'currency',
+    'salla_shipping_current', 'salla_shipment_id', 'tracking_number', 'tracking_id',
+    'shipping_number', 'awb', 'tracking', 'shipping_company_code', 'shipping_company',
+    'shipping_status', 'shipment_status',
+)
+
+
+def _lookup_source(source, raw):
+    result = {key: source[key] for key in ('user_id', 'salla_shipping_current', 'salla_first_delivered')
+              if key in source}
+    result['raw_by_source'] = {'salla_direct': {
+        key: raw[key] for key in _LOOKUP_NATIVE_FIELDS if key in raw
+    } if isinstance(raw, dict) else raw}
+    return result
+
+
 class RawOrders:
     """Reiterable view; retain global identity counts without retaining order payloads."""
-    def __init__(self, pages):
+    def __init__(self, pages, *, prepare_lookups=False):
         from collections import Counter
         self.pages = pages
         self.by_number, self.ids, self.numbers = {}, Counter(), Counter()
+        self.lookup_rows = pages
+        lookup = None
+        if prepare_lookups:
+            lookup = OrderPages(pages.owner, pages.options)
+            pages.derived_pages.append(lookup)
         for ix, source in enumerate(pages):
             raw = native_order(source)
+            if lookup is not None:
+                try:
+                    lookup.append_in_worker(_lookup_source(source, raw))
+                except ValueError as error:
+                    if str(error) not in {'operational_lookup_view_capacity', 'operational_source_scope_too_large'}:
+                        raise
+                    lookup.close()
+                    pages.derived_pages.remove(lookup)
+                    lookup = None
             if isinstance(raw, dict):
                 number = str(raw.get('reference_id') or raw.get('order_number') or '')
                 self.ids[str(raw.get('id') or '')] += 1
@@ -176,12 +247,20 @@ class RawOrders:
                         self.by_number[number] = ix
                     else:
                         self.by_number.pop(number, None)
+        if lookup is not None:
+            try:
+                result = lookup.finish()
+                if lookup.size <= LOOKUP_STORED_BYTES:
+                    self.lookup_rows = result
+            except ValueError as error:
+                if str(error) != 'operational_source_scope_too_large':
+                    raise
+            if self.lookup_rows is pages:
+                lookup.close()
+                pages.derived_pages.remove(lookup)
 
     def __iter__(self):
-        for source in self.pages:
-            raw = native_order(source)
-            if isinstance(raw, dict):
-                yield raw
+        yield from native_orders(self.pages)
 
 
 class BundleOrders:

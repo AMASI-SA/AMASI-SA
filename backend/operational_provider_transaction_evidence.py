@@ -15,6 +15,68 @@ from operational_provider_capture_batches import FIELD as BATCH_FIELD, PENDING_C
 COLLECTION = "order_payment_transactions_v2"
 VERSION = "salla_transaction_evidence_v1"
 CANONICAL_WITH_UNBOUND_ACTIVITY = "canonical_order_with_unbound_activity"
+ORDER_PAGE_PAID_BASIS = "order_page_paid_v1"
+
+
+def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, owner,
+                                  order_number, provider_order_id, source):
+    """Accept exactly the order detail's paid balance, without a gateway lookup.
+
+    A missing reference, capture timestamp or old capture-retry marker cannot
+    veto a fully paid page. Existing native payment time is optional metadata;
+    the owner's explicit fallback is the order creation date, never a fabricated
+    gateway capture. Bank/COD and split/partial payments retain their own paths.
+    """
+    from salla_payment_collection import order_page_display_source_current, provider_order_page_display_payment
+    try:
+        if (source.get("user_id") != owner or str(raw.get("id")) != provider_order_id
+                or str(raw.get("reference_id") or raw.get("order_number")) != order_number
+                or not order_page_display_source_current(source, raw)):
+            return None
+        displayed = str(source.get("order_status") or "").strip().replace("إ", "ا").replace("أ", "ا")
+        if displayed == "بانتظار الدفع":
+            return None
+        display = provider_order_page_display_payment(raw, currency, total)
+        if not display or display["balance"]["remaining"] != "0.00" or _amount(display["balance"]["paid"], currency) <= 0:
+            return None
+        provider = display["provider"]
+        page = {**display["balance"], "source": "canonical_salla_order_page",
+            "recognition_basis": ORDER_PAGE_PAID_BASIS, "owner_id": owner,
+            "order_id": provider_order_id, "order_number": order_number,
+            "provider": provider, "currency": currency, "gross": format(_amount(total, currency), ".2f"),
+            "source_updated_at": None, "order_created_at": _instant(created_at).isoformat(),
+            "business_date_basis": "order_creation_date"}
+        # Read a date already present in this order; no transaction endpoint or
+        # extra evidence is required, and an unusable optional date never vetoes payment.
+        stamp = (raw.get("payment") or {}).get("paid_at") or raw.get("paid_at")
+        if stamp is not None:
+            try:
+                effective = _instant(stamp)
+                if _instant(created_at) <= effective <= _instant(as_of):
+                    page.update(payment_at=effective.isoformat(), business_date_basis="native_payment_date")
+            except ValueError:
+                pass
+        payment = {"provider": provider, "gross": page["gross"], "currency": currency,
+                   "cancelled": "0", "refunds": [], "order_page_balance": page}
+        from operational_fee_methods import order_fee_rail
+        rail = order_fee_rail(raw) if provider == "salla" else None
+        if rail:
+            payment["payment_method"] = rail
+        plans = []
+        if display["tender"] and display["tender"][0][2] is not None:
+            plans.append(display["tender"][0][2])
+        if (raw.get("payment") or {}).get("plan_id") is not None:
+            try:
+                plans.append(_identity(raw["payment"]["plan_id"], "provider_payment_plan_invalid"))
+            except ValueError:
+                payment["fee_basis_unavailable"] = True
+        if len(set(plans)) > 1:
+            payment["fee_basis_unavailable"] = True
+        elif plans and not payment.get("fee_basis_unavailable"):
+            payment["plan_id"] = plans[0]
+        return payment
+    except (ValueError, TypeError, KeyError):
+        return None
 
 
 def native_transaction_evidence(row, provider_order_id):
@@ -249,8 +311,12 @@ def _closed_foreign_tender(raw, payment, *, owner, order_number, provider_order_
 
 def normalize_operational_payment(raw, currency, total, created_at, as_of, *, owner, order_number,
                                   provider_order_id, rows, source, read_only=False):
-    """Use the order detail's final documented amounts, retaining transaction conflicts."""
+    """Fully paid Order Details is authoritative; other payment flows stay separate."""
     from salla_payment_collection import provider_order_page_current, provider_order_page_balance, settled_payment_snapshot
+    paid_page = fully_paid_order_page_payment(raw, currency, total, created_at, as_of, owner=owner,
+        order_number=order_number, provider_order_id=provider_order_id, source=source)
+    if paid_page is not None:
+        return paid_page, []
     rows = expand_batches(rows)
 
     payment_raw = raw.get("payment") or {}
@@ -348,6 +414,7 @@ async def load_transaction_rows(db, owner, orders, start, now, *, to_instant, ma
     from operational_balance_bank_orders import is_bank_split
     from operational_provider_capture_cursor import read_capture_rows
     from operational_read_runtime import read_source_cursor
+    from salla_payment_collection import provider_order_page_display_payment
 
     if not isinstance(owner, str) or not owner.strip() or owner != owner.strip():
         raise ValueError("operational_source_owner_mismatch")
@@ -360,6 +427,15 @@ async def load_transaction_rows(db, owner, orders, start, now, *, to_instant, ma
         try:
             if not start < to_instant(raw.get("date") or raw.get("created_at") or raw.get("order_date")) <= now:
                 continue
+            amounts = raw.get("amounts") if isinstance(raw.get("amounts"), dict) else {}
+            total = amounts.get("total", raw.get("total"))
+            currency = (total.get("currency") if isinstance(total, dict) else None) or amounts.get("currency") or raw.get("currency")
+            try:
+                displayed = provider_order_page_display_payment(raw, currency, total) if currency else None
+            except ValueError:
+                displayed = None
+            if displayed and displayed["balance"]["remaining"] == "0.00" and Decimal(displayed["balance"]["paid"]) > 0:
+                continue  # The same fully paid page needs no transaction-history verification.
             method = raw.get("payment") or {}
             if not isinstance(method, dict):
                 continue

@@ -35,6 +35,8 @@ def observed_balance(page, payment, order, state, *, now, start, fact_items=None
             oid, order.get("order_number"), party, currency) or not state.get("owner_id") or page.get("owner_id") != state["owner_id"]:
         raise ValueError("provider_order_page_identity_conflict")
     gross, paid = (_amount(page[k], currency) for k in ("gross", "paid"))
+    paid_page = (page.get("recognition_basis") == "order_page_paid_v1"
+                 and page.get("remaining") == "0.00" and paid == gross and paid > 0)
     adjusted = is_adjusted_payment_balance(page, currency)
     if adjusted or is_closed_tender_balance(page, currency):
         valid_amounts = _amount(payment["gross"], currency) == paid
@@ -71,18 +73,18 @@ def observed_balance(page, payment, order, state, *, now, start, fact_items=None
         if known != _amount(previous["paid"], currency) or frozen > known:
             raise ValueError("provider_capture_amount_conflict")
         last_version = state.get("engine", {}).get("order_versions", {}).get(oid) or previous["observed_at"]
-        if paid < known or (paid != known and (not version or version <= _instant(last_version))):
+        if paid < known or (not paid_page and paid != known and (not version or version <= _instant(last_version))):
             raise ValueError("provider_order_page_version_conflict")
-        if gross != _amount(previous["gross"], currency) and (not version or version <= _instant(last_version)):
+        if not paid_page and gross != _amount(previous["gross"], currency) and (not version or version <= _instant(last_version)):
             raise ValueError("provider_order_page_version_conflict")
     elif known != frozen or paid < known:
         raise ValueError("provider_capture_amount_conflict")
     cutoff = state.get("engine", {}).get("as_of")
-    if not previous and known and paid > known:
+    if not paid_page and not previous and known and paid > known:
         last_version = state.get("engine", {}).get("order_versions", {}).get(oid)
         if not last_version or not version or version <= _instant(last_version):
             raise ValueError("provider_order_page_version_conflict")
-    if paid > known and not known and not frozen:
+    if not paid_page and paid > known and not known and not frozen:
         late = cutoff and created <= _instant(cutoff)
         if (late or state.get("movements")) and late_payment_blocks(state, order, payment, through=now):
             raise ValueError("provider_historical_capture_review_required" if late else "provider_settled_capture_review_required")

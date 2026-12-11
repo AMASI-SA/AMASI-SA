@@ -893,6 +893,8 @@ def reconcile(state, sources, as_of):
                         elif page_mode and money(page_fact["paid"]) > ZERO:
                             earliest_date = policy_day
                             policy_day = instant(page_fact["observed_at"]).astimezone(RIYADH).date()
+                        if payment.get("fee_basis_unavailable"):
+                            raise ValueError("provider_fee_plan_unavailable")
                         projection = provider_projection(payment, sources.get("fee_policies", []), policy_day,
                                                          earliest_date=earliest_date, as_of_date=now.astimezone(RIYADH).date())
                     except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError) as exc:
@@ -959,15 +961,20 @@ def reconcile(state, sources, as_of):
                             or (captures and paid_total is not None and captured != money(paid_total))):
                         raise ValueError("provider_capture_amount_conflict")
                     confirmed = max(captured - refunded, ZERO)
+                    page_booking = (page_fact if page_mode and page_fact.get("recognition_basis") == "order_page_paid_v1" else None)
                     recognition_day = provider_recognition_day(obligations.get(provider_key), captures,
-                        currency=currency, confirmed=confirmed, captured=captured, created_at=created, as_of=now)
+                        currency=currency, confirmed=confirmed, captured=captured, created_at=created, as_of=now,
+                        paid_page=page_booking)
+                    page_metadata = ({key: page_booking[key] for key in
+                        ("recognition_basis", "order_created_at", "business_date_basis", "payment_at")
+                        if key in page_booking} if page_booking else {})
                     if projection is None:
                         # Store only the proved gross claim. The absence of a fee
                         # projection keeps fee/net forecasts explicitly unavailable.
                         engine["provider_reports"].pop(provider_key, None)
                         put(provider_key, "provider", payment["provider"], "provider", currency,
                             confirmed=confirmed, direction="receivable", business_date=recognition_day,
-                            fee_estimate_complete=False)
+                            fee_estimate_complete=False, **page_metadata)
                         issue("provider_fee_estimate_unavailable", provider_key)
                     else:
                         projected = Decimal(projection["expected_receivable"])
@@ -978,7 +985,7 @@ def reconcile(state, sources, as_of):
                         put(provider_key, "provider", payment["provider"], "provider", currency,
                             expected=max(projected - confirmed, ZERO) if projected >= 0 else abs(projected),
                             confirmed=confirmed, direction="receivable" if projected >= 0 or confirmed else "payable",
-                            business_date=recognition_day, projection=projection)
+                            business_date=recognition_day, projection=projection, **page_metadata)
                     for ref in refs:
                         if "capture:" + ref in facts or (page_mode and page_fact.get("transaction_reference") == ref):
                             reference_owners.setdefault(ref, set()).add(oid)

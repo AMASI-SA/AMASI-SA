@@ -1,0 +1,64 @@
+{
+  "task": "OPERATIONAL-BALANCE-NOV30-20261211",
+  "state": "WIP_USER_EXPANDED_PAYMENT_EVENTS_AND_STATEMENT_COMMISSION",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-balances-nov30-rootfix-20261211",
+  "base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "base_note": "Fresh local base verified with git rev-parse HEAD. Checkpoint SHA and Draft PR are recorded in the PR handoff; this is not a frozen release source A.",
+  "authorization": "User explicitly authorized committing/pushing the independent task branch, opening a Draft PR and running GitHub CI. Merge, production deployment and live financial operations are not yet authorized.",
+  "production_changed": false,
+  "user_requirements": [
+    "Find and repair operational balances whose last saved calculation is November 30.",
+    "Fully paid provider payment must use the same criterion as Order Details; no transaction reference or additional gateway verification.",
+    "LATEST date decision: payment date if present; otherwise ORDER CREATION DATE. This overrides the earlier first-observation answer.",
+    "Remove the pictured balance freshness warning banner permanently from ALL Mezan routes.",
+    "LATEST commission rule: post FULL order payment first, with no commission requirement. Only on uploading the platform collection statement post ACTUAL per-order commissions as separate expense entries linked to the order; never repost the principal.",
+    "A later additional customer payment creates a NEW entry for only the added amount on the platform actually used for that payment. Keep the first entry unchanged; do not move it to a new payment platform."
+  ],
+  "live_read_only_evidence": {
+    "release_source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358",
+    "last_saved_calculation_riyadh": "2026-11-30 09:32",
+    "manual_movements_observed": "2026-12-02",
+    "automation_enabled": true,
+    "consecutive_failures_reported": 20,
+    "last_error": "operational_refresh_timeout",
+    "last_attempt_riyadh": "2026-12-11 20:37",
+    "trace_ms": {"native_evidence": 26149.891, "snapshot_unpack": 11760.977, "orders_cursor_read": 14150.856, "source_delivery_history_cancelled": 11959.996, "aggregate_cancelled": 58823.936},
+    "orders_retained": 20958,
+    "independent_mcp_capacity_failure": {"code": "finance_mcp_capacity_exceeded", "actual_paged_bytes": 135554516, "limit": 33554432, "report_required_bytes": 52224018},
+    "qualification": "MCP capacity is a separate read boundary, not evidence that it caused the automatic financial refresh timeout."
+  },
+  "implemented": [
+    "Bounded encrypted metadata view reuses the existing complete financial spool for shipment/transaction-query preparation. Parent owns and closes derived views. Optional capacity overflow falls back to original full spool.",
+    "Shared native paid/due helper used by Order Details mapper and operational normalizer. Full paid page bypasses old transaction retry markers and transaction history; no fabricated capture facts.",
+    "Explicit order-page payment booking basis supports native payment time or user-authorized order-date fallback; original dates of existing confirmed claims remain unchanged.",
+    "Global and both workspace balance notice mounts removed. Backend status and diagnostic components retained for existing specialist callers/tests."
+  ],
+  "verification": {
+    "spool_regression_before": "7 tests failed for repeated full payload reads; preserved red JUnit",
+    "spool_and_read_cancellation": "53 passed",
+    "affected_shipping_real_mongo_before_payment_policy": "388 passed; 2 pre-existing Pydantic deprecation warnings",
+    "payment_policy_before": "8 normalizer cases and 3 financial-posting cases reproduced old extra gates",
+    "payment_policy_current_narrow": "15 new cases included in affected acceptance",
+    "payment_policy_broad_current": "342 passed, exit 0, 38.03s with real Mongo. Earlier run had 20 failures: corrected a real plan_id preservation bug and updated only superseded capture-only expectations; preserve all cash/allocation/replay checks. Fee-plan conflicts leave commission unavailable without holding gross principal.",
+    "expanded_user_scope": "Additional-payment event identities and separate statement commission journal rows are NOT implemented yet. The current cumulative full-page recognition is not sufficient for the latest request; do not call this checkpoint complete or mergeable.",
+    "benchmark": "20,958 synthetic rows / 133,803,192 BSON bytes; full result digests equal across four runs. Five full parent scans eliminated. End-to-end timings vary substantially; do not claim an overall production speedup.",
+    "frontend": "SimpleBalances and OrderDetailsV2.paymentSummary suites: 28 tests passed. Three selected suites cannot load the older local pnpm React Router 7.18.2 CJS/ESM bridge. Repository resolver/test implementation unchanged; Linux exact-lock CI is required. Local CRA .codex path glob was explicitly overridden in test command."
+  },
+  "local_test_environment": {
+    "python": "C:/Users/amasi/.codex/worktrees/operational-balances-loading/ميزان/.venv/Scripts/python.exe",
+    "mongo": "Official MongoDB Windows 8.0.12 binary extracted from HTTPS vendor ZIP, loopback only 127.0.0.1:27305; replica set operationalprojection",
+    "owned_mongo_pid": 38020,
+    "ownership_record": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b/isolated-mongo-8.0.12/ownership.json",
+    "artifact_root": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b",
+    "test_env": "PYTHONPATH=.;backend;backend/tests; PYTHON_DOTENV_DISABLED=1; OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection; python -B -m pytest --noconftest -p no:cacheprovider"
+  },
+  "next": [
+    "Implement latest added-payment requirement as distinct immutable payment events/deltas bound to the actually paid platform, not a rewritten cumulative first entry. Preserve existing payment and settlement identities and CAS replay safety.",
+    "Use existing accepted provider statement fee events (operational_provider_statement_fees, statement_payment_engine) for separate per-order commission entries. No commission is posted or required before statement upload; never double-count fees already represented in settlement movements, or repost principal.",
+    "Rerun affected and real paged-cursor suites (Windows test-only positional read adapter needed), mapper tests and frontend affected tests with correct testMatch.",
+    "Check remove-banner mount diff and graph; run actual UI preview if possible. Preserve patch outside ephemeral paths before any handoff.",
+    "Push the authorized WIP checkpoint and create a Draft PR with current limitations explicit. Then finish the expanded scope and exact-source CI before freezing any v5 intent or requesting production approval. Issue 1006 has reached its comment limit; preserve continuation in task STATUS plus the explicitly authorized PR.",
+    "No merge/release/live financial write has been performed. Use current AGENTS protocol v5 for any separately authorized release."
+  ]
+}

@@ -60,15 +60,16 @@ def test_native_alias_is_known_but_observation_is_not_a_dated_capture(method,pro
 
 
 @pytest.mark.parametrize('method', ['tamara_installment','tabby_installment','credit_card','emkan_installment','paypal'])
-def test_real_native_page_amount_without_original_capture_date_stays_pending(method):
+def test_real_native_fully_paid_page_posts_on_order_date_without_original_capture_date(method):
     s=source(native(method));assert s['orders'][0]['payment']['provider']==provider_for(method)
     assert not any(i['code']=='provider_capture_evidence_incomplete' for i in s['issues'])
     assert s['orders'][0]['payment']['order_page_balance']['paid']=='300.00'
     result=reconcile(state(),s,NOW)
-    assert 'provider:100' not in result['engine']['obligations']
-    assert 'provider_order_balance:100' not in result['engine']['facts']
-    assert any(i['code']=='provider_original_capture_date_unproven'
-               for i in result['engine']['issues'])
+    claim = result['engine']['obligations']['provider:100']
+    assert (claim['confirmed'], claim['business_date'], claim['business_date_basis']) == (
+        '300.00', '2026-10-06', 'order_creation_date')
+    assert result['engine']['facts']['provider_order_balance:100']['paid'] == '300.00'
+    assert not any(i['code']=='provider_original_capture_date_unproven' for i in result['engine']['issues'])
     assert not any(k.startswith('capture:') for k in result['engine']['facts'])
     assert result['openings']=={} and result['movements']==[]
     assert reconcile(result,s,NOW)['engine']['obligations']==result['engine']['obligations']
@@ -81,7 +82,9 @@ def test_complete_capture_is_recognized_while_awaiting_review_once(method):
     assert p['captures']==[{'id':'synthetic-ref','amount':'300.00','captured_at':PAID}]
     s=source(raw);result=reconcile(state(),s,NOW);again=reconcile(result,s,NOW)
     assert again['engine']['obligations']['provider:100']['confirmed']=='300.00'
-    assert len([k for k in again['engine']['facts'] if k.startswith('capture:')])==1
+    assert len([k for k in again['engine']['facts'] if k.startswith('provider_order_balance:')])==1
+    assert again['engine']['obligations']['provider:100']['payment_at']==PAID
+    assert again['engine']['obligations']==result['engine']['obligations']
     assert again['openings']=={} and again['movements']==[]
 
 
@@ -105,11 +108,16 @@ def test_installment_alias_does_not_invent_a_plan():
     p,_=normalize(native());assert 'plan_id' not in p
 
 
-def test_conflicting_plans_reject_payment_not_product_costs():
+def test_conflicting_plans_leave_fee_unknown_without_vetoing_fully_paid_gross():
     raw=native(payment={'plan_id':'p1'});raw['payment_methods'][0]['plan_id']='p2'
     p,issues=normalize(raw);assert p is None and issues[0]['code']=='provider_payment_plan_conflict'
-    s=source(raw);assert 'payment' not in s['orders'][0] and len(s['orders'][0]['items'])==1
+    s=source(raw);assert s['orders'][0]['payment']['fee_basis_unavailable'] is True
+    assert len(s['orders'][0]['items'])==1
     assert s['orders'][0]['items'][0]['cost']=='20'
+    result=reconcile(state(),s,NOW)
+    assert result['engine']['obligations']['provider:100']['confirmed']=='300.00'
+    assert result['engine']['obligations']['provider:100']['fee_estimate_complete'] is False
+    assert 'provider:100' not in result['engine']['provider_reports']
 
 
 @pytest.mark.parametrize('plan',[True,{},[], '', '\n', 'x'*257])
