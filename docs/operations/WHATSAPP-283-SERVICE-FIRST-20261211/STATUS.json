@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "RETENTION_COUNT_CAP_CONFIRMED_HISTORICAL_PAIR_ARCHIVAL_REVIEWED_OFFLINE",
+  "state": "HOST_RETENTION_ROTATION_SUCCEEDED_WINDOWS_ARCHIVE_NOT_MOVED_CONFIRMATION_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Run bounded non-destructive retention rotation and offhost confirmation",
-    "Complete and verify actual durable activation/finalize/rollback controller",
-    "One reviewed cutover and handset test"
+    "Do not repeat archive tool. Windows copies remain in active private destination; Windows already had three count slots and sufficient bytes at observed snapshot. Existing new Windows archive directory failed privacy verification before any file movement; do not use it.",
+    "Run existing exact Confirm-AMASI-283-Offhost.py --confirm-offhost to re-admit current backup and staged materials; may export only newer already-captured snapshot if needed.",
+    "Complete tested durable switch/finalize/rollback controller; no activation readiness claim."
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -251,5 +251,25 @@
     "live_execution": false,
     "scope": "Non-destructive historical pair archival only; require exact full host/Windows metadata identity, both ciphertext SHA256/size checks, pinned machine, safe active-scope snapshot identifier. Validate/preserve existing ACK; absence of historical ACK not an invented ACK or restore proof; Windows matching copy provides separate proof. Preserve newest five by timestamp across prefixes and recognized recovery pointers/journals; fail before moves if insufficient; unchanged current release backup admission, 20/3GiB caps and original journals. No deletion, no production service or activation changes.",
     "delivery": "conversation attachment"
+  },
+  "actual_retention_v2": {
+    "evidence": "owner-pasted host rotate and owner receipt",
+    "host_rotation_reason": "HOST_VERIFIED_BACKUPS_ARCHIVED",
+    "host_count_before": 20,
+    "host_count_after": 17,
+    "host_bytes_after": 1806149531,
+    "archived_bytes": 317798993,
+    "archived_count": 3,
+    "archive_directory": "/var/lib/amasi-chatwoot-active-backup-retained-283-v2",
+    "headroom_verified": true,
+    "windows_count_before": 17,
+    "windows_bytes_before": 1803409169,
+    "windows_archived": 0,
+    "windows_owner_reason": "WINDOWS_DACL_NOT_OWNER_PRIVATE",
+    "backup_deleted": false,
+    "production_services_changed": false,
+    "activation_performed": false,
+    "inactive_materials_verified": true,
+    "predecessor_verified": true
   }
 }
