@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "private_grant_handoff_waiting_for_concurrent_release_verification",
+  "phase": "current_release_verified_private_hmac_live_input_ready_for_owner",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -336,6 +336,24 @@
       "other_task_lease_modified": false,
       "source_or_environment_changed": false,
       "new_publication_performed": false
+    },
+    "concurrent_release_handoff_complete": {
+      "evidence_source": "Root read the owning PR2347 completion comment and independently checked the actual host without repeating deployment verification.",
+      "recorded_at": "2026-12-11T22:23:49Z",
+      "owning_task_completion_comment": "https://github.com/AMASI-SA/AMASI-SA/pull/2347#issuecomment-7635793151",
+      "owning_task_completion_updated_at": "2026-12-11T21:40:19Z",
+      "head": "93cf91ec4c56e83499e40dfe1d914e8a91c7e736",
+      "tree": "ad304414c7557c5057fdf7753b7f62cc53d07705",
+      "tracked_clean": true,
+      "fresh_official_guard": {
+        "active": false
+      },
+      "existing_proof_path": "/tmp/mezan-operational-2347-production-verify-_pmryhbp.json",
+      "existing_proof_sha256": "f7b80d99203e22dcc0e7a75cf0191ae54a85761a62ea56c74cdab89733cc5db0",
+      "existing_proof_hash_matches": true,
+      "new_verify_started": false,
+      "other_task_lease_modified": false,
+      "source_or_environment_changed": false
     }
   },
   "production_changed": true,
@@ -576,9 +594,9 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "The eight setting names are already registered; do not rerun their pinned helper. Another task owns an active official release lease for current Production93cf91ec4c56e83499e40dfe1d914e8a91c7e736. Wait for that owning task's existing official verification to finish successfully and its matching lease to become inactive; do not start another verification or clear its lease. Then root checks fresh guard/current accepted source and reopens the HMAC Live edit field for the owner to privately paste the already-created local DPAPI key and complete Keep/Save. Inspect only configured/unset metadata. Preserve the current Production release and both source flags disabled until the separately governed source-configuration publication is ready. Canonical explicit-day activation must pass exact signed binding/revision/ciphertext/provider/source-completeness/native-snapshot preflight before independent reader selection. Financial posting remains disabled.",
+  "next_safe_action": "The concurrent PR2347 release verification is complete. Root's fresh actual /app check confirms current93cf91ec4c56e83499e40dfe1d914e8a91c7e736/treead304414c7557c5057fdf7753b7f62cc53d07705, clean tracked files, official guard active:false and exact completed proof hash. The HMAC Live password input is open in Emergent. Owner privately pastes the existing protected local DPAPI key and completes Keep new value for Live then Save changes. Do not create another grant or ask for the key in chat. Root must subsequently inspect configured/unset metadata only, preserve both source flags disabled until governed configuration activation/publication on current accepted Production, then require canonical signed source/native preflight before reader selection. Financial posting stays disabled.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
-  "evidence_checkpoint_note": "Documentation-only current-state update. Historical d0ba deployment proof, source A/B, completed name registration and accepted Windows adapters remain preserved. Current /app advanced through PR2347; never restore d0ba or deploy this evidence branch. User key copy is not a source-configured receipt.",
+  "evidence_checkpoint_note": "Documentation-only continuation after verified PR2347 completion. The prior concurrent-release blocker is resolved. Historical proofs, name registration, source pins and accepted Windows adapters are preserved; the remaining immediate handoff is private owner HMAC entry/save.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
   "evidence_observed_at": "2026-12-11T19:18:43Z",
@@ -621,9 +639,8 @@
   "worker_enabled": false,
   "posting_enabled": false,
   "current_blockers": [
-    "Concurrent operational release PR2347 has published and is running its existing official verification; the last successful actual guard read is active under another actor. No completed/inactive handoff has been verified.",
-    "The existing dedicated HMAC was copied locally by the owner but Production Secrets Live/Test still show Not set; credential entry/save is deferred until the concurrent release handoff.",
-    "Governed source configuration publication and the first signed source/native preflight remain pending before independent reader enablement."
+    "The dedicated HMAC is still unset in Live/Test at root's latest metadata check; owner entry and platform save remain necessary.",
+    "Governed source configuration activation/publication and first signed source/native preflight remain pending before independent reader enablement."
   ],
   "monitor_readiness_followup": {
     "source": "Root-confirmed owner installation/local grant readiness and independently accepted Windows jobs/artifact hashes; source recorder separately read the successful adapter run metadata",
@@ -643,18 +660,17 @@
     "independent_reader_enabled": false,
     "source_ci_action_performed": false
   },
-  "readiness_checkpoint_recorded_at": "2026-12-11T21:28:02Z",
+  "readiness_checkpoint_recorded_at": "2026-12-11T22:23:49Z",
   "readiness_checkpoint_production_mutation": false,
   "production_secret_handoff": {
-    "evidence_source": "Root scoped Emergent Secrets metadata read and owner-supplied successful CopyKey result; no credential value inspected.",
+    "evidence_source": "Root field-scoped current Secrets metadata check followed by opening HMAC Edit/Live; no actual secret value read or entered.",
     "all_eight_names_visible": true,
     "card_state": "Added; not live yet",
     "public_scope_and_key_id_match_reviewed_mapping": true,
     "live_and_test_source_flags_disabled": true,
     "live_and_test_hmac_unset": true,
-    "hmac_edit_live_dialog_open": false,
-    "password_input_empty_and_focused": false,
-    "owner_private_entry_next": false,
+    "hmac_edit_live_dialog_open": true,
+    "owner_private_entry_next": true,
     "secret_value_read": false,
     "secret_value_entered": false,
     "secret_provisioned": false,
@@ -666,8 +682,11 @@
     "owner_copy_key_marker": "AMASI_MONITOR_KEY_COPIED_LOCALLY",
     "copy_key_is_source_provisioning": false,
     "hmac_edit_control_enabled": true,
-    "private_entry_deferred_for_concurrent_release": true,
-    "resumption_condition": "Successful completion of the existing PR2347 official verification and fresh inactive-guard confirmation, then reopen Live credential edit for user entry/save."
+    "private_entry_deferred_for_concurrent_release": false,
+    "resumption_condition": "Owner entry/Keep/Save in the prepared Live password input; verify only configured/unset metadata afterward.",
+    "password_input_type": "password",
+    "password_input_visible": true,
+    "password_value_inspected": false
   },
   "production_release_verified_applies_to": "Historical completed ERP source release d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf only; not the newer concurrent operational release."
 }
