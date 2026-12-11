@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "285_OPERATIONAL_MATERIALS_STAGED_OWNER_WORKER_ONLY_SWITCH_DELIVERED_NOT_EXECUTED",
+  "state": "WORKER285_ACTIVE_BOTH_BACKUPS_VERIFIED_HANDSET_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Owner execute one guarded worker-only switch, report actual receipts.",
-    "Real handset smoke test, no automatic resend of stale attempts.",
-    "Resolve independent persistent #285 archive job failure; retain original accepted image and both receipts in new encrypted backups."
+    "Send a fresh ordinary WhatsApp greeting and confirm real delivery; do not replay old stale attempts or rerun activation.",
+    "After greeting succeeds, verify catalog/images, orders, media and handoff sequentially.",
+    "Resolve separate persistent #285 archive publication failure; no additional activation required for archival."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -506,7 +506,7 @@
       "receipt_sha256": "39cb2561c52492158dda3bfd95e3cf53343f43d2b6bb2e7665ca8fbd385bdc5c",
       "image_id": "sha256:cb55b52c0f97681a0aeda38e21c26e4f97510ffa4401bd3221518eef672fff12",
       "published": false,
-      "deployed": false
+      "deployed": true
     },
     "material_stage_tool": {
       "file": "Stage-AMASI-285-Accepted-Worker.py",
@@ -574,6 +574,31 @@
       "actual_live_end_to_end_test": false,
       "delivery": "verified conversation attachment",
       "scope": "Exact observed staged profile, worker manifest and 6 Windows helper pins; unchanged Docker and runtime, fresh prior encrypted backup and Windows acknowledgement, separately journaled detached switch, new encrypted backup offhost export and ingress reopen. Never launch twice, no database restore or replay, prestart inverse only, poststart fail-closed review."
+    },
+    "actual_activation": {
+      "evidence": "Owner pasted complete switch/finalize/owner receipts",
+      "reason_code": "WORKER285_ACTIVE_BOTH_BACKUPS_VERIFIED",
+      "activation_performed": true,
+      "database_restored": false,
+      "docker_containers_recreated": false,
+      "ingress_resumed": true,
+      "offhost_export_verified": true,
+      "windows_backup_task_enabled": true,
+      "retry_permitted": false,
+      "handset_verified": false,
+      "backup": {
+        "cipher_bytes": 107640091,
+        "cipher_sha256": "ac0ac14da1820ceef2718de228353d389dab24a17ac5b139a9e0ced145ffef0b",
+        "completed_at": "2026-12-11T18:51:05.445900+00:00",
+        "snapshot_id": "cw-v2285-20261211T185051Z-f3b8a9e18db6"
+      },
+      "loaded_runtime": {
+        "bank_entries": 34,
+        "bank_sha256": "d00b8b40687d931c88cf552ae2b469999a5d5dd5190f262c37bce9d95e76e2ff",
+        "loaded_readback_verified": true,
+        "process_stable": true,
+        "runtime_sha256": "eef7b2baae4af214305b7b42c783244c94cc16bca53639f806b2485a43e33a6a"
+      }
     }
   }
 }
