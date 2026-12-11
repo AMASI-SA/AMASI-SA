@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "PUBLISHED_AND_OVH_STAGE_OWNER_VERIFIED_PROFILE_REHEARSAL_PENDING",
+  "state": "OVH_PROFILE_REHEARSAL_PASSED_IMAGE_STAGE_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,10 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Run owner-side rehearsal of exact staged bytes",
-    "Finish and test actual OVH guarded lifecycle using fresh current H0 and offhost backup",
-    "Bind exact service-first plan/credential/decoder checks and timer-off, fresh cutover and rollback",
-    "One reviewed live switch and handset test"
+    "Verify image staging on OVH",
+    "Complete tested new guarded activation lifecycle, fresh backup/export and rollback before cutover",
+    "Run one switch then verify loaded runtime and real handset behavior"
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -63,5 +62,56 @@
     "live_execution": false,
     "artifact_delivery": "conversation attachment, not a repository executable",
     "scope": "root-only extraction and dry-run of actual accepted profile, current predecessor/terminal recovery correlation, actual local signed purpose credential and media decoder readiness; no Docker load, services, DB, provider or activation"
-  }
+  },
+  "actual_profile_rehearsal": {
+    "evidence": "owner-pasted actual OVH output",
+    "reason_code": "SERVICE_FIRST_PROFILE_REHEARSED_NOT_ACTIVATED",
+    "prior_runtime_sha256": "53ced3811f6d4f7132679783bd2acd69bef8a84bd0ffa60f57a8d7a1761ffef0",
+    "restored_recovery_sha256": "e240bf4b45f4e2135d77e959509bef1f52960821daea04d411a1ecb34afec20c",
+    "approved_bank_entries": 34,
+    "bank_verified": true,
+    "budgets_preserved": true,
+    "csat_and_handoff_enabled": true,
+    "local_purpose_credentials_verified": true,
+    "media_decoders_verified": true,
+    "meta_native_features_disabled": 3,
+    "meta_timer_off": true,
+    "profile_verified": true,
+    "provider_calls": 0,
+    "trial_cutover_discarded": true,
+    "release_extracted": true,
+    "worker_files_verified": 121,
+    "windows_backup_task_verified": true,
+    "activation_performed": false,
+    "services_changed": false,
+    "database_changed": false,
+    "docker_loaded": false,
+    "ready_for_activation": false
+  },
+  "media_dependencies": {
+    "owner_reported": true,
+    "installed_packages": [
+      "libgif7",
+      "liblept5",
+      "libtesseract5",
+      "tesseract-ocr",
+      "tesseract-ocr-ara",
+      "tesseract-ocr-eng",
+      "tesseract-ocr-osd"
+    ],
+    "upgraded": 0,
+    "removed": 0,
+    "needrestart_deferred": true,
+    "no_containers_need_restart": true
+  },
+  "owner_image_staging_tool": {
+    "filename": "Stage-AMASI-283-Image.py",
+    "sha256": "7163549daebe05f1615c03aee6cd933d4dbca3dcb377a0d3303c87fe0bb00695",
+    "mode": "--stage-image",
+    "synthetic_local_tests_passed": 10,
+    "python_compile_passed": true,
+    "live_execution": false,
+    "scope": "Exact extracted bytes and untagged Docker archive, isolated overlay and static DB/queue schema comparison, re-admit recovered active predecessor. No production switch."
+  },
+  "host_package_dependencies_changed": true
 }
