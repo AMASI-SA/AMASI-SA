@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "INERT_CONTAINER_REHEARSAL_PASSED_PREDECESSOR_OFFHOST_CONFIRMATION_BLOCKED",
+  "state": "BACKUP_RETENTION_CAP_BLOCKER_EXACT_OWNER_EVIDENCE_ROTATION_READY_FOR_OWNER_TEST",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,8 +29,8 @@
     "publisher_success": true
   },
   "remaining": [
-    "Confirm prior offhost backup with exact current evidence",
-    "Finish and test durable activation/finalization/rollback controller",
+    "Run bounded non-destructive retention rotation and offhost confirmation",
+    "Complete and verify actual durable activation/finalize/rollback controller",
     "One reviewed cutover and handset test"
   ],
   "production_changed": false,
@@ -201,6 +201,33 @@
     "local_tests_passed": 7,
     "scope": "Exact reported snapshot ciphertext and individual ACK; current latest metadata/ACK with detailed diagnostic; verify retained Windows ciphertext with pinned exporter helpers. Export newer existing snapshot once only if superseded and unacknowledged. No capture, production stop, task change, or activation.",
     "live_execution": false,
+    "delivery": "conversation attachment"
+  },
+  "actual_offhost_confirmation": {
+    "evidence": "owner-pasted Confirm-AMASI-283-Offhost.py result",
+    "reason_code": "BACKUP_RETENTION_CAP_REACHED",
+    "checkpoint": "staged_materials",
+    "predecessor_verified": true,
+    "reported_windows_ciphertext_verified": true,
+    "export_invoked": false,
+    "backup_capture_performed": false,
+    "production_services_changed": false,
+    "activation_performed": false
+  },
+  "retention_review": {
+    "basis": "actual pinned routine_backup_active.py SHA256 3c21be7da64c7182c08a2343a329e5695ef8dc841de28c4fc655bf17bc99f048 and Windows export_active_backup.py SHA256 1f3526407f31c981702ac06b0a856dfee509804ce384a208d92b362c3358290b",
+    "max_snapshots": 20,
+    "active_max_bytes": 3221225472,
+    "includes_partial_archives": true,
+    "actual_count_and_usage_not_yet_observed": true
+  },
+  "owner_retention_tool": {
+    "filename": "Archive-AMASI-283-Verified-Backups.py",
+    "sha256": "fce05cfa4602febc8dbe5a562d759a5e9549c718cfe3e6e1ab561fdbb92ce220",
+    "bytes": 20461,
+    "mode": "--archive-verified",
+    "local_unittest_passed": 12,
+    "scope": "Bounded oldest-first selection, keep newest five and original/latest/known journal-referenced IDs, verify exact per-snapshot ACK and full ciphertext and Windows retained sidecar, move encrypted snapshot groups into separate private directories on both sides without deletion, cap archive 1 GiB/6 snapshots and reserve three slots, verify active spool headroom, invoke prior confirmation. No capture, service/task edits, cap change, deployment or DB restore. Local tests include no-op, count/byte limits, refusal, collision and rollback, reference protection and metadata mismatch. No live execution or full controller integration claim.",
     "delivery": "conversation attachment"
   }
 }
