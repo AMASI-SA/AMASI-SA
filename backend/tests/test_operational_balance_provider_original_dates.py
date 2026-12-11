@@ -1,4 +1,4 @@
-"""New provider money uses capture evidence, never page observation or order time."""
+"""Dated legacy captures and the explicit paid-page order-date policy."""
 from copy import deepcopy
 from datetime import date
 
@@ -168,31 +168,30 @@ def normalized_split(rows=(), *, second="mada"):
     return order(payment)
 
 
-def test_split_uses_each_provider_native_capture_day_not_a_shared_refresh_day():
+def test_paid_page_shares_use_order_date_when_the_page_has_no_payment_date():
     rows = [transaction("ref-A", "tabby_installment", "65.00", CAPTURED),
             transaction("ref-B", "mada", "35.00", "2026-11-23T09:00:00+00:00")]
     source = normalized_split(rows)
     result = reconcile(state(), {"orders": [source]}, NOW)
     obligations = result["engine"]["obligations"]
-    assert (obligations[KEY + ":tabby"]["confirmed"], obligations[KEY + ":tabby"]["business_date"]) == ("65.00", "2026-11-22")
-    assert (obligations[KEY + ":salla"]["confirmed"], obligations[KEY + ":salla"]["business_date"]) == ("35.00", "2026-11-23")
-    assert "split_captures" not in result["engine"]["facts"]["provider_split:1001"]["evidence"]
+    assert (obligations[KEY + ":tabby"]["confirmed"], obligations[KEY + ":tabby"]["business_date"]) == ("65.00", "2026-11-20")
+    assert (obligations[KEY + ":salla"]["confirmed"], obligations[KEY + ":salla"]["business_date"]) == ("35.00", "2026-11-20")
+    assert not any(key.startswith("capture:") for key in result["engine"]["facts"])
     again = reconcile(result, {"orders": [source]}, NOW)
     assert again["engine"]["facts"] == result["engine"]["facts"]
     assert again["engine"]["obligations"] == obligations
     assert result["movements"] == []
 
 
-def test_split_fee_basis_retains_original_capture_day_across_replay_and_missing_later_clock():
+def test_paid_page_shares_wait_for_actual_statement_commission_and_replay_without_gateway_clocks():
     from test_operational_balance_engine import policy
     source = normalized_split([transaction("ref-A", "tabby_installment", "65.00", CAPTURED),
         transaction("ref-B", "mada", "35.00", CAPTURED)])
     policies = [policy(effective_from="2026-11-22"), policy(id="salla-fees", provider="salla", effective_from="2026-11-22")]
     inputs = {"orders": [source], "fee_policies": policies}
     result = reconcile(state(), inputs, NOW)
-    assert KEY + ":tabby" in result["engine"]["provider_reports"]
-    assert result["engine"]["facts"]["provider_split:1001"]["capture_business_dates"] == {
-        "tabby": "2026-11-22", "salla": "2026-11-22"}
+    assert result["engine"]["provider_reports"] == {}
+    assert {row["business_date"] for row in result["engine"]["obligations"].values()} == {"2026-11-20"}
     for current in (source, normalized_split()):
         again = reconcile(result, {"orders": [current], "fee_policies": policies}, NOW)
         for field in ("obligations", "facts", "provider_reports"):
@@ -200,50 +199,55 @@ def test_split_fee_basis_retains_original_capture_day_across_replay_and_missing_
 
 
 @pytest.mark.parametrize("evidence", ["missing", "unbound", "created_only", "other_owner"])
-def test_split_page_or_activity_without_bound_paid_timestamp_cannot_confirm_money(evidence):
+def test_fully_paid_page_needs_no_bound_gateway_timestamp(evidence):
     rows = [] if evidence == "missing" else [transaction("ref-A", "tabby_installment", "65.00",
         None if evidence == "created_only" else CAPTURED, bound=evidence != "unbound")]
     if evidence == "other_owner":
         rows[0]["user_id"] = "different-owner"
     result = reconcile(state(), {"orders": [normalized_split(rows)]}, NOW)
-    assert result["engine"]["obligations"] == {}
-    assert result["engine"]["facts"]["provider_split:1001"]["booked_providers"] == []
-    assert {r["party_id"] for r in result["engine"]["issues"] if r["code"] == UNPROVEN} == {"tabby", "salla"}
+    assert {row["party_id"]: row["confirmed"] for row in result["engine"]["obligations"].values()} == {"tabby": "65.00", "salla": "35.00"}
+    assert not any(row["code"] == UNPROVEN for row in result["engine"]["issues"])
 
 
-def test_split_partial_proof_dates_only_the_complete_provider_share_and_preserves_pending_identity():
+def test_optional_partial_gateway_history_does_not_withhold_paid_page_shares():
     source = normalized_split([transaction("ref-A", "tabby_installment", "65.00", CAPTURED)])
     result = reconcile(state(), {"orders": [source]}, NOW)
-    assert set(result["engine"]["obligations"]) == {KEY + ":tabby"}
+    assert set(result["engine"]["obligations"]) == {KEY + ":tabby", KEY + ":salla"}
     completed = normalized_split([transaction("ref-A", "tabby_installment", "65.00", CAPTURED),
         transaction("ref-B", "mada", "35.00", CAPTURED)])
     final = reconcile(result, {"orders": [completed]}, NOW)
     assert set(final["engine"]["obligations"]) == {KEY + ":tabby", KEY + ":salla"}
     assert final["engine"]["obligations"][KEY + ":tabby"] == result["engine"]["obligations"][KEY + ":tabby"]
-    assert final["engine"]["facts"]["provider_split:1001"]["evidence"] == result["engine"]["facts"]["provider_split:1001"]["evidence"]
+    assert final["engine"]["facts"] == result["engine"]["facts"]
 
 
-def test_split_conflicting_native_capture_times_fail_normalization():
+def test_paid_page_admission_ignores_conflicting_optional_gateway_history():
     doc, raw = split_source()
     rows = [transaction("ref-A", "tabby_installment", "65.00", stamp)
             for stamp in (CAPTURED, "2026-11-23T09:00:00+00:00")]
     payment, issues = normalize_operational_payment(raw, "SAR", "100.00", CREATED, NOW,
         owner="owner", order_number="88001", provider_order_id="1001", rows=rows, source=doc)
-    assert payment is None and issues == [{"code": "provider_capture_timestamp_conflict"}]
+    assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1" and issues == []
 
 
 def test_legacy_split_claim_replays_without_new_dates_or_capture_proof():
+    from operational_split_payment import split_payment_evidence
+    from salla_payment_collection import provider_order_page_balance
     source = normalized_split()
+    document, raw = split_source()
+    legacy, errors = split_payment_evidence(raw, "SAR", "100.00", provider_order_page_balance(raw, "SAR", "100.00"),
+        owner="owner", order_number="88001", provider_order_id="1001", rows=[], source=document, created_at=CREATED, as_of=NOW)
+    assert not errors
     initial = state()
     existing = {**claim("65.00", "0.00", "2026-11-21"), "id": KEY + ":tabby"}
     initial["engine"] = {"obligations": {KEY + ":tabby": existing}, "facts": {"provider_split:1001": {
-        "evidence": deepcopy(source["payment"]["split"]), "booked_providers": ["tabby"],
+        "evidence": deepcopy(legacy["split"]), "booked_providers": ["tabby"],
         "observed_at": "2026-11-21T09:00:00+00:00"}}}
     result = reconcile(initial, {"orders": [source]}, NOW)
     assert result["engine"]["obligations"][KEY + ":tabby"]["business_date"] == "2026-11-21"
     assert result["engine"]["obligations"][KEY + ":tabby"]["confirmed"] == "65.00"
-    assert KEY + ":salla" not in result["engine"]["obligations"]
-    assert result["engine"]["facts"] == initial["engine"]["facts"]
+    assert result["engine"]["obligations"][KEY + ":salla"]["confirmed"] == "35.00"
+    assert result["engine"]["facts"]["provider_split:1001"] == initial["engine"]["facts"]["provider_split:1001"]
 
 
 @pytest.mark.parametrize('split', [False, True])
@@ -261,7 +265,7 @@ def test_recovery_proof_requires_real_source_day_amount_party_and_saved_fact(spl
     damaged['engine']['facts'].clear()
     assert not verified_original_obligation(damaged, source, key, row, NOW)
     undated = deepcopy(source)
-    undated['payment'].pop('split_captures' if split else 'captures')
+    undated['payment'].pop('order_page_balance' if split else 'captures')
     assert not verified_original_obligation(result, undated, key, row, NOW)
     refunded = deepcopy(source)
     refunded['payment']['refunds'] = [{'id': 'refund', 'amount': '1.00', 'status': 'executed'}]

@@ -161,7 +161,7 @@ def attach_returns(state, sources):
         if order is None:
             continue
         payment = order.get('payment') or deepcopy(case['payment_snapshot'])
-        if payment.get('split'):
+        if payment.get('split') or len((payment.get('order_page_balance') or {}).get('provider_paid_totals') or {}) > 1:
             # A legacy whole-order refund cannot determine a split tender's net amount.
             payment['refund_allocation_unresolved'] = True
             continue

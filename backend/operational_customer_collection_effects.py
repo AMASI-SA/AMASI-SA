@@ -126,6 +126,10 @@ def provider_recognition(state, order_id, provider, currency="SAR"):
     # share or absorb another provider's/customer-wallet money.
     gross = (max(capture_total, split_paid, _amount(statement["amount"])) if statement
              else max(capture_total, page_paid, split_paid))
+    from operational_order_payment_events import registry, entries
+    saved_payments = registry(state, order_id)
+    if saved_payments and saved_payments["currency"] == currency:
+        gross = sum((_amount(row["amount"]) for row in entries(state, order_id) if row["provider"] == provider), ZERO)
     refunded = sum((_amount(fact["amount"]) for key, fact in facts.items()
         if key.startswith("refund:" + provider + ":") and isinstance(fact, dict)
         and str(fact.get("order_id")) == order_id), ZERO)
@@ -134,6 +138,8 @@ def provider_recognition(state, order_id, provider, currency="SAR"):
     keys = {"provider:" + order_id, "provider:" + order_id + ":" + provider}
     if statement:
         keys.add(statement["obligation_id"])
+    if saved_payments:
+        keys = {saved_payments["obligation_ids"].get(provider)}
     claims = [(key, claim) for key, claim in engine.get("obligations", {}).items() if key in keys
               and (claim.get("party_type"), claim.get("party_id"), claim.get("currency")) == ("provider", provider, currency)]
     if len(claims) != 1 or gross <= ZERO or refunded > gross:

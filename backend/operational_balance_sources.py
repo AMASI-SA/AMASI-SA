@@ -1816,8 +1816,9 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                                            'provider': normalized_payment.get('provider')}]
                         normalized_payment = None
                 bank_payment_issues = payment_issues
-                if (not normalized_payment and "provider_split:" + identity in
-                        (operational_state or {}).get("engine", {}).get("facts", {})):
+                saved_payment_facts = (operational_state or {}).get("engine", {}).get("facts", {})
+                if (not normalized_payment and ("provider_split:" + identity in saved_payment_facts
+                        or "provider_payment_registry:" + identity in saved_payment_facts)):
                     # Changing the order's payment method cannot turn a frozen split receipt into bank cash or COD.
                     payment_issues = [*payment_issues, {"code": "provider_payment_method_conflict"}]
                 payment_identity_conflict = any(row['code'] in {

@@ -118,6 +118,8 @@ def _frozen_candidates(state):
     orders = engine.get('provider_fee_inputs', {}).get('orders', {})
     by_number, candidates = defaultdict(list), defaultdict(list)
     facts = engine.get('facts', {})
+    from operational_order_payment_events import REGISTRY, entries
+    payment_orders = {key.removeprefix(REGISTRY) for key in facts if key.startswith(REGISTRY)}
     for oid, order in checked_rows(orders.items()):
         if isinstance(order, dict) and order.get('order_number') is not None:
             by_number[str(order['order_number'])].append(str(oid))
@@ -129,6 +131,8 @@ def _frozen_candidates(state):
         payment = order.get('payment') or {}
         kind, provider, reference, value, event_day = None, None, None, None, None
         if key.startswith('capture:'):
+            if oid in payment_orders:
+                continue  # Immutable local receipts own this principal now.
             kind, provider, reference, value = 'capture', fact.get('provider'), key[len('capture:'):], fact.get('amount')
             capture = next((c for c in payment.get('captures', []) if str(c.get('id')) == reference), {})
             event_day = _day(capture.get('captured_at'))
@@ -142,13 +146,23 @@ def _frozen_candidates(state):
                 'fingerprint': digest(fact), 'amount': value, 'reference': reference,
                 'event_date': event_day, 'financial_effect': 'already_recorded',
                 'effect_id': key, 'currency': order.get('currency')})
+    for oid in payment_orders:
+        if oid not in orders:
+            continue
+        for receipt in entries(state, oid):
+            if receipt['provider'] not in PROVIDERS:
+                continue
+            candidates[oid, receipt['provider'], 'capture'].append({'kind': 'fact', 'id': receipt['id'],
+                'fingerprint': digest(receipt), 'amount': receipt['amount'], 'reference': None,
+                'event_date': None, 'financial_effect': 'already_recorded',
+                'effect_id': receipt['id'], 'currency': receipt['currency']})
     # A cumulative page fact is a fallback only when individual capture facts
     # are absent. Counting both representations would duplicate one payment.
     for key, fact in checked_rows(facts.items()):
         if not key.startswith('provider_order_balance:') or not isinstance(fact, dict):
             continue
         oid, provider = str(fact.get('order_id') or ''), fact.get('provider')
-        if (oid not in orders or provider not in PROVIDERS or candidates[oid, provider, 'capture']
+        if (oid not in orders or oid in payment_orders or provider not in PROVIDERS or candidates[oid, provider, 'capture']
                 or _amount(fact.get('paid')) is None):
             continue
         candidates[oid, provider, 'capture'].append({'kind': 'fact', 'id': key,

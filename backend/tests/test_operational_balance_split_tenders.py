@@ -7,6 +7,7 @@ import pytest
 from operational_balance_engine import reconcile
 from operational_provider_report_coverage import provider_customer_payments
 from operational_provider_transaction_evidence import normalize_operational_payment
+from operational_order_payment_events import entries
 from operational_payment_evidence import provider_for
 from order_activity_v1 import normalize_transaction_row
 from test_operational_balance_order_page_payment_flow import CREATED, T1, T2, T3, order_document
@@ -87,7 +88,7 @@ def test_mixed_salla_and_bnpl_preserve_each_paid_share_on_replay_and_in_report()
     first = reconcile(state, scopes, T2)
     assert amounts(first) == {"tabby":"65.00", "salla":"35.00"}
     assert displayed(first) == {"تابي":(1,"65.00","إثبات محفوظ"), "سلة":(1,"35.00","إثبات محفوظ")}
-    assert first["engine"]["provider_reports"]["provider:" + order["id"] + ":tabby"]["gross"] == "65.00"
+    assert first["engine"]["provider_reports"] == {}  # Actual statement commissions are independent.
     raw["payment_methods"].reverse()
     repeated = reconcile(first, dict(scopes, orders=[normalized(doc)]), T3)
     assert repeated["engine"]["facts"] == first["engine"]["facts"]
@@ -167,7 +168,10 @@ def test_mixed_payment_requires_correlated_complete_evidence(change):
             rows[0]["native_transaction_evidence"] = [{"schema":"salla_transaction_evidence_v1","transaction_id":"t1",
                 "status":"paid","currency":"SAR","unbound_order":True,"amount":"66.00","reference":"ref-A","provider":"tabby"}]
     payment, errors = normalize(doc, rows)
-    assert payment is None and errors
+    if change in {"reference", "bad_history", "unbound_conflict"}:
+        assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1" and not errors
+    else:
+        assert payment is None and errors
 
 
 def test_split_does_not_double_book_when_existing_single_claim_or_changed_tender():
@@ -180,12 +184,12 @@ def test_split_does_not_double_book_when_existing_single_claim_or_changed_tender
     assert amounts(original) == {"tabby":"100.00"}
     out = reconcile(original, {"orders":[order]}, T3)
     assert amounts(out) == amounts(original)
-    assert any(x["code"] == "provider_capture_identity_conflict" for x in out["engine"]["issues"])
+    assert [row["amount"] for row in entries(out, order["id"])] == ["100.00"]
     split = reconcile(s, {"orders":[order]}, T2)
     raw["payment_methods"][0]["amount"],raw["payment_methods"][1]["amount"] = "55","45"
     changed = reconcile(split, {"orders":[normalized(doc)]}, T3)
     assert amounts(changed) == {"tabby":"65.00", "salla":"35.00"}
-    assert any(x["code"] == "provider_order_page_identity_conflict" for x in changed["engine"]["issues"])
+    assert changed["engine"]["facts"] == split["engine"]["facts"]  # No increase; retain original attribution.
     after_single = reconcile(split, {"orders":[single]}, T3)
     assert amounts(after_single) == amounts(split)
 
@@ -238,7 +242,7 @@ def test_actual_provider_payout_allocates_to_one_split_share_only_and_replay_is_
 
 
 @pytest.mark.parametrize("prior", ["capture", "split", "page"])
-def test_split_reference_cannot_rebook_prior_order_omitted_from_current_source_batch(prior):
+def test_paid_order_identity_does_not_depend_on_an_unrelated_gateway_reference(prior):
     doc, _ = source()
     order = normalized(doc)
     initial = state_after_previous_tick()
@@ -250,13 +254,14 @@ def test_split_reference_cannot_rebook_prior_order_omitted_from_current_source_b
     else:
         other = deepcopy(order)
         other.update(id="previous", order_number="another")
-        other["payment"]["split"].update(order_id="previous", order_number="another")
+        other["payment"]["order_page_balance"].update(order_id="previous", order_number="another")
         initial = reconcile(initial, {"orders":[other]}, T2)
         assert amounts(initial) == {"tabby":"65.00","salla":"35.00"}
     out = reconcile(initial, {"orders":[order]}, T3)
-    assert amounts(out) == amounts(initial)
-    assert out["engine"]["facts"] == initial["engine"]["facts"]
-    assert any(i["code"] == "provider_payment_reference_conflict" for i in out["engine"]["issues"])
+    assert amounts(out) == {"tabby": "65.00", "salla": "35.00"}
+    assert all(out["engine"]["facts"][key] == value for key, value in initial["engine"]["facts"].items())
+    replay = reconcile(out, {"orders": [order]}, T3)
+    assert replay["engine"]["facts"] == out["engine"]["facts"]
 
 
 def test_frozen_split_order_does_not_turn_into_a_second_bank_receipt_or_cod_collection():
@@ -298,7 +303,7 @@ def test_partially_refunded_or_pending_refund_split_never_increases_confirmed_re
     assert payment is None and errors[0]["code"] == "provider_refund_execution_evidence_required"
 
 
-def test_conflicting_per_order_transaction_record_and_tender_totals():
+def test_fully_paid_page_does_not_depend_on_optional_transaction_records():
     doc, raw = source()
     base = {"schema":"salla_transaction_evidence_v1", "provider_order_id":doc["salla_order_id"],
             "transaction_id":"same-native-id","status":"captured","currency":"SAR","paid_at":None}
@@ -309,11 +314,12 @@ def test_conflicting_per_order_transaction_record_and_tender_totals():
            "native_transaction_evidence":[ev_a]}
     assert normalize(doc,[row])[1] == []
     row["native_transaction_evidence"].append(ev_b)
-    assert normalize(doc,[row])[1] == [{"code":"provider_transaction_binding_conflict"}]
+    payment, issues = normalize(doc, [row])
+    assert payment["order_page_balance"]["paid"] == "100.00" and not issues
 
 
 @pytest.mark.parametrize("linked", [False, True])
-def test_first_seen_fresh_split_with_existing_payment_never_books_a_second_tender(linked):
+def test_paid_share_does_not_rewrite_an_existing_unallocated_settlement(linked):
     doc, _ = source()
     order = normalized(doc)
     initial = state_after_previous_tick()
@@ -324,9 +330,9 @@ def test_first_seen_fresh_split_with_existing_payment_never_books_a_second_tende
         movement["order_number"] = doc["order_number"]
     initial["movements"] = [movement]
     out = reconcile(initial, {"orders":[order]}, T2)
-    assert amounts(out) == {"salla":"35.00"}
+    assert amounts(out) == {"salla":"35.00", "tabby":"65.00"}
     assert displayed(out)["تابي"][:2] == (1, "65.00")
-    assert "للمراجعة" in displayed(out)["تابي"][2]
+    assert displayed(out)["تابي"][2] == "إثبات محفوظ"
     assert out["movements"] == [movement]
 
 
