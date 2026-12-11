@@ -696,6 +696,7 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
                 opening["business_date"] = _business_day({"occurred_at": state["started_at"]})
             result.append(make_row(policy, resource, opening, amount, item["direction"], "رصيد افتتاحي"))
     obligations = sources["obligations"]
+    payment_valuations = None
     if kind == "supplier":
         from operational_workspace_supplier_invoices import invoice_rows
         obligations = invoice_rows(item for item in checked_rows(obligations) if item.get("party_id") == identity and item.get("party_type") == kind)
@@ -710,11 +711,25 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
         amount = Decimal(item.get("confirmed", "0"))
         if item.get("recognition_basis") == "order_page_payment_events_v1":
             from operational_order_payment_events import entries
+            previous_native = previous_displayed = Decimal(0)
+            basis = None
+            if item.get("native_balance"):
+                from operational_provider_balance_sar import usable_bases, sar_amount
+                if payment_valuations is None:
+                    payment_valuations = usable_bases(state)
+                basis = payment_valuations.get(item["id"])
             for payment in entries(state, item["order_id"]):
                 if payment["provider"] != item["party_id"]:
                     continue
                 source = {**item, **payment, "id": payment["ledger_id"], "kind": "provider_payment"}
-                row = make_row(policy, resource, source, Decimal(payment["amount"]), "for_us", "دفعة طلب")
+                value = Decimal(payment["amount"])
+                if payment["currency"] != currency:
+                    if not basis or currency != "SAR":
+                        continue
+                    previous_native += value
+                    boundary = sar_amount(previous_native, basis)
+                    value, previous_displayed = boundary - previous_displayed, boundary
+                row = make_row(policy, resource, source, value, "for_us", "دفعة طلب")
                 if not index_only:
                     row.update(order_created_at=payment["order_created_at"],
                                business_date_basis=payment["business_date_basis"])

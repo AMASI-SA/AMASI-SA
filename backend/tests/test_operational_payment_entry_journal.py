@@ -122,3 +122,87 @@ def test_repeated_statement_and_refresh_replay_commission_once():
     assert rows(second) == rows(first)
     assert len(rows(second)) == 2
     assert second["engine"]["facts"] == first["engine"]["facts"]
+
+
+@pytest.mark.asyncio
+async def test_actual_upload_endpoint_adds_fee_only_and_replays_without_a_gateway_reference():
+    from operational_balance_store import read
+    from test_operational_balance_statement_reconciliation import client_for, upload
+    from test_operational_balance_statement_intake import content, workbook
+    before = calculate(state(), inputs())
+    db, client = await client_for(before)
+    raw = content(workbook("salla", [["1001", 100, "مدى", 3.45, 96.55, 0, 96.55]]))
+    async with client:
+        response = await upload(client, raw)
+        assert response.status_code == 200, response.text
+        assert len(response.json()["applied_row_ids"]) == 1
+        after = await read(db, "owner")
+        assert entries(after, "order-one") == entries(before, "order-one")
+        assert after["engine"]["obligations"] == before["engine"]["obligations"]
+        assert after["movements"] == before["movements"] and after["openings"] == before["openings"]
+        assert net(rows(after)) == Decimal("96.55")
+        again = await upload(client, raw)
+        assert again.status_code == 200 and again.json()["replayed"]
+        assert rows(await read(db, "owner")) == rows(after)
+
+
+def test_manual_additional_receipt_and_later_page_are_one_principal():
+    from operational_customer_collection_effects import provider_recognition, collection_projection
+    first = calculate(state(), inputs())
+    first["customer_collections"] = [{"id": "manual", "status": "confirmed", "order_id": "order-one",
+        "order_number": "1001", "destination_type": "provider", "destination_id": "salla", "currency": "SAR",
+        "amount": "50.00", "reference": "manual-only", "paid_basis": "100.00", "destination_paid_basis": "100.00",
+        "fee_mode": "new_transaction", "fee_amount": None, "fee_status": "pending"}]
+    value = calculate(first, inputs("150.00"))
+    assert provider_recognition(value, "order-one", "salla")["gross"] == Decimal(150)
+    assert collection_projection(value, value["customer_collections"][0])["principal_delta"] == 0
+    assert balance(value)["known_gross"] == "150.00"
+
+
+def test_native_payment_currency_is_preserved_in_the_journal():
+    source = inputs()
+    order = source["orders"][0]
+    order["currency"] = order["payment"]["currency"] = order["payment"]["order_page_balance"]["currency"] = "USD"
+    value = calculate(state(), source)
+    from operational_balance_workspace import ledger_items
+    target = {"kind": "provider", "id": "salla", "currency": "USD", "name": "salla",
+              "access": {"movements": "all", "balance": True}}
+    policy = AccessPolicy({"id": "owner"}, "owner", True, True, 1, (), [])
+    journal = ledger_items(value, report(value), target, policy)
+    assert len(journal) == 1 and journal[0]["currency"] == "USD" and journal[0]["amount"] == "100.00"
+
+
+def test_persisted_order_refresh_appends_actual_platform_deltas_without_transaction_ids():
+    from operational_balance_service import refresh
+    from operational_balance_store import read
+    from test_operational_balance_integration import run
+    from test_operational_balance_order_page_payment_flow import order_document, remaining_action, start, T1, T2, T3, T4
+    async def scenario(db):
+        await start(db, "tamara")
+        doc = order_document("tamara_installment", "100.00", "0.00")
+        await db.unified_orders.insert_one(doc)
+        first = await refresh(db, "owner", clock=T1)
+        oid = doc["salla_order_id"]
+        original = deepcopy(entries(first, oid)[0])
+        raw = doc["raw_by_source"]["salla_direct"]
+        raw.update(payment_method="mada", updated_at=T2, total={"amount": "150.00", "currency": "SAR"},
+                   payment_methods=[{"payment_method": "mada", "amount": "50.00"}])
+        raw["payment_actions"]["remaining_action"] = remaining_action("150.00", "0.00")
+        await db.unified_orders.update_one({"order_number": doc["order_number"]}, {"$set": {"raw_by_source.salla_direct": raw}})
+        second = await refresh(db, "owner", clock=T2)
+        assert entries(second, oid)[0] == original
+        assert [(row["provider"], row["amount"]) for row in entries(second, oid)] == [("tamara", "100.00"), ("salla", "50.00")]
+        assert entries(await read(db, "owner"), oid) == entries(second, oid)
+        raw.update(updated_at=T3, total={"amount": "200.00", "currency": "SAR"},
+                   payment_methods=[{"payment_method": "mada", "amount": "25.00"}])
+        raw["payment_actions"]["remaining_action"] = remaining_action("175.00", "25.00")
+        await db.unified_orders.update_one({"order_number": doc["order_number"]}, {"$set": {"raw_by_source.salla_direct": raw}})
+        third = await refresh(db, "owner", clock=T3)
+        assert entries(third, oid)[:2] == entries(second, oid)
+        assert [(row["provider"], row["amount"]) for row in entries(third, oid)] == [("tamara", "100.00"), ("salla", "50.00"), ("salla", "25.00")]
+        assert third["engine"]["obligations"]["provider:" + oid]["confirmed"] == "100.00"
+        assert third["engine"]["obligations"]["provider:" + oid + ":salla"]["confirmed"] == "75.00"
+        replay = await refresh(db, "owner", clock=T4)
+        assert entries(replay, oid) == entries(third, oid)
+        assert not replay["movements"]
+    run(scenario)

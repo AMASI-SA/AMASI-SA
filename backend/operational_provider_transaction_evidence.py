@@ -36,6 +36,13 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
         displayed = str(source.get("order_status") or "").strip().replace("إ", "ا").replace("أ", "ا")
         if displayed == "بانتظار الدفع":
             return None
+        canonical = raw.get("payment") or {}
+        refund_action = (raw.get("payment_actions") or {}).get("refund_action") or {}
+        if (any(canonical.get(key) for key in ("refunds", "cancellations"))
+                or _amount(canonical.get("cancelled", 0), currency)
+                or any(_amount(item["pending_refund_amount"], currency) > 0
+                       for item in (raw, canonical, refund_action) if item.get("pending_refund_amount") is not None)):
+            return None  # A known refund uses its existing refund path.
         display = provider_order_page_display_payment(raw, currency, total)
         if (not display or _amount(display["balance"]["paid"], currency) <= 0
                 or display["balance"]["remaining"] != "0.00" and not previously_paid):

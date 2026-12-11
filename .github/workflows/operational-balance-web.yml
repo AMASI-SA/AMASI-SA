@@ -67,6 +67,10 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -q
           backend/tests/test_operational_balance*.py
+          backend/tests/test_operational_order_page_paid_policy.py
+          backend/tests/test_operational_order_payment_events.py
+          backend/tests/test_operational_payment_entry_journal.py
+          backend/tests/test_operational_delivery_order_view.py
           backend/tests/test_operational_statement_payment.py
           backend/tests/test_operational_salla_statement_posting.py
           backend/tests/test_operational_statement_payment_consumers.py

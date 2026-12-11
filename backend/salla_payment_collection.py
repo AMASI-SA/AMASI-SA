@@ -187,7 +187,7 @@ def provider_order_page_display_payment(raw, currency, total):
     rows = raw.get("payment_methods") or []
     if not isinstance(rows, list) or len(rows) > 100:
         return None
-    totals, tender = defaultdict(Decimal), []
+    totals, tender, references = defaultdict(Decimal), [], {}
     for row in rows:
         if not isinstance(row, dict) or row.get("currency", currency) != currency:
             return None
@@ -196,11 +196,22 @@ def provider_order_page_display_payment(raw, currency, total):
         if party is None and value:
             return None
         if party:
+            reference = row.get("transaction_reference")
+            if isinstance(reference, str) and reference:
+                if reference in references:
+                    if references[reference] != (party, value):
+                        return None
+                    continue
+                references[reference] = party, value
             totals[party] += value
             tender.append((None, value, row.get("plan_id")))
     if not provider and len(totals) == 1:
         provider = next(iter(totals))
     if not provider:
+        return None
+    if len(totals) == 1 and provider not in totals:
+        return None  # Two conflicting platform identities cannot route money.
+    if len(totals) > 1 and sum(totals.values(), Decimal(0)) != _amount(balance["paid"], currency):
         return None
     # Method rows route individual shares when complete. The paid/due display
     # remains the authority even when Salla supplies only the latest method.

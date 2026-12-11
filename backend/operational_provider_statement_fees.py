@@ -727,6 +727,8 @@ def commission_entries(state):
     Re-exports have one economic cover. Conflicting evidence remains in review,
     while the already posted customer payment is unaffected.
     """
+    if not state.get("engine", {}).get("provider_fee_inputs", {}).get("statement_events"):
+        return []
     context = prepare_statement_fee_context(state)
     result = []
     for pair, events in context["events"].items():

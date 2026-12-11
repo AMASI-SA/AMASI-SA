@@ -35,6 +35,12 @@ def captured_originals(engine):
                     captures["provider:" + str(split["order_id"]) + ":" + party, party] += Decimal(leg["amount"])
     for key, paid in pages.items():
         captures[key] = max(captures[key], paid)
+    from operational_order_payment_events import REGISTRY, grouped_receipts
+    facts = engine.get("facts", {})
+    for receipt in grouped_receipts(facts):
+        provider, oid = receipt["provider"], receipt["order_id"]
+        identity = facts[REGISTRY + oid]["obligation_ids"][provider]
+        captures[identity, provider] = Decimal(receipt["paid"])
     return captures
 
 
@@ -58,7 +64,8 @@ def refresh_basis(state, orders, issues):
         for provider, native in fx.get("native", {}).items():
             if provider not in PROVIDERS:
                 continue
-            key = "provider:" + oid + (":" + provider if split else "")
+            registry = facts.get("provider_payment_registry:" + oid) or {}
+            key = registry.get("obligation_ids", {}).get(provider) or "provider:" + oid + (":" + provider if split else "")
             claim = claims.get(key, {})
             if (claim.get("currency"), claim.get("party_id"), claim.get("kind")) != (currency, provider, "provider"):
                 continue

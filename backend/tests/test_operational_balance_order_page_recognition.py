@@ -88,21 +88,19 @@ def test_capture_first_then_fully_paid_page_increases_only_the_receivable_after_
     assert not any(i["code"] == "provider_original_capture_date_unproven" for i in full["engine"]["issues"])
 
 
-@pytest.mark.parametrize("allocated,key,held", [
-    ("45.00",KEY,False),("45.00","opening:provider",False),
-    ("42.00",KEY,True),("45.00","credit:"+KEY,True),("99.00",KEY,True)])
-def test_partial_order_amount_then_new_full_does_not_add_or_allocate_bank_money(allocated,key,held):
+@pytest.mark.parametrize("allocated,key", [
+    ("45.00",KEY),("45.00","opening:provider"),
+    ("42.00",KEY),("45.00","credit:"+KEY),("99.00",KEY)])
+def test_partial_order_amount_then_new_full_does_not_add_or_allocate_bank_money(allocated,key):
     s=legacy_page_state()
     s["movements"]=[payout(allocated,key)]
     full=apply(s,raw_document("100.00","0.00"),T2)
     assert full["movements"]==s["movements"]
-    assert full["engine"]["obligations"][KEY]["confirmed"] == ("45.00" if held else "100.00")
-    if held:
-        candidate=next(i for i in full["engine"]["issues"] if i["code"]=="provider_settled_capture_review_required")
-        assert candidate["order_page_balance_review"]["paid"]=="100.00"
-    else:
-        assert full["engine"]["facts"][FACT]["paid"] == "100.00"
-        assert full["engine"]["obligations"][KEY]["business_date"] == s["engine"]["obligations"][KEY]["business_date"]
+    assert full["engine"]["obligations"][KEY]["confirmed"] == "100.00"
+    from operational_order_payment_events import entries
+    assert [row["amount"] for row in entries(full, "1001")] == ["45.00", "55.00"]
+    assert full["engine"]["facts"][FACT] == s["engine"]["facts"][FACT]
+    assert full["engine"]["obligations"][KEY]["business_date"] == s["engine"]["obligations"][KEY]["business_date"]
 
 
 @pytest.mark.parametrize("amount,due,version", [("30.00","70.00",T2),("100.00","0.00",T1)])
@@ -111,7 +109,7 @@ def test_reduced_page_never_reverses_a_claim_but_current_full_payment_needs_no_e
     r=apply(s,raw_document(amount,due),version,stamp=T2)
     if due == "0.00":
         assert r["engine"]["obligations"][KEY]["confirmed"] == "100.00"
-        assert r["engine"]["facts"][FACT]["paid"] == "100.00"
+        assert r["engine"]["facts"][FACT] == s["engine"]["facts"][FACT]
         assert r["engine"]["obligations"][KEY]["business_date"] == s["engine"]["obligations"][KEY]["business_date"]
     else:
         assert r["engine"]["facts"][FACT]==s["engine"]["facts"][FACT]

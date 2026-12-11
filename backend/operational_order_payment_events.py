@@ -50,12 +50,31 @@ def entries(state, oid):
     return [state["engine"]["facts"][key] for key in saved["entries"]] if saved else []
 
 
+def grouped_receipts(facts):
+    """Read native totals from a report's already owner-scoped immutable facts."""
+    for key, saved in facts.items():
+        if not key.startswith(REGISTRY):
+            continue
+        oid = key.removeprefix(REGISTRY)
+        scoped = {"owner_id": saved.get("owner_id"), "engine": {"facts": facts}}
+        registry(scoped, oid)
+        totals = defaultdict(Decimal)
+        for event in entries(scoped, oid):
+            totals[event["provider"]] += _amount(event["amount"], saved["currency"])
+        for provider, paid in totals.items():
+            yield {"order_id": oid, "order_number": saved["order_number"], "provider": provider,
+                   "currency": saved["currency"], "paid": money(paid, saved["currency"]),
+                   "gross": money(paid, saved["currency"]), "remaining": "0.00"}
+
+
 def apply_paid_page(state, order, now, put, *, fact_items=()):
     """Book only the increase; the caller owns the aggregate's atomic CAS/rollback."""
     payment = order.get("payment") or {}
     page = payment.get("order_page_balance") or {}
     if page.get("recognition_basis") not in {"order_page_paid_v1", "order_page_increment_v1"}:
         return False
+    if payment.get("refund_allocation_unresolved") or payment.get("refunds") or payment.get("cancellations"):
+        raise ValueError("provider_refund_execution_evidence_required")
     oid, currency, owner = str(order["id"]), order["currency"], state["owner_id"]
     if ((page.get("owner_id"), page.get("order_id"), page.get("order_number"), page.get("currency"))
             != (owner, oid, order.get("order_number"), currency) or page.get("provider") not in PROVIDERS):
@@ -94,6 +113,8 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
             event.update(legacy_obligation_id=legacy, ledger_id=legacy)
         else:
             event["ledger_id"] = key
+        if page.get("payment_at"):
+            event["payment_at"] = page["payment_at"]
         if key in facts and facts[key] != event:
             raise ValueError("provider_payment_entry_conflict")
         facts[key] = event
@@ -111,10 +132,11 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
                     or claim.get("party_type") != "provider" or claim.get("direction") != "receivable"):
                 raise ValueError("provider_capture_identity_conflict")
             amount = _amount(claim.get("confirmed", 0), currency) + refunded[party]
-            if amount > 0:
+            if amount or party == page["provider"]:
                 if party in saved["obligation_ids"]:
                     raise ValueError("provider_capture_identity_conflict")
                 saved["obligation_ids"][party] = key
+            if amount > 0:
                 record(party, amount, ["legacy", key], claim["business_date"],
                        claim.get("business_date_basis", "retained_financial_date"), legacy=key)
     totals = defaultdict(Decimal)
@@ -163,11 +185,11 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
         identity = saved["obligation_ids"].get(party)
         if not identity:
             parent = "provider:" + oid
-            identity = parent if parent not in obligations and not saved["obligation_ids"] else parent + ":" + party
+            identity = parent if len(totals) == 1 and parent not in obligations and not saved["obligation_ids"] else parent + ":" + party
             saved["obligation_ids"][party] = identity
         previous = obligations.get(identity) or {}
         party_entries = [facts[key] for key in saved["entries"] if facts[key]["provider"] == party]
-        first = min(party_entries, key=lambda row: (row["business_date"], row["id"]))
+        first = party_entries[0]
         confirmed = gross - refunded[party]
         if confirmed < 0:
             raise ValueError("provider_capture_amount_conflict")
@@ -177,6 +199,8 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
             business_date_basis=previous.get("business_date_basis") or first["business_date_basis"],
             order_created_at=order["created_at"], commission_registration="collection_statement",
             payment_entry_ids=[row["id"] for row in party_entries], fee_estimate_complete=False)
+        if first.get("payment_at") or previous.get("payment_at"):
+            obligations[identity] = {**obligations[identity], "payment_at": previous.get("payment_at") or first["payment_at"]}
         engine.setdefault("provider_reports", {}).pop(identity, None)
     return True
 
@@ -186,11 +210,16 @@ def verified_claim(state, order, identity, claim, as_of):
     if not saved or saved["obligation_ids"].get(claim.get("party_id")) != identity:
         return False
     party_entries = [row for row in entries(state, order["id"]) if row["provider"] == claim["party_id"]]
+    page = (order.get("payment") or {}).get("order_page_balance") or {}
     if (not party_entries or claim.get("payment_entry_ids") != [row["id"] for row in party_entries]
             or claim.get("recognition_basis") != BASIS
             or claim.get("order_number") != saved["order_number"]
             or saved["currency"] != order["currency"]
             or saved["order_number"] != order.get("order_number")
+            or claim.get("business_date") != party_entries[0]["business_date"]
+            or page.get("recognition_basis") not in {"order_page_paid_v1", "order_page_increment_v1"}
+            or (page.get("owner_id"), page.get("order_id"), page.get("order_number"), page.get("currency"))
+                != (state["owner_id"], str(order["id"]), saved["order_number"], saved["currency"])
             or sum((_amount(row["amount"], saved["currency"]) for row in party_entries), ZERO)
                 != _amount(claim.get("confirmed"), saved["currency"])):
         return False
