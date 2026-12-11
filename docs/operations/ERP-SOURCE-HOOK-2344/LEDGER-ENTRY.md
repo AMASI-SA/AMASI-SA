@@ -1,65 +1,51 @@
-# Prepared canonical ledger body entry
+# Prepared final canonical ledger body entry
 
-## Superseding coordination state — UI published, verify running, root lease active
+**Not posted to issue1006.** The earlier verification-running/active-lease notices are superseded by the successful final proof and inactive guard below. Preserve existing canonical-ledger history; no retry was made.
 
-This remains an **unposted** canonical-ledger draft. At 2026-12-11T19:12:28Z,
-the refreshed Emergent chat shows Deployment finished Dec11,21:59Asia/Riyadh
-and new green Published versionfd40973, container4a580d3a-df4a-599c-b3bb-fc54b9bb936a.
-No inferred101stordinal and no full Cloud Build transcript are claimed.
+### ERP-SOURCE-HOOK-2344 — source publication verified; lease closed
 
-Root's single official production_release_guard.py verify remains running on
-actual/app Terminal1 PID13410 (last09:26elapsed,S+,CPU6.7%); no returned proof
-or completed-round count yet. Root's lease remains active under actor
-codex-erp-source-2344-20261211, prepared2026-12-11T18:45:50.332472+00:00.
-**No duplicate verify, rebuild, publication or lease clearing.** Root alone
-waits for the existing full3passresult and inactive own lease. Source/HMAC
-grant, worker and financial posting remain disabled/unprovisioned.
-Current STATUS and issue2344 hold the latest immutable checkpoint link.
-No issue1006retry occurred; the older pass-state entry below is historical.
+Task2344 / AMASI-SA/AMASI-SA. Evidence branch:
+`codex/erp-source-release-evidence-2344-20261211`.
+Exact final verification evidence commit: **4b524943f8dcb1fd551dde664af678c545ecd5ef**.
+[Final STATUS](https://github.com/AMASI-SA/AMASI-SA/blob/4b524943f8dcb1fd551dde664af678c545ecd5ef/docs/operations/ERP-SOURCE-HOOK-2344/STATUS.json)
+and [bounded proof](https://github.com/AMASI-SA/AMASI-SA/blob/4b524943f8dcb1fd551dde664af678c545ecd5ef/docs/operations/ERP-SOURCE-HOOK-2344/BYTECODE_RECOVERY.md).
+Those two documents changed; frozen source and release controls were preserved.
+Never deploy this evidence branch.
 
-This record has **not** been written to issue1006. Its fresh body is258755characters with2500comments, and contains no owned task2344 section; the earlier bounded update failed persistence. Preserve existing ledger content. The immutable evidence commit below is reachable from this branch; this file is only the prepared continuation record.
+Actual Emergent publication finished **11December2026,21:59Asia/Riyadh**,
+new green Published version **fd40973**, container
+`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`. No publication ordinal is inferred
+from the capped UI history, and no full Cloud Build transcript is claimed.
 
-### ERP-SOURCE-HOOK-2344 — actual-host recovery and release rehearsal passed
+Root's **single official verification passed exit0, verified:true, checks:3,
+protocol5**. Subsequent guard status was **active:false**; root's lease is
+closed after success. No second verify or publication occurred. Proof:
+`/tmp/mezan-source-published-verify.bs3a4_1l.json`,43196bytes,SHA256
+`2390768abafcc1778e4e83621be6b09c8ff2bd31d9b279fd35aa5a686c5401ad`,
+completion file mtime `2026-12-11T19:17:03.723623+00:00`.
 
-Task2344 / AMASI-SA/AMASI-SA. Evidence branch: `codex/erp-source-release-evidence-2344-20261211`.
-Exact recovery/build evidence commit: **7cd6d931cf748cf343b8190ff1c85652ce909b4a**.
-[STATUS](https://github.com/AMASI-SA/AMASI-SA/blob/7cd6d931cf748cf343b8190ff1c85652ce909b4a/docs/operations/ERP-SOURCE-HOOK-2344/STATUS.json)
-and [recovery evidence](https://github.com/AMASI-SA/AMASI-SA/blob/7cd6d931cf748cf343b8190ff1c85652ce909b4a/docs/operations/ERP-SOURCE-HOOK-2344/BYTECODE_RECOVERY.md).
-Changed files: those two evidence documents only. Source A `faec19a69c29376b17d08520a9057638a95e3b70`,
-intent B `116b62482796d1a2333427ba89f2d214253a8317`, Production merge
-`d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf` and tree
-`763e8735285d572f0480c724824914e6e6cd6a56` remain unchanged. Never deploy the evidence branch.
+Verified source A `faec19a69c29376b17d08520a9057638a95e3b70`,
+source base `9fa90163cf70d0a660d5280d4b7959b90fa66eeb`,
+deployment `d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf`,
+release `rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7`,
+frontend artifact `da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652`.
+All3rounds retained stable boot `2026-12-11T18:58:43.154679+00:00`;
+772frontend requests per round included canonical/cache-busted JSON-MIME proof.
+Shell/index/SPA cache controls and both retired service-worker payload/cache
+contracts passed. Full runtime/control source manifests and isolated
+actual-host build/package proofs are in the linked STATUS.
 
-Root restored the actual Emergent editor and completed the reviewed two-member
-bytecode recovery. Inventory SHA256:
-`b73e65cd9ad581ad8188ed2a35b8e5b8d4377790c24e8522cbd583ae83624a81`.
-Both private copies and their manifest were verified/fsynced before removing
-only the two reviewed original files and the empty cache directory. Backup:
-`/tmp/mezan-erp-source-bytecode-copy.m9igz2_a`; manifest SHA256:
-`42e6a2bf4b417decef149035983e254e51227a059ae0d6444ca7ec6cbf1f7bd7`.
-The before/after metadata comparison covered1413unrelated paths, including
-.env metadata, with changed:[]. Exact HEAD/tree/branch/intent and intent-only
-A→HEAD delta, clean tracked source and inactive guard were reverified.
+Production branch and **deployed website changed:yes**, with the exact official
+proof above. **No active lease remains.** Preserve accepted source A/B and all
+unrelated work. Do not replay the completed recovery/build/publish/verify.
 
-Actual configured frontend/yarn build **exit0 in93.9s**; log:
-`/tmp/mezan-erp-source-host-build.jccehesz.log`. Separate official verify-packages
-**exit0**; proof: `/tmp/mezan-source-package-verify.mt4qbpdm.json`.
-Both match frozen source A, runtime
-`rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7`
-and frontend artifact
-`da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652`.
-Backend isolated identity/health and Frontend isolated runtime/JSON-MIME proofs
-passed; complete package/file/identity/reproducibility hashes are in STATUS.
+Source/HMAC grant, independent reader/worker enablement and financial posting
+have not occurred. The user confirmed the Actions budget adjustment; the reader
+owner is resuming one Windows validation job and its accepted result is pending.
+Next is that separate Windows/private-grant readiness, exact signed live binding
+and first explicit period acceptance. No source CI or host action by the evidence
+recorder, no financial write, no token export or unrelated settings change.
 
-No new source/PR head/CI action occurred. Previously completed exact-B and
-Production-push checks remain accepted; the new Actions budget block is not
-represented as a successful new CI run. No lease, new publish, source flag,
-private grant or financial posting at this checkpoint. Production branch
-already changed through PR2346; **deployed website changed:no**.
-
-Root exclusively owns next host actions: fresh guard/workspace verification,
-official prepare and prepublish immediately before one authorized Republish,
-newer explicit Deployment Succeeded, then official three matching deployed
-probes and inactive own lease. Do not repeat the successful recovery/build.
-Preserve all unrelated files, source settings and monitor data. Private grant,
-exact signed live binding and first explicit period acceptance remain later gates.
+Canonical issue1006 was not retried: its oversized body has no owned2344section
+and the earlier bounded update failed persistence. This is a prepared body
+record; task2344 and the evidence branch are the posted durable continuation.
