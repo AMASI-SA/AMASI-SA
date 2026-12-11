@@ -189,6 +189,70 @@ def test_native_payment_currency_is_preserved_in_the_journal():
     assert len(journal) == 1 and journal[0]["currency"] == "USD" and journal[0]["amount"] == "100.00"
 
 
+def foreign_inputs(total="100.00"):
+    source = inputs(total)
+    order = source["orders"][0]
+    order["currency"] = order["payment"]["currency"] = order["payment"]["order_page_balance"]["currency"] = "USD"
+    order["customer_payment_sar"] = {"currency": "USD", "native": {"salla": total},
+        "shares": {"salla": format(Decimal(total) * Decimal("3.75"), ".2f")}, "basis": "salla_order_fx"}
+    return source
+
+
+def accept_receipt_fee(value, receipt, fee):
+    from operational_balance_store import digest
+    from operational_provider_statement_fees import freeze_statement_fee_events
+    event = {"event_key": "fee:" + receipt["id"], "provider": "salla", "order_id": "order-one", "kind": "capture",
+        "native_currency": "USD", "principal_amount": receipt["amount"], "fee_net": fee, "fee_vat": "0.00", "fee_total": fee,
+        "event_date": "2026-11-03", "date_precision": "day", "confirmation": "owner_approved",
+        "accepted_at": "2026-11-10T12:00:00+00:00", "covered_event": {"kind": "fact", "id": receipt["id"],
+            "fingerprint": digest(receipt), "amount": receipt["amount"], "financial_effect": "fee_only"},
+        "source": {"statement_ref": "synthetic-week", "file_hash": "a" * 64, "row_fingerprint": digest(receipt["id"])}}
+    value.setdefault("provider_statement_reconciliation", {}).setdefault("events", {})[event["event_key"]] = event
+    freeze_statement_fee_events(value)
+
+
+@pytest.mark.parametrize("indexed", [False, True])
+@pytest.mark.parametrize("fee", [None, "1.00"])
+def test_converted_refund_and_commission_use_the_same_basis_as_the_provider_balance(indexed, fee):
+    from operational_provider_balance_sar import refresh_basis
+    source = foreign_inputs()
+    value = calculate(state(), source)
+    refresh_basis(value, source["orders"], [])
+    receipt = deepcopy(entries(value, "order-one")[0])
+    if fee:
+        accept_receipt_fee(value, receipt, fee)
+    source["orders"][0]["payment"] = {"provider": "salla", "currency": "USD", "gross": "100.00",
+        "refunds": [{"id": "R", "amount": "20.00", "status": "executed", "refunded_at": NOW}]}
+    value = calculate(value, source)
+    computed = report(value, provider_balances_sar=True, provider_balances_net=True)
+    resource = {"kind": "provider", "id": "salla", "currency": "SAR", "name": "salla",
+                "access": {"movements": "all", "balance": True}}
+    policy = AccessPolicy({"id": "owner"}, "owner", True, True, 1, (), [])
+    scoped = _index_ledger_sources(value, computed, [resource])["provider", "salla", "SAR"] if indexed else None
+    journal = ledger_items(value, computed, resource, policy, sources=scoped)
+    assert next(row for row in journal if row["reason"] == "provider_refund")["amount"] == "75.00"
+    assert net(journal) == Decimal("296.25" if fee else "300.00")
+    assert Decimal(next(row for row in computed["details"]["provider_balances"]["SAR"] if row["provider"] == "salla")["known_net"]) == net(journal)
+    assert entries(value, "order-one")[0] == receipt and receipt["currency"] == "USD"
+
+
+def test_converted_commission_entries_conserve_the_combined_cent_boundary():
+    from operational_provider_balance_sar import refresh_basis
+    value = state()
+    for total in ("1.00", "2.00", "3.00"):
+        source = foreign_inputs(total)
+        value = calculate(value, source)
+    refresh_basis(value, source["orders"], [])
+    for receipt in entries(value, "order-one"):
+        accept_receipt_fee(value, receipt, "0.01")
+    computed = report(value, provider_balances_sar=True, provider_balances_net=True)
+    resource = {"kind": "provider", "id": "salla", "currency": "SAR", "name": "salla", "access": {"movements": "all", "balance": True}}
+    policy = AccessPolicy({"id": "owner"}, "owner", True, True, 1, (), [])
+    journal = ledger_items(value, computed, resource, policy)
+    assert sum((Decimal(row["amount"]) for row in journal if row["reason"] == "provider_commission"), Decimal(0)) == Decimal("0.11")
+    assert net(journal) == Decimal("11.14")
+
+
 def test_persisted_order_refresh_appends_actual_platform_deltas_without_transaction_ids():
     from operational_balance_service import refresh
     from operational_balance_store import read

@@ -604,7 +604,7 @@ jobs:
               if (!fs.statSync(path.join(out, `${name}-${size}.png`)).size) throw Error('Missing component screenshot');
             }
           }
-          for (const name of ['salary-compact-mobile', 'salary-history-mobile', 'statement-mobile', 'reviews-approved-mobile', 'automatic-freshness-warning-mobile', 'short-accounting-navigation']) {
+          for (const name of ['salary-compact-mobile', 'salary-history-mobile', 'statement-mobile', 'reviews-approved-mobile', 'balance-warning-hidden-mobile', 'short-accounting-navigation']) {
             if (!fs.statSync(path.join(out, `${name}.png`)).size) throw Error('Missing period/review/freshness screenshot');
           }
           JS

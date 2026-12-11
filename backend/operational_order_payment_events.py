@@ -333,6 +333,7 @@ def refund_entries(state):
             stamp, day = None, ""
         result.append({"id": key, "kind": "provider_refund", "party_type": "provider", "party_id": party,
             "currency": saved["currency"], "amount": fact["amount"], "order_id": oid,
+            "obligation_id": saved["obligation_ids"][party], "side": "for_party",
             "order_number": saved["order_number"], "business_date": day, "occurred_at": stamp,
             "actor_id": "operational_worker"})
     return result
