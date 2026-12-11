@@ -168,10 +168,14 @@ def _records(state, obligations, valuations):
                 gross = sum((Decimal(item["amount"]) for item in items), ZERO)
                 methods = {item.get("payment_method") for item in items}
                 method = next(iter(methods)) if len(methods) == 1 else None
+                retained_payment = {"provider": provider, "payment_method": method}
+                if len(saved["obligation_ids"]) == 1 and payment.get("provider") == provider:
+                    retained_payment.update({key: payment[key] for key in ("customer_adjustment", "order_page_balance", "refunds")
+                                             if key in payment})
                 records[identity] = {"order_id": oid, "provider": provider, "currency": saved["currency"],
                     "order_number": saved["order_number"], "gross": gross, "source_gross": gross,
                     "method": method, "paid_proven": True, "commission_registration": "collection_statement",
-                    "payment": {"provider": provider, "payment_method": method},
+                    "payment": retained_payment,
                     "created_at": source.get("created_at"), "observed_at": source.get("updated_at"),
                     "fx": source.get("customer_payment_sar") or {}, "split_payment": len(saved["obligation_ids"]) > 1,
                     "unresolved_split_fees": False}

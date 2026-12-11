@@ -1,10 +1,12 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "WIP_USER_EXPANDED_PAYMENT_EVENTS_AND_STATEMENT_COMMISSION",
+  "state": "WIP_INTEGRATED_SOURCE_FINAL_CONSUMER_VERIFICATION",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-nov30-rootfix-20261211",
   "base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
   "base_note": "Fresh local base verified with git rev-parse HEAD. Checkpoint SHA and Draft PR are recorded in the PR handoff; this is not a frozen release source A.",
+  "integrated_production_base": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+  "previous_remote_checkpoint": "06998fcda70974d43e6d09f3b2b5d43f39256771",
   "authorization": "User explicitly authorized committing/pushing the independent task branch, opening a Draft PR and running GitHub CI. Merge, production deployment and live financial operations are not yet authorized.",
   "production_changed": false,
   "user_requirements": [
@@ -45,6 +47,7 @@
     "payment_policy_current_narrow": "15 new cases included in affected acceptance",
     "payment_policy_broad_current": "342 passed, exit 0, 38.03s with real Mongo. Earlier run had 20 failures: corrected a real plan_id preservation bug and updated only superseded capture-only expectations; preserve all cash/allocation/replay checks. Fee-plan conflicts leave commission unavailable without holding gross principal.",
     "expanded_user_scope": "605 affected source/payment/statement/workspace cases passed, exit 0, 135.72s, real isolated Mongo, 2 existing Pydantic warnings. This fixes the earlier real zero-forecast allocation identity bug and unnecessary movement scan; test expectations were updated only where the user explicitly replaced capture/reference/fee gating with paid-page admission and order-date fallback. The final routing conflict guard and mapper expectation then passed 121 mapper/payment/journal cases. An additional real-Mongo persisted source refresh proved Tamara 100 + Salla 50 + later partially-paid Salla 25; prior entries, original claim ID, replay and bank cash remained intact. Final immutable-source CI, expanded payment-event policy, FX/refund/cancellation, paging and readiness review remain outstanding; keep Draft.",
+    "consumer_followup": "34-file adjacent consumer run: 357 passed / 4 failed / 64 subtests passed (exit 1, 127.09s). Investigated all four: foreign and reference admission expectations were superseded by explicit paid-page policy; found actual commercial-edit and terminal-observation compatibility gaps for immutable local receipts. Fixed retained adjustment evidence, preserved claim metadata, accepted executed refund identities separately with duplicate replay safety, and kept statement-only commission policy. Fresh focused current slice: 57 passed, exit 0, including actual upload, retained terminal adjustment, manual receipt overlap, native FX, and a separate executed refund journal whose net matches the provider balance. Expanded current-source acceptance still pending.",
     "benchmark": "20,958 synthetic rows / 133,803,192 BSON bytes; full result digests equal across four runs. Five full parent scans eliminated. End-to-end timings vary substantially; do not claim an overall production speedup.",
     "frontend": "SimpleBalances and OrderDetailsV2.paymentSummary suites: 28 tests passed. Three selected suites cannot load the older local pnpm React Router 7.18.2 CJS/ESM bridge. Repository resolver/test implementation unchanged; Linux exact-lock CI is required. Local CRA .codex path glob was explicitly overridden in test command."
   },
@@ -57,7 +60,7 @@
     "test_env": "PYTHONPATH=.;backend;backend/tests; PYTHON_DOTENV_DISABLED=1; OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection; python -B -m pytest --noconftest -p no:cacheprovider"
   },
   "next": [
-    "Merge the freshly fetched production base into this task branch, preserving ERP changes and the current release intent. Readiness failed on old checkpoints because the updated production base was not an ancestor; do not weaken the guard.",
+    "The production base was merged conflict-free into the task branch at 06998fcda70974d43e6d09f3b2b5d43f39256771. ERP source and reviewed intent were preserved; no production branch or runtime changed. Monitor fresh CI on the next pushed immutable checkpoint.",
     "Run expanded payment-event policy, FX/refund/customer-collection and paged-state cases on the current source. Wire the four new suites into operational-balance-web CI and monitor exact-head results before final source/release classification.",
     "Verify actual statement commission journal entries and settlement deduplication against all affected workspace/report and upload services. Preserve permission filtering and do not infer bank cash from accepted statements.",
     "Rerun affected and real paged-cursor suites (Windows test-only positional read adapter needed), mapper tests and frontend affected tests with correct testMatch.",

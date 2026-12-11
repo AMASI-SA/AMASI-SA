@@ -846,9 +846,11 @@ def reconcile(state, sources, as_of):
                             and (key == service_key or key.startswith(service_key + ":"))) or key == "cod:" + oid:
                         obligations[key] = {**obligation, "expected": "0.00"}
             provider_date_held = False
-            from operational_order_payment_events import apply_paid_page
-            if (not delivery_only and apply_paid_page(result, order, now, put,
-                    fact_items=facts.facts_for(("capture:", "refund:"), oid))):
+            from operational_order_payment_events import apply_paid_page, apply_retained_payment
+            if (not delivery_only and (apply_paid_page(result, order, now, put,
+                    fact_items=facts.facts_for(("capture:", "refund:"), oid))
+                    or apply_retained_payment(result, order, now, put,
+                        fact_items=facts.facts_for(("capture:", "refund:"), oid)))):
                 if statement_context is not None:
                     apply_statement_payment(result, order, now, put, issue, statement_context, fee_only=True)
                 versions[oid] = updated.isoformat()

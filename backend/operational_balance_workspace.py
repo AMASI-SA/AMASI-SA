@@ -572,7 +572,7 @@ def _row(policy, resource, item, amount, side, description):
 
 def _index_ledger_sources(state, computed, resources, *, reversals=None):
     """Group this request's rows once; ledger projection retains every access check."""
-    sources = {"openings": (), "obligations": (), "movements": (), "customer_returns": (), "customer_collections": (), "driver_receipts": (), "commissions": ()}
+    sources = {"openings": (), "obligations": (), "movements": (), "customer_returns": (), "customer_collections": (), "driver_receipts": (), "commissions": (), "payment_refunds": ()}
     indexed = {(row["kind"], row["id"], row["currency"]): {name: [] for name in sources}
                for row in checked_rows(resources) if row["access"]["movements"] != "none"}
     if not indexed:
@@ -606,6 +606,9 @@ def _index_ledger_sources(state, computed, resources, *, reversals=None):
         from operational_provider_statement_fees import commission_entries
         for item in checked_rows(commission_entries(state)):
             append("commissions", (item["party_type"], item["party_id"], item["currency"]), item)
+        from operational_order_payment_events import refund_entries
+        for item in checked_rows(refund_entries(state)):
+            append("payment_refunds", (item["party_type"], item["party_id"], item["currency"]), item)
     if any(key[0] == "store_driver" for key in indexed):
         from operational_driver_review_report import validated_review_facts
         facts, _ = validated_review_facts(state)
@@ -776,6 +779,15 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
     result.extend(_movement_rows(resource, policy, sources["movements"], make_row, reversals=reversals,
                                  commissioned_claims=commissioned_claims))
     if kind in {"bank", "provider"}:
+        if kind == "provider":
+            refunds = sources.get("payment_refunds")
+            if refunds is None:
+                from operational_order_payment_events import refund_entries
+                refunds = refund_entries(state)
+            for refund in checked_rows(refunds):
+                if ((refund["party_type"], refund["party_id"], refund["currency"]) == (kind, identity, currency)
+                        and _can_row(policy, resource, refund)):
+                    result.append(make_row(policy, resource, refund, Decimal(refund["amount"]), "for_party", "استرجاع مبلغ طلب"))
         for case in checked_rows(sources["customer_returns"]):
             if (case.get("refund_source_type"), case.get("refund_source_id"), case.get("currency")) != (kind, identity, currency):
                 continue

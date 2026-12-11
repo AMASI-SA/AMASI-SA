@@ -1,11 +1,11 @@
 """Read-only Salla paid-order page evidence adapter (NO financial posting).
 
 This legacy module name is retained for the existing webhook inbox import.
-A cumulative paid amount and transaction reference DO NOT prove original
-captured_at. The canonical provider date policy forbids a new receivable
-without the dated native capture. Therefore this module ONLY classifies
-current native Salla paid-page evidence for the owner's accountant-review
-inbox, never touches operational provider obligations, bank balances or GL.
+A cumulative paid amount does not assert a gateway captured_at. This legacy
+webhook adapter remains a classifier for the accountant-review inbox and never
+touches operational provider obligations, bank balances or GL. The normal
+operational refresh separately admits fully paid Order Details under the
+explicit order-page payment policy, without requiring a gateway reference.
 
 The actual first-payout CAS writer is operational_payment_first_capture_writer
 and requires a verified original transaction timestamp.
