@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "source_release_verified_disabled_setting_names_registered_private_grant_handoff_pending",
+  "phase": "private_grant_handoff_waiting_for_concurrent_release_verification",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -307,6 +307,35 @@
       "source_hmac_secret_provisioned": false,
       "source_reader_enabled": false,
       "financial_posting_performed": false
+    },
+    "concurrent_release_resume": {
+      "evidence_source": "Root actual /app read-only command and scoped Secrets UI observation; latest owning task PR2347 release-progress comment independently fetched.",
+      "recorded_at": "2026-12-11T21:28:02Z",
+      "head": "93cf91ec4c56e83499e40dfe1d914e8a91c7e736",
+      "tree": "ad304414c7557c5057fdf7753b7f62cc53d07705",
+      "tracked_clean": true,
+      "guard_last_successful_read": {
+        "active": true,
+        "actor": "OPERATIONAL-BALANCE-NOV30-20261211-01a2662d",
+        "release_id": "rg5-ff301aa0e09fa1423119c9c83975db0fac8bd4a68ec43ac060c82b17bc3cbcd9"
+      },
+      "subsequent_bounded_status_read": {
+        "result": "subprocess_timeout",
+        "timeout_seconds": 30,
+        "returned_to_shell": true,
+        "not_an_inactive_lease_proof": true
+      },
+      "owning_task_latest_comment": "https://github.com/AMASI-SA/AMASI-SA/pull/2347#issuecomment-7635477521",
+      "owning_task_comment_updated_at": "2026-12-11T21:27:12Z",
+      "owning_task_publication_reported_complete": true,
+      "owning_task_official_verification_started_at": "2026-12-11T21:25:27.497895+00:00",
+      "owning_task_official_verification_result": "running_at_latest_durable_checkpoint",
+      "owning_task_proof_path": "/tmp/mezan-operational-2347-production-verify-_pmryhbp.json",
+      "inactive_handoff_observed": false,
+      "root_second_verify_started": false,
+      "other_task_lease_modified": false,
+      "source_or_environment_changed": false,
+      "new_publication_performed": false
     }
   },
   "production_changed": true,
@@ -547,9 +576,9 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Public name registration is complete and must not be reapplied. Root has prepared the empty Production HMAC password input in Emergent Secrets. The owner privately supplies the existing local DPAPI grant key through the protected UI and completes the platform save, keeping both source flags disabled. Confirm only configured/unset metadata without reading or recording the secret. Any subsequent source enablement/configuration publication requires the separately governed prepare/prepublish and full deployed verification under the frozen source pair. Then use the installed canonical reader activation with an explicit day and private stdin grant; exact signed live binding/revision/ciphertext/provider, source completeness and native snapshot acceptance must pass before independent reader selection/start. Existing native ERP and monitor services remain active; financial posting remains disabled.",
+  "next_safe_action": "The eight setting names are already registered; do not rerun their pinned helper. Another task owns an active official release lease for current Production93cf91ec4c56e83499e40dfe1d914e8a91c7e736. Wait for that owning task's existing official verification to finish successfully and its matching lease to become inactive; do not start another verification or clear its lease. Then root checks fresh guard/current accepted source and reopens the HMAC Live edit field for the owner to privately paste the already-created local DPAPI key and complete Keep/Save. Inspect only configured/unset metadata. Preserve the current Production release and both source flags disabled until the separately governed source-configuration publication is ready. Canonical explicit-day activation must pass exact signed binding/revision/ciphertext/provider/source-completeness/native-snapshot preflight before independent reader selection. Financial posting remains disabled.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
-  "evidence_checkpoint_note": "Bounded STATUS-only follow-up records root's successful disabled public-name registration and prepared private owner handoff. It distinguishes modified ignored preview settings from unpublished Production configuration. The recorder performs no host/browser, secret entry, source change, reader activation, publication or financial action. Earlier registration-pending instructions are historical and superseded by this receipt.",
+  "evidence_checkpoint_note": "Documentation-only current-state update. Historical d0ba deployment proof, source A/B, completed name registration and accepted Windows adapters remain preserved. Current /app advanced through PR2347; never restore d0ba or deploy this evidence branch. User key copy is not a source-configured receipt.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
   "evidence_observed_at": "2026-12-11T19:18:43Z",
@@ -592,8 +621,9 @@
   "worker_enabled": false,
   "posting_enabled": false,
   "current_blockers": [
-    "The existing dedicated private HMAC must still be entered by the owner through the protected Production Secrets handoff; both source flags remain disabled.",
-    "The applicable governed source configuration publication and canonical first signed source/native preflight remain pending before independent reader enablement."
+    "Concurrent operational release PR2347 has published and is running its existing official verification; the last successful actual guard read is active under another actor. No completed/inactive handoff has been verified.",
+    "The existing dedicated HMAC was copied locally by the owner but Production Secrets Live/Test still show Not set; credential entry/save is deferred until the concurrent release handoff.",
+    "Governed source configuration publication and the first signed source/native preflight remain pending before independent reader enablement."
   ],
   "monitor_readiness_followup": {
     "source": "Root-confirmed owner installation/local grant readiness and independently accepted Windows jobs/artifact hashes; source recorder separately read the successful adapter run metadata",
@@ -613,24 +643,31 @@
     "independent_reader_enabled": false,
     "source_ci_action_performed": false
   },
-  "readiness_checkpoint_recorded_at": "2026-12-11T20:25:13Z",
+  "readiness_checkpoint_recorded_at": "2026-12-11T21:28:02Z",
   "readiness_checkpoint_production_mutation": false,
   "production_secret_handoff": {
-    "evidence_source": "Root's actual Emergent Secrets UI observation after public-name registration",
+    "evidence_source": "Root scoped Emergent Secrets metadata read and owner-supplied successful CopyKey result; no credential value inspected.",
     "all_eight_names_visible": true,
     "card_state": "Added; not live yet",
     "public_scope_and_key_id_match_reviewed_mapping": true,
     "live_and_test_source_flags_disabled": true,
     "live_and_test_hmac_unset": true,
-    "hmac_edit_live_dialog_open": true,
-    "password_input_empty_and_focused": true,
-    "owner_private_entry_next": true,
+    "hmac_edit_live_dialog_open": false,
+    "password_input_empty_and_focused": false,
+    "owner_private_entry_next": false,
     "secret_value_read": false,
     "secret_value_entered": false,
     "secret_provisioned": false,
     "new_publication_performed": false,
     "existing_native_erp_and_monitor_services_active": true,
     "independent_reader_enabled": false,
-    "financial_posting_enabled": false
-  }
+    "financial_posting_enabled": false,
+    "owner_copy_key_success_reported": true,
+    "owner_copy_key_marker": "AMASI_MONITOR_KEY_COPIED_LOCALLY",
+    "copy_key_is_source_provisioning": false,
+    "hmac_edit_control_enabled": true,
+    "private_entry_deferred_for_concurrent_release": true,
+    "resumption_condition": "Successful completion of the existing PR2347 official verification and fresh inactive-guard confirmation, then reopen Live credential edit for user entry/save."
+  },
+  "production_release_verified_applies_to": "Historical completed ERP source release d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf only; not the newer concurrent operational release."
 }
