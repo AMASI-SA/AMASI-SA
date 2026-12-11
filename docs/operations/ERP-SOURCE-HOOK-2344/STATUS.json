@@ -1,0 +1,80 @@
+{
+  "schema": "mezan-erp-source-hook-status-v1",
+  "task": 2344,
+  "branch": "codex/erp-source-hook-2344-20261211",
+  "production_base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "accepted_producer_source": "3335ea3c61fed04e803a64d35e731476502721db",
+  "companions": [
+    2341,
+    2342,
+    2343,
+    "AMASI-SA/mezan-erp-core#433"
+  ],
+  "phase": "source_mount_and_real_mongo_accepted_release_provisioning_pending",
+  "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
+  "modified_existing_files": [
+    "backend/server.py"
+  ],
+  "transplanted_files": 20,
+  "new_task_files": 5,
+  "verification": {
+    "actual_server_location_regression": "failed before the five-line hook; passed after",
+    "local_shape_and_provenance": "2 passed, zero skips",
+    "python_parse": "15 files passed",
+    "hosted_actual_mount_and_real_mongo": {
+      "source": "8f38291781a75ee6071e56a4005888dec8e35809",
+      "tree": "86d59e198a8d9cdfc33943fc49c08c169b849811",
+      "run": 48814857577,
+      "job": 150087688157,
+      "passed": 130,
+      "subtests_passed": 26,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "marker": "ERP_ACTUAL_SERVER_MOUNTS_AND_REAL_MONGO_ZERO_SKIP_PASS 130",
+      "production_dependency_pins": true
+    },
+    "historical_upstream": "PR2343 run48666804527 passed118 actual-Mongo/source cases; not current-head acceptance",
+    "local_runtime_limit": "pytest, pymongo and motor unavailable; no substitute package or skipped gate",
+    "first_hosted_mount_run": {
+      "source": "bc48808e015790d23ac7cb1963e8214bba0d34c9",
+      "run": 48814277373,
+      "result": "125 passed, 5 failed, 26 subtests passed; all118 inherited source/Mongo cases passed",
+      "cause": "New test harness assumed flat FastAPI routes and passed datetime to original wire verifier; replaced with actual HTTP401/404 checks and ISO timestamp. No producer/runtime change.",
+      "corrected_hosted_acceptance": "passed on8f38291781a75ee6071e56a4005888dec8e35809, run48814857577"
+    },
+    "current_inherited_suites": {
+      "period_run": 48814857589,
+      "original_run": 48814857816,
+      "source": "8f38291781a75ee6071e56a4005888dec8e35809",
+      "period_result": "success",
+      "original_result": "queued at evidence checkpoint; combined gate already executed all original/period cases"
+    },
+    "tree_preservation": {
+      "unchanged_production_blobs": 7111,
+      "only_existing_modified_path": "backend/server.py",
+      "server_blob": "27e5fc62f04e4e4473484571eef3939b43f89fad",
+      "upstream_transplant_exact_files": 20
+    }
+  },
+  "production_changed": false,
+  "server_hook_in_candidate": true,
+  "production_route_available_claimed": false,
+  "source_grant_provisioned": false,
+  "actual_owner_id_verified": false,
+  "source_connected": false,
+  "merchant_token_exported": false,
+  "financial_posting_performed": false,
+  "release": {
+    "intent_modified": false,
+    "pair_frozen": false,
+    "shared_workspace_modified": false,
+    "rehearsal_started": false,
+    "lease_created": false,
+    "merged": false,
+    "published": false
+  },
+  "next_safe_action": "Keep Draft; review accepted source scope and check final branch CI. Re-read Production/AGENTS/ledger before final source A. Separately authorized Release v5 and private actual-owner grant are still required; both source scopes and financial posting remain disabled.",
+  "canonical_checkpoint": "Exact remotely recoverable commit and Draft PR are recorded in issue2344 and the bounded issue1006 continuation.",
+  "evidence_checkpoint_note": "This STATUS update changes no runtime, producer, workflow or test file; its commit is recorded in issue2344/PR2345 and issue1006."
+}
