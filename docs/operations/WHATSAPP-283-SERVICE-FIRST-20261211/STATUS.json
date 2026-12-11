@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "OVH_INACTIVE_OPERATIONAL_MATERIALS_OWNER_VERIFIED_CUTOVER_PREPARATION_PENDING",
+  "state": "INERT_CONTAINER_REHEARSAL_PASSED_PREDECESSOR_OFFHOST_CONFIRMATION_BLOCKED",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Run cutover preparation once and verify actual inert profile comparison and current offhost backup",
-    "Complete and verify actual durable activation/finalize/rollback controller",
-    "One controlled activation and handset checks"
+    "Confirm prior offhost backup with exact current evidence",
+    "Finish and test durable activation/finalization/rollback controller",
+    "One reviewed cutover and handset test"
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -174,6 +174,33 @@
     "local_tests_scope": "Exact old stack argument generation for both roles, actual old metadata profile normalizer, mocked container create/remove and reject running container, backup identity/freshness/export proof, new Windows helper installation and pin verification; no live host or full controller integration",
     "live_execution": false,
     "scope": "Verify staged material pins, never-started isolated trial container profiles, verify or capture fresh prior encrypted backup and offhost export, prepare new Windows helper directory without task switch; no production service stop or activation",
+    "delivery": "conversation attachment"
+  },
+  "actual_cutover_preparation": {
+    "evidence": "owner pasted actual execution receipt",
+    "reason_code": "HOST_OFFHOST_ACK_REVIEW_REQUIRED",
+    "inert_container_profiles_verified": 2,
+    "windows_helpers_staged": 3,
+    "backup": {
+      "snapshot_id": "cw-v2open-20261211T162713Z-02a216c5af50",
+      "cipher_bytes": 107005051,
+      "cipher_sha256": "82433e74a8c71064e73d9bd243b04f6c3a7e84697ae5481c58b4e61383ed6494",
+      "completed_at": "2026-12-11T16:27:27.464200+00:00"
+    },
+    "backup_capture_verified": true,
+    "owner_export_returned_success_inferred_from_original_code_path": true,
+    "actual_inner_host_failure_not_yet_observed": true,
+    "activation_performed": false,
+    "production_services_changed": false,
+    "database_changed": false
+  },
+  "owner_offhost_confirmation_tool": {
+    "filename": "Confirm-AMASI-283-Offhost.py",
+    "sha256": "be32ef653076ad95153d42f04ba8222f780f9ad76908dc2be74628504f91e237",
+    "mode": "--confirm-offhost",
+    "local_tests_passed": 7,
+    "scope": "Exact reported snapshot ciphertext and individual ACK; current latest metadata/ACK with detailed diagnostic; verify retained Windows ciphertext with pinned exporter helpers. Export newer existing snapshot once only if superseded and unacknowledged. No capture, production stop, task change, or activation.",
+    "live_execution": false,
     "delivery": "conversation attachment"
   }
 }
