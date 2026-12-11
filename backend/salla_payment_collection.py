@@ -177,17 +177,36 @@ def order_page_source_current(source, raw, *, referenced_provider_payment=False,
 
 def provider_order_page_display_payment(raw, currency, total):
     """The exact paid/due authority used by Order Details and operational posting."""
-    from operational_payment_evidence import _method_rows, resolve_provider
+    from collections import defaultdict
+    from decimal import Decimal
+    from operational_payment_evidence import _amount, provider_for, resolve_provider
     provider = resolve_provider(raw)
-    if not provider:
-        return None
     balance = provider_order_page_balance(raw, currency, total)
     if not balance:
         return None
-    tender = _method_rows(raw, provider, currency, page_balance=True)
-    if tender and format(tender[0][1], ".2f") != balance["paid"]:
+    rows = raw.get("payment_methods") or []
+    if not isinstance(rows, list) or len(rows) > 100:
         return None
-    return {"provider": provider, "balance": balance, "tender": tender}
+    totals, tender = defaultdict(Decimal), []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("currency", currency) != currency:
+            return None
+        party, value = provider_for(row.get("payment_method")), _amount(row.get("amount"), currency)
+        # Wallet, COD and bank shares keep their dedicated mixed-tender path.
+        if party is None and value:
+            return None
+        if party:
+            totals[party] += value
+            tender.append((None, value, row.get("plan_id")))
+    if not provider and len(totals) == 1:
+        provider = next(iter(totals))
+    if not provider:
+        return None
+    # Method rows route individual shares when complete. The paid/due display
+    # remains the authority even when Salla supplies only the latest method.
+    targets = ({party: format(value, ".2f") for party, value in totals.items()}
+               if sum(totals.values(), Decimal(0)) == _amount(balance["paid"], currency) else {})
+    return {"provider": provider, "balance": balance, "tender": tender, "provider_paid_totals": targets}
 
 
 def order_page_display_source_current(source, raw):

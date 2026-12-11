@@ -84,12 +84,19 @@ def _event(record):
         'accepted_at': max((row.get('principal_authorized_at', row['file_received_at']) for row in record['sources']), key=stamp)}
 
 
-def apply_statement_payment(state, order, now, put, issue, indexed):
+def apply_statement_payment(state, order, now, put, issue, indexed, *, fee_only=False):
     basis = (order.get('payment') or {}).get('statement_basis')
     if not basis:
         return False
     oid = str(order['id'])
     engine, planned = state['engine'], []
+    from operational_order_payment_events import entries, registry
+    saved_payments = registry(state, oid) if fee_only else None
+    receipt_totals = {}
+    if saved_payments:
+        for receipt in entries(state, oid):
+            party = receipt['provider']
+            receipt_totals[party] = receipt_totals.get(party, Decimal(0)) + cash(receipt['amount'])
     mutated = False
     try:
         if (basis.get('schema') != SCHEMA or basis.get('owner_id') != state['owner_id']
@@ -149,7 +156,11 @@ def apply_statement_payment(state, order, now, put, issue, indexed):
             raise ValueError('provider_statement_order_total_conflict')
         for share in shares:
             party, principal = share['provider'], cash(share['principal_amount'])
-            keys = indexed['claims'].get((oid, party), [])
+            keys = ([saved_payments['obligation_ids'][party]]
+                    if saved_payments and party in saved_payments['obligation_ids'] else
+                    indexed['claims'].get((oid, party), []))
+            if fee_only and (not saved_payments or principal > receipt_totals.get(party, Decimal(0))):
+                raise ValueError('provider_statement_existing_principal_conflict')
             if len(keys) > 1:
                 raise ValueError('provider_statement_identity_conflict')
             key = keys[0] if keys else 'provider:' + oid + ':' + party
@@ -165,12 +176,12 @@ def apply_statement_payment(state, order, now, put, issue, indexed):
                 raise ValueError('provider_statement_existing_principal_conflict')
             confirmed = principal - refunded
             if (confirmed < 0 or indexed['captures'].get((oid, party), Decimal(0)) > principal
-                    or indexed['allocated'].get(key, Decimal(0)) > principal
+                    or not fee_only and indexed['allocated'].get(key, Decimal(0)) > principal
                     or previous and previous.get('currency') != order['currency']):
                 raise ValueError('provider_statement_existing_principal_conflict')
             old = cash(previous.get('confirmed', '0'))
             reattributed = None
-            if old > confirmed and old + indexed['refunds'].get((oid, party), Decimal(0)) > principal:
+            if not fee_only and old > confirmed and old + indexed['refunds'].get((oid, party), Decimal(0)) > principal:
                 # A page total is not a provider-specific tender. A complete
                 # statement split may correct that unallocated attribution,
                 # while the original fact stays intact for audit.
@@ -223,10 +234,11 @@ def apply_statement_payment(state, order, now, put, issue, indexed):
             engine['facts'][key] = fact
         for key, party, confirmed, record, retained_date, retained_basis, event in planned:
             engine['facts'][PREFIX + oid + ':' + party] = record
-            put(key, 'provider', party, 'provider', order['currency'], confirmed=confirmed,
-                direction='receivable', business_date=retained_date or stamp(order['created_at']).astimezone(RIYADH).date(),
-                order_id=oid, order_number=order['order_number'], recognition_basis=(retained_basis or 'retained_financial_date') if retained_date else BASIS,
-                evidence_ids=[PREFIX + oid + ':' + party])
+            if not fee_only:
+                put(key, 'provider', party, 'provider', order['currency'], confirmed=confirmed,
+                    direction='receivable', business_date=retained_date or stamp(order['created_at']).astimezone(RIYADH).date(),
+                    order_id=oid, order_number=order['order_number'], recognition_basis=(retained_basis or 'retained_financial_date') if retained_date else BASIS,
+                    evidence_ids=[PREFIX + oid + ':' + party])
             engine['provider_reports'].pop(key, None)
         # Publish fee covers only after all obligations were admitted. A put
         # failure propagates to the engine's complete per-order rollback.

@@ -1800,7 +1800,9 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     order['statement_wallet'] = wallet
                 normalized_payment, payment_issues = normalize_operational_payment(
                     raw, order['currency'], total, created, now, owner=owner, order_number=order_number,
-                    provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True)
+                    provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True,
+                    previously_paid="provider_payment_registry:" + identity in
+                        (operational_state or {}).get("engine", {}).get("facts", {}))
                 if identity in statement_refund_index:
                     order['statement_refund_observation'] = statement_refund_observation(operational_state, raw,
                         owner=owner, order_id=identity, order_number=order_number,

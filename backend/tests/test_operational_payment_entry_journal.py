@@ -1,0 +1,124 @@
+"""Payment, later additions and statement fees remain separate journal events."""
+from copy import deepcopy
+from decimal import Decimal
+
+import pytest
+
+from operational_balance_access import AccessPolicy
+from operational_balance_service import report
+from operational_balance_workspace import ledger_items, _index_ledger_sources
+from operational_order_payment_events import entries
+from test_operational_statement_payment import state, sources, statement, calculate, NOW
+
+
+def inputs(total="100.00", provider="salla", documents=(), *, paid=None):
+    value = sources(list(documents), total=total)
+    payment = value["orders"][0]["payment"]
+    page = payment["order_page_balance"]
+    page.update(provider=provider, recognition_basis="order_page_paid_v1", business_date_basis="order_creation_date",
+                order_created_at=value["orders"][0]["created_at"])
+    payment.update(provider=provider, currency="SAR", cancelled="0", refunds=[])
+    if paid:
+        page.update(paid=paid, remaining=format(Decimal(total)-Decimal(paid), ".2f"),
+                    recognition_basis="order_page_increment_v1")
+    return value
+
+
+def rows(value, provider="salla", *, indexed=False):
+    resource = {"kind": "provider", "id": provider, "currency": "SAR", "name": provider,
+                "access": {"movements": "all", "balance": True}}
+    policy = AccessPolicy({"id": "owner"}, "owner", True, True, 1, (), [])
+    computed = report(value, provider_balances_net=True)
+    source = _index_ledger_sources(value, computed, [resource])["provider", provider, "SAR"] if indexed else None
+    return ledger_items(value, computed, resource, policy, sources=source)
+
+
+def balance(value, provider="salla"):
+    return next(row for row in report(value, provider_balances_net=True)["details"]["provider_balances"]["SAR"]
+                if row["provider"] == provider)
+
+
+def net(rows):
+    return sum((Decimal(row["amount"]) * (1 if row["side"] == "for_us" else -1) for row in rows), Decimal(0))
+
+
+def test_order_principal_is_full_even_when_commission_terms_exist():
+    source = inputs()
+    source["provider_fee_settings"] = {"payment_methods": [
+        {"name": "مدى", "commission_percent": 10, "fixed_fee": 1, "vat_percent": 15}]}
+    value = calculate(state(), source)
+    assert balance(value)["known_net"] == "100.00"
+    assert balance(value)["estimated_fees"] == "0.00"
+    assert [(row["amount"], row["reason"]) for row in rows(value)] == [("100.00", "provider_payment")]
+    assert rows(value, indexed=True) == rows(value)
+
+
+@pytest.mark.parametrize("provider", ["salla", "tabby", "tamara", "emkan", "paypal"])
+def test_later_payment_appends_only_delta_to_actual_platform(provider):
+    first = calculate(state(), inputs())
+    original = deepcopy(entries(first, "order-one")[0])
+    value = calculate(first, inputs("150.00", provider))
+    assert entries(value, "order-one")[0] == original
+    assert [(row["provider"], row["amount"]) for row in entries(value, "order-one")] == [("salla", "100.00"), (provider, "50.00")]
+    assert net(rows(value)) == (Decimal(150) if provider == "salla" else Decimal(100))
+    assert net(rows(value, provider)) == (Decimal(150) if provider == "salla" else Decimal(50))
+    assert balance(value, provider)["known_gross"] == ("150.00" if provider == "salla" else "50.00")
+    replay = calculate(value, inputs("150.00", provider))
+    assert replay["engine"]["facts"] == value["engine"]["facts"]
+    assert replay["engine"]["obligations"] == value["engine"]["obligations"]
+
+
+def test_an_added_partial_payment_is_a_delta_after_the_original_full_payment():
+    first = calculate(state(), inputs())
+    value = calculate(first, inputs("200.00", "tabby", paid="150.00"))
+    assert [(row["provider"], row["amount"]) for row in entries(value, "order-one")] == [("salla", "100.00"), ("tabby", "50.00")]
+    assert balance(value, "tabby")["known_net"] == "50.00"
+
+
+@pytest.mark.parametrize("indexed", [False, True])
+def test_upload_adds_actual_commission_without_reposting_principal_or_touching_cash(indexed):
+    first = calculate(state(), inputs())
+    original = deepcopy(entries(first, "order-one"))
+    value = calculate(first, inputs(documents=[statement()]))
+    assert entries(value, "order-one") == original
+    assert value["engine"]["obligations"]["provider:order-one"]["confirmed"] == "100.00"
+    journal = rows(value, indexed=indexed)
+    assert {(row["amount"], row["reason"]) for row in journal} == {("100.00", "provider_payment"), ("3.45", "provider_commission")}
+    assert next(row for row in journal if row["reason"] == "provider_commission")["order_number"] == "1001"
+    assert net(journal) == Decimal("96.55") == Decimal(balance(value)["known_net"])
+    assert not value["movements"] and not value["openings"]
+
+
+def test_old_statement_prices_only_original_receipt_without_hiding_new_payment():
+    document = statement()
+    first = calculate(state(), inputs(documents=[document]))
+    value = calculate(first, inputs("150.00", documents=[document]))
+    assert [row["amount"] for row in entries(value, "order-one")] == ["100.00", "50.00"]
+    assert balance(value)["known_gross"] == "150.00"
+    assert balance(value)["actual_statement_fees"] == "3.45"
+    assert Decimal(balance(value)["known_net"]) == Decimal("146.55") == net(rows(value))
+
+
+def test_settlement_does_not_charge_commission_twice_or_add_a_bank_debit():
+    value = calculate(state(), inputs(documents=[statement()]))
+    value["movements"].append({"id": "settlement", "kind": "settlement", "party_type": "provider", "party_id": "salla",
+        "currency": "SAR", "amount": "96.55", "actual_fee_amount": "3.45", "direction": "incoming",
+        "bank_kind": "bank", "bank_id": "bank", "occurred_at": NOW, "actor_id": "owner",
+        "allocations": [{"obligation_id": "provider:order-one", "amount": "100.00"}]})
+    journal = rows(value)
+    assert sum(row["reason"] == "provider_commission" for row in journal) == 1
+    assert not any(row["reason"] == "settlement_fee" for row in journal)
+    assert net(journal) == Decimal(0)
+    assert rows(value, indexed=True) == journal
+    provider = next(row for row in report(value, provider_balances_net=True)["parties"] if row["party_id"] == "salla")
+    assert provider["outstanding_receivable"] == "0.00"
+    assert report(value)["summary"]["actual_liquidity"] == "96.55"
+
+
+def test_repeated_statement_and_refresh_replay_commission_once():
+    doc = statement()
+    first = calculate(state(), inputs(documents=[doc, deepcopy(doc)]))
+    second = calculate(first, inputs(documents=[doc]))
+    assert rows(second) == rows(first)
+    assert len(rows(second)) == 2
+    assert second["engine"]["facts"] == first["engine"]["facts"]
