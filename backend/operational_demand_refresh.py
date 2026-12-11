@@ -5,7 +5,8 @@ disconnect listener. Cancellation joins each owned task. Once an aggregate
 commit starts, its exact result is observed before releasing the lease.
 Ordinary operational writers never enter this context and retain their gates.
 An explicitly enabled owner scheduler has a separate non-HTTP lifecycle below;
-it shares the same lease, deadline, source limits, and joined calculation/CAS.
+it shares the short lease, source limits, and joined calculation/CAS. Its bounded
+whole-cohort job budget is independent of the visible HTTP request lifetime.
 """
 import asyncio
 from collections import deque
@@ -30,6 +31,12 @@ from operational_source_diagnostics import source_failure_detail
 LEASES = "operational_balance_refresh_leases_v1"
 LEASE_SECONDS = 120
 REQUEST_SECONDS = 85
+# The pipe-owned, lower-priority child reconciles the complete retained cohort.
+# Native acquisition, archive decode and full order processing all belong to
+# this budget. Reusing the page's 85s deadline repeatedly cancelled valid large
+# cohorts before their atomic save. Each DB read keeps its existing short limit;
+# lease ownership and current authorization are still renewed at checkpoints.
+SCHEDULED_SECONDS = 300
 _CURRENT = ContextVar("operational_visible_refresh", default=None)
 _LOG = logging.getLogger(__name__)
 
@@ -450,7 +457,7 @@ class ScheduledRefreshContext(DemandRefreshContext):
 
 
 async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_event=None):
-    """Run one opted-in owner job with the unchanged 85s/120s boundaries.
+    """Run one opted-in owner job within five minutes and a renewable 120s lease.
 
     This is a private worker seam. Its caller supplies current persisted owner
     authorization at every checkpoint; it cannot confer permission by itself.
@@ -467,8 +474,8 @@ async def run_scheduled_refresh(db, owner, actor, verify, operation, *, stop_eve
 
         async def work():
             try:
-                context.read_deadline = time.monotonic() + REQUEST_SECONDS
-                async with asyncio.timeout(REQUEST_SECONDS):
+                context.read_deadline = time.monotonic() + SCHEDULED_SECONDS
+                async with asyncio.timeout(SCHEDULED_SECONDS):
                     await context.acquire()
                     return await operation()
             except TimeoutError:
