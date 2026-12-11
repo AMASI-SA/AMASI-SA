@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "283_ACTIVE_HANDSET_FAILED_285_OFFLINE_TESTED_WORKER_DELTA_STAGING_PREPARED",
+  "state": "285_EXACT_REPAIR_STAGED_ON_OVH_CANONICAL_ACCEPTANCE_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,10 @@
     "publisher_success": true
   },
   "remaining": [
-    "Run the owner staging/probe tool if desired; no live mutation or provider/model requests.",
-    "Obtain exact #285 canonical success, original new receipt and merge/persist confirmation. Compare every runtime-file hash and all image overlay hashes with original accepted #283; independently prove only the one runtime delta. Worker-only retained-image operation needs explicit reviewed mixed-source provenance, not relabeling new accepted image or receipt as the old one.",
-    "Complete one reviewed worker-only lifecycle with new immutable release/provenance, helper/activation/backup/Windows pin consistency, current backups and single sender; no in-place file edit or guard bypass. If not supportable, use accepted full successor. Real handset reply mandatory."
+    "Do not repeat completed staging or #283 activation.",
+    "Obtain #285 successful exact-head canonical receipt and compare it with #283; merge/publish only after acceptance.",
+    "Use reviewed immutable deployment operation with full receipt/backup consistency; if old image cannot be admitted, transfer the accepted image. No in-place worker mutation.",
+    "Verify handset ordinary text and existing features. Manual coverage while automatic replies remain unverified."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -378,7 +379,7 @@
     ],
     "ready_for_review": true,
     "canonical_acceptance_run": 48838512563,
-    "canonical_acceptance_state": "in_progress_at_latest_observation",
+    "canonical_acceptance_state": "in_progress",
     "merged": false,
     "deployed": false,
     "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image.",
@@ -425,6 +426,35 @@
       },
       "activation_performed": false,
       "ready_for_activation": false
+    },
+    "actual_stage": {
+      "evidence": "Owner pasted successful exact staging receipt",
+      "candidate_directory": "/root/amasi-ovh-setup/stage-285-csat-worker-repair-v1",
+      "candidate_sha256": "3080cf1099930717734301c32abea208414c7b86d4827014d577204bdf06edb2",
+      "current_283_profile_verified": true,
+      "exact_git_delta_verified": true,
+      "original_denial_and_fixed_transport_verified": true,
+      "staged_proof_sha256": "a423600b8a98a6ff114f654eaeca307e95ef6c357c2b2ee148403201c03301e3",
+      "live_csat_get_attempted": false,
+      "live_probe": "NO_CURRENT_ELIGIBLE_EVENT",
+      "ordinary_gate": "historical_or_stale",
+      "activation_performed": false,
+      "services_changed": false,
+      "database_changed": false,
+      "customer_messages_sent": 0,
+      "model_calls": 0,
+      "ready_for_activation": false
+    },
+    "canonical_acceptance_conclusion": null,
+    "receipt_comparison_prepared": {
+      "file": "compare285_receipts.py",
+      "sha256": "294aac8998904c04ae664b0e09ca36a5dedd7aff6fd2a02471b6f89874d08fca",
+      "tests_file": "test_compare285_receipts.py",
+      "tests_sha256": "c21c46dd0db955a9a610b46ce7685892852b0c29e08d0875a9f2d7db962be8dd",
+      "local_synthetic_tests_passed": 12,
+      "actual_receipts_compared": false,
+      "scope": "Pure exact digest/identity/acceptance/map comparison. Does not prove retained-image compatibility or authorize deployment. Candidate receipt not available until acceptance finishes.",
+      "delivery": "local working sources only, not claimed as GitHub code"
     }
   }
 }
