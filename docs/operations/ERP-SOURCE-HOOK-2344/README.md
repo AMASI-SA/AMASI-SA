@@ -65,6 +65,16 @@ and passed after it. Both shape/provenance tests pass. This scratch environment
 does not contain pytest, pymongo or motor; runtime/Mongo results must come from
 the hosted candidate workflow, not from a local skip or substitute package.
 
+Hosted acceptance on source `8f38291781a75ee6071e56a4005888dec8e35809`
+passed run48814857577/job150087688157:130 tests and26 subtests, with zero
+skips, errors or failures. The exact-source and production dependency checks,
+signed actual-mount test and real Mongo cases all executed. The first run's
+five new-harness failures were corrected by testing route presence through
+HTTP401/404 and supplying the original verifier's required ISO timestamp;
+producer and runtime bytes were unchanged. The independent period workflow
+48814857589 also passed on that source. These results do not activate a route,
+verify a real owner or freeze a Release v5 pair.
+
 ## Concrete source grant preparation — not executed
 
 1. On an authorized Mezan host/session, verify the actual active owner by the
