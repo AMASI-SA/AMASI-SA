@@ -1,11 +1,61 @@
 # Evidence-only bytecode recovery handoff
 
 This helper is outside the frozen A/B release and must not be deployed. The
-release owner has not run it on the actual `/app`. It addresses only the two
-untracked generated files previously observed inside
-`/app/backend/__pycache__`. Their names and hashes have not yet been observed.
+release owner has now completed this recovery on the actual `/app`. The two
+reviewed generated members were copied, verified and removed; the subsequent
+configured adapter and separate package verification both passed. Do not
+repeat the completed recovery or build from this historical procedure.
 
-## Authoritative host checkpoint
+
+## Current actual-host checkpoint — recovery and build passed
+
+Root restored the actual Emergent editor and completed recovery using inventory
+SHA256 `b73e65cd9ad581ad8188ed2a35b8e5b8d4377790c24e8522cbd583ae83624a81`. The helper returned complete, verified both backups and removed only:
+
+| Original cache member | Bytes | SHA256 |
+|---|---:|---|
+| `backend/__pycache__/frontend_build_identity.cpython-311.pyc` | 39622 | `489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b` |
+| `backend/__pycache__/release_protocol_v5.cpython-311.pyc` | 80941 | `c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d` |
+
+Private retained backup: `/tmp/mezan-erp-source-bytecode-copy.m9igz2_a`.
+Manifest SHA256: `42e6a2bf4b417decef149035983e254e51227a059ae0d6444ca7ec6cbf1f7bd7`.
+The cache directory was removed only after it was empty. The private before/after
+metadata comparison covered **1413 unrelated paths**, including backend .env
+metadata, with **changed: []**. Its retained before-state is
+`/tmp/mezan-source-unrelated-before.ylvp6j2b.json`.
+
+Root reverified exact d0ba HEAD, tree763e, Production branch, clean tracked
+files, unchanged intent SHA256483efab271538bd0f412fb606aa9c8d17a24bc0238a9b70c4c98404eac3ae6b9,
+A-to-HEAD intent-only change, and inactive guard.
+
+The second actual configured `frontend/yarn build` passed **exit0 in93.9s**.
+Log: `/tmp/mezan-erp-source-host-build.jccehesz.log`. The three GitHub dispatch markers were removed;
+bytecode writes were disabled and the reviewed public origin was used.
+Separate official `verify-packages` passed **exit0**; output:
+`/tmp/mezan-source-package-verify.mt4qbpdm.json`.
+
+The actual proof matches frozen source A, release
+`rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7`, and frontend artifact
+`da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652`.
+Backend isolated verification and health verification passed without Git or a
+sibling Frontend:1574files, package tree
+`55907dd93990c0291e1b231e1441da1d2550eb4245ff867331d6643519e5920b`, identity564260bytes/SHA256
+`f0620459812a76fdd0cf1f50f8df4260f3520b47f2ff64dae3f7853a1420725d`.
+Frontend isolated runtime verification passed:1853files, package tree
+`8f884d85f551024f2485659ac64fec6d646d567b49ec7216ecb152cb7b42b037`; build-meta597656bytes/SHA256
+`9fea12f2a74a787b962d8e914ea452db3cacf658bb1d4de0b965e9a7845477d0`, served as application/json.
+Reproducibility proof SHA256:
+`def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8`.
+
+**No lease, new publication, source flag change, private grant or financial
+posting occurred at this checkpoint.** The Manage UI exposed Republish with no
+error; previous deployment2222049/100thpublish remains the old publication.
+Next: root verifies the fresh host/guard, performs its official prepare and
+prepublish, then one authorized publication and newer success plus official
+three-probe verification/inactive lease. Do not repeat completed recovery or
+rebuild as a substitute for inspecting these retained proofs.
+
+## Initial failed attempt — historical checkpoint
 
 - `/app` was fast-forwarded to `d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf`,
   with tree `763e8735285d572f0480c724824914e6e6cd6a56`, tracked files clean and
@@ -18,7 +68,7 @@ untracked generated files previously observed inside
   write occurred. Production branch merge is complete; website deployment is
   not complete.
 
-## Run only after the actual Emergent session is restored
+## Reviewed two-step procedure — completed on the actual host
 
 Copy the exact reviewed `copy_generated_bytecode.py` from this evidence
 checkpoint to `/tmp/mezan-source-bytecode-recovery-2344.py` on that host. Keep

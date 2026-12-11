@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "reviewed_v5_pair_merged_recovery_helper_verified_actual_host_browser_restore_pending",
+  "phase": "actual_host_recovery_build_and_package_verification_passed_prepare_publish_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -97,13 +97,86 @@
       "actual_cross_filesystem_copy_test": true,
       "independent_readonly_review": "Copy-before-delete durability, partial removal handling and exact merged official operation-lock/lease paths checked; no blocking issue.",
       "remaining_concurrency_limit": "Official release operations are serialized; an arbitrary writer ignoring the lock is not frozen. Run while no other build/helper touches backend cache.",
-      "actual_host_execution": false
+      "actual_host_execution": true
     },
     "new_actions_budget_blocker": {
       "source": "Root/user supplied Actions annotation run48844532105",
       "reason": "The job was not started because an Actions budget is preventing further use.",
       "new_ci_claimed": false,
       "existing_reviewed_source_B_and_merge_checks_unchanged": true
+    },
+    "actual_host_recovery": {
+      "evidence_source": "Root observed actual Emergent host; child only records evidence",
+      "status": "complete",
+      "helper_sha256": "59779cfa3b2f84b75209b44e9307ea33223e052456ed1c193694aacaeed46dba",
+      "inventory_sha256": "b73e65cd9ad581ad8188ed2a35b8e5b8d4377790c24e8522cbd583ae83624a81",
+      "files": [
+        {
+          "path": "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+          "bytes": 39622,
+          "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b"
+        },
+        {
+          "path": "backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+          "bytes": 80941,
+          "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+        }
+      ],
+      "backup_directory": "/tmp/mezan-erp-source-bytecode-copy.m9igz2_a",
+      "backup_manifest_sha256": "42e6a2bf4b417decef149035983e254e51227a059ae0d6444ca7ec6cbf1f7bd7",
+      "backup_verified": true,
+      "source_files_removed": [
+        "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+        "backend/__pycache__/release_protocol_v5.cpython-311.pyc"
+      ],
+      "empty_cache_directory_removed": true,
+      "unrelated_metadata_snapshot": "/tmp/mezan-source-unrelated-before.ylvp6j2b.json",
+      "unrelated_paths_compared": 1413,
+      "unrelated_metadata_changed": [],
+      "env_metadata_included": true,
+      "post_recovery_exact_head": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "post_recovery_exact_tree": "763e8735285d572f0480c724824914e6e6cd6a56",
+      "post_recovery_branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "intent_sha256": "483efab271538bd0f412fb606aa9c8d17a24bc0238a9b70c4c98404eac3ae6b9",
+      "A_to_HEAD_changed_paths": [
+        "release/release-intent-v5.json"
+      ],
+      "guard_active": false
+    },
+    "actual_host_configured_adapter": {
+      "evidence_source": "Root actual-host configured frontend/yarn build and separate official verify-packages",
+      "exit_code": 0,
+      "elapsed_seconds": 93.9,
+      "log": "/tmp/mezan-erp-source-host-build.jccehesz.log",
+      "cwd": "/app/frontend",
+      "github_dispatch_markers_absent": true,
+      "bytecode_writes_disabled": true,
+      "reviewed_public_origin": "https://mezansalla.com",
+      "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "separate_package_verify_exit": 0,
+      "package_verify_output": "/tmp/mezan-source-package-verify.mt4qbpdm.json",
+      "backend": {
+        "identity_sha256": "f0620459812a76fdd0cf1f50f8df4260f3520b47f2ff64dae3f7853a1420725d",
+        "identity_bytes": 564260,
+        "files": 1574,
+        "package_tree_sha256": "55907dd93990c0291e1b231e1441da1d2550eb4245ff867331d6643519e5920b",
+        "isolated_verified": true,
+        "health_verified": true,
+        "git_present": false,
+        "sibling_frontend_present": false
+      },
+      "frontend": {
+        "files": 1853,
+        "package_tree_sha256": "8f884d85f551024f2485659ac64fec6d646d567b49ec7216ecb152cb7b42b037",
+        "build_meta_bytes": 597656,
+        "build_meta_sha256": "9fea12f2a74a787b962d8e914ea452db3cacf658bb1d4de0b965e9a7845477d0",
+        "content_type": "application/json",
+        "isolated_runtime_verified": true
+      },
+      "reproducibility_proof_sha256": "def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8"
     }
   },
   "production_changed": false,
@@ -127,10 +200,10 @@
     "published": false,
     "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
     "ci_host_rehearsals_passed": true,
-    "actual_host_rehearsal_verified": false,
-    "shared_workspace_note": "Actual /app HEADd0ba and exact treeB, clean tracked files and preserved unrelated files verified by root. First actual-host adapter refused existing Backend bytecode. Path.rename to /tmp failed Errno18; no cache files moved, no build retry. VSCode lost connection; one reconnect attempt remained at countdown. No lease/publication/source flag/private grant changes.",
+    "actual_host_rehearsal_verified": true,
+    "shared_workspace_note": "Actual Emergent editor restored. Root completed exact two-member copy/fsync/verify recovery; metadata for1413unrelated paths including .env remained unchanged. Exact d0ba/tree/branch/intent and inactive guard reverified. Second actual configured adapter passed exit0 in93.9s, separate official package verification passed exit0 with frozen A/release/artifact and isolated runtime proofs. No lease, publication, source flag, private grant or posting change at this checkpoint.",
     "lease_created": false,
-    "actual_host_attempts": 1,
+    "actual_host_attempts": 2,
     "actual_host_failure": {
       "stage": "before_frontend_build",
       "reason": "Backend runtime source contains prepackaged bytecode: __pycache__",
@@ -146,15 +219,96 @@
       "browser_connected": false,
       "browser_reconnect_attempts": 1,
       "lease_created": false,
-      "published": false
+      "published": false,
+      "historical_first_attempt": true
+    },
+    "actual_host_recovery": {
+      "evidence_source": "Root observed actual Emergent host; child only records evidence",
+      "status": "complete",
+      "helper_sha256": "59779cfa3b2f84b75209b44e9307ea33223e052456ed1c193694aacaeed46dba",
+      "inventory_sha256": "b73e65cd9ad581ad8188ed2a35b8e5b8d4377790c24e8522cbd583ae83624a81",
+      "files": [
+        {
+          "path": "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+          "bytes": 39622,
+          "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b"
+        },
+        {
+          "path": "backend/__pycache__/release_protocol_v5.cpython-311.pyc",
+          "bytes": 80941,
+          "sha256": "c1c09df55f54c1692c24af99f4001907d6717ff06f72b95c21ec58209962143d"
+        }
+      ],
+      "backup_directory": "/tmp/mezan-erp-source-bytecode-copy.m9igz2_a",
+      "backup_manifest_sha256": "42e6a2bf4b417decef149035983e254e51227a059ae0d6444ca7ec6cbf1f7bd7",
+      "backup_verified": true,
+      "source_files_removed": [
+        "backend/__pycache__/frontend_build_identity.cpython-311.pyc",
+        "backend/__pycache__/release_protocol_v5.cpython-311.pyc"
+      ],
+      "empty_cache_directory_removed": true,
+      "unrelated_metadata_snapshot": "/tmp/mezan-source-unrelated-before.ylvp6j2b.json",
+      "unrelated_paths_compared": 1413,
+      "unrelated_metadata_changed": [],
+      "env_metadata_included": true,
+      "post_recovery_exact_head": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "post_recovery_exact_tree": "763e8735285d572f0480c724824914e6e6cd6a56",
+      "post_recovery_branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "intent_sha256": "483efab271538bd0f412fb606aa9c8d17a24bc0238a9b70c4c98404eac3ae6b9",
+      "A_to_HEAD_changed_paths": [
+        "release/release-intent-v5.json"
+      ],
+      "guard_active": false
+    },
+    "actual_host_build": {
+      "evidence_source": "Root actual-host configured frontend/yarn build and separate official verify-packages",
+      "exit_code": 0,
+      "elapsed_seconds": 93.9,
+      "log": "/tmp/mezan-erp-source-host-build.jccehesz.log",
+      "cwd": "/app/frontend",
+      "github_dispatch_markers_absent": true,
+      "bytecode_writes_disabled": true,
+      "reviewed_public_origin": "https://mezansalla.com",
+      "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "separate_package_verify_exit": 0,
+      "package_verify_output": "/tmp/mezan-source-package-verify.mt4qbpdm.json",
+      "backend": {
+        "identity_sha256": "f0620459812a76fdd0cf1f50f8df4260f3520b47f2ff64dae3f7853a1420725d",
+        "identity_bytes": 564260,
+        "files": 1574,
+        "package_tree_sha256": "55907dd93990c0291e1b231e1441da1d2550eb4245ff867331d6643519e5920b",
+        "isolated_verified": true,
+        "health_verified": true,
+        "git_present": false,
+        "sibling_frontend_present": false
+      },
+      "frontend": {
+        "files": 1853,
+        "package_tree_sha256": "8f884d85f551024f2485659ac64fec6d646d567b49ec7216ecb152cb7b42b037",
+        "build_meta_bytes": 597656,
+        "build_meta_sha256": "9fea12f2a74a787b962d8e914ea452db3cacf658bb1d4de0b965e9a7845477d0",
+        "content_type": "application/json",
+        "isolated_runtime_verified": true
+      },
+      "reproducibility_proof_sha256": "def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8"
+    },
+    "production_ui_observation": {
+      "republish_available": true,
+      "error_visible": false,
+      "prior_deployment_id": "2222049",
+      "prior_publish_ordinal": 100,
+      "new_publish_clicked": false
     }
   },
-  "next_safe_action": "Root restores the actual Emergent VSCode session. Copy the exact hash-verified evidence helper outside /app to /tmp/mezan-source-bytecode-recovery-2344.py. Run PYTHONDONTWRITEBYTECODE=1 python3 -B /tmp/mezan-source-bytecode-recovery-2344.py inventory, inspect the fresh two member names/hashes and inventory digest, then separately quarantine with that exact digest. The helper rechecks inactive official guard/exact HEAD/tree and both source files, then copies/fsyncs/verifies both private backups before precise deletion. No actual inventory, recovery or second build has run yet. After successful bounded recovery, rerun only the unchanged configured adapter and package gates; all later release/source-grant gates remain pending.",
-  "canonical_checkpoint": "Issue2344 and the documentation-only evidence branch are authoritative. A bounded update to the full issue1006 ledger did not persist on readback; no successful ledger update is claimed.",
-  "evidence_checkpoint_note": "Evidence-only helper/handoff successor to corrected ced19 checkpoint; immutable source A, intent B and Production are untouched. Twelve focused local tests and independent read-only review are complete. Never deploy this evidence branch.",
+  "next_safe_action": "Root owns the now-restored actual Emergent host. Do not repeat the completed cache recovery or successful adapter. Keep exact frozen A/B/merge and unrelated files; freshly verify own inactive guard and actual unchanged workspace, then official prepare and prepublish immediately before one authorized Republish. Require a newer explicit Deployment Succeeded and the official three-probe verification with matching release/source/JSON-MIME proof, ending in inactive own lease. Source flags/private grant and financial posting remain unactivated until their separate readiness gates.",
+  "canonical_checkpoint": "Issue2344 plus this evidence-only branch record the exact recovery/build state. Fresh issue1006 reread still has258755characters,2500comments,updated2026-12-11T15:36:30Z and no owned2344section. Earlier bounded body update failed persistence; preserve existing ledger. LEDGER-ENTRY.md contains a prepared exact record pinned to the recovery/build evidence commit; no canonical ledger update is claimed.",
+  "evidence_checkpoint_note": "Evidence-only actual-host recovery/build/package proof. Immutable source A, intent B and Production remain untouched; never deploy this evidence branch. Root observed all host actions; child recorded evidence only. New Actions budget block persists; no new hosted CI claimed or requested.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T18:19:50Z",
+  "evidence_observed_at": "2026-12-11T18:44:29Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
