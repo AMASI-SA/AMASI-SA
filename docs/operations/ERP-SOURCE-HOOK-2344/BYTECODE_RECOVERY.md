@@ -1,27 +1,30 @@
 # Evidence-only bytecode recovery handoff
 
-## Latest release coordination — ACTIVE ROOT LEASE / PUBLICATION IN PROGRESS
+## Latest release coordination — UI PUBLISHED / OFFICIAL VERIFY RUNNING
 
-As observed at 2026-12-11T18:48:02Z, root owns active lease actor
-`codex-erp-source-2344-20261211`, prepared at
-`2026-12-11T18:45:50.332472+00:00`. Private prepare output:
-`/tmp/mezan-source-release-prepare.d6r8goyl.json`. It binds source A
-`faec19a69c29376b17d08520a9057638a95e3b70`, deployment
-`d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf`, the frozen release ID and artifact.
+As observed at 2026-12-11T19:12:28Z, refreshed Emergent chat explicitly says
+**Deployment finished Dec 11, 09:59 PM** (Asia/Riyadh) and shows a new green
+Published version **fd40973**, UI container
+`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`. The UI retains its100thhistorylabel
+because the history is capped; no new publication ordinal is inferred.
+The actual observed completion label is recorded exactly; no full Cloud Build
+transcript is available or claimed.
 
-Official prepublish passed twice, the second immediately before the single
-authorized **Publish changes** click. Emergent shows a new deployment started
-**11December2026,21:47Asia/Riyadh**, UI container
-`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`, with Packaging your latest changes /
-Taking a snapshot and Workspace ready. **Deployment completion and official
-deployed verification remain pending; the root-owned lease is active.**
+Root's **single official three-pass deployed verification remains RUNNING**:
+actual /app Terminal1, PID13410, last observed09:26elapsed, S+, CPU6.7%.
+The frozen frontend has382publicfiles with canonical and cache-busted requests
+in each required round. No verification result/proof has returned, and no
+completed-pass count is inferred. Root asserted its exact actor, deployment
+d0ba and frozen rg5release before starting.
 
-Do not change /app, rebuild, republish, repeat cache recovery, prepare another
-lease or clear this lease. Root continues observing the existing deployment,
-then requires a newer explicit Deployment Succeeded and official three matching
-deployed probes ending in inactive own lease. Source flags/private grant and
-financial posting remain unactivated. Earlier no-lease entries below describe
-their historical checkpoints; this notice is the current coordination state.
+**Root's lease remains active**, actor
+`codex-erp-source-2344-20261211`, prepared
+`2026-12-11T18:45:50.332472+00:00`. Do not start a second verify, change /app,
+rebuild, republish, prepare another lease or clear this lease. Root observes
+the existing foreground process, then requires its successful full3passproof
+and official inactive lease before claiming the release fully verified.
+Source/HMAC grant, worker and financial posting remain disabled/unprovisioned.
+Earlier checkpoint statements below are historical and superseded here.
 
 This helper is outside the frozen A/B release and must not be deployed. The
 release owner has now completed this recovery on the actual `/app`. The two
@@ -30,7 +33,7 @@ configured adapter and separate package verification both passed. Do not
 repeat the completed recovery or build from this historical procedure.
 
 
-## Current actual-host checkpoint — recovery and build passed
+## Earlier accepted host checkpoint — recovery and build passed
 
 Root restored the actual Emergent editor and completed recovery using inventory
 SHA256 `b73e65cd9ad581ad8188ed2a35b8e5b8d4377790c24e8522cbd583ae83624a81`. The helper returned complete, verified both backups and removed only:

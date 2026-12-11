@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "root_owned_active_release_lease_publication_in_progress",
+  "phase": "ui_publication_finished_official_three_pass_verification_running_root_lease_active",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -193,9 +193,32 @@
       "final_prepublish_immediately_before_publish": true,
       "active": true,
       "closed": false
+    },
+    "official_deployed_release": {
+      "state": "running",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "cwd": "/app",
+      "terminal": "Terminal1",
+      "pid": 13410,
+      "attempts": 1,
+      "last_observed_elapsed": "09:26",
+      "last_observed_process_state": "S+",
+      "last_observed_cpu_percent": 6.7,
+      "exit_code": null,
+      "proof_generated": false,
+      "required_passes": 3,
+      "completed_passes_observed": null,
+      "frozen_frontend_public_files": 382,
+      "canonical_and_cache_busted_requests_required": true,
+      "owned_actor_release_and_deployment_asserted_before_start": true,
+      "expected_source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "expected_deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "expected_release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "evidence_source": "Root observed actual host process; no duplicate verify or independent child host action",
+      "observed_at": "2026-12-11T19:12:28Z"
     }
   },
-  "production_changed": null,
+  "production_changed": true,
   "server_hook_in_candidate": true,
   "production_route_available_claimed": false,
   "source_grant_provisioned": false,
@@ -213,11 +236,11 @@
     "deployment_merge": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
     "merge_tree": "763e8735285d572f0480c724824914e6e6cd6a56",
     "merged": true,
-    "published": false,
+    "published": true,
     "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
     "ci_host_rehearsals_passed": true,
     "actual_host_rehearsal_verified": true,
-    "shared_workspace_note": "Actual host recovery/build/package checks passed and frozen source remains exact. Root successfully prepared its own lease at2026-12-11T18:45:50.332472+00:00, passed exact prepublish twice (last immediately before publication), and clicked Publish changes once. Emergent shows the new deployment packaging/taking a snapshot. Completion and deployed identity are not verified; root's lease remains active. No other owner may mutate /app, rebuild, republish or clear this lease.",
+    "shared_workspace_note": "Actual publication is explicitly finished in refreshed Emergent chat atDec11 21:59Asia/Riyadh with new green Published versionfd40973 and container4a580d3a-df4a-599c-b3bb-fc54b9bb936a. No inferred101stordinal or Cloud Build transcript claim. Root's single official full three-pass verify is still running on actual/app Terminal1 PID13410; last observed09:26,S+,CPU6.7%. No result/proof yet; root's exact prepared lease remains active. Source/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
     "lease_created": true,
     "actual_host_attempts": 2,
     "actual_host_failure": {
@@ -312,12 +335,15 @@
       "reproducibility_proof_sha256": "def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8"
     },
     "production_ui_observation": {
-      "republish_available_before_click": true,
       "prior_deployment_id": "2222049",
-      "prior_publish_ordinal": 100,
       "new_publish_clicked": true,
       "new_ui_container_id": "4a580d3a-df4a-599c-b3bb-fc54b9bb936a",
-      "newer_deployment_succeeded_observed": false
+      "finished_label": "Deployment finished Dec 11, 09:59 PM",
+      "finished_local": "2026-12-11 21:59 Asia/Riyadh",
+      "published_version_label": "fd40973",
+      "published_version_green": true,
+      "history_cap_note": "The UI retains a 100th label because history is capped; no new ordinal is claimed.",
+      "official_deployed_verification_completed": false
     },
     "lease_active": true,
     "active_lease": {
@@ -341,27 +367,62 @@
       "evidence_source": "Root observed actual Emergent UI; child recorded evidence only",
       "authorized_publish_clicks": 1,
       "action": "Publish changes",
-      "state": "in_progress",
+      "state": "ui_finished_official_verification_running",
       "deployment_started_ui_local": "2026-12-11 21:47 Asia/Riyadh",
       "ui_time_precision": "minute",
       "ui_container_id": "4a580d3a-df4a-599c-b3bb-fc54b9bb936a",
       "ui_status": [
+        "Deployment finished",
+        "Published version fd40973"
+      ],
+      "workspace_ready": true,
+      "official_deployed_verification_completed": false,
+      "completed": true,
+      "observed_at": "2026-12-11T19:12:28Z",
+      "initial_ui_status": [
         "Packaging your latest changes",
         "Taking a snapshot"
       ],
-      "workspace_ready": true,
-      "newer_deployment_succeeded_observed": false,
-      "official_deployed_verification_completed": false,
-      "completed": false,
-      "observed_at": "2026-12-11T18:48:02Z"
+      "ui_finished_label": "Deployment finished Dec 11, 09:59 PM",
+      "ui_finished_local": "2026-12-11 21:59 Asia/Riyadh",
+      "ui_published_version_label": "fd40973",
+      "ui_published_version_color": "green",
+      "ui_publish_history_ordinal_inferred": false,
+      "ui_history_note": "The UI retains a 100th label because history is capped; no new ordinal is claimed.",
+      "newer_deployment_completion_observed": true,
+      "literal_deployment_succeeded_label_observed": false,
+      "full_cloud_build_transcript_available": false
+    },
+    "official_deployed_verification": {
+      "state": "running",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "cwd": "/app",
+      "terminal": "Terminal1",
+      "pid": 13410,
+      "attempts": 1,
+      "last_observed_elapsed": "09:26",
+      "last_observed_process_state": "S+",
+      "last_observed_cpu_percent": 6.7,
+      "exit_code": null,
+      "proof_generated": false,
+      "required_passes": 3,
+      "completed_passes_observed": null,
+      "frozen_frontend_public_files": 382,
+      "canonical_and_cache_busted_requests_required": true,
+      "owned_actor_release_and_deployment_asserted_before_start": true,
+      "expected_source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "expected_deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "expected_release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "evidence_source": "Root observed actual host process; no duplicate verify or independent child host action",
+      "observed_at": "2026-12-11T19:12:28Z"
     }
   },
-  "next_safe_action": "Root alone observes the already-started Emergent deployment. Do not prepare, rebuild, recover caches, click publication again or clear the active lease. After a newer explicit Deployment Succeeded, root runs the unchanged official three-probe verify for https://mezansalla.com; require exact sourceA/release/artifact and canonical/cache-busted JSON-MIME/runtime proof, then official status active:false. Until then deployment completion/runtime change are unverified. Both source flags, private grant and financial posting remain unactivated.",
-  "canonical_checkpoint": "Current STATUS and task2344 record root's active lease and publication in progress. Issue1006 remains unchanged because its oversized body has no owned2344section and the prior bounded write did not persist. No new1006write is attempted. LEDGER-ENTRY.md retains the prior exact pass-state draft with a prominent active-lease supersession notice.",
-  "evidence_checkpoint_note": "Documentation-only active-lease/publication checkpoint. Frozen A/B/Production source and all unrelated work preserved. No CI requested. Root owns all host/browser/release actions; no completion is claimed until official deployed verification closes its matching lease.",
+  "next_safe_action": "Root alone observes the existing foreground official verify process PID13410 in Terminal1; do not launch a second verification, rebuild, republish, prepare another lease or clear the active owned lease. When that same process returns, retain its private proof and require full3passes with exact sourceA/release/artifact/runtime and canonical/cache-busted JSON-MIME proofs, then official status active:false. Until proof returns successfully no fully verified-release claim is allowed. Source flags/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
+  "canonical_checkpoint": "Current STATUS and task2344 record observed UI publication completion with official3passverification still running and root lease active. Issue1006 remains unchanged; no retry against its oversized body. LEDGER-ENTRY.md is still an unposted draft with a current coordination notice superseding its earlier pass-state entry.",
+  "evidence_checkpoint_note": "Documentation-only observed UI publication completion / verification-running checkpoint. Frozen A/B/Production source preserved; no CI or host/browser actions by child. Root remains sole owner of the single verification and its active lease.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T18:48:02Z",
+  "evidence_observed_at": "2026-12-11T19:12:28Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
@@ -374,5 +435,9 @@
     "unique_binding_revision_ciphertext_verified": false,
     "remaining": "First signed live producer preflight must run exact _binding; only dedicated nonce/rate metadata may be written."
   },
-  "production_change_state": "publication_started_runtime_change_not_yet_verified"
+  "production_change_state": "new_ui_published_version_observed_official_release_verification_running",
+  "production_release_verified": false,
+  "source_flags_enabled": false,
+  "worker_enabled": false,
+  "posting_enabled": false
 }

@@ -1,19 +1,21 @@
 # Prepared canonical ledger body entry
 
-## Superseding coordination state — active root lease
+## Superseding coordination state — UI published, verify running, root lease active
 
-This file remains an **unposted** canonical-ledger draft. The pass-state record
-below is historical. At 2026-12-11T18:48:02Z, root owns lease actor
-`codex-erp-source-2344-20261211`, prepared
-`2026-12-11T18:45:50.332472+00:00`, binding Afaec19a69c29376b17d08520a9057638a95e3b70 /
-deploymentd0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf / the frozen rg5release.
-Two exact official prepublish checks passed and one authorized Publish changes
-was clicked. New UI container4a580d3a-df4a-599c-b3bb-fc54b9bb936a is packaging /
-taking a snapshot; completion and deployed verification are pending.
-**Lease active: do not mutate /app, rebuild, republish or clear another owner's
-lease.** Root alone follows the current deployment through newer success and
-official verify3/inactive. Current STATUS and issue2344 own the immutable
-checkpoint link; no new issue1006write was attempted.
+This remains an **unposted** canonical-ledger draft. At 2026-12-11T19:12:28Z,
+the refreshed Emergent chat shows Deployment finished Dec11,21:59Asia/Riyadh
+and new green Published versionfd40973, container4a580d3a-df4a-599c-b3bb-fc54b9bb936a.
+No inferred101stordinal and no full Cloud Build transcript are claimed.
+
+Root's single official production_release_guard.py verify remains running on
+actual/app Terminal1 PID13410 (last09:26elapsed,S+,CPU6.7%); no returned proof
+or completed-round count yet. Root's lease remains active under actor
+codex-erp-source-2344-20261211, prepared2026-12-11T18:45:50.332472+00:00.
+**No duplicate verify, rebuild, publication or lease clearing.** Root alone
+waits for the existing full3passresult and inactive own lease. Source/HMAC
+grant, worker and financial posting remain disabled/unprovisioned.
+Current STATUS and issue2344 hold the latest immutable checkpoint link.
+No issue1006retry occurred; the older pass-state entry below is historical.
 
 This record has **not** been written to issue1006. Its fresh body is258755characters with2500comments, and contains no owned task2344 section; the earlier bounded update failed persistence. Preserve existing ledger content. The immutable evidence commit below is reachable from this branch; this file is only the prepared continuation record.
 
