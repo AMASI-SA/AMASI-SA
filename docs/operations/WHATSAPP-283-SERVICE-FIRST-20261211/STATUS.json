@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "285_EXACT_REPAIR_STAGED_ON_OVH_CANONICAL_ACCEPTANCE_PENDING",
+  "state": "285_CANONICALLY_ACCEPTED_MERGED_WAITING_OWNER_PUBLICATION_AND_MATERIAL_STAGE",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Obtain successful canonical #285 acceptance, independently pinned receipt and exact artifact. No repeat of existing file staging.",
-    "Complete owner-side wrapper, detached host operation, and verified Windows backup task switch. Apply after verified fresh offhost predecessor and exact live stage; no in-place edits or re-download of retained image if compatibility gates pass.",
-    "Verify new encrypted backup/offhost acknowledgement, ingress and real handset responses."
+    "Owner dispatch of official persistent private release publication and exact receipt-only inactive material staging.",
+    "Verify publication, actual staging results, retained image compatibility and fresh predecessor backup; finish reviewed activation wrapper.",
+    "Guarded worker switch, encrypted offhost backup acknowledgement, ingress and real handset response test."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -378,7 +378,7 @@
     ],
     "ready_for_review": true,
     "canonical_acceptance_run": 48838512563,
-    "canonical_acceptance_state": "in_progress",
+    "canonical_acceptance_state": "success",
     "merged": false,
     "deployed": false,
     "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image.",
@@ -494,6 +494,29 @@
         "No live response restoration yet"
       ],
       "ready_for_activation": false
+    },
+    "accepted_source": {
+      "source_sha": "00cd4eb7e741db0585da950870e4b2dee08353ed",
+      "merge_sha": "3c94fec32dcf8d5780b8d1e79c90a9a1ab694ad0",
+      "tree_sha": "3d88bf6c46d33b5a375a3d1e1b1e137fd8385499",
+      "run_id": 48838512563,
+      "job_id": 150171729862,
+      "artifact_id": 16556872516,
+      "artifact_bytes": 761092292,
+      "receipt_sha256": "39cb2561c52492158dda3bfd95e3cf53343f43d2b6bb2e7665ca8fbd385bdc5c",
+      "image_id": "sha256:cb55b52c0f97681a0aeda38e21c26e4f97510ffa4401bd3221518eef672fff12",
+      "published": false,
+      "deployed": false
+    },
+    "material_stage_tool": {
+      "file": "Stage-AMASI-285-Accepted-Worker.py",
+      "sha256": "9eb21ca600c9f344c8fb5e401285bead8237f9fe515884ba8e6c40a153841e82",
+      "bytes": 108423,
+      "local_core_tests": 56,
+      "standalone_tests": 8,
+      "activation_supported": false,
+      "live_execution_verified": false,
+      "receipt_range_read_limit_bytes": 8388608
     }
   }
 }
