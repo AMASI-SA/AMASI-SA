@@ -1,5 +1,20 @@
 # Prepared canonical ledger body entry
 
+## Superseding coordination state — active root lease
+
+This file remains an **unposted** canonical-ledger draft. The pass-state record
+below is historical. At 2026-12-11T18:48:02Z, root owns lease actor
+`codex-erp-source-2344-20261211`, prepared
+`2026-12-11T18:45:50.332472+00:00`, binding Afaec19a69c29376b17d08520a9057638a95e3b70 /
+deploymentd0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf / the frozen rg5release.
+Two exact official prepublish checks passed and one authorized Publish changes
+was clicked. New UI container4a580d3a-df4a-599c-b3bb-fc54b9bb936a is packaging /
+taking a snapshot; completion and deployed verification are pending.
+**Lease active: do not mutate /app, rebuild, republish or clear another owner's
+lease.** Root alone follows the current deployment through newer success and
+official verify3/inactive. Current STATUS and issue2344 own the immutable
+checkpoint link; no new issue1006write was attempted.
+
 This record has **not** been written to issue1006. Its fresh body is258755characters with2500comments, and contains no owned task2344 section; the earlier bounded update failed persistence. Preserve existing ledger content. The immutable evidence commit below is reachable from this branch; this file is only the prepared continuation record.
 
 ### ERP-SOURCE-HOOK-2344 — actual-host recovery and release rehearsal passed

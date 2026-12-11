@@ -1,5 +1,28 @@
 # Evidence-only bytecode recovery handoff
 
+## Latest release coordination — ACTIVE ROOT LEASE / PUBLICATION IN PROGRESS
+
+As observed at 2026-12-11T18:48:02Z, root owns active lease actor
+`codex-erp-source-2344-20261211`, prepared at
+`2026-12-11T18:45:50.332472+00:00`. Private prepare output:
+`/tmp/mezan-source-release-prepare.d6r8goyl.json`. It binds source A
+`faec19a69c29376b17d08520a9057638a95e3b70`, deployment
+`d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf`, the frozen release ID and artifact.
+
+Official prepublish passed twice, the second immediately before the single
+authorized **Publish changes** click. Emergent shows a new deployment started
+**11December2026,21:47Asia/Riyadh**, UI container
+`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`, with Packaging your latest changes /
+Taking a snapshot and Workspace ready. **Deployment completion and official
+deployed verification remain pending; the root-owned lease is active.**
+
+Do not change /app, rebuild, republish, repeat cache recovery, prepare another
+lease or clear this lease. Root continues observing the existing deployment,
+then requires a newer explicit Deployment Succeeded and official three matching
+deployed probes ending in inactive own lease. Source flags/private grant and
+financial posting remain unactivated. Earlier no-lease entries below describe
+their historical checkpoints; this notice is the current coordination state.
+
 This helper is outside the frozen A/B release and must not be deployed. The
 release owner has now completed this recovery on the actual `/app`. The two
 reviewed generated members were copied, verified and removed; the subsequent

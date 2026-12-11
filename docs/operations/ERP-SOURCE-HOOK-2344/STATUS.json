@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "actual_host_recovery_build_and_package_verification_passed_prepare_publish_pending",
+  "phase": "root_owned_active_release_lease_publication_in_progress",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -177,9 +177,25 @@
         "isolated_runtime_verified": true
       },
       "reproducibility_proof_sha256": "def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8"
+    },
+    "actual_prepare_prepublish": {
+      "owner": "root release owner",
+      "actor": "codex-erp-source-2344-20261211",
+      "prepared_at": "2026-12-11T18:45:50.332472+00:00",
+      "prepare_output": "/tmp/mezan-source-release-prepare.d6r8goyl.json",
+      "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "prepare_success": true,
+      "prepublish_success": true,
+      "prepublish_successful_checks": 2,
+      "final_prepublish_immediately_before_publish": true,
+      "active": true,
+      "closed": false
     }
   },
-  "production_changed": false,
+  "production_changed": null,
   "server_hook_in_candidate": true,
   "production_route_available_claimed": false,
   "source_grant_provisioned": false,
@@ -201,8 +217,8 @@
     "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
     "ci_host_rehearsals_passed": true,
     "actual_host_rehearsal_verified": true,
-    "shared_workspace_note": "Actual Emergent editor restored. Root completed exact two-member copy/fsync/verify recovery; metadata for1413unrelated paths including .env remained unchanged. Exact d0ba/tree/branch/intent and inactive guard reverified. Second actual configured adapter passed exit0 in93.9s, separate official package verification passed exit0 with frozen A/release/artifact and isolated runtime proofs. No lease, publication, source flag, private grant or posting change at this checkpoint.",
-    "lease_created": false,
+    "shared_workspace_note": "Actual host recovery/build/package checks passed and frozen source remains exact. Root successfully prepared its own lease at2026-12-11T18:45:50.332472+00:00, passed exact prepublish twice (last immediately before publication), and clicked Publish changes once. Emergent shows the new deployment packaging/taking a snapshot. Completion and deployed identity are not verified; root's lease remains active. No other owner may mutate /app, rebuild, republish or clear this lease.",
+    "lease_created": true,
     "actual_host_attempts": 2,
     "actual_host_failure": {
       "stage": "before_frontend_build",
@@ -296,19 +312,56 @@
       "reproducibility_proof_sha256": "def565a8c21b56c2e11280d17d452df7bbbece4842ddf27410180237182546f8"
     },
     "production_ui_observation": {
-      "republish_available": true,
-      "error_visible": false,
+      "republish_available_before_click": true,
       "prior_deployment_id": "2222049",
       "prior_publish_ordinal": 100,
-      "new_publish_clicked": false
+      "new_publish_clicked": true,
+      "new_ui_container_id": "4a580d3a-df4a-599c-b3bb-fc54b9bb936a",
+      "newer_deployment_succeeded_observed": false
+    },
+    "lease_active": true,
+    "active_lease": {
+      "owner": "root release owner",
+      "actor": "codex-erp-source-2344-20261211",
+      "prepared_at": "2026-12-11T18:45:50.332472+00:00",
+      "prepare_output": "/tmp/mezan-source-release-prepare.d6r8goyl.json",
+      "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "prepare_success": true,
+      "prepublish_success": true,
+      "prepublish_successful_checks": 2,
+      "final_prepublish_immediately_before_publish": true,
+      "active": true,
+      "closed": false
+    },
+    "publish_requested": true,
+    "publication": {
+      "evidence_source": "Root observed actual Emergent UI; child recorded evidence only",
+      "authorized_publish_clicks": 1,
+      "action": "Publish changes",
+      "state": "in_progress",
+      "deployment_started_ui_local": "2026-12-11 21:47 Asia/Riyadh",
+      "ui_time_precision": "minute",
+      "ui_container_id": "4a580d3a-df4a-599c-b3bb-fc54b9bb936a",
+      "ui_status": [
+        "Packaging your latest changes",
+        "Taking a snapshot"
+      ],
+      "workspace_ready": true,
+      "newer_deployment_succeeded_observed": false,
+      "official_deployed_verification_completed": false,
+      "completed": false,
+      "observed_at": "2026-12-11T18:48:02Z"
     }
   },
-  "next_safe_action": "Root owns the now-restored actual Emergent host. Do not repeat the completed cache recovery or successful adapter. Keep exact frozen A/B/merge and unrelated files; freshly verify own inactive guard and actual unchanged workspace, then official prepare and prepublish immediately before one authorized Republish. Require a newer explicit Deployment Succeeded and the official three-probe verification with matching release/source/JSON-MIME proof, ending in inactive own lease. Source flags/private grant and financial posting remain unactivated until their separate readiness gates.",
-  "canonical_checkpoint": "Issue2344 plus this evidence-only branch record the exact recovery/build state. Fresh issue1006 reread still has258755characters,2500comments,updated2026-12-11T15:36:30Z and no owned2344section. Earlier bounded body update failed persistence; preserve existing ledger. LEDGER-ENTRY.md contains a prepared exact record pinned to the recovery/build evidence commit; no canonical ledger update is claimed.",
-  "evidence_checkpoint_note": "Evidence-only actual-host recovery/build/package proof. Immutable source A, intent B and Production remain untouched; never deploy this evidence branch. Root observed all host actions; child recorded evidence only. New Actions budget block persists; no new hosted CI claimed or requested.",
+  "next_safe_action": "Root alone observes the already-started Emergent deployment. Do not prepare, rebuild, recover caches, click publication again or clear the active lease. After a newer explicit Deployment Succeeded, root runs the unchanged official three-probe verify for https://mezansalla.com; require exact sourceA/release/artifact and canonical/cache-busted JSON-MIME/runtime proof, then official status active:false. Until then deployment completion/runtime change are unverified. Both source flags, private grant and financial posting remain unactivated.",
+  "canonical_checkpoint": "Current STATUS and task2344 record root's active lease and publication in progress. Issue1006 remains unchanged because its oversized body has no owned2344section and the prior bounded write did not persist. No new1006write is attempted. LEDGER-ENTRY.md retains the prior exact pass-state draft with a prominent active-lease supersession notice.",
+  "evidence_checkpoint_note": "Documentation-only active-lease/publication checkpoint. Frozen A/B/Production source and all unrelated work preserved. No CI requested. Root owns all host/browser/release actions; no completion is claimed until official deployed verification closes its matching lease.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T18:44:29Z",
+  "evidence_observed_at": "2026-12-11T18:48:02Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
@@ -320,5 +373,6 @@
     "salla_request_performed": false,
     "unique_binding_revision_ciphertext_verified": false,
     "remaining": "First signed live producer preflight must run exact _binding; only dedicated nonce/rate metadata may be written."
-  }
+  },
+  "production_change_state": "publication_started_runtime_change_not_yet_verified"
 }
