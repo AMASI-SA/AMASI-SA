@@ -4,10 +4,17 @@
   "branch": "codex/erp-source-hook-2344-20261211",
   "production_base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
   "accepted_producer_source": "3335ea3c61fed04e803a64d35e731476502721db",
-  "companions": [2341, 2342, 2343, "AMASI-SA/mezan-erp-core#433"],
+  "companions": [
+    2341,
+    2342,
+    2343,
+    "AMASI-SA/mezan-erp-core#433"
+  ],
   "phase": "recoverable_candidate_pending_hosted_mount_acceptance",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
-  "modified_existing_files": ["backend/server.py"],
+  "modified_existing_files": [
+    "backend/server.py"
+  ],
   "transplanted_files": 20,
   "new_task_files": 5,
   "verification": {
@@ -16,7 +23,20 @@
     "python_parse": "15 files passed",
     "hosted_actual_mount_and_real_mongo": "pending; requires at least130 executed cases and zero skips/errors/failures",
     "historical_upstream": "PR2343 run48666804527 passed118 actual-Mongo/source cases; not current-head acceptance",
-    "local_runtime_limit": "pytest, pymongo and motor unavailable; no substitute package or skipped gate"
+    "local_runtime_limit": "pytest, pymongo and motor unavailable; no substitute package or skipped gate",
+    "first_hosted_mount_run": {
+      "source": "bc48808e015790d23ac7cb1963e8214bba0d34c9",
+      "run": 48814277373,
+      "result": "125 passed, 5 failed, 26 subtests passed; all118 inherited source/Mongo cases passed",
+      "cause": "New test harness assumed flat FastAPI routes and passed datetime to original wire verifier; replaced with actual HTTP401/404 checks and ISO timestamp. No producer/runtime change.",
+      "corrected_hosted_acceptance": "pending"
+    },
+    "current_inherited_suites": {
+      "period_run": 48814276893,
+      "original_run": 48814276855,
+      "source": "bc48808e015790d23ac7cb1963e8214bba0d34c9",
+      "result": "both success"
+    }
   },
   "production_changed": false,
   "server_hook_in_candidate": true,

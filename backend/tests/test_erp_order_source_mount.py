@@ -86,10 +86,6 @@ def mounted_app(env, db=None):
     return app
 
 
-def route_paths(app):
-    return {route.path for route in app.routes}
-
-
 async def post(app, path, body=b"{}", headers=None):
     import httpx
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
@@ -137,7 +133,6 @@ class SourceMountRuntimeTests(unittest.TestCase):
         app = mounted_app({}, NoDatabase())
         self.assertFalse(app.state.erp_order_source_routes_mounted)
         self.assertFalse(app.state.erp_order_period_routes_mounted)
-        self.assertTrue(SOURCE_PATHS.isdisjoint(route_paths(app)))
         for path in SOURCE_PATHS:
             self.assertEqual(asyncio.run(post(app, path)).status_code, 404)
 
@@ -146,20 +141,22 @@ class SourceMountRuntimeTests(unittest.TestCase):
                            "MEZAN_ERP_PERIOD_SOURCE_ENABLED": "0",
                            "MEZAN_ERP_SOURCE_HMAC_KEY": "synthetic-invalid-staged-key",
                            "MEZAN_ERP_SOURCE_OWNER_ID": ""}, NoDatabase())
-        self.assertTrue(SOURCE_PATHS.isdisjoint(route_paths(app)))
+        for path in SOURCE_PATHS:
+            self.assertEqual(asyncio.run(post(app, path)).status_code, 404)
 
     def test_original_only_does_not_mount_period(self):
         app = mounted_app(enabled_env(period="0"))
         self.assertTrue(app.state.erp_order_source_routes_mounted)
         self.assertFalse(app.state.erp_order_period_routes_mounted)
-        self.assertIn("/api/internal/erp/original-order", route_paths(app))
-        self.assertNotIn("/api/internal/erp/order-period", route_paths(app))
+        self.assertEqual(asyncio.run(post(app, "/api/internal/erp/original-order")).status_code, 401)
+        self.assertEqual(asyncio.run(post(app, "/api/internal/erp/order-period")).status_code, 404)
 
     def test_fully_configured_mounts_both_without_reading_tokens_at_startup(self):
         app = mounted_app(enabled_env())
         self.assertTrue(app.state.erp_order_source_routes_mounted)
         self.assertTrue(app.state.erp_order_period_routes_mounted)
-        self.assertTrue(SOURCE_PATHS <= route_paths(app))
+        for path in SOURCE_PATHS:
+            self.assertEqual(asyncio.run(post(app, path)).status_code, 401)
         self.assertEqual(app.openapi()["paths"].keys(), {"/api/existing-route"})
 
     def test_preexisting_api_route_remains_attached(self):
@@ -244,7 +241,7 @@ class SourceMountRuntimeTests(unittest.TestCase):
             self.assertEqual(original_response.status_code, 200, original_response.text)
             original = verify_source_response(
                 original_response.content, expected_request=original_request,
-                key_id=CONFIG.key_id, secret=CONFIG.secret, now=NOW)
+                key_id=CONFIG.key_id, secret=CONFIG.secret, now=NOW.isoformat())
             self.assertEqual(original["original_order"]["id"], 60001)
             period_request, period_body, period_headers = period_request_bytes()
             period_response = asyncio.run(post(
