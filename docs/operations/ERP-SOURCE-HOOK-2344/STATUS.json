@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "ui_publication_finished_official_three_pass_verification_running_root_lease_active",
+  "phase": "source_release_published_and_officially_verified_private_grant_reader_enablement_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -195,27 +195,61 @@
       "closed": false
     },
     "official_deployed_release": {
-      "state": "running",
+      "evidence_source": "Root observed the single actual official verification result and subsequent guard status",
       "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
       "cwd": "/app",
       "terminal": "Terminal1",
-      "pid": 13410,
+      "last_known_pid": 13410,
       "attempts": 1,
-      "last_observed_elapsed": "09:26",
-      "last_observed_process_state": "S+",
-      "last_observed_cpu_percent": 6.7,
-      "exit_code": null,
-      "proof_generated": false,
-      "required_passes": 3,
-      "completed_passes_observed": null,
-      "frozen_frontend_public_files": 382,
-      "canonical_and_cache_busted_requests_required": true,
-      "owned_actor_release_and_deployment_asserted_before_start": true,
-      "expected_source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
-      "expected_deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
-      "expected_release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
-      "evidence_source": "Root observed actual host process; no duplicate verify or independent child host action",
-      "observed_at": "2026-12-11T19:12:28Z"
+      "state": "passed",
+      "exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "protocol_version": 5,
+      "proof_generated": true,
+      "proof_path": "/tmp/mezan-source-published-verify.bs3a4_1l.json",
+      "proof_bytes": 43196,
+      "proof_sha256": "2390768abafcc1778e4e83621be6b09c8ff2bd31d9b279fd35aa5a686c5401ad",
+      "proof_file_mtime_completed_at": "2026-12-11T19:17:03.723623+00:00",
+      "source_git_sha": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "source_base_git_sha": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+      "deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "boot_started_at": "2026-12-11T18:58:43.154679+00:00",
+      "boot_started_at_observations": [
+        "2026-12-11T18:58:43.154679+00:00"
+      ],
+      "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "frontend_checked_requests_per_round": 772,
+      "frontend_shell_index_spa_cache_control": "no-cache, no-store, must-revalidate",
+      "frontend_service_workers": [
+        {
+          "path": "/service-worker.js",
+          "retirement_payload_present": true,
+          "cache_control": "no-cache, no-store, must-revalidate, max-age=0"
+        },
+        {
+          "path": "/sw.js",
+          "retirement_payload_present": true,
+          "cache_control": "no-cache, no-store, must-revalidate, max-age=0"
+        }
+      ],
+      "backend_runtime_source": {
+        "file_count": 1573,
+        "manifest_sha256": "9e317ac74d89fac6119493f8e40131eac4f200a747639bda63888fd8b8ecac58",
+        "source_tree_sha256": "dbe5f69a3c4b5bb9154a314c707bcc5b9a95eb210dfb01b269fddaab55f7621f"
+      },
+      "release_control_source": {
+        "file_count": 351,
+        "manifest_sha256": "2e5e6f02fa41cd361f529d24d167dba61d5eac13a8debb37c23d78f8795b81a1",
+        "source_tree_sha256": "d839a545bc5cd0a3279107f26bc29d64c60d5e1911c9486651bc69eebca24e0b"
+      },
+      "canonical_and_cache_busted_json_mime_proof_passed": true,
+      "guard_after": {
+        "active": false
+      },
+      "lease_closed_after_success": true,
+      "observed_at": "2026-12-11T19:18:43Z"
     }
   },
   "production_changed": true,
@@ -240,7 +274,7 @@
     "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
     "ci_host_rehearsals_passed": true,
     "actual_host_rehearsal_verified": true,
-    "shared_workspace_note": "Actual publication is explicitly finished in refreshed Emergent chat atDec11 21:59Asia/Riyadh with new green Published versionfd40973 and container4a580d3a-df4a-599c-b3bb-fc54b9bb936a. No inferred101stordinal or Cloud Build transcript claim. Root's single official full three-pass verify is still running on actual/app Terminal1 PID13410; last observed09:26,S+,CPU6.7%. No result/proof yet; root's exact prepared lease remains active. Source/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
+    "shared_workspace_note": "Actual Emergent publication finished atDec11 21:59Asia/Riyadh with green Published versionfd40973, container4a580d3a-df4a-599c-b3bb-fc54b9bb936a. The single official full3pass verification returned exit0/verifiedtrue/checks3 with exact frozen source/base/deployment/release/artifact/source manifests, stable boot and canonical/cache-busted runtime/JSON-MIME/cache proofs. Subsequent official guard status is active:false; root's lease closed after success. No second verification/publication or source/HMAC grant, worker, financial posting activation occurred.",
     "lease_created": true,
     "actual_host_attempts": 2,
     "actual_host_failure": {
@@ -343,9 +377,9 @@
       "published_version_label": "fd40973",
       "published_version_green": true,
       "history_cap_note": "The UI retains a 100th label because history is capped; no new ordinal is claimed.",
-      "official_deployed_verification_completed": false
+      "official_deployed_verification_completed": true
     },
-    "lease_active": true,
+    "lease_active": false,
     "active_lease": {
       "owner": "root release owner",
       "actor": "codex-erp-source-2344-20261211",
@@ -359,15 +393,19 @@
       "prepublish_success": true,
       "prepublish_successful_checks": 2,
       "final_prepublish_immediately_before_publish": true,
-      "active": true,
-      "closed": false
+      "active": false,
+      "closed": true,
+      "closed_after_successful_official_verification": true,
+      "guard_after": {
+        "active": false
+      }
     },
     "publish_requested": true,
     "publication": {
       "evidence_source": "Root observed actual Emergent UI; child recorded evidence only",
       "authorized_publish_clicks": 1,
       "action": "Publish changes",
-      "state": "ui_finished_official_verification_running",
+      "state": "finished_and_officially_verified",
       "deployment_started_ui_local": "2026-12-11 21:47 Asia/Riyadh",
       "ui_time_precision": "minute",
       "ui_container_id": "4a580d3a-df4a-599c-b3bb-fc54b9bb936a",
@@ -376,9 +414,9 @@
         "Published version fd40973"
       ],
       "workspace_ready": true,
-      "official_deployed_verification_completed": false,
+      "official_deployed_verification_completed": true,
       "completed": true,
-      "observed_at": "2026-12-11T19:12:28Z",
+      "observed_at": "2026-12-11T19:18:43Z",
       "initial_ui_status": [
         "Packaging your latest changes",
         "Taking a snapshot"
@@ -391,38 +429,73 @@
       "ui_history_note": "The UI retains a 100th label because history is capped; no new ordinal is claimed.",
       "newer_deployment_completion_observed": true,
       "literal_deployment_succeeded_label_observed": false,
-      "full_cloud_build_transcript_available": false
+      "full_cloud_build_transcript_available": false,
+      "official_deployed_verification_passed": true
     },
     "official_deployed_verification": {
-      "state": "running",
+      "evidence_source": "Root observed the single actual official verification result and subsequent guard status",
       "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/production_release_guard.py verify --url https://mezansalla.com",
       "cwd": "/app",
       "terminal": "Terminal1",
-      "pid": 13410,
+      "last_known_pid": 13410,
       "attempts": 1,
-      "last_observed_elapsed": "09:26",
-      "last_observed_process_state": "S+",
-      "last_observed_cpu_percent": 6.7,
-      "exit_code": null,
-      "proof_generated": false,
-      "required_passes": 3,
-      "completed_passes_observed": null,
-      "frozen_frontend_public_files": 382,
-      "canonical_and_cache_busted_requests_required": true,
-      "owned_actor_release_and_deployment_asserted_before_start": true,
-      "expected_source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
-      "expected_deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
-      "expected_release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
-      "evidence_source": "Root observed actual host process; no duplicate verify or independent child host action",
-      "observed_at": "2026-12-11T19:12:28Z"
+      "state": "passed",
+      "exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "protocol_version": 5,
+      "proof_generated": true,
+      "proof_path": "/tmp/mezan-source-published-verify.bs3a4_1l.json",
+      "proof_bytes": 43196,
+      "proof_sha256": "2390768abafcc1778e4e83621be6b09c8ff2bd31d9b279fd35aa5a686c5401ad",
+      "proof_file_mtime_completed_at": "2026-12-11T19:17:03.723623+00:00",
+      "source_git_sha": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "source_base_git_sha": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+      "deployment_git_sha": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+      "boot_started_at": "2026-12-11T18:58:43.154679+00:00",
+      "boot_started_at_observations": [
+        "2026-12-11T18:58:43.154679+00:00"
+      ],
+      "frontend_artifact_tree_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652",
+      "frontend_checked_requests_per_round": 772,
+      "frontend_shell_index_spa_cache_control": "no-cache, no-store, must-revalidate",
+      "frontend_service_workers": [
+        {
+          "path": "/service-worker.js",
+          "retirement_payload_present": true,
+          "cache_control": "no-cache, no-store, must-revalidate, max-age=0"
+        },
+        {
+          "path": "/sw.js",
+          "retirement_payload_present": true,
+          "cache_control": "no-cache, no-store, must-revalidate, max-age=0"
+        }
+      ],
+      "backend_runtime_source": {
+        "file_count": 1573,
+        "manifest_sha256": "9e317ac74d89fac6119493f8e40131eac4f200a747639bda63888fd8b8ecac58",
+        "source_tree_sha256": "dbe5f69a3c4b5bb9154a314c707bcc5b9a95eb210dfb01b269fddaab55f7621f"
+      },
+      "release_control_source": {
+        "file_count": 351,
+        "manifest_sha256": "2e5e6f02fa41cd361f529d24d167dba61d5eac13a8debb37c23d78f8795b81a1",
+        "source_tree_sha256": "d839a545bc5cd0a3279107f26bc29d64c60d5e1911c9486651bc69eebca24e0b"
+      },
+      "canonical_and_cache_busted_json_mime_proof_passed": true,
+      "guard_after": {
+        "active": false
+      },
+      "lease_closed_after_success": true,
+      "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Root alone observes the existing foreground official verify process PID13410 in Terminal1; do not launch a second verification, rebuild, republish, prepare another lease or clear the active owned lease. When that same process returns, retain its private proof and require full3passes with exact sourceA/release/artifact/runtime and canonical/cache-busted JSON-MIME proofs, then official status active:false. Until proof returns successfully no fully verified-release claim is allowed. Source flags/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
-  "canonical_checkpoint": "Current STATUS and task2344 record observed UI publication completion with official3passverification still running and root lease active. Issue1006 remains unchanged; no retry against its oversized body. LEDGER-ENTRY.md is still an unposted draft with a current coordination notice superseding its earlier pass-state entry.",
-  "evidence_checkpoint_note": "Documentation-only observed UI publication completion / verification-running checkpoint. Frozen A/B/Production source preserved; no CI or host/browser actions by child. Root remains sole owner of the single verification and its active lease.",
+  "next_safe_action": "Source publication and official deployed verification are complete; do not republish or repeat verification for this milestone. No active lease remains. Continue only the separate monitor/Windows-budget/private-grant readiness work: preserve the accepted source A/B/merge, await the reader owner's one Windows validation retry after the user-confirmed budget adjustment, provision the dedicated private grant through the reviewed private handoff, then enforce exact signed live binding/revision/ciphertext checks and first explicit period acceptance before enabling the independent reader. Source flags/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
+  "canonical_checkpoint": "Final STATUS and task2344 record the passed single official3passverification and closed lease. Issue1006 remains unmodified because its oversized body has no owned2344section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md contains a prepared final record pinned to the immutable final verification evidence commit, without claiming it was posted.",
+  "evidence_checkpoint_note": "Final bounded documentation-only published-source proof. Root observed the actual official result; child records its exact bounded evidence and private proof digest/path. Frozen A/B/Production source preserved; no new CI, host/browser, source/HMAC, reader or financial mutation. Previous active-lease notices are superseded by verified guard active:false.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T19:12:28Z",
+  "evidence_observed_at": "2026-12-11T19:18:43Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
@@ -435,9 +508,21 @@
     "unique_binding_revision_ciphertext_verified": false,
     "remaining": "First signed live producer preflight must run exact _binding; only dedicated nonce/rate metadata may be written."
   },
-  "production_change_state": "new_ui_published_version_observed_official_release_verification_running",
-  "production_release_verified": false,
+  "production_change_state": "published_release_verified_by_single_official_three_pass_run_and_inactive_guard",
+  "production_release_verified": true,
   "source_flags_enabled": false,
   "worker_enabled": false,
-  "posting_enabled": false
+  "posting_enabled": false,
+  "current_blockers": [
+    "The user confirmed the Actions budget adjustment; the reader owner is resuming one Windows validation job and its accepted result is still pending.",
+    "Dedicated private source HMAC grant has not been provisioned and the independent reader is not enabled.",
+    "First signed live producer binding/period acceptance remains pending after the private grant and reader gates."
+  ],
+  "monitor_readiness_followup": {
+    "source": "Root reported the user's budget-adjustment confirmation after official source verification passed",
+    "actions_budget_adjustment_user_confirmed": true,
+    "windows_single_retry_owner": "reader agent",
+    "windows_retry_result_accepted": false,
+    "source_ci_action_performed": false
+  }
 }

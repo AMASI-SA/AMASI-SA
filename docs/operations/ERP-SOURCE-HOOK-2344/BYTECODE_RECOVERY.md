@@ -1,30 +1,48 @@
 # Evidence-only bytecode recovery handoff
 
-## Latest release coordination — UI PUBLISHED / OFFICIAL VERIFY RUNNING
+## Final release state — OFFICIAL THREE-PASS VERIFY PASSED / LEASE CLOSED
 
-As observed at 2026-12-11T19:12:28Z, refreshed Emergent chat explicitly says
-**Deployment finished Dec 11, 09:59 PM** (Asia/Riyadh) and shows a new green
-Published version **fd40973**, UI container
-`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`. The UI retains its100thhistorylabel
-because the history is capped; no new publication ordinal is inferred.
-The actual observed completion label is recorded exactly; no full Cloud Build
-transcript is available or claimed.
+Root's single actual official verification returned **exit0, verified:true,
+checks:3, protocol5**. The subsequent official guard returned **active:false**;
+the prepared root lease closed after successful verification. No duplicate
+verification or additional publication occurred.
 
-Root's **single official three-pass deployed verification remains RUNNING**:
-actual /app Terminal1, PID13410, last observed09:26elapsed, S+, CPU6.7%.
-The frozen frontend has382publicfiles with canonical and cache-busted requests
-in each required round. No verification result/proof has returned, and no
-completed-pass count is inferred. Root asserted its exact actor, deployment
-d0ba and frozen rg5release before starting.
+Private retained proof: `/tmp/mezan-source-published-verify.bs3a4_1l.json` (43196bytes).
+SHA256: `2390768abafcc1778e4e83621be6b09c8ff2bd31d9b279fd35aa5a686c5401ad`.
+Proof completion file mtime: `2026-12-11T19:17:03.723623+00:00`.
 
-**Root's lease remains active**, actor
-`codex-erp-source-2344-20261211`, prepared
-`2026-12-11T18:45:50.332472+00:00`. Do not start a second verify, change /app,
-rebuild, republish, prepare another lease or clear this lease. Root observes
-the existing foreground process, then requires its successful full3passproof
-and official inactive lease before claiming the release fully verified.
-Source/HMAC grant, worker and financial posting remain disabled/unprovisioned.
-Earlier checkpoint statements below are historical and superseded here.
+The proof binds source A `faec19a69c29376b17d08520a9057638a95e3b70`,
+source base `9fa90163cf70d0a660d5280d4b7959b90fa66eeb`,
+deployment `d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf`,
+release `rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7`,
+and frontend artifact `da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652`.
+All3rounds observed the same boot `2026-12-11T18:58:43.154679+00:00`;
+each round checked772frontend requests, including the canonical/cache-busted
+JSON-MIME/runtime contract. Shell/index/SPA cache policy is
+`no-cache, no-store, must-revalidate`. Both `/service-worker.js` and
+`/sw.js` expose retirement payloads with
+`no-cache, no-store, must-revalidate, max-age=0`.
+
+Backend runtime source:1573files, manifestSHA256
+`9e317ac74d89fac6119493f8e40131eac4f200a747639bda63888fd8b8ecac58`,
+source treeSHA256
+`dbe5f69a3c4b5bb9154a314c707bcc5b9a95eb210dfb01b269fddaab55f7621f`.
+Release control source:351files, manifestSHA256
+`2e5e6f02fa41cd361f529d24d167dba61d5eac13a8debb37c23d78f8795b81a1`,
+source treeSHA256
+`d839a545bc5cd0a3279107f26bc29d64c60d5e1911c9486651bc69eebca24e0b`.
+
+Observed UI publication remains **Deployment finished Dec11,21:59Asia/Riyadh**,
+green Published version **fd40973**, container
+`4a580d3a-df4a-599c-b3bb-fc54b9bb936a`. The capped history does not establish a
+new publication ordinal. No full Cloud Build transcript is claimed.
+
+**Publication and its official verification are complete; no active lease
+remains for this release.** Do not replay the completed build/recovery/publish/
+verify milestone. Private source HMAC provisioning, independent reader/worker
+enablement and financial posting have not occurred. The user confirmed the Actions budget adjustment and the reader owner is
+resuming one Windows validation job; its accepted result remains pending.
+Subsequent private-grant/live-source acceptance remains separate pending work. Earlier checkpoint statements below are historical.
 
 This helper is outside the frozen A/B release and must not be deployed. The
 release owner has now completed this recovery on the actual `/app`. The two
