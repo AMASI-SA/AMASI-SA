@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "OVH_IMAGE_STAGED_PROFILE_REHEARSED_INACTIVE_HELPERS_PREPARED_LOCALLY",
+  "state": "OVH_INACTIVE_OPERATIONAL_MATERIALS_OWNER_VERIFIED_CUTOVER_PREPARATION_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,10 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Run inactive versioned materials preparation on OVH",
-    "Finish executable and tested durable switch controller with current recovery closure and one-sender fence",
-    "Fresh on/offhost backup, prospective cutover and verified loaded service profile",
-    "Live handset checks"
+    "Run cutover preparation once and verify actual inert profile comparison and current offhost backup",
+    "Complete and verify actual durable activation/finalize/rollback controller",
+    "One controlled activation and handset checks"
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -144,6 +143,37 @@
     "local_tests_scope": "11 synthetic generator cases with exact original pinned #247 helper source bytes, 5 embedded builder/actual old controller native override cases; no host fixture or full controller integration claim",
     "live_execution": false,
     "scope": "Generate and install only new inactive worker/helper/profile paths, including Windows exporter sources; no live file, service, DB or activation change; no fresh cutover time retained",
+    "delivery": "conversation attachment"
+  },
+  "actual_inactive_materials": {
+    "evidence": "owner pasted successful --prepare-materials receipt",
+    "reason_code": "SERVICE_FIRST_OPERATIONAL_MATERIALS_STAGED_NOT_ACTIVATED",
+    "inactive_profile_sha256": "52a2efe9ca1d032c3703760f47d92cae3064d4ab7b448039346da32a4f95415c",
+    "runtime_template_sha256": "0f131f825740d9d6f756ad5d8efd5234d246a4160c4f964a84737cc2e8e6cdcf",
+    "worker_manifest_sha256": "c83bd2c9e2a3e8f35b2b674151b5df15e47c13cb261cfb70fedd1797269cfcff",
+    "worker_files_verified": 121,
+    "helper_files_prepared": 7,
+    "windows_helpers_prepared": 3,
+    "backup_helper_verified": true,
+    "backup_capacity_gate_passed": true,
+    "native_credential_scope_prepared": true,
+    "new_native_launcher_verified": true,
+    "predecessor_verified": true,
+    "meta_timer_off": true,
+    "trial_cutover_discarded": true,
+    "activation_performed": false,
+    "services_changed": false,
+    "database_changed": false,
+    "ready_for_activation": false
+  },
+  "owner_cutover_preparation_tool": {
+    "filename": "Prepare-AMASI-283-Cutover.py",
+    "sha256": "a711aea100fe984dcc17138ff623bdbfcc07a2eaf6bc07daa038108107e98907",
+    "mode": "--prepare-cutover",
+    "local_tests_passed": 11,
+    "local_tests_scope": "Exact old stack argument generation for both roles, actual old metadata profile normalizer, mocked container create/remove and reject running container, backup identity/freshness/export proof, new Windows helper installation and pin verification; no live host or full controller integration",
+    "live_execution": false,
+    "scope": "Verify staged material pins, never-started isolated trial container profiles, verify or capture fresh prior encrypted backup and offhost export, prepare new Windows helper directory without task switch; no production service stop or activation",
     "delivery": "conversation attachment"
   }
 }
