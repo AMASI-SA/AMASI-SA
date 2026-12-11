@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "SERVICE_FIRST_283_ACTIVE_BOTH_BACKUPS_VERIFIED_HANDSET_PENDING",
+  "state": "283_ACTIVE_HANDSET_SMOKE_FAILED_P0_CSAT_TRANSPORT_REPAIR_IN_ACCEPTANCE",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,8 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Do not invoke activation again. Run controlled real handset smoke tests: greeting, Mezan catalog search/photos/links, order-details authorized flows, voice/image/video, conversation continuity, CSAT and handoff. Confirm actual replies, latency and no duplicate sends. Meta interactive cards/cart and timer remain off.",
-    "Retain owner receipts and archive history. Follow up on durable status-path correction and retention management before another release; do not rerun retention archive v2."
+    "Review completed exact-head #285 acceptance, then merge/persist approved repair.",
+    "Verify source/receipt-bound worker-only strategy or use accepted full successor if necessary; preserve #283 controls and offhost backups, no in-place hash bypass or replay.",
+    "Real handset reply test; manual staff coverage until verified."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -337,5 +338,49 @@
     "activation_retried": false
   },
   "activation_performed": true,
-  "handset_verified": false
+  "handset_verified": false,
+  "actual_handset_incident": {
+    "evidence": "Owner reported greeting unanswered >60s, supplied systemd/journal output",
+    "ingress_active": true,
+    "native_worker_active": true,
+    "restarts": 0,
+    "backup_timer_active": true,
+    "observed_outcomes": [
+      "stale",
+      "stale"
+    ],
+    "source_level_defect": "CSAT consume runs before ordinary text. Default Client builds CSAT reply query but request() does not allow either CSAT reply or report route; Denied invalid_native_request becomes stale before normal worker read or model.",
+    "live_cause_correlated_not_directly_instrumented": true,
+    "production_repair_performed": false
+  },
+  "repair": {
+    "issue": 284,
+    "pr": 285,
+    "source_sha": "00cd4eb7e741db0585da950870e4b2dee08353ed",
+    "source_runtime_paths_changed": [
+      "ai/chatwoot_native.py"
+    ],
+    "offline_run": 48837977236,
+    "offline_job": 150169820912,
+    "core_tests_passed": 2486,
+    "core_skips": 0,
+    "deployment_tests": 282,
+    "deployment_skips": 5,
+    "preview_tests_passed": 12,
+    "localization_tests": 14,
+    "localization_skips": 1,
+    "regression_tests_passed": [
+      "test_default_client_reads_authenticated_absence_and_rating",
+      "test_default_client_reads_report",
+      "test_csat_allowlist_does_not_open_arbitrary_routes_or_writes",
+      "test_real_absence_continues_normal_conversation",
+      "test_forbidden_never_falls_through_to_normal_processing"
+    ],
+    "ready_for_review": true,
+    "canonical_acceptance_run": 48838512563,
+    "canonical_acceptance_state": "in_progress_at_observation",
+    "merged": false,
+    "deployed": false,
+    "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image."
+  }
 }
