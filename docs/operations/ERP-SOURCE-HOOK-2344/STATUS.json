@@ -1,0 +1,40 @@
+{
+  "schema": "mezan-erp-source-hook-status-v1",
+  "task": 2344,
+  "branch": "codex/erp-source-hook-2344-20261211",
+  "production_base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "accepted_producer_source": "3335ea3c61fed04e803a64d35e731476502721db",
+  "companions": [2341, 2342, 2343, "AMASI-SA/mezan-erp-core#433"],
+  "phase": "recoverable_candidate_pending_hosted_mount_acceptance",
+  "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
+  "modified_existing_files": ["backend/server.py"],
+  "transplanted_files": 20,
+  "new_task_files": 5,
+  "verification": {
+    "actual_server_location_regression": "failed before the five-line hook; passed after",
+    "local_shape_and_provenance": "2 passed, zero skips",
+    "python_parse": "15 files passed",
+    "hosted_actual_mount_and_real_mongo": "pending; requires at least130 executed cases and zero skips/errors/failures",
+    "historical_upstream": "PR2343 run48666804527 passed118 actual-Mongo/source cases; not current-head acceptance",
+    "local_runtime_limit": "pytest, pymongo and motor unavailable; no substitute package or skipped gate"
+  },
+  "production_changed": false,
+  "server_hook_in_candidate": true,
+  "production_route_available_claimed": false,
+  "source_grant_provisioned": false,
+  "actual_owner_id_verified": false,
+  "source_connected": false,
+  "merchant_token_exported": false,
+  "financial_posting_performed": false,
+  "release": {
+    "intent_modified": false,
+    "pair_frozen": false,
+    "shared_workspace_modified": false,
+    "rehearsal_started": false,
+    "lease_created": false,
+    "merged": false,
+    "published": false
+  },
+  "next_safe_action": "Require exact-head hosted source-mount/Mongo acceptance and review. Then prepare separately governed Release v5 source A / intent-only B and privately verified source grant. Keep both source flags and financial posting disabled.",
+  "canonical_checkpoint": "Exact remotely recoverable commit and Draft PR are recorded in issue2344 and the bounded issue1006 continuation."
+}
