@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "285_CANONICALLY_ACCEPTED_MERGED_WAITING_OWNER_PUBLICATION_AND_MATERIAL_STAGE",
+  "state": "285_OPERATIONAL_MATERIALS_STAGED_OWNER_WORKER_ONLY_SWITCH_DELIVERED_NOT_EXECUTED",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Owner dispatch of official persistent private release publication and exact receipt-only inactive material staging.",
-    "Verify publication, actual staging results, retained image compatibility and fresh predecessor backup; finish reviewed activation wrapper.",
-    "Guarded worker switch, encrypted offhost backup acknowledgement, ingress and real handset response test."
+    "Owner execute one guarded worker-only switch, report actual receipts.",
+    "Real handset smoke test, no automatic resend of stale attempts.",
+    "Resolve independent persistent #285 archive job failure; retain original accepted image and both receipts in new encrypted backups."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -517,6 +517,63 @@
       "activation_supported": false,
       "live_execution_verified": false,
       "receipt_range_read_limit_bytes": 8388608
+    },
+    "actual_material_stage": {
+      "evidence": "Owner pasted successful Stage-AMASI-285-Accepted-Worker.py stage receipt",
+      "ok": true,
+      "receipt_range_bytes": 27934,
+      "reason_code": "WORKER_285_OPERATIONAL_MATERIALS_STAGED_NOT_ACTIVATED",
+      "candidate_profile_sha256": "643dcf31148a58ae7f7a04e94e075031b8252a1e4d6149a391425acedca704d3",
+      "candidate_receipt_sha256": "39cb2561c52492158dda3bfd95e3cf53343f43d2b6bb2e7665ca8fbd385bdc5c",
+      "candidate_worker_manifest_sha256": "e15407daefb4fa993de6dc048a01cdfe178dc00913654dee69397fe578309998",
+      "worker_files_verified": 121,
+      "native_overlays_compared": 30,
+      "windows_helpers_verified": 3,
+      "original_image_retained": "sha256:49482fc004cafb9eecf6c33a9e948f3056043bf576e6aa7aa748e95fb4428038",
+      "ci_image": "sha256:cb55b52c0f97681a0aeda38e21c26e4f97510ffa4401bd3221518eef672fff12",
+      "profile_path": "/root/amasi-ovh-setup/profile-285-00cd4eb7-worker-only-v1",
+      "release_path": "/srv/amasi/chatwoot/runtime/accepted-00cd4eb7e741db0585da950870e4b2dee08353ed",
+      "tools_path": "/usr/local/lib/amasi-chatwoot-v2-285-00cd4eb7",
+      "old_windows_pins": {
+        "export_active_backup.py": "88c80605a7393cb1fdcfb39f0864ce4de9d9e051d5bd31913f0a785731b1a82c",
+        "verify_active_backup_owner.py": "5653f997b8f892316e1a752c3a4086c66e4a0fc77e477e0da890954af2029d93",
+        "verify_active_recovery_target.py": "2d3c754b4f77ff81660625a7617e1758389940cf95fd2353c7f1d245956f0819"
+      },
+      "windows_pins": {
+        "export_active_backup.py": "c95d1fc05e55403f6354857c11915dced205b7ed61bd1294a72f11469eed544c",
+        "verify_active_backup_owner.py": "c621cd4d96b9ff3f3147d7675fee1de48b582e27e30f43dd7e407344e8398a80",
+        "verify_active_recovery_target.py": "2fa3eee5039ef520989f31036d43890b50d5fa1ab0d29bab5ad10740ef45ea9c"
+      },
+      "activation_performed": false,
+      "database_changed": false,
+      "services_changed": false
+    },
+    "publication": {
+      "run_id": 48849303427,
+      "attempts": 2,
+      "conclusion": "failure",
+      "offline_validation_failed_before_observable_steps": true,
+      "publish_skipped": true,
+      "logs_unavailable": true,
+      "exact_cause_unknown": true,
+      "release_tag_not_found": true,
+      "original_283_persistent_release_confirmed": true,
+      "accepted_285_ci_artifact_unexpired": true
+    },
+    "operational_decision": "Service restoration using actual successfully compiled, merged and independently pinned #285 receipt plus exact staged 121-file worker and original persistent accepted #283 image. Persistent full #285 artifact archival is a separate pending operation after two early publisher failures. No claim of successful publication or of loading the new CI image, no modification of official publication workflow. Distinct receipt/provenance verification and live fresh offhost backup remain mandatory. Owner must run the provided activation command; actual activation not observed.",
+    "activation_tool": {
+      "filename": "Activate-AMASI-285-Worker-Repair.py",
+      "sha256": "da33542c0bb0de4bebb6d9218b8ee6eb0ef4f04860d763b57a648c8290caa6c7",
+      "bytes": 157647,
+      "mode": "activate",
+      "continue_mode": "continue",
+      "status_mode": "status",
+      "local_owner_wrapper_tests_passed": 13,
+      "previous_core_tests_rerun_passed": 56,
+      "python_compile_passed": true,
+      "actual_live_end_to_end_test": false,
+      "delivery": "verified conversation attachment",
+      "scope": "Exact observed staged profile, worker manifest and 6 Windows helper pins; unchanged Docker and runtime, fresh prior encrypted backup and Windows acknowledgement, separately journaled detached switch, new encrypted backup offhost export and ingress reopen. Never launch twice, no database restore or replay, prestart inverse only, poststart fail-closed review."
     }
   }
 }
