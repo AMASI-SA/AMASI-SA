@@ -29,10 +29,10 @@
     "publisher_success": true
   },
   "remaining": [
-    "Do not repeat completed staging or #283 activation.",
-    "Obtain #285 successful exact-head canonical receipt and compare it with #283; merge/publish only after acceptance.",
-    "Use reviewed immutable deployment operation with full receipt/backup consistency; if old image cannot be admitted, transfer the accepted image. No in-place worker mutation.",
-    "Verify handset ordinary text and existing features. Manual coverage while automatic replies remain unverified."
+    "No repeated staging or activation of #283. Canonical #285 run 48838512563 must complete successfully; obtain independently pinned receipt.",
+    "Compare actual receipts, confirm compatibility for retained original accepted image; merge/persist only after exact acceptance.",
+    "Finish and verify actual guarded worker-only cutover with consistent host and Windows backup provenance; use full accepted successor if mixed-source retention cannot be admitted.",
+    "Handset reply test; manual staff coverage until restored."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -379,7 +379,7 @@
     ],
     "ready_for_review": true,
     "canonical_acceptance_run": 48838512563,
-    "canonical_acceptance_state": "in_progress",
+    "canonical_acceptance_state": "in_progress_at_latest_observation",
     "merged": false,
     "deployed": false,
     "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image.",
@@ -455,6 +455,24 @@
       "actual_receipts_compared": false,
       "scope": "Pure exact digest/identity/acceptance/map comparison. Does not prove retained-image compatibility or authorize deployment. Candidate receipt not available until acceptance finishes.",
       "delivery": "local working sources only, not claimed as GitHub code"
+    },
+    "worker_only_materials_builder": {
+      "state": "LOCAL_SYNTHETIC_TESTED_NOT_DEPLOYED",
+      "source": "helper285_build.py",
+      "source_sha256": "1a035b4f9fb493f512f806e5d6d3ef4adb16bb4cffdcaffc22cf8498075e2a42",
+      "tests": "test_helper285_build.py",
+      "tests_sha256": "5035aa44337997c7aaeeb26f0d9fb24417e1f6ae4cb6924da609109a50e161fc",
+      "new_tests_passed": 9,
+      "combined_local_tests_passed": 40,
+      "source_storage": "local working files, not GitHub source",
+      "actual_candidate_receipt_available": false,
+      "scope": "Pure generator: exact previous profile/helper pins, identical runtime, compare accepted source maps, original #283 image receipt + separate #285 worker receipt, versioned launcher/backup/recovery/export/monitor, distinct snapshot scope, previous #283 sender detection. No host I/O. Synthetic fixture verification only.",
+      "limitations": [
+        "Canonical acceptance still in progress",
+        "Actual #285 receipt comparison and retained-image compatibility admission pending",
+        "Actual host stage of generated helpers and guarded switch/export/finalize controller not yet implemented or executed"
+      ],
+      "ready_for_activation": false
     }
   }
 }
