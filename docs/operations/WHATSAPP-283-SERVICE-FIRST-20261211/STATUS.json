@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "OVH_PROFILE_REHEARSAL_PASSED_IMAGE_STAGE_PENDING",
+  "state": "OVH_IMAGE_STAGED_PROFILE_REHEARSED_INACTIVE_HELPERS_PREPARED_LOCALLY",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,10 @@
     "publisher_success": true
   },
   "remaining": [
-    "Verify image staging on OVH",
-    "Complete tested new guarded activation lifecycle, fresh backup/export and rollback before cutover",
-    "Run one switch then verify loaded runtime and real handset behavior"
+    "Run inactive versioned materials preparation on OVH",
+    "Finish executable and tested durable switch controller with current recovery closure and one-sender fence",
+    "Fresh on/offhost backup, prospective cutover and verified loaded service profile",
+    "Live handset checks"
   ],
   "production_changed": false,
   "ready_for_activation": false,
@@ -113,5 +114,36 @@
     "live_execution": false,
     "scope": "Exact extracted bytes and untagged Docker archive, isolated overlay and static DB/queue schema comparison, re-admit recovered active predecessor. No production switch."
   },
-  "host_package_dependencies_changed": true
+  "host_package_dependencies_changed": true,
+  "actual_image_staging": {
+    "evidence": "owner pasted final successful Image-v3 receipt",
+    "reason_code": "ACCEPTED_283_IMAGE_STAGED_SCHEMA_MATCHED_NOT_ACTIVATED",
+    "image_id": "sha256:49482fc004cafb9eecf6c33a9e948f3056043bf576e6aa7aa748e95fb4428038",
+    "archive_identity_kind": "oci_target_digest",
+    "archive_config_sha256": "d8a77508a46ab388be1c5b8b2c285252e9bd6d6b89a67e569d983113dfb022ac",
+    "archive_oci_runtime_count": 1,
+    "archive_oci_attestation_count": 1,
+    "archive_tagless_verified": true,
+    "worker_files_verified": 121,
+    "image_overlay_files_verified": 30,
+    "database_queue_source_schema_matches": true,
+    "schema_scan_sha256": "6620b64977cc76612da5edce290ecdb25dbaa2b5aa85b0e8f2ab9a2d18be52c0",
+    "docker_loaded": true,
+    "predecessor_verified": true,
+    "meta_timer_off": true,
+    "services_changed": false,
+    "database_changed": false,
+    "activation_performed": false,
+    "ready_for_activation": false
+  },
+  "owner_operational_materials_tool": {
+    "filename": "Prepare-AMASI-283-Materials.py",
+    "sha256": "556a7552c6d1a04d406d3dd3b4b1fcad1a4c78826976db330be7d010d3eb3eb0",
+    "mode": "--prepare-materials",
+    "local_tests_passed": 16,
+    "local_tests_scope": "11 synthetic generator cases with exact original pinned #247 helper source bytes, 5 embedded builder/actual old controller native override cases; no host fixture or full controller integration claim",
+    "live_execution": false,
+    "scope": "Generate and install only new inactive worker/helper/profile paths, including Windows exporter sources; no live file, service, DB or activation change; no fresh cutover time retained",
+    "delivery": "conversation attachment"
+  }
 }
