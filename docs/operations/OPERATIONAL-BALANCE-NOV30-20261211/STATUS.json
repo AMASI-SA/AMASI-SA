@@ -1,12 +1,14 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "WIP_LOCAL_ACCEPTANCE_PASSED_FINAL_SOURCE_HISTORY_AND_CI_PENDING",
+  "state": "SOURCE_CANDIDATE_LOCAL_ACCEPTANCE_PASSED_EXACT_HEAD_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-nov30-rootfix-20261211",
   "base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
   "base_note": "Fresh local base verified with git rev-parse HEAD. Checkpoint SHA and Draft PR are recorded in the PR handoff; this is not a frozen release source A.",
   "integrated_production_base": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
-  "previous_remote_checkpoint": "06998fcda70974d43e6d09f3b2b5d43f39256771",
+  "previous_remote_checkpoint": "ba2c0eef595a9a3f241f3e1adb28dff29fb91cfe",
+  "history_backup": {"branch": "codex/operational-balances-nov30-wip-backup-20261211", "sha": "39c6a9ebe0e4dcfc94fa5adb25a92429c73bf986"},
+  "history_rebase_proof": {"before_and_after_tree": "ced7aaae1f9fc3fa4420ab7dcd427f479a27ff11", "unfrozen_task_commits_only": true, "intent_history_after_production_base": "empty", "resolve_candidate_source_base": "PASS: d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf"},
   "authorization": "User explicitly authorized committing/pushing the independent task branch, opening a Draft PR and running GitHub CI. Merge, production deployment and live financial operations are not yet authorized.",
   "production_changed": false,
   "user_requirements": [
@@ -64,12 +66,11 @@
     "test_env": "PYTHONPATH=.;backend;backend/tests; PYTHON_DOTENV_DISABLED=1; OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection; python -B -m pytest --noconftest -p no:cacheprovider"
   },
   "next": [
-    "The production base was merged conflict-free into the task branch at 06998fcda70974d43e6d09f3b2b5d43f39256771. ERP source and reviewed intent were preserved; no production branch or runtime changed. Monitor fresh CI on the next pushed immutable checkpoint.",
-    "Run expanded payment-event policy, FX/refund/customer-collection and paged-state cases on the current source. Wire the four new suites into operational-balance-web CI and monitor exact-head results before final source/release classification.",
-    "Verify actual statement commission journal entries and settlement deduplication against all affected workspace/report and upload services. Preserve permission filtering and do not infer bank cash from accepted statements.",
-    "Rerun affected and real paged-cursor suites (Windows test-only positional read adapter needed), mapper tests and frontend affected tests with correct testMatch.",
-    "Check remove-banner mount diff and graph; run actual UI preview if possible. Preserve patch outside ephemeral paths before any handoff.",
-    "Push the authorized WIP checkpoint and create a Draft PR with current limitations explicit. Then finish the expanded scope and exact-source CI before freezing any v5 intent or requesting production approval. Issue 1006 has reached its comment limit; preserve continuation in task STATUS plus the explicitly authorized PR.",
+    "The current source is rebased onto production d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf with exact tree equality and a passing v5 candidate-source classification. All earlier WIP history is remotely recoverable on the backup branch. No production branch or runtime changed.",
+    "Monitor all exact-head CI on Draft PR 2347, especially Operational Balance Backend/Frontend, fourteen-scenario browser acceptance and Mezan Release Readiness. New payment/spool/journal suites are wired into CI. Updated browser acceptance must prove the deleted warning stays absent while saved ledger reads remain read-only.",
+    "Review final source, acceptance mapping and fresh CI. The 1198-case combined run and 61-case final FX/statement/journal slice are recorded above; do not call a pending or cancelled CI job a pass.",
+    "After source is actually final and verified, consume the governed candidate A/B build evidence and freeze only an intent-only B under current v5 instructions. No source A/B pair is frozen at this status checkpoint. Do not rewrite A/B once frozen.",
+    "Record exact SHA, CI results and continuation in the authorized PR; Issue 1006 is full. Preserve the original dirty Qoyod checkout. Production merge/release/live financial writes require separate user authorization after the concrete reviewable result is ready.",
     "No merge/release/live financial write has been performed. Use current AGENTS protocol v5 for any separately authorized release."
   ]
 }
