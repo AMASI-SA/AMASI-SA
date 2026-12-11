@@ -85,7 +85,7 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
     page = payment.get("order_page_balance") or {}
     if page.get("recognition_basis") not in {"order_page_paid_v1", "order_page_increment_v1"}:
         return False
-    if payment.get("refund_allocation_unresolved") or payment.get("refunds") or payment.get("cancellations"):
+    if payment.get("refund_allocation_unresolved") or payment.get("cancellations"):
         raise ValueError("provider_refund_execution_evidence_required")
     oid, currency, owner = str(order["id"]), order["currency"], state["owner_id"]
     if ((page.get("owner_id"), page.get("order_id"), page.get("order_number"), page.get("currency"))
@@ -116,17 +116,20 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
         if len(saved["entries"]) >= 1024:
             raise ValueError("provider_payment_entry_scope_too_large")
         key = EVENT + digest([owner, oid, currency, party, identity])
+        original = obligations.get(legacy, {}) if legacy else {}
+        method = original.get("payment_method") if legacy else payment.get("payment_method")
+        payment_at = original.get("payment_at") if legacy else page.get("payment_at")
         event = {"id": key, "schema": BASIS, "owner_id": owner, "order_id": oid,
             "order_number": order["order_number"], "provider": party, "currency": currency,
             "amount": money(amount, currency), "business_date": str(day), "business_date_basis": basis,
             "order_created_at": order["created_at"], "recorded_at": now.isoformat(),
-            "payment_method": payment.get("payment_method"), "commission_registration": "collection_statement"}
+            "payment_method": method, "commission_registration": "collection_statement"}
         if legacy:
             event.update(legacy_obligation_id=legacy, ledger_id=legacy)
         else:
             event["ledger_id"] = key
-        if page.get("payment_at"):
-            event["payment_at"] = page["payment_at"]
+        if payment_at:
+            event["payment_at"] = payment_at
         if key in facts and facts[key] != event:
             raise ValueError("provider_payment_entry_conflict")
         facts[key] = event
@@ -214,6 +217,8 @@ def apply_paid_page(state, order, now, put, *, fact_items=()):
         if first.get("payment_at") or previous.get("payment_at"):
             obligations[identity] = {**obligations[identity], "payment_at": previous.get("payment_at") or first["payment_at"]}
         engine.setdefault("provider_reports", {}).pop(identity, None)
+    if payment.get("refunds"):
+        apply_retained_payment(state, order, now, put, fact_items=history, refunds_only=True)
     return True
 
 
@@ -240,7 +245,7 @@ def verified_claim(state, order, identity, claim, as_of):
                for row in party_entries)
 
 
-def apply_retained_payment(state, order, now, put, *, fact_items=()):
+def apply_retained_payment(state, order, now, put, *, fact_items=(), refunds_only=False):
     """A net/terminal re-observation cannot replace immutable receipt entries.
 
     Only already normalized executed refunds can reduce the aggregate claim;
@@ -248,7 +253,7 @@ def apply_retained_payment(state, order, now, put, *, fact_items=()):
     """
     payment = order.get("payment") or {}
     page = payment.get("order_page_balance") or {}
-    if not payment or page.get("recognition_basis") in {"order_page_paid_v1", "order_page_increment_v1"}:
+    if not payment or not refunds_only and page.get("recognition_basis") in {"order_page_paid_v1", "order_page_increment_v1"}:
         return False
     oid, currency = str(order["id"]), order["currency"]
     saved = registry(state, oid)

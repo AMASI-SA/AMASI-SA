@@ -52,9 +52,10 @@ def test_prior_capture_retry_marker_and_unrelated_transaction_rows_cannot_overri
     assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1"
 
 
-def test_fulfillment_pending_uses_the_same_current_source_gate_as_order_details():
+@pytest.mark.parametrize("source_version", [NOW, "2026-10-06T12:00:00Z"])
+def test_fulfillment_pending_uses_the_same_current_source_gate_as_order_details(source_version):
     source, raw = paid_source()
-    source["g47_salla_snapshot"] = {"component_pending": True, "source_updated_at": NOW}
+    source["g47_salla_snapshot"] = {"component_pending": True, "source_updated_at": source_version}
     payment, issues = normalize(source, raw)
     assert issues == []
     assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1"

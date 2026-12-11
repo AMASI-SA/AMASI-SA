@@ -423,8 +423,8 @@ def test_existing_provider_share_can_coexist_only_when_proved_same_payment():
         prior = await read(db, 'owner')
         assert len(prior['engine']['obligations']) == 3
         assert 'provider_split:51998312' in prior['engine']['facts']
-        assert prior['engine']['facts']['capture:998311-bnpl'] == {
-            'order_id':'51998311', 'provider':'tabby', 'amount':'1314.15'}
+        assert prior['engine']['facts']['provider_order_balance:51998311']['transaction_reference'] == '998311-bnpl'
+        assert prior['engine']['obligations']['provider:51998311']['confirmed'] == '1314.15'
         assert sorted((row['confirmed'], row['business_date']) for row in prior['engine']['obligations'].values()) == [
             ('1000.00', '2026-10-06'), ('1314.15', '2026-10-06'), ('1314.15', '2026-10-06')]
 

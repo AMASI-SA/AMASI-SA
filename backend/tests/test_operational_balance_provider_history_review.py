@@ -11,6 +11,7 @@ from operational_balance_routes import make_operational_balance_router
 from operational_balance_store import STATES, RECEIPTS, digest, initial, read
 from operational_provider_history import BLOCKS, HISTORICAL, REVIEWS, approved_context, preview_row, proof_hash
 from operational_provider_history_service import _candidates
+from operational_provider_transaction_evidence import normalize_operational_payment
 from test_operational_balance_integration import run
 from test_operational_balance_order_page_recognition import BORN, START, T1, T2, raw_document, normalize
 
@@ -19,10 +20,14 @@ KEY = "provider:" + OID
 
 
 def history(*, captures=False):
-    raw = raw_document("100", "0")
+    # Legacy partial-payment reviews retain these overlap/permission guards.
+    # Fully paid page admission deliberately bypasses this review path.
+    raw = raw_document("100", "50")
+    raw['total'] = {'amount': '150.00', 'currency': 'SAR'}
     if captures:
         raw["payment"] = {"method":"tamara","status":"captured","paid_at":BORN,"reference":"tx-1","paid_amount":"100"}
-    p, issues = normalize({**raw, "updated_at":T1})
+    p, issues = normalize_operational_payment({**raw, "updated_at":T1}, 'SAR', '150.00', BORN, T2,
+        owner='owner', order_number='123', provider_order_id=OID, rows=[], source={'user_id':'owner','order_number':'123'})
     assert p and not issues
     p["order_page_balance"]["owner_id"] = "owner"
     s = {**initial("owner"),"status":"active","started_at":START,"revision":1,

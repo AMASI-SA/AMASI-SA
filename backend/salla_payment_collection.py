@@ -204,7 +204,7 @@ def provider_order_page_display_payment(raw, currency, total):
                     continue
                 references[reference] = party, value
             totals[party] += value
-            tender.append((None, value, row.get("plan_id")))
+            tender.append((row.get("transaction_reference"), value, row.get("plan_id")))
     if not provider and len(totals) == 1:
         provider = next(iter(totals))
     if not provider:
@@ -243,7 +243,17 @@ def order_page_display_source_current(source, raw):
                 return False
         except ValueError:
             return False
-    display_source = {**source, "g47_salla_snapshot": {**watermark, "component_pending": False}}
+    display_watermark = {**watermark, "component_pending": False}
+    if watermark.get("component_pending") and watermark.get("source_updated_at") is not None:
+        try:
+            if _instant(raw.get("updated_at") or raw.get("date_updated")) < _instant(watermark["source_updated_at"]):
+                return False
+        except ValueError:
+            return False
+        # An older shipment callback watermark cannot require a payment
+        # transaction reference for the newer, atomically stored order page.
+        display_watermark["source_updated_at"] = None
+    display_source = {**source, "g47_salla_snapshot": display_watermark}
     return order_page_source_current(display_source, raw)
 
 

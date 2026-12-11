@@ -204,7 +204,7 @@ def test_large_unrelated_item_payload_is_not_deepcopied_by_the_read_only_normali
     raw = payload()
     raw['items'] = [{'opaque_payload': ItemPayload()} for _ in range(256)]
     expected = recognize(raw)
-    assert ItemPayload.copies == 256
+    assert ItemPayload.copies == 0  # Fully paid admission reads no item payload in either mode.
     ItemPayload.copies = 0
     assert recognize(raw, read_only=True) == expected
     assert ItemPayload.copies == 0

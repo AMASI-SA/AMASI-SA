@@ -30,6 +30,7 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
     from salla_payment_collection import order_page_display_source_current, provider_order_page_display_payment
     try:
         if (source.get("user_id") != owner or str(raw.get("id")) != provider_order_id
+                or str(source.get("order_id", provider_order_id)) != provider_order_id
                 or str(raw.get("reference_id") or raw.get("order_number")) != order_number
                 or not order_page_display_source_current(source, raw)):
             return None
@@ -63,6 +64,21 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
             page["recognition_basis"] = "order_page_increment_v1"
         if display.get("provider_paid_totals"):
             page["provider_paid_totals"] = display["provider_paid_totals"]
+        version = raw.get("updated_at") or raw.get("date_updated")
+        if version is not None:
+            try:
+                effective = _instant(version)
+                if _instant(created_at) <= effective <= _instant(as_of):
+                    page["source_updated_at"] = effective.isoformat()
+            except ValueError:
+                pass
+        if len(display["tender"]) == 1 and _amount(display["tender"][0][1], currency) == _amount(page["paid"], currency):
+            reference = display["tender"][0][0]
+            if reference is not None:
+                try:
+                    page["transaction_reference"] = _identity(reference, "provider_payment_reference_invalid")
+                except ValueError:
+                    pass  # Optional metadata never gates admission.
         # Read a date already present in this order; no transaction endpoint or
         # extra evidence is required, and an unusable optional date never vetoes payment.
         stamp = (raw.get("payment") or {}).get("paid_at") or raw.get("paid_at")
@@ -455,6 +471,22 @@ async def load_transaction_rows(db, owner, orders, start, now, *, to_instant, ma
             except ValueError:
                 displayed = None
             if displayed and displayed["balance"]["remaining"] == "0.00" and Decimal(displayed["balance"]["paid"]) > 0:
+                number = raw.get("reference_id") or raw.get("order_number")
+                if number and raw.get("id"):
+                    identity = str(number), str(raw["id"])
+                    method = raw.get("payment") if isinstance(raw.get("payment"), dict) else {}
+                    references = [method.get("reference"), method.get("transaction_reference")]
+                    methods = raw.get("payment_methods")
+                    if isinstance(methods, list) and len(methods) <= 100:
+                        references.extend(row.get("transaction_reference") for row in methods if isinstance(row, dict))
+                    for value in references:
+                        if value is not None:
+                            try:
+                                by_ref[_identity(value, "provider_payment_reference_missing")].add(identity)
+                            except PaymentEvidenceError:
+                                pass
+                # Retain optional reference topology only to protect OTHER bank
+                # tenders. No query or reference verification gates this payment.
                 continue  # The same fully paid page needs no transaction-history verification.
             method = raw.get("payment") or {}
             if not isinstance(method, dict):

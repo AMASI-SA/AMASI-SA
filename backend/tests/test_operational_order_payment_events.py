@@ -11,7 +11,7 @@ def state():
             "engine": {"facts": {}, "obligations": {}, "provider_reports": {}}, "movements": [], "openings": {}}
 
 
-def observe(state, total, provider="salla", *, targets=None, paid_at=None):
+def observe(state, total, provider="salla", *, targets=None, paid_at=None, method=None):
     page = {"owner_id": "owner", "order_id": "1", "order_number": "10", "currency": "SAR",
         "provider": provider, "paid": total, "gross": total, "remaining": "0.00",
         "recognition_basis": "order_page_paid_v1", "business_date_basis": "native_payment_date" if paid_at else "order_creation_date"}
@@ -20,7 +20,7 @@ def observe(state, total, provider="salla", *, targets=None, paid_at=None):
     if paid_at:
         page["payment_at"] = paid_at
     order = {"id": "1", "order_number": "10", "currency": "SAR", "created_at": "2026-10-02T10:00:00Z",
-             "payment": {"provider": provider, "gross": total, "order_page_balance": page}}
+             "payment": {"provider": provider, "gross": total, "order_page_balance": page, "payment_method": method}}
     def put(key, kind, party, party_type, currency, **fields):
         fields["confirmed"] = format(Decimal(fields["confirmed"]), ".2f")
         state["engine"]["obligations"][key] = {"id": key, "kind": kind, "party_id": party,
@@ -72,3 +72,14 @@ def test_current_primary_platform_cannot_reattribute_old_money():
     value = observe(state(), "100.00", "tamara")
     observe(value, "150.00", "salla", targets={"salla": "150.00"})
     assert [(row["provider"], row["amount"]) for row in entries(value, "1")] == [("tamara", "100.00"), ("salla", "50.00")]
+
+
+def test_legacy_receipt_does_not_inherit_the_new_platform_method_or_payment_time():
+    value = state()
+    value["engine"]["obligations"]["provider:1"] = {"id": "provider:1", "kind": "provider", "party_type": "provider",
+        "party_id": "tamara", "currency": "SAR", "confirmed": "100.00", "direction": "receivable", "business_date": "2026-10-03"}
+    observe(value, "150.00", "salla", paid_at="2026-10-04T12:00:00Z", method="mada")
+    first, added = entries(value, "1")
+    assert (first["provider"], first["amount"], first["business_date"]) == ("tamara", "100.00", "2026-10-03")
+    assert first.get("payment_method") is None and "payment_at" not in first
+    assert (added["provider"], added["amount"], added["payment_method"], added["business_date"]) == ("salla", "50.00", "mada", "2026-10-04")

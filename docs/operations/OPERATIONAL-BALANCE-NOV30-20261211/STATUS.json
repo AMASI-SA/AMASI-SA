@@ -1,12 +1,12 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "SOURCE_CANDIDATE_LOCAL_ACCEPTANCE_PASSED_EXACT_HEAD_CI_PENDING",
+  "state": "WIP_FULL_BACKEND_CI_TRIAGE_NOT_READY_FOR_RELEASE",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-nov30-rootfix-20261211",
   "base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
   "base_note": "Fresh local base verified with git rev-parse HEAD. Checkpoint SHA and Draft PR are recorded in the PR handoff; this is not a frozen release source A.",
   "integrated_production_base": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
-  "previous_remote_checkpoint": "ba2c0eef595a9a3f241f3e1adb28dff29fb91cfe",
+  "previous_remote_checkpoint": "76e8e3a3a5b0b689939103c613dce33814842b7e",
   "history_backup": {"branch": "codex/operational-balances-nov30-wip-backup-20261211", "sha": "39c6a9ebe0e4dcfc94fa5adb25a92429c73bf986"},
   "history_rebase_proof": {"before_and_after_tree": "ced7aaae1f9fc3fa4420ab7dcd427f479a27ff11", "unfrozen_task_commits_only": true, "intent_history_after_production_base": "empty", "resolve_candidate_source_base": "PASS: d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf"},
   "authorization": "User explicitly authorized committing/pushing the independent task branch, opening a Draft PR and running GitHub CI. Merge, production deployment and live financial operations are not yet authorized.",
@@ -42,6 +42,8 @@
     "Provider gross/coverage, native currency valuation and manual collection overlap consume the same immutable payment registry. Existing bank/COD conversion guards retain already recorded provider money."
   ],
   "verification": {
+    "full_ci_source_76e8": "Operational Balance Backend failed: 76 failed, 8651 passed, 151 subtests passed, 12 warnings, 774.19s. Browser, frontend, canonical worker and governed release readiness passed. The source-76e8 governed candidate is obsolete after the fixes below; no A/B release pair is frozen.",
+    "full_ci_triage_checkpoint": "Fixed real legacy receipt metadata migration (old platform/date/method must not inherit the new payment), page source/order binding, optional source metadata and mixed-bank reference topology, fulfillment-only pending source handling, and first-post executed refunds. Retained-index fixture now injects an independent legacy capture for its mutation/fencing checks. Historical-review fixture now covers initial partial payment, preserving its valid review gates; fully paid pages deliberately bypass them. Updated only superseded capture/reference/estimated-fee expectations. Focused results: 94 receipt/migration cases passed; 133 history/readview/source-current/fee-setup cases passed with four existing skips; latest customer refund/net/bank slice 24 passed plus 68 subtests and one real failure on the second refund after cancellation. That cancelled-order recovery still assumes capture facts; triage remains active. No readiness claim.",
     "spool_regression_before": "7 tests failed for repeated full payload reads; preserved red JUnit",
     "spool_and_read_cancellation": "53 passed",
     "affected_shipping_real_mongo_before_payment_policy": "388 passed; 2 pre-existing Pydantic deprecation warnings",
@@ -66,6 +68,7 @@
     "test_env": "PYTHONPATH=.;backend;backend/tests; PYTHON_DOTENV_DISABLED=1; OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection; python -B -m pytest --noconftest -p no:cacheprovider"
   },
   "next": [
+    "Fix the reproduced second-refund-after-cancellation compatibility gap in original payment basis recovery without inventing gateway captures. Update remaining acquisition and scoped-transaction expectations only where fully-paid page authority supersedes the old gateway dependency. Re-run all eleven failing CI files, then integrated acceptance and fresh exact-head CI.",
     "The current source is rebased onto production d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf with exact tree equality and a passing v5 candidate-source classification. All earlier WIP history is remotely recoverable on the backup branch. No production branch or runtime changed.",
     "Monitor all exact-head CI on Draft PR 2347, especially Operational Balance Backend/Frontend, fourteen-scenario browser acceptance and Mezan Release Readiness. New payment/spool/journal suites are wired into CI. Updated browser acceptance must prove the deleted warning stays absent while saved ledger reads remain read-only.",
     "Review final source, acceptance mapping and fresh CI. The 1198-case combined run and 61-case final FX/statement/journal slice are recorded above; do not call a pending or cancelled CI job a pass.",
