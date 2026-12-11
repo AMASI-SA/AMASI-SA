@@ -1,0 +1,99 @@
+name: ERP source server mount acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'backend/erp_order_source/**'
+      - 'backend/tests/test_erp_order_source*.py'
+      - 'backend/tests/test_erp_order_period*.py'
+      - 'backend/server.py'
+      - 'backend/salla_binding_authority.py'
+      - 'backend/salla_integration/crypto.py'
+      - 'backend/requirements.txt'
+      - 'docs/operations/ERP-SOURCE-HOOK-2344/**'
+      - '.github/workflows/erp-source-hook.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-server-mount-and-real-mongo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      PYTHONPATH: .:backend:backend/tests
+      MEZAN_ERP_SOURCE_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+    services:
+      mongo:
+        image: mongo:7.0.14
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Require exact candidate and production dependency pins
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          names = {'fastapi', 'httpx', 'pytest', 'cryptography', 'pymongo', 'motor', 'openpyxl'}
+          selected = {}
+          for line in Path('backend/requirements.txt').read_text().splitlines():
+              match = re.fullmatch(r'([a-zA-Z0-9_-]+)==([0-9]+(?:\.[0-9]+)+)', line)
+              if match and match[1] in names:
+                  assert match[1] not in selected
+                  selected[match[1]] = line
+          assert selected.keys() == names, 'required_production_pin_missing'
+          Path(os.environ['RUNNER_TEMP'], 'erp-source-hook-requirements.txt').write_text(
+              '\n'.join(selected[name] for name in sorted(names)) + '\n')
+          PY
+      - name: Install isolated acceptance dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/erp-source-hook-venv"
+          "$RUNNER_TEMP/erp-source-hook-venv/bin/python" -m pip --isolated install \
+            -r "$RUNNER_TEMP/erp-source-hook-requirements.txt"
+      - name: Exercise exact server statements and accepted source suites
+        run: >-
+          "$RUNNER_TEMP/erp-source-hook-venv/bin/python" -m pytest -q
+          backend/tests/test_erp_order_source_mount.py
+          backend/tests/test_erp_order_source.py
+          backend/tests/test_erp_order_source_mongo.py
+          backend/tests/test_erp_order_period.py
+          backend/tests/test_erp_order_period_mongo.py
+          --junitxml=/tmp/erp-source-hook.xml
+      - name: Require actual signed mount and Mongo cases without skips
+        run: |
+          "$RUNNER_TEMP/erp-source-hook-venv/bin/python" - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('/tmp/erp-source-hook.xml').getroot()
+          cases = list(root.iter('testcase'))
+          assert len(cases) >= 130, 'required_source_or_mount_case_not_executed'
+          assert not any(list(root.iter(k)) for k in ('skipped', 'error', 'failure'))
+          names = {case.attrib['name'] for case in cases}
+          assert 'test_actual_mounts_serve_signed_source_without_exporting_merchant_token' in names
+          assert 'test_unset_flags_leave_both_routes_absent_without_database_access' in names
+          print('ERP_ACTUAL_SERVER_MOUNTS_AND_REAL_MONGO_ZERO_SKIP_PASS', len(cases))
+          PY
+          git diff --check
+      - name: Retain synthetic exact-source acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-source-hook-acceptance
+          retention-days: 7
+          if-no-files-found: warn
+          path: /tmp/erp-source-hook.xml

@@ -1,0 +1,23 @@
+{
+  "schema": "mezan-erp-source-vendor-v1",
+  "source_repository": "AMASI-SA/mezan-erp-core",
+  "base_commit": "a0e9c7c658bdfeb2702987d15cf55c69c547d9b8",
+  "candidate_commit": "620d5f3d207003aa347bd633773615bdda69bd22",
+  "files": [
+    {
+      "path": "order_source_wire.py",
+      "bytes": 12083,
+      "sha256": "48b3757a19723ee36ba56f4ccb9d9c65ca9afc341d3a14bff060c46e0c4b5a9c"
+    },
+    {
+      "path": "order_source_request_auth.py",
+      "bytes": 5390,
+      "sha256": "054bc73f2f6e3e536d8eb21a4392e5ecd7ec75d8733bf6807f3c2d2af5995671"
+    },
+    {
+      "path": "salla_original_order_reader.py",
+      "bytes": 19511,
+      "sha256": "21adfe27b40c458edd4a173c8dd50e38bb3f7e9a43fb09defa1fe2471728fcb7"
+    }
+  ]
+}

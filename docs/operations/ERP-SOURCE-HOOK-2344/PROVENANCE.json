@@ -1,0 +1,118 @@
+{
+  "schema": "mezan-erp-source-hook-provenance-v1",
+  "production_base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "upstream_repository": "AMASI-SA/AMASI-SA",
+  "upstream_commit": "3335ea3c61fed04e803a64d35e731476502721db",
+  "transplanted_files": [
+    {
+      "path": ".github/workflows/erp-order-period-source.yml",
+      "git_blob_sha": "bef753359af7a4800f134767219bee8b39ae3069",
+      "sha256": "29fe4c3e89bf2ecfb0a22d9e4556147e1de46bd46d934620d0c94efdc72f4d20"
+    },
+    {
+      "path": ".github/workflows/erp-original-order-source.yml",
+      "git_blob_sha": "75936c68cb67433f549ce147a83d178a18f6c83a",
+      "sha256": "65453d1dae653ef2428959f7591659061813af9341d4dbad20fa0f4820a66e03"
+    },
+    {
+      "path": "backend/erp_order_source/__init__.py",
+      "git_blob_sha": "b4f4b0e78dce964c2fb1cafce7232c305e3f1051",
+      "sha256": "53a98bfb4f7c02866c4d012c8472f0f763f745f369772748bb447e21f1f80862"
+    },
+    {
+      "path": "backend/erp_order_source/config.py",
+      "git_blob_sha": "41441eb202f9aa440330f5334922ce670dda1b08",
+      "sha256": "314aa72a89c0424ef35c83a32ed354e5395f9d6723e0e59ba26946a79b663bf2"
+    },
+    {
+      "path": "backend/erp_order_source/metadata.py",
+      "git_blob_sha": "766896e7671e1921b545b59bb0aee91a85ab987f",
+      "sha256": "e08001007eca118f8a02c6f46558246878ac2759127efd9e6c772cabf82f113d"
+    },
+    {
+      "path": "backend/erp_order_source/period_reader.py",
+      "git_blob_sha": "54add735066993618c8d39ad2b88b56e7e12f722",
+      "sha256": "2a858e2cf732635a8b06bd6c4d0744078f08d3d4e92172399ec00f3ca8da218d"
+    },
+    {
+      "path": "backend/erp_order_source/period_routes.py",
+      "git_blob_sha": "0a4e27b56ef40730143f2e87b57aa2733239f371",
+      "sha256": "0949f498a79ad4d04d2dd8e272b38dc75d60a5922568957506b53a06cf59b3d0"
+    },
+    {
+      "path": "backend/erp_order_source/period_service.py",
+      "git_blob_sha": "7433f08aa9407d4a1b3103f87ce42ea5edb65b54",
+      "sha256": "fe54a92ccb735c594b46cc8a78c1da7153c04a321a12cfe50f387b24888cb6bf"
+    },
+    {
+      "path": "backend/erp_order_source/period_wire.py",
+      "git_blob_sha": "b2b21508003fc5356c62b70589ab853f119916ea",
+      "sha256": "7e432c83248dd6217d2ee3612ad32d5ce280d1c6d2bc177dfc1b7ace14a59069"
+    },
+    {
+      "path": "backend/erp_order_source/routes.py",
+      "git_blob_sha": "f2e47867315d63dcecb48faa245e0f8b53e13a01",
+      "sha256": "fc54f72314424c7cedf03be1e6edf66ae16938ce03223d984b0e55daa8fa1319"
+    },
+    {
+      "path": "backend/erp_order_source/service.py",
+      "git_blob_sha": "ae7e92f1830678c28d77683b958cb17d767f8f70",
+      "sha256": "6a16ca6af8c42ba325f34a5849e9618fd26ec239681939ea4d0ca04703ee386d"
+    },
+    {
+      "path": "backend/erp_order_source/vendor/__init__.py",
+      "git_blob_sha": "76a11681ba8ebd40c51d680a8e4a3c6f152f1340",
+      "sha256": "060f161d3171dae31f358d20d18e28706103fa284de59e400bf376f99d8cac91"
+    },
+    {
+      "path": "backend/erp_order_source/vendor/order_source_request_auth.py",
+      "git_blob_sha": "bcefec4698bd50fb3f7dd5a21b718870601ea0cf",
+      "sha256": "054bc73f2f6e3e536d8eb21a4392e5ecd7ec75d8733bf6807f3c2d2af5995671"
+    },
+    {
+      "path": "backend/erp_order_source/vendor/order_source_wire.py",
+      "git_blob_sha": "50287528177b4c3533899d18b4cff9b31ffa2dea",
+      "sha256": "48b3757a19723ee36ba56f4ccb9d9c65ca9afc341d3a14bff060c46e0c4b5a9c"
+    },
+    {
+      "path": "backend/erp_order_source/vendor/salla_original_order_reader.py",
+      "git_blob_sha": "22b5639d539b11229bf6967242fb5e04562f2ea4",
+      "sha256": "21adfe27b40c458edd4a173c8dd50e38bb3f7e9a43fb09defa1fe2471728fcb7"
+    },
+    {
+      "path": "backend/erp_order_source/vendor/vendored-source-manifest.json",
+      "git_blob_sha": "ffefa829338ce57462f2b45edc419febf2f5dbe7",
+      "sha256": "5abf1d1d4c413f9aec8e63d047e9bf9520af2f1dec63ae1d4d51c2b28765f728"
+    },
+    {
+      "path": "backend/tests/test_erp_order_period.py",
+      "git_blob_sha": "96bee40792d0ca660d868dcab988eb420f130102",
+      "sha256": "2d0d73a8b99e24fd5efb76070bab794fff539d684750c6aafb1db4e4305b5a39"
+    },
+    {
+      "path": "backend/tests/test_erp_order_period_mongo.py",
+      "git_blob_sha": "5461e542ef96a7016256a712fd8495f62286974e",
+      "sha256": "c9255dc7f3e17bd12b6fc2f6674f0b164ee6e767f059bbc0421db5a1edc2f2df"
+    },
+    {
+      "path": "backend/tests/test_erp_order_source.py",
+      "git_blob_sha": "4d733f713019b35989c916a8d7fa7b980578f2b9",
+      "sha256": "037e022cd60c40ff2ab254d4148e0074ab7d7fb3a88939dbf38840a89925b1a2"
+    },
+    {
+      "path": "backend/tests/test_erp_order_source_mongo.py",
+      "git_blob_sha": "4099ac3779b1560292be9feb5e6c31ccea71d1af",
+      "sha256": "5015af32eb3a22b4f839ac325c2eacc26d622d0c41d59502184d6011ef84d2f5"
+    }
+  ],
+  "production_modified_files": [
+    "backend/server.py"
+  ],
+  "new_task_files": [
+    "backend/tests/test_erp_order_source_mount.py",
+    ".github/workflows/erp-source-hook.yml",
+    "docs/operations/ERP-SOURCE-HOOK-2344/PROVENANCE.json",
+    "docs/operations/ERP-SOURCE-HOOK-2344/README.md",
+    "docs/operations/ERP-SOURCE-HOOK-2344/STATUS.json"
+  ]
+}

@@ -3716,6 +3716,11 @@ app.state.whatsapp_readonly_routes_mounted = mount_whatsapp_stage_if_enabled(api
 # A separate, default-off scope records acknowledged staff handoffs only.
 from salla_order_creation.manual_handoff_routes import mount_internal_if_enabled as mount_sales_handoffs
 app.state.whatsapp_sales_handoff_routes_mounted = mount_sales_handoffs(api, db)
+# Independent signed ERP source reads; both scopes remain disabled by default.
+from erp_order_source import mount_erp_order_source_if_enabled as mount_erp_order_source
+app.state.erp_order_source_routes_mounted = mount_erp_order_source(api, db)
+from erp_order_source.period_routes import mount_erp_order_period_if_enabled as mount_erp_order_period
+app.state.erp_order_period_routes_mounted = mount_erp_order_period(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.

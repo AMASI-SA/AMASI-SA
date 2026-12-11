@@ -1,0 +1,91 @@
+name: ERP original-order source boundary
+
+on:
+  pull_request:
+    paths:
+      - 'backend/erp_order_source/**'
+      - 'backend/tests/test_erp_order_source*.py'
+      - 'backend/salla_binding_authority.py'
+      - 'backend/salla_integration/crypto.py'
+      - 'backend/server.py'
+      - '.github/workflows/erp-original-order-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: .:backend:backend/tests
+      PYTHONNOUSERSITE: '1'
+    services:
+      mongo:
+        image: mongo:7.0.14
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify the exact candidate checkout
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Install isolated test dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/erp-original-source-venv"
+          "$RUNNER_TEMP/erp-original-source-venv/bin/python" -m pip --isolated install \
+            'fastapi>=0.100,<1' 'httpx>=0.24,<1' 'pytest>=8,<10' \
+            'cryptography>=42,<50' 'pymongo==4.18.3' 'motor==3.7.1' \
+            'openpyxl==3.1.5'
+      - name: Test authenticated source reads with synthetic loopback orders
+        run: >-
+          "$RUNNER_TEMP/erp-original-source-venv/bin/python" -m pytest -q backend/tests/test_erp_order_source.py
+          --junitxml="$RUNNER_TEMP/erp-original-source-boundary.xml"
+      - name: Test real MongoDB nonce and rate-limit concurrency
+        env:
+          MEZAN_ERP_SOURCE_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+        run: >-
+          "$RUNNER_TEMP/erp-original-source-venv/bin/python" -m pytest -q backend/tests/test_erp_order_source_mongo.py
+          --junitxml="$RUNNER_TEMP/erp-original-source-mongo.xml"
+      - name: Require executed, successful boundary and database tests
+        run: |
+          "$RUNNER_TEMP/erp-original-source-venv/bin/python" - <<'PY'
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          total = 0
+          for filename in (
+              "erp-original-source-boundary.xml",
+              "erp-original-source-mongo.xml",
+          ):
+              report = ET.parse(Path(os.environ["RUNNER_TEMP"]) / filename).getroot()
+              cases = list(report.iter("testcase"))
+              assert cases, "required_suite_not_executed"
+              assert not list(report.iter("skipped")), "required_test_skipped"
+              assert not list(report.iter("failure")), "required_test_failed"
+              assert not list(report.iter("error")), "required_test_errored"
+              total += len(cases)
+          print("ERP_SOURCE_SYNTHETIC_BOUNDARY_AND_REAL_MONGO_PASS", total)
+          PY
+      - name: Retain synthetic test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-original-order-source-test-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/erp-original-source-boundary.xml
+            ${{ runner.temp }}/erp-original-source-mongo.xml
