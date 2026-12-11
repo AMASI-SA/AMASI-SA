@@ -1,0 +1,41 @@
+{
+  "schema": "amasi283_ovh_service_first_status_v1",
+  "task_id": "WHATSAPP-283-SERVICE-FIRST-20261211",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/whatsapp-283-service-first-20261211",
+  "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
+  "state": "WIP_NATIVE_ADAPTER_NOT_ACTIVATION_READY",
+  "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
+  "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
+  "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
+  "published_release": {
+    "run": 48786254854,
+    "tag": "csa-accepted-6ae7c67cb4773cca8a950b3183da191a609d2514",
+    "bundle_size": 761118663,
+    "bundle_sha256": "7494d55d526bca64f44e57029db31bd0511085cba90f6ec755b661f1723bf296",
+    "manifest_sha256": "2907166a35b834dcbc8c34115e5118c7e232c046e1ef07dfa7b994840c3218c4",
+    "receipt_sha256": "71c5d6db8cb6c893776631972a00254ceb99553b667554736f9ceb668c9666d7",
+    "image_id": "sha256:49482fc004cafb9eecf6c33a9e948f3056043bf576e6aa7aa748e95fb4428038",
+    "verified_by": "official successful publisher and release API"
+  },
+  "actual_predecessor": {
+    "source_sha": "51ddec9ea34dfd6de98c1a4e4007ec9753b0029c",
+    "state": "owner_reported_active_offhost_verified_and_handset_reply",
+    "host_directly_observed": false
+  },
+  "verification": {
+    "adapter_tests_executed": false,
+    "exact_source_compiled_acceptance_passed": true,
+    "publisher_success": true
+  },
+  "remaining": [
+    "Execute adapter tests with exact #283 updater",
+    "Adapt profile preparation to explicit service-first selection",
+    "Implement independently correlated post-recovery frontier and current H0/backup checks",
+    "Bind actual OVH controller and timer-off lifecycle with separate durable journal",
+    "Complete live staging and reviewed cutover"
+  ],
+  "production_changed": false,
+  "ready_for_activation": false,
+  "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/282"
+}

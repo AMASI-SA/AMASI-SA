@@ -1,0 +1,7 @@
+# #283 OVH service-first successor — WIP
+
+This isolated task derives the native-control adapter from the reviewed #280 adapter without changing the historical branch or production repository branch. The accepted #283 runtime is already published through official workflow 48786254854. The native adapter permits only exact all-on or exact service-first selection (cards, native cart and rich cards off, CSAT on); the off selection has no provider probe or invented binding. Receipt-bound updater and complete native CAS are still required, and an absent catalog ID stays absent. Full-mode binding freshness remains mandatory. Off-mode forward admission has an independent 120-second limit; restore uses only exact historical integrity. These are source changes only; added tests are not executed in this connector environment.
+
+No executable OVH switch exists in this checkpoint. The old #280 profile preparation and export-failure frontier are not compatible with the observed successful #267 recovery. They must be adapted separately, without editing old records or using a synthetic observation. The sole publisher must independently recheck current predecessor, live H0, current backups, credentials and native/worker identity, and implement a new guarded lifecycle with the Meta timer off. No host contact or production change. Do not use this WIP as activation approval.
+
+Test command from this directory with a clean exact #283 source checkout: `CSA_ACCEPTED_SOURCE_ROOT=/absolute/path/to/csa python3 -B -m unittest -v test_successor283_native`.
