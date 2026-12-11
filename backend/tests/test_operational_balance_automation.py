@@ -75,6 +75,7 @@ def test_scheduler_parent_stop_cancels_and_joins_sources_without_writes():
 
 def test_scheduler_deadline_does_not_extend_manual_budget(monkeypatch):
     monkeypatch.setattr(demand, 'REQUEST_SECONDS', .02)
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', .02, raising=False)
     async def scenario():
         db, joined = DB(), asyncio.Event()
         async def pending():
@@ -87,6 +88,68 @@ def test_scheduler_deadline_does_not_extend_manual_budget(monkeypatch):
         assert failure.value.status_code == 408
         assert failure.value.detail['code'] == 'operational_refresh_timeout'
         assert joined.is_set() and not db.data[demand.LEASES]
+    asyncio.run(scenario())
+
+
+def test_complete_scheduled_calculation_outlives_http_budget_but_http_cannot_save(monkeypatch):
+    monkeypatch.setattr(demand, 'REQUEST_SECONDS', .02)
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', .2, raising=False)
+
+    async def scenario():
+        scheduled, visible = DB(), DB()
+
+        async def calculation(db):
+            await asyncio.sleep(.05)
+            return await update(db)
+
+        result = await demand.run_scheduled_refresh(
+            scheduled, 'owner', 'owner', allowed, lambda: calculation(scheduled))
+        assert result['revision'] == 2
+        assert [op for name, op, _ in scheduled.writes if name == STATES] == ['replace']
+        assert not scheduled.data[demand.LEASES]
+        with pytest.raises(HTTPException) as failure:
+            await demand.run_visible_refresh(
+                Request(), visible, 'owner', 'owner', allowed, lambda: calculation(visible))
+        assert failure.value.detail['code'] == 'operational_refresh_timeout'
+        assert visible.data[STATES]['owner']['revision'] == 1
+        assert not [op for name, op, _ in visible.writes if name == STATES]
+        assert not visible.data[demand.LEASES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
+    asyncio.run(scenario())
+
+
+def test_long_scheduled_job_renews_short_lease_and_rechecks_revocation(monkeypatch):
+    monkeypatch.setattr(demand, 'REQUEST_SECONDS', .02)
+    monkeypatch.setattr(demand, 'SCHEDULED_SECONDS', .2, raising=False)
+
+    async def scenario():
+        db, revoked = DB(), False
+        stamp = datetime.now(timezone.utc)
+
+        async def verify():
+            if revoked:
+                raise HTTPException(403, {'code': 'operational_automation_disabled'})
+
+        async def operation():
+            nonlocal stamp, revoked
+            context = demand.demand_context()
+            context.clock = lambda: stamp
+            # The full job crosses two original lease lifetimes. Each renewal
+            # still has to own the unexpired token; no long lease is granted.
+            for _ in range(3):
+                stamp += timedelta(seconds=90)
+                await demand.checkpoint()
+            await asyncio.sleep(.05)
+            revoked = True
+            return await update(db)
+
+        with pytest.raises(HTTPException) as failure:
+            await demand.run_scheduled_refresh(db, 'owner', 'owner', verify, operation)
+        assert failure.value.detail['code'] == 'operational_automation_disabled'
+        assert not [op for name, op, _ in db.writes if name == STATES]
+        assert db.data[STATES]['owner']['revision'] == 1
+        assert not db.data[demand.LEASES]
+        assert not [task for task in asyncio.all_tasks() if task is not asyncio.current_task()]
     asyncio.run(scenario())
 
 
