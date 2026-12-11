@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "source_release_verified_production_metadata_verified_private_grant_pending",
+  "phase": "source_release_verified_disabled_setting_names_registered_private_grant_handoff_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -271,9 +271,42 @@
       "exact_public_mapping_verified_by_root": true,
       "readonly_review": "Exact byte prefix, ownership/mode preservation, fsynced private verified backup, target-name conflict refusal, pinned disabled empty-HMAC input, exact source/ignored-env checks and sanitized output reviewed without blocking findings.",
       "concurrency_limit": "The existing official operation lock serializes cooperating release actions. An arbitrary writer ignoring that lock is not excluded between the final check and atomic replacement; keep other env writers idle.",
-      "actual_host_executed": false,
-      "source_environment_changed": false,
-      "publication_performed": false
+      "actual_host_executed": true,
+      "source_environment_changed": true,
+      "publication_performed": false,
+      "source_environment_change_scope": "Append-only public setting-name registration in ignored preview backend/.env; dedicated HMAC remains empty and both source flags remain disabled.",
+      "actual_host_exit_code": 0
+    },
+    "actual_env_name_registration": {
+      "evidence_source": "Root-observed actual Emergent host application and subsequent field-specific Secrets UI review; recorder performs documentation only",
+      "observed_at": "2026-12-11T20:24:00Z",
+      "observed_time_precision": "minute",
+      "immutable_helper_commit": "071b716fa43fe6247ddb641391e106268fa717df",
+      "helper_path": "/tmp/amasi-erp-env-registration.yvc9vy3s/register_erp_env_names.py",
+      "helper_sha256": "1e7c2dc33137d55fb1caed7b534e8abaaa7bc37577b5b876a2ba9605814c4c08",
+      "exact_helper_hash_verified": true,
+      "fresh_official_guard_inactive": true,
+      "exact_source_head_and_tree_verified": true,
+      "operation_lock_and_source_checks_repeated_by_helper": true,
+      "public_settings_via_non_echo_stdin": true,
+      "setting_name_count": 8,
+      "hmac_empty": true,
+      "source_flags_disabled": true,
+      "command_mode": "--apply-name-registration",
+      "exit_code": 0,
+      "receipt_status": "registered",
+      "applied": true,
+      "before_sha256": "fc1aeea795dd8163f17e013c7742169076f6a0c7989ca2fbab320454f6362003",
+      "backup_sha256": "fc1aeea795dd8163f17e013c7742169076f6a0c7989ca2fbab320454f6362003",
+      "after_sha256": "a504f3f13a278f44658e584a6abc7e49eccace7c8345e507ad3e583ae5d2df07",
+      "existing_env_prefix_preserved": true,
+      "existing_env_owner_group_mode_preserved": true,
+      "private_backup_verified": true,
+      "source_tracked_files_changed": false,
+      "effective_production_configuration_published": false,
+      "source_hmac_secret_provisioned": false,
+      "source_reader_enabled": false,
+      "financial_posting_performed": false
     }
   },
   "production_changed": true,
@@ -514,9 +547,9 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "The completed source publication/verification must not be replayed. Root may freshly require inactive guard and preserve exact frozen A/B/merge, then register only the eight public setting names in ignored backend/.env with empty HMAC and both enable flags set to literal 0. After private owner handoff, configure the existing dedicated grant through the protected Production settings. Any later configuration publication requires its own official prepare/prepublish and full deployed verification. Run the installed canonical reader activation with an explicit day and private grant; require exact signed live binding/revision/ciphertext/provider, source completeness and native snapshot acceptance before selecting or starting the independent reader. Preserve financial posting disabled.",
+  "next_safe_action": "Public name registration is complete and must not be reapplied. Root has prepared the empty Production HMAC password input in Emergent Secrets. The owner privately supplies the existing local DPAPI grant key through the protected UI and completes the platform save, keeping both source flags disabled. Confirm only configured/unset metadata without reading or recording the secret. Any subsequent source enablement/configuration publication requires the separately governed prepare/prepublish and full deployed verification under the frozen source pair. Then use the installed canonical reader activation with an explicit day and private stdin grant; exact signed live binding/revision/ciphertext/provider, source completeness and native snapshot acceptance must pass before independent reader selection/start. Existing native ERP and monitor services remain active; financial posting remains disabled.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
-  "evidence_checkpoint_note": "Bounded documentation-only follow-up to the already verified source release. Root privately reviewed Production metadata and accepted the separate Windows/owner readiness evidence. The recorder performed no host/browser, source/environment, grant, reader, publication or financial action. Frozen source and release proofs are preserved; exact runtime source acceptance is still pending.",
+  "evidence_checkpoint_note": "Bounded STATUS-only follow-up records root's successful disabled public-name registration and prepared private owner handoff. It distinguishes modified ignored preview settings from unpublished Production configuration. The recorder performs no host/browser, secret entry, source change, reader activation, publication or financial action. Earlier registration-pending instructions are historical and superseded by this receipt.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
   "evidence_observed_at": "2026-12-11T19:18:43Z",
@@ -559,8 +592,8 @@
   "worker_enabled": false,
   "posting_enabled": false,
   "current_blockers": [
-    "The dedicated private source HMAC grant has not been provisioned; the independent reader remains disabled.",
-    "The canonical first signed live source binding and explicit period acceptance remain pending after protected grant configuration and the applicable source configuration publication."
+    "The existing dedicated private HMAC must still be entered by the owner through the protected Production Secrets handoff; both source flags remain disabled.",
+    "The applicable governed source configuration publication and canonical first signed source/native preflight remain pending before independent reader enablement."
   ],
   "monitor_readiness_followup": {
     "source": "Root-confirmed owner installation/local grant readiness and independently accepted Windows jobs/artifact hashes; source recorder separately read the successful adapter run metadata",
@@ -580,6 +613,24 @@
     "independent_reader_enabled": false,
     "source_ci_action_performed": false
   },
-  "readiness_checkpoint_recorded_at": "2026-12-11T20:14:14Z",
-  "readiness_checkpoint_production_mutation": false
+  "readiness_checkpoint_recorded_at": "2026-12-11T20:25:13Z",
+  "readiness_checkpoint_production_mutation": false,
+  "production_secret_handoff": {
+    "evidence_source": "Root's actual Emergent Secrets UI observation after public-name registration",
+    "all_eight_names_visible": true,
+    "card_state": "Added; not live yet",
+    "public_scope_and_key_id_match_reviewed_mapping": true,
+    "live_and_test_source_flags_disabled": true,
+    "live_and_test_hmac_unset": true,
+    "hmac_edit_live_dialog_open": true,
+    "password_input_empty_and_focused": true,
+    "owner_private_entry_next": true,
+    "secret_value_read": false,
+    "secret_value_entered": false,
+    "secret_provisioned": false,
+    "new_publication_performed": false,
+    "existing_native_erp_and_monitor_services_active": true,
+    "independent_reader_enabled": false,
+    "financial_posting_enabled": false
+  }
 }
