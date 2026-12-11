@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "reviewed_v5_pair_merged_actual_host_bytecode_recovery_and_browser_reconnect_pending",
+  "phase": "reviewed_v5_pair_merged_recovery_helper_verified_actual_host_browser_restore_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -84,6 +84,26 @@
       "result": "all_three_success",
       "pending": 0,
       "failures": 0
+    },
+    "bytecode_recovery_helper": {
+      "scope": "Evidence-only helper, outside frozen A/B; not executed on actual /app",
+      "file": "docs/operations/ERP-SOURCE-HOOK-2344/copy_generated_bytecode.py",
+      "sha256": "59779cfa3b2f84b75209b44e9307ea33223e052456ed1c193694aacaeed46dba",
+      "test_command": "python3 -B docs/operations/ERP-SOURCE-HOOK-2344/test_copy_generated_bytecode.py",
+      "test_exit": 0,
+      "passed": 12,
+      "skipped": 0,
+      "failed": 0,
+      "actual_cross_filesystem_copy_test": true,
+      "independent_readonly_review": "Copy-before-delete durability, partial removal handling and exact merged official operation-lock/lease paths checked; no blocking issue.",
+      "remaining_concurrency_limit": "Official release operations are serialized; an arbitrary writer ignoring the lock is not frozen. Run while no other build/helper touches backend cache.",
+      "actual_host_execution": false
+    },
+    "new_actions_budget_blocker": {
+      "source": "Root/user supplied Actions annotation run48844532105",
+      "reason": "The job was not started because an Actions budget is preventing further use.",
+      "new_ci_claimed": false,
+      "existing_reviewed_source_B_and_merge_checks_unchanged": true
     }
   },
   "production_changed": false,
@@ -129,12 +149,12 @@
       "published": false
     }
   },
-  "next_safe_action": "Root restores the actual VSCode session and rechecks inactive guard, exact HEAD/tree, tracked cleanliness and the two generated cache files. Prepare a durable verified copy across filesystems before removing only those source cache files; preserve .env and all unrelated files. Keep helpers on -B/PYTHONDONTWRITEBYTECODE=1, then rerun unchanged official adapter and package verification. Prepare/prepublish/publication/verify3 remain later gates; both source flags and private grant stay OFF/unprovisioned.",
+  "next_safe_action": "Root restores the actual Emergent VSCode session. Copy the exact hash-verified evidence helper outside /app to /tmp/mezan-source-bytecode-recovery-2344.py. Run PYTHONDONTWRITEBYTECODE=1 python3 -B /tmp/mezan-source-bytecode-recovery-2344.py inventory, inspect the fresh two member names/hashes and inventory digest, then separately quarantine with that exact digest. The helper rechecks inactive official guard/exact HEAD/tree and both source files, then copies/fsyncs/verifies both private backups before precise deletion. No actual inventory, recovery or second build has run yet. After successful bounded recovery, rerun only the unchanged configured adapter and package gates; all later release/source-grant gates remain pending.",
   "canonical_checkpoint": "Issue2344 and the documentation-only evidence branch are authoritative. A bounded update to the full issue1006 ledger did not persist on readback; no successful ledger update is claimed.",
-  "evidence_checkpoint_note": "Corrects the earlier agent handoff claiming successful cache quarantine and a running retry. Authoritative root output proved Errno18 before any move and no retry. This documentation-only successor preserves frozen A/B and Production and must never be deployed.",
+  "evidence_checkpoint_note": "Evidence-only helper/handoff successor to corrected ced19 checkpoint; immutable source A, intent B and Production are untouched. Twelve focused local tests and independent read-only review are complete. Never deploy this evidence branch.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T18:05:14Z",
+  "evidence_observed_at": "2026-12-11T18:19:50Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
