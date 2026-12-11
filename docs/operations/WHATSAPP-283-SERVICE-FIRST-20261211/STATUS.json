@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "WIP_NATIVE_ADAPTER_NOT_ACTIVATION_READY",
+  "state": "PUBLISHED_AND_OVH_STAGE_OWNER_VERIFIED_PROFILE_REHEARSAL_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,13 +29,39 @@
     "publisher_success": true
   },
   "remaining": [
-    "Execute adapter tests with exact #283 updater",
-    "Adapt profile preparation to explicit service-first selection",
-    "Implement independently correlated post-recovery frontier and current H0/backup checks",
-    "Bind actual OVH controller and timer-off lifecycle with separate durable journal",
-    "Complete live staging and reviewed cutover"
+    "Run owner-side rehearsal of exact staged bytes",
+    "Finish and test actual OVH guarded lifecycle using fresh current H0 and offhost backup",
+    "Bind exact service-first plan/credential/decoder checks and timer-off, fresh cutover and rollback",
+    "One reviewed live switch and handset test"
   ],
   "production_changed": false,
   "ready_for_activation": false,
-  "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/282"
+  "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/282",
+  "actual_ovh_stage": {
+    "evidence": "owner pasted successful --status receipt",
+    "reason_code": "ACCEPTED_283_OVH_STAGE_VERIFIED_ONLY",
+    "stage_directory": "/root/amasi-ovh-setup/stage-283-6ae7c67c-accepted-assets-v1",
+    "bundle_bytes": 761118663,
+    "bundle_sha256": "7494d55d526bca64f44e57029db31bd0511085cba90f6ec755b661f1723bf296",
+    "image_archive_bytes": 759223102,
+    "image_archive_sha256": "0f0e759160b73a00d7eca42b2b6970b1b36550d4780483d0832062aeaae4fea0",
+    "updater_sha256": "9efc28ade01de3b9c26e944b43be18308fae218ebaf4e93f81d2edddf5b1f5f2",
+    "worker_files_verified": 121,
+    "reused_bytes": 130023424,
+    "receipt_verified": true,
+    "docker_loaded": false,
+    "activation_performed": false,
+    "services_changed": false
+  },
+  "owner_rehearsal_tool": {
+    "filename": "Prepare-AMASI-283-Profile.py",
+    "sha256": "c3105d5f9d95c334fa303a0f0075b3b84d6921b62021b14ee4e7804c85c7472b",
+    "mode": "--prepare-profile",
+    "local_synthetic_tests": 10,
+    "local_failed": 0,
+    "local_ruby_python_syntax_verified": true,
+    "live_execution": false,
+    "artifact_delivery": "conversation attachment, not a repository executable",
+    "scope": "root-only extraction and dry-run of actual accepted profile, current predecessor/terminal recovery correlation, actual local signed purpose credential and media decoder readiness; no Docker load, services, DB, provider or activation"
+  }
 }
