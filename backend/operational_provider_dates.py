@@ -104,6 +104,9 @@ def verified_original_obligation(state, order, identity, row, as_of):
         if confirmed <= 0:
             return False
         facts = state["engine"]["facts"]
+        if row.get("recognition_basis") == "order_page_payment_events_v1":
+            from operational_order_payment_events import verified_claim
+            return verified_claim(state, order, identity, row, as_of)
         split = payment.get("split")
         if split is not None:
             if (identity != "provider:" + oid + ":" + party or split.get("owner_id") != state.get("owner_id")

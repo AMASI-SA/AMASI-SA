@@ -19,7 +19,7 @@ ORDER_PAGE_PAID_BASIS = "order_page_paid_v1"
 
 
 def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, owner,
-                                  order_number, provider_order_id, source):
+                                  order_number, provider_order_id, source, previously_paid=False):
     """Accept exactly the order detail's paid balance, without a gateway lookup.
 
     A missing reference, capture timestamp or old capture-retry marker cannot
@@ -37,7 +37,8 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
         if displayed == "بانتظار الدفع":
             return None
         display = provider_order_page_display_payment(raw, currency, total)
-        if not display or display["balance"]["remaining"] != "0.00" or _amount(display["balance"]["paid"], currency) <= 0:
+        if (not display or _amount(display["balance"]["paid"], currency) <= 0
+                or display["balance"]["remaining"] != "0.00" and not previously_paid):
             return None
         provider = display["provider"]
         page = {**display["balance"], "source": "canonical_salla_order_page",
@@ -46,6 +47,10 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
             "provider": provider, "currency": currency, "gross": format(_amount(total, currency), ".2f"),
             "source_updated_at": None, "order_created_at": _instant(created_at).isoformat(),
             "business_date_basis": "order_creation_date"}
+        if display["balance"]["remaining"] != "0.00":
+            page["recognition_basis"] = "order_page_increment_v1"
+        if display.get("provider_paid_totals"):
+            page["provider_paid_totals"] = display["provider_paid_totals"]
         # Read a date already present in this order; no transaction endpoint or
         # extra evidence is required, and an unusable optional date never vetoes payment.
         stamp = (raw.get("payment") or {}).get("paid_at") or raw.get("paid_at")
@@ -63,8 +68,11 @@ def fully_paid_order_page_payment(raw, currency, total, created_at, as_of, *, ow
         if rail:
             payment["payment_method"] = rail
         plans = []
-        if display["tender"] and display["tender"][0][2] is not None:
-            plans.append(display["tender"][0][2])
+        if len(display["tender"]) == 1 and display["tender"][0][2] is not None:
+            try:
+                plans.append(_identity(display["tender"][0][2], "provider_payment_plan_invalid"))
+            except ValueError:
+                payment["fee_basis_unavailable"] = True
         if (raw.get("payment") or {}).get("plan_id") is not None:
             try:
                 plans.append(_identity(raw["payment"]["plan_id"], "provider_payment_plan_invalid"))
@@ -310,11 +318,11 @@ def _closed_foreign_tender(raw, payment, *, owner, order_number, provider_order_
 
 
 def normalize_operational_payment(raw, currency, total, created_at, as_of, *, owner, order_number,
-                                  provider_order_id, rows, source, read_only=False):
+                                  provider_order_id, rows, source, read_only=False, previously_paid=False):
     """Fully paid Order Details is authoritative; other payment flows stay separate."""
     from salla_payment_collection import provider_order_page_current, provider_order_page_balance, settled_payment_snapshot
     paid_page = fully_paid_order_page_payment(raw, currency, total, created_at, as_of, owner=owner,
-        order_number=order_number, provider_order_id=provider_order_id, source=source)
+        order_number=order_number, provider_order_id=provider_order_id, source=source, previously_paid=previously_paid)
     if paid_page is not None:
         return paid_page, []
     rows = expand_batches(rows)
