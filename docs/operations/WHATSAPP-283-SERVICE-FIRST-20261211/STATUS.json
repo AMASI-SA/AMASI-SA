@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "283_ACTIVE_HANDSET_SMOKE_FAILED_P0_CSAT_TRANSPORT_REPAIR_IN_ACCEPTANCE",
+  "state": "283_ACTIVE_HANDSET_FAILED_285_OFFLINE_TESTED_WORKER_DELTA_STAGING_PREPARED",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,9 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "Review completed exact-head #285 acceptance, then merge/persist approved repair.",
-    "Verify source/receipt-bound worker-only strategy or use accepted full successor if necessary; preserve #283 controls and offhost backups, no in-place hash bypass or replay.",
-    "Real handset reply test; manual staff coverage until verified."
+    "Run the owner staging/probe tool if desired; no live mutation or provider/model requests.",
+    "Obtain exact #285 canonical success, original new receipt and merge/persist confirmation. Compare every runtime-file hash and all image overlay hashes with original accepted #283; independently prove only the one runtime delta. Worker-only retained-image operation needs explicit reviewed mixed-source provenance, not relabeling new accepted image or receipt as the old one.",
+    "Complete one reviewed worker-only lifecycle with new immutable release/provenance, helper/activation/backup/Windows pin consistency, current backups and single sender; no in-place file edit or guard bypass. If not supportable, use accepted full successor. Real handset reply mandatory."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -378,9 +378,53 @@
     ],
     "ready_for_review": true,
     "canonical_acceptance_run": 48838512563,
-    "canonical_acceptance_state": "in_progress_at_observation",
+    "canonical_acceptance_state": "in_progress_at_latest_observation",
     "merged": false,
     "deployed": false,
-    "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image."
+    "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image.",
+    "worker_delta_preparation": {
+      "schema": "amasi285_csat_worker_delta_preparation_v1",
+      "state": "OFFLINE_REPAIR_TESTED_FULL_ACCEPTANCE_PENDING",
+      "base_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
+      "base_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
+      "base_image_id": "sha256:49482fc004cafb9eecf6c33a9e948f3056043bf576e6aa7aa748e95fb4428038",
+      "base_receipt_sha256": "71c5d6db8cb6c893776631972a00254ceb99553b667554736f9ceb668c9666d7",
+      "base_worker_manifest_sha256": "c83bd2c9e2a3e8f35b2b674151b5df15e47c13cb261cfb70fedd1797269cfcff",
+      "candidate_source": "00cd4eb7e741db0585da950870e4b2dee08353ed",
+      "pr": 285,
+      "changed_runtime_file": "ai/chatwoot_native.py",
+      "original": {
+        "git_blob": "169374553e11cfbd78233f5eb012f2b006e0ab3c",
+        "sha256": "fe934100921dc0748157247fb5d5277952035dab8f6fee3b4efeeabd3e28c6e3",
+        "bytes": 59180
+      },
+      "candidate": {
+        "git_blob": "766292923e28918950c71b19ade7ffe6f30d7005",
+        "sha256": "3080cf1099930717734301c32abea208414c7b86d4827014d577204bdf06edb2",
+        "bytes": 59893
+      },
+      "byte_identity_source": "Fetched exact old/new GitHub blob base64; independently computed SHA256, and exact text reconstruction matches candidate. Runtime-only change 8 additions/1 deletion; tests and docs also changed.",
+      "prior_worker_only_acceptance_precedent": ".github/workflows/v2-dialogue-repair-worker.yml and v2-open-test-worker.yml at base; historical branch-specific workflows, not an authorization to bypass current #285 canonical gate.",
+      "canonical_acceptance": {
+        "run": 48838512563,
+        "job": 150171729862,
+        "state": "in_progress"
+      },
+      "other_ready_workflows": {
+        "success": 14,
+        "skipped": 3
+      },
+      "offline_core_tests": 2486,
+      "stage_tool": {
+        "name": "Prepare-AMASI-285-Worker-Repair.py",
+        "sha256": "5f3515e25afcf281609ebcefad14800ff8ffffbd6459eab8dd86842b4e0ed0a0",
+        "local_synthetic_tests_passed": 8,
+        "python_compile_passed": true,
+        "live_execution": false,
+        "scope": "Read exact active #283 profile, original receipt/worker hashes and loaded runtime; construct byte-pinned #285 candidate and verify default HTTP denial/fixed synthetic transport; optional local GET for latest still eligible stale text, no replay; write only isolated root-owned stage directory. Not an accepted new release, never starts/stops services or modifies DB, credentials, runtime or original journals."
+      },
+      "activation_performed": false,
+      "ready_for_activation": false
+    }
   }
 }

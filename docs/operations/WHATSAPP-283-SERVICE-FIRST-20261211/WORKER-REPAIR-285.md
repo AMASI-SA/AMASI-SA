@@ -1,0 +1,11 @@
+# P0 #285 worker repair staging
+
+Owner reports #283 ordinary greeting failure; two stale worker outcomes while ingress/native were active. Exact source shows CSAT consumes each text before ordinary read; the default HTTP allowlist omits both fixed CSAT GET routes. The #285 source adds those exact routes without broadening writes. Offline CI passed 2,486 core tests including the actual mocked HTTP-wire regressions. Canonical full acceptance is still running. Do not treat offline success as a deployed repair.
+
+## Fast transfer boundary
+
+The historical project workflows v2-dialogue-repair-worker and v2-open-test-worker demonstrate prior worker-only acceptance: original accepted image + original receipt + independently pinned complete predecessor and successor worker maps. They are branch-specific, not a generic present-day switch permission. The current exact-head policy still requires #285 canonical acceptance. A later independently reviewed worker-only deployment may reuse the *actual #283 image* only after new accepted receipt/complete closure and overlay equality are proven, with separate original and new receipt identities. Do not claim a different Docker image is loaded, reuse old pins for altered bytes, edit accepted directories in place, or disable validation. Require root-owned versioned worker/helper/profile, matching Windows exporter and backup provenance, fresh backups, one sender, and independent loaded runtime readback. No customer send replay or ledger deletion.
+
+## Current preparatory tool
+
+The delivered conversation attachment Prepare-AMASI-285-Worker-Repair.py (see DELTA-285.json) validates current #283 profile/receipt/worker hashes and reconstructs the exact #285 source file in a separate private directory. Its local fixture verifies old rejection, allowed fixed query shape and negative cases. On OVH it may do one scoped GET of latest eligible stale text and a CSAT receipt/absence GET, with no provider or model calls and no customer data output. It never invokes apply, stops services, edits credentials or changes shared state. 8 local synthetic unittest methods and Python compilation passed; actual host execution is pending. A staged candidate is not accepted production code.
