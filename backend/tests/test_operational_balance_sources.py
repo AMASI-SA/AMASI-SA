@@ -356,11 +356,12 @@ def test_recurring_invoice_updates_full_period_expected_only_no_cash_source():
     assert 'movements' not in output
 
 
-def test_capture_requires_native_reference_amount_and_timestamp():
+def test_fully_paid_order_page_preserves_optional_payment_date_without_requiring_reference():
     payment = {'method': 'tabby', 'status': 'paid', 'paid_amount': '300', 'paid_at': '2026-10-06T02:00:00+00:00', 'reference': 'capture1'}
     db = DB({'unified_orders': [order(payment=payment)]})
     output = run(src.collect_sources(db, 'owner', START, NOW))
-    assert output['orders'][0]['payment']['captures'][0]['amount'] == '300'
+    assert output['orders'][0]['payment']['order_page_balance']['paid'] == '300.00'
+    assert output['orders'][0]['payment']['order_page_balance']['payment_at'] == '2026-10-06T02:00:00+00:00'
     del db.data['unified_orders'][0]['raw_by_source']['salla_direct']['payment']['reference']
     output = run(src.collect_sources(db, 'owner', START, NOW))
     assert 'captures' not in output['orders'][0]['payment']

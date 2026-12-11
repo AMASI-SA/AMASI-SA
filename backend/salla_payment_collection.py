@@ -175,6 +175,21 @@ def order_page_source_current(source, raw, *, referenced_provider_payment=False,
         return False
 
 
+def provider_order_page_display_payment(raw, currency, total):
+    """The exact paid/due authority used by Order Details and operational posting."""
+    from operational_payment_evidence import _method_rows, resolve_provider
+    provider = resolve_provider(raw)
+    if not provider:
+        return None
+    balance = provider_order_page_balance(raw, currency, total)
+    if not balance:
+        return None
+    tender = _method_rows(raw, provider, currency, page_balance=True)
+    if tender and format(tender[0][1], ".2f") != balance["paid"]:
+        return None
+    return {"provider": provider, "balance": balance, "tender": tender}
+
+
 def order_page_display_source_current(source, raw):
     """Read payment evidence independently of fulfillment acknowledgement.
 

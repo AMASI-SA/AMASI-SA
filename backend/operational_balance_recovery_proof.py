@@ -316,7 +316,8 @@ def _original_date(state, sources, identity, row, stamp, *, movement=False):
             from operational_provider_dates import verified_original_obligation
             order_id = identity.removeprefix("provider:").split(":", 1)[0]
             valid = verified_original_obligation(state, sources["orders"].get(order_id), identity, row, stamp)
-            return valid, "provider_capture_event" if valid else "provider_observation_or_aggregate"
+            basis = "provider_paid_order_page" if row.get("recognition_basis") == "order_page_paid_v1" else "provider_capture_event"
+            return valid, basis if valid else "provider_observation_or_aggregate"
         if row.get("business_date_basis") == "native_driver_earned_at":
             from operational_driver_original_dates import PREFIX, earning_fact
             order_id = identity.removeprefix("shipping:").removesuffix(":base_shipping")

@@ -970,8 +970,7 @@ def map_salla_order(raw_order: dict[str, Any], *, native_payment_source: Optiona
     if not isinstance(raw_order, dict):
         raise OrderMappingError("Salla order payload must be an object")
 
-    from salla_payment_collection import provider_order_page_balance, settled_payment_snapshot
-    from operational_payment_evidence import _method_rows, resolve_provider
+    from salla_payment_collection import provider_order_page_display_payment, settled_payment_snapshot
     original = raw_order if native_payment_source is None else native_payment_source
     raw_order = settled_payment_snapshot(raw_order)
     source_order_id = _text(raw_order.get("id"))
@@ -1169,14 +1168,10 @@ def map_salla_order(raw_order: dict[str, Any], *, native_payment_source: Optiona
         _dict(total_obj).get("currency") or amounts.get("currency") or original.get("currency")
     ):
         try:
-            provider = resolve_provider(original)
-            if provider:
-                currency_code = currency_fields["original_currency"]
-                balance = provider_order_page_balance(original, currency_code, total_obj)
-                if balance:
-                    tender = _method_rows(original, provider, currency_code, page_balance=True)
-                    if not tender or format(tender[0][1], ".2f") == balance["paid"]:
-                        source_balance = balance
+            display_payment = provider_order_page_display_payment(
+                original, currency_fields["original_currency"], total_obj)
+            if display_payment:
+                source_balance = display_payment["balance"]
         except ValueError:
             pass
 
