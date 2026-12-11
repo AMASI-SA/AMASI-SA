@@ -255,7 +255,7 @@
       "observed_at": "2026-12-11T19:18:43Z"
     },
     "env_name_registration_helper": {
-      "scope": "Evidence-only helper outside frozen source A/B; no actual-host application claimed",
+      "scope": "Evidence-only helper outside frozen source A/B; actual host application is recorded in actual_env_name_registration below.",
       "path": "docs/operations/ERP-SOURCE-HOOK-2344/register_erp_env_names.py",
       "sha256": "1e7c2dc33137d55fb1caed7b534e8abaaa7bc37577b5b876a2ba9605814c4c08",
       "bytes": 12071,
@@ -263,7 +263,7 @@
       "test_sha256": "c0b6d56d2557f05b47a9dcd8394dea3f8b9c568a70556ab1175fa041f4df65b8",
       "public_mapping_sha256": "5953ca9e1211dfb32f033bb818b8a4009dfa25a97e6d7ab7a9b50817a3de968c",
       "environment_values_embedded": false,
-      "command": "python3 -B test_register_erp_env_names.py",
+      "command": "python3 -B -m unittest -v test_register_erp_env_names",
       "independent_root_test_exit": 0,
       "isolated_filesystem_tests_passed": 9,
       "skipped": 0,
