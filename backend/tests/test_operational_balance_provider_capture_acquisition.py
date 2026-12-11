@@ -153,7 +153,7 @@ def test_limit_four_and_only_saved_original_date_holds_are_eligible(monkeypatch)
     asyncio.run(scenario())
 
 
-def test_acquired_bound_native_proof_unlocks_only_original_day_provider_claims(monkeypatch):
+def test_acquisition_does_not_replace_paid_page_order_date_or_post_financial_claims(monkeypatch):
     from operational_balance_engine import reconcile
     from operational_provider_transaction_evidence import normalize_operational_payment
     from test_operational_balance_provider_original_dates import NOW, order
@@ -176,7 +176,8 @@ def test_acquired_bound_native_proof_unlocks_only_original_day_provider_claims(m
         result = reconcile(before, {'orders': [order(payment)]}, NOW)
         claims = result['engine']['obligations']
         assert {row['party_id']: (row['confirmed'], row['business_date']) for row in claims.values()} == {
-            'tabby': ('65.00', '2026-11-22'), 'salla': ('35.00', '2026-11-22')}
+            'tabby': ('65.00', '2026-11-20'), 'salla': ('35.00', '2026-11-20')}
+        assert not payment.get('captures')
         assert db.data[STATES]['owner'] == before  # Acquisition itself never posted these claims.
         assert reconcile(result, {'orders': [order(payment)]}, NOW)['engine']['obligations'] == claims
     asyncio.run(scenario())
@@ -306,14 +307,16 @@ def test_negative_last_is_never_omitted_by_partial_or_uncertain_publication(monk
         raw = source['raw_by_source']['salla_direct']
         payment, problems = normalize_operational_payment(raw, 'SAR', '100.00', CREATED, NOW,
             owner='owner', order_number='88001', provider_order_id='1001', rows=db.sources[COLLECTION], source=source)
-        assert payment is None and problems
-        assert problems[0]['code'] == (PENDING_CODE if publication != 'complete' else 'provider_transaction_binding_conflict')
+        assert payment is not None and not problems and not payment.get('captures')
         if publication != 'complete':
             assert result['provider']['status'] == 'deferred' and source[PENDING_FIELD]
         else:
             assert source[PENDING_FIELD] is None
         final = reconcile(initial, {'orders': [order(payment)], 'issues': problems}, NOW)
-        assert final['engine']['obligations'] == initial['engine']['obligations']
+        assert {row['party_id']: (row['confirmed'], row['business_date'])
+                for row in final['engine']['obligations'].values()} == {
+            'tabby': ('65.00', '2026-11-22'), 'salla': ('35.00', '2026-11-20')}
+        assert not any(key.startswith('capture:') for key in final['engine']['facts'])
         assert final['movements'] == initial['movements']
         batches = [row for row in db.sources[COLLECTION] if BATCH_FIELD in row]
         assert len(batches) == (0 if publication == 'before_commit' else 1)
@@ -321,8 +324,10 @@ def test_negative_last_is_never_omitted_by_partial_or_uncertain_publication(monk
 
 
 @pytest.mark.parametrize('fault', ['digest', 'count', 'incomplete', 'owner', 'order', 'nested'])
-def test_corrupt_atomic_batch_blocks_prior_cached_positive_instead_of_ignoring_it(fault):
+def test_corrupt_batch_blocks_gateway_proof_but_not_independently_paid_order_page(fault):
     from operational_provider_transaction_evidence import normalize_operational_payment
+    from operational_split_payment import split_payment_evidence
+    from salla_payment_collection import provider_order_page_balance
     from order_activity_v1 import normalize_transaction_row
     from test_operational_balance_provider_original_dates import NOW
     doc, raw = split_source()
@@ -338,7 +343,14 @@ def test_corrupt_atomic_batch_blocks_prior_cached_positive_instead_of_ignoring_i
     saved = {**value, 'user_id': 'owner', 'native_transaction_evidence': [value['native_transaction_evidence']]}
     payment, problems = normalize_operational_payment(raw, 'SAR', '100.00', CREATED, NOW,
         owner='owner', order_number='88001', provider_order_id='1001', rows=[saved, batch], source=doc)
-    assert payment is None and problems[0]['code'] == 'provider_transaction_binding_conflict'
+    assert payment is not None and not problems and not payment.get('captures')
+    # The gateway consumer still rejects a corrupt batch; the paid page has
+    # its own authority and must never depend on the gateway's cached history.
+    gateway, problems = split_payment_evidence(raw, 'SAR', '100.00',
+        provider_order_page_balance(raw, 'SAR', '100.00', allow_paid_only=True),
+        owner='owner', order_number='88001', provider_order_id='1001', rows=expand_batches([saved, batch]),
+        source=doc, created_at=CREATED, as_of=NOW)
+    assert gateway is None and problems[0]['code'] == 'provider_transaction_binding_conflict'
 
 
 def test_activity_display_excludes_internal_batches_without_exposing_envelope():

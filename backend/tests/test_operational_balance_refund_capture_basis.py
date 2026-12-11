@@ -39,6 +39,50 @@ def test_unchanged_proved_capture_survives_generic_cancelled_status(provider):
     assert call(raw, state, provider) == result
 
 
+def receipt_inputs():
+    from operational_balance_engine import reconcile
+    from operational_provider_transaction_evidence import normalize_operational_payment
+    raw, state = inputs()
+    raw.update(id='order', reference_id='1001', total='300', created_at=CREATED, currency='SAR')
+    current = {**raw, 'status': 'delivered'}
+    payment, issues = normalize_operational_payment(current, 'SAR', '300', CREATED, NOW,
+        owner='owner', order_number='1001', provider_order_id='order', source={'user_id': 'owner'}, rows=[])
+    assert payment is not None and not issues and not payment.get('captures')
+    state.update(owner_id='owner', status='active', started_at='2026-10-01T00:00:00+00:00',
+                 movements=[], openings={})
+    state['engine']['facts'].pop('capture:capture-one')
+    prior = state.pop('customer_returns')
+    state = reconcile(state, {'orders': [{'id': 'order', 'order_number': '1001', 'currency': 'SAR',
+        'created_at': CREATED, 'payment': payment}]}, NOW)
+    state['customer_returns'] = prior
+    return raw, state
+
+
+def test_booked_page_receipt_survives_cancellation_without_fabricating_capture_facts():
+    raw, state = receipt_inputs()
+    before = deepcopy((raw, state))
+    assert call(raw, state) is not None
+    assert (raw, state) == before
+    assert not any(key.startswith('capture:') for key in state['engine']['facts'])
+
+
+@pytest.mark.parametrize('fault', ['owner', 'order_number', 'currency', 'amount', 'provider', 'created_at', 'refund'])
+def test_cancelled_order_recovery_rejects_conflicting_booked_page_receipts(fault):
+    from operational_order_payment_events import entries
+    raw, state = receipt_inputs()
+    receipt = entries(state, 'order')[0]
+    if fault == 'owner': state['owner_id'] = 'other'
+    elif fault == 'order_number': raw['reference_id'] = 'other'
+    elif fault == 'currency': receipt['currency'] = 'USD'
+    elif fault == 'amount': receipt['amount'] = '299.00'
+    elif fault == 'provider': receipt['provider'] = 'tabby'
+    elif fault == 'created_at': receipt['order_created_at'] = CAPTURED
+    else: state['engine']['facts'].pop('refund:tamara:refund-one')
+    before = deepcopy((raw, state))
+    assert call(raw, state) is None
+    assert (raw, state) == before
+
+
 @pytest.mark.parametrize('field,value', [
     ('reference', 'different'), ('paid_amount', '299'), ('paid_at', CREATED),
     ('paid_at', '2026-11-05T00:00:00+00:00'), ('paid_at', None),
