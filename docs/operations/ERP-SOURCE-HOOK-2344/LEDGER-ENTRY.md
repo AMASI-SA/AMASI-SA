@@ -40,11 +40,27 @@ proof above. **No active lease remains.** Preserve accepted source A/B and all
 unrelated work. Do not replay the completed recovery/build/publish/verify.
 
 Source/HMAC grant, independent reader/worker enablement and financial posting
-have not occurred. The user confirmed the Actions budget adjustment; the reader
-owner is resuming one Windows validation job and its accepted result is pending.
-Next is that separate Windows/private-grant readiness, exact signed live binding
-and first explicit period acceptance. No source CI or host action by the evidence
-recorder, no financial write, no token export or unrelated settings change.
+have not occurred. The required Windows gates are now accepted after the budget
+adjustment. Root confirmed the compatible idle monitor installation
+(`2f06534ac150e28ca24e9ae72ae934cded9981c7`) and the owner's local DPAPI
+grant readiness. Accepted helper `d73b789430b82ac91ee22760b4a2983fecfe5fa6`;
+delivery adapter `ac625980255b12452fa4b7ddd058fd2c681faf30`, successful
+run 48865588889; root independently verified jobs and artifact hashes.
+
+Root privately completed the independently selected Production metadata review:
+canonical active owner, one owner integration, both current/legacy merchant
+records, nonempty revision, encrypted credential presence and future displayed
+expiry. All 27 loaded user email fields yielded exactly one case-insensitive exact
+match for the privately configured owner. No environment values or user
+identifiers are recorded, no data was changed, and the viewer was closed.
+
+Exact signed BSON/date, revision/ciphertext, decryption/provider and stable-binding
+checks remain pending. Next is public setting-name registration with empty HMAC
+and both flags set to `0` after root's fresh inactive-guard check, then protected private
+grant handoff and the applicable governed configuration publication. The canonical
+signed source/native preflight must pass before reader enablement. No source CI,
+host action or publication by the evidence recorder, no financial write, no token
+export or unrelated settings change.
 
 Canonical issue1006 was not retried: its oversized body has no owned2344section
 and the earlier bounded update failed persistence. This is a prepared body

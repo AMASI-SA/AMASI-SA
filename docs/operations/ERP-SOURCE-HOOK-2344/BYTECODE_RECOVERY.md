@@ -40,9 +40,29 @@ new publication ordinal. No full Cloud Build transcript is claimed.
 **Publication and its official verification are complete; no active lease
 remains for this release.** Do not replay the completed build/recovery/publish/
 verify milestone. Private source HMAC provisioning, independent reader/worker
-enablement and financial posting have not occurred. The user confirmed the Actions budget adjustment and the reader owner is
-resuming one Windows validation job; its accepted result remains pending.
-Subsequent private-grant/live-source acceptance remains separate pending work. Earlier checkpoint statements below are historical.
+enablement and financial posting have not occurred. The required Windows gates
+are now accepted after the confirmed budget adjustment. Root confirmed the
+compatible idle monitor installation and the owner's local DPAPI grant readiness.
+Accepted helper: `d73b789430b82ac91ee22760b4a2983fecfe5fa6`; delivery adapter:
+`ac625980255b12452fa4b7ddd058fd2c681faf30`, successful run 48865588889.
+Root independently verified its jobs and artifact hashes.
+
+Root also completed the private metadata review in the independently selected
+official Production Database Viewer. The canonical active owner has exactly one
+integration; both merchant records were reviewed as current and legacy metadata.
+All 27 loaded user email fields were checked locally, with exactly one
+case-insensitive exact match for the privately configured owner email. The
+revision is present, the encrypted credential field exists, and the displayed
+expiry is future. No environment values or user identifiers are recorded here;
+no database data was changed, and the viewer was closed after review.
+
+This establishes Production metadata readiness, not exact signed runtime
+acceptance. BSON/date, ciphertext envelope, decryption/provider and stable-binding
+checks remain pending in the canonical first signed source preflight. Public
+setting-name registration with empty HMAC and both flags set to `0` is next, followed by
+the protected private grant handoff, applicable governed configuration publication,
+and source/native preflight before reader enablement. Earlier checkpoint
+statements below are historical.
 
 This helper is outside the frozen A/B release and must not be deployed. The
 release owner has now completed this recovery on the actual `/app`. The two

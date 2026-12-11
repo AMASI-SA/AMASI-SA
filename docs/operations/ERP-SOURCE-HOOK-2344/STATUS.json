@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "source_release_published_and_officially_verified_private_grant_reader_enablement_pending",
+  "phase": "source_release_verified_production_metadata_verified_private_grant_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -103,7 +103,10 @@
       "source": "Root/user supplied Actions annotation run48844532105",
       "reason": "The job was not started because an Actions budget is preventing further use.",
       "new_ci_claimed": false,
-      "existing_reviewed_source_B_and_merge_checks_unchanged": true
+      "existing_reviewed_source_B_and_merge_checks_unchanged": true,
+      "historical": true,
+      "resolution": "User confirmed the budget adjustment; required Windows delivery gates subsequently passed and root accepted the jobs and artifact hashes. This does not assert unrestricted future Actions availability.",
+      "required_windows_gates_resolved": true
     },
     "actual_host_recovery": {
       "evidence_source": "Root observed actual Emergent host; child only records evidence",
@@ -490,15 +493,15 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Source publication and official deployed verification are complete; do not republish or repeat verification for this milestone. No active lease remains. Continue only the separate monitor/Windows-budget/private-grant readiness work: preserve the accepted source A/B/merge, await the reader owner's one Windows validation retry after the user-confirmed budget adjustment, provision the dedicated private grant through the reviewed private handoff, then enforce exact signed live binding/revision/ciphertext checks and first explicit period acceptance before enabling the independent reader. Source flags/HMAC grant, worker and financial posting remain disabled/unprovisioned.",
-  "canonical_checkpoint": "Final STATUS and task2344 record the passed single official3passverification and closed lease. Issue1006 remains unmodified because its oversized body has no owned2344section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md contains a prepared final record pinned to the immutable final verification evidence commit, without claiming it was posted.",
-  "evidence_checkpoint_note": "Final bounded documentation-only published-source proof. Root observed the actual official result; child records its exact bounded evidence and private proof digest/path. Frozen A/B/Production source preserved; no new CI, host/browser, source/HMAC, reader or financial mutation. Previous active-lease notices are superseded by verified guard active:false.",
+  "next_safe_action": "The completed source publication/verification must not be replayed. Root may freshly require inactive guard and preserve exact frozen A/B/merge, then register only the eight public setting names in ignored backend/.env with empty HMAC and both enable flags set to literal 0. After private owner handoff, configure the existing dedicated grant through the protected Production settings. Any later configuration publication requires its own official prepare/prepublish and full deployed verification. Run the installed canonical reader activation with an explicit day and private grant; require exact signed live binding/revision/ciphertext/provider, source completeness and native snapshot acceptance before selecting or starting the independent reader. Preserve financial posting disabled.",
+  "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
+  "evidence_checkpoint_note": "Bounded documentation-only follow-up to the already verified source release. Root privately reviewed Production metadata and accepted the separate Windows/owner readiness evidence. The recorder performed no host/browser, source/environment, grant, reader, publication or financial action. Frozen source and release proofs are preserved; exact runtime source acceptance is still pending.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
   "evidence_observed_at": "2026-12-11T19:18:43Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
-    "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
+    "kind": "Root-observed authenticated native reads and private field-specific review in the independently selected official Production Database Viewer; no preview database assumption",
     "canonical_owner_role_verified": true,
     "store_id": "1673234356",
     "store_connected": true,
@@ -506,7 +509,28 @@
     "token_refreshed": false,
     "salla_request_performed": false,
     "unique_binding_revision_ciphertext_verified": false,
-    "remaining": "First signed live producer preflight must run exact _binding; only dedicated nonce/rate metadata may be written."
+    "remaining": "Production owner/integration metadata is privately verified. Exact BSON/date, revision/ciphertext, decryption/provider and stable-binding checks remain mandatory in the canonical signed preflight after the private grant and before reader enablement. No merchant credential is exported.",
+    "production_database_selection_verified": true,
+    "metadata_review_completed": true,
+    "canonical_active_owner_metadata_verified": true,
+    "canonical_owner_match_count": 1,
+    "owner_integration_match_count": 1,
+    "merchant_records_reviewed": 2,
+    "current_and_legacy_metadata_reviewed": true,
+    "configured_owner_email_uniqueness_verified": true,
+    "configured_owner_email_exact_case_insensitive_matches": 1,
+    "configured_owner_email_records_reviewed": 27,
+    "configured_owner_email_all_records_reviewed": true,
+    "token_revision_nonempty_string_metadata_verified": true,
+    "encrypted_credential_field_present": true,
+    "credential_future_expiry_metadata_verified": true,
+    "exact_signed_runtime_binding_verified": false,
+    "bson_date_types_verified": false,
+    "ciphertext_byte_envelope_verified": false,
+    "credential_decryption_provider_verified": false,
+    "data_modified": false,
+    "viewer_closed_after_review": true,
+    "environment_values_recorded": false
   },
   "production_change_state": "published_release_verified_by_single_official_three_pass_run_and_inactive_guard",
   "production_release_verified": true,
@@ -514,15 +538,27 @@
   "worker_enabled": false,
   "posting_enabled": false,
   "current_blockers": [
-    "The user confirmed the Actions budget adjustment; the reader owner is resuming one Windows validation job and its accepted result is still pending.",
-    "Dedicated private source HMAC grant has not been provisioned and the independent reader is not enabled.",
-    "First signed live producer binding/period acceptance remains pending after the private grant and reader gates."
+    "The dedicated private source HMAC grant has not been provisioned; the independent reader remains disabled.",
+    "The canonical first signed live source binding and explicit period acceptance remain pending after protected grant configuration and the applicable source configuration publication."
   ],
   "monitor_readiness_followup": {
-    "source": "Root reported the user's budget-adjustment confirmation after official source verification passed",
+    "source": "Root-confirmed owner installation/local grant readiness and independently accepted Windows jobs/artifact hashes; source recorder separately read the successful adapter run metadata",
     "actions_budget_adjustment_user_confirmed": true,
-    "windows_single_retry_owner": "reader agent",
-    "windows_retry_result_accepted": false,
+    "required_windows_gates_resolved": true,
+    "windows_retry_result_accepted": true,
+    "monitor_candidate_commit": "2f06534ac150e28ca24e9ae72ae934cded9981c7",
+    "owner_compatible_idle_monitor_installed": true,
+    "grant_helper_commit": "d73b789430b82ac91ee22760b4a2983fecfe5fa6",
+    "grant_helper_accepted": true,
+    "owner_local_dpapi_grant_ready": true,
+    "delivery_adapter_commit": "ac625980255b12452fa4b7ddd058fd2c681faf30",
+    "delivery_adapter_run": 48865588889,
+    "delivery_adapter_run_result": "success",
+    "root_job_and_artifact_hash_verification": true,
+    "production_hmac_provisioned": false,
+    "independent_reader_enabled": false,
     "source_ci_action_performed": false
-  }
+  },
+  "readiness_checkpoint_recorded_at": "2026-12-11T20:14:14Z",
+  "readiness_checkpoint_production_mutation": false
 }
