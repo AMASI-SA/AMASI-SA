@@ -29,10 +29,9 @@
     "publisher_success": true
   },
   "remaining": [
-    "No repeated staging or activation of #283. Canonical #285 run 48838512563 must complete successfully; obtain independently pinned receipt.",
-    "Compare actual receipts, confirm compatibility for retained original accepted image; merge/persist only after exact acceptance.",
-    "Finish and verify actual guarded worker-only cutover with consistent host and Windows backup provenance; use full accepted successor if mixed-source retention cannot be admitted.",
-    "Handset reply test; manual staff coverage until restored."
+    "Obtain successful canonical #285 acceptance, independently pinned receipt and exact artifact. No repeat of existing file staging.",
+    "Complete owner-side wrapper, detached host operation, and verified Windows backup task switch. Apply after verified fresh offhost predecessor and exact live stage; no in-place edits or re-download of retained image if compatibility gates pass.",
+    "Verify new encrypted backup/offhost acknowledgement, ingress and real handset responses."
   ],
   "production_changed": true,
   "ready_for_activation": false,
@@ -379,7 +378,7 @@
     ],
     "ready_for_review": true,
     "canonical_acceptance_run": 48838512563,
-    "canonical_acceptance_state": "in_progress_at_latest_observation",
+    "canonical_acceptance_state": "in_progress",
     "merged": false,
     "deployed": false,
     "notes": "No mutation of accepted worker, live profile, Meta or ledger. Investigate a separately reviewed worker-only transport repair after exact-head acceptance; same source overlays alone do not authorize reusing an existing image.",
@@ -471,6 +470,28 @@
         "Canonical acceptance still in progress",
         "Actual #285 receipt comparison and retained-image compatibility admission pending",
         "Actual host stage of generated helpers and guarded switch/export/finalize controller not yet implemented or executed"
+      ],
+      "ready_for_activation": false
+    },
+    "stage_and_switch_core": {
+      "state": "LOCAL_SYNTHETIC_TESTED_NOT_ACTIVATED",
+      "source_archive": "AMASI-285-Worker-Repair-Source-Review.zip",
+      "archive_sha256": "ba921cc55a207d77a622bb79b4212fabe2cf588a1063d4fff0eebd36d1ace75b",
+      "archive_bytes": 118015,
+      "files": {
+        "stage285_materials": "95c50ae8c8668355cba2d49e427befb3842e25e29e8b5599276e6d60ccde974a",
+        "test_stage285_materials": "646d714778f8589b275893522af5e13d290afcfd13931ed00d3283779bbffa20",
+        "switch285_core": "721630bed43cdd5dab4c8b40a88c2742e22ebffb0ad76eb783d2c9e4aefdeb87",
+        "test_switch285_core": "36d15c9a249bd09117cfc50074daebddf8dc566be15758a4a82e709941a42575"
+      },
+      "tests_passed": 56,
+      "archive_extracted_tests_passed": 56,
+      "tests_scope": "Synthetic host/controller and exact code/template fixtures, no live host lifecycle. Stage verifies complete old/new worker maps, new immutable paths, both receipt identities. Switch core journals exact five-file profile delta, fences ingress and timer, drains, stops only native worker, preserves Docker identities and DB/SQLite, captures new encrypted backup, requires owner acknowledgement, no automatic poststart retry or rollback.",
+      "limitations": [
+        "Receipt and compiled artifact not available: canonical 48838512563 still in progress on latest query",
+        "Owner/SSH detached lifecycle and Windows task wrapper still incomplete",
+        "No actual retained image overlay check or live stage/install of new complete materials yet",
+        "No live response restoration yet"
       ],
       "ready_for_activation": false
     }
