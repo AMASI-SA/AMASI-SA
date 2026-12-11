@@ -645,7 +645,7 @@ async function capture(page, name) {
       assert.equal(await page.locator('.sbr-row').count(), 1);
       await capture(page, 'reviews-approved-mobile');
     });
-    await check('Owner keeps saved balances and failed-source warning across a confirmed refresh', async () => {
+    await check('Owner and staff keep saved balances without the removed freshness warning', async () => {
       actor = f.owner;
       await page.setViewportSize({ width: 390, height: 844 });
       balanceHealth = f.freshness(actor);
@@ -657,29 +657,21 @@ async function capture(page, name) {
       balanceHealth.issues = [{ code: 'operational_source_failed', source: 'snapchat', severity: 'error',
         message: 'لم يكتمل تحديث المصدر في بيانات الاختبار.', last_success_at: '2026-11-18T10:00:00Z' }];
       const start = calls.length;
-      const posted = page.waitForRequest(request => request.method() === 'POST'
-        && new URL(request.url()).pathname === '/api/operational-balances/refresh');
-      const held = new Promise(resolve => { balanceRefreshStarted = resolve; });
-      await page.goto(ledgerUrl);
-      await page.locator('.sb-ledger tbody tr').first().waitFor();
-      await page.locator('.balance-freshness-warning').waitFor();
+      for (const [width, height] of [[390, 844], [1440, 1000]]) {
+        await page.setViewportSize({ width, height });
+        for (const principal of [f.owner, f.staff]) {
+          actor = principal;
+          await page.goto(ledgerUrl);
+          await page.locator('.sb-ledger tbody tr').first().waitFor();
+          assert.equal(await page.locator('.balance-freshness-warning').count(), 0);
+          assert.equal(await page.getByRole('button', { name: 'تحديث المصادر', exact: true }).count(), 0);
+          assert((await page.locator('.sb-ledger tbody tr').count()) > 0, 'Saved ledger remains visible');
+          if (principal === f.owner && width === 390) await capture(page, 'balance-warning-hidden-mobile');
+        }
+      }
       assert.equal(calls.slice(start).filter(call => call.method === 'POST'
         && call.path === '/api/operational-balances/refresh').length, 0,
         'Opening a stale saved ledger must remain read-only');
-      await page.getByRole('button', { name: 'تحديث المصادر', exact: true }).click();
-      await deadline(Promise.all([posted, held]), 'Freshness refresh did not reach the fixture');
-      await page.locator('.sb-ledger tbody tr').first().waitFor();
-      assert.equal(await page.locator('.sb-ledger tbody tr').count(), 5, 'Saved rows remain visible while refresh is pending');
-      await page.locator('.balance-freshness-warning').waitFor();
-      assert.equal(typeof releaseBalanceRefresh, 'function');
-      releaseBalanceRefresh();
-      await page.getByRole('button', { name: 'تحديث المصادر', exact: true }).waitFor();
-      await page.locator('.balance-freshness-warning').getByText('إعلانات Snapchat', { exact: false }).first().waitFor();
-      assert.equal(calls.slice(start).filter(call => call.method === 'POST'
-        && call.path === '/api/operational-balances/refresh').length, 1);
-      assert(calls.slice(start).filter(call => call.path.endsWith('/freshness')).length >= 2,
-        'A successful receipt is followed by saved metadata readback');
-      await capture(page, 'automatic-freshness-warning-mobile');
       balanceHealth = null; releaseBalanceRefresh = null; balanceRefreshStarted = null;
     });
     await check('Short accounting navigation exits a pending report and releases its read', async () => {
