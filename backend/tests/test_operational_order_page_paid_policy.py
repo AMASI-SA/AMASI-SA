@@ -52,6 +52,19 @@ def test_prior_capture_retry_marker_and_unrelated_transaction_rows_cannot_overri
     assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1"
 
 
+@pytest.mark.parametrize("amounts", [("150.00", "150.00"), ("100.00", "200.00")])
+def test_optional_repeated_gateway_reference_never_vetoes_the_paid_page(amounts):
+    source, raw = paid_source()
+    template = raw["payment_methods"][0]
+    raw["payment_methods"] = [{**template, "amount": amount, "transaction_reference": "optional-repeat"}
+                              for amount in amounts]
+    dto = map_salla_order(raw)
+    assert dto.payment.source_balance.paid == "300.00"
+    payment, issues = normalize(source, raw)
+    assert not issues and payment["order_page_balance"]["paid"] == "300.00"
+    assert not payment.get("captures")
+
+
 @pytest.mark.parametrize("source_version", [NOW, "2026-10-06T12:00:00Z"])
 def test_fulfillment_pending_uses_the_same_current_source_gate_as_order_details(source_version):
     source, raw = paid_source()

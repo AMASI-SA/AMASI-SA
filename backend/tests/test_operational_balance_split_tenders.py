@@ -168,8 +168,9 @@ def test_mixed_payment_requires_correlated_complete_evidence(change):
             rows[0]["native_transaction_evidence"] = [{"schema":"salla_transaction_evidence_v1","transaction_id":"t1",
                 "status":"paid","currency":"SAR","unbound_order":True,"amount":"66.00","reference":"ref-A","provider":"tabby"}]
     payment, errors = normalize(doc, rows)
-    if change in {"reference", "bad_history", "unbound_conflict"}:
+    if change in {"reference", "bad_history", "unbound_conflict", "duplicate"}:
         assert payment["order_page_balance"]["recognition_basis"] == "order_page_paid_v1" and not errors
+        assert payment["order_page_balance"]["provider_paid_totals"] == {"tabby": "65.00", "salla": "35.00"}
     else:
         assert payment is None and errors
 

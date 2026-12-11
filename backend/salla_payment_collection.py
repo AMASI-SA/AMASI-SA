@@ -187,7 +187,7 @@ def provider_order_page_display_payment(raw, currency, total):
     rows = raw.get("payment_methods") or []
     if not isinstance(rows, list) or len(rows) > 100:
         return None
-    totals, tender, references = defaultdict(Decimal), [], {}
+    totals, tender = defaultdict(Decimal), []
     for row in rows:
         if not isinstance(row, dict) or row.get("currency", currency) != currency:
             return None
@@ -196,13 +196,8 @@ def provider_order_page_display_payment(raw, currency, total):
         if party is None and value:
             return None
         if party:
-            reference = row.get("transaction_reference")
-            if isinstance(reference, str) and reference:
-                if reference in references:
-                    if references[reference] != (party, value):
-                        return None
-                    continue
-                references[reference] = party, value
+            # Optional gateway references are display metadata. Native paid/due
+            # totals and tender amounts route money without verifying references.
             totals[party] += value
             tender.append((row.get("transaction_reference"), value, row.get("plan_id")))
     if not provider and len(totals) == 1:
@@ -223,7 +218,7 @@ def provider_order_page_display_payment(raw, currency, total):
 def order_page_display_source_current(source, raw):
     """Read payment evidence independently of fulfillment acknowledgement.
 
-    This is only the order DTO's display gate, not a financial posting gate.
+    This gate is shared by the order DTO and paid-page financial admission.
     Identity, cancellation, refresh and source-version checks still apply;
     the mapper separately reconciles native paid/due amounts and currency.
     Never mutate the persisted component watermark.
