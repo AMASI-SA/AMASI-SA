@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "WORKER285_ACTIVE_BOTH_BACKUPS_VERIFIED_HANDSET_PENDING",
+  "state": "WORKER285_ACTIVE_BOTH_BACKUPS_VERIFIED_OWNER_REPORTED_GREETING_REPLY",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,8 +29,7 @@
     "publisher_success": true
   },
   "remaining": [
-    "Send a fresh ordinary WhatsApp greeting and confirm real delivery; do not replay old stale attempts or rerun activation.",
-    "After greeting succeeds, verify catalog/images, orders, media and handoff sequentially.",
+    "Verify catalog/images, order detail read, audio/image/video, continuity and handoff with separate handset tests; no broad functionality claim from greeting alone.",
     "Resolve separate persistent #285 archive publication failure; no additional activation required for archival."
   ],
   "production_changed": true,
@@ -599,6 +598,12 @@
         "process_stable": true,
         "runtime_sha256": "eef7b2baae4af214305b7b42c783244c94cc16bca53639f806b2485a43e33a6a"
       }
+    },
+    "handset_smoke": {
+      "evidence": "After being asked to send a fresh السلام عليكم after successful activation, owner wrote رد. Interpreted as owner-reported reply; no transcript, latency or independent delivery receipt supplied.",
+      "ordinary_greeting": "owner_reported_reply",
+      "other_features_verified": false,
+      "independent_verification": false
     }
   }
 }
