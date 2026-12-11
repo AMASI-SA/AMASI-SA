@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "reviewed_v5_pair_merged_actual_host_rehearsal_and_publication_pending",
+  "phase": "reviewed_v5_pair_merged_actual_host_bytecode_recovery_and_browser_reconnect_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -75,6 +75,15 @@
       ],
       "intent_sha256": "483efab271538bd0f412fb606aa9c8d17a24bc0238a9b70c4c98404eac3ae6b9",
       "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652"
+    },
+    "production_push": {
+      "commit": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+      "readiness_run": 48840673085,
+      "security_run": 48840670339,
+      "codeql_run": 48840670360,
+      "result": "all_three_success",
+      "pending": 0,
+      "failures": 0
     }
   },
   "production_changed": false,
@@ -99,15 +108,33 @@
     "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
     "ci_host_rehearsals_passed": true,
     "actual_host_rehearsal_verified": false,
-    "shared_workspace_note": "Root owns the actual /app guard, preserved-file update and adapter rehearsal; no runtime publication has been observed at this evidence checkpoint.",
-    "lease_created": false
+    "shared_workspace_note": "Actual /app HEADd0ba and exact treeB, clean tracked files and preserved unrelated files verified by root. First actual-host adapter refused existing Backend bytecode. Path.rename to /tmp failed Errno18; no cache files moved, no build retry. VSCode lost connection; one reconnect attempt remained at countdown. No lease/publication/source flag/private grant changes.",
+    "lease_created": false,
+    "actual_host_attempts": 1,
+    "actual_host_failure": {
+      "stage": "before_frontend_build",
+      "reason": "Backend runtime source contains prepackaged bytecode: __pycache__",
+      "observed_cache_directories": 1,
+      "observed_cache_files": 2,
+      "tracked_cache_files": 0,
+      "cache_symlinks": 0,
+      "attempted_quarantine_method": "Path.rename",
+      "quarantine_error": "Errno18_cross_device",
+      "cache_quarantine_succeeded": false,
+      "cache_files_moved": 0,
+      "build_retried": false,
+      "browser_connected": false,
+      "browser_reconnect_attempts": 1,
+      "lease_created": false,
+      "published": false
+    }
   },
-  "next_safe_action": "Root release owner verifies actual /app inactive guard, preserves unrelated files, fast-forwards to exact d0ba4565 treeB without reset, runs the configured actual-host v5 adapter and package verification. Only after success: own prepare/prepublish, one authorized publication and official three-probe verify/inactive. Private grant and first signed live binding/period proof remain separate; source flags OFF until ready.",
-  "canonical_checkpoint": "Exact remotely recoverable commit and Draft PR are recorded in issue2344 and the bounded issue1006 continuation.",
-  "evidence_checkpoint_note": "This documentation-only branch records acceptance and merge evidence without changing frozen source A, intent-only B or Production. It must never be deployed. Runtime source remains the exact reviewed A/B pair.",
+  "next_safe_action": "Root restores the actual VSCode session and rechecks inactive guard, exact HEAD/tree, tracked cleanliness and the two generated cache files. Prepare a durable verified copy across filesystems before removing only those source cache files; preserve .env and all unrelated files. Keep helpers on -B/PYTHONDONTWRITEBYTECODE=1, then rerun unchanged official adapter and package verification. Prepare/prepublish/publication/verify3 remain later gates; both source flags and private grant stay OFF/unprovisioned.",
+  "canonical_checkpoint": "Issue2344 and the documentation-only evidence branch are authoritative. A bounded update to the full issue1006 ledger did not persist on readback; no successful ledger update is claimed.",
+  "evidence_checkpoint_note": "Corrects the earlier agent handoff claiming successful cache quarantine and a running retry. Authoritative root output proved Errno18 before any move and no retry. This documentation-only successor preserves frozen A/B and Production and must never be deployed.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
   "evidence_branch_is_deployment_candidate": false,
-  "evidence_observed_at": "2026-12-11T17:50:25Z",
+  "evidence_observed_at": "2026-12-11T18:05:14Z",
   "production_branch_changed": true,
   "production_owner_evidence": {
     "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
