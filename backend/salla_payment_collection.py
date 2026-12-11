@@ -175,10 +175,50 @@ def order_page_source_current(source, raw, *, referenced_provider_payment=False,
         return False
 
 
+def provider_order_page_display_payment(raw, currency, total):
+    """The exact paid/due authority used by Order Details and operational posting."""
+    from collections import defaultdict
+    from decimal import Decimal
+    from operational_payment_evidence import _amount, provider_for, resolve_provider
+    provider = resolve_provider(raw)
+    balance = provider_order_page_balance(raw, currency, total)
+    if not balance:
+        return None
+    rows = raw.get("payment_methods") or []
+    if not isinstance(rows, list) or len(rows) > 100:
+        return None
+    totals, tender = defaultdict(Decimal), []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("currency", currency) != currency:
+            return None
+        party, value = provider_for(row.get("payment_method")), _amount(row.get("amount"), currency)
+        # Wallet, COD and bank shares keep their dedicated mixed-tender path.
+        if party is None and value:
+            return None
+        if party:
+            # Optional gateway references are display metadata. Native paid/due
+            # totals and tender amounts route money without verifying references.
+            totals[party] += value
+            tender.append((row.get("transaction_reference"), value, row.get("plan_id")))
+    if not provider and len(totals) == 1:
+        provider = next(iter(totals))
+    if not provider:
+        return None
+    if len(totals) == 1 and provider not in totals:
+        return None  # Two conflicting platform identities cannot route money.
+    if len(totals) > 1 and sum(totals.values(), Decimal(0)) != _amount(balance["paid"], currency):
+        return None
+    # Method rows route individual shares when complete. The paid/due display
+    # remains the authority even when Salla supplies only the latest method.
+    targets = ({party: format(value, ".2f") for party, value in totals.items()}
+               if sum(totals.values(), Decimal(0)) == _amount(balance["paid"], currency) else {})
+    return {"provider": provider, "balance": balance, "tender": tender, "provider_paid_totals": targets}
+
+
 def order_page_display_source_current(source, raw):
     """Read payment evidence independently of fulfillment acknowledgement.
 
-    This is only the order DTO's display gate, not a financial posting gate.
+    This gate is shared by the order DTO and paid-page financial admission.
     Identity, cancellation, refresh and source-version checks still apply;
     the mapper separately reconciles native paid/due amounts and currency.
     Never mutate the persisted component watermark.
@@ -198,7 +238,17 @@ def order_page_display_source_current(source, raw):
                 return False
         except ValueError:
             return False
-    display_source = {**source, "g47_salla_snapshot": {**watermark, "component_pending": False}}
+    display_watermark = {**watermark, "component_pending": False}
+    if watermark.get("component_pending") and watermark.get("source_updated_at") is not None:
+        try:
+            if _instant(raw.get("updated_at") or raw.get("date_updated")) < _instant(watermark["source_updated_at"]):
+                return False
+        except ValueError:
+            return False
+        # An older shipment callback watermark cannot require a payment
+        # transaction reference for the newer, atomically stored order page.
+        display_watermark["source_updated_at"] = None
+    display_source = {**source, "g47_salla_snapshot": display_watermark}
     return order_page_source_current(display_source, raw)
 
 

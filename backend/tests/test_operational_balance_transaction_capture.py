@@ -177,11 +177,15 @@ def test_scoped_native_transaction_source_to_gross_claim_does_not_touch_order_or
     before=deepcopy(db.data)
     cut="2026-10-05T00:00:00+00:00"
     inputs=run(collect_sources(db,"owner",cut,NOW))
-    assert inputs["orders"][0]["payment"]["captures"]==[{"id":"capture-A","amount":"57.19","captured_at":PAID}]
-    assert db.reads.count("order_payment_transactions_v2")==2  # Disjoint legacy and atomic envelope reads.
-    initial={"status":"active","started_at":cut,"movements":[],"openings":{}}
+    payment=inputs["orders"][0]["payment"]
+    assert payment["order_page_balance"]["paid"]=="57.19" and not payment.get("captures")
+    assert db.reads.count("order_payment_transactions_v2")==0  # Fully paid page needs no gateway lookup.
+    initial={"owner_id":"owner","status":"active","started_at":cut,"movements":[],"openings":{}}
     out=reconcile(initial,inputs,NOW)
     assert out["engine"]["obligations"]["provider:"+ORDER]["confirmed"]=="57.19"
+    from operational_order_payment_events import entries
+    assert entries(out, ORDER)[0]["business_date"]=="2026-10-05"
+    assert not any(key.startswith("capture:") for key in out["engine"]["facts"])
     assert db.data==before and out["movements"]==[] and out["openings"]=={} and not initial.get("engine")
 
 

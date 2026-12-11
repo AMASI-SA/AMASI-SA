@@ -399,6 +399,8 @@ def test_source_loop_does_not_return_observations_from_a_changed_or_cancelled_at
 
     raw, _, state, db = cached_adjustment_fixture()
     facts = state['engine']['facts']
+    # Independently stored legacy capture: the paid-page reducer itself no longer creates one.
+    facts['capture:synthetic-capture'] = {'order_id': raw['id'], 'provider': 'salla', 'amount': '200.00'}
     facts['capture:other'] = {'order_id': 'other', 'provider': 'salla', 'amount': '20.00'}
     built, build = [], routing.RetainedPaymentFactScope.build
     observed = basis.retained_adjustment_observation

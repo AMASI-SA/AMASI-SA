@@ -5,7 +5,7 @@ source mutation or root-level unified-order financial value is used here.
 Unsupported or ambiguous evidence is reported as incomplete, never as zero.
 """
 from operational_state_pages import read_view
-from operational_order_read_pages import OrderPages, RawOrders, native_order, order_page_scope, order_page_sink
+from operational_order_read_pages import OrderPages, RawOrders, native_order, native_orders, order_page_scope, order_page_sink
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
@@ -1452,9 +1452,11 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         order_numbers = {}
         order_rows = data['unified_orders']
         if isinstance(order_rows, OrderPages):
-            raw_orders = await prepare_in_thread(RawOrders, order_rows)
+            raw_orders = await prepare_in_thread(RawOrders, order_rows, prepare_lookups=True)
+            lookup_rows = raw_orders.lookup_rows
         else:
             raw_orders = [raw for row in order_rows if isinstance((raw := native_order(row)), dict)]
+            lookup_rows = order_rows
     with refresh_stage('source_statements'):
         if operational_state and operational_state.get('status') in {'active', 'ACTIVE'}:
             out['provider_statements'] = await load_statement_documents(db, owner, operational_state)
@@ -1464,7 +1466,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
             and policy.get('event_type', 'capture') == 'capture' and policy.get('plan_id')
             and policy.get('user_id') in (None, owner)}
         plan_orders = []
-        for raw in raw_orders:
+        for raw in native_orders(lookup_rows):
             await cpu_budget.checkpoint()
             calculation_checkpoint()
             payment = raw.get('payment') if isinstance(raw.get('payment'), dict) else {}
@@ -1484,9 +1486,9 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         manual_driver_numbers = {str(record.get('order_number')) for key, record in confirmation_facts.items()
                                 if key.startswith(DELIVERY_CONFIRMATION_PREFIX) and isinstance(record, dict)
                                 and record.get('party_type') == 'store_driver'}
-        shipment_conflicts = (await prepare_in_thread(conflicting_shipments, order_rows, operational_state)
-                              if isinstance(order_rows, OrderPages) else conflicting_shipments(order_rows, operational_state))
-        status_shipment_conflicts = await prepare_in_thread(status_reference_conflicts, data['unified_orders'], operational_state)
+        shipment_conflicts = (await prepare_in_thread(conflicting_shipments, lookup_rows, operational_state)
+                              if isinstance(order_rows, OrderPages) else conflicting_shipments(lookup_rows, operational_state))
+        status_shipment_conflicts = await prepare_in_thread(status_reference_conflicts, lookup_rows, operational_state)
         undated_drivers = {str(a.get('order_number')) for a in data['store_delivery_assignments']
                            if a.get('active') is True and a.get('delivered_at') in (None, '')
                            and a.get('status') in {'assigned', 'out_for_delivery', 'delivered'}}
@@ -1495,7 +1497,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
             if key.startswith('delivery_event:') and status_delivery(event) and event.get('party_type') == 'store_driver')
         undated_drivers.update(manual_driver_numbers)
         status_order_numbers = set()
-        for raw in (raw_orders if undated_drivers else ()):
+        for raw in (native_orders(lookup_rows) if undated_drivers else ()):
             await cpu_budget.checkpoint()
             calculation_checkpoint()
             number_key = str(raw.get('reference_id') or raw.get('order_number') or '')
@@ -1508,7 +1510,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                 pass  # The ordinary order parser retains its exact source issue.
         # Search saved order history even when a later Salla state has replaced delivery.
         historical_numbers = set()
-        for source in (data['unified_orders'] if retained else ()):
+        for source in (lookup_rows if retained else ()):
             await cpu_budget.checkpoint()
             raw = (source.get('raw_by_source') or {}).get('salla_direct')
             if not isinstance(raw, dict) or source.get('salla_first_delivered') or (
@@ -1520,11 +1522,11 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                 continue
             if start < created <= now and not created_after_start_delivery(raw, start, now):
                 historical_numbers.add(str(raw.get('reference_id') or raw.get('order_number') or ''))
-        delivery_history = await load_delivery_history(db, owner, data['unified_orders'], max_rows=MAX_ROWS,
+        delivery_history = await load_delivery_history(db, owner, lookup_rows, max_rows=MAX_ROWS,
                                                        completion_keys=completion_keys, status_order_numbers=status_order_numbers,
                                                        historical_numbers=historical_numbers)
     with refresh_stage('source_transactions'):
-        txn_by_order = await load_transaction_rows(db, owner, raw_orders, start, now, to_instant=instant, max_rows=MAX_ROWS)
+        txn_by_order = await load_transaction_rows(db, owner, native_orders(lookup_rows), start, now, to_instant=instant, max_rows=MAX_ROWS)
     with refresh_stage('source_native_links'):
         from operational_remaining_bundle_sources import load_remaining_bundles
         from operational_native_purchase_link_service import verified_saved_links
@@ -1798,7 +1800,9 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     order['statement_wallet'] = wallet
                 normalized_payment, payment_issues = normalize_operational_payment(
                     raw, order['currency'], total, created, now, owner=owner, order_number=order_number,
-                    provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True)
+                    provider_order_id=identity, rows=txn_by_order.get(order_number, ()), source=source, read_only=True,
+                    previously_paid="provider_payment_registry:" + identity in
+                        (operational_state or {}).get("engine", {}).get("facts", {}))
                 if identity in statement_refund_index:
                     order['statement_refund_observation'] = statement_refund_observation(operational_state, raw,
                         owner=owner, order_id=identity, order_number=order_number,
@@ -1812,8 +1816,10 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                                            'provider': normalized_payment.get('provider')}]
                         normalized_payment = None
                 bank_payment_issues = payment_issues
-                if (not normalized_payment and "provider_split:" + identity in
-                        (operational_state or {}).get("engine", {}).get("facts", {})):
+                saved_payment_facts = (operational_state or {}).get("engine", {}).get("facts", {})
+                if (not normalized_payment and ("provider_split:" + identity in saved_payment_facts
+                        or "provider_payment_registry:" + identity in saved_payment_facts
+                            and not (provider_for(raw.get("payment_method")) or provider_for(payment.get("method"))))):
                     # Changing the order's payment method cannot turn a frozen split receipt into bank cash or COD.
                     payment_issues = [*payment_issues, {"code": "provider_payment_method_conflict"}]
                 payment_identity_conflict = any(row['code'] in {

@@ -47,6 +47,9 @@ def provider_evidence_coverage(projection):
             counts[fact["provider"]]["capture"].add(fact["order_id"])
         elif isinstance(fact, dict) and fact.get("provider") in PLATFORMS and key == "provider_order_balance:" + str(fact.get("order_id")):
             counts[fact["provider"]]["order_page"].add(fact["order_id"])
+    from operational_order_payment_events import grouped_receipts
+    for receipt in grouped_receipts(projection["details"].get("facts", {})):
+        counts[receipt["provider"]]["order_page"].add(receipt["order_id"])
 
     for status, row in _split_payment_rows(projection["details"].get("facts", {})):
         party, oid = row["provider"], row["order_id"]
@@ -112,8 +115,12 @@ def provider_customer_payments(projection):
     from operational_customer_payment_basis import is_adjusted_payment_balance
 
     records = {}
+    from operational_order_payment_events import grouped_receipts
+    receipts = list(grouped_receipts(projection["details"].get("facts", {})))
+    payment_orders = {row["order_id"] for row in receipts}
     for key, row in projection["details"].get("facts", {}).items():
-        if key.startswith("provider_order_balance:") and isinstance(row, dict) and key == "provider_order_balance:" + str(row.get("order_id")):
+        if (key.startswith("provider_order_balance:") and isinstance(row, dict)
+                and key == "provider_order_balance:" + str(row.get("order_id")) and row["order_id"] not in payment_orders):
             records[("saved", row["order_id"])] = row
     for status, row in _split_payment_rows(projection["details"].get("facts", {})):
         records[(status, row["order_id"] + ":" + row["provider"])] = row
@@ -131,9 +138,13 @@ def provider_customer_payments(projection):
     records = {key: row for key, row in records.items()
                if (row.get("currency"), row.get("provider"), row.get("order_id")) not in statements}
     for (_, provider, oid), row in statements.items():
+        if oid in payment_orders:
+            continue
         records[("saved", oid + ":" + provider)] = {
             "provider": provider, "currency": row["currency"], "order_id": oid,
             "paid": row["amount"], "gross": row["amount"], "remaining": "0.00"}
+    for receipt in receipts:
+        records[("saved", receipt["order_id"] + ":" + receipt["provider"])] = receipt
 
     groups = defaultdict(lambda: [0, Decimal(0), Decimal(0)])
     paid_by_order = defaultdict(Decimal)
@@ -175,6 +186,8 @@ def provider_customer_payments(projection):
         if not key.startswith("capture:") or not isinstance(fact, dict):
             continue
         oid, party = fact.get("order_id"), fact.get("provider")
+        if oid in payment_orders:
+            continue
         statement = statement_pairs.get((party, oid))
         claim = claims.get(statement["obligation_id"] if statement else "provider:" + str(oid))
         if claim and party in PLATFORMS and claim["party_id"] == party:

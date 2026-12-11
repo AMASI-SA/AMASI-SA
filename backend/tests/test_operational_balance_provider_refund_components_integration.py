@@ -23,9 +23,8 @@ def test_component_policy_refunds_use_native_atomic_case_and_preserve_bank_openi
         first=await save_case(db,'owner','staff',p,clock=NOW)
         assert (await save_case(db,'owner','staff',p,clock=NOW))['id']==first['id']
         state=await read(db,'owner')
-        r=state['engine']['provider_reports']['provider:order1']
-        assert r['estimated_fees']=='19.55' and r['refunded']=='100.00'
-        assert r['refunded_fee_net']=='5.00' and r['refunded_fee_tax']=='0.75'
+        r=next(row for row in report(state)['details']['provider_balances']['SAR'] if row['provider'] == 'tamara')
+        assert r['estimated_fees']=='0.00' and r['refunded']=='100.00' and r['known_net']=='200.00'
         assert len(state['customer_returns'])==1 and state['movements']==[]
         assert report(state)['summary']['actual_liquidity']=='1000.00'
         before=deepcopy(state['openings'])
@@ -34,9 +33,9 @@ def test_component_policy_refunds_use_native_atomic_case_and_preserve_bank_openi
                     items=[{'id':'a','quantity':1},{'id':'b','quantity':1}])
         await save_case(db,'owner','staff',second,clock=NOW)
         await refresh(db,'owner',clock=NOW);await refresh(db,'owner',clock=NOW)
-        state=await read(db,'owner');r=state['engine']['provider_reports']['provider:order1']
-        assert r['cancelled']=='0.00' and r['refunded']=='300.00'
-        assert r['estimated_fees']=='8.05' and r['expected_receivable']=='-8.05'
+        state=await read(db,'owner');r=next(row for row in report(state)['details']['provider_balances']['SAR'] if row['provider'] == 'tamara')
+        assert r['refunded']=='300.00'
+        assert r['estimated_fees']=='0.00' and r['known_net']=='0.00'
         assert state['openings']==before and state['movements']==[]
         assert len(state['customer_returns'])==2
     run(scenario)

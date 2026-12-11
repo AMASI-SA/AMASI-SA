@@ -489,7 +489,8 @@ def test_missing_collection_flag_does_not_clear_balance(salla_order_payload):
     ({"paid_amount": 135, "status": {"slug": "awaiting_payment"}}, None),
     ({"paid_amount": 135, "payment_status": "pending_payment"}, None),
     ({"paid_amount": 135, "payment_methods": [{"payment_method":"tabby","amount":135}]}, None),
-    ({"paid_amount": 135, "payment_methods": [{"payment_method":"mada","amount":70}]}, None),
+    # A method row can describe the latest addition; cumulative paid/due is authoritative.
+    ({"paid_amount": 135, "payment_methods": [{"payment_method":"mada","amount":70}]}, ("135.00", "0.00")),
     ({"paid_amount": 135, "payment_method":{"code":"mada","name":"مدى"}}, ("135.00", "0.00")),
     ({"paid_amount": 135, "payment_method":"cod"}, None),
     ({"paid_amount": 135, "payment_method":"bank"}, None),

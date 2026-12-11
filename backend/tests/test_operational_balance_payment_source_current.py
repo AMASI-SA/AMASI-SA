@@ -42,7 +42,11 @@ def test_referenced_paid_order_is_current_while_fulfillment_callback_is_pending(
 ])
 def test_component_pending_never_weakens_owner_identity_version_or_native_proof(changes):
     (payment, problems), _, _ = recognize(**changes)
-    assert payment is None and problems
+    if changes in ({'watermark': {'source_updated_at': None}}, {'canonical': {'payment_methods': []}},
+                   {'canonical': {'payment_methods': [{'payment_method': 'tamara_installment', 'amount': '80.00'}]}}):
+        assert payment['order_page_balance']['recognition_basis'] == 'order_page_paid_v1' and not problems
+    else:
+        assert payment is None and problems
 
 
 def foreign_payment(*, order=100, paid='99.98', tender=None, changes=None, source_changes=None, rows=()):

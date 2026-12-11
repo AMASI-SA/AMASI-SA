@@ -430,6 +430,7 @@ def prepare_statement_fee_context(state):
                "returns": {str(row.get("id")): row for row in state.get("customer_returns", [])},
                "captures": defaultdict(dict), "refunds": defaultdict(dict), "pages": {},
                "split_shares": {}, "events": defaultdict(list), "latest": {},
+               "payment_claims": {}, "receipts": defaultdict(dict),
                "allocations": defaultdict(lambda: {"gross": ZERO, "fees": ZERO}),
                "unallocated_fee_scopes": set()}
     for key, fact in context["facts"].items():
@@ -446,6 +447,16 @@ def prepare_statement_fee_context(state):
         except ValueError:
             continue
     from operational_statement_payment import statement_records
+    from operational_order_payment_events import REGISTRY, entries, registry
+    for key in context["facts"]:
+        if not key.startswith(REGISTRY):
+            continue
+        oid = key.removeprefix(REGISTRY)
+        saved = registry(state, oid)
+        for party, claim_id in saved["obligation_ids"].items():
+            context["payment_claims"][oid, party] = claim_id
+        for receipt in entries(state, oid):
+            context["receipts"][oid, receipt["provider"]][receipt["id"]] = _positive(receipt["amount"])
     context['statement_payments'] = {(row['order_id'], row['provider']): row for row in statement_records(state)}
     for (oid, provider), row in context['statement_payments'].items():
         context['pages'][oid, provider] = _positive(row['amount'])
@@ -541,7 +552,8 @@ def _native_totals(context, oid, provider):
     proof = context.get('statement_payments', {}).get((oid, provider)) or {}
     share = context["split_shares"].get((oid, provider))
     split_principal = share["principal"] if share else ZERO
-    return (max(captured, context["pages"].get((oid, provider), ZERO), split_principal),
+    return (max(captured, context["pages"].get((oid, provider), ZERO), split_principal,
+                sum(context["receipts"][oid, provider].values(), ZERO)),
             max(sum(context["refunds"][oid, provider].values(), ZERO), _cash(proof.get('refunded_amount', '0'))))
 
 
@@ -600,7 +612,8 @@ def _check_event(state, event, context):
     payment = order.get("payment") or {}
     suffix = ":" + provider if payment.get("split") else ""
     statement_proof = context.get('statement_payments', {}).get((oid, provider))
-    claim_id = statement_proof['obligation_id'] if statement_proof else 'provider:' + oid + suffix
+    claim_id = context["payment_claims"].get((oid, provider)) or (
+        statement_proof['obligation_id'] if statement_proof else 'provider:' + oid + suffix)
     claim = state.get("engine", {}).get("obligations", {}).get(claim_id, {})
     native_claim = claim.get("native_balance") or claim
     if (not claim or claim.get("incomplete") or claim.get("party_id") != provider
@@ -621,7 +634,8 @@ def _check_event(state, event, context):
     cover_kind, identity = cover.get("kind"), str(cover.get("id") or "")
     statement_cover = bool(statement_proof and identity == 'provider_statement_payment:' + oid + ':' + provider
                            and source.get('statement_payment_proof') == statement_proof['proof_hash'])
-    if interval and not statement_cover and (kind != "capture" or cover_kind != "fact"
+    receipt_cover = identity in context["receipts"][oid, provider]
+    if interval and not statement_cover and not receipt_cover and (kind != "capture" or cover_kind != "fact"
                      or identity != "provider_order_balance:" + oid
                      or context["captures"][oid, provider] or principal != paid):
         raise ValueError(REVIEW)
@@ -651,6 +665,8 @@ def _check_event(state, event, context):
                     raise ValueError(REVIEW)
                 if identity.startswith("capture:"):
                     value = _positive(saved.get("amount"))
+                elif receipt_cover:
+                    value = context["receipts"][oid, provider][identity]
                 elif statement_cover and saved == statement_proof and saved.get('currency') == currency:
                     value = _positive(saved['amount'])
                 elif identity == "provider_order_balance:" + oid and saved.get("currency") == currency:
@@ -703,6 +719,62 @@ def statement_event_issue(state, event, *, context=None):
 def statement_event_issues(state, events):
     context = prepare_statement_fee_context(state)
     return [statement_event_issue(state, event, context=context) for event in events]
+
+
+def commission_entries(state):
+    """Accepted per-order fees as separate journal rows, never principal/cash.
+
+    Re-exports have one economic cover. Conflicting evidence remains in review,
+    while the already posted customer payment is unaffected.
+    """
+    if not state.get("engine", {}).get("provider_fee_inputs", {}).get("statement_events"):
+        return []
+    context = prepare_statement_fee_context(state)
+    result = []
+    for pair, events in context["events"].items():
+        checked, keys, covers = [], {}, {}
+        try:
+            for event in events:
+                item = _check_event(state, event, context)
+                economic = (event["kind"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
+                            item["fee"], item["cover"], event.get("event_date"), event.get("date_precision"))
+                if event["event_key"] in keys and keys[event["event_key"]] != economic:
+                    raise ValueError(REVIEW)
+                if item["cover"] in covers:
+                    if covers[item["cover"]] != economic:
+                        raise ValueError(REVIEW)
+                    continue
+                keys[event["event_key"]] = covers[item["cover"]] = economic
+                checked.append(item)
+            captured, refunded = _native_totals(context, *pair)
+            if (sum((item["principal"] for item in checked if item["event"]["kind"] == "capture"), ZERO) > captured
+                    or sum((item["principal"] for item in checked if item["event"]["kind"] == "refund"), ZERO) > refunded):
+                raise ValueError(REVIEW)
+            if sum(item["cover"][1].startswith("provider_order_balance:") for item in checked) and len(checked) != 1:
+                raise ValueError(REVIEW)
+        except (ValueError, TypeError, KeyError, ArithmeticError):
+            continue
+        for item in checked:
+            event, fee = item["event"], item["fee"]
+            if not fee:
+                continue
+            proof = context["statement_payments"].get(pair) or {}
+            claim_id = context["payment_claims"].get(pair) or proof.get("obligation_id")
+            if not claim_id:
+                payment = context["orders"][pair[0]].get("payment") or {}
+                claim_id = "provider:" + pair[0] + (":" + pair[1] if payment.get("split") else "")
+            claim = state["engine"]["obligations"].get(claim_id) or {}
+            identity = "provider_commission:" + statement_evidence_fingerprint([state["owner_id"], *pair, item["cover"]])
+            business_day = (str(event["event_date"])[:10] if event.get("event_date") else
+                            _stamp(event["accepted_at"]).astimezone(RIYADH).date().isoformat())
+            result.append({"id": identity, "kind": "provider_commission", "party_type": "provider",
+                "party_id": pair[1], "currency": event["native_currency"], "amount": format(abs(fee), ".2f"),
+                "side": "for_party" if fee > 0 else "for_us", "business_date": business_day,
+                "recorded_at": event["accepted_at"], "order_id": pair[0], "order_number": claim.get("order_number")
+                    or context["orders"][pair[0]].get("order_number"), "obligation_id": claim_id,
+                "covered_payment_id": item["cover"][1], "fee_net": event["fee_net"], "fee_vat": event["fee_vat"],
+                "source_file_hash": event["source"]["file_hash"], "actor_id": "operational_worker"})
+    return result
 
 
 def resolve_statement_fees(state, identity, record, *, context, applied, allocated_fee,
@@ -762,6 +834,10 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
         if any(item["operational"] for item in checked):
             raise ValueError("provider_statement_fee_settlement_conflict")
         result.update(actual=display(actual), evidenced=True)
+        if record.get("commission_registration") == "collection_statement":
+            # Book the actual covered commission now. Uncovered receipts keep
+            # their full principal until another statement supplies their fee.
+            return {**result, "complete": True, "coverage_complete": full, "issue": None}
         if full:
             return {**result, "complete": True, "issue": None}
         all_captures = context["captures"][record["order_id"], record["provider"]]

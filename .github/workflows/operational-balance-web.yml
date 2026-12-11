@@ -67,6 +67,10 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -q
           backend/tests/test_operational_balance*.py
+          backend/tests/test_operational_order_page_paid_policy.py
+          backend/tests/test_operational_order_payment_events.py
+          backend/tests/test_operational_payment_entry_journal.py
+          backend/tests/test_operational_delivery_order_view.py
           backend/tests/test_operational_statement_payment.py
           backend/tests/test_operational_salla_statement_posting.py
           backend/tests/test_operational_statement_payment_consumers.py
@@ -600,7 +604,7 @@ jobs:
               if (!fs.statSync(path.join(out, `${name}-${size}.png`)).size) throw Error('Missing component screenshot');
             }
           }
-          for (const name of ['salary-compact-mobile', 'salary-history-mobile', 'statement-mobile', 'reviews-approved-mobile', 'automatic-freshness-warning-mobile', 'short-accounting-navigation']) {
+          for (const name of ['salary-compact-mobile', 'salary-history-mobile', 'statement-mobile', 'reviews-approved-mobile', 'balance-warning-hidden-mobile', 'short-accounting-navigation']) {
             if (!fs.statSync(path.join(out, `${name}.png`)).size) throw Error('Missing period/review/freshness screenshot');
           }
           JS

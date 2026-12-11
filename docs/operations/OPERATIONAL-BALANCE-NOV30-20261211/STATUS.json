@@ -1,0 +1,81 @@
+{
+  "task": "OPERATIONAL-BALANCE-NOV30-20261211",
+  "state": "SOURCE_CANDIDATE_FULL_CI_TRIAGE_PASSED_LOCAL_EXACT_HEAD_CI_PENDING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-balances-nov30-rootfix-20261211",
+  "base": "9fa90163cf70d0a660d5280d4b7959b90fa66eeb",
+  "base_note": "Fresh local base verified with git rev-parse HEAD. Checkpoint SHA and Draft PR are recorded in the PR handoff; this is not a frozen release source A.",
+  "integrated_production_base": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+  "previous_remote_checkpoint": "d3d637aec22d81aff48c9455e8f62ec06c16cfd5",
+  "history_backup": {"branch": "codex/operational-balances-nov30-wip-backup-20261211", "sha": "39c6a9ebe0e4dcfc94fa5adb25a92429c73bf986"},
+  "history_rebase_proof": {"before_and_after_tree": "ced7aaae1f9fc3fa4420ab7dcd427f479a27ff11", "unfrozen_task_commits_only": true, "intent_history_after_production_base": "empty", "resolve_candidate_source_base": "PASS: d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf"},
+  "authorization": "User explicitly authorized committing/pushing the independent task branch, opening a Draft PR and running GitHub CI. Merge, production deployment and live financial operations are not yet authorized.",
+  "production_changed": false,
+  "user_requirements": [
+    "Find and repair operational balances whose last saved calculation is November 30.",
+    "Fully paid provider payment must use the same criterion as Order Details; no transaction reference or additional gateway verification.",
+    "LATEST date decision: payment date if present; otherwise ORDER CREATION DATE. This overrides the earlier first-observation answer.",
+    "Remove the pictured balance freshness warning banner permanently from ALL Mezan routes.",
+    "LATEST commission rule: post FULL order payment first, with no commission requirement. Only on uploading the platform collection statement post ACTUAL per-order commissions as separate expense entries linked to the order; never repost the principal.",
+    "A later additional customer payment creates a NEW entry for only the added amount on the platform actually used for that payment. Keep the first entry unchanged; do not move it to a new payment platform."
+  ],
+  "live_read_only_evidence": {
+    "release_source_sha": "83006c0f0c42970a0a31e8d796f6ecf871267358",
+    "last_saved_calculation_riyadh": "2026-11-30 09:32",
+    "manual_movements_observed": "2026-12-02",
+    "automation_enabled": true,
+    "consecutive_failures_reported": 20,
+    "last_error": "operational_refresh_timeout",
+    "last_attempt_riyadh": "2026-12-11 20:37",
+    "trace_ms": {"native_evidence": 26149.891, "snapshot_unpack": 11760.977, "orders_cursor_read": 14150.856, "source_delivery_history_cancelled": 11959.996, "aggregate_cancelled": 58823.936},
+    "orders_retained": 20958,
+    "independent_mcp_capacity_failure": {"code": "finance_mcp_capacity_exceeded", "actual_paged_bytes": 135554516, "limit": 33554432, "report_required_bytes": 52224018},
+    "qualification": "MCP capacity is a separate read boundary, not evidence that it caused the automatic financial refresh timeout."
+  },
+  "implemented": [
+    "Bounded encrypted metadata view reuses the existing complete financial spool for shipment/transaction-query preparation. Parent owns and closes derived views. Optional capacity overflow falls back to original full spool.",
+    "Shared native paid/due helper used by Order Details mapper and operational normalizer. Full paid page bypasses old transaction retry markers and transaction history; no fabricated capture facts.",
+    "Explicit order-page payment booking basis supports native payment time or user-authorized order-date fallback; original dates of existing confirmed claims remain unchanged.",
+    "Global and both workspace balance notice mounts removed. Backend status and diagnostic components retained for existing specialist callers/tests.",
+    "Immutable local payment entries append only the added amount on the actual platform. Preserve existing provider allocation identities, including prior zero-confirmed forecasts, and keep the first receipt bytes/date/platform unchanged.",
+    "Gross principal does not depend on commission. Accepted actual collection statement fees become separate per-order journal entries, with upload replay and settlement-fee deduplication; bank cash is never inferred from the statement.",
+    "Provider gross/coverage, native currency valuation and manual collection overlap consume the same immutable payment registry. Existing bank/COD conversion guards retain already recorded provider money."
+  ],
+  "verification": {
+    "full_ci_failure_slice_reverified": "At source d3d637aec, all eleven original failing CI files plus paid-page/receipt/cancelled-refund policy suites passed together: 459 passed, 68 subtests passed, exit 0, 61.23s, real isolated Mongo; two existing Pydantic warnings. A final review found an optional repeated gateway reference could still veto the page; reproduced that failure and removed reference verification from native paid/due routing. Current paid-page/mapper/source-current/provider-split slice: 171 passed, exit 0, 6.71s. Native provider amounts, owner/currency/source freshness and bank tender guards remain. Fresh integrated source acceptance and full exact-head CI pending; no A/B pair frozen.",
+    "cancelled_refund_recovery": "Reproduced second-refund-after-cancellation failure now fixed using independently recorded immutable receipt totals and owner/order/provider/currency/date binding, while all prior executed refund identity checks remain. No capture facts are fabricated. Legacy plus seven corrupt-receipt negative cases: 40 passed, exit 0. Actual two-stage refund integration plus legacy recovery before added negatives: 34 passed, exit 0. Gateway acquisition/transaction slice: 96 passed, exit 0; corrupted batches still fail the legacy gateway consumer while the independent fully-paid page succeeds. Eleven-file integrated CI failure slice remains to run.",
+    "full_ci_source_76e8": "Operational Balance Backend failed: 76 failed, 8651 passed, 151 subtests passed, 12 warnings, 774.19s. Browser, frontend, canonical worker and governed release readiness passed. The source-76e8 governed candidate is obsolete after the fixes below; no A/B release pair is frozen.",
+    "full_ci_triage_checkpoint": "Fixed real legacy receipt metadata migration (old platform/date/method must not inherit the new payment), page source/order binding, optional source metadata and mixed-bank reference topology, fulfillment-only pending source handling, and first-post executed refunds. Retained-index fixture now injects an independent legacy capture for its mutation/fencing checks. Historical-review fixture now covers initial partial payment, preserving its valid review gates; fully paid pages deliberately bypass them. Updated only superseded capture/reference/estimated-fee expectations. Focused results: 94 receipt/migration cases passed; 133 history/readview/source-current/fee-setup cases passed with four existing skips; latest customer refund/net/bank slice 24 passed plus 68 subtests and one real failure on the second refund after cancellation. That cancelled-order recovery still assumes capture facts; triage remains active. No readiness claim.",
+    "spool_regression_before": "7 tests failed for repeated full payload reads; preserved red JUnit",
+    "spool_and_read_cancellation": "53 passed",
+    "affected_shipping_real_mongo_before_payment_policy": "388 passed; 2 pre-existing Pydantic deprecation warnings",
+    "payment_policy_before": "8 normalizer cases and 3 financial-posting cases reproduced old extra gates",
+    "payment_policy_current_narrow": "15 new cases included in affected acceptance",
+    "payment_policy_broad_current": "342 passed, exit 0, 38.03s with real Mongo. Earlier run had 20 failures: corrected a real plan_id preservation bug and updated only superseded capture-only expectations; preserve all cash/allocation/replay checks. Fee-plan conflicts leave commission unavailable without holding gross principal.",
+    "expanded_user_scope": "605 affected source/payment/statement/workspace cases passed, exit 0, 135.72s, real isolated Mongo, 2 existing Pydantic warnings. This fixes the earlier real zero-forecast allocation identity bug and unnecessary movement scan; test expectations were updated only where the user explicitly replaced capture/reference/fee gating with paid-page admission and order-date fallback. The final routing conflict guard and mapper expectation then passed 121 mapper/payment/journal cases. An additional real-Mongo persisted source refresh proved Tamara 100 + Salla 50 + later partially-paid Salla 25; prior entries, original claim ID, replay and bank cash remained intact. Final immutable-source CI, expanded payment-event policy, FX/refund/cancellation, paging and readiness review remain outstanding; keep Draft.",
+    "consumer_followup": "34-file adjacent consumer run: 357 passed / 4 failed / 64 subtests passed (exit 1, 127.09s). Investigated all four: foreign and reference admission expectations were superseded by explicit paid-page policy; found actual commercial-edit and terminal-observation compatibility gaps for immutable local receipts. Fixed retained adjustment evidence, preserved claim metadata, accepted executed refund identities separately with duplicate replay safety, and kept statement-only commission policy. Fresh focused current slice: 57 passed, exit 0, including actual upload, retained terminal adjustment, manual receipt overlap, native FX, and a separate executed refund journal whose net matches the provider balance. Expanded current-source acceptance still pending.",
+    "combined_immutable_source": "At exact remote checkpoint ce4e6516f36f75f67930ec0e04fda097c73e3be0, a 59-file combined source/mapper/payment/statement/customer/refund/FX/paged-storage/read-runtime run passed 1198 tests and 64 subtests, exit 0, 342.23s; seven existing Pydantic deprecation warnings. HEAD was checked unchanged at completion.",
+    "final_fx_journal_slice": "Independent probe then reproduced a converted refund missing from the journal (balance was correct). Added five regression cases: all failed for the missing refund/commission rows. Applied the same reviewed native-to-SAR basis and cumulative cent boundaries as the provider balance. All five passed; full affected payment journal + period statement + movement-scan acceptance: 61 passed, exit 0, 26.73s. Native cash and stored source currencies stay unchanged.",
+    "browser_acceptance_update": "Operational Balance Frontend CI passed at ce4e6516f36f75f67930ec0e04fda097c73e3be0. Browser CI failed because its old scenario awaited the intentionally removed warning/refresh POST. Replaced that scenario with owner/staff desktop/mobile absence checks and a saved-ledger read-only assertion; fourteen-scenario count is retained, expected artifact renamed to balance-warning-hidden-mobile. node --check passes; actual updated browser CI remains pending.",
+    "source_history_gate": "Release readiness correctly rejects merge 06998fcda70974d43e6d09f3b2b5d43f39256771 because full-history traversal detects its intent-file transition, even though the current intent bytes match production. Preserve a remote backup of all WIP commits, then rebase only unfrozen task source commits onto reviewed production d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf. Require exact before/after tree equality and an empty intent-file history after that base; do not weaken the guard. No source A/B pair has been frozen.",
+    "benchmark": "20,958 synthetic rows / 133,803,192 BSON bytes; full result digests equal across four runs. Five full parent scans eliminated. End-to-end timings vary substantially; do not claim an overall production speedup.",
+    "frontend": "SimpleBalances and OrderDetailsV2.paymentSummary suites: 28 tests passed. Three selected suites cannot load the older local pnpm React Router 7.18.2 CJS/ESM bridge. Repository resolver/test implementation unchanged; Linux exact-lock CI is required. Local CRA .codex path glob was explicitly overridden in test command."
+  },
+  "local_test_environment": {
+    "python": "C:/Users/amasi/.codex/worktrees/operational-balances-loading/ميزان/.venv/Scripts/python.exe",
+    "mongo": "Official MongoDB Windows 8.0.12 binary extracted from HTTPS vendor ZIP, loopback only 127.0.0.1:27305; replica set operationalprojection",
+    "owned_mongo_pid": 38020,
+    "ownership_record": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b/isolated-mongo-8.0.12/ownership.json",
+    "artifact_root": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b",
+    "test_env": "PYTHONPATH=.;backend;backend/tests; PYTHON_DOTENV_DISABLED=1; OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI=mongodb://127.0.0.1:27305/?replicaSet=operationalprojection; python -B -m pytest --noconftest -p no:cacheprovider"
+  },
+  "next": [
+    "All eleven originally failing CI files now pass locally, with cancelled-refund and gateway compatibility fixed without fabricated captures. The final optional-reference regression also passes. Run the combined affected acceptance and monitor all fresh exact-head CI before freezing a new governed source A candidate.",
+    "The current source is rebased onto production d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf with exact tree equality and a passing v5 candidate-source classification. All earlier WIP history is remotely recoverable on the backup branch. No production branch or runtime changed.",
+    "Monitor all exact-head CI on Draft PR 2347, especially Operational Balance Backend/Frontend, fourteen-scenario browser acceptance and Mezan Release Readiness. New payment/spool/journal suites are wired into CI. Updated browser acceptance must prove the deleted warning stays absent while saved ledger reads remain read-only.",
+    "Review final source, acceptance mapping and fresh CI. The 1198-case combined run and 61-case final FX/statement/journal slice are recorded above; do not call a pending or cancelled CI job a pass.",
+    "After source is actually final and verified, consume the governed candidate A/B build evidence and freeze only an intent-only B under current v5 instructions. No source A/B pair is frozen at this status checkpoint. Do not rewrite A/B once frozen.",
+    "Record exact SHA, CI results and continuation in the authorized PR; Issue 1006 is full. Preserve the original dirty Qoyod checkout. Production merge/release/live financial writes require separate user authorization after the concrete reviewable result is ready.",
+    "No merge/release/live financial write has been performed. Use current AGENTS protocol v5 for any separately authorized release."
+  ]
+}

@@ -36,7 +36,7 @@ def test_provider_net_display_preserves_gross_settlement_and_collection_once(kin
         gross_party = next(p for p in report(before)["parties"] if p["party_type"] == "provider")
         net_party = next(p for p in report(before, provider_balances_net=True)["parties"] if p["party_type"] == "provider")
         assert gross_party["outstanding_receivable"] == "100.00"
-        assert net_party["outstanding_receivable"] == "90.00"
+        assert net_party["outstanding_receivable"] == "100.00"  # No estimated fee before the actual statement.
         original_facts = deepcopy(before["engine"]["facts"])
 
         payload = movement()

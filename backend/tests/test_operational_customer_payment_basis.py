@@ -129,7 +129,9 @@ def test_same_reference_total_edit_keeps_existing_claim_and_does_not_create_seco
     assert claim["business_date"] == "2026-11-01"
     assert second["engine"]["obligations"] == first["engine"]["obligations"]
     assert second["engine"]["facts"] == first["engine"]["facts"]
-    assert {key for key in second["engine"]["facts"] if key.startswith("capture:")} == {"capture:synthetic-capture"}
+    assert not any(key.startswith("capture:") for key in second["engine"]["facts"])
+    from operational_order_payment_events import entries
+    assert [row["amount"] for row in entries(second, raw["id"])] == ["200.00"]
     assert not any(key.startswith("refund:") for key in second["engine"]["facts"])
     assert second["movements"] == []
 
@@ -242,7 +244,7 @@ def test_zero_paid_terminal_refresh_updates_only_cached_adjustment_and_keeps_ori
     assert {key: value for key, value in new_input["payment"].items() if key != "customer_adjustment"} == {
         key: value for key, value in old_input["payment"].items() if key != "customer_adjustment"}
     card = platform(refreshed, "salla")
-    assert (card["gross"], card["known_fees"], card["known_net"]) == ("200.00", "3.45", "196.55")
+    assert (card["gross"], card["known_fees"], card["known_net"]) == ("200.00", "0.00", "200.00")
     assert card["pending_orders"] == 0
     assert card["customer_adjustments"] == {"currency": "SAR", "refund_pending_count": 1,
         "refund_pending_amount": "0.80", "collection_pending_count": 0, "collection_pending_amount": "0.00"}
@@ -257,7 +259,7 @@ def test_zero_paid_terminal_refresh_updates_only_cached_adjustment_and_keeps_ori
     assert platform(repeated, "salla") == card
     repeated["customer_returns"] = [refund(order_id=raw["id"], order_number=raw["reference_id"])]
     confirmed = platform(repeated, "salla")
-    assert confirmed["known_net"] == "195.75" and confirmed["known_fees"] == "3.45"
+    assert confirmed["known_net"] == "199.20" and confirmed["known_fees"] == "0.00"
     assert confirmed["customer_adjustments"]["refund_pending_count"] == 0
     assert confirmed["customer_adjustments"]["collection_pending_count"] == 0
 
@@ -282,6 +284,9 @@ def test_terminal_report_metadata_keeps_source_identity_currency_and_zero_paid_g
         raw["payment_actions"]["remaining_action"]["paid_amount"] = "1.00"
     sources = run(collect_sources(db, "owner", state["started_at"], AS_OF, operational_state=state))
     assert sources["orders"][0].get("payment") is None
+    if mutation == "reference":
+        assert sources["orders"][0]["retained_customer_adjustment"]["customer_adjustment"]["refund_hint_amount"] == "0.80"
+        return  # A gateway reference is no longer required for retained paid-page money.
     assert "retained_customer_adjustment" not in sources["orders"][0]
     assert any(issue.get("scope") == "provider_payment" and not issue.get("customer_adjustment_proof")
                for issue in sources["issues"])

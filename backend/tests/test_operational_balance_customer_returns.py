@@ -52,13 +52,14 @@ def test_platform_partial_and_full_refunds_retain_fee_without_bank_debit():
         a=command(status='refunded',amount='100',refund_source_type='provider',refund_source_id='tamara')
         await save_case(db,'owner','staff',a,clock=NOW)
         await refresh(db,'owner',clock=NOW);await refresh(db,'owner',clock=NOW)
-        result=report(await read(db,'owner'));projection=result['details']['provider_reports']['provider:order1']
-        assert projection['refunded']=='100.00' and projection['estimated_fees']=='6.00'
+        result=report(await read(db,'owner'))
+        provider = next(row for row in result['details']['provider_balances']['SAR'] if row['provider'] == 'tamara')
+        assert provider['refunded']=='100.00' and provider['estimated_fees']=='0.00' and provider['known_net']=='200.00'
         assert result['summary']['actual_liquidity']=='1000.00'
         b={**a,'request_id':'return-create-2','refund_reference':'refund-2','items':[{'id':'a','quantity':1},{'id':'b','quantity':1}],'amount':'200'}
         await save_case(db,'owner','staff',b,clock=NOW);await refresh(db,'owner',clock=NOW)
-        projection=report(await read(db,'owner'))['details']['provider_reports']['provider:order1']
-        assert projection['refunded']=='300.00' and projection['estimated_fees']=='6.00'
+        provider = next(row for row in report(await read(db,'owner'))['details']['provider_balances']['SAR'] if row['provider'] == 'tamara')
+        assert provider['refunded']=='300.00' and provider['estimated_fees']=='0.00' and provider['known_net']=='0.00'
     run(scenario)
 
 

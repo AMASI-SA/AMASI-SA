@@ -109,6 +109,9 @@ def _records(state, obligations, valuations):
     captured = defaultdict(Decimal)
     pages = {}
     page_rows = {}
+    from operational_order_payment_events import REGISTRY, entries, registry
+    payment_registries = {key.removeprefix(REGISTRY): registry(state, key.removeprefix(REGISTRY))
+                          for key in engine.get("facts", {}) if key.startswith(REGISTRY)}
     for key, fact in engine.get("facts", {}).items():
         # Facts also retain payroll, inventory and shipping evidence. Their
         # payloads are not provider schemas and may legitimately be text.
@@ -157,6 +160,26 @@ def _records(state, obligations, valuations):
               if row.get("kind") == "provider" and not row.get("derived_credit")}
     for oid, source in inputs.items():
         payment = source.get("payment") or {}
+        saved = payment_registries.get(oid)
+        if saved:
+            payments = entries(state, oid)
+            for provider, identity in saved["obligation_ids"].items():
+                items = [item for item in payments if item["provider"] == provider]
+                gross = sum((Decimal(item["amount"]) for item in items), ZERO)
+                methods = {item.get("payment_method") for item in items}
+                method = next(iter(methods)) if len(methods) == 1 else None
+                retained_payment = {"provider": provider, "payment_method": method}
+                if len(saved["obligation_ids"]) == 1 and payment.get("provider") == provider:
+                    retained_payment.update({key: payment[key] for key in ("customer_adjustment", "order_page_balance", "refunds")
+                                             if key in payment})
+                records[identity] = {"order_id": oid, "provider": provider, "currency": saved["currency"],
+                    "order_number": saved["order_number"], "gross": gross, "source_gross": gross,
+                    "method": method, "paid_proven": True, "commission_registration": "collection_statement",
+                    "payment": retained_payment,
+                    "created_at": source.get("created_at"), "observed_at": source.get("updated_at"),
+                    "fx": source.get("customer_payment_sar") or {}, "split_payment": len(saved["obligation_ids"]) > 1,
+                    "unresolved_split_fees": False}
+            continue
         if (payment.get('statement_basis') or {}).get('review_code'):
             # A rejected re-observation must not create an unclaimed native
             # reporting alias beside its retained financial obligation.
@@ -226,6 +249,8 @@ def _records(state, obligations, valuations):
         else:
             records[identity]["gross"] = max(records[identity]["gross"], gross)
     for (oid, provider), page in page_rows.items():
+        if oid in payment_registries:
+            continue
         if covered_page(oid, provider, page):
             continue
         records.setdefault("provider:" + oid, {"order_id": oid, "provider": provider,
@@ -531,6 +556,9 @@ def provider_balances(state, details, obligations, parties, valuations, *, sar_v
                 fee = None
             if fee is not None:
                 fee_basis = "plan_estimate"
+        statement_only = row.get("commission_registration") == "collection_statement"
+        if statement_only:
+            fee, fee_basis = ZERO, "awaiting_statement"
         if fee is None and not row.get("unresolved_split_fees"):
             estimate = estimate_fee_details(settings, provider, fee_gross, method=row["method"], refunded=row["refunded"],
                 policies=policies, payment=fee_row.get("payment"), created_at=row.get("created_at"),

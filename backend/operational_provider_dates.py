@@ -1,9 +1,8 @@
-"""Admit newly confirmed provider money only on its proved capture day.
+"""Provider dates: native payment time, or the owner's order-date page policy.
 
-A page's paid total proves an amount, not when it was paid.  Existing claims
-retain their recorded date; an aggregate cannot move earlier money to the day
-of a later capture.  No order, transaction-creation or refresh timestamp is a
-substitute for the normalized source capture timestamp.
+Fully paid Order Details needs no gateway reference/date. Its explicit booking
+basis remains distinct from a dated gateway capture. Existing claims keep their
+recorded day; other payment flows retain their original dated evidence policy.
 """
 from datetime import date
 from decimal import Decimal
@@ -18,7 +17,7 @@ DATE_ISSUES = frozenset({UNPROVEN, MULTIPLE_DAYS})
 RIYADH = ZoneInfo("Asia/Riyadh")
 
 
-def recognition_day(previous, captures, *, currency, confirmed, captured, created_at, as_of):
+def recognition_day(previous, captures, *, currency, confirmed, captured, created_at, as_of, paid_page=None):
     """Return the original day, or withhold an unrepresentable confirmed increase.
 
     `captures` comes from the canonical payment normalizer, including the
@@ -37,6 +36,16 @@ def recognition_day(previous, captures, *, currency, confirmed, captured, create
             raise ValueError(UNPROVEN) from None
     if confirmed == 0:
         return created.astimezone(RIYADH).date()
+    if (isinstance(paid_page, dict) and paid_page.get("recognition_basis") == "order_page_paid_v1"
+            and paid_page.get("remaining") == "0.00"
+            and _amount(paid_page.get("paid"), currency) == _amount(captured, currency)
+            and _amount(paid_page.get("gross"), currency) == _amount(captured, currency)):
+        if known > 0:
+            return date.fromisoformat(previous["business_date"])
+        effective = _instant(paid_page["payment_at"]) if paid_page.get("payment_at") else created
+        if not created <= effective <= now:
+            raise ValueError(UNPROVEN)
+        return effective.astimezone(RIYADH).date()
     if not isinstance(captures, list) or not 0 < len(captures) <= 1024:
         raise ValueError(UNPROVEN)
     evidence = {}
@@ -95,6 +104,9 @@ def verified_original_obligation(state, order, identity, row, as_of):
         if confirmed <= 0:
             return False
         facts = state["engine"]["facts"]
+        if row.get("recognition_basis") == "order_page_payment_events_v1":
+            from operational_order_payment_events import verified_claim
+            return verified_claim(state, order, identity, row, as_of)
         split = payment.get("split")
         if split is not None:
             if (identity != "provider:" + oid + ":" + party or split.get("owner_id") != state.get("owner_id")
@@ -123,6 +135,20 @@ def verified_original_obligation(state, order, identity, row, as_of):
         else:
             if identity != "provider:" + oid or payment.get("provider") != party:
                 return False
+            page = payment.get("order_page_balance")
+            if isinstance(page, dict) and page.get("recognition_basis") == "order_page_paid_v1":
+                saved = facts.get("provider_order_balance:" + oid, {})
+                keys = ("owner_id", "order_id", "order_number", "provider", "currency", "gross", "paid",
+                        "remaining", "recognition_basis", "order_created_at", "business_date_basis", "payment_at")
+                if (any(page.get(key) != saved.get(key) for key in keys)
+                        or saved.get("owner_id") != state.get("owner_id")
+                        or saved.get("order_id") != oid or saved.get("provider") != party
+                        or row.get("recognition_basis") != "order_page_paid_v1"
+                        or _amount(saved.get("paid"), currency) != confirmed):
+                    return False
+                effective = recognition_day(None, [], currency=currency, confirmed=confirmed, captured=confirmed,
+                    created_at=order["created_at"], as_of=as_of, paid_page=saved)
+                return effective.isoformat() == row.get("business_date")
             captures = payment.get("captures")
             if not isinstance(captures, list) or not 0 < len(captures) <= 1024:
                 return False

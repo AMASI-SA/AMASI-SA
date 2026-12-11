@@ -570,9 +570,43 @@ def _row(policy, resource, item, amount, side, description):
     return result
 
 
+def _provider_event_currency_rows(state, computed, items):
+    """Project fee/refund rows with the same proved basis and cent boundaries."""
+    if not any(item.get("currency") != "SAR" for item in items):
+        return items
+    from operational_provider_balance_sar import usable_bases, sar_amount
+    claims = {row["id"]: row for row in checked_rows(computed["obligations"]) if row.get("kind") == "provider"}
+    bases, totals, net_totals, result = usable_bases(state), {}, {}, []
+    for item in checked_rows(items):
+        identity = item.get("obligation_id")
+        claim, basis = claims.get(identity) or {}, bases.get(identity)
+        if claim.get("currency") == "SAR" and item["currency"] != "SAR":
+            if not basis or basis.get("currency") != item["currency"]:
+                continue
+            key = identity, item["kind"]
+            native, displayed = totals.get(key, (Decimal(0), Decimal(0)))
+            native += Decimal(item["amount"]) * (-1 if item.get("side") == "for_us" else 1)
+            boundary = sar_amount(native, basis)
+            value = boundary - displayed
+            totals[key] = native, boundary
+            converted = {**item, "currency": "SAR", "amount": fmt(abs(value)),
+                         "side": "for_party" if value >= 0 else "for_us"}
+            if item["kind"] == "provider_commission":
+                net_native, net_displayed = net_totals.get(identity, (Decimal(0), Decimal(0)))
+                net_native += Decimal(item["fee_net"])
+                net_boundary = sar_amount(net_native, basis)
+                net_value = net_boundary - net_displayed
+                net_totals[identity] = net_native, net_boundary
+                converted.update(fee_net=fmt(net_value), fee_vat=fmt(value - net_value))
+            result.append(converted)
+        else:
+            result.append(item)
+    return result
+
+
 def _index_ledger_sources(state, computed, resources, *, reversals=None):
     """Group this request's rows once; ledger projection retains every access check."""
-    sources = {"openings": (), "obligations": (), "movements": (), "customer_returns": (), "customer_collections": (), "driver_receipts": ()}
+    sources = {"openings": (), "obligations": (), "movements": (), "customer_returns": (), "customer_collections": (), "driver_receipts": (), "commissions": (), "payment_refunds": ()}
     indexed = {(row["kind"], row["id"], row["currency"]): {name: [] for name in sources}
                for row in checked_rows(resources) if row["access"]["movements"] != "none"}
     if not indexed:
@@ -602,6 +636,13 @@ def _index_ledger_sources(state, computed, resources, *, reversals=None):
         append("customer_returns", (item.get("refund_source_type"), item.get("refund_source_id"), item.get("currency")), item)
     for item in checked_rows(state.get("customer_collections", [])):
         append("customer_collections", (item.get("destination_type"), item.get("destination_id"), item.get("currency")), item)
+    if any(key[0] == "provider" for key in indexed):
+        from operational_provider_statement_fees import commission_entries
+        for item in checked_rows(_provider_event_currency_rows(state, computed, commission_entries(state))):
+            append("commissions", (item["party_type"], item["party_id"], item["currency"]), item)
+        from operational_order_payment_events import refund_entries
+        for item in checked_rows(_provider_event_currency_rows(state, computed, refund_entries(state))):
+            append("payment_refunds", (item["party_type"], item["party_id"], item["currency"]), item)
     if any(key[0] == "store_driver" for key in indexed):
         from operational_driver_review_report import validated_review_facts
         facts, _ = validated_review_facts(state)
@@ -611,7 +652,7 @@ def _index_ledger_sources(state, computed, resources, *, reversals=None):
     return indexed
 
 
-def _movement_rows(resource, policy, movements, make_row=_row, *, reversals=None):
+def _movement_rows(resource, policy, movements, make_row=_row, *, reversals=None, commissioned_claims=()):
     kind, identity, currency = resource["kind"], resource["id"], resource["currency"]
     result = []
     for item in checked_rows(movements):
@@ -649,6 +690,19 @@ def _movement_rows(resource, policy, movements, make_row=_row, *, reversals=None
                     or sum((Decimal(a["amount"]) for a in item.get("allocations", [])), Decimal(0)) == amount + fee)):
             # Canonical settlement allocations clear cash plus the evidenced fee
             # from the provider claim. The bank received only cash above.
+            if commissioned_claims:
+                from decimal import ROUND_HALF_UP
+                total, cumulative, previous, covered = amount + fee, Decimal(0), Decimal(0), Decimal(0)
+                for allocation in item.get("allocations", []):
+                    value = Decimal(allocation["amount"])
+                    cumulative += value
+                    boundary = (amount * cumulative / total).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+                    if allocation["obligation_id"] in commissioned_claims:
+                        covered += value - (boundary - previous)
+                    previous = boundary
+                fee -= covered
+            if fee <= 0:
+                continue
             fee_item = {**item, "id": item["id"] + ":actual_fee", "kind": "settlement_fee",
                         "workspace_reason": "settlement_fee"}
             fee_row = make_row(policy, resource, fee_item, fee, "for_party", "رسوم تسوية فعلية")
@@ -679,6 +733,7 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
                 opening["business_date"] = _business_day({"occurred_at": state["started_at"]})
             result.append(make_row(policy, resource, opening, amount, item["direction"], "رصيد افتتاحي"))
     obligations = sources["obligations"]
+    payment_valuations = None
     if kind == "supplier":
         from operational_workspace_supplier_invoices import invoice_rows
         obligations = invoice_rows(item for item in checked_rows(obligations) if item.get("party_id") == identity and item.get("party_type") == kind)
@@ -691,6 +746,32 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
         if (item.get("party_type"), item.get("party_id"), item.get("currency")) != (kind, identity, currency) or not _can_row(policy, resource, item):
             continue
         amount = Decimal(item.get("confirmed", "0"))
+        if item.get("recognition_basis") == "order_page_payment_events_v1":
+            from operational_order_payment_events import entries
+            previous_native = previous_displayed = Decimal(0)
+            basis = None
+            if item.get("native_balance"):
+                from operational_provider_balance_sar import usable_bases, sar_amount
+                if payment_valuations is None:
+                    payment_valuations = usable_bases(state)
+                basis = payment_valuations.get(item["id"])
+            for payment in entries(state, item["order_id"]):
+                if payment["provider"] != item["party_id"]:
+                    continue
+                source = {**item, **payment, "id": payment["ledger_id"], "kind": "provider_payment"}
+                value = Decimal(payment["amount"])
+                if payment["currency"] != currency:
+                    if not basis or currency != "SAR":
+                        continue
+                    previous_native += value
+                    boundary = sar_amount(previous_native, basis)
+                    value, previous_displayed = boundary - previous_displayed, boundary
+                row = make_row(policy, resource, source, value, "for_us", "دفعة طلب")
+                if not index_only:
+                    row.update(order_created_at=payment["order_created_at"],
+                               business_date_basis=payment["business_date_basis"])
+                result.append(row)
+            continue
         if amount > 0 or (item.get("kind") == "supplier_invoice" and Decimal(item["invoice_gross"]) > 0):
             family, group = automatic_source(state, item)
             source_item = item
@@ -715,8 +796,32 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
                 row.update(automatic_history=family, automatic_group=group)
                 row["description"] = "راتب تلقائي" if family == "salary" else "أجرة توصيل"
             result.append(row)
-    result.extend(_movement_rows(resource, policy, sources["movements"], make_row, reversals=reversals))
+    commissions = sources.get("commissions")
+    if commissions is None:
+        from operational_provider_statement_fees import commission_entries
+        commissions = _provider_event_currency_rows(state, computed, commission_entries(state)) if kind == "provider" else []
+    commissioned_claims = set()
+    for commission in checked_rows(commissions):
+        if ((commission["party_type"], commission["party_id"], commission["currency"]) != (kind, identity, currency)
+                or not _can_row(policy, resource, commission)):
+            continue
+        commissioned_claims.add(commission["obligation_id"])
+        row = make_row(policy, resource, commission, Decimal(commission["amount"]), commission["side"], "عمولة طلب من كشف التحصيل")
+        if not index_only:
+            row.update(related_event_id=commission["covered_payment_id"], fee_net=commission["fee_net"], fee_vat=commission["fee_vat"])
+        result.append(row)
+    result.extend(_movement_rows(resource, policy, sources["movements"], make_row, reversals=reversals,
+                                 commissioned_claims=commissioned_claims))
     if kind in {"bank", "provider"}:
+        if kind == "provider":
+            refunds = sources.get("payment_refunds")
+            if refunds is None:
+                from operational_order_payment_events import refund_entries
+                refunds = _provider_event_currency_rows(state, computed, refund_entries(state))
+            for refund in checked_rows(refunds):
+                if ((refund["party_type"], refund["party_id"], refund["currency"]) == (kind, identity, currency)
+                        and _can_row(policy, resource, refund)):
+                    result.append(make_row(policy, resource, refund, Decimal(refund["amount"]), "for_party", "استرجاع مبلغ طلب"))
         for case in checked_rows(sources["customer_returns"]):
             if (case.get("refund_source_type"), case.get("refund_source_id"), case.get("currency")) != (kind, identity, currency):
                 continue
