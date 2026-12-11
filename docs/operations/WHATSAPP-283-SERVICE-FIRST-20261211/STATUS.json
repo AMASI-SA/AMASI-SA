@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "OWNER_OFFHOST_CONFIRMATION_PASSED_SINGLE_SWITCH_CONTROLLER_DELIVERED_NOT_EXECUTED",
+  "state": "SERVICE_FIRST_283_ACTIVE_BOTH_BACKUPS_VERIFIED_HANDSET_PENDING",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -29,10 +29,10 @@
     "publisher_success": true
   },
   "remaining": [
-    "Execute owner-authorized one switch; do not retry --activate after intent",
-    "Verify host new backup export, final live profile, Windows scheduled task and handset"
+    "Do not invoke activation again. Run controlled real handset smoke tests: greeting, Mezan catalog search/photos/links, order-details authorized flows, voice/image/video, conversation continuity, CSAT and handoff. Confirm actual replies, latency and no duplicate sends. Meta interactive cards/cart and timer remain off.",
+    "Retain owner receipts and archive history. Follow up on durable status-path correction and retention management before another release; do not rerun retention archive v2."
   ],
-  "production_changed": false,
+  "production_changed": true,
   "ready_for_activation": false,
   "coordination": "https://github.com/AMASI-SA/MEZAN-CUSTOMER-SERVICE/issues/282",
   "actual_ovh_stage": {
@@ -301,5 +301,41 @@
     "live_execution": false,
     "delivery": "conversation attachment",
     "continue_mode": "--continue-activation finishes existing captured switch only; --status read-only"
-  }
+  },
+  "actual_activation": {
+    "evidence": "Owner pasted exact switch/finalize/owner receipts and preceding live container/service probe. No direct host connection by this lane.",
+    "source_sha": "6ae7c67cb4773cca8a950b3183da191a609d2514",
+    "image_id": "sha256:49482fc004cafb9eecf6c33a9e948f3056043bf576e6aa7aa748e95fb4428038",
+    "image_identity_verified_by_prior_probe": true,
+    "reason_code": "SERVICE_FIRST_283_ACTIVE_BOTH_BACKUPS_VERIFIED",
+    "activation_performed": true,
+    "ingress_resumed": true,
+    "offhost_export_verified": true,
+    "windows_backup_task_enabled": true,
+    "old_journals_changed": false,
+    "database_restored": false,
+    "meta_timer_off": true,
+    "loaded_runtime": {
+      "bank_entries": 34,
+      "bank_sha256": "d00b8b40687d931c88cf552ae2b469999a5d5dd5190f262c37bce9d95e76e2ff",
+      "loaded_readback_verified": true,
+      "process_stable": true,
+      "runtime_sha256": "eef7b2baae4af214305b7b42c783244c94cc16bca53639f806b2485a43e33a6a"
+    },
+    "backup": {
+      "cipher_bytes": 107558139,
+      "cipher_sha256": "e4710f1aec9e06fefd0db6f7bb043a1f5dba4a0d5b3234ff0b92d8473a0ce84f",
+      "completed_at": "2026-12-11T17:13:29.498228+00:00",
+      "snapshot_id": "cw-v2283-20261211T171315Z-4b2d63c55262"
+    },
+    "whatsapp_handset_verified": false
+  },
+  "owner_status_fix": {
+    "cause": "Original remote_status serialized Linux pathlib.Path values with str() on Windows, yielding backslashes and false missing-worker/journal observations. Detached worker completed successfully independently.",
+    "repair": "Hash-checked in-memory replacement in original constants mapping: constants={k:(v.as_posix() if isinstance(v,Path) else str(v)) for k,v in ...}; original file unchanged; invoked --continue-activation only.",
+    "actual_owner_success": true,
+    "activation_retried": false
+  },
+  "activation_performed": true,
+  "handset_verified": false
 }
