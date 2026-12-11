@@ -4,7 +4,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/whatsapp-283-service-first-20261211",
   "base_checkpoint": "a0713f913610a1b1a362376003421226b58b7da1",
-  "state": "BACKUP_RETENTION_CAP_BLOCKER_EXACT_OWNER_EVIDENCE_ROTATION_READY_FOR_OWNER_TEST",
+  "state": "RETENTION_COUNT_CAP_CONFIRMED_HISTORICAL_PAIR_ARCHIVAL_REVIEWED_OFFLINE",
   "candidate_source": "6ae7c67cb4773cca8a950b3183da191a609d2514",
   "candidate_merge": "4c3e8c3fef672a1d6418331ef93c5161d1fe42e8",
   "candidate_tree": "22d3398beb6c68521f99f18167afff6a1adbbd2b",
@@ -228,6 +228,28 @@
     "mode": "--archive-verified",
     "local_unittest_passed": 12,
     "scope": "Bounded oldest-first selection, keep newest five and original/latest/known journal-referenced IDs, verify exact per-snapshot ACK and full ciphertext and Windows retained sidecar, move encrypted snapshot groups into separate private directories on both sides without deletion, cap archive 1 GiB/6 snapshots and reserve three slots, verify active spool headroom, invoke prior confirmation. No capture, service/task edits, cap change, deployment or DB restore. Local tests include no-op, count/byte limits, refusal, collision and rollback, reference protection and metadata mismatch. No live execution or full controller integration claim.",
+    "delivery": "conversation attachment"
+  },
+  "actual_retention_attempt": {
+    "evidence": "owner-pasted v1 receipt",
+    "reason_code": "INSUFFICIENT_VERIFIED_OLD_SNAPSHOTS_FOR_HEADROOM",
+    "host_count_before": 20,
+    "host_bytes_before": 2123948524,
+    "windows_count_before": 17,
+    "windows_bytes_before": 1803409169,
+    "backup_deleted": false,
+    "production_services_changed": false,
+    "activation_performed": false,
+    "selection_failed_before_any_move": true
+  },
+  "retention_review_v2": {
+    "observed_code_limitation": "v1 ID regex and old.snapshot_metadata / old Windows validate_metadata admit only current #247 release; historical copies in shared spool may be excluded. Actual per-reason inventory not previously emitted, so not claimed as sole live cause.",
+    "owner_tool": "Archive-AMASI-283-Verified-Backups-v2.py",
+    "sha256": "c0cd672fa6829fb1b1aa796616d7fd3ab465e360c39ed71d5eb7bce4dce7ea85",
+    "bytes": 24608,
+    "local_unittest_passed": 15,
+    "live_execution": false,
+    "scope": "Non-destructive historical pair archival only; require exact full host/Windows metadata identity, both ciphertext SHA256/size checks, pinned machine, safe active-scope snapshot identifier. Validate/preserve existing ACK; absence of historical ACK not an invented ACK or restore proof; Windows matching copy provides separate proof. Preserve newest five by timestamp across prefixes and recognized recovery pointers/journals; fail before moves if insufficient; unchanged current release backup admission, 20/3GiB caps and original journals. No deletion, no production service or activation changes.",
     "delivery": "conversation attachment"
   }
 }
