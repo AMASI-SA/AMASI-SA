@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "source_mount_and_real_mongo_accepted_release_provisioning_pending",
+  "phase": "reviewed_v5_pair_merged_actual_host_rehearsal_and_publication_pending",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -55,26 +55,69 @@
       "only_existing_modified_path": "backend/server.py",
       "server_blob": "27e5fc62f04e4e4473484571eef3939b43f89fad",
       "upstream_transplant_exact_files": 20
+    },
+    "reviewed_B": {
+      "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+      "intent_B": "116b62482796d1a2333427ba89f2d214253a8317",
+      "tree_B": "763e8735285d572f0480c724824914e6e6cd6a56",
+      "successful_workflows": 29,
+      "conditional_skipped_workflows": 1,
+      "successful_checks": 48,
+      "conditional_skipped_checks": 6,
+      "pending_checks": 0,
+      "failed_checks": 0,
+      "readiness_run": 48835667875,
+      "host20_job": 150162297512,
+      "host24_job": 150162297711,
+      "full_rehearsals_executed": true,
+      "A_to_B_changed_paths": [
+        "release/release-intent-v5.json"
+      ],
+      "intent_sha256": "483efab271538bd0f412fb606aa9c8d17a24bc0238a9b70c4c98404eac3ae6b9",
+      "frontend_artifact_sha256": "da4a2a3bcd09b40776461ffde38987db711fe9ad679dc7978bd4dd8c4a90b652"
     }
   },
   "production_changed": false,
   "server_hook_in_candidate": true,
   "production_route_available_claimed": false,
   "source_grant_provisioned": false,
-  "actual_owner_id_verified": false,
+  "actual_owner_id_verified": true,
   "source_connected": false,
   "merchant_token_exported": false,
   "financial_posting_performed": false,
   "release": {
-    "intent_modified": false,
-    "pair_frozen": false,
-    "shared_workspace_modified": false,
-    "rehearsal_started": false,
-    "lease_created": false,
-    "merged": false,
-    "published": false
+    "intent_modified": true,
+    "pair_frozen": true,
+    "source_A": "faec19a69c29376b17d08520a9057638a95e3b70",
+    "intent_B": "116b62482796d1a2333427ba89f2d214253a8317",
+    "intent_branch": "codex/erp-source-release-v5-2344-20261211",
+    "pull_request": 2346,
+    "deployment_merge": "d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf",
+    "merge_tree": "763e8735285d572f0480c724824914e6e6cd6a56",
+    "merged": true,
+    "published": false,
+    "release_id": "rg5-0de4d3657bb7346d8b9b113a22201173ddbb78a05b16f64e1b8815b77dea4eb7",
+    "ci_host_rehearsals_passed": true,
+    "actual_host_rehearsal_verified": false,
+    "shared_workspace_note": "Root owns the actual /app guard, preserved-file update and adapter rehearsal; no runtime publication has been observed at this evidence checkpoint.",
+    "lease_created": false
   },
-  "next_safe_action": "Keep Draft; review accepted source scope and check final branch CI. Re-read Production/AGENTS/ledger before final source A. Separately authorized Release v5 and private actual-owner grant are still required; both source scopes and financial posting remain disabled.",
+  "next_safe_action": "Root release owner verifies actual /app inactive guard, preserves unrelated files, fast-forwards to exact d0ba4565 treeB without reset, runs the configured actual-host v5 adapter and package verification. Only after success: own prepare/prepublish, one authorized publication and official three-probe verify/inactive. Private grant and first signed live binding/period proof remain separate; source flags OFF until ready.",
   "canonical_checkpoint": "Exact remotely recoverable commit and Draft PR are recorded in issue2344 and the bounded issue1006 continuation.",
-  "evidence_checkpoint_note": "This STATUS update changes no runtime, producer, workflow or test file; its commit is recorded in issue2344/PR2345 and issue1006."
+  "evidence_checkpoint_note": "This documentation-only branch records acceptance and merge evidence without changing frozen source A, intent-only B or Production. It must never be deployed. Runtime source remains the exact reviewed A/B pair.",
+  "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
+  "evidence_branch_is_deployment_candidate": false,
+  "evidence_observed_at": "2026-12-11T17:50:25Z",
+  "production_branch_changed": true,
+  "production_owner_evidence": {
+    "kind": "Root-observed authenticated normal GET /api/auth/me and /api/salla/status on actual mezansalla.com",
+    "canonical_owner_role_verified": true,
+    "store_id": "1673234356",
+    "store_connected": true,
+    "token_exported": false,
+    "token_refreshed": false,
+    "salla_request_performed": false,
+    "unique_binding_revision_ciphertext_verified": false,
+    "remaining": "First signed live producer preflight must run exact _binding; only dedicated nonce/rate metadata may be written."
+  }
 }
