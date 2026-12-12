@@ -16,6 +16,7 @@ from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from typing import Any, Callable, Literal
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import httpx
 from fastapi import APIRouter, Body, Depends, HTTPException, Query
@@ -48,6 +49,7 @@ from product_v2_routes import (
     normalize_salla_product,
 )
 from salla_integration.service import SallaError, call_salla
+from product_sale_schedule import normalize_product_prices
 
 
 DRAFTS = "mezan_product_creation_drafts_v2"
@@ -56,6 +58,10 @@ PUBLISH_CONFIRMATION = "إنشاء المنتج في سلة"
 REQUIRED_SALLA_SCOPE = "products.read_write"
 EDITABLE_STATUSES = {"draft", "approved"}
 ALLOWED_PRODUCT_TYPES = {"product", "service"}
+CREATION_METADATA_FIELDS = {
+    "short_description", "barcode", "sale_price", "sale_starts_at",
+    "sale_ends_at", "seo", "visibility",
+}
 
 
 def _now() -> datetime:
@@ -172,13 +178,29 @@ def normalize_creation_options(options: list[ProductCreationOption]) -> list[dic
     return result
 
 
+class ProductCreationSEO(BaseModel):
+    """Only product SEO fields supported by the documented Salla writer."""
+
+    model_config = ConfigDict(extra="forbid")
+    title: str | None = Field(default=None, max_length=255)
+    description: str | None = Field(default=None, max_length=1000)
+
+
 class ProductCreationDraftRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: str = Field(min_length=2, max_length=200)
     sku: str = Field(min_length=1, max_length=100)
-    price: float = Field(ge=0, le=100000000)
+    price: float = Field(ge=0, le=100000000, allow_inf_nan=False)
     description: str | None = Field(default=None, max_length=50000)
+    short_description: str | None = Field(default=None, max_length=1000)
+    barcode: str | None = Field(default=None, max_length=14,
+        description="Product GTIN barcode: 8, 12, 13 or 14 digits; variant barcodes use the variant workflow.")
+    sale_price: float | None = Field(default=None, ge=0, le=100000000, allow_inf_nan=False)
+    sale_starts_at: str | None = Field(default=None, max_length=40)
+    sale_ends_at: str | None = Field(default=None, max_length=40)
+    seo: ProductCreationSEO | None = None
+    visibility: Literal["hidden", "sale"] | None = None
     product_type: str = Field(default="product", max_length=40)
     weight: float | None = Field(default=None, gt=0, le=1000000, allow_inf_nan=False)
     options: list[ProductCreationOption] = Field(default_factory=list, max_length=20)
@@ -211,6 +233,42 @@ class ProductCreationDraftRequest(BaseModel):
         sanitized.pop("warehouse_id", None)
         sanitized.pop("quantity", None)
         return sanitized
+
+
+def _sale_timestamp(value: str) -> datetime:
+    """Date-only schedules use the store day; timed inputs require an offset."""
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return datetime.fromisoformat(value).replace(tzinfo=ZoneInfo("Asia/Riyadh"))
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (ValueError, TypeError) as exc:
+        raise ValueError("invalid_sale_schedule_date") from exc
+    if stamp.tzinfo is None or stamp.utcoffset() is None:
+        raise ValueError("sale_schedule_timezone_required")
+    return stamp
+
+
+def _creation_metadata(payload: ProductCreationDraftRequest) -> dict[str, Any]:
+    result = {key: getattr(payload, key) for key in CREATION_METADATA_FIELDS
+              if key != "seo" and getattr(payload, key) is not None}
+    for key in ("short_description", "barcode", "sale_starts_at", "sale_ends_at"):
+        if key in result:
+            result[key] = result[key].strip()
+    if "barcode" in result:
+        if not re.fullmatch(r"(?:\d{8}|\d{12}|\d{13}|\d{14})", result["barcode"], flags=re.ASCII):
+            raise ValueError("product_barcode_must_be_gtin")
+        if payload.product_type.strip().casefold() != "product":
+            raise ValueError("product_type_does_not_support_gtin")
+    if payload.seo is not None:
+        result["seo"] = {key: value.strip() for key, value in payload.seo.model_dump(exclude_none=True).items()}
+    if payload.sale_price is not None and payload.sale_price >= payload.price:
+        raise ValueError("sale_price_must_be_below_regular_price")
+    dates = {key: _sale_timestamp(result[key]) for key in ("sale_starts_at", "sale_ends_at") if key in result}
+    if dates and payload.sale_price is None:
+        raise ValueError("sale_schedule_requires_sale_price")
+    if len(dates) == 2 and dates["sale_starts_at"] >= dates["sale_ends_at"]:
+        raise ValueError("sale_schedule_order")
+    return result
 
 
 def normalize_creation_input(payload: ProductCreationDraftRequest) -> dict[str, Any]:
@@ -265,6 +323,7 @@ def normalize_creation_input(payload: ProductCreationDraftRequest) -> dict[str, 
         "inventory_policy": inventory_policy,
         "stockout_policy": stockout_policy,
         "low_stock_threshold": low_stock_threshold,
+        **_creation_metadata(payload),
     }
 
 
@@ -330,6 +389,23 @@ def _separate_service_options(draft: dict[str, Any]) -> bool:
     return draft.get("product_type") == "service" and len(draft.get("options") or []) > 3
 
 
+def _creation_target_status(draft: dict[str, Any]) -> str:
+    # Showing a product cannot override a stock policy. Hiding always wins.
+    if draft.get("visibility") == "hidden":
+        return "hidden"
+    return _draft_inventory_policy(draft)["initial_salla_status"]
+
+
+def _creation_publish_blockers(draft: dict[str, Any]) -> list[str]:
+    # Salla requires a per-variant price update for physical-product option
+    # pricing. This workflow's value_prices are additive service prices.
+    if draft.get("product_type") == "product" and any(
+        price > 0 for option in draft.get("options") or [] for price in option.get("value_prices") or []
+    ):
+        return ["physical_option_prices_require_variant_workflow"]
+    return []
+
+
 def _salla_option_payload(option: dict[str, Any]) -> dict[str, Any]:
     result = {
         "name": option["name"],
@@ -348,19 +424,28 @@ def _salla_option_payload(option: dict[str, Any]) -> dict[str, Any]:
 
 def build_salla_product_payload(draft: dict[str, Any], *, include_options: bool = True) -> dict[str, Any]:
     """Build the bounded payload accepted by Salla's create-product API."""
-    inventory_policy = _draft_inventory_policy(draft)
     payload: dict[str, Any] = {
         "name": draft["name"],
         "sku": draft["sku"],
         "price": float(draft["price"]),
         "product_type": draft.get("product_type") or "product",
-        "status": inventory_policy["initial_salla_status"],
+        "status": _creation_target_status(draft),
         "require_shipping": True,
     }
     if draft.get("description"):
         payload["description"] = draft["description"]
     if draft.get("weight") is not None:
         payload.update(weight=float(draft["weight"]), weight_type="kg")
+    # Salla names these product fields differently from the Mezan editor.
+    # Source: https://docs.salla.dev/product/create-product.md
+    for local, remote in (("short_description", "subtitle"), ("barcode", "gtin"),
+                          ("sale_price", "sale_price"), ("sale_starts_at", "sale_start"),
+                          ("sale_ends_at", "sale_end")):
+        if draft.get(local) is not None:
+            payload[remote] = draft[local]
+    for key in ("title", "description"):
+        if isinstance(draft.get("seo"), dict) and draft["seo"].get(key) is not None:
+            payload[f"metadata_{key}"] = draft["seo"][key]
     if draft.get("category_ids"):
         payload["categories"] = list(draft["category_ids"])
     if draft.get("image_urls"):
@@ -397,9 +482,10 @@ def _option_price_matches(value, expected) -> bool:
 
 def creation_verification_errors(
     draft: dict[str, Any], raw: dict[str, Any], *, conditions: bool = True,
+    include_fields: bool = False,
 ) -> list[str]:
     """A product ID alone does not prove that customer options were saved."""
-    errors = []
+    errors = _creation_field_errors(draft, raw) if include_fields else []
     if _text(raw.get("type") or raw.get("product_type")) != (draft.get("product_type") or "product"):
         errors.append("product_type_mismatch")
     expected = draft.get("options") or []
@@ -432,6 +518,62 @@ def creation_verification_errors(
                 errors.append(f"product_option_condition_mismatch:{option['name']}")
         elif conditions and saved.get("visibility") not in (None, "always"):
             errors.append(f"product_option_condition_mismatch:{option['name']}")
+    return errors
+
+
+def _creation_field_errors(draft: dict[str, Any], raw: dict[str, Any]) -> list[str]:
+    """Verify final provider values, without using the draft as readback data."""
+    errors = []
+    for key in ("name", "sku", "description"):
+        if draft.get(key) is not None and _text(raw.get(key)) != _text(draft[key]):
+            errors.append(f"product_{key}_mismatch")
+    prices = normalize_product_prices(raw)
+    for key in ("price", "sale_price"):
+        actual = raw.get("sale_price") if key == "sale_price" and "sale_price" in raw else prices.get(key)
+        if draft.get(key) is not None and not _option_price_matches({"price": actual}, draft[key]):
+            errors.append(f"product_{key}_mismatch")
+    if draft.get("weight") is not None:
+        weight = raw.get("weight")
+        unit = raw.get("weight_type")
+        try:
+            amount = Decimal(str(weight)) / (1000 if unit == "g" else 1)
+            if unit not in {"kg", "g"} or not amount.is_finite() or amount != Decimal(str(draft["weight"])):
+                raise ValueError
+        except (InvalidOperation, ValueError, TypeError):
+            errors.append("product_weight_mismatch")
+    if draft.get("short_description") is not None:
+        promotion = raw.get("promotion") if isinstance(raw.get("promotion"), dict) else {}
+        actual = raw.get("subtitle", promotion.get("sub_title", raw.get("short_description")))
+        if _text(actual) != _text(draft["short_description"]):
+            errors.append("product_short_description_mismatch")
+    if draft.get("barcode") is not None and _text(raw.get("gtin")) != draft["barcode"]:
+        errors.append("product_barcode_mismatch")
+    metadata = raw.get("metadata") if isinstance(raw.get("metadata"), dict) else {}
+    for key, expected in (draft.get("seo") or {}).items():
+        if _text(metadata.get(key, raw.get(f"metadata_{key}"))) != _text(expected):
+            errors.append(f"product_seo_{key}_mismatch")
+    for key in ("sale_starts_at", "sale_ends_at"):
+        if draft.get(key) is None:
+            continue
+        actual = prices.get(key)
+        try:
+            if not isinstance(actual, str) or _sale_timestamp(actual) != _sale_timestamp(draft[key]):
+                raise ValueError
+        except ValueError:
+            errors.append(f"product_{key}_mismatch")
+    # A legacy draft's implicit visibility can legitimately stay hidden when
+    # Salla has no image. An explicit requested visibility is never assumed.
+    if draft.get("visibility") is not None and raw.get("status") != _creation_target_status(draft):
+        errors.append("product_visibility_mismatch")
+    if draft.get("category_ids"):
+        rows = raw.get("categories") if isinstance(raw.get("categories"), list) else []
+        actual = {str(row.get("id")) if isinstance(row, dict) else str(row)
+                  for row in rows}
+        if actual != {str(value) for value in draft["category_ids"]}:
+            errors.append("product_categories_mismatch")
+    images = raw.get("images") if isinstance(raw.get("images"), list) else []
+    if draft.get("image_urls") and len(images) != len(draft["image_urls"]):
+        errors.append("product_images_mismatch")
     return errors
 
 
@@ -986,19 +1128,18 @@ def make_product_creation_router(
                 detail={"code": "product_creation_draft_not_editable"},
             )
         try:
-            values = normalize_creation_input(payload)
+            # Older clients omit the later fields. Validate the merged draft
+            # so a preserved discount is checked against an edited base price.
+            merged = payload.model_dump()
+            for key in {"options", "product_type", "weight"} | CREATION_METADATA_FIELDS:
+                if key not in payload.model_fields_set and key in current:
+                    merged[key] = current[key]
+            values = normalize_creation_input(ProductCreationDraftRequest.model_validate(merged))
         except ValueError as exc:
             raise HTTPException(
                 status_code=422,
                 detail={"code": str(exc)},
             ) from exc
-        # Older clients predate these fields; omission must not erase them.
-        if "options" not in payload.model_fields_set:
-            values["options"] = current.get("options") or []
-        if "product_type" not in payload.model_fields_set:
-            values["product_type"] = current.get("product_type") or "product"
-        if "weight" not in payload.model_fields_set:
-            values["weight"] = current.get("weight")
         await _validate_unique_sku(
             db,
             merchant_id=context["merchant_id"],
@@ -1023,6 +1164,8 @@ def make_product_creation_router(
                 "$unset": {
                     "warehouse_id": "",
                     "quantity": "",
+                    **{key: "" for key in CREATION_METADATA_FIELDS & payload.model_fields_set
+                       if getattr(payload, key) is None},
                 },
             },
             return_document=ReturnDocument.AFTER,
@@ -1049,12 +1192,14 @@ def make_product_creation_router(
             merchant_id=context["merchant_id"],
             draft_id=draft_id,
         )
+        blockers = _creation_publish_blockers(row)
         return {
             "ok": True,
             "draft_id": draft_id,
             "salla_payload": build_salla_product_payload(row),
             "validation": {
-                "valid": True,
+                "valid": not blockers,
+                "blockers": blockers,
                 "sku_idempotency": True,
                 "product_type_locked_after_publish": True,
                 "inventory_policy": _draft_inventory_policy(row),
@@ -1072,6 +1217,10 @@ def make_product_creation_router(
     ) -> dict[str, Any]:
         context = await _actor_context(db, user)
         _require_permission(context, "products.publish")
+        current = await _draft(db, merchant_id=context["merchant_id"], draft_id=draft_id)
+        blockers = _creation_publish_blockers(current)
+        if blockers:
+            raise HTTPException(422, detail={"code": "product_creation_not_publishable", "blockers": blockers})
         row = await db[DRAFTS].find_one_and_update(
             {
                 "user_id": context["merchant_id"],
@@ -1127,7 +1276,11 @@ def make_product_creation_router(
                 "idempotent": True,
                 "draft": _serialize_draft(current),
                 "salla_product_id": current.get("salla_product_id"),
+                "verified": current.get("verified") is True,
             }
+        blockers = _creation_publish_blockers(current)
+        if blockers:
+            raise HTTPException(422, detail={"code": "product_creation_not_publishable", "blockers": blockers})
         if current.get("status") not in {"approved", "publish_unknown"}:
             raise HTTPException(
                 status_code=409,
@@ -1295,9 +1448,9 @@ def make_product_creation_router(
                 salla_product_id=salla_id,
                 inventory_policy=_draft_inventory_policy(locked)["mode"],
             )
-            if has_conditions or separate_options:
+            if has_conditions or separate_options or locked.get("visibility") is not None:
                 target_status = (
-                    inventory_policy["initial_salla_status"]
+                    _creation_target_status(locked)
                     if raw_created.get("images") else "hidden"
                 )
                 await call_salla(
@@ -1339,11 +1492,13 @@ def make_product_creation_router(
                 if isinstance(verification, dict)
                 else None
             )
-            if isinstance(verified_raw, dict) and _text(verified_raw.get("id")):
+            if isinstance(verified_raw, dict) and _text(verified_raw.get("id")) == salla_id:
                 raw_created = verified_raw
-                errors = creation_verification_errors(locked, verified_raw)
+                errors = creation_verification_errors(locked, verified_raw, include_fields=True)
                 verified = not errors
                 verify_error = ", ".join(errors) or None
+            else:
+                verify_error = "product_readback_identity_mismatch"
         except (SallaError, httpx.TimeoutException, httpx.NetworkError) as exc:
             verify_error = str(exc)[:500]
 
