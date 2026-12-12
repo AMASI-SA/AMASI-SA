@@ -33,6 +33,16 @@ ENUM_VALUES = frozenset("SAR USD EUR QAR AED KWD BHD OMR GBP active ACTIVE draft
 PRIVATE_FIELDS = frozenset("name bank_name recorded_by phone mobile email address customer_name customer_phone customer_email notes note description password token access_token refresh_token receipt_url evidence_url url iban account_number owner_id user_id _id".split())
 
 
+# Exact stored fee evidence keeps native principal and statement money distinct.
+# These are fixed financial fields; free text and raw identifiers stay omitted.
+NUMBERS = NUMBERS | frozenset("paid native_paid sar_paid principal_amount statement_amount fee_net fee_vat fee_total refunded_amount wallet_amount order_total".split())
+IDENTITIES = IDENTITIES | frozenset("statement_id statement_reference statement_ref file_hash row_fingerprint proof_hash receipt_fingerprint".split())
+DATES = DATES | frozenset("order_created_at file_received_at principal_authorized_at accepted_at first_observed_at source_updated_at".split())
+CONTAINERS = CONTAINERS | frozenset({"statement_fx", "sources", "native_balance"})
+ENUM_KEYS = ENUM_KEYS | frozenset("provider native_currency statement_currency fee_currency basis schema recognition_basis business_date_basis principal_semantics".split())
+ENUM_VALUES = ENUM_VALUES | frozenset("salla tabby tamara emkan paypal salla_order_fx salla_list_paid salla_statement_order_total_fee_only salla_order_total operational_statement_payment_v1 operational_statement_fx_v1 order_page_payment_events_v1 statement_order_created_at order_page_paid_v1 order_creation_date".split())
+
+
 def alias(owner, value):
     # Tenant separation and stable joins; aliases are NOT authentication tokens.
     return "ref_" + hashlib.sha256(json.dumps([owner, str(value)], ensure_ascii=True).encode()).hexdigest()

@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "WIP_FEE_ONLY_REAL_MONGO_GREEN_BOUNDED_EVIDENCE_READ_ROOT_ANALYSIS",
+  "state": "WIP_ACTUAL_FEES_241_GREEN_BOUNDED_NATIVE_EVIDENCE_62_GREEN_LIVE_AUDIT_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-20261212",
   "base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
@@ -41,6 +41,10 @@
     "test_diagnosis": "A missing stamp import was corrected during implementation. A new overly broad equality assertion was corrected to require unchanged original valuation fields plus the existing explicit conflict metadata when a later quote changes; production quote-conflict behavior was not weakened.",
     "adjacent_initial": "8-file real-Mongo adjacent run: 239 passed, 1 failed, exit1 in79.22s. The valid pre-existing first-statement FX-conflict guard was restored by excluding that conflict from the fee-only fallback. No existing test was edited. Fresh affected FX plus fee-cover run: 60 passed, exit0 in11.23s.",
     "real_source_boundary": "New real-Mongo collect/refresh/commit/reload/replay regression initially reproduced a missing fee because canonical cancelled='0' was incorrectly treated as true by the new admission guard. Corrected the guard to compare normalized money, preserving real cancellation/refund rejection. Full new file now22 passed, exit0 in6.32s; two existing Pydantic warnings. No temporary diagnostic output retained.",
+    "adjacent_final": "Fresh complete8-file FX/payment/fee/reconciliation/consumer/SAR run at15998e91f07be5f5ddc1610d9ee4b526ec3d9de2:241 passed, zero failures, exit0 in70.21s; two existing Pydantic warnings. Owner-local full-recovery-fee-adjacent-final.xml.",
+    "bounded_read_red": "Three actual Mongo/MCP transport cases reproduced global capacity failure before selected-root implementation; the requested oversized-section refusal already passed. Synthetic native immutable pages only.",
+    "bounded_read_green": "Selected reads, existing finance reads and finance snapshot suites:62 passed, exit0 in23.93s. Explicit native paged roots, no unrelated history hydration, unknown-count storage manifests, privacy/tenant aliases, exact two-currency fee evidence, same byte/page/time budget, shared absolute fallback deadline, final revision/authorization fences, corrupt-page fail-closed and reader cleanup; no DB changes. Owner-local full-recovery-bounded-finance-reads-final.xml.",
+    "bounded_read_scope": "Only explicit evidence manifest/record requests can fall back after a paged global preflight capacity error. Full-state readers and ready-balance background builds retain their original complete-state contract and budgets. Oversized requested sections remain errors; legacy combined audit tails are never advertised as complete. native_read_scope distinguishes header/selected verification from whole aggregate verification.",
     "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero."
   },
   "production_changed_by_this_followup": false,
@@ -48,5 +52,5 @@
   "lease_created": false,
   "local_fixture": "Official Mongo8.0.12 restarted only after a loopback port-availability check. Owned PID38348, port27305, replicaSet operationalprojection. Ownership: owner-local isolated-mongo-8.0.12/full-recovery-ownership.json. Preserve prior stopped ownership record and retained data. Stop only this verified owned process at task end.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Complete fresh adjacent acceptance after the final fee-guard fix, then restore bounded revision-consistent evidence access without raising global resource limits or claiming unhydrated roots were verified. Native selected-root decoding can read core facts/obligations within the existing budget; manifest must explicitly distinguish unknown counts and omitted roots. No /app mutation, new lease or live financial action until source verification and new release gates are complete."
+  "next": "Review integrated diff, complete broader proportional acceptance and all fresh exact-head CI, and continue the native all-parties/residual audit. New selected-read tests are wired into the existing Mongo-backed MCP CI job; operational fee cases use its existing test glob. Source is not frozen and live recovery is still pending. No /app mutation, new lease or live financial action until a final reviewed new A/B release and every release gate completes. Preserve the original and prior frozen task worktrees."
 }
