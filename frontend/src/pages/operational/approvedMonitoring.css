@@ -1,0 +1,33 @@
+/* Only loaded with the monitoring route; keeps finance pages' CSS unchanged. */
+.monitor-page{display:grid;gap:20px;min-width:0}
+.monitor-intro{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border:1px solid var(--line,#e9e1e6);border-radius:14px;background:var(--panel,#faf8fa)}
+.monitor-intro .ico{width:23px;height:23px;flex-shrink:0;color:#65364f}
+.monitor-intro p{margin:0;line-height:1.9}
+.monitor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.monitor-category{appearance:none;text-align:right;cursor:pointer;display:grid;gap:14px;width:100%;padding:17px!important;border:1px solid #ece4e9;border-radius:16px;background:#fff;color:inherit}
+.monitor-category:focus-visible,.monitor-breadcrumb button:focus-visible{outline:2px solid #65364f;outline-offset:3px}
+.monitor-category:hover{border-color:#a76b90}
+.monitor-category-top,.monitor-category-bottom{display:flex;align-items:center;gap:9px}
+.monitor-category-top .ico{width:19px;height:19px}
+.monitor-category-top .ico:last-child{margin-inline-start:auto}
+.monitor-category small{color:#72636d;line-height:1.7}
+.monitor-category-bottom{justify-content:space-between;margin-top:4px}
+.monitor-category-bottom b{font-size:1.1rem;white-space:nowrap}
+.monitor-status{font-size:.78rem;color:#5b5260;background:#f5f0f3;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.monitor-status[data-coverage="complete"]{background:#edf5ef;color:#28613d}
+.monitor-status[data-coverage="partial"]{background:#fbf2e3;color:#72501b}
+.monitor-status[data-coverage="unavailable"],.monitor-status[data-coverage="invalid_projection"]{background:#f9e9ec;color:#8b3546}
+.monitor-breadcrumb{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.monitor-breadcrumb button{border:0;background:none;color:#63364e;text-decoration:underline;cursor:pointer;padding:7px}
+.monitor-breadcrumb .ico{width:16px;height:16px}
+.monitor-results{min-width:0}
+.monitor-coverage-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#71646c;font-size:.85rem;margin:10px 0}
+.monitor-table-wrap{overflow-x:auto;max-width:100%}
+.monitor-table{border-collapse:collapse;width:100%;min-width:650px;font-size:.88rem;text-align:right}
+.monitor-table th,.monitor-table td{padding:12px;border-bottom:1px solid #ebe6e9;vertical-align:top}
+.monitor-table th{background:#faf7f9;color:#654058}
+.monitor-pagination{display:flex;align-items:center;gap:15px;justify-content:flex-end;padding-top:14px}
+.monitor-pagination button{padding:7px 13px;border:1px solid #d6c5cf;border-radius:8px;cursor:pointer;background:#fff}
+.monitor-pagination button:disabled{cursor:not-allowed;opacity:.45}
+.monitor-footer{margin:2px 0;color:#756974;font-size:.84rem}
+@media(max-width:640px){.monitor-grid{grid-template-columns:1fr}.monitor-results{padding:14px}.monitor-intro{padding:12px}}
