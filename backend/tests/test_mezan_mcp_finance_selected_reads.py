@@ -192,3 +192,35 @@ async def test_actual_fee_evidence_preserves_both_units_and_aliases_source_ident
     encoded = json.dumps(data)
     assert all(raw not in encoded for raw in ('synthetic-private-receipt', 'synthetic-order', 'private synthetic text', 'c' * 64))
     assert await records(h.db) == before
+
+
+@pytest.mark.asyncio
+async def test_nested_section_uses_the_native_parent_root_without_disclosing_its_siblings(h, monkeypatch):
+    state = deepcopy(h.state)
+    state['audit'] = [{'notes': 'unrelated ' + 'x' * 500} for _ in range(120)]
+    state['snapshot'] = {'report': {'safe-total': {'amount': '7.00', 'currency': 'SAR'}},
+                         'private_sibling': 'private sibling ' + 'x' * 6000}
+    stored, pages = prepare(OWNER, initial(OWNER), initial(OWNER), state, 5000)
+    assert 'snapshot' in storage_fields(OWNER, stored)
+    await h.db[finance.STATES].replace_one({'_id': OWNER}, stored)
+    await h.db[finance.PAGES].insert_many(pages)
+    monkeypatch.setattr(finance, 'MAX_BYTES', 16384)
+    manifest = payload(await h.call())
+    row = next(row for row in manifest['sections'] if row['section'] == 'saved_balance_report')
+    assert row['present'] is None and row['records'] is None and row['content_verified'] is False
+    data = payload(await h.call('records', section='saved_balance_report', expected_revision=7))
+    assert data['total_records'] == 1 and data['records'][0]['value']['amount'] == '7.00'
+    assert data['native_read_scope']['paths'] == ['snapshot.report']
+    assert 'private sibling' not in json.dumps(data)
+
+
+@pytest.mark.asyncio
+async def test_unread_corruption_cannot_turn_selected_verification_into_whole_state_proof(h, monkeypatch):
+    await large_history(h, paged_facts=True)
+    row = await h.db[finance.PAGES].find_one({'owner_id': OWNER, 'path': 'audit', 'kind': 'state_leaf_v1'})
+    await h.db[finance.PAGES].update_one({'_id': row['_id']}, {'$set': {'data': b'bad'}})
+    monkeypatch.setattr(finance, 'MAX_BYTES', 8192)
+    data = payload(await h.call('records', section='facts', expected_revision=7))
+    assert data['total_records'] == 22
+    assert data['native_read_scope']['selected_content_verified'] is True
+    assert data['native_logical_state_verified'] is False
