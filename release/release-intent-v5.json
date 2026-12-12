@@ -2,7 +2,7 @@
   "backend_runtime_source": {
     "added_count": 1,
     "deleted_count": 0,
-    "file_count": 1582,
+    "file_count": 1583,
     "files": [
       {
         "bytes": 5313,
@@ -2504,6 +2504,13 @@
         "sha256": "314aa72a89c0424ef35c83a32ed354e5395f9d6723e0e59ba26946a79b663bf2"
       },
       {
+        "bytes": 1739,
+        "git_blob": "2136c94319194cf9219687b6bb67f04cb60ea29f",
+        "mode": "100644",
+        "path": "erp_order_source/countdown_reader.py",
+        "sha256": "b0fcda5283a9c3cab6c503740eddc798454462d3c4aaf97f3e4c83deace619d4"
+      },
+      {
         "bytes": 3182,
         "git_blob": "766896e7671e1921b545b59bb0aee91a85ab987f",
         "mode": "100644",
@@ -2546,11 +2553,11 @@
         "sha256": "ee442f10da20cc5c95c431ed3c24f7196d4f52f5e9e096187567105420d3d66a"
       },
       {
-        "bytes": 9238,
-        "git_blob": "470371423d0d49d0afd72d22ee590246be640366",
+        "bytes": 9286,
+        "git_blob": "0f73ca5ec434cc694bc1c1078b6fa159cb80e9b4",
         "mode": "100644",
         "path": "erp_order_source/service.py",
-        "sha256": "7341f75c20057837315d5e7e55424b254931912421a1cd1db273136101c8e313"
+        "sha256": "223955d80952242b0f1dcc888bfc4f154ffd60b4e77bc33d61cddeccb85e411c"
       },
       {
         "bytes": 76,
@@ -11079,20 +11086,20 @@
         "sha256": "cad18d9d5703fa0e0956e4fcc74e5f21ae33d2347a8d1c37d6c502cb36b409e4"
       }
     ],
-    "manifest_sha256": "8e8f8c4e3fed380ce0806d5cc22a024377f3216ee691b870b0c17b3fbea91c77",
-    "modified_count": 4,
-    "projection_tree_oid": "d60a0731f631fc57502f60c8802cc21d23c7c547",
+    "manifest_sha256": "c8b0b465a66ab4e548d70de50342d0e2159b443e07001f3406553b62dbf91048",
+    "modified_count": 1,
+    "projection_tree_oid": "53a11fc3e631355601576deeda01e7f39b819534",
     "scope": "backend_runtime_package_v1",
-    "scope_tree_oid": "8fde7c420d5915ba3355c80af371dafc1e6966ea",
-    "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-    "source_base_root_tree_oid": "489e45a512219648b9fc628586be5a1bea5819c0",
-    "source_base_scope_tree_oid": "f5b375a4b479a8de301dc62615ad191565b88e2c",
-    "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
-    "source_root_tree_oid": "5b30d1e47fb06ce71ee4e8cbe8cb3f938d354e93",
+    "scope_tree_oid": "d4e9affee88e3c2e4455fcb76de7f610b3f0cecc",
+    "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+    "source_base_root_tree_oid": "3ca200ac2d86d3c78d391d3ed3d9255ff7e2633a",
+    "source_base_scope_tree_oid": "8fde7c420d5915ba3355c80af371dafc1e6966ea",
+    "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
+    "source_root_tree_oid": "3c5237d693e45d17dc5762d2fd642ff972a3b8b8",
     "tombstone_count": 0,
     "tombstones": [],
     "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "tree_sha256": "13e726f26be7ff06166c0befd35e77f3bab1376ae5aafde5f1213a1e4cabb262"
+    "tree_sha256": "f332ae96ccd155e567222ae2ada49cd762de90021cb4a738ab65d562865f9ea1"
   },
   "branch": "hotfix/prod-snap-meta-final",
   "client_environment": {
@@ -12841,7 +12848,7 @@
     "build_meta": {
       "bytes": 598658,
       "path": "build-meta.json",
-      "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+      "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
     },
     "entrypoints": [
       {
@@ -12872,7 +12879,7 @@
         }
       }
     },
-    "git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
+    "git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
     "index": {
       "bytes": 3836,
       "path": "index.html",
@@ -14831,7 +14838,7 @@
         }
       }
     },
-    "git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
+    "git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
     "kind": "frontend_two_clean_builds_v1",
     "passes": [
       {
@@ -14839,7 +14846,7 @@
         "build_meta": {
           "bytes": 598658,
           "path": "build-meta.json",
-          "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+          "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
         },
         "ordinal": 1
       },
@@ -14848,7 +14855,7 @@
         "build_meta": {
           "bytes": 598658,
           "path": "build-meta.json",
-          "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+          "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
         },
         "ordinal": 2
       }
@@ -14856,7 +14863,7 @@
     "proof_file": {
       "bytes": 1521,
       "path": "frontend/.release/reproducible-build.json",
-      "sha256": "725ceb74ad532e9ee4fb13965c4cea09f88f271368dba0e6e10b3ca79d168db5"
+      "sha256": "a2ce3833c6baec5a3bbf37949eef2284f869bebb39f89763eef85ac0ce1f8cdc"
     },
     "retained_pass": 2,
     "schema_version": 1,
@@ -27635,16 +27642,16 @@
         "sha256": "a4e6dc1ea7232fd37716aae62cc54b9a2294c76b02bebff6400565f9989ee69b"
       }
     ],
-    "manifest_sha256": "e633ac9d29e78e92a9a48c4a223443573a8b8a2ffeaf1b08879d92bace2be029",
-    "modified_count": 1,
+    "manifest_sha256": "aaa5ba4f2f5f08f1577887b469a28d08e4f5420019e7aab4b0b82c81061078bf",
+    "modified_count": 0,
     "projection_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
     "scope": "release_control_source_v1",
     "scope_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
-    "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-    "source_base_root_tree_oid": "489e45a512219648b9fc628586be5a1bea5819c0",
-    "source_base_scope_tree_oid": "d537ae9186b715221d8c234c0616e1cf6cfd7e5e",
-    "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
-    "source_root_tree_oid": "5b30d1e47fb06ce71ee4e8cbe8cb3f938d354e93",
+    "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+    "source_base_root_tree_oid": "3ca200ac2d86d3c78d391d3ed3d9255ff7e2633a",
+    "source_base_scope_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
+    "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
+    "source_root_tree_oid": "3c5237d693e45d17dc5762d2fd642ff972a3b8b8",
     "tombstone_count": 0,
     "tombstones": [],
     "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -27654,7 +27661,7 @@
     "backend_runtime_source": {
       "added_count": 1,
       "deleted_count": 0,
-      "file_count": 1582,
+      "file_count": 1583,
       "files": [
         {
           "bytes": 5313,
@@ -30156,6 +30163,13 @@
           "sha256": "314aa72a89c0424ef35c83a32ed354e5395f9d6723e0e59ba26946a79b663bf2"
         },
         {
+          "bytes": 1739,
+          "git_blob": "2136c94319194cf9219687b6bb67f04cb60ea29f",
+          "mode": "100644",
+          "path": "erp_order_source/countdown_reader.py",
+          "sha256": "b0fcda5283a9c3cab6c503740eddc798454462d3c4aaf97f3e4c83deace619d4"
+        },
+        {
           "bytes": 3182,
           "git_blob": "766896e7671e1921b545b59bb0aee91a85ab987f",
           "mode": "100644",
@@ -30198,11 +30212,11 @@
           "sha256": "ee442f10da20cc5c95c431ed3c24f7196d4f52f5e9e096187567105420d3d66a"
         },
         {
-          "bytes": 9238,
-          "git_blob": "470371423d0d49d0afd72d22ee590246be640366",
+          "bytes": 9286,
+          "git_blob": "0f73ca5ec434cc694bc1c1078b6fa159cb80e9b4",
           "mode": "100644",
           "path": "erp_order_source/service.py",
-          "sha256": "7341f75c20057837315d5e7e55424b254931912421a1cd1db273136101c8e313"
+          "sha256": "223955d80952242b0f1dcc888bfc4f154ffd60b4e77bc33d61cddeccb85e411c"
         },
         {
           "bytes": 76,
@@ -38731,20 +38745,20 @@
           "sha256": "cad18d9d5703fa0e0956e4fcc74e5f21ae33d2347a8d1c37d6c502cb36b409e4"
         }
       ],
-      "manifest_sha256": "8e8f8c4e3fed380ce0806d5cc22a024377f3216ee691b870b0c17b3fbea91c77",
-      "modified_count": 4,
-      "projection_tree_oid": "d60a0731f631fc57502f60c8802cc21d23c7c547",
+      "manifest_sha256": "c8b0b465a66ab4e548d70de50342d0e2159b443e07001f3406553b62dbf91048",
+      "modified_count": 1,
+      "projection_tree_oid": "53a11fc3e631355601576deeda01e7f39b819534",
       "scope": "backend_runtime_package_v1",
-      "scope_tree_oid": "8fde7c420d5915ba3355c80af371dafc1e6966ea",
-      "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-      "source_base_root_tree_oid": "489e45a512219648b9fc628586be5a1bea5819c0",
-      "source_base_scope_tree_oid": "f5b375a4b479a8de301dc62615ad191565b88e2c",
-      "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
-      "source_root_tree_oid": "5b30d1e47fb06ce71ee4e8cbe8cb3f938d354e93",
+      "scope_tree_oid": "d4e9affee88e3c2e4455fcb76de7f610b3f0cecc",
+      "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+      "source_base_root_tree_oid": "3ca200ac2d86d3c78d391d3ed3d9255ff7e2633a",
+      "source_base_scope_tree_oid": "8fde7c420d5915ba3355c80af371dafc1e6966ea",
+      "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
+      "source_root_tree_oid": "3c5237d693e45d17dc5762d2fd642ff972a3b8b8",
       "tombstone_count": 0,
       "tombstones": [],
       "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "tree_sha256": "13e726f26be7ff06166c0befd35e77f3bab1376ae5aafde5f1213a1e4cabb262"
+      "tree_sha256": "f332ae96ccd155e567222ae2ada49cd762de90021cb4a738ab65d562865f9ea1"
     },
     "branch": "hotfix/prod-snap-meta-final",
     "critical_file_hashes": {
@@ -40487,7 +40501,7 @@
       "build_meta": {
         "bytes": 598658,
         "path": "build-meta.json",
-        "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+        "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
       },
       "entrypoints": [
         {
@@ -40518,7 +40532,7 @@
           }
         }
       },
-      "git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
+      "git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
       "index": {
         "bytes": 3836,
         "path": "index.html",
@@ -42477,7 +42491,7 @@
           }
         }
       },
-      "git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
+      "git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
       "kind": "frontend_two_clean_builds_v1",
       "passes": [
         {
@@ -42485,7 +42499,7 @@
           "build_meta": {
             "bytes": 598658,
             "path": "build-meta.json",
-            "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+            "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
           },
           "ordinal": 1
         },
@@ -42494,7 +42508,7 @@
           "build_meta": {
             "bytes": 598658,
             "path": "build-meta.json",
-            "sha256": "772b39c7b24f70982cb1bc66e6a938e4a8f502d15c5d6287579f9d78934e761a"
+            "sha256": "8c33554c1f5280de0e8b6429b9adf9e24b5572e023bba18331f09052a933e122"
           },
           "ordinal": 2
         }
@@ -42502,7 +42516,7 @@
       "proof_file": {
         "bytes": 1521,
         "path": "frontend/.release/reproducible-build.json",
-        "sha256": "725ceb74ad532e9ee4fb13965c4cea09f88f271368dba0e6e10b3ca79d168db5"
+        "sha256": "a2ce3833c6baec5a3bbf37949eef2284f869bebb39f89763eef85ac0ce1f8cdc"
       },
       "retained_pass": 2,
       "schema_version": 1,
@@ -42524,26 +42538,26 @@
       "added_count": 0,
       "deleted_count": 0,
       "file_count": 353,
-      "manifest_sha256": "e633ac9d29e78e92a9a48c4a223443573a8b8a2ffeaf1b08879d92bace2be029",
-      "modified_count": 1,
+      "manifest_sha256": "aaa5ba4f2f5f08f1577887b469a28d08e4f5420019e7aab4b0b82c81061078bf",
+      "modified_count": 0,
       "projection_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
       "scope": "release_control_source_v1",
       "scope_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
-      "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-      "source_base_root_tree_oid": "489e45a512219648b9fc628586be5a1bea5819c0",
-      "source_base_scope_tree_oid": "d537ae9186b715221d8c234c0616e1cf6cfd7e5e",
-      "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
-      "source_root_tree_oid": "5b30d1e47fb06ce71ee4e8cbe8cb3f938d354e93",
+      "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+      "source_base_root_tree_oid": "3ca200ac2d86d3c78d391d3ed3d9255ff7e2633a",
+      "source_base_scope_tree_oid": "4569e47bd6e86c9ef83cb0fc792e2007f5044eb8",
+      "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0",
+      "source_root_tree_oid": "3c5237d693e45d17dc5762d2fd642ff972a3b8b8",
       "tombstone_count": 0,
       "tombstones_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "tree_sha256": "5a8841f4ec53de729df06a3f0ed8b42e50c15d8fa4104e8b9415ca6080d65117"
     },
-    "release_id": "rg5-33b4ff5ae046c372606ddc34fc4594916880b09032dab599c602d5be6d8534ff",
+    "release_id": "rg5-24330cb9c3c8bca2acf3adf6c166d214cb1d6041195900a8374e8d17f3b76bec",
     "schema_version": 2,
-    "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-    "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a"
+    "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+    "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0"
   },
   "schema_version": 2,
-  "source_base_git_sha": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
-  "source_git_sha": "900d23fbd909a2d24c0459b4df6364912e0c2e1a"
+  "source_base_git_sha": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+  "source_git_sha": "c8f58936371711729a52e557d6c26b82766233a0"
 }
