@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "private_grant_saved_current_host_preflight_passed_package_verification_pending",
+  "phase": "live_original_source_save_requested_period_still_disabled",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -376,6 +376,26 @@
       "completed_release_proof_hash_matches": true,
       "other_terminals_preserved": true,
       "source_or_environment_changed": false
+    },
+    "current_activation_package_check": {
+      "exit_code": 0,
+      "output": "/tmp/mezan-erp-source-activation-package-xj3jur84.json",
+      "sha256": "dd5145aab02d1f4fb9fd83c000604ef353b292b3d2cce6dd27b149580c6cf569",
+      "source_git_sha": "92a462638c05af7e1a5e2bb6d0e8d162e3026fa5",
+      "release_id": "rg5-18cecaea33d0b107f0ebfdda91f70ea498cdedea3ebd80d49bf903f91ebf7587",
+      "official_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/emergent_deployment_adapter.py verify-packages",
+      "unchanged_current_package": true
+    },
+    "preview_private_config_probe": {
+      "scope": "preview_file_only",
+      "result": "unavailable_in_system_python",
+      "exception_class": "ModuleNotFoundError",
+      "missing_dependency": "dotenv",
+      "configuration_invalid_claimed": false,
+      "live_configuration_validated": false,
+      "no_install_attempt": true,
+      "secret_values_printed": false,
+      "source_or_env_mutated": false
     }
   },
   "production_changed": true,
@@ -616,7 +636,7 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Run official verify-packages on the unchanged actual accepted current pair after the recorded inactive guard. Preserve all unrelated workspace, operational scheduler and Terminals1/4. Enable only the two Live source flags with Test remaining0, prepare owned official lease, run prepublish immediately before one platform publication, require newer green deployment completion and one full3pass official verification. Then deliver exact accepted Windows activation helper for the existing DPAPI grant and day2026-12-12. No historical queue or financial posting.",
+  "next_safe_action": "Observe the pending platform apply for original-source Live1/Test0; do not repeat Save. Once editable, enable only period-source Live1, preserving Test0. Finish platform settings update, then official prepare/prepublish and one governed publication on current M. Package verification has passed. No new source publication/reader/preflight/financial posting yet.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
   "evidence_checkpoint_note": "Documentation-only continuation after owner private paste. All historic source proofs and accepted Windows artifacts preserved; current host is newer PR2349 release. No source flags, worker or financial posting activated at this checkpoint.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
@@ -683,14 +703,14 @@
     "source_ci_action_performed": false,
     "production_hmac_provisioned_evidence": "Saved UI metadata only; signed key match/runtime readiness not yet proven."
   },
-  "readiness_checkpoint_recorded_at": "2026-12-12T14:45:14Z",
+  "readiness_checkpoint_recorded_at": "2026-12-12 14:52:09 UTC",
   "readiness_checkpoint_production_mutation": false,
   "production_secret_handoff": {
     "evidence_source": "Root scoped Secrets UI metadata after owner reported private paste/save; actual value not inspected.",
     "all_eight_names_visible": true,
     "card_state": "Dedicated HMAC card visible; Live and Test rows each present and neither reports Not set; edit available.",
     "public_scope_and_key_id_match_reviewed_mapping": true,
-    "live_and_test_source_flags_disabled": true,
+    "live_and_test_source_flags_disabled": false,
     "live_and_test_hmac_unset": false,
     "hmac_edit_live_dialog_open": false,
     "owner_private_entry_next": false,
@@ -712,7 +732,9 @@
     "password_value_inspected": false,
     "private_hmac_saved_metadata_only": true,
     "private_grant_signed_preflight_passed": false,
-    "observed_at": "2026-12-12T14:45:14Z"
+    "observed_at": "2026-12-12T14:45:14Z",
+    "live_original_source_enabled_observed": true,
+    "live_period_source_enabled_observed": false
   },
   "production_release_verified_applies_to": "Historical proof sections retain their original releases; current actual host M=a5e2f115a5f603eea353f3460828f271e797dec9 matches the completed PR2349 proof hash. No new activation publication verified yet.",
   "current_activation_release": {
@@ -728,6 +750,15 @@
     "activation_actor": "ERP-SOURCE-ACTIVATION-2344-20261212",
     "activation_lease_created": false,
     "activation_published": false,
-    "preserve_operational_scheduler_enabled": true
+    "preserve_operational_scheduler_enabled": true,
+    "live_flags": {
+      "original_source": 1,
+      "period_source": 0,
+      "test_original_source": 0,
+      "test_period_source": 0,
+      "save_action_requested": true,
+      "platform_apply_finished": false,
+      "publication_performed": false
+    }
   }
 }
