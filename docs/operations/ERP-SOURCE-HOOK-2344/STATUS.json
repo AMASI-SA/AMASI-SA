@@ -11,7 +11,7 @@
     "AMASI-SA/mezan-erp-core#433"
   ],
   "phase": "source_activation_verified_reader_ready_for_owner_execution",
-  "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
+  "scope": "Accepted producer transplant and actual server mounts; follow-up now includes governed read-only source activation. OVH reader activation and actual period matching pending; financial posting disabled.",
   "modified_existing_files": [
     "backend/server.py"
   ],
@@ -726,7 +726,7 @@
     "copy_key_is_source_provisioning": false,
     "hmac_edit_control_enabled": true,
     "private_entry_deferred_for_concurrent_release": false,
-    "resumption_condition": "Use governed configuration activation/publication on current accepted production pair; then canonical signed source/native preflight from owner Windows before reader selection.",
+    "resumption_condition": "Source publication and route readiness are complete. Owner runs the accepted Windows helper against the existing DPAPI grant; require successful paired signed source/native preflight and verified OVH state before claiming reader activation.",
     "password_input_type": "password",
     "password_input_visible": false,
     "password_value_inspected": false,
@@ -758,7 +758,7 @@
       "test_original_source": 0,
       "test_period_source": 0,
       "platform_apply_finished": true,
-      "publication_performed": false
+      "publication_performed": true
     },
     "owned_terminal": "Terminal5",
     "lease_active": false,
@@ -799,7 +799,8 @@
       "ui_history_ordinal_inferred": false,
       "ui_history_note": "100th label is history cap; no ordinal proof inferred.",
       "log_error_count": 0,
-      "log_warning_count": 0
+      "log_warning_count": 0,
+      "official_verification_completed": true
     },
     "official_verification": {
       "attempts": 1,
