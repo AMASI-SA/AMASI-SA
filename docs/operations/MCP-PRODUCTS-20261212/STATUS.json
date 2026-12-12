@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "merged_runtime_publication_in_progress",
+  "stage": "shared_adapter_passed_ready_for_publication",
   "production_changed": false,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -91,7 +91,7 @@
     "exact_B_source_contract": "Original load_release_intent and verify_release_intent_git passed; A-to-B changes only release/release-intent-v5.json."
   },
   "activation_pending": [
-    "Separately authorized production merge/publication of the frozen reviewed v5 pair",
+    "Publish the already merged exact v5 release and verify three probes",
     "Register and grant mezan:products:read and mezan:products:write on the existing OAuth resource/connection",
     "Enable reviewed product actor binding and runtime flags without broadening unrelated permissions",
     "Verify Salla products/category/special-offer scopes",
@@ -105,7 +105,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Root owns the authorized serial publication. Recheck actual /app guard inactive and source unchanged, preserve unrelated platform files/configuration, fast-forward to merge 5edb965ef21d2d92d6146d8b25d717d9dc079625, run the configured governed adapter, then own prepare/prepublish and one in-place publish. Verify three production probes and inactive guard before product-scope/binding activation. Do not squash A/B or deploy the documentation evidence branch.",
+  "next_safe_action": "Root may now run original guard prepare and prepublish for exact merge M, publish once in existing Emergent deployment, then verify three production probes and inactive guard. Product scopes/binding/flags remain to activate; no live product mutation requested.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -119,7 +119,7 @@
   "production_ref_last_observed": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
   "release_state": {
     "merged": true,
-    "shared_host_modified": false,
+    "shared_host_modified": true,
     "task_lease_created": false,
     "published": false,
     "candidate_run": 48990060140,
@@ -141,12 +141,21 @@
     "merge_tree_equals_B": true,
     "shared_guard_last_observed": {
       "active": false,
-      "head": "a5e2f115a5f603eea353f3460828f271e797dec9",
+      "head": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
       "tracked_changes": 0,
-      "untracked_entries": 15
+      "platform_files_preserved": 1413
+    },
+    "actual_shared_adapter": {
+      "command": "yarn build",
+      "cwd": "/app/frontend",
+      "exit_code": 0,
+      "public_origin": "https://mezansalla.com",
+      "governed_source": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+      "log_location": "/tmp/mezan-mcp2350-adapter.log",
+      "lease_created": false
     }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 15:42:49 UTC",
+  "record_updated_at_utc": "2026-12-12 15:53:36 UTC",
   "git_production_branch_changed": true
 }
