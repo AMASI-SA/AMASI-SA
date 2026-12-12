@@ -184,3 +184,43 @@ def test_new_order_total_cannot_replace_a_previously_frozen_historical_fee():
     result = calculate(first, replacement)
     assert commission_entries(result) == commission_entries(first)
     assert provider_claims(result) == provider_claims(first)
+
+
+def test_real_mongo_late_actual_fee_survives_source_refresh_storage_reload_and_replay():
+    from operational_balance_service import refresh
+    from operational_balance_store import STATES, read
+    from operational_statement_payment_sources import COLLECTION
+    from tests.test_operational_balance_integration import run
+    from tests.test_operational_balance_statement_fx import foreign_source_document
+    from tests.test_operational_statement_payment import NOW, statement
+
+    async def scenario(db):
+        await db[STATES].insert_one(state())
+        source = foreign_source_document()
+        await db.unified_orders.insert_one(source)
+        booked = await refresh(db, 'owner', clock=NOW)
+        original_claims = deepcopy(provider_claims(booked))
+        original_facts = deepcopy(booked['engine']['facts'])
+        original_valuation = deepcopy(booked['engine']['provider_sar_basis'])
+        document = statement(principal='376.00')
+        await db[COLLECTION].insert_one(document)
+
+        await refresh(db, 'owner', clock=NOW)
+        loaded = await read(db, 'owner')
+        from operational_statement_payment import statement_record
+        assert statement_record(loaded, str(source['salla_order_id']), 'salla') is not None
+        commission, = commission_entries(loaded)
+        assert (commission['currency'], commission['amount']) == ('SAR', '3.45')
+        assert provider_claims(loaded) == original_claims
+        assert all(loaded['engine']['facts'].get(key) == value for key, value in original_facts.items())
+        assert loaded['engine']['provider_sar_basis'] == original_valuation
+        assert provider_row(loaded, 'salla')['known_gross'] == '375.00'
+        assert provider_row(loaded, 'salla')['known_net'] == '371.55'
+        assert build_review(loaded, document, 'owner')['rows'][0]['fee_evidence_applied'] is True
+
+        replayed = await refresh(db, 'owner', clock='2026-11-12T13:00:00+00:00')
+        assert commission_entries(replayed) == [commission]
+        assert provider_claims(replayed) == original_claims
+        assert replayed['movements'] == booked['movements']
+
+    run(scenario)
