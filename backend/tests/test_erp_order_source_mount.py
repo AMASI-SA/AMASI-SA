@@ -117,15 +117,29 @@ class SourceMountShapeTests(unittest.TestCase):
         self.assertEqual(calls[0].lineno, nodes[-1].lineno)
 
     def test_transplanted_producer_files_match_frozen_upstream_provenance(self):
-        value = json.loads(PROVENANCE.read_text(encoding="utf-8"))
+        # The original 20-file source remains immutable as historical evidence.
+        # A separate reviewed v2 overlay pins the only two deliberate changes.
+        raw = PROVENANCE.read_bytes()
+        value = json.loads(raw)
+        overlay = json.loads((PROVENANCE.parent / "ORIGINAL-DETAIL-DIAGNOSTIC-V2.json").read_text(encoding="utf-8"))
+        self.assertEqual(overlay["schema"], "mezan-erp-original-detail-reviewed-overlay-v2")
+        self.assertEqual(overlay["frozen_provenance_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(value["upstream_commit"], overlay["frozen_upstream_commit"])
         self.assertEqual(value["upstream_commit"], "3335ea3c61fed04e803a64d35e731476502721db")
+        self.assertEqual(overlay["source_revision_commit"], "5ccf2a6f07128c87261fb631eb22aff3da557476")
         self.assertEqual(len(value["transplanted_files"]), 20)
+        self.assertEqual(overlay["unchanged_from_frozen"], 18)
+        allowed = {"backend/erp_order_source/routes.py", "backend/erp_order_source/service.py"}
+        self.assertEqual(set(overlay["override_paths"]), allowed)
+        replacements = {row["path"]: row for row in overlay["overrides"]}
+        self.assertEqual(set(replacements), allowed)
         for entry in value["transplanted_files"]:
             with self.subTest(path=entry["path"]):
                 data = (ROOT / entry["path"]).read_bytes()
                 blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
-                self.assertEqual(hashlib.sha1(blob).hexdigest(), entry["git_blob_sha"])
-                self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
+                expected = replacements.get(entry["path"], entry)
+                self.assertEqual(hashlib.sha1(blob).hexdigest(), expected["git_blob_sha"])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected["sha256"])
 
 
 class SourceMountRuntimeTests(unittest.TestCase):
@@ -202,6 +216,47 @@ class SourceMountRuntimeTests(unittest.TestCase):
                     }))
                     self.assertEqual(response.status_code, 401)
                     self.assertNotIn("synthetic-browser-credential", response.text)
+
+    def test_v2_fixed_diagnostics_only_after_valid_signed_original_source_request(self):
+        from cryptography.fernet import Fernet
+        from erp_order_source import service
+        from test_erp_order_source import Database, NOW, TOKEN, PRIVATE, loopback_provider, request_bytes
+        cases = {
+            "wrong_store": "store_identity",
+            "wrong_order": "store_identity",
+            "changed_header": "observation_changed",
+            "changed_items": "observation_changed",
+            "partial_items": "items_incomplete",
+            "redirect": "provider_contract",
+        }
+        for mode, expected_category in cases.items():
+            with self.subTest(mode=mode), loopback_provider() as (provider, factory):
+                fernet = Fernet(Fernet.generate_key())
+                db = Database(fernet.encrypt(TOKEN.encode()))
+                provider.mode = mode
+                with patch.object(service, "_decrypt", lambda data: fernet.decrypt(data).decode()), \
+                        patch.object(service, "SallaOriginalOrderReader", factory), \
+                        patch.object(service, "utc_now", lambda: NOW):
+                    app = mounted_app(enabled_env(), db)
+                    _, body, headers = request_bytes()
+                    response = asyncio.run(post(app, "/api/internal/erp/original-order", body, headers))
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response.json(), {"detail": "erp_source_unavailable"})
+                self.assertEqual(response.headers.get("x-mezan-erp-source-diagnostic"), expected_category)
+                visible = response.text + str(dict(response.headers))
+                self.assertNotIn(TOKEN, visible)
+                self.assertNotIn(PRIVATE, visible)
+
+    def test_v2_diagnostics_never_exposed_to_unsigned_requests(self):
+        from cryptography.fernet import Fernet
+        from test_erp_order_source import Database, NOW, TOKEN, request_bytes
+        fernet = Fernet(Fernet.generate_key())
+        app = mounted_app(enabled_env(), Database(fernet.encrypt(TOKEN.encode())))
+        _, body, headers = request_bytes()
+        headers["x-mezan-erp-signature"] = "invalid"
+        response = asyncio.run(post(app, "/api/internal/erp/original-order", body, headers))
+        self.assertEqual(response.status_code, 401)
+        self.assertNotIn("x-mezan-erp-source-diagnostic", response.headers)
 
     def test_actual_mounts_serve_signed_source_without_exporting_merchant_token(self):
         from cryptography.fernet import Fernet
