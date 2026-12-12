@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 from datetime import datetime, timezone
@@ -26,6 +27,7 @@ from salla_integration.service import SallaError, call_salla
 RECEIPTS = "mezan_mcp_product_image_file_receipts_v1"
 PRODUCTS = "mezan_products_v2"
 MAX_IMAGE_COUNT = 10
+log = logging.getLogger("mezan.mcp.audit")
 
 
 def _fail(code: str, status: int = 422):
@@ -47,6 +49,21 @@ _TRUSTED_FILE_ORIGINS = {
     "files.openai.com": "https://files.openai.com",
     "api.openai.com": "https://api.openai.com",
 }
+
+
+def _is_loggable_hostname(hostname: str) -> bool:
+    if len(hostname) > 253 or not hostname.isascii():
+        return False
+    labels = hostname.split(".")
+    if len(labels) < 2 or not (2 <= len(labels[-1]) <= 63 and labels[-1].isalpha()):
+        return False
+    return all(
+        1 <= len(label) <= 63
+        and label[0].isalnum()
+        and label[-1].isalnum()
+        and all(char.isalnum() or char == "-" for char in label)
+        for label in labels
+    )
 
 
 def _file_url(file: dict) -> str:
@@ -83,6 +100,10 @@ def _file_url(file: dict) -> str:
                 origin = "https://" + configured_host
                 break
     if origin is None:
+        # Record only a bounded DNS hostname for operators. Never log the
+        # signed path, query, file identifier, or filename.
+        if _is_loggable_hostname(hostname):
+            log.warning("mezan_product_image_file_host_rejected hostname=%s", hostname)
         _fail("chatgpt_file_host_not_allowed", 403)
     if not u.path.startswith("/") or u.path.startswith("//"):
         _fail("chatgpt_file_url_invalid")
