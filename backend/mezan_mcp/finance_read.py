@@ -123,11 +123,13 @@ def descriptors(factory):
         factory("mezan_finance_manifest", "Stored operational financial evidence",
                 "Read the native logical-state manifest, revision and verified running release. "
                 "No recalculation, refresh or writes. Missing sections are not zero balances. "
-                "This is stored evidence, not proof of current balances or inventory coverage."),
+                "Large archives may return a verified storage header with unknown section counts; "
+                "inspect native_read_scope. This is stored evidence, not proof of current balances or inventory coverage."),
         factory("mezan_finance_records", "Financial records at an explicit revision",
                 "Read a bounded page of stored financial evidence or native hydrated audit. "
                 "First obtain expected_revision from mezan_finance_manifest. Restart if revision changes. "
                 "Identifiers are stable tenant-scoped aliases; PII/free text omitted. Check projection omissions. "
+                "Large archives verify only selected roots within the same budget; inspect native_read_scope. "
                 "Follow next_offset until null. Never treat a page as the full ledger.",
                 {"section": {"type": "string", "enum": list(SECTIONS)},
                  "expected_revision": {"type": "integer", "minimum": 0},
@@ -147,7 +149,9 @@ def descriptors(factory):
 
 def response(state, owner, release, name, arguments):
     from .finance_projection import manifest, page, project_record
-    sections = manifest(state)
+    from .finance_selected import SCOPE_FIELD, header_manifest
+    selected = state.get(SCOPE_FIELD)
+    sections = header_manifest(state, owner) if selected and selected['kind'] == 'storage_manifest' else manifest(state)
     for row in sections:
         if (row["records"] or 0) > MAX_ROWS:
             capacity_failure("section_rows", row["records"], MAX_ROWS)
@@ -155,13 +159,15 @@ def response(state, owner, release, name, arguments):
                                      "as_of": state.get("engine", {}).get("as_of")},
                               {"visited": 0, "private_fields_omitted": 0, "unsupported_fields_omitted": 0, "redacted_values": 0})
     result = {"read_only": True, "revision": state["revision"], "release": release,
-              "source": STATES, "archive_source": PAGES, "native_logical_state_verified": True,
+              "source": STATES, "archive_source": PAGES, "native_logical_state_verified": selected is None,
               "balance_recalculated": False, "stored_metadata": metadata,
               "financial_coverage_complete": False,
               "current_balances_tool": "mezan_finance_balances",
               "coverage_gaps": ["inventory_requires_its_separate_native_read_boundary",
                                 "explicit_financial_field_projection_not_full_raw_export"],
               "consistency": "revision_checked_before_and_after_projection"}
+    if selected:
+        result['native_read_scope'] = selected
     if name == "mezan_finance_manifest":
         result["sections"] = sections
     elif name == "mezan_finance_records":
@@ -187,8 +193,19 @@ async def invoke(db, name, principal, arguments):
             return await read_ready(db, principal, arguments)
         except TimeoutError:
             fail("read_timeout", 503)
-    async with consistent_state(db, principal, arguments.get("expected_revision")) as (state, owner, release):
-        result = await prepare_in_thread(response, state, owner, release, name, arguments)
+    deadline = time.monotonic() + MAX_SECONDS
+    try:
+        async with consistent_state(db, principal, arguments.get("expected_revision"), deadline=deadline) as (state, owner, release):
+            result = await prepare_in_thread(response, state, owner, release, name, arguments)
+    except HTTPException as exc:
+        capacity = safe_capacity(exc.detail)
+        if (not capacity or capacity['reason'] not in {'paged_root_bytes', 'paged_leaf_count'}
+                or name not in {'mezan_finance_manifest', 'mezan_finance_records'}):
+            raise
+        from .finance_projection import SECTIONS
+        selected = set() if name == 'mezan_finance_manifest' else {'.'.join(SECTIONS[arguments['section']])}
+        async with consistent_state(db, principal, arguments.get('expected_revision'), selected=selected, deadline=deadline) as (state, owner, release):
+            result = await prepare_in_thread(response, state, owner, release, name, arguments)
     return result
 
 
@@ -296,7 +313,7 @@ class NativeArchiveReads:
         return Collection()
 
 
-def preflight(owner, stored):
+def preflight(owner, stored, selected=None):
     from bson import BSON
     from operational_state_pages import storage_fields
     from operational_balance_archive import ISSUES, SNAPSHOT, MARKER
@@ -310,17 +327,24 @@ def preflight(owner, stored):
                     "paged_leaf_count": sum(ref["leaves"] for ref in report_fields.values())}
     report_roots.update(excluded_history_bytes=total_bytes-report_roots["paged_root_bytes"],
                         excluded_history_leaves=total_leaves-report_roots["paged_leaf_count"])
+    if selected is not None:
+        from .finance_selected import related
+        wanted = {key: ref for key, ref in fields.items() if related(key, selected)}
+        total_bytes = sum(ref['size'] for ref in wanted.values())
+        total_leaves = sum(ref['leaves'] for ref in wanted.values())
     checks = [
         ("stored_bson_bytes", len(BSON.encode(stored)), MAX_BYTES),
         ("paged_root_bytes", total_bytes, MAX_BYTES),
         ("paged_leaf_count", total_leaves, MAX_PAGES),
     ]
     for key, reason in ((ISSUES, "packed_issues_bytes"), (SNAPSHOT, "packed_snapshot_bytes")):
+        if selected is not None:
+            continue
         packet = stored.get(key)
         if isinstance(packet, dict) and isinstance(packet.get("size"), int):
             checks.append((reason, packet["size"], MAX_BYTES))
     manifest = stored.get(MARKER)
-    if isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
+    if selected is None and isinstance(manifest, dict) and isinstance(manifest.get("pages"), list):
         checks.append(("audit_manifest_pages", len(manifest["pages"]), MAX_PAGES))
     for reason, actual, limit in checks:
         if actual > limit:
@@ -329,7 +353,7 @@ def preflight(owner, stored):
 
 
 @asynccontextmanager
-async def consistent_state(db, principal, expected_revision=None):
+async def consistent_state(db, principal, expected_revision=None, *, selected=None, deadline=None):
     """Fail fast when busy; never acquire an operational or financial lease."""
     global _busy
     from operational_balance_store import logical_state
@@ -340,8 +364,8 @@ async def consistent_state(db, principal, expected_revision=None):
     stop = Event()
     try:
         with preparation_scope(stop):
-            async with asyncio.timeout(MAX_SECONDS):
-                deadline = time.monotonic() + MAX_SECONDS
+            deadline = deadline if deadline is not None else time.monotonic() + MAX_SECONDS
+            async with asyncio.timeout(max(0, deadline - time.monotonic())):
                 owner = await authorize(db, principal, deadline=deadline)
                 release = release_identity()
                 query = {"_id": owner, "owner_id": owner}
@@ -353,10 +377,17 @@ async def consistent_state(db, principal, expected_revision=None):
                     fail("state_invalid", 503)
                 if expected_revision is not None and revision != expected_revision:
                     fail("revision_changed")
-                report_roots = await prepare_in_thread(preflight, owner, stored)
+                if selected is None:
+                    report_roots = await prepare_in_thread(preflight, owner, stored)
+                else:
+                    report_roots = await prepare_in_thread(preflight, owner, stored, selected)
                 adapter = NativeArchiveReads(db, owner, deadline)
                 try:
-                    state = await logical_state(adapter, owner, stored)
+                    if selected is None:
+                        state = await logical_state(adapter, owner, stored)
+                    else:
+                        from .finance_selected import selected_state
+                        state = await selected_state(adapter, owner, stored, selected)
                 except HTTPException as exc:
                     if safe_capacity(exc.detail) is not None:
                         exc.detail["report_roots"] = report_roots
