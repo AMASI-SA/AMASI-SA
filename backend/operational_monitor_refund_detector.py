@@ -119,7 +119,10 @@ def monitor_refunds(*, owner_id, order, cases, effect_by_case=None,
             add("source_unavailable", "refund_amount_unverified",
                 "مبلغ الاسترجاع غير مثبت", case_id=case_id)
             continue
-        reference = case.get("refund_reference")
+        # Existing reconciled provider cases may use the evidence's exact
+        # provider reference rather than the accountant's manual reference.
+        reference = (case.get("provider_evidence_reference")
+                     if status == "provider_matched" else case.get("refund_reference"))
         reference = reference.strip() if isinstance(reference, str) else ""
         if status == "pending":
             if case.get("case_type") == "financial_refund":
