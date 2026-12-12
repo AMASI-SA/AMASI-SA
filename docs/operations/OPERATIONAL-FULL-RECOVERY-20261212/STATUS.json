@@ -3,7 +3,18 @@
   "state": "WIP_ACTUAL_FEES_241_GREEN_BOUNDED_NATIVE_EVIDENCE_62_GREEN_LIVE_AUDIT_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-20261212",
-  "base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
+  "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
+  "original_base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
+  "integration": {
+    "reason": "Production advanced with separately reviewed ERP HMAC detail diagnostics and null-safe Salla comparison. Preserve those changes in the next release.",
+    "backup_branch": "codex/operational-full-recovery-20261212-pre-erp-base",
+    "backup_sha": "018ce8490ec11ff791a4855c8d94b7eff2a18f90",
+    "expected_combined_tree": "52c8e916374245796597549e8b28950a61b755c9",
+    "verified_rebased_tree": "52c8e916374245796597549e8b28950a61b755c9",
+    "rebased_checkpoint": "ab330526983c5d44bb80ff19d29c66edc8a9f93a",
+    "history_proof": "Only five unfrozen task source commits rebased onto fresh production, after remotely preserving the exact old branch. Tree equals the precomputed clean merge tree. No release-intent file history after the new base. Force-with-lease used exact old head; no frozen A/B changed and no shared workspace mutated.",
+    "post_base_validation": "Fresh combined source plus inherited ERP/MCP overlap verification pending at this status checkpoint."
+  },
   "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
   "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361 (Draft); Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
   "authorization": "Owner explicitly requested completing all remaining cases after the shipping/currency release. Existing task push, Draft PR/CI, normal merge and browser publication authorization persists. This authorizes evidence-backed recovery, not fabrication of bank income, refunds, dates, identities or FX.",
@@ -47,6 +58,8 @@
     "bounded_read_scope": "Only explicit evidence manifest/record requests can fall back after a paged global preflight capacity error. Full-state readers and ready-balance background builds retain their original complete-state contract and budgets. Oversized requested sections remain errors; legacy combined audit tails are never advertised as complete. native_read_scope distinguishes header/selected verification from whole aggregate verification.",
     "additional_public_acceptance": "Fee-only suite now24 passed, exit0 in12.12s, including unchanged original native and indexed journal rows plus one separate exact SAR commission. Reconciliation now explicitly says the original payment was already recorded and only the commission was added. Selected-read suite now11 passed, exit0 in5.03s, including nested parent-root decoding and explicit non-verification of corrupt unread siblings; no runtime change for those last two cases.",
     "native_evidence_gate": "A sampled remaining payment review was read directly from its order page. Its payment card explicitly says the paid amount is not substantiated from Salla, while another safe order summary reports a paid total. Do not promote that secondary summary or the payment-method label into canonical paid-page evidence. Private case details remain owner-local. No native source refresh or financial approval triggered.",
+    "integrated_before_new_base": "At018ce8490ec11ff791a4855c8d94b7eff2a18f90:554 passed, zero failures/errors/skips, exit0 in205.00s;20 files covering exact fees, native/indexed journal preservation, source/Mongo replay, statements/account history, courier bank receipts, recovery proof, native archives and MCP finance/snapshot reads. Two existing Pydantic warnings. JUnit SHA2564d9a5c308416ad454c2d46070b3492ee851d41879aab024c277432618d8bc7b8. Fresh combined validation after the ERP base update is still required.",
+    "native_payment_cards": "All previously identified unsubstantiated-share cases were individually read from the actual native order-page payment cards, which consistently report no substantiated Salla paid amount. Exact case list and the secondary-summary discrepancy are saved only in owner-local mezan-full-recovery-private-audit-2026-12-12.json. This is not evidence of nonpayment or permission to invent payment; use the authorized native source-recovery path after verified publication where available.",
     "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero."
   },
   "production_changed_by_this_followup": false,
