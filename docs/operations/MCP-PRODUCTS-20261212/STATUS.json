@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "reviewed_release_ready_awaiting_production_publication_authorization",
+  "stage": "merged_runtime_publication_in_progress",
   "production_changed": false,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -105,7 +105,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Obtain the separately required production publication authorization. Recheck production ref and the actual shared /app guard; preserve any unrelated lease. Follow AGENTS.md v5 serial merge/deploy without squashing A/B, verify three runtime probes, then grant existing-owner product scopes/binding, enable product flags, refresh the existing ChatGPT app and run the read-only verifier. Do not invent a live test-product mutation.",
+  "next_safe_action": "Root owns the authorized serial publication. Recheck actual /app guard inactive and source unchanged, preserve unrelated platform files/configuration, fast-forward to merge 5edb965ef21d2d92d6146d8b25d717d9dc079625, run the configured governed adapter, then own prepare/prepublish and one in-place publish. Verify three production probes and inactive guard before product-scope/binding activation. Do not squash A/B or deploy the documentation evidence branch.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -115,10 +115,10 @@
   "intent_tree": "c9659d995f2adecc7e7f672da6db78eb4e48eba7",
   "runtime_identity": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2350",
-  "publication_authorization": "AGENTS.md requires a separately authorized production publish; no publish performed in this task",
-  "production_ref_last_observed": "a5e2f115a5f603eea353f3460828f271e797dec9",
+  "publication_authorization": "User explicitly approved: كمل وادمج وانشر",
+  "production_ref_last_observed": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
   "release_state": {
-    "merged": false,
+    "merged": true,
     "shared_host_modified": false,
     "task_lease_created": false,
     "published": false,
@@ -136,8 +136,17 @@
       16624110860
     ],
     "independent_intent_review": "accepted; original candidate and reviewed-intent Git loaders passed; backend 1579 files including all 5 new product modules; defaults remain disabled",
-    "exact_B_all_applicable_CI": "passed"
+    "exact_B_all_applicable_CI": "passed",
+    "merge_commit": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+    "merge_tree_equals_B": true,
+    "shared_guard_last_observed": {
+      "active": false,
+      "head": "a5e2f115a5f603eea353f3460828f271e797dec9",
+      "tracked_changes": 0,
+      "untracked_entries": 15
+    }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 15:34:53 UTC"
+  "record_updated_at_utc": "2026-12-12 15:42:49 UTC",
+  "git_production_branch_changed": true
 }
