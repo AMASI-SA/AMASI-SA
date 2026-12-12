@@ -525,6 +525,8 @@ class MezanReadOnlyTools:
                 "products": raw_items if items_observed else [],
             }
         )
+        if not items_observed:
+            remote["items"] = None
         if paid_evidence is None:
             remote["paid_amount"] = None
         if remaining_evidence is None:
