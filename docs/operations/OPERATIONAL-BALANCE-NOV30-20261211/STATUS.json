@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "PRODUCTION_VERIFIED_SCHEDULER_RESTORE_AND_SAVED_CALCULATION_PENDING",
+  "state": "PRODUCTION_VERIFIED_SCHEDULER_ENABLED_LIVE_SAVE_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-release-handoff-20261212",
   "base": "a5e2f115a5f603eea353f3460828f271e797dec9",
@@ -64,16 +64,19 @@
       "limit": "Progress details exposed; actual full Cloud Build argv/cwd transcript unavailable. Cached100th publish is not identity proof."
     },
     "financial_acceptance": {
-      "state": "PENDING; BOTH release completion proofs now passed. Restore scheduler and observe actual new save.",
+      "state": "PENDING actual new save; BOTH release completion proofs passed and original scheduler enabled state restored through native owner UI.",
       "last_saved_riyadh": "2026-11-30 09:32",
       "scheduler_originally_enabled": true,
-      "scheduler_currently_temporarily_disabled": true,
-      "scheduler_restore_required": true,
+      "scheduler_currently_temporarily_disabled": false,
+      "scheduler_restore_required": false,
+      "scheduler_restored_enabled": true,
+      "restored_next_due_riyadh": "2026-12-12 17:05",
+      "restoration_evidence": "Read fresh native metadata: stopped. Clicked visible activate button once after both release proofs/closed lease. Subsequent response explicitly reported enabled, stop button and next due17:05. Last attempt still02:02 and saved-as-of stillNov30 at activation; no financial success inferred from reset metadata.",
       "warning_count_after_reload": 0,
-      "requirement": "Restore native owner scheduler now and require actual saved calculation to advance from Nov30. Reset failure metadata is not financial recovery."
+      "requirement": "Keep scheduler enabled and observe its queued attempt; require actual saved calculation to advance from Nov30. Read-only polling; do not repeat toggles during a running job."
     },
     "ownership": "Same in-app browser2 tabs1live/2Emergent/3code-server/4PR2349. Owned cloud Terminal2 is idle after successful verify; foreign Terminal1/4 untouched. Native Terminal2 selection was required to refresh stale split output. Original dirty Qoyod checkout untouched. Local Mongo PID19288 gracefully stopped, loopback27305 free, data preserved.",
-    "next": "Release verified and lease closed: restore native owner scheduler using its visible activate button; require enabled status and actual new saved-as-of after Nov30, inspect latest attempt trace and saved recovery report. No repeated toggles while a job runs. Then update this handoff branch and record exact pushed commit in PR2349; do not deploy the documentation-only branch. Leave live balance page as deliverable and close temporary tabs2/3/4 when finished."
+    "next": "Scheduler restored enabled after verified release: poll native read-only status until a NEW attempt and saved-as-of advance after Nov30; inspect latest attempt trace and saved recovery report. No repeated toggles while a job runs. If a real failure recurs, preserve trace and continue root repair. Update this handoff branch and record exact pushed commit in PR2349; do not deploy the documentation-only branch. Leave live balance page as deliverable and close temporary tabs2/3/4 when finished."
   },
   "current_continuation": {
     "prior_release": {"pr": 2348, "source": "e071ffe8ca1cb392f63d568b7365b0e40cb57918", "intent": "5b5dd1bdfea31ef28fb228ea76142bdf3c13966b", "deployment": "61b69e0af77d70512fd57b0bfa844a99d173b939", "release_id": "rg5-703ea2c0b01f48f37cb0ba7cb6de289c7523777e95d3ad5b69815f4bcfbcab13", "official_verify_exit": 0, "checks": 3, "guard_active_after_verify": false, "verify_proof_sha256": "adfbf156c8afa4fbee4cf015e567cab73865510660610cc0a7e16885053f30fd"},
