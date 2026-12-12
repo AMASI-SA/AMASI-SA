@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 from datetime import datetime, timezone
@@ -26,6 +27,7 @@ from salla_integration.service import SallaError, call_salla
 RECEIPTS = "mezan_mcp_product_image_file_receipts_v1"
 PRODUCTS = "mezan_products_v2"
 MAX_IMAGE_COUNT = 10
+log = logging.getLogger("mezan.mcp.audit")
 
 
 def _fail(code: str, status: int = 422):
@@ -83,6 +85,12 @@ def _file_url(file: dict) -> str:
                 origin = "https://" + configured_host
                 break
     if origin is None:
+        # Record only a bounded DNS hostname for operators. Never log the
+        # signed path, query, file identifier, or filename.
+        if len(hostname) <= 253 and re.fullmatch(
+            r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", hostname
+        ):
+            log.warning("mezan_product_image_file_host_rejected hostname=%s", hostname)
         _fail("chatgpt_file_host_not_allowed", 403)
     if not u.path.startswith("/") or u.path.startswith("//"):
         _fail("chatgpt_file_url_invalid")
