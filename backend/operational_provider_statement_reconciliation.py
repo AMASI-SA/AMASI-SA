@@ -915,14 +915,18 @@ def _review(state, document, actor, external=None):
         providers = {payment.get('provider')}
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
-        if source['provider'] not in providers or source['native_currency'] != order.get('currency'):
-            _action(row, 'statement_provider_or_currency_conflict'); continue
         proof = statement_proofs.get((oid, source['provider']))
+        from operational_statement_fx import record_basis
+        conversion = record_basis(proof) if proof else None
+        matching_currency = (source['native_currency'] == order.get('currency')
+            or conversion is not None and source['native_currency'] == proof['statement_currency'])
+        if source['provider'] not in providers or not matching_currency:
+            _action(row, 'statement_provider_or_currency_conflict'); continue
         if proof and kind == 'capture':
             member = any(item.get('file_hash') == data['file_hash']
                 and item.get('row_fingerprint') == source['row_fingerprint'] for item in proof['sources'])
             equivalent = all(_amount(source.get(field)) == _amount(proof.get(target))
-                for field, target in (('principal_amount', 'amount'), ('fee_net', 'fee_net'),
+                for field, target in (('principal_amount', 'statement_amount' if conversion else 'amount'), ('fee_net', 'fee_net'),
                                       ('fee_vat', 'fee_vat'), ('fee_total', 'fee_total')))
             event = next((event for event in state.get('engine', {}).get('provider_fee_inputs', {}).get('statement_events', [])
                           if event.get('source', {}).get('statement_payment_proof') == proof['proof_hash']), None)
@@ -932,7 +936,9 @@ def _review(state, document, actor, external=None):
                     statement_sources=[{key: item.get(key) for key in ('statement_id', 'statement_date', 'event_date', 'file_received_at')}
                                        for item in proof['sources']],
                     existing=[{'kind': 'fact', 'id': 'provider_statement_payment:' + oid + ':' + source['provider'],
-                        'amount': proof['amount'], 'reference': None, 'financial_effect': 'already_recorded'}])
+                        'amount': proof.get('statement_amount', proof['amount']), 'reference': None, 'financial_effect': 'already_recorded'}])
+                if conversion:
+                    row['currency_conversion'] = {**deepcopy(conversion), 'native_principal': proof['amount']}
                 _action(row, 'statement_payment_proved'); continue
         existing = indexed.get((oid, source['provider'], kind), [])
         row['existing'] = [{key: item.get(key) for key in ('kind', 'id', 'amount', 'reference', 'financial_effect')}

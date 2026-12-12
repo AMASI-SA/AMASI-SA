@@ -1,5 +1,11 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
+  "latest_followup": {
+    "precedence": "The prior PR2349 publication and live scheduled-save restoration COMPLETED. Its exact final remote handoff supersedes the older pending/scheduler-disabled fields below; never repeat its release or stop the enabled scheduler.",
+    "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/b4e8e7f4373fd7c5cf516a2068c0da442950ce97/docs/operations/OPERATIONAL-BALANCE-NOV30-20261211/STATUS.json",
+    "owner_requested_source_followup": "docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
+    "scope": "New isolated currency-matching root fix and shipping investigation; no production financial mutation or new publication yet."
+  },
   "state": "LEASE_RENEWAL_FIX_LOCAL_143_PASS_REAL_MONGO_AND_CI_PENDING_SCHEDULER_TEMPORARILY_DISABLED",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-scheduled-lease-20261212",

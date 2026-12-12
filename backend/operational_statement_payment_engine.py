@@ -67,19 +67,23 @@ def context(state):
 
 
 def _event(record):
+    from operational_statement_fx import record_basis
+    conversion = record_basis(record)
+    principal = record['statement_amount'] if conversion else record['amount']
     source = record['sources'][0]
     identity = PREFIX + record['order_id'] + ':' + record['provider']
     event_key = 'statement_principal:' + digest([record['owner_id'], record['order_id'], record['provider']])
     return {'event_key': event_key, 'provider': record['provider'], 'order_id': record['order_id'],
-        'native_currency': record['currency'], 'kind': 'capture', 'principal_amount': record['amount'],
+        'native_currency': record.get('statement_currency', record['currency']), 'kind': 'capture', 'principal_amount': principal,
         **{key: record[key] for key in ('fee_net', 'fee_vat', 'fee_total')},
         'event_date': None, 'date_precision': 'snapshot_interval',
         'covered_event': {'kind': 'fact', 'id': identity, 'fingerprint': digest(record),
-            'amount': record['amount'], 'financial_effect': 'fee_only'},
+            'amount': principal, 'financial_effect': 'fee_only'},
         'source': {'file_hash': source['file_hash'],
             'row_fingerprint': source['row_fingerprint'] if len(record['sources']) == 1 else digest(record['sources']),
             'statement_ref': source.get('statement_reference') or 'file:' + source['file_hash'],
             'statement_payment_proof': record['proof_hash']},
+        **({'statement_fx': deepcopy(conversion)} if conversion else {}),
         'confirmation': 'exact_match',
         'accepted_at': max((row.get('principal_authorized_at', row['file_received_at']) for row in record['sources']), key=stamp)}
 
@@ -202,6 +206,9 @@ def apply_statement_payment(state, order, now, put, issue, indexed, *, fee_only=
                 'wallet_proven': basis['wallet_proven'],
                 **{field: share[field] for field in ('fee_net', 'fee_vat', 'fee_total')},
                 'sources': deepcopy(share['sources'])}
+            from operational_statement_fx import FIELDS as FX_FIELDS, record_basis
+            record.update({field: deepcopy(share[field]) for field in FX_FIELDS if field in share})
+            record_basis(record)
             intervals, collection_ids = [], []
             for case in indexed['collections'].get((oid, party), []):
                 if case.get('currency') != order['currency'] or case.get('order_number') not in (None, str(order['order_number'])):

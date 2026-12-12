@@ -606,8 +606,11 @@ def _check_event(state, event, context):
                          or not start_day <= event_day <= min(accepted_day, as_of_day)):
         raise ValueError(REVIEW)
     order = context["orders"].get(oid)
-    if not isinstance(order, dict) or order.get("currency") != currency:
+    if not isinstance(order, dict):
         raise ValueError("provider_statement_fee_currency_conflict")
+    if order.get("currency") != currency:
+        from operational_statement_fx import check_statement_fee
+        return check_statement_fee(state, event, context, order)
     paid, refunded = _native_totals(context, oid, provider)
     payment = order.get("payment") or {}
     suffix = ":" + provider if payment.get("split") else ""
@@ -736,7 +739,7 @@ def commission_entries(state):
         try:
             for event in events:
                 item = _check_event(state, event, context)
-                economic = (event["kind"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
+                economic = (event["kind"], event["native_currency"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
                             item["fee"], item["cover"], event.get("event_date"), event.get("date_precision"))
                 if event["event_key"] in keys and keys[event["event_key"]] != economic:
                     raise ValueError(REVIEW)
@@ -794,10 +797,10 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
     try:
         for event in events:
             item = _check_event(state, event, context)
-            if event["native_currency"] != record["native_currency"]:
+            if event["native_currency"] != record["native_currency"] and not item.get('statement_fx'):
                 raise ValueError("provider_statement_fee_currency_conflict")
             # A re-export with the same economic event never contributes twice.
-            economic = (event["kind"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
+            economic = (event["kind"], event["native_currency"], item["principal"], _cash(event["fee_net"]), _cash(event["fee_vat"]),
                         item["fee"], item["cover"], event.get("event_date"), event.get("date_precision"))
             if event["event_key"] in by_key and by_key[event["event_key"]] != economic:
                 raise ValueError(REVIEW)
@@ -815,7 +818,6 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
             raise ValueError(REVIEW)
         if any(item["cover"][1].startswith("provider_order_balance:") for item in captures) and len(captures) != 1:
             raise ValueError(REVIEW)
-        actual = sum((item["fee"] for item in checked), ZERO)
         # Convert only after native-currency identity and native coverage pass.
         def display(value):
             if record["currency"] == record["native_currency"]:
@@ -824,16 +826,30 @@ def resolve_statement_fees(state, identity, record, *, context, applied, allocat
                 raise ValueError("provider_statement_fee_currency_conflict")
             from operational_provider_balance_sar import sar_amount
             return sar_amount(value, record["fee_fx_basis"])
+        fee_groups = defaultdict(Decimal)
+        for item in checked:
+            fee_groups[item['event']['native_currency']] += item['fee']
+        actual = ZERO
+        for currency, value in fee_groups.items():
+            if currency == record['currency']:
+                actual += value
+            elif currency == record['native_currency']:
+                actual += display(value)
+            elif currency == 'SAR' and record['currency'] == record['native_currency']:
+                basis = next(item['statement_fx'] for item in checked if item.get('statement_fx'))
+                actual += (value * _cash(basis['native_paid']) / _cash(basis['sar_paid'])).quantize(CENT, rounding=ROUND_HALF_UP)
+            else:
+                raise ValueError('provider_statement_fee_currency_conflict')
         full = capture_amount == record["native_gross"] and refund_amount == record["native_refunded"]
         if applied:
             # A payout allocation has no capture IDs. Do not infer which
             # partial capture it covered, or add its fee a second time.
-            if not full or applied < record["gross"] or display(actual) != allocated_fee:
+            if not full or applied < record["gross"] or actual != allocated_fee:
                 raise ValueError("provider_statement_fee_settlement_conflict")
             return {**result, "complete": True, "issue": None, "evidenced": True}
         if any(item["operational"] for item in checked):
             raise ValueError("provider_statement_fee_settlement_conflict")
-        result.update(actual=display(actual), evidenced=True)
+        result.update(actual=actual, evidenced=True)
         if record.get("commission_registration") == "collection_statement":
             # Book the actual covered commission now. Uncovered receipts keep
             # their full principal until another statement supplies their fee.

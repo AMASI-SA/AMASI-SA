@@ -1,0 +1,29 @@
+{
+  "task": "OPERATIONAL-STATEMENT-FX-CARRIERS-20261212",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-statement-fx-carriers-20261212",
+  "base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+  "state": "WIP_FIRST_FX_SLICE_GREEN_NOT_READY_FOR_RELEASE",
+  "authorization": "Owner requested a root fix for statement/order currency exceptions and included shipping companies. Earlier task-branch push, Draft PR/CI, merge and browser publication authorization persists for operational balance recovery. No financial approval is inferred from a warning.",
+  "contract": {
+    "outcome": "Match SAR collection statements against native-currency payments using the payment's verified historical Salla valuation; preserve native principal and post exact statement-currency commissions separately.",
+    "invariants": ["No guessed FX or relabelled currency", "No duplicate principal or new bank liquidity", "Preserve immutable original receipts, platform/date and allocation identities", "Commission absence cannot block fully paid page principal", "Keep owner/order/provider/file identity, amount caps, overlap, settlement and replay checks", "Missing or conflicting FX remains explicit review", "Diagnose actual shipping ledger preparation before changing financial posting"],
+    "risks": ["mixed-unit arithmetic", "fee round-trip precision loss", "re-export duplication", "rewriting frozen FX", "settlement overlap", "misreporting unread shipping data as missing entries"]
+  },
+  "completed": [
+    "Read AGENTS v5 and prior remote handoff. Original handoff SHA b4e8e7f4373fd7c5cf516a2068c0da442950ce97 verified. Frozen prior A/B remains untouched.",
+    "Fetched newer production containing unrelated product-management changes; isolated and attached the new worktree from that source. Original dirty Qoyod checkout preserved.",
+    "Reproduced strict currency-name rejection; first slice freezes an owner/order/provider FX cover, preserves native principal and retains exact SAR fees through report, statement review and separate commission rows."
+  ],
+  "verification": {
+    "focused_command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_statement_fx.py --tb=short",
+    "focused_result": "9 passed, exit0, 4.81s; public pure reducer/report/review/journal behavior for Salla, Tabby and Tamara, small fee precision, partial coverage, replay/file aging, unavailable FX, amount cap and changed FX",
+    "diff_check": "git diff --check exit0",
+    "limits": "Persisted integration, deeper negatives, immediate posting, foreign refund/credit, shipping diagnosis and broad CI are still unverified. WIP is not ready for merge/publication."
+  },
+  "production_changed_by_this_task": false,
+  "financial_writes": false,
+  "release_lease_created": false,
+  "privacy": "Live owner-local order/file/entity evidence remains out of repository, PR and CI. All fixtures are synthetic.",
+  "next": "Finish FX source/immediate-posting and refund consumers and corruption boundaries; inspect actual shipping preparation; broaden acceptance, review exact source and run fresh CI. Do not reuse a release intent or repeat completed PR2349 publication."
+}
