@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "live_original_source_save_requested_period_still_disabled",
+  "phase": "live_source_settings_saved_ready_for_governed_publication",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -636,7 +636,7 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Observe the pending platform apply for original-source Live1/Test0; do not repeat Save. Once editable, enable only period-source Live1, preserving Test0. Finish platform settings update, then official prepare/prepublish and one governed publication on current M. Package verification has passed. No new source publication/reader/preflight/financial posting yet.",
+  "next_safe_action": "Fresh actual-host official status and exact current M/tree/clean check, then prepare owned lease ERP-SOURCE-ACTIVATION-2344-20261212 and prepublish. Both Live flags are saved1 and both Test flags remain0; five public scope fields each exactly match Live/Test; HMAC configured/unset metadata checked only. Perform one platform publication after immediate prepublish, wait for newer green completion, run unchanged official verify once, and deliver accepted Windows activation for signed source/native preflight.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
   "evidence_checkpoint_note": "Documentation-only continuation after owner private paste. All historic source proofs and accepted Windows artifacts preserved; current host is newer PR2349 release. No source flags, worker or financial posting activated at this checkpoint.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
@@ -681,8 +681,8 @@
   "worker_enabled": false,
   "posting_enabled": false,
   "current_blockers": [
-    "Governed Live source-flag activation and same-pair publication remain pending.",
-    "Canonical signed source/native preflight and independent OVH reader activation remain pending; owner helper is accepted and ready."
+    "New governed platform publication and full official verification pending.",
+    "Owner signed source/native preflight and OVH reader activation pending."
   ],
   "monitor_readiness_followup": {
     "source": "Root-confirmed owner installation/local grant readiness and independently accepted Windows jobs/artifact hashes; source recorder separately read the successful adapter run metadata",
@@ -703,7 +703,7 @@
     "source_ci_action_performed": false,
     "production_hmac_provisioned_evidence": "Saved UI metadata only; signed key match/runtime readiness not yet proven."
   },
-  "readiness_checkpoint_recorded_at": "2026-12-12 14:52:09 UTC",
+  "readiness_checkpoint_recorded_at": "2026-12-12 14:55:34 UTC",
   "readiness_checkpoint_production_mutation": false,
   "production_secret_handoff": {
     "evidence_source": "Root scoped Secrets UI metadata after owner reported private paste/save; actual value not inspected.",
@@ -734,7 +734,7 @@
     "private_grant_signed_preflight_passed": false,
     "observed_at": "2026-12-12T14:45:14Z",
     "live_original_source_enabled_observed": true,
-    "live_period_source_enabled_observed": false
+    "live_period_source_enabled_observed": true
   },
   "production_release_verified_applies_to": "Historical proof sections retain their original releases; current actual host M=a5e2f115a5f603eea353f3460828f271e797dec9 matches the completed PR2349 proof hash. No new activation publication verified yet.",
   "current_activation_release": {
@@ -753,12 +753,20 @@
     "preserve_operational_scheduler_enabled": true,
     "live_flags": {
       "original_source": 1,
-      "period_source": 0,
+      "period_source": 1,
       "test_original_source": 0,
       "test_period_source": 0,
-      "save_action_requested": true,
-      "platform_apply_finished": false,
+      "platform_apply_finished": true,
       "publication_performed": false
-    }
+    },
+    "owned_terminal": "Terminal5"
+  },
+  "activation_delivery": {
+    "file": "Activate-Amasi-Monitor-Reader.ps1",
+    "sha256": "e5c51f96e267f954ab288d6766b753d974bda3c29de670df13fb99d8fbf91b4c",
+    "bytes": 23034,
+    "library_file_id": "libfile_fde3_f-e9b5dc0c17408191a93a7c14e4561583_ba7da19fab8c8191b032dc8e2560f7bd",
+    "private_artifact_saved": true,
+    "owner_execution": false
   }
 }
