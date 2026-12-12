@@ -1,0 +1,37 @@
+{
+  "schema": "amasi-erp-detail-503-diagnostics-checkpoint-v1",
+  "issue": 2344,
+  "phase": "draft_source_diagnostics_unmerged",
+  "production_base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+  "branch": "codex/erp-detail-503-safe-diagnostics-current-20261212",
+  "scope": "Only fixed authenticated failure-class header on original-order 503; no change to period, order logic, exports or financial posting.",
+  "observed_finding": {
+    "day": "2026-12-12",
+    "inventory_complete": true,
+    "records": 99,
+    "pages": 4,
+    "detail_http_status": 503,
+    "detail_projection_verified": false,
+    "source_diagnostic_exit": 0,
+    "monitor_reader_activation": false
+  },
+  "modified_files": [
+    "backend/erp_order_source/service.py",
+    "backend/erp_order_source/routes.py",
+    "backend/tests/test_erp_order_source.py"
+  ],
+  "safety": [
+    "No payload/order ID/token/customer identifier appears in diagnostic",
+    "401 responses never receive diagnostic header",
+    "503 body remains unchanged",
+    "Unrecognized reader failures map to fixed category",
+    "No changes to deployed production or OVH monitor"
+  ],
+  "verification": {
+    "local_tests_run": false,
+    "github_ci": "not_checked_yet",
+    "release_guard": "not_run",
+    "production_changed": false
+  },
+  "next_safe_action": "Review PR, run current-head tests and security review. No production merge/release until validated. If approved, governed v5 release must precede repeating one bounded signed detail read, then reader preflight. Existing idle monitor preserved."
+}
