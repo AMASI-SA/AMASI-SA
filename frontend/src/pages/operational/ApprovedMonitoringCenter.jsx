@@ -46,6 +46,14 @@ export const MONITOR_GROUPS = [
 ];
 export const MONITOR_SECTIONS = MONITOR_GROUPS.flatMap(group => group.items);
 const SECTIONS_BY_ID = Object.fromEntries(MONITOR_SECTIONS.map(s => [s[0], s]));
+
+const EXISTING_REVIEW_ROUTES = {
+  driver_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة تحصيلات الموصلين'],
+  pos_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة الإيصالات'],
+  shipping: ['/operational-balances/shipping-review', 'فتح مراجعة أجور الشحن'],
+  suppliers: ['/operational-balances?view=parties', 'فتح حسابات الموردين'],
+};
+
 const stateLabel = {
   not_posted: 'لم يسجل قيد', posting_failed: 'فشل الترحيل',
   partial_posting: 'ترحيل جزئي', awaiting_approval: 'بانتظار الاعتماد',
@@ -142,6 +150,10 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
                 : item.expected_effect || 'لم يُثبت الأثر'}</td>
             </tr>)}</tbody></table>
         </div>}
+        {EXISTING_REVIEW_ROUTES[selected[0]] && <p className="monitor-refund-advice">
+          لمعالجة المشكلة استخدم صفحة المراجعة الحالية، دون إنشاء مسار ترحيل إضافي.
+          <Link to={EXISTING_REVIEW_ROUTES[selected[0]][0]}>{EXISTING_REVIEW_ROUTES[selected[0]][1]}</Link>
+        </p>}
         {['returns', 'refund_sources'].includes(selected[0]) && <p className="monitor-refund-advice">
           تحديد مصدر الصرف يحتاج مستندًا فعليًا من البنك أو منصة الدفع، وليس طريقة الدفع الأصلية للطلب.
           <Link to="/operational-balances?view=refund">افتح مسار تسجيل الاسترجاع الموجود في ميزان</Link>
