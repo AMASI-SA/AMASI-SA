@@ -77,6 +77,8 @@ def normalize(proof, rows):
     for row in rows:
         if not isinstance(row, dict) or row.get("status") not in VALID_STATUSES:
             raise ValueError("monitor finding invalid")
+        if row.get("owner_id") not in (None, owner):
+            raise ValueError("monitor finding tenant mismatch")
         clean = {}
         for key in FIELDS:
             value = row.get(key)
