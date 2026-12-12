@@ -5,6 +5,9 @@ on:
   pull_request:
     paths:
       - "backend/mezan_mcp/**"
+      - "backend/product_creation_routes.py"
+      - "backend/product_control_center_routes.py"
+      - "backend/tests/test_product_mcp_native_fields.py"
       - "backend/operational_finance_read_model.py"
       - "backend/background_worker_runtime.py"
       - "backend/tests/test_mezan_mcp*.py"
@@ -12,6 +15,7 @@ on:
       - "backend/server.py"
       - "docs/integrations/mezan-mcp-gateway.md"
       - "scripts/verify_mezan_mcp_gateway.py"
+      - "scripts/verify_mezan_mcp_products.py"
       - ".github/workflows/mezan-mcp-gateway-tests.yml"
   push:
     branches:
@@ -19,8 +23,12 @@ on:
       - "agent/mezan-mcp-gateway"
       - "codex/google-mcp-*"
       - "codex/finance-mcp-*"
+      - "codex/mezan-mcp-products-*"
     paths:
       - "backend/mezan_mcp/**"
+      - "backend/product_creation_routes.py"
+      - "backend/product_control_center_routes.py"
+      - "backend/tests/test_product_mcp_native_fields.py"
       - "backend/operational_finance_read_model.py"
       - "backend/background_worker_runtime.py"
       - "backend/tests/test_mezan_mcp*.py"
@@ -28,12 +36,51 @@ on:
       - "backend/server.py"
       - "docs/integrations/mezan-mcp-gateway.md"
       - "scripts/verify_mezan_mcp_gateway.py"
+      - "scripts/verify_mezan_mcp_products.py"
       - ".github/workflows/mezan-mcp-gateway-tests.yml"
 
 permissions:
   contents: read
 
 jobs:
+  products-boundary:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install product boundary test dependencies
+        run: >-
+          python -m pip install fastapi==0.140.0 pydantic==2.13.4
+          motor==3.7.1 pymongo==4.18.3 httpx==0.28.1
+          python-multipart==0.0.32 cryptography==50.0.2
+          PyJWT==2.15.1 bcrypt==4.1.3 python-dotenv==1.2.4
+          pillow==12.3.0 openai==1.99.9 openpyxl==3.1.5
+          pytest==9.1.1 pytest-asyncio==1.4.0 mongomock-motor==0.0.36 jsonschema
+      - name: Verify typed MCP and native product workflows
+        env:
+          PYTHONPATH: backend
+        run: >-
+          python -m pytest --noconftest -q
+          backend/tests/test_mezan_mcp_products.py
+          backend/tests/test_mezan_mcp_products_gateway_writes.py
+          backend/tests/test_mezan_mcp_products_write.py
+          backend/tests/test_mezan_mcp_products_provider.py
+          backend/tests/test_mezan_mcp_products_verifier.py
+          backend/tests/test_product_mcp_native_fields.py
+          backend/tests/test_product_creation_rules.py
+          backend/tests/test_product_creation_workflow.py
+          backend/tests/test_product_control_center_policy.py
+          backend/tests/test_product_control_center_salla_cost_price.py
+          backend/tests/test_product_category_publish_support.py
+          backend/tests/test_product_sale_schedule.py
+          backend/tests/test_product_media_draft_routes.py
+          backend/tests/test_mezan_mcp_gateway.py
+          backend/tests/test_inherited_security_mcp.py
+      - name: Verify read-only deployment checker entrypoint
+        run: python scripts/verify_mezan_mcp_products.py --help
   read-only-boundary:
     runs-on: ubuntu-latest
     timeout-minutes: 10

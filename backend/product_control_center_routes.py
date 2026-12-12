@@ -100,7 +100,7 @@ def _salla_payload(patch: dict[str, Any]) -> dict[str, Any]:
     payload: dict[str, Any] = {}
     for key in (
         "name", "description", "price", "sale_price",
-        "status", "sku", "categories", "brand", "images",
+        "status", "sku", "categories", "images",
         "options", "custom_fields", "variants", "slug", "weight", "weight_type",
     ):
         if key in patch:
@@ -111,6 +111,8 @@ def _salla_payload(patch: dict[str, Any]) -> dict[str, Any]:
         payload["subtitle"] = patch["short_description"]
     if "barcode" in patch:
         payload["gtin"] = patch["barcode"]
+    if "brand" in patch:
+        payload["brand_id"] = patch["brand"]
     # `salla_cost_price` is deliberately a Product Control Center alias.
     # The canonical Mezan accounting/cost fields remain protected and are never
     # accepted from this draft path. Only the outbound Salla payload receives

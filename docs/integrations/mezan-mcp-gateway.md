@@ -203,6 +203,15 @@ mutation to retry it. The execute tool declares destructive effects, including
 possible spending and entity removal. Saving/preflighting/reconciling are local
 writes and are not mislabeled read-only. Legacy diagnostics stay read-only.
 
+## Optional product management extension
+
+The same app can expose bounded product search, full reads, native creation and
+edit workflows, media, visibility, scheduled sale pricing, typed option/variant
+changes and supported special offers. Product tools have separate opt-in flags,
+OAuth scopes and an explicitly bound active owner. They do not broaden the
+original diagnostic tools. See [Mezan MCP products](mezan-mcp-products.md) for
+the contract, limits, activation and read-only deployment verifier.
+
 ## Required secret configuration
 
 Configure these values in the deployment secret manager. Never commit them or

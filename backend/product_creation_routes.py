@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import re
 import math
+import hashlib
+import hmac
+import json
 import uuid
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
@@ -466,6 +469,46 @@ def build_salla_product_payload(draft: dict[str, Any], *, include_options: bool 
         # this new product hidden and at zero stock until those IDs are linked.
         payload.update(status="hidden", quantity=0, unlimited_quantity=False)
     return payload
+
+
+def creation_content_snapshot(draft: dict[str, Any]) -> dict[str, Any]:
+    """The product content bound by native approval and MCP proposals.
+
+    Administrative status and timestamps are deliberately excluded. Both the
+    normalized product input and its complete provider payload are included, so
+    changes in visibility/option rules invalidate a previously reviewed draft.
+    """
+    return {
+        "product": {key: draft[key] for key in ProductCreationDraftRequest.model_fields if key in draft},
+        "provider_payload": build_salla_product_payload(draft),
+    }
+
+
+def creation_content_fingerprint(draft: dict[str, Any]) -> str:
+    encoded = json.dumps(creation_content_snapshot(draft), ensure_ascii=False,
+                         sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def _content_version_selector(draft: dict[str, Any]) -> dict[str, Any]:
+    # Equality to None also matches an absent legacy field. The first successful
+    # edit/approval upgrades it; a simultaneous newer writer cannot still match.
+    return {
+        "content_revision": draft.get("content_revision"),
+        "content_fingerprint": draft.get("content_fingerprint"),
+    }
+
+
+def _checked_content_fingerprint(draft: dict[str, Any], expected: str | None = None) -> str:
+    actual = creation_content_fingerprint(draft)
+    recorded = draft.get("content_fingerprint")
+    if recorded is not None and recorded != actual:
+        raise HTTPException(409, detail={"code": "product_creation_content_changed"})
+    if expected is not None:
+        if (not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected)
+                or not hmac.compare_digest(expected, actual)):
+            raise HTTPException(409, detail={"code": "product_creation_content_changed"})
+    return actual
 
 
 def _option_price_matches(value, expected) -> bool:
@@ -1078,7 +1121,9 @@ def make_product_creation_router(
             "updated_at": now,
             "created_by": context["actor_id"],
             "updated_by": context["actor_id"],
+            "content_revision": 1,
         }
+        row["content_fingerprint"] = creation_content_fingerprint(row)
         await db[DRAFTS].insert_one(row)
         await _event(
             db,
@@ -1147,9 +1192,17 @@ def make_product_creation_router(
             draft_id=draft_id,
         )
         now = _now()
-        selector = {"user_id": context["merchant_id"], "id": draft_id}
+        selector = {"user_id": context["merchant_id"], "id": draft_id,
+                    "status": current["status"], **_content_version_selector(current)}
         if context.get("draft_owner"):
             selector.update(created_by=context["draft_owner"], status="draft")
+        next_content = {**current, **values}
+        for key in CREATION_METADATA_FIELDS & payload.model_fields_set:
+            if getattr(payload, key) is None:
+                next_content.pop(key, None)
+        revision = current.get("content_revision")
+        if type(revision) is not int or revision < 0:
+            revision = 0
         updated = await db[DRAFTS].find_one_and_update(
             selector,
             {
@@ -1158,6 +1211,10 @@ def make_product_creation_router(
                     "status": "draft",
                     "approved_at": None,
                     "approved_by": None,
+                    "approved_content_fingerprint": None,
+                    "approved_content_revision": None,
+                    "content_revision": revision + 1,
+                    "content_fingerprint": creation_content_fingerprint(next_content),
                     "updated_at": now,
                     "updated_by": context["actor_id"],
                 },
@@ -1214,10 +1271,12 @@ def make_product_creation_router(
     async def approve_draft(
         draft_id: str,
         user: dict = Depends(current_user),
+        expected_content_fingerprint: str | None = None,
     ) -> dict[str, Any]:
         context = await _actor_context(db, user)
         _require_permission(context, "products.publish")
         current = await _draft(db, merchant_id=context["merchant_id"], draft_id=draft_id)
+        fingerprint = _checked_content_fingerprint(current, expected_content_fingerprint)
         blockers = _creation_publish_blockers(current)
         if blockers:
             raise HTTPException(422, detail={"code": "product_creation_not_publishable", "blockers": blockers})
@@ -1226,12 +1285,17 @@ def make_product_creation_router(
                 "user_id": context["merchant_id"],
                 "id": draft_id,
                 "status": "draft",
+                **_content_version_selector(current),
             },
             {"$set": {
                 "status": "approved",
                 "approved_at": _now(),
                 "approved_by": context["actor_id"],
                 "updated_at": _now(),
+                "content_fingerprint": fingerprint,
+                "content_revision": current.get("content_revision") or 1,
+                "approved_content_fingerprint": fingerprint,
+                "approved_content_revision": current.get("content_revision") or 1,
             }},
             return_document=ReturnDocument.AFTER,
         )
@@ -1270,6 +1334,7 @@ def make_product_creation_router(
             merchant_id=context["merchant_id"],
             draft_id=draft_id,
         )
+        fingerprint = _checked_content_fingerprint(current, payload.get("expected_content_fingerprint"))
         if current.get("status") in {"published", "published_unverified"}:
             return {
                 "ok": True,
@@ -1289,12 +1354,20 @@ def make_product_creation_router(
                     "status": current.get("status"),
                 },
             )
+        approved = current.get("approved_content_fingerprint")
+        if approved is not None and approved != fingerprint:
+            raise HTTPException(409, detail={"code": "product_creation_approval_changed"})
+        if payload.get("expected_content_fingerprint") is not None and approved != fingerprint:
+            raise HTTPException(409, detail={"code": "product_creation_approval_changed"})
         previous_status = current["status"]
         locked = await db[DRAFTS].find_one_and_update(
             {
                 "user_id": context["merchant_id"],
                 "id": draft_id,
                 "status": previous_status,
+                **_content_version_selector(current),
+                "approved_content_fingerprint": approved,
+                "approved_content_revision": current.get("approved_content_revision"),
             },
             {"$set": {
                 "status": "publishing",
