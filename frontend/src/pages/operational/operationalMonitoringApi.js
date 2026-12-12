@@ -1,0 +1,13 @@
+import http from '../../lib/api';
+
+// No monitoring request is made by assets, reports, or financial posting.
+// These endpoints read only a saved owner-scoped monitoring projection.
+const base = '/operational-balances/workspace/monitoring';
+const unwrap = response => response.data;
+export const operationalMonitoringApi = {
+  overview: signal => http.get(base, { signal, timeout: 15000 }).then(unwrap),
+  section: (category, offset, signal) => http.get(
+    base + '/' + encodeURIComponent(category),
+    { params: { offset, limit: 25 }, signal, timeout: 15000 },
+  ).then(unwrap),
+};
