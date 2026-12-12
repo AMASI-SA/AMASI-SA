@@ -45,7 +45,7 @@ def monitor_refunds(*, owner_id, order, cases, effect_by_case=None,
         raise ValueError("bounded refund evidence required")
     if type(source_complete) is not bool or type(effects_complete) is not bool:
         raise ValueError("explicit source and posting completeness required")
-    if within_period not in (True, False, None):
+    if type(within_period) not in (bool, type(None)):
         raise ValueError("invalid operating period proof")
     if (order.get("owner_id") != owner_id or not isinstance(order.get("order_id"), str)
             or not order["order_id"] or not isinstance(order.get("order_number"), str)
@@ -69,7 +69,9 @@ def monitor_refunds(*, owner_id, order, cases, effect_by_case=None,
     number = order["order_number"]
     paid_raw = order.get("paid_original_sar")
     try:
-        paid = amount(paid_raw) if paid_raw is not None else None
+        if paid_raw is None:
+            raise ValueError("original paid basis unavailable")
+        paid = amount(paid_raw)
     except ValueError:
         paid = None
         uncertain = True
