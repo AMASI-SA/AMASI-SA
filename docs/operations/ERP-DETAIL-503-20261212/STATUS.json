@@ -1,7 +1,7 @@
 {
   "schema": "amasi-erp-detail-503-diagnostics-checkpoint-v1",
   "issue": 2344,
-  "phase": "draft_source_diagnostics_unmerged",
+  "phase": "frozen_provenance_gate_refusal_documented_source_changes_reverted",
   "production_base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
   "branch": "codex/erp-detail-503-safe-diagnostics-current-20261212",
   "scope": "Only fixed authenticated failure-class header on original-order 503; no change to period, order logic, exports or financial posting.",
@@ -16,16 +16,16 @@
     "monitor_reader_activation": false
   },
   "modified_files": [
-    "backend/erp_order_source/service.py",
-    "backend/erp_order_source/routes.py",
-    "backend/tests/test_erp_order_source.py"
+    "docs/operations/ERP-DETAIL-503-20261212/STATUS.json",
+    "docs/operations/ERP-DETAIL-503-20261212/DIAGNOSTIC_PLAN.md"
   ],
   "safety": [
     "No payload/order ID/token/customer identifier appears in diagnostic",
     "401 responses never receive diagnostic header",
     "503 body remains unchanged",
     "Unrecognized reader failures map to fixed category",
-    "No changes to deployed production or OVH monitor"
+    "No changes to deployed production or OVH monitor",
+    "All 3 previously changed accepted transplanted producer/test files restored byte-for-byte; protected 20-file provenance unchanged"
   ],
   "verification": {
     "local_tests_run": false,
@@ -37,14 +37,27 @@
       "mount": 49003364052,
       "security": 49003363781,
       "codeql": 49003363731
-    }
+    },
+    "prior_head_failed_mount_run": 49003465093,
+    "prior_failures": 3,
+    "prior_failure_reason": "frozen upstream blob SHA mismatch",
+    "source_boundary_prior_head": "success",
+    "security_prior_head": "success",
+    "codeql_prior_head": "success",
+    "current_head_ci": "pending"
   },
-  "next_safe_action": "Review the draft PR and these CI runs. Only after exact-head passing source/mount/security gates and explicit scoped release approval could a governed v5 deployment expose fixed authenticated categories for a single bounded signed repro. Keep current monitor idle and do not queue or post.",
+  "next_safe_action": "Run exact latest-head provenance/mount CI. PR #2352 is now documentation-only, not a runtime fix. A permanent source change requires separately accepted new upstream producer provenance and a new governed Release Guard v5 pair; perform one signed read only after such deployment. Do not retry current idle monitor.",
   "pull_request": {
     "number": 2352,
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2352",
     "draft": true,
     "base": "hotfix/prod-snap-meta-final",
-    "head": "e0740c4e5adf1026c06de31e6fc00f25ee9438be"
+    "head": "439683e915e7ccf300c2b25fe5042939e60d87d2"
+  },
+  "release": {
+    "merge": false,
+    "published": false,
+    "monitor_reader_enabled": false,
+    "financial_posting_enabled": false
   }
 }
