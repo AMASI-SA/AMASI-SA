@@ -371,6 +371,7 @@ def test_http_envelope_is_strict_before_database_access(change):
             body = b"x" * 8193
         response = await send(make_app(db, factory, fernet), body, headers, path=path)
         assert response.status_code == 401 and "no-store" in response.headers["cache-control"]
+        assert "x-mezan-erp-source-diagnostic" not in response.headers
         assert not provider.requests and not db.reads and not db.writes
     with loopback_provider() as pair:
         asyncio.run(exercise(*pair))
@@ -412,7 +413,14 @@ def test_complete_provider_evidence_is_required_before_signing(mode):
         _, body, headers = request_bytes()
         response = await send(make_app(db, factory, fernet), body, headers)
         assert response.status_code == 503 and response.json() == {"detail": "erp_source_unavailable"}
+        expected_category = {
+            "wrong_store": "store_identity", "wrong_order": "store_identity",
+            "changed_header": "observation_changed", "changed_items": "observation_changed",
+            "partial_items": "items_incomplete", "redirect": "provider_contract",
+        }[mode]
+        assert response.headers["x-mezan-erp-source-diagnostic"] == expected_category
         assert PRIVATE not in response.text and TOKEN not in response.text and '"signature"' not in response.text
+        assert PRIVATE not in str(dict(response.headers)) and TOKEN not in str(dict(response.headers))
         if mode == "redirect": assert len(provider.requests) == 1
     with loopback_provider() as pair:
         asyncio.run(exercise(*pair))
