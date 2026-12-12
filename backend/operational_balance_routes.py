@@ -1482,6 +1482,9 @@ def make_operational_balance_router(db, current_user):
     attach_provider_statement_routes(router, db, current_user, scope, guarded)
     from operational_balance_access_routes import install_access_routes
     install_access_routes(router, db, current_user, scope)
+    # Read-only owner monitoring routes, isolated from reporting and posting.
+    from operational_monitoring_routes import attach_monitoring_routes
+    attach_monitoring_routes(router, db, current_user, scope)
     from operational_balance_workspace import install_workspace_routes
     install_workspace_routes(router, db, current_user, scope)
     from operational_workspace_refunds import install_refund_routes
