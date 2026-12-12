@@ -133,7 +133,15 @@ class SourceMountShapeTests(unittest.TestCase):
         self.assertEqual(set(overlay["override_paths"]), allowed)
         replacements = {row["path"]: row for row in overlay["overrides"]}
         self.assertEqual(set(replacements), allowed)
-        for entry in value["transplanted_files"]:
+        candidate = json.loads((PROVENANCE.parent / "COUNTDOWN-READER-CANDIDATE.json").read_text())
+        self.assertEqual(candidate["source_commit"], "cb2ac168712a1c39bbcf2d3ea3670bafab8f0c7f")
+        changes = {row["path"]: row for row in candidate["files"]}
+        self.assertEqual(set(changes), {
+            "backend/erp_order_source/service.py", "backend/tests/test_erp_order_source.py",
+            "backend/erp_order_source/countdown_reader.py",
+        })
+        replacements.update(changes)
+        for entry in [*value["transplanted_files"], changes["backend/erp_order_source/countdown_reader.py"]]:
             with self.subTest(path=entry["path"]):
                 data = (ROOT / entry["path"]).read_bytes()
                 blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
