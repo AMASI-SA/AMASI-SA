@@ -1,0 +1,28 @@
+{
+  "schema": "mezan-erp-original-detail-reviewed-overlay-v2",
+  "frozen_provenance_path": "docs/operations/ERP-SOURCE-HOOK-2344/PROVENANCE.json",
+  "frozen_provenance_sha256": "a07db3437f86f15a8e7eb464b5c5cd4e26263e00ef9085e70fe8eb5a5a522013",
+  "frozen_upstream_commit": "3335ea3c61fed04e803a64d35e731476502721db",
+  "production_base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+  "source_revision_commit": "5ccf2a6f07128c87261fb631eb22aff3da557476",
+  "override_paths": [
+    "backend/erp_order_source/routes.py",
+    "backend/erp_order_source/service.py"
+  ],
+  "overrides": [
+    {
+      "path": "backend/erp_order_source/routes.py",
+      "git_blob_sha": "fe3a9072bd2ed4c6000132c63f4f983af9be4025",
+      "sha256": "ee442f10da20cc5c95c431ed3c24f7196d4f52f5e9e096187567105420d3d66a"
+    },
+    {
+      "path": "backend/erp_order_source/service.py",
+      "git_blob_sha": "470371423d0d49d0afd72d22ee590246be640366",
+      "sha256": "7341f75c20057837315d5e7e55424b254931912421a1cd1db273136101c8e313"
+    }
+  ],
+  "unchanged_from_frozen": 18,
+  "purpose": "New reviewed diagnostic-only overlay: fixed response category after valid signed original-order request; preserve the frozen 20-file historical manifest without modification.",
+  "financial_posting": false,
+  "sensitive_payload_logging": false
+}
