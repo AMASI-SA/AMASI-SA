@@ -35,6 +35,7 @@ def test_original_salla_order_total_prices_fee_without_revaluing_booked_principa
     assert provider_row(result, 'salla')['actual_statement_fees'] == '4.15'
     assert provider_row(result, 'salla')['known_net'] == '144.85'
     review = build_review(result, document, 'owner')
+    assert review['rows'][0]['reason_code'] == 'statement_order_total_fee_only'
     assert review['rows'][0]['fee_evidence_applied'] is True
     assert review['rows'][0]['can_confirm'] is False
     assert not any(row['code'] == 'provider_statement_order_total_conflict'
@@ -224,3 +225,29 @@ def test_real_mongo_late_actual_fee_survives_source_refresh_storage_reload_and_r
         assert replayed['movements'] == booked['movements']
 
     run(scenario)
+
+
+@pytest.mark.parametrize('indexed', [False, True])
+def test_native_ledger_preserves_original_payment_row_and_adds_only_the_sar_commission(indexed):
+    from operational_balance_access import AccessPolicy
+    from operational_balance_service import report
+    from operational_balance_workspace import ledger_items, _index_ledger_sources
+    booked, inputs, _ = paid_before_statement()
+    result = calculate(booked, inputs)
+    resource = {'kind': 'provider', 'id': 'salla', 'currency': 'SAR', 'name': 'salla',
+        'access': {'movements': 'all', 'balance': True}}
+    policy = AccessPolicy({'id': 'owner'}, 'owner', True, True, 1, (), [])
+
+    def journal(value):
+        computed = report(value, provider_balances_net=True, provider_balances_sar=True)
+        source = _index_ledger_sources(value, computed, [resource])['provider', 'salla', 'SAR'] if indexed else None
+        return ledger_items(value, computed, resource, policy, sources=source)
+
+    before = journal(booked)
+    after = journal(result)
+    assert len(before) == 1 and before[0]['reason'] == 'provider_payment'
+    principal, = [row for row in after if row['reason'] == 'provider_payment']
+    assert principal == before[0]
+    fee, = [row for row in after if row['reason'] == 'provider_commission']
+    assert (fee['amount'], fee['currency'], fee['side']) == ('4.15', 'SAR', 'for_party')
+    assert len(after) == 2
