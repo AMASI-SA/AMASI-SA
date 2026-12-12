@@ -44,7 +44,7 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
     db, provider, rpc, call = gateway
     descriptors = (await rpc("tools/list"))["result"]["tools"]
     by_name = {t["name"]: t for t in descriptors}
-    assert len(descriptors) == 18
+    assert len(descriptors) == 20
     tool = by_name["mezan_product_preview"]
     Draft202012Validator.check_schema(tool["inputSchema"])
     Draft202012Validator(tool["inputSchema"]).validate(hoodie())
