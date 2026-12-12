@@ -55,6 +55,16 @@ def test_signed_url_is_strictly_host_allowlisted(url):
         images._file_url(_file(url=url))
 
 
+def test_rejected_file_host_is_diagnosable_without_logging_signed_url(caplog):
+    with pytest.raises(HTTPException) as exc:
+        images._file_url(_file(url="https://uploads.example.test/private.jpg?token=do-not-log"))
+    assert exc.value.status_code == 403
+    assert exc.value.detail["code"] == "products_mcp_chatgpt_file_host_not_allowed"
+    assert "hostname=uploads.example.test" in caplog.text
+    assert "private.jpg" not in caplog.text
+    assert "do-not-log" not in caplog.text
+
+
 @pytest.mark.asyncio
 async def test_chatgpt_file_download_is_size_bounded_and_magic_checked(monkeypatch):
     original = httpx.AsyncClient
