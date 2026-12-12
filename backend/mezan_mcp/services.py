@@ -547,10 +547,13 @@ class MezanReadOnlyTools:
         return {
             "order_number": order_number,
             "matches": (
-                abs(amount_difference) == 0 and status_matches and item_result["matches"]
-                if items_observed else None
+                abs(amount_difference) == 0
+                and status_matches
+                and item_result["matches"]
+                and payment_matches
+                if items_observed and paid_evidence is not None else None
             ),
-            "comparison_complete": items_observed,
+            "comparison_complete": items_observed and paid_evidence is not None,
             "amount_difference": amount_difference,
             "status": {
                 "matches": status_matches,
