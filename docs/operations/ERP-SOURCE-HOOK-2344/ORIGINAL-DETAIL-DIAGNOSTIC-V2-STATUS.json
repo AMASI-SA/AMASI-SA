@@ -1,0 +1,42 @@
+{
+  "schema": "mezan-erp-original-order-detail-diagnostic-v2-status",
+  "issue": 2344,
+  "phase": "candidate_under_ci_not_deployed",
+  "base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+  "branch": "codex/erp-original-detail-diagnostic-v2-20261212",
+  "source_revision_commit": "5ccf2a6f07128c87261fb631eb22aff3da557476",
+  "files": [
+    "backend/erp_order_source/service.py",
+    "backend/erp_order_source/routes.py",
+    "backend/tests/test_erp_order_source_mount.py",
+    "docs/operations/ERP-SOURCE-HOOK-2344/ORIGINAL-DETAIL-DIAGNOSTIC-V2.json"
+  ],
+  "history": "Original PROVENANCE.json and all other 18 frozen source files preserved; reviewed overlay pins exactly two exceptions by SHA-1 Git blob and SHA-256.",
+  "evidence": {
+    "date": "2026-12-12",
+    "inventory_records": 99,
+    "pages": 4,
+    "inventory_verified": true,
+    "detail_http_status": 503,
+    "detail_root_cause_known": false
+  },
+  "verification": {
+    "ci": "pending",
+    "local_execution": false,
+    "review": "pending",
+    "merged": false,
+    "published": false
+  },
+  "secure_boundary": {
+    "only_after_hmac_auth": true,
+    "response_json_unchanged": true,
+    "unknown_exception_fixed_category": true,
+    "no_token_customer_data": true
+  },
+  "monitor": {
+    "auto_access_ready": true,
+    "source_reader_enabled": false,
+    "posting_enabled": false
+  },
+  "next_safe_action": "Review exact-head real-Mongo and source/signed boundary, Security Gate and CodeQL; keep draft and do not deploy until approved independent v5 A/B publication. Then one bounded signed detail read to discover fixed category and fix root cause."
+}
