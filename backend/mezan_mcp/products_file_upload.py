@@ -8,7 +8,6 @@ drafts; those continue to use the native Product V2 approval workflow.
 from __future__ import annotations
 
 import hashlib
-import ipaddress
 import json
 import os
 import re
@@ -41,6 +40,15 @@ def _fingerprint(value: dict) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":")).encode()).hexdigest()
 
 
+_TRUSTED_FILE_ORIGINS = {
+    # Select network destinations from server-owned constants; do not pass an
+    # untrusted full download URL to an HTTP client (CodeQL py/full-ssrf).
+    "files.oaiusercontent.com": "https://files.oaiusercontent.com",
+    "files.openai.com": "https://files.openai.com",
+    "api.openai.com": "https://api.openai.com",
+}
+
+
 def _file_url(file: dict) -> str:
     if not isinstance(file, dict) or not isinstance(file.get("download_url"), str):
         _fail("chatgpt_file_required")
@@ -48,7 +56,8 @@ def _file_url(file: dict) -> str:
     if not isinstance(file_id, str) or not re.fullmatch(r"file_[A-Za-z0-9_-]{10,128}", file_id):
         _fail("chatgpt_file_identity_required")
     value = file["download_url"]
-    if len(value) > 4096:
+    if (len(value) > 4096 or not value or value != value.strip()
+            or any(ord(c) < 32 or ord(c) == 127 for c in value)):
         _fail("chatgpt_file_url_invalid")
     try:
         u = urlsplit(value)
@@ -59,22 +68,27 @@ def _file_url(file: dict) -> str:
     if (u.scheme != "https" or not hostname or u.username or u.password or u.fragment
             or (port is not None and port != 443)):
         _fail("chatgpt_file_url_invalid")
-    permitted = (
-        hostname == "oaiusercontent.com" or hostname.endswith(".oaiusercontent.com")
-        or hostname == "api.openai.com" or hostname == "files.openai.com"
-        or hostname == "chatgpt.com" or hostname.endswith(".chatgpt.com")
-    )
-    extra = [host.strip().lower() for host in os.getenv("MEZAN_MCP_CHATGPT_FILE_HOSTS", "").split(",") if host.strip()]
-    if any(not re.fullmatch(r"[a-z0-9.-]{4,253}", host) for host in extra):
-        _fail("chatgpt_file_host_configuration_invalid", 503)
-    if not (permitted or hostname in extra):
+    # Avoid accepting arbitrary hostnames or subdomains; a strict exact match
+    # prevents attacker-controlled DNS records and unrelated cloud storage.
+    origin = _TRUSTED_FILE_ORIGINS.get(hostname)
+    if origin is None:
+        extras = [item.strip().lower() for item in os.getenv(
+            "MEZAN_MCP_CHATGPT_FILE_HOSTS", "").split(",") if item.strip()]
+        if (any(not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,63}", item) for item in extras)
+                or len(extras) > 10):
+            _fail("chatgpt_file_host_configuration_invalid", 503)
+        for configured_host in extras:
+            if hostname == configured_host:
+                # This hostname comes only from trusted runtime configuration.
+                origin = "https://" + configured_host
+                break
+    if origin is None:
         _fail("chatgpt_file_host_not_allowed", 403)
-    try:
-        ipaddress.ip_address(hostname)
-        _fail("chatgpt_file_host_not_allowed", 403)
-    except ValueError:
-        pass
-    return value
+    if not u.path.startswith("/") or u.path.startswith("//"):
+        _fail("chatgpt_file_url_invalid")
+    # The authority is ALWAYS a server-controlled exact origin. User content
+    # can supply only the signed relative path and query string, never a host.
+    return origin + u.path + ("?" + u.query if u.query else "")
 
 
 async def _download(file: dict) -> tuple[bytes, str, str]:
