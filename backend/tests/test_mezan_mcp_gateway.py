@@ -349,15 +349,22 @@ async def test_compare_keeps_zero_payment_when_observed_and_unknown_when_absent(
     result = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
         "tenant-1", {"order_number": "2001"}
     )
-    assert result["matches"] is True and result["comparison_complete"] is True
+    assert result["matches"] is False and result["comparison_complete"] is True
     assert result["items"]["matches"] is True
     assert result["payment"]["matches"] is False
     assert result["salla"]["paid_amount"] == 0
+
+    remote["payment_actions"]["remaining_action"]["paid_amount"]["amount"] = 90
+    paid = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
+        "tenant-1", {"order_number": "2001"}
+    )
+    assert paid["matches"] is True and paid["payment"]["matches"] is True
 
     remote.pop("payment_actions")
     again = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
         "tenant-1", {"order_number": "2001"}
     )
+    assert again["matches"] is None and again["comparison_complete"] is False
     assert again["payment"]["matches"] is None
     assert again["salla"]["paid_amount"] is None
 
