@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-statement-fx-carriers-20261212",
   "base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
-  "state": "WIP_FX_SOURCE_PERSISTENCE_REFUND_AND_GUARDS_GREEN_SHIPPING_INVESTIGATION_OPEN",
+  "state": "WIP_FX_AND_OBSERVED_COURIER_LEDGER_GREEN_BROAD_ACCEPTANCE_PENDING",
   "authorization": "Owner requested a root fix for statement/order currency exceptions and included shipping companies. Earlier task-branch push, Draft PR/CI, merge and browser publication authorization persists for operational balance recovery. No financial approval is inferred from a warning.",
   "contract": {
     "outcome": "Match SAR collection statements against native-currency payments using the payment's verified historical Salla valuation; preserve native principal and post exact statement-currency commissions separately.",
@@ -17,19 +17,21 @@
   ],
   "verification": {
     "focused_command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_statement_fx.py --tb=short",
-    "focused_result": "39 current FX cases passed, exit0; includes actual local replica-set source collect/refresh/persist/reload/replay, immediate posting, refund credits, GCC currencies, wallet and distinct provider shares, added native receipts, corrupt/resealed proofs and events, stronger original paid evidence, quote changes and cross-currency re-export preservation.",
+    "focused_result": "167 current FX/statement-fee/observed-courier/statement cases passed, exit0 in 62.22s. After extending the shipping regression, both carrier cases passed again: native ledger, indexed courier history, demand ledger and demand period statement. Real dedicated local Mongo, read state unchanged. The 39 FX cases include source collect/refresh/persist/reload/replay, immediate posting, refund credits, GCC currencies, wallet and distinct provider shares, added native receipts, corrupt/resealed proofs and events, stronger original paid evidence, quote changes and cross-currency re-export preservation.",
     "earlier_adjacent": "205 statement/payment/journal/provider-SAR cases passed, exit0, 86.77s at the first slice. Current later refund/source/guard edits require a fresh broader run; do not treat the earlier run as final-source verification.",
     "red_followups": "Immediate foreign source failed at the old SAR-only gate; separate immediate report lacked the correct statement claim FX identity; SAR refund credit failed matching native principal; a native-currency re-export replaced frozen SAR fees. Each has a focused passing regression now.",
     "diff_check": "git diff --check exit0",
-    "limits": "Broad latest-source acceptance and exact-head CI are pending; shipping native report preparation fails, while its bounded directory reads saved resources. No exhaustive shipping historical-posting claim. WIP is not ready for merge/publication."
+    "broad_previous_result": "661 passed, 1 failed in the 25-file current-source acceptance: an unbound foreign statement correctly stayed rejected but changed the legacy error code. Restored the original currency-conflict code when no bound statement_fx proof exists; the affected statement-fee suite is green in the 167-case run. No weakened assertion or guessed conversion.",
+    "shipping_red_green": "Actual HTTP carrier ledger reproduced KeyError at facts[shipping:<order>] for the valid first-observed delivered-status proof, which deliberately has no original delivery root. Shared ledger now keeps the validated saved item/date instead of requesting or inventing original delivery evidence. Legacy delivery projection remains covered by existing multi-component statement tests.",
+    "limits": "Fresh broad integrated acceptance and exact-head CI pending. Live shipping report preparation still failed on the earlier production; source-level regression is confirmed, but no exact live traceback or exhaustive historical-posting proof. WIP is not ready for merge/publication."
   },
   "production_changed_by_this_task": false,
   "financial_writes": false,
   "release_lease_created": false,
   "privacy": "Live owner-local order/file/entity evidence remains out of repository, PR and CI. All fixtures are synthetic.",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2351",
-  "previous_checkpoint": "afd25ea3521f15e04ef342166e82bb3923a03b82",
-  "shipping": {"state": "native carrier report preparation failed; selected native carrier ledger is being read", "scope": "No shipping accounting rule was changed without a reproduced defect. No financial source refresh/approval/backfill was triggered.", "shared_workspace": "Read-only shared guard status waited on another release operation; a bounded status attempt timed out and shared HEAD was already fresh production 5edb965ef21d2d92d6146d8b25d717d9dc079625. No lease was cleared and no shared source changed by this task. Do not infer this preview workspace's logs are production runtime evidence."},
+  "previous_checkpoint": "a5aafe56f48d9020f16b65d5905d26b117249b0d",
+  "shipping": {"state": "Reproduced and fixed observed-status courier ledger read failure; native and demand saved-history regressions green", "scope": "Read projection only: preserve saved fee, business date, first observation, order number and grouping; do not fabricate a delivery timestamp, COD collection or bank income. No financial source refresh/approval/backfill was triggered.", "shared_workspace": "A later official bounded guard status exited0 with active:false; shared HEAD remained production 5edb965ef21d2d92d6146d8b25d717d9dc079625. No lease cleared and no shared source changed. Fresh status is still required immediately before a later shared update/rehearsal. Preview logs are not production runtime evidence."},
   "local_fixture": {"uri": "mongodb://127.0.0.1:27305/?replicaSet=operationalprojection", "owned_pid": 1916, "state": "running dedicated local fixture", "ownership_record": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b/isolated-mongo-8.0.12/ownership.json"},
-  "next": "Run fresh broad FX/payment/statement acceptance; inspect actual production shipping read evidence rather than preview logs; review exact diff and all applicable CI. Before any shared /app update/rehearsal require fresh official inactive guard; do not interrupt a foreign release. Do not reuse a release intent or repeat completed PR2349 publication."
+  "next": "Run fresh broad integrated FX/payment/statement/shipping acceptance and exact-head CI; review the complete source. Only after final source verification, freeze a new governed A/B pair under AGENTS v5 and separately perform the already authorized browser merge/publication with fresh shared inactive status and all release gates. Verify actual shipping reads after publication before claiming historical completeness. Do not reuse an old intent or repeat PR2349 publication."
 }

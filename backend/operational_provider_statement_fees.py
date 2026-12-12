@@ -609,6 +609,8 @@ def _check_event(state, event, context):
     if not isinstance(order, dict):
         raise ValueError("provider_statement_fee_currency_conflict")
     if order.get("currency") != currency:
+        if not isinstance(event.get("statement_fx"), dict):
+            raise ValueError("provider_statement_fee_currency_conflict")
         from operational_statement_fx import check_statement_fee
         if 'fx_bases' not in context:
             from operational_provider_balance_sar import usable_bases

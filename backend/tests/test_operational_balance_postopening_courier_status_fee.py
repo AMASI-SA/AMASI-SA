@@ -336,3 +336,47 @@ def test_observed_fee_is_visible_as_one_automatic_courier_delivery(party):
     corrupted["engine"]["facts"][PROOF + "synthetic-postopening-100"]["amount"] = "17.25"
     corrupted["engine"]["facts"][PROOF + "synthetic-postopening-100"]["party_id"] = "other"
     assert automatic_source(corrupted, recorded) == (None, None)
+
+
+@pytest.mark.parametrize("party", ["imile", "smsa"])
+def test_observed_courier_fee_native_ledger_and_demand_read_preserve_saved_date(party):
+    from operational_balance_store import STATES, read
+    from test_operational_balance_workspace import BASE, run
+    from test_operational_workspace_demand_reads import project
+
+    async def scenario(db, client):
+        state = reconcile(saved(), {"orders": [new_order(party=party)]}, OBSERVED)
+        await db[STATES].update_one({"_id": "owner"}, {"$set": {
+            "started_at": START, "engine": state["engine"]}})
+        await db.mz2_shipping_setup_v2.insert_one({"user_id": "owner", "couriers": [
+            {"courier_key": party, "name": party, "confirmed_by": "owner",
+             "confirmed_at": START}]})
+        before = await read(db, "owner")
+        assert "shipping:synthetic-postopening-100" not in before["engine"]["facts"]
+        path = "/ledger/courier/" + party
+        response = await client.get(BASE + path)
+        assert response.status_code == 200, response.text
+        native = response.json()
+        assert native["balance_status"] == "available"
+        assert len(native["items"]) == 1
+        row = native["items"][0]
+        assert (row["amount"], row["side"], row["business_date"], row["recorded_at"]) == (
+            "17.25", "for_party", "2026-11-26", OBSERVED)
+        assert (row["automatic_history"], row["automatic_group"], row["order_number"]) == (
+            "delivery", "shipping:synthetic-postopening-100", "SYNTH-NOV-100")
+        assert row["balance_after"] == "17.25"
+        _, demanded = await project(db, "operational_ledger", path, target=("courier", party))
+        assert demanded["rows"] == native["items"]
+        assert demanded["header"]["courier_summary"]["shipping_confirmed"] == "17.25"
+        fast = await client.get(BASE + path, params={"page_only": True, "courier_history": True})
+        assert fast.status_code == 200, fast.text
+        assert [(r["id"], r["business_date"], r["balance_after"]) for r in fast.json()["items"]] == [
+            (row["id"], "2026-11-26", "17.25")]
+        _, period = await project(db, "operational_statement", "/statements/courier/" + party,
+            target=("courier", party), filters={"date_from": "2026-11-26", "date_to": "2026-11-26"})
+        assert period["header"]["opening_balance"] == "0.00"
+        assert period["header"]["closing_balance"] == "17.25"
+        assert period["rows"][0]["recorded_at"] == OBSERVED
+        assert await read(db, "owner") == before
+
+    run(scenario)
