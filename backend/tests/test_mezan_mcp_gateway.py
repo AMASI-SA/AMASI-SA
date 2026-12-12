@@ -315,6 +315,7 @@ async def test_compare_salla_header_does_not_invent_missing_item_or_payment_evid
         "matches": None, "mismatches": [],
         "observation": "items_not_provided_by_salla_order_detail",
     }
+    assert result["salla"]["items"] is None
     assert result["salla"]["paid_amount"] == 120
     assert result["salla"]["remaining_amount"] is None
     assert result["payment"]["matches"] is True
