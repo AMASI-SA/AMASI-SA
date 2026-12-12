@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "published_original_guard_verification_running",
+  "stage": "published_guard_verification_running_activation_prepared",
   "production_changed": true,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -88,7 +88,14 @@
       }
     ],
     "exact_B_CI_summary": "11 applicable workflows passed. Two older same-head Snap runs were superseded; conditional TikTok Creator workflow skipped as not applicable.",
-    "exact_B_source_contract": "Original load_release_intent and verify_release_intent_git passed; A-to-B changes only release/release-intent-v5.json."
+    "exact_B_source_contract": "Original load_release_intent and verify_release_intent_git passed; A-to-B changes only release/release-intent-v5.json.",
+    "existing_mezan_connection_after_publish": "mezan_health returned ok=true, environment=production at 2026-12-12T16:10:06.761780+00:00",
+    "original_guard_probe_workload": {
+      "public_files": 384,
+      "requests_per_probe": 776,
+      "probes_required": 3,
+      "status": "running"
+    }
   },
   "activation_pending": [
     "Publish the already merged exact v5 release and verify three probes",
@@ -165,14 +172,34 @@
       "platform_version": "525c5fd",
       "newer_than_previous": true
     },
-    "production_verification": "original guard verify running in owned Terminal 7; do not duplicate or clear lease"
+    "production_verification": "original guard verify running in owned Terminal 7; do not duplicate or clear lease",
+    "original_verifier_process": {
+      "pid": 43085,
+      "terminal": 7,
+      "progress_observed": true,
+      "progress_evidence": "read-only /proc I/O counters advanced; no duplicate verifier started",
+      "result_receipt": "/tmp/mezan-mcp2350-production-verify.json"
+    }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 15:56:27 UTC",
+  "record_updated_at_utc": "2026-12-12 16:27:45 UTC",
   "git_production_branch_changed": true,
   "activation_ownership": {
     "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
     "server_runtime_configuration": "Root remains responsible",
     "chatgpt_connection_refresh": "Pending runtime activation"
+  },
+  "activation_preparation": {
+    "existing_finance_and_google_owner_bindings_agree": true,
+    "actual_owner_values_not_recorded": true,
+    "preview_keys_registered": false,
+    "live_configuration_changed": false,
+    "planned_preview_keys": [
+      "MEZAN_MCP_PRODUCTS_READ_ENABLED=false",
+      "MEZAN_MCP_PRODUCTS_WRITE_ENABLED=false",
+      "MEZAN_MCP_PRODUCTS_OWNER_BINDING={}"
+    ],
+    "guarded_registration": "Root prepared a standard-library-only script requiring original verification verified=true/checks=3/exact A+M, inactive guard, exact shared HEAD, clean tracked files and ignored regular backend/.env. It appends only three absent preview-default keys, preserves all original bytes/mode/owner, creates a mode-0600 backup and a sanitized receipt. A bounded waiting runner in owned Terminal 8 may invoke it once after the original verification receipt is ready; never duplicate registration without inspecting the receipt.",
+    "registration_receipt": "/tmp/mezan-mcp2350-env-registration.json"
   }
 }
