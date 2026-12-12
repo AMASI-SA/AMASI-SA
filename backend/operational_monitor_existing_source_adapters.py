@@ -63,12 +63,19 @@ def supplier_invoice_findings(comparison, *, owner_id, source_complete):
             if Decimal(difference) == 0:
                 uncertain = True
                 continue
+            opening_verified = comparison.get("opening_coverage_verified") is True
             findings.append({
                 "source_type": "approved_supplier_invoice", "source_id": invoice_id,
                 "reference": str(row.get("invoice_number") or invoice_id),
-                "status": "not_posted" if reason == "missing_invoice" else "partial_posting",
-                "reason_code": "supplier_invoice_effect_missing",
-                "reason_label": "فاتورة مورد معتمدة لم يكتمل إثبات قيدها",
+                # A proposed missing amount is not an actual missing payable
+                # until pre-opening coverage and source effects are certified.
+                "status": (
+                    "not_posted" if reason == "missing_invoice" else "partial_posting"
+                ) if opening_verified else "needs_review",
+                "reason_code": "supplier_invoice_effect_missing" if opening_verified
+                               else "supplier_invoice_opening_coverage_review",
+                "reason_label": "فاتورة مورد معتمدة لم يكتمل إثبات قيدها" if opening_verified
+                                else "راجع تغطية الرصيد الافتتاحي قبل اعتبار الفاتورة غير مسجلة",
                 "amount": difference, "currency": "SAR",
                 "business_date": str(row.get("approved_at") or "")[:10],
                 "expected_effect": "supplier_invoice_payable",
@@ -132,6 +139,12 @@ def driver_receipt_findings(reviews, *, owner_id, source_complete,
         if status == "approved":
             if not effects_complete:
                 uncertain = True
+                findings.append({
+                    "source_type": "driver_payment_review", "source_id": rid,
+                    "reference": str(order), "status": "source_unavailable",
+                    "reason_code": "driver_committed_effect_coverage_unverified",
+                    "reason_label": "تم اعتماد الإيصال ولكن مطابقة الأثر المالي لم تكتمل",
+                })
                 continue
             if rid in effect_ids:
                 continue
