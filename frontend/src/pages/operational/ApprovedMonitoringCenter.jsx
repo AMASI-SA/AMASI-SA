@@ -1,30 +1,57 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Heading, Icon } from './ApprovedFinanceUI';
 import { operationalMonitoringApi as api } from './operationalMonitoringApi';
 import './approvedMonitoring.css';
 
-// Category list is UI metadata, not proof that any source has been scanned.
-export const MONITOR_SECTIONS = [
-  ['orders', 'الطلبات', 'shopping-bag', 'طلبات تستحق قيدًا ولم يصل قيدها.'],
-  ['suppliers', 'فواتير الموردين', 'file-text', 'الفواتير المعتمدة التي لم تُسجل.'],
-  ['shipping', 'شركات الشحن', 'truck', 'الأجور والمستحقات والتسويات غير المسجلة.'],
-  ['drivers', 'الموصلون', 'users', 'عهد التحصيل وأجور الموصلين.'],
-  ['pos_receipts', 'إيصالات الشبكة', 'credit-card', 'إيصالات تنتظر الاعتماد أو الترحيل.'],
-  ['cash_receipts', 'إيصالات النقد', 'banknote', 'تحصيلات نقدية لم يُستكمل مسارها.'],
-  ['providers', 'منصات الدفع', 'wallet', 'المدفوعات والتسويات غير المسجلة.'],
-  ['commissions', 'العمولات', 'coins', 'العمولات المستحقة غير المثبتة.'],
-  ['expenses', 'المصروفات', 'receipt-text', 'مصاريف مؤكدة لم تُسجل.'],
-  ['advertising', 'الإعلانات', 'megaphone', 'الإنفاق والرسوم المستحقة غير المسجلة.'],
-  ['returns', 'المرتجعات', 'arrow-left-right', 'استردادات وتسويات مستحقة لم تُثبت.'],
-  ['other', 'قيود أخرى', 'layers', 'باقي العمليات المستحقة للتسجيل.'],
+// Presentation taxonomy only. No category triggers a live scan on page load.
+export const MONITOR_GROUPS = [
+  { id: 'sales', title: 'الطلبات والاسترجاعات', items: [
+    ['orders', 'قيود الطلبات', 'shopping-bag', 'الطلبات المؤهلة التي لم تُسجل قيودها.'],
+    ['order_payments', 'تحصيلات الطلبات', 'credit-card', 'دفعات الطلبات الجزئية أو الإضافية غير المسجلة.'],
+    ['returns', 'المرتجعات الكلية والجزئية', 'arrow-left-right', 'مبالغ الاسترجاع والتعويض التي لم يكتمل إثباتها.'],
+    ['refund_sources', 'استرجاعات دون حساب صرف', 'wallet', 'استرجاع تم رصده لكن لم يُحدد البنك أو المنصة التي أعادت المبلغ.'],
+    ['return_shipping', 'شحن المرتجعات', 'truck', 'رسوم شحن وإعادة منتجات مستحقة ولم تُثبت.'],
+  ]},
+  { id: 'suppliers', title: 'الموردون والمخزون', items: [
+    ['suppliers', 'فواتير الموردين', 'file-text', 'فواتير معتمدة لم يُسجل قيدها.'],
+    ['supplier_payments', 'سداد الموردين', 'hand-coins', 'سداد معتمد لم يُقفل مستحق المورد.'],
+    ['inventory', 'المخزون والتكلفة', 'package-check', 'حركات الاستلام وتكلفة المبيعات التي تستوجب قيدًا.'],
+  ]},
+  { id: 'shipping', title: 'شركات الشحن والموصلون', items: [
+    ['shipping', 'قيود شركات الشحن', 'truck', 'أجرة الشحن والتحصيل والتسويات غير المسجلة.'],
+    ['drivers', 'قيود الموصلين', 'users', 'العهد والتحصيلات ومستحقات التوصيل غير المسجلة.'],
+    ['driver_receipts', 'إيصالات الموصلين غير المعتمدة', 'receipt-text', 'إيصالات شبكة أو كاش بانتظار اعتماد المسؤول.'],
+  ]},
+  { id: 'payments', title: 'التحصيلات والمنصات والتسويات', items: [
+    ['pos_receipts', 'إيصالات الشبكة', 'credit-card', 'الإيصالات التي تحتاج اعتمادًا أو إثبات وصول البنك.'],
+    ['cash_receipts', 'إيصالات النقد', 'banknote', 'المبالغ المقبوضة دون استكمال تسجيلها.'],
+    ['providers', 'منصات الدفع', 'wallet', 'مدفوعات المنصات واسترداداتها غير المسجلة.'],
+    ['gateway_fees', 'رسوم بوابات الدفع', 'coins', 'العمولات الفعلية والرسوم المحسومة ولم تُثبت.'],
+    ['settlements', 'التسويات والكشوف', 'list-checks', 'كشف معتمد لم تُطابق أو تُرحّل حركاته المستحقة.'],
+    ['bank_transfers', 'التحويلات البنكية', 'landmark', 'حوالات مثبتة لم تسجل آثارها على الحساب الصحيح.'],
+  ]},
+  { id: 'obligations', title: 'الالتزامات والمصروفات', items: [
+    ['commissions', 'العمولات', 'coins', 'عمولات بيع وشحن وموصلين مستحقة لم تُثبت.'],
+    ['expenses', 'المصروفات', 'receipt-text', 'صرفيات ومصاريف معتمدة دون قيودها.'],
+    ['advertising', 'الإعلانات', 'megaphone', 'صرف إعلاني وتمويل حسابات لم يُثبت محاسبيًا.'],
+    ['payroll', 'الرواتب', 'users', 'استحقاقات الرواتب والمكافآت غير المسجلة.'],
+    ['custody', 'العهد والسلف', 'hand-coins', 'عهد ومصروفات عهد وسلف غير مثبتة.'],
+  ]},
+  { id: 'control', title: 'الضرائب والفروقات والقيود الأخرى', items: [
+    ['taxes', 'الضرائب', 'file-text', 'ضريبة مستحقة أو تسوية ضريبية غير مسجلة.'],
+    ['fx', 'فروقات العملات', 'coins', 'فروق صرف مثبتة تستوجب قيدًا ولم تسجل.'],
+    ['other', 'قيود وتسويات أخرى', 'layers', 'باقي القيود المستحقة التي لا تنتمي للأقسام السابقة.'],
+  ]},
 ];
+export const MONITOR_SECTIONS = MONITOR_GROUPS.flatMap(group => group.items);
 const SECTIONS_BY_ID = Object.fromEntries(MONITOR_SECTIONS.map(s => [s[0], s]));
 const stateLabel = {
   not_posted: 'لم يسجل قيد', posting_failed: 'فشل الترحيل',
   partial_posting: 'ترحيل جزئي', awaiting_approval: 'بانتظار الاعتماد',
   source_unavailable: 'مصدر غير متاح', needs_review: 'تحتاج مراجعة',
-  unmatched_receipt: 'إيصال غير مطابق',
+  unmatched_receipt: 'إيصال غير مطابق', awaiting_account_source: 'حدد حساب الصرف',
+  awaiting_execution: 'بانتظار التنفيذ', pending_settlement: 'بانتظار التسوية',
 };
 const coverageLabel = {
   complete: 'مُطابَق بالمصدر', partial: 'فحص جزئي',
@@ -89,11 +116,25 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
         </p>}
         {rows.length > 0 && <div className="monitor-table-wrap">
           <table className="monitor-table"><thead><tr>
-            <th>المرجع</th><th>العملية</th><th>المشكلة</th><th>الحالة</th><th>أثر القيد</th>
+            <th>المرجع</th><th>العملية</th><th>المبلغ</th>
+            {['returns','refund_sources'].includes(selected[0]) && <th>نوع الاسترجاع</th>}
+            {['returns','refund_sources'].includes(selected[0]) && <th>الحساب الذي صُرف منه</th>}
+            <th>المشكلة</th><th>الحالة</th><th>أثر القيد</th>
           </tr></thead><tbody>{rows.map((item, index) =>
-            <tr key={(item.source_id || 'row') + ':' + index}>
-              <td><bdi>{item.reference || item.source_id}</bdi></td>
+            <tr key={(item.case_id || item.source_id || 'row') + ':' + index}>
+              <td><bdi>{item.reference || item.source_id}</bdi>
+                {item.refund_reference && <small>مرجع الاسترجاع: <bdi>{item.refund_reference}</bdi></small>}</td>
               <td>{item.source_type || 'عملية مالية'}</td>
+              <td><bdi>{item.amount == null ? '—' : item.amount + ' ' + (item.currency === 'SAR' ? 'ر.س' : item.currency || '')}</bdi></td>
+              {['returns','refund_sources'].includes(selected[0]) && <td>{
+                item.refund_scope === 'partial' ? 'جزئي' : item.refund_scope === 'full' ? 'كامل' : 'غير مثبت'
+              }</td>}
+              {['returns','refund_sources'].includes(selected[0]) && <td>{
+                item.refund_source_label ||
+                (item.refund_source_type && item.refund_source_id
+                  ? item.refund_source_type === 'bank' ? 'بنك مسجل' : 'منصة مسجلة'
+                  : 'لم يُحدد بعد')
+              }</td>}
               <td>{item.reason_label || item.reason_code || 'لم يُحدد السبب'}</td>
               <td>{stateLabel[item.status] || 'غير معروف'}</td>
               <td>{item.recorded_effect_id
@@ -101,6 +142,11 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
                 : item.expected_effect || 'لم يُثبت الأثر'}</td>
             </tr>)}</tbody></table>
         </div>}
+        {['returns', 'refund_sources'].includes(selected[0]) && <p className="monitor-refund-advice">
+          تحديد مصدر الصرف يحتاج مستندًا فعليًا من البنك أو منصة الدفع، وليس طريقة الدفع الأصلية للطلب.
+          <Link to="/operational-balances?view=refund">افتح مسار تسجيل الاسترجاع الموجود في ميزان</Link>
+          ؛ عرض المراقبة لا يُنشئ قيدًا.
+        </p>}
         {rows.length > 0 && <div className="monitor-pagination">
           <button type="button" disabled={offset === 0} onClick={() => onPage(Math.max(0, offset - 25))}>السابق</button>
           <span>من {offset + 1} إلى {offset + rows.length}</span>
@@ -168,9 +214,13 @@ export default function ApprovedMonitoringCenter() {
       <button type="button" onClick={() => select(null)}>جميع أقسام المراقبة</button>
       <Icon name="chevron-left"/><strong>{selected[1]}</strong>
     </div>}
-    {!selected ? <div className="monitor-grid" data-testid="monitor-sections">
-      {MONITOR_SECTIONS.map(entry => <SectionCard key={entry[0]} entry={entry}
-        meta={byId[entry[0]]} onOpen={select}/>)}
+    {!selected ? <div className="monitor-groups" data-testid="monitor-sections">
+      {MONITOR_GROUPS.map(group => <section key={group.id} aria-label={group.title}>
+        <h2 className="monitor-group-title">{group.title}</h2>
+        <div className="monitor-grid">{group.items.map(entry =>
+          <SectionCard key={entry[0]} entry={entry}
+            meta={byId[entry[0]]} onOpen={select}/>)}</div>
+      </section>)}
     </div> : <Results selected={selected} data={result.data} error={result.error}
       loading={result.loading} onRetry={() => setReload(n => n + 1)}
       offset={offset} onPage={setOffset}/>}
