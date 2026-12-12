@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "runtime_products_active_final_guard_verification_running",
+  "stage": "server_release_accepted_existing_connection_oauth_refresh_pending",
   "production_changed": true,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -28,7 +28,7 @@
     "deployment_verifier_help": "passed",
     "warning": "One existing pytest/anyio deprecation warning",
     "live_provider_mutations": "none",
-    "intended_chatgpt_host_new_tools": "not_activated",
+    "intended_chatgpt_host_new_tools": "pending existing connection catalogue refresh; all ten tools publicly verified on production",
     "github_product_job": "272 passed; source job 150682159924",
     "exact_B_CI": [
       {
@@ -94,7 +94,7 @@
       "public_files": 384,
       "requests_per_probe": 776,
       "probes_required": 3,
-      "status": "running"
+      "status": "completed successfully; three activation probes passed"
     },
     "public_product_contract": {
       "proof_scope": "public_only",
@@ -113,15 +113,14 @@
       "product_write_grant_verified": false,
       "provider_write_readiness_verified": false,
       "write_execution_tested": false
-    }
+    },
+    "authenticated_owner_acceptance": "pending renewed product OAuth grant and authenticated reads"
   },
   "activation_pending": [
-    "Publish the already merged exact v5 release and verify three probes",
-    "Register and grant mezan:products:read and mezan:products:write on the existing OAuth resource/connection",
-    "Enable reviewed product actor binding and runtime flags without broadening unrelated permissions",
-    "Verify Salla products/category/special-offer scopes",
-    "Refresh existing ChatGPT app tools and run the read-only deployment verifier",
-    "Perform only a specifically requested real product change for live acceptance"
+    "Refresh the existing Mezan ChatGPT connection metadata and renew OAuth consent for mezan:products:read and mezan:products:write",
+    "If the requested scopes are absent or disallowed in Auth0, the user must register/allow them on the existing API and existing client; scope definitions have not been inspected",
+    "Verify effective owner binding and authenticated product/Salla reads, including the actual provider grant",
+    "Perform only a specifically requested real product change with provider readback for live write acceptance"
   ],
   "limits": [
     "Existing inventory policy preserved; stock receipts/accounting costs excluded",
@@ -130,7 +129,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Let original activation verify in Terminal 8 finish; read /tmp/mezan-mcp2350-activation-verify.json and verify inactive guard. No further code/config publication needed if it passes. User must finish Auth0 scopes and refresh/renew the same ChatGPT connection. Root may then verify effective owner binding, recorded product write grant and supported Salla reads; no arbitrary product write test. Preserve failed initial generic root probe as historical only: strict public metadata gate now passes.",
+  "next_safe_action": "No further merge, source/config mutation or publication is required for this accepted server release. Refresh and renew the existing ChatGPT Mezan connection, without creating a duplicate app; inspect/adjust the existing Auth0 scope definitions or client grants only if needed. Verify effective owner binding, authenticated product reads and actual Salla scope availability after renewed consent. Never manufacture credentials or perform an arbitrary live product mutation.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -214,7 +213,7 @@
       "status": "completed successfully; lease closed"
     },
     "activation_lease": {
-      "active": true,
+      "active": false,
       "actor": "codex-mcp-products-20261212-activation",
       "prepared_at": "2026-12-12T16:31:49.488714+00:00",
       "source_git_sha": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
@@ -233,16 +232,49 @@
         "timezone": "Asia/Riyadh",
         "newer_than_first_publication": true
       },
-      "final_guard_verification": "Original verify running exactly once in owned Terminal 8; do not repeat or clear lease"
+      "final_guard_verification": "Completed successfully once in Terminal 8; exit 0, verified true, three probes, exact A/M/runtime and newer boot. Original final status active:false."
+    },
+    "activation_verification": {
+      "verified": true,
+      "checks": 3,
+      "source_git_sha": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+      "deployment_git_sha": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+      "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
+      "boot_started_at": "2026-12-12T16:49:01.683626+00:00",
+      "boot_started_at_observations": [
+        "2026-12-12T16:49:01.683626+00:00"
+      ],
+      "guard_active_after": false,
+      "original_guard_used": true,
+      "exit_code": 0,
+      "receipt": "/tmp/mezan-mcp2350-activation-verify.json"
+    },
+    "final_server_acceptance": {
+      "server_release_acceptance": true,
+      "source_git_sha": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+      "deployment_git_sha": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+      "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
+      "production_checks": 3,
+      "boot_started_at_observations": [
+        "2026-12-12T16:49:01.683626+00:00"
+      ],
+      "guard_active": false,
+      "product_runtime_active": true,
+      "public_product_tool_count": 10,
+      "public_contract_verified": true,
+      "authenticated_owner_acceptance_pending": true,
+      "write_execution_tested": false,
+      "receipt": "/tmp/mezan-mcp2350-final-acceptance.json",
+      "observed_at_utc": "2026-12-12 17:11:37 UTC"
     }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 16:53:03 UTC",
+  "record_updated_at_utc": "2026-12-12 17:11:37 UTC",
   "git_production_branch_changed": true,
   "activation_ownership": {
     "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
     "server_runtime_configuration": "Root remains responsible",
-    "chatgpt_connection_refresh": "Pending runtime activation"
+    "chatgpt_connection_refresh": "User action pending; server runtime active and accepted"
   },
   "activation_preparation": {
     "existing_finance_and_google_owner_bindings_agree": true,
@@ -296,7 +328,14 @@
       "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
       "newer_than_both_first_publication_boots": true
     },
-    "host_tool_catalog": "Current ChatGPT tool registry still exposes no product tools; server public catalogue contains all ten."
+    "host_tool_catalog": "Current ChatGPT tool registry still exposes no product tools; server public catalogue contains all ten.",
+    "host_connection_grants_latest": {
+      "observed_at_utc": "2026-12-12 17:03:00 UTC",
+      "product_read_recorded": false,
+      "product_write_recorded": false,
+      "app_consent_behavior": "Allow all actions; preserved",
+      "auth0_scope_definitions_verified": false
+    }
   },
   "browser_monitoring": "Root resumed; delegated agent's browser surface could not access existing tab; no remote UI action was taken by that agent."
 }
