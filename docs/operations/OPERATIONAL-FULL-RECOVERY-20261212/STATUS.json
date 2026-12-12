@@ -1,8 +1,8 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "FINAL_SOURCE_CANDIDATE_593_INTEGRATED_GREEN_EXACT_HEAD_RELEASE_AND_LIVE_RECOVERY_PENDING",
+  "state": "LIVE_RECOVERY_ACTIVE_SOURCE_APPROVALS_VERIFIED_RECALCULATION_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-full-recovery-20261212",
+  "branch": "codex/operational-full-recovery-handoff-20261213",
   "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
   "original_base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
   "integration": {
@@ -16,7 +16,7 @@
     "post_base_validation": "Fresh 22-file combined source plus inherited ERP/MCP overlap verification:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s at f106577ac707d4081fc9a3a0af231c5016ed06ce. This final checkpoint changes only this status document; runtime and tests are unchanged."
   },
   "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
-  "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361 (Draft); Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
+  "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361; Issue1006 is full. This separate nondeployment evidence branch records post-freeze acceptance; exact checkpoint SHA belongs in its canonical PR comment.",
   "authorization": "Owner explicitly requested completing all remaining cases after the shipping/currency release. Existing task push, Draft PR/CI, normal merge and browser publication authorization persists. This authorizes evidence-backed recovery, not fabrication of bank income, refunds, dates, identities or FX.",
   "contract": {
     "outcome": "Complete supported outstanding order principal, actual statement commissions and historical obligations across suppliers, drivers, couriers and employees, with explicit source-backed treatment of every residual case.",
@@ -60,15 +60,83 @@
     "native_evidence_gate": "A sampled remaining payment review was read directly from its order page. Its payment card explicitly says the paid amount is not substantiated from Salla, while another safe order summary reports a paid total. Do not promote that secondary summary or the payment-method label into canonical paid-page evidence. Private case details remain owner-local. No native source refresh or financial approval triggered.",
     "integrated_before_new_base": "At018ce8490ec11ff791a4855c8d94b7eff2a18f90:554 passed, zero failures/errors/skips, exit0 in205.00s;20 files covering exact fees, native/indexed journal preservation, source/Mongo replay, statements/account history, courier bank receipts, recovery proof, native archives and MCP finance/snapshot reads. Two existing Pydantic warnings. JUnit SHA2564d9a5c308416ad454c2d46070b3492ee851d41879aab024c277432618d8bc7b8. Fresh combined validation after the ERP base update is still required.",
     "native_payment_cards": "All previously identified unsubstantiated-share cases were individually read from the actual native order-page payment cards, which consistently report no substantiated Salla paid amount. Exact case list and the secondary-summary discrepancy are saved only in owner-local mezan-full-recovery-private-audit-2026-12-12.json. This is not evidence of nonpayment or permission to invent payment; use the authorized native source-recovery path after verified publication where available.",
-    "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero.",
+    "known_connector_limit": "Historical pre-publication limitation only: deployed selected native manifest/record reads now succeed with explicit scope. Complete-state/ready-balance builds retain the original complete-state capacity contract.",
     "post_base_initial": "Combined post-ERP validation initially returned592 passes and one frozen provenance checksum failure. Independently compared all21 provenance/producer paths with git blobs: every difference was Windows checkout CRLF only; canonical Git SHA256 matches the immutable expected value. No source/provenance/test change was made to accept the mismatch.",
     "post_base_final": "Re-ran all22 combined acceptance files using exact canonical Git bytes for the21 provenance paths:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s. Two pre-existing Pydantic deprecation warnings. Restored the original equivalent Windows checkout afterward and verified git status clean. Owner-local report full-recovery-integrated-erp-f106577a-canonical.xml SHA25678cd7403fd2161681fdea15d32f563bc23628f7348fe0bb883c3c6171c270046.",
-    "final_review": "Reviewed the entire runtime diff, selected native decoder, read budgets/deadline/authorization/revision fences and exact fee correspondence consumption. git diff --check exit0. Reviewed source-base classification accepts04eae6f1f62868470eb9c8de1c70a93c67322d79. No post-base intent-file transition and no frontend source edits."
+    "final_review": "Reviewed the entire runtime diff, selected native decoder, read budgets/deadline/authorization/revision fences and exact fee correspondence consumption. git diff --check exit0. Reviewed source-base classification accepts04eae6f1f62868470eb9c8de1c70a93c67322d79. No post-base intent-file transition and no frontend source edits.",
+    "prepublication_notes_scope": "The earlier verification entries are historical pre-publication checks. Post-release live actions and their current limits are in post_release_acceptance."
   },
-  "production_changed_by_this_followup": false,
-  "manual_financial_writes": false,
-  "lease_created": false,
-  "local_fixture": "Official Mongo8.0.12 restarted only after a loopback port-availability check. Owned PID38348, port27305, replicaSet operationalprojection. Ownership: owner-local isolated-mongo-8.0.12/full-recovery-ownership.json. Preserve prior stopped ownership record and retained data. Stop only this verified owned process at task end.",
+  "production_changed_by_this_followup": true,
+  "manual_financial_writes": true,
+  "lease_created": true,
+  "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Complete exact final-source CI and inspect its governed candidate artifact, then freeze a new intent-only B. Require all exact-B checks and clean-clone rehearsals before the already-authorized browser merge/publication. Fresh shared guard status must return active:false before any /app change; another chat may be verifying a newer release. Only after newer native success and all three official v5 verification rounds perform evidence-backed residual/history recovery. Preserve prior frozen releases, automatic scheduling, unrelated work and leases; keep live financial records private."
+  "next": "Read the current native Tools calculation status/recovery report without launching overlapping work. Require a committed source as_of after the approved sources, download its complete native proof and compare the complete original movement registry and native principal/fee rows. Re-read original uploaded file matches and actual courier/employee/supplier effects; finish every source-supported case and document exact external evidence blockers privately. Before any additional manual financial write, inspect the current release owner's full official verification proof if the runtime changed. Keep the existing automatic schedule enabled, preserve all foreign leases/workspaces and frozen source pairs, and never redeploy this evidence branch. Update this task status and canonical PR2361 comment after the next verified milestone.",
+  "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
+  "frozen_release_branch": "codex/operational-full-recovery-20261212",
+  "handoff_branch_is_evidence_only": true,
+  "release": {
+    "pr": 2361,
+    "state": "MERGED_PUBLISHED_OFFICIAL_THREE_PROBE_VERIFIED_LEASE_CLOSED",
+    "source_A": "900d23fbd909a2d24c0459b4df6364912e0c2e1a",
+    "intent_B": "6b1124e41421bf0d33ca95e0158613c7b6ddca14",
+    "merge_M": "cda728b43d2964af37e9261a1c58b65cf68788ba",
+    "source_base_J": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
+    "release_id": "rg5-33b4ff5ae046c372606ddc34fc4594916880b09032dab599c602d5be6d8534ff",
+    "frontend_artifact_tree_sha256": "5036cff073fc65b8d672743ee2373830c1826463f761a2f219649d262074c7fc",
+    "native_new_success_riyadh": "2026-12-13T00:43:00+03:00",
+    "native_version": "396e490",
+    "official_verify_exit": 0,
+    "official_verify_checks": 3,
+    "frontend_requests_per_round": 776,
+    "official_report_sha256": "74e50306d79eca6e5b4e105ff65f2c4bcfeeecac170ddfc287418911f291fda6",
+    "accepted_boot_observations": [
+      "2026-12-12T21:42:18.097053+00:00",
+      "2026-12-12T21:42:51.811617+00:00"
+    ],
+    "post_verify_status_exit": 0,
+    "owned_lease_active": false,
+    "canonical_proof": "https://github.com/AMASI-SA/AMASI-SA/pull/2361#issuecomment-7660789852",
+    "preservation": "Normal merge tree exactly equals frozen B; A ancestor; only intent differs after A. All applicable exact-B gates and both real-host adapter rehearsals passed. Shared clean-source fast-forward and actual adapter preserved unrelated platform files and foreign unsaved work. Completed A/B/M remain immutable; do not redeploy them."
+  },
+  "post_release_acceptance": {
+    "state": "ACTIVE_NOT_ALL_FINANCIAL_EVIDENCE_COMPLETE",
+    "original_native_fee_only_case": "Fresh native original-file reconciliation changed the previously rejected foreign-currency fee-only case to matched, explicitly confirming one separate actual SAR commission and preserving the original booked customer payment. Exact private source row and values remain owner-local.",
+    "native_selected_reader": "Production native header/selected-root manifest and evidence pages work with unchanged budgets and explicit verification scope. The old whole-state and ready-balance capacity contract remains unchanged; do not describe selected pages as a full financial aggregate.",
+    "files": "All available original upload history rows were read, and every currently supported platform file received a fresh native matching review. Unsupported source formats remain review-only; no guessed fee/principal was posted.",
+    "owner_source_approval": "Every observed pending owner approval of the bound original uploaded sources was submitted once through the native interface and verified from a success receipt or a fresh native source read after an unknown UI response. The appended projected native audit was independently read with the revision fence. No repeated mutation after an unknown outcome.",
+    "source_approval_scope": "These are native owner source-authority approvals, not bank transfers, refunds, historical opening-balance confirmations or direct manual principal/fee postings.",
+    "family_evidence": "Full owner-local projected movement and salary-day registries were retained. Native courier, all listed driver accounts and employee/supplier samples show operational entries after the originally reported cutoff. Actual scope, source timestamp, visible date range and entry type remain explicit in private evidence; no roster eligibility or original date was invented.",
+    "recalculation": "A native manual refresh was interrupted before confirmed save. The existing opt-in background calculation was observed starting after all source approvals; its committed result and original-file fee effects remain to be verified. No automation settings or interval were changed.",
+    "remaining": "Preserve unsubstantiated order-page payment evidence, unmatched bank receipts, refund execution, opening reconciliation, unknown original shipping dates and unsupported formats as explicit evidence cases. Continue supported recovery; never turn these into fabricated money.",
+    "private_evidence_directory": "Owner host Downloads; these files must not be committed or uploaded to GitHub.",
+    "private_evidence_files": [
+      "mezan-live-recovery-2026-12-13-r17777.json",
+      "mezan-source-approval-audit-r17788-2026-12-13.json",
+      "mezan-recovery-proof-2026-12-12-r17777.json",
+      "mezan-movement-baseline-r17776-2026-12-13.json",
+      "mezan-salary-baseline-r17776-2026-12-13.json",
+      "mezan-salary-day-audit-r17776-2026-12-13.json",
+      "mezan-salla-direct-payment-audit-2026-12-13.json",
+      "mezan-courier-bank-matching-audit-2026-12-13.json"
+    ],
+    "owner_financial_data_published": false
+  },
+  "subsequent_releases": {
+    "retained_recovery_merge": true,
+    "erp_pr": 2363,
+    "erp_source": "c8f58936371711729a52e557d6c26b82766233a0",
+    "erp_merge": "b2e8017373fb5bda2ebd456ff22abbdb060ffb13",
+    "erp_release_id": "rg5-24330cb9c3c8bca2acf3adf6c166d214cb1d6041195900a8374e8d17f3b76bec",
+    "erp_gate_evidence": "New native deployment success and exact live release identity observed. Independently read the release owner's actual official verify command sequence and completion report: all three checks passed and its lease closed, before the native owner source approvals.",
+    "latest_observed_pr": 2369,
+    "latest_observed_source": "de66749a92f9684ea82a25eb139874de3e4cde62",
+    "latest_observed_merge": "886d6801a46d50acf30ac20c5545a5079548b2b2",
+    "latest_observed_release_id": "rg5-953ea4a7566b2f04db0e1c58e2a104464eac35e8a4d7939eb1220e986af875fa",
+    "latest_gate_state": "Latest release appeared during read-only recovery observation; its full official completion proof has not yet been inspected by this task. Hold further manual financial writes until the current release owner's verification is confirmed. Preserve existing enabled automation and foreign release ownership; do not prepare another lease or replay our completed release.",
+    "scope": "Later diffs preserve this task's financial/MCP fixes; their ERP/product changes are not owned or republished by this handoff."
+  },
+  "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
+  "owned_release_lease_active": false,
+  "last_checkpoint_utc": "2026-12-12T23:14:00Z"
 }
