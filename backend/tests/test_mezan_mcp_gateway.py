@@ -275,6 +275,93 @@ def test_safe_order_understands_nested_salla_items_without_exposing_pii() -> Non
     assert "customer_mobile" not in result
 
 
+@pytest.mark.asyncio
+async def test_compare_salla_header_does_not_invent_missing_item_or_payment_evidence(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from mezan_mcp import services as mcp_services
+
+    db = FakeDatabase()
+    db.unified_orders.rows = [{
+        "user_id": "tenant-1", "order_number": "1001", "order_status": "paid",
+        "total_amount": 120, "paid_amount": 120,
+        "items": [{"sku": "SYNTHETIC-SKU", "quantity": 1}],
+    }]
+    calls = []
+
+    async def provider(_db: Any, tenant_id: str, _order: Any) -> dict[str, Any]:
+        calls.append(tenant_id)
+        return {
+            "id": 7001, "reference_id": 1001, "status": {"name": "paid"},
+            "amounts": {"total": {"amount": 120, "currency": "SAR"}},
+            # The Salla order-detail GET intentionally omits items. A partial
+            # header cannot assert that its item count is zero.
+            "payment_actions": {"remaining_action": {
+                "paid_amount": {"amount": 120, "currency": "SAR"},
+                "has_remaining_amount": False,
+            }},
+            "customer": {"name": "SYNTHETIC-PRIVATE-NAME"},
+        }
+
+    monkeypatch.setattr(mcp_services, "_read_salla_order", provider)
+    result = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
+        "tenant-1", {"order_number": "1001"}
+    )
+    assert calls == ["tenant-1"]
+    assert result["matches"] is None and result["comparison_complete"] is False
+    assert result["amount_difference"] == 0
+    assert result["status"]["matches"] is True
+    assert result["items"] == {
+        "matches": None, "mismatches": [],
+        "observation": "items_not_provided_by_salla_order_detail",
+    }
+    assert result["salla"]["paid_amount"] == 120
+    assert result["salla"]["remaining_amount"] is None
+    assert result["payment"]["matches"] is True
+    assert result["payment"]["evidence_available"] is True
+    assert "SYNTHETIC-PRIVATE-NAME" not in str(result)
+    assert db.unified_orders.writes == 0 and db.salla_integrations.writes == 0
+
+
+@pytest.mark.asyncio
+async def test_compare_keeps_zero_payment_when_observed_and_unknown_when_absent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from mezan_mcp import services as mcp_services
+
+    db = FakeDatabase()
+    db.unified_orders.rows = [{
+        "user_id": "tenant-1", "order_number": "2001", "order_status": "paid",
+        "total_amount": 90, "paid_amount": 90,
+        "items": [{"sku": "SYNTHETIC-SKU", "quantity": 2}],
+    }]
+    remote = {
+        "id": 7002, "reference_id": 2001, "status": {"name": "paid"},
+        "amounts": {"total": {"amount": 90}},
+        "items": [{"sku": "SYNTHETIC-SKU", "quantity": 2}],
+        "payment_actions": {"remaining_action": {"paid_amount": {"amount": 0}}},
+    }
+
+    async def provider(_db: Any, _tenant: str, _order: Any) -> dict[str, Any]:
+        return dict(remote)
+
+    monkeypatch.setattr(mcp_services, "_read_salla_order", provider)
+    result = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
+        "tenant-1", {"order_number": "2001"}
+    )
+    assert result["matches"] is True and result["comparison_complete"] is True
+    assert result["items"]["matches"] is True
+    assert result["payment"]["matches"] is False
+    assert result["salla"]["paid_amount"] == 0
+
+    remote.pop("payment_actions")
+    again = await MezanReadOnlyTools(db).mezan_compare_order_with_salla(
+        "tenant-1", {"order_number": "2001"}
+    )
+    assert again["payment"]["matches"] is None
+    assert again["salla"]["paid_amount"] is None
+
+
 def test_audit_log_hashes_subject_and_tenant(caplog: pytest.LogCaptureFixture) -> None:
     with caplog.at_level(logging.INFO, logger="mezan.mcp.audit"):
         audit_tool_call(
