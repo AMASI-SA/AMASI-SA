@@ -286,6 +286,7 @@ def resource_metadata_url() -> str:
 def protected_resource_metadata() -> dict[str, Any]:
     from .google_ads import GOOGLE_READ_SCOPE, GOOGLE_WRITE_SCOPE, enabled as google_ads_enabled, write_enabled
     from .finance_read import SCOPE as FINANCE_SCOPE, enabled as finance_enabled
+    from .products import READ_SCOPE as PRODUCT_READ_SCOPE, WRITE_SCOPE as PRODUCT_WRITE_SCOPE, enabled as products_enabled, write_enabled as products_write_enabled
     issuer = (os.environ.get("MEZAN_MCP_OAUTH_ISSUER") or "").strip()
     resource = _oauth_https_url("resource", resource_url())
     data: dict[str, Any] = {
@@ -305,6 +306,10 @@ def protected_resource_metadata() -> dict[str, Any]:
         data["scopes_supported"].append(GOOGLE_WRITE_SCOPE)
     if finance_enabled():
         data["scopes_supported"].append(FINANCE_SCOPE)
+    if products_enabled():
+        data["scopes_supported"].append(PRODUCT_READ_SCOPE)
+    if products_write_enabled():
+        data["scopes_supported"].append(PRODUCT_WRITE_SCOPE)
     return data
 
 
@@ -312,6 +317,7 @@ def oauth_challenge(
     *,
     error: str | None = None,
     error_description: str | None = None,
+    scopes: Iterable[str] | None = None,
 ) -> str:
     """Build one safe RFC 9728 bearer challenge for HTTP or MCP tool metadata."""
 
@@ -328,7 +334,7 @@ def oauth_challenge(
         f'resource_metadata="{quoted(resource_metadata_url())}"',
         (
             'scope="'
-            f'{quoted(os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", REQUIRED_SCOPE_DEFAULT))}'
+            f'{quoted(" ".join(scopes) if scopes is not None else os.environ.get("MEZAN_MCP_REQUIRED_SCOPE", REQUIRED_SCOPE_DEFAULT))}'
             '"'
         ),
     ]

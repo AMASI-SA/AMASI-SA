@@ -1,0 +1,91 @@
+"""Exercise the authenticated MCP request all the way through native products."""
+import httpx
+import pytest
+import pytest_asyncio
+from fastapi import FastAPI
+from jsonschema import Draft202012Validator
+
+from tests.test_mezan_mcp_products_write import h as native_h, hoodie, OWNER
+from mezan_mcp.gateway import make_mezan_mcp_router
+from mezan_mcp.google_ads import BINDINGS, binding_id
+from mezan_mcp.products import READ_SCOPE, WRITE_SCOPE
+from mezan_mcp.security import Principal
+
+
+@pytest_asyncio.fixture
+async def gateway(native_h, monkeypatch):
+    db, provider = native_h
+    issuer = "https://identity.example.test/"
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", issuer)
+    monkeypatch.setenv("MEZAN_MCP_PRODUCTS_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_PRODUCTS_WRITE_ENABLED", "true")
+    for setting in ("MEZAN_MCP_GOOGLE_ADS_READ_ENABLED", "MEZAN_MCP_GOOGLE_ADS_WRITE_ENABLED", "MEZAN_MCP_FINANCE_READ_ENABLED", "MEZAN_MCP_PRODUCTS_OWNER_BINDING"):
+        monkeypatch.delenv(setting, raising=False)
+    monkeypatch.setattr("salla_integration.service.call_salla", provider.call)
+    await db[BINDINGS].insert_one({"_id": binding_id(issuer, "subject", OWNER["id"]), "issuer": issuer,
+        "subject": "subject", "tenant_id": OWNER["id"], "actor_id": OWNER["id"], "enabled": True,
+        "products_read_enabled": True, "products_write_enabled": True})
+    async def auth(_request):
+        return Principal("subject", OWNER["id"], frozenset({"mezan:read", READ_SCOPE, WRITE_SCOPE}))
+    app = FastAPI()
+    app.include_router(make_mezan_mcp_router(db, auth_dependency=auth))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://store.example.test") as client:
+        async def rpc(method, params=None):
+            response = await client.post("/api/ai/mcp", json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}, headers={"Authorization": "Bearer test-only"})
+            return response.json()
+        async def call(name, args):
+            result = await rpc("tools/call", {"name": name, "arguments": args})
+            return result["result"]
+        yield db, provider, rpc, call
+
+
+@pytest.mark.asyncio
+async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
+    db, provider, rpc, call = gateway
+    descriptors = (await rpc("tools/list"))["result"]["tools"]
+    by_name = {t["name"]: t for t in descriptors}
+    assert len(descriptors) == 18
+    tool = by_name["mezan_product_preview"]
+    Draft202012Validator.check_schema(tool["inputSchema"])
+    Draft202012Validator(tool["inputSchema"]).validate(hoodie())
+    assert tool["annotations"]["readOnlyHint"] is False
+    assert by_name["mezan_product_execute"]["annotations"]["destructiveHint"] is True
+    prepared = await call("mezan_product_preview", hoodie())
+    assert prepared["isError"] is False, prepared
+    plan = prepared["structuredContent"]
+    assert plan["status"] == "ready" and len(plan["confirmation_digest"]) == 64
+    assert not provider.writes
+    args = {key: plan[key] for key in ("proposal_id", "confirmation_digest")}
+    execution = await call("mezan_product_execute", args)
+    assert execution["isError"] is False, execution
+    assert execution["structuredContent"]["verified"] is True, execution
+    count = len(provider.writes)
+    repeat = await call("mezan_product_execute", args)
+    assert repeat["structuredContent"]["verified"] and len(provider.writes) == count
+    live = await call("mezan_get_product", {"product_id": "700", "source": "salla"})
+    assert live["structuredContent"]["product"]["weight"] == .5
+    assert live["structuredContent"]["product"]["status"] == "hidden"
+    assert "user_id" not in str(execution["structuredContent"])
+
+
+@pytest.mark.asyncio
+async def test_binding_revocation_denies_execution_after_preview(gateway):
+    db, provider, _, call = gateway
+    prepared = (await call("mezan_product_preview", hoodie()))["structuredContent"]
+    await db[BINDINGS].update_many({}, {"$set": {"products_write_enabled": False}})
+    result = await call("mezan_product_execute", {key: prepared[key] for key in ("proposal_id", "confirmation_digest")})
+    assert result["isError"] and result["structuredContent"]["error"] == "products_mcp_write_binding_required"
+    capabilities = await call("mezan_products_capabilities", {})
+    assert capabilities["structuredContent"]["writes_available"] is False
+    assert not provider.writes
+
+
+@pytest.mark.asyncio
+async def test_typed_input_errors_do_not_create_drafts_or_leak_values(gateway):
+    db, provider, _, call = gateway
+    args = hoodie()
+    args["product"]["quantity"] = 5
+    result = await call("mezan_product_preview", args)
+    assert result["isError"] and result["structuredContent"]["error"] == "products_mcp_invalid_arguments"
+    assert await db["mezan_product_creation_drafts_v2"].count_documents({}) == 0
+    assert not provider.writes

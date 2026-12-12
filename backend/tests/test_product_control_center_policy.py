@@ -26,7 +26,8 @@ def test_content_and_seo_are_publishable_without_costs():
     })
     payload = _salla_payload(patch)
     assert payload["name"] == "سلسال بالاسم"
-    assert payload["seo_title"] == "عنوان SEO"
+    assert payload["metadata_title"] == "عنوان SEO"
+    assert payload["metadata_description"] == "وصف SEO"
     assert payload["google_product_category"] == "Apparel & Accessories > Jewelry"
     assert "base_cost" not in payload
     assert "local_category" not in payload

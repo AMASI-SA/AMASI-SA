@@ -1,0 +1,49 @@
+{
+  "task_id": "MCP-PRODUCTS-20261212",
+  "request": "Extend the existing Mezan ChatGPT app with complete supported product creation, reads, search, edits, options, media, visibility and offers.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "task_branch": "codex/mezan-mcp-products-20261212",
+  "base_branch": "hotfix/prod-snap-meta-final",
+  "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
+  "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
+  "stage": "reviewed_source_ready",
+  "production_changed": false,
+  "implemented": [
+    "Ten optional product tools on the existing MCP resource; no duplicate app",
+    "Separate product OAuth scopes and explicit live-owner binding/revocation",
+    "Tenant-scoped literal search and bounded full product/category/variant/offer reads",
+    "Strict creation/content/media/provider inputs with native workflow reuse",
+    "Weight, subtitle, SEO, GTIN, brand, sale schedule and visibility mappings",
+    "Idempotent immutable proposals with native creation revision/fingerprint CAS",
+    "Dedicated option and SKU-variant operations, documented buy-X-get-Y offers",
+    "Provider readback and affected Mezan projection with cost/stock preservation",
+    "Read-only deployment verifier and CI workflow coverage"
+  ],
+  "verification": {
+    "state": "passed",
+    "integrated_suite": "272 passed, exit 0",
+    "independent_review": "No remaining concrete blocker; original creation race rejected with zero provider writes; six deterministic race/legacy checks passed",
+    "python_compilation": "passed",
+    "git_diff_check": "passed",
+    "deployment_verifier_help": "passed",
+    "warning": "One existing pytest/anyio deprecation warning",
+    "live_provider_mutations": "none",
+    "intended_chatgpt_host_new_tools": "not_activated"
+  },
+  "activation_pending": [
+    "Reviewed v5 release build and separately authorized production publication",
+    "Register and grant mezan:products:read and mezan:products:write on the existing OAuth resource/connection",
+    "Enable reviewed product actor binding and runtime flags without broadening unrelated permissions",
+    "Verify Salla products/category/special-offer scopes",
+    "Refresh existing ChatGPT app tools and run the read-only deployment verifier",
+    "Perform only a specifically requested real product change for live acceptance"
+  ],
+  "limits": [
+    "Existing inventory policy preserved; stock receipts/accounting costs excluded",
+    "Paid physical-product options use generated variant updates; never silently switch product type",
+    "Special offers currently expose documented product buy_x_get_y percentage operations",
+    "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
+    "Provider-omitted requested fields remain unverified"
+  ],
+  "next_safe_action": "Persist this exact reviewed source tree to the remote task branch, open a reviewable PR, inspect CI, and follow AGENTS.md for separately authorized v5 publication and OAuth/tool activation."
+}

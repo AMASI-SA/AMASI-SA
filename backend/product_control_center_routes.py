@@ -5,6 +5,8 @@ rollback. Mezan cost collections are deliberately excluded from every payload.
 """
 from __future__ import annotations
 
+import math
+import re
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable
@@ -33,7 +35,7 @@ PUBLISHABLE_FIELDS = {
     "name", "description", "short_description", "price", "sale_price",
     "salla_cost_price", "status", "sku", "barcode", "categories", "brand", "seo",
     "google_category", "local_category", "images", "options",
-    "custom_fields", "variants", "slug",
+    "custom_fields", "variants", "slug", "weight", "weight_type",
 }
 
 DEFAULT_POLICY = {
@@ -60,7 +62,27 @@ def _clean_patch(payload: dict[str, Any]) -> dict[str, Any]:
             "code": "protected_mezan_cost_fields",
             "fields": sorted(attempted),
         })
-    return {key: value for key, value in payload.items() if key in PUBLISHABLE_FIELDS}
+    patch = {key: value for key, value in payload.items() if key in PUBLISHABLE_FIELDS}
+    if {"weight", "weight_type"} & patch.keys():
+        weight = patch.get("weight")
+        unit = patch.get("weight_type", "kg")
+        if (type(weight) not in (int, float) or weight <= 0 or weight > 1000000000
+                or not math.isfinite(weight) or not isinstance(unit, str) or unit not in {"kg", "g"}):
+            raise HTTPException(422, detail={"code": "invalid_product_weight"})
+        kilograms = float(weight) / (1000 if unit == "g" else 1)
+        if kilograms > 1000000:
+            raise HTTPException(422, detail={"code": "invalid_product_weight"})
+        patch.update(weight=kilograms, weight_type="kg")
+    if "barcode" in patch and patch["barcode"] not in (None, ""):
+        if not isinstance(patch["barcode"], str) or not re.fullmatch(
+            r"(?:\d{8}|\d{12}|\d{13}|\d{14})", patch["barcode"], flags=re.ASCII,
+        ):
+            raise HTTPException(422, detail={"code": "product_barcode_must_be_gtin"})
+    if patch.get("seo") is not None and not isinstance(patch["seo"], dict):
+        raise HTTPException(422, detail={"code": "invalid_product_seo"})
+    if isinstance(patch.get("seo"), dict) and patch["seo"].get("keywords"):
+        raise HTTPException(422, detail={"code": "product_seo_keywords_writer_not_supported"})
+    return patch
 
 
 def _serialize(row: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -77,12 +99,20 @@ def _serialize(row: dict[str, Any] | None) -> dict[str, Any] | None:
 def _salla_payload(patch: dict[str, Any]) -> dict[str, Any]:
     payload: dict[str, Any] = {}
     for key in (
-        "name", "description", "short_description", "price", "sale_price",
-        "status", "sku", "barcode", "categories", "brand", "images",
-        "options", "custom_fields", "variants", "slug",
+        "name", "description", "price", "sale_price",
+        "status", "sku", "categories", "images",
+        "options", "custom_fields", "variants", "slug", "weight", "weight_type",
     ):
         if key in patch:
             payload[key] = patch[key]
+    # Documented Salla product names differ from the Mezan editor aliases.
+    # https://docs.salla.dev/product/create-product.md
+    if "short_description" in patch:
+        payload["subtitle"] = patch["short_description"]
+    if "barcode" in patch:
+        payload["gtin"] = patch["barcode"]
+    if "brand" in patch:
+        payload["brand_id"] = patch["brand"]
     # `salla_cost_price` is deliberately a Product Control Center alias.
     # The canonical Mezan accounting/cost fields remain protected and are never
     # accepted from this draft path. Only the outbound Salla payload receives
@@ -92,11 +122,9 @@ def _salla_payload(patch: dict[str, Any]) -> dict[str, Any]:
     seo = patch.get("seo")
     if isinstance(seo, dict):
         if seo.get("title") is not None:
-            payload["seo_title"] = seo.get("title")
+            payload["metadata_title"] = seo.get("title")
         if seo.get("description") is not None:
-            payload["seo_description"] = seo.get("description")
-        if seo.get("keywords") is not None:
-            payload["keywords"] = seo.get("keywords")
+            payload["metadata_description"] = seo.get("description")
     if patch.get("google_category") is not None:
         payload["google_product_category"] = patch.get("google_category")
     return payload
@@ -177,6 +205,35 @@ def _before_value(product: dict[str, Any], key: str) -> Any:
     if key == "salla_cost_price":
         return product.get("cost_price_from_salla")
     return product.get(key)
+
+
+def _verify_salla_editor_fields(product: dict[str, Any], patch: dict[str, Any]) -> None:
+    """Verify newly supported editor fields before recording a publication."""
+    mismatches = []
+    if "weight" in patch:
+        actual = _money_amount(product.get("weight"))
+        unit = product.get("weight_type")
+        if unit == "g" and actual is not None:
+            actual /= 1000
+        if (not isinstance(unit, str) or unit not in {"kg", "g"} or actual is None
+                or isinstance(product.get("weight"), bool) or not math.isfinite(actual)
+                or not math.isclose(actual, patch["weight"], rel_tol=0, abs_tol=1e-9)):
+            mismatches.append("weight")
+    if "short_description" in patch:
+        promotion = product.get("promotion") if isinstance(product.get("promotion"), dict) else {}
+        actual = product.get("subtitle", promotion.get("sub_title", product.get("short_description")))
+        if _text(actual) != _text(patch["short_description"]):
+            mismatches.append("short_description")
+    if "barcode" in patch and _text(product.get("gtin")) != _text(patch["barcode"]):
+        mismatches.append("barcode")
+    metadata = product.get("metadata") if isinstance(product.get("metadata"), dict) else {}
+    seo = patch.get("seo") if isinstance(patch.get("seo"), dict) else {}
+    for key in ("title", "description"):
+        expected = seo.get(key)
+        if expected is not None and _text(metadata.get(key, product.get(f"metadata_{key}"))) != _text(expected):
+            mismatches.append(f"seo.{key}")
+    if mismatches:
+        raise HTTPException(409, detail={"code": "salla_product_field_verification_failed", "fields": mismatches})
 
 
 async def _product(db: Any, user_id: str, product_id: str, *, active_only: bool = False) -> dict[str, Any]:
@@ -397,6 +454,7 @@ def make_product_control_center_router(db: Any, current_user: Callable[..., Any]
                 if rollback_payload:
                     await call_salla(db, user_id, "PUT", f"/products/{salla_id}", json=rollback_payload)
                 raise
+            _verify_salla_editor_fields(verified_remote, patch)
         except SallaError as exc:
             raise HTTPException(status_code=exc.status_code if exc.status_code != 200 else 400, detail={"code": "salla_product_publish_failed", "message": str(exc), "needs_reauth": exc.needs_reauth}) from exc
         now = _now()
