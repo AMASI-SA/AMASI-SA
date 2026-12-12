@@ -164,3 +164,12 @@ def test_missing_original_paid_basis_never_certifies_full_or_partial_refund_cove
 def test_integer_cutoff_flag_does_not_impersonate_valid_period_proof():
     with pytest.raises(ValueError, match="operating period"):
         scan(within_period=1)
+
+
+def test_reconciled_provider_refund_uses_canonical_evidence_reference_not_empty_manual_ref():
+    c = case(status="provider_matched", kind="provider", account="salla", ref="")
+    c["provider_evidence_reference"] = "PROVIDER-REF-80"
+    result = scan(cases=[c], effects={"r-1": True}, effects_complete=True)
+    assert result["coverage"] == "complete"
+    assert result["count"] == 0
+    assert result["findings"] == []
