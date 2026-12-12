@@ -6,8 +6,8 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "production_publication_running",
-  "production_changed": false,
+  "stage": "published_original_guard_verification_running",
+  "production_changed": true,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
     "Separate product OAuth scopes and explicit live-owner binding/revocation",
@@ -105,7 +105,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Root must wait for new explicit Emergent completion, then original guard verify against https://mezansalla.com and inactive status. Never repeat publish or clear this active lease. After verification, finish product runtime configuration and existing connection scope/catalog refresh. Auth0 currently requires login; no product configuration changed yet.",
+  "next_safe_action": "Wait for original guard verify process result, confirm 3 successful production probes and inactive guard. Then register product runtime configuration, preserve existing settings, and use a fresh owned lease if another publish is required. User is applying Auth0 scopes; no automated Auth0 login requested again.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -121,7 +121,7 @@
     "merged": true,
     "shared_host_modified": true,
     "task_lease_created": true,
-    "published": false,
+    "published": true,
     "candidate_run": 48990060140,
     "candidate_artifact": 16623755768,
     "candidate_zip_sha256": "504243b2759b9ee5dfbb392ccf86e9b1a76c00cfa0f0d53b253797e7e0664d2b",
@@ -158,9 +158,21 @@
     "guard_prepared_at": "2026-12-12T15:54:07.928458+00:00",
     "prepublish_exit_code": 0,
     "emergent_publish_clicked_once": true,
-    "emergent_deployment_started": "2026-12-12 18:55 Asia/Riyadh"
+    "emergent_deployment_started": "2026-12-12 18:55 Asia/Riyadh",
+    "emergent_completion": {
+      "observed_text": "Deployment finished Dec 12, 07:07 PM",
+      "timezone": "Asia/Riyadh",
+      "platform_version": "525c5fd",
+      "newer_than_previous": true
+    },
+    "production_verification": "original guard verify running in owned Terminal 7; do not duplicate or clear lease"
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
   "record_updated_at_utc": "2026-12-12 15:56:27 UTC",
-  "git_production_branch_changed": true
+  "git_production_branch_changed": true,
+  "activation_ownership": {
+    "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
+    "server_runtime_configuration": "Root remains responsible",
+    "chatgpt_connection_refresh": "Pending runtime activation"
+  }
 }
