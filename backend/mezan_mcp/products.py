@@ -20,9 +20,9 @@ NAMES = frozenset({
     "mezan_products_capabilities", "mezan_search_products", "mezan_get_product",
     "mezan_product_categories", "mezan_product_variants", "mezan_product_offers",
     "mezan_product_preview", "mezan_product_execute", "mezan_product_proposal",
-    "mezan_product_reconcile",
+    "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt",
 })
-WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile"})
+WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
 IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"}
 PROPOSAL_ID = {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]{32}$"}
 PAGE = {"type": "integer", "minimum": 1, "maximum": 10000, "default": 1}
@@ -75,8 +75,38 @@ def descriptors(factory):
         preview = factory("mezan_product_preview", "Prepare product change",
                           "Prepare an exact Mezan product create, edit, image change, option/variant change or supported special offer. Saves a native draft/proposal; no Salla mutation. Provide complete requested fields. Reuse an idempotency key only for identical input. Preserve the returned confirmation_digest and proposal_id.", open_world=True)
         preview["inputSchema"] = preview_schema()
+        # Host file parameters supply a temporary signed download URL; images
+        # flow directly from ChatGPT to Mezan and onward to Salla, without public
+        # third-party hosting. Each invocation attaches exactly one image.
+        image_file = {
+            "type": "object",
+            "properties": {
+                "download_url": {"type": "string"},
+                "file_id": {"type": "string"},
+                "mime_type": {"type": "string"},
+                "file_name": {"type": "string"},
+            },
+            "required": ["download_url", "file_id"],
+            "additionalProperties": False,
+        }
+        upload_file = factory("mezan_product_upload_file_image", "Upload ChatGPT image to product",
+            "Attach one image supplied in this ChatGPT conversation directly to an existing Salla product through Mezan. Use this for uploaded image files, not a local path or text-only HTTPS link. Product ownership and OAuth grants are checked; the original file is downloaded privately and then transferred to Salla, with idempotency and provider readback. Set is_main=true only for the first/main image; never blindly retry an unknown result.",
+            {"product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+             "file": image_file,
+             "alt": {"type": "string", "maxLength": 250, "default": ""},
+             "sort": {"type": "integer", "minimum": 0, "maximum": 10, "default": 1},
+             "is_main": {"type": "boolean", "default": False},
+             "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
+            ["product_id", "file", "idempotency_key"], open_world=True)
+        upload_file["_meta"]["openai/fileParams"] = ["file"]
         tools.extend([
             preview,
+            upload_file,
+            factory("mezan_product_file_image_receipt", "Check product image upload",
+                    "Read back the exact Salla image ID attached by a prior file upload using its idempotency key. Never uploads the file again, even when an earlier result is unknown.",
+                    {"product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+                     "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
+                    ["product_id", "idempotency_key"], open_world=True),
             factory("mezan_product_execute", "Execute requested product change",
                     "Publish the exact product proposal requested or approved by the user, using its returned confirmation_digest. May create a visible product, change prices/options/media or activate offers. Respect existing user authorization; do not invent it. An unknown result must be reconciled, never resubmitted under a new key. Report verified=false/unknown honestly.",
                     {"proposal_id": PROPOSAL_ID, "confirmation_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64}},
@@ -93,7 +123,7 @@ def descriptors(factory):
         security = [{"type": "oauth2", "scopes": scopes}]
         tool["securitySchemes"] = security
         tool["_meta"]["securitySchemes"] = security
-        tool["annotations"].update(readOnlyHint=not write, destructiveHint=tool["name"] == "mezan_product_execute", idempotentHint=True)
+        tool["annotations"].update(readOnlyHint=not write, destructiveHint=tool["name"] in {"mezan_product_execute", "mezan_product_upload_file_image"}, idempotentHint=True)
     return tools
 
 
@@ -267,6 +297,12 @@ async def invoke(db, name, principal, arguments):
     actor = await resolve_actor(db, principal, write=name in WRITE_NAMES)
     owner = actor["id"]
     now = datetime.now(timezone.utc).isoformat()
+    if name in {"mezan_product_upload_file_image", "mezan_product_file_image_receipt"}:
+        from . import products_file_upload
+        await require_provider_scope(db, owner, {"products.read_write"} if name == "mezan_product_upload_file_image" else {"products.read", "products.read_write"})
+        if name == "mezan_product_upload_file_image":
+            return await products_file_upload.upload(db, actor, dict(arguments))
+        return await products_file_upload.receipt(db, actor, dict(arguments))
     if name in {"mezan_product_preview", "mezan_product_execute", "mezan_product_proposal", "mezan_product_reconcile"}:
         from . import products_write
         if name == "mezan_product_preview":
@@ -292,7 +328,7 @@ async def invoke(db, name, principal, arguments):
                 "creation_weight_unit": "kg", "edit_weight_units": ["kg", "g"], "currency": "SAR",
                 "creation_options": ["choice", "text"], "option_conditions": True,
                 "option_price_additions": {"service_products": "option_value_prices", "physical_products": "variant_update_after_creation"},
-                "photos": {"create_limit": 20, "edit_limit": 10, "input": "public_https_urls", "exactly_one_main_on_edit": True},
+                "photos": {"create_limit": 20, "edit_limit": 10, "input": "public_https_urls_or_chatgpt_file_attachment", "exactly_one_main_on_edit": True, "chatgpt_upload_tool": "mezan_product_upload_file_image", "chatgpt_upload_status_tool": "mezan_product_file_image_receipt"},
                 "sale_price_and_schedule": True, "visibility": ["sale", "hidden", "out"],
                 "special_offer_types": ["buy_x_get_y"], "stock_updates": False, "accounting_cost_updates": False,
                 "native_creation": "A Mezan draft publishes to connected Salla and is then projected back into the Mezan catalogue.",
