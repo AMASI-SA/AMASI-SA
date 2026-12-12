@@ -41,11 +41,18 @@ async def automation_db():
 
 
 @pytest.mark.asyncio
-async def test_real_mongo_owner_opt_in_serial_lease_and_single_atomic_result(automation_db, monkeypatch):
+@pytest.mark.parametrize('hold_seconds', [0, 1.25], ids=['ordinary', 'long-uncheckpointed-source'])
+async def test_real_mongo_owner_opt_in_serial_lease_and_single_atomic_result(automation_db, monkeypatch, hold_seconds):
     import operational_balance_automation as automatic
     import operational_balance_service
     import operational_visible_evidence
     from operational_demand_refresh import LEASES
+    import operational_demand_refresh as demand
+
+    if hold_seconds:
+        monkeypatch.setattr(demand, 'LEASE_SECONDS', .5)
+        monkeypatch.setattr(automatic, 'LEASE_SECONDS', .5)
+        monkeypatch.setattr(demand, 'SCHEDULED_RENEWAL_SECONDS', .05, raising=False)
 
     db = automation_db
     owner = 'synthetic-automation-owner'
@@ -82,6 +89,12 @@ async def test_real_mongo_owner_opt_in_serial_lease_and_single_atomic_result(aut
     first = asyncio.create_task(automatic.tick(db))
     try:
         await asyncio.wait_for(entered.wait(), 5)
+        if hold_seconds:
+            await asyncio.sleep(hold_seconds)
+            moment = datetime.now(timezone.utc)
+            for collection, identity in ((LEASES, owner), (automatic.SERIAL_LEASES, 'serial')):
+                held = await db[collection].find_one({'_id': identity})
+                assert held['expires_at'] > moment
         assert await automatic.tick(db) == {'outcome': 'busy'}
         lease = await db[LEASES].find_one({'_id': owner})
         assert lease['owner_id'] == owner and lease['actor_id'] == owner
