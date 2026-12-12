@@ -66,6 +66,7 @@ jobs:
           python -m pytest --noconftest -q
           backend/tests/test_mezan_mcp_products.py
           backend/tests/test_mezan_mcp_products_gateway_writes.py
+          backend/tests/test_mezan_mcp_product_files.py
           backend/tests/test_mezan_mcp_products_write.py
           backend/tests/test_mezan_mcp_products_provider.py
           backend/tests/test_mezan_mcp_products_verifier.py

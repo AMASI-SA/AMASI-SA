@@ -44,7 +44,7 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
     db, provider, rpc, call = gateway
     descriptors = (await rpc("tools/list"))["result"]["tools"]
     by_name = {t["name"]: t for t in descriptors}
-    assert len(descriptors) == 18
+    assert len(descriptors) == 20
     tool = by_name["mezan_product_preview"]
     Draft202012Validator.check_schema(tool["inputSchema"])
     Draft202012Validator(tool["inputSchema"]).validate(hoodie())
@@ -88,4 +88,27 @@ async def test_typed_input_errors_do_not_create_drafts_or_leak_values(gateway):
     result = await call("mezan_product_preview", args)
     assert result["isError"] and result["structuredContent"]["error"] == "products_mcp_invalid_arguments"
     assert await db["mezan_product_creation_drafts_v2"].count_documents({}) == 0
+    assert not provider.writes
+
+
+@pytest.mark.asyncio
+async def test_revoked_product_write_binding_blocks_chatgpt_file_upload(gateway, monkeypatch):
+    db, provider, rpc, call = gateway
+    from mezan_mcp import products_file_upload
+    async def forbidden_download(file):
+        raise AssertionError("File download occurred without authorized product write")
+    monkeypatch.setattr(products_file_upload, "_download", forbidden_download)
+    await db[BINDINGS].update_many({}, {"$set": {"products_write_enabled": False}})
+    args = {
+        "product_id": "700",
+        "file": {"file_id": "file_0123456789abcdef",
+                 "download_url": "https://files.oaiusercontent.com/example",
+                 "file_name": "abaya.jpg",
+                 "mime_type": "image/jpeg"},
+        "is_main": True, "sort": 0, "alt": "Brown abaya",
+        "idempotency_key": "brown_abaya_main_v1",
+    }
+    result = await call("mezan_product_upload_file_image", args)
+    assert result["isError"]
+    assert result["structuredContent"]["error"] == "products_mcp_write_binding_required"
     assert not provider.writes
