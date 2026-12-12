@@ -150,3 +150,17 @@ def test_partial_source_evidence_cannot_certify_zero_even_when_posting_effects_e
              effects={"r-1": True}, source_complete=False, effects_complete=True)
     assert r["coverage"] == "partial"
     assert r["count"] is None
+
+
+def test_missing_original_paid_basis_never_certifies_full_or_partial_refund_coverage():
+    original = order()
+    original.pop("paid_original_sar")
+    result = scan(order_=original, cases=[case()])
+    assert result["coverage"] == "partial"
+    assert result["count"] is None
+    assert result["findings"][0]["refund_scope"] == "unknown"
+
+
+def test_integer_cutoff_flag_does_not_impersonate_valid_period_proof():
+    with pytest.raises(ValueError, match="operating period"):
+        scan(within_period=1)
