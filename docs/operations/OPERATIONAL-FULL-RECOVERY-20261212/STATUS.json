@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "LIVE_RECOVERY_ACTIVE_SOURCE_APPROVALS_VERIFIED_RECALCULATION_PENDING",
+  "state": "LIVE_RECALCULATION_PRESERVATION_SUPPORTED_STATEMENT_ACCEPTANCE_VERIFIED_RESIDUAL_AUDIT_ACTIVE",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-handoff-20261213",
   "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Read the current native Tools calculation status/recovery report without launching overlapping work. Require a committed source as_of after the approved sources, download its complete native proof and compare the complete original movement registry and native principal/fee rows. Re-read original uploaded file matches and actual courier/employee/supplier effects; finish every source-supported case and document exact external evidence blockers privately. Before any additional manual financial write, inspect the current release owner's full official verification proof if the runtime changed. Keep the existing automatic schedule enabled, preserve all foreign leases/workspaces and frozen source pairs, and never redeploy this evidence branch. Update this task status and canonical PR2361 comment after the next verified milestone.",
+  "next": "Complete fresh native residual issue enumeration, inspect each unsupported original statement format, and re-read exact pending bank receipt matches. Verify current courier and other family evidence as needed. All remaining recovery must preserve native payment-card authority, actual incoming bank evidence, refund execution, source dates and opening guards. Check the current release owner's official completion before any further manual financial mutation. Persist owner-private evidence, then update this evidence-only STATUS and the canonical PR2361 continuation; never redeploy the completed frozen release.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -101,13 +101,13 @@
   },
   "post_release_acceptance": {
     "state": "ACTIVE_NOT_ALL_FINANCIAL_EVIDENCE_COMPLETE",
-    "original_native_fee_only_case": "Fresh native original-file reconciliation changed the previously rejected foreign-currency fee-only case to matched, explicitly confirming one separate actual SAR commission and preserving the original booked customer payment. Exact private source row and values remain owner-local.",
+    "original_native_fee_only_case": "Independently verified the original native paid-order row and the original statement row after the saved recalculation. The original foreign principal and historical SAR valuation are unchanged; the actual SAR fee is separate, and the native reconciliation explicitly confirms fee-only matching. Exact source, private amounts and identifiers remain owner-local.",
     "native_selected_reader": "Production native header/selected-root manifest and evidence pages work with unchanged budgets and explicit verification scope. The old whole-state and ready-balance capacity contract remains unchanged; do not describe selected pages as a full financial aggregate.",
-    "files": "All available original upload history rows were read, and every currently supported platform file received a fresh native matching review. Unsupported source formats remain review-only; no guessed fee/principal was posted.",
+    "files": "Re-read every supported original uploaded platform file after the committed recalculation. Every pending source approval is cleared, native matching uses the new calculation, and actual source fees are visible. Persisted the complete private per-file results. Unsupported source formats and every residual mismatch remain explicitly separate; file row counts are not unique order counts.",
     "owner_source_approval": "Every observed pending owner approval of the bound original uploaded sources was submitted once through the native interface and verified from a success receipt or a fresh native source read after an unknown UI response. The appended projected native audit was independently read with the revision fence. No repeated mutation after an unknown outcome.",
     "source_approval_scope": "These are native owner source-authority approvals, not bank transfers, refunds, historical opening-balance confirmations or direct manual principal/fee postings.",
     "family_evidence": "Full owner-local projected movement and salary-day registries were retained. Native courier, all listed driver accounts and employee/supplier samples show operational entries after the originally reported cutoff. Actual scope, source timestamp, visible date range and entry type remain explicit in private evidence; no roster eligibility or original date was invented.",
-    "recalculation": "A native manual refresh was interrupted before confirmed save. The existing opt-in background calculation was observed starting after all source approvals; its committed result and original-file fee effects remain to be verified. No automation settings or interval were changed.",
+    "recalculation": "A later native opt-in background calculation committed successfully after all source approvals. Downloaded the complete original native recovery proof; it explicitly distinguishes original-dated confirmed entries from observed/unproven source dates. Existing manual, automatic, opening and request records are preserved with identical native digests. Source completeness and all original dates remain explicitly unverified. No scheduler setting changed.",
     "remaining": "Preserve unsubstantiated order-page payment evidence, unmatched bank receipts, refund execution, opening reconciliation, unknown original shipping dates and unsupported formats as explicit evidence cases. Continue supported recovery; never turn these into fabricated money.",
     "private_evidence_directory": "Owner host Downloads; these files must not be committed or uploaded to GitHub.",
     "private_evidence_files": [
@@ -118,9 +118,13 @@
       "mezan-salary-baseline-r17776-2026-12-13.json",
       "mezan-salary-day-audit-r17776-2026-12-13.json",
       "mezan-salla-direct-payment-audit-2026-12-13.json",
-      "mezan-courier-bank-matching-audit-2026-12-13.json"
+      "mezan-courier-bank-matching-audit-2026-12-13.json",
+      "mezan-recovery-proof-2026-12-12-r17789.json",
+      "mezan-movement-after-recovery-r17789-2026-12-13.json",
+      "mezan-post-statement-acceptance-r17789-2026-12-13.json"
     ],
-    "owner_financial_data_published": false
+    "owner_financial_data_published": false,
+    "independent_preservation": "Independently re-read every page of the complete projected physical movement registry under one revision fence and compared every entire record to the pre-recovery baseline: no missing or changed records. This is physical movement preservation, not a claim that the entire virtual aggregate was hydrated."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -133,10 +137,10 @@
     "latest_observed_source": "de66749a92f9684ea82a25eb139874de3e4cde62",
     "latest_observed_merge": "886d6801a46d50acf30ac20c5545a5079548b2b2",
     "latest_observed_release_id": "rg5-953ea4a7566b2f04db0e1c58e2a104464eac35e8a4d7939eb1220e986af875fa",
-    "latest_gate_state": "Latest release appeared during read-only recovery observation; its full official completion proof has not yet been inspected by this task. Hold further manual financial writes until the current release owner's verification is confirmed. Preserve existing enabled automation and foreign release ownership; do not prepare another lease or replay our completed release.",
+    "latest_gate_state": "The current release owner's active continuation explicitly states that the product diagnostic release still holds its lease while full official verification runs. This task continues read-only residual acceptance. No further manual financial write until that owner completes the current release gates; never clear its lease.",
     "scope": "Later diffs preserve this task's financial/MCP fixes; their ERP/product changes are not owned or republished by this handoff."
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-12T23:14:00Z"
+  "last_checkpoint_utc": "2026-12-12T23:46:48.397Z"
 }
