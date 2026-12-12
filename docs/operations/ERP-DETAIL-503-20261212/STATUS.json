@@ -29,9 +29,22 @@
   ],
   "verification": {
     "local_tests_run": false,
-    "github_ci": "not_checked_yet",
+    "github_ci": "in_progress",
     "release_guard": "not_run",
-    "production_changed": false
+    "production_changed": false,
+    "runs": {
+      "source": 49003363739,
+      "mount": 49003364052,
+      "security": 49003363781,
+      "codeql": 49003363731
+    }
   },
-  "next_safe_action": "Review PR, run current-head tests and security review. No production merge/release until validated. If approved, governed v5 release must precede repeating one bounded signed detail read, then reader preflight. Existing idle monitor preserved."
+  "next_safe_action": "Review the draft PR and these CI runs. Only after exact-head passing source/mount/security gates and explicit scoped release approval could a governed v5 deployment expose fixed authenticated categories for a single bounded signed repro. Keep current monitor idle and do not queue or post.",
+  "pull_request": {
+    "number": 2352,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2352",
+    "draft": true,
+    "base": "hotfix/prod-snap-meta-final",
+    "head": "e0740c4e5adf1026c06de31e6fc00f25ee9438be"
+  }
 }
