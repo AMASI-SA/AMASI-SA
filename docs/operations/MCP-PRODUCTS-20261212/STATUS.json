@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "product_activation_publication_running",
+  "stage": "runtime_products_active_final_guard_verification_running",
   "production_changed": true,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -95,6 +95,24 @@
       "requests_per_probe": 776,
       "probes_required": 3,
       "status": "running"
+    },
+    "public_product_contract": {
+      "proof_scope": "public_only",
+      "public_initialize_verified": true,
+      "product_tool_count": 10,
+      "exact_product_schemas_verified": true,
+      "effect_annotations_verified": true,
+      "advertised_tool_scopes_verified": true,
+      "unauthenticated_reads_expose_no_data": true,
+      "advertised_metadata_verified": true,
+      "oauth_discovery_verified": true,
+      "strict_metadata_gate_passed": true,
+      "strict_metadata_gate_failure": null,
+      "owner_binding_verified": false,
+      "authenticated_product_read_verified": false,
+      "product_write_grant_verified": false,
+      "provider_write_readiness_verified": false,
+      "write_execution_tested": false
     }
   },
   "activation_pending": [
@@ -112,7 +130,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "The activation publish is already running; do not click again. Read-only browser monitoring delegated to inspect_product_backend; root remains sole publisher and must not use CUA concurrently until handback. After new completion, root checks newer boot and both product scopes on configured /api/.well-known/oauth-protected-resource, then original guard verify three probes and inactive guard. Auth0 scope/grant updates are user-owned; no repeat automated sign-in.",
+  "next_safe_action": "Let original activation verify in Terminal 8 finish; read /tmp/mezan-mcp2350-activation-verify.json and verify inactive guard. No further code/config publication needed if it passes. User must finish Auth0 scopes and refresh/renew the same ChatGPT connection. Root may then verify effective owner binding, recorded product write grant and supported Salla reads; no arbitrary product write test. Preserve failed initial generic root probe as historical only: strict public metadata gate now passes.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -207,11 +225,19 @@
       "publish_clicked": true,
       "final_prepublish_exit_code": 0,
       "publish_clicked_once": true,
-      "ui_started": "Deployment Started Dec 12, 07:38 PM (Asia/Riyadh)"
+      "ui_started": "Deployment Started Dec 12, 07:38 PM (Asia/Riyadh)",
+      "ui_completion": {
+        "observed_text": "Deployment finished Dec 12, 07:49 PM",
+        "toast": "Deployment successful",
+        "platform_version": "2b276d7",
+        "timezone": "Asia/Riyadh",
+        "newer_than_first_publication": true
+      },
+      "final_guard_verification": "Original verify running exactly once in owned Terminal 8; do not repeat or clear lease"
     }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 16:39:19 UTC",
+  "record_updated_at_utc": "2026-12-12 16:53:03 UTC",
   "git_production_branch_changed": true,
   "activation_ownership": {
     "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
@@ -255,6 +281,22 @@
       "boot_started_at": "2026-12-12T16:06:22.733569+00:00",
       "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f"
     },
-    "configuration_requires_publication": true
-  }
+    "configuration_requires_publication": true,
+    "public_verifier_limit": {
+      "initial_generic_request_root_alias_http": 403,
+      "resolution": "The original public verification helpers passed the strict metadata gate for all aliases after activation. No code/guard monkeypatch or changed gate; no remaining alias failure observed.",
+      "full_authenticated_verifier_passed": false,
+      "reason": "Owner OAuth grants/connection refresh still pending; no bearer manufactured or extracted."
+    },
+    "runtime_active_proof": {
+      "product_read_advertised": true,
+      "product_write_advertised": true,
+      "boot_started_at": "2026-12-12T16:48:38.414775+00:00",
+      "source_git_sha": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+      "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
+      "newer_than_both_first_publication_boots": true
+    },
+    "host_tool_catalog": "Current ChatGPT tool registry still exposes no product tools; server public catalogue contains all ten."
+  },
+  "browser_monitoring": "Root resumed; delegated agent's browser surface could not access existing tab; no remote UI action was taken by that agent."
 }
