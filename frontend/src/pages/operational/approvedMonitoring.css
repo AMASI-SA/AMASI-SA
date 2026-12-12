@@ -31,3 +31,11 @@
 .monitor-pagination button:disabled{cursor:not-allowed;opacity:.45}
 .monitor-footer{margin:2px 0;color:#756974;font-size:.84rem}
 @media(max-width:640px){.monitor-grid{grid-template-columns:1fr}.monitor-results{padding:14px}.monitor-intro{padding:12px}}
+
+
+.monitor-groups{display:grid;gap:24px;min-width:0}
+.monitor-groups>section{min-width:0}
+.monitor-group-title{font-size:1rem;font-weight:700;margin:0 0 12px;color:#4f3445}
+.monitor-refund-advice{padding:12px 14px;border:1px solid #e5d8df;border-radius:12px;line-height:1.9;color:#554652;background:#faf8fa}
+.monitor-refund-advice a{margin-inline:8px;color:#5d2f4e;text-decoration:underline}
+.monitor-table td>small{display:block;margin-top:5px;font-size:.72rem;color:#766673}
