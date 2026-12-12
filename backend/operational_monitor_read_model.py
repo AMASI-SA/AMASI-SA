@@ -11,15 +11,21 @@ import re
 SCHEMA = "operational-accounting-monitor-v1"
 HEADERS = "operational_accounting_monitor_headers_v1"
 ITEMS = "operational_accounting_monitor_items_v1"
+# Classification only; each category has a separate saved source producer.
+# Do not add source reads or posting dependencies to the finance workspace.
 CATEGORIES = (
-    "orders", "suppliers", "shipping", "drivers", "pos_receipts",
-    "cash_receipts", "providers", "commissions", "expenses",
-    "advertising", "returns", "other",
+    "orders", "order_payments", "returns", "refund_sources", "return_shipping",
+    "suppliers", "supplier_payments", "inventory",
+    "shipping", "drivers", "driver_receipts",
+    "pos_receipts", "cash_receipts", "providers", "gateway_fees",
+    "settlements", "commissions", "expenses", "advertising",
+    "payroll", "custody", "bank_transfers", "taxes", "fx", "other",
 )
 COVERAGE = frozenset({"complete", "partial", "unavailable"})
 STATES = frozenset({
     "not_posted", "posting_failed", "partial_posting", "awaiting_approval",
     "source_unavailable", "needs_review", "unmatched_receipt",
+    "awaiting_account_source", "awaiting_execution", "pending_settlement",
 })
 _GENERATION = re.compile(r"[a-f0-9]{64}\Z")
 MAX_ITEMS = 25
@@ -67,6 +73,8 @@ def public_item(raw):
         "reference", "source_type", "source_id", "reason_code",
         "reason_label", "status", "expected_effect", "recorded_effect_id",
         "business_date", "amount", "currency",
+        "case_id", "refund_reference", "refund_scope",
+        "refund_source_type", "refund_source_id", "refund_source_label",
     )
     result = {}
     for name in fields:
