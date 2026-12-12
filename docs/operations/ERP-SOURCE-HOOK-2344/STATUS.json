@@ -10,7 +10,7 @@
     2343,
     "AMASI-SA/mezan-erp-core#433"
   ],
-  "phase": "owned_activation_lease_prepared_publish_confirmation_ready",
+  "phase": "source_activation_publication_in_progress",
   "scope": "Exact accepted producer transplant and two default-OFF actual server mounts; no source activation",
   "modified_existing_files": [
     "backend/server.py"
@@ -636,7 +636,7 @@
       "observed_at": "2026-12-11T19:18:43Z"
     }
   },
-  "next_safe_action": "Run official prepublish again immediately before the already-open final Publish changes action. Publish once to verified https://mezansalla.com. Observe a new completed green deployment after this lease prepare timestamp, then run the unchanged official verify command once and require three passes and inactive matching lease. Do not consider the older PR2349 proof evidence of this activation.",
+  "next_safe_action": "Wait for this single new publication to complete; do not click again. Require a newer green platform Deployment finished/Succeeded state after prepare2026-12-12T14:56:44.660310+00:00, then run unchanged official verify --url https://mezansalla.com exactly once. Keep owned lease active until official result, preserve other work and financial posting disabled. Owner Windows activation remains pending.",
   "canonical_checkpoint": "This evidence branch and task2344 carry the current sanitized Production-metadata and reader-readiness checkpoint. Issue1006 remains unmodified because its oversized body has no safely owned section and the earlier bounded write failed persistence; no retry occurred. LEDGER-ENTRY.md remains a prepared handoff record, not a claimed posted ledger update.",
   "evidence_checkpoint_note": "Documentation-only continuation after owner private paste. All historic source proofs and accepted Windows artifacts preserved; current host is newer PR2349 release. No source flags, worker or financial posting activated at this checkpoint.",
   "evidence_branch": "codex/erp-source-release-evidence-2344-20261211",
@@ -703,7 +703,7 @@
     "source_ci_action_performed": false,
     "production_hmac_provisioned_evidence": "Saved UI metadata only; signed key match/runtime readiness not yet proven."
   },
-  "readiness_checkpoint_recorded_at": "2026-12-12 14:58:47 UTC",
+  "readiness_checkpoint_recorded_at": "2026-12-12 15:01:09 UTC",
   "readiness_checkpoint_production_mutation": false,
   "production_secret_handoff": {
     "evidence_source": "Root scoped Secrets UI metadata after owner reported private paste/save; actual value not inspected.",
@@ -773,7 +773,24 @@
       "url": "https://mezansalla.com",
       "offer": "Free republishes",
       "button": "Publish changes",
-      "button_clicked": false
+      "button_clicked": true
+    },
+    "final_prepublish": {
+      "checked_at": "2026-12-12T14:59:55.868699+00:00",
+      "exit_code": 0,
+      "ready_to_publish": true,
+      "output": "/tmp/mezan-erp-source-activation-final-prepublish-evyuo3we.json",
+      "sha256": "7ea3ee7327d3b2fe1b9e4b99960d7ac207e4da8b7c8aafe72015ac22f21ceb3b"
+    },
+    "publication": {
+      "requested": true,
+      "action": "Publish changes",
+      "clicks": 1,
+      "destination": "https://mezansalla.com",
+      "last_observed_state": "Packaging your latest changes...30s",
+      "observed_after": "2026-12-12T14:59:55.868699+00:00",
+      "completed": false,
+      "official_verification_started": false
     }
   },
   "activation_delivery": {
