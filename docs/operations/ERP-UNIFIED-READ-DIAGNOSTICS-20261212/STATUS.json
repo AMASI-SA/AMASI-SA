@@ -1,0 +1,49 @@
+{
+  "schema": "amasi-erp-source-and-mezan-mcp-unified-read-diagnostics-v1",
+  "scope": "Read-only ERP signed source detail-503 diagnostic categories and Mezan MCP Salla order comparison evidence completeness; no accounting posting",
+  "created_for_issue": 2344,
+  "production_base": "0b9a78079f30316cc9ecae5c9879bbd28426cf5c",
+  "predecessor_prs": {
+    "erp_diagnostic": 2354,
+    "comparison_projection": 2356
+  },
+  "branch": "codex/erp-detail-and-mcp-comparison-unified-20261212",
+  "candidate_kind": "source_A_candidate_not_release_intent_B",
+  "imported_exact_blobs": {
+    "backend/erp_order_source/routes.py": "fe3a9072bd2ed4c6000132c63f4f983af9be4025",
+    "backend/erp_order_source/service.py": "470371423d0d49d0afd72d22ee590246be640366",
+    "backend/mezan_mcp/services.py": "bc7ee0dc01345613b83dcee35e8a933131a37b2c",
+    "backend/tests/test_mezan_mcp_gateway.py": "5c2b873e6cd0bccccb06f6ac97c711123b75d704"
+  },
+  "inherited_erp_acceptance": {
+    "backend/tests/test_erp_order_source_mount.py": "427a9adddd7b559199e7aceeb0ec71042eae6f3b",
+    "historical_provenance_manifest_unchanged": true,
+    "v2_reviewed_override_sha_check": true
+  },
+  "evidence": {
+    "inventory_day": "2026-12-12",
+    "inventory_complete": true,
+    "inventory_count": 99,
+    "pages": 4,
+    "details_http_status": 503,
+    "details_root_cause": "unknown",
+    "remote_salla_header_items": "missing_unverified_not_zero",
+    "remote_salla_paid_amount": "present_at_payment_actions_remaining_action_paid_amount_amount_in_sample",
+    "example_order_references_saved": false
+  },
+  "safeguards": [
+    "HMAC-authenticated fixed response header only; never customer or key data",
+    "MCP no added API GET, no refresh, no writes, unknown payment/items are null",
+    "No changed accounting posting, reconciliation/backfill, or queue controls",
+    "No production deployment or OVH reader activation performed"
+  ],
+  "verification": {
+    "new_exact_head_ci": "pending",
+    "prior_pr2354_all_completed": "success",
+    "prior_pr2356_mcp_gateway": "success",
+    "merged": false,
+    "published": false,
+    "posting_enabled": false
+  },
+  "next_safe_action": "Run all PR checks on this exact candidate SHA; security review, preserve external release-intent-v5, obtain owner authorized official Emergent Release Guard v5 A/B build. No direct merge/publish until A/B evidence and official 3-pass verify. Then one bounded signed source detail probe and native snapshot. Financial posting disabled."
+}

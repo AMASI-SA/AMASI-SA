@@ -1,0 +1,43 @@
+{
+  "schema": "mezan-erp-original-order-detail-diagnostic-v2-status",
+  "issue": 2344,
+  "phase": "rebased_candidate_pending_current_head_acceptance",
+  "base": "0b9a78079f30316cc9ecae5c9879bbd28426cf5c",
+  "branch": "codex/erp-detail-diagnostics-current-prod-20261212",
+  "source_revision_commit": "ec08f49f2b164f61f55ddec3939815efeddfcd38",
+  "files": [
+    "backend/erp_order_source/service.py",
+    "backend/erp_order_source/routes.py",
+    "backend/tests/test_erp_order_source_mount.py",
+    "docs/operations/ERP-SOURCE-HOOK-2344/ORIGINAL-DETAIL-DIAGNOSTIC-V2.json"
+  ],
+  "history": "Original PROVENANCE.json and all other 18 frozen source files preserved; reviewed overlay pins exactly two exceptions by SHA-1 Git blob and SHA-256.",
+  "evidence": {
+    "date": "2026-12-12",
+    "inventory_records": 99,
+    "pages": 4,
+    "inventory_verified": true,
+    "detail_http_status": 503,
+    "detail_root_cause_known": false
+  },
+  "verification": {
+    "ci": "pending_new_head",
+    "prior_head_checks": "12/12 passed on 08442cf1",
+    "local_execution": false,
+    "review": "pending_new_head",
+    "merged": false,
+    "published": false
+  },
+  "secure_boundary": {
+    "only_after_hmac_auth": true,
+    "response_json_unchanged": true,
+    "unknown_exception_fixed_category": true,
+    "no_token_customer_data": true
+  },
+  "monitor": {
+    "auto_access_ready": true,
+    "source_reader_enabled": false,
+    "posting_enabled": false
+  },
+  "next_safe_action": "Run all real Mongo source, security, CodeQL and release-readiness tests for updated production baseline. Create new Release Guard v5 source A/intent B locally on official project with fresh guard/lease only after validation and review. No merge/publish or signed production read before those proofs."
+}
