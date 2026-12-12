@@ -489,6 +489,26 @@ class MezanReadOnlyTools:
         local_raw = await _find_order(self.db, tenant_id, order_number)
         remote_raw = await _read_salla_order(self.db, tenant_id, local_raw)
         local = safe_order(local_raw)
+        # Salla's order-detail GET may omit order items entirely. Missing
+        # nested fields are *unknown*, not evidence that the amount or
+        # quantity is zero. The dedicated ERP item reader is a separate
+        # contract and is deliberately not called from this read-only tool.
+        raw_items = _first(remote_raw, "items", "products", default=None)
+        items_observed = isinstance(raw_items, list)
+        paid_evidence = _first(
+            remote_raw,
+            "payment_actions.remaining_action.paid_amount.amount",
+            "paid_amount.amount",
+            "paid_amount",
+            default=None,
+        )
+        remaining_evidence = _first(
+            remote_raw,
+            "payment_actions.remaining_action.remaining_amount.amount",
+            "remaining_amount.amount",
+            "remaining_amount",
+            default=None,
+        )
         remote = safe_order(
             {
                 **dict(remote_raw),
@@ -500,15 +520,37 @@ class MezanReadOnlyTools:
                 "shipping_cost": _first(remote_raw, "amounts.shipping_cost.amount", "shipping.amount", "shipping_cost", default=0),
                 "tax": _first(remote_raw, "amounts.tax.amount", "tax.amount", "tax", default=0),
                 "currency": _first(remote_raw, "currency", "amounts.total.currency", default="SAR"),
-                "products": _first(remote_raw, "items", "products", default=[]),
+                "paid_amount": paid_evidence,
+                "remaining_amount": remaining_evidence,
+                "products": raw_items if items_observed else [],
             }
         )
+        if paid_evidence is None:
+            remote["paid_amount"] = None
+        if remaining_evidence is None:
+            remote["remaining_amount"] = None
         amount_difference = round(_number(local.get("total_amount")) - _number(remote.get("total_amount")), 2)
         status_matches = str(local.get("status") or "").casefold() == str(remote.get("status") or "").casefold()
-        item_result = _compare_items(local.get("items") or [], remote.get("items") or [])
+        if items_observed:
+            item_result = _compare_items(local.get("items") or [], remote.get("items") or [])
+            item_result["observation"] = "embedded_items_only"
+        else:
+            item_result = {
+                "matches": None,
+                "mismatches": [],
+                "observation": "items_not_provided_by_salla_order_detail",
+            }
+        payment_matches = (
+            round(_number(local.get("paid_amount")) - _number(remote.get("paid_amount")), 2) == 0
+            if paid_evidence is not None else None
+        )
         return {
             "order_number": order_number,
-            "matches": abs(amount_difference) == 0 and status_matches and item_result["matches"],
+            "matches": (
+                abs(amount_difference) == 0 and status_matches and item_result["matches"]
+                if items_observed else None
+            ),
+            "comparison_complete": items_observed,
             "amount_difference": amount_difference,
             "status": {
                 "matches": status_matches,
@@ -516,6 +558,12 @@ class MezanReadOnlyTools:
                 "salla": remote.get("status"),
             },
             "items": item_result,
+            "payment": {
+                "matches": payment_matches,
+                "evidence_available": paid_evidence is not None,
+                "mezan": local.get("paid_amount"),
+                "salla": remote.get("paid_amount"),
+            },
             "mezan": local,
             "salla": remote,
             "salla_access": "GET only; no token refresh or persistence",
