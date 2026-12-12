@@ -273,9 +273,9 @@ def with_statement_payments(state, sources, as_of):
             if any(share['currency'] != order['currency'] for share in shares):
                 if saved_bases is None:
                     saved_bases = usable_bases(state)
-                proofs = {r['provider']: r for r in retained_by_identity.get(str(order['id']), [])}
-                shares = [normalize_share(state, order, share, saved_bases=saved_bases,
-                                          retained=proofs.get(share['provider'])) for share in shares]
+            proofs = {r['provider']: r for r in retained_by_identity.get(str(order['id']), [])}
+            shares = [normalize_share(state, order, share, saved_bases=saved_bases,
+                                      retained=proofs.get(share['provider'])) for share in shares]
             total = cash(order.get('statement_order_total', (order.get('payment') or {}).get('gross')))
             wallet = order.get('statement_wallet') or {}
             if not wallet:

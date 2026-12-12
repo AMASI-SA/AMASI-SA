@@ -852,12 +852,13 @@ def _event(state, document, row, candidate, oid, confirmation):
             'plan_id': row.get('plan_id'), 'payment_method': row.get('payment_method'),
             **({'transaction_reference': row.get('event_reference')}
                if str(candidate.get('id') or '').startswith('provider_split:') else {})},
+        **({'statement_fx': deepcopy(candidate['statement_fx'])} if candidate.get('statement_fx') else {}),
         'confirmation': confirmation, 'accepted_at': document['uploaded_at']}
 
 
 def _event_terms(event):
     return {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
-        'principal_amount', 'fee_net', 'fee_vat', 'fee_total')}
+        'principal_amount', 'fee_net', 'fee_vat', 'fee_total', 'statement_fx')}
 
 
 def _action(row, code):
@@ -878,6 +879,7 @@ def _review(state, document, actor, external=None):
     from operational_provider_statement_fees import prepare_statement_fee_context, statement_event_issue
     fee_context = prepare_statement_fee_context(state)
     statement_proofs = fee_context.get('statement_payments', {})
+    saved_fx_bases = None
     quota = {'remaining': MAX_MISSING_PREVIEWS}
 
     def offer_missing(source, row, oid):
@@ -916,10 +918,21 @@ def _review(state, document, actor, external=None):
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
         proof = statement_proofs.get((oid, source['provider']))
-        from operational_statement_fx import record_basis
+        from operational_statement_fx import record_basis, order_basis, native_amount
         conversion = record_basis(proof) if proof else None
+        row_fx = None
+        if source['native_currency'] == 'SAR' and order.get('currency') != 'SAR':
+            try:
+                if saved_fx_bases is None:
+                    from operational_provider_balance_sar import usable_bases
+                    saved_fx_bases = usable_bases(state)
+                    fee_context['fx_bases'] = saved_fx_bases
+                row_fx = order_basis(state, {**order, 'id': oid}, source['provider'],
+                                     saved_bases=saved_fx_bases, retained=proof)
+            except (ValueError, KeyError, TypeError):
+                _action(row, 'statement_provider_or_currency_conflict'); continue
         matching_currency = (source['native_currency'] == order.get('currency')
-            or conversion is not None and source['native_currency'] == proof['statement_currency'])
+            or row_fx is not None)
         if source['provider'] not in providers or not matching_currency:
             _action(row, 'statement_provider_or_currency_conflict'); continue
         if proof and kind == 'capture':
@@ -941,6 +954,15 @@ def _review(state, document, actor, external=None):
                     row['currency_conversion'] = {**deepcopy(conversion), 'native_principal': proof['amount']}
                 _action(row, 'statement_payment_proved'); continue
         existing = indexed.get((oid, source['provider'], kind), [])
+        if row_fx:
+            try:
+                native_principal = native_amount(source['principal_amount'], row_fx)
+            except (ValueError, KeyError, TypeError):
+                _action(row, 'statement_provider_or_currency_conflict'); continue
+            existing = [{**item, 'currency': 'SAR', 'amount': source['principal_amount'], 'statement_fx': row_fx}
+                        if item.get('currency') == order['currency'] and _amount(item['amount']) == native_principal
+                        else item for item in existing]
+            row['currency_conversion'] = {**deepcopy(row_fx), 'native_principal': format(native_principal, '.2f')}
         row['existing'] = [{key: item.get(key) for key in ('kind', 'id', 'amount', 'reference', 'financial_effect')}
                            for item in existing]
         if not existing:

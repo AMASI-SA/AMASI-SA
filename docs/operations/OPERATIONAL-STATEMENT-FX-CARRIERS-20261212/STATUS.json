@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-statement-fx-carriers-20261212",
   "base": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
-  "state": "WIP_FIRST_FX_SLICE_GREEN_NOT_READY_FOR_RELEASE",
+  "state": "WIP_FX_SOURCE_PERSISTENCE_REFUND_AND_GUARDS_GREEN_SHIPPING_INVESTIGATION_OPEN",
   "authorization": "Owner requested a root fix for statement/order currency exceptions and included shipping companies. Earlier task-branch push, Draft PR/CI, merge and browser publication authorization persists for operational balance recovery. No financial approval is inferred from a warning.",
   "contract": {
     "outcome": "Match SAR collection statements against native-currency payments using the payment's verified historical Salla valuation; preserve native principal and post exact statement-currency commissions separately.",
@@ -17,13 +17,19 @@
   ],
   "verification": {
     "focused_command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_statement_fx.py --tb=short",
-    "focused_result": "9 passed, exit0, 4.81s; public pure reducer/report/review/journal behavior for Salla, Tabby and Tamara, small fee precision, partial coverage, replay/file aging, unavailable FX, amount cap and changed FX",
+    "focused_result": "39 current FX cases passed, exit0; includes actual local replica-set source collect/refresh/persist/reload/replay, immediate posting, refund credits, GCC currencies, wallet and distinct provider shares, added native receipts, corrupt/resealed proofs and events, stronger original paid evidence, quote changes and cross-currency re-export preservation.",
+    "earlier_adjacent": "205 statement/payment/journal/provider-SAR cases passed, exit0, 86.77s at the first slice. Current later refund/source/guard edits require a fresh broader run; do not treat the earlier run as final-source verification.",
+    "red_followups": "Immediate foreign source failed at the old SAR-only gate; separate immediate report lacked the correct statement claim FX identity; SAR refund credit failed matching native principal; a native-currency re-export replaced frozen SAR fees. Each has a focused passing regression now.",
     "diff_check": "git diff --check exit0",
-    "limits": "Persisted integration, deeper negatives, immediate posting, foreign refund/credit, shipping diagnosis and broad CI are still unverified. WIP is not ready for merge/publication."
+    "limits": "Broad latest-source acceptance and exact-head CI are pending; shipping native report preparation fails, while its bounded directory reads saved resources. No exhaustive shipping historical-posting claim. WIP is not ready for merge/publication."
   },
   "production_changed_by_this_task": false,
   "financial_writes": false,
   "release_lease_created": false,
   "privacy": "Live owner-local order/file/entity evidence remains out of repository, PR and CI. All fixtures are synthetic.",
-  "next": "Finish FX source/immediate-posting and refund consumers and corruption boundaries; inspect actual shipping preparation; broaden acceptance, review exact source and run fresh CI. Do not reuse a release intent or repeat completed PR2349 publication."
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2351",
+  "previous_checkpoint": "afd25ea3521f15e04ef342166e82bb3923a03b82",
+  "shipping": {"state": "native carrier report preparation failed; selected native carrier ledger is being read", "scope": "No shipping accounting rule was changed without a reproduced defect. No financial source refresh/approval/backfill was triggered.", "shared_workspace": "Read-only shared guard status waited on another release operation; a bounded status attempt timed out and shared HEAD was already fresh production 5edb965ef21d2d92d6146d8b25d717d9dc079625. No lease was cleared and no shared source changed by this task. Do not infer this preview workspace's logs are production runtime evidence."},
+  "local_fixture": {"uri": "mongodb://127.0.0.1:27305/?replicaSet=operationalprojection", "owned_pid": 1916, "state": "running dedicated local fixture", "ownership_record": "C:/Users/amasi/.codex/visualizations/2026/12/11/01a2662d-8448-7571-9c66-e8e6f775f87b/isolated-mongo-8.0.12/ownership.json"},
+  "next": "Run fresh broad FX/payment/statement acceptance; inspect actual production shipping read evidence rather than preview logs; review exact diff and all applicable CI. Before any shared /app update/rehearsal require fresh official inactive guard; do not interrupt a foreign release. Do not reuse a release intent or repeat completed PR2349 publication."
 }

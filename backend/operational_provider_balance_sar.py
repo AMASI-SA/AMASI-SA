@@ -41,6 +41,10 @@ def captured_originals(engine):
         provider, oid = receipt["provider"], receipt["order_id"]
         identity = facts[REGISTRY + oid]["obligation_ids"][provider]
         captures[identity, provider] = Decimal(receipt["paid"])
+    from operational_statement_payment import statement_records
+    for proof in statement_records(engine):
+        key = proof['obligation_id'], proof['provider']
+        captures[key] = max(captures[key], Decimal(proof['amount']))
     return captures
 
 
@@ -52,6 +56,8 @@ def refresh_basis(state, orders, issues):
     claims, facts = engine["obligations"], engine["facts"]
     saved = engine.get("provider_sar_basis", {})
     captures = captured_originals(engine)
+    from operational_statement_payment import statement_records
+    statement_claims = {(r['order_id'], r['provider']): r['obligation_id'] for r in statement_records(state)}
     allocated = {a["obligation_id"].removeprefix("credit:") for m in state.get("movements", [])
                  for a in m.get("allocations", [])}
     for order in foreign:
@@ -65,7 +71,9 @@ def refresh_basis(state, orders, issues):
             if provider not in PROVIDERS:
                 continue
             registry = facts.get("provider_payment_registry:" + oid) or {}
-            key = registry.get("obligation_ids", {}).get(provider) or "provider:" + oid + (":" + provider if split else "")
+            key = (registry.get("obligation_ids", {}).get(provider)
+                   or statement_claims.get((oid, provider))
+                   or "provider:" + oid + (":" + provider if split else ""))
             claim = claims.get(key, {})
             if (claim.get("currency"), claim.get("party_id"), claim.get("kind")) != (currency, provider, "provider"):
                 continue
