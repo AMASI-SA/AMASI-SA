@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "reviewed_source_ready",
+  "stage": "reviewed_release_ready_awaiting_production_publication_authorization",
   "production_changed": false,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -28,10 +28,70 @@
     "deployment_verifier_help": "passed",
     "warning": "One existing pytest/anyio deprecation warning",
     "live_provider_mutations": "none",
-    "intended_chatgpt_host_new_tools": "not_activated"
+    "intended_chatgpt_host_new_tools": "not_activated",
+    "github_product_job": "272 passed; source job 150682159924",
+    "exact_B_CI": [
+      {
+        "name": "Snapchat Direct Active Publication",
+        "run_id": 48990584458,
+        "conclusion": "success"
+      },
+      {
+        "name": "Snapchat Settings Management V2",
+        "run_id": 48990584282,
+        "conclusion": "success"
+      },
+      {
+        "name": "Qoyod Payment Freshness",
+        "run_id": 48990564253,
+        "conclusion": "success"
+      },
+      {
+        "name": "Mezan Release Readiness",
+        "run_id": 48990564304,
+        "conclusion": "success"
+      },
+      {
+        "name": "Security Gate",
+        "run_id": 48990564260,
+        "conclusion": "success"
+      },
+      {
+        "name": "Mezan MCP Gateway security tests",
+        "run_id": 48990564275,
+        "conclusion": "success"
+      },
+      {
+        "name": "Products V2",
+        "run_id": 48990564262,
+        "conclusion": "success"
+      },
+      {
+        "name": "G47 Focused Integration",
+        "run_id": 48990564264,
+        "conclusion": "success"
+      },
+      {
+        "name": "CodeQL",
+        "run_id": 48990564257,
+        "conclusion": "success"
+      },
+      {
+        "name": "Operational Stock Eligibility",
+        "run_id": 48990564449,
+        "conclusion": "success"
+      },
+      {
+        "name": "Operational Balance Web",
+        "run_id": 48990564294,
+        "conclusion": "success"
+      }
+    ],
+    "exact_B_CI_summary": "11 applicable workflows passed. Two older same-head Snap runs were superseded; conditional TikTok Creator workflow skipped as not applicable.",
+    "exact_B_source_contract": "Original load_release_intent and verify_release_intent_git passed; A-to-B changes only release/release-intent-v5.json."
   },
   "activation_pending": [
-    "Reviewed v5 release build and separately authorized production publication",
+    "Separately authorized production merge/publication of the frozen reviewed v5 pair",
     "Register and grant mezan:products:read and mezan:products:write on the existing OAuth resource/connection",
     "Enable reviewed product actor binding and runtime flags without broadening unrelated permissions",
     "Verify Salla products/category/special-offer scopes",
@@ -45,5 +105,39 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Persist this exact reviewed source tree to the remote task branch, open a reviewable PR, inspect CI, and follow AGENTS.md for separately authorized v5 publication and OAuth/tool activation."
+  "next_safe_action": "Obtain the separately required production publication authorization. Recheck production ref and the actual shared /app guard; preserve any unrelated lease. Follow AGENTS.md v5 serial merge/deploy without squashing A/B, verify three runtime probes, then grant existing-owner product scopes/binding, enable product flags, refresh the existing ChatGPT app and run the read-only verifier. Do not invent a live test-product mutation.",
+  "record_kind": "documentation_only_evidence_do_not_deploy",
+  "canonical_product_branch": "codex/mezan-mcp-products-20261212",
+  "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
+  "source_commit_A": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+  "source_tree": "af3a627db82bd5811116a08fe9f2c4f65e16bd18",
+  "intent_only_commit_B": "5df8054832d80aa02737c9f6fdc2740968098b32",
+  "intent_tree": "c9659d995f2adecc7e7f672da6db78eb4e48eba7",
+  "runtime_identity": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2350",
+  "publication_authorization": "AGENTS.md requires a separately authorized production publish; no publish performed in this task",
+  "production_ref_last_observed": "a5e2f115a5f603eea353f3460828f271e797dec9",
+  "release_state": {
+    "merged": false,
+    "shared_host_modified": false,
+    "task_lease_created": false,
+    "published": false,
+    "candidate_run": 48990060140,
+    "candidate_artifact": 16623755768,
+    "candidate_zip_sha256": "504243b2759b9ee5dfbb392ccf86e9b1a76c00cfa0f0d53b253797e7e0664d2b",
+    "intent_sha256": "202fdcebac969b8daa404d90a5680e8d4dc32f8da221a944edcf3cef55e7310a",
+    "exact_B_readiness_run": 48990564304,
+    "exact_B_readiness": "success",
+    "node20_clean_clone_job": 150684191604,
+    "node24_clean_clone_job": 150684191646,
+    "clean_clone_result": "both success",
+    "evidence_artifacts": [
+      16623741079,
+      16624110860
+    ],
+    "independent_intent_review": "accepted; original candidate and reviewed-intent Git loaders passed; backend 1579 files including all 5 new product modules; defaults remain disabled",
+    "exact_B_all_applicable_CI": "passed"
+  },
+  "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
+  "record_updated_at_utc": "2026-12-12 15:34:53 UTC"
 }
