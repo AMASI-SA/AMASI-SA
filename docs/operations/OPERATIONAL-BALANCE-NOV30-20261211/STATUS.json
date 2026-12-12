@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "PRODUCTION_PUBLISHED_OFFICIAL_VERIFY_RUNNING_FINANCIAL_ACCEPTANCE_PENDING",
+  "state": "PRODUCTION_VERIFIED_SCHEDULER_RESTORE_AND_SAVED_CALCULATION_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-release-handoff-20261212",
   "base": "a5e2f115a5f603eea353f3460828f271e797dec9",
@@ -50,9 +50,13 @@
       "final_prepublish_proof": "/tmp/mezan-lease-2349-prepublish-vbxv7la1.json",
       "final_prepublish_sha256": "7ea3ee7327d3b2fe1b9e4b99960d7ac207e4da8b7c8aafe72015ac22f21ceb3b",
       "prepublish": "Both exit0, ready true, exact A/M/R. Second invocation immediately before final Publish changes.",
-      "verify_state": "RUNNING; actual start receipt2026-12-12T13:47:24.269128+00:00",
+      "verify_state": "PASSED; unchanged official command exit0, verified:true, checks:3, exact prepared A/M/R and frontend tree. Actual receipt read after native Terminal2 selection; passive DOM had stale pane output.",
       "verify_proof": "/tmp/mezan-lease-2349-production-verify-jl3zkqj7.json",
-      "lease_state": "Owned by this task pending official verification; never clear another owner."
+      "verify_sha256": "07ac6f75f3cfdbbc95e689f614d1d571ba3e8a800a0a54ceda77f17ce47974f9",
+      "verified": true,
+      "checks": 3,
+      "boot_started_at_observations": ["2026-12-12T13:39:22.190195+00:00", "2026-12-12T13:39:25.110671+00:00"],
+      "lease_state": "CLOSED; official status reported active:false after verification. Never clear another owner."
     },
     "platform": {
       "project": "salla-analytics",
@@ -60,15 +64,16 @@
       "limit": "Progress details exposed; actual full Cloud Build argv/cwd transcript unavailable. Cached100th publish is not identity proof."
     },
     "financial_acceptance": {
-      "state": "PENDING after BOTH release completion proofs",
+      "state": "PENDING; BOTH release completion proofs now passed. Restore scheduler and observe actual new save.",
       "last_saved_riyadh": "2026-11-30 09:32",
       "scheduler_originally_enabled": true,
       "scheduler_currently_temporarily_disabled": true,
       "scheduler_restore_required": true,
-      "requirement": "After official three-round pass and closed lease, restore native owner scheduler and require actual saved calculation to advance from Nov30. Reset failure metadata is not financial recovery."
+      "warning_count_after_reload": 0,
+      "requirement": "Restore native owner scheduler now and require actual saved calculation to advance from Nov30. Reset failure metadata is not financial recovery."
     },
-    "ownership": "Same in-app browser2 tabs1live/2Emergent/3code-server/4PR2349. Owned cloud Terminal2 after reconnect; foreign Terminal1/4 untouched. Combined split DOM may show Terminal4 idle prompt after running Terminal2 output. Original dirty Qoyod checkout untouched. Local Mongo PID19288 gracefully stopped, loopback27305 free, data preserved.",
-    "next": "Read actual MZ2349_VERIFY_EXIT/OK/LEASE_CLOSED receipts in Terminal2 without sending another command. Official unchanged verification may take about15minutes without intermediate stdout. On pass restore scheduler, observe a new successful saved-as-of and inspect recovery report. Then update this handoff branch and record exact pushed commit in PR2349; do not deploy the documentation-only branch. Leave live balance page as deliverable and close temporary tabs2/3/4 when finished."
+    "ownership": "Same in-app browser2 tabs1live/2Emergent/3code-server/4PR2349. Owned cloud Terminal2 is idle after successful verify; foreign Terminal1/4 untouched. Native Terminal2 selection was required to refresh stale split output. Original dirty Qoyod checkout untouched. Local Mongo PID19288 gracefully stopped, loopback27305 free, data preserved.",
+    "next": "Release verified and lease closed: restore native owner scheduler using its visible activate button; require enabled status and actual new saved-as-of after Nov30, inspect latest attempt trace and saved recovery report. No repeated toggles while a job runs. Then update this handoff branch and record exact pushed commit in PR2349; do not deploy the documentation-only branch. Leave live balance page as deliverable and close temporary tabs2/3/4 when finished."
   },
   "current_continuation": {
     "prior_release": {"pr": 2348, "source": "e071ffe8ca1cb392f63d568b7365b0e40cb57918", "intent": "5b5dd1bdfea31ef28fb228ea76142bdf3c13966b", "deployment": "61b69e0af77d70512fd57b0bfa844a99d173b939", "release_id": "rg5-703ea2c0b01f48f37cb0ba7cb6de289c7523777e95d3ad5b69815f4bcfbcab13", "official_verify_exit": 0, "checks": 3, "guard_active_after_verify": false, "verify_proof_sha256": "adfbf156c8afa4fbee4cf015e567cab73865510660610cc0a7e16885053f30fd"},
