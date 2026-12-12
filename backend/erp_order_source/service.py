@@ -8,7 +8,8 @@ from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from .vendor.order_source_wire import (
     MAX_CLOCK_SKEW_SECONDS, MAX_REQUEST_AGE_SECONDS, PURPOSE, _instant, seal_source_response,
 )
-from .vendor.salla_original_order_reader import SallaOriginalOrderReader, SallaReadError
+from .countdown_reader import CountdownReader as SallaOriginalOrderReader
+from .vendor.salla_original_order_reader import SallaReadError
 
 
 class SourceUnavailable(ValueError):
