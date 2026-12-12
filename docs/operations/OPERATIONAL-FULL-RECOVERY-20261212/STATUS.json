@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "WIP_ACTUAL_FEES_241_GREEN_BOUNDED_NATIVE_EVIDENCE_62_GREEN_LIVE_AUDIT_PENDING",
+  "state": "FINAL_SOURCE_CANDIDATE_593_INTEGRATED_GREEN_EXACT_HEAD_RELEASE_AND_LIVE_RECOVERY_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-20261212",
   "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
@@ -13,7 +13,7 @@
     "verified_rebased_tree": "52c8e916374245796597549e8b28950a61b755c9",
     "rebased_checkpoint": "ab330526983c5d44bb80ff19d29c66edc8a9f93a",
     "history_proof": "Only five unfrozen task source commits rebased onto fresh production, after remotely preserving the exact old branch. Tree equals the precomputed clean merge tree. No release-intent file history after the new base. Force-with-lease used exact old head; no frozen A/B changed and no shared workspace mutated.",
-    "post_base_validation": "Fresh combined source plus inherited ERP/MCP overlap verification pending at this status checkpoint."
+    "post_base_validation": "Fresh 22-file combined source plus inherited ERP/MCP overlap verification:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s at f106577ac707d4081fc9a3a0af231c5016ed06ce. This final checkpoint changes only this status document; runtime and tests are unchanged."
   },
   "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
   "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361 (Draft); Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
@@ -60,12 +60,15 @@
     "native_evidence_gate": "A sampled remaining payment review was read directly from its order page. Its payment card explicitly says the paid amount is not substantiated from Salla, while another safe order summary reports a paid total. Do not promote that secondary summary or the payment-method label into canonical paid-page evidence. Private case details remain owner-local. No native source refresh or financial approval triggered.",
     "integrated_before_new_base": "At018ce8490ec11ff791a4855c8d94b7eff2a18f90:554 passed, zero failures/errors/skips, exit0 in205.00s;20 files covering exact fees, native/indexed journal preservation, source/Mongo replay, statements/account history, courier bank receipts, recovery proof, native archives and MCP finance/snapshot reads. Two existing Pydantic warnings. JUnit SHA2564d9a5c308416ad454c2d46070b3492ee851d41879aab024c277432618d8bc7b8. Fresh combined validation after the ERP base update is still required.",
     "native_payment_cards": "All previously identified unsubstantiated-share cases were individually read from the actual native order-page payment cards, which consistently report no substantiated Salla paid amount. Exact case list and the secondary-summary discrepancy are saved only in owner-local mezan-full-recovery-private-audit-2026-12-12.json. This is not evidence of nonpayment or permission to invent payment; use the authorized native source-recovery path after verified publication where available.",
-    "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero."
+    "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero.",
+    "post_base_initial": "Combined post-ERP validation initially returned592 passes and one frozen provenance checksum failure. Independently compared all21 provenance/producer paths with git blobs: every difference was Windows checkout CRLF only; canonical Git SHA256 matches the immutable expected value. No source/provenance/test change was made to accept the mismatch.",
+    "post_base_final": "Re-ran all22 combined acceptance files using exact canonical Git bytes for the21 provenance paths:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s. Two pre-existing Pydantic deprecation warnings. Restored the original equivalent Windows checkout afterward and verified git status clean. Owner-local report full-recovery-integrated-erp-f106577a-canonical.xml SHA25678cd7403fd2161681fdea15d32f563bc23628f7348fe0bb883c3c6171c270046.",
+    "final_review": "Reviewed the entire runtime diff, selected native decoder, read budgets/deadline/authorization/revision fences and exact fee correspondence consumption. git diff --check exit0. Reviewed source-base classification accepts04eae6f1f62868470eb9c8de1c70a93c67322d79. No post-base intent-file transition and no frontend source edits."
   },
   "production_changed_by_this_followup": false,
   "manual_financial_writes": false,
   "lease_created": false,
   "local_fixture": "Official Mongo8.0.12 restarted only after a loopback port-availability check. Owned PID38348, port27305, replicaSet operationalprojection. Ownership: owner-local isolated-mongo-8.0.12/full-recovery-ownership.json. Preserve prior stopped ownership record and retained data. Stop only this verified owned process at task end.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Run broader combined native-journal/workspace/recovery/bank-receipt/archive and MCP financial acceptance, review the immutable full diff, and complete fresh exact-head CI. Then obtain a final new candidate A/B release artifact and all fresh release gates; only after verified publication perform evidence-backed live residual/history recovery. Source remains unfrozen. Preserve all prior frozen releases, existing automatic scheduling, unrelated work and leases."
+  "next": "Complete exact final-source CI and inspect its governed candidate artifact, then freeze a new intent-only B. Require all exact-B checks and clean-clone rehearsals before the already-authorized browser merge/publication. Fresh shared guard status must return active:false before any /app change; another chat may be verifying a newer release. Only after newer native success and all three official v5 verification rounds perform evidence-backed residual/history recovery. Preserve prior frozen releases, automatic scheduling, unrelated work and leases; keep live financial records private."
 }
