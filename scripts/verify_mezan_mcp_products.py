@@ -24,7 +24,7 @@ WRITE_SCOPE = "mezan:products:write"
 READ_NAMES = frozenset({"mezan_products_capabilities", "mezan_search_products", "mezan_get_product",
                         "mezan_product_categories", "mezan_product_variants", "mezan_product_offers",
                         "mezan_product_proposal"})
-WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile"})
+WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
 ALLOWED_READ_CALLS = frozenset({"mezan_products_capabilities", "mezan_search_products", "mezan_get_product"})
 OPEN_WORLD_NAMES = frozenset({"mezan_get_product", "mezan_product_categories", "mezan_product_variants",
                               "mezan_product_offers", *WRITE_NAMES})
@@ -136,6 +136,21 @@ EXPECTED_INPUTS = {
     "mezan_product_offers": _schema({"offer_id": {"type": "string", "pattern": "^[0-9]{1,30}$"}, "page": PAGE, "limit": LIMIT}),
     "mezan_product_proposal": _schema({"proposal_id": PROPOSAL_ID}, ["proposal_id"]),
     "mezan_product_reconcile": _schema({"proposal_id": PROPOSAL_ID}, ["proposal_id"]),
+    "mezan_product_upload_file_image": _schema({
+        "product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+        "file": {"type": "object", "properties": {
+            "download_url": {"type": "string"}, "file_id": {"type": "string"},
+            "mime_type": {"type": "string"}, "file_name": {"type": "string"}},
+            "required": ["download_url", "file_id"], "additionalProperties": False},
+        "alt": {"type": "string", "maxLength": 250, "default": ""},
+        "sort": {"type": "integer", "minimum": 0, "maximum": 10, "default": 1},
+        "is_main": {"type": "boolean", "default": False},
+        "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
+        ["product_id", "file", "idempotency_key"]),
+    "mezan_product_file_image_receipt": _schema({
+        "product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+        "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
+        ["product_id", "idempotency_key"]),
     "mezan_product_execute": _schema({"proposal_id": PROPOSAL_ID,
         "confirmation_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64}},
         ["proposal_id", "confirmation_digest"]),
@@ -190,7 +205,7 @@ def _verify_catalog(result, write_catalog):
             raise VerificationError("Product input schema differs from the reviewed contract")
         if _schema_digest(tool.get("outputSchema")) != _schema_digest({"type": "object", "additionalProperties": True}):
             raise VerificationError("Product output schema differs from the reviewed contract")
-        annotations = {"readOnlyHint": name not in WRITE_NAMES, "destructiveHint": name == "mezan_product_execute",
+        annotations = {"readOnlyHint": name not in WRITE_NAMES, "destructiveHint": name in {"mezan_product_execute", "mezan_product_upload_file_image"},
                        "idempotentHint": True, "openWorldHint": name in OPEN_WORLD_NAMES}
         if (tool.get("annotations") != annotations
                 or any(type(tool["annotations"].get(key)) is not bool for key in annotations)):
@@ -199,6 +214,10 @@ def _verify_catalog(result, write_catalog):
         security = [{"type": "oauth2", "scopes": scopes}]
         if tool.get("securitySchemes") != security or (tool.get("_meta") or {}).get("securitySchemes") != security:
             raise VerificationError("Product tool OAuth metadata differs from the reviewed contract")
+        file_params = (tool.get("_meta") or {}).get("openai/fileParams")
+        expected_file_params = ["file"] if name == "mezan_product_upload_file_image" else None
+        if file_params != expected_file_params:
+            raise VerificationError("Product file attachment metadata differs from the reviewed contract")
     return len(expected)
 
 
