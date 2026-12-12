@@ -220,6 +220,13 @@ All HTTP requests reconstruct their HTTPS authority from the server-side
 allowlist; URL-provided hosts never become network targets and redirects
 remain disabled. Do not broadly wildcard cloud-hosted URLs.
 
+If an authorized upload returns `products_mcp_chatgpt_file_host_not_allowed`,
+inspect the corresponding `mezan_product_image_file_host_rejected` event in
+the server audit log. The event records only a valid DNS hostname. Treat
+that hostname as unverified input. Confirm it belongs to the ChatGPT file
+delivery service before configuring the exact hostname. Keep unknown
+origins blocked.
+
 Deployment requirements: deploy the reviewed release, then refresh tools in
 the EXISTING Mezan ChatGPT connection. The already consented
 `mezan:products:read` and `mezan:products:write` grants suffice. Acceptance
