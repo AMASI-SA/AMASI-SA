@@ -74,3 +74,38 @@ test('unavailable source is unknown, not a zero count or successful reconciliati
   expect(host.textContent).toContain('لم تجهز بيانات هذا المصدر للمراقبة بعد');
   expect(host.textContent).not.toContain('لم تُكتشف قيود معلقة ضمن نطاق الفحص');
 });
+
+
+test('all 25 monitor paths include dedicated partial refunds and missing payout account', async () => {
+  await open();
+  expect(MONITOR_SECTIONS).toHaveLength(25);
+  expect(host.querySelectorAll('[data-testid^="monitor-category-"]')).toHaveLength(25);
+  expect(host.querySelector('[data-testid="monitor-category-returns"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-category-refund_sources"]')).not.toBeNull();
+  expect(host.textContent).toContain('استرجاعات دون حساب صرف');
+  expect(host.textContent).toContain('إيصالات الموصلين غير المعتمدة');
+  expect(api.section).not.toHaveBeenCalled();
+});
+
+test('partial refund missing payout account is explicit and the existing refund route is linked', async () => {
+  api.section.mockResolvedValueOnce({
+    category: 'refund_sources', coverage: 'partial', count: null,
+    generation: 'b'.repeat(64), scanned_at: '2026-12-13T01:00:00Z',
+    items: [{ source_id: 'salla:123', reference: '123', case_id: 'r-1',
+      refund_reference: 'REF80', refund_scope: 'partial', amount: '80.00',
+      currency: 'SAR', status: 'awaiting_account_source',
+      reason_label: 'لم يحدد المحاسب الحساب الذي صرف منه الاسترجاع' }], next_offset: null,
+  });
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-refund_sources"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('refund_sources', 0, expect.anything());
+  expect(host.textContent).toContain('جزئي');
+  expect(host.textContent).toContain('80.00');
+  expect(host.textContent).toContain('لم يُحدد بعد');
+  expect(host.textContent).toContain('حدد حساب الصرف');
+  expect(host.querySelector('a[href="/operational-balances?view=refund"]')).not.toBeNull();
+  expect(host.textContent).not.toContain('لا توجد قيود مفقودة');
+});
