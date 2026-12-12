@@ -37,6 +37,7 @@ ORIGINAL_METADATA_FIELDS = {'_id': 1, 'user_id': 1, 'file_id': 1, 'sha256': 1, '
 
 MESSAGES = {
     'statement_payment_proved': 'أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة؛ لا يشترط تاريخ التحصيل ولا مساواة حصة المنصة بكامل الطلب.',
+    'statement_order_total_fee_only': 'أصل دفعة العميل مسجل مسبقًا؛ احتسبت عمولة الكشف الفعلية بالريال بقيد مستقل دون تغيير أصل الدفعة.',
     'statement_row_incomplete': 'بيانات السطر أو العملة أو العمولة غير مكتملة؛ راجع أصل الكشف.',
     'statement_non_order_event': 'هذا رسم تحويل أو خصم مستقل؛ لا يثبت دفعة عميل أو استرجاعًا ولا يُحوّل للبنك تلقائيًا.',
     'statement_order_missing': 'الطلب غير موجود في لقطة الأرصدة المحفوظة؛ راجع الطلب وإثبات دفعه ثم حدّث الأرصدة من الصفحة الرئيسية.',
@@ -918,7 +919,7 @@ def _review(state, document, actor, external=None):
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
         proof = statement_proofs.get((oid, source['provider']))
-        from operational_statement_fx import record_basis, order_basis, native_amount
+        from operational_statement_fx import ORDER_FEE_BASIS, record_basis, order_basis, native_amount
         conversion = record_basis(proof) if proof else None
         row_fx = None
         if source['native_currency'] == 'SAR' and order.get('currency') != 'SAR':
@@ -952,7 +953,8 @@ def _review(state, document, actor, external=None):
                         'amount': proof.get('statement_amount', proof['amount']), 'reference': None, 'financial_effect': 'already_recorded'}])
                 if conversion:
                     row['currency_conversion'] = {**deepcopy(conversion), 'native_principal': proof['amount']}
-                _action(row, 'statement_payment_proved'); continue
+                _action(row, 'statement_order_total_fee_only' if conversion and conversion['basis'] == ORDER_FEE_BASIS
+                        else 'statement_payment_proved'); continue
         existing = indexed.get((oid, source['provider'], kind), [])
         if row_fx:
             try:

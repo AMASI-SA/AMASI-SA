@@ -1,0 +1,74 @@
+{
+  "task": "OPERATIONAL-FULL-RECOVERY-20261212",
+  "state": "FINAL_SOURCE_CANDIDATE_593_INTEGRATED_GREEN_EXACT_HEAD_RELEASE_AND_LIVE_RECOVERY_PENDING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-full-recovery-20261212",
+  "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
+  "original_base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
+  "integration": {
+    "reason": "Production advanced with separately reviewed ERP HMAC detail diagnostics and null-safe Salla comparison. Preserve those changes in the next release.",
+    "backup_branch": "codex/operational-full-recovery-20261212-pre-erp-base",
+    "backup_sha": "018ce8490ec11ff791a4855c8d94b7eff2a18f90",
+    "expected_combined_tree": "52c8e916374245796597549e8b28950a61b755c9",
+    "verified_rebased_tree": "52c8e916374245796597549e8b28950a61b755c9",
+    "rebased_checkpoint": "ab330526983c5d44bb80ff19d29c66edc8a9f93a",
+    "history_proof": "Only five unfrozen task source commits rebased onto fresh production, after remotely preserving the exact old branch. Tree equals the precomputed clean merge tree. No release-intent file history after the new base. Force-with-lease used exact old head; no frozen A/B changed and no shared workspace mutated.",
+    "post_base_validation": "Fresh 22-file combined source plus inherited ERP/MCP overlap verification:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s at f106577ac707d4081fc9a3a0af231c5016ed06ce. This final checkpoint changes only this status document; runtime and tests are unchanged."
+  },
+  "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
+  "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361 (Draft); Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
+  "authorization": "Owner explicitly requested completing all remaining cases after the shipping/currency release. Existing task push, Draft PR/CI, normal merge and browser publication authorization persists. This authorizes evidence-backed recovery, not fabrication of bank income, refunds, dates, identities or FX.",
+  "contract": {
+    "outcome": "Complete supported outstanding order principal, actual statement commissions and historical obligations across suppliers, drivers, couriers and employees, with explicit source-backed treatment of every residual case.",
+    "invariants": [
+      "Preserve full native principal and immutable later-payment receipts on their actual platform",
+      "Missing payment date falls back to order creation date under the approved page-payment policy",
+      "Actual uploaded commissions are separate entries and cannot block fully paid order principal",
+      "No guessed FX, new bank liquidity, duplicate payments/fees or invented original timestamps",
+      "Keep owner/order/file identity, replay, refund execution and settlement protections",
+      "Do not mutate frozen completed release pairs or other chats leases/workspaces"
+    ]
+  },
+  "confirmed_before_this_checkpoint": [
+    "Prior PR2351 production release completed with newer native green success and all three official v5 rounds; matching lease closed. Do not repeat it.",
+    "Both native courier ledgers open; current provider review pagination was read completely. Private actual rows, amounts, counts and receipt evidence remain owner-local.",
+    "A sampled fully paid foreign order already has native principal booked. The original SAR statement total differs from its saved SAR receivable, and exact actual fees remain held. Do not assume the translated overlap warning proves duplicate money.",
+    "Current production source contains subsequent product-image changes and a newer frozen release intent. Isolated new branch starts from fresh origin production; prior handoff worktree and original dirty Qoyod checkout remain unchanged.",
+    "Salla intake maps its recognized original gross column from the explicit order-total header. Fee matching currently reuses historical SAR-to-native principal conversion and rejects a SAR statement amount above that historical valuation. Original statement semantics and native economic identity must be proved before selecting a fix."
+  ],
+  "work_plan": [
+    "Reproduce real residual semantics with synthetic full-order SAR statement totals versus existing foreign native receipts and historical SAR valuation; distinguish fee-only matching from adding principal.",
+    "Implement the smallest valid source-backed fee fix, including duplicates, re-exports, added payments, wallet/split/refund and settlement guards; verify exact SAR fee precision without principal revaluation.",
+    "Restore bounded revision-consistent financial evidence access if the current whole-state capacity boundary prevents the complete requested audit; preserve authorization and read-only behavior.",
+    "Audit and recover each remaining category using native evidence; verify all source families and original versus first-observed dates. Do not certify history from totals or as-of alone.",
+    "Complete affected and broader meaningful checks, fresh exact-head CI and a new governed source/intent release pair only after source is final. Use all fresh shared release gates and browser publication proof before live financial recovery.",
+    "Retain a private before/after enumeration and public technical handoff with exact SHAs, verified effects and any concrete externally unresolvable cases."
+  ],
+  "verification": {
+    "resume": "Applicable AGENTS and prior task STATUS/canonical PR comments read. Prior remote handoff SHA verified; task checkout clean. Fresh production fetch resolved to base above. Operational runtime source diff since PR2351 is empty.",
+    "code_status": "Added a fee-only correspondence between Salla v1 explicit order-total source rows and one independently booked full native receipt. It preserves the original receivable and historical SAR valuation, exact statement SAR fees, source/receipt fingerprints and replay behavior. No global FX cap was relaxed, no principal or bank cash introduced, and existing frozen fee proofs cannot be replaced.",
+    "red": "Two integration cases failed before runtime edits because the actual SAR commission was absent. A third below-valuation case already passed. Synthetic data only.",
+    "focused": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_statement_order_fee_cover.py --tb=short: 21 passed, exit0, 3.21s. Covers higher/lower statement totals, replay/missing file/re-export, source/receipt/owner tampering, later rate conflicts, added native receipts, first unbooked admission, non-Salla transactions, wallets/splits/refunds/unapproved files and existing frozen fee preservation.",
+    "test_diagnosis": "A missing stamp import was corrected during implementation. A new overly broad equality assertion was corrected to require unchanged original valuation fields plus the existing explicit conflict metadata when a later quote changes; production quote-conflict behavior was not weakened.",
+    "adjacent_initial": "8-file real-Mongo adjacent run: 239 passed, 1 failed, exit1 in79.22s. The valid pre-existing first-statement FX-conflict guard was restored by excluding that conflict from the fee-only fallback. No existing test was edited. Fresh affected FX plus fee-cover run: 60 passed, exit0 in11.23s.",
+    "real_source_boundary": "New real-Mongo collect/refresh/commit/reload/replay regression initially reproduced a missing fee because canonical cancelled='0' was incorrectly treated as true by the new admission guard. Corrected the guard to compare normalized money, preserving real cancellation/refund rejection. Full new file now22 passed, exit0 in6.32s; two existing Pydantic warnings. No temporary diagnostic output retained.",
+    "adjacent_final": "Fresh complete8-file FX/payment/fee/reconciliation/consumer/SAR run at15998e91f07be5f5ddc1610d9ee4b526ec3d9de2:241 passed, zero failures, exit0 in70.21s; two existing Pydantic warnings. Owner-local full-recovery-fee-adjacent-final.xml.",
+    "bounded_read_red": "Three actual Mongo/MCP transport cases reproduced global capacity failure before selected-root implementation; the requested oversized-section refusal already passed. Synthetic native immutable pages only.",
+    "bounded_read_green": "Selected reads, existing finance reads and finance snapshot suites:62 passed, exit0 in23.93s. Explicit native paged roots, no unrelated history hydration, unknown-count storage manifests, privacy/tenant aliases, exact two-currency fee evidence, same byte/page/time budget, shared absolute fallback deadline, final revision/authorization fences, corrupt-page fail-closed and reader cleanup; no DB changes. Owner-local full-recovery-bounded-finance-reads-final.xml.",
+    "bounded_read_scope": "Only explicit evidence manifest/record requests can fall back after a paged global preflight capacity error. Full-state readers and ready-balance background builds retain their original complete-state contract and budgets. Oversized requested sections remain errors; legacy combined audit tails are never advertised as complete. native_read_scope distinguishes header/selected verification from whole aggregate verification.",
+    "additional_public_acceptance": "Fee-only suite now24 passed, exit0 in12.12s, including unchanged original native and indexed journal rows plus one separate exact SAR commission. Reconciliation now explicitly says the original payment was already recorded and only the commission was added. Selected-read suite now11 passed, exit0 in5.03s, including nested parent-root decoding and explicit non-verification of corrupt unread siblings; no runtime change for those last two cases.",
+    "native_evidence_gate": "A sampled remaining payment review was read directly from its order page. Its payment card explicitly says the paid amount is not substantiated from Salla, while another safe order summary reports a paid total. Do not promote that secondary summary or the payment-method label into canonical paid-page evidence. Private case details remain owner-local. No native source refresh or financial approval triggered.",
+    "integrated_before_new_base": "At018ce8490ec11ff791a4855c8d94b7eff2a18f90:554 passed, zero failures/errors/skips, exit0 in205.00s;20 files covering exact fees, native/indexed journal preservation, source/Mongo replay, statements/account history, courier bank receipts, recovery proof, native archives and MCP finance/snapshot reads. Two existing Pydantic warnings. JUnit SHA2564d9a5c308416ad454c2d46070b3492ee851d41879aab024c277432618d8bc7b8. Fresh combined validation after the ERP base update is still required.",
+    "native_payment_cards": "All previously identified unsubstantiated-share cases were individually read from the actual native order-page payment cards, which consistently report no substantiated Salla paid amount. Exact case list and the secondary-summary discrepancy are saved only in owner-local mezan-full-recovery-private-audit-2026-12-12.json. This is not evidence of nonpayment or permission to invent payment; use the authorized native source-recovery path after verified publication where available.",
+    "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero.",
+    "post_base_initial": "Combined post-ERP validation initially returned592 passes and one frozen provenance checksum failure. Independently compared all21 provenance/producer paths with git blobs: every difference was Windows checkout CRLF only; canonical Git SHA256 matches the immutable expected value. No source/provenance/test change was made to accept the mismatch.",
+    "post_base_final": "Re-ran all22 combined acceptance files using exact canonical Git bytes for the21 provenance paths:593 passed, zero failures/errors/skips,32 subtests, exit0 in208.13s. Two pre-existing Pydantic deprecation warnings. Restored the original equivalent Windows checkout afterward and verified git status clean. Owner-local report full-recovery-integrated-erp-f106577a-canonical.xml SHA25678cd7403fd2161681fdea15d32f563bc23628f7348fe0bb883c3c6171c270046.",
+    "final_review": "Reviewed the entire runtime diff, selected native decoder, read budgets/deadline/authorization/revision fences and exact fee correspondence consumption. git diff --check exit0. Reviewed source-base classification accepts04eae6f1f62868470eb9c8de1c70a93c67322d79. No post-base intent-file transition and no frontend source edits."
+  },
+  "production_changed_by_this_followup": false,
+  "manual_financial_writes": false,
+  "lease_created": false,
+  "local_fixture": "Official Mongo8.0.12 restarted only after a loopback port-availability check. Owned PID38348, port27305, replicaSet operationalprojection. Ownership: owner-local isolated-mongo-8.0.12/full-recovery-ownership.json. Preserve prior stopped ownership record and retained data. Stop only this verified owned process at task end.",
+  "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
+  "next": "Complete exact final-source CI and inspect its governed candidate artifact, then freeze a new intent-only B. Require all exact-B checks and clean-clone rehearsals before the already-authorized browser merge/publication. Fresh shared guard status must return active:false before any /app change; another chat may be verifying a newer release. Only after newer native success and all three official v5 verification rounds perform evidence-backed residual/history recovery. Preserve prior frozen releases, automatic scheduling, unrelated work and leases; keep live financial records private."
+}
