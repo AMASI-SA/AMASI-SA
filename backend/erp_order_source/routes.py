@@ -67,15 +67,9 @@ def make_erp_order_source_router(service, metadata):
 
     @router.post("/original-order", include_in_schema=False)
     async def original_order(request: Request):
-        def failure(code, detail, *, diagnostic=None):
-            headers = dict(NO_STORE)
-            # Only a successfully authenticated ERP source client may receive a
-            # fixed diagnostic category. Never reflect external exception text.
-            if authenticated and diagnostic is not None:
-                headers["X-Mezan-Erp-Source-Diagnostic"] = diagnostic
-            return JSONResponse({"detail": detail}, status_code=code, headers=headers)
+        def failure(code, detail):
+            return JSONResponse({"detail": detail}, status_code=code, headers=NO_STORE)
 
-        authenticated = False
         try:
             async with asyncio.timeout(MAX_OPERATION_SECONDS):
                 headers = _headers(request)
@@ -83,7 +77,6 @@ def make_erp_order_source_router(service, metadata):
                 now = service.now()
                 expected = verify_request(body, headers, key_id=service.config.key_id,
                     secret=service.config.secret, expected_scope=service.config.expected_scope(), now=now)
-                authenticated = True
                 await metadata.admit(nonce_id=nonce_claim_id(service.config.key_id, expected),
                                      key_id=service.config.key_id, owner_id=service.config.owner_id, now=now)
                 raw = await service.read(expected)
@@ -92,10 +85,8 @@ def make_erp_order_source_router(service, metadata):
             return failure(401, "erp_source_unauthorized")
         except SourceRateLimited:
             return failure(429, "erp_source_rate_limited")
-        except MetadataUnavailable:
+        except (MetadataUnavailable, SourceUnavailable):
             return failure(503, "erp_source_unavailable")
-        except SourceUnavailable as error:
-            return failure(503, "erp_source_unavailable", diagnostic=error.diagnostic)
         except asyncio.CancelledError:
             raise
         except BaseException:
