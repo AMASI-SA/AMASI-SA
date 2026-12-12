@@ -187,39 +187,39 @@ authorized real change with readback.
 The existing Mezan MCP app exposes two additive file tools when product writes
 are enabled:
 
-- \`mezan_product_upload_file_image\` accepts one top-level \`file\` parameter
-  declared under \`_meta["openai/fileParams"]\`. ChatGPT injects a short-lived,
+- `mezan_product_upload_file_image` accepts one top-level `file` parameter
+  declared under `_meta["openai/fileParams"]`. ChatGPT injects a short-lived,
   signed download URL and file ID for an uploaded or library-selected photo.
-  The MCP service validates the issuer-linked owner, Salla \`products.read_write\`
+  The MCP service validates the issuer-linked owner, Salla `products.read_write`
   scope and live product ID, then streams up to 5 MiB of JPEG, PNG or WebP
   bytes from a trusted ChatGPT file host and sends the photo as multipart
-  directly to Salla's \`POST /products/{id}/images\` endpoint.
-- \`mezan_product_file_image_receipt\` performs a read-only Salla image-ID
+  directly to Salla's `POST /products/{id}/images` endpoint.
+- `mezan_product_file_image_receipt` performs a read-only Salla image-ID
   check for an earlier upload. It does not retransmit the photo. The upload
   stores a durable owner-scoped, idempotency-keyed receipt and never logs the
   signed download URL or the downloaded bytes.
 
 Upload files in the requested gallery order, giving the first photo
-\`is_main=true\` and subsequent photos \`false\`. Use a stable distinct
+`is_main=true` and subsequent photos `false`. Use a stable distinct
 idempotency key for each file. Unknown upload results must not be retried with
 a new key because the provider could already have created the image. An exact
 receipt is the source of truth. The tool never edits prices, inventory or
 accounting costs, and it cannot delete/reorder existing photos.
 
 This extends, rather than replaces, the existing public HTTPS image URL
-flow in \`mezan_product_preview(action="media")\` and the native Product V2
+flow in `mezan_product_preview(action="media")` and the native Product V2
 media approval workflow. There is no requirement to publish product photos on
 a third-party public host or create a second ChatGPT/Mezan app.
 
 Security: only signed HTTPS ChatGPT file-host URLs are downloaded; no redirects,
 embedded credentials, custom ports, local/private IP addresses, unbounded
 media, or unverified file signatures are allowed. The recognized host suffixes
-are \`oaiusercontent.com\`, \`openai.com\` and \`chatgpt.com\`; deployments can
-add a specifically verified hostname through \`MEZAN_MCP_CHATGPT_FILE_HOSTS\`.
+are `oaiusercontent.com`, `openai.com` and `chatgpt.com`; deployments can
+add a specifically verified hostname through `MEZAN_MCP_CHATGPT_FILE_HOSTS`.
 Do not broadly wildcard arbitrary cloud-hosted URLs.
 
 Deployment requirements: deploy the reviewed release, then refresh tools in
 the EXISTING Mezan ChatGPT connection. The already consented
-\`mezan:products:read\` and \`mezan:products:write\` grants suffice. Acceptance
+`mezan:products:read` and `mezan:products:write` grants suffice. Acceptance
 requires seeing the new tool in ChatGPT and uploading a test image with a
 verified image ID, Salla CDN URL and product readback.
