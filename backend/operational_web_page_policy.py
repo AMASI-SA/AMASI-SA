@@ -77,6 +77,13 @@ def enforce_operational_web_pages(modes, path, method, query=None):
     if path == "/inventory" or path.startswith(("/inventory-", "/standalone-inventory/")):
         # The product workspace catalogue applies its own exact route and method checks.
         return
+    # This saved projection is separately restricted to the owner by its
+    # route. Staff page grants never authorize its contents.
+    if (path == "/workspace/monitoring"
+            or re.fullmatch(r"/workspace/monitoring/[a-z_]+", path)):
+        if method == "GET":
+            return
+        _deny()
     if path in {"/workspace/context", "/workspace/bootstrap"} and method == "GET":
         if not modes.keys() & (WORKSPACE - {"balances.returns", "balances.exchanges", "balances.fees"}):
             _deny()
