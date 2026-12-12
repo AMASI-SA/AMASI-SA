@@ -24,7 +24,8 @@ from erp_order_source.routes import make_erp_order_source_router
 from erp_order_source.service import OriginalSourceService
 from erp_order_source.vendor.order_source_request_auth import SOURCE_PATH, make_request_headers
 from erp_order_source.vendor.order_source_wire import make_source_request, verify_source_response
-from erp_order_source.vendor.salla_original_order_reader import SallaOriginalOrderReader, _exchange
+from erp_order_source.countdown_reader import CountdownReader as SallaOriginalOrderReader
+from erp_order_source.vendor.salla_original_order_reader import _exchange
 
 
 NOW = datetime(2026, 12, 10, 19, 30, tzinfo=timezone.utc)
@@ -506,3 +507,47 @@ def test_unpaid_order_and_missing_phone_remain_original_source_facts():
         assert "phone" not in order["customer"]
     with loopback_provider() as pair:
         asyncio.run(exercise(*pair))
+
+
+@pytest.mark.parametrize("seconds,change,expected", [
+    ((75119, 75118, 75117), None, 200),
+    ((75119, 75118, 75117), "amount", 503),
+    ((75119, 75118, 75117), "changed_items", 503),
+    ((75119, 75118, 75117), "changed_header", 503),
+    ((75119, 75118, 75119), None, 503),
+    ((75119, 75118, 75000), None, 503),
+    ((75119, 75118, None), None, 503),
+    ((2, 1, 0), None, 503),
+])
+def test_countdown_requires_stable_deadline_and_business_fields(seconds, change, expected):
+    with loopback_provider() as (provider, factory):
+        provider.mode = change
+        original = provider.payload
+        tick = [0]
+
+        def payload(path):
+            value = original(path)
+            if path.endswith("?format=light"):
+                index = provider.header_count - 1
+                value["data"]["pending_payment_ends_at"] = seconds[index]
+                if change == "amount" and index == 2:
+                    value["data"]["payment_actions"]["remaining_action"]["paid_amount"]["amount"] = "0"
+            elif "/orders/items?" in path:
+                tick[0] += 1
+            return value
+
+        provider.payload = payload
+        fernet = Fernet(Fernet.generate_key())
+        db = Database(fernet.encrypt(TOKEN.encode()))
+        app = make_app(db, lambda **kw: factory(monotonic=lambda: tick[0], **kw), fernet)
+        request, body, headers = request_bytes()
+        response = asyncio.run(send(app, body, headers))
+        assert response.status_code == expected
+        if expected == 200:
+            verified = verify_source_response(response.content, expected_request=request,
+                key_id=CONFIG.key_id, secret=CONFIG.secret, now=NOW.isoformat())
+            assert verified["original_order"] == {
+                **provider.header, "pending_payment_ends_at": seconds[0], "items": provider.items}
+            assert len(provider.requests) == 6
+        else:
+            assert "signature" not in response.text
