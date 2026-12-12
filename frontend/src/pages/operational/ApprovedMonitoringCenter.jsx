@@ -141,7 +141,7 @@ export default function ApprovedMonitoringCenter() {
       if (!controller.signal.aborted) setResult({ loading: false, data: null, error });
     });
     return () => controller.abort();
-  }, [selected?.[0], offset, reload]);
+  }, [selected, offset, reload]);
 
   const byId = useMemo(() => Object.fromEntries((overview.data?.categories || [])
     .map(item => [item.category, item])), [overview.data]);
