@@ -5,12 +5,14 @@ actual SAR amounts; they must never round-trip through the order currency.
 """
 from copy import deepcopy
 from decimal import Decimal, ROUND_HALF_UP
+import re
 
-from operational_statement_payment import cash
+from operational_statement_payment import cash, stamp
 
 
 SCHEMA = 'operational_statement_fx_v1'
 SOURCES = frozenset({'salla_order_fx', 'salla_list_paid'})
+ORDER_FEE_BASIS = 'salla_statement_order_total_fee_only'
 FIELDS = ('statement_currency', 'statement_amount', 'fee_currency', 'statement_fx')
 CENT = Decimal('.01')
 
@@ -34,8 +36,14 @@ def validate_basis(basis, owner, oid, number, provider, currency):
             or (basis.get('owner_id'), basis.get('order_id'), basis.get('order_number'),
                 basis.get('provider'), basis.get('currency'), basis.get('statement_currency'))
             != (owner, str(oid), str(number), provider, currency, 'SAR')
-            or currency == 'SAR' or basis.get('basis') not in SOURCES
+            or currency == 'SAR' or basis.get('basis') not in SOURCES | {ORDER_FEE_BASIS}
             or min(cash(basis.get('native_paid')), cash(basis.get('sar_paid'))) <= 0):
+        raise ValueError('provider_statement_fx_unproven')
+    if basis['basis'] == ORDER_FEE_BASIS and (
+            provider != 'salla' or basis.get('principal_semantics') != 'salla_order_total'
+            or not isinstance(basis.get('receipt_id'), str) or not basis['receipt_id']
+            or any(not isinstance(basis.get(key), str) or not re.fullmatch(r'[a-f0-9]{64}', basis[key])
+                   for key in ('receipt_fingerprint', 'source_file_hash', 'source_row_fingerprint'))):
         raise ValueError('provider_statement_fx_unproven')
     return basis
 
@@ -49,12 +57,86 @@ def record_basis(record):
     if (record.get('statement_currency') != 'SAR' or record.get('fee_currency') != 'SAR'
             or native_amount(record.get('statement_amount'), basis) != cash(record['amount'])):
         raise ValueError('provider_statement_fx_unproven')
+    if basis['basis'] == ORDER_FEE_BASIS and (
+            cash(record['amount']) != cash(basis['native_paid'])
+            or cash(record['statement_amount']) != cash(basis['sar_paid'])
+            or len(record.get('sources', [])) != 1
+            or record['sources'][0].get('file_hash') != basis['source_file_hash']
+            or record['sources'][0].get('row_fingerprint') != basis['source_row_fingerprint']):
+        raise ValueError('provider_statement_fx_unproven')
     return basis
+
+
+def check_order_fee_receipt(state, basis):
+    """A correspondence with a real receipt, never a new FX quote or payment."""
+    from operational_statement_payment import digest
+    from operational_order_payment_events import entries
+    receipt = next((row for row in entries(state, basis['order_id'])
+                    if row['id'] == basis['receipt_id']), None)
+    if (not receipt or digest(receipt) != basis['receipt_fingerprint']
+            or (receipt['owner_id'], receipt['order_number'], receipt['provider'], receipt['currency'])
+            != (basis['owner_id'], basis['order_number'], 'salla', basis['currency'])
+            or cash(receipt['amount']) != cash(basis['native_paid'])):
+        raise ValueError('provider_statement_fee_evidence_changed')
+
+
+def order_fee_basis(state, order, share, *, retained=None):
+    """Price an already booked whole-order receipt from Salla's actual fee row.
+
+    The v1 Salla intake reads gross from its explicit order-total column. A
+    single such row can price one independently recorded full native receipt.
+    It cannot establish principal, split a payment, replace an accepted fee,
+    or change the original SAR valuation. No market/estimated rate is used.
+    """
+    from operational_order_payment_events import entries, registry
+    from operational_statement_payment import digest
+    if retained or share['provider'] != 'salla' or share['currency'] != 'SAR':
+        return None
+    payment = order.get('payment') or {}
+    if (payment.get('provider') != 'salla' or payment.get('split')
+            or payment.get('refunds') or payment.get('refund_allocation_unresolved')
+            or payment.get('cancellations') or payment.get('cancelled')
+            or cash((order.get('statement_wallet') or {}).get('amount', '0'))):
+        return None
+    oid, owner = str(order['id']), state['owner_id']
+    saved = registry(state, oid)
+    if (not saved or len(saved['entries']) != 1 or set(saved['obligation_ids']) != {'salla'}
+            or saved.get('currency') != order['currency']
+            or saved.get('order_number') != str(order['order_number'])):
+        return None
+    receipt, = entries(state, oid)
+    native = cash(receipt['amount'])
+    if (receipt['provider'] != 'salla' or native != cash(payment.get('gross'))
+            or native != cash(order.get('statement_order_total', payment.get('gross')))
+            or stamp(receipt.get('order_created_at')) != stamp(order.get('created_at'))
+            or len(share.get('sources', [])) != 1):
+        return None
+    source = share['sources'][0]
+    if source.get('principal_authorized_by') != owner:
+        return None
+    claim = state['engine']['obligations'].get(saved['obligation_ids']['salla']) or {}
+    original = claim.get('native_balance') or claim
+    if (claim.get('incomplete') or claim.get('party_id') != 'salla'
+            or original.get('currency') != order['currency']
+            or cash(original.get('confirmed', '0')) != native):
+        return None
+    return {'schema': SCHEMA, 'owner_id': owner, 'order_id': oid,
+        'order_number': str(order['order_number']), 'provider': 'salla',
+        'currency': order['currency'], 'statement_currency': 'SAR',
+        'native_paid': format(native, '.2f'), 'sar_paid': share['principal_amount'],
+        'basis': ORDER_FEE_BASIS, 'principal_semantics': 'salla_order_total',
+        'receipt_id': receipt['id'], 'receipt_fingerprint': digest(receipt),
+        'source_file_hash': source['file_hash'], 'source_row_fingerprint': source['row_fingerprint']}
 
 
 def order_basis(state, order, provider, *, saved_bases=None, retained=None):
     """Consume canonical normalized evidence, never a market/external FX rate."""
     owner, oid, number, currency = state['owner_id'], str(order['id']), str(order['order_number']), order['currency']
+    previous = record_basis(retained) if retained and any(key in retained for key in FIELDS) else None
+    if previous is not None and previous['basis'] == ORDER_FEE_BASIS:
+        validate_basis(previous, owner, oid, number, provider, currency)
+        check_order_fee_receipt(state, previous)
+        return deepcopy(previous)
     identities = ('provider:' + oid, 'provider:' + oid + ':' + provider)
     candidates = [saved_bases[key] for key in identities if saved_bases and key in saved_bases
                   and saved_bases[key].get('provider') == provider and saved_bases[key].get('currency') == currency]
@@ -74,7 +156,6 @@ def order_basis(state, order, provider, *, saved_bases=None, retained=None):
     elif saved_bases is not None:
         if len(candidates) == 1:
             current = {key: candidates[0][key] for key in ('native_paid', 'sar_paid', 'basis')}
-    previous = record_basis(retained) if retained and any(key in retained for key in FIELDS) else None
     if previous is None and len(candidates) == 1:
         previous = {'schema': SCHEMA, 'owner_id': owner, 'order_id': oid, 'order_number': number,
                     'provider': provider, 'currency': currency, 'statement_currency': 'SAR',
@@ -110,9 +191,23 @@ def normalize_share(state, order, share, *, saved_bases=None, retained=None):
         return share
     if share['currency'] != 'SAR' or order['currency'] == 'SAR':
         raise ValueError('provider_statement_currency_conflict')
-    basis = order_basis(state, order, share['provider'], saved_bases=saved_bases, retained=retained)
+    try:
+        basis = order_basis(state, order, share['provider'], saved_bases=saved_bases, retained=retained)
+        native = native_amount(share['principal_amount'], basis)
+    except ValueError as exc:
+        if str(exc) not in {'provider_statement_order_total_conflict',
+                           'provider_statement_fx_unproven', 'provider_statement_fx_conflict'}:
+            raise
+        basis = order_fee_basis(state, order, share, retained=retained)
+        if basis is None:
+            raise
+        native = cash(basis['native_paid'])
+    else:
+        actual = order_fee_basis(state, order, share, retained=retained)
+        if actual is not None and native != cash(actual['native_paid']):
+            basis, native = actual, cash(actual['native_paid'])
     return {**deepcopy(share), 'currency': order['currency'],
-            'principal_amount': format(native_amount(share['principal_amount'], basis), '.2f'),
+            'principal_amount': format(native, '.2f'),
             'statement_currency': 'SAR', 'statement_amount': share['principal_amount'],
             'fee_currency': 'SAR', 'statement_fx': basis}
 
@@ -133,6 +228,8 @@ def check_statement_fee(state, event, context, order):
     if canonical_statement:
         if record_basis(proof) is None or event != _event(proof):
             raise ValueError('provider_statement_fee_evidence_changed')
+        if basis['basis'] == ORDER_FEE_BASIS:
+            check_order_fee_receipt(state, basis)
         principal = cash(proof['amount'])
         canonical = ('fact', identity)
         receipt_cover = False
