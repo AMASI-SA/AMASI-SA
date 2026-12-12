@@ -8,11 +8,47 @@ from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from .vendor.order_source_wire import (
     MAX_CLOCK_SKEW_SECONDS, MAX_REQUEST_AGE_SECONDS, PURPOSE, _instant, seal_source_response,
 )
-from .vendor.salla_original_order_reader import SallaOriginalOrderReader
+from .vendor.salla_original_order_reader import SallaOriginalOrderReader, SallaReadError
 
 
 class SourceUnavailable(ValueError):
     """Fixed diagnostics only; never retain upstream exceptions or payloads."""
+
+    def __init__(self, reason, *, diagnostic="source_unavailable"):
+        super().__init__(reason)
+        self.diagnostic = diagnostic if diagnostic in _SAFE_DIAGNOSTICS else "source_unavailable"
+
+
+# This allowlist is a reviewed protocol surface, not provider error text.
+_SAFE_DIAGNOSTICS = frozenset({
+    "source_unavailable", "source_binding", "provider_auth", "provider_http",
+    "provider_transport", "provider_timeout", "items_incomplete",
+    "observation_changed", "store_identity", "provider_contract",
+})
+_READER_CATEGORIES = {
+    "salla_reader_access_denied": "provider_auth",
+    "salla_reader_http_status_rejected": "provider_http",
+    "salla_reader_http_failed": "provider_transport",
+    "salla_reader_observation_expired": "provider_timeout",
+    "salla_reader_items_truncated": "items_incomplete",
+    "salla_reader_native_item_incomplete": "items_incomplete",
+    "salla_reader_items_invalid": "items_incomplete",
+    "salla_reader_pagination_invalid": "items_incomplete",
+    "salla_reader_pagination_changed": "items_incomplete",
+    "salla_reader_pagination_missing": "items_incomplete",
+    "salla_reader_page_limit_exceeded": "items_incomplete",
+    "salla_reader_item_limit_exceeded": "items_incomplete",
+    "salla_reader_order_changed": "observation_changed",
+    "salla_reader_items_changed": "observation_changed",
+    "salla_reader_header_items_conflict": "observation_changed",
+    "salla_reader_store_scope_mismatch": "store_identity",
+    "salla_reader_order_scope_mismatch": "store_identity",
+}
+
+
+def _safe_reader_diagnostic(error):
+    # Fixed string from SallaReadError only; never expose arbitrary exception data.
+    return _READER_CATEGORIES.get(str(error), "provider_contract")
 
 
 OWNER_FIELDS = {"_id": 1, "id": 1, "role": 1, "is_owner": 1,
@@ -104,7 +140,7 @@ class OriginalSourceService:
         except SourceUnavailable:
             raise
         except Exception:
-            raise SourceUnavailable("erp_source_binding_unavailable") from None
+            raise SourceUnavailable("erp_source_binding_unavailable", diagnostic="source_binding") from None
 
     async def read(self, request):
         before = await self._binding()
@@ -118,13 +154,22 @@ class OriginalSourceService:
             observed = await asyncio.wait_for(asyncio.to_thread(reader.read, request["order_id"]), timeout=31)
         except asyncio.CancelledError:
             raise
+        except SallaReadError as error:
+            raise SourceUnavailable(
+                "erp_source_observation_unavailable",
+                diagnostic=_safe_reader_diagnostic(error),
+            ) from None
+        except TimeoutError:
+            raise SourceUnavailable(
+                "erp_source_observation_unavailable", diagnostic="provider_timeout",
+            ) from None
         except BaseException:
             raise SourceUnavailable("erp_source_observation_unavailable") from None
         finally:
             token = None
         after = await self._binding()
         if after != before:
-            raise SourceUnavailable("erp_source_binding_changed")
+            raise SourceUnavailable("erp_source_binding_changed", diagnostic="source_binding")
         try:
             metadata = observed.metadata
             exported = self.now()
