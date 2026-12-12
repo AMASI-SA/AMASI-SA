@@ -127,3 +127,26 @@ def test_unknown_source_never_fetches_ledger_or_returns_empty_as_certified():
     assert page["count"] is None
     assert page["items"] == []
     assert page["next_offset"] is None
+
+
+def test_monitor_has_full_25_category_registry_and_refund_account_statuses():
+    required = {"orders", "order_payments", "returns", "refund_sources", "return_shipping",
+                "suppliers", "supplier_payments", "inventory", "shipping", "drivers",
+                "driver_receipts", "pos_receipts", "cash_receipts", "providers",
+                "gateway_fees", "settlements", "commissions", "expenses", "advertising",
+                "payroll", "custody", "bank_transfers", "taxes", "fx", "other"}
+    assert set(CATEGORIES) == required
+    assert len(CATEGORIES) == len(required) == 25
+    item = public_item({
+        "reference": "1234", "source_id": "1234", "status": "awaiting_account_source",
+        "case_id": "refund1", "refund_reference": "SALLA-80",
+        "refund_scope": "partial", "amount": "80.00",
+        "refund_source_type": None, "refund_source_id": None,
+        "customer_name": "DO-NOT-LEAK", "customer_phone": "DO-NOT-LEAK",
+    })
+    assert item["case_id"] == "refund1"
+    assert item["refund_scope"] == "partial"
+    assert item["amount"] == "80.00"
+    assert "DO-NOT-LEAK" not in repr(item)
+    assert public_item({"reference": "123", "source_id": "123",
+                        "status": "awaiting_execution"}) is not None
