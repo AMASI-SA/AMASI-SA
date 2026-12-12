@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-BALANCE-NOV30-20261211",
-  "state": "PRODUCTION_VERIFIED_LIVE_SAVE_SUCCEEDED_COMPARISON_LIMIT_DISCLOSED",
+  "state": "PRODUCTION_LIVE_SAVE_SUCCEEDED_FOLLOWUP_READ_AUDIT_PARTIAL",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-balances-release-handoff-20261212",
   "base": "a5e2f115a5f603eea353f3460828f271e797dec9",
@@ -11,6 +11,25 @@
   "history_rebase_proof": {"before_and_after_tree": "ced7aaae1f9fc3fa4420ab7dcd427f479a27ff11", "unfrozen_task_commits_only": true, "intent_history_after_production_base": "empty", "resolve_candidate_source_base": "PASS: d0ba4565b3e2244de9d92ccf15bcfb77f3c00eaf"},
   "authorization": "User explicitly authorized task-branch commits/pushes, Draft PR/CI, and then merge and publish from our browser. The ongoing authorized objective remains successful operational balance recovery. Do not repeat the completed PR 2347 deployment.",
   "production_changed": true,
+  "follow_up_read_audit": {
+    "task": "OPERATIONAL-POSTING-COMPLETENESS-READ-AUDIT-20261212",
+    "scope": "Owner asked for latest entries by supplier, store driver, carrier and employee, historical catch-up and commissions from uploaded statements.",
+    "state": "PARTIAL_VERIFICATION; exhaustive historical financial completeness and all category-wide maximum timestamps cannot be certified through the available read boundaries.",
+    "precedence": "This follow-up governs completeness claims for the new owner question. release_handoff remains evidence of successful publication and a saved calculation, not certification of every historical financial entry.",
+    "read_only": true,
+    "production_changed_during_followup": false,
+    "financial_writes_during_followup": false,
+    "scheduler_toggles_during_followup": false,
+    "implementation_changes_during_followup": false,
+    "evidence": "Owner-authorized native ledger, automatic history, directory and statement-review views. Statement-list cached results were distinguished from fresh previews. Resource kind/id was checked to separate employee, custody and store-driver records with identical names. Date-format semantics were inspected in the deployed source.",
+    "read_limits": ["finance_mcp_capacity_exceeded", "finance_mcp_revision_changed followed by fresh revision and a capacity failure", "carrier-specific native ledger preparation/read timeouts"],
+    "private_local_record": "C:/Users/amasi/Downloads/mezan-ledger-read-audit-2026-12-12-01a2662d.json",
+    "private_local_record_sha256": "265466f035048d0e61b59616420957e52cd3378426d209d63c340e7bd52d3c7d",
+    "validation": "Private record JSON parsed; file-line status totals and unresolved-row arithmetic independently checked. No new software test or deployment was required for this read-only inquiry.",
+    "privacy": "Private financial observations, entity names, statement references and transaction details remain in the owner-local evidence and owner chat. They are deliberately omitted from this repository handoff and PR comments.",
+    "browser": "Temporary audit-source tabs closed. Original native balance tools page restored, connection retried once through its normal read-only control, and existing shared code-server buffer/processes preserved.",
+    "next": "Return qualified findings privately to the owner. Do not infer complete historical posting from a saved calculation or matched principal. Do not approve, backfill, execute financial operations, repeat publication or change frozen A/B pairs merely to answer this inquiry. A future read-capacity repair or concrete missing-entry review is separately scoped work."
+  },
   "release_handoff": {
     "canonical_ledger": "https://github.com/AMASI-SA/AMASI-SA/pull/2349 (Issue1006 is full)",
     "source_branch": "codex/operational-scheduled-lease-20261212",
