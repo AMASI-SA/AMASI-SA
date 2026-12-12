@@ -45,6 +45,10 @@ def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(mon
     "https://someone:password@files.oaiusercontent.com/x",
     "https://files.oaiusercontent.com:444/x",
     "https://files.oaiusercontent.com/x#fragment",
+    "https://uploads.oaiusercontent.com/x",
+    "https://files.oaiusercontent.com//internal/path",
+    "https://files.oaiusercontent.com",
+    " https://files.oaiusercontent.com/x",
 ])
 def test_signed_url_is_strictly_host_allowlisted(url):
     with pytest.raises(HTTPException):
@@ -116,3 +120,20 @@ async def test_unknown_provider_result_is_not_automatically_resubmitted(monkeypa
     assert initial["status"] == "unknown" and initial["reconciliation_required"]
     repeat = await images.upload(db, {"id": "owner"}, _args())
     assert repeat["status"] == "unknown" and len(calls) == 1
+
+
+def test_file_url_rebuilds_from_pinned_origin_with_signed_path_only():
+    url = "https://files.oaiusercontent.com:443/api/files/file123?token=signed123"
+    assert images._file_url(_file(url=url)) == \
+        "https://files.oaiusercontent.com/api/files/file123?token=signed123"
+
+
+def test_file_url_rejects_unconfigured_subdomains_and_userinfo_lookalikes():
+    for url in (
+        "https://files.oaiusercontent.com.attacker.example/x",
+        "https://files.oaiusercontent.com@127.0.0.1/private",
+        "https://127.0.0.1:443/private",
+        "https://sub.files.oaiusercontent.com/abc",
+    ):
+        with pytest.raises(HTTPException):
+            images._file_url(_file(url=url))
