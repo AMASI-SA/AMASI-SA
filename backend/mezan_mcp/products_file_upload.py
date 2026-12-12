@@ -48,6 +48,7 @@ _TRUSTED_FILE_ORIGINS = {
     "files.oaiusercontent.com": "https://files.oaiusercontent.com",
     "files.openai.com": "https://files.openai.com",
     "api.openai.com": "https://api.openai.com",
+    "sdmntprindiasocentral.oaiusercontent.com": "https://sdmntprindiasocentral.oaiusercontent.com",
 }
 
 

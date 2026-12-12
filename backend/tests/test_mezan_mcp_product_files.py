@@ -46,6 +46,8 @@ def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(mon
     "https://files.oaiusercontent.com:444/x",
     "https://files.oaiusercontent.com/x#fragment",
     "https://uploads.oaiusercontent.com/x",
+    "https://sdmntprindiasocentral.oaiusercontent.com.evil.test/x",
+    "https://other-sdmntprindiasocentral.oaiusercontent.com/x",
     "https://files.oaiusercontent.com//internal/path",
     "https://files.oaiusercontent.com",
     " https://files.oaiusercontent.com/x",
@@ -53,6 +55,11 @@ def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(mon
 def test_signed_url_is_strictly_host_allowlisted(url):
     with pytest.raises(HTTPException):
         images._file_url(_file(url=url))
+
+
+def test_chatgpt_work_attachment_origin_is_allowed_by_exact_hostname():
+    url = "https://sdmntprindiasocentral.oaiusercontent.com/private.jpg?token=fixture"
+    assert images._file_url(_file(url=url)) == url
 
 
 def test_rejected_file_host_is_diagnosable_without_logging_signed_url(caplog):
