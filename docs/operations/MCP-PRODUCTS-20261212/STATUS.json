@@ -269,7 +269,7 @@
     }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 17:11:37 UTC",
+  "record_updated_at_utc": "2026-12-12 17:11:54 UTC",
   "git_production_branch_changed": true,
   "activation_ownership": {
     "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
@@ -330,7 +330,7 @@
     },
     "host_tool_catalog": "Current ChatGPT tool registry still exposes no product tools; server public catalogue contains all ten.",
     "host_connection_grants_latest": {
-      "observed_at_utc": "2026-12-12 17:03:00 UTC",
+      "observed_at_utc": "2026-12-12 17:11:54 UTC",
       "product_read_recorded": false,
       "product_write_recorded": false,
       "app_consent_behavior": "Allow all actions; preserved",
