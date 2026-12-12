@@ -169,6 +169,8 @@ def monitor_refunds(*, owner_id, order, cases, effect_by_case=None,
                 add("not_posted", "refund_accounting_effect_missing",
                     "تم توثيق مصدر الاسترجاع ولكن قيده المحاسبي غير موجود",
                     value, reference, case_id, effect="customer_refund_debit")
+                found[-1]["refund_source_type"] = kind
+                found[-1]["refund_source_id"] = account_id
 
     obs = order.get("salla_refund_observation")
     if not isinstance(obs, dict) or obs.get("status") not in {
@@ -208,11 +210,16 @@ def monitor_refunds(*, owner_id, order, cases, effect_by_case=None,
                     confirmed + documented - observed)
 
     total_observed = obs.get("amount") if isinstance(obs, dict) else None
-    try:
-        total = amount(total_observed, zero=True)
-        classification = "partial" if paid is not None and total < paid else "full" if paid is not None and total == paid else "unknown"
-    except ValueError:
-        classification = "unknown"
+    # A pending request or a Salla order with no observed refund does NOT
+    # establish that a partial refund has happened.
+    classification = "unknown"
+    if isinstance(obs, dict) and obs.get("status") == "observed_requires_execution_evidence":
+        try:
+            total = amount(total_observed)
+            if paid is not None:
+                classification = "partial" if total < paid else "full" if total == paid else "unknown"
+        except ValueError:
+            pass
     for item in found:
         item["refund_scope"] = classification
 
