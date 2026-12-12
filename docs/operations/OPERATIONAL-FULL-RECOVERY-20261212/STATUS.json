@@ -1,0 +1,47 @@
+{
+  "task": "OPERATIONAL-FULL-RECOVERY-20261212",
+  "state": "WIP_RESUMED_OWNER_REQUESTED_ALL_RESIDUALS_ROOT_ANALYSIS",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-full-recovery-20261212",
+  "base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
+  "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
+  "canonical_continuation": "PR2351 until a concrete new Draft PR is created; Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
+  "authorization": "Owner explicitly requested completing all remaining cases after the shipping/currency release. Existing task push, Draft PR/CI, normal merge and browser publication authorization persists. This authorizes evidence-backed recovery, not fabrication of bank income, refunds, dates, identities or FX.",
+  "contract": {
+    "outcome": "Complete supported outstanding order principal, actual statement commissions and historical obligations across suppliers, drivers, couriers and employees, with explicit source-backed treatment of every residual case.",
+    "invariants": [
+      "Preserve full native principal and immutable later-payment receipts on their actual platform",
+      "Missing payment date falls back to order creation date under the approved page-payment policy",
+      "Actual uploaded commissions are separate entries and cannot block fully paid order principal",
+      "No guessed FX, new bank liquidity, duplicate payments/fees or invented original timestamps",
+      "Keep owner/order/file identity, replay, refund execution and settlement protections",
+      "Do not mutate frozen completed release pairs or other chats leases/workspaces"
+    ]
+  },
+  "confirmed_before_this_checkpoint": [
+    "Prior PR2351 production release completed with newer native green success and all three official v5 rounds; matching lease closed. Do not repeat it.",
+    "Both native courier ledgers open; current provider review pagination was read completely. Private actual rows, amounts, counts and receipt evidence remain owner-local.",
+    "A sampled fully paid foreign order already has native principal booked. The original SAR statement total differs from its saved SAR receivable, and exact actual fees remain held. Do not assume the translated overlap warning proves duplicate money.",
+    "Current production source contains subsequent product-image changes and a newer frozen release intent. Isolated new branch starts from fresh origin production; prior handoff worktree and original dirty Qoyod checkout remain unchanged.",
+    "Salla intake maps its recognized original gross column from the explicit order-total header. Fee matching currently reuses historical SAR-to-native principal conversion and rejects a SAR statement amount above that historical valuation. Original statement semantics and native economic identity must be proved before selecting a fix."
+  ],
+  "work_plan": [
+    "Reproduce real residual semantics with synthetic full-order SAR statement totals versus existing foreign native receipts and historical SAR valuation; distinguish fee-only matching from adding principal.",
+    "Implement the smallest valid source-backed fee fix, including duplicates, re-exports, added payments, wallet/split/refund and settlement guards; verify exact SAR fee precision without principal revaluation.",
+    "Restore bounded revision-consistent financial evidence access if the current whole-state capacity boundary prevents the complete requested audit; preserve authorization and read-only behavior.",
+    "Audit and recover each remaining category using native evidence; verify all source families and original versus first-observed dates. Do not certify history from totals or as-of alone.",
+    "Complete affected and broader meaningful checks, fresh exact-head CI and a new governed source/intent release pair only after source is final. Use all fresh shared release gates and browser publication proof before live financial recovery.",
+    "Retain a private before/after enumeration and public technical handoff with exact SHAs, verified effects and any concrete externally unresolvable cases."
+  ],
+  "verification": {
+    "resume": "Applicable AGENTS and prior task STATUS/canonical PR comments read. Prior remote handoff SHA verified; task checkout clean. Fresh production fetch resolved to base above. Operational runtime source diff since PR2351 is empty.",
+    "code_status": "No production code changed yet. Root analysis only; no new tests run at this checkpoint.",
+    "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero."
+  },
+  "production_changed_by_this_followup": false,
+  "manual_financial_writes": false,
+  "lease_created": false,
+  "local_fixture": "Prior owned Mongo stopped gracefully; data and official binary preserved. No fixture restarted yet.",
+  "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
+  "next": "Demonstrate the fee/principal semantic gap with a failing synthetic integration regression before editing runtime logic. Inspect exact candidate/source identity and Salla order-total provenance; do not loosen all FX caps, book bank income, approve refunds, mutate /app, or touch another release lease."
+}
