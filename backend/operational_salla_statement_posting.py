@@ -51,14 +51,16 @@ def _order(source, number, owner, as_of):
     if not isinstance(payment_data, dict) or provider_for(raw.get('payment_method') or payment_data.get('method')) != PROVIDER:
         raise ValueError('statement_provider_or_currency_conflict')
     total_source = (raw.get('amounts') or {}).get('total', raw.get('total'))
-    if not isinstance(total_source, dict) or total_source.get('currency') != 'SAR' or raw.get('currency', 'SAR') != 'SAR':
+    from order_currency import SUPPORTED_ORDER_CURRENCIES
+    currency = total_source.get('currency') if isinstance(total_source, dict) else None
+    if currency not in SUPPORTED_ORDER_CURRENCIES or raw.get('currency', currency) != currency:
         raise ValueError('statement_provider_or_currency_conflict')
     total = cash(total_source.get('amount'))
     created = _instant(raw.get('created_at') or raw.get('date') or raw.get('order_date'))
     updated = _instant(raw.get('updated_at') or raw.get('date_updated'))
     if total <= 0 or not created <= updated <= stamp(as_of):
         raise ValueError('provider_statement_date_invalid')
-    payment, issues = normalize_operational_payment(raw, 'SAR', total, created.isoformat(), as_of,
+    payment, issues = normalize_operational_payment(raw, currency, total, created.isoformat(), as_of,
         owner=owner, order_number=number, provider_order_id=oid, rows=[], source=source, read_only=True)
     if any(row.get('code') not in SAFE_PAYMENT_GAPS for row in issues):
         raise ValueError('provider_statement_payment_status_review')
@@ -66,9 +68,22 @@ def _order(source, number, owner, as_of):
     if (payment.get('provider') != PROVIDER or payment.get('cancelled') not in (None, '0', '0.00')
             or any(payment.get(key) for key in ('refunds', 'cancellations', 'refund_allocation_unresolved'))):
         raise ValueError('provider_statement_existing_principal_conflict')
-    return {'id': oid, 'order_number': number, 'currency': 'SAR', 'created_at': created.isoformat(),
+    result = {'id': oid, 'order_number': number, 'currency': currency, 'created_at': created.isoformat(),
             'updated_at': updated.isoformat(), 'statement_order_total': format(total, '.2f'),
-            'statement_wallet': wallet_observation(raw, 'SAR'), 'payment': payment}
+            'statement_wallet': wallet_observation(raw, currency), 'payment': payment}
+    if currency != 'SAR':
+        from operational_customer_payment_sar import value_customer_payment
+        wallet = cash((result['statement_wallet'] or {}).get('amount', '0'))
+        # The posting reducer below separately requires the complete statement
+        # plus the canonical wallet to cover the order. This is a valuation of
+        # that native amount, never proof that the customer paid it.
+        native = {PROVIDER: total - wallet}
+        if wallet:
+            native['wallet'] = wallet
+        quote = value_customer_payment(raw, source, owner, currency, native)
+        if quote is not None:
+            result['customer_payment_sar'] = quote
+    return result
 
 
 def apply_statement_batch(state, document, documents, orders, existing_numbers, *, as_of):
@@ -119,11 +134,13 @@ def apply_statement_batch(state, document, documents, orders, existing_numbers, 
             outcomes[number] = {'status': 'review', 'reason': rejected[0] if rejected else 'statement_payment_not_proved'}
             continue
         by_order[oid] = {**by_order.get(oid, {}), **{key: deepcopy(order[key]) for key in (
-            'order_number', 'currency', 'created_at', 'updated_at', 'payment')}}
+            'order_number', 'currency', 'created_at', 'updated_at', 'payment', 'customer_payment_sar') if key in order}}
         verified.append(proof)
         occupied.add(oid)
         outcomes[number] = {'status': 'posted', 'amount': proof['amount'], 'currency': proof['currency']}
     if verified:
+        from operational_provider_balance_sar import refresh_basis
+        refresh_basis(state, projected['orders'], engine['issues'])
         freeze_statement_fee_events(state)
         proof_hashes = {record['proof_hash'] for record in verified}
         events = [row for row in engine['provider_fee_inputs']['statement_events']
@@ -152,7 +169,7 @@ async def _read_evidence(db, owner, document, numbers, state):
     sources = {
         'unified_orders': {'_id': 1, 'user_id': 1, 'order_number': 1, 'order_id': 1, 'salla_order_id': 1,
                            'raw_by_source.salla_direct': 1, 'g47_salla_snapshot': 1, 'order_status_slug': 1,
-                           'last_salla_direct_status_source_updated_at': 1, PENDING_FIELD: 1},
+                           'last_salla_direct_status_source_updated_at': 1, 'salla_paid_sar_evidence': 1, PENDING_FIELD: 1},
         'order_payment_transactions_v2': {'_id': 1, 'user_id': 1, 'order_number': 1, 'provider_order_id': 1},
     }
 

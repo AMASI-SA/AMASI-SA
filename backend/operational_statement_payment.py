@@ -88,8 +88,11 @@ def statement_records(value):
                    or stamp(source.get('file_received_at')) < stamp(record['order_created_at'])
                    or cash(source.get('principal_amount')) <= 0 for source in record['sources']):
                 continue
+            from operational_statement_fx import record_basis
+            conversion = record_basis(record)
+            principal_field = 'statement_amount' if conversion else 'amount'
             if any(sum((cash(source.get(field)) for source in record['sources']), Decimal(0)) != cash(record[target])
-                   for field, target in (('principal_amount', 'amount'), ('fee_net', 'fee_net'), ('fee_vat', 'fee_vat'), ('fee_total', 'fee_total'))):
+                   for field, target in (('principal_amount', principal_field), ('fee_net', 'fee_net'), ('fee_vat', 'fee_vat'), ('fee_total', 'fee_total'))):
                 continue
             yield record
         except (ValueError, TypeError, KeyError):
@@ -214,6 +217,9 @@ def with_statement_payments(state, sources, as_of):
                 invalid_orders.add(str(value['order_id']))
     retained_by_number = defaultdict(list)
     retained_by_identity = defaultdict(list)
+    from operational_statement_fx import FIELDS as FX_FIELDS, normalize_share
+    from operational_provider_balance_sar import usable_bases
+    saved_bases = None
     for record in retained:
         retained_by_number[record['order_number']].append(record)
         retained_by_identity[record['order_id']].append(record)
@@ -228,7 +234,7 @@ def with_statement_payments(state, sources, as_of):
         if not any(row['provider'] == record['provider'] for row in shares):
             shares.append({'provider': record['provider'], 'currency': record['currency'],
                 'principal_amount': record['amount'], **{key: deepcopy(record[key]) for key in
-                    ('fee_net', 'fee_vat', 'fee_total', 'sources')}})
+                    ('fee_net', 'fee_vat', 'fee_total', 'sources', *FX_FIELDS) if key in record}})
     orders, issues, accepted = [], deepcopy(sources.get('issues', [])), set()
     numbers = defaultdict(int)
     for order in sources.get('orders', []):
@@ -265,7 +271,11 @@ def with_statement_payments(state, sources, as_of):
             if any(share.get('issue') for share in shares):
                 raise ValueError('provider_statement_overlap_ambiguous')
             if any(share['currency'] != order['currency'] for share in shares):
-                raise ValueError('provider_statement_currency_conflict')
+                if saved_bases is None:
+                    saved_bases = usable_bases(state)
+            proofs = {r['provider']: r for r in retained_by_identity.get(str(order['id']), [])}
+            shares = [normalize_share(state, order, share, saved_bases=saved_bases,
+                                      retained=proofs.get(share['provider'])) for share in shares]
             total = cash(order.get('statement_order_total', (order.get('payment') or {}).get('gross')))
             wallet = order.get('statement_wallet') or {}
             if not wallet:

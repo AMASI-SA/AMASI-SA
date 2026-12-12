@@ -775,7 +775,9 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
         if amount > 0 or (item.get("kind") == "supplier_invoice" and Decimal(item["invoice_gross"]) > 0):
             family, group = automatic_source(state, item)
             source_item = item
-            if family == "delivery":
+            # The verified first-observed fee has its own saved date and no
+            # original delivery root. Keep that provenance intact on reads.
+            if family == "delivery" and item.get("business_date_basis") != "first_observed_delivered_status":
                 facts = state.get("engine", {}).get("facts", {})
                 event = facts.get("delivery_event:" + group.removeprefix("shipping:"), {})
                 frozen = facts[group]
