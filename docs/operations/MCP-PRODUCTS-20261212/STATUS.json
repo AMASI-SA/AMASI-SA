@@ -6,7 +6,7 @@
   "base_branch": "hotfix/prod-snap-meta-final",
   "base_commit": "a5e2f115a5f603eea353f3460828f271e797dec9",
   "previous_remote_checkpoint": "95399357226b74451449401e2c99449c02c336cd",
-  "stage": "production_verified_runtime_activation_in_progress",
+  "stage": "live_product_configuration_saved_activation_publication_pending",
   "production_changed": true,
   "implemented": [
     "Ten optional product tools on the existing MCP resource; no duplicate app",
@@ -112,7 +112,7 @@
     "Interrupted executing publisher requires terminal-state evidence before operator fence recovery",
     "Provider-omitted requested fields remain unverified"
   ],
-  "next_safe_action": "Root owns next serial runtime activation. Prepare/prepublish a fresh original guard lease on unchanged M/A/B before live key saves/any publish. Set only the three product Live values (owner mapping reuses agreeing verified finance/Google identity, read=true, write=true), retain preview false/false/{}, observe whether key saves require another publish, then publish/verify exact same release as needed. Confirm a boot newer than 2026-12-12T16:06:23.001439+00:00 and public product scopes. User applies Auth0 scopes; existing ChatGPT connection still needs grants/catalog refresh. Do not duplicate first publication or registration.",
+  "next_safe_action": "Root must rerun original prepublish immediately before one in-place Emergent Republish/Publish changes for the active activation lease. Same source M/A/B and runtime identity, with the saved Live-only product configuration. Wait for newer explicit UI completion, require boot later than both prior observed boot timestamps, public product scopes true/true, then original three-probe verify and inactive guard. User applies Auth0 grants; existing ChatGPT app catalog/grants need refresh after activation. Never repeat the first publication or key registration.",
   "record_kind": "documentation_only_evidence_do_not_deploy",
   "canonical_product_branch": "codex/mezan-mcp-products-20261212",
   "canonical_product_head": "5df8054832d80aa02737c9f6fdc2740968098b32",
@@ -194,10 +194,21 @@
       "progress_evidence": "read-only /proc I/O counters advanced; no duplicate verifier started",
       "result_receipt": "/tmp/mezan-mcp2350-production-verify.json",
       "status": "completed successfully; lease closed"
+    },
+    "activation_lease": {
+      "active": true,
+      "actor": "codex-mcp-products-20261212-activation",
+      "prepared_at": "2026-12-12T16:31:49.488714+00:00",
+      "source_git_sha": "f9bcfcaaad5bc2cfc89a15c2fa3cf0a78d7cd96c",
+      "deployment_git_sha": "5edb965ef21d2d92d6146d8b25d717d9dc079625",
+      "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f",
+      "prepare_exit_code": 0,
+      "prepublish_exit_code": 0,
+      "publish_clicked": false
     }
   },
   "continuity_note": "Issue #1006 has 2500 comments. PR2350 plus this separate documentation-only checkpoint record release preparation without changing the immutable A/B pair. Never merge or deploy this evidence branch as the release.",
-  "record_updated_at_utc": "2026-12-12 16:31:24 UTC",
+  "record_updated_at_utc": "2026-12-12 16:37:18 UTC",
   "git_production_branch_changed": true,
   "activation_ownership": {
     "auth0_scope_configuration": "User will apply directly, requested instructions supplied",
@@ -208,7 +219,7 @@
     "existing_finance_and_google_owner_bindings_agree": true,
     "actual_owner_values_not_recorded": true,
     "preview_keys_registered": true,
-    "live_configuration_changed": false,
+    "live_configuration_changed": true,
     "planned_preview_keys": [
       "MEZAN_MCP_PRODUCTS_READ_ENABLED=false",
       "MEZAN_MCP_PRODUCTS_WRITE_ENABLED=false",
@@ -223,6 +234,24 @@
       "before_sha256": "7d42c337dcc906803102f17a6161eb77d3252719ad5de6d4e2c5f5f654768c07",
       "after_sha256": "d08c999d70770b6063f3c5675361cd8516d8ed532224ddd6b8a7902948a00225"
     },
-    "platform_secret_keys_visible": true
+    "platform_secret_keys_visible": true,
+    "platform_live_values": {
+      "MEZAN_MCP_PRODUCTS_READ_ENABLED": true,
+      "MEZAN_MCP_PRODUCTS_WRITE_ENABLED": true,
+      "MEZAN_MCP_PRODUCTS_OWNER_BINDING": "saved exact agreed existing verified owner identity; actual identity excluded from evidence"
+    },
+    "platform_preview_values_preserved": {
+      "MEZAN_MCP_PRODUCTS_READ_ENABLED": false,
+      "MEZAN_MCP_PRODUCTS_WRITE_ENABLED": false,
+      "MEZAN_MCP_PRODUCTS_OWNER_BINDING": "{}"
+    },
+    "current_runtime_before_second_publish": {
+      "metadata_url": "https://mezansalla.com/api/.well-known/oauth-protected-resource",
+      "product_read_advertised": false,
+      "product_write_advertised": false,
+      "boot_started_at": "2026-12-12T16:06:22.733569+00:00",
+      "release_id": "rg5-7474ff9090757522cbbd7cce22f8d39fee0bf2b18e98f4ba4727860a91bb8e1f"
+    },
+    "configuration_requires_publication": true
   }
 }
