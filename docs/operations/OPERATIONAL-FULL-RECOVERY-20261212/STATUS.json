@@ -1,11 +1,11 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "WIP_FEE_ONLY_WHOLE_RECEIPT_RED_GREEN_21_ADJACENT_AND_LIVE_RECOVERY_PENDING",
+  "state": "WIP_FEE_ONLY_REAL_MONGO_GREEN_BOUNDED_EVIDENCE_READ_ROOT_ANALYSIS",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-20261212",
   "base": "bd9b91952b98cb936bd99647f26e4646a26b71db",
   "prior_verified_handoff": "https://github.com/AMASI-SA/AMASI-SA/blob/c76ba8ae323e809825c5282baf674becf71cd47d/docs/operations/OPERATIONAL-STATEMENT-FX-CARRIERS-20261212/STATUS.json",
-  "canonical_continuation": "PR2351 until a concrete new Draft PR is created; Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
+  "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361 (Draft); Issue1006 is full. Exact checkpoint SHA is recorded in the canonical comment after push.",
   "authorization": "Owner explicitly requested completing all remaining cases after the shipping/currency release. Existing task push, Draft PR/CI, normal merge and browser publication authorization persists. This authorizes evidence-backed recovery, not fabrication of bank income, refunds, dates, identities or FX.",
   "contract": {
     "outcome": "Complete supported outstanding order principal, actual statement commissions and historical obligations across suppliers, drivers, couriers and employees, with explicit source-backed treatment of every residual case.",
@@ -39,6 +39,8 @@
     "red": "Two integration cases failed before runtime edits because the actual SAR commission was absent. A third below-valuation case already passed. Synthetic data only.",
     "focused": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_statement_order_fee_cover.py --tb=short: 21 passed, exit0, 3.21s. Covers higher/lower statement totals, replay/missing file/re-export, source/receipt/owner tampering, later rate conflicts, added native receipts, first unbooked admission, non-Salla transactions, wallets/splits/refunds/unapproved files and existing frozen fee preservation.",
     "test_diagnosis": "A missing stamp import was corrected during implementation. A new overly broad equality assertion was corrected to require unchanged original valuation fields plus the existing explicit conflict metadata when a later quote changes; production quote-conflict behavior was not weakened.",
+    "adjacent_initial": "8-file real-Mongo adjacent run: 239 passed, 1 failed, exit1 in79.22s. The valid pre-existing first-statement FX-conflict guard was restored by excluding that conflict from the fee-only fallback. No existing test was edited. Fresh affected FX plus fee-cover run: 60 passed, exit0 in11.23s.",
+    "real_source_boundary": "New real-Mongo collect/refresh/commit/reload/replay regression initially reproduced a missing fee because canonical cancelled='0' was incorrectly treated as true by the new admission guard. Corrected the guard to compare normalized money, preserving real cancellation/refund rejection. Full new file now22 passed, exit0 in6.32s; two existing Pydantic warnings. No temporary diagnostic output retained.",
     "known_connector_limit": "Finance manifest/records currently fail a whole-state capacity boundary before pagination. Native bounded views work; do not retry identical capacity failures or infer missing records are zero."
   },
   "production_changed_by_this_followup": false,
@@ -46,5 +48,5 @@
   "lease_created": false,
   "local_fixture": "Official Mongo8.0.12 restarted only after a loopback port-availability check. Owned PID38348, port27305, replicaSet operationalprojection. Ownership: owner-local isolated-mongo-8.0.12/full-recovery-ownership.json. Preserve prior stopped ownership record and retained data. Stop only this verified owned process at task end.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Run adjacent FX, statement-payment/fee/reconciliation, workspace and actual Mongo persistence acceptance. Review full diff and add any necessary public-boundary regression before fresh CI. Then implement bounded evidence access for the complete residual audit. No /app mutation, new lease or live financial action until source verification and new release gates are complete."
+  "next": "Complete fresh adjacent acceptance after the final fee-guard fix, then restore bounded revision-consistent evidence access without raising global resource limits or claiming unhydrated roots were verified. Native selected-root decoding can read core facts/obligations within the existing budget; manifest must explicitly distinguish unknown counts and omitted roots. No /app mutation, new lease or live financial action until source verification and new release gates are complete."
 }

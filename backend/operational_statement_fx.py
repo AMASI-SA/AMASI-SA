@@ -95,7 +95,8 @@ def order_fee_basis(state, order, share, *, retained=None):
     payment = order.get('payment') or {}
     if (payment.get('provider') != 'salla' or payment.get('split')
             or payment.get('refunds') or payment.get('refund_allocation_unresolved')
-            or payment.get('cancellations') or payment.get('cancelled')
+            or payment.get('cancellations') or cash(payment.get('cancelled') or '0')
+            or cash(payment.get('refunded') or '0')
             or cash((order.get('statement_wallet') or {}).get('amount', '0'))):
         return None
     oid, owner = str(order['id']), state['owner_id']
@@ -195,8 +196,7 @@ def normalize_share(state, order, share, *, saved_bases=None, retained=None):
         basis = order_basis(state, order, share['provider'], saved_bases=saved_bases, retained=retained)
         native = native_amount(share['principal_amount'], basis)
     except ValueError as exc:
-        if str(exc) not in {'provider_statement_order_total_conflict',
-                           'provider_statement_fx_unproven', 'provider_statement_fx_conflict'}:
+        if str(exc) not in {'provider_statement_order_total_conflict', 'provider_statement_fx_unproven'}:
             raise
         basis = order_fee_basis(state, order, share, retained=retained)
         if basis is None:
