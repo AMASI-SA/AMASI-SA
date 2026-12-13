@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T20:40:49.595450+00:00",
+  "last_checkpoint_utc": "2026-12-13T20:52:08.524952+00:00",
   "active_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
     "branch": "codex/operational-statement-original-read-20261213-erp-current",
@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": true,
-    "state": "ERP_CURRENT_A_CANDIDATE_AND_LOCAL_INTEGRATION_PASSED_CI_AND_NEW_FOREIGN_RELEASE_PENDING",
+    "state": "ALL_CURRENT_SOURCE_CI_PASSED_WAITING_FOREIGN_ORIGINAL_VERIFICATION",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -186,7 +186,16 @@
       "prepared_at": "2026-12-13T20:32:31.465631+00:00",
       "last_native_status": "2026-12-13T20:39:52.676967+00:00",
       "lease_untouched": true,
-      "scope": "Bound signed ERP header field diagnostics. On user resume native status was inactive and shared HEAD/remote exact new J, tracked clean. A new separate owner lease appeared before intent freezing; status gate refused, no B/rehearsal/shared source/lease mutation."
+      "scope": "Bound signed ERP header field diagnostics. On user resume native status was inactive and shared HEAD/remote exact new J, tracked clean. A new separate owner lease appeared before intent freezing; status gate refused, no B/rehearsal/shared source/lease mutation.",
+      "native_green": "Actual salla-analytics/mezansalla.com native UI shows newer green Deployment finished Dec13,11:44PM.",
+      "original_verify_process": {
+        "pid": 83957,
+        "stdout": "/tmp/rg2398.seeDnPMu/verify",
+        "elapsed_seconds_observed": 136.7,
+        "running_observed": true,
+        "observation": "Native /proc-only read. Do not rerun original verify or intervene in another owner lease."
+      },
+      "single_replica_observation": "Read-only connected manifest reports matching foreign R/source A, verified_identity_available true, boot20:43:30.816373Z. One replica observation is not full three-probe success or lease closure."
     },
     "source_a1_is_superseded_for_publication": true,
     "prior_source_release": {
@@ -236,12 +245,16 @@
     "current_source_ci": {
       "head": "76df653492b403d4389cea863c1e886f936fb38e",
       "all_applicable_workflows": 13,
-      "all_passed": false,
-      "latest": "Nine completed successfully; operational balance,stock,CodeQL,G47 still running. No current-source full-CI completion claim.",
+      "all_passed": true,
+      "latest": "All13 applicable exact-A workflows completed successfully. Expected scope skips are not skipped acceptance tests.",
       "readiness_run": 49160413788,
-      "candidate_is_current_A_only": true
+      "candidate_is_current_A_only": true,
+      "backend_job": 151227739566,
+      "backend": "8868passed+151subtests in885.73s;113durable demand-read passed in55.95s with zero missing/skipped/failed acceptance;16shipping+18subtests in0.38s",
+      "frontend_job": 151227739870,
+      "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Finish current exact-A CI and preserve active new foreign owner lease. Fresh inactive native guard and unchanged J required before rehearsal/shared /app mutation. Then copy ONLY current candidate4b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc into intent-only B; require all exact-B CI and both clean-clone adapter rehearsals, authorized native normal merge/tree proof and full v5 shared adapter/prepare/prepublish/newer native success/original three-probe verify. No new financial support before inspecting authenticated original bytes and exact mappings. Do not reuse A1/A2 candidates or replay completed supplier actions.",
+    "next": "Wait for the already-running foreign owner original verify to complete and matching lease close; do not rerun, abort or clear. Fresh unmodified native guard must return inactive and origin remain J. Then mechanically copy ONLY current Linux JSON4b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc into intent-only B. All exact-B CI and both clean-clone adapter rehearsals, authorized native normal merge/tree proof, actual shared adapter/prepare/prepublish/newer native success/original full three-probe verify remain required. Then inspect actual authenticated original source bytes and exact order links before any new financial support. No completed supplier replay or superseded candidate reuse.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
