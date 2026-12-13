@@ -464,3 +464,17 @@ def test_daily_salla_audit_disabled_never_uses_salla_or_mezan(monkeypatch):
         from_date="2026-12-12",to_date="2026-12-13"))
     assert result["enabled"] is False
     assert result["source_reads_performed"] is False
+
+
+def test_salla_order_created_outside_requested_riyadh_dates_never_becomes_gap(monkeypatch):
+    wrong=order(created={"date":"2026-12-11 23:59:00",
+                         "timezone":"Asia/Riyadh"})
+    with pytest.raises(ValueError,match="outside requested date window"):
+        run_scan(monkeypatch,{1:payload([wrong])},
+                 from_date="2026-12-12",to_date="2026-12-13")
+
+
+def test_start_window_before_riyadh_accounting_opening_does_not_slip_in_via_utc(monkeypatch):
+    with pytest.raises(ValueError,match="outside live scope"):
+        run_scan(monkeypatch,{1:payload([order()])},
+                 from_date="2026-11-30",to_date="2026-12-01")
