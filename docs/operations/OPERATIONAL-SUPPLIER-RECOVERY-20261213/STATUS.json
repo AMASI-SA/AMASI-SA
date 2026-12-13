@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
-  "state": "WIP_INVOICE_EVIDENCE_SLICE_VERIFIED_CI_PENDING_FINANCIAL_RECOVERY_NOT_COMPLETE",
+  "state": "WIP_SOURCE_BUILD_VERIFIED_PENDING_COMPREHENSIVE_BACKEND_CI",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-evidence-recovery-20261213",
   "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
@@ -38,14 +38,14 @@
     "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner.",
     "manual_combined_review": "Reviewed the exact d714 source diff, affected storage/HTTP/UI regression additions and adjacent integration seams. No new financial writer, allocation mutation, admission guard relaxation, unrelated source edit or private record found. Original currency separation, owner/snapshot refusal, cooperative budget and explicit allocation uncertainty retained.",
     "test_fixture_cleanup": "Owned loopback Mongo8.0.12 test process38580 shut down through native admin shutdown after checking exact executable/arguments/replica set and loopback listener. Process and port27305 listener subsequently absent; fixture files retained.",
-    "ci_progress": "Exact source d714: Backend preflight and both Host Node engine/dispatcher contracts successful. Operational browser/mobile/visibility, canonical-worker exclusion and frontend suites successful. Comprehensive operational backend and governed frontend candidate build still queued; no artifact frozen or merge/release performed."
+    "ci_progress": "Exact d714 source:10 of11 workflows successful including candidate release readiness with governed build, CodeQL/security, operational UI/browser, canonical worker, adjacent tracking/stock/G47/employee checks. Operational full backend tests are actively running; no failure observed. PR inline review threads empty."
   },
   "private_evidence": "Owner host Downloads only; no real invoice references, original financial rows, private amounts/counts or customer/employee data in Git/CI.",
   "production_changed_by_this_stage": false,
   "manual_financial_writes": false,
   "lease_created": false,
-  "next": "Await the exact d714 candidate governed frontend build artifact and comprehensive backend CI; investigate any failure. Freeze intent-only B mechanically from that verified artifact only after source remains final and Production base remains7528df9db6f667cbb101e112b29ad3abdc3fd5a5. Run exact-B CI/rehearsals and all native v5 shared release gates, verify newer deployment and all three probes. Then inspect actual original per-invoice evidence and continue source-proven repairs; owner supplied no factual repayment/opening allocation.",
-  "updated_utc": "2026-12-13T00:48:50.341Z",
+  "next": "Allow the currently running exact-A comprehensive backend run49046952142/job150866561820 to finish before pushing B, because the workflow cancels older PR revisions. Review the complete source results. Fresh-fetch Production; if J unchanged and A final, copy exact candidate artifact bytes into the tracked intent and commit B with only release/release-intent-v5.json. Push and require exact-B CI and both clean-clone rehearsals. Then complete native v5 release and post-deploy proof before any source-proven financial correction.",
+  "updated_utc": "2026-12-13T00:59:32.181Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -59,5 +59,21 @@
   "current_source_checkpoint": "d714a8633564e269342639beab216c664edd860a",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
   "evidence_branch": "codex/operational-full-recovery-handoff-20261213",
-  "evidence_only": true
+  "evidence_only": true,
+  "reviewed_source_candidate": {
+    "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
+    "source_base_git_sha": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
+    "candidate_readiness_run": 49046952164,
+    "candidate_frontend_job": 150866562141,
+    "candidate_artifact_id": 16648356702,
+    "candidate_artifact_name": "release-v5-reviewed-intent-candidate",
+    "candidate_artifact_zip_sha256": "e8c8abeb5d6dea09b3eb8477e795b7c2bf2aae245c78c1710d06ddccb6c3e81a",
+    "intent_bytes_sha256": "affaeece2934904b92b018311d036ac8073cd81136b7a7ceb1ad4fbe9914d5e2",
+    "candidate_runtime_release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
+    "candidate_frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
+    "verified": "Official Linux candidate clean A/B build and full candidate intent validation passed. Owner-local independent Git-blob comparison confirms complete Frontend, Backend/control manifests, exact J->A transition, critical hashes and identity field agreement.",
+    "not_verified": "Windows full filesystem candidate loader refused NTFS0666 source mode. No code/mode or validator change was made; this is not claimed as a Linux filesystem rehearsal or release gate. Exact-B Linux CI and native shared adapter rehearsal remain mandatory.",
+    "frozen_intent_commit": null,
+    "deployed": false
+  }
 }
