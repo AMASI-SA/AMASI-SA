@@ -56,7 +56,7 @@ def fact():
 
 
 def obligation():
-    return {"id":"provider:"+OID,"kind":"provider",
+    return {"id":"provider:"+OID,"kind":"provider","party_type":"provider",
             "party_id":"tamara","currency":"SAR",
             "direction":"receivable","confirmed":"300.00"}
 
