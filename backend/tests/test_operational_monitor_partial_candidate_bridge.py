@@ -111,3 +111,25 @@ def test_supplier_receiving_candidates_remain_partial_not_a_global_zero():
     assert proof["source_complete"] is False
     assert proof["effects_complete"] is False
     assert rows[0]["source_id"]=="receipt:SI-1:item-1:product"
+
+
+def test_saved_shipping_source_issues_never_certify_missing_carrier_fees():
+    from operational_monitor_partial_candidate_bridge import candidate_proof
+    sample={
+        "category":"shipping", "coverage":"partial", "count":None,
+        "observed_count":1, "findings":[{
+            "source_id":"shipping_issue:order-1:shipping_identity_or_rate_incomplete",
+            "reference":"1001", "source_type":"saved_shipping_source_exception",
+            "status":"needs_review",
+            "reason_code":"shipping_identity_or_rate_incomplete",
+            "reason_label":"شحنة تحتاج مطابقة",
+        }],
+        "source_reads_performed":True, "financial_posting_performed":False,
+        "provenance":"saved_shipping_issues_not_complete_source_inventory",
+    }
+    proof,rows=candidate_proof(
+        "owner",sample,observed_at="2026-12-13T02:00:00+00:00")
+    assert proof["category"]=="shipping"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert rows[0]["status"]=="needs_review"
