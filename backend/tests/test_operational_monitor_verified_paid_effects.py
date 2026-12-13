@@ -60,7 +60,7 @@ def fact(**patch):
 
 def obligation(**patch):
     row={
-        "id":"provider:"+OID,"kind":"provider",
+        "id":"provider:"+OID,"kind":"provider","party_type":"provider",
         "party_id":"tamara","currency":"SAR","direction":"receivable",
         "confirmed":"300.00",
     }
