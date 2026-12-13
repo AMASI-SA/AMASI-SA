@@ -345,6 +345,7 @@ def test_wrong_auth_or_scope_never_reads_source_or_claims_nonce(change):
         elif change == "key":
             headers["X-Mezan-ERP-Key-Id"] = "wrong"
         response = await send(make_app(db, factory, fernet), body, headers)
+        assert "X-Mezan-Erp-Observation-Field" not in response.headers
         assert "X-Mezan-Erp-Observation-Stage" not in response.headers
         assert response.status_code == 401 and response.json() == {"detail": "erp_source_unauthorized"}
         assert not provider.requests and not db.reads and not db.writes
@@ -422,6 +423,7 @@ def test_complete_provider_evidence_is_required_before_signing(mode):
         expected = {"changed_header": "header", "changed_items": "items",
                     "header_items": "header_items", "deadline": "deadline"}.get(mode)
         assert response.headers.get("X-Mezan-Erp-Observation-Stage") == expected
+        assert response.headers.get("X-Mezan-Erp-Observation-Field") == ("currency" if mode == "changed_header" else None)
         if expected:
             assert response.headers["X-Mezan-Erp-Source-Diagnostic"] == "observation_changed"
         if mode == "redirect": assert len(provider.requests) == 1
@@ -561,3 +563,18 @@ def test_countdown_requires_stable_deadline_and_business_fields(seconds, change,
             assert len(provider.requests) == 6
         else:
             assert "signature" not in response.text
+
+
+@pytest.mark.parametrize("before,after,code", [
+    ({"read": False}, {"read": 0}, "read"),
+    ({"private-key": "private"}, {}, "other"),
+    ({"amounts": {"total": 1}}, {"amounts": {"total": 2}}, "amounts"),
+    ({"urls": None}, {}, "urls"),
+    ({"read": False}, {"read": True, "status": "changed"}, "multiple"),
+])
+def test_header_field_is_bounded(before, after, code):
+    from erp_order_source.countdown_reader import _changed_field
+    from erp_order_source.service import SourceUnavailable
+    assert _changed_field(before, after) == code
+    assert SourceUnavailable("blocked", diagnostic="observation_changed",
+                             stage="header", field="private-key").field is None

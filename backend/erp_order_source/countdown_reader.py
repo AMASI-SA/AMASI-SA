@@ -1,13 +1,47 @@
 """Keep the first native header while verifying Salla's remaining seconds."""
 from .vendor.salla_original_order_reader import (
-    API_PREFIX, SallaOriginalOrderReader, SallaReadError,
+    API_PREFIX, SallaOriginalOrderReader, SallaReadError, _canonical,
 )
 
 _FIELD = "pending_payment_ends_at"
 
 
+# Return only fixed protocol labels. Never serialize a provider key or value.
+_FIELDS = frozenset("""
+    id reference_id urls date updated_at source draft read source_details status
+    payment_method payment_methods receipt_image currency amounts exchange_rate
+    scope_exchange_rate campaign gateway delivery_method shipping_status
+    pending_payment_ends_at has_customer_session features receiver actions
+    accepted_payment_methods payment_actions customer notes cod tags items
+    is_pending_payment total shipping shipments packages invoice invoices
+    checkout_id address_incomplete order_branches total_weight
+""".split())
+FIELD_CODES = _FIELDS | {"other", "multiple"}
+
+
+def _changed_field(first, current):
+    changed = [name for name in first.keys() | current.keys()
+               if name not in first or name not in current
+               or _canonical(first[name]) != _canonical(current[name])]
+    if len(changed) != 1:
+        return "multiple" if changed else "other"
+    return changed[0] if changed[0] in _FIELDS else "other"
+
+
 class CountdownReader(SallaOriginalOrderReader):
     def _fetch(self, path, session):
+        result = self._normalized_fetch(path, session)
+        if path.startswith(API_PREFIX + "/orders/") and path.endswith("?format=light"):
+            header = result["data"]
+            self._scope(header, order_id=path.split("/")[-1].split("?")[0])
+            first = session.setdefault("first_checked_header", header)
+            if first is not header and _canonical(first) != _canonical(header):
+                error = SallaReadError("salla_reader_order_changed")
+                error.field_code = _changed_field(first, header)
+                raise error
+        return result
+
+    def _normalized_fetch(self, path, session):
         start = self._tick()
         result = super()._fetch(path, session)
         if not (path.startswith(API_PREFIX + "/orders/") and path.endswith("?format=light")):

@@ -85,5 +85,14 @@
     "scope": "Authenticated observation stage only, same rejection and coarse code",
     "verification": "cd backend && PYTHONPATH=.:tests python -m pytest -q tests/test_erp_order_source{,_mount}.py exit 0, 80 passed and 33 subtests passed",
     "next": "Review CI, coordinate v5 release, then one bounded signed online check. No worker, posting or historical replay."
+  },
+  "observation_field_followup": {
+    "repository": "AMASI-SA/AMASI-SA",
+    "branch": "codex/erp-header-field-20261213",
+    "source": "4b89066c858c3ba53853c2ea53e1e79950a8098d",
+    "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+    "scope": "V20 verified header mismatch. Bounded field label only. Same rejection and coarse code.",
+    "verification": "cd backend && PYTHONPATH=.:tests python -m pytest -q tests/test_erp_order_source{,_mount}.py exit 0, 85 passed and 33 subtests passed",
+    "next": "Review CI and guarded deployment, then one signed online check. No posting or automatic readers."
   }
 }
