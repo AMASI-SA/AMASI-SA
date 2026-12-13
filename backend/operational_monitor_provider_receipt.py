@@ -33,6 +33,17 @@ def _id(value):
     return isinstance(value, str) and 0 < len(value) <= 200 and value.strip() == value
 
 
+class _VerifiedNativeReceiptOverlap(_Review):
+    """A separately found bank receipt conflicts with a verified original."""
+
+
+def _ref_pattern(value):
+    """Only a reference's normalized whitespace/case may vary in this read."""
+    canonical = normalized_reference(value)
+    _require(bool(canonical) and len(canonical) <= 200, "receipt_reference_unverified")
+    return r"^\s*" + re.escape(canonical).replace(r"\ ", r"\s+") + r"\s*$"
+
+
 async def _account(db, owner, bank):
     _require(_id(bank))
     matches = await bank_identities(db, owner, selected_ids={bank})
@@ -84,7 +95,7 @@ async def _on_account(db, owner, ident):
     # The owner and bank scope keeps the optional read bounded by account.
     overlap = None
     if ref:
-        ref_pattern = r"^\s*" + re.escape(ref).replace(r"\ ", r"\s+") + r"\s*$"
+        ref_pattern = _ref_pattern(ref)
         overlap = await db.mz2_bank_receipts.find_one(
             {"user_id": owner, "bank_account_id": bank,
              "bank_reference": {"$regex": ref_pattern, "$options": "i"}},
@@ -174,9 +185,16 @@ async def _recorded_receipt(db, owner, ident, *, expected_receipt=None):
     if receipt.get("settlement_id"):
         _require(_id(receipt["settlement_id"]))
         choices.append({"settlement_id": receipt["settlement_id"]})
-    _require(not await db.mz2_bank_receipts.find_one(
-        {"user_id": owner, "_id": {"$ne": identity}, "$or": choices}, {"_id": 1}, max_time_ms=1500),
-        "receipt_duplicate")
+    duplicate = await db.mz2_bank_receipts.find_one(
+        {"user_id": owner, "_id": {"$ne": identity}, "$or": choices},
+        {"_id": 1}, max_time_ms=1500)
+    # A second native receipt may spell the same bank reference with differing
+    # spaces or case. That is a review case even if its amount is different.
+    if ref and duplicate is None:
+        duplicate = await db.mz2_bank_receipts.find_one(
+            {"user_id": owner, "bank_account_id": bank, "_id": {"$ne": identity},
+             "bank_reference": {"$regex": _ref_pattern(ref), "$options": "i"}},
+            {"_id": 1}, max_time_ms=1500)
     account = await _account(db, owner, bank)
     binding = await _one(db.accounting_provider_bank_bindings_v2, {"user_id": owner, "provider": party})
     _require(binding["bank_account_id"] == bank and await _verified_binding_bank_id(db, owner, party) == bank,
@@ -187,6 +205,10 @@ async def _recorded_receipt(db, owner, ident, *, expected_receipt=None):
     else:
         _require(receipt["source"] == "bank_statement_import")
         origin = await _daily_evidence(db, owner, receipt)
+    if duplicate is not None:
+        # The original has been verified as a recorded receipt, but competing
+        # evidence must prevent a positive journal/settlement match.
+        raise _VerifiedNativeReceiptOverlap("receipt_duplicate")
     return receipt, digest([receipt, account, binding, origin])
 
 
@@ -231,6 +253,9 @@ async def read_one_provider_receipt(db, *, owner_id, bound_owner_id, authorize_o
             raise _Review("receipt_changed_during_read")
         await _authorized(db, owner_id, journal=receipt_id is not None)
         return {**base, **result}
+    except _VerifiedNativeReceiptOverlap as exc:
+        return {**base, "status": "needs_review", "receipt_recorded": True,
+                "reason_code": str(exc)}
     except _Review as exc:
         return {**base, "status": "needs_review", "reason_code": str(exc)}
     except (HTTPException, PermissionError, PyMongoError):
