@@ -2,12 +2,15 @@
 import asyncio
 from datetime import datetime, timezone
 import os
+import sys
+import types
 
 import pytest
 
 from operational_monitor_native_salla_gaps import (
     FLAG, LOCAL_FIELDS, PAGE_SIZE, MAX_SOURCE_ROWS,
     validated_list_page, classify_native_salla_gaps, compare_native_order_batch,
+    collect_authenticated_native_salla_order_gaps,
 )
 
 OWNER = "owner"
@@ -230,3 +233,115 @@ def test_foreign_merchant_order_lookup_cannot_be_laundered_as_owner_data(monkeyp
     with pytest.raises(ValueError,match="owner"):
         run_scan(monkeypatch,{1:payload([order()])},
                  [local_order(owner="foreign")])
+
+
+class IntegrationCollection:
+    def __init__(self,rows):
+        self.rows=list(rows)
+        self.calls=[]
+    def find(self,q,fields,**kwargs):
+        self.calls.append((q,fields))
+        if "user_id" in q:
+            subset=[r for r in self.rows if r["user_id"]==q["user_id"]]
+        else:
+            values=q["store_id"]["$in"]
+            subset=[r for r in self.rows if r["store_id"] in values]
+        return Cursor(subset)
+
+
+def install_native_reader_stubs(monkeypatch, calls):
+    async def select(db,rows,owner):
+        calls.append("binding")
+        valid=[r for r in rows if r["user_id"]==owner and r["status"]=="connected"]
+        return valid[0] if len(valid)==1 else None
+    async def call(db,owner,method,path,*,params):
+        calls.append(("salla",owner,method,path,params))
+        return payload([order()])
+    monkeypatch.setitem(sys.modules, "salla_binding_authority",
+        types.SimpleNamespace(BINDING_FIELDS={"_id":1,"user_id":1,"store_id":1,"status":1},
+                              select_merchant_binding=select))
+    package=types.ModuleType("salla_integration")
+    package.__path__=[]
+    monkeypatch.setitem(sys.modules,"salla_integration",package)
+    monkeypatch.setitem(sys.modules, "salla_integration.service",
+        types.SimpleNamespace(call_salla=call))
+
+
+def run_authenticated(monkeypatch, *, status="connected", owner=OWNER,
+                      session_owner=OWNER, stored=None):
+    calls=[]
+    install_native_reader_stubs(monkeypatch,calls)
+    integration={"_id":"binding-1","user_id":owner,"store_id":"123456",
+                 "status":status}
+    db={"salla_integrations":IntegrationCollection(
+            [integration] if stored is None else stored),
+        "unified_orders":Collection([])}
+    async def authorize():
+        calls.append("authorize")
+        return session_owner
+    result=asyncio.run(collect_authenticated_native_salla_order_gaps(
+        db, owner_id=OWNER, bound_owner_id=owner,
+        authorize_owner=authorize, opening_at=START))
+    return result,calls,db
+
+
+def test_authenticated_salla_reader_is_default_off_before_any_token_or_query(monkeypatch):
+    monkeypatch.delenv(FLAG,raising=False)
+    result,calls,db=run_authenticated(monkeypatch)
+    assert result["enabled"] is False
+    assert not calls and not db["salla_integrations"].calls
+    assert not db["unified_orders"].reads
+
+
+def test_existing_owner_salla_get_discovers_never_imported_order(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    result,calls,db=run_authenticated(monkeypatch)
+    assert result["observed_count"]==1
+    assert result["merchant_binding_verified"] is True
+    assert result["source_full_inventory_verified"] is False
+    assert result["findings"][0]["reason_code"]=="salla_order_absent_from_mezan_source"
+    assert calls.count("authorize")==2
+    assert ("salla",OWNER,"GET","/orders",{"page":1,"per_page":PAGE_SIZE}) in calls
+    assert len(db["unified_orders"].reads)==1
+    assert all(query.get("user_id")==OWNER for query,fields in db["salla_integrations"].calls
+               if "user_id" in query)
+    assert result["financial_posting_performed"] is False
+
+
+def test_owner_or_connected_store_conflict_fails_before_native_salla_get(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    with pytest.raises(ValueError,match="authorization"):
+        run_authenticated(monkeypatch,owner="foreign")
+    with pytest.raises(ValueError,match="connected"):
+        run_authenticated(monkeypatch,status="needs_reauth")
+    with pytest.raises(ValueError,match="connected"):
+        run_authenticated(monkeypatch,stored=[
+            {"_id":"one","user_id":OWNER,"store_id":"123456","status":"connected"},
+            {"_id":"two","user_id":OWNER,"store_id":"123457","status":"connected"},
+        ])
+
+
+def test_caller_must_provide_authenticated_owner_not_a_local_client_hint(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    with pytest.raises(ValueError,match="authorization changed"):
+        run_authenticated(monkeypatch,session_owner="other")
+
+
+def test_merchant_binding_cannot_change_during_source_read(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    calls=[]
+    install_native_reader_stubs(monkeypatch,calls)
+    integration={"_id":"binding-1","user_id":OWNER,"store_id":"123456",
+                 "status":"connected"}
+    db={"salla_integrations":IntegrationCollection([integration]),
+        "unified_orders":Collection([])}
+    async def authorize():
+        return OWNER
+    async def changed(db_,owner,method,path,*,params):
+        integration["store_id"]="other-store"
+        return payload([order()])
+    sys.modules["salla_integration.service"].call_salla=changed
+    with pytest.raises(ValueError,match="store changed"):
+        asyncio.run(collect_authenticated_native_salla_order_gaps(
+            db,owner_id=OWNER,bound_owner_id=OWNER,
+            authorize_owner=authorize,opening_at=START))
