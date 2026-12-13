@@ -115,3 +115,63 @@ def test_assignment_employee_presented_in_missing_receipt_finding():
 def test_assignment_problem_is_separate_for_supplier_service():
     finding = check([line(kind="service", assigned_employee_id="")])["findings"][0]
     assert finding["reason"] == "order_has_no_employee_assignment"
+
+from operational_monitor_order_supplier_window import reconcile_supplier_receipts_with_workflow_assignments
+
+
+def workflow(employee_id="employee1", order_number="451"):
+    return {"user_id": "amasi", "order_number": order_number,
+            "last_preparation_assignment": {
+                "batch_id": "batch1", "responsible_employee_id": employee_id}}
+
+
+def workflow_line(**overrides):
+    entry = line()
+    entry["order_number"] = "451"
+    return {**entry, **overrides}
+
+
+def bound_check(lines, workflows, *, complete=True):
+    return reconcile_supplier_receipts_with_workflow_assignments(
+        lines, [], workflows, owner_id="amasi",
+        allowed_receiving_statuses=ALLOWED,
+        orders_complete=True, acceptances_complete=True,
+        assignments_complete=complete)
+
+
+def test_verified_mezan_preparation_workflow_assignment_finds_unreceived_line():
+    result = bound_check([workflow_line(assigned_employee_id=None)], [workflow()])
+    assert result["findings"][0]["status"] == "not_received"
+    assert result["findings"][0]["assigned_employee_id"] == "employee1"
+
+
+def test_no_workflow_assignment_reports_assignment_issue_separately():
+    finding = bound_check([workflow_line(assigned_employee_id=None)], [])[ "findings"][0]
+    assert finding["reason"] == "order_has_no_employee_assignment"
+
+
+def test_workflow_assignment_unknown_coverage_is_review_not_proof():
+    finding = bound_check([workflow_line(assigned_employee_id=None)], [], complete=False)["findings"][0]
+    assert finding["reason"] == "employee_assignment_evidence_incomplete"
+
+
+def test_wrong_order_number_cannot_satisfy_assignment():
+    finding = bound_check([workflow_line(assigned_employee_id=None)], [workflow(order_number="452")])["findings"][0]
+    assert finding["reason"] == "order_has_no_employee_assignment"
+
+
+def test_inline_assignment_does_not_overrule_real_workflow():
+    with pytest.raises(ValueError):
+        bound_check([workflow_line(assigned_employee_id="employee2")], [workflow()])
+
+
+def test_cross_tenant_workflow_assignment_rejected():
+    another = workflow()
+    another["user_id"] = "other"
+    with pytest.raises(ValueError):
+        bound_check([workflow_line(assigned_employee_id=None)], [another])
+
+
+def test_multiple_assignment_rows_for_same_order_are_ambiguous():
+    with pytest.raises(ValueError):
+        bound_check([workflow_line(assigned_employee_id=None)], [workflow(), workflow()])
