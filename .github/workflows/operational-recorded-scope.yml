@@ -1,0 +1,35 @@
+name: Operational Recorded-Only Scope Acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'backend/operational_recorded_scope_projection.py'
+      - 'backend/tests/test_operational_recorded_scope_projection.py'
+      - '.github/workflows/operational-recorded-scope.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recorded-scope:
+    name: Saved recorded accounting scope only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install isolated pytest
+        run: python -m pip install --disable-pip-version-check pytest==9.1.1
+      - name: Validate pure recorded-scope code
+        run: python -m compileall -q backend/operational_recorded_scope_projection.py
+      - name: Test recorded-only 100% against missing sources and genuine integrity faults
+        env:
+          PYTHONPATH: backend
+          PYTHON_DOTENV_DISABLED: '1'
+        run: python -m pytest --noconftest -q backend/tests/test_operational_recorded_scope_projection.py --tb=short -ra
