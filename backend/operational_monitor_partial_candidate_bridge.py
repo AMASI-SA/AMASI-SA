@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from operational_monitor_snapshot_publisher import (
-    fingerprint, publish_verified_projection,
+    FIELDS, fingerprint, publish_verified_projection,
 )
 
 ALLOWED_CANDIDATES = frozenset({"refund_sources", "driver_receipts"})
@@ -41,17 +41,20 @@ def candidate_proof(owner_id, result, *, observed_at):
     timestamp = date.astimezone(timezone.utc).isoformat()
     category = result["category"]
 
+    # Strip customer/receipt fields before returning, hashing or staging any
+    # monitor row. User note/image/customer data must not leave this boundary.
+    safe_rows = [{**{k: v for k, v in row.items() if k in FIELDS},
+                  "owner_id": owner_id}
+                 for row in result["findings"]]
     # Digests identify the saved observation batch only; they are never a
     # substitute for authenticated Salla/finance-completeness certificates.
     source_digest = fingerprint([
         "cached_unverified_monitor_candidates", owner_id, category,
-        result.get("provenance"), result["findings"],
+        result.get("provenance"), safe_rows,
     ])
     effects_digest = fingerprint([
         "committed_effect_inventory_not_verified", owner_id, category,
     ])
-    safe_rows = [{**row, "owner_id": owner_id}
-                 for row in result["findings"]]
     proof = {
         "owner_id": owner_id, "category": category,
         "source_complete": False, "effects_complete": False,
