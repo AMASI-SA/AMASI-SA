@@ -4,6 +4,18 @@ import { operationalApi as api } from "./api";
 jest.mock("../../lib/api", () => ({ get: jest.fn(), post: jest.fn() }));
 beforeEach(() => { jest.resetAllMocks(); http.get.mockResolvedValue({ data: {} }); http.post.mockResolvedValue({ data: {} }); });
 
+test('original download is a single cancellable hash/session-bound blob GET, never a posting', async () => {
+    const params = { expected_file_hash: 'a'.repeat(64), expected_session_scope: 'b'.repeat(64) };
+    const config = { signal: new AbortController().signal };
+    const response = { data: new Blob(['synthetic']), headers: { 'x-content-sha256': params.expected_file_hash } };
+    http.get.mockResolvedValue(response);
+    await expect(api.providerStatementOriginal('statement/one', params, config)).resolves.toBe(response);
+    expect(http.get).toHaveBeenCalledTimes(1);
+    expect(http.get).toHaveBeenCalledWith('/operational-balances/provider-statements/statement%2Fone/original',
+        { timeout: 12000, ...config, responseType: 'blob', params });
+    expect(http.post).not.toHaveBeenCalled();
+});
+
 test("saved statement history and review use bounded cancellable GETs", async () => {
     const config = { signal: new AbortController().signal };
     await api.providerStatements(config);

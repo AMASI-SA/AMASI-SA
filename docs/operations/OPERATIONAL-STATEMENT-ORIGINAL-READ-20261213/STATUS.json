@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-  "state": "WIP_ORIGINAL_SOURCE_READER_CONTRACT_REGRESSION_NOT_YET_RUN",
+  "state": "WIP_READER_AND_UI_IMPLEMENTED_FOCUSED_GREEN_ADJACENT_REAL_MONGO_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-statement-original-read-20261213",
   "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
@@ -9,8 +9,25 @@
   "authorization": "Existing user task authorizes full operational repair, source inspection, task commit/push/Draft PR/CI, native normal merge and publication. No real-money transaction is authorized by this read-only slice.",
   "contract": "Owner-only explicit download of exact preserved operational provider-statement bytes, fenced by expected session and file hash, full source/document/blob identity and size/digest validation, current owner recheck before response, private no-store attachment. No financial aggregate hydration, format reinterpretation, source approval, posting, provider call, accounting activation or permission expansion.",
   "privacy": "Only synthetic fixtures and technical release metadata in Git/CI. Real source bytes, IDs, values, rows and counts stay owner-local.",
-  "verification": {"regression": "Pending: HTTP owner/cross-owner/employee/changed-source/no-write/scope-revocation contracts"},
+  "verification": {
+    "regression": "Fresh exact original-download HTTP test failed on current baseline because route returned404, before implementation.",
+    "focused_backend": "14 HTTP owner/read-only/unsupported-source/cross-owner/employee/source-hash/session/late-revocation cases passed, exit0 in23.54s.",
+    "frontend": "151 affected original-download/page/API tests passed, exit0 in32.951s. Actual-byte SHA verification, session/header/MIME corruption, hidden/unmounted/stale response and explicit-only request behavior. Existing dependency tree reused through Jest modulePaths, no dependency/resolver changes.",
+    "adjacent_real_mongo": "In progress: original/statement/intake/employee/accounting-source/projection contracts including actual Mongo8 Motor/BSON read and byte tamper refusal. Isolated owned loopback fixture only; no real source records."
+  },
   "production_changed": false,
   "lease_created": false,
-  "next": "Run focused HTTP regression against current source and confirm intended missing-route failure, implement bounded owner-only reader and explicit UI download with cancellation/stale-session isolation. Verify affected backend/frontend/real Mongo boundaries before frozen v5 A/B, exact CI and normal authorized release. Preserve completed supplier correction and all source holds."
+  "next": "Run focused HTTP regression against current source and confirm intended missing-route failure, implement bounded owner-only reader and explicit UI download with cancellation/stale-session isolation. Verify affected backend/frontend/real Mongo boundaries before frozen v5 A/B, exact CI and normal authorized release. Preserve completed supplier correction and all source holds.",
+  "updated_utc": "2026-12-13T19:07:30.392648+00:00",
+  "changed_files": [
+    "backend/operational_statement_original.py",
+    "backend/operational_provider_statement_routes.py",
+    "backend/tests/test_operational_balance_statement_original.py",
+    "frontend/src/pages/operational/ProviderStatementOriginal.jsx",
+    "frontend/src/pages/operational/ProviderStatementOriginal.test.jsx",
+    "frontend/src/pages/operational/ProviderStatements.jsx",
+    "frontend/src/pages/operational/api.js",
+    "frontend/src/pages/operational/providerStatementsApi.test.js"
+  ],
+  "implementation": "Private no-store authenticated original attachment, exact session/file hash, source/blob metadata and raw-byte size/SHA verification, bounded joined source reads and fresh owner recheck. Owner UI explicitly requests and independently verifies exact bytes before download, discards stale/hidden/unmounted responses and makes no automatic retry. No financial snapshot hydration/posting or provider calls."
 }
