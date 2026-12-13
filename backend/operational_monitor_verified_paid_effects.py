@@ -18,6 +18,8 @@ from decimal import Decimal
 from datetime import timezone
 from operational_monitor_paid_effect_overlaps import explicit_order_effect_overlap
 from operational_payment_evidence import _instant, _amount, normalize_payment
+from operational_payment_prospective_capture_plan import confirmed_principal
+from salla_payment_collection import provider_order_page_balance
 from operational_provider_transaction_evidence import (
     VERSION as NATIVE_VERSION, native_transaction_evidence,
 )
@@ -78,6 +80,32 @@ def _at(value):
         return None
 
 
+def _principal_agrees(order, transaction, total, normalized, paid_at, actual, allow_partial):
+    """Corroborate the dated transaction with the existing order and writer rules."""
+    payment = order.get("payment") or {}
+    refund = (order.get("payment_actions") or {}).get("refund_action") or {}
+    if (payment.get("status") not in (None, "", "paid", "captured")
+            or order.get("is_pending_payment") is True
+            or transaction.get("order_id") is not None
+            and str(transaction["order_id"]) != str(order["id"])):
+        return False
+    for source in (order, payment, transaction, refund):
+        if (source.get("refunds") or source.get("cancellations")
+                or source.get("refunded_transactions")
+                or any(_amount(source[key], "SAR") != 0 for key in (
+                    "pending_refund_amount", "refunded_amount", "cancelled",
+                ) if source.get(key) is not None)):
+            return False
+    if any(_at(row["paid_at"]) != paid_at for row in (order, payment)
+           if row.get("paid_at") is not None):
+        return False
+    # Both are pure existing readers. In particular, the partial-payment
+    # flag cannot fabricate a positive remaining_action or its exact amount.
+    balance = provider_order_page_balance(order, "SAR", total)
+    return (balance is not None and _money(balance["paid"]) == actual
+            and confirmed_principal(order, normalized, allow_native_partial=allow_partial) == actual)
+
+
 def classify_verified_native_capture(
     *, owner_id, order_id, order_number, native_order, native_transactions,
     recorded_state, observed_at, owner_source_verified=False,
@@ -131,7 +159,8 @@ def classify_verified_native_capture(
             "original_order_or_finance_authority_unverified",
             "لم تثبت ملكية المصدر ولقطة القيود المحفوظة معًا")
     if (str(native_order.get("id") or "") != order_id
-            or str(native_order.get("reference_id") or native_order.get("order_number") or "") != order_number):
+            or str(native_order.get("reference_id") or native_order.get("order_number") or "") != order_number
+            or native_order.get("order_number") is not None and str(native_order["order_number"]) != order_number):
         return _review(order_id, order_number, "needs_review",
             "original_order_native_identity_conflict",
             "هوية طلب سلة الأصلي لا تطابق المرجع المحاسبي")
@@ -147,7 +176,10 @@ def classify_verified_native_capture(
             "original_paid_order_outside_new_posting_period",
             "الطلب خارج فترة تسجيل تحصيل جديد؛ راجع الرصيد الافتتاحي")
 
-    total = (native_order.get("amounts") or {}).get("total") or native_order.get("total")
+    amounts = native_order.get("amounts")
+    total = amounts.get("total") if isinstance(amounts, dict) else None
+    if amounts is None or isinstance(amounts, dict) and total is None:
+        total = native_order.get("total")
     if not isinstance(total, dict) or total.get("currency") != "SAR":
         return _review(order_id, order_number, "needs_review",
             "original_paid_order_currency_or_amount_unverified",
@@ -166,7 +198,8 @@ def classify_verified_native_capture(
             "الدفع أو الاسترجاع أو تعدد وسائل التحصيل يحتاج مطابقة مستقلة")
 
     # An actual order-status/paid-total alone is never enough.
-    if not native_transactions_complete or len(native_transactions) != 1:
+    if (not native_transactions_complete or len(native_transactions) != 1
+            or not isinstance(native_transactions[0], dict)):
         return _review(order_id, order_number, "source_unavailable",
             "native_transaction_inventory_unverified",
             "قائمة معاملات الدفع الأصلية أو اكتمال صفحاتها غير مثبت")
@@ -223,6 +256,18 @@ def classify_verified_native_capture(
         return _review(order_id, order_number, "needs_review",
             "partial_native_payment_requires_existing_writer_review",
             "دفعة جزئية مثبتة؛ يجب مطابقتها بمسار الدفع الجزئي الحالي", value=f"{actual:.2f}")
+
+    try:
+        consistent = _principal_agrees(
+            native_order, native_transactions[0], total, normalized, paid_at, actual,
+            partial_payment_admission_verified,
+        )
+    except (ValueError, ArithmeticError, TypeError, KeyError):
+        consistent = False
+    if not consistent:
+        return _review(order_id, order_number, "needs_review",
+            "native_payment_balance_or_reversal_conflict",
+            "تحتاج الدفعة إلى مطابقة المدفوع والمتبقي وأي إلغاء أو استرجاع")
 
     # Even an otherwise exact saved capture and its obligation cannot
     # certify a payment after the time of that financial snapshot. No future

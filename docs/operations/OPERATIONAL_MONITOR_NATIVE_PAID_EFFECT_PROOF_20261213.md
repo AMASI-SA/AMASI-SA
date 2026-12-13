@@ -27,8 +27,12 @@ ADR-001 alignment: additive (1), disabled until reviewed (3), canonical normaliz
 `backend/operational_monitor_native_paid_probe.py` adds a one-order
 `read_one_native_paid_effect` function with its own
 `MEZAN_MONITOR_NATIVE_PAID_EFFECT_READ_ENABLED=1` switch. It has no API
-handler, scheduled task or startup integration. When a separately authorized
-owner-bound worker explicitly calls it, it:
+handler, scheduled task or startup integration. The existing Salla service
+currently pauses the transactions collection. The probe returns unavailable
+after owner authorization, before a store or finance read, with no finding
+and no certified count. A flag does not override that pause. The following
+read sequence only applies once the shared service permits these reads and a
+separately authorized owner worker explicitly calls the probe.
 1. Verifies the unique connected Salla merchant binding for the owner, both
    before and after the network read.
 2. Uses the existing `call_salla` GET on `/orders/{id}`, and the existing
@@ -91,8 +95,11 @@ financial source fields** after downloading its transaction pages and verifying
 the saved ledger revision. A concurrent change to original paid amount,
 payment/cancellation/refund status, or payment references invalidates the
 observation. Purely customer-display changes are not returned or retained.
-This costs another Salla GET **only when the separate optional owner worker is
-explicitly enabled** and has no effect on ordinary financial reports or
+For a single transaction, the probe also repeats the bounded transaction
+read and rejects changed transaction identity, operation, status, amount or
+reversal evidence. It verifies the ledger revision again after the last
+remote read. This costs an additional order GET and bounded transaction
+read **only when both the connector and optional owner worker permit it** and has no effect on ordinary financial reports or
 posting paths.
 
 No full merchant order inventory, production OAuth session or live Mezan
@@ -119,3 +126,18 @@ The continuation issue #1006 has reached GitHub's comment limit. The draft
 PR tracks exact checkpoint hashes and validation. Production branches,
 release intent, financial writers, feature switches and customer data are
 outside this change.
+
+## Principal and original source consistency
+
+The monitor uses the existing pure `provider_order_page_balance` and
+`confirmed_principal` helpers. A partial payment needs independent admission
+and a positive remaining-action flag with the exact unpaid amount in SAR.
+Conflicting currency, amount, payment status, timestamps, order identities,
+pending refunds and cancellation evidence require review. No order update
+or transaction read grants writer eligibility. Repeated reads detect changes
+between observations but cannot guarantee an atomic cross-system snapshot.
+
+The real provider-history workflow formerly targeted only the old #2389
+branch. It now runs for the listed monitor paths on any PR base. The real
+integration tests use synthetic data with the existing full and partial
+payment planner and exercise the real connector pause without network access.

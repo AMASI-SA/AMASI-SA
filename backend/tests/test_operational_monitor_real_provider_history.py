@@ -168,3 +168,55 @@ def test_real_canonical_history_rejects_provider_opening_with_unallocated_payout
     result=monitor(data)
     assert result["findings"][0]["status"]=="needs_review"
     assert result["count"] is None
+
+
+def test_real_paused_salla_service_returns_unknown_before_any_store_access(monkeypatch):
+    import asyncio
+    from operational_monitor_native_paid_probe import FLAG, read_one_native_paid_effect
+    from salla_integration import service
+
+    assert "/transactions" in service._PAUSED_COLLECTION_READS
+    monkeypatch.setenv(FLAG, "1")
+
+    async def authorize():
+        return OWNER
+
+    # An object with no database methods makes any attempted store read fail.
+    result = asyncio.run(read_one_native_paid_effect(
+        object(), owner_id=OWNER, bound_owner_id=OWNER, authorize_owner=authorize,
+        order_id=OID, order_number=NUMBER))
+    assert result["status"] == "source_unavailable"
+    assert result["count"] is None and result["source_reads_performed"] is False
+    assert not result["financial_posting_performed"] and not result["findings"]
+
+
+def test_real_provider_plan_matches_the_monitor_for_full_and_partial_principal():
+    from operational_payment_prospective_capture_plan import plan_prospective_full_capture
+    from test_operational_payment_prospective_capture_plan import fixture, partial_fixture
+
+    for make_plan, expected in ((fixture, "173.99"), (partial_fixture, "100.00")):
+        before, args = make_plan()
+        original = deepcopy(before)
+        partial = make_plan is partial_fixture
+        candidate, preview = plan_prospective_full_capture(before, **args, allow_native_partial=partial)
+        assert before == original and preview["posting_permitted"] is False
+        assert preview["effect"]["amount"] == expected
+        # Simulate a later sealed observation, retaining the real reducer's
+        # capture, receivable and fee projection. No persistence or API calls.
+        candidate.update(customer_collections=[], customer_returns=[], customer_exchanges=[])
+        candidate["engine"]["as_of"] = args["as_of"]
+        snapshot = deepcopy(candidate)
+        txn = transaction()
+        txn.update(id="salla-txn-1", paid_at="2026-11-24T02:51:00+03:00",
+                   references={"order_id": args["order_id"], "transaction": "t-transaction-01"},
+                   total={"amount": expected, "currency": "SAR"})
+        result = classify_verified_native_capture(
+            owner_id=args["owner"], order_id=args["order_id"], order_number=args["order_number"],
+            native_order=args["source"]["raw_by_source"]["salla_direct"], native_transactions=[txn],
+            recorded_state=candidate, observed_at=args["as_of"], owner_source_verified=True,
+            native_transactions_complete=True, finance_snapshot_verified=True,
+            partial_payment_admission_verified=partial,
+        )
+        assert result["findings"] == [] and result["count"] is None
+        assert result["posting_eligibility_certified"] is False
+        assert candidate == snapshot

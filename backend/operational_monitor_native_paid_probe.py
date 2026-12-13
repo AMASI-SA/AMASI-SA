@@ -13,9 +13,10 @@ is not promoted to not_posted here.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
 import os
 
-from operational_monitor_verified_paid_effects import classify_verified_native_capture
+from operational_monitor_verified_paid_effects import MAX_TRANSACTIONS, classify_verified_native_capture
 from operational_monitor_native_salla_gaps import _id, _variants
 
 FLAG = "MEZAN_MONITOR_NATIVE_PAID_EFFECT_READ_ENABLED"
@@ -25,18 +26,42 @@ def enabled():
     return os.environ.get(FLAG) == "1"
 
 
+REVERSAL_FIELDS = (
+    "pending_refund_amount", "refunded_amount", "cancelled", "refunds",
+    "cancellations", "refunded_transactions",
+)
+TRANSACTION_FIELDS = (
+    "id", "references", "order_id", "payment_method", "status", "total", "currency",
+    "amount", "operation", "type", "transaction_type", "paid_at", "captured_at",
+    *REVERSAL_FIELDS,
+)
 FINANCIAL_SOURCE_FIELDS = (
     "id", "reference_id", "order_number", "created_at", "date",
     "order_date", "updated_at", "date_updated", "amounts", "total",
     "status", "currency", "payment", "payment_methods", "payment_actions",
     "is_pending_payment", "payment_status", "payment_collection_status",
+    "payment_method", "paid_at", "paid_amount", "remaining_amount",
+    "has_remaining_amount", "total_amount", *REVERSAL_FIELDS,
 )
 
 
-def _financial_source_vector(raw):
+def _financial_source_vector(raw, fields=FINANCIAL_SOURCE_FIELDS):
     if not isinstance(raw, dict):
         raise ValueError("native paid monitor order financial source invalid")
-    return {key: raw.get(key) for key in FINANCIAL_SOURCE_FIELDS if key in raw}
+    # Freeze just the financial inputs before awaiting any other read.
+    # JSON distinguishes booleans from numeric 0/1 unlike Python equality.
+    return json.dumps({key: raw[key] for key in fields if key in raw},
+                      sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def _transaction_vector(rows):
+    if not isinstance(rows, list) or len(rows) > 300:
+        raise ValueError("native paid monitor transactions incomplete")
+    # Only a single source transaction can produce a match. Never retain
+    # or serialize an entire ambiguous transaction list.
+    if len(rows) != 1:
+        return None
+    return _financial_source_vector(rows[0], TRANSACTION_FIELDS)
 
 
 async def _verified_binding(db, owner):
@@ -83,8 +108,22 @@ async def read_one_native_paid_effect(
     if await authorize_owner() != owner_id:
         raise ValueError("native paid monitor owner authorization changed")
 
+    # The shared Salla service pauses this collection before OAuth. Avoid
+    # even the order GET when the required transaction read is unavailable.
+    from salla_integration.service import _PAUSED_COLLECTION_READS, call_salla
+    if "/transactions" in _PAUSED_COLLECTION_READS:
+        return {
+            "enabled": True, "category": "order_payments", "coverage": "unavailable",
+            "status": "source_unavailable", "count": None, "observed_count": None,
+            "reason_code": "salla_transaction_collection_paused",
+            "message": "قراءة معاملات سلة متوقفة لحين التحقق من صلاحية التطبيق",
+            "findings": [], "source_reads_performed": False,
+            "merchant_binding_verified": False, "source_full_inventory_verified": False,
+            "committed_effect_inventory_certified": False, "writer_eligibility_certified": False,
+            "posting_eligibility_certified": False, "financial_posting_performed": False,
+        }
+
     merchant_before = await _verified_binding(db, owner_id)
-    from salla_integration.service import call_salla
     from salla_integration.courier_delivery_sync import _complete_pages
     from operational_financial_position_state import (
         read_financial_position_state, require_current_snapshot,
@@ -101,14 +140,17 @@ async def read_one_native_paid_effect(
             or str(raw.get("reference_id") or raw.get("order_number")) != _id(order_number)):
         raise ValueError("native paid monitor source identity changed")
 
+    order_basis = _financial_source_vector(raw)
+
     # Existing Salla source adapter validates complete/duplicate pagination;
     # failed, missing, unauthorized or truncated pages abort this monitor.
-    rows = await _complete_pages(
-        db, owner_id, "/transactions", {"order_id": _id(order_id)},
-        max_pages=3,
-    )
-    if not isinstance(rows, list) or len(rows) > 300:
-        raise ValueError("native paid monitor transactions incomplete")
+    async def read_transactions():
+        return await _complete_pages(
+            db, owner_id, "/transactions", {"order_id": _id(order_id)}, max_pages=3,
+        )
+
+    rows = await read_transactions()
+    transaction_basis = _transaction_vector(rows)
 
     # Use the established owner/hash/paged snapshot validation. Do not touch
     # the ordinary /reports path, refresh the ledger, or create a new journal.
@@ -117,9 +159,11 @@ async def read_one_native_paid_effect(
     result = classify_verified_native_capture(
         owner_id=owner_id, order_id=_id(order_id),
         order_number=_id(order_number), native_order=raw,
-        native_transactions=rows, recorded_state=snapshot,
+        # An over-limit list never supplies a usable prefix.
+        native_transactions=rows if len(rows) <= MAX_TRANSACTIONS else [],
+        recorded_state=snapshot,
         observed_at=now, owner_source_verified=True,
-        native_transactions_complete=True,
+        native_transactions_complete=len(rows) <= MAX_TRANSACTIONS,
         finance_snapshot_verified=True,
         # UNKNOWN, not inferred from absence in one saved packet:
         committed_effects_complete=False,
@@ -127,6 +171,11 @@ async def read_one_native_paid_effect(
         existing_writer_eligibility_verified=False,
     )
     await require_current_snapshot(db, owner_id, snapshot)
+
+    # The transaction endpoint may change without touching order.updated_at.
+    # No second transaction read is needed for an already ambiguous list.
+    if len(rows) == 1 and _transaction_vector(await read_transactions()) != transaction_basis:
+        raise ValueError("native paid monitor transactions changed during evidence read")
 
     # Verify the SAME original Salla money/status basis after all transaction
     # and saved-finance reads. A payment/refund/update racing the scan cannot
@@ -138,13 +187,14 @@ async def read_one_native_paid_effect(
     if (not isinstance(latest_order, dict)
             or latest_order.get("success") is False
             or not isinstance(latest_order.get("data"), dict)
-            or _financial_source_vector(latest_order["data"])
-                 != _financial_source_vector(raw)):
+            or _financial_source_vector(latest_order["data"]) != order_basis):
         raise ValueError("native paid monitor original source changed during evidence read")
     if await authorize_owner() != owner_id:
         raise ValueError("native paid monitor owner changed after source read")
     if await _verified_binding(db, owner_id) != merchant_before:
         raise ValueError("native paid monitor merchant changed after source read")
+    # A new journal or return can arrive while we re-read the two sources.
+    await require_current_snapshot(db, owner_id, snapshot)
     return {
         **result, "enabled": True, "source_reads_performed": True,
         "origin": "independent_native_paid_capture_observation",

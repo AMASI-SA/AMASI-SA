@@ -172,6 +172,12 @@ def test_partial_native_capture_requires_existing_partial_writer_admission():
     row=one(classify(raw=raw))
     assert row["status"]=="needs_review"
     assert row["reason_code"]=="partial_native_payment_requires_existing_writer_review"
+    # Admission alone cannot replace the existing writer's native remainder.
+    row=one(classify(raw=raw,partial_payment_admission_verified=True))
+    assert row["status"]=="needs_review"
+    raw["payment_actions"]={"remaining_action":{
+        "has_remaining_amount":True,"remaining_amount":{"amount":"200.00","currency":"SAR"},
+    }}
     row=one(classify(raw=raw,partial_payment_admission_verified=True))
     assert row["status"]=="not_posted"
     assert row["amount"]=="300.00"
@@ -673,3 +679,69 @@ def test_future_saved_financial_basis_is_not_current(components):
     data = _with_effects(components)
     data["engine"]["as_of"] = "2026-12-13T11:00:01+03:00"
     assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("change", [
+    {"pending_refund_amount": "0.01"}, {"payment_status": "refunded"},
+    {"payment_collection_status": "failed"}, {"order_number": "999"},
+    {"currency": "USD"}, {"total_amount": "299.99"}, {"paid_amount": "250.00"},
+    {"remaining_amount": "50.00"}, {"has_remaining_amount": True},
+    {"paid_at": "2026-12-10T09:30:00+03:00"},
+    {"payment_actions": {"refund_action": {"pending_refund_amount": "50.00"}}},
+    {"amounts": ["bad"]},
+])
+@pytest.mark.parametrize("components", ["neither", "both"])
+def test_competing_original_order_evidence_cannot_prove_a_gap_or_a_match(change, components):
+    raw = {**original(), **change}
+    row = one(classify(raw=raw, state=_with_effects(components)))
+    assert row["status"] in {"needs_review", "source_unavailable"}
+
+
+@pytest.mark.parametrize("change", [
+    {"cancelled": "0.01"}, {"refunds": [{"id": "r1"}]}, {"cancellations": [{"id": "v1"}]},
+    {"status": "pending"}, {"status": "failed"}, {"status": "refunded"},
+    {"pending_refund_amount": {"amount": "1.00", "currency": "SAR"}},
+])
+def test_native_transaction_cannot_override_order_payment_conflicts(change):
+    raw = original()
+    raw["payment"].update(change)
+    assert one(classify(raw=raw))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("remaining", [
+    {"remaining_amount": "200.00"},
+    {"remaining_amount": "200.00", "has_remaining_amount": False},
+    {"has_remaining_amount": True},
+    {"remaining_amount": "200.01", "has_remaining_amount": True},
+    {"remaining_amount": {"amount": "200.00", "currency": "USD"}, "has_remaining_amount": True},
+])
+def test_partial_admission_requires_exact_sar_remaining_action(remaining):
+    raw = original()
+    raw["amounts"]["total"]["amount"] = "500.00"
+    raw["payment_actions"] = {"remaining_action": remaining}
+    result = classify(raw=raw, partial_payment_admission_verified=True)
+    assert one(result)["status"] == "needs_review"
+    assert result["posting_eligibility_certified"] is False
+
+
+@pytest.mark.parametrize("change", [
+    {"refunded_amount": "100.00"}, {"pending_refund_amount": "50.00"},
+    {"order_id": "999"}, {"refunds": [{"id": "r1"}]},
+])
+def test_single_transaction_cannot_disguise_a_reversal_or_conflicting_order(change):
+    row = one(classify(native=[{**transaction(), **change}]))
+    assert row["status"] in {"source_unavailable", "needs_review"}
+
+
+def test_malformed_transaction_is_not_a_captured_payment():
+    assert one(classify(native=[None]))["status"] == "source_unavailable"
+
+
+def test_native_captured_at_supplements_order_without_payment_timestamp():
+    raw = original()
+    del raw["payment"]["paid_at"]
+    raw["payment_actions"] = {"remaining_action": {
+        "has_remaining_amount": False, "paid_amount": {"amount": "300.00", "currency": "SAR"},
+    }}
+    raw["pending_refund_amount"] = "0.00"
+    assert one(classify(raw=raw))["status"] == "not_posted"

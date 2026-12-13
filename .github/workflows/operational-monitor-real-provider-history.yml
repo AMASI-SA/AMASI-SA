@@ -2,10 +2,11 @@ name: Operational Monitoring Real Provider History Parity
 
 on:
   pull_request:
-    branches:
-      - feature/operational-monitor-native-salla-gap-20261213
     paths:
       - 'backend/operational_monitor_verified_paid_effects.py'
+      - 'backend/operational_monitor_paid_effect_overlaps.py'
+      - 'backend/operational_monitor_native_paid_probe.py'
+      - 'backend/operational_monitor_post_repair_readback.py'
       - 'backend/operational_monitor_provider_history_guard.py'
       - 'backend/tests/test_operational_monitor_real_provider_history.py'
       - 'backend/tests/test_operational_monitor_real_bank_seal_parity.py'
