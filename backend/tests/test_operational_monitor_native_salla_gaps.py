@@ -370,7 +370,7 @@ def test_native_scans_require_explicit_bounded_date_window_after_opening(monkeyp
                  from_date="2026-11-01",to_date="2026-12-13")
     with pytest.raises(ValueError,match="outside live scope"):
         run_scan(monkeypatch,{1:payload([order()])},
-                 from_date="2026-12-01",to_date="2026-12-31")
+                 from_date="2026-12-01",to_date="2027-01-02")
     with pytest.raises(ValueError,match="outside live scope"):
         run_scan(monkeypatch,{1:payload([order()])},
                  from_date="2026-12-13",to_date="2026-12-12")
