@@ -30,7 +30,7 @@
     "source_A_candidate_artifact": 16701222335,
     "source_A_readiness": "passed, exact candidate provenance validated by Linux workflow",
     "intent_B_changes": "release/release-intent-v5.json only",
-    "intent_B_ci": "running; exact B acceptance and host rehearsals required"
+    "intent_B_ci": "Host Node20.20.2 and24.19.0 clean-clone adapter rehearsals succeeded in readiness49174651287. At22:53UTC only Operational Balance Backend, Stock and Python CodeQL remained pending, no failures."
   },
   "shared_workspace": {
     "head": "faa9271033af9b82ac27db7c9756cb89712cce6d",
@@ -47,5 +47,18 @@
   "publish_clicked": false,
   "employee_grants_changed": false,
   "financial_writes": false,
-  "next_safe_action": "Require exact-B CI and isolated configured Emergent adapter proof. Fresh-check Production and shared guard, merge preserving A/B, fast-forward /app preserving all unrelated files, run configured adapter, prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then apply only the authorized receiving-bank receipt grant and read it back."
+  "next_safe_action": "Require exact-B CI and isolated configured Emergent adapter proof. Fresh-check Production and shared guard, merge preserving A/B, fast-forward /app preserving all unrelated files, run configured adapter, prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then apply only the authorized receiving-bank receipt grant and read it back.",
+  "isolated_actual_host_rehearsal": {
+    "deployment": "cb68587494699df4b59b111398aada56ef690172",
+    "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
+    "directory": "/tmp/mezan-2401-rehearsal-u8uepl3q",
+    "pid": 138503,
+    "adapter_exit": 0,
+    "identity_matches_intent": true,
+    "frontend_artifact_tree_sha256": "4dfe817c107b1843533a63a63b9eb3663f9195dff277eb2046115654e653a7f7",
+    "adapter_log_sha256": "c9bbea25be052aabe7ccfa288d3153b7974f55035b52ac8372c43ecfd51bd1c2",
+    "tracked_clean_after_validation": true,
+    "diagnostic_correction": "A supplemental import without -B generated temporary scripts/backend bytecode in this owned isolated clone and the official validator rejected it. Only these generated cache directories were removed within the verified clone root; -B validation then passed. Source and original successful adapter log were unchanged."
+  },
+  "canonical_ledger_url": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-5656360988"
 }
