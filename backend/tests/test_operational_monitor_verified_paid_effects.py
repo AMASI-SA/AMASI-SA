@@ -1,0 +1,290 @@
+"""Exact original dated provider capture versus committed Mezan accounting effect."""
+from copy import deepcopy
+
+import pytest
+
+from operational_monitor_verified_paid_effects import classify_verified_native_capture
+
+OWNER="owner"
+OID="123"
+NUMBER="451"
+CREATED="2026-12-10T08:00:00+03:00"
+CAPTURED="2026-12-10T10:00:00+03:00"
+AS_OF="2026-12-13T11:00:00+03:00"
+REF="CAPTURE-1"
+
+
+def original():
+    return {
+        "id":OID,"reference_id":NUMBER,"order_number":NUMBER,
+        "created_at":CREATED,"status":{"slug":"under_review"},
+        "payment_method":"tamara",
+        "amounts":{"total":{"amount":"300.00","currency":"SAR"}},
+        "payment":{"method":"tamara","status":"paid",
+                   "paid_amount":{"amount":"300.00","currency":"SAR"},
+                   "reference":REF,"paid_at":CAPTURED},
+        "payment_methods":[{
+            "payment_method":"tamara","amount":"300.00",
+            "currency":"SAR","transaction_reference":REF,
+        }],
+        "customer_name":"PRIVATE CUSTOMER","customer_phone":"0599999999",
+    }
+
+
+def transaction():
+    return {
+        "id":"transaction-1","references":{"order_id":OID,"transaction":REF},
+        "payment_method":{"slug":"tamara"},"status":{"slug":"paid"},
+        "total":{"amount":"300.00","currency":"SAR"},
+        "paid_at":CAPTURED,
+        "card_number":"SECRET-DO-NOT-LEAK",
+    }
+
+
+def saved():
+    return {
+        "owner_id":OWNER,"status":"active",
+        "started_at":"2026-12-01T00:00:00+03:00",
+        "engine":{"as_of":"2026-12-13T10:00:00+03:00",
+                  "facts":{},"obligations":{},"provider_reports":{}},
+        "movements":[],"customer_collections":[],
+        "customer_name":"PRIVATE CUSTOMER",
+    }
+
+
+def fact(**patch):
+    row={"order_id":OID,"provider":"tamara","amount":"300.00"}
+    row.update(patch)
+    return row
+
+
+def obligation(**patch):
+    row={
+        "id":"provider:"+OID,"kind":"provider",
+        "party_id":"tamara","currency":"SAR","direction":"receivable",
+        "confirmed":"300.00",
+    }
+    row.update(patch)
+    return row
+
+
+def classify(raw=None, native=None, state=None, **overrides):
+    params={
+        "owner_id":OWNER,"order_id":OID,"order_number":NUMBER,
+        "native_order":original() if raw is None else raw,
+        "native_transactions":[transaction()] if native is None else native,
+        "recorded_state":saved() if state is None else state,
+        "observed_at":AS_OF,
+        "owner_source_verified":True,
+        "native_transactions_complete":True,
+        "finance_snapshot_verified":True,
+        "committed_effects_complete":True,
+        "alternative_paths_complete":True,
+        "existing_writer_eligibility_verified":True,
+    }
+    params.update(overrides)
+    return classify_verified_native_capture(**params)
+
+
+def one(result):
+    assert result["category"]=="order_payments"
+    assert result["coverage"]=="partial"
+    assert result["count"] is None
+    assert result["source_full_inventory_verified"] is False
+    assert result["financial_posting_performed"] is False
+    assert result["observed_count"]==1
+    assert "PRIVATE CUSTOMER" not in repr(result)
+    assert "SECRET-DO-NOT-LEAK" not in repr(result)
+    return result["findings"][0]
+
+
+def test_original_dated_native_capture_and_independent_complete_missing_effect_is_not_posted():
+    row=one(classify())
+    assert row["status"]=="not_posted"
+    assert row["reason_code"]=="verified_native_provider_capture_effect_missing"
+    assert row["expected_effect"]=="capture:"+REF
+    assert row["amount"]=="300.00"
+    assert row["reference"]==NUMBER
+    assert row["currency"]=="SAR"
+
+
+def test_exact_posted_capture_and_matching_provider_obligation_is_not_a_missing_entry():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["obligations"]["provider:"+OID]=obligation()
+    value=classify(state=state)
+    assert value["findings"]==[]
+    assert value["observed_count"]==0
+    assert value["coverage"]=="partial" and value["count"] is None
+
+
+def test_only_one_of_two_verified_committed_components_is_partial_posting():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    result=one(classify(state=state))
+    assert result["status"]=="partial_posting"
+    assert result["expected_effect"]=="provider:"+OID
+    state=saved()
+    state["engine"]["obligations"]["provider:"+OID]=obligation()
+    result=one(classify(state=state))
+    assert result["status"]=="partial_posting"
+
+
+def test_signed_event_done_or_provider_label_alone_never_proves_due_payment():
+    raw=original()
+    raw["payment"].pop("paid_at")
+    result=one(classify(raw=raw,native=[],native_transactions_complete=False))
+    assert result["status"]=="source_unavailable"
+    assert result["reason_code"]=="native_transaction_inventory_unverified"
+    result=one(classify(
+        owner_source_verified=False))
+    assert result["status"]=="source_unavailable"
+
+
+def test_unbound_or_wrong_native_transaction_reference_is_not_a_payment_proof():
+    data=transaction()
+    data["references"].pop("order_id")
+    result=one(classify(native=[data]))
+    assert result["status"]=="source_unavailable"
+    data=transaction()
+    data["references"]["transaction"]="OTHER"
+    result=one(classify(native=[data]))
+    assert result["status"] in {"source_unavailable","needs_review"}
+
+
+def test_gateway_capture_status_time_and_amount_must_match_original():
+    for change in (
+        {"status":{"slug":"pending"}},
+        {"paid_at":None},
+        {"total":{"amount":"299.00","currency":"SAR"}},
+        {"paid_at":"2026-12-09T08:00:00+03:00"},
+    ):
+        data=transaction()
+        data.update(change)
+        assert one(classify(native=[data]))["status"] in {"source_unavailable","needs_review"}
+
+
+def test_partial_native_capture_requires_existing_partial_writer_admission():
+    raw=original()
+    raw["amounts"]["total"]["amount"]="500.00"
+    raw["payment"]["paid_amount"]["amount"]="300.00"
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="partial_native_payment_requires_existing_writer_review"
+    row=one(classify(raw=raw,partial_payment_admission_verified=True))
+    assert row["status"]=="not_posted"
+    assert row["amount"]=="300.00"
+
+
+def test_bank_transfer_and_cod_cannot_be_inferred_provider_receipts():
+    for method in ("bank_transfer","cash_on_delivery"):
+        raw=original()
+        raw["payment_method"]=method
+        raw["payment"]["method"]=method
+        result=one(classify(raw=raw))
+        assert result["status"]=="needs_review"
+        assert result["reason_code"]=="original_capture_or_refund_review_required"
+
+
+def test_refunds_and_split_payments_reviewed_without_double_refund_or_provider_fee():
+    raw=original()
+    raw["payment_actions"]={"refund_action":{"refunded_transactions":[{"id":"refund-1"}]}}
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
+    raw=original()
+    raw["payment_methods"].append({
+        "payment_method":"tabby","amount":"300.00",
+        "currency":"SAR","transaction_reference":"CAPTURE-2",
+    })
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
+
+
+def test_foreign_currency_and_historical_order_not_a_new_sar_posting():
+    raw=original()
+    raw["amounts"]["total"]["currency"]="USD"
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
+    raw=original()
+    raw["created_at"]="2026-11-24T08:00:00+03:00"
+    row=one(classify(raw=raw))
+    assert row["reason_code"]=="original_paid_order_outside_new_posting_period"
+
+
+def test_new_capture_after_saved_ledger_snapshot_does_not_create_false_missing():
+    state=saved()
+    state["engine"]["as_of"]="2026-12-10T08:30:00+03:00"
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="saved_accounting_snapshot_precedes_capture"
+
+
+def test_missing_independent_eligibility_or_ledger_coverage_never_not_posted():
+    for field in ("committed_effects_complete","alternative_paths_complete",
+                  "existing_writer_eligibility_verified"):
+        row=one(classify(**{field:False}))
+        assert row["status"]=="needs_review"
+        assert row["reason_code"]=="paid_capture_due_or_recorded_coverage_unverified"
+
+
+def test_existing_manual_receipt_or_bank_allocation_prevents_second_capture():
+    state=saved()
+    state["customer_collections"]=[{
+        "status":"confirmed","order_id":OID,"reference":REF,
+        "destination_type":"provider","destination_id":"tamara"}]
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="alternate_recorded_payment_or_settlement_requires_matching"
+    state=saved()
+    state["movements"]=[{"allocations":[{"obligation_id":"provider:"+OID,"amount":"300.00"}]}]
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+
+
+def test_existing_order_page_balance_or_split_provider_path_is_not_duplicate_missing():
+    for key, value in (
+        ("provider_order_balance:"+OID,{"order_id":OID,"provider":"tamara"}),
+        ("provider_split:"+OID,{"order_id":OID,"booked_providers":["tamara"]}),
+    ):
+        state=saved()
+        state["engine"]["facts"][key]=value
+        row=one(classify(state=state))
+        assert row["status"]=="needs_review"
+        assert row["reason_code"]=="alternate_recorded_payment_or_settlement_requires_matching"
+
+
+def test_wrong_capture_reference_or_amount_in_recorded_finance_is_review_not_new_post():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact(order_id="other-order")
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="recorded_capture_or_obligation_identity_conflict"
+    state=saved()
+    state["engine"]["obligations"]["provider:"+OID]=obligation(confirmed="100.00")
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+
+
+def test_wrong_financial_owner_and_unbounded_source_fail_closed():
+    with pytest.raises(ValueError,match="financial owner"):
+        classify(state={**saved(),"owner_id":"foreign"})
+    with pytest.raises(ValueError,match="bounded"):
+        classify(native=[transaction()]*100)
+    with pytest.raises(ValueError,match="boolean"):
+        classify(committed_effects_complete=1)
+
+
+def test_posting_marker_alone_never_matches_actual_effect():
+    state=saved()
+    state["operational_prospective_payment"]={
+        "status":"posted","effect":"already_posted"}
+    assert one(classify(state=state))["status"]=="not_posted"
+
+
+def test_input_source_and_stored_ledger_not_modified_by_monitor():
+    raw=original()
+    trans=[transaction()]
+    state=saved()
+    original_values=deepcopy((raw,trans,state))
+    classify(raw=raw,native=trans,state=state)
+    assert (raw,trans,state)==original_values
