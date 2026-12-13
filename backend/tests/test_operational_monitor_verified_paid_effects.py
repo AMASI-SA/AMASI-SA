@@ -425,7 +425,8 @@ def test_pooled_payout_requires_existing_canonical_settlement_overlap_check(monk
     result=one(classify(state=data))
     assert result["status"]=="needs_review"
     assert result["reason_code"]=="canonical_provider_payout_overlap_requires_review"
-    assert calls==[(OID,"provider:"+OID,AS_OF)]
+    # The canonical date is normalized to the same UTC instant.
+    assert calls==[(OID,"provider:"+OID,"2026-12-13T08:00:00+00:00")]
 
 
 def test_valid_unrelated_settlement_clearance_is_reused_from_existing_canonical_guard(monkeypatch):
@@ -438,10 +439,11 @@ def test_valid_unrelated_settlement_clearance_is_reused_from_existing_canonical_
     }]
     monkeypatch.setitem(sys.modules,"operational_provider_history",
         types.SimpleNamespace(late_payment_blocks=lambda *a,**kw: False))
-    result=one(classify(state=data))
+    output=classify(state=data)
+    result=one(output)
     assert result["status"]=="not_posted"
-    assert result["posting_eligibility_certified"] is True
-    assert result["count"] is None
+    assert output["posting_eligibility_certified"] is True
+    assert output["count"] is None
 
 
 def test_provider_opening_with_unavailable_history_verification_cannot_be_missing():
