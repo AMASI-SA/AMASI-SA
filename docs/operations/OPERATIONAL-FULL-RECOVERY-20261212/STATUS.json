@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Await remaining exact-A comprehensive backend, stock and CodeQL checks. Do not mutate reviewed source A. Once all applicable exact-A checks pass, mechanically copy the exact Linux-validated candidate bytes from owner Downloads to release/release-intent-v5.json and make intent-only B; fresh Git origin must remain J. Then exact-B CI and both clean-clone adapter rehearsals, native normal browser merge and all v5 shared adapter/lease/publication/full verification gates. No financial support or posting from this read-only slice. Preserve completed supplier recovery and genuine source holds.",
+  "next": "Preserve active foreign PR2394 lease; no /app changes, release rehearsal, abort, prepare or verification on its behalf. Keep original A1 branch/candidate/PR2395 history immutable. Create fresh codex source branch from new production Mc9629c6b5a3032ca60f3fac89ad5a89290300cc9, cherry-pick only original-reader source commits, update its technical base record and run fresh integrated checks/CI. This avoids merging an intervening intent into source history; never reuse A1 candidate8a3b... over the changed production source. Open a new Draft PR, supersede old PR with a link, and freeze a new A/B only after fresh evidence. Financial source inspection/posting remains pending; completed supplier correction must not be replayed.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T19:22:32.269254+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:34:34.235355+00:00",
   "active_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
     "branch": "codex/operational-statement-original-read-20261213",
@@ -168,7 +168,7 @@
     "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2395",
     "draft": true,
-    "state": "EXACT_A_CANDIDATE_AND_UI_BROWSER_SECURITY_GREEN_FULL_BACKEND_STOCK_CODEQL_PENDING",
+    "state": "EXACT_A_ALL_CHECKS_PASSED_B_NOT_CREATED_NEW_PRODUCTION_SOURCE_INTEGRATION_REQUIRED",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -189,9 +189,26 @@
       "native_precheck": "Fresh native /app status active:false, clean tracked production source and fetched origin both exact J; no source changes or lease. Preserve unrelated untracked and unsaved editor contents.",
       "B": null,
       "production_changed": false,
-      "lease_created": false
+      "lease_created": false,
+      "producer_log_utf8_sha256": "acd4c9fb966818d673bbc690e4d60f78311cc91f03fc6128cf429a2aaa5238e3",
+      "producer_log_json_envelope_sha256": "c0650b39d799cbdace7cf363716dab59ebcd21494fe6e19aa814c6a34d3da180"
     },
-    "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication."
+    "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
+    "exact_a_ci": "All13 applicable exact-A workflows passed. Backend8868passed+151subtests in902.27s; durable demand-read113passed, zero skipped/failure/error; shipping16passed+18subtests. UI1912tests/119suites, browser/mobile, stock, CodeQL/security, full Linux candidate validation all passed.",
+    "foreign_release": {
+      "pr": 2394,
+      "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+      "A": "d1f71dedc45f32a641846d92ea7c0cbf5d303185",
+      "B": "5d414e63aec1db544ae544a93399f4048bc1885e",
+      "R": "rg5-af255a84f1e720b4d8098ec4eee3fa8c559becf71cb5ba215beba6c2c0db5bae",
+      "actor": "chatgpt-salla-fees-2394-root",
+      "active": true,
+      "prepared_at": "2026-12-13T19:30:52.748522+00:00",
+      "lease_untouched": true,
+      "shared_app_matches_new_origin": true,
+      "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged."
+    },
+    "source_a1_is_superseded_for_publication": true
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
