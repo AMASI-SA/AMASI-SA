@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": false,
-    "state": "NEWER_NATIVE_GREEN_SUCCESS_OBSERVED_ORIGINAL_FULL_THREE_PROBE_VERIFY_NEXT",
+    "state": "ORIGINAL_FULL_VERIFY_RUNNING_ACTUAL_ORIGINALS_AND_NATIVE_INVOICE_LINKS_VERIFIED_READ_ONLY",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Run original unmodified guard verify --url https://mezansalla.com once, preserving worker/verifier PIDs and durable original stdout/stderr/start/exit. Require exact A76df/M1b34/R99 and three full rounds, not one replica. Never rerun while original verifier running or state unknown. Matching own lease stays active until original full success closes it; fresh status inactive required. Read-only original downloads/inspection may proceed from newly published owner UI while verifier runs. No financial writes until both native success and full proof. Never deploy evidence-only branch or repeat supplier recovery.",
+    "next": "Original verifier110286/collector110284 remains sole verification; recover exact durable receipts when complete, never duplicate. Native newer success already observed; no financial writes until full3proof and status inactive. Independently begin new isolated local source branch from fresh Production M for exact original-format fee support: strict explicit Invoice Number binding, only independently booked full native principal, source-precision arithmetic, transparent source rounding and separate commissions; preserve unsupported/mixed-refund holds and all replay/owner/source guards. No shared /app source or release changes while own verification lease active. Keep frozen original-reader A/B pair and do not replay supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -448,12 +448,36 @@
       "prepublish_sha256": "0cc919b3cdf700516e209652f5f992af5d168c4f600cb984e6fd6c658e78a332",
       "final_gate_immediately_before_single_native_publish": true,
       "newer_success_observed": true,
-      "official_full_verification_run": false,
+      "official_full_verification_run": true,
       "production_acceptance": false,
       "financial_write": false,
       "scope": "Actual native final Publish changes clicked once only after all exact-M push workflows passed and fresh original prepublish exit0/exact A/M/R. Native started/packaging snapshot visible. This is not deployment success; matching own lease stays active. Never click publish again while pending.",
       "native_success_text": "Green Deployment finished Dec14,12:47AM",
-      "native_success_evidence": "Actual correct salla-analytics/mezansalla.com native screenshot shows newer green completion than prior Dec13,11:44PM, and Republish controls restored. One final publish click only. Not full Production acceptance until original3verify succeeds."
+      "native_success_evidence": "Actual correct salla-analytics/mezansalla.com native screenshot shows newer green completion than prior Dec13,11:44PM, and Republish controls restored. One final publish click only. Not full Production acceptance until original3verify succeeds.",
+      "original_verification": {
+        "state": "RUNNING",
+        "base": ".git/statement-original-2400/verify-20261213T214932Z",
+        "worker_pid": 110284,
+        "verifier_pid": 110286,
+        "started_at": "2026-12-13T21:49:32.737437+00:00",
+        "runner_sha256": "95a716adca9ed85b1400ec1952275cb83fee46cfaf7f32bc95032f10fa28eb4b",
+        "original_unmodified_guard": true,
+        "exact_own_lease_asserted_before_launch": true,
+        "one_launch_only": true,
+        "exit_receipt_observed": false,
+        "last_observed_stdout_bytes": 0,
+        "last_observed_stderr_bytes": 0,
+        "scope": "Worker invokes original guard verify once and only collects durable original stdout/stderr/start/exit. Original verifier running last observed; do not rerun or abort while pending/unknown. Native newer green already observed. No financial write."
+      }
+    },
+    "actual_original_inspection": {
+      "all_target_original_downloads_succeeded": true,
+      "independent_exact_history_hash_checks_passed": true,
+      "owner_local_download_acceptance_sha256": "4093327fe0af9246c1753b90b2ae76513edef97b471fdfb0b2a055ba29fc0b21",
+      "owner_local_cell_evidence_sha256": "8e5fb991dbc14287d1eabe53cac8cb0c81fa231f08adabeac9d3a1982b44662e",
+      "owner_local_source_arithmetic_native_link_sha256": "5b583a0c6f6bca958e3bc9be528c2856a096fb8c30799fcbea5dac204909fef1",
+      "source_finding": "Actual held-format originals contain explicit Invoice Number merchant order references that current operational column mapping ignores. Independently owner-scoped native orders match those exact source references, provider, currency, date and full original amount. Actual inspected rows explicitly say NO REFUND and raw XML arithmetic is exact at preserved source precision; component rounding can differ from rounded total deduction by one minor unit. Existing generic cent parser discards this precision and intake deliberately marks the format unsupported. No formulas, mappings guessed from amount, FX, hidden rounding adjustment or financial write.",
+      "privacy": "All actual original bytes, rows, identities, values and counts stay only in owner-local Downloads; no actual data in Git/CI. Public fixtures must be synthetic."
     }
   },
   "completed_supplier_evidence_release": {
@@ -755,5 +779,5 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T21:48:46.259605+00:00"
+  "updated_utc": "2026-12-13T21:53:22.083260+00:00"
 }
