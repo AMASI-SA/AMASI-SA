@@ -95,6 +95,10 @@ def validated_list_page(payload, *, page, expected_total=None, expected_pages=No
         or (expected_pages is not None and pages != expected_pages)
         or page > pages or (page < pages and not rows)):
         raise ValueError("native Salla pagination changed")
+    required_pages = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE)
+    required_rows = max(0, min(PAGE_SIZE, total - PAGE_SIZE * (page - 1)))
+    if pages != required_pages or len(rows) != required_rows:
+        raise ValueError("native Salla pagination row count incomplete")
     # Pagination can change between worker runs. Results remain partial even
     # when totalPages is small and each page appears internally coherent.
     return rows, {"total": total, "pages": pages}
