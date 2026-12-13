@@ -3,7 +3,7 @@
   "state": "WIP_REAL_MONGO_ORIGINAL_REUSE_REFRESH_RELOAD_REPLAY_VERIFIED_BROAD_CHECKS_NEXT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
-  "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+  "base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
   "authorization": "Existing owner request to complete actual uploaded platform fees and full operational recovery, including commit/push/Draft PR/CI and normal native browser merge/publication, persists. No actual payment/refund/bank transfer or invented evidence authorized.",
   "parent": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
   "canonical_continuation": "This task STATUS and its forthcoming task PR. Issue1006 is full. Parent evidence-only branch records original-reader release; never deploy evidence-only branch.",
@@ -59,7 +59,8 @@
       "exit": 0,
       "result": "5passed/46deselected in12.42s, no skips/errors/failures;2existing Pydantic deprecation warnings. Real Mongo8.0.12/actual native source collect+refresh books page-paid principal, owner HTTP uses exact preserved original into immutable successor, CAS/reload/normal source refresh/replay retains original receipt and one separate fee; direct/indexed journal and known balance agree. Old source link/document/blob, legacy source and native order unchanged; wrong hash/prior accepted decision/prior row source all refused. Fixture seeding uses canonical mutate, not raw header replacement, to exercise real paged storage.",
       "report_sha256": "897d413bc53910425918799ccac1fb100eecec94a205ee5e6612428b6df68f9c"
-    }
+    },
+    "post_erp_integration": "All owned source/UI/test blobs exactly equal pre-integration checkpoint and tree equals independently computed clean merge. Fresh combined affected+inherited ERP tests still required; prior test results are not asserted as final integrated validation."
   },
   "original_reader_release": {
     "A": "76df653492b403d4389cea863c1e886f936fb38e",
@@ -118,8 +119,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Fresh origin comparison/integrate any new unrelated Production source before final combined checks; no final A/B chosen yet. Run remaining source/currency/owner/lineage/display boundary cases and complete affected backend/UI checks with real fixture. Review entire patch, native shutdown exact owned Mongo/preserve data, then final source checkpoint and all fresh exact-source CI/new v5 pair. No actual fee acceptance or new Production release yet. Parent original-reader release is complete and must not be replayed.",
-  "updated_utc": "2026-12-13T22:26:05.914343+00:00",
+  "next": "Run remaining boundary checks and fresh combined affected backend/source/actual-Mongo/ERP source+mount and frontend verification on this integrated base. Review complete patch, stop only exact owned Mongo/preserve data, then final source and exact CI/new governed v5 pair. No final A/B chosen, lease/publication/financial write for this repair. Original-reader release and supplier recovery complete; never repeat them.",
+  "updated_utc": "2026-12-13T22:27:43.521751+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -145,5 +146,21 @@
     "version": "8.0.12",
     "running": true,
     "scope": "Only new isolated owned fixture used. Preserve data; stop only this exact PID/executable/data/listener/setName after remaining tests, using native shutdown. No default/Production database."
+  },
+  "production_integration": {
+    "old_base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+    "old_checkpoint": "cd109f709ad1b462e135447c32cd130700567c8e",
+    "backup_branch": "codex/emkan-fees-2403-pre-erp-cd109f709",
+    "backup_sha": "cd109f709ad1b462e135447c32cd130700567c8e",
+    "fresh_base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+    "reason": "Production advanced with separate ERP countdown reader/source mount diagnostics. Files are disjoint from this task and must be preserved.",
+    "unfrozen_source_only": true,
+    "final_A_or_B_chosen": false,
+    "expected_merged_tree": "1faad589ff4621e06e82fe06e8ee072851648d56",
+    "verified_rebased_tree": "1faad589ff4621e06e82fe06e8ee072851648d56",
+    "rebased_checkpoint_before_status": "c41e99ed4ce40f2818a59cd1ab4165bad55d888a",
+    "all_task_runtime_UI_test_blobs_preserved": true,
+    "intent_history_after_fresh_base_empty": true,
+    "method": "Only unfrozen WIP commits rebased after exact remote backup; force-with-lease limited to the exact prior task head. No frozen original-reader A/B or Production branch rewrite, no shared /app change."
   }
 }
