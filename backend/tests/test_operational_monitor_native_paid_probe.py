@@ -240,3 +240,51 @@ def test_multiple_salla_transactions_are_not_single_proved_capture(monkeypatch):
     result,_,_=probe(monkeypatch,txns=[transaction(),transaction()])
     assert result["findings"][0]["status"]=="source_unavailable"
     assert result["count"] is None
+
+
+@pytest.mark.parametrize("change",[
+    lambda raw: raw["payment"]["paid_amount"].update(amount="250.00"),
+    lambda raw: raw.update(status={"slug":"cancelled"}),
+    lambda raw: raw.update(payment_actions={
+        "refund_action":{"refunded_transactions":[{"id":"refund-1"}]}}),
+])
+def test_salla_financial_basis_changed_during_transaction_read_fails_closed(
+        monkeypatch,change):
+    monkeypatch.setenv(FLAG,"1")
+    db,calls,auth=install(monkeypatch)
+    attempts=[]
+    async def drift(db_,owner,method,path,**kwargs):
+        attempts.append(path)
+        body=deepcopy(original())
+        if len(attempts)==2:
+            change(body)
+        return {"success":True,"data":body}
+    sys.modules["salla_integration.service"].call_salla=drift
+    with pytest.raises(ValueError,match="source changed during evidence read"):
+        asyncio.run(read_one_native_paid_effect(
+            db,owner_id=OWNER,bound_owner_id=OWNER,
+            authorize_owner=auth,order_id=OID,order_number=NUMBER))
+    assert attempts==["/orders/"+OID,"/orders/"+OID]
+    assert ("financial_revision",OWNER) in calls
+    assert not any(name.startswith(("financial_post","refund_post")) for name,_ in calls)
+
+
+def test_unrelated_customer_display_changes_do_not_invalidate_same_financial_basis(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    db,calls,auth=install(monkeypatch)
+    attempts=[]
+    async def display(db_,owner,method,path,**kwargs):
+        attempts.append(path)
+        body=deepcopy(original())
+        if len(attempts)==2:
+            body["customer_name"]="DIFFERENT CUSTOMER DISPLAY - DO NOT EXPORT"
+        return {"success":True,"data":body}
+    sys.modules["salla_integration.service"].call_salla=display
+    result=asyncio.run(read_one_native_paid_effect(
+        db,owner_id=OWNER,bound_owner_id=OWNER,
+        authorize_owner=auth,order_id=OID,order_number=NUMBER))
+    assert result["enabled"] is True
+    assert result["count"] is None
+    assert result["findings"][0]["status"]=="needs_review"
+    assert "DIFFERENT CUSTOMER DISPLAY" not in repr(result)
+    assert attempts==["/orders/"+OID,"/orders/"+OID]
