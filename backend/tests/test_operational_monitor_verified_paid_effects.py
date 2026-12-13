@@ -395,3 +395,70 @@ def test_order_detail_and_native_capture_must_have_same_reference_even_when_capt
     raw["payment_methods"][0]["transaction_reference"]="CAPTURE-OTHER"
     row=one(classify(raw=raw))
     assert row["status"]=="needs_review"
+
+
+def test_provider_statement_paid_order_must_not_be_reposted_as_missing_capture():
+    state=saved()
+    state["engine"]["facts"]["provider_statement_payment:"+OID+":tamara"]={
+        "order_id":OID,"provider":"tamara","amount":"300.00",
+    }
+    result=one(classify(state=state))
+    assert result["status"]=="needs_review"
+    assert result["reason_code"]=="provider_statement_payment_already_recorded_or_conflicted"
+    assert result["amount"]=="300.00"
+
+
+def test_pooled_payout_requires_existing_canonical_settlement_overlap_check(monkeypatch):
+    import sys, types
+    data=saved()
+    data["movements"]=[{
+        "party_type":"provider","party_id":"tamara","currency":"SAR",
+        "kind":"settlement","direction":"incoming","amount":"300.00",
+        "allocations":[],
+    }]
+    calls=[]
+    def canonical(state,order,payment,*,obligation_key,through):
+        calls.append((order["id"],obligation_key,through))
+        return True
+    monkeypatch.setitem(sys.modules,"operational_provider_history",
+        types.SimpleNamespace(late_payment_blocks=canonical))
+    result=one(classify(state=data))
+    assert result["status"]=="needs_review"
+    assert result["reason_code"]=="canonical_provider_payout_overlap_requires_review"
+    assert calls==[(OID,"provider:"+OID,AS_OF)]
+
+
+def test_valid_unrelated_settlement_clearance_is_reused_from_existing_canonical_guard(monkeypatch):
+    import sys, types
+    data=saved()
+    data["movements"]=[{
+        "party_type":"provider","party_id":"tamara","currency":"SAR",
+        "kind":"settlement","direction":"incoming","amount":"100.00",
+        "allocations":[{"obligation_id":"provider:other","amount":"100.00"}],
+    }]
+    monkeypatch.setitem(sys.modules,"operational_provider_history",
+        types.SimpleNamespace(late_payment_blocks=lambda *a,**kw: False))
+    result=one(classify(state=data))
+    assert result["status"]=="not_posted"
+    assert result["posting_eligibility_certified"] is True
+    assert result["count"] is None
+
+
+def test_provider_opening_with_unavailable_history_verification_cannot_be_missing():
+    import sys, types
+    data=saved()
+    data["openings"]={"provider-opening-1":{
+        "party_type":"provider","party_id":"tamara","currency":"SAR",
+        "direction":"for_us","amount":"100.00",
+    }}
+    old=sys.modules.get("operational_provider_history")
+    sys.modules["operational_provider_history"]=types.SimpleNamespace()
+    try:
+        row=one(classify(state=data))
+        assert row["status"]=="needs_review"
+        assert row["reason_code"]=="canonical_provider_history_verification_unavailable"
+    finally:
+        if old is None:
+            sys.modules.pop("operational_provider_history",None)
+        else:
+            sys.modules["operational_provider_history"]=old
