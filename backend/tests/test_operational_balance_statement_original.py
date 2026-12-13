@@ -85,6 +85,23 @@ async def test_original_cannot_cross_owner_or_employee_boundary(actor):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('borrow', [False, True])
+async def test_shared_statement_grant_cannot_acquire_owner_original_export(borrow):
+    from test_provider_statement_employee_access import setup, grant, STAFF
+    db, client = await setup()
+    raw, doc = await seed(db)
+    async with client:
+        granted, _ = await grant(client, 'read')
+        assert granted.status_code == 200, granted.text
+        before = await snapshot(db)
+        headers = {**STAFF, **({'X-Borrow': '1'} if borrow else {})}
+        response = await client.get(url(doc), params=params(doc), headers=headers)
+        assert response.status_code == 403, response.text
+        assert raw not in response.content
+        assert await snapshot(db) == before
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('change', ['wrong_hash', 'wrong_session', 'missing_original',
                                   'duplicate_original', 'bytes', 'bytes_same_size', 'size', 'original_link', 'metadata'])
 async def test_missing_changed_or_ambiguous_original_never_returns_bytes(change):
@@ -173,24 +190,17 @@ async def test_paypal_csv_download_preserves_exact_original_encoding_and_attachm
 
 
 @pytest.mark.asyncio
-async def test_declared_oversize_original_is_refused_before_loading_content(monkeypatch):
+async def test_declared_oversize_original_is_refused_without_exposing_bytes():
     from operational_provider_statement_intake import MAX_FILE_BYTES
     db, client = await client_for()
     raw, doc = await seed(db)
     await db.accounting_source_files.update_one({'user_id': 'owner'}, {'$set': {'size': MAX_FILE_BYTES + 1}})
-    collection = db.accounting_source_files
-    original_find, projections = collection.find, []
-
-    def observed_find(query, projection, *args, **kwargs):
-        projections.append(projection)
-        return original_find(query, projection, *args, **kwargs)
-
-    monkeypatch.setattr(collection, 'find', observed_find)
+    before = await snapshot(db)
     async with client:
         response = await client.get(url(doc), params=params(doc))
     assert response.status_code == 409, response.text
-    assert projections and all(not p.get('content') for p in projections)
     assert raw not in response.content
+    assert await snapshot(db) == before
 
 
 @pytest.mark.asyncio
@@ -202,6 +212,7 @@ async def test_real_mongo_original_read_scopes_and_full_record_preservation():
     import httpx
     from fastapi import FastAPI
     from motor.motor_asyncio import AsyncIOMotorClient
+    from pymongo.monitoring import CommandListener
     from operational_balance_routes import make_operational_balance_router
     from operational_balance_store import STATES
     from test_operational_balance_statement_reconciliation import saved_state
@@ -210,7 +221,22 @@ async def test_real_mongo_original_read_scopes_and_full_record_preservation():
     if not uri:
         pytest.skip('Set OPERATIONAL_TEST_MONGO_URI to an isolated loopback Mongo8 replica set')
     assert urlsplit(uri).hostname in ('127.0.0.1', 'localhost', '::1'), 'Isolated loopback fixture required'
-    mongo = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
+    class SourceReads(CommandListener):
+        def __init__(self):
+            self.projections = []
+
+        def started(self, event):
+            if event.command_name == 'find' and event.command.get('find') == 'accounting_source_files':
+                self.projections.append(dict(event.command.get('projection', {})))
+
+        def succeeded(self, event):
+            pass
+
+        def failed(self, event):
+            pass
+
+    observed = SourceReads()
+    mongo = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000, event_listeners=[observed])
     db = mongo['statement_original_' + uuid4().hex]
     try:
         await db.users.insert_many([{'id': 'owner', 'role': 'owner', 'is_active': True},
@@ -232,8 +258,15 @@ async def test_real_mongo_original_read_scopes_and_full_record_preservation():
             assert response.headers['x-content-sha256'] == sha256(raw).hexdigest()
             assert (await client.get(url(foreign), params=params(doc))).status_code == 404
             assert await snapshot(db) == before
+            from operational_provider_statement_intake import MAX_FILE_BYTES
             await db.accounting_source_files.update_one({'user_id': 'owner'},
-                                                       {'$set': {'content': b'X' * len(raw)}})
+                                                       {'$set': {'size': MAX_FILE_BYTES + 1}})
+            observed.projections.clear()
+            refused = await client.get(url(doc), params=params(doc))
+            assert refused.status_code == 409 and raw not in refused.content
+            assert observed.projections and all(not p.get('content') for p in observed.projections)
+            await db.accounting_source_files.update_one({'user_id': 'owner'},
+                                                       {'$set': {'size': len(raw), 'content': b'X' * len(raw)}})
             refused = await client.get(url(doc), params=params(doc))
             assert refused.status_code == 409 and raw not in refused.content
     finally:

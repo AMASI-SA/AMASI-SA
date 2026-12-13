@@ -8,7 +8,7 @@ import { statementMoney, statementActionHref } from "./providerStatementPresenta
 jest.mock("../../context/AuthContext", () => ({ useOptionalAuth: jest.fn() }));
 jest.mock("./api", () => ({ operationalApi: { providerStatements: jest.fn(), providerStatementReview: jest.fn(),
     uploadProviderStatement: jest.fn(), confirmProviderStatement: jest.fn(), approveProviderStatementPaymentProof: jest.fn(),
-    providerStatementSavedFiles: jest.fn(), useSavedProviderStatement: jest.fn(),
+    providerStatementSavedFiles: jest.fn(), useSavedProviderStatement: jest.fn(), providerStatementOriginal: jest.fn(),
     postSallaStatementPayments: jest.fn() }, requestId: jest.fn() }));
 
 const scope = "owner-one-period-one", stamp = "2026-11-15T08:00:00Z";
@@ -84,6 +84,15 @@ beforeEach(() => {
     host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host); mounted = false;
 });
 afterEach(async () => { if (mounted) await act(async () => root.unmount()); host.remove(); delete document.visibilityState; delete navigator.onLine; });
+
+test('owner history exposes an explicit original download without prefetching any source bytes', async () => {
+    api.providerStatements.mockResolvedValue(history({ session_scope: 'b'.repeat(64),
+        items: [{ ...statement, id: 'a'.repeat(64), counts: { ...counts } }] }));
+    await render();
+    const original = host.querySelector('button[aria-label="تنزيل أصل الكشف tabby.xlsx"]');
+    expect(original).not.toBeNull(); expect(original.disabled).toBe(false);
+    expect(api.providerStatementOriginal).not.toHaveBeenCalled();
+});
 
 test.each([null, { id: "employee", role: "employee" }])("non-owner %j cannot load statements or upload", async user => {
     useOptionalAuth.mockReturnValue({ user, loading: false }); await render();

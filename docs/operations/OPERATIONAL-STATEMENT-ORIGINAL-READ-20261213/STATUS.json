@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-  "state": "WIP_READER_AND_UI_IMPLEMENTED_FOCUSED_GREEN_ADJACENT_REAL_MONGO_PENDING",
+  "state": "SOURCE_IMPLEMENTED_REVIEWED_LOCAL_VERIFICATION_COMPLETE_EXACT_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-statement-original-read-20261213",
   "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
@@ -12,13 +12,17 @@
   "verification": {
     "regression": "Fresh exact original-download HTTP test failed on current baseline because route returned404, before implementation.",
     "focused_backend": "14 HTTP owner/read-only/unsupported-source/cross-owner/employee/source-hash/session/late-revocation cases passed, exit0 in23.54s.",
-    "frontend": "151 affected original-download/page/API tests passed, exit0 in32.951s. Actual-byte SHA verification, session/header/MIME corruption, hidden/unmounted/stale response and explicit-only request behavior. Existing dependency tree reused through Jest modulePaths, no dependency/resolver changes.",
-    "adjacent_real_mongo": "In progress: original/statement/intake/employee/accounting-source/projection contracts including actual Mongo8 Motor/BSON read and byte tamper refusal. Isolated owned loopback fixture only; no real source records."
+    "frontend": "151 affected full original-download/page/API cases passed; one subsequently added public owner-history download integration case passed separately. Production UI unchanged between these runs. Final unique affected coverage152cases. Existing dependency tree used only via external Jest modulePaths; no resolver/dependency changes or inherited generated outputs committed.",
+    "adjacent_real_mongo": "137 unchanged adjacent statement/intake/employee/accounting-source/projection cases passed. Final original-reader cases20passed across fresh18-case Mongo8/HTTP run and2 actual granted/borrowed-mobile actor denial cases. Real Mongo command monitoring proves declared oversized content is rejected before a content query; actual byte/SHA and cross-owner refusal plus full saved-record preservation confirmed. No skips in exercised cases.",
+    "probe_diagnosis": "Initial broader run154passed/1test-probe failure: mongomock collection-instance interception observed no queries, although API correctly refused oversize409. Replaced that probe with actual Mongo CommandListener observation; focused18cases passed, including original-byte read/cap/sha and private scopes. No product code was changed to hide the failure.",
+    "review": "Full runtime/API/UI diff manually reviewed against exact base53cad. Owner-only no-store binary attachment; exact source/session/size/SHA; owned source cancellation; no whole financial aggregate read, financial mutations, provider network calls, accounting activation or permission expansion. Existing paid-card/date/principal/independent-commission behavior untouched. git diff --check clean.",
+    "fixture_cleanup": "Owned isolated Mongo8.0.12 replica-set process28612/loopback27307 checked against exact native executable/data path/listener PID/setName and stopped via native admin shutdown, exit0. Process and listener confirmed absent; data retained. Full Windows admin serverStatus inspection returned malformed UTF8 in host metadata; no product code/settings changed, ownership proved independently through native process/listener and hello before shutdown.",
+    "focused_junit_sha256": "9655b0a93fae0d3fd0bc56dd3a71cc1eca3a8ad0b72e186e700bc55c5949d535"
   },
   "production_changed": false,
   "lease_created": false,
-  "next": "Run focused HTTP regression against current source and confirm intended missing-route failure, implement bounded owner-only reader and explicit UI download with cancellation/stale-session isolation. Verify affected backend/frontend/real Mongo boundaries before frozen v5 A/B, exact CI and normal authorized release. Preserve completed supplier correction and all source holds.",
-  "updated_utc": "2026-12-13T19:07:30.392648+00:00",
+  "next": "Push reviewed source A and open attached Draft PR. Require exact-A source/frontend/Backend/governed candidate CI, mechanically freeze validated v5 artifact as intent-only B, then exact-B CI/clean-clone rehearsals before normal native browser merge/release. Native fresh inactive lease required before shared /app change or rehearsal. After newer green success and exact full verification, read actual original unsupported statements and inspect exact provider UUID/order links before implementing additional financial support. Completed supplier recovery must not be replayed.",
+  "updated_utc": "2026-12-13T19:13:33.344578+00:00",
   "changed_files": [
     "backend/operational_statement_original.py",
     "backend/operational_provider_statement_routes.py",
