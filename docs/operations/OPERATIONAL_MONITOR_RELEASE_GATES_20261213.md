@@ -29,12 +29,14 @@ Date: 2026-12-13. **Draft-only; no release or background task installed.**
 | Held store-driver cash-delivery job | Yes, partial; failed source proof review, not proof money was unposted | No | Existing cash delivery/driver custody writer |
 | Held store-driver noncash delivery job | Yes, partial; source or fee review, pending jobs not treated as failure | No | Existing noncash delivery writer and receipt approval |
 | Saved provider settlement statements and their review summaries | Yes, partial; unmatched/missing/blocked statement rows or missing review only | No | Existing provider statement reconciliation and fee confirmation |
-| Other 16 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+| Saved physical item-return cases | Yes, partial; pending customer returns and historically inconsistent payout account | No | Existing customer-return workflow; no duplicate bank refund |
+| Return-shipping cases | Yes, partial; incomplete shipping or missing return-shipment evidence | No | Existing return shipping and fee workflow |
+| Other 14 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
 
 ## Source worker gate
 The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
 - It reads one category at a time so it cannot saturate the financial database with parallel scans.
-- The candidate worker now recognizes nine categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`, and `settlements`; all remain partial source hints, NOT a complete verified live inventory.
+- The candidate worker now recognizes eleven categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`, `settlements`, `returns`, and `return_shipping`; all remain partial source hints, NOT a complete verified live inventory.
 - It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
 - It preserves a newer generation and retains prior verified results on source failure.
 - It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
@@ -63,3 +65,6 @@ These modules require the independently owner-bound, default-off worker; no auto
 
 ## Provider settlement review monitoring
 The ninth optional saved-only source is `operational_provider_statements_v1` combined with the existing Mezan `provider_statement_reconciliation.statement_summaries` metadata. It verifies owner, statement identity, stored metadata digest and a bounded count of source rows. It surfaces unreviewed statements, mismatched/blocked/missing rows or inconsistent saved summaries as review cases, never as evidence that an external fee or bank payment was booked. Original XLSX cells, uploaded files, customer contact and bank information are never included in the monitor result. An independently complete provider/bank reconciliation is still needed for a certified missing-fees count or a zero.
+
+## Physical return and return-shipping distinction
+The optional `returns` source reads only existing `customer_returns` metadata for `case_type=item_return`. A pending return is `awaiting_execution`, not `not_posted`; a confirmed refund with missing real bank/provider account is `awaiting_account_source` and must be fixed through the existing authorized refund workflow. `return_shipping` is a separate review candidate for incomplete return shipment evidence. Neither source guesses a refund amount, shipping liability or posted effect from order status. The existing `refund_sources` monitor handles Salla refund actions and compensation separately, preventing two debits from one returned item.
