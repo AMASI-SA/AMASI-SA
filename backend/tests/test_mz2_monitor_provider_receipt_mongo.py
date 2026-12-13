@@ -212,6 +212,58 @@ async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_
     return posted
 
 
+@pytest.mark.parametrize("variation,needs_review", [
+    ("same_ref_different_case", True),
+    ("same_ref_surrounding_spaces", True),
+    ("same_ref_different_amount", True),
+    ("other_bank", False),
+    ("other_owner", False),
+    ("different_reference", False),
+])
+def test_native_receipt_normalized_reference_collision_review_only(monkeypatch, variation, needs_review):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        duplicate = dict(user_id="owner", id="second-bank-document", provider="tamara",
+                         bank_account_id=receipt["bank_account_id"],
+                         bank_reference=receipt["bank_reference"], amount=receipt["amount"])
+        if variation == "same_ref_different_case":
+            duplicate["bank_reference"] = REF.lower()
+        elif variation == "same_ref_surrounding_spaces":
+            duplicate["bank_reference"] = "  " + REF.lower() + "  "
+        elif variation == "same_ref_different_amount":
+            duplicate["amount"] = "9999.99"
+        elif variation == "other_bank":
+            duplicate["bank_account_id"] = "unrelated-bank"
+        elif variation == "other_owner":
+            duplicate["user_id"] = "another-owner"
+        elif variation == "different_reference":
+            duplicate["bank_reference"] = "OTHER-REFERENCE"
+        await db.mz2_bank_receipts.insert_one(duplicate)
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["financial_posting_performed"] is False
+        assert result["amount"] == receipt["amount"] if not needs_review else result["receipt_recorded"] is True
+        if needs_review:
+            assert result["status"] == "needs_review" and result["receipt_recorded"] is True, result
+            assert result["reason_code"] == "receipt_duplicate" and result["journal_verified"] is None
+            assert result["statement_verified"] is None
+        else:
+            assert result["status"] == "posted" and result["receipt_recorded"] is True, result
+            assert result["journal_verified"] is True and result["statement_verified"] is True
+    run(execute)
+
+
+def test_native_bank_reference_pattern_is_not_an_unescaped_regular_expression():
+    import re
+    from operational_monitor_provider_receipt import _ref_pattern
+    pattern = _ref_pattern("REF.+(2026)")
+    assert re.fullmatch(pattern, "  ref.+(2026)  ", flags=re.IGNORECASE)
+    assert not re.fullmatch(pattern, "REFfoo(2026)", flags=re.IGNORECASE)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
