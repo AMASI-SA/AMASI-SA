@@ -223,6 +223,17 @@ def classify_verified_native_capture(
             "partial_native_payment_requires_existing_writer_review",
             "دفعة جزئية مثبتة؛ يجب مطابقتها بمسار الدفع الجزئي الحالي", value=f"{actual:.2f}")
 
+    # Even an otherwise exact saved capture and its obligation cannot
+    # certify a payment after the time of that financial snapshot. No future
+    # fact or original Salla source update may manufacture earlier balance
+    # completeness.
+    sealed_at = _at(engine.get("as_of"))
+    if sealed_at is None or sealed_at < paid_at:
+        return _review(order_id, order_number, "needs_review",
+            "saved_accounting_snapshot_precedes_capture",
+            "لقطة الأرصدة أقدم من التحصيل؛ لا يمكن تأكيد مطابقة القيد",
+            effect="capture:" + reference)
+
     # Never use an inbox marker as a committed financial proof: compare the
     # actual sealed saved engine fact and its corresponding current obligation.
     fact_key, obligation_key = "capture:" + reference, "provider:" + order_id
@@ -314,15 +325,6 @@ def classify_verified_native_capture(
                 "تحصيل مطابق لكن له أثر مالي آخر أو مصدر بديل يحتاج مراجعة",
                 effect=fact_key)
         return _matched()
-
-    # The sealed snapshot may precede the original capture, so a missing
-    # effect at that point proves nothing about the current posting pipeline.
-    sealed_at = _at(engine.get("as_of"))
-    if sealed_at is None or sealed_at < paid_at:
-        return _review(order_id, order_number, "needs_review",
-            "saved_accounting_snapshot_precedes_capture",
-            "لقطة الأرصدة أقدم من التحصيل؛ لا يمكن تأكيد أن القيد مفقود",
-            effect=fact_key)
 
     # The EXISTING provider history gate knows about opening balances and
     # pooled provider settlements that a simple per-order fact lookup misses.
