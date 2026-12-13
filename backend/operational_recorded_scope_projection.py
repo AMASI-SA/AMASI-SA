@@ -117,7 +117,11 @@ def recorded_scope_projection(saved_report):
         elif kind == "employee_custody":
             bucket["employee_custody"] += _numeric(row, "custody_remaining")
         elif kind == "ad_account":
+            # Advertising prepaid balance is an asset shown separately,
+            # but the existing financial-position debt rows DO include
+            # confirmed payable financing/credit of the ad account.
             bucket["ad_prepaid"] += _numeric(row, "ad_wallet_balance")
+            bucket["recorded_payable"] += _recorded_known(row, "outstanding_payable")
         else:
             bucket["recorded_receivable"] += _recorded_known(row, "outstanding_receivable")
             bucket["recorded_payable"] += _recorded_known(row, "outstanding_payable")
