@@ -34,7 +34,8 @@ def local_order(identity="123", number="451", *, owner=OWNER, stale=False):
 
 def payload(rows, *, page=1, total=None, pages=1):
     return {"success": True, "data": rows,
-            "pagination": {"total": len(rows) if total is None else total,
+            "pagination": {"count": len(rows), "perPage": PAGE_SIZE,
+                           "total": len(rows) if total is None else total,
                            "totalPages": pages, "currentPage": page}}
 
 
@@ -145,8 +146,8 @@ class Collection:
         raise AttributeError(name)
 
 
-def run_scan(monkeypatch, source, local=(), *, expected_total=None,
-             expected_pages=None, start_page=1, binding="owner", enabled=True):
+def run_scan(monkeypatch, source, local=(), *, binding="owner", enabled=True,
+             from_date="2026-12-12", to_date="2026-12-13"):
     if enabled:
         monkeypatch.setenv(FLAG,"1")
     else:
@@ -157,9 +158,8 @@ def run_scan(monkeypatch, source, local=(), *, expected_total=None,
         return source[page]
     db={"unified_orders":Collection(list(local))}
     result=asyncio.run(compare_native_order_batch(
-        db, OWNER,binding,read_page=reader,start_page=start_page,
-        expected_total=expected_total,expected_pages=expected_pages,
-        opening_at=START))
+        db, OWNER,binding,read_page=reader,
+        from_date=from_date,to_date=to_date,opening_at=START))
     return result,calls,db
 
 
@@ -197,33 +197,47 @@ def test_local_salla_page_not_equivalent_to_proven_posted_ledger(monkeypatch):
     assert result["count"] is None
 
 
-def test_two_page_bound_is_resumable_without_false_100_percent(monkeypatch):
+def test_sequential_three_pages_complete_bounded_window_but_not_global_ledger(monkeypatch):
     first=[order(str(i+100),"5"+str(i+100)) for i in range(PAGE_SIZE)]
     second=[order(str(i+200),"5"+str(i+200)) for i in range(PAGE_SIZE)]
     last=[order(str(i+300),"5"+str(i+300)) for i in range(10)]
     source={
-        1:payload(first,page=1,total=110,pages=3),
-        2:payload(second,page=2,total=110,pages=3),
-        3:payload(last,page=3,total=110,pages=3),
+        1:payload(first,page=1,total=70,pages=3),
+        2:payload(second,page=2,total=70,pages=3),
+        3:payload(last,page=3,total=70,pages=3),
     }
     x,calls,_=run_scan(monkeypatch,source)
-    assert x["next_page"]==3
-    assert x["page_start"]==1 and x["page_last"]==2
-    assert x["observed_count"]==100
+    assert [entry[1] for entry in calls]==[1,2,3]
+    assert x["next_page"] is None
+    assert x["page_start"]==1 and x["page_last"]==3
+    assert x["window_list_pages_complete"] is True
+    assert x["window_requires_narrower_range"] is False
+    assert x["observed_count"]==70 and x["count"] is None
+    assert x["source_full_inventory_verified"] is False
+
+
+def test_oversized_day_needs_narrower_window_without_skipping_first_pages(monkeypatch):
+    source={}
+    for page in range(1,8):
+        size=PAGE_SIZE if page<=6 else 5
+        rows=[order(str(10000 + page*100 + i),str(90000+page*100+i))
+              for i in range(size)]
+        source[page]=payload(rows,page=page,total=185,pages=7)
+    x,calls,_=run_scan(monkeypatch,source)
+    assert [row[1] for row in calls] == [1,2,3,4,5,6]
+    assert x["observed_count"]==PAGE_SIZE*6
+    assert x["window_list_pages_complete"] is False
+    assert x["window_requires_narrower_range"] is True
+    assert x["next_page"] is None
     assert x["count"] is None
-    y,calls,_=run_scan(monkeypatch,source,start_page=3,
-                       expected_total=110,expected_pages=3)
-    assert y["next_page"] is None
-    assert y["observed_count"]==10
-    assert y["source_full_inventory_verified"] is False
 
 
 def test_pagination_revision_change_fails_without_false_zero(monkeypatch):
     first=[order(str(i+100),"5"+str(i+100)) for i in range(PAGE_SIZE)]
     second=[order(str(i+200),"5"+str(i+200)) for i in range(PAGE_SIZE)]
     source={
-        1:payload(first,page=1,total=120,pages=3),
-        2:payload(second,page=2,total=121,pages=3),
+        1:payload(first,page=1,total=70,pages=3),
+        2:payload(second,page=2,total=71,pages=3),
     }
     with pytest.raises(ValueError,match="pagination changed"):
         run_scan(monkeypatch,source)
@@ -281,7 +295,8 @@ def run_authenticated(monkeypatch, *, status="connected", owner=OWNER,
         return session_owner
     result=asyncio.run(collect_authenticated_native_salla_order_gaps(
         db, owner_id=OWNER, bound_owner_id=owner,
-        authorize_owner=authorize, opening_at=START))
+        authorize_owner=authorize, opening_at=START,
+        from_date="2026-12-12", to_date="2026-12-13"))
     return result,calls,db
 
 
@@ -301,7 +316,8 @@ def test_existing_owner_salla_get_discovers_never_imported_order(monkeypatch):
     assert result["source_full_inventory_verified"] is False
     assert result["findings"][0]["reason_code"]=="salla_order_absent_from_mezan_source"
     assert calls.count("authorize")==2
-    assert ("salla",OWNER,"GET","/orders",{"page":1,"per_page":PAGE_SIZE}) in calls
+    assert ("salla",OWNER,"GET","/orders",{"page":1,"per_page":PAGE_SIZE,
+        "from_date":"2026-12-12", "to_date":"2026-12-13"}) in calls
     assert len(db["unified_orders"].reads)==1
     assert all(query.get("user_id")==OWNER for query,fields in db["salla_integrations"].calls
                if "user_id" in query)
@@ -344,4 +360,17 @@ def test_merchant_binding_cannot_change_during_source_read(monkeypatch):
     with pytest.raises(ValueError,match="store changed"):
         asyncio.run(collect_authenticated_native_salla_order_gaps(
             db,owner_id=OWNER,bound_owner_id=OWNER,
-            authorize_owner=authorize,opening_at=START))
+            authorize_owner=authorize,opening_at=START,
+            from_date="2026-12-12",to_date="2026-12-13"))
+
+
+def test_native_scans_require_explicit_bounded_date_window_after_opening(monkeypatch):
+    with pytest.raises(ValueError,match="outside live scope"):
+        run_scan(monkeypatch,{1:payload([order()])},
+                 from_date="2026-11-01",to_date="2026-12-13")
+    with pytest.raises(ValueError,match="outside live scope"):
+        run_scan(monkeypatch,{1:payload([order()])},
+                 from_date="2026-12-01",to_date="2026-12-31")
+    with pytest.raises(ValueError,match="outside live scope"):
+        run_scan(monkeypatch,{1:payload([order()])},
+                 from_date="2026-12-13",to_date="2026-12-12")
