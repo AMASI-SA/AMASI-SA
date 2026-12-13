@@ -9,7 +9,7 @@ def line(kind="product", order_status="تم التنفيذ", **overrides):
     result = dict(owner_id="amasi", order_id="o1", item_id="line1",
                   supplier_id="supplier1", kind=kind,
                   order_status=order_status, required_quantity=1,
-                  supplier_receipt_required=True)
+                  supplier_receipt_required=True, assigned_employee_id="employee1")
     result.update(overrides)
     return result
 
@@ -25,7 +25,7 @@ def acceptance(accepted_quantity=1, **overrides):
 def check(lines, received=(), *, orders_complete=True, acceptances_complete=True):
     return customer_order_supplier_receipt_gaps(
         lines, received, owner_id="amasi", allowed_receiving_statuses=ALLOWED,
-        orders_complete=orders_complete, acceptances_complete=acceptances_complete)
+        orders_complete=orders_complete, acceptances_complete=acceptances_complete,\n        assignment_inventory_complete=True)
 
 
 @pytest.mark.parametrize("state", ["تم المراجعه", "تم المراجعة", "قيد التنفيذ", "جاري التنفيذ", "reviewed", "processing"])
@@ -85,3 +85,32 @@ def test_unknown_policy_is_rejected_not_assumed():
 def test_foreign_tenant_receipt_is_not_accepted():
     with pytest.raises(ValueError):
         check([line()], [acceptance(owner_id="other")])
+
+
+@pytest.mark.parametrize("status", ["تم التنفيذ", "جاري التوصيل", "تم التوصيل"])
+def test_unassigned_order_is_assignment_problem_not_supplier_missing_receipt(status):
+    finding = check([line(order_status=status, assigned_employee_id=None)])["findings"][0]
+    assert finding["status"] == "needs_review"
+    assert finding["reason"] == "order_has_no_employee_assignment"
+
+
+def test_unverified_assignment_inventory_does_not_prove_supplier_missing():
+    result = customer_order_supplier_receipt_gaps(
+        [line()], [], owner_id="amasi", allowed_receiving_statuses=ALLOWED,
+        orders_complete=True, acceptances_complete=True,
+        assignment_inventory_complete=False)
+    assert result["findings"][0]["status"] == "needs_review"
+
+
+def test_unrecognized_status_is_not_assumed_to_be_after_receiving_window():
+    assert check([line(order_status="معلق")])["findings"] == []
+
+
+def test_assignment_employee_presented_in_missing_receipt_finding():
+    finding = check([line()])["findings"][0]
+    assert finding["assigned_employee_id"] == "employee1"
+
+
+def test_assignment_problem_is_separate_for_supplier_service():
+    finding = check([line(kind="service", assigned_employee_id="")])["findings"][0]
+    assert finding["reason"] == "order_has_no_employee_assignment"
