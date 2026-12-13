@@ -50,12 +50,12 @@ def supplier_receipt_gaps(items, receipts, *, owner_id, receipt_inventory_comple
         if key in seen:
             raise ValueError("duplicate order item allocation")
         seen.add(key)
-        if row.get("status") not in ("completed", "تم التنفيذ", "ready_for_receipt", "in_progress", "قيد التنفيذ"):
+        if row.get("status") not in ("completed", "تم التنفيذ", "ready_for_receipt", "received", "in_progress", "قيد التنفيذ"):
             continue
         quantity = row.get("required_quantity")
         if type(quantity) is not int or quantity <= 0:
             raise ValueError("invalid required quantity")
-        completed = row["status"] in ("completed", "تم التنفيذ", "ready_for_receipt")
+        completed = row["status"] in ("completed", "تم التنفيذ", "ready_for_receipt", "received")
         received = aggregated.get(key, 0)
         if received > quantity:
             findings.append({"order_id": key[0], "item_id": key[1],
