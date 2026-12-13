@@ -82,17 +82,21 @@ async def _on_account(db, owner, ident):
     # Never conclude that money was posted twice: preserve both sources and
     # request accountant review instead of treating either as absent or new.
     # The owner and bank scope keeps the optional read bounded by account.
+    overlap = None
     if ref:
         ref_pattern = r"^\s*" + re.escape(ref).replace(r"\ ", r"\s+") + r"\s*$"
         overlap = await db.mz2_bank_receipts.find_one(
             {"user_id": owner, "bank_account_id": bank,
              "bank_reference": {"$regex": ref_pattern, "$options": "i"}},
             {"_id": 1}, max_time_ms=1500)
-        _require(overlap is None, "account_receipt_native_overlap")
     account = await _account(db, owner, bank)
     await require_current_snapshot(db, owner, state)
-    return {"status": "recorded_on_account", "receipt_recorded": True, "provider": party, "currency": "SAR",
-            "amount": format(amount, ".2f")}, digest([state["revision"], account, row])
+    result = {"status": "recorded_on_account", "receipt_recorded": True, "provider": party, "currency": "SAR",
+              "amount": format(amount, ".2f")}
+    if overlap is not None:
+        result.update(status="needs_review", reason_code="account_receipt_native_overlap")
+    return result, digest([state["revision"], account, row,
+                           str(overlap["_id"]) if overlap is not None else None])
 
 
 async def _daily_evidence(db, owner, receipt):
