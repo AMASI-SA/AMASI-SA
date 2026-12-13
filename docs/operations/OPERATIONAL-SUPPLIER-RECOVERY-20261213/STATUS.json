@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Follow attached Draft PR2395 at exact A a8921d433972570d24e5b508a9b807cc043257cf. Require all exact CI and validated governed candidate before intent-only B. No shared /app change/rehearsal before fresh native inactive lease; normal authorized browser merge and full v5 publication/verification gates still apply. Then inspect actual private original unsupported files and provider UUID/order links. Completed supplier correction/recovery must not be repeated. Preserve all other original-source holds.",
+  "next": "Await remaining exact-A comprehensive backend, stock and CodeQL checks. Do not mutate reviewed source A. Once all applicable exact-A checks pass, mechanically copy the exact Linux-validated candidate bytes from owner Downloads to release/release-intent-v5.json and make intent-only B; fresh Git origin must remain J. Then exact-B CI and both clean-clone adapter rehearsals, native normal browser merge and all v5 shared adapter/lease/publication/full verification gates. No financial support or posting from this read-only slice. Preserve completed supplier recovery and genuine source holds.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -388,7 +388,7 @@
     },
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json"
   },
-  "last_checkpoint_utc": "2026-12-13T19:14:23.994678+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:22:32.271937+00:00",
   "active_currency_release_checkpoint": {
     "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -588,11 +588,29 @@
     "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2395",
     "draft": true,
-    "state": "REVIEWED_SOURCE_EXACT_A_CI_PENDING",
+    "state": "EXACT_A_CANDIDATE_AND_UI_BROWSER_SECURITY_GREEN_FULL_BACKEND_STOCK_CODEQL_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
     "production_changed": false,
-    "lease_created": false
+    "lease_created": false,
+    "release": {
+      "J": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+      "A": "a8921d433972570d24e5b508a9b807cc043257cf",
+      "candidate_run": 49151854507,
+      "candidate_job": 151200317137,
+      "artifact_id": 16692810093,
+      "artifact_zip_sha256": "b2898c353839f759ad4aed09ded1e4c0e738c20cfc6ca5d2a96775c7056f77e1",
+      "intent_json_sha256": "8a3b767755bb1042844b27d6b230476dcbcbefa8a6226227309294770de8af48",
+      "R": "rg5-76c9882f611cd17835ce398dd1d4a8c58049c66386962a88535aecdbde82e2d4",
+      "frontend_tree": "e20d2093619d0411748f918bc0af63257de7e295c7405d12b1f0e20224f33e9e",
+      "linux_full_candidate_validation": "Exact-A Linux readiness producer completed successfully: official governed reproducible A/B frontend build, full candidate loader and exact Git-derived backend/control manifest assertions, artifact upload and clean worktree. Original decoded job log retained in tool store; artifact mechanically downloaded owner-local.",
+      "windows_limitation": "Full candidate loader refuses Windows stat permissions0666 for frontend .env. This is not a successful local POSIX validation. No source/guard/mode/limit changes. Full Linux validation and later exact-B clean-clone/native Linux adapter gates remain required.",
+      "native_precheck": "Fresh native /app status active:false, clean tracked production source and fetched origin both exact J; no source changes or lease. Preserve unrelated untracked and unsaved editor contents.",
+      "B": null,
+      "production_changed": false,
+      "lease_created": false
+    },
+    "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication."
   }
 }
