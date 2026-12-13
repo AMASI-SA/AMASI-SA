@@ -86,7 +86,7 @@ async def test_original_cannot_cross_owner_or_employee_boundary(actor):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize('change', ['wrong_hash', 'wrong_session', 'missing_original',
-                                  'duplicate_original', 'bytes', 'size', 'original_link', 'metadata'])
+                                  'duplicate_original', 'bytes', 'bytes_same_size', 'size', 'original_link', 'metadata'])
 async def test_missing_changed_or_ambiguous_original_never_returns_bytes(change):
     db, client = await client_for()
     raw, doc = await seed(db)
@@ -104,6 +104,8 @@ async def test_missing_changed_or_ambiguous_original_never_returns_bytes(change)
         await db.accounting_source_files.insert_one(other)
     elif change == 'bytes':
         await db.accounting_source_files.update_one(blob, {'$set': {'content': b'changed'}})
+    elif change == 'bytes_same_size':
+        await db.accounting_source_files.update_one(blob, {'$set': {'content': b'X' * len(raw)}})
     elif change == 'size':
         await db.accounting_source_files.update_one(blob, {'$set': {'size': True}})
     elif change == 'original_link':
@@ -152,3 +154,87 @@ async def test_original_does_not_require_or_load_the_financial_aggregate(monkeyp
         response = await client.get(url(doc), params=params(doc))
     assert response.status_code == 200, response.text
     assert response.content == raw
+
+
+@pytest.mark.asyncio
+async def test_paypal_csv_download_preserves_exact_original_encoding_and_attachment_type():
+    from test_operational_paypal_activity_csv import csv_body
+    raw = csv_body(['11/27/2026,12:00,GMT,Synthetic,Payment,Completed,USD,100.00,-3.00,97.00,SYNTHETIC-TX,,'])
+    db, client = await client_for()
+    raw, doc = await seed(db, raw=raw, filename='paypal.csv')
+    before = await snapshot(db)
+    async with client:
+        response = await client.get(url(doc), params=params(doc))
+    assert response.status_code == 200, response.text
+    assert response.content == raw
+    assert response.headers['content-type'].startswith('text/csv')
+    assert response.headers['content-disposition'].endswith('paypal.csv')
+    assert await snapshot(db) == before
+
+
+@pytest.mark.asyncio
+async def test_declared_oversize_original_is_refused_before_loading_content(monkeypatch):
+    from operational_provider_statement_intake import MAX_FILE_BYTES
+    db, client = await client_for()
+    raw, doc = await seed(db)
+    await db.accounting_source_files.update_one({'user_id': 'owner'}, {'$set': {'size': MAX_FILE_BYTES + 1}})
+    collection = db.accounting_source_files
+    original_find, projections = collection.find, []
+
+    def observed_find(query, projection, *args, **kwargs):
+        projections.append(projection)
+        return original_find(query, projection, *args, **kwargs)
+
+    monkeypatch.setattr(collection, 'find', observed_find)
+    async with client:
+        response = await client.get(url(doc), params=params(doc))
+    assert response.status_code == 409, response.text
+    assert projections and all(not p.get('content') for p in projections)
+    assert raw not in response.content
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_original_read_scopes_and_full_record_preservation():
+    """Real Motor/BSON/cursor behavior; CI supplies an isolated Mongo8 replica set."""
+    import os
+    from uuid import uuid4
+    from urllib.parse import urlsplit
+    import httpx
+    from fastapi import FastAPI
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from operational_balance_routes import make_operational_balance_router
+    from operational_balance_store import STATES
+    from test_operational_balance_statement_reconciliation import saved_state
+
+    uri = os.environ.get('OPERATIONAL_TEST_MONGO_URI')
+    if not uri:
+        pytest.skip('Set OPERATIONAL_TEST_MONGO_URI to an isolated loopback Mongo8 replica set')
+    assert urlsplit(uri).hostname in ('127.0.0.1', 'localhost', '::1'), 'Isolated loopback fixture required'
+    mongo = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
+    db = mongo['statement_original_' + uuid4().hex]
+    try:
+        await db.users.insert_many([{'id': 'owner', 'role': 'owner', 'is_active': True},
+                                   {'id': 'other', 'role': 'owner', 'is_active': True}])
+        await db[STATES].insert_one(saved_state())
+        raw, doc = await seed(db)
+        _, foreign = await seed(db, owner='other', raw=raw)
+        app = FastAPI()
+
+        async def principal():
+            return {'id': 'owner'}
+
+        app.include_router(make_operational_balance_router(db, principal), prefix='/api')
+        before = await snapshot(db)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://isolated') as client:
+            response = await client.get(url(doc), params=params(doc))
+            assert response.status_code == 200, response.text
+            assert response.content == raw
+            assert response.headers['x-content-sha256'] == sha256(raw).hexdigest()
+            assert (await client.get(url(foreign), params=params(doc))).status_code == 404
+            assert await snapshot(db) == before
+            await db.accounting_source_files.update_one({'user_id': 'owner'},
+                                                       {'$set': {'content': b'X' * len(raw)}})
+            refused = await client.get(url(doc), params=params(doc))
+            assert refused.status_code == 409 and raw not in refused.content
+    finally:
+        mongo.close()
