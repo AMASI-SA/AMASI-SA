@@ -74,7 +74,9 @@ def reconcile_external_effects(
         other.setdefault(key, []).append((row, amount))
 
     findings, seen = [], set()
-    full = source_complete and ledger_complete and alternatives_complete
+    full = (source_complete and ledger_complete and alternatives_complete
+            and all(isinstance(e, dict) and e.get("proof_complete") is True
+                    and e.get("eligibility") != "unknown" for e in external))
     for row in external:
         key, amount = validate(row)
         if key in seen:
