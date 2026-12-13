@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": false,
-    "state": "OWN_EXACT_V5_LEASE_PREPARED_M_CODEQL_STILL_RUNNING_NO_PUBLISH",
+    "state": "SINGLE_NATIVE_PUBLICATION_STARTED_AWAIT_NEWER_SUCCESS_AND_ORIGINAL_FULL_VERIFY",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Original own v5 lease is active for exact A76df/M1b34/R99; do not create another lease/rehearsal/source update or treat preparation as publication. Finish current-M CodeQL Python analyze (JS/security/readiness both host rehearsals passed), then unmodified prepublish immediately before the one authorized final native Publish changes to mezansalla.com. Preserve prepublish output/exit, observe newer explicit success and run original full3verify once with durable receipts; never duplicate while original process unknown/running. Verify closes matching lease; status inactive then source-backed accounting work. No own publish or financial write yet.",
+    "next": "Continue existing single native publication, no repeat. Require explicit newer native green success later than Dec13,11:44PM, then original unmodified guard verify --url https://mezansalla.com once with durable stdout/stderr/start/exit. Preserve exact A76df/M1b34/R99 lease until full3checks verified and automatically closed; never duplicate original verifier while running/unknown. Keep no financial writes until both UI success and full proof. Read-only originals may be inspected from newly deployed UI while verification runs. Never deploy evidence-only branch or replay supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -416,7 +416,7 @@
       },
       "codeql": {
         "run": 49165707723,
-        "state": "running"
+        "state": "passed"
       }
     },
     "owned_release_lease": {
@@ -431,9 +431,27 @@
       "stderr_bytes": 0,
       "native_report": ".git/statement-original-2400/prepare-20261213T213131Z.json",
       "report_sha256": "4900429289262b71de3c10d9577f030c99718600b8673d4d4347bb538dd3fd52",
-      "prepublish_run": false,
-      "publish_clicked": false,
+      "prepublish_run": true,
+      "publish_clicked": true,
       "scope": "Prepared only after exact actual adapter exit0/full package proof. Fresh original status confirms this actor/A/M/R, untouched other leases. No publication/financial write."
+    },
+    "native_publication": {
+      "project": "salla-analytics",
+      "domain": "https://mezansalla.com",
+      "publish_clicked_once": true,
+      "native_started_text": "Deployment Started Dec14,12:35AM",
+      "native_previous_completion": "Deployment finished Dec13,11:44PM",
+      "state": "Packaging latest changes",
+      "prepublish_exit": 0,
+      "prepublish_checked_at": "2026-12-13T21:34:53.067654+00:00",
+      "prepublish_report": ".git/statement-original-2400/prepublish-20261213T213448Z.json",
+      "prepublish_sha256": "0cc919b3cdf700516e209652f5f992af5d168c4f600cb984e6fd6c658e78a332",
+      "final_gate_immediately_before_single_native_publish": true,
+      "newer_success_observed": false,
+      "official_full_verification_run": false,
+      "production_acceptance": false,
+      "financial_write": false,
+      "scope": "Actual native final Publish changes clicked once only after all exact-M push workflows passed and fresh original prepublish exit0/exact A/M/R. Native started/packaging snapshot visible. This is not deployment success; matching own lease stays active. Never click publish again while pending."
     }
   },
   "completed_supplier_evidence_release": {
@@ -735,5 +753,5 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T21:33:21.360908+00:00"
+  "updated_utc": "2026-12-13T21:36:31.663161+00:00"
 }
