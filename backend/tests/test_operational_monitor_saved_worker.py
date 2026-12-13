@@ -150,3 +150,14 @@ def test_saved_shipping_candidates_are_the_fourth_independent_partial_source(mon
     assert result["categories"][0]["status"]=="published_partial"
     assert result["categories"][0]["certified_count"] is None
     assert result["financial_posting_performed"] is False
+
+
+def test_existing_salla_payment_review_is_fifth_partial_source(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED, "true")
+    result,calls,_=asyncio.run(run(
+        monkeypatch,categories=("order_payments",)))
+    assert calls == ["order_payments"]
+    assert result["categories"][0]["category"] == "order_payments"
+    assert result["categories"][0]["status"] == "published_partial"
+    assert result["categories"][0]["certified_count"] is None
+    assert result["financial_posting_performed"] is False
