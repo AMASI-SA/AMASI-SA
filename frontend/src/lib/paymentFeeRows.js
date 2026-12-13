@@ -30,6 +30,10 @@ export function paymentFeeSourceNotes(sources = []) {
         .map((source) => {
             const notes = [];
             if (source.provider === "tabby") notes.push("تابي");
+            if (source.basis === "salla_order_total_with_small_paid_excess") {
+                notes.push("سلة", `العمولة التقديرية على إجمالي الطلب ${source.current_order_amount} ر.س`,
+                    `زيادة الدفع ${source.paid_excess_amount} ر.س للمطابقة مع كشف سلة`);
+            }
             if (source.basis === "retained_original_payment_after_edit") {
                 notes.push("سلة", "العمولة الأصلية بعد تعديل الطلب");
                 for (const [key, label] of [["original_payment_amount", "مبلغ الدفع الأصلي"],

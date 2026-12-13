@@ -72,6 +72,37 @@ def edited_salla_context():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("paid,has_remaining,expected_complete", [
+    ("132.70", False, True), ("132.71", False, False),
+    ("132.66", False, False), ("132.70", True, False),
+])
+async def test_salla_small_paid_excess_uses_official_order_total(paid, has_remaining, expected_complete):
+    source, ctx = edited_salla_order(), edited_salla_context()
+    source.update(total_amount=132.68, payment_method="credit_card")
+    ctx["policies"][0]["payment_method"] = "credit_card"
+    ctx["policies"][0]["components"][0].update(percentage="50", fixed_amount="0", vat_rate="0")
+    raw = source["_dashboard_fee_source"]
+    raw.update(payment_method="credit_card", amounts={"total": {"amount": 132.68, "currency": "SAR"}},
+               payment_methods=[{"payment_method": "credit_card", "amount": paid}])
+    raw["payment_actions"] = {
+        "refund_action": {"paid_amount": {"amount": paid, "currency": "SAR"}, "refunded_transactions": []},
+        "remaining_action": {"paid_amount": {"amount": paid, "currency": "SAR"},
+                             "has_remaining_amount": has_remaining, "remaining_amount": None},
+    }
+    before = deepcopy(source)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] is expected_complete
+    assert source == before
+    if expected_complete:
+        assert result["total_payment_fees"] == 66.34
+        assert result["payment_breakdown"][0]["total_sales"] == 132.68
+        assert result["payment_fee_estimate_sources"][0]["paid_excess_amount"] == "0.02"
+        assert result["fee_review_orders"] == []
+    else:
+        assert result["fee_review_reasons"] == ["provider_payment_amount_conflict"]
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("edited,expected", [(False, 3.68), (True, 5.85)])
 async def test_salla_native_order_day_survives_a_later_resource_creation_clock(edited, expected):
     source, ctx = edited_salla_order(), edited_salla_context()
