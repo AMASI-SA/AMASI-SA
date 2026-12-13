@@ -56,5 +56,5 @@ export function useVisibleBalanceFreshness({ context, identity, canRefresh, onCo
     if (latest.current.owner && latest.current.canRefresh && canUseBalances()) handle.current?.check(true);
   }, []);
   const state = result?.key === uiKey ? result.value : { phase: 'idle', snapshot: null, message: '' };
-  return { ...state, owner, retry, canRefresh: Boolean(canRefresh && context?.status === 'active') };
+  return { ...state, owner, retry, canRefresh: Boolean(owner && canRefresh && context?.status === 'active') };
 }
