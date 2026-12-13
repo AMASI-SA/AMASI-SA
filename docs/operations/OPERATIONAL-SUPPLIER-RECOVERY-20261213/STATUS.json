@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Actual shared adapter passed. Prepare owned v5 lease for exact A/M/R, persist identity and report, then prepublish immediately before single authorized final Publish changes. Require explicit newer native success and original full3probe verify/closed lease before actual source-bound currency correction.",
+  "next": "Owned exact v5 lease prepared successfully. Do not edit workspace or start another release. Fresh prepublish before opening Republish and again immediately before single final Publish changes. Require newer explicit native success, original full3probe exact-identity verification and matching lease closure before actual currency correction. If failed, only exact owner may abort with expected A/R.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -215,9 +215,9 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T17:21:12.595655+00:00",
+  "last_checkpoint_utc": "2026-12-13T17:22:23.744802+00:00",
   "active_currency_release_checkpoint": {
-    "state": "NATIVE_SHARED_ADAPTER_FULL_PROOF_PASSED_READY_FOR_OWNED_PREPARE",
+    "state": "EXACT_OWNED_V5_LEASE_PREPARED_PUBLICATION_PENDING",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
     "B": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
     "pr": 2390,
@@ -258,6 +258,21 @@
       "lease_active": false,
       "source_update": "Native status inactive, clean production branch and fresh exact-origin assertion before ff-only toM. Prior untracked files and unsaved editor preserved. Exact B/M tree/A ancestry verified. Actual adapter and all native helpers used bytecode-disabled Python and exact reviewed public client origin."
     },
-    "shared_app_head": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a"
+    "shared_app_head": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+    "owned_release_lease": {
+      "active": true,
+      "actor": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/root",
+      "prepared_at": "2026-12-13T17:21:41.090825+00:00",
+      "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
+      "M": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+      "R": "rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742",
+      "protocol_version": 5,
+      "prepare_exit": 0,
+      "native_report": ".git/supplier-currency-9cd78e9b4dd/prepare-20261213T172139Z.json",
+      "report_sha256": "ab8b01329ccb260e7e1256e67d0ba30f535cf65985a83d9ec9a363ee0c6d5f45",
+      "prepublish_run": false,
+      "publish_clicked": false
+    },
+    "lease_created": true
   }
 }
