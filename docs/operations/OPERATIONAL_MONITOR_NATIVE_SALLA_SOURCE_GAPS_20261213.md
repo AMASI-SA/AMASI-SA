@@ -59,3 +59,35 @@ test (`test_mz2_monitor_native_salla_mongo.py`) that verifies isolation,
 idempotence, immutable generations and writes only to the source-audit
 collection. The CI workflow uses `127.0.0.1:27306` with no production database
 fallback.
+
+
+## Owner monitoring page — read-only cached native audit
+
+The `orders` monitoring screen in the draft PR now has a **second, separate
+saved-source section** labeled **«طلبات سلة التي لم تصل إلى ميزان»**, alongside
+the existing signed Salla/payment inbox section. It is not a 26th accounting
+category and it does not overwrite the `orders` producer.
+
+- `GET /api/operational-balances/workspace/monitoring/orders/native-salla-gaps`
+  reads only staged immutable source-audit documents, under the existing
+  web-session owner authorization and `Cache-Control: no-store`.
+- `operational_monitor_native_salla_audit_read.py` re-verifies owner,
+  source-only classification, SHA256 fingerprint/generation, date window,
+  source ID and fixed reason labels. A corrupted document produces
+  `coverage:invalid_projection` with no fabricated zero/rows.
+- At most **five** most recently saved audited windows and **25** displayed
+  findings are returned. Same Salla ID across overlapping windows is shown
+  once; other windows/items are explicitly marked as additional/truncated.
+- The React section requests the saved audit **only when the owner opens
+  the orders monitoring page**. Home, assets, ordinary financial reports,
+  suppliers, other monitoring tabs and accounting writers never call it.
+- The user interface says this is **source synchronization review**, **not**
+  evidence of a paid/eligible journal. The total number of missing posted
+  orders remains unknown; `count:null` remains mandatory.
+- ASGI owner/non-owner, frontend navigation, fake-Mongo integrity, and
+  isolated real Mongo acceptance suites are part of this PR.
+
+No scan runs from this GET, and no background worker or production activation
+exists. Source audit stages only after explicit authenticated owner-triggered
+native scanning with the separate feature flag on. The existing financial
+posting flow is unchanged.
