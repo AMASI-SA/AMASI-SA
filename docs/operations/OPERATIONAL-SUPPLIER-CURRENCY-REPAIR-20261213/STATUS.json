@@ -1,0 +1,32 @@
+{
+  "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
+  "state": "WIP_NOT_READY_FOR_RELEASE",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/supplier-receipt-currency-repair-20261213",
+  "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
+  "parent_task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
+  "parent_pr": 2382,
+  "authorization": "User authorized root operational repair, reconstruction from stored evidence, task push/Draft PR/CI and normal native browser merge/publication. No new permission request needed.",
+  "contract": "Repair only an existing source-proven legacy supplier receipt's denomination to the approved SAR supplier invoice. Preserve nominal source amount, historical date, original immutable receipt payload, every movement/allocation/opening and customer payment principal. Append owner-bound exact before/after repair proof and audit. Never infer paid/unpaid, add missing debt, execute a payment or infer FX.",
+  "risk_gates": [
+    "Exact finalized canonical unit/order proof and full receiving comparison",
+    "No source/physical/native-document overlap",
+    "No supplier opening, linked allocation, return, incompatible foreign movement or changed gross",
+    "Current owner/accounting mode and exact session/revision/source preview",
+    "Atomic state CAS, preserved original facts, idempotent receipt and precommit revalidation"
+  ],
+  "implemented": "Pure invoice denomination proposal and idempotent correction model, integration into existing owner snapshot preview, new native owner CAS writer and guarded route, UI exact-candidate review/correction control. Existing missing-debt admission remains unchanged.",
+  "verification": {
+    "pure": "13 passed, exit0. Disposable synthetic data only. Ordinary default Python lacked dependencies; reused an existing local test venv, no production environment/config change.",
+    "integration": "Pending real isolated Mongo/HTTP tests",
+    "frontend": "Pending affected UI tests",
+    "review": "Pending combined source/risk review"
+  },
+  "production_changed": false,
+  "production_financial_write": false,
+  "lease_created": false,
+  "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
+  "incomplete": "This is WIP. Recent normal source refresh timed out with previous saved state preserved. Actual invoice-bound canonical refresh now succeeds but financial recovery/currency correction is not applied. No release pair frozen.",
+  "next": "Complete real Mongo/HTTP preservation, stale evidence, owner and concurrency tests; affected UI acceptance; inspect exact diff. Then create Draft PR and governed source A/intent-only B, require CI and native full release gates before any actual correction.",
+  "updated_utc": "2026-12-13T13:31:03.623Z"
+}

@@ -3,6 +3,7 @@ import {operationalApi as api, messageFor} from './api';
 import PaginatedReportTable from './PaginatedReportTable';
 import {visibleOperationalRead} from './visibleOperationalRead';
 import ReceivingInvoiceEvidence from './ReceivingInvoiceEvidence';
+import ReceivingCurrencyRepair from './ReceivingCurrencyRepair';
 
 const reasons = {
   missing: 'لا يوجد قيد مرتبط بدليل هذه القطعة',
@@ -74,6 +75,8 @@ function CorrectionPreview({invoiceId, asOf, revision, sessionScope}) {
         </table>
       </div>}</PaginatedReportTable>}
       <ReceivingInvoiceEvidence evidence={proposal.evidence_review} invoiceId={invoiceId} asOf={asOf}/>
+      <ReceivingCurrencyRepair plan={proposal.currency_repair} invoiceId={invoiceId} asOf={asOf}
+        revision={revision} sessionScope={sessionScope}/>
     </section>}
   </>;
 }

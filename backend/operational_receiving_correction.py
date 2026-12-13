@@ -266,6 +266,20 @@ async def load_correction(scoped, owner, state, invoice, row, as_of):
     clear = await _native_clear(scoped, owner, invoice, as_of) if not cross_claim else False
     try:
         result = component_proposal(state, invoice, row, native_clear=clear, order_proofs=proofs, cross_claim=cross_claim)
+        # Denomination repair changes an existing receipt, not missing debt or
+        # its settlement. Keep the historical admission model unchanged.
+        if any(d.get('status') == 'wrong_currency' for d in row['differences']):
+            from accounting_ledger_v2 import GENERAL_LEDGER_COLLECTION
+            from accounting_supplier_payments_v2 import OPERATIONS
+            from operational_receipt_currency_repair import proposal
+            native_conflict = bool(invoice.get('mz2_financial_contract') or invoice.get('mz2_txn_group_id'))
+            for collection in (OPERATIONS, 'mz2_supplier_payment_operations', GENERAL_LEDGER_COLLECTION):
+                if await scoped.db[collection].find_one({'user_id': owner, '$or': [
+                        {'invoice_id': iid}, {'metadata.supplier_invoice_id': iid},
+                        {'allocations.invoice_id': iid}]}, {'_id': 1}, session=scoped.session):
+                    native_conflict = True
+            result['currency_repair'] = proposal(state, invoice, row, proofs=proofs,
+                cross_claim=cross_claim, native_conflict=native_conflict)
         from operational_receiving_review_evidence import review_evidence
         result['evidence_review'] = review_evidence(state, invoice, row, events=events, orders=orders,
             order_proofs=proofs, native_clear=clear, cross_claim=cross_claim)

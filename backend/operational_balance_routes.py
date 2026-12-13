@@ -41,6 +41,14 @@ class Request(Input):
     request_id: str = Field(min_length=8, max_length=160)
 
 
+class ReceiptCurrencyRepair(Request):
+    invoice_id: str = Field(min_length=1, max_length=200)
+    expected_preview_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_session_scope: str = Field(pattern=r'^[a-f0-9]{64}$')
+    expected_as_of: str = Field(min_length=1, max_length=64)
+    expected_revision: int = Field(ge=0, strict=True)
+
+
 PartyType = Literal["employee", "provider", "courier", "store_driver", "ad_account", "pos_receivable",
                     "supplier", "external_person", "bank", "cash", "employee_custody",
                     "operating_expense", "owner_withdrawal"]
@@ -1435,6 +1443,12 @@ def make_operational_balance_router(db, current_user):
                 expected_revision=expected_revision, expected_as_of=expected_as_of,
                 expected_started_at=expected_started_at)
         return await run_visible_report_read(request, read_page)
+
+    @router.post('/supplier-invoice-review/receiving/currency-repair')
+    async def repair_receipt_currency(payload: ReceiptCurrencyRepair, user=Depends(manage_guard)):
+        from operational_receipt_currency_repair_service import correct
+        actor, owner, _ = await scope(db, user, 'manage')
+        return await correct(db, owner, actor['id'], payload.model_dump())
 
     @router.get("/audit")
     async def audit_route(request: HttpRequest, user=Depends(current_user)):
