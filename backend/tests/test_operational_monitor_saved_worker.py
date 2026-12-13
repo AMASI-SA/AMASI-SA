@@ -161,3 +161,13 @@ def test_existing_salla_payment_review_is_fifth_partial_source(monkeypatch):
     assert result["categories"][0]["status"] == "published_partial"
     assert result["categories"][0]["certified_count"] is None
     assert result["financial_posting_performed"] is False
+
+
+def test_signed_salla_inbox_review_is_sixth_partial_monitor_source(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    result,calls,_=asyncio.run(run(monkeypatch,categories=("orders",)))
+    assert calls==["orders"]
+    assert result["categories"][0]["category"]=="orders"
+    assert result["categories"][0]["status"]=="published_partial"
+    assert result["categories"][0]["certified_count"] is None
+    assert result["financial_posting_performed"] is False
