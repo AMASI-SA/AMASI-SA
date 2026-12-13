@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from operational_monitor_snapshot_publisher import (
-    VALID_CATEGORIES, fingerprint, publish_verified_projection,
+    fingerprint, publish_verified_projection,
 )
 
 ALLOWED_CANDIDATES = frozenset({"refund_sources", "driver_receipts"})
