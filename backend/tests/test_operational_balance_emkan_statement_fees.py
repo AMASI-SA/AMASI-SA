@@ -303,3 +303,64 @@ async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval()
     assert len(commission_entries(accepted)) == 1
     assert provider_claims(accepted) == provider_claims(booked)
 
+
+async def prior_review_only_source(db, monkeypatch):
+    from accounting_source_files import preserve_original
+    from operational_balance_store import STATES, digest
+    from operational_provider_statement_reconciliation import STATEMENTS, RECONCILIATION
+    from test_operational_balance_statement_reconciliation import saved_legacy_file
+    raw = original()
+    # Exercise the unchanged pilot parser that deliberately ignored the
+    # original Invoice Number, exactly as the stored predecessor did.
+    with monkeypatch.context() as previous:
+        previous.setattr('operational_emkan_statement.native_invoice_columns', lambda _header: None)
+        normalized = normalize_statement(raw)
+    assert normalized['rows'][0]['event_type'] == 'unsupported'
+    predecessor = statement_document('owner', 'owner', 'old-emkan.xlsx', normalized, FILE_AT)
+    await db[STATEMENTS].insert_one(deepcopy(predecessor))
+    await preserve_original(db, 'owner', predecessor['original_file_id'], raw)
+    _, payload = await saved_legacy_file(db, raw=raw, provider='emkan')
+    value = await read(db, 'owner')
+    link = {'file_id': 'legacy-week-one', 'provider': 'emkan', 'file_hash': normalized['file_hash'],
+            'statement_id': predecessor['id'], 'linked_by': 'owner', 'linked_at': FILE_AT}
+    value.setdefault(RECONCILIATION, {}).setdefault('source_links', {})[digest('legacy-week-one')] = link
+    await db[STATES].replace_one({'_id': 'owner', 'owner_id': 'owner'}, value)
+    return raw, predecessor, payload, deepcopy(link)
+
+
+@pytest.mark.asyncio
+async def test_same_preserved_original_can_get_an_immutable_supported_interpretation(monkeypatch):
+    from operational_balance_store import digest
+    from operational_provider_statement_reconciliation import STATEMENTS, RECONCILIATION
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    raw, predecessor, payload, old_link = await prior_review_only_source(db, monkeypatch)
+    before = await read(db, 'owner')
+    old_document = await db[STATEMENTS].find_one({'_id': predecessor['id']})
+    legacy = await db.settlement_files.find_one({'user_id': 'owner'})
+    async with client:
+        response = await client.post('/api/operational-balances/provider-statements/saved-files/legacy-week-one/use', json=payload)
+        assert response.status_code == 200, response.text
+        view = response.json()
+        assert view['counts']['matched'] == 1
+        assert view['statement']['id'] != predecessor['id']
+        saved = await read(db, 'owner')
+        assert saved[RECONCILIATION]['source_links'][digest('legacy-week-one')] == old_link
+        interpretation, = saved[RECONCILIATION]['source_interpretations'].values()
+        assert interpretation['previous_statement_id'] == predecessor['id']
+        assert interpretation['statement_id'] == view['statement']['id']
+        assert interpretation['file_hash'] == payload['expected_file_hash']
+        assert commission_entries(saved)[0]['amount'] == '8.85'
+        for key in ('facts', 'obligations', 'as_of'):
+            assert saved['engine'][key] == before['engine'][key]
+        assert saved['movements'] == before['movements'] and saved['openings'] == before['openings']
+        assert await db[STATEMENTS].find_one({'_id': predecessor['id']}) == old_document
+        assert await db.settlement_files.find_one({'user_id': 'owner'}) == legacy
+        for identity in (predecessor['id'], view['statement']['id']):
+            downloaded = await client.get('/api/operational-balances/provider-statements/' + identity + '/original',
+                params={'expected_file_hash': payload['expected_file_hash'], 'expected_session_scope': digest(['owner', 'owner'])})
+            assert downloaded.status_code == 200 and downloaded.content == raw
+        replay = await client.post('/api/operational-balances/provider-statements/saved-files/legacy-week-one/use', json=payload)
+        assert replay.status_code == 200 and replay.json()['replayed'] is True
+        assert await read(db, 'owner') == saved
+
