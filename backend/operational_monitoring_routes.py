@@ -39,4 +39,15 @@ def attach_monitoring_routes(router, db, current_user, scope):
             request, lambda: checked_read(
                 user, lambda owner: section(db, owner, category, offset, limit)))
 
+    @router.get("/workspace/monitoring/orders/native-salla-gaps")
+    async def monitoring_original_salla_gaps(
+            request: Request, response: Response,
+            user=Depends(current_user)):
+        """Saved original Salla source membership only, never a paid-order journal."""
+        response.headers["Cache-Control"] = "no-store"
+        from operational_monitor_native_salla_audit_read import saved_native_salla_gaps
+        return await run_visible_report_read(
+            request, lambda: checked_read(
+                user, lambda owner: saved_native_salla_gaps(db, owner)))
+
     return router

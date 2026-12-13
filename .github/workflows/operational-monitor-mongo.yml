@@ -5,7 +5,11 @@ on:
     paths:
       - 'backend/operational_monitor_snapshot_publisher.py'
       - 'backend/operational_monitor_read_model.py'
+      - 'backend/operational_monitor_native_salla_audit_store.py'
+      - 'backend/tests/test_mz2_monitor_native_salla_mongo.py'
       - 'backend/tests/test_mz2_monitor_mongo_acceptance.py'
+      - 'backend/operational_monitor_saved_bank_receipts.py'
+      - 'backend/tests/test_mz2_monitor_saved_bank_mongo.py'
       - '.github/workflows/operational-monitor-mongo.yml'
   workflow_dispatch:
 
@@ -50,7 +54,7 @@ jobs:
           EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
       - name: Real MongoDB only monitoring collections and owner-state checks
-        run: python -m pytest --noconftest -q backend/tests/test_mz2_monitor_mongo_acceptance.py --asyncio-mode=auto --tb=short -ra
+        run: python -m pytest --noconftest -q backend/tests/test_mz2_monitor_mongo_acceptance.py backend/tests/test_mz2_monitor_native_salla_mongo.py backend/tests/test_mz2_monitor_saved_bank_mongo.py --asyncio-mode=auto --tb=short -ra
       - name: Remove isolated MongoDB container
         if: always()
         run: docker rm -f monitor-acceptance-mongo || true

@@ -21,6 +21,9 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
         "collect_saved_receiving_candidates",
         "publish_partial_candidates",
         "publish_verified_projection",
+        "operational_monitor_native_paid_probe",
+        "read_one_native_paid_effect",
+        "classify_verified_native_capture",
     )
     for path in (
         "operational_balance_service.py",
@@ -40,7 +43,10 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
 
 def test_monitoring_router_exposes_only_owner_scoped_get_endpoints():
     text = source("operational_monitoring_routes.py")
-    assert text.count("@router.get(") == 2
+    # The third read is the owner-only cached original Salla source-audit
+    # view. No new mutation or background scan path is allowed.
+    assert text.count("@router.get(") == 3
+    assert '@router.get("/workspace/monitoring/orders/native-salla-gaps")' in text
     assert "@router.post(" not in text
     assert "@router.put(" not in text
     assert "@router.delete(" not in text
@@ -69,3 +75,21 @@ def test_all_monitor_categories_agree_and_finance_reports_import_no_monitor_clie
     ordinary = (FRONT / "ApprovedReports.jsx").read_text(encoding="utf-8")
     assert "operationalMonitoringApi" not in ordinary
     assert "ApprovedMonitoringCenter" not in ordinary
+
+
+def test_paid_capture_monitor_proof_is_default_off_and_never_registered_as_a_writer():
+    client = source("operational_monitor_native_paid_probe.py")
+    proof = source("operational_monitor_verified_paid_effects.py")
+    assert 'MEZAN_MONITOR_NATIVE_PAID_EFFECT_READ_ENABLED' in client
+    assert 'if not enabled():' in client
+    assert 'existing_writer_eligibility_verified=False' in client
+    assert 'committed_effects_complete=False' in client
+    assert 'alternative_paths_complete=False' in client
+    for text in (client, proof):
+        assert "@router" not in text
+        assert "from fastapi" not in text
+        assert "await mutate(" not in text
+        assert "insert_one(" not in text
+        assert "update_one(" not in text
+        assert "replace_one(" not in text
+        assert "delete_one(" not in text

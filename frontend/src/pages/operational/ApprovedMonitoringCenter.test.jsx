@@ -9,7 +9,7 @@ jest.mock('react-router-dom', () => {
   return jest.requireActual('react-router');
 });
 jest.mock('./operationalMonitoringApi', () => ({
-  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn() },
+  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn() },
 }));
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -21,6 +21,11 @@ beforeEach(() => {
   document.body.appendChild(host);
   root = createRoot(host);
   api.overview.mockResolvedValue({ categories: [] });
+  api.nativeSallaGaps.mockResolvedValue({
+    category: 'orders', origin: 'original_salla_source',
+    coverage: 'not_connected', count: null, items: [], observed_count: null,
+    source_full_inventory_verified: false, financial_effects_checked: false,
+  });
   api.section.mockResolvedValue({
     category: 'pos_receipts', coverage: 'not_connected', count: null,
     scanned_at: null, items: [], next_offset: null,
@@ -129,4 +134,62 @@ test('overview shows observed partial findings but never certifies total or zero
     .toContain('الإجمالي غير معروف');
   expect(driver.textContent).toContain((0).toLocaleString('ar-SA'));
   expect(api.section).not.toHaveBeenCalled();
+});
+
+
+test('orders shows the original Salla never-imported source separately from payment inbox and not as posted money', async () => {
+  api.nativeSallaGaps.mockResolvedValueOnce({
+    category: 'orders', origin: 'original_salla_source', coverage: 'partial',
+    count: null, observed_count: 1, as_of: '2026-12-13T13:00:00Z',
+    items: [{
+      source_id: 'salla-source:123', reference: '451',
+      status: 'needs_review', reason_code: 'salla_order_absent_from_mezan_source',
+      reason_label: 'الطلب موجود في سلة ولم يصل إلى ميزان',
+    }],
+    more_items: false, more_audits: false,
+    source_full_inventory_verified: false, financial_effects_checked: false,
+  });
+  await open();
+  expect(api.nativeSallaGaps).not.toHaveBeenCalled();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-orders"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('orders', 0, expect.anything());
+  expect(api.nativeSallaGaps).toHaveBeenCalledTimes(1);
+  const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
+  expect(native).not.toBeNull();
+  expect(native.textContent).toContain('طلبات سلة التي لم تصل إلى ميزان');
+  expect(native.textContent).toContain('451');
+  expect(native.textContent).toContain('الطلب موجود في سلة ولم يصل إلى ميزان');
+  expect(native.textContent).toContain('الإجمالي غير معروف');
+  expect(native.textContent).toContain('ليس دليلًا كافيًا أنه مدفوع');
+  expect(native.textContent).not.toContain('مكتمل 100%');
+  expect(native.textContent).not.toContain('تم تسجيل القيد');
+});
+
+test('other finance monitor categories do not read native Salla source audits', async () => {
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-suppliers"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('suppliers', 0, expect.anything());
+  expect(api.nativeSallaGaps).not.toHaveBeenCalled();
+});
+
+test('invalid or missing original Salla scan never produces a fake zero source count', async () => {
+  api.nativeSallaGaps.mockResolvedValueOnce({
+    category: 'orders', origin: 'original_salla_source',
+    coverage: 'invalid_projection', count: null, observed_count: null,
+    items: [], source_full_inventory_verified: false,
+  });
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-orders"]').click();
+    await flush();
+  });
+  const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
+  expect(native.textContent).toContain('نتيجة مصدر سلة المحفوظة غير صالحة');
+  expect(native.textContent).not.toContain('لا توجد قيود مفقودة');
 });
