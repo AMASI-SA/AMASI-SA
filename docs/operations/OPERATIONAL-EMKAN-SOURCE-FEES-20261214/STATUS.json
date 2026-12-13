@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_SOURCE_CONTRACT_BEFORE_RED_REGRESSION",
+  "state": "WIP_VALID_SYNTHETIC_RED_REGRESSION_BEFORE_PRODUCTION_EDITS",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
@@ -25,7 +25,14 @@
     "owner_local_native_link_arithmetic_sha256": "5b583a0c6f6bca958e3bc9be528c2856a096fb8c30799fcbea5dac204909fef1",
     "finding": "Actual original layout includes Invoice Number currently ignored. Exact owner-scoped native order number/provider/currency/date/full amount match; NO REFUND rows have exact raw precision arithmetic, component cent rounding may differ from rounded source deduction. Original cell data and identifiers/values/counts stay private. Secondary get_order paid summary is not canonical payment-card proof; existing independently booked principal remains required."
   },
-  "verification": {},
+  "verification": {
+    "red": {
+      "command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_emkan_statement_fees.py --tb=short",
+      "exit": 1,
+      "result": "5 failed,1 passed in5.66s. Intended failures: ignored explicit Invoice Number, real fractional-minor-unit fee evidence rejected, missing separate actual commission despite independently booked native page-policy principal. Legacy missing-invoice review-only guard already passes. Production source unchanged.",
+      "fixture_diagnosis": "Initial projection fixture lacked existing order-page policy recognition fields and failed before reaching the actual gap. Reused existing payment-entry journal page_inputs fixture; fresh run proves independent Emkan principal is booked and now fails specifically because commission is absent. No production/guard expectations relaxed."
+    }
+  },
   "original_reader_release": {
     "A": "76df653492b403d4389cea863c1e886f936fb38e",
     "B": "2d2459505c7b39267c29db7286b30f4cca20702c",
@@ -35,7 +42,15 @@
     "verify_base": ".git/statement-original-2400/verify-20261213T214932Z",
     "collector_pid": 110284,
     "verifier_pid": 110286,
-    "state": "Original unmodified full3verify running last observed. Do not repeat/abort/prepare/change shared source while lease active. No financial writes until full proof and inactive status."
+    "state": "Original unmodified full3verify running last observed. Do not repeat/abort/prepare/change shared source while lease active. No financial writes until full proof and inactive status.",
+    "last_process_observation": {
+      "verifier_pid": 110286,
+      "process_exists": true,
+      "elapsed_seconds": 506.5,
+      "exit_receipt_exists": false,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
   },
   "privacy": "Only synthetic fixtures and technical release metadata enter Git/CI. Actual source files/order references/financial values/counts stay owner-local.",
   "plan": [
@@ -47,6 +62,6 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Add focused failing synthetic intake/projection tests before production code. Recover sole original-reader verifier receipts without repeating it; keep new work local/isolated from shared /app until lease closes.",
-  "updated_utc": "2026-12-13T21:55:41.495519+00:00"
+  "next": "Implement strict explicit-invoice NO REFUND format admission and preserved decimal source arithmetic, disclosed source rounding, fee-only Emkan projection/revalidation and UI/source reuse. Add no estimated Emkan profile or new principal path. Expand tamper/duplicate/refund/owner/currency/later-receipt boundaries. Sole original-reader verifier still running, do not repeat/change shared /app or make financial writes.",
+  "updated_utc": "2026-12-13T21:58:18.879944+00:00"
 }
