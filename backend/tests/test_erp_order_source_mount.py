@@ -146,6 +146,11 @@ class SourceMountShapeTests(unittest.TestCase):
         observed = {row["path"]: row for row in stage["files"]}
         self.assertEqual(set(observed), set(changes) | allowed)
         replacements.update(observed)
+        field = json.loads((PROVENANCE.parent / "OBSERVATION-FIELD.json").read_text())
+        self.assertEqual(field["source_commit"], "4b89066c858c3ba53853c2ea53e1e79950a8098d")
+        updates = {row["path"]: row for row in field["files"]}
+        self.assertEqual(set(updates), set(observed))
+        replacements.update(updates)
         for entry in [*value["transplanted_files"], changes["backend/erp_order_source/countdown_reader.py"]]:
             with self.subTest(path=entry["path"]):
                 data = (ROOT / entry["path"]).read_bytes()
