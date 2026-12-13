@@ -301,3 +301,61 @@ def test_direct_bank_reference_and_reversal_links_cannot_hide_outside_allocation
              payout("2", reference=" bank-1 ", allocations=[]))
     state["movements"] = [row, other]
     assert check(state)["recorded_principal_matched"] is None
+
+
+def _payout_book(headers, *rows):
+    from io import BytesIO
+    from openpyxl import Workbook
+    book = Workbook()
+    book.active.append(headers)
+    for row in rows:
+        book.active.append(row)
+    output = BytesIO()
+    book.save(output)
+    book.close()
+    return output.getvalue()
+
+
+@pytest.mark.parametrize("case", [
+    "repeat_reference", "two_layouts", "omitted_currency", "ambiguous_currency", "foreign",
+    "numeric_reference", "comma_decimal", "blank_currency", "date_suffix", "out_of_range",
+    "ambiguous_date", "date_formula", "amount_formula", "provider_formula", "duplicate_reference_column",
+])
+def test_inexact_bank_original_cannot_certify_arrival(case):
+    from fastapi import HTTPException
+    from operational_monitor_paid_page_bank import _parse
+    keys = ["date", "amount", "direction", "reference", "provider", "currency"]
+    row = ["2026-12-12", "194.00", "in", "ABC123", "salla", "SAR"]
+    if case == "omitted_currency":
+        keys.pop()
+        row.pop()
+    elif case in ("two_layouts", "ambiguous_currency", "duplicate_reference_column"):
+        key, value = {"two_layouts": ("debit", "20.00"), "ambiguous_currency": ("العملة", "USD"),
+                      "duplicate_reference_column": ("ref", "OTHER")}[case]
+        keys.append(key)
+        row.append(value)
+    elif case != "repeat_reference":
+        key, value = {
+            "foreign": ("currency", "EUR"), "numeric_reference": ("reference", 123),
+            "comma_decimal": ("amount", "1,94"), "blank_currency": ("currency", ""),
+            "date_suffix": ("date", "2026-12-12 invalid"), "ambiguous_date": ("date", "02/03/2026"),
+            "date_formula": ("date", "=A9"), "amount_formula": ("amount", "=194"),
+            "provider_formula": ("provider", '="salla"'), "out_of_range": ("date", "2026-02-29"),
+        }[case]
+        row[keys.index(key)] = value
+    rows = [row]
+    if case == "repeat_reference":
+        rows.append([*row[:3], " abc123  ", *row[4:]])
+    with pytest.raises((ValueError, HTTPException)):
+        _parse(_payout_book(keys, *rows))
+
+
+@pytest.mark.parametrize("day", ["2026-12-15", "15/12/2026", datetime(2026, 12, 15)])
+def test_explicit_original_incoming_credit_with_saudi_bank_headings(day):
+    from operational_monitor_paid_page_bank import _parse
+    parsed = _parse(_payout_book(
+        ["تاريخ الحركة", "دائن", "مدين", "مرجع العملية", "المنصة", "العملة"],
+        [day, "1,194.00", 0, " abc123 ", "سلة", "SAR"]))
+    fact, = parsed["rows"]
+    assert (fact["date"], fact["amount"], fact["reference"], fact["explicit_provider"]) == (
+        "2026-12-15", "1194.00", "ABC123", "salla")

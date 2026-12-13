@@ -15,6 +15,7 @@ from operational_monitor_paid_page import classify_paid_page
 from operational_monitor_snapshot_publisher import HEX
 
 FLAG = "MEZAN_MONITOR_PAID_ORDER_DETAIL_READ_ENABLED"
+BANK_FLAG = "MEZAN_MONITOR_PROVIDER_BANK_EVIDENCE_READ_ENABLED"
 LOCAL_FIELDS = {
     field: 1 for field in ("_id", "user_id", "order_id", "order_number", "salla_order_id",
         "order_status", "order_status_slug", "last_salla_direct_status_source_updated_at",
@@ -89,12 +90,24 @@ async def read_one_paid_page(db, *, owner_id, bound_owner_id, authorize_owner, o
         owner_source_verified=True, finance_snapshot_verified=True,
     )
     await require_current_snapshot(db, owner_id, snapshot)
+    check_bank = (os.environ.get(BANK_FLAG) == "1" and result.get("recorded_principal_matched") is True
+                  and bool(result.get("saved_provider_allocation")))
+    if check_bank:
+        from operational_monitor_paid_page_bank import bank_evidence, _review
+        cache = {}
+        verdict, tokens = await bank_evidence(db, owner_id, snapshot, oid, cache)
     if (await read_detail())[1] != vector or (await _local(db, owner_id, oid, number))[1] != local_vector:
         raise ValueError("paid order detail changed during comparison")
     if audit_generation is not None and await _saved_gap(db, owner_id, audit_generation, oid, number) != audit:
         raise ValueError("source audit changed during comparison")
     if await authorize_owner() != owner_id or await _verified_binding(db, owner_id) != merchant:
         raise ValueError("paid order owner or merchant changed")
+    if check_bank:
+        if tokens is not None:
+            if os.environ.get(BANK_FLAG) != "1" or (await bank_evidence(db, owner_id, snapshot, oid, cache))[1] != tokens:
+                verdict = _review("statement_evidence_changed")
+        result["bank_evidence"] = verdict
+        result["saved_provider_allocation"]["bank_statement_verified"] = verdict["status"] == "matched"
     await require_current_snapshot(db, owner_id, snapshot)
     return {**result, "enabled": True, "source_reads_performed": True,
             "origin": "authenticated_paid_order_detail", "merchant_binding_verified": True,

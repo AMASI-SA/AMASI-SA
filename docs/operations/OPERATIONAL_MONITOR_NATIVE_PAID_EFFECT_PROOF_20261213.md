@@ -234,12 +234,12 @@ unique movements can be aggregated within the principal that had already
 been recorded at their respective timestamps. Actual fees on a collection,
 duplicate operation identities or bank references, stale movement dates,
 credits, reversals, conflicting owners, currencies, providers or order links,
-and allocations shared by several orders keep the case under review.
+and shared allocations without a verified breakdown keep the case under review.
 An unallocated pooled payout supplies no per-order settlement figure.
 
 Only positively checked direct allocations can leave the remaining overlap
 scan. The private result distinguishes allocated gross, recorded bank net
-and fee. bank_statement_verified is always false. This is never attestation
+and fee. The pure classifier leaves bank_statement_verified false. This is never attestation
 of external bank arrival and never changes the payment or balance. The
 original dated capture classifier still treats settlement overlap as review.
 
@@ -278,3 +278,46 @@ all exit 0. The new end-to-end test uses a real Mezan movement, replay and
 refresh in an isolated database. There are no production calls or activation.
 Next verify an individual original bank statement row against the complete
 payout net independently of the amount attributed to any particular order.
+
+## Independent statement evidence for allocated payouts, 2026-12-14
+
+Draft #2399 on feature/monitor-payment-proof-continuity-20261213. The new
+operational_monitor_paid_page_bank.py reader is reachable only from the
+unmounted, owner-only paid page probe. Both the existing order-detail flag
+and MEZAN_MONITOR_PROVIDER_BANK_EVIDENCE_READ_ENABLED must be 1. They remain
+off by default. A verified original principal and saved allocation are
+prerequisites. The existing order, merchant, audit and revision rechecks
+still apply. Each pass checks the stored active owner, movements and
+settlements view grants, current bank and any saved provider binding.
+
+Only the private probe can set bank_statement_verified. This refers to
+the complete net of every payout directly allocated to this order. It
+does not establish that the whole order was settled. A partial 50 SAR
+allocation with 3 fee and 47 credited stays partial. A pooled 200 SAR
+allocation with 6 fee needs a single credit of 194, regardless of the
+individual shares. Net and fees per pooled order stay unknown.
+
+The bounded read checks at most four relevant movements. It compares the
+owner, active native SAR bank, explicit provider, normalized reference,
+Riyadh business date, incoming amount, import metadata and preserved file
+bytes. Reparse the original Excel file using the existing archive and row
+checks with explicit currency and unambiguous fields. A linked waiting
+receipt must match the originating row and its own fingerprint. It supplies
+no second credit. A conflicting claim, missing file, unsupported format,
+ambiguous date or changed evidence keeps the independent bank verdict
+unverified. Only positive results are rechecked for stability. No raw
+reference, filenames, descriptions or internal fingerprints are returned.
+This is historical agreement with an imported file. It does not authenticate
+the uploader's statement with a bank or establish live funds availability.
+
+Local pytest --noconftest suites passed with 708 focused, 140 real provider
+and 66 isolated MongoDB tests (exit 0). The real-provider file adds 18
+original workbook cases, including two date cases rejected after regression
+tests. The Mongo paid-page file adds 40 cases using real statement import,
+bank receipt creation and synthetic Salla responses, including concurrent
+changes, no-write checks, separate attempts and duplicate consumption.
+No production change, transaction endpoint, user-facing route, activation,
+posting, merge or deployment. Draft PR #2399 records the commit and workflow
+results. Next reconcile receipts already linked to completed provider
+settlement files. Preserve review for unallocated payouts and incomplete
+alternative posting coverage before certifying any missing journal.
