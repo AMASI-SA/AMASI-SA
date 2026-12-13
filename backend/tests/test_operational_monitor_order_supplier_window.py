@@ -25,7 +25,8 @@ def acceptance(accepted_quantity=1, **overrides):
 def check(lines, received=(), *, orders_complete=True, acceptances_complete=True):
     return customer_order_supplier_receipt_gaps(
         lines, received, owner_id="amasi", allowed_receiving_statuses=ALLOWED,
-        orders_complete=orders_complete, acceptances_complete=acceptances_complete,\n        assignment_inventory_complete=True)
+        orders_complete=orders_complete, acceptances_complete=acceptances_complete,
+        assignment_inventory_complete=True)
 
 
 @pytest.mark.parametrize("state", ["تم المراجعه", "تم المراجعة", "قيد التنفيذ", "جاري التنفيذ", "reviewed", "processing"])
