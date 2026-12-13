@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_FIRST_FEE_ONLY_SOURCE_SLICE_GREEN_ADVERSARIAL_AND_UI_VERIFICATION_NEXT",
+  "state": "WIP_SOURCE_FINGERPRINT_ADVERSARIAL_AND_OWNER_AUTHORITY_GUARDS_GREEN_REAL_MONGO_REUSE_NEXT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
@@ -39,6 +39,15 @@
       "all_independent_native_invoice_and_source_precision_values_match": true,
       "owner_local_report_sha256": "e962012528d4501d9b9f38dd35eb67be07fa4fc4703dd33475497970f1b593b5",
       "scope": "Offline exact downloaded original bytes only; no DB or financial write. Actual IDs/values/counts remain private."
+    },
+    "source_fingerprint_and_legacy_intake": "50 passed, exit0 in10.97s, no warnings: reconstruct exact accepted Emkan row from preserved native source/context and bind its original row fingerprint; legacy intake remains unchanged.",
+    "adversarial": "45 passed, exit0 in30.95s: source/metadata/rounding tampering, missing/malformed/duplicate semantic headers, mixed-refund/precision arithmetic, incompatible half-cent legs, re-export identity, different PO duplicate protection, original/later-platform receipt and direct/indexed journal/balance parity, no missing principal or estimated pricing.",
+    "employee_boundary": "New valid granted-employee HTTP regression initially failed because this new format could auto-approve fees with an old evidence-upload grant. Restricted new Emkan acceptance to actual owner in review proposals and defensively in the canonical fee writer. Same test now1passed/45deselected in8.05s: employee source upload remains evidence-only, native principal untouched, owner can explicitly accept same preserved source. Other provider grant semantics untouched. Full combined rerun still pending.",
+    "frontend": {
+      "result": "136 tests passed/1suite, exit0 in18.573s, including both signs of source rounding disclosure. Complete existing component/permission/idempotency/cancellation/source approval cases passed.",
+      "dependencies": "Fresh frozen-lock install exit0 in121.28s, supported HostNode24.19.0/Yarn1.22.22, existing peer warnings; no package/lock/source config changes.",
+      "diagnosis": "Initial runTestsByPath selected zero tests because CRA generated an escaped .codex root in testMatch on Windows. Explicit focused CLI glob selected the real suite, no skip option/config/expectation change. First actual136-case run had2new invalid mock fixtures (missing required history counts/review row_count),134existing passed. Fixed synthetic fixture schema, final full136 passed; response validators not weakened.",
+      "report": "Owner-local mezan-emkan-ui-valid-source-20261214.json and original install/failed/final logs retained."
     }
   },
   "original_reader_release": {
@@ -98,8 +107,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Parent original-reader release fully verified/inactive; do not repeat it. Continue adversarial source-fingerprint/actual fee/later-receipt/owner/currency/settlement/no-refund checks, affected UI and real-Mongo original reuse/refresh/replay. New Emkan repair is WIP, not yet Production; actual fees still unposted. No new release until source final and full fresh v5 gates.",
-  "updated_utc": "2026-12-13T22:06:22.459416+00:00",
+  "next": "Add real isolated Mongo/HTTP original-source reuse, normal refresh/reload and replay. Verify immutable prior review-only document and exact original source links when new normalization creates a successor identity; preserve prior linkage rather than overwrite or loosen file-change guards. Add remaining foreign/owner/granted-borrowed/settlement/duplicate/optional-display boundary checks and broad combined backend/frontend verification. Original-reader release fully verified/closed; never replay it. Emkan new repair still WIP, no new release or actual financial action.",
+  "updated_utc": "2026-12-13T22:16:30.069845+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -108,8 +117,12 @@
       "backend/operational_provider_statement_fees.py",
       "backend/operational_provider_statement_reconciliation.py",
       "frontend/src/pages/operational/ProviderStatements.jsx",
-      "backend/tests/test_operational_balance_emkan_statement_fees.py"
+      "backend/tests/test_operational_balance_emkan_statement_fees.py",
+      "frontend/src/pages/operational/ProviderStatements.test.jsx",
+      "frontend/src/pages/operational/providerStatementPresentation.js"
     ],
-    "behavior": "Strict native explicit-invoice header contract, complete exact original no-refund arithmetic and source precision retained. Round actual source total deduction; reported net fee and source rounding adjustment separate, with UI disclosure. Fee-only actual Emkan provider scope separated from estimated average/wallet profiles. Missing-event admission disabled for Emkan. Existing independently booked principal/source receipt/refund/owner/currency/settlement/replay protections preserved. Legacy reference-less Emkan and PayPal remain review-only; no global cent parser relaxation. No old document rewrite."
+    "behavior": "Strict native explicit-invoice header contract, complete exact original no-refund arithmetic and source precision retained. Round actual source total deduction; reported net fee and source rounding adjustment separate, with UI disclosure. Fee-only actual Emkan provider scope separated from estimated average/wallet profiles. Missing-event admission disabled for Emkan. Existing independently booked principal/source receipt/refund/owner/currency/settlement/replay protections preserved. Legacy reference-less Emkan and PayPal remain review-only; no global cent parser relaxation. No old document rewrite.",
+    "source_fingerprint": "Accepted source decimal evidence and context reconstruct every normalized source-row field and must match the exact immutable intake row fingerprint on each fee projection. Invoice/provider/owner/currency/covered existing fact/rounding/date are independently revalidated; foreign/FX/refund new effects refused.",
+    "owner_scope": "Actual Emkan fee acceptance owner-only. Existing employee upload/read grants remain evidence-only for this newly supported format; no grant or access expansion and no extra owner confirmation step."
   }
 }

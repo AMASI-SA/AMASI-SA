@@ -1,6 +1,8 @@
 """Exact native Emkan invoice fees; never a customer-payment or bank authority."""
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from hashlib import sha256
+import json
 import re
 
 
@@ -178,10 +180,28 @@ def normalize_native_sale(raw, columns, position, statement_ref):
 
 def check_emkan_event(event, order):
     """Fee projection requires this source and an existing same-currency fact."""
-    source = (event.get('source') or {}).get('emkan_source')
+    event_source = event.get('source') or {}
+    source = event_source.get('emkan_source')
     terms = emkan_sale_terms(source)
+    context = event_source.get('emkan_row_context')
+    if not isinstance(context, dict) or set(context) != {'merchant_account', 'statement_reference'}:
+        raise ValueError('provider_statement_fee_emkan_source_invalid')
+    if (_text(context['merchant_account'], limit=160) != context['merchant_account']
+            or _text(context['statement_reference']) != context['statement_reference']):
+        raise ValueError('provider_statement_fee_emkan_source_invalid')
+    # The original intake fingerprint excludes only the source locator and
+    # blockers. Rebuild that exact accepted row instead of trusting copied
+    # decimal evidence or newly supplied metadata on a later balance read.
+    row = {'provider': 'emkan', 'provider_order_id': source['provider_order_id'],
+        'event_type': 'sale', 'event_reference': None, 'date_precision': 'day',
+        'native_currency': 'SAR', 'fee_component_issues': [], 'payment_method': 'emkan',
+        'plan_id': None, 'installments': None, **context, **terms, 'emkan_source': source}
+    fingerprint = sha256(json.dumps(row, sort_keys=True, ensure_ascii=False,
+        separators=(',', ':')).encode()).hexdigest()
     if (event.get('kind') != 'capture' or event.get('native_currency') != 'SAR'
-            or order.get('currency') != 'SAR' or event.get('statement_fx')
+            or order.get('currency') != 'SAR' or 'statement_fx' in event
+            or event_source.get('payment_method') != 'emkan'
+            or event_source.get('row_fingerprint') != fingerprint
             or str(order.get('order_number')) != terms['order_number']
             or event.get('event_date') != terms['event_date']
             or event.get('date_precision') != 'day'
