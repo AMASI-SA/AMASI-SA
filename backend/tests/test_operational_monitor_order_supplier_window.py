@@ -2,7 +2,7 @@
 import pytest
 from operational_monitor_order_supplier_window import customer_order_supplier_receipt_gaps
 
-ALLOWED = ["تم المراجعه", "قيد التنفيذ", "reviewed", "processing"]
+ALLOWED = ["تم المراجعه", "تم المراجعة", "قيد التنفيذ", "جاري التنفيذ", "reviewed", "processing"]
 
 
 def line(kind="product", order_status="تم التنفيذ", **overrides):
@@ -28,7 +28,7 @@ def check(lines, received=(), *, orders_complete=True, acceptances_complete=True
         orders_complete=orders_complete, acceptances_complete=acceptances_complete)
 
 
-@pytest.mark.parametrize("state", ["تم المراجعه", "قيد التنفيذ", "reviewed", "processing"])
+@pytest.mark.parametrize("state", ["تم المراجعه", "تم المراجعة", "قيد التنفيذ", "جاري التنفيذ", "reviewed", "processing"])
 def test_unreceived_items_remain_in_allowed_supplier_receiving_window(state):
     assert check([line(order_status=state)])["findings"] == []
 
