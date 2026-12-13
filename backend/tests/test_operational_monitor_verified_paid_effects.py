@@ -571,3 +571,105 @@ def test_no_financial_as_of_never_certifies_exact_capture_as_matched():
     result=classify(state=data)
     assert one(result)["status"]=="needs_review"
     assert result["coverage"]=="partial"
+
+
+def _with_effects(components):
+    data = saved()
+    if components in ("fact", "both"):
+        data["engine"]["facts"]["capture:" + REF] = fact()
+    if components in ("claim", "both"):
+        data["engine"]["obligations"]["provider:" + OID] = obligation()
+    return data
+
+
+@pytest.mark.parametrize("components", ["neither", "fact", "claim", "both"])
+@pytest.mark.parametrize("path", [
+    "bank", "pending", "paid_page", "statement", "split", "credit_share",
+])
+def test_same_reference_or_obligation_vetoes_every_component_combination(components, path):
+    data = _with_effects(components)
+    facts = data["engine"]["facts"]
+    if path == "bank":
+        data["movements"] = [{"party_type": "bank", "transaction_reference": REF}]
+    elif path == "pending":
+        data["customer_collections"] = [{"order_id": "999", "reference": REF, "status": "pending"}]
+    elif path == "paid_page":
+        facts["provider_order_balance:999"] = {"order_id": "999", "transaction_reference": REF}
+    elif path == "statement":
+        facts["provider_statement_payment:999:tamara"] = {
+            "order_id": "999", "sources": [{"event_reference": "unrelated"}, {"event_reference": REF}],
+        }
+    elif path == "split":
+        facts["provider_split:999"] = {"evidence": {
+            "order_id": "999", "tenders": [{"reference": "other"}, {"reference": REF}],
+        }}
+    elif path == "credit_share":
+        data["movements"] = [{"allocations": [
+            {"obligation_id": "credit:provider:" + OID + ":tamara", "amount": "300.00"},
+        ]}]
+    before = deepcopy(data)
+    result = classify(state=data)
+    assert one(result)["status"] == "needs_review"
+    assert result["posting_eligibility_certified"] is False
+    assert data == before
+
+
+@pytest.mark.parametrize("missing", ["customer_returns", "customer_exchanges", "customer_collections"])
+def test_missing_alternative_inventory_is_not_proof_of_absence(missing):
+    data = saved()
+    del data[missing]
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("allocations", [None, {}, [None], [{}], [{"obligation_id": []}]])
+def test_malformed_allocation_is_reviewed_without_crashing_or_ignoring_it(allocations):
+    data = saved()
+    data["movements"] = [{"allocations": allocations}]
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("inventory, key, row", [
+    ("facts", "capture:" + REF, None),
+    ("obligations", "provider:" + OID, None),
+    ("provider_reports", "provider:" + OID, None),
+    ("facts", "provider_statement_payment:999:tamara", {"order_id": "999", "sources": [None]}),
+    ("facts", "provider_split:999", {"evidence": {"order_id": "999", "tenders": [None]}}),
+    ("facts", "refund:tamara:other", None),
+])
+def test_damaged_effects_are_not_absent(inventory, key, row):
+    data = saved()
+    data["engine"][inventory][key] = row
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("field, value", [
+    ("gross", "310.00"), ("confirmed_receivable", "299.99"),
+    ("refunded", "30.00"), ("cancelled", "10.00"), ("cancelled", None),
+])
+def test_matching_copies_of_incorrect_provider_report_do_not_prove_principal(field, value):
+    data = _with_effects("both")
+    report = {"gross": "300.00", "confirmed_receivable": "300.00",
+              "refunded": "0.00", "cancelled": "0.00", field: value}
+    data["engine"]["obligations"]["provider:" + OID]["projection"] = report
+    data["engine"]["provider_reports"]["provider:" + OID] = report.copy()
+    row = one(classify(state=data))
+    assert row["reason_code"] == "recorded_provider_report_projection_conflict"
+
+
+def test_unrelated_evidence_and_similar_order_prefix_do_not_hide_true_absence():
+    data = saved()
+    data["engine"]["facts"] = {
+        "provider_split:1234": {"evidence": {"order_id": "1234", "tenders": [{"reference": "other"}]}},
+        "provider_statement_payment:999:tamara": {
+            "order_id": "999", "sources": [{"event_reference": "different"}],
+        },
+    }
+    data["movements"] = [{"allocations": [{"obligation_id": "provider:1234:tamara", "amount": "1.00"}]}]
+    assert one(classify(state=data))["status"] == "not_posted"
+
+
+@pytest.mark.parametrize("components", ["neither", "both"])
+def test_future_saved_financial_basis_is_not_current(components):
+    data = _with_effects(components)
+    data["engine"]["as_of"] = "2026-12-13T11:00:01+03:00"
+    assert one(classify(state=data))["status"] == "needs_review"

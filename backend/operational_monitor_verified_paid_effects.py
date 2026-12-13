@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from datetime import timezone
+from operational_monitor_paid_effect_overlaps import explicit_order_effect_overlap
 from operational_payment_evidence import _instant, _amount, normalize_payment
 from operational_provider_transaction_evidence import (
     VERSION as NATIVE_VERSION, native_transaction_evidence,
@@ -120,7 +121,7 @@ def classify_verified_native_capture(
     collections = recorded_state.get("customer_collections", [])
     if (not isinstance(facts, dict) or len(facts) > MAX_FACTS
             or not isinstance(claims, dict) or len(claims) > MAX_OBLIGATIONS
-            or not isinstance(reports, dict)
+            or not isinstance(reports, dict) or len(reports) > MAX_OBLIGATIONS
             or not isinstance(movements, list) or len(movements) > MAX_MOVEMENTS
             or not isinstance(collections, list) or len(collections) > MAX_COLLECTIONS):
         raise ValueError("monitor saved financial inventory incomplete")
@@ -234,6 +235,11 @@ def classify_verified_native_capture(
             "لقطة الأرصدة أقدم من التحصيل؛ لا يمكن تأكيد مطابقة القيد",
             effect="capture:" + reference)
 
+    if sealed_at > as_of:
+        return _review(order_id, order_number, "needs_review",
+            "saved_accounting_snapshot_after_observation",
+            "تاريخ لقطة الأرصدة لاحق لوقت الفحص؛ تعذر إثبات المطابقة")
+
     # Never use an inbox marker as a committed financial proof: compare the
     # actual sealed saved engine fact and its corresponding current obligation.
     fact_key, obligation_key = "capture:" + reference, "provider:" + order_id
@@ -255,75 +261,38 @@ def classify_verified_native_capture(
         and _money(obligation.get("confirmed")) is not None
         and _money(obligation.get("confirmed")) == actual
     )
-    if (fact is not None and not matching_fact or obligation is not None and not matching_obligation):
+    if (fact_key in facts and not matching_fact or obligation_key in claims and not matching_obligation):
         return _review(order_id, order_number, "needs_review",
             "recorded_capture_or_obligation_identity_conflict",
             "سجل التحصيل أو مستحق المنصة موجود بهوية/مبلغ غير مطابق",
             effect=fact_key)
-    # Alternative effect paths (order-page balance, split/capture variants,
-    # confirmed manual collections, provider statements and settlements) may
-    # already account for the same money. We cannot create a second debit.
-    other_facts = any(
-        isinstance(key, str) and (
-            key == "provider_split:" + order_id or key == "provider_order_balance:" + order_id
-            or key.startswith("capture:") and isinstance(row, dict)
-                and str(row.get("order_id")) == order_id
-            or key.startswith("refund:") and isinstance(row, dict)
-                and str(row.get("order_id")) == order_id
-        ) and key != fact_key
-        for key, row in facts.items()
+    # Two equal projection copies are not independent evidence. Reconcile
+    # principal against the native order and capture, never estimated net fees.
+    report = reports.get(obligation_key)
+    if obligation_key in reports or matching_obligation and "projection" in obligation:
+        if (not isinstance(report, dict) or not matching_obligation
+                or obligation.get("projection") != report
+                or _money(report.get("gross")) != gross
+                or _money(report.get("confirmed_receivable")) != actual
+                or _money(report.get("refunded")) != 0
+                or _money(report.get("cancelled")) != 0):
+            return _review(order_id, order_number, "needs_review",
+                "recorded_provider_report_projection_conflict",
+                "بيانات مستحق المنصة لا تطابق أصل التحصيل أو الإلغاء أو الاسترجاع",
+                effect=obligation_key)
+
+    # Every outcome needs the same explicit overlap scan, even if one or
+    # both canonical records are missing. A veto never authorizes posting.
+    overlap, reason = explicit_order_effect_overlap(
+        recorded_state, order_id=order_id, order_number=order_number,
+        provider=normalized["provider"], capture_reference=reference,
     )
-    alt_claims = any(
-        isinstance(key, str) and (
-            key.startswith(obligation_key + ":") or key == "credit:" + obligation_key
-        ) for key in claims
-    )
-    manual = any(
-        isinstance(row, dict) and row.get("status") == "confirmed" and (
-            str(row.get("order_id")) == order_id
-            or str(row.get("order_number")) == order_number
-            or row.get("reference") == reference
-        ) for row in collections
-    )
-    allocated = any(
-        isinstance(movement, dict) and any(
-            isinstance(item, dict) and item.get("obligation_id") in {
-                obligation_key, "credit:" + obligation_key,
-            } for item in movement.get("allocations", [])
-            if isinstance(movement.get("allocations"), list)
-        ) for movement in movements
-    )
-    provider_report = reports.get(obligation_key)
-    if provider_report is not None and (
-        not isinstance(provider_report, dict)
-        or not isinstance(obligation, dict)
-        or obligation.get("projection") != provider_report
-    ):
+    if overlap or report is not None and not matching_fact:
         return _review(order_id, order_number, "needs_review",
-            "recorded_provider_report_projection_conflict",
-            "إسقاط مستحق منصة الدفع لا يطابق الالتزام المحفوظ؛ راجع أثره",
-            effect=obligation_key)
-    if other_facts or alt_claims or manual or allocated or (
-        provider_report is not None and not (matching_fact and matching_obligation)
-    ):
-        return _review(order_id, order_number, "needs_review",
-            "alternate_recorded_payment_or_settlement_requires_matching",
-            "توجد آثار أو تسويات مالية بديلة؛ راجعها لمنع تكرار القيد",
+            reason or "alternate_recorded_payment_or_settlement_requires_matching",
+            "تعذّر استبعاد تحصيل أو تسوية أو استرجاع مرتبط بالدفعة",
             effect=fact_key, value=f"{actual:.2f}")
     if matching_fact and matching_obligation:
-        # Both components may be internally consistent while a second
-        # statement, COD payment, manual receipt or refund also represents
-        # this same money. Do not certify clean without checking these saved
-        # alternative identities. This pure check changes no writer policy.
-        from operational_monitor_paid_effect_overlaps import explicit_order_effect_overlap
-        alternate, reason = explicit_order_effect_overlap(
-            recorded_state, order_id=order_id, order_number=order_number,
-            provider=normalized["provider"], capture_reference=reference,
-        )
-        if alternate:
-            return _review(order_id, order_number, "needs_review", reason,
-                "تحصيل مطابق لكن له أثر مالي آخر أو مصدر بديل يحتاج مراجعة",
-                effect=fact_key)
         return _matched()
 
     # The EXISTING provider history gate knows about opening balances and

@@ -100,3 +100,22 @@ ledger has been queried in this development change. Per-order classification
 still has `coverage=partial`, `count=null`; missing or uncertain accounting
 effects stay under review until the independent current writer-eligibility
 and complete alternative effect proofs are present.
+
+## Continuation from consolidated monitoring candidate #2396
+
+The monitor now checks explicit alternatives before all three decisions
+(matched, partial, missing). These include an existing bank/cash receipt,
+an unapproved customer collection, another order's paid-page reference,
+a statement source event, a split tender including wallet legs, and
+allocations against provider and credit subclaims. It checks the principal
+and reversals against the original evidence even when both saved copies of
+a provider report agree. Malformed nested rows, missing return or collection
+inventories, null effects and a saved clock ahead of the observation require
+review. Pooled settlements still use the original history check for proposed
+gaps. No receipt, fee, or refund is created by this inspection.
+
+The task branch is `feature/monitor-payment-proof-continuity-20261213`.
+The continuation issue #1006 has reached GitHub's comment limit. The draft
+PR tracks exact checkpoint hashes and validation. Production branches,
+release intent, financial writers, feature switches and customer data are
+outside this change.
