@@ -12,7 +12,7 @@ from operational_monitor_snapshot_publisher import (
     FIELDS, fingerprint, publish_verified_projection,
 )
 
-ALLOWED_CANDIDATES = frozenset({"refund_sources", "driver_receipts", "suppliers", "shipping", "order_payments", "orders"})
+ALLOWED_CANDIDATES = frozenset({"refund_sources", "driver_receipts", "suppliers", "shipping", "order_payments", "orders", "cash_receipts", "drivers"})
 MAX_FINDINGS = 1500
 
 
