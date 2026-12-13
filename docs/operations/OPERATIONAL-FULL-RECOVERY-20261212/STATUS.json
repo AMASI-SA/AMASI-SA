@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
     "draft": false,
-    "state": "FROZEN_A_B_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_RUNNING",
+    "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Wait for every applicable exact-B CI result, inspect both full host20.20.2/24.19.0 adapter proof archives and source manifests. Preserve frozen pair; never squash/rebase. Then normal native browser merge with tree/ancestry/intent-only proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/full original3verify. Only after full proof perform actual source-backed fee acceptance and readback. No replay of completed original-reader/supplier work.",
+    "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -808,10 +808,10 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T22:58:32.791616+00:00",
+  "updated_utc": "2026-12-13T23:06:06.551320+00:00",
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-    "state": "FROZEN_A_B_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_RUNNING",
+    "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
     "repository": "AMASI-SA/AMASI-SA",
     "branch": "codex/operational-emkan-source-fees-20261214",
     "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
@@ -819,7 +819,7 @@
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
     "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
     "new_release_or_financial_write": false,
-    "next": "Wait for every applicable exact-B CI result, inspect both full host20.20.2/24.19.0 adapter proof archives and source manifests. Preserve frozen pair; never squash/rebase. Then normal native browser merge with tree/ancestry/intent-only proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/full original3verify. Only after full proof perform actual source-backed fee acceptance and readback. No replay of completed original-reader/supplier work.",
+    "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
     "B": "74a7663d95a9a3037937af1a249bfd75c501002c"
   }
 }

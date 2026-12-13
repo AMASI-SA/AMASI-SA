@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue exact current-A3bfc1dc932b6160bff174c6c320cc1b26af96998 CI on Draft PR2397. Await all applicable current workflows and foreign PR2394 lease closure. Fresh native status must be inactive before rehearsal or /app change; never abort/verify foreign lease. Then copy NEW JSONd85b51... as intent-only B and require exact-B CI/two clean-clone rehearsals/native normal merge/all v5 gates. Superseded A1 candidate8a3b.../old PR2395 must not be used. Actual unsupported original files remain unread, no Emkan fee support/posting claimed. Keep supplier recovery accepted, do not repeat.",
-  "updated_utc": "2026-12-13T22:58:32.791616+00:00",
+  "updated_utc": "2026-12-13T23:06:06.551320+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -925,7 +925,7 @@
   },
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-    "state": "FROZEN_A_B_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_RUNNING",
+    "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
     "repository": "AMASI-SA/AMASI-SA",
     "branch": "codex/operational-emkan-source-fees-20261214",
     "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
@@ -933,7 +933,7 @@
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
     "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
     "new_release_or_financial_write": false,
-    "next": "Wait for every applicable exact-B CI result, inspect both full host20.20.2/24.19.0 adapter proof archives and source manifests. Preserve frozen pair; never squash/rebase. Then normal native browser merge with tree/ancestry/intent-only proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/full original3verify. Only after full proof perform actual source-backed fee acceptance and readback. No replay of completed original-reader/supplier work.",
+    "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
     "B": "74a7663d95a9a3037937af1a249bfd75c501002c"
   }
 }

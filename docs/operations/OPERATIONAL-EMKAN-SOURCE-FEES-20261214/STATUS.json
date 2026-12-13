@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "FROZEN_A_B_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_RUNNING",
+  "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
@@ -285,8 +285,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Wait for every applicable exact-B CI result, inspect both full host20.20.2/24.19.0 adapter proof archives and source manifests. Preserve frozen pair; never squash/rebase. Then normal native browser merge with tree/ancestry/intent-only proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/full original3verify. Only after full proof perform actual source-backed fee acceptance and readback. No replay of completed original-reader/supplier work.",
-  "updated_utc": "2026-12-13T22:58:32.791616+00:00",
+  "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
+  "updated_utc": "2026-12-13T23:06:06.551320+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -355,6 +355,54 @@
     "operational": 49175637367,
     "stock": 49175637521,
     "state": "RUNNING",
-    "unrelated_tiktok_candidate_workflow": "Conditional skip observed; inspect branch guard rather than treating it as an acceptance test skip."
+    "unrelated_tiktok_candidate_workflow": "Run49175637380/reviewed-candidate151276449899 skipped by exact head-ref guard requiring codex/tiktok-content-ci-20261011. This task branch is not that branch; no skipped acceptance tests or unexecuted required rehearsals claimed as passing.",
+    "readiness_state": "PASSED_BOTH_EXECUTED_HOST_REHEARSALS",
+    "hosts": {
+      "20.20.2": 151276724609,
+      "24.19.0": 151276724551
+    },
+    "downloaded_artifacts": [
+      {
+        "id": 16702351204,
+        "name": "release-v5-clean-clone-evidence-host-20.20.2",
+        "sha": "ab9e9eb561becd32481b2a60b4061cffc2eb627f31e0a5e9780777d3188f259c",
+        "head": "74a7663d95a9a3037937af1a249bfd75c501002c"
+      },
+      {
+        "id": 16702195830,
+        "name": "release-v5-clean-clone-evidence-host-24.19.0",
+        "sha": "da868213412bfc45f68e30e185718481c1bb7d4ae37bb0d15634e9484955c881",
+        "head": "74a7663d95a9a3037937af1a249bfd75c501002c"
+      },
+      {
+        "id": 16701951540,
+        "name": "release-v5-generated-outputs-host-24.19.0",
+        "sha": "39d90b7ec383398179532d0342872814d7b1e3514551464bc0c0df6b6c3a4cf7",
+        "head": "74a7663d95a9a3037937af1a249bfd75c501002c"
+      },
+      {
+        "id": 16701479290,
+        "name": "release-v5-generated-outputs-host-20.20.2",
+        "sha": "e0520adce6b2744fb09df4aba9ae9769080a2161b68f3ed4509fab3da54b063b",
+        "head": "74a7663d95a9a3037937af1a249bfd75c501002c"
+      }
+    ],
+    "artifact_acceptance": {
+      "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+      "B": "74a7663d95a9a3037937af1a249bfd75c501002c",
+      "R": "rg5-542ab38064d25b2f6c85aef20395886910a2e5d7063e7d18ff63c7d11ef168f0",
+      "both_archives_match_GitHub_digests": true,
+      "all_generated_bytes_match_each_other_and_exact_intent": true,
+      "frontend_static_files": 385,
+      "identity_sha256": "4f35db1dcc5055ab36924b44fc09d8cb11856d87f87d0b96f5e30ed91ec76f95",
+      "proof_sha256": "7d538d77358c7e96fee7a14e6459a85059f26fe0e0e175f59df681e1220d7f6c",
+      "both_host_package_proof_sha256": "aa26dda55f3a7eaa2955916420c6c5cb9f6dfb57ad1276ee5de1cc50f448e306",
+      "backend_package_tree_sha256": "155cb0f4be7d156bcc1d34d7cc6783d0487b1dab0f6409687963b74a5297cdb1",
+      "frontend_package_tree_sha256": "26b32005761d48c91ca8f568825c1db3978a05ab55a413933f46fd7fc571273d",
+      "cloud_snapshot_or_outer_build_argv_not_inferred": true,
+      "actual_cloud_rehearsal_and_native_publish_and_full3verify_still_required": true,
+      "verification_contract_note": "Initial exact tar membership comparison omitted the two repository-declared non-public _headers files, which are excluded from public build metadata by write-build-meta.cjs/start-governed-runtime.cjs. Both now required and compared byte-for-byte to frozen A Git source, not generically ignored.",
+      "owner_local_report_sha256": "6a8063df3062500872cd1b473b467020cb053311ee9d8d075b57678b3c99a57f"
+    }
   }
 }
