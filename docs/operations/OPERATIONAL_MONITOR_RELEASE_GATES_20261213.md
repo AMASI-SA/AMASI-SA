@@ -24,12 +24,13 @@ Date: 2026-12-13. **Draft-only; no release or background task installed.**
 | Store-driver POS and bank-transfer receipts | Yes, partial; awaiting approval or missing evidence | No | Existing driver-accountant approval flow |
 | Saved supplier invoice receiving comparison | Yes, partial; exact receipt-component missing/conflicting | No | Existing approved receiving/posting flow |
 | Existing saved shipping source exceptions | Yes, partial; known fee/shipment issues need review; silent missing postings still require full source matching | No | Existing shipping posting and review flows |
-| Other 21 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+| Existing saved electronic-payment evidence exceptions | Yes, partial; pending Salla electronic payment review only, NOT proven paid/unposted cash | No | Existing authenticated capture and payment-review flow |
+| Other 20 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
 
 ## Source worker gate
 The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
 - It reads one category at a time so it cannot saturate the financial database with parallel scans.
-- The initial saved-only worker understands four categories: `refund_sources`, `driver_receipts`, `suppliers` and `shipping`; all remain partial evidence, not live complete inventory.
+- The initial saved-only worker understands five categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping` and `order_payments`; all remain partial evidence, not live complete inventory.
 - It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
 - It preserves a newer generation and retains prior verified results on source failure.
 - It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
@@ -44,3 +45,6 @@ The source worker library is `backend/operational_monitor_saved_worker.py`; **no
 - Investigate preexisting finance read-model packet capacity separately; independent monitor does not repair this condition.
 
 **Neither the monitor, nor its worker, nor a new source search has been deployed to the active Amasi service.**
+
+## Electronic payment review scope
+The fifth saved-only source is the existing `payment_evidence_review_inbox` stored in the Mezan operational aggregate. It catches **already documented** Salla electronic capture exceptions without reading or posting any payment. Every such record remains `needs_review` or `source_unavailable`, not `not_posted`: an unverified payment or paid-looking order status alone never proves that a payment ledger entry was due. A separate independently verified original Salla capture inventory, with actual committed effect identity and cutover evidence, is required to classify a silent missed order as definitely unposted.
