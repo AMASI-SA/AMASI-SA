@@ -68,7 +68,6 @@ def prepared_saved_statement_reviews(snapshot, documents, *, owner_id):
         base = {
             "source_id": identity, "reference": identity[:16],
             "source_type": "saved_provider_statement_" + provider,
-            "currency": "SAR",  # label only, no monetary amount or FX assumption
         }
         if summary is None:
             findings.append({
@@ -79,7 +78,7 @@ def prepared_saved_statement_reviews(snapshot, documents, *, owner_id):
             continue
         counts = summary.get("counts") if isinstance(summary, dict) else None
         if (not isinstance(counts, dict)
-                or set(counts) != COUNT_FIELDS
+                or not counts or not set(counts).issubset(COUNT_FIELDS)
                 or any(type(value) is not int or value < 0
                        for value in counts.values())
                 or sum(counts.values()) != metadata["row_count"]):
