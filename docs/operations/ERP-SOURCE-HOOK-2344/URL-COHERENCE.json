@@ -1,0 +1,16 @@
+{
+  "source_commit": "3146bb1b26c03117be94f6fff3d5b6b1fac40f2d",
+  "base_commit": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+  "files": [
+    {
+      "path": "backend/erp_order_source/countdown_reader.py",
+      "git_blob_sha": "4ae482affbc6bde9321982ba6a03cdb6e691044f",
+      "sha256": "a455281d658384527743ffc2189e4a7301f82954a20a9bd5291c749beee47ec5"
+    },
+    {
+      "path": "backend/tests/test_erp_order_source.py",
+      "git_blob_sha": "b165d0be5620cd1c1e9b91cc0cfff4c69e00e0fe",
+      "sha256": "94f3c996a92d525c88da48e8fdbbf5423bc01953b4372f7942c98a582a21d91e"
+    }
+  ]
+}
