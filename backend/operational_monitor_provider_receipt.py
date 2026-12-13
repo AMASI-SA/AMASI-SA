@@ -4,6 +4,7 @@ A receipt is selected by its own ID. Never match by amount, require a bank
 upload, infer per-order shares, create another receipt or post a journal.
 """
 import os
+import re
 from datetime import date, datetime, timezone
 
 from fastapi import HTTPException
@@ -77,6 +78,17 @@ async def _on_account(db, owner, ident):
                       and normalized_reference(other.get("reference") or "") == ref)
                  and not (row.get("receipt_hash") and other.get("receipt_hash") == row["receipt_hash"]),
                  "account_receipt_duplicate")
+    # Two independent accounting views may carry the same bank credit.
+    # Never conclude that money was posted twice: preserve both sources and
+    # request accountant review instead of treating either as absent or new.
+    # The owner and bank scope keeps the optional read bounded by account.
+    if ref:
+        ref_pattern = r"^\\s*" + re.escape(ref).replace(r"\\ ", r"\\s+") + r"\\s*$"
+        overlap = await db.mz2_bank_receipts.find_one(
+            {"user_id": owner, "bank_account_id": bank,
+             "bank_reference": {"$regex": ref_pattern, "$options": "i"}},
+            {"_id": 1}, max_time_ms=1500)
+        _require(overlap is None, "account_receipt_native_overlap")
     account = await _account(db, owner, bank)
     await require_current_snapshot(db, owner, state)
     return {"status": "recorded_on_account", "receipt_recorded": True, "provider": party, "currency": "SAR",
