@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Current release native green and original full3probe verification passed; both prior own and later foreign leases closed by their original verification. No release replay. Read fresh native owner invoice preview at current revision, submit exact source-bound denomination correction once, then read fresh receiving comparison/audit and compare customer principal plus all projected movements/openings. Do not assert invoice repayment/opening allocation or global completeness.",
+  "next": "Correction completed once and actual native zero-difference comparison plus full projected payment/opening/principal preservation accepted. Do not resubmit correction or replay completed releases. Read current source-refresh/job state before at most one normal authorized update to admit the explicitly newer invoice and prove corrected receipt survives ordinary reconciliation. Retain original dates and source/date/unsupported statement/bank holds; no global completeness claim.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,17 +160,17 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T18:34:36.435859+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:42:38.229260+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "checkpoint_sha": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
-    "state": "CURRENT_RELEASE_GATE_PASSED_READY_FOR_SOURCE_BOUND_CORRECTION",
+    "state": "AUDITED_SOURCE_BOUND_REPAIR_APPLIED_SAVED_DISCREPANCIES_CLEARED_PRESERVATION_CONFIRMED",
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
     "runtime_changed": false,
     "financial_writer_added": true,
-    "production_financial_correction_applied": false,
+    "production_financial_correction_applied": true,
     "lease_created": true,
     "verification": "152 affected backend pure+real Mongo/HTTP tests passed;27 focused renamed exact-CI-discovery tests passed;22 affected UI tests passed. Includes paged archive, final source revalidation and real CAS race. Complete exact diff reviewed; owner test fixture natively stopped and data preserved.",
     "source_a": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -328,7 +328,22 @@
       "foreign_lease_untouched": true,
       "no_repeat_verify_or_publish": true
     },
-    "native_recovery_preview": "Fresh native owner comparison still identifies only the original saved-denomination discrepancy. Exact source-bound repair preview is eligible; approved invoice/unit link, absent supplier opening and unchanged unallocated SAR payments displayed. No paid/unpaid claim or correction submitted. Exact values/identities remain in owner-local evidence."
+    "native_recovery_preview": "Fresh native owner comparison still identifies only the original saved-denomination discrepancy. Exact source-bound repair preview is eligible; approved invoice/unit link, absent supplier opening and unchanged unallocated SAR payments displayed. No paid/unpaid claim or correction submitted. Exact values/identities remain in owner-local evidence.",
+    "production_financial_write": true,
+    "actual_repair_acceptance": {
+      "actual_owner_correction_submitted_once": true,
+      "native_success_visible": true,
+      "audit_increment_verified": true,
+      "saved_receiving_discrepancies_cleared": true,
+      "complete_projected_movement_registry_exactly_preserved": true,
+      "complete_projected_opening_registry_exactly_preserved": true,
+      "customer_principal_exactly_preserved": true,
+      "prior_projected_audit_tail_preserved": true,
+      "owner_local_acceptance_sha256": "ceb90b22623033df53205b95637b4b1927b765b02624d1158608fdb411cddb3f",
+      "bank_or_real_money_action": false,
+      "repayment_allocation_or_opening_assertion": false,
+      "scope": "Existing supplier receipt denomination corrected from exact approved supplier source, preserving nominal amount/date/original evidence. Historical missing-debt admission unchanged. Native source comparison clears the saved cutoff; a newer invoice is explicitly outside the saved snapshot. Exact source IDs/values/counts only owner-local. Projected vectors have native privacy/unsupported omissions; not a full raw aggregate proof."
+    }
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
