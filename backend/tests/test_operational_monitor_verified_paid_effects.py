@@ -341,3 +341,39 @@ def test_definitively_missing_capture_has_explicit_certified_eligibility_but_no_
     # complete enumeration of other Salla orders.
     assert result["source_full_inventory_verified"] is False
     assert result["count"] is None
+
+
+def test_normal_provider_report_companion_is_not_a_duplicate_capture():
+    state=saved()
+    report={"gross":"300.00","confirmed_receivable":"300.00",
+            "expected_receivable":"300.00","cancelled":"0.00",
+            "refunded":"0.00"}
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["obligations"]["provider:"+OID]=obligation(projection=report)
+    state["engine"]["provider_reports"]["provider:"+OID]=report.copy()
+    result=classify(state=state)
+    assert result["findings"]==[]
+    assert result["observed_count"]==0
+    assert result["count"] is None
+
+
+def test_mismatched_provider_report_is_not_silent_financial_success():
+    state=saved()
+    report={"gross":"300.00","confirmed_receivable":"300.00"}
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["obligations"]["provider:"+OID]=obligation(projection=report)
+    state["engine"]["provider_reports"]["provider:"+OID]={
+        "gross":"310.00","confirmed_receivable":"310.00",
+    }
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="recorded_provider_report_projection_conflict"
+
+
+def test_existing_provider_report_without_corresponding_capture_is_review_not_auto_post():
+    state=saved()
+    state["engine"]["obligations"]["provider:"+OID]=obligation()
+    state["engine"]["provider_reports"]["provider:"+OID]={"gross":"300.00"}
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="recorded_provider_report_projection_conflict"
