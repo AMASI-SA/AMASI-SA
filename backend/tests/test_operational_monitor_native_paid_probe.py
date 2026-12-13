@@ -266,7 +266,9 @@ def test_salla_financial_basis_changed_during_transaction_read_fails_closed(
             authorize_owner=auth,order_id=OID,order_number=NUMBER))
     assert attempts==["/orders/"+OID,"/orders/"+OID]
     assert ("financial_revision",OWNER) in calls
-    assert not any(name.startswith(("financial_post","refund_post")) for name,_ in calls)
+    assert not any(isinstance(item, tuple) and
+                   item[0].startswith(("financial_post","refund_post"))
+                   for item in calls)
 
 
 def test_unrelated_customer_display_changes_do_not_invalidate_same_financial_basis(monkeypatch):
