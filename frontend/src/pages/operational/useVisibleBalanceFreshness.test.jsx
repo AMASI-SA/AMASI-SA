@@ -126,3 +126,29 @@ test('only verified reread invalidates visible saved reads, while source failure
   expect(hasBalanceFreshnessWarning(env.state())).toBe(true);
   expect(host.textContent).toContain('مصدر سناب لم يتعافَ');
 });
+
+
+test('assets, parties, ledger and reports can disable owner source-health reads entirely', async () => {
+  const env = setup();
+  await env.render({ enabled: false });
+  expect(env.read).not.toHaveBeenCalled();
+  expect(env.refresh).not.toHaveBeenCalled();
+  expect(env.state().owner).toBe(false);
+  await env.request();
+  expect(env.read).not.toHaveBeenCalled();
+  expect(env.refresh).not.toHaveBeenCalled();
+});
+
+test('leaving home for a finance report detaches pending health work and late responses', async () => {
+  const env = setup(), pending = deferred();
+  env.refresh.mockReturnValueOnce(pending.promise);
+  await env.render({ enabled: true }); await env.request();
+  const signal = env.refresh.mock.calls[0][0].signal;
+  await env.render({ enabled: false });
+  expect(signal.aborted).toBe(true);
+  expect(env.state().owner).toBe(false);
+  await act(async () => { pending.resolve(receipt); await flush(); });
+  expect(env.onConfirmed).not.toHaveBeenCalled();
+  expect(env.read).toHaveBeenCalledTimes(1);
+  expect(env.refresh).toHaveBeenCalledTimes(1);
+});

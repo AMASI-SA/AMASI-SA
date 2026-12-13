@@ -115,7 +115,11 @@ function FinanceWorkspace({context:bootstrap,identity,user,view,to,params,reload
     if(value?.kind!==selectedKind || value.id!==selectedId || !value.access || typeof value.name!=='string')throw new Error('invalid selected resource');
     return value;
   },selectionKey,Boolean(scoped&&selectedKind&&selectedId&&!ownerLedger));
+  // Only the home and explicit operations/tools page may check owner
+  // source freshness. Accounts, movements, parties, financial-position and
+  // reports remain saved-ledger reads without any source-health request.
   const freshness=useVisibleBalanceFreshness({context,identity,
+    enabled: view==='home'||view==='tools',
     canRefresh:!modal&&!['entry','special-entry','refund','customer-collections','collections'].includes(view),
     onConfirmed:()=>{setSourceGeneration(value=>value+1);selectedRead.reload();},
   });
