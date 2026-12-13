@@ -85,7 +85,9 @@ def explicit_order_effect_overlap(
     if any(
         (row.get("party_type") in {"bank", "cash"}
          and (_same_order(row, order_id, order_number)
-              or row.get("request_id") == "order-bank:" + order_id))
+              or row.get("request_id") == "order-bank:" + order_id
+              or row.get("reference") == capture_reference
+              or row.get("transaction_reference") == capture_reference))
         for row in movements
     ):
         return True, "bank_or_cash_order_receipt_overlap"
