@@ -8,10 +8,10 @@ import pytest
 
 from operational_provider_statement_intake import normalize_statement
 from operational_provider_statement_reconciliation import statement_document
-from operational_provider_statement_fees import commission_entries
+from operational_provider_statement_fees import commission_entries, derive_statement_average_profile
 from operational_balance_store import read
-from tests.test_operational_statement_payment import calculate, provider_claims, sources, state, FILE_AT
-from test_operational_payment_entry_journal import inputs as page_inputs
+from tests.test_operational_statement_payment import calculate, provider_claims, state, FILE_AT
+from test_operational_payment_entry_journal import inputs as page_inputs, rows as journal_rows, balance
 from test_operational_balance_statement_reconciliation import client_for, upload
 
 
@@ -137,4 +137,169 @@ def test_document_presence_cannot_approve_emkan_fees_or_create_principal():
     fresh = calculate(state(), inputs)
     assert commission_entries(fresh) == []
     assert provider_claims(fresh)['emkan']['confirmed'] == '88.88'
+
+
+@pytest.mark.parametrize('patch', [
+    {'Invoice Number': None}, {'Invoice Number': 'synthetic-provider-sale-a'},
+    {'Invoice Number': True}, {'Invoice Number': '0'}, {'Order ID': None},
+    {'REFUND STATUS': 'PARTIAL REFUND'}, {'Refunded amount': '1.00'},
+    {'Refundable commission Amount': '0.01'}, {'Net bill amount (Order amount after Refund if ': '88.87'},
+    {'Total Fee (Commission + non refundable commission + Fixed Fee)': '7.70'},
+    {'VAT amount': None}, {'VAT amount': '1.15'}, {'VAT rate': True},
+    {'Fixed Fee': '1.25001'}, {'Settelment: The amount due to the merchant from EMKAN': '80.03214'},
+    {'Total deduction for EMKAN: (Total Fee + VAT amount)': '8.847871'},
+    {'Order creation date': 'not a date'}, {'Commission Amount': 'NaN'},
+])
+def test_missing_ambiguous_refund_or_inexact_source_is_held_without_zero_defaults(patch):
+    row = normalize_statement(original(patch=patch))['rows'][0]
+    assert row['event_type'] == 'unsupported' and row['blockers']
+    assert 'statement_event_unsupported' in row['blockers']
+
+
+@pytest.mark.parametrize('extra', ['Invoice Number', 'Invoice Number: another reference',
+                                  'VAT amount (another column)', 'Total Fee: another total'])
+def test_duplicate_semantic_headers_never_choose_the_first_financial_column(extra):
+    with pytest.raises(ValueError, match='statement_header_ambiguous'):
+        normalize_statement(original(headers=[*HEADERS, extra]))
+
+
+def test_incompatible_independent_half_cent_rounding_needs_review_not_a_guessed_leg():
+    # Exact source deduction 9.775 and net 90.225 round to a combined100.01.
+    # Neither original source leg may be silently rewritten to invent100.00.
+    row = normalize_statement(original(principal='100.00'))['rows'][0]
+    assert row['event_type'] == 'unsupported'
+    assert 'statement_emkan_source_rounding_conflict' in row['blockers']
+
+
+def test_decimal_text_and_numeric_reexport_keep_the_same_economic_row_identity():
+    first = normalize_statement(original())
+    changes = {'Commission Amount': 6.4438,
+        'Total Fee (Commission + non refundable commission + Fixed Fee)': 7.6938,
+        'VAT amount': 1.15407, 'Total deduction for EMKAN: (Total Fee + VAT amount)': 8.84787,
+        'Settelment: The amount due to the merchant from EMKAN': 80.03213}
+    second = normalize_statement(original(patch=changes))
+    assert first['rows'][0]['row_fingerprint'] == second['rows'][0]['row_fingerprint']
+    assert first['fingerprint'] == second['fingerprint']
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('change', [
+    lambda e: e.update(reported_fee_net='7.70'),
+    lambda e: e.update(source_rounding_adjustment='0.00'),
+    lambda e: e.update(statement_fx={}),
+    lambda e: e['source'].update(payment_method='salla'),
+    lambda e: e['source'].update(row_fingerprint='0' * 64),
+    lambda e: e['source']['emkan_source'].update(invoice_number='91002'),
+    lambda e: e['source']['emkan_source'].update(provider_order_id='another-provider-order'),
+    lambda e: e['source']['emkan_source'].update(po_reference='a changed original field'),
+    lambda e: e['source']['emkan_row_context'].update(merchant_account='another-merchant'),
+    lambda e: e['source']['emkan_source']['raw'].update(total_deduction='8.85'),
+])
+async def test_accepted_source_and_rounding_are_rechecked_without_changing_booked_principal(change):
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    async with client:
+        response = await upload(client, original())
+    assert response.status_code == 200
+    saved = await read(db, 'owner')
+    assert len(commission_entries(saved)) == 1
+    event, = saved['engine']['provider_fee_inputs']['statement_events']
+    change(event)
+    assert commission_entries(saved) == []
+    assert provider_claims(saved) == provider_claims(booked)
+    assert saved['movements'] == booked['movements']
+
+
+@pytest.mark.asyncio
+async def test_reexport_with_a_different_po_does_not_replace_or_duplicate_the_first_fee():
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    async with client:
+        first = await upload(client, original())
+        accepted = await read(db, 'owner')
+        prior = deepcopy(commission_entries(accepted))
+        second = await upload(client, original(patch={
+            'PO: Merchant code - Application ID - Order ID.': 'another-export-po'}), request='second-source')
+    assert first.status_code == second.status_code == 200
+    assert second.json()['counts']['confirmed'] == 1
+    saved = await read(db, 'owner')
+    assert commission_entries(saved) == prior
+    assert provider_claims(saved) == provider_claims(booked)
+
+
+@pytest.mark.asyncio
+async def test_later_payment_on_another_platform_keeps_original_principal_and_fee_entries():
+    from operational_order_payment_events import entries
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    async with client:
+        result = await upload(client, original())
+    assert result.status_code == 200
+    saved = await read(db, 'owner')
+    original_fees = deepcopy(commission_entries(saved))
+    later = page_inputs(total='100.88', provider='tabby')
+    later['orders'][0]['order_number'] = '91001'
+    later['orders'][0]['payment']['order_page_balance']['order_number'] = '91001'
+    fresh = calculate(saved, later)
+    assert [(e['provider'], e['amount']) for e in entries(fresh, 'order-one')] == [
+        ('emkan', '88.88'), ('tabby', '12.00')]
+    assert commission_entries(fresh) == original_fees
+    assert balance(fresh, 'emkan')['known_net'] == '80.03'
+    journal = journal_rows(fresh, 'emkan')
+    assert {(r['amount'], r['reason']) for r in journal} == {('88.88', 'provider_payment'), ('8.85', 'provider_commission')}
+    assert journal_rows(fresh, 'emkan', indexed=True) == journal
+
+
+@pytest.mark.asyncio
+async def test_original_file_cannot_supply_a_missing_payment_or_bank_deposit():
+    booked, _ = independently_booked()
+    booked['engine']['facts'] = {}
+    booked['engine']['obligations'] = {}
+    before = deepcopy(booked)
+    db, client = await client_for(booked)
+    async with client:
+        result = await upload(client, original())
+    assert result.status_code == 200
+    row, = result.json()['rows']
+    assert row['status'] == 'missing' and row['can_confirm'] is False
+    assert row['allowed_actions'] == [] and row['reason_code'] == 'statement_effect_missing'
+    saved = await read(db, 'owner')
+    assert commission_entries(saved) == []
+    assert saved['engine']['facts'] == before['engine']['facts']
+    assert saved['engine']['obligations'] == before['engine']['obligations']
+    assert saved['movements'] == before['movements'] and saved['openings'] == before['openings']
+
+
+def test_actual_emkan_statement_does_not_enable_estimated_pricing():
+    booked, _ = independently_booked()
+    doc = saved_statement()
+    assert derive_statement_average_profile(booked, doc['statement'],
+        statement_id=doc['id'], accepted_at=FILE_AT) is None
+
+
+@pytest.mark.asyncio
+async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval():
+    from operational_balance_store import STATES
+    from test_provider_statement_employee_access import setup, grant, post_file
+    booked, _ = independently_booked()
+    db, client = await setup()
+    await db[STATES].replace_one({'owner_id': 'owner'}, booked)
+    async with client:
+        permission, _ = await grant(client, providers=['emkan'])
+        assert permission.status_code == 200
+        before = await read(db, 'owner')
+        staff = await post_file(client, original(), provider='emkan')
+        assert staff.status_code == 200, staff.text
+        pending = await read(db, 'owner')
+        assert commission_entries(pending) == []
+        assert pending['engine']['facts'] == before['engine']['facts']
+        assert pending['engine']['obligations'] == before['engine']['obligations']
+        assert pending['movements'] == before['movements']
+        # The owner can explicitly submit the same preserved source without
+        # rewriting the employee's immutable document or gaining a new payment.
+        owner = await upload(client, original(), request='owner-accept-emkan')
+        assert owner.status_code == 200, owner.text
+    accepted = await read(db, 'owner')
+    assert len(commission_entries(accepted)) == 1
+    assert provider_claims(accepted) == provider_claims(booked)
 

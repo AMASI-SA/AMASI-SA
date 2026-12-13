@@ -40,6 +40,7 @@ MESSAGES = {
     'statement_order_total_fee_only': 'أصل دفعة العميل مسجل مسبقًا؛ احتسبت عمولة الكشف الفعلية بالريال بقيد مستقل دون تغيير أصل الدفعة.',
     'statement_row_incomplete': 'بيانات السطر أو العملة أو العمولة غير مكتملة؛ راجع أصل الكشف.',
     'statement_emkan_source_review': 'تعذر إثبات عمولة هذا السطر؛ راجع رقم فاتورة الطلب وبيانات رسوم الكشف. السطور التي تتضمن استرجاعًا تبقى للمراجعة.',
+    'statement_emkan_owner_required': 'اعتماد عمولات إمكان من الكشف متاح لمالك المؤسسة.',
     'statement_non_order_event': 'هذا رسم تحويل أو خصم مستقل؛ لا يثبت دفعة عميل أو استرجاعًا ولا يُحوّل للبنك تلقائيًا.',
     'statement_order_missing': 'الطلب غير موجود في لقطة الأرصدة المحفوظة؛ راجع الطلب وإثبات دفعه ثم حدّث الأرصدة من الصفحة الرئيسية.',
     'statement_order_ambiguous': 'رقم الطلب مرتبط بأكثر من هوية في اللقطة؛ يلزم تصحيح الربط قبل المطابقة.',
@@ -860,6 +861,8 @@ def _event(state, document, row, candidate, oid, confirmation):
         event.update(reported_fee_net=row.get('reported_fee_net'),
                      source_rounding_adjustment=row.get('source_rounding_adjustment'))
         event['source']['emkan_source'] = deepcopy(row.get('emkan_source'))
+        event['source']['emkan_row_context'] = {key: row.get(key)
+            for key in ('merchant_account', 'statement_reference')}
     return event
 
 
@@ -869,6 +872,7 @@ def _event_terms(event):
     if event.get('provider') == 'emkan':
         terms.update(reported_fee_net=event.get('reported_fee_net'),
                      source_rounding_adjustment=event.get('source_rounding_adjustment'),
+                     emkan_row_context=deepcopy((event.get('source') or {}).get('emkan_row_context')),
                      emkan_source={key: value for key, value in
                          ((event.get('source') or {}).get('emkan_source') or {}).items() if key != 'po_reference'})
     return terms
@@ -1080,6 +1084,14 @@ def _review(state, document, actor, external=None):
         if row['id'] in duplicated:
             row.update(status='blocked', can_confirm=False, allowed_actions=[])
             _action(row, 'statement_duplicate_effect'); proposals.pop(row['id'], None)
+    if data.get('provider') == 'emkan' and actor != state['owner_id']:
+        # Existing employee upload access was evidence-only for this format.
+        # Supporting actual fees must not silently expand that authority.
+        for row in rows:
+            if row['id'] in proposals:
+                row.update(status='blocked', can_confirm=False, allowed_actions=[])
+                _action(row, 'statement_emkan_owner_required')
+            proposals.pop(row['id'], None)
     counts = {key: 0 for key in COUNTS}
     for row in rows:
         counts['confirmed' if row['status'] == 'already_confirmed' else row['status']] += 1
@@ -1368,6 +1380,8 @@ async def _replay_review(db, owner, actor, state, receipt):
 
 def _save_events(state, events, document, actor, stamp):
     from operational_provider_statement_fees import freeze_statement_fee_events, statement_event_issues
+    if actor != state['owner_id'] and any(event.get('provider') == 'emkan' for event in events.values()):
+        fail('provider_statement_owner_required', MESSAGES['statement_emkan_owner_required'], 403)
     stamped = {key: {**{name: value for name, value in event.items() if not name.startswith('_')},
                      'accepted_at': stamp} for key, event in events.items()}
     if any(statement_event_issues(state, list(stamped.values()))):
