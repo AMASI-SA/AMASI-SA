@@ -26,9 +26,9 @@ def _money(value):
         return None
     try:
         amount = Decimal(str(value))
+        return amount if amount.is_finite() and amount >= 0 and amount == amount.quantize(Decimal("0.01")) else None
     except (InvalidOperation, ValueError, TypeError):
         return None
-    return amount if amount.is_finite() and amount >= 0 and amount == amount.quantize(Decimal("0.01")) else None
 
 
 def _identity(row, owner_id, *, allow_zero=False):
@@ -165,6 +165,7 @@ def recheck_native_payment_after_repair(
     monitoring generation, never by changing/reversing the financial journal.
     """
     if (not isinstance(previous_finding, dict) or not _id(owner_id)
+            or previous_finding.get("owner_id") != owner_id
             or previous_finding.get("status") not in OPEN_STATUSES
             or previous_finding.get("source_id") != "salla-native-payment:" + order_id
             or previous_finding.get("reference") != order_number
@@ -194,7 +195,8 @@ def recheck_native_payment_after_repair(
     # Use the original normalized transaction identity rather than trusting
     # source reference and amount written by an old monitor observation.
     from operational_provider_transaction_evidence import native_transaction_evidence
-    if not isinstance(native_transactions, (list, tuple)) or len(native_transactions) != 1:
+    if (not isinstance(native_transactions, (list, tuple)) or len(native_transactions) != 1
+            or not isinstance(native_transactions[0], dict)):
         return {"status": "needs_review", "reason_code": "post_repair_native_transaction_scope_changed",
                 "open_findings": [dict(previous_finding)], "resolved_findings": [],
                 "financial_posting_performed": False}
@@ -203,18 +205,29 @@ def recheck_native_payment_after_repair(
         return {"status": "needs_review", "reason_code": "post_repair_native_reference_unverified",
                 "open_findings": [dict(previous_finding)], "resolved_findings": [],
                 "financial_posting_performed": False}
+    from operational_monitor_verified_paid_effects import (
+        classify_verified_native_capture, native_capture_case_id,
+    )
+    # A provider:<order> obligation alone does not identify which capture
+    # was previously recorded. Legacy capture:<ref> rows retain their exact
+    # reference check. Unbound legacy provider-only findings stay open.
+    expected = previous_finding.get("expected_effect")
+    prior_case = previous_finding.get("case_id")
+    current_case = native_capture_case_id(owner_id, order_id, order_number, native)
     original_amount = _money(previous_finding.get("amount"))
     native_amount = _money(native.get("amount"))
     if (original_amount is None or native_amount != original_amount
             or previous_finding.get("currency") != "SAR"
-            or previous_finding.get("expected_effect") not in {
-                "capture:" + native["reference"], "provider:" + order_id,
-            }):
-        return {"status": "needs_review", "reason_code": "post_repair_original_effect_identity_changed",
-                "open_findings": [dict(previous_finding)], "resolved_findings": [],
-                "financial_posting_performed": False}
+            or expected not in ("capture:" + native["reference"], "provider:" + order_id)
+            or ((expected == "provider:" + order_id or "case_id" in previous_finding)
+                and prior_case != current_case)):
+        reason = "post_repair_original_effect_identity_changed"
+        return {"status": "needs_review", "reason_code": reason,
+                "open_findings": [{**previous_finding, "status": "needs_review",
+                                   "reason_code": reason,
+                                   "reason_label": "تعذّر ربط الدفعة الحالية بالتحصيل الأصلي"}],
+                "resolved_findings": [], "financial_posting_performed": False}
 
-    from operational_monitor_verified_paid_effects import classify_verified_native_capture
     result = classify_verified_native_capture(
         owner_id=owner_id, order_id=order_id, order_number=order_number,
         native_order=native_order, native_transactions=native_transactions,
@@ -241,6 +254,7 @@ def recheck_native_payment_after_repair(
             "source_id": previous_finding["source_id"],
             "reference": order_number,
             "expected_effect": previous_finding["expected_effect"],
+            "case_id": current_case,
             "status": "resolved",
             "reason_code": "original_capture_committed_after_codex_repair",
             "previous_status": previous_finding["status"],

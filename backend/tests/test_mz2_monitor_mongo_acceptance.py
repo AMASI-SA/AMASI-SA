@@ -159,3 +159,51 @@ async def test_real_mongo_write_boundary_contains_only_monitor_collections(db):
     await publish_verified_projection(db, PROOF, [ROW])
     names = set(await db.list_collection_names()) - {"system.profile"}
     assert names == {HEADERS, ITEMS}
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_keeps_same_amount_replacement_open_until_original_capture_matches(db):
+    from tests.test_operational_monitor_post_repair_readback import (
+        OWNER, OID, REF, native, posted, transaction,
+    )
+    from operational_monitor_post_repair_merge import merge_verified_post_repair_readbacks
+
+    # One committed capture with a missing provider obligation. No ledger
+    # collections are created. Only the monitor generations are persisted.
+    data = posted()
+    del data["engine"]["obligations"]["provider:" + OID]
+    first = native(current=data)["open_findings"]
+    proof = {**PROOF, "owner_id": OWNER, "category": "order_payments"}
+    generation = (await publish_verified_projection(db, proof, first))["generation"]
+    original_case = first[0]["case_id"]
+    for revision, replacement in ((9, True), (10, False)):
+        stored = await db[ITEMS].find_one({"owner_id": OWNER, "generation": generation})
+        assert stored["case_id"] == original_case
+        assert stored["expected_effect"] == "provider:" + OID
+        assert "transaction-1" not in repr(stored)
+        assert "capture:" + REF not in repr(stored)
+        current, txn = posted(), transaction()
+        current["revision"] = revision
+        if replacement:
+            txn["id"] = "different-payment"
+        outcome = native(previous=stored, current=current, native_transactions=[txn],
+                         previous_finance_revision=revision - 1)
+        task = {key: stored[key] for key in ("source_id", "reference", "expected_effect")}
+        merged = merge_verified_post_repair_readbacks(
+            [stored], [{**task, "readback": outcome}], owner_id=OWNER,
+            category="order_payments", expected_generation=generation,
+            read_generation=generation, expected_row_count=1)
+        assert merged["resolved_count"] == (0 if replacement else 1)
+        proof["effects_digest"] = fingerprint(["revision", revision])
+        saved = await publish_verified_projection(
+            db, proof, merged["findings"], expected_generation=generation)
+        generation = saved["generation"]
+        page = await section(db, OWNER, "order_payments")
+        assert page["coverage"] == "partial" and page["count"] is None
+        if replacement:
+            assert page["items"][0]["status"] == "needs_review"
+            assert page["items"][0]["case_id"] == original_case
+        else:
+            assert page["items"] == []
+            assert merged["resolved_evidence"][0]["case_id"] == original_case
+    assert set(await db.list_collection_names()) == {HEADERS, ITEMS}

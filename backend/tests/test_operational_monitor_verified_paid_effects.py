@@ -745,3 +745,19 @@ def test_native_captured_at_supplements_order_without_payment_timestamp():
     }}
     raw["pending_refund_amount"] = "0.00"
     assert one(classify(raw=raw))["status"] == "not_posted"
+
+
+def test_long_reference_cannot_produce_an_unpublishable_finding():
+    raw, txn = original(), transaction()
+    ref = "x" * 173  # 'capture:' plus this value exceeds the saved field limit.
+    raw["payment"]["reference"] = raw["payment_methods"][0]["transaction_reference"] = ref
+    txn["references"]["transaction"] = ref
+    item = one(classify(raw=raw, native=[txn]))
+    assert item["status"] == "source_unavailable"
+    assert ref not in repr(item)
+
+
+def test_suffixed_provider_report_is_not_an_empty_order_inventory():
+    data = saved()
+    data["engine"]["provider_reports"]["provider:" + OID + ":tamara"] = {"gross": "300.00"}
+    assert one(classify(state=data))["status"] == "needs_review"

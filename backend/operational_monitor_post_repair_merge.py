@@ -82,6 +82,10 @@ def merge_verified_post_repair_readbacks(
         if not all(_id(v) for v in ident) or ident not in prior or ident in applied:
             raise ValueError("repaired monitoring identity unavailable/duplicate")
         applied.add(ident)
+        # A single provider obligation can refer to more than one native
+        # payment over time. Never apply another transaction's readback.
+        is_native = ident[0].startswith("salla-native-payment:")
+        original_case = prior[ident].get("case_id") if is_native else None
         outcome = task["readback"]
         is_resolved = outcome.get("status") == "resolved"
         complete = outcome.get("resolved_findings")
@@ -96,11 +100,16 @@ def merge_verified_post_repair_readbacks(
                     or verified.get("source_id") != ident[0]
                     or verified.get("expected_effect") != ident[1]
                     or verified.get("reference") != ident[2]
+                    or (is_native and ident[1].startswith("provider:") and not original_case)
+                    or (original_case is not None and (
+                        not isinstance(original_case, str) or not HEX.fullmatch(original_case)
+                        or verified.get("case_id") != original_case))
                     or verified.get("status") != "resolved"):
                 raise ValueError("resolved money does not match prior exception")
             resolved.append({
                 "source_id": ident[0], "expected_effect": ident[1],
                 "reference": ident[2], "prior_status": prior[ident]["status"],
+                **({"case_id": original_case} if original_case else {}),
                 "reason_code": "committed_effect_found_after_repair",
             })
             continue
@@ -110,6 +119,7 @@ def merge_verified_post_repair_readbacks(
         if (not isinstance(current, dict)
                 or current.get("source_id") != ident[0]
                 or current.get("reference") != ident[2]
+                or (original_case is not None and current.get("case_id", original_case) != original_case)
                 or current.get("status") not in OPEN):
             raise ValueError("unverified changed source exception")
         revised = {**prior[ident], **{

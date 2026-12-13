@@ -14,10 +14,14 @@ All other uncertainty is visible as needs_review/source_unavailable.
 """
 from __future__ import annotations
 
-from decimal import Decimal
+import json
 from datetime import timezone
+from decimal import Decimal
+from hashlib import sha256
+
 from operational_monitor_paid_effect_overlaps import explicit_order_effect_overlap
-from operational_payment_evidence import _instant, _amount, normalize_payment
+from operational_monitor_snapshot_publisher import MAX_FIELD
+from operational_payment_evidence import _amount, _instant, normalize_payment
 from operational_payment_prospective_capture_plan import confirmed_principal
 from salla_payment_collection import provider_order_page_balance
 from operational_provider_transaction_evidence import (
@@ -32,12 +36,26 @@ MAX_COLLECTIONS = 40000
 MAX_TRANSACTIONS = 10
 
 
-def _review(oid, number, status, code, label, *, effect=None, value=None):
+def native_capture_case_id(owner_id, order_id, order_number, native):
+    """Stable identity for a verified, normalized transaction, not proof of authority."""
+    # The canonical adapter normalizes timestamps to UTC and amounts to cents.
+    # Keep the source transaction ID out of the public saved projection.
+    identity = [
+        "native-capture-v1", owner_id, order_id, order_number,
+        native["transaction_id"], native["reference"], native["provider"],
+        native["currency"], native["amount"], native["paid_at"],
+    ]
+    return sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
+
+
+def _review(oid, number, status, code, label, *, effect=None, value=None, case_id=None):
     finding = {
         "source_id": "salla-native-payment:" + oid,
         "reference": number, "source_type": "verified_salla_provider_capture",
         "status": status, "reason_code": code, "reason_label": label,
     }
+    if case_id is not None:
+        finding["case_id"] = case_id
     if effect:
         finding["expected_effect"] = effect
     if value is not None:
@@ -86,8 +104,8 @@ def _principal_agrees(order, transaction, total, normalized, paid_at, actual, al
     refund = (order.get("payment_actions") or {}).get("refund_action") or {}
     if (payment.get("status") not in (None, "", "paid", "captured")
             or order.get("is_pending_payment") is True
-            or transaction.get("order_id") is not None
-            and str(transaction["order_id"]) != str(order["id"])):
+            or (transaction.get("order_id") is not None
+                and str(transaction["order_id"]) != str(order["id"]))):
         return False
     for source in (order, payment, transaction, refund):
         if (source.get("refunds") or source.get("cancellations")
@@ -219,7 +237,7 @@ def classify_verified_native_capture(
             or native.get("currency") != "SAR"
             or native.get("status") not in {"paid", "captured"}
             or not isinstance(reference, str) or not reference.strip()
-            or len(reference) > 180
+            or len("capture:" + reference) > MAX_FIELD
             or paid is None or gross is None or actual is None
             or not 0 < paid == actual <= gross
             or paid_at is None or not created <= paid_at <= as_of):
@@ -314,7 +332,12 @@ def classify_verified_native_capture(
     # Two equal projection copies are not independent evidence. Reconcile
     # principal against the native order and capture, never estimated net fees.
     report = reports.get(obligation_key)
-    if obligation_key in reports or matching_obligation and "projection" in obligation:
+    if any(not isinstance(key, str) or key.startswith(obligation_key + ":") for key in reports):
+        return _review(order_id, order_number, "needs_review",
+            "recorded_provider_report_projection_conflict",
+            "تعذرت مطابقة تقارير مستحقات المنصة مع دفعة واحدة",
+            effect=obligation_key)
+    if obligation_key in reports or (matching_obligation and "projection" in obligation):
         if (not isinstance(report, dict) or not matching_obligation
                 or obligation.get("projection") != report
                 or _money(report.get("gross")) != gross
@@ -332,7 +355,7 @@ def classify_verified_native_capture(
         recorded_state, order_id=order_id, order_number=order_number,
         provider=normalized["provider"], capture_reference=reference,
     )
-    if overlap or report is not None and not matching_fact:
+    if overlap or (report is not None and not matching_fact):
         return _review(order_id, order_number, "needs_review",
             reason or "alternate_recorded_payment_or_settlement_requires_matching",
             "تعذّر استبعاد تحصيل أو تسوية أو استرجاع مرتبط بالدفعة",
@@ -370,4 +393,5 @@ def classify_verified_native_capture(
         "verified_native_provider_capture_effect_missing",
         "تحصيل منصة مؤرخ ومؤهل لم يظهر له الأثر المحاسبي المثبت في اللقطة",
         effect=obligation_key if matching_fact else fact_key,
+        case_id=native_capture_case_id(owner_id, order_id, order_number, native),
         value=f"{actual:.2f}")

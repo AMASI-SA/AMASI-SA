@@ -241,3 +241,76 @@ def test_native_readback_never_changes_posted_state():
     before = deepcopy(current)
     native(current=current)
     assert current == before
+
+
+@pytest.mark.parametrize("bad_owner", ["other", None])
+def test_previous_native_finding_requires_the_same_saved_owner(bad_owner):
+    with pytest.raises(ValueError, match="owner"):
+        native(previous=old(owner_id=bad_owner))
+
+
+def test_unbound_prior_provider_gap_cannot_be_closed_by_an_equal_payment():
+    prior = old(status="partial_posting", expected_effect="provider:" + OID)
+    result = native(previous=prior)
+    assert result["status"] == "needs_review"
+    assert result["resolved_findings"] == []
+
+
+def _original_provider_gap():
+    # Simulate the owner-scoped stored result of the initial classifier.
+    data = posted()
+    data["engine"]["obligations"] = {}
+    finding = native(current=data)["open_findings"][0]
+    assert finding["expected_effect"] == "provider:" + OID
+    return {**finding, "owner_id": OWNER}
+
+
+@pytest.mark.parametrize("changed", ["reference", "transaction_id", "paid_at", "provider"])
+def test_equal_amount_replacement_does_not_close_the_original_provider_gap(changed):
+    previous = _original_provider_gap()
+    order, txn, current = native_order(), transaction(), posted()
+    facts = current["engine"]["facts"]
+    if changed == "reference":
+        order["payment"]["reference"] = "replacement"
+        order["payment_methods"][0]["transaction_reference"] = "replacement"
+        txn["references"]["transaction"] = "replacement"
+        facts["capture:replacement"] = facts.pop("capture:" + REF)
+    elif changed == "transaction_id":
+        txn["id"] = "replacement"
+    elif changed == "paid_at":
+        order["payment"]["paid_at"] = txn["paid_at"] = "2026-12-10T10:01:00+03:00"
+    elif changed == "provider":
+        order["payment_method"] = order["payment"]["method"] = "tabby"
+        order["payment_methods"][0]["payment_method"] = "tabby"
+        txn["payment_method"]["slug"] = "tabby"
+        facts["capture:" + REF]["provider"] = "tabby"
+        current["engine"]["obligations"]["provider:" + OID]["party_id"] = "tabby"
+    current["revision"] = 9
+    result = native(previous=previous, current=current, previous_finance_revision=8,
+                    native_order=order, native_transactions=[txn])
+    assert result["status"] == "needs_review"
+    assert result["resolved_findings"] == []
+    assert result["open_findings"][0]["expected_effect"] == "provider:" + OID
+
+
+def test_original_provider_gap_resolves_only_against_the_same_transaction():
+    previous = _original_provider_gap()
+    current = posted()
+    current["revision"] = 9
+    txn = transaction()
+    txn["paid_at"] = "2026-12-10T07:00:00Z"  # Same instant.
+    result = native(previous=previous, current=current, previous_finance_revision=8,
+                    native_transactions=[txn])
+    assert result["status"] == "resolved"
+    assert result["resolved_findings"][0]["case_id"] == previous["case_id"]
+    assert "transaction-1" not in repr(result)
+
+
+def test_malformed_transaction_never_closes_an_open_repair():
+    result = native(native_transactions=[None])
+    assert result["status"] == "needs_review" and not result["resolved_findings"]
+
+
+def test_invalid_historical_amount_does_not_abort_payment_recheck():
+    result = native(previous=old(amount="1e1000"))
+    assert result["status"] == "needs_review" and not result["resolved_findings"]

@@ -141,3 +141,22 @@ The real provider-history workflow formerly targeted only the old #2389
 branch. It now runs for the listed monitor paths on any PR base. The real
 integration tests use synthetic data with the existing full and partial
 payment planner and exercise the real connector pause without network access.
+
+## Rechecking a previously flagged capture
+
+A provider obligation identifies an order, but a replacement payment can have
+the same amount. New missing and partial findings use the existing `case_id`
+field to bind owner, order, order number, native transaction ID, capture
+reference, provider, currency, amount and UTC capture time. The SHA-256 digest
+supports identity comparison only. It confers no authorization or completeness.
+The raw transaction ID is not published. A reference that cannot fit in a
+saved effect key produces a source-unavailable result.
+
+Rechecks consume owner-scoped stored rows. Unbound legacy provider-only
+findings stay open. Legacy capture keys still require the exact reference,
+amount, currency and order. The newer snapshot and the complete alternative
+path proof remain mandatory for resolution. The merge preserves the original
+case across unresolved generations and checks the case before removing an
+open item. The isolated Mongo acceptance test follows an equal-value
+replacement through a review generation and then a matching observation of
+the original transaction. A partial projection never reports a certified zero.
