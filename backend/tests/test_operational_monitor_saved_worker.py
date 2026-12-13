@@ -139,3 +139,14 @@ def test_invalid_prior_header_timestamp_preserves_old_generation(monkeypatch):
                                 categories=("suppliers",)))
     assert result["categories"][0]["status"]=="source_unavailable"
     assert result["categories"][0]["certified_count"] is None
+
+
+def test_saved_shipping_candidates_are_the_fourth_independent_partial_source(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    result,calls,_=asyncio.run(run(
+        monkeypatch,categories=("shipping",)))
+    assert calls==["shipping"]
+    assert result["categories"][0]["category"]=="shipping"
+    assert result["categories"][0]["status"]=="published_partial"
+    assert result["categories"][0]["certified_count"] is None
+    assert result["financial_posting_performed"] is False
