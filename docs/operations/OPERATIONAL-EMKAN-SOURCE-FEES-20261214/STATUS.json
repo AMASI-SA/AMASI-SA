@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_REAL_MONGO_ORIGINAL_REUSE_REFRESH_RELOAD_REPLAY_VERIFIED_BROAD_CHECKS_NEXT",
+  "state": "WIP_FINAL_BOUNDARIES_GREEN_AFFECTED_INTEGRATED_CHECKS_NEXT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
@@ -60,7 +60,19 @@
       "result": "5passed/46deselected in12.42s, no skips/errors/failures;2existing Pydantic deprecation warnings. Real Mongo8.0.12/actual native source collect+refresh books page-paid principal, owner HTTP uses exact preserved original into immutable successor, CAS/reload/normal source refresh/replay retains original receipt and one separate fee; direct/indexed journal and known balance agree. Old source link/document/blob, legacy source and native order unchanged; wrong hash/prior accepted decision/prior row source all refused. Fixture seeding uses canonical mutate, not raw header replacement, to exercise real paged storage.",
       "report_sha256": "897d413bc53910425918799ccac1fb100eecec94a205ee5e6612428b6df68f9c"
     },
-    "post_erp_integration": "All owned source/UI/test blobs exactly equal pre-integration checkpoint and tree equals independently computed clean merge. Fresh combined affected+inherited ERP tests still required; prior test results are not asserted as final integrated validation."
+    "post_erp_integration": "All owned source/UI/test blobs exactly equal pre-integration checkpoint and tree equals independently computed clean merge. Fresh combined affected+inherited ERP tests still required; prior test results are not asserted as final integrated validation.",
+    "final_boundaries": {
+      "command": "owned-loopback real Mongo pytest test_operational_balance_emkan_statement_fees.py test_operational_payment_entry_journal.py",
+      "exit": 0,
+      "result": "75passed in51.79s, no skips/failures,2existing Pydantic warnings. Includes borrowed mobile actor with valid upload grant, valid conflicting source preserving first approved fee, same-platform later native paid-page increase and distinct source commission through real Mongo/ASGI/refresh/reload/replay. Both direct/indexed ledger paths retain original reported fee and explicit rounding disclosure.",
+      "report_sha256": "7c993b8155d9d4e835087523772ea7bdd356d644a30e032bd059fb82199ce601",
+      "red_diagnosis": "New journal metadata regression initially failed because workspace projection dropped reported/rounding fields. Narrow Emkan-only projection/disclosure fixed and fresh green. New real-Mongo test initially assumed fee array order, while canonical persisted keys sort independently; corrected to assert original immutable fee by ID, no implementation change for ordering."
+    },
+    "frontend_final_boundaries": {
+      "exit": 0,
+      "result": "140passed/1suite in21.566s. Existing suite plus both rounding signs and malformed/incomplete Emkan reported/rounding response refusal; no weakened validator or action bypass.",
+      "report_sha256": "45de624324d9cb3f2f4a50824aee67607eec8d6aff0e921feb411527ffdb5961"
+    }
   },
   "original_reader_release": {
     "A": "76df653492b403d4389cea863c1e886f936fb38e",
@@ -119,8 +131,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Run remaining boundary checks and fresh combined affected backend/source/actual-Mongo/ERP source+mount and frontend verification on this integrated base. Review complete patch, stop only exact owned Mongo/preserve data, then final source and exact CI/new governed v5 pair. No final A/B chosen, lease/publication/financial write for this repair. Original-reader release and supplier recovery complete; never repeat them.",
-  "updated_utc": "2026-12-13T22:27:43.521751+00:00",
+  "next": "Fresh combined affected backend/source/real-Mongo/ERP source+mount and affected frontend checks, complete diff review, then final A and exact CI/candidate/B. Keep actual settlement guards unchanged. No Emkan release lease/publication/financial acceptance yet.",
+  "updated_utc": "2026-12-13T22:40:48.028656+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -131,12 +143,14 @@
       "frontend/src/pages/operational/ProviderStatements.jsx",
       "backend/tests/test_operational_balance_emkan_statement_fees.py",
       "frontend/src/pages/operational/ProviderStatements.test.jsx",
-      "frontend/src/pages/operational/providerStatementPresentation.js"
+      "frontend/src/pages/operational/providerStatementPresentation.js",
+      "backend/operational_balance_workspace.py"
     ],
     "behavior": "Strict native explicit-invoice header contract, complete exact original no-refund arithmetic and source precision retained. Round actual source total deduction; reported net fee and source rounding adjustment separate, with UI disclosure. Fee-only actual Emkan provider scope separated from estimated average/wallet profiles. Missing-event admission disabled for Emkan. Existing independently booked principal/source receipt/refund/owner/currency/settlement/replay protections preserved. Legacy reference-less Emkan and PayPal remain review-only; no global cent parser relaxation. No old document rewrite.",
     "source_fingerprint": "Accepted source decimal evidence and context reconstruct every normalized source-row field and must match the exact immutable intake row fingerprint on each fee projection. Invoice/provider/owner/currency/covered existing fact/rounding/date are independently revalidated; foreign/FX/refund new effects refused.",
     "owner_scope": "Actual Emkan fee acceptance owner-only. Existing employee upload/read grants remain evidence-only for this newly supported format; no grant or access expansion and no extra owner confirmation step.",
-    "source_successor": "Existing exact original reuse can add source_interpretations for the narrow pilot-to-native-invoice transition. Prior source_links/document/blob remain unchanged; old decision/event coverage prevents reinterpretation of accepted evidence. No GET reparse or bulk migration; explicit source-use POST only."
+    "source_successor": "Existing exact original reuse can add source_interpretations for the narrow pilot-to-native-invoice transition. Prior source_links/document/blob remain unchanged; old decision/event coverage prevents reinterpretation of accepted evidence. No GET reparse or bulk migration; explicit source-use POST only.",
+    "journal": "Emkan-only source fee/rounding metadata retained by the actual ledger; nonzero adjustment explicitly disclosed in description. Other provider ledger rows unchanged."
   },
   "fixture": {
     "owner_local_metadata": "mezan-emkan-2403-owned-fixture-20261214.json",
@@ -162,5 +176,6 @@
     "all_task_runtime_UI_test_blobs_preserved": true,
     "intent_history_after_fresh_base_empty": true,
     "method": "Only unfrozen WIP commits rebased after exact remote backup; force-with-lease limited to the exact prior task head. No frozen original-reader A/B or Production branch rewrite, no shared /app change."
-  }
+  },
+  "production_evidence_read": "Native provider order summary confirms principal and zero recorded fees, but detailed settlement ledger timed out after fresh native retry. No inference from amounts or relaxation of existing settlement conflict guards; owner-scoped source/settlement evidence remains private. No financial write."
 }
