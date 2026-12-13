@@ -388,7 +388,7 @@
     },
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json"
   },
-  "last_checkpoint_utc": "2026-12-13T20:52:08.528052+00:00",
+  "last_checkpoint_utc": "2026-12-13T21:05:57.772754+00:00",
   "active_currency_release_checkpoint": {
     "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -588,7 +588,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": true,
-    "state": "ALL_CURRENT_SOURCE_CI_PASSED_WAITING_FOREIGN_ORIGINAL_VERIFICATION",
+    "state": "EXACT_INTENT_B_FROZEN_ALL_SOURCE_CI_GREEN_EXACT_B_CI_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -602,7 +602,7 @@
       "B": "fa2b6b3d4617f2f8b0947db35b0be445872ee825",
       "R": "rg5-09b8498c67337fe10bfe8bda9e7c20f9907636b82a6dd052c7c2c8e6ecaaed59",
       "actor": "owner",
-      "active": true,
+      "active": false,
       "prepared_at": "2026-12-13T20:32:31.465631+00:00",
       "last_native_status": "2026-12-13T20:39:52.676967+00:00",
       "lease_untouched": true,
@@ -612,10 +612,18 @@
         "pid": 83957,
         "stdout": "/tmp/rg2398.seeDnPMu/verify",
         "elapsed_seconds_observed": 136.7,
-        "running_observed": true,
+        "running_observed": false,
         "observation": "Native /proc-only read. Do not rerun original verify or intervene in another owner lease."
       },
-      "single_replica_observation": "Read-only connected manifest reports matching foreign R/source A, verified_identity_available true, boot20:43:30.816373Z. One replica observation is not full three-probe success or lease closure."
+      "single_replica_observation": "Read-only connected manifest reports matching foreign R/source A, verified_identity_available true, boot20:43:30.816373Z. One replica observation is not full three-probe success or lease closure.",
+      "verified": true,
+      "checks": 3,
+      "original_process_finished": true,
+      "matching_lease_closed": true,
+      "original_report_sha256": "9d47c040b0983d8d5969c7a63e46fc13883ce54bf9dfede566e015fcfec7d037",
+      "preserved_original_copy": ".git/statement-original-2400/foreign-2398-original-verify.json",
+      "frontend_requests_per_round": 776,
+      "no_foreign_verify_repeat_or_abort": true
     },
     "source_a1_is_superseded_for_publication": true,
     "prior_source_release": {
@@ -641,7 +649,7 @@
     "release": {
       "J": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
       "A": "76df653492b403d4389cea863c1e886f936fb38e",
-      "B": null,
+      "B": "2d2459505c7b39267c29db7286b30f4cca20702c",
       "R": "rg5-99f2f1f6af4a366cc0b81dee932e50482b951c56cc24a4bcd4d839ad684af4ea",
       "candidate": {
         "run": 49160413788,
@@ -655,7 +663,9 @@
         "full_validation": "Current exact-A Linux producer passed unmodified full candidate loader, reproducible frontend A/B builds, Git-derived backend/control manifests and clean worktree. Plugin downloaded archive, exact artifact digest and A/J checked, original JSON bytes retained owner-local. Independent Git backend/control manifest equality passed. Windows full POSIX mode validation remains unsupported; no mode/guard/limit bypass."
       },
       "production_changed": false,
-      "lease_created": false
+      "lease_created": false,
+      "intent_git_proof": "Only current exact Linux artifact JSON copied. Git blob SHA2564b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc, source A ancestor, J-to-A intent history empty, A-to-B diff only release/release-intent-v5.json. Official verify_release_intent_git re-derived exact Backend/control manifests and passed; worktree clean, B pushed. Windows full POSIX loader remains unsupported; both exact-B clean-clone Linux gates required.",
+      "before_B_gate": "Fresh unmodified native status inactive; original foreign3-check report exact A/M/R verified read-only and original bytes preserved after closure, shared tracked files clean and fresh origin unchanged J2256. No other owner lease operation."
     },
     "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source.",
     "current_local_integration": "Fresh exact ERP-current source:199passed plus33subtests, zero failures/errors/skips, exit0 in61.68s across original-reader/realMongo/dashboard dated authority/ERP source+mount. Three existing Pydantic warnings. Reader UI/runtime/test blobs exactly equal A2; full new-source frontend CI also runs.",
@@ -674,7 +684,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Wait for the already-running foreign owner original verify to complete and matching lease close; do not rerun, abort or clear. Fresh unmodified native guard must return inactive and origin remain J. Then mechanically copy ONLY current Linux JSON4b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc into intent-only B. All exact-B CI and both clean-clone adapter rehearsals, authorized native normal merge/tree proof, actual shared adapter/prepare/prepublish/newer native success/original full three-probe verify remain required. Then inspect actual authenticated original source bytes and exact order links before any new financial support. No completed supplier replay or superseded candidate reuse.",
+    "next": "Finish all exact-B checks and inspect both executed clean-clone adapter proofs. Fresh origin must still be J; require authorized native normal merge with M tree exactly B, A ancestor and intent-only post-A diff. Fresh inactive native guard before shared source update/rehearsal; ff-only exact M, full actual adapter, prepare/prepublish, single native publication/newer green and original full three-probe verify. No own lease/merge/publication or financial write yet. Then actual original downloads/source parsing and exact mappings before any additional fee support. Never deploy this evidence-only branch or replay supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -729,6 +739,16 @@
     },
     "superseded_pr2397": "Closed unmerged after new Production base. Old A2/branch/candidate retained; no force push/rebase/deletion and no B/own publication. New source-only provenance cherry-picks preserve identical reader runtime/UI/test blobs and all current ERP source. New J intent unchanged in full source history.",
     "windows_provenance_diagnosis": "Initial198passed/1frozen-provenance checksum failure (12subtests). Independently proved all22 provenance/producer canonical Git hashes equal unchanged frozen expected hashes; every working-copy difference is Windows CRLF only. Re-ran all4 integration files using exact canonical Git bytes;199passed+33subtests. All22 original Windows byte strings restored, source clean. No expected hash/provenance/test/product change to accept failure; both initial and final reports plus recovery backup retained owner-local.",
-    "fixture_cleanup": "Only owned isolated Mongo8.0.12 PID36368/loopback27307 checked against exact executable/data path/native listener PID/hello setName before native shutdown. Process and listener confirmed absent; retained data untouched."
+    "fixture_cleanup": "Only owned isolated Mongo8.0.12 PID36368/loopback27307 checked against exact executable/data path/native listener PID/hello setName before native shutdown. Process and listener confirmed absent; retained data untouched.",
+    "B_ci": {
+      "head": "2d2459505c7b39267c29db7286b30f4cca20702c",
+      "state": "running",
+      "readiness_run": 49163635119,
+      "operational_run": 49163635089,
+      "stock_run": 49163635212,
+      "all_applicable_passed": false,
+      "scope_skip": "TikTok Creator Release Candidate workflow was conditionally skipped; inspect source condition and distinguish this from acceptance-test skips.",
+      "native_host_rehearsals": "Both Host20.20.2 and24.19.0 actual clean-clone adapter jobs must execute successfully; source-A skipped rehearsals are not B evidence."
+    }
   }
 }
