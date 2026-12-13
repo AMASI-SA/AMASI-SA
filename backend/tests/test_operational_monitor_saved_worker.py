@@ -171,3 +171,14 @@ def test_signed_salla_inbox_review_is_sixth_partial_monitor_source(monkeypatch):
     assert result["categories"][0]["status"]=="published_partial"
     assert result["categories"][0]["certified_count"] is None
     assert result["financial_posting_performed"] is False
+
+
+def test_cash_receipts_and_drivers_are_new_independent_review_only_candidates(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    result,calls,_=asyncio.run(run(
+        monkeypatch,categories=("cash_receipts","drivers")))
+    assert calls==["cash_receipts","drivers"]
+    assert len(result["categories"])==2
+    assert all(c["status"]=="published_partial" and c["certified_count"] is None
+               for c in result["categories"])
+    assert result["financial_posting_performed"] is False
