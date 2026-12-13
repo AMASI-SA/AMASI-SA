@@ -19,7 +19,6 @@ INTEGRITY_FAILURES = frozenset({
     "operational_audit_archive_invalid",
     "operational_financial_snapshot_invalid",
     "operational_capacity_requires_archive",
-    "operational_refresh_failed",
     "operational_balance_internal_integrity_invalid",
 })
 MAX_PARTIES = 5000
