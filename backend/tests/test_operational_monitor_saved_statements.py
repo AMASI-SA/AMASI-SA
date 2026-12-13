@@ -135,3 +135,13 @@ def test_saved_statement_worker_queries_owner_projection_only(monkeypatch):
     assert db[COLLECTION].calls[0][0]["owner_id"] == "owner"
     assert "statement" not in FIELDS
     assert "original_file_id" not in FIELDS
+
+
+def test_source_counter_can_omit_zero_status_keys_without_false_error():
+    value = stored()
+    value["provider_statement_reconciliation"]["statement_summaries"][SID]["counts"] = {
+        "matched": 1, "blocked": 1}
+    result = scan(state=value)
+    assert result["observed_count"] == 1
+    assert result["findings"][0]["status"] == "needs_review"
+    assert "currency" not in result["findings"][0]
