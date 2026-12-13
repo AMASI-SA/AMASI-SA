@@ -162,6 +162,10 @@ class Provider:
         elif url.path == "/admin/v2/orders/" + ORDER_ID:
             self.header_count += 1
             data = deepcopy(self.header)
+            if self.mode == "header_items":
+                data["items"] = []
+            if self.mode == "deadline":
+                data["pending_payment_ends_at"] = 100 + self.header_count
             if self.mode == "changed_header" and self.header_count == 2:
                 data["currency"] = "USD"
             if self.mode == "wrong_order":
@@ -341,6 +345,7 @@ def test_wrong_auth_or_scope_never_reads_source_or_claims_nonce(change):
         elif change == "key":
             headers["X-Mezan-ERP-Key-Id"] = "wrong"
         response = await send(make_app(db, factory, fernet), body, headers)
+        assert "X-Mezan-Erp-Observation-Stage" not in response.headers
         assert response.status_code == 401 and response.json() == {"detail": "erp_source_unauthorized"}
         assert not provider.requests and not db.reads and not db.writes
     with loopback_provider() as pair:
@@ -404,7 +409,7 @@ def test_real_owner_and_store_binding_are_required_before_provider(change):
         asyncio.run(exercise(*pair))
 
 
-@pytest.mark.parametrize("mode", ["wrong_store", "wrong_order", "changed_header", "changed_items", "partial_items", "redirect"])
+@pytest.mark.parametrize("mode", ["wrong_store", "wrong_order", "header_items", "deadline", "changed_header", "changed_items", "partial_items", "redirect"])
 def test_complete_provider_evidence_is_required_before_signing(mode):
     async def exercise(provider, factory):
         fernet = Fernet(Fernet.generate_key())
@@ -414,6 +419,11 @@ def test_complete_provider_evidence_is_required_before_signing(mode):
         response = await send(make_app(db, factory, fernet), body, headers)
         assert response.status_code == 503 and response.json() == {"detail": "erp_source_unavailable"}
         assert PRIVATE not in response.text and TOKEN not in response.text and '"signature"' not in response.text
+        expected = {"changed_header": "header", "changed_items": "items",
+                    "header_items": "header_items", "deadline": "deadline"}.get(mode)
+        assert response.headers.get("X-Mezan-Erp-Observation-Stage") == expected
+        if expected:
+            assert response.headers["X-Mezan-Erp-Source-Diagnostic"] == "observation_changed"
         if mode == "redirect": assert len(provider.requests) == 1
     with loopback_provider() as pair:
         asyncio.run(exercise(*pair))
