@@ -288,3 +288,55 @@ def test_input_source_and_stored_ledger_not_modified_by_monitor():
     original_values=deepcopy((raw,trans,state))
     classify(raw=raw,native=trans,state=state)
     assert (raw,trans,state)==original_values
+
+
+def test_exact_posted_capture_with_duplicate_manual_collection_requires_review_not_clean_match():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["obligations"]["provider:"+OID]=obligation()
+    state["customer_collections"]=[{
+        "status":"confirmed","order_id":OID,"reference":REF,
+        "destination_type":"provider","destination_id":"tamara",
+    }]
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="alternate_recorded_payment_or_settlement_requires_matching"
+
+
+def test_posted_capture_and_order_page_provider_balance_must_not_be_silently_matched():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["facts"]["provider_order_balance:"+OID]={
+        "order_id":OID,"provider":"tamara","paid":"300.00",
+    }
+    state["engine"]["obligations"]["provider:"+OID]=obligation()
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+
+
+def test_exact_provider_balance_must_match_amount_not_only_exceed_capture():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    state["engine"]["obligations"]["provider:"+OID]=obligation(confirmed="400.00")
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="recorded_capture_or_obligation_identity_conflict"
+
+
+def test_posted_provider_obligation_without_party_type_cannot_be_called_matched():
+    state=saved()
+    state["engine"]["facts"]["capture:"+REF]=fact()
+    record=obligation()
+    record.pop("party_type")
+    state["engine"]["obligations"]["provider:"+OID]=record
+    row=one(classify(state=state))
+    assert row["status"]=="needs_review"
+
+
+def test_definitively_missing_capture_has_explicit_certified_eligibility_but_no_global_count():
+    result=classify()
+    assert result["posting_eligibility_certified"] is False or result["findings"][0]["status"] != "not_posted"
+    # A certified, no-alternative missing one-order proof still cannot certify
+    # complete enumeration of other Salla orders.
+    assert result["source_full_inventory_verified"] is False
+    assert result["count"] is None
