@@ -162,13 +162,13 @@
   "owned_release_lease_active": false,
   "last_checkpoint_utc": "2026-12-13T21:11:50.496911+00:00",
   "active_followup": {
-    "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-    "branch": "codex/operational-statement-original-read-20261213-erp-current",
+    "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
+    "branch": "codex/operational-emkan-source-fees-20261214",
     "source_a": "76df653492b403d4389cea863c1e886f936fb38e",
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
     "draft": false,
-    "state": "ORIGINAL_READER_RELEASE_FULLY_VERIFIED_EMKAN_FEE_SOURCE_FOLLOWUP_ACTIVE",
+    "state": "SOURCE_FINAL_EXACT_A_CI_RUNNING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Original-reader release is fully accepted with native newer green/original3verify and fresh status inactive, actual owner original downloads verified. Never repeat it or supplier recovery. Continue dedicated Emkan source-fee repair PR2403/task STATUS on its source branch; preserve source-precision/native invoice/fee-only/rounding/replay guards, actual data private. New source needs independent tests and new complete governed release before actual commissions. Evidence-only branch must never be deployed.",
+    "next": "Wait for remaining exact-A Operational/Stock CI and inspect all applicable checks. Then preserve exact Linux candidate as intent-only B, all exact-B CI and both host rehearsals, normal native browser merge/tree proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/original full3verify. Only then actual owner-source fee acceptance and financial readback/replay. No replay of completed original-reader/supplier work.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -501,7 +501,12 @@
       "checkpoint": "da31166d6e259d80b48cced40a36396b876fe318",
       "state": "WIP first source slice7tests passed, private exact originals offline accepted; adversarial/source-fingerprint/real-Mongo/UI/broad verification pending. No financial write or new release.",
       "status": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json"
-    }
+    },
+    "repository": "AMASI-SA/AMASI-SA",
+    "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+    "J": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+    "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
+    "new_release_or_financial_write": false
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
@@ -802,5 +807,17 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T22:06:30.514794+00:00"
+  "updated_utc": "2026-12-13T22:50:47.420918+00:00",
+  "emkan_source_fee_repair": {
+    "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
+    "state": "SOURCE_FINAL_EXACT_A_CI_RUNNING",
+    "repository": "AMASI-SA/AMASI-SA",
+    "branch": "codex/operational-emkan-source-fees-20261214",
+    "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+    "J": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+    "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
+    "new_release_or_financial_write": false,
+    "next": "Wait for remaining exact-A Operational/Stock CI and inspect all applicable checks. Then preserve exact Linux candidate as intent-only B, all exact-B CI and both host rehearsals, normal native browser merge/tree proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/original full3verify. Only then actual owner-source fee acceptance and financial readback/replay. No replay of completed original-reader/supplier work."
+  }
 }
