@@ -91,11 +91,17 @@ def prepared_saved_order_inbox(snapshot, events, *, owner_id):
             status = "needs_review"
             label = "تعارض مرجع ترحيل حدث دفع محفوظ؛ راجع القيد الفعلي"
         elif state == "done":
-            # Other existing writer paths may have handled this event; no
-            # proof that it was eligible for an additional journal entry.
-            code = "completed_order_event_without_prospective_receipt"
+            # A successfully processed event without this OPTIONAL prospective
+            # marker often belongs to the normal writer and is not a debt.
+            # Show it only when an explicit, persisted financial hold exists.
+            hold = event.get("operational_prospective_hold")
+            manual = event.get("manual_payment_check")
+            if not ((isinstance(hold, dict) and hold.get("reason"))
+                    or (isinstance(manual, dict) and manual.get("status"))):
+                continue
+            code = "completed_order_event_requires_financial_review"
             status = "needs_review"
-            label = "اكتمل حدث الطلب دون إيصال المسار المستقبلي؛ يلزم مطابقة القيد الحالي"
+            label = "انتهى حدث الدفع وبقيت مراجعة مالية محفوظة دون مطابقة مثبتة"
         else:
             hold = event.get("operational_prospective_hold")
             manual = event.get("manual_payment_check")
