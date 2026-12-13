@@ -198,3 +198,23 @@ def test_cash_and_driver_held_jobs_are_review_only_and_partial():
         assert proof["source_complete"] is False
         assert proof["effects_complete"] is False
         assert rows[0]["status"]=="needs_review"
+
+
+def test_provider_statement_review_candidate_keeps_undocumented_money_unposted():
+    statement = {
+        "category":"settlements","coverage":"partial","count":None,
+        "observed_count":1,"findings":[{
+            "source_id":"a"*64,"reference":"a"*16,
+            "source_type":"saved_provider_statement_tamara",
+            "status":"needs_review","reason_code":"provider_statement_unresolved_rows",
+            "reason_label":"كشف منصة فيه عمليات غير مطابقة",
+        }],
+        "source_reads_performed":True,"financial_posting_performed":False,
+        "provenance":"saved_provider_statement_metadata_not_full_provider_inventory",
+    }
+    proof, rows = candidate_proof(
+        "owner", statement, observed_at="2026-12-13T03:00:00+03:00")
+    assert proof["category"]=="settlements"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert "amount" not in rows[0]
