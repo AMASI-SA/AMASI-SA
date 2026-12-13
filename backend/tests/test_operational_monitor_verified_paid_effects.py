@@ -377,3 +377,21 @@ def test_existing_provider_report_without_corresponding_capture_is_review_not_au
     row=one(classify(state=state))
     assert row["status"]=="needs_review"
     assert row["reason_code"]=="recorded_provider_report_projection_conflict"
+
+
+def test_native_reference_cannot_override_order_payment_reference_when_order_has_no_paid_timestamp():
+    raw=original()
+    raw["payment"].pop("paid_at")
+    raw["payment"]["reference"]="CAPTURE-OTHER"
+    raw["payment_methods"][0]["transaction_reference"]="CAPTURE-OTHER"
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="native_capture_reference_conflicts_with_order_detail"
+
+
+def test_order_detail_and_native_capture_must_have_same_reference_even_when_capture_has_time():
+    raw=original()
+    raw["payment"]["reference"]="CAPTURE-OTHER"
+    raw["payment_methods"][0]["transaction_reference"]="CAPTURE-OTHER"
+    row=one(classify(raw=raw))
+    assert row["status"]=="needs_review"
