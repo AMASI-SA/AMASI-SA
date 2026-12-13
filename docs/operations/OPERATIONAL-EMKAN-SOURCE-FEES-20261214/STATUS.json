@@ -1,0 +1,52 @@
+{
+  "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
+  "state": "WIP_SOURCE_CONTRACT_BEFORE_RED_REGRESSION",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-emkan-source-fees-20261214",
+  "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+  "authorization": "Existing owner request to complete actual uploaded platform fees and full operational recovery, including commit/push/Draft PR/CI and normal native browser merge/publication, persists. No actual payment/refund/bank transfer or invented evidence authorized.",
+  "parent": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
+  "canonical_continuation": "This task STATUS and its forthcoming task PR. Issue1006 is full. Parent evidence-only branch records original-reader release; never deploy evidence-only branch.",
+  "contract": {
+    "outcome": "Accept exact source-backed actual Emkan commissions over independently booked native order principal, using explicit original Invoice Number references and preserved source precision, keeping full principal and later payments separate.",
+    "invariants": [
+      "Only exact explicit merchant invoice reference; never infer a mapping from amount/date/UUID similarity",
+      "Only verified no-refund original source rows in this slice; mixed/refund/ambiguous or missing source remains held",
+      "Source exact precision and every required arithmetic identity must hold; no global cent guard relaxation or missing-value defaults",
+      "Round the actual reported deduction at SAR precision, retain original fee/tax values and an explicit separately disclosed rounding adjustment; never silently alter reported commission",
+      "No actual or estimated new principal, bank cash, refund execution, estimated Emkan pricing, changed original date, employee access expansion or duplicated fees",
+      "Original old statement documents stay immutable; re-read exact preserved original into a new content identity using existing governed source-reuse path if supported",
+      "Fee source/owner/order/provider/currency/receipt/replay/settlement checks stay intact; accepted evidence rechecked when projected"
+    ]
+  },
+  "source_evidence": {
+    "owner_local_download_acceptance_sha256": "4093327fe0af9246c1753b90b2ae76513edef97b471fdfb0b2a055ba29fc0b21",
+    "owner_local_cells_sha256": "8e5fb991dbc14287d1eabe53cac8cb0c81fa231f08adabeac9d3a1982b44662e",
+    "owner_local_native_link_arithmetic_sha256": "5b583a0c6f6bca958e3bc9be528c2856a096fb8c30799fcbea5dac204909fef1",
+    "finding": "Actual original layout includes Invoice Number currently ignored. Exact owner-scoped native order number/provider/currency/date/full amount match; NO REFUND rows have exact raw precision arithmetic, component cent rounding may differ from rounded source deduction. Original cell data and identifiers/values/counts stay private. Secondary get_order paid summary is not canonical payment-card proof; existing independently booked principal remains required."
+  },
+  "verification": {},
+  "original_reader_release": {
+    "A": "76df653492b403d4389cea863c1e886f936fb38e",
+    "B": "2d2459505c7b39267c29db7286b30f4cca20702c",
+    "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+    "R": "rg5-99f2f1f6af4a366cc0b81dee932e50482b951c56cc24a4bcd4d839ad684af4ea",
+    "native_newer_green": "Deployment finished Dec14,12:47AM",
+    "verify_base": ".git/statement-original-2400/verify-20261213T214932Z",
+    "collector_pid": 110284,
+    "verifier_pid": 110286,
+    "state": "Original unmodified full3verify running last observed. Do not repeat/abort/prepare/change shared source while lease active. No financial writes until full proof and inactive status."
+  },
+  "privacy": "Only synthetic fixtures and technical release metadata enter Git/CI. Actual source files/order references/financial values/counts stay owner-local.",
+  "plan": [
+    "Reproduce missing explicit invoice binding and source-precision fee admission using synthetic XLSX and real fee projection checks.",
+    "Implement the smallest strict no-refund source path, transparent rounding and exact fee-only projection, preserving other provider fingerprints and guards.",
+    "Verify missing/malformed/ambiguous/refund/tamper/re-export/later-payment/owner/currency boundaries and actual Mongo source reuse/refresh/replay, then affected UI and broad appropriate CI.",
+    "After source final create new v5 A/candidate/B, exact checks/native normal merge and full browser publication proof before actual source-backed fee acceptance."
+  ],
+  "production_changed": false,
+  "financial_write": false,
+  "lease_created": false,
+  "next": "Add focused failing synthetic intake/projection tests before production code. Recover sole original-reader verifier receipts without repeating it; keep new work local/isolated from shared /app until lease closes.",
+  "updated_utc": "2026-12-13T21:55:41.495519+00:00"
+}
