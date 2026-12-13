@@ -36,7 +36,8 @@ def test_distinct_equal_partial_refunds_of_one_order_remain_separate():
 
 @pytest.mark.parametrize("fault", ["duplicate_id", "over_refund"])
 def test_same_order_rows_with_duplicate_identity_or_excess_require_review(fault):
-    a, b = _pair("refund-event-A", 60), _pair("refund-event-B", 60)
+    amount = 10 if fault == "duplicate_id" else 60
+    a, b = _pair("refund-event-A", amount), _pair("refund-event-B", amount)
     if fault == "duplicate_id":
         b = (b[0], dict(b[1], id="refund-event-A"))
     with pytest.raises(Exception):
