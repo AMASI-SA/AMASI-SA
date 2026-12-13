@@ -146,3 +146,11 @@ def test_existing_owner_scoped_preview_used_only_from_independent_worker(monkeyp
     assert result["source_reads_performed"] is True
     assert result["financial_posting_performed"] is False
     assert result["count"] is None
+
+
+def test_zero_value_missing_component_never_claims_a_missing_money_entry():
+    input_=preview()
+    input_["rows"][0]["differences"][0]["source_amount_sar"]="0.00"
+    result=scan(input_)
+    assert result["findings"][0]["status"] == "needs_review"
+    assert result["count"] is None
