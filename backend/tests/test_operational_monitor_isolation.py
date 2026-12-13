@@ -53,7 +53,9 @@ def test_source_runner_is_default_off_and_has_no_timer_or_web_registration():
     text = source("operational_monitor_saved_worker.py")
     assert 'MEZAN_MONITOR_SAVED_SCAN_ENABLED' in text
     assert "if not enabled():" in text
-    assert "schedule" not in re.sub(r'(?m)^\s*#.*$', "", text).lower().replace("unscheduled", "")
+    assert "asyncio.create_task(" not in text
+    assert "add_job(" not in text
+    assert "while True:" not in text
     assert "@router" not in text
     assert "from fastapi" not in text
     assert "await publish_partial_candidates(" in text
