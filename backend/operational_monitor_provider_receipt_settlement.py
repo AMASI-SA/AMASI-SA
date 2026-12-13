@@ -72,14 +72,22 @@ def _lines(rows, entries, provider, reference, day):
                      and _signed(row["transferred_amount"]) >= 0, "statement_lines_review")
             sales[number] = row["principal_amount"]
             continue
-        _require(kind == "refund" and provider in ("tamara", "tabby") and entry["id"] not in refunds
+        _require(kind == "refund" and provider in ("tamara", "tabby") and row["id"] not in refunds
                  and (full > 0) != (partial > 0) and amount == full + partial
                  and _signed(row["transferred_amount"]) < 0
                  and (provider != "tamara" or identity and identity == entry["tamara_order_id"]),
                  "statement_refund_line_conflict")
-        refunds.add(entry["id"])
+        # The normalized source-row locator is unique within this workbook;
+        # it is NOT a refund event identity. The independent normalizer rejects
+        # indistinguishable source rows using their economic fingerprints.
+        refunds.add(row["id"])
         refund_totals[number] = refund_totals.get(number, Decimal("0")) + amount
-        _require(refund_totals[number] <= _money(entry["actual_gross_amount"]), "statement_refund_line_conflict")
+        if provider == "tamara":
+            # Tamara carries original order gross on each refund row. Tabby
+            # carries zero here and is bounded against the native original sale
+            # in refund_evidence, not against a fabricated statement gross.
+            _require(0 < refund_totals[number] <= _money(entry["actual_gross_amount"]),
+                     "statement_refund_line_conflict")
         amounts["refund_full"] += full
         amounts["refund_partial"] += partial
         amounts["commission_credit"] += min(_signed(row["fee_net"]), 0)
@@ -177,17 +185,26 @@ async def _statement(db, owner, draft, cache):
              "statement_source_conflict")
     entries = await db.settlement_entries.find({"user_id": owner, "file_id": fid},
         max_time_ms=1500).limit(count + 1).to_list(count + 1)
-    # One order can appear twice (capture and refund), in either order.
-    by_event = {(e["order_number"], e["event_type"]): e for e in entries}
-    _require(len(entries) == len(by_event) == len({e["id"] for e in entries}) == count)
+    # Imported rows carry generated per-entry IDs; the provider parser does not.
+    # Match by *every* source field, not merely (order, event type), because an
+    # order may contain several distinct partial refunds in one original file.
+    # Indistinguishable matches are unresolved, never arbitrarily paired.
+    _require(len(entries) == len({e["id"] for e in entries}) == count, "statement_entry_conflict")
     ordered = []
+    used = set()
     for expected in parsed["entries"]:
-        row = by_event[expected["order_number"], expected["event_type"]]
+        candidates = [e for e in entries if e["id"] not in used
+                      and e["order_number"] == expected["order_number"]
+                      and e["event_type"] == expected["event_type"]
+                      and all(e[k] == v for k, v in expected.items())]
+        _require(len(candidates) == 1, "statement_entry_conflict")
+        row = candidates[0]
         _require(row["user_id"] == owner and row["file_id"] == fid and row["matched"] is True
                  and isinstance(row["id"], str) and row["id"].strip()
-                 and not row.get("review_required") and all(row[k] == v for k, v in expected.items()),
-                 "statement_entry_conflict")
+                 and not row.get("review_required"), "statement_entry_conflict")
+        used.add(row["id"])
         ordered.append(row)
+    _require(len(used) == count, "statement_entry_conflict")
     credits = [{k: row.get(k) for k in ("id", "order_number", "event_date", "settlement_date",
                 "source_event_type", "actual_payment_fee", "actual_payment_vat", "settlement_reference")}
                for row in ordered if _signed(row["actual_payment_fee"]) < 0 or _signed(row["actual_payment_vat"]) < 0]
