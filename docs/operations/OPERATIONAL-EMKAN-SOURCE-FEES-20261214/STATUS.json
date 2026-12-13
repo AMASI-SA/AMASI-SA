@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "SOURCE_FINAL_EXACT_A_CI_RUNNING",
+  "state": "FROZEN_A_B_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_RUNNING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
@@ -98,6 +98,134 @@
       "suites": 4,
       "elapsed_seconds": 20.59,
       "report_sha256": "93495a13e34f913bd1a5f59294ed8ab3039523a1dce48c3a34cfa477beba8e16"
+    },
+    "exact_A_CI": {
+      "state": "ALL12_APPLICABLE_WORKFLOWS_PASSED",
+      "runs": [
+        {
+          "id": 49173946268,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 3043,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946268/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946268/logs",
+          "workflow_id": 396364833
+        },
+        {
+          "id": 49173946343,
+          "name": "Snapchat Settings Management V2",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 4889,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946343/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946343/logs",
+          "workflow_id": 344971566
+        },
+        {
+          "id": 49173946288,
+          "name": "Emkan provider statement evidence-only intake",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 159,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946288/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946288/logs",
+          "workflow_id": 432890066
+        },
+        {
+          "id": 49173946273,
+          "name": "Qoyod Payment Freshness",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 5694,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946273/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946273/logs",
+          "workflow_id": 320915169
+        },
+        {
+          "id": 49173946243,
+          "name": "Mobile Order Tracking",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1554,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946243/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946243/logs",
+          "workflow_id": 388861620
+        },
+        {
+          "id": 49173946334,
+          "name": "Mezan Release Readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 6572,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946334/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946334/logs",
+          "workflow_id": 330739464
+        },
+        {
+          "id": 49173946338,
+          "name": "MZ2 Employee Salary and Password",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 979,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946338/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946338/logs",
+          "workflow_id": 375607499
+        },
+        {
+          "id": 49173946272,
+          "name": "Security Gate",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 6160,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946272/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946272/logs",
+          "workflow_id": 335759269
+        },
+        {
+          "id": 49173946266,
+          "name": "G47 Focused Integration",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 3600,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946266/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946266/logs",
+          "workflow_id": 367907600
+        },
+        {
+          "id": 49173946308,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 6160,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946308/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946308/logs",
+          "workflow_id": 335797767
+        },
+        {
+          "id": 49173946274,
+          "name": "Operational Stock Eligibility",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 3400,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946274/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946274/logs",
+          "workflow_id": 380812173
+        },
+        {
+          "id": 49173946365,
+          "name": "Operational Balance Web",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 3129,
+          "jobs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946365/jobs",
+          "logs_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/runs/49173946365/logs",
+          "workflow_id": 375747544
+        }
+      ],
+      "backend": "8921passed+151subtests in820.89s;113durable read cases in50.09s;16shipping+18subtests; no skipped/failed/error acceptance cases.",
+      "frontend": "1918passed/119suites in39.392s",
+      "stock": "7357passed+97subtests in759.31s, no skipped/failed/error acceptance cases."
     }
   },
   "original_reader_release": {
@@ -157,8 +285,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Wait for remaining exact-A Operational/Stock CI and inspect all applicable checks. Then preserve exact Linux candidate as intent-only B, all exact-B CI and both host rehearsals, normal native browser merge/tree proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/original full3verify. Only then actual owner-source fee acceptance and financial readback/replay. No replay of completed original-reader/supplier work.",
-  "updated_utc": "2026-12-13T22:50:21.983468+00:00",
+  "next": "Wait for every applicable exact-B CI result, inspect both full host20.20.2/24.19.0 adapter proof archives and source manifests. Preserve frozen pair; never squash/rebase. Then normal native browser merge with tree/ancestry/intent-only proof, fresh inactive shared guard/full normal adapter/prepare/prepublish/single native publish/newer green/full original3verify. Only after full proof perform actual source-backed fee acceptance and readback. No replay of completed original-reader/supplier work.",
+  "updated_utc": "2026-12-13T22:58:32.791616+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -216,7 +344,17 @@
     "R": "rg5-542ab38064d25b2f6c85aef20395886910a2e5d7063e7d18ff63c7d11ef168f0",
     "frontend_artifact_tree_sha256": "39a22f43f500497f271bc7c89fdef61f1633b18cc1f8966d1ead09978f1aa6ef",
     "build_meta_sha256": "d5d9f445f5d91541f7a5d398e0ccc6d8a73f4d204c9b93fed2f895ecba684be4",
-    "status": "Exact-A official Linux source candidate built twice/frozen/validated successfully. Original downloaded archive digest matches GitHub. Independent canonical Git source/critical hashes and deterministic R checked. Full Windows filesystem validation refused Windows0666 mode; no guard/mode changes. B not yet created.",
-    "independent_proof_sha256": "166aaaa993a48c06359cf67f1eb63a998f417f9bcabd9682a1e4df899a081f01"
+    "status": "Exact original Linux candidate committed as intent-only B; original Git blob matches exact downloaded candidate JSON. No source changes after A. Both full host clean-clone rehearsals are required on B; source-candidate A skips were expected and not claimed as rehearsal acceptance.",
+    "independent_proof_sha256": "166aaaa993a48c06359cf67f1eb63a998f417f9bcabd9682a1e4df899a081f01",
+    "B": "74a7663d95a9a3037937af1a249bfd75c501002c",
+    "intent_only_after_A": true
+  },
+  "B": "74a7663d95a9a3037937af1a249bfd75c501002c",
+  "exact_B_CI": {
+    "readiness": 49175637379,
+    "operational": 49175637367,
+    "stock": 49175637521,
+    "state": "RUNNING",
+    "unrelated_tiktok_candidate_workflow": "Conditional skip observed; inspect branch guard rather than treating it as an acceptance test skip."
   }
 }
