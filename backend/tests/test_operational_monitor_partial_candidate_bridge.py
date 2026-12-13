@@ -155,3 +155,26 @@ def test_unverified_electronic_payment_inbox_stays_partial_never_paid_or_posted(
     assert proof["effects_complete"] is False
     assert rows[0]["status"]=="needs_review"
     assert "amount" not in rows[0]
+
+
+def test_signed_salla_order_hold_never_proves_due_sales_invoice():
+    result = {
+        "category": "orders", "coverage": "partial", "count": None,
+        "observed_count": 1, "findings": [{
+            "source_id": "a"*64, "reference": "order-77",
+            "source_type": "signed_salla_order_inbox",
+            "status": "needs_review",
+            "reason_code": "pending_order_financial_source_hold",
+            "reason_label": "حدث دفع موقّع يحتاج مراجعة",
+        }],
+        "source_reads_performed": True,
+        "financial_posting_performed": False,
+        "provenance": "saved_signed_order_event_inbox_without_complete_paid_inventory",
+    }
+    proof, items = candidate_proof(
+        "owner", result, observed_at="2026-12-13T04:00:00+03:00")
+    assert proof["category"] == "orders"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert items[0]["status"] == "needs_review"
+    assert "amount" not in items[0]
