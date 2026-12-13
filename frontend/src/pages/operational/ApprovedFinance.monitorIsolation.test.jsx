@@ -20,7 +20,7 @@ jest.mock('./simpleBalancesApi', () => ({
   simpleBalanceError: () => 'تعذر تحميل الأرصدة',
 }));
 jest.mock('./operationalMonitoringApi', () => ({
-  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn() },
+  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn() },
 }));
 jest.mock('./balanceFreshnessApi', () => ({
   balanceFreshnessManager: { attach: jest.fn() },
@@ -38,6 +38,10 @@ beforeEach(() => {
   useOptionalAuth.mockReturnValue({ user: { id: 'owner', role: 'owner' }, loading: false });
   finance.bootstrap.mockResolvedValue(owner);
   monitoring.overview.mockResolvedValue({ categories: [], read_only: true });
+  monitoring.nativeSallaGaps.mockResolvedValue({
+    category: 'orders', coverage: 'not_connected', count: null,
+    observed_count: null, items: [],
+  });
   monitoring.section.mockResolvedValue({ category: 'orders', coverage: 'not_connected',
     count: null, items: [], next_offset: null });
   window.scrollTo = jest.fn();
