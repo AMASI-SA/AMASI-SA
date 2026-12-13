@@ -44,10 +44,10 @@
   "production_changed_by_this_task": false,
   "merge_performed": true,
   "lease_created": true,
-  "publish_clicked": false,
+  "publish_clicked": true,
   "employee_grants_changed": false,
   "financial_writes": false,
-  "next_safe_action": "OWN RELEASE LEASE ACTIVE. Do not prepare another lease, clear this lease, update /app or repeat a publish. Run original prepublish from /app immediately before the single authorized Republish action. If a review modal opens, inspect it and repeat only prepublish immediately before its final publish button. Require a newer explicit platform success then original verify (three internal consecutive proofs), inactive status, and only then the authorized narrow bank receipt grant/readback. No business receipt decision or financial write.",
+  "next_safe_action": "ONE publication is in progress under this owned V5 lease. Do not republish or prepare again. Monitor the same platform attempt for newer explicit success. Only after success run original production_release_guard.py verify --url https://mezansalla.com, require three internal exact identity/artifact/critical-hash proofs and inactive status. Then apply/read back only the authorized receiving-bank receipt scope. On failure preserve logs and inspect; never clear a foreign lease. No financial write/receipt decision.",
   "isolated_actual_host_rehearsal": {
     "deployment": "cb68587494699df4b59b111398aada56ef690172",
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
@@ -116,9 +116,24 @@
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
     "deployment": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "release_id": "rg5-3e96ed6bbc14255813159c19a61c47d4ac58f4c9c6f5136c844225d727268a60",
-    "prepared_at_utc": "2026-12-13T23:15:23.285734+00:00",
+    "prepared_at_utc": "2026-12-14T02:15:23.285734+03:00",
     "prepare_exit": 0,
     "lease_active": true,
     "receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepare.json"
+  },
+  "publication": {
+    "attempted_at_utc": "2026-12-13T23:17:48.276Z",
+    "publish_clicks": 1,
+    "final_button": "Publish changes",
+    "prepublish_exit": 0,
+    "prepublish_receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepublish-before-publish-changes.json",
+    "observed_platform_state": "Deployment Started; Publishing; Packaging your latest changes",
+    "platform_started_time_riyadh": "2026-12-14T02:17:00+03:00",
+    "time_precision": "minute displayed by platform",
+    "previous_publish_hash": "e3e1fcc",
+    "previous_publish_time_riyadh": "2026-12-14T01:22:00+03:00",
+    "new_explicit_success_observed": false,
+    "official_verify_started": false,
+    "live_identity_verified": false
   }
 }
