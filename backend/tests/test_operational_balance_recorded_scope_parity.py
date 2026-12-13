@@ -4,7 +4,9 @@ from copy import deepcopy
 from operational_balance_service import report
 from operational_financial_position import build_financial_position
 from operational_recorded_scope_projection import recorded_scope_projection
-from test_operational_balance_financial_position import state_for, opening
+from test_operational_balance_financial_position import (
+    state_for, opening, provider_state, delivery_state,
+)
 
 
 def sample():
@@ -60,4 +62,44 @@ def test_recorded_sidecar_does_not_change_existing_source_coverage_or_post_money
     assert official["currencies"]["SAR"]["completeness"]["actual"] is False
     assert recorded["recorded_scope_complete"] is True
     assert recorded["source_discovery_complete"] is None
+    assert state==before
+
+
+def test_recorded_scope_matches_saved_provider_settlement_and_fee_once():
+    state=provider_state()
+    state["movements"]=[{
+        "id":"settlement-one", "kind":"settlement", "direction":"incoming",
+        "party_type":"provider", "party_id":"provider-one", "currency":"SAR",
+        "bank_kind":"bank", "bank_id":"bank", "amount":"35.00",
+        "actual_fee_amount":"5.00",
+        "allocations":[{"obligation_id":"provider:order-one","amount":"40.00"}],
+    }]
+    before=deepcopy(state)
+    official=build_financial_position(state)
+    saved=report(state,provider_balances_sar=True,ad_balances_sar=True,
+                 provider_balances_net=True)
+    recorded=recorded_scope_projection(saved)
+    a=official["currencies"]["SAR"]
+    r=recorded["currencies"]["SAR"]
+    assert r["recorded_cash"]==a["metrics"]["liquidity"]=="1035.00"
+    assert r["recorded_receivable"]==a["debt_totals"]["receivable"]
+    assert r["recorded_payable"]==a["debt_totals"]["payable"]
+    assert r["recorded_monetary_position"]==a["metrics"]["monetary_position"]=="1089.00"
+    assert recorded["monitoring_reads"]==0
+    assert state==before
+
+
+def test_recorded_scope_matches_confirmed_driver_cod_and_fee_without_doubling_cash():
+    state,_=delivery_state()
+    before=deepcopy(state)
+    official=build_financial_position(state)
+    saved=report(state,provider_balances_sar=True,ad_balances_sar=True,
+                 provider_balances_net=True)
+    recorded=recorded_scope_projection(saved)
+    a=official["currencies"]["SAR"]
+    r=recorded["currencies"]["SAR"]
+    assert r["recorded_cash"]==a["metrics"]["liquidity"]=="1000.00"
+    assert r["recorded_receivable"]==a["debt_totals"]["receivable"]
+    assert r["recorded_payable"]==a["debt_totals"]["payable"]
+    assert r["recorded_monetary_position"]==a["metrics"]["monetary_position"]
     assert state==before
