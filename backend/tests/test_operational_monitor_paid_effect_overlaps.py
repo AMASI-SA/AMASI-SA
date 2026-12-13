@@ -126,3 +126,23 @@ def test_malformed_saved_financial_rows_cannot_be_used_as_empty_coverage():
     row=financial()
     row["engine"]["facts"][7]={"order_id":"foreign"}
     assert check(row)==(True,"explicit_provider_alternative_inventory_unverified")
+
+
+@pytest.mark.parametrize("reference_field", ["reference", "transaction_reference"])
+@pytest.mark.parametrize("party_type", ["bank", "cash"])
+def test_unlinked_cash_or_bank_receipt_with_same_native_capture_reference_vetoes_clean_match(reference_field, party_type):
+    row = financial()
+    row["movements"] = [{
+        "party_type": party_type, "order_id": "unlinked",
+        reference_field: REF, "amount": "300.00",
+    }]
+    assert check(row) == (True, "bank_or_cash_order_receipt_overlap")
+
+
+def test_unrelated_bank_reference_does_not_veto_clean_capture():
+    row = financial()
+    row["movements"] = [{
+        "party_type": "bank", "order_id": "another-order",
+        "reference": "ANOTHER-CAPTURE", "amount": "300.00",
+    }]
+    assert check(row) == (False, None)
