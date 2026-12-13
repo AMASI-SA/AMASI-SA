@@ -23,11 +23,13 @@ Date: 2026-12-13. **Draft-only; no release or background task installed.**
 | Saved Salla refunds and existing Mezan refund cases | Yes, partial; documented missing bank/gateway only | No | Existing accountant refund workflow; no new debit |
 | Store-driver POS and bank-transfer receipts | Yes, partial; awaiting approval or missing evidence | No | Existing driver-accountant approval flow |
 | Saved supplier invoice receiving comparison | Yes, partial; exact receipt-component missing/conflicting | No | Existing approved receiving/posting flow |
-| Other 22 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+| Existing saved shipping source exceptions | Yes, partial; known fee/shipment issues need review; silent missing postings still require full source matching | No | Existing shipping posting and review flows |
+| Other 21 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
 
 ## Source worker gate
 The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
 - It reads one category at a time so it cannot saturate the financial database with parallel scans.
+- The initial saved-only worker understands four categories: `refund_sources`, `driver_receipts`, `suppliers` and `shipping`; all remain partial evidence, not live complete inventory.
 - It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
 - It preserves a newer generation and retains prior verified results on source failure.
 - It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
