@@ -180,6 +180,25 @@ def attach_provider_statement_routes(router, db, current_user, scope, guarded):
             return result
         return await run_visible_report_read(request, read_page)
 
+    @router.get('/provider-statements/{statement_id}/original')
+    async def statement_original(request: Request,
+                                 statement_id: str = Path(pattern=r'^[a-f0-9]{64}$'),
+                                 expected_file_hash: str = Query(pattern=r'^[a-f0-9]{64}$'),
+                                 expected_session_scope: str = Query(pattern=r'^[a-f0-9]{64}$'),
+                                 user=Depends(current_user)):
+        from operational_statement_original import original_for_statement
+
+        async def read_original():
+            actor, owner, _ = await scope(db, user, 'provider_statements')
+            result = await original_for_statement(db, owner, actor['id'], statement_id,
+                                                  expected_file_hash, expected_session_scope)
+            fresh, fresh_owner, _ = await scope(db, user, 'provider_statements')
+            if (fresh['id'], fresh_owner) != (actor['id'], owner) or fresh['id'] != fresh_owner:
+                fail('operational_actor_scope_changed', 'تغير الحساب؛ أعد فتح سجل الكشوف', 403)
+            return result
+
+        return await run_visible_report_read(request, read_original)
+
     @router.post('/provider-statements/{statement_id}/confirm')
     async def statement_confirm(statement_id: str, payload: StatementConfirmation, user=Depends(guarded('provider_statements'))):
         actor, owner, _ = await scope(db, user, 'provider_statements')
