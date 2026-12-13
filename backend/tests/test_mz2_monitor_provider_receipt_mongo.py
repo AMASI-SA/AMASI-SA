@@ -245,8 +245,8 @@ def test_native_receipt_normalized_reference_collision_review_only(monkeypatch, 
         await db.mz2_bank_receipts.insert_one(duplicate)
         result = await read(db, receipt_id=receipt["id"])
         assert result["financial_posting_performed"] is False
-        if not needs_review:
-            assert result["amount"] == receipt["amount"]
+        assert result["amount"] == receipt["amount"] and result["provider"] == receipt["provider"]
+        assert result["currency"] == "SAR"
         if needs_review:
             assert result["status"] == "needs_review" and result["receipt_recorded"] is True, result
             assert result["reason_code"] == "receipt_duplicate" and result["journal_verified"] is None
