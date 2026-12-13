@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "LIVE_RECALCULATION_PRESERVATION_SUPPORTED_STATEMENT_ACCEPTANCE_VERIFIED_RESIDUAL_AUDIT_ACTIVE",
+  "state": "SUPPORTED_RECOVERY_VERIFIED_NATIVE_RESIDUAL_CAUSES_ENUMERATED_SUPPLIER_PAYMENT_PREVIEW_ACTIVE",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-handoff-20261213",
   "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Complete fresh native residual issue enumeration, inspect each unsupported original statement format, and re-read exact pending bank receipt matches. Verify current courier and other family evidence as needed. All remaining recovery must preserve native payment-card authority, actual incoming bank evidence, refund execution, source dates and opening guards. Check the current release owner's official completion before any further manual financial mutation. Persist owner-private evidence, then update this evidence-only STATUS and the canonical PR2361 continuation; never redeploy the completed frozen release.",
+  "next": "Read the already-running native supplier purchase/payment reconciliation preview; do not repeat or approve an unknown result. Resolve only exact source-backed admitted cases after the current release owner's official gates. Preserve all receipt/refund/identity/repayment/opening/date blockers, and finish the owner-private handoff with exact required evidence. Unsupported Emkan needs original bytes and unambiguous native provider UUID links before safe support can be designed. Do not claim all history or all platforms complete, repeat the completed deployment, touch another lease, or use the unmatched development database.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -121,10 +121,19 @@
       "mezan-courier-bank-matching-audit-2026-12-13.json",
       "mezan-recovery-proof-2026-12-12-r17789.json",
       "mezan-movement-after-recovery-r17789-2026-12-13.json",
-      "mezan-post-statement-acceptance-r17789-2026-12-13.json"
+      "mezan-post-statement-acceptance-r17789-2026-12-13.json",
+      "mezan-recovery-proof-2026-12-12-r17790.json",
+      "mezan-residual-source-audit-2026-12-13.json",
+      "mezan-supplier-source-review-2026-12-13.json"
     ],
     "owner_financial_data_published": false,
-    "independent_preservation": "Independently re-read every page of the complete projected physical movement registry under one revision fence and compared every entire record to the pre-recovery baseline: no missing or changed records. This is physical movement preservation, not a claim that the entire virtual aggregate was hydrated."
+    "independent_preservation": "Independently re-read every page of the complete projected physical movement registry under one revision fence and compared every entire record to the pre-recovery baseline: no missing or changed records. This is physical movement preservation, not a claim that the entire virtual aggregate was hydrated.",
+    "current_recalculation": "A further existing automatic calculation committed after the accepted recovery. Downloaded its complete original native report. It adds source-confirmed courier fee obligations at observation date, with unproven original dates explicitly retained; prior movements/openings/requests remain preserved by identical native digests. No extra payment-platform original-dated additions in that later comparison. Detailed private evidence remains owner-local.",
+    "residual_enumeration": "Read every page of the fresh Salla native unique-order issue list and checked complete distinct-order coverage. No remaining reason is the repaired statement/order-currency mismatch. Remaining reasons include refund execution, source authority, canonical provider/order identities, overlap/changed proofs, original principal above current order value, actual fee completeness and opening/settlement coverage. These are not all unposted customer principal.",
+    "bank_receipts": "Freshly read the native actual bank matching for every pending bank-transfer courier receipt. No incoming imported bank transaction is available for any; approvals are disabled. A separate native collection/delivery evidence alert also exists on one case. No receipt was approved/rejected and no bank cash was fabricated.",
+    "emkan": "Read every currently uploaded original Emkan matching preview, including all rows. The operational intake explicitly preserves this format as unsupported/review-only; generic UI 'other transfer' wording is not proof of its true original business event. Code inspection identifies native provider UUID mapping and mixed sale/refund/precision semantics. No Emkan posting was claimed or forced. Original source bytes plus exact owner-bound payment-transaction links must be inspected before implementing safe additional support.",
+    "supplier_native_diagnostic": "Ran the complete native approved receiving-invoice comparison and individually read every flagged historical correction preview. Concrete missing piece/order/receiving linkage, prior repayment allocation and opening coverage guards prevent admission. A separate saved supplier currency mismatch is explicitly identified, but its correction is also blocked by prior repayment coverage. No unpaid/opening assertion or correction was invented. Separate purchase/payment reconciliation is a read-only preview still in progress.",
+    "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -133,14 +142,14 @@
     "erp_merge": "b2e8017373fb5bda2ebd456ff22abbdb060ffb13",
     "erp_release_id": "rg5-24330cb9c3c8bca2acf3adf6c166d214cb1d6041195900a8374e8d17f3b76bec",
     "erp_gate_evidence": "New native deployment success and exact live release identity observed. Independently read the release owner's actual official verify command sequence and completion report: all three checks passed and its lease closed, before the native owner source approvals.",
-    "latest_observed_pr": 2369,
-    "latest_observed_source": "de66749a92f9684ea82a25eb139874de3e4cde62",
+    "latest_observed_pr": 2371,
+    "latest_observed_source": "7846bbcf012c92098c7fa3b4dba5e08baec6a0c2",
     "latest_observed_merge": "886d6801a46d50acf30ac20c5545a5079548b2b2",
-    "latest_observed_release_id": "rg5-953ea4a7566b2f04db0e1c58e2a104464eac35e8a4d7939eb1220e986af875fa",
-    "latest_gate_state": "The current release owner's active continuation explicitly states that the product diagnostic release still holds its lease while full official verification runs. This task continues read-only residual acceptance. No further manual financial write until that owner completes the current release gates; never clear its lease.",
+    "latest_observed_release_id": "rg5-d2fbfe897a34f0277fd08fc43742390a931cfd986e06247e699f4e6f30387bf8",
+    "latest_gate_state": "A still newer separate product/attachment runtime is now visible in the authenticated manifest. This task has not verified that owner's full official completion proof; continue read-only. No manual financial approval/correction until its current official gates are proved. Our original release remains completed and immutable.",
     "scope": "Later diffs preserve this task's financial/MCP fixes; their ERP/product changes are not owned or republished by this handoff."
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-12T23:46:48.397Z"
+  "last_checkpoint_utc": "2026-12-13T00:08:12.697Z"
 }
