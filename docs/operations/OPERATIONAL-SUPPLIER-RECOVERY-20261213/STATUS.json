@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue exact current-A3bfc1dc932b6160bff174c6c320cc1b26af96998 CI on Draft PR2397. Await all applicable current workflows and foreign PR2394 lease closure. Fresh native status must be inactive before rehearsal or /app change; never abort/verify foreign lease. Then copy NEW JSONd85b51... as intent-only B and require exact-B CI/two clean-clone rehearsals/native normal merge/all v5 gates. Superseded A1 candidate8a3b.../old PR2395 must not be used. Actual unsupported original files remain unread, no Emkan fee support/posting claimed. Keep supplier recovery accepted, do not repeat.",
-  "updated_utc": "2026-12-13T23:18:22.221505+00:00",
+  "updated_utc": "2026-12-13T23:37:12.609806+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -925,12 +925,12 @@
   },
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-    "state": "COURIER_CURRENT_CANDIDATE_VERIFIED_LOCAL_DEPENDENCY_FIXED_COMBINED_RECHECK_NEXT",
+    "state": "FINAL_SOURCE_LOCAL270_GREEN_EXACT_SOURCE_CI_PENDING",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "A": "87dd2a7b244a5aad4e6e5345f7a80a8b1968690e",
+    "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
     "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
-    "next": "Run fresh exact-Git-byte ERP source+mount checks, restore all22 original Windows inputs exactly, then repeat the entire265-case combined current-source test selection after installing CI-pinned missing local dependency. Then verify remaining exact-current-A CI and fresh origin. Source needs new exact candidate intent-only B; never reuse old pair. No actual financial write until normal native browser merge/shared full adapter/own prepare/prepublish/newer native success/full original3verify.",
+    "next": "Wait for every applicable exact-source CI result (Operational49179023985/Stock49179024016/G4749179023960 pending last observed), inspect exact jobs and evidence. Fresh origin must still equal J before committing the exact original current candidate as intent-only B; never use superseded candidates. Then all exact-B checks and both full host rehearsals, normal native browser merge/tree proof, fresh inactive shared guard/full normal adapter/own prepare/prepublish/single native publish/newer green/full original3verify. Only then actual source-backed fee acceptance/readback. No replay of completed original-reader/supplier work.",
     "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
     "new_release_or_financial_write": false
   }
