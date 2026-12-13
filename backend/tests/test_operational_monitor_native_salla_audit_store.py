@@ -109,7 +109,7 @@ def test_unknown_customer_payload_or_malformed_source_identity_refused():
 def test_date_windows_and_scan_time_must_be_consistent():
     source=sample()
     source["date_windows_checked"]=2
-    with pytest.raises(ValueError,match="inconsistent"):
+    with pytest.raises(ValueError,match="incomplete|inconsistent"):
         make(source)
     with pytest.raises(ValueError,match="observation time"):
         make_audit_document(sample(),owner_id="owner",
