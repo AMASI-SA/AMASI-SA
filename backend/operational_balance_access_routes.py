@@ -41,6 +41,15 @@ class AccessUpdate(BaseModel):
     enabled: StrictBool
     operations: list[str] = Field(max_length=len(OPERATION_LABELS))
     resources: list[ResourceGrant] = Field(max_length=10000)
+    receipt_review_banks: list[str] = Field(default_factory=list, max_length=10000)
+
+    @field_validator("receipt_review_banks")
+    @classmethod
+    def valid_receipt_banks(cls, value):
+        if len(set(value)) != len(value) or any(not identity or identity != identity.strip()
+                                               or len(identity) > 200 for identity in value):
+            raise ValueError("operational_receipt_review_banks_invalid")
+        return value
 
     @field_validator("operations")
     @classmethod
@@ -151,9 +160,18 @@ def install_access_routes(router, db, current_user, scope):
             available = {row["id"] for row in await _resource_rows(db, owner, kind)}
             if not selected.issubset(available):
                 fail("operational_access_resource_invalid", "اختر حسابًا أو جهة موجودة ضمن حساب المالك", 422)
+        # An older editor must preserve this independent receipt-only grant.
+        previous_policy = target.get(POLICY_FIELD)
+        receipt_banks = (payload.receipt_review_banks if "receipt_review_banks" in payload.model_fields_set
+                         else normalized_policy(previous_policy, owner=owner)["receipt_review_banks"])
+        if "receipt_review_banks" in payload.model_fields_set and receipt_banks:
+            available = {row["id"] for row in await _resource_rows(db, owner, "bank")}
+            if not set(receipt_banks).issubset(available):
+                fail("operational_access_resource_invalid", "اختر بنكًا موجودًا ضمن حساب المالك", 422)
         actor, _ = await owner_scope(user, owner)
         stored = {"version": current_version + 1, "owner_id": owner, "enabled": payload.enabled,
                   "operations": sorted(payload.operations),
+                  "receipt_review_banks": sorted(receipt_banks),
                   "resources": sorted((row.model_dump() for row in payload.resources), key=lambda row: (row["kind"], row["id"])),
                   "updated_at": now(), "updated_by": actor["id"]}
         # This independent editor must not erase the explicitly scoped shared

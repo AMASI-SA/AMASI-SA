@@ -29,15 +29,18 @@ async def review_access(db, principal, *, expected_owner=None, assignment_id=Non
         if not review or policy.resource('store_driver', review.get('driver_id'))['movements'] != 'all':
             fail('operational_review_not_found', 'الإيصال غير متاح ضمن صلاحياتك', 404)
         bank = review.get('bank_account_id')
-        if bank and not policy.can_reference('bank', bank):
+        if bank and not (policy.can_reference('bank', bank) or policy.can_review_bank_receipts(bank)):
             fail('operational_review_not_found', 'الإيصال غير متاح ضمن صلاحياتك', 404)
         if destination:
             kind = 'bank' if review.get('payment_method') == 'bank_transfer' else 'pos_receivable'
-            policy.require_use(kind, destination)
+            if not (kind == 'bank' and destination == bank and policy.can_review_bank_receipts(bank)):
+                policy.require_use(kind, destination)
     return actor, owner, policy, review
 
 
 def require_bank_movements(policy, bank):
+    if policy.can_review_bank_receipts(bank):
+        return
     policy.require_use('bank', bank)
     if policy.resource('bank', bank)['movements'] != 'all':
         fail('operational_review_bank_movements_forbidden', 'يلزم السماح بمشاهدة حركات البنك لمطابقة الإيصال', 403)
@@ -56,7 +59,9 @@ def queue_query(owner, policy, *, status, driver_id=None, method=None, bank_id=N
     query = {'user_id': owner, 'status': status}
     if not policy.owner_override:
         drivers = [r['id'] for r in policy.resources if r['kind'] == 'store_driver' and r['movements'] == 'all']
-        banks = [r['id'] for r in policy.resources if r['kind'] == 'bank' and policy.can_reference('bank', r['id'])]
+        banks = list({r['id'] for r in policy.resources
+                      if r['kind'] == 'bank' and policy.can_reference('bank', r['id'])}
+                     | {bank for bank in policy.receipt_review_banks if policy.can_review_bank_receipts(bank)})
         query['driver_id'] = {'$in': drivers}
         query['$or'] = [{'bank_account_id': {'$in': banks}}, {'bank_account_id': None}, {'bank_account_id': ''}]
         if driver_id and driver_id not in drivers:
@@ -149,8 +154,9 @@ def install_workspace_review_routes(router, db, current_user, scope):
                                          if latest.resource('pos_receivable', item['id'])['use']]
             result['banks'] = [{'id': item['id'], 'name': item.get('name') or item['id']} for item in banks
                                if item['id'] == result.get('bank_account_id')
-                               and latest.resource('bank', item['id'])['use']
-                               and latest.resource('bank', item['id'])['movements'] == 'all']
+                               and (latest.can_review_bank_receipts(item['id'])
+                                    or latest.resource('bank', item['id'])['use']
+                                    and latest.resource('bank', item['id'])['movements'] == 'all')]
             result['can_select_bank_movement'] = bool(result['banks'])
             return result
         return await run_visible_report_read(request, read)

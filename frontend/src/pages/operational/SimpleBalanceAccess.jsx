@@ -90,6 +90,7 @@ function AccessEditor({ user, catalog, identity }) {
         expected_version: draft.version,
         enabled: draft.enabled === true,
         operations: [...draft.operations],
+        ...(Array.isArray(draft.receipt_review_banks) ? { receipt_review_banks: [...draft.receipt_review_banks] } : {}),
         resources: draft.resources.filter(row => row.use || row.balance || row.report || row.print || row.movements !== 'none')
           .map(({ kind: resourceKind, id, use, movements, balance, report, print }) => ({ kind: resourceKind, id, use: use === true, movements, balance: balance === true, report: report === true, print: print === true })),
       };
@@ -150,6 +151,10 @@ function AccessEditor({ user, catalog, identity }) {
       })}</tbody></table></div>{!matching.length && <p className="sb-empty">لا توجد حسابات مطابقة للبحث.</p>}
     </section>
     <section><h3>العمليات المسموحة</h3><p>تُنفذ هذه العمليات على الحسابات المختارة أعلاه فقط. اختيار الحساب وحده لا يمنح صلاحية الدفع منه.</p><div className="sb-operation-groups">{groups.map(group => <fieldset key={group} disabled={busy}><legend>{operationLabels[group] || group}</legend>{catalog.operations.filter(operation => operation.key.startsWith(`${group}.`)).map(operation => <label key={operation.key} className="sb-check"><input type="checkbox" checked={draft.operations.includes(operation.key)} onChange={event => updateOperation(operation.key, event.target.checked)} /><span>{operation.label}</span></label>)}</fieldset>)}</div></section>
+    <section aria-label="اعتماد إيصالات الموصلين فقط"><h3>حسابات اعتماد إيصالات الموصلين فقط</h3>
+      <p>يسمح بمراجعة الإيصال ومطابقته بحركة الإيداع واعتماده على البنوك المختارة. يتطلب صلاحية مراجعة إيصالات الموصلين. لا يمنح استخدام البنك للدفع أو التحويل، ولا كشف حركاته العام أو رصيده.</p>
+      {catalog.resources.filter(resource => resource.kind === 'bank').map(bank => <label key={bank.id} className="sb-check"><input type="checkbox" disabled={busy} aria-label={`اعتماد إيصالات الموصلين على ${bank.name}`} checked={(draft.receipt_review_banks || []).includes(bank.id)} onChange={event => change({ receipt_review_banks: event.target.checked ? [...new Set([...(draft.receipt_review_banks || []), bank.id])] : (draft.receipt_review_banks || []).filter(id => id !== bank.id) })}/><span>{bank.name}</span></label>)}
+    </section>
     <div className="sb-actions"><button type="submit" className="sb-primary" disabled={busy || !dirty || conflict}>{busy ? 'جارٍ حفظ الصلاحيات…' : 'حفظ صلاحيات الموظف'}</button><button type="button" className="sb-secondary" disabled={busy} onClick={read.reload}>{conflict ? 'تحميل آخر نسخة من الصلاحيات' : 'إعادة قراءة النسخة المحفوظة'}</button></div>
   </form>;
 }

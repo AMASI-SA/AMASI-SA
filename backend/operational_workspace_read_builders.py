@@ -160,6 +160,7 @@ def permission_fingerprint(actor, policy):
         "web_page_access": actor.get("web_page_access"), "enabled": policy.enabled,
         "owner_override": policy.owner_override, "version": policy.version,
         "operations": sorted(policy.operations),
+        "receipt_review_banks": sorted(policy.receipt_review_banks),
         "resources": sorted(policy.resources, key=lambda r: (r["kind"], r["id"]))})
 
 
@@ -451,7 +452,8 @@ def _option_eligible(resource, policy, filters, selected):
         return access["movements"] != "none"
     if mode == "courier.review":
         return (policy.can_operation("courier.review") and ((kind == "store_driver" and access["movements"] == "all")
-                or kind == "bank" and policy.can_reference(kind, resource["id"])))
+                or kind == "bank" and (policy.can_reference(kind, resource["id"])
+                                      or policy.can_review_bank_receipts(resource["id"]))))
     if not access["use"]:
         return False
     if role == "source":
@@ -508,7 +510,8 @@ async def _options(db, owner, policy, state, filters):
     if mode in OPERATION_LABELS:
         policy.require_operation(mode)
     resources, _ = await resource_catalog(db, owner, policy, state, selected_kinds=set(kinds),
-        selected_kind=kinds[0] if len(kinds) == 1 else None, ad_bank_fx=True, directory_only=role != "source")
+        selected_kind=kinds[0] if len(kinds) == 1 else None, ad_bank_fx=True,
+        directory_only=mode == "courier.review" or role != "source", receipt_review_only=mode == "courier.review")
     term = directory_search(filters.get("q"))
     rows = [r for r in resources if _option_eligible(r, policy, filters, selected)
             and (not term or term in directory_search(r["name"]))]
