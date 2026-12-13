@@ -11,6 +11,7 @@ from operational_monitor_native_salla_gaps import (
     FLAG, LOCAL_FIELDS, PAGE_SIZE, MAX_SOURCE_ROWS,
     validated_list_page, classify_native_salla_gaps, compare_native_order_batch,
     collect_authenticated_native_salla_order_gaps,
+    collect_native_salla_day_windows,
 )
 
 OWNER = "owner"
@@ -374,3 +375,92 @@ def test_native_scans_require_explicit_bounded_date_window_after_opening(monkeyp
     with pytest.raises(ValueError,match="outside live scope"):
         run_scan(monkeypatch,{1:payload([order()])},
                  from_date="2026-12-13",to_date="2026-12-12")
+
+
+def test_daily_salla_scan_sequentially_combines_three_windows_without_claiming_full_ledger(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    import operational_monitor_native_salla_gaps as module
+    days=[]
+    async def fake(db,*,owner_id,bound_owner_id,authorize_owner,opening_at,
+                   from_date,to_date):
+        assert owner_id==bound_owner_id==OWNER
+        assert from_date==to_date
+        days.append(from_date)
+        return {
+            "enabled":True,"category":"orders","coverage":"partial",
+            "count":None,"observed_count":1,
+            "findings":[{
+                "source_id":"salla-source:"+from_date,
+                "reference":from_date,
+                "source_type":"native_salla_order_list","status":"needs_review",
+                "reason_code":"salla_order_absent_from_mezan_source",
+                "reason_label":"طلب سلة غير موجود بميزان",
+            }],
+            "source_full_inventory_verified":False,
+            "window_list_pages_complete":True,"page_last":1,
+            "financial_posting_performed":False,
+        }
+    monkeypatch.setattr(module,"collect_authenticated_native_salla_order_gaps",fake)
+    value=asyncio.run(collect_native_salla_day_windows(
+        None,owner_id=OWNER,bound_owner_id=OWNER,authorize_owner=lambda: OWNER,
+        opening_at=START,from_date="2026-12-11",to_date="2026-12-13"))
+    assert days==["2026-12-11","2026-12-12","2026-12-13"]
+    assert value["date_windows_checked"]==3
+    assert value["pages_checked"]==3
+    assert value["observed_count"]==3
+    assert value["count"] is None
+    assert value["financial_effects_checked"] is False
+    assert value["source_full_inventory_verified"] is False
+    assert value["financial_posting_performed"] is False
+
+
+def test_overflow_day_never_overwrites_any_monitor_projection(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    import operational_monitor_native_salla_gaps as module
+    async def insufficient(db,**kwargs):
+        return {"enabled":True,"category":"orders","coverage":"partial",
+                "count":None,"findings":[],"window_list_pages_complete":False,
+                "source_full_inventory_verified":False,
+                "financial_posting_performed":False}
+    monkeypatch.setattr(module,"collect_authenticated_native_salla_order_gaps",insufficient)
+    with pytest.raises(ValueError,match="do not publish"):
+        asyncio.run(collect_native_salla_day_windows(
+            None,owner_id=OWNER,bound_owner_id=OWNER,
+            authorize_owner=lambda: OWNER,opening_at=START,
+            from_date="2026-12-13",to_date="2026-12-13"))
+
+
+def test_repeat_source_id_across_days_is_an_error_not_a_new_missing_order(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    import operational_monitor_native_salla_gaps as module
+    async def reused(db,**kwargs):
+        return {"enabled":True,"category":"orders","coverage":"partial",
+                "count":None,"findings":[{"source_id":"repeated","status":"needs_review"}],
+                "window_list_pages_complete":True,"page_last":1,
+                "source_full_inventory_verified":False,
+                "financial_posting_performed":False}
+    monkeypatch.setattr(module,"collect_authenticated_native_salla_order_gaps",reused)
+    with pytest.raises(ValueError,match="repeated"):
+        asyncio.run(collect_native_salla_day_windows(
+            None,owner_id=OWNER,bound_owner_id=OWNER,
+            authorize_owner=lambda: OWNER,opening_at=START,
+            from_date="2026-12-12",to_date="2026-12-13"))
+
+
+def test_too_long_day_windows_rejected_before_native_network(monkeypatch):
+    monkeypatch.setenv(FLAG,"1")
+    with pytest.raises(ValueError,match="limit"):
+        asyncio.run(collect_native_salla_day_windows(
+            None,owner_id=OWNER,bound_owner_id=OWNER,
+            authorize_owner=lambda: OWNER,opening_at=START,
+            from_date="2026-12-01",to_date="2026-12-08"))
+
+
+def test_daily_salla_audit_disabled_never_uses_salla_or_mezan(monkeypatch):
+    monkeypatch.delenv(FLAG,raising=False)
+    result=asyncio.run(collect_native_salla_day_windows(
+        None,owner_id=OWNER,bound_owner_id=OWNER,
+        authorize_owner=lambda: OWNER,opening_at=START,
+        from_date="2026-12-12",to_date="2026-12-13"))
+    assert result["enabled"] is False
+    assert result["source_reads_performed"] is False
