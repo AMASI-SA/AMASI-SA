@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 from fastapi import Depends, Response
+from fastapi.responses import JSONResponse
 from starlette.requests import Request
 
 FLAG = "MEZAN_RECORDED_SCOPE_PREVIEW_ENABLED"
@@ -59,8 +60,12 @@ def attach_recorded_scope_preview(router, db, current_user, scope):
                                      user=Depends(current_user)):
         response.headers["Cache-Control"] = "no-store"
         if os.environ.get(FLAG) != "1":
-            fail("recorded_scope_preview_disabled",
-                 "معاينة الأرصدة المسجلة غير مفعّلة", 404)
+            # FastAPI creates a *new* error response when raising an
+            # HTTPException; the injected Response headers would be lost.
+            # Return a private, uncacheable disabled response explicitly.
+            return JSONResponse(status_code=404, headers={"Cache-Control": "no-store"},
+                content={"detail": {"code": "recorded_scope_preview_disabled",
+                    "message": "معاينة الأرصدة المسجلة غير مفعّلة"}})
         return await run_visible_report_read(request, lambda: calculate(user))
 
     return router
