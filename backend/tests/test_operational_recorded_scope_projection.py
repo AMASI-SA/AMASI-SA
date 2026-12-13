@@ -156,3 +156,25 @@ def test_advertising_credit_and_debt_are_separate_and_once_only():
     assert sar["recorded_payable"]=="290.00"
     assert sar["recorded_monetary_position"]=="1210.00"
     assert sar["recorded_scope_processed_percent"]==100
+
+
+def test_unrecorded_partial_refund_from_salla_cannot_reduce_saved_bank_cash():
+    report=stored_report()
+    report["issues"].append({
+        "code":"salla_refund_unmatched",
+        "source_id":"order:123",
+        "candidate_refund_amount":"80.00",
+        "refund_source_type":None,
+    })
+    original=recorded_scope_projection(report)
+    sar=original["currencies"]["SAR"]
+    assert sar["recorded_cash"]=="1000.00"
+    assert sar["recorded_monetary_position"]=="1220.00"
+    assert original["source_discovery_complete"] is None
+
+    # Only a genuine, already booked bank effect inside the saved ledger may
+    # reduce booked cash. Monitoring a refund action is not an accounting debit.
+    report["parties"][0]["actual"]="820.00"
+    booked=recorded_scope_projection(report)["currencies"]["SAR"]
+    assert booked["recorded_cash"]=="920.00"
+    assert booked["recorded_monetary_position"]=="1140.00"
