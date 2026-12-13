@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "COURIER_CURRENT_SOURCE_INTEGRATED_FRESH_COMBINED_CHECKS_AND_NEW_CI_REQUIRED",
+  "state": "LATE_ORIGINAL_RECEIPT_ADMISSION_GREEN_FRESH_FULL_SOURCE_CHECKS_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -73,7 +73,37 @@
       "result": "140passed/1suite in21.566s. Existing suite plus both rounding signs and malformed/incomplete Emkan reported/rounding response refusal; no weakened validator or action bypass.",
       "report_sha256": "45de624324d9cb3f2f4a50824aee67607eec8d6aff0e921feb411527ffdb5961"
     },
-    "current_integration": "Independently computed clean merge tree equals exact integrated tree before this status-only update, including both disjoint changes to operational_balance_workspace.py. All source-only commits copied onto fresh Production; current Production intent preserved. Frozen old A/B unchanged. Fresh combined Emkan/receipt-only/access/source/ERP and UI checks plus exact new CI required; old results are not presented as this new source acceptance."
+    "current_integration": "Independently computed clean merge tree equals exact integrated tree before this status-only update, including both disjoint changes to operational_balance_workspace.py. All source-only commits copied onto fresh Production; current Production intent preserved. Frozen old A/B unchanged. Fresh combined Emkan/receipt-only/access/source/ERP and UI checks plus exact new CI required; old results are not presented as this new source acceptance.",
+    "courier_current_combined_before_late_file_fix": {
+      "exit": 0,
+      "passed": 265,
+      "elapsed_seconds": 369.29,
+      "warnings": "2existing Pydantic deprecation warnings",
+      "source": "87dd2a7b244a5aad4e6e5345f7a80a8b1968690e",
+      "dependency_diagnosis": "Initial263passed/2failed plus isolated10passed/2same failures were missing local email_validator, not source failures. Installed exact CI email-validator2.3.0 in isolated test venv; fresh whole265passed. No repo dependency/test/guard change.",
+      "report_sha256": "7b2cebcff62dde90c1f3124eaf293b8540b4362847a617727391bc7f280befc9"
+    },
+    "courier_current_ERP": {
+      "exit": 0,
+      "passed": 99,
+      "subtests_passed": 33,
+      "elapsed_seconds": 19.35,
+      "result": "Exact Git bytes for22 frozen inputs; all original Windows bytes restored exactly and Git clean.",
+      "report_sha256": "2cc9f68d135c8c2cfc92bea93527978ebed5e7abe4076491b26bee2b4862da15"
+    },
+    "courier_current_UI": {
+      "exit": 0,
+      "passed": 190,
+      "suites": 5,
+      "elapsed_seconds": 26.113,
+      "report_sha256": "3a375a3ea102483542b143eb150919372346286feba77e7cfaa6601485095e71"
+    },
+    "late_original_statement": {
+      "red": "4failed/1passed/22deselected in13.83s: all4 complete supported-provider source fixtures parsed correctly but were rejected only because the current method changed after the first immutable paid receipt. Same-provider receipt on another order correctly stayed blocked.",
+      "green": "5passed/22deselected in13.04s after one indexed same-order existing-receipt provider lookup. All4 platforms now accept their own delayed original fee over the immutable first receipt; principal/obligations/manual/opening remain identical and replay exact. Other-order source remains blocked.",
+      "red_sha256": "405c769adc5fa16e16074224a3a53ef681761ac15ff197f6fb426c3029b90823",
+      "green_sha256": "c65673d2ba95826bddbee8fa4e76c84b87dc9f00a2b2190cd2c45a01e94259db"
+    }
   },
   "original_reader_release": {
     "A": "76df653492b403d4389cea863c1e886f936fb38e",
@@ -132,9 +162,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Push this current-base source/Draft PR, run fresh combined Emkan real-Mongo/receipt-only/access/source/ERP and affected UI checks. New source needs its own exact Linux candidate and intent-only B; never reuse old candidate. Wait for all exact new checks and both host rehearsals before native normal merge. Fresh inactive shared guard required before any shared source change or rehearsal. No financial write before newer native success and full original3verify.",
-  "updated_utc": "2026-12-13T23:10:12.022022+00:00",
-  "pr": "New current-base Draft PR pending; supersedes PR2403 for publication only.",
+  "next": "Push source checkpoint and run fresh complete270-case Emkan/receipt-only/access/original/reconciliation/journal selection and exact final-source CI. New source must generate its own new Linux candidate and intent-only B; never reuse A87 or the frozen PR2403 pair. Fresh origin and inactive native guard before shared work; normal native browser merge/full adapter/prepare/prepublish/newer success/full original3verify before actual source-backed fee acceptance. Stop only exact owned Mongo after final local tests, data retained.",
+  "updated_utc": "2026-12-13T23:29:23.452039+00:00",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
       "backend/operational_emkan_statement.py",
@@ -145,21 +175,23 @@
       "backend/tests/test_operational_balance_emkan_statement_fees.py",
       "frontend/src/pages/operational/ProviderStatements.test.jsx",
       "frontend/src/pages/operational/providerStatementPresentation.js",
-      "backend/operational_balance_workspace.py"
+      "backend/operational_balance_workspace.py",
+      "backend/tests/test_operational_payment_entry_journal.py"
     ],
     "behavior": "Strict native explicit-invoice header contract, complete exact original no-refund arithmetic and source precision retained. Round actual source total deduction; reported net fee and source rounding adjustment separate, with UI disclosure. Fee-only actual Emkan provider scope separated from estimated average/wallet profiles. Missing-event admission disabled for Emkan. Existing independently booked principal/source receipt/refund/owner/currency/settlement/replay protections preserved. Legacy reference-less Emkan and PayPal remain review-only; no global cent parser relaxation. No old document rewrite.",
     "source_fingerprint": "Accepted source decimal evidence and context reconstruct every normalized source-row field and must match the exact immutable intake row fingerprint on each fee projection. Invoice/provider/owner/currency/covered existing fact/rounding/date are independently revalidated; foreign/FX/refund new effects refused.",
     "owner_scope": "Actual Emkan fee acceptance owner-only. Existing employee upload/read grants remain evidence-only for this newly supported format; no grant or access expansion and no extra owner confirmation step.",
     "source_successor": "Existing exact original reuse can add source_interpretations for the narrow pilot-to-native-invoice transition. Prior source_links/document/blob remain unchanged; old decision/event coverage prevents reinterpretation of accepted evidence. No GET reparse or bulk migration; explicit source-use POST only.",
-    "journal": "Emkan-only source fee/rounding metadata retained by the actual ledger; nonzero adjustment explicitly disclosed in description. Other provider ledger rows unchanged."
+    "journal": "Emkan-only source fee/rounding metadata retained by the actual ledger; nonzero adjustment explicitly disclosed in description. Other provider ledger rows unchanged.",
+    "late_source": "Current payment method may name a later platform. The same-order canonical immutable paid receipt is authoritative for its own original provider; one O(1) lookup admits only that historical provider before existing exact receipt/amount/currency/source/owner/settlement checks. No amount/date similarity, new principal, legacy capture expansion or permission change."
   },
   "fixture": {
     "owner_local_metadata": "mezan-emkan-2403-owned-fixture-20261214.json",
-    "pid": 35856,
+    "pid": 35656,
     "port": 27308,
     "replica_set": "emkanfees2403",
     "version": "8.0.12",
-    "running": false,
+    "running": true,
     "scope": "Only new isolated owned fixture used. Preserve data; stop only this exact PID/executable/data/listener/setName after remaining tests, using native shutdown. No default/Production database."
   },
   "production_integration": {
@@ -188,7 +220,9 @@
     "all_exact_A_workflows_passed": true,
     "exact_B_both_host_rehearsals_and_all_downloaded_bytes_verified": true,
     "artifact_acceptance_parent_checkpoint": "56ba7d19b0450fde1be8d4041294284769a972a1",
-    "reason": "Production advanced with reviewed courier receiving-bank receipt-only access PR2401. Preserve all bank permission/revocation checks. Old exact candidate/intent are historical proof only and must not be reused for this new source."
+    "reason": "Production advanced with reviewed courier receiving-bank receipt-only access PR2401. Preserve all bank permission/revocation checks. Old exact candidate/intent are historical proof only and must not be reused for this new source.",
+    "all_exact_B_applicable_workflows_passed": true,
+    "pr_state": "Closed unmerged and superseded by2404; original frozen branch/artifacts preserved."
   },
   "current_production_integration": {
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
@@ -212,5 +246,15 @@
     "new_unfrozen_head": "6d2027b6c44073656bf040a20862aed57dff001f",
     "new_base_intent_preserved": true,
     "no_shared_source_change": true
+  },
+  "superseded_source_candidate": {
+    "A": "87dd2a7b244a5aad4e6e5345f7a80a8b1968690e",
+    "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "run": 49177057306,
+    "artifact_id": 16702053905,
+    "candidate_sha256": "7ee8364d5570100c5b8c839560631e807f3fea9be82c1bdd2972657d221bc57e",
+    "R": "rg5-807190658a48b57e7a0ccfbf1061e29f37c3d94884e8e4e8950827c1a4ba118b",
+    "B_created": false,
+    "reason": "Additional valid regression exposed rejection of a delayed original commission statement after a later payment changed the current provider. This source candidate is historical proof only; new source and candidate required. No old frozen pair changed."
   }
 }

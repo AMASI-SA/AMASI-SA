@@ -941,6 +941,10 @@ def _review(state, document, actor, external=None):
         providers = {payment.get('provider')}
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
+        # A later payment may change the page's current method. An immutable
+        # receipt still proves its own provider for this same order's fee.
+        if fee_context['receipts'].get((oid, source['provider'])):
+            providers.add(source['provider'])
         proof = statement_proofs.get((oid, source['provider']))
         from operational_statement_fx import ORDER_FEE_BASIS, record_basis, order_basis, native_amount
         conversion = record_basis(proof) if proof else None
