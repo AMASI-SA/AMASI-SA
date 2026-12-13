@@ -77,7 +77,7 @@ def test_source_invalid_has_no_fake_zero_or_accounting_amount():
                               differences=[])
     result=scan(input_)
     assert result["findings"][0]["status"] == "needs_review"
-    assert result["findings"][0]["amount"] if "amount" in result["findings"][0] else None is None
+    assert "amount" not in result["findings"][0]
     assert result["count"] is None
 
 
@@ -134,9 +134,12 @@ def test_existing_owner_scoped_preview_used_only_from_independent_worker(monkeyp
     async def fake_reader(db, owner, *, receiving_only=False):
         assert owner == "owner" and receiving_only is True
         return preview()
-    import operational_supplier_invoice_preview
-    monkeypatch.setattr(operational_supplier_invoice_preview,
-                        "supplier_invoice_preview", fake_reader)
+    import sys
+    import types
+    # Keep the focused monitor suite independent of FastAPI and real Mongo:
+    # an authenticated worker alone imports the existing source reader.
+    monkeypatch.setitem(sys.modules, "operational_supplier_invoice_preview",
+                        types.SimpleNamespace(supplier_invoice_preview=fake_reader))
     result=asyncio.run(collect_saved_receiving_candidates(
         object(), "owner",
     ))
