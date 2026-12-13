@@ -98,7 +98,9 @@ def prepared_receiving_candidates(preview, *, owner_id):
             seen_components.add(effect)
             why = piece.get("status")
             gross = _amount(piece.get("source_amount_sar"))
-            missing = why in NOT_POSTED and gross is not None
+            # A zero-value or unverified component is not a missing monetary
+            # payable. Preserve it for review without inventing a journal leg.
+            missing = why in NOT_POSTED and gross is not None and Decimal(gross) > 0
             found.append({
                 **base, "source_id": effect,
                 "status": "not_posted" if missing else "needs_review",
