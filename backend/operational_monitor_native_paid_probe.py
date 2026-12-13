@@ -25,6 +25,20 @@ def enabled():
     return os.environ.get(FLAG) == "1"
 
 
+FINANCIAL_SOURCE_FIELDS = (
+    "id", "reference_id", "order_number", "created_at", "date",
+    "order_date", "updated_at", "date_updated", "amounts", "total",
+    "status", "currency", "payment", "payment_methods", "payment_actions",
+    "is_pending_payment", "payment_status", "payment_collection_status",
+)
+
+
+def _financial_source_vector(raw):
+    if not isinstance(raw, dict):
+        raise ValueError("native paid monitor order financial source invalid")
+    return {key: raw.get(key) for key in FINANCIAL_SOURCE_FIELDS if key in raw}
+
+
 async def _verified_binding(db, owner):
     """Re-use Mezan's canonical unique connected Salla binding decision."""
     from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
@@ -113,6 +127,20 @@ async def read_one_native_paid_effect(
         existing_writer_eligibility_verified=False,
     )
     await require_current_snapshot(db, owner_id, snapshot)
+
+    # Verify the SAME original Salla money/status basis after all transaction
+    # and saved-finance reads. A payment/refund/update racing the scan cannot
+    # be converted into an apparently certain missing journal. Ignore only
+    # unrelated changing display/customer fields; never persist either body.
+    latest_order = await call_salla(
+        db, owner_id, "GET", "/orders/" + _id(order_id),
+    )
+    if (not isinstance(latest_order, dict)
+            or latest_order.get("success") is False
+            or not isinstance(latest_order.get("data"), dict)
+            or _financial_source_vector(latest_order["data"])
+                 != _financial_source_vector(raw)):
+        raise ValueError("native paid monitor original source changed during evidence read")
     if await authorize_owner() != owner_id:
         raise ValueError("native paid monitor owner changed after source read")
     if await _verified_binding(db, owner_id) != merchant_before:
