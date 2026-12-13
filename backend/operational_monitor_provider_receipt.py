@@ -83,7 +83,7 @@ async def _on_account(db, owner, ident):
     # request accountant review instead of treating either as absent or new.
     # The owner and bank scope keeps the optional read bounded by account.
     if ref:
-        ref_pattern = r"^\\s*" + re.escape(ref).replace(r"\\ ", r"\\s+") + r"\\s*$"
+        ref_pattern = r"^\s*" + re.escape(ref).replace(r"\ ", r"\s+") + r"\s*$"
         overlap = await db.mz2_bank_receipts.find_one(
             {"user_id": owner, "bank_account_id": bank,
              "bank_reference": {"$regex": ref_pattern, "$options": "i"}},
