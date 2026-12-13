@@ -139,3 +139,10 @@ def test_real_mezan_malformed_receipt_identity_fails_closed():
         supplier_receipt_gaps_from_mezan_stock_preparation(
             [native_order()], [bad], merchant_id="amasi",
             orders_complete=True, receipts_complete=True)
+
+
+def test_native_received_status_without_inventory_receipt_is_still_visible():
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order(status="received")], [], merchant_id="amasi",
+        orders_complete=True, receipts_complete=True)
+    assert result["findings"][0]["status"] == "not_received"
