@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": false,
-    "state": "NATIVE_NORMAL_BROWSER_MERGE_VERIFIED_ACTUAL_SHARED_ADAPTER_NEXT",
+    "state": "ACTUAL_NATIVE_NORMAL_ENTRY_ADAPTER_PASSED_M_PUSH_CHECKS_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Before any shared /app change run fresh unmodified status and require inactive, production branch/tracked clean/fresh origin exact M. ff-only exact M preserving unrelated/untracked/unsaved files, then full normal cd frontend/yarn build adapter with durable original log/start/exit receipts. No lease during rehearsal. Require exact A/R/full isolated package proof, prepare/prepublish and single authorized native publication/newer success/original full3verify. No Production runtime change or financial write yet. Inspect original evidence next after proof; never deploy evidence-only branch or replay supplier recovery.",
+    "next": "Finish current-M push readiness and CodeQL. Then fresh exact-origin/tracked-clean guard checks and prepare actor chatgpt-operational-statement-original-2400-root; no lease during rehearsal. Fresh prepublish immediately before one authorized native final Publish changes, explicit newer native success and original unmodified full3verify with durable start/stdout/stderr/exit receipts. No own lease or publication or financial write yet. Actual originals inspection next after verified release. Preserve frozen source/evidence and never replay completed supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -379,6 +379,45 @@
       "A_ancestor": true,
       "post_A_intent_only": true,
       "frozen_B_clean": true
+    },
+    "shared_app_head": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+    "actual_native_adapter": {
+      "exit": 0,
+      "elapsed_seconds": 77.36,
+      "normal_outer_command": [
+        "yarn",
+        "build"
+      ],
+      "cwd": "/app/frontend",
+      "finished_at": "2026-12-13T21:26:46.254587+00:00",
+      "native_log": ".git/statement-original-2400/adapter-20261213T212528Z.log",
+      "log_sha256": "7156e9dbd199af360840c64b151e5a0948842848d64f2f5e4859455ca1b8ecf2",
+      "native_report": ".git/statement-original-2400/adapter-20261213T212528Z.report.json",
+      "report_sha256": "524e691a5600807db576151aebcc8be3971439b4b75cdc6dc632ccab18570f8a",
+      "exact_A_M_R_verified": true,
+      "full_package_boundary_matches_both_B_host_proofs": true,
+      "backend_standalone_health_verified": true,
+      "frontend_isolated_artifact_json_verified": true,
+      "fresh_guard_inactive_before_and_after": true,
+      "tracked_clean": true,
+      "original_untracked_paths_preserved": true,
+      "untracked_path_set_sha256": "74eb92ba2ba5d902e3b9694220d28e32c5de35287686edb6de5cb3bf819f101e",
+      "unsaved_editor_preserved": true,
+      "source_update": "Fresh original guard inactive, production branch/tracked clean and exact fresh origin M before ff-only. No reset/clean/force-add. All native helpers bytecode-disabled. Full original stdout/start/exit/source/report receipts retained under owned .git directory. This is actual shared rehearsal, not proof of later Cloud snapshot order or outer Cloud argv."
+    },
+    "M_push_checks": {
+      "security": {
+        "run": 49165707784,
+        "state": "passed"
+      },
+      "readiness": {
+        "run": 49165707740,
+        "state": "running"
+      },
+      "codeql": {
+        "run": 49165707723,
+        "state": "running"
+      }
     }
   },
   "completed_supplier_evidence_release": {
@@ -680,5 +719,5 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T21:24:22.581398+00:00"
+  "updated_utc": "2026-12-13T21:27:55.138312+00:00"
 }
