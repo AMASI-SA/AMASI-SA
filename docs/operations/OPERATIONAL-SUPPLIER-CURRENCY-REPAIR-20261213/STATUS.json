@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
-  "state": "ALL_EXACT_B_GATES_PASSED_READY_FOR_AUTHORIZED_NORMAL_BROWSER_MERGE",
+  "state": "NORMAL_BROWSER_MERGED_TREE_EQUIVALENT_NATIVE_RELEASE_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-receipt-currency-repair-20261213",
   "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
@@ -30,9 +30,9 @@
   "production_financial_write": false,
   "lease_created": false,
   "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
-  "incomplete": "Normal native merge, all native shared v5 release gates and actual audited supplier currency correction remain outstanding. Other source/date gaps in parent recovery remain explicit.",
-  "next": "Do not edit/squash/rebase frozen A/B. Fresh reviewed J unchanged; perform normal authorized native browser merge, verify actual M tree exactly B and A ancestry. Then fresh native inactive guard/shared fast-forward/actual adapter/prepare/prepublish/single publish/newer native success/original full3probe verify/closed lease before exact source-bound currency repair.",
-  "updated_utc": "2026-12-13T17:12:13.932162+00:00",
+  "incomplete": "Native actual rehearsal, owned lease/prepublish/publication/newer-success/full3-probe verification and actual audited supplier correction remain required. No live financial correction yet.",
+  "next": "Native shared /app: fresh inactive guard and clean production branch, fresh fetch and ff-only exact M45e54683b21ff0ab201d1d7fe0f44a4efb312d2a preserving unrelated files. Run actual governed adapter rehearsal with bytecode disabled and exact client origin; require full matching proof/exit0 before prepare. Then prepublish immediately before one final Publish changes, newer native success and unmodified full3-probe verify/closed lease before actual source-bound repair.",
+  "updated_utc": "2026-12-13T17:15:43.735215+00:00",
   "current_production_acceptance": "The existing authorized scheduler subsequently saved a new complete native comparison after the exact source refreshes. Native receiving coverage and original downloaded report independently confirm recovery of the source-refresh-held invoices with original approved dates. All prior movements/openings/requests preserved by full native digests, no new duplicate keys. One saved supplier-denomination discrepancy remains. Exact financial details only owner-local; no correction applied.",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2390",
   "release": {
@@ -43,9 +43,24 @@
     "frontend_tree": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
     "intent_json_sha256": "f0812b5994773a3d95529282de67ef19e133d280dcc19319bcee6d8c81ac478f",
     "artifact_id": 16678005201,
-    "candidate_run": 49117269646
+    "candidate_run": 49117269646,
+    "M": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a"
   },
   "current_source_checkpoint": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
   "source_status_is_frozen_at_a": true,
-  "evidence_only": true
+  "evidence_only": true,
+  "last_checkpoint_utc": "2026-12-13T17:15:43.735215+00:00",
+  "merge": {
+    "M": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+    "merged_at": "2026-12-13T17:14:33Z",
+    "browser_confirmed_success": true,
+    "parents": [
+      "8dc7874326cda96da2ea8f479726f0e52012a229",
+      "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c"
+    ],
+    "tree_equals_B": true,
+    "A_ancestor": true,
+    "post_A_intent_only": true,
+    "frozen_B_clean": true
+  }
 }

@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Do not edit/squash/rebase frozen A/B. Fresh reviewed J unchanged; perform normal authorized native browser merge, verify actual M tree exactly B and A ancestry. Then fresh native inactive guard/shared fast-forward/actual adapter/prepare/prepublish/single publish/newer native success/original full3probe verify/closed lease before exact source-bound currency repair.",
+  "next": "Native shared /app: fresh inactive guard and clean production branch, fresh fetch and ff-only exact M45e54683b21ff0ab201d1d7fe0f44a4efb312d2a preserving unrelated files. Run actual governed adapter rehearsal with bytecode disabled and exact client origin; require full matching proof/exit0 before prepare. Then prepublish immediately before one final Publish changes, newer native success and unmodified full3-probe verify/closed lease before actual source-bound repair.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -215,14 +215,27 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T17:12:13.932162+00:00",
+  "last_checkpoint_utc": "2026-12-13T17:15:43.735215+00:00",
   "active_currency_release_checkpoint": {
-    "state": "ALL_EXACT_B_GATES_PASSED_READY_FOR_AUTHORIZED_NORMAL_BROWSER_MERGE",
+    "state": "NORMAL_BROWSER_MERGED_TREE_EQUIVALENT_NATIVE_RELEASE_PENDING",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
     "B": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
     "pr": 2390,
     "verification": "All12 applicable exact-B workflows passed; unrelated TikTok candidate skipped as designed. Backend151151625839:8848passed+151subtests in993.41s;113durable demand-read cases with zero skips/failures/errors;16shipping+18subtests. Readiness49136580771 and both Host20.20.2/Host24.19.0 clean-clone adapter rehearsals passed; exact R/artifact and full isolated package/runtime proofs matched. Full affected UI/browser/mobile, CodeQL/security, stock and adjacent gates successful.",
     "production_changed": false,
-    "lease_active": false
+    "lease_active": false,
+    "merge": {
+      "M": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+      "merged_at": "2026-12-13T17:14:33Z",
+      "browser_confirmed_success": true,
+      "parents": [
+        "8dc7874326cda96da2ea8f479726f0e52012a229",
+        "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c"
+      ],
+      "tree_equals_B": true,
+      "A_ancestor": true,
+      "post_A_intent_only": true,
+      "frozen_B_clean": true
+    }
   }
 }
