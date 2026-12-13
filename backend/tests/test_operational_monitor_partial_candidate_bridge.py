@@ -133,3 +133,25 @@ def test_saved_shipping_source_issues_never_certify_missing_carrier_fees():
     assert proof["source_complete"] is False
     assert proof["effects_complete"] is False
     assert rows[0]["status"]=="needs_review"
+
+
+def test_unverified_electronic_payment_inbox_stays_partial_never_paid_or_posted():
+    candidate={
+        "category":"order_payments", "coverage":"partial", "count":None,
+        "observed_count":1, "findings":[{
+            "source_id":"a"*64, "reference":"salla:123",
+            "source_type":"existing_salla_payment_evidence_review",
+            "status":"needs_review",
+            "reason_code":"payment_capture_evidence_pending",
+            "reason_label":"دليل الدفع يحتاج مراجعة",
+        }],
+        "source_reads_performed":True, "financial_posting_performed":False,
+        "provenance":"existing_salla_electronic_payment_review_not_paid_inventory",
+    }
+    proof, rows=candidate_proof(
+        "owner", candidate, observed_at="2026-12-13T00:00:00+00:00")
+    assert proof["category"]=="order_payments"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert rows[0]["status"]=="needs_review"
+    assert "amount" not in rows[0]
