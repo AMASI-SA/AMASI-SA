@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Preserve active foreign PR2394 lease; no /app changes, release rehearsal, abort, prepare or verification on its behalf. Keep original A1 branch/candidate/PR2395 history immutable. Create fresh codex source branch from new production Mc9629c6b5a3032ca60f3fac89ad5a89290300cc9, cherry-pick only original-reader source commits, update its technical base record and run fresh integrated checks/CI. This avoids merging an intervening intent into source history; never reuse A1 candidate8a3b... over the changed production source. Open a new Draft PR, supersede old PR with a link, and freeze a new A/B only after fresh evidence. Financial source inspection/posting remains pending; completed supplier correction must not be replayed.",
+  "next": "Follow attached current-base Draft PR2397 at exact A3bfc1dc932b6160bff174c6c320cc1b26af96998. Run fresh integrated checks and all exact current CI. Original A1/PR2395/candidate are superseded for publication but preserved. Do not use their green CI or old intent for current A. Preserve active foreign PR2394 lease; no shared /app changes/rehearsal/abort/prepare/verify or financial writes until its owner completes the release. Freeze new intent-only B from a newly validated current-source Linux artifact only after fresh inactive native status. Then exact-B CI, both clean-clone adapter rehearsals, normal browser merge and all v5 gates; inspect actual private originals before fee support. Completed supplier recovery remains accepted, do not repeat.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -388,7 +388,7 @@
     },
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json"
   },
-  "last_checkpoint_utc": "2026-12-13T19:34:34.237783+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:36:41.857204+00:00",
   "active_currency_release_checkpoint": {
     "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -583,18 +583,33 @@
   },
   "original_statement_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-    "branch": "codex/operational-statement-original-read-20261213",
-    "source_a": "a8921d433972570d24e5b508a9b807cc043257cf",
-    "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2395",
+    "branch": "codex/operational-statement-original-read-20261213-current",
+    "source_a": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
+    "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2397",
     "draft": true,
-    "state": "EXACT_A_ALL_CHECKS_PASSED_B_NOT_CREATED_NEW_PRODUCTION_SOURCE_INTEGRATION_REQUIRED",
+    "state": "CURRENT_SOURCE_PUSHED_ATTACHED_DRAFT_FRESH_CI_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
     "production_changed": false,
     "lease_created": false,
-    "release": {
+    "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
+    "foreign_release": {
+      "pr": 2394,
+      "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+      "A": "d1f71dedc45f32a641846d92ea7c0cbf5d303185",
+      "B": "5d414e63aec1db544ae544a93399f4048bc1885e",
+      "R": "rg5-af255a84f1e720b4d8098ec4eee3fa8c559becf71cb5ba215beba6c2c0db5bae",
+      "actor": "chatgpt-salla-fees-2394-root",
+      "active": true,
+      "prepared_at": "2026-12-13T19:30:52.748522+00:00",
+      "lease_untouched": true,
+      "shared_app_matches_new_origin": true,
+      "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged."
+    },
+    "source_a1_is_superseded_for_publication": true,
+    "prior_source_release": {
       "J": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
       "A": "a8921d433972570d24e5b508a9b807cc043257cf",
       "candidate_run": 49151854507,
@@ -613,21 +628,16 @@
       "producer_log_utf8_sha256": "acd4c9fb966818d673bbc690e4d60f78311cc91f03fc6128cf429a2aaa5238e3",
       "producer_log_json_envelope_sha256": "c0650b39d799cbdace7cf363716dab59ebcd21494fe6e19aa814c6a34d3da180"
     },
-    "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
-    "exact_a_ci": "All13 applicable exact-A workflows passed. Backend8868passed+151subtests in902.27s; durable demand-read113passed, zero skipped/failure/error; shipping16passed+18subtests. UI1912tests/119suites, browser/mobile, stock, CodeQL/security, full Linux candidate validation all passed.",
-    "foreign_release": {
-      "pr": 2394,
-      "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
-      "A": "d1f71dedc45f32a641846d92ea7c0cbf5d303185",
-      "B": "5d414e63aec1db544ae544a93399f4048bc1885e",
-      "R": "rg5-af255a84f1e720b4d8098ec4eee3fa8c559becf71cb5ba215beba6c2c0db5bae",
-      "actor": "chatgpt-salla-fees-2394-root",
-      "active": true,
-      "prepared_at": "2026-12-13T19:30:52.748522+00:00",
-      "lease_untouched": true,
-      "shared_app_matches_new_origin": true,
-      "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged."
+    "prior_source_ci": "All13 applicable exact-A workflows passed. Backend8868passed+151subtests in902.27s; durable demand-read113passed, zero skipped/failure/error; shipping16passed+18subtests. UI1912tests/119suites, browser/mobile, stock, CodeQL/security, full Linux candidate validation all passed.",
+    "release": {
+      "J": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+      "A": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
+      "B": null,
+      "R": null,
+      "candidate": null,
+      "production_changed": false,
+      "lease_created": false
     },
-    "source_a1_is_superseded_for_publication": true
+    "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source."
   }
 }
