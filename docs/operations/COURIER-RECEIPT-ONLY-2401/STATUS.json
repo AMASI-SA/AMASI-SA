@@ -33,12 +33,12 @@
     "intent_B_ci": "All applicable exact-B checks passed before normal merge. Backend8880 +113 demand +16 shipping passed, zero acceptance skips. Both Host20/24 adapter rehearsals passed; Stock, CodeQL, security, frontend, browser/mobile and G47 passed."
   },
   "shared_workspace": {
-    "head": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+    "head": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "guard_active": false,
     "tracked_clean": true,
     "untracked_entries": 15,
     "unrelated_files_preserved": true,
-    "modified_by_this_task": false
+    "modified_by_this_task": true
   },
   "authorization": "User explicitly approved publication and the narrow bank receipt grant on 2026-12-14; user requested the cloud browser.",
   "production_changed_by_this_task": false,
@@ -47,7 +47,7 @@
   "publish_clicked": false,
   "employee_grants_changed": false,
   "financial_writes": false,
-  "next_safe_action": "Read /tmp/mezan-2401-preserve-pxagom3p/shared-update.json and actual-adapter.exit through the cloud terminal. Do not start another worker, prepare or publish while PID150211 holds the official operation lock. Require configured_adapter_passed and exit0, exact M/source/runtime plus1411 preserved files; then fresh official prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then authorized narrow receipt grant/readback.",
+  "next_safe_action": "Wait for owned V2 worker151480 and read shared-update-v2.json plus actual-adapter-v2.exit. Source fast-forward to exactM is proved and1411 unrelated untracked files match original hashes/modes. No own lease/publish yet. Do not start another worker or guard lifecycle operation while the official operation lock is held. After configured_adapter_passed/exit0, inspect identity and preserved files, then prepare/prepublish/single publish/newer explicit success/original verify3+inactive and authorized narrow grant/readback.",
   "isolated_actual_host_rehearsal": {
     "deployment": "cb68587494699df4b59b111398aada56ef690172",
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
@@ -68,11 +68,11 @@
     "merged_at_utc": "2026-12-13T23:06:12Z"
   },
   "actual_shared_update": {
-    "pid": 150211,
+    "pid": 151480,
     "directory": "/tmp/mezan-2401-preserve-pxagom3p",
-    "program_sha256": "b0d26beeb263931e3f501c04607696bcb6733d5e234241b5671185b0dcf4b8b7",
-    "observed_stage": "validating_and_backing_up",
-    "shared_fast_forward_not_yet_observed": true,
+    "program_sha256": "c373007f5e6a3453b671816963c921c92f1446b15f4b4e7d2a3bb3cc090d377a",
+    "observed_stage": "configured_adapter_running",
+    "shared_fast_forward_not_yet_observed": false,
     "configured_command": "cd /app/frontend && yarn build",
     "lease_created": false,
     "official_operation_lock_used": true,
@@ -80,6 +80,20 @@
     "untracked_files": 1411,
     "untracked_bytes": 96461814,
     "generated_outputs_backed_up": true,
-    "guard_status_generated_cache": "Two cache files from the first status invocation will be preserved outside the package; subsequent Python calls use -B."
+    "guard_status_generated_cache": "Two cache files from the first status invocation will be preserved outside the package; subsequent Python calls use -B.",
+    "started_at_utc": "2026-12-13T23:11:03.713627+00:00",
+    "receipt": "/tmp/mezan-2401-preserve-pxagom3p/shared-update-v2.json",
+    "log": "/tmp/mezan-2401-preserve-pxagom3p/actual-adapter-v2.log",
+    "preserved_files_after_fast_forward": 1411,
+    "previous_worker_failure": {
+      "pid": 150211,
+      "program_sha256": "b0d26beeb263931e3f501c04607696bcb6733d5e234241b5671185b0dcf4b8b7",
+      "utc": "2026-12-13T23:09:48.129599+00:00",
+      "error": "EXDEV: attempted rename of two generated guard-status cache files between /app and /tmp",
+      "shared_source_changed": false,
+      "backups_completed": true,
+      "lease_created": false,
+      "recovery": "V2 reuses completed backups and verifies copied cache hashes/modes before removing only the two reproducible original cache files. Failed V1 source/log/receipt preserved."
+    }
   }
 }
