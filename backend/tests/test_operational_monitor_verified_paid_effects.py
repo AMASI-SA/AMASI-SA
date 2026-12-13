@@ -498,3 +498,53 @@ def test_pending_manual_receipt_cannot_be_laundered_into_new_gateway_payment():
     row=one(classify(state=data))
     assert row["status"]=="needs_review"
     assert row["reason_code"]=="customer_collection_pending_or_existing"
+
+
+@pytest.mark.parametrize("kind",[
+    "provider_statement", "cod", "pending_bank_receipt",
+    "partial_return", "bank_movement", "foreign_ref",
+])
+def test_matching_capture_and_obligation_alone_do_not_hide_a_second_financial_path(kind):
+    data=saved()
+    data["engine"]["facts"]["capture:"+REF]=fact()
+    data["engine"]["obligations"]["provider:"+OID]=obligation()
+    if kind=="provider_statement":
+        data["engine"]["facts"]["provider_statement_payment:"+OID+":tamara"]={
+            "order_id":OID,"provider":"tamara","amount":"300.00",
+        }
+    elif kind=="cod":
+        data["engine"]["obligations"]["cod:"+OID]={
+            "id":"cod:"+OID,"confirmed":"300.00","kind":"cod",
+        }
+    elif kind=="pending_bank_receipt":
+        data["customer_collections"]=[{
+            "order_id":OID,"status":"pending","reference":REF,
+        }]
+    elif kind=="partial_return":
+        data["customer_returns"]=[{"order_id":OID,"status":"pending"}]
+    elif kind=="bank_movement":
+        data["movements"]=[{
+            "party_type":"bank","order_number":NUMBER,
+            "request_id":"order-bank:"+OID,"amount":"300.00",
+        }]
+    elif kind=="foreign_ref":
+        data["engine"]["facts"]["provider_order_balance:other"]={
+            "order_id":"other","transaction_reference":REF,"paid":"300.00",
+        }
+    result=classify(state=data)
+    row=one(result)
+    assert row["status"]=="needs_review"
+    assert result["posting_eligibility_certified"] is False
+    assert result["count"] is None
+
+
+def test_clean_matching_capture_requires_explicit_saved_return_and_manual_receipt_inventories():
+    data=saved()
+    data["engine"]["facts"]["capture:"+REF]=fact()
+    data["engine"]["obligations"]["provider:"+OID]=obligation()
+    data.pop("customer_returns")
+    result=classify(state=data)
+    row=one(result)
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="explicit_provider_alternative_inventory_unverified"
+    assert result["count"] is None
