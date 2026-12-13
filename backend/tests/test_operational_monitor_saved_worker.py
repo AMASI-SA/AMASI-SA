@@ -201,3 +201,14 @@ def test_item_returns_and_return_shipping_preserve_distinct_review_only_categori
     assert [r["category"] for r in result["categories"]]==["returns","return_shipping"]
     assert all(row["certified_count"] is None for row in result["categories"])
     assert result["financial_posting_performed"] is False
+
+
+def test_bank_transfer_category_remains_review_only_with_uncertified_total(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    result,calls,_=asyncio.run(run(
+        monkeypatch,categories=("bank_transfers",)))
+    assert calls==["bank_transfers"]
+    assert result["categories"][0]["category"]=="bank_transfers"
+    assert result["categories"][0]["status"]=="published_partial"
+    assert result["categories"][0]["certified_count"] is None
+    assert result["financial_posting_performed"] is False

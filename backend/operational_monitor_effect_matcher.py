@@ -16,7 +16,8 @@ def _str(row, key):
     return value.strip() if isinstance(value, str) else ""
 
 
-def match_verified_events(events, recorded, *, owner_id, source_complete):
+def match_verified_events(events, recorded, *, owner_id, source_complete,
+                          recorded_complete=False):
     """Return monitor-only exceptions, with unknown coverage fail-closed.
 
     Caller has already bounded and authenticated original source inventory.
@@ -26,8 +27,8 @@ def match_verified_events(events, recorded, *, owner_id, source_complete):
     """
     if not isinstance(owner_id, str) or not owner_id:
         raise ValueError("owner identity required")
-    if type(source_complete) is not bool:
-        raise ValueError("source completeness must be explicit")
+    if type(source_complete) is not bool or type(recorded_complete) is not bool:
+        raise ValueError("source and recorded coverage must be explicit booleans")
     if not isinstance(events, (list, tuple)) or not isinstance(recorded, (list, tuple)):
         raise ValueError("bounded materialized input required")
     if len(events) > MAX_BATCH or len(recorded) > MAX_BATCH * 8:
@@ -44,7 +45,7 @@ def match_verified_events(events, recorded, *, owner_id, source_complete):
             committed[(source_id, effect)].append(row)
 
     findings = []
-    evidence_incomplete = not source_complete
+    evidence_incomplete = not (source_complete and recorded_complete)
     seen = set()
     for event in events:
         if not isinstance(event, dict) or event.get("owner_id") != owner_id:
@@ -105,9 +106,12 @@ def match_verified_events(events, recorded, *, owner_id, source_complete):
             findings.append({
                 "source_id": source_id, "reference": reference, "source_type": source_type,
                 "expected_effect": effect,
-                "status": "partial_posting" if partial else "not_posted",
-                "reason_code": "expected_effect_missing",
-                "reason_label": "أثر محاسبي مستحق لم يُسجل",
+                "status": ("partial_posting" if partial else "not_posted")
+                          if recorded_complete else "needs_review",
+                "reason_code": ("expected_effect_missing" if recorded_complete
+                                else "recorded_effect_inventory_unverified"),
+                "reason_label": ("أثر محاسبي مستحق لم يُسجل" if recorded_complete
+                                 else "دليل وجود القيد غير مكتمل؛ راجع لقطة التسجيل الحالية"),
             })
     coverage = "partial" if evidence_incomplete else "complete"
     return {
@@ -116,5 +120,7 @@ def match_verified_events(events, recorded, *, owner_id, source_complete):
         "observed_count": len(findings),
         "findings": findings,
         "source_reads_performed": False,
+        "recorded_inventory_complete": recorded_complete,
+        "source_full_inventory_verified": source_complete,
         "financial_posting_performed": False,
     }

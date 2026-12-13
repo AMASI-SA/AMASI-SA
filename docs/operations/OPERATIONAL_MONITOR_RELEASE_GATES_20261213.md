@@ -31,12 +31,13 @@ Date: 2026-12-13. **Draft-only; no release or background task installed.**
 | Saved provider settlement statements and their review summaries | Yes, partial; unmatched/missing/blocked statement rows or missing review only | No | Existing provider statement reconciliation and fee confirmation |
 | Saved physical item-return cases | Yes, partial; pending customer returns and historically inconsistent payout account | No | Existing customer-return workflow; no duplicate bank refund |
 | Return-shipping cases | Yes, partial; incomplete shipping or missing return-shipment evidence | No | Existing return shipping and fee workflow |
-| Other 14 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+| Imported courier bank statement receipts | Yes, partial; verified sealed incoming bank rows still unclassified | No | Existing courier bank receipt review and approval |
+| Other 13 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
 
 ## Source worker gate
 The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
 - It reads one category at a time so it cannot saturate the financial database with parallel scans.
-- The candidate worker now recognizes eleven categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`, `settlements`, `returns`, and `return_shipping`; all remain partial source hints, NOT a complete verified live inventory.
+- The candidate worker now recognizes twelve categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`, `settlements`, `returns`, `return_shipping`, and `bank_transfers`; all remain partial source hints, NOT a complete verified live inventory.
 - It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
 - It preserves a newer generation and retains prior verified results on source failure.
 - It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
@@ -68,3 +69,22 @@ The ninth optional saved-only source is `operational_provider_statements_v1` com
 
 ## Physical return and return-shipping distinction
 The optional `returns` source reads only existing `customer_returns` metadata for `case_type=item_return`. A pending return is `awaiting_execution`, not `not_posted`; a confirmed refund with missing real bank/provider account is `awaiting_account_source` and must be fixed through the existing authorized refund workflow. `return_shipping` is a separate review candidate for incomplete return shipment evidence. Neither source guesses a refund amount, shipping liability or posted effect from order status. The existing `refund_sources` monitor handles Salla refund actions and compensation separately, preventing two debits from one returned item.
+
+
+## Imported courier bank receipts / bank_transfers (twelfth partial source)
+The independent `operational_monitor_saved_bank_receipts.py` reads only
+already imported `operational_driver_bank_movements_v1` metadata for the
+correct owner, operational bank financial source, **unclassified incoming SAR
+movement** after the recorded opening date. It recreates the existing bank
+statement `seal` from immutable projected metadata, without reading XLSX
+bytes, customer names, bank-reference/description text or receipt images.
+Tampering, wrong owner, overlarge scans or malformed money fail closed.
+
+Only a sealed unclassified receipt is displayed as `needs_review`, with its
+verified saved amount/date and fixed diagnostic; there is no inference that
+its owner is a courier, that a missing journal is due, or that this covers all
+bank transfers. This source is **bank_transfers** (12 of the 25 categories);
+driver receipt approval is a different earlier source. The same owner-only
+default-off worker and partial-only snapshot publisher apply. No bank statement
+import, receipt approval, accounting movement, bank allocation or Qoyod write
+is performed by monitoring.

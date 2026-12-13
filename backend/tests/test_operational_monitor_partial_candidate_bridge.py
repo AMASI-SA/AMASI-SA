@@ -239,3 +239,28 @@ def test_item_returns_and_shipping_candidates_do_not_certify_refund_or_carrier_l
         assert proof["source_complete"] is False
         assert proof["effects_complete"] is False
         assert data[0]["status"]=="awaiting_execution"
+
+
+def test_sealed_courier_bank_receipt_stays_review_not_certified_financial_transfer():
+    source={
+        "category":"bank_transfers","coverage":"partial","count":None,
+        "observed_count":1,"findings":[{
+            "source_id":"operational-bank-movement:"+"a"*64,
+            "reference":"كشف بنكي 2026-12-12",
+            "source_type":"saved_courier_bank_statement_incoming",
+            "status":"needs_review",
+            "reason_code":"incoming_bank_receipt_unclassified",
+            "reason_label":"حركة واردة غير مصنفة",
+            "business_date":"2026-12-12","amount":"100.00","currency":"SAR",
+        }],
+        "source_reads_performed":True,"financial_posting_performed":False,
+        "provenance":"saved_operational_courier_bank_statement_unclassified_only",
+    }
+    proof,rows=candidate_proof(
+        "owner",source,observed_at="2026-12-13T17:00:00Z")
+    assert proof["category"]=="bank_transfers"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert rows[0]["status"]=="needs_review"
+    assert rows[0]["amount"]=="100.00"
+    assert "reference" in rows[0]
