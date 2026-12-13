@@ -123,9 +123,18 @@ async def section(db, owner, category, offset=0, limit=MAX_ITEMS):
     # pagination. Any stale/invalid row makes the page unknown, not 'complete'.
     rows = await db[ITEMS].find(query, {"_id": 0, "owner_id": 0}
     ).sort([("sort_key", -1), ("source_id", 1)]).skip(offset).limit(limit + 1).to_list(limit + 1)
-    page = [public_item(row) for row in rows[:limit]]
+    # Both complete and partial headers store the actual number of immutable
+    # *observed* rows. Never display a certified empty page when even one
+    # expected stored exception is unavailable or a generation is truncated.
+    total = header.get("count") if header["coverage"] == "complete" else header.get("observed_count")
+    expected_visible = min(limit, max(0, total - offset))
+    expected_lookahead = 1 if total > offset + limit else 0
+    if len(rows) != expected_visible + expected_lookahead:
+        return {**unknown(category, "invalid_projection"), "items": [],
+                "next_offset": None}
+    page = [public_item(row) for row in rows[:expected_visible]]
     if any(item is None for item in page):
         return {**unknown(category, "invalid_projection"), "items": [],
                 "next_offset": None}
-    next_offset = offset + limit if len(rows) > limit else None
+    next_offset = offset + limit if expected_lookahead else None
     return {**header, "items": page, "next_offset": next_offset}
