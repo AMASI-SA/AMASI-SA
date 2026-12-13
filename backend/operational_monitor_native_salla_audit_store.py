@@ -32,6 +32,14 @@ FIELDS = frozenset({
     "source_id", "reference", "source_type", "currency",
     "status", "reason_code", "reason_label",
 })
+LABELS = {
+    "salla_order_absent_from_mezan_source":
+        "الطلب موجود في سلة ولم يصل مصدره إلى ميزان؛ راجع المزامنة والقيد",
+    "salla_order_local_identity_or_freshness_conflict":
+        "هوية الطلب أو حداثة مصدره في ميزان تحتاج مراجعة",
+    "salla_order_created_at_unverified":
+        "تاريخ إنشاء طلب سلة غير مثبت ضمن فترة المراقبة",
+}
 
 
 def _utc(value):
@@ -87,10 +95,12 @@ def make_audit_document(source, *, owner_id, observed_at):
     for item in found:
         if (not isinstance(item, dict) or set(item) - FIELDS
                 or item.get("source_type") != "native_salla_order_list"
+                or not isinstance(item.get("status"), str)
                 or item.get("reason_code") not in ALLOWED.get(item.get("status"), ())
                 or item.get("currency") not in (None, "")
                 or not isinstance(item.get("source_id"), str)
                 or not item["source_id"].startswith("salla-source:")
+                or len(item["source_id"]) > len("salla-source:") + 64
                 or not item["source_id"][len("salla-source:"):].isascii()
                 or not item["source_id"][len("salla-source:"):].isdecimal()
                 or not isinstance(item.get("reference"), str)
@@ -109,7 +119,7 @@ def make_audit_document(source, *, owner_id, observed_at):
             "source_type": "native_salla_order_list",
             "status": item["status"],
             "reason_code": item["reason_code"],
-            "reason_label": item["reason_label"],
+            "reason_label": LABELS[item["reason_code"]],
         })
     rows.sort(key=lambda value: (value["source_id"], value["reason_code"]))
     scanned = _utc(observed_at)
