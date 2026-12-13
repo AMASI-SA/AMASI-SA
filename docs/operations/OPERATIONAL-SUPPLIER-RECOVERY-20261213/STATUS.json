@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue exact current-A3bfc1dc932b6160bff174c6c320cc1b26af96998 CI on Draft PR2397. Await all applicable current workflows and foreign PR2394 lease closure. Fresh native status must be inactive before rehearsal or /app change; never abort/verify foreign lease. Then copy NEW JSONd85b51... as intent-only B and require exact-B CI/two clean-clone rehearsals/native normal merge/all v5 gates. Superseded A1 candidate8a3b.../old PR2395 must not be used. Actual unsupported original files remain unread, no Emkan fee support/posting claimed. Keep supplier recovery accepted, do not repeat.",
-  "updated_utc": "2026-12-13T21:21:40.145402+00:00",
+  "updated_utc": "2026-12-13T21:24:22.585111+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -587,8 +587,8 @@
     "source_a": "76df653492b403d4389cea863c1e886f936fb38e",
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
-    "draft": true,
-    "state": "ALL_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_PASSED_READY_FOR_AUTHORIZED_NORMAL_BROWSER_MERGE",
+    "draft": false,
+    "state": "NATIVE_NORMAL_BROWSER_MERGE_VERIFIED_ACTUAL_SHARED_ADAPTER_NEXT",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -665,7 +665,8 @@
       "production_changed": false,
       "lease_created": false,
       "intent_git_proof": "Only current exact Linux artifact JSON copied. Git blob SHA2564b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc, source A ancestor, J-to-A intent history empty, A-to-B diff only release/release-intent-v5.json. Official verify_release_intent_git re-derived exact Backend/control manifests and passed; worktree clean, B pushed. Windows full POSIX loader remains unsupported; both exact-B clean-clone Linux gates required.",
-      "before_B_gate": "Fresh unmodified native status inactive; original foreign3-check report exact A/M/R verified read-only and original bytes preserved after closure, shared tracked files clean and fresh origin unchanged J2256. No other owner lease operation."
+      "before_B_gate": "Fresh unmodified native status inactive; original foreign3-check report exact A/M/R verified read-only and original bytes preserved after closure, shared tracked files clean and fresh origin unchanged J2256. No other owner lease operation.",
+      "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e"
     },
     "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source.",
     "current_local_integration": "Fresh exact ERP-current source:199passed plus33subtests, zero failures/errors/skips, exit0 in61.68s across original-reader/realMongo/dashboard dated authority/ERP source+mount. Three existing Pydantic warnings. Reader UI/runtime/test blobs exactly equal A2; full new-source frontend CI also runs.",
@@ -684,7 +685,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Fresh unchanged origin J and exact PR head B; authorized native browser Ready for review then Create a merge commit, never squash/rebase. Assert M tree exactly B/A ancestor/intent-only post-A diff. Fresh native inactive guard and tracked-clean production branch before ff-only exact M and full same-entry cd frontend/yarn build rehearsal with durable original log/exit receipts. Only after exact adapter success prepare/prepublish, native single publication, explicit newer green and original full3 verify. Then inspect actual originals before source-backed fee support; no financial write until full release proof. Never deploy evidence-only branch or replay completed supplier recovery.",
+    "next": "Before any shared /app change run fresh unmodified status and require inactive, production branch/tracked clean/fresh origin exact M. ff-only exact M preserving unrelated/untracked/unsaved files, then full normal cd frontend/yarn build adapter with durable original log/start/exit receipts. No lease during rehearsal. Require exact A/R/full isolated package proof, prepare/prepublish and single authorized native publication/newer success/original full3verify. No Production runtime change or financial write yet. Inspect original evidence next after proof; never deploy evidence-only branch or replay supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -784,6 +785,20 @@
       "head": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
       "tracked_clean": true,
       "scope": "Read-only original guard status before merge; no shared source change, own lease or publication."
+    },
+    "merge": {
+      "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+      "merged_at": "2026-12-13T21:23:26Z",
+      "native_browser_success_observed": true,
+      "method": "Create a merge commit",
+      "parents": [
+        "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+        "2d2459505c7b39267c29db7286b30f4cca20702c"
+      ],
+      "M_tree_equals_B": true,
+      "A_ancestor": true,
+      "post_A_intent_only": true,
+      "frozen_B_clean": true
     }
   }
 }
