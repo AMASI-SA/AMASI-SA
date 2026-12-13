@@ -40,7 +40,10 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
 
 def test_monitoring_router_exposes_only_owner_scoped_get_endpoints():
     text = source("operational_monitoring_routes.py")
-    assert text.count("@router.get(") == 2
+    # The third read is the owner-only cached original Salla source-audit
+    # view. No new mutation or background scan path is allowed.
+    assert text.count("@router.get(") == 3
+    assert '@router.get("/workspace/monitoring/orders/native-salla-gaps")' in text
     assert "@router.post(" not in text
     assert "@router.put(" not in text
     assert "@router.delete(" not in text
