@@ -8,9 +8,11 @@ const canUseBalances = () => canReadOperationalPage()
   && !document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');
 
 export function useVisibleBalanceFreshness({ context, identity, canRefresh, onConfirmed,
-  manager = balanceFreshnessManager }) {
+  enabled = true, manager = balanceFreshnessManager }) {
   const actor = context?.actor?.id, scope = context?.session_scope;
-  const owner = context?.actor?.is_owner === true && Boolean(actor && scope);
+  // No source-health consumer on ledger/assets/parties/reports navigation.
+  // This is a UI read isolation boundary, not a change to financial posting.
+  const owner = enabled === true && context?.actor?.is_owner === true && Boolean(actor && scope);
   const uiKey = JSON.stringify([identity, actor, scope, context?.permission_version, context?.status]);
   const latest = useRef(null);
   latest.current = { uiKey, owner, canRefresh: Boolean(canRefresh && context?.status === 'active'), onConfirmed };
