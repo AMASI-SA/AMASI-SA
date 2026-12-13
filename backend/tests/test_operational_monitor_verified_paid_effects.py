@@ -335,7 +335,8 @@ def test_posted_provider_obligation_without_party_type_cannot_be_called_matched(
 
 def test_definitively_missing_capture_has_explicit_certified_eligibility_but_no_global_count():
     result=classify()
-    assert result["posting_eligibility_certified"] is False or result["findings"][0]["status"] != "not_posted"
+    assert result["findings"][0]["status"] == "not_posted"
+    assert result["posting_eligibility_certified"] is True
     # A certified, no-alternative missing one-order proof still cannot certify
     # complete enumeration of other Salla orders.
     assert result["source_full_inventory_verified"] is False
