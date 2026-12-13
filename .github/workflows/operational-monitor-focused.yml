@@ -1,0 +1,41 @@
+name: Operational Monitoring Focused Acceptance
+on:
+  pull_request:
+    paths:
+      - "backend/operational_monitor*.py"
+      - "backend/tests/test_operational_monitor*.py"
+      - "frontend/src/pages/operational/ApprovedMonitoringCenter*"
+      - ".github/workflows/operational-monitor-focused.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor-python-boundaries:
+    name: Monitoring synthetic Python boundaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install focused test runner
+        run: python -m pip install --disable-pip-version-check pytest==9.1.1
+      - name: Verify monitoring syntax
+        run: python -m compileall -q backend/operational_monitor*.py
+      - name: Run every new monitoring unit test (must not skip)
+        env:
+          PYTHONPATH: backend
+          PYTHON_DOTENV_DISABLED: "1"
+        run: |
+          set -euo pipefail
+          # The actual canonical provider-history integration suite has its
+          # own dependency-pinned workflow (operational-monitor-real-provider-history).
+          # Keep the focused synthetic suite independently executable.
+          mapfile -t cases < <(find backend/tests -maxdepth 1 -type f \
+            -name 'test_operational_monitor*.py' \
+            ! -name 'test_operational_monitor_real_*.py' | sort)
+          test "${#cases[@]}" -ge 10
+          python -m pytest --noconftest -q "${cases[@]}" --tb=short -ra
