@@ -1,0 +1,79 @@
+"""Pure bridge verifies cached observations cannot certify missing money totals."""
+import pytest
+from operational_monitor_partial_candidate_bridge import candidate_proof
+
+
+def candidate(category="refund_sources", **patch):
+    row={
+        "source_id":"salla:123","reference":"123","status":"awaiting_account_source",
+        "reason_code":"refund_payout_account_missing",
+        "reason_label":"حساب الصرف غير محدد","amount":"80.00","currency":"SAR",
+        "source_type":"salla_customer_refund",
+    }
+    output={
+        "category":category,"coverage":"partial","count":None,
+        "observed_count":1,"findings":[row],
+        "source_reads_performed":True,
+        "financial_posting_performed":False,
+        "provenance":"saved_salla_refund_hints_not_original_source",
+    }
+    output.update(patch)
+    return output
+
+
+def test_partial_refund_bridges_to_monitor_without_claiming_full_accounting_coverage():
+    proof,rows=candidate_proof(
+        "owner",candidate(),observed_at="2026-12-13T03:00:00+03:00")
+    assert proof["category"]=="refund_sources"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert proof["source_available"] is True
+    assert proof["observed_at"]=="2026-12-13T00:00:00+00:00"
+    assert len(proof["source_digest"])==64
+    assert rows[0]["status"]=="awaiting_account_source"
+    assert rows[0]["owner_id"]=="owner"
+
+
+def test_driver_receipt_candidate_keeps_awaiting_approval_without_posting():
+    x=candidate("driver_receipts")
+    x["findings"][0].update(status="awaiting_approval",
+        reason_code="driver_receipt_approval_pending")
+    proof,rows=candidate_proof(
+        "owner",x,observed_at="2026-12-13T00:00:00Z")
+    assert proof["category"]=="driver_receipts"
+    assert rows[0]["status"]=="awaiting_approval"
+    assert proof["effects_complete"] is False
+
+
+@pytest.mark.parametrize("change",[
+    {"coverage":"complete","count":1},
+    {"count":0},
+    {"source_reads_performed":False},
+    {"financial_posting_performed":True},
+    {"observed_count":2},
+    {"findings":None},
+])
+def test_bridge_rejects_fake_complete_or_mismatched_saved_source_proof(change):
+    with pytest.raises(ValueError):
+        candidate_proof("owner",candidate(**change),
+            observed_at="2026-12-13T00:00:00Z")
+
+
+def test_bridge_refuses_unzoned_time_unknown_category_and_missing_owner():
+    with pytest.raises(ValueError):
+        candidate_proof("owner",candidate(),
+            observed_at="2026-12-13T00:00:00")
+    with pytest.raises(ValueError):
+        candidate_proof("owner",candidate(category="taxes"),
+            observed_at="2026-12-13T00:00:00Z")
+    with pytest.raises(ValueError):
+        candidate_proof("",candidate(),
+            observed_at="2026-12-13T00:00:00Z")
+
+
+def test_repeated_identical_cached_refund_facts_keep_deterministic_generation():
+    one=candidate_proof("owner",candidate(),observed_at="2026-12-13T00:00:00Z")[0]
+    two=candidate_proof("owner",candidate(),observed_at="2026-12-13T01:00:00Z")[0]
+    assert one["source_digest"]==two["source_digest"]
+    assert one["effects_digest"]==two["effects_digest"]
+    assert one["observed_at"]!=two["observed_at"]
