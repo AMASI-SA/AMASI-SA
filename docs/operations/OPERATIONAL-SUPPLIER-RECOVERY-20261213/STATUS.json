@@ -35,14 +35,17 @@
     "final_frontend": "Node24.19.0,Yarn1.22.22,frozen-lockfile install exit0. Three affected supplier/receiving UI suites:45 passed,exit0,11.817s. Existing hidden-page cancellation, stale session/invoice/revision and write-capable-response refusal remain green.",
     "environment_diagnosis": "CRA/Jest default testMatch escapes the Windows .codex root as a backslash. The first ordinary invocation discovered no tests (exit1). The successful run overrides only testMatch with the exact three affected suite names, retaining the actual repository resolver/configuration and tests. No lockfile or test suppression change.",
     "diff": "git diff --check exit0. Only the listed runtime/tests plus this status changed; no new financial writer or permission scope.",
-    "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner."
+    "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner.",
+    "manual_combined_review": "Reviewed the exact d714 source diff, affected storage/HTTP/UI regression additions and adjacent integration seams. No new financial writer, allocation mutation, admission guard relaxation, unrelated source edit or private record found. Original currency separation, owner/snapshot refusal, cooperative budget and explicit allocation uncertainty retained.",
+    "test_fixture_cleanup": "Owned loopback Mongo8.0.12 test process38580 shut down through native admin shutdown after checking exact executable/arguments/replica set and loopback listener. Process and port27305 listener subsequently absent; fixture files retained.",
+    "ci_progress": "Exact source d714: Backend preflight and both Host Node engine/dispatcher contracts successful. Operational browser/mobile/visibility, canonical-worker exclusion and frontend suites successful. Comprehensive operational backend and governed frontend candidate build still queued; no artifact frozen or merge/release performed."
   },
   "private_evidence": "Owner host Downloads only; no real invoice references, original financial rows, private amounts/counts or customer/employee data in Git/CI.",
   "production_changed_by_this_stage": false,
   "manual_financial_writes": false,
   "lease_created": false,
-  "next": "Push this verified read-only evidence slice and open a Draft PR with exact-head CI. Inspect its actual combined diff and CI, then freeze a new governed source/intent pair only after it is final. Before shared workspace changes/rehearsal re-read inactive guard status. Publish through the native browser with every v5 gate and full post-deploy proof before any financial correction. Re-read each residual invoice's now-visible actual source/payment/opening evidence and implement/apply only source-proven corrections; current financial recovery remains incomplete.",
-  "updated_utc": "2026-12-13T00:41:38.419Z",
+  "next": "Await the exact d714 candidate governed frontend build artifact and comprehensive backend CI; investigate any failure. Freeze intent-only B mechanically from that verified artifact only after source remains final and Production base remains7528df9db6f667cbb101e112b29ad3abdc3fd5a5. Run exact-B CI/rehearsals and all native v5 shared release gates, verify newer deployment and all three probes. Then inspect actual original per-invoice evidence and continue source-proven repairs; owner supplied no factual repayment/opening allocation.",
+  "updated_utc": "2026-12-13T00:48:50.341Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
