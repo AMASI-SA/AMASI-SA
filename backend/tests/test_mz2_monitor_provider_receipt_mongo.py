@@ -74,6 +74,51 @@ def test_accountant_receipt_is_recorded_without_order_assignment_or_any_workbook
     run(execute)
 
 
+@pytest.mark.parametrize("variation,requires_review", [
+    ("same_bank_reference", True),
+    ("case_and_whitespace", True),
+    ("same_reference_different_amount", True),
+    ("different_bank", False),
+    ("different_owner", False),
+    ("different_reference", False),
+])
+def test_on_account_credit_flags_native_voucher_overlap_without_new_posting(monkeypatch, variation, requires_review):
+    from operational_financial_position_state import read_financial_position_state
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        movement_id = await account_inflow(db)
+        state = await read_financial_position_state(db, "owner")
+        movement_row = next(row for row in state["movements"] if row["id"] == movement_id)
+        native = dict(user_id="owner", id="other-native-voucher", provider="tamara",
+                      bank_account_id=movement_row["bank_id"], bank_reference=REF,
+                      amount="10000.00", received_on=DAY)
+        if variation == "case_and_whitespace":
+            native["bank_reference"] = "  hidden-ref-10000  "
+        elif variation == "same_reference_different_amount":
+            native["amount"] = "9999.99"
+        elif variation == "different_bank":
+            native["bank_account_id"] = "another-bank"
+        elif variation == "different_owner":
+            native["user_id"] = "another-owner"
+        elif variation == "different_reference":
+            native["bank_reference"] = "OTHER-REF"
+        await db.mz2_bank_receipts.insert_one(native)
+        result = await read(db, movement_id=movement_id)
+        assert result["receipt_recorded"] is True and result["amount"] == "10000.00", result
+        assert result["provider"] == "tamara" and result["currency"] == "SAR"
+        if requires_review:
+            assert result["status"] == "needs_review"
+            assert result["reason_code"] == "account_receipt_native_overlap"
+        else:
+            assert result["status"] == "recorded_on_account"
+            assert "reason_code" not in result
+        assert result["journal_verified"] is None and result["financial_posting_performed"] is False
+    run(execute)
+
+
 async def voucher(db, source="manual", *, provider="tamara", amount="10000.00"):
     await provision_native_opening(db, bank_balances={"bank": 0}, zero_accounts=[("bank", "cash", "main")], entries=[
         dict(entity_type="payment_gateway", entity_id=provider, sub_account="receivable",
