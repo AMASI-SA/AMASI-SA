@@ -21,3 +21,43 @@ The existing native Salla list-gap reader (#2389) finds original Salla order ide
 This module is UNMOUNTED / unscheduled / read-only. It does not receive traffic and does not write shared monitoring category findings until an independent, reviewed owner-bound source collector and **complete saved accounting effect inventory** can certify its input. No use of Salla GET or production Mongo in this PR. Proposed integration remains additive to source-audit #2389 and existing full monitoring UI #2384.
 
 ADR-001 alignment: additive (1), disabled until reviewed (3), canonical normalization (4/6), single SSOT (9), idempotency (10), tenant bound (11), secrets never exposed (14).
+
+
+## Separate owner-only native payment probe (disabled by default)
+`backend/operational_monitor_native_paid_probe.py` adds a one-order
+`read_one_native_paid_effect` function with its own
+`MEZAN_MONITOR_NATIVE_PAID_EFFECT_READ_ENABLED=1` switch. It has no API
+handler, scheduled task or startup integration. When a separately authorized
+owner-bound worker explicitly calls it, it:
+1. Verifies the unique connected Salla merchant binding for the owner, both
+   before and after the network read.
+2. Uses the existing `call_salla` GET on `/orders/{id}`, and the existing
+   fully paginated `_complete_pages` GET on `/transactions?order_id={id}`
+   (up to three pages). Missing/ambiguous source proof does not create money.
+3. Reads the current **integrity-checked financial report snapshot**, not a
+   raw webhook status; runs the pure native capture matcher; then validates the
+   financial snapshot revision and the authenticated owner again.
+4. Returns **matched** if capture fact and provider obligation are both
+   consistent, or a **review/unknown** case. It intentionally sets
+   `committed_effects_complete=False`,
+   `alternative_paths_complete=False`, and
+   `existing_writer_eligibility_verified=False` because simply reading
+   the current saved snapshot does not prove all other financial routes
+   (statement, provider page, COD, manual collection, ad hoc charge)
+   have been examined. It **cannot** return definitive `not_posted`.
+
+Salla token service may rotate an OAuth token as part of authenticated reads;
+no Salla order, account balance, ledger, refund, local store data or audit
+category is written by this probe. No source-GET is invoked by the frontend
+cached source panel. The actual owner account/probe credentials are never
+returned to the browser; only fixed review codes are present.
+
+## Cross-cutting matcher safety repair
+The existing draft `operational_monitor_effect_matcher.py` also now requires
+the **independently certified committed-effect inventory** to classify a
+missing effect as `not_posted` or `partial_posting`. Its new optional
+`recorded_complete=False` default prevents a partial ledger scan from
+claiming true missing money. Original `source_complete` remains the
+external-event enumeration certificate and is distinct from the recorded
+inventory. These changes remain **monitor-only**, not additional gates on the
+financial writer or normal balances.
