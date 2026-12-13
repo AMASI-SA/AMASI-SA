@@ -375,7 +375,7 @@ def payment_source_kinds(policy):
     return ({"bank", "cash"} if payee_kinds else set()) | ({"employee_custody"} if can_spend_custody else set())
 
 
-async def resource_catalog(db, owner, policy, state, *, ad_bank_fx=False, reviewed_counts=None, selected_resource=None, directory_only=False, selected_kind=None, provider_positions=False, provider_orders=False,
+async def resource_catalog(db, owner, policy, state, *, ad_bank_fx=False, reviewed_counts=None, selected_resource=None, directory_only=False, selected_kind=None, provider_positions=False, provider_orders=False, receipt_review_only=False,
                            selected_kinds=None, identities_by_kind=None, computed_override=None):
     from operational_ad_balance_sar import workspace_amounts
     from operational_workspace_order_issues import issue_badge, navigation_counts
@@ -426,7 +426,8 @@ async def resource_catalog(db, owner, policy, state, *, ad_bank_fx=False, review
             continue
         if selected_kinds is not None and kind not in selected_kinds:
             continue
-        if not policy.owner_override and not any(r["kind"] == kind for r in policy.resources):
+        if (not policy.owner_override and not any(r["kind"] == kind for r in policy.resources)
+                and not (receipt_review_only and directory_only and kind == "bank" and policy.receipt_review_banks)):
             continue
         with read_diagnostics.phase("catalog." + kind):
             catalog = await entities(db, owner, kind, operational_state=state,
@@ -435,7 +436,9 @@ async def resource_catalog(db, owner, policy, state, *, ad_bank_fx=False, review
             if selected_resource and row["id"] != selected_resource[1]:
                 continue
             access = policy.resource(kind, row["id"])
-            if not (access["use"] or access["balance"] or access["movements"] != "none"):
+            if not (access["use"] or access["balance"] or access["movements"] != "none"
+                    or receipt_review_only and directory_only and kind == "bank"
+                    and policy.can_review_bank_receipts(row["id"])):
                 continue
             if row.get("ready") is False or row.get("settings_complete") is False:
                 continue

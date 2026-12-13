@@ -91,6 +91,22 @@ beforeEach(() => {
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
+test('receipt-only bank delegation leaves general money use, movements and balances denied', async () => {
+  await render(<AccessEditor user={user} catalog={catalog} identity="owner" />);
+  await click(labeledControl('اعتماد إيصالات الموصلين على بنك المؤسسة'));
+  expect(labeledControl('استخدام بنك المؤسسة').checked).toBe(false);
+  expect(labeledControl('حركات بنك المؤسسة').value).toBe('none');
+  expect(labeledControl('رصيد بنك المؤسسة').checked).toBe(false);
+  expect(labeledControl('كشف فترة بنك المؤسسة').checked).toBe(false);
+  await submit();
+  expect(api.saveUserAccess).toHaveBeenCalledWith('staff', expect.objectContaining({
+    receipt_review_banks: ['bank'], resources: [], operations: [],
+  }));
+  await click(labeledControl('اعتماد إيصالات الموصلين على بنك المؤسسة'));
+  await submit();
+  expect(api.saveUserAccess.mock.calls[1][1].receipt_review_banks).toEqual([]);
+});
+
 test('legacy grants keep report and print denied and changing a report grant never enables money use or balances', async () => {
   api.userAccess.mockResolvedValue({ user, access: { version: 7, enabled: true, operations: [], resources: [
     { kind: 'bank', id: 'bank', use: true, movements: 'own', balance: false },

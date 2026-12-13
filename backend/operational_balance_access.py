@@ -79,15 +79,20 @@ def policy_version(value):
 def normalized_policy(value, *, owner=None):
     """Fail closed for malformed stored grants, including permissive strings."""
     empty = {"version": policy_version(value), "enabled": False,
-             "operations": [], "resources": []}
+             "operations": [], "resources": [], "receipt_review_banks": []}
     if (not isinstance(value, dict) or type(value.get("enabled")) is not bool
             or owner is not None and value.get("owner_id") != owner):
         return empty
     operations, resources = value.get("operations", []), value.get("resources", [])
+    receipt_banks = value.get("receipt_review_banks", [])
     if (not isinstance(operations, list) or len(operations) > len(OPERATION_LABELS)
             or any(not isinstance(key, str) or key not in OPERATION_LABELS for key in operations)
             or len(set(operations)) != len(operations)
-            or not isinstance(resources, list) or len(resources) > 10000):
+            or not isinstance(resources, list) or len(resources) > 10000
+            or not isinstance(receipt_banks, list) or len(receipt_banks) > 10000
+            or any(not isinstance(identity, str) or not identity or identity != identity.strip()
+                   or len(identity) > 200 for identity in receipt_banks)
+            or len(set(receipt_banks)) != len(receipt_banks)):
         return empty
     clean, seen = [], set()
     for row in resources:
@@ -109,7 +114,7 @@ def normalized_policy(value, *, owner=None):
                       "movements": row["movements"], "balance": row["balance"],
                       "report": row.get("report", False), "print": row.get("print", False)})
     return {"version": empty["version"], "enabled": value["enabled"],
-            "operations": list(operations), "resources": clean}
+            "operations": list(operations), "resources": clean, "receipt_review_banks": list(receipt_banks)}
 
 
 async def fresh_identity(db, principal, expected_owner=None):
@@ -140,6 +145,7 @@ class AccessPolicy:
     version: int
     operations: tuple[str, ...]
     resources: list[dict]
+    receipt_review_banks: tuple[str, ...] = ()
     _resource_index: dict = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
@@ -163,6 +169,11 @@ class AccessPolicy:
         access = self.resource(kind, identity)
         return access["use"] or access["balance"] or access["movements"] != "none"
 
+    def can_review_bank_receipts(self, identity):
+        # Matching one authorized receipt never grants bank entries or ledger reads.
+        return bool(identity) and self.can_operation("courier.review") and (
+            self.owner_override or identity in self.receipt_review_banks)
+
     def can_read_movement(self, kind, identity, actor_id):
         mode = self.resource(kind, identity)["movements"]
         return mode == "all" or mode == "own" and bool(actor_id) and actor_id == self.actor["id"]
@@ -183,7 +194,8 @@ class AccessPolicy:
         return {"actor": {"id": self.actor["id"], "name": self.actor.get("name") or ""},
                 "owner_id": self.owner_id, "owner_override": self.owner_override,
                 "enabled": self.enabled, "version": self.version,
-                "operations": list(self.operations), "resources": deepcopy(self.resources)}
+                "operations": list(self.operations), "resources": deepcopy(self.resources),
+                "receipt_review_banks": list(self.receipt_review_banks)}
 
 
 async def load_access(db, actor, owner):
@@ -195,7 +207,8 @@ async def load_access(db, actor, owner):
     policy_result = AccessPolicy(actor=actor, owner_id=owner, owner_override=owner_override,
                         enabled=enabled, version=policy["version"],
                         operations=tuple(OPERATION_LABELS if owner_override else policy["operations"] if enabled else []),
-                        resources=deepcopy(policy["resources"] if enabled and not owner_override else []))
+                        resources=deepcopy(policy["resources"] if enabled and not owner_override else []),
+                        receipt_review_banks=tuple(policy["receipt_review_banks"] if enabled and not owner_override else []))
     from customer_refund_access import refund_scope_active, project_customer_refund_access
     if refund_scope_active():
         policy_result = await project_customer_refund_access(db, policy_result)
