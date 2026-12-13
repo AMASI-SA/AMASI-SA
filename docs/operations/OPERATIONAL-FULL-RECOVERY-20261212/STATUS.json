@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T21:05:57.770674+00:00",
+  "last_checkpoint_utc": "2026-12-13T21:11:50.496911+00:00",
   "active_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
     "branch": "codex/operational-statement-original-read-20261213-erp-current",
@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": true,
-    "state": "EXACT_INTENT_B_FROZEN_ALL_SOURCE_CI_GREEN_EXACT_B_CI_PENDING",
+    "state": "EXACT_B_CLEAN_CLONE_HOST_REHEARSALS_VERIFIED_REMAINING_B_CI_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -327,8 +327,30 @@
       "operational_run": 49163635089,
       "stock_run": 49163635212,
       "all_applicable_passed": false,
-      "scope_skip": "TikTok Creator Release Candidate workflow was conditionally skipped; inspect source condition and distinguish this from acceptance-test skips.",
-      "native_host_rehearsals": "Both Host20.20.2 and24.19.0 actual clean-clone adapter jobs must execute successfully; source-A skipped rehearsals are not B evidence."
+      "scope_skip": "Expected TikTok branch-specific candidate workflow skip: .github/workflows/tiktok-content-release-candidate.yml requires head codex/tiktok-content-ci-20261011. Its code does not apply to this branch. Readiness manual-redeploy notice is push-only, correctly skipped on PR. No acceptance-test skip or missing required B rehearsal.",
+      "native_host_rehearsals": {
+        "both_executed_and_passed": true,
+        "run": 49163635119,
+        "20.20.2": {
+          "job": 151238427189,
+          "artifact": 16696902247,
+          "archive_sha256": "94fd7b9aa61e0d1c781d4a29f27736b566187d28a684b52163a7dcdb5bfe3510"
+        },
+        "24.19.0": {
+          "job": 151238427175,
+          "artifact": 16697286340,
+          "archive_sha256": "85811d904fbe8e30e4a6a46649f10215782f49dbf4fa1755f2e4a162a883774a"
+        },
+        "package_boundary_proof_sha256": "f2dd089b29a1d4e04ff98a84dcf4b75f3d421ff87ed7465b7d42895433012d3a",
+        "same_package_proof_bytes_across_hosts": true,
+        "backend_identity_sha256": "f7ce72299fa2f2144d3354e926f38ae2fe2c0f0c8e637c9283bed637d4c33ba7",
+        "backend_package_tree_sha256": "f732bfa5a915ac68a8e8ed7c2233fc2598cd063ed1935f3f4d623a148ebcb799",
+        "frontend_package_tree_sha256": "f76ee69abc95dbd55e6171e6e300f94e9d95eb9347e11d4036aa0b6d314c5922",
+        "frontend_build_meta_sha256": "215847eb9241147c3a360a003fa5f50ac19fd20121665f39039d15385e92348d",
+        "frontend_artifact_tree_sha256": "32570b0664fb9fc1694bd181d88903cd473b91396b66c980276f5436f4d470f7",
+        "verification": "Exact B host jobs succeeded, both original logs contain exact R99/source A and deployment B. Connector-downloaded evidence archives matched exact GitHub artifact digests; original report/log/env/runtime files retained owner-local. Independently asserted actual host Node/Yarn/Linux, exact source A/R, standalone Backend health/identity and Frontend artifact/JSON content type; package proof bytes identical across hosts. This proves clean-clone candidate contents, not Emergent snapshot order or actual outer Cloud argv."
+      },
+      "latest": "Readiness including both actual hosts passed; remaining exact-B operational/stock/CodeQL/G47 workflows were still running at observation. No all-B success claim."
     }
   },
   "completed_supplier_evidence_release": {
