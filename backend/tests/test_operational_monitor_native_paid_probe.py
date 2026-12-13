@@ -9,9 +9,56 @@ import pytest
 from operational_monitor_native_paid_probe import (
     FLAG, read_one_native_paid_effect,
 )
-from test_operational_monitor_verified_paid_effects import (
-    original, transaction, saved, fact, obligation, OWNER, OID, NUMBER, REF,
-)
+OWNER="owner"
+OID="123"
+NUMBER="451"
+REF="CAPTURE-1"
+
+
+def original():
+    return {
+        "id":OID,"reference_id":NUMBER,"order_number":NUMBER,
+        "created_at":"2026-12-10T08:00:00+03:00",
+        "status":{"slug":"under_review"},
+        "payment_method":"tamara",
+        "amounts":{"total":{"amount":"300.00","currency":"SAR"}},
+        "payment":{"method":"tamara","status":"paid",
+                   "paid_amount":{"amount":"300.00","currency":"SAR"},
+                   "reference":REF,"paid_at":"2026-12-10T10:00:00+03:00"},
+        "payment_methods":[{"payment_method":"tamara","amount":"300.00",
+            "currency":"SAR","transaction_reference":REF}],
+        "customer_name":"PRIVATE CUSTOMER",
+    }
+
+
+def transaction():
+    return {
+        "id":"transaction-1","references":{"order_id":OID,"transaction":REF},
+        "payment_method":{"slug":"tamara"},"status":{"slug":"paid"},
+        "total":{"amount":"300.00","currency":"SAR"},
+        "paid_at":"2026-12-10T10:00:00+03:00",
+        "card_number":"SECRET-DO-NOT-LEAK",
+    }
+
+
+def saved():
+    return {
+        "owner_id":OWNER,"status":"active",
+        "started_at":"2026-12-01T00:00:00+03:00",
+        "engine":{"as_of":"2026-12-13T10:00:00+03:00",
+                  "facts":{},"obligations":{},"provider_reports":{}},
+        "movements":[],"customer_collections":[],
+    }
+
+
+def fact():
+    return {"order_id":OID,"provider":"tamara","amount":"300.00"}
+
+
+def obligation():
+    return {"id":"provider:"+OID,"kind":"provider",
+            "party_id":"tamara","currency":"SAR",
+            "direction":"receivable","confirmed":"300.00"}
 
 
 class Cursor:
