@@ -96,7 +96,7 @@ def test_out_of_range_issue_count_and_colliding_identity_cannot_be_silently_trun
     with pytest.raises(ValueError,match="bounded"):
         scan([error() for _ in range(MAX_ISSUES+1)])
     with pytest.raises(ValueError,match="too long"):
-        scan([error(code="x"*80,source="shipping:" + "y"*123)])
+        scan([error(code="shipping_" + "x"*71,source="shipping:" + "y"*117)])
 
 
 def test_worker_only_saved_source_read_is_owner_scoped(monkeypatch):
