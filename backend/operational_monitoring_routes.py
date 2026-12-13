@@ -1,5 +1,5 @@
 """Owner-only saved-monitor API. Never starts source checks, refreshes, or posting."""
-from fastapi import Depends, Query
+from fastapi import Depends, Query, Response
 from starlette.requests import Request
 
 from operational_balance_store import fail
@@ -22,15 +22,17 @@ def attach_monitoring_routes(router, db, current_user, scope):
         return value
 
     @router.get("/workspace/monitoring")
-    async def monitoring_overview(request: Request, user=Depends(current_user)):
+    async def monitoring_overview(request: Request, response: Response, user=Depends(current_user)):
+        response.headers["Cache-Control"] = "no-store"
         return await run_visible_report_read(
             request, lambda: checked_read(user, lambda owner: overview(db, owner)))
 
     @router.get("/workspace/monitoring/{category}")
-    async def monitoring_category(request: Request, category: str,
+    async def monitoring_category(request: Request, response: Response, category: str,
                                   offset: int = Query(0, ge=0, le=10000),
                                   limit: int = Query(25, ge=1, le=25),
                                   user=Depends(current_user)):
+        response.headers["Cache-Control"] = "no-store"
         if category not in CATEGORIES:
             fail("operational_monitor_category_invalid", "قسم المراقبة غير معروف", 404)
         return await run_visible_report_read(
