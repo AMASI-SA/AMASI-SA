@@ -214,7 +214,9 @@ a third-party public host or create a second ChatGPT/Mezan app.
 Security: only signed HTTPS ChatGPT file-host URLs are downloaded; no redirects,
 embedded credentials, custom ports, local/private IP addresses, unbounded
 media, or unverified file signatures are allowed. Permitted server-owned exact host origins are `files.oaiusercontent.com`,
-`files.openai.com` and `api.openai.com`; deployments can add a separately
+`files.openai.com`, `api.openai.com` and
+`sdmntprindiasocentral.oaiusercontent.com`, the exact ChatGPT Work attachment
+origin observed through the production connector. Deployments can add a separately
 verified **exact** hostname through `MEZAN_MCP_CHATGPT_FILE_HOSTS`.
 All HTTP requests reconstruct their HTTPS authority from the server-side
 allowlist; URL-provided hosts never become network targets and redirects

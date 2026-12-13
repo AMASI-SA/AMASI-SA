@@ -12,11 +12,20 @@ from .countdown_reader import CountdownReader as SallaOriginalOrderReader
 from .vendor.salla_original_order_reader import SallaReadError
 
 
+_OBSERVATION_STAGES = {
+    "salla_reader_order_changed": "header",
+    "salla_reader_items_changed": "items",
+    "salla_reader_header_items_conflict": "header_items",
+    "salla_reader_deadline_changed": "deadline",
+}
+
+
 class SourceUnavailable(ValueError):
     """Fixed diagnostics only; never retain upstream exceptions or payloads."""
 
-    def __init__(self, reason, *, diagnostic="source_unavailable"):
+    def __init__(self, reason, *, diagnostic="source_unavailable", stage=None):
         super().__init__(reason)
+        self.stage = stage if diagnostic == "observation_changed" and stage in _OBSERVATION_STAGES.values() else None
         self.diagnostic = diagnostic if diagnostic in _SAFE_DIAGNOSTICS else "source_unavailable"
 
 
@@ -39,6 +48,7 @@ _READER_CATEGORIES = {
     "salla_reader_pagination_missing": "items_incomplete",
     "salla_reader_page_limit_exceeded": "items_incomplete",
     "salla_reader_item_limit_exceeded": "items_incomplete",
+    "salla_reader_deadline_changed": "observation_changed",
     "salla_reader_order_changed": "observation_changed",
     "salla_reader_items_changed": "observation_changed",
     "salla_reader_header_items_conflict": "observation_changed",
@@ -159,6 +169,7 @@ class OriginalSourceService:
             raise SourceUnavailable(
                 "erp_source_observation_unavailable",
                 diagnostic=_safe_reader_diagnostic(error),
+                stage=_OBSERVATION_STAGES.get(str(error)),
             ) from None
         except TimeoutError:
             raise SourceUnavailable(

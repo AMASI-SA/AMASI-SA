@@ -88,6 +88,52 @@ test('explains a blocked invoice without showing any proposed amounts', async ()
   expect(section.querySelector('table')).toBeNull();
 });
 
+test('an independently proved currency repair does not claim that supplier account payments paid this invoice',async()=>{
+  api.receivingCorrectionPreview.mockResolvedValue({...preview,status:'blocked',legs:[],
+    reasons:['prior_movement_or_unallocated_payment','native_settlement_not_proven_clear'],currency_repair:{
+      schema:'supplier_receipt_currency_repair_v1',invoice_id:'two',can_correct:true,reasons:[],
+      bank_movements_created:0,allocations_changed:false,openings_changed:false,
+      source_hash:'a'.repeat(64),preview_hash:'b'.repeat(64),legs:[{obligation_id:'receipt-liability',receipt_id:'receipt',
+        piece_id:'piece',component:'product',amount:'5.00',before_currency:'QAR',after_currency:'SAR'}]}});
+  await loadCoverage();await click(previewButton);
+  expect(host.textContent).toContain('ثبتت عملة التكلفة');
+  expect(host.textContent).toContain('تصحيح عملة التكلفة من الفاتورة');
+  expect(host.textContent).not.toContain('لم يثبت سجل المورد أن الفاتورة خالية من السداد');
+});
+
+test('shows supplier-level payment evidence separately from exact invoice allocations', async () => {
+  api.receivingCorrectionPreview.mockResolvedValue({...preview, status:'blocked', legs:[],
+    reasons:['prior_movement_or_unallocated_payment'], evidence_review:{
+      schema:'receiving_invoice_evidence_review_v1',read_only:true,posting_allowed:false,
+      saved_balance_as_of:payload.saved_balance_as_of,
+      invoice:{id:'two',supplier_id:'maker',source_currency:'SAR'},
+      operational:{openings:[{id:'opening-proof',amount:'300.00',currency:'SAR'}],movements:[{
+        id:'payment-proof',amount:'80.00',currency:'SAR',invoice_allocations:[],other_allocations:[],
+        allocation_coverage:'unallocated',unallocated_amount:'80.00',
+      }]},source_checks:{has_native_invoice_contract:false,has_native_journal_reference:false},
+      piece_proofs:[{piece_id:'missing-piece',canonical_order_verified:false,receiving_events:[],order_candidates:[]}],
+    }});
+  await loadCoverage();await click(previewButton);
+  const evidence=host.querySelector('[aria-label="أدلة سداد الفاتورة واستلامها"]');
+  expect(evidence).not.toBeNull();
+  for(const value of ['payment-proof','80.00 SAR','opening-proof','300.00 SAR','غير مخصص','missing-piece'])
+    expect(evidence.textContent).toContain(value);
+  expect(evidence.textContent).toContain('وجود سداد للمورد لا يثبت سداد هذه الفاتورة');
+  expect(host.querySelector('[aria-label="القيمة قبل التصحيح المقترح وبعده"]')).toBeNull();
+});
+
+test('does not display evidence from another invoice or a write-capable explanation', async () => {
+  await loadCoverage();
+  for(const change of [{invoice:{id:'other'}},{posting_allowed:true}]) {
+    api.receivingCorrectionPreview.mockResolvedValue({...preview,status:'blocked',legs:[],reasons:['prior_movement_or_unallocated_payment'],
+      evidence_review:{schema:'receiving_invoice_evidence_review_v1',read_only:true,posting_allowed:false,
+        saved_balance_as_of:payload.saved_balance_as_of,
+        invoice:{id:'two'},operational:{openings:[],movements:[]},piece_proofs:[],...change}});
+    await click(previewButton);
+    expect(host.querySelector('[aria-label="أدلة سداد الفاتورة واستلامها"]')).toBeNull();
+  }
+});
+
 test('rejects responses with another invoice, snapshot or session, or permission to post', async () => {
   await loadCoverage();
   for (const invalid of [{invoice_id:'other'}, {saved_balance_as_of:'stale'}, {state_revision:6}, {session_scope:'other'}, {posting_allowed:true},

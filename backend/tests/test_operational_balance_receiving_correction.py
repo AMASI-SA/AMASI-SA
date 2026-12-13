@@ -116,8 +116,17 @@ async def test_verified_journal_and_finalized_scan_enable_read_only_http_model(e
     assert await contents(db) == before
     # A stored supplier-level settlement record withholds the whole proposal.
     await db.mz2_supplier_settlements_v2.insert_one({"user_id":OWNER, "supplier_id":"supplier","kind":"payment"})
+    held_before = await contents(db)
     blocked = await preview()
     assert "native_settlement_not_proven_clear" in blocked["reasons"] and blocked["legs"] == []
+    evidence = blocked['evidence_review']
+    assert evidence['schema'] == 'receiving_invoice_evidence_review_v1'
+    assert evidence['invoice']['id'] == 'invoice'
+    assert evidence['source_checks']['native_settlement_clear'] is False
+    assert evidence['piece_proofs'][0]['canonical_order_verified'] is True
+    assert evidence['piece_proofs'][0]['accepted_proof']['event_id'] == 'scan'
+    assert evidence['read_only'] is True and evidence['posting_allowed'] is False
+    assert await contents(db) == held_before
 
 
 def test_missing_projected_history_is_not_treated_as_zero_and_detached_receipts_block():
