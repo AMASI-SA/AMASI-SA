@@ -34,7 +34,12 @@ def _id(value):
 
 
 class _VerifiedNativeReceiptOverlap(_Review):
-    """A separately found bank receipt conflicts with a verified original."""
+    """A separately found voucher conflicts with an independently verified original."""
+
+    def __init__(self, *, provider, amount):
+        super().__init__("receipt_duplicate")
+        self.provider = provider
+        self.amount = amount
 
 
 def _ref_pattern(value):
@@ -208,7 +213,7 @@ async def _recorded_receipt(db, owner, ident, *, expected_receipt=None):
     if duplicate is not None:
         # The original has been verified as a recorded receipt, but competing
         # evidence must prevent a positive journal/settlement match.
-        raise _VerifiedNativeReceiptOverlap("receipt_duplicate")
+        raise _VerifiedNativeReceiptOverlap(provider=party, amount=receipt["amount"])
     return receipt, digest([receipt, account, binding, origin])
 
 
@@ -255,6 +260,7 @@ async def read_one_provider_receipt(db, *, owner_id, bound_owner_id, authorize_o
         return {**base, **result}
     except _VerifiedNativeReceiptOverlap as exc:
         return {**base, "status": "needs_review", "receipt_recorded": True,
+                "provider": exc.provider, "amount": exc.amount, "currency": "SAR",
                 "reason_code": str(exc)}
     except _Review as exc:
         return {**base, "status": "needs_review", "reason_code": str(exc)}
