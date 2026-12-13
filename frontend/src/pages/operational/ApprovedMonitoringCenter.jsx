@@ -175,6 +175,67 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
   </section>;
 }
 
+/**
+ * Original Salla order-list gaps are separate saved source observations.
+ * They do NOT replace the signed payment inbox monitor or prove due journals.
+ * Only mounted when the owner explicitly opens the orders monitor category.
+ */
+function OriginalSallaSourceGaps() {
+  const [read, setRead] = useState(initial);
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setRead(initial);
+    api.nativeSallaGaps(controller.signal).then(data => {
+      if (!controller.signal.aborted) setRead({ loading: false, data, error: null });
+    }).catch(error => {
+      if (!controller.signal.aborted) setRead({ loading: false, data: null, error });
+    });
+    return () => controller.abort();
+  }, [version]);
+  const meta = read.data;
+  const rows = Array.isArray(meta?.items) ? meta.items : [];
+  const valid = meta?.coverage === 'partial';
+  return <section className="panel sheet monitor-native-salla" data-testid="monitor-original-salla-source-gaps">
+    <div className="section-head">
+      <h2>طلبات سلة التي لم تصل إلى ميزان</h2>
+      <button type="button" className="textbtn" onClick={() => setVersion(n => n + 1)}>
+        إعادة قراءة نتائج المصدر المحفوظة
+      </button>
+    </div>
+    <p className="monitor-source-disclaimer">
+      هذه مقارنة بين قائمة طلبات سلة المحفوظة وبيانات مصدر الطلبات بميزان.
+      عدم وجود طلب في ميزان ليس دليلًا كافيًا أنه مدفوع أو يستحق قيدًا.
+      هذه الصفحة لا تشغّل فحص سلة الحي ولا تُنشئ أي قيد.
+    </p>
+    {read.loading ? <p role="status">جارٍ فتح نتائج سلة المحفوظة…</p> : read.error
+      ? <p role="alert" className="note">{messageForError(read.error)}</p>
+      : !valid ? <p className="note" role="status">
+        {meta?.coverage === 'invalid_projection'
+          ? 'نتيجة مصدر سلة المحفوظة غير صالحة؛ لم تُعتمد أي حالات.'
+          : 'لم تُحفظ بعد نتيجة صالحة لفحص طلبات سلة الأصلية. لا يعني ذلك اكتمال الطلبات.'}
+      </p>
+      : <>
+        <p className="monitor-coverage-line">
+          <span className="monitor-status" data-coverage="partial">فحص جزئي فقط</span>
+          <span>آخر قراءة: {dateLabel(meta.as_of)}</span>
+          <span>{meta.observed_count?.toLocaleString('ar-SA') || '٠'} حالات مرصودة من النوافذ المحفوظة، الإجمالي غير معروف</span>
+        </p>
+        {rows.length ? <div className="monitor-table-wrap">
+          <table className="monitor-table"><thead><tr>
+            <th>رقم الطلب في سلة</th><th>نوع المشكلة</th><th>حالة المراجعة</th>
+          </tr></thead><tbody>{rows.map(item => <tr key={item.source_id}>
+            <td><bdi>{item.reference}</bdi></td>
+            <td>{item.reason_label}</td>
+            <td>مطابقة مصدر الطلب، لا قيد مالي مؤكد</td>
+          </tr>)}</tbody></table>
+        </div> : <p className="note">لا توجد حالات مرصودة داخل النوافذ المحفوظة فقط؛ بقية الطلبات لم يثبت اكتمال فحصها.</p>}
+        {(meta.more_items || meta.more_audits) &&
+          <p className="note" role="status">توجد نتائج أخرى خارج حدود العرض. هذا ليس كشفًا كاملًا لجميع طلبات سلة.</p>}
+      </>}
+  </section>;
+}
+
 export default function ApprovedMonitoringCenter() {
   const [params, setParams] = useSearchParams();
   const requested = params.get('section');
@@ -242,6 +303,7 @@ export default function ApprovedMonitoringCenter() {
     </div> : <Results selected={selected} data={result.data} error={result.error}
       loading={result.loading} onRetry={() => setReload(n => n + 1)}
       offset={offset} onPage={setOffset}/>}
+    {selected?.[0] === 'orders' && <OriginalSallaSourceGaps/>}
     <p className="monitor-footer">العدد «—» يعني أن مصدر هذا القسم لم يقدّم فحصًا مكتملًا، وليس صفر قيود مفقودة.</p>
   </div>;
 }
