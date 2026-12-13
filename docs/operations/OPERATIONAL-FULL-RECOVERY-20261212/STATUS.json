@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "From owned native Cloud terminal run fresh inactive guard again, then actual /app/frontend package adapter rehearsal at exact M with REACT_APP_BACKEND_URL=https://mezansalla.com. Keep native log outside tracked/runtime source scope, require process exit0, matching reviewed R/full artifact/source/package boundaries and clean tracked files before any prepare. Then owned prepare, immediate fresh prepublish, one native publish, newer explicit success, original full3-probe verify and inactive matching lease. No financial correction until all pass; actual invoice evidence review remains outstanding. Preserve all completed original recovery and owner-local source records.",
+  "next": "Re-run actual native adapter rehearsal from exact M using PYTHONDONTWRITEBYTECODE=1 for the entire subprocess environment and python -B for every guard/helper, after fresh inactive status. Require exit0 and complete matching identity/source/package/artifact proof; keep both cache files preserved outside packaged source. Only then prepare/prepublish/publish/newer-success/full3-probe verify/closed lease. No lease, publication or financial write yet. Preserve frozen A/B and prior completed recovery.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -152,7 +152,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T01:25:37.107Z",
+  "last_checkpoint_utc": "2026-12-13T01:30:07.899Z",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
     "branch": "codex/supplier-evidence-recovery-20261213",
@@ -164,10 +164,19 @@
     "tests": "All11 applicable exact-B workflows passed; unrelated TikTok workflow skipped as designed. Native GitHub shows All checks have passed,23successful/6skipped checks and no base conflicts. Backend150873377193:8821passed+151subtests in748.08s;113durable demand-read cases,zero skips/failures/errors;16shipping tests+18subtests. Both clean-clone adapter rehearsals and all adjacent/security/UI/stock checks successful.",
     "source_a": "d714a8633564e269342639beab216c664edd860a",
     "intent_b": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
-    "state": "SHARED_APP_FAST_FORWARDED_TO_EXACT_REVIEWED_M_ADAPTER_PENDING",
+    "state": "NATIVE_REHEARSAL_REFUSED_GENERATED_BYTECODE_PRESERVED_RETRY_PENDING",
     "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained.",
     "merge_commit": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "production_branch_changed": true,
-    "shared_app_head": "8dc7874326cda96da2ea8f479726f0e52012a229"
+    "shared_app_head": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "native_rehearsal": {
+      "source_m": "8dc7874326cda96da2ea8f479726f0e52012a229",
+      "process_exit": 1,
+      "adapter_exit": 2,
+      "refusal": "Backend runtime source contains prepackaged bytecode: __pycache__",
+      "log_sha256": "bd7a0eaceb1df76ef368a4e9cb8ae6f2f89997403f5aa7133cdb8ecd5e14c435",
+      "native_host_observed": "Node24.19.0,Yarn1.22.22,Python3.11.18",
+      "state": "Refused before prepare/publication; source pair and strict validator unchanged. Adapter removed inherited generated identity/build outputs as designed; no new verified local release yet."
+    }
   }
 }
