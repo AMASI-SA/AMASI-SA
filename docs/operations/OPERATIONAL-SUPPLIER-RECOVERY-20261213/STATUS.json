@@ -388,7 +388,7 @@
     },
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json"
   },
-  "last_checkpoint_utc": "2026-12-13T20:07:58.430913+00:00",
+  "last_checkpoint_utc": "2026-12-13T20:40:49.597672+00:00",
   "active_currency_release_checkpoint": {
     "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -583,12 +583,12 @@
   },
   "original_statement_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-    "branch": "codex/operational-statement-original-read-20261213-current",
-    "source_a": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
-    "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2397",
+    "branch": "codex/operational-statement-original-read-20261213-erp-current",
+    "source_a": "76df653492b403d4389cea863c1e886f936fb38e",
+    "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": true,
-    "state": "SOURCE_READY_BLOCKED_ON_OTHER_OWNERS_ACTIVE_RELEASE_LEASE",
+    "state": "ERP_CURRENT_A_CANDIDATE_AND_LOCAL_INTEGRATION_PASSED_CI_AND_NEW_FOREIGN_RELEASE_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -596,19 +596,17 @@
     "lease_created": false,
     "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
     "foreign_release": {
-      "pr": 2394,
-      "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
-      "A": "d1f71dedc45f32a641846d92ea7c0cbf5d303185",
-      "B": "5d414e63aec1db544ae544a93399f4048bc1885e",
-      "R": "rg5-af255a84f1e720b4d8098ec4eee3fa8c559becf71cb5ba215beba6c2c0db5bae",
-      "actor": "chatgpt-salla-fees-2394-root",
+      "pr": 2398,
+      "M": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+      "A": "aaf860719805861ea137f9867281d545c0f91930",
+      "B": "fa2b6b3d4617f2f8b0947db35b0be445872ee825",
+      "R": "rg5-09b8498c67337fe10bfe8bda9e7c20f9907636b82a6dd052c7c2c8e6ecaaed59",
+      "actor": "owner",
       "active": true,
-      "prepared_at": "2026-12-13T19:30:52.748522+00:00",
+      "prepared_at": "2026-12-13T20:32:31.465631+00:00",
+      "last_native_status": "2026-12-13T20:39:52.676967+00:00",
       "lease_untouched": true,
-      "shared_app_matches_new_origin": true,
-      "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged.",
-      "latest_native_status": "Fresh unmodified native guard status still active for exact PR2394 actor/A/M/R; origin and shared HEAD remain its M, shared tracked files clean. Other lease preserved; no own B, rehearsal, merge, prepare, publish, verify or financial action.",
-      "last_native_gate_utc": "2026-12-13T20:06:42.874924+00:00"
+      "scope": "Bound signed ERP header field diagnostics. On user resume native status was inactive and shared HEAD/remote exact new J, tracked clean. A new separate owner lease appeared before intent freezing; status gate refused, no B/rehearsal/shared source/lease mutation."
     },
     "source_a1_is_superseded_for_publication": true,
     "prior_source_release": {
@@ -632,6 +630,44 @@
     },
     "prior_source_ci": "All13 applicable exact-A workflows passed. Backend8868passed+151subtests in902.27s; durable demand-read113passed, zero skipped/failure/error; shipping16passed+18subtests. UI1912tests/119suites, browser/mobile, stock, CodeQL/security, full Linux candidate validation all passed.",
     "release": {
+      "J": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+      "A": "76df653492b403d4389cea863c1e886f936fb38e",
+      "B": null,
+      "R": "rg5-99f2f1f6af4a366cc0b81dee932e50482b951c56cc24a4bcd4d839ad684af4ea",
+      "candidate": {
+        "run": 49160413788,
+        "job": 151227739819,
+        "artifact": 16695861267,
+        "artifact_zip_sha256": "33ef60a5711472c9a73ffb752208398ba7b4b53d6737bdc50b8bef75e8d30059",
+        "intent_json_sha256": "4b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc",
+        "frontend_tree": "32570b0664fb9fc1694bd181d88903cd473b91396b66c980276f5436f4d470f7",
+        "producer_log_utf8_sha256": "c1a7769b96c2d2301520a572da4520d6f3ddcc4dd4a1d5ae1e01f45a560a66f3",
+        "producer_log_json_sha256": "2364e906daa94b98c2269bc96f77e6d734a2d508d11395f94725dafd8791bac4",
+        "full_validation": "Current exact-A Linux producer passed unmodified full candidate loader, reproducible frontend A/B builds, Git-derived backend/control manifests and clean worktree. Plugin downloaded archive, exact artifact digest and A/J checked, original JSON bytes retained owner-local. Independent Git backend/control manifest equality passed. Windows full POSIX mode validation remains unsupported; no mode/guard/limit bypass."
+      },
+      "production_changed": false,
+      "lease_created": false
+    },
+    "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source.",
+    "current_local_integration": "Fresh exact ERP-current source:199passed plus33subtests, zero failures/errors/skips, exit0 in61.68s across original-reader/realMongo/dashboard dated authority/ERP source+mount. Three existing Pydantic warnings. Reader UI/runtime/test blobs exactly equal A2; full new-source frontend CI also runs.",
+    "current_local_junit_sha256": "9c2f58fdc55e143cd2afc6b76fc7cca84e6d1aa27ffe135c78d821b8c9fbbe54",
+    "source_status_frozen_at_a": true,
+    "checkpoint_checkout": "Keep one attached source worktree; evidence-only branch is checked out there temporarily for technical checkpoint commits, then restore exact frozen source A. Previous evidence worktree was removed by host cleanup; no material work lost, remote checkpoint verified before switching. Do not recreate/reattach another evidence worktree and displace the source checkout.",
+    "current_source_ci": {
+      "head": "76df653492b403d4389cea863c1e886f936fb38e",
+      "all_applicable_workflows": 13,
+      "all_passed": false,
+      "latest": "Nine completed successfully; operational balance,stock,CodeQL,G47 still running. No current-source full-CI completion claim.",
+      "readiness_run": 49160413788,
+      "candidate_is_current_A_only": true
+    },
+    "next": "Finish current exact-A CI and preserve active new foreign owner lease. Fresh inactive native guard and unchanged J required before rehearsal/shared /app mutation. Then copy ONLY current candidate4b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc into intent-only B; require all exact-B CI and both clean-clone adapter rehearsals, authorized native normal merge/tree proof and full v5 shared adapter/prepare/prepublish/newer native success/original three-probe verify. No new financial support before inspecting authenticated original bytes and exact mappings. Do not reuse A1/A2 candidates or replay completed supplier actions.",
+    "bounded_native_source_read": {
+      "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
+      "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
+      "owner_local_evidence_sha256": "90db0bb10fcf697de2c1650329b928d3d60f66959401d8eae1d8dd41cea83a00"
+    },
+    "prior_source_release_a2": {
       "J": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
       "A": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
       "B": null,
@@ -652,12 +688,7 @@
       "production_changed": false,
       "lease_created": false
     },
-    "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source.",
-    "current_local_integration": "Fresh current-source114backend original-reader/realMongo/dashboard dated-authority tests passed, exit0 in35.07s;152affected UI/page/API cases passed, exit0 in18.955s. Zero exercised skips/failures/errors. Owned fixture13248 checked via exact native executable/data path/setName/listener PID, shut down natively and process/listener confirmed absent; data retained. No source changes after A.",
-    "current_local_junit_sha256": "6e965ac321e599235efe9dcae243e2a19194a18e8092d0dc82344c817ea31d95",
-    "source_status_frozen_at_a": true,
-    "checkpoint_checkout": "Keep one attached source worktree; evidence-only branch is checked out there temporarily for technical checkpoint commits, then restore exact frozen source A. Previous evidence worktree was removed by host cleanup; no material work lost, remote checkpoint verified before switching. Do not recreate/reattach another evidence worktree and displace the source checkout.",
-    "current_source_ci": {
+    "prior_source_ci_a2": {
       "head": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
       "all_applicable_workflows": 13,
       "all_passed": true,
@@ -668,11 +699,23 @@
       "readiness_run": 49154209866,
       "candidate_is_current_A_only": true
     },
-    "next": "The exact foreign lease owner must finish verification and close their lease; this chat may not verify/abort/clear it. Fresh native guard must report inactive before any rehearsal or shared /app change. If origin is still J, freeze only current Linux candidate d85b51b60e86160d5f880810b73751f99e11a47ae7ee230d30896cb50c2c6de9 into intent-only B. Require all exact-B CI and both clean-clone rehearsals, authorized native normal merge/tree proof, actual adapter and full v5 prepare/prepublish/newer green/original three-probe verification. Then inspect actual original source bytes and native mappings before Emkan fee support. Never replay completed supplier corrections or previous releases.",
-    "bounded_native_source_read": {
-      "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
-      "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
-      "owner_local_evidence_sha256": "90db0bb10fcf697de2c1650329b928d3d60f66959401d8eae1d8dd41cea83a00"
-    }
+    "prior_foreign_release_2394": {
+      "pr": 2394,
+      "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+      "A": "d1f71dedc45f32a641846d92ea7c0cbf5d303185",
+      "B": "5d414e63aec1db544ae544a93399f4048bc1885e",
+      "R": "rg5-af255a84f1e720b4d8098ec4eee3fa8c559becf71cb5ba215beba6c2c0db5bae",
+      "actor": "chatgpt-salla-fees-2394-root",
+      "active": true,
+      "prepared_at": "2026-12-13T19:30:52.748522+00:00",
+      "lease_untouched": true,
+      "shared_app_matches_new_origin": true,
+      "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged.",
+      "latest_native_status": "Fresh unmodified native guard status still active for exact PR2394 actor/A/M/R; origin and shared HEAD remain its M, shared tracked files clean. Other lease preserved; no own B, rehearsal, merge, prepare, publish, verify or financial action.",
+      "last_native_gate_utc": "2026-12-13T20:06:42.874924+00:00"
+    },
+    "superseded_pr2397": "Closed unmerged after new Production base. Old A2/branch/candidate retained; no force push/rebase/deletion and no B/own publication. New source-only provenance cherry-picks preserve identical reader runtime/UI/test blobs and all current ERP source. New J intent unchanged in full source history.",
+    "windows_provenance_diagnosis": "Initial198passed/1frozen-provenance checksum failure (12subtests). Independently proved all22 provenance/producer canonical Git hashes equal unchanged frozen expected hashes; every working-copy difference is Windows CRLF only. Re-ran all4 integration files using exact canonical Git bytes;199passed+33subtests. All22 original Windows byte strings restored, source clean. No expected hash/provenance/test/product change to accept failure; both initial and final reports plus recovery backup retained owner-local.",
+    "fixture_cleanup": "Only owned isolated Mongo8.0.12 PID36368/loopback27307 checked against exact executable/data path/native listener PID/hello setName before native shutdown. Process and listener confirmed absent; retained data untouched."
   }
 }
