@@ -39,6 +39,7 @@ MESSAGES = {
     'statement_payment_proved': 'أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة؛ لا يشترط تاريخ التحصيل ولا مساواة حصة المنصة بكامل الطلب.',
     'statement_order_total_fee_only': 'أصل دفعة العميل مسجل مسبقًا؛ احتسبت عمولة الكشف الفعلية بالريال بقيد مستقل دون تغيير أصل الدفعة.',
     'statement_row_incomplete': 'بيانات السطر أو العملة أو العمولة غير مكتملة؛ راجع أصل الكشف.',
+    'statement_emkan_source_review': 'تعذر إثبات عمولة هذا السطر؛ راجع رقم فاتورة الطلب وبيانات رسوم الكشف. السطور التي تتضمن استرجاعًا تبقى للمراجعة.',
     'statement_non_order_event': 'هذا رسم تحويل أو خصم مستقل؛ لا يثبت دفعة عميل أو استرجاعًا ولا يُحوّل للبنك تلقائيًا.',
     'statement_order_missing': 'الطلب غير موجود في لقطة الأرصدة المحفوظة؛ راجع الطلب وإثبات دفعه ثم حدّث الأرصدة من الصفحة الرئيسية.',
     'statement_order_ambiguous': 'رقم الطلب مرتبط بأكثر من هوية في اللقطة؛ يلزم تصحيح الربط قبل المطابقة.',
@@ -841,7 +842,7 @@ def _event(state, document, row, candidate, oid, confirmation):
     native = row['native_currency']
     key = digest([state['owner_id'], row['provider'], native, KINDS[row['event_type']], candidate['effect_id']])
     event_day = row.get('event_date') or candidate.get('event_date')
-    return {'event_key': key, 'provider': row['provider'], 'order_id': oid,
+    event = {'event_key': key, 'provider': row['provider'], 'order_id': oid,
         'native_currency': native, 'kind': KINDS[row['event_type']],
         'principal_amount': row['principal_amount'], 'fee_net': row['fee_net'],
         'fee_vat': row['fee_vat'], 'fee_total': row['fee_total'],
@@ -855,11 +856,22 @@ def _event(state, document, row, candidate, oid, confirmation):
                if str(candidate.get('id') or '').startswith('provider_split:') else {})},
         **({'statement_fx': deepcopy(candidate['statement_fx'])} if candidate.get('statement_fx') else {}),
         'confirmation': confirmation, 'accepted_at': document['uploaded_at']}
+    if row['provider'] == 'emkan':
+        event.update(reported_fee_net=row.get('reported_fee_net'),
+                     source_rounding_adjustment=row.get('source_rounding_adjustment'))
+        event['source']['emkan_source'] = deepcopy(row.get('emkan_source'))
+    return event
 
 
 def _event_terms(event):
-    return {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
+    terms = {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
         'principal_amount', 'fee_net', 'fee_vat', 'fee_total', 'statement_fx')}
+    if event.get('provider') == 'emkan':
+        terms.update(reported_fee_net=event.get('reported_fee_net'),
+                     source_rounding_adjustment=event.get('source_rounding_adjustment'),
+                     emkan_source={key: value for key, value in
+                         ((event.get('source') or {}).get('emkan_source') or {}).items() if key != 'po_reference'})
+    return terms
 
 
 def _action(row, code):
@@ -884,6 +896,9 @@ def _review(state, document, actor, external=None):
     quota = {'remaining': MAX_MISSING_PREVIEWS}
 
     def offer_missing(source, row, oid):
+        if source.get('provider') == 'emkan':
+            _action(row, 'statement_effect_missing')
+            return  # This format prices existing principal only.
         plan, reason = _missing_plan(state, document, source, oid, actor, external, quota)
         if plan is None:
             _action(row, reason)
@@ -899,9 +914,13 @@ def _review(state, document, actor, external=None):
             'event_date', 'plan_id', 'payment_method', 'source_row', 'installments')}
         row.update(kind=kind, status='blocked', existing=[], can_confirm=False, allowed_actions=[],
                    source_issues=list(source.get('blockers') or []))
+        if source.get('provider') == 'emkan':
+            row.update(reported_fee_net=source.get('reported_fee_net'),
+                       source_rounding_adjustment=source.get('source_rounding_adjustment'))
         rows.append(row)
         if kind not in {'capture', 'refund'}:
-            _action(row, 'statement_non_order_event'); continue
+            _action(row, 'statement_emkan_source_review' if source.get('provider') == 'emkan'
+                    else 'statement_non_order_event'); continue
         amounts = [_amount(source.get(k)) for k in ('principal_amount', 'fee_net', 'fee_vat', 'fee_total')]
         if (source.get('blockers') or source.get('provider') != data['provider']
                 or not isinstance(source.get('native_currency'), str) or len(source['native_currency']) != 3
@@ -1374,6 +1393,9 @@ def _save_statement_average(state, document, actor, stamp):
     data = document['statement']
     profile = derive_statement_average_profile(state, data, statement_id=document['id'], accepted_at=document['uploaded_at'])
     if profile is None:
+        if data.get('provider') == 'emkan':
+            return {'available': False, 'reason_code': 'statement_average_not_enabled_for_provider',
+                    'message': 'تستخدم رسوم إمكان الفعلية من الكشف؛ لا يُستنتج متوسط تسعير للطلبات الأخرى.'}
         sales = [row for row in data['rows'] if row.get('event_type') == 'sale']
         if not sales:
             code, message = 'statement_average_no_sales', 'لا يحتوي هذا الكشف على مبيعات صالحة لاشتقاق متوسط العمولة.'
