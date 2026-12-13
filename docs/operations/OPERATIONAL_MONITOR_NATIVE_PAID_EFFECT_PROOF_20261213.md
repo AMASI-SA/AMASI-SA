@@ -377,3 +377,44 @@ Local verification completed with exit 0 for compileall, git diff --cached
 tests passed 140 and isolated replica set tests passed 113, including 47
 new receipt cases. The second-journal test reproduced an incorrect positive
 before the file reuse check was added.
+
+## Provider receipts with linked refunds and signed fees (2026-12-14 Riyadh)
+
+Continuation of draft #2399 from `4c971b50ba5d154c2f1647437d17f97ece7f171a`
+on `AMASI-SA/AMASI-SA` branch `feature/monitor-payment-proof-continuity-20261213`.
+The latest PR handoff records the exact successor SHA, verification and CI.
+
+The disabled receipt reader now accepts a limited set of SAR statements
+with Tamara or Tabby refund rows. Both readers must reproduce each event
+and the imported totals. A capture and a refund may share the same order
+number. The importer counts distinct matched orders separately from lines.
+The new refund reader verifies original recognition, the confirmed customer
+liability, and each explicitly linked provider payment against three kinds
+of sealed, unreversed journals on both reads. The statement does not
+establish the payment channel. A conflicting execution, duplicate use,
+unverified source or a missing link leaves a valid inflow recorded and the
+settlement under review. A mixed file cannot verify gross allocations on
+the order page.
+
+For a synthetic Tabby deposit the calculation is 1,000 in sales less 23 in
+refunds less 23 in new fees including VAT plus 2.30 in fee credits, giving
+956.30 received. The close of the provider receivable is 977. The credits
+are already included in the net fees of 20.70. The reader also checks the
+signed credit legs, original source rows and sealed fee metadata. A second
+fixture returns more commission and VAT than was charged in that file.
+
+This proof covers up to 256 statement lines and 12 linked executions, one
+refund row per order and one confirmed case per sale. Multiple payments
+for that case must reconcile to the row on its Riyadh date. Further cases,
+partial histories spanning statements, mixed channels, unsupported types
+and legacy execution formats remain for review. No change to receipts,
+posting rules, permissions, production data or activation. No release,
+merge or deployment. Next test a single reimbursement spread across
+multiple statements with explicit link totals and stable history.
+
+The initial four mixed-statement examples all reproduced the old review
+result. Additional tests exposed a second provider execution under another
+ID, a mismatched Tabby transfer day and a second payment journal. After the
+fixes, 13 targeted tests passed with pytest --noconftest on an isolated
+replica set, exit 0. Compileall and git diff checks passed. Full acceptance
+and any follow-up are recorded on the draft.

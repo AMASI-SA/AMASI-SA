@@ -1,10 +1,11 @@
 """Reconcile a saved provider receipt with one original statement and sealed MZ2 journal.
 
-Only sale-only files whose original lines independently reproduce the
-imported totals qualify. Never infer an order allocation from a bank amount.
+Reproduce imported totals from original lines and corroborate refunds separately.
+Never infer an order allocation from a bank amount.
 """
 import asyncio
 from datetime import date, datetime, time
+from decimal import Decimal
 from hashlib import sha256
 from io import BytesIO
 
@@ -13,6 +14,7 @@ from openpyxl import load_workbook
 from accounting_ledger_v2 import (
     GROUPS_COLLECTION, OPERATION_ID, has_bounded_journal_reversal_v2, read_bounded_verified_journal_v2,
 )
+from accounting_recognition_native import _exact
 from accounting_settlement_import_guard import detect_workbook_currency
 from accounting_settlement_service import (
     amounts_from_settlement_file, build_journal_preview, period_from_file,
@@ -21,6 +23,7 @@ from accounting_settlement_service import (
 from excel_upload_security import validate_xlsx_archive
 from operational_balance_store import digest
 from operational_monitor_provider_receipt_common import RIYADH, _one, _require, _Review
+from operational_monitor_provider_receipt_refunds import refund_evidence
 from operational_payment_evidence import _amount, _instant
 from operational_provider_statement_intake import MAX_FILE_BYTES, normalize_statement
 from settlements_import.registry import detect_provider, parse
@@ -30,6 +33,60 @@ MAX_ORDERS = 256
 
 def _money(value):
     return _amount(value, "SAR")
+
+
+def _signed(value):
+    # Apply the same precision and range rules to signed source/metadata fields.
+    _require(isinstance(value, (str, int, float, Decimal)) and not isinstance(value, bool))
+    number = Decimal(str(value))
+    _money(number.copy_abs())
+    return number
+
+
+def _lines(rows, entries, provider, reference, day):
+    sales, refunds, provider_orders, order_ids = {}, set(), {}, {}
+    amounts = dict(refund_full=0, refund_partial=0, commission_credit=0, commission_vat_credit=0)
+    for row, entry in zip(rows, entries, strict=True):
+        number, kind = row["order_number"], row["event_type"]
+        _require(not row["blockers"] and row["native_currency"] == "SAR"
+                 and number and number == entry["order_number"] and kind == entry["event_type"]
+                 and row["event_date"] and date.fromisoformat(row["event_date"]) <= day
+                 and entry["settlement_reference"] == reference and entry["provider"] == provider
+                 and all(_signed(row[k]) == _signed(entry[e]) for k, e in (
+                     ("transferred_amount", "actual_net_amount"),
+                     ("fee_net", "actual_payment_fee"), ("fee_vat", "actual_payment_vat"))),
+                 "statement_lines_review")
+        if provider in ("tabby", "tamara"):
+            _require(row["event_date"] == entry.get("event_date", entry["settlement_date"]))
+        identity = row["provider_order_id"]
+        if identity:
+            _require(provider_orders.setdefault(identity, number) == number
+                     and order_ids.setdefault(number, identity) == identity)
+        full = _money(entry["actual_refund_amount"])
+        partial = _money(entry["actual_partial_refund_amount"])
+        amount = _money(row["principal_amount"])
+        if kind == "sale":
+            _require(number not in sales and full == partial == 0 and amount == _money(entry["actual_gross_amount"])
+                     and _signed(row["transferred_amount"]) >= 0, "statement_lines_review")
+            sales[number] = row["principal_amount"]
+            continue
+        _require(kind == "refund" and provider in ("tamara", "tabby") and number not in refunds
+                 and (full > 0) != (partial > 0) and amount == full + partial
+                 and _signed(row["transferred_amount"]) < 0
+                 and (provider != "tamara" or identity and identity == entry["tamara_order_id"]),
+                 "statement_refund_line_conflict")
+        refunds.add(number)
+        amounts["refund_full"] += full
+        amounts["refund_partial"] += partial
+        amounts["commission_credit"] += min(_signed(row["fee_net"]), 0)
+        amounts["commission_vat_credit"] += min(_signed(row["fee_vat"]), 0)
+    if refunds and provider == "tabby":
+        # Compare transfer dates within the same file. The accountant's
+        # receipt date can be later than the provider's transfer.
+        dates = {entry["settlement_date"] for entry in entries}
+        _require(len(dates) == 1 and day <= date.fromisoformat(next(iter(dates))) <= datetime.now(RIYADH).date(),
+                 "statement_transfer_conflict")
+    return sales, amounts
 
 
 def _workbook(data):
@@ -60,28 +117,18 @@ def _workbook(data):
              and normalized["statement_date"] and normalized["statement_date"] == period_from_file(parsed)[2])
     day = date.fromisoformat(normalized["statement_date"])
     _require(day <= datetime.now(RIYADH).date(), "statement_future")
-    shares = {}
-    provider_ids = set()
-    for row, entry in zip(rows, parsed["entries"], strict=True):
-        number = row["order_number"]
-        _require(not row["blockers"] and row["event_type"] == "sale" and row["native_currency"] == "SAR"
-                 and number and number == entry["order_number"] and number not in shares
-                 and row["event_date"] and date.fromisoformat(row["event_date"]) <= day
-                 and entry["settlement_reference"] == reference and entry["provider"] == provider
-                 and all(_money(row[k]) == _money(entry[e]) for k, e in (
-                     ("principal_amount", "actual_gross_amount"), ("transferred_amount", "actual_net_amount"),
-                     ("fee_net", "actual_payment_fee"), ("fee_vat", "actual_payment_vat"))),
-                 "statement_lines_review")
-        if row["provider_order_id"]:
-            _require(row["provider_order_id"] not in provider_ids)
-            provider_ids.add(row["provider_order_id"])
-        shares[number] = row["principal_amount"]
+    shares, expected = _lines(rows, parsed["entries"], provider, reference, day)
     totals = normalized["totals"]
     amounts = amounts_from_settlement_file(parsed)
-    expected = {"gross_sales": "capture_principal", "commission": "fee_net",
-                "commission_vat": "fee_vat", "reported_net": "transferred_amount"}
-    _require(all(_money(value) == (_money(totals[expected[key]]) if key in expected else 0)
-                 for key, value in amounts.items()))
+    expected.update(gross_sales=_money(totals["capture_principal"]), commission=_signed(totals["fee_net"]),
+                    commission_vat=_signed(totals["fee_vat"]), reported_net=_money(totals["transferred_amount"]))
+    refunds = _money(totals["refund_principal"])
+    # Commissions here are already net of fee credits. The credit fields
+    # document journal direction only and must not increase the payout twice.
+    _require(all(_signed(value) == expected.get(key, 0) for key, value in amounts.items())
+             and refunds == expected["refund_full"] + expected["refund_partial"]
+             and expected["gross_sales"] - refunds > 0
+             and expected["gross_sales"] - refunds - _signed(totals["fee_total"]) == expected["reported_net"])
     return parsed, totals, shares, amounts
 
 
@@ -106,11 +153,13 @@ async def _statement(db, owner, draft, cache):
             raise _Review("statement_format_review") from None
     parsed, totals, shares, amounts = cache[hashed]
     provider = draft["provider"]
+    count = len(parsed["entries"])
     snapshot = draft["source_snapshot"]
     _require(file["provider"] == parsed["provider"] == provider and file["currency"] == "SAR"
              and file["header"] == parsed["header"] == snapshot["header"]
              and file["totals"] == parsed["totals"] == snapshot["totals"]
-             and file["rows"] == file["matched"] == snapshot["matched"] == len(shares)
+             and file["rows"] == count
+             and file["matched"] == snapshot["matched"] == len({e["order_number"] for e in parsed["entries"]})
              and file["unmatched"] == snapshot["unmatched"] == draft["source_review_count"] == 0
              and not file["unmatched_orders"] and not snapshot["unmatched_orders"] and not snapshot["unmatched_entries"]
              and snapshot["file_hash"] == hashed and draft["amounts"] == amounts
@@ -120,18 +169,26 @@ async def _statement(db, owner, draft, cache):
                  statement_reference=draft["statement_reference"], source_hash=hashed),
              "statement_source_conflict")
     entries = await db.settlement_entries.find({"user_id": owner, "file_id": fid},
-        max_time_ms=1500).limit(len(shares) + 1).to_list(len(shares) + 1)
-    by_order = {e["order_number"]: e for e in entries}
-    _require(len(entries) == len(by_order) == len({e["id"] for e in entries}) == len(shares))
+        max_time_ms=1500).limit(count + 1).to_list(count + 1)
+    # One order can appear twice (capture and refund), in either order.
+    by_event = {(e["order_number"], e["event_type"]): e for e in entries}
+    _require(len(entries) == len(by_event) == len({e["id"] for e in entries}) == count)
+    ordered = []
     for expected in parsed["entries"]:
-        row = by_order[expected["order_number"]]
+        row = by_event[expected["order_number"], expected["event_type"]]
         _require(row["user_id"] == owner and row["file_id"] == fid and row["matched"] is True
+                 and isinstance(row["id"], str) and row["id"].strip()
                  and not row.get("review_required") and all(row[k] == v for k, v in expected.items()),
                  "statement_entry_conflict")
-    return totals, shares, digest([file, by_order])
+        ordered.append(row)
+    payments, proof = await refund_evidence(db, owner, draft, ordered, shares)
+    credits = [{k: row.get(k) for k in ("id", "order_number", "event_date", "settlement_date",
+                "source_event_type", "actual_payment_fee", "actual_payment_vat", "settlement_reference")}
+               for row in ordered if _signed(row["actual_payment_fee"]) < 0 or _signed(row["actual_payment_vat"]) < 0]
+    return totals, shares, payments, credits, digest([file, ordered, proof])
 
 
-async def _journal(db, owner, receipt, draft, group):
+async def _journal(db, owner, receipt, draft, group, credits):
     gid = receipt["ledger_txn_group_id"]
     _require(isinstance(gid, str) and gid and gid == draft["ledger_txn_group_id"]
              and group and group["_id"] == gid, "receipt_journal_link_invalid")
@@ -157,11 +214,15 @@ async def _journal(db, owner, receipt, draft, group):
                                     bank_account_id=bank["id"], bank_account_name=bank["name"])
     _require(preview["balanced"] and preview == draft["posted_preview"]
              and preview["amounts"]["equation_difference"] == 0
+             and meta["refunds_are_statement_evidence_only"] is True
+             and sorted(meta["fee_credit_evidence"], key=lambda item: item["id"]) ==
+                 sorted(_exact(credits), key=lambda item: item["id"])
              and set(preview["amounts"]) == set(meta["amounts"])
-             and all(_money(meta["amounts"][k]) == _money(v) for k, v in preview["amounts"].items())
+             and all(_signed(meta["amounts"][k]) == _signed(v) for k, v in preview["amounts"].items())
              and len(journal["entries"]) == len(preview["entries"]), "receipt_journal_totals_conflict")
     for leg, expected in zip(journal["entries"], preview["entries"], strict=True):
         _require(all(leg[k] == expected[k] for k in ("entity_type", "entity_id", "sub_account", "side", "entry_type"))
+                 and leg["metadata"].get("source_signed_amount") == _exact(expected.get("source_signed_amount"))
                  and leg["metadata"]["role"] == expected["role"]
                  and _money(leg["amount"]) == _money(expected["amount"]) and _money(leg["amount"]) * 100 == leg["amount_minor"],
                  "receipt_journal_leg_conflict")
@@ -202,13 +263,20 @@ async def settlement_evidence(db, owner, receipt, cache):
              and all(receipt[k] == draft[k] for k in ("provider", "currency", "bank_account_id"))
              and _money(draft["amounts"]["reported_net"]) == _money(receipt["amount"]),
              "receipt_link_conflict")
-    totals, shares, stamp = await _statement(db, owner, draft, cache)
+    totals, shares, payments, credits, stamp = await _statement(db, owner, draft, cache)
     # Prevent reusing the same file or voucher under a second draft or journal.
     _require(not await db.accounting_settlements_v2.find_one({"user_id": owner, "_id": {"$ne": draft["_id"]},
         "$or": [{k: draft[k]} for k in ("source_file_id", "source_file_hash", "idempotency_key")]},
         {"_id": 1}, max_time_ms=1500), "statement_reused")
     details = {"statement_verified": True, "gross": totals["capture_principal"],
                "fees_including_vat": totals["fee_total"]}
+    if payments:
+        returned = -sum(_signed(draft["amounts"][k]) for k in ("commission_credit", "commission_vat_credit"))
+        details.update(refunds_total=totals["refund_principal"], verified_refund_payments=payments,
+                       fees_returned_including_vat=format(abs(returned), ".2f"),
+                       charged_fees_including_vat=format(_signed(totals["fee_total"]) + returned, ".2f"))
+        # Gross captures no longer represent the allocation of this net receipt.
+        shares = None
     seal = None
     if receipt["status"] == "linked":
         _require(not gid and not group and not draft["ledger_txn_group_id"]
@@ -216,6 +284,6 @@ async def settlement_evidence(db, owner, receipt, cache):
         details["status"] = "linked"
     else:
         _require(receipt["status"] == draft["status"] == "posted" and draft.get("workflow_state") == "posted")
-        seal = await _journal(db, owner, receipt, draft, group)
+        seal = await _journal(db, owner, receipt, draft, group, credits)
         details.update(status="posted", journal_verified=True)
     return details, shares, digest([stamp, draft, seal])

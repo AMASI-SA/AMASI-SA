@@ -1,5 +1,6 @@
 """Real isolated provider receipts, native settlement lifecycle and sealed journals."""
 import os
+from decimal import Decimal
 
 import pytest
 from fastapi import APIRouter, FastAPI
@@ -73,21 +74,21 @@ def test_accountant_receipt_is_recorded_without_order_assignment_or_any_workbook
     run(execute)
 
 
-async def voucher(db, source="manual"):
+async def voucher(db, source="manual", *, provider="tamara", amount="10000.00"):
     await provision_native_opening(db, bank_balances={"bank": 0}, zero_accounts=[("bank", "cash", "main")], entries=[
-        dict(entity_type="payment_gateway", entity_id="tamara", sub_account="receivable",
+        dict(entity_type="payment_gateway", entity_id=provider, sub_account="receivable",
              side="debit", amount="10500.00"),
         dict(entity_type="equity", entity_id="opening_balance_equity", sub_account="main",
              side="credit", amount="10500.00")])
     await bounded_order_evidence_indexes_v2(db, install=True)
-    await db.accounting_provider_bank_bindings_v2.insert_one(dict(user_id="owner", provider="tamara",
+    await db.accounting_provider_bank_bindings_v2.insert_one(dict(user_id="owner", provider=provider,
         bank_account_id="bank", verification_status="verified", bank_account_source="mz2_financial_accounts",
         identity_contract_version=1))
     if source in ("manual", "no_ref"):
         message = "HIDDEN manual credit"
         if source == "manual":
             message += " | reference: " + REF
-        return await create_receipt(db, owner="owner", actor=ACTOR, provider="tamara", amount="10000.00",
+        return await create_receipt(db, owner="owner", actor=ACTOR, provider=provider, amount=amount,
             bank_message=message, received_on=DAY, request_id="synthetic-bank-request")
     if source in ("daily", "daily_later"):
         incoming = await create_manual_incoming_movement(db, owner="owner", actor=ACTOR,
@@ -113,16 +114,21 @@ def provider_file():
     return content(book)
 
 
-async def settle(db, receipt, *, post=True, seed_orders=True):
+async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_ids=()):
     if seed_orders:
         await db.unified_orders.insert_many([{"user_id": "owner", "order_number": number}
                                              for number in ("8101", "8102")])
     imported = await import_accounting_settlement_file(db, "owner", filename="HIDDEN.xlsx",
-                                                       content=provider_file(), provider_hint="tamara")
+                                                       content=data or provider_file(), provider_hint=receipt["provider"])
     source = await db.settlement_files.find_one({"id": imported["file_id"]})
-    assert source["matched"] == 2 and source["totals"]["net"] == 10000
+    assert source["matched"] == 2 and Decimal(str(source["totals"]["net"])) == Decimal(receipt["amount"])
     draft = await build_currency_guarded_create(_create_draft_from_file)(
         db, owner_id="owner", actor=ACTOR, file_doc=source, bank_account_id="bank")
+    if refund_ids:
+        from accounting_order_refunds import link_statement_refund
+        row = await db.settlement_entries.find_one({"file_id": source["id"], "event_type": "refund"})
+        await link_statement_refund(db, owner="owner", actor=ACTOR, draft_id=draft["id"],
+                                    entry_id=row["id"], refund_ids=refund_ids)
     linked = await link_receipt(db, owner="owner", actor=ACTOR, draft_id=draft["id"], receipt_id=receipt["id"])
     if not post:
         return linked
@@ -381,3 +387,260 @@ def test_manual_account_credit_identity_is_independent_of_amount(monkeypatch, ca
             if case == "stale":
                 assert result["reason_code"] == "receipt_changed_during_read"
     run(execute)
+
+
+def refund_file(provider, *, full=False, earlier_sale=False):
+    day = "2026-10-05"
+    if provider == "tamara":
+        rows = [[day, "HIDDEN-" + number, number, None, "PAY_BY_INSTALMENTS", "captured",
+                 "SAR", gross, "Captured", gross, day, 0, 4, 10, 10, 1.50, gross - 11.50, 4]
+                for number, gross in (("8101", 115), ("8102", 885))]
+        rows.append([day, "HIDDEN-8101", "8101", None, "PAY_BY_INSTALMENTS",
+                     "fully_refunded" if full else "partially_refunded", "SAR", 115, "Refunded",
+                     -115 if full else -23, day, 0, 0, 0, 0, 0, -115 if full else -23, 4])
+        book = workbook(provider, rows=rows)
+        book.active.insert_rows(2)
+        book.active["A2"], book.active["B2"] = "Statement Date", DAY
+    else:
+        rows = [[number, day, "Synthetic", "synthetic-account", "Installments", "sale",
+                 "SAR", gross, 4, 10, 0, 0, 10, 1.5, .15, 11.50, gross - 11.50, DAY]
+                for number, gross in (("8101", 115), ("8102", 885))]
+        rows.append(["8101", day, "Synthetic", "synthetic-account", "Installments",
+                     "refund" if full else "partial refund", "SAR", -115 if full else -23,
+                     4, -2, 0, 0, -2, -.30, .15, -2.30, -112.70 if full else -20.70, DAY])
+        if earlier_sale:
+            # No current capture for 8101. The sale on 8102 incurred less
+            # commission and VAT than the refund returned for 8101.
+            rows = [rows[1], rows[2]]
+            rows[0][9:17] = [1, 0, 0, 1, .15, .15, 1.15, 883.85]
+        book = workbook(provider, rows=rows)
+        book.active["B2"] = DAY
+    return content(book)
+
+
+async def approved_refund(db, provider, amounts):
+    from accounting_customer_refunds import create_case, create_bank_payment, post_bank_payment
+    from accounting_receivable_service import execute
+    from accounting_refund_entitlements import recognize_entitlement
+    from accounting_sales_tax_service import save_policy
+
+    await save_policy(db, owner="owner", actor_id="owner", rate="15", revision=0,
+                      effective_at="2020-01-01T00:00:00Z", reason="Synthetic test")
+    await db.payment_transactions.insert_one(dict(id="local", user_id="owner", provider=provider,
+        provider_id="HIDDEN-8101", order_reference_id="8101", amount="115.00", captured_amount="115.00",
+        currency="SAR", status="captured", source="synthetic_import", captured_at="2026-10-05T11:00:00Z"))
+    await db.orders_db.insert_one(dict(id="8101", user_id="owner", order_number="8101", total_amount="115.00",
+        currency="SAR", payment_method=provider, order_status="completed", delivered_at="2026-10-05T12:00:00Z",
+        order_created_at="2026-10-05T10:00:00Z"))
+    sale = await execute(db, owner="owner", actor_id="owner", actor_name="owner", provider=provider,
+                         payment_id="HIDDEN-8101")
+    args = dict(owner="owner", actor=ACTOR, original_key=sale["event_key"], case_reference="HIDDEN-CASE")
+    facts = dict(amount=str(sum(map(Decimal, amounts))), recognized_at="2026-10-05T13:00:00Z", reason="return")
+    case = await create_case(db, **args, **facts)
+    await recognize_entitlement(db, owner="owner", actor=ACTOR, case_id=case["id"],
+                                evidence_ref="HIDDEN-EVIDENCE", **facts)
+    refs = []
+    for i, amount in enumerate(amounts):
+        rid = f"HIDDEN-REFUND-{i}"
+        payment = await create_bank_payment(db, **args, bank_account_id=None, amount=amount,
+            paid_at="2026-10-05T14:00:00Z", bank_reference=rid, proof_name="", proof_base64="",
+            execution_channel=provider, provider_refund_id=rid)
+        await post_bank_payment(db, owner="owner", actor=ACTOR, payment_id=payment["id"])
+        refs.append(rid)
+    return refs
+
+
+@pytest.mark.parametrize("provider,full,split,net", [
+    ("tamara", False, False, "954.00"), ("tamara", True, False, "862.00"),
+    ("tabby", False, True, "956.30"), ("tabby", True, False, "864.30"),
+])
+def test_refund_receipt_matches_posted_execution_and_returns_fees_once(monkeypatch, provider, full, split, net):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, provider=provider, amount=net)
+        refund = "115.00" if full else "23.00"
+        refs = await approved_refund(db, provider, ["10.00", "13.00"] if split else [refund])
+        await settle(db, receipt, data=refund_file(provider, full=full), refund_ids=refs)
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["status"] == "posted", result
+        assert result["receipt_recorded"] and result["journal_verified"] and result["statement_verified"]
+        assert result["gross"] == "1000.00" and result["amount"] == net
+        assert result["refunds_total"] == refund and result["verified_refund_payments"] == len(refs)
+        assert result["charged_fees_including_vat"] == "23.00"
+        assert result["fees_returned_including_vat"] == ("2.30" if provider == "tabby" else "0.00")
+        assert result["fees_including_vat"] == ("20.70" if provider == "tabby" else "23.00")
+        assert result["order_allocation_verified"] is None
+    run(execute)
+
+
+@pytest.mark.parametrize("fault", [
+    "link_missing", "link_to_sale", "link_reused", "wrong_link_amount", "wrong_order", "foreign_payment",
+    "changed_payment_date", "unapproved", "bank_source", "other_provider", "altered_proof", "advance",
+    "legacy_refund", "provider_conflict", "provider_other_execution", "case_conflict", "missing_entitlement",
+    "wrong_original", "reversed_execution", "reversed_entitlement", "reversed_sale", "wrong_fee_sign",
+    "changed_credit_leg", "changed_credit_evidence", "duplicate_payment", "wrong_paid_total", "other_payment_journal",
+])
+def test_refund_conflict_preserves_inflow_but_withholds_reconciliation(monkeypatch, fault):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, provider="tabby", amount="956.30")
+        refs = await approved_refund(db, "tabby", ["23.00"])
+        draft = await settle(db, receipt, data=refund_file("tabby"), refund_ids=refs)
+        payments = db.mz2_customer_refund_payments
+        links = db.mz2_statement_refund_links
+        payment = await payments.find_one({})
+        rid = payment["provider_refund_id"]
+        gid = draft["ledger_txn_group_id"]
+        if fault == "link_missing":
+            await links.delete_one({})
+        elif fault == "link_to_sale":
+            sale = await db.settlement_entries.find_one({"event_type": "sale", "order_number": "8101"})
+            await links.update_one({}, {"$set": {"entry_id": sale["id"]}})
+        elif fault == "link_reused":
+            await links.insert_one(dict(user_id="owner", provider="tabby", draft_id="other", entry_id="other",
+                                        event_key="different", refund_id=rid))
+        elif fault == "wrong_link_amount":
+            await links.update_one({}, {"$set": {"amount": "22.99"}})
+        elif fault == "advance":
+            await db.mz2_customer_advance_payments.insert_one(dict(user_id="owner", status="posted",
+                execution_channel="tabby", provider_refund_id=" " + rid + " "))
+        elif fault == "legacy_refund":
+            await db.mz2_recognition_events.insert_one(dict(user_id="owner", status="posted",
+                proposal={"event": {"kind": "refund", "provider": "tabby", "canonical_event_id": rid}}))
+        elif fault in ("provider_conflict", "provider_other_execution"):
+            await db.payment_refunds.insert_one(dict(user_id="owner", provider="tabby", currency="SAR",
+                provider_payment_id="HIDDEN-8101", provider_refund_id=rid if fault == "provider_conflict" else "other",
+                status="refunded", source="provider", amount="23.01", refunded_at=payment["paid_at"]))
+        elif fault in ("case_conflict", "wrong_paid_total"):
+            await db.mz2_customer_refunds.update_one({}, {"$set":
+                {"state": "conflict"} if fault == "case_conflict" else {"paid": "22.99"}})
+        elif fault == "missing_entitlement":
+            await db.mz2_refund_entitlements.delete_one({})
+        elif fault == "wrong_original":
+            await db.mz2_recognition_events.update_one({}, {"$set": {"proposal.event.order_number": "8102"}})
+        elif fault.startswith("reversed_"):
+            sale = await db.mz2_recognition_events.find_one({})
+            target = {"reversed_execution": payment["txn_group_id"],
+                      "reversed_entitlement": payment["entitlement_txn_group_id"],
+                      "reversed_sale": sale["txn_group_id"]}[fault]
+            async with await db.client.start_session() as session:
+                async with session.start_transaction():
+                    await reverse_journal_v2(db, user_id="owner", actor_id="owner", actor_name="owner",
+                        original_txn_group_id=target, effective_at="2026-10-07T08:00:00Z",
+                        reason="synthetic reversal", mongo_session=session)
+        elif fault == "other_payment_journal":
+            await db.accounting_journal_groups_v2.insert_one(dict(user_id="owner", operation_id=draft["operation_id"],
+                txn_group_id="other", idempotency_key="other", txn_type="customer_refund_payment",
+                metadata={"refund_payment_id": payment["id"]}))
+        elif fault == "wrong_fee_sign":
+            await db.settlement_entries.update_one({"event_type": "refund"}, {"$set": {"actual_payment_fee": 2}})
+        elif fault == "changed_credit_leg":
+            await db.accounting_general_ledger_v2.update_one({"txn_group_id": gid, "metadata.role": "commission_credit"},
+                {"$set": {"metadata.source_signed_amount": "2.0"}})
+        elif fault == "changed_credit_evidence":
+            await db.accounting_journal_groups_v2.update_one({"txn_group_id": gid},
+                {"$set": {"metadata.fee_credit_evidence.0.id": "another-line"}})
+        elif fault == "duplicate_payment":
+            await payments.insert_one(dict(payment, _id="other", id="other", case_id="other", original_key="other",
+                                           txn_group_id="other", provider_refund_id=" " + rid))
+        else:
+            await payments.update_one({}, {"$set": {
+                "wrong_order": {"order_number": "8102"}, "foreign_payment": {"user_id": "other"},
+                "changed_payment_date": {"paid_at": "2026-10-06T14:00:00Z"},
+                "unapproved": {"status": "awaiting_entitlement_and_approval"},
+                "bank_source": {"execution_channel": "bank", "bank_account_id": "bank"},
+                "other_provider": {"execution_channel": "tamara"}, "altered_proof": {"proof_bytes": b"changed"},
+            }[fault]})
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["receipt_recorded"] is True and result["amount"] == "956.30", result
+        assert result["status"] == "needs_review" and result["statement_verified"] is None, result
+        assert result["journal_verified"] is None and "verified_refund_payments" not in result
+    run(execute)
+
+
+def test_refund_does_not_turn_gross_sales_into_verified_order_shares(monkeypatch):
+    from operational_monitor_provider_receipt import checked_native_receipt
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, amount="954.00")
+        refs = await approved_refund(db, "tamara", ["23.00"])
+        await settle(db, receipt, data=refund_file("tamara"), refund_ids=refs, post=False)
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["status"] == "linked" and result["statement_verified"] is True
+        assert result["journal_verified"] is None and result["order_allocation_verified"] is None
+        checked, _ = await checked_native_receipt(db, "owner", receipt["id"], {},
+            expected_shares={"8101": "115.00", "8102": "885.00"})
+        assert checked["receipt_recorded"] is True and checked["reason_code"] == "receipt_allocation_conflict"
+    run(execute)
+
+
+def test_refund_cannot_be_confirmed_when_link_changes_between_reads(monkeypatch):
+    from operational_monitor_provider_receipt import read_one_provider_receipt
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, amount="954.00")
+        refs = await approved_refund(db, "tamara", ["23.00"])
+        await settle(db, receipt, data=refund_file("tamara"), refund_ids=refs)
+        calls = []
+
+        async def change():
+            calls.append(True)
+            if len(calls) == 2:
+                await db.mz2_statement_refund_links.update_one({}, {"$set": {"linked_by": "other"}})
+            return "owner"
+
+        result = await read_one_provider_receipt(db, owner_id="owner", bound_owner_id="owner",
+                                                authorize_owner=change, receipt_id=receipt["id"])
+        assert result["reason_code"] == "receipt_changed_during_read" and result["journal_verified"] is None
+    run(execute)
+
+
+def test_refund_credit_can_exceed_new_charges_without_a_new_capture_for_the_return(monkeypatch):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, provider="tabby", amount="863.15")
+        refs = await approved_refund(db, "tabby", ["23.00"])
+        await db.payment_refunds.insert_one(dict(user_id="owner", provider="tabby", currency="SAR",
+            provider_payment_id="HIDDEN-8101", provider_refund_id=refs[0], status="refunded",
+            source="provider", amount="23.00", refunded_at="2026-10-05T17:00:00+03:00"))
+        await settle(db, receipt, data=refund_file("tabby", earlier_sale=True), refund_ids=refs)
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["status"] == "posted" and result["statement_verified"], result
+        assert result["amount"] == "863.15" and result["gross"] == "885.00"
+        assert result["fees_including_vat"] == "-1.15"
+        assert result["fees_returned_including_vat"] == "2.30"
+        assert result["charged_fees_including_vat"] == "1.15"
+        assert result["refunds_total"] == "23.00" and result["verified_refund_payments"] == 1
+    run(execute)
+
+
+@pytest.mark.parametrize("fault", ["duplicate_refund", "unsigned_principal", "extra_deduction",
+                                    "other_transfer_date", "other_tamara_order", "missing_refund_class"])
+def test_refund_workbook_rejects_ambiguous_original_lines(fault):
+    from io import BytesIO
+    from openpyxl import load_workbook
+    from operational_monitor_provider_receipt_common import _Review
+    from operational_monitor_provider_receipt_settlement import _workbook
+
+    provider = "tamara" if fault in ("other_tamara_order", "missing_refund_class") else "tabby"
+    book = load_workbook(BytesIO(refund_file(provider)))
+    sheet = book.active
+    if fault == "duplicate_refund":
+        sheet.append([cell.value for cell in sheet[sheet.max_row]])
+    else:
+        column, value = {"unsigned_principal": ("H", 23), "extra_deduction": ("P", -2.31),
+                         "other_transfer_date": ("R", "2026-10-08"), "other_tamara_order": ("B", "HIDDEN-OTHER"),
+                         "missing_refund_class": ("F", "unknown")}[fault]
+        sheet[column + str(sheet.max_row)] = value
+    with pytest.raises(_Review):
+        _workbook(content(book))
