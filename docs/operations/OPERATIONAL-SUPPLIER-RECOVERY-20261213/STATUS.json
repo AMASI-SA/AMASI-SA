@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Single authorized native Publish changes clicked after both exact fresh v5 gates; Publishing/Deployment Started08:24PM is intermediate only. Do not repeat publication or perform financial correction. Wait for explicit newer native success, then run unmodified official verify once, retain original full report/exit0/3checks/exact A/M/R/hashes and matching lease closure. Preserve current owned lease while pending.",
+  "next": "Newer explicit native green success observed. Run original unmodified full3probe verify exactly once for owned A89890c259bd20fd8cfc5a24da195cc14c9050e2e/M45e54683b21ff0ab201d1d7fe0f44a4efb312d2a/Rrg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742. Retain complete report/exit/3checks/hashes and matching closed lease before any actual correction. If terminal disconnects, recover original report/process before rerunning.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -215,9 +215,9 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T17:31:58.185246+00:00",
+  "last_checkpoint_utc": "2026-12-13T17:39:09.814799+00:00",
   "active_currency_release_checkpoint": {
-    "state": "SINGLE_NATIVE_PUBLICATION_STARTED_SUCCESS_AND_FULL_VERIFICATION_PENDING",
+    "state": "NEWER_NATIVE_GREEN_SUCCESS_ORIGINAL_FULL_VERIFICATION_NEXT",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
     "B": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
     "pr": 2390,
@@ -281,7 +281,7 @@
       "native_started_text": "Deployment Started Dec13,08:24PM",
       "native_previous_completion": "Deployment finished Dec13,04:50AM",
       "native_state": "Publishing...",
-      "newer_success_observed": false,
+      "newer_success_observed": true,
       "official_full_verification_run": false,
       "prepublish_reports": [
         {
@@ -295,7 +295,9 @@
           "exit": 0,
           "final_gate_immediately_before_publish": true
         }
-      ]
+      ],
+      "native_success_text": "Green Deployment finished Dec13,08:36PM; Republish controls restored",
+      "native_success_evidence": "Actual native project/domain observed in screenshot, newer than prior04:50AM. No second publish click."
     },
     "acceptance_preparation": "Complete native projected physical-movement and opening registries read at one revision, every page/index covered and final next_offset null; owner-local baseline saved and hashed before correction. Projection omits private/unsupported fields and is not a full raw aggregate or complete source-coverage proof. No financial mutation. Native publication remains in website build, one submission only; owned exact lease retained. All actual-M push workflows passed."
   }
