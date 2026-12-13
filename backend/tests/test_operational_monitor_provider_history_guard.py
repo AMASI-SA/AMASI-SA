@@ -149,3 +149,44 @@ def test_wrong_order_or_provider_identity_fails_without_posting():
         state(),order_id=ORDER,order_number=NUMBER,provider="unknown",
         created_at=CREATED,observed_at=AT,normalized=normalized()
     )==(True,"provider_history_scope_unverified")
+
+
+def test_prior_cod_collection_cannot_be_classified_as_new_missing_gateway_capture():
+    data=state()
+    data["engine"]["facts"]["cod_collection:"+ORDER]={
+        "amount":"300.00","party_type":"store_driver","order_id":ORDER,
+    }
+    assert screen(data)==(True,"cod_collection_or_receivable_overlap")
+
+
+def test_saved_cod_receivable_without_bank_movement_is_also_reviewable():
+    data=state()
+    data["engine"]["obligations"]["cod:"+ORDER]={
+        "id":"cod:"+ORDER,"kind":"cod","confirmed":"300.00",
+        "currency":"SAR","direction":"receivable",
+    }
+    assert screen(data)==(True,"cod_collection_or_receivable_overlap")
+
+
+def test_pending_manual_cash_receipt_requires_review_before_definite_missing_provider():
+    data=state()
+    data["customer_collections"]=[{
+        "order_id":ORDER,"order_number":NUMBER,"status":"pending",
+        "amount":"300.00","destination_type":"bank",
+    }]
+    assert screen(data)==(True,"customer_collection_pending_or_existing")
+
+
+def test_manual_collection_of_other_order_does_not_block_this_provider_capture():
+    data=state()
+    data["customer_collections"]=[{
+        "order_id":"another","order_number":"999","status":"pending",
+        "amount":"300.00","destination_type":"bank",
+    }]
+    assert screen(data)==(False,None)
+
+
+def test_missing_obligation_inventory_is_not_certified_because_fact_scan_empty():
+    data=state()
+    data["engine"].pop("obligations")
+    assert screen(data)==(True,"provider_history_inventory_unverified")
