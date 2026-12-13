@@ -300,6 +300,19 @@ def classify_verified_native_capture(
             "توجد آثار أو تسويات مالية بديلة؛ راجعها لمنع تكرار القيد",
             effect=fact_key, value=f"{actual:.2f}")
     if matching_fact and matching_obligation:
+        # Both components may be internally consistent while a second
+        # statement, COD payment, manual receipt or refund also represents
+        # this same money. Do not certify clean without checking these saved
+        # alternative identities. This pure check changes no writer policy.
+        from operational_monitor_paid_effect_overlaps import explicit_order_effect_overlap
+        alternate, reason = explicit_order_effect_overlap(
+            recorded_state, order_id=order_id, order_number=order_number,
+            provider=normalized["provider"], capture_reference=reference,
+        )
+        if alternate:
+            return _review(order_id, order_number, "needs_review", reason,
+                "تحصيل مطابق لكن له أثر مالي آخر أو مصدر بديل يحتاج مراجعة",
+                effect=fact_key)
         return _matched()
 
     # The sealed snapshot may precede the original capture, so a missing
