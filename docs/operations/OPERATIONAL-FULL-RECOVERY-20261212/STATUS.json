@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Follow attached current-base Draft PR2397 at exact A3bfc1dc932b6160bff174c6c320cc1b26af96998. Run fresh integrated checks and all exact current CI. Original A1/PR2395/candidate are superseded for publication but preserved. Do not use their green CI or old intent for current A. Preserve active foreign PR2394 lease; no shared /app changes/rehearsal/abort/prepare/verify or financial writes until its owner completes the release. Freeze new intent-only B from a newly validated current-source Linux artifact only after fresh inactive native status. Then exact-B CI, both clean-clone adapter rehearsals, normal browser merge and all v5 gates; inspect actual private originals before fee support. Completed supplier recovery remains accepted, do not repeat.",
+  "next": "Continue exact current-A3bfc1dc932b6160bff174c6c320cc1b26af96998 CI on Draft PR2397. Await all applicable current workflows and foreign PR2394 lease closure. Fresh native status must be inactive before rehearsal or /app change; never abort/verify foreign lease. Then copy NEW JSONd85b51... as intent-only B and require exact-B CI/two clean-clone rehearsals/native normal merge/all v5 gates. Superseded A1 candidate8a3b.../old PR2395 must not be used. Actual unsupported original files remain unread, no Emkan fee support/posting claimed. Keep supplier recovery accepted, do not repeat.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T19:36:41.855460+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:45:26.213670+00:00",
   "active_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
     "branch": "codex/operational-statement-original-read-20261213-current",
@@ -168,7 +168,7 @@
     "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2397",
     "draft": true,
-    "state": "CURRENT_SOURCE_PUSHED_ATTACHED_DRAFT_FRESH_CI_PENDING",
+    "state": "CURRENT_SOURCE_LOCAL_INTEGRATION_AND_LINUX_CANDIDATE_PASSED_EXACT_CI_PENDING",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -213,12 +213,28 @@
       "J": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
       "A": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
       "B": null,
-      "R": null,
-      "candidate": null,
+      "R": "rg5-f18d1fa6f404020e9e6fb5aed2f2882625ef2e6a9cabfa42f72960528a370bc4",
+      "candidate": {
+        "run": 49154209866,
+        "job": 151207831532,
+        "artifact": 16692797214,
+        "artifact_zip_sha256": "8dff0d07c9e8b07b207605889f33ee255231106b81cebf545a564037e8b441ab",
+        "intent_json_sha256": "d85b51b60e86160d5f880810b73751f99e11a47ae7ee230d30896cb50c2c6de9",
+        "R": "rg5-f18d1fa6f404020e9e6fb5aed2f2882625ef2e6a9cabfa42f72960528a370bc4",
+        "frontend_tree": "32570b0664fb9fc1694bd181d88903cd473b91396b66c980276f5436f4d470f7",
+        "producer_log_utf8_sha256": "d1e69489190a4935575252be137059ae871cf1e86029978b812eebb779211a01",
+        "producer_log_json_sha256": "01ac23502ae2814b674e5940cb5856416dc2061802ff48fbb6d4156ce2bc1bce",
+        "full_validation": "Exact-current-A Linux producer passed unmodified candidate loader, reproducible frontend builds and Git-derived backend/control manifests. Independent local Git backend/control equality passed. Windows full POSIX validation remains unsupported; no guard/mode/limit bypass.",
+        "local_candidate_copy": "Owner-local current-A download only; tracked intent not changed, B not created."
+      },
       "production_changed": false,
       "lease_created": false
     },
-    "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source."
+    "superseded_pr2395": "Closed unmerged, with current PR2397 link. Old branch/source/candidate preserved; no force push/rebase/deletion, no intent B or release. Never use old A1 artifact8a3b... for the current source.",
+    "current_local_integration": "Fresh current-source114backend original-reader/realMongo/dashboard dated-authority tests passed, exit0 in35.07s;152affected UI/page/API cases passed, exit0 in18.955s. Zero exercised skips/failures/errors. Owned fixture13248 checked via exact native executable/data path/setName/listener PID, shut down natively and process/listener confirmed absent; data retained. No source changes after A.",
+    "current_local_junit_sha256": "6e965ac321e599235efe9dcae243e2a19194a18e8092d0dc82344c817ea31d95",
+    "source_status_frozen_at_a": true,
+    "checkpoint_checkout": "Keep one attached source worktree; evidence-only branch is checked out there temporarily for technical checkpoint commits, then restore exact frozen source A. Previous evidence worktree was removed by host cleanup; no material work lost, remote checkpoint verified before switching. Do not recreate/reattach another evidence worktree and displace the source checkout."
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
