@@ -311,6 +311,22 @@ def classify_verified_native_capture(
             "لقطة الأرصدة أقدم من التحصيل؛ لا يمكن تأكيد أن القيد مفقود",
             effect=fact_key)
 
+    # The EXISTING provider history gate knows about opening balances and
+    # pooled provider settlements that a simple per-order fact lookup misses.
+    # This reuse is monitor-only; it can veto a definitive missing label but
+    # can never grant posting eligibility or trigger any financial write.
+    from operational_monitor_provider_history_guard import review_for_prior_provider_effect
+    history_review, history_reason = review_for_prior_provider_effect(
+        recorded_state, order_id=order_id, order_number=order_number,
+        provider=normalized["provider"], created_at=created.isoformat(),
+        observed_at=as_of.isoformat(), normalized=normalized,
+    )
+    if history_review:
+        return _review(order_id, order_number, "needs_review",
+            history_reason,
+            "رصيد افتتاحي أو تسوية منصة أو مرتجع سابق يحتاج مطابقة قبل تأكيد نقص القيد",
+            effect=fact_key, value=f"{actual:.2f}")
+
     if not all((
         committed_effects_complete, alternative_paths_complete,
         existing_writer_eligibility_verified,
