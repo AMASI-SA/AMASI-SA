@@ -1,0 +1,51 @@
+{
+  "task": "COURIER-RECEIPT-ONLY-2401",
+  "repository": "AMASI-SA/AMASI-SA",
+  "evidence_only": true,
+  "never_deploy_evidence_branch": true,
+  "source_branch": "codex/courier-receipt-only-access-20261214",
+  "evidence_branch": "codex/courier-receipt-only-evidence-20261214",
+  "source_A": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
+  "intent_B": "cb68587494699df4b59b111398aada56ef690172",
+  "production_base_J": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2401",
+  "release_id": "rg5-3e96ed6bbc14255813159c19a61c47d4ac58f4c9c6f5136c844225d727268a60",
+  "candidate_intent_sha256": "31119b6da4633e480a75ab9d9cffbb4e9d22be975029ff94cc486d7274bd6af2",
+  "scope": "Independent owner-managed receiving-bank grants for receipt review and exact receipt matching, without granting general bank use, payment, transfer, ledger, balance or statement access.",
+  "source_files": [
+    "backend/operational_balance_access.py",
+    "backend/operational_balance_access_routes.py",
+    "backend/operational_balance_reviews.py",
+    "backend/operational_balance_workspace.py",
+    "backend/operational_workspace_read_builders.py",
+    "backend/tests/test_operational_balance_receipt_only_access.py",
+    "frontend/src/pages/operational/SimpleBalanceAccess.jsx",
+    "frontend/src/pages/operational/SimpleBalanceAccess.test.jsx"
+  ],
+  "verification": {
+    "original_head": "7cbdd104b725a10c48829acbccfee67718f8bdde",
+    "original_operational_backend_passed": 9009,
+    "original_all_required_ci": "passed",
+    "source_A_readiness_run": 49173994971,
+    "source_A_candidate_artifact": 16701222335,
+    "source_A_readiness": "passed, exact candidate provenance validated by Linux workflow",
+    "intent_B_changes": "release/release-intent-v5.json only",
+    "intent_B_ci": "running; exact B acceptance and host rehearsals required"
+  },
+  "shared_workspace": {
+    "head": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+    "guard_active": false,
+    "tracked_clean": true,
+    "untracked_entries": 15,
+    "unrelated_files_preserved": true,
+    "modified_by_this_task": false
+  },
+  "authorization": "User explicitly approved publication and the narrow bank receipt grant on 2026-12-14; user requested the cloud browser.",
+  "production_changed_by_this_task": false,
+  "merge_performed": false,
+  "lease_created": false,
+  "publish_clicked": false,
+  "employee_grants_changed": false,
+  "financial_writes": false,
+  "next_safe_action": "Require exact-B CI and isolated configured Emergent adapter proof. Fresh-check Production and shared guard, merge preserving A/B, fast-forward /app preserving all unrelated files, run configured adapter, prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then apply only the authorized receiving-bank receipt grant and read it back."
+}
