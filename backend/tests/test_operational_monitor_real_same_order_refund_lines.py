@@ -9,6 +9,7 @@ from operational_monitor_provider_receipt_settlement import _lines
 
 def _pair(ident, amount):
     row = {
+        "id": f"row:{ident}", "row_fingerprint": ident,
         "order_number": "8101", "event_type": "refund", "blockers": [],
         "native_currency": "SAR", "event_date": "2026-10-05",
         "provider_order_id": "HIDDEN-8101", "transferred_amount": str(-amount),
@@ -39,7 +40,7 @@ def test_same_order_rows_with_duplicate_identity_or_excess_require_review(fault)
     amount = 10 if fault == "duplicate_id" else 60
     a, b = _pair("refund-event-A", amount), _pair("refund-event-B", amount)
     if fault == "duplicate_id":
-        b = (b[0], dict(b[1], id="refund-event-A"))
+        b = (dict(b[0], id="row:refund-event-A"), b[1])
     with pytest.raises(Exception):
         _lines([a[0], b[0]], [a[1], b[1]], "tamara",
                "STMT-1", date(2026, 10, 6))
