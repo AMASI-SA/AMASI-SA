@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Original unmodified full verification is running from owned native Terminal2. Recover its exact original report/process/exit before any retry. Newer native green08:36PM proved. Require original exit0/verifiedtrue/3checks/exact A/M/R/all hashes and matching closed lease before actual source-bound supplier correction. Do not repeat publication.",
+  "next": "Own original supplier currency release fully verified and lease closed; do not republish or rerun its verify. Current shared /app belongs to later PR2392 release with active foreign owner lease. Preserve it. Read fresh native supplier comparison/preview only while later release is pending. Confirm current deployed release/full gate completion before one source-bound audited correction, then fresh full receiving comparison, principal and complete projected movement/opening preservation. Owner-local baseline intact; broader source/date gaps remain explicit.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,13 +160,13 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T17:40:27.021962+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:11:07.762372+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "checkpoint_sha": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
-    "state": "NEWER_NATIVE_SUCCESS_ORIGINAL_FULL_THREE_PROBE_VERIFY_RUNNING",
+    "state": "SOURCE_RELEASE_ORIGINAL_THREE_PROBE_VERIFIED_FOREIGN_RELEASE_ACTIVE_RECOVERY_PENDING",
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
     "runtime_changed": false,
     "financial_writer_added": true,
@@ -216,7 +216,7 @@
     },
     "shared_app_head": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
     "owned_release_lease": {
-      "active": true,
+      "active": false,
       "actor": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/root",
       "prepared_at": "2026-12-13T17:21:41.090825+00:00",
       "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -235,7 +235,7 @@
       "publish_clicked_once": true,
       "native_started_text": "Deployment Started Dec13,08:24PM",
       "native_previous_completion": "Deployment finished Dec13,04:50AM",
-      "native_state": "Publishing...",
+      "native_state": "Succeeded",
       "newer_success_observed": true,
       "official_full_verification_run": true,
       "prepublish_reports": [
@@ -254,17 +254,67 @@
       "native_success_text": "Green Deployment finished Dec13,08:36PM; Republish controls restored",
       "native_success_evidence": "Actual native project/domain observed in screenshot, newer than prior04:50AM. No second publish click.",
       "original_verification": {
-        "started_at": "2026-12-13T17:39:45.962856+00:00",
+        "state": "PASSED",
+        "verified": true,
+        "checks": 3,
+        "process_exit": 0,
+        "elapsed_seconds": 1028.36,
+        "source_git_sha": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
+        "deployment_git_sha": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+        "release_id": "rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742",
+        "frontend_artifact_tree_sha256": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
+        "frontend_requests_per_round": 776,
+        "boot_started_at_observations": [
+          "2026-12-13T17:36:07.361114+00:00"
+        ],
+        "report_sha256": "d0acb67d79959c883f249a9d5a8e64ecdde81dce33a5940d073540b06cd866a6",
         "native_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.json",
-        "native_stderr": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.stderr.log",
         "native_exit_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.exit.json",
         "original_guard": true,
-        "state": "RUNNING",
-        "process_exit": null,
-        "success_not_yet_claimed": true
-      }
+        "matching_lease_closed": true,
+        "recovered_original_report": true,
+        "report_sha_independently_matches_exit_receipt": true,
+        "repeat_verify_or_publish": false,
+        "evidence": "Original report and exit receipt recovered through native Cloud UI, exact A/M/R and3checks asserted, SHA independently matched; stderr empty and original verification process absent. Native newer green08:36PM already observed. No financial correction submitted."
+      },
+      "official_verification_complete": true
     },
-    "acceptance_preparation": "Complete native projected physical-movement and opening registries read at one revision, every page/index covered and final next_offset null; owner-local baseline saved and hashed before correction. Projection omits private/unsupported fields and is not a full raw aggregate or complete source-coverage proof. No financial mutation. Native publication remains in website build, one submission only; owned exact lease retained. All actual-M push workflows passed."
+    "acceptance_preparation": "Complete native projected physical-movement and opening registries read at one revision, every page/index covered and final next_offset null; owner-local baseline saved and hashed before correction. Projection omits private/unsupported fields and is not a full raw aggregate or complete source-coverage proof. No financial mutation. Native publication remains in website build, one submission only; owned exact lease retained. All actual-M push workflows passed.",
+    "runtime_verified": true,
+    "production_changed": true,
+    "official_verification": {
+      "state": "PASSED",
+      "verified": true,
+      "checks": 3,
+      "process_exit": 0,
+      "elapsed_seconds": 1028.36,
+      "source_git_sha": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
+      "deployment_git_sha": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
+      "release_id": "rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742",
+      "frontend_artifact_tree_sha256": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
+      "frontend_requests_per_round": 776,
+      "boot_started_at_observations": [
+        "2026-12-13T17:36:07.361114+00:00"
+      ],
+      "report_sha256": "d0acb67d79959c883f249a9d5a8e64ecdde81dce33a5940d073540b06cd866a6",
+      "native_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.json",
+      "native_exit_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.exit.json",
+      "original_guard": true,
+      "matching_lease_closed": true,
+      "recovered_original_report": true,
+      "report_sha_independently_matches_exit_receipt": true,
+      "repeat_verify_or_publish": false,
+      "evidence": "Original report and exit receipt recovered through native Cloud UI, exact A/M/R and3checks asserted, SHA independently matched; stderr empty and original verification process absent. Native newer green08:36PM already observed. No financial correction submitted."
+    },
+    "subsequent_foreign_release": {
+      "active": true,
+      "actor": "owner",
+      "deployment_git_sha": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+      "source_git_sha": "365234c24832d6ad632a48a7e7e8bd084eab97ff",
+      "release_id": "rg5-ae6f289e40f33ca6359d952831e08c58a410da73e7c93b92a83e3d46b1c29d9e",
+      "pr": 2392,
+      "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay."
+    }
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
