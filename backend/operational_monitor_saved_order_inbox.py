@@ -146,8 +146,24 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
     )
     # The owner may have many signed events; *never* silently truncate or
     # assert complete. A future keyset-scoped inventory reader is required.
+    try:
+        start = datetime.fromisoformat(state["started_at"].replace("Z", "+00:00"))
+        if start.utcoffset() is None:
+            raise ValueError("opening must be zoned")
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise ValueError("signed order monitor opening invalid") from exc
+    # Query only events that have an *explicit* financial review/receipt fact.
+    # Normal completed/no-money order updates must never crowd out genuine
+    # cases on this small, owner-scoped candidate screen.
     cursor = db[INBOX].find(
-        {"user_id": owner_id, "state": {"$in": ["pending", "done"]}},
+        {"user_id": owner_id,
+         "created_at": {"$gte": start.astimezone(timezone.utc)},
+         "event.event": {"$in": sorted(SOURCE_EVENTS)},
+         "$or": [
+             {"operational_prospective_hold.reason": {"$exists": True}},
+             {"manual_payment_check.status": {"$exists": True}},
+             {"operational_prospective_payment": {"$exists": True}},
+         ]},
         FIELDS,
     ).sort([("created_at", -1), ("_id", 1)]).limit(MAX_EVENTS + 1)
     events = await cursor.to_list(MAX_EVENTS + 1)
