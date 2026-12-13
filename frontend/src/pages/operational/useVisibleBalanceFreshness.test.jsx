@@ -143,12 +143,15 @@ test('leaving home for a finance report detaches pending health work and late re
   const env = setup(), pending = deferred();
   env.refresh.mockReturnValueOnce(pending.promise);
   await env.render({ enabled: true }); await env.request();
+  // The previous explicit refresh may re-read its own saved proof. The
+  // regression is an ADDITIONAL source-health read after leaving home.
+  const readsBeforeReport = env.read.mock.calls.length;
   const signal = env.refresh.mock.calls[0][0].signal;
   await env.render({ enabled: false });
   expect(signal.aborted).toBe(true);
   expect(env.state().owner).toBe(false);
   await act(async () => { pending.resolve(receipt); await flush(); });
   expect(env.onConfirmed).not.toHaveBeenCalled();
-  expect(env.read).toHaveBeenCalledTimes(1);
+  expect(env.read).toHaveBeenCalledTimes(readsBeforeReport);
   expect(env.refresh).toHaveBeenCalledTimes(1);
 });
