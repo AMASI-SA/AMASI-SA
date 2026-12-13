@@ -121,3 +121,67 @@ def test_saved_receipts_must_be_fully_bound_and_not_double_counted(corruption):
     result = check(state, raw)
     assert result["recorded_principal_matched"] is None
     assert result["findings"][0]["reason_code"] == "paid_page_existing_effect_review"
+
+
+def payout(serial="1", *, net="97.00", fee="3.00", applied="100.00", **fields):
+    from operational_balance_store import digest
+    request = "payment-to-bank-" + serial
+    row = {"id": digest(["movement", OWNER, request]), "request_id": request, "actor_id": OWNER,
+           "party_type": "provider", "party_id": "salla", "kind": "settlement", "direction": "incoming",
+           "bank_kind": "bank", "bank_id": "bank1", "currency": "SAR", "reference": "BANK-" + serial,
+           "amount": net, "actual_fee_amount": fee, "occurred_at": "2026-12-12T10:00:00Z",
+           "allocations": [{"obligation_id": KEY, "amount": applied}]}
+    return {**row, **fields}
+
+
+@pytest.mark.parametrize("rows, allocated, bank, fee, coverage", [
+    ([payout()], "100.00", "97.00", "3.00", "partial"),
+    ([payout(net="129.68", applied="132.68")], "132.68", "129.68", "3.00", "full"),
+    ([payout(), payout("2", net="31.68", fee="1.00", applied="32.68")],
+     "132.68", "128.68", "4.00", "full"),
+    ([payout(net="132.68", fee="0", applied="132.68", kind="collection")],
+     "132.68", "132.68", "0.00", "full"),
+])
+def test_direct_provider_allocation_separates_actual_fee_and_bank_net(rows, allocated, bank, fee, coverage):
+    state = paid_state(("100.00", "132.68"))
+    state["movements"] = rows
+    result = check(state)
+    assert result["recorded_principal_matched"] is True and not result["findings"]
+    assert result["saved_provider_allocation"] == {
+        "currency": "SAR", "allocated": allocated, "bank_net": bank, "actual_fee": fee,
+        "allocation_scope": coverage, "bank_statement_verified": False,
+    }
+    assert "BANK-" not in repr(result) and "bank1" not in repr(result)
+
+
+@pytest.mark.parametrize("rows", [
+    [payout(status="reversed")], [payout(voided=True)], [payout(reversed_at=UPDATED)],
+    [payout(bank_currency="USD")], [payout(bank_arrival_confirmed=False)], [payout(settlement_scope="account")],
+    [payout(net="98")], [payout(net="96")], [payout(fee="3.001")], [payout(kind="collection")],
+    [payout(net="0", fee="100")], [payout(party_id="tamara")], [payout(currency="KWD")],
+    [payout(bank_kind="cash")], [payout(direction="outgoing")], [payout(reference="")],
+    [payout(owner_id="elsewhere")], [payout(id="wrong")], [payout(actor_id="changed")],
+    [payout(occurred_at=OBSERVED)], [payout(occurred_at=CREATED)], [payout(order_number="999")],
+    [payout(net="129.68", applied="132.68", occurred_at="2026-12-11T10:30:00Z")],
+    [payout(allocations=[{"obligation_id": KEY, "amount": "95"},
+                         {"obligation_id": "provider:other", "amount": "5"}])],
+    [payout(), payout()], [payout(), payout("2")],
+    [payout(), payout("2", net="31.68", fee="1.00", applied="32.68", reference="BANK-1")],
+    [payout(), payout("2", allocations=[], reference="BANK-1")],
+    [payout(order_id=OID, allocations=[])], [payout(kind="refund")],
+    [payout(allocations=[{"obligation_id": "credit:" + KEY, "amount": "100"}])],
+])
+def test_ambiguous_allocations_never_verify_bank_net_or_purchase_again(rows):
+    state = paid_state(("100.00", "132.68"))
+    state["movements"] = rows
+    result = check(state)
+    assert result["recorded_principal_matched"] is None and "saved_provider_allocation" not in result
+    assert result["findings"][0]["reason_code"] == "paid_page_existing_effect_review"
+
+
+def test_pooled_provider_payout_without_order_link_is_not_an_order_allocation():
+    state = paid_state()
+    state["movements"] = [payout(allocations=[])]
+    result = check(state)
+    assert result["recorded_principal_matched"] is True
+    assert "saved_provider_allocation" not in result

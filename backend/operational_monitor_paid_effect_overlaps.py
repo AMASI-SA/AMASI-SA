@@ -188,6 +188,10 @@ def _overlap(state, order_id, order_number, capture_reference, *, page_keys):
 
     budget = MAX_NESTED_ROWS
     for row in movements:
+        if row.get("party_type") == "provider" and (
+                _same_order(row, order_id, order_number)
+                or str(row.get("original_order_number")) == order_number):
+            return True, ALTERNATE
         if (row.get("request_id") == "order-bank:" + order_id
                 or row.get("party_type") in ("bank", "cash") and (
                     _same_order(row, order_id, order_number)

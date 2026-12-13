@@ -223,3 +223,31 @@ enumeration, mixed-provider and settlement allocations, and independent
 posting eligibility remain open. Per-category source coverage remains 12/25
 partial. Next check exact allocation links against confirmed receipts before
 broadening what can be matched. Do not assume a cleared balance is unpaid.
+
+## Saved direct settlement allocation checkpoint
+
+The paid-page comparison can additionally reconcile direct, incoming SAR
+bank movements explicitly allocated to this verified provider claim.
+The canonical allocation total must equal the saved net amount plus actual
+fees. A single movement may cover part of the order or all of it. Multiple
+unique movements can be aggregated within the principal that had already
+been recorded at their respective timestamps. Actual fees on a collection,
+duplicate operation identities or bank references, stale movement dates,
+credits, reversals, conflicting owners, currencies, providers or order links,
+and allocations shared by several orders keep the case under review.
+An unallocated pooled payout supplies no per-order settlement figure.
+
+Only positively checked direct allocations can leave the remaining overlap
+scan. The private result distinguishes allocated gross, recorded bank net
+and fee. bank_statement_verified is always false. This is never attestation
+of external bank arrival and never changes the payment or balance. The
+original dated capture classifier still treats settlement overlap as review.
+
+On draft #2399 the isolated real movement tests exercise 100 = 97 + 3 and
+50 = 47 + 3, including request replay, re-reading the same earlier
+source-gap generation and comparing database contents. Local focused,
+provider/claim and Mongo test totals are now 708, 92 and 25 respectively,
+all exit 0. The PR records exact checkpoint SHAs and CI. No live calls,
+merge, deployment, activation or writer changes. Next validate pooled
+settlement allocation coverage and external evidence separately without
+attributing aggregate fees to orders by assumption.

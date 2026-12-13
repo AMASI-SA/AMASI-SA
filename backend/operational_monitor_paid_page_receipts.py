@@ -74,3 +74,86 @@ def verified_page_keys(state, oid, number, payment, created, sealed, reference):
             or summary.get("transaction_reference") not in (None, reference)):
         raise ValueError("first paid page does not corroborate receipts")
     return {REGISTRY + oid, summary_key, *saved["entries"]}
+
+
+def checked_allocations(view, oid, number, party, sealed):
+    """Explain only saved single-order bank allocations after principal matches.
+
+    The actual fee belongs to a settlement. A pooled fee may not be split
+    across orders by inference. All unchecked movements remain visible to
+    the normal alternative-effect scan. This never confirms bank clearance.
+    """
+    from operational_balance_engine import allocation_totals
+    from operational_monitor_paid_effect_overlaps import MAX_SAVED_ROWS, MAX_NESTED_ROWS
+
+    parent = "provider:" + oid
+    rows = view["movements"]
+    if not isinstance(rows, list) or len(rows) > MAX_SAVED_ROWS:
+        raise ValueError("unbounded allocation inventory")
+    pending, checked = [], []
+    budget = MAX_NESTED_ROWS
+    seen_ids, seen_refs, duplicates = set(), set(), set()
+    for row in rows:
+        lines = row.get("allocations", [])
+        if not isinstance(lines, list) or len(lines) > budget:
+            raise ValueError("unbounded allocation lines")
+        budget -= len(lines)
+        identifier = row.get("id")
+        bank_ref = (row.get("bank_id"), (row.get("reference") or "").strip())
+        if identifier in seen_ids:
+            duplicates.add(identifier)
+        if bank_ref in seen_refs:
+            duplicates.add(bank_ref)
+        seen_ids.add(identifier)
+        seen_refs.add(bank_ref)
+        if not any(line["obligation_id"] == parent for line in lines):
+            pending.append(row)
+            continue
+        if (len(lines) != 1 or row["party_type"] != "provider" or row["party_id"] != party
+                or row["currency"] != "SAR" or row["direction"] != "incoming"
+                or row["kind"] not in ("settlement", "collection") or row.get("settlement_scope") == "account"
+                or row["bank_kind"] != "bank" or row.get("owner_id", view["owner_id"]) != view["owner_id"]
+                or row.get("bank_currency") not in (None, "SAR")
+                or (row.get("bank_arrival_confirmed") is not None and row["bank_arrival_confirmed"] is not True)
+                or row.get("status") not in (None, "confirmed", "posted", "completed")
+                or any(row.get(k) for k in ("cancelled", "cancelled_at", "reversed", "reversed_at", "voided"))
+                or any(row.get(k) is not None and str(row[k]) != wanted
+                       for k, wanted in (("order_id", oid), ("order_number", number),
+                                         ("original_order_number", number)))
+                or any(not isinstance(row[k], str) or not row[k].strip()
+                       for k in ("actor_id", "request_id", "bank_id", "reference"))
+                or row["request_id"].startswith("order-bank:")
+                or identifier != digest(["movement", row["actor_id"], row["request_id"]])):
+            raise ValueError("ambiguous allocation identity")
+        checked.append(row)
+    if not checked:
+        return view, None
+
+    engine = view["engine"]
+    entries = iter(engine["facts"][key] for key in engine["facts"][REGISTRY + oid]["entries"])
+    receipt = next(entries, None)
+    available = net = fees = Decimal(0)
+    for row in sorted(checked, key=lambda m: _instant(m["occurred_at"])):
+        at = _instant(row["occurred_at"])
+        while receipt and _instant(receipt["recorded_at"]) <= at:
+            available += _amount(receipt["amount"], "SAR")
+            receipt = next(entries, None)
+        amount = _amount(row["amount"], "SAR")
+        fee = _amount(row["actual_fee_amount"], "SAR")
+        applied = _amount(row["allocations"][0]["amount"], "SAR")
+        if (row["id"] in duplicates or (row["bank_id"], row["reference"].strip()) in duplicates
+                or at > sealed or amount <= 0 or amount + fee != applied
+                or applied > available or (fee and row["kind"] != "settlement")):
+            raise ValueError("duplicate, stale or excessive settlement")
+        available -= applied
+        net += amount
+        fees += fee
+    allocated = allocation_totals({"movements": checked})[parent]
+    confirmed = _amount(engine["obligations"][parent]["confirmed"], "SAR")
+    if net + fees != allocated or allocated > confirmed:
+        raise ValueError("unverified settlement totals")
+    summary = {"currency": "SAR", "allocated": format(allocated, ".2f"),
+               "bank_net": format(net, ".2f"), "actual_fee": format(fees, ".2f"),
+               "allocation_scope": "full" if allocated == confirmed else "partial",
+               "bank_statement_verified": False}
+    return {**view, "movements": pending}, summary

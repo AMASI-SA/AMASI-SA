@@ -4,13 +4,13 @@ from copy import deepcopy
 
 import pytest
 
-from operational_balance_service import refresh
+from operational_balance_service import create_movement, refresh
 from operational_monitor_native_salla_audit_store import stage_native_salla_source_audit, COLLECTION
 from operational_monitor_native_salla_gaps import FLAG as SCAN, collect_native_salla_day_windows
 from operational_monitor_paid_page_probe import FLAG, read_one_paid_page
 from salla_integration import service
 from test_operational_balance_order_page_payment_flow import (
-    START, T1, T2, T3, T4, order_document, remaining_action, run, start,
+    START, T1, T2, T3, T4, movement, order_document, remaining_action, run, start,
 )
 
 URI = "mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance"
@@ -23,7 +23,7 @@ async def inventory(db):
 
 @pytest.mark.parametrize("scenario", [
     "absent", "synced_unposted", "synced_posted", "increment", "foreign_copy",
-    "tampered_audit", "wrong_number", "foreign_owner", "changed_ledger",
+    "tampered_audit", "wrong_number", "foreign_owner", "changed_ledger", "settled", "part_settled",
 ])
 def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(monkeypatch, scenario):
     assert os.environ.get("MONITOR_TEST_MONGO_URI") == os.environ.get("OPERATIONAL_TEST_MONGO_URI") == URI
@@ -61,10 +61,21 @@ def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(mo
         audit = await stage_native_salla_source_audit(db, owner_id="owner", bound_owner_id="owner",
             source=source, observed_at=T1)
         args = dict(**auth, order_id=oid, order_number=number, audit_generation=audit["generation"])
-        if scenario.startswith("synced") or scenario in ("increment", "changed_ledger"):
+        settling = scenario in ("settled", "part_settled")
+        if settling or scenario.startswith("synced") or scenario in ("increment", "changed_ledger"):
             await db.unified_orders.insert_one(deepcopy(doc))
-        if scenario in ("synced_posted", "increment", "changed_ledger"):
+        if settling or scenario in ("synced_posted", "increment", "changed_ledger"):
             await refresh(db, "owner", clock=T2)
+        if settling:
+            gross, net = ("100.00", "97.00") if scenario == "settled" else ("50.00", "47.00")
+            payout = movement()
+            payout.update(request_id="mock-payout", party_type="provider", party_id="salla",
+                          direction="incoming", kind="settlement", amount=net, actual_fee_amount="3.00",
+                          reference="SYNTHETIC-BANK-REFERENCE",
+                          allocations=[{"obligation_id": "provider:" + oid, "amount": gross}])
+            original = await create_movement(db, "owner", "owner", payout, clock=T3)
+            assert (await create_movement(db, "owner", "owner", payout, clock=T3))["id"] == original["id"]
+            await refresh(db, "owner", clock=T4)
         if scenario == "increment":
             raw["total"]["amount"] = "132.68"
             raw["updated_at"] = T2
@@ -95,7 +106,14 @@ def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(mo
             assert result["saved_absence_rechecked"] and not result["financial_posting_performed"]
             assert "HIDDEN CUSTOMER" not in repr(result) and result["count"] is None
             assert calls == ["/orders", "/orders/" + oid, "/orders/" + oid]
-            if scenario in ("synced_posted", "increment"):
+            if settling:
+                assert result["saved_provider_allocation"] == {
+                    "currency": "SAR", "allocated": gross, "actual_fee": "3.00", "bank_net": net,
+                    "allocation_scope": "full" if scenario == "settled" else "partial",
+                    "bank_statement_verified": False,
+                }
+                assert "SYNTHETIC-BANK-REFERENCE" not in repr(result)
+            if settling or scenario in ("synced_posted", "increment"):
                 assert result["recorded_principal_matched"] is True, result
                 assert not result["findings"]
             else:

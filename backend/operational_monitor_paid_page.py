@@ -160,11 +160,12 @@ def classify_paid_page(*, owner_id, order_id, order_number, native_order, local_
             for key in reports) or parent in claims and not payment):
         return result("paid_page_existing_effect_review", paid=paid)
 
-    checked = set()
+    checked, allocation = set(), None
     if payment and parent in claims:
-        from operational_monitor_paid_page_receipts import verified_page_keys
+        from operational_monitor_paid_page_receipts import checked_allocations, verified_page_keys
         try:
             checked = verified_page_keys(state, oid, number, payment, created, sealed, reference)
+            view, allocation = checked_allocations(view, oid, number, provider, sealed)
         except BAD_DATA:
             return result("paid_page_existing_effect_review", paid=paid)
     if paid_page_overlap(view, oid, number, reference, checked)[0]:
@@ -173,4 +174,7 @@ def classify_paid_page(*, owner_id, order_id, order_number, native_order, local_
         return result("paid_page_order_absent_from_mezan", paid=paid)
     if not checked:
         return result("paid_page_recording_unverified", paid=paid)
-    return result()
+    matched = result()
+    if allocation:
+        matched["saved_provider_allocation"] = allocation
+    return matched
