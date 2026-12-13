@@ -9,15 +9,24 @@ from fastapi import FastAPI
 from operational_balance_routes import make_operational_balance_router
 from operational_balance_store import STATES, digest, read
 from test_operational_balance_supplier_invoice_preview import database, contents
-from test_operational_receipt_currency_repair import sample
+from test_operational_balance_receipt_currency_repair import sample
 
 
-async def seed(db):
+async def seed(db, *, paged=False):
     state, invoice, key, _, proofs = sample()
     state['engine']['as_of'] = '2026-09-04T09:00:00+00:00'
     state['_id'] = state['owner_id']
+    if paged:
+        from operational_state_pages import prepare
+        from operational_balance_archive import stage_pages
+        state['engine']['facts'].update({f'retained-proof-{i}': {'proof': 'synthetic original ' * 250}
+                                        for i in range(350)})
+        packed, pages = prepare('shop', state, state, state, 1024*1024)
+        await stage_pages(db, pages)
+    else:
+        packed = deepcopy(state)
     invoice['session_id'] = 'receiving-session'
-    await db[STATES].insert_one(deepcopy(state))
+    await db[STATES].insert_one(packed)
     await db.users.insert_many([dict(id='shop', role='owner', is_active=True),
         dict(id='foreign', role='owner', is_active=True),
         dict(id='staff', role='employee', created_by='shop', is_active=True)])
@@ -55,9 +64,10 @@ async def preview(db, state, invoice):
 
 
 @pytest.mark.asyncio
-async def test_exact_http_correction_preserves_every_other_record_and_replays_once():
+@pytest.mark.parametrize('paged', [False, True])
+async def test_exact_http_correction_preserves_every_other_record_and_replays_once(paged):
     async with database() as db:
-        state, invoice, key = await seed(db)
+        state, invoice, key = await seed(db, paged=paged)
         before = await contents(db)
         payload = await preview(db, state, invoice)
         assert before == await contents(db)
@@ -77,12 +87,17 @@ async def test_exact_http_correction_preserves_every_other_record_and_replays_on
         assert replay.status_code == 200 and replay.json() == response.json()
         assert await contents(db) == saved
         for name, records in before.items():
-            if name != STATES:
+            from operational_balance_archive import AUDIT_PAGES
+            if name not in {STATES, AUDIT_PAGES}:
                 assert saved[name] == records
+            elif name == AUDIT_PAGES:
+                preserved = {row['_id']:row for row in saved[name]}
+                assert all(preserved[row['_id']] == row for row in records)
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize('change', ['revision', 'source', 'allocation', 'native', 'foreign-owner', 'staff', 'session'])
+@pytest.mark.parametrize('change', ['revision', 'source', 'allocation', 'native', 'native-request',
+    'native-ledger', 'foreign-owner', 'staff', 'session'])
 async def test_owner_source_or_settlement_change_cannot_become_a_currency_write(change):
     async with database() as db:
         state, invoice, key = await seed(db)
@@ -95,6 +110,12 @@ async def test_owner_source_or_settlement_change_cannot_become_a_currency_write(
             await db[STATES].update_one({'_id':'shop'}, {'$set':{'movements.0.allocations':[dict(obligation_id=key, amount='1.00')]}})
         elif change == 'native':
             await db.mz2_supplier_settlements_v2.insert_one(dict(user_id='shop', invoice_id=invoice['id'], kind='payment'))
+        elif change == 'native-request':
+            await db.mz2_supplier_payment_operations.insert_one(dict(user_id='shop',
+                request={'invoice_id':invoice['id']}, status='succeeded'))
+        elif change == 'native-ledger':
+            from accounting_ledger_v2 import GENERAL_LEDGER_COLLECTION
+            await db[GENERAL_LEDGER_COLLECTION].insert_one(dict(user_id='shop', metadata={'invoice_id':invoice['id']}))
         elif change in {'foreign-owner','staff'}: principal = 'foreign' if change == 'foreign-owner' else 'staff'
         elif change == 'session': payload['expected_session_scope'] = 'a'*64
         before = await contents(db)

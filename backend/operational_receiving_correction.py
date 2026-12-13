@@ -275,8 +275,10 @@ async def load_correction(scoped, owner, state, invoice, row, as_of):
             native_conflict = bool(invoice.get('mz2_financial_contract') or invoice.get('mz2_txn_group_id'))
             for collection in (OPERATIONS, 'mz2_supplier_payment_operations', GENERAL_LEDGER_COLLECTION):
                 if await scoped.db[collection].find_one({'user_id': owner, '$or': [
-                        {'invoice_id': iid}, {'metadata.supplier_invoice_id': iid},
-                        {'allocations.invoice_id': iid}]}, {'_id': 1}, session=scoped.session):
+                        {field: iid} for field in ('invoice_id', 'metadata.supplier_invoice_id',
+                            'metadata.invoice_id', 'request.invoice_id',
+                            'result.operation.request.invoice_id', 'allocations.invoice_id')]},
+                        {'_id': 1}, session=scoped.session):
                     native_conflict = True
             from operational_financial_activity_runtime import prepare_in_thread
             result['currency_repair'] = await prepare_in_thread(proposal, state, invoice, row, proofs=proofs,

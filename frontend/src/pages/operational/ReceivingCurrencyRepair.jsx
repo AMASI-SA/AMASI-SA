@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {operationalApi as api, messageFor, requestId} from './api';
 
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
-function valid(plan, invoiceId) {
+export function canRepairReceiptCurrency(plan, invoiceId) {
   return plan?.schema === 'supplier_receipt_currency_repair_v1' && plan.invoice_id === invoiceId &&
     plan.can_correct === true && plan.bank_movements_created === 0 && plan.allocations_changed === false &&
     plan.openings_changed === false && hash(plan.preview_hash) && hash(plan.source_hash) &&
@@ -21,7 +21,7 @@ export default function ReceivingCurrencyRepair({plan, invoiceId, asOf, revision
     setBusy(false); setDone(false); setError('');
     return () => { generation.current += 1; };
   }, [invoiceId, asOf, revision, sessionScope, plan?.preview_hash]);
-  if (!valid(plan, invoiceId) || !asOf || !Number.isInteger(revision) || !sessionScope) return null;
+  if (!canRepairReceiptCurrency(plan, invoiceId) || !asOf || !Number.isInteger(revision) || !sessionScope) return null;
   async function save() {
     if (saving.current || done) return;
     saving.current = true; setBusy(true); setError('');
