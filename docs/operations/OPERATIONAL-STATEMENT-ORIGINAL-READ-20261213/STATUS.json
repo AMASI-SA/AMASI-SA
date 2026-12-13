@@ -1,11 +1,11 @@
 {
   "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
-  "state": "SOURCE_IMPLEMENTED_REVIEWED_LOCAL_VERIFICATION_COMPLETE_EXACT_CI_PENDING",
+  "state": "CURRENT_PRODUCTION_SOURCE_INTEGRATED_FRESH_EXACT_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-statement-original-read-20261213",
-  "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+  "branch": "codex/operational-statement-original-read-20261213-current",
+  "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
   "parent": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "canonical_continuation": "PR2390 and parent evidence-only STATUS; Issue1006 is full",
+  "canonical_continuation": "New current-base Draft PR to be opened, superseding PR2395; parent evidence-only branch and task STATUS. Issue1006 is full.",
   "authorization": "Existing user task authorizes full operational repair, source inspection, task commit/push/Draft PR/CI, native normal merge and publication. No real-money transaction is authorized by this read-only slice.",
   "contract": "Owner-only explicit download of exact preserved operational provider-statement bytes, fenced by expected session and file hash, full source/document/blob identity and size/digest validation, current owner recheck before response, private no-store attachment. No financial aggregate hydration, format reinterpretation, source approval, posting, provider call, accounting activation or permission expansion.",
   "privacy": "Only synthetic fixtures and technical release metadata in Git/CI. Real source bytes, IDs, values, rows and counts stay owner-local.",
@@ -17,12 +17,13 @@
     "probe_diagnosis": "Initial broader run154passed/1test-probe failure: mongomock collection-instance interception observed no queries, although API correctly refused oversize409. Replaced that probe with actual Mongo CommandListener observation; focused18cases passed, including original-byte read/cap/sha and private scopes. No product code was changed to hide the failure.",
     "review": "Full runtime/API/UI diff manually reviewed against exact base53cad. Owner-only no-store binary attachment; exact source/session/size/SHA; owned source cancellation; no whole financial aggregate read, financial mutations, provider network calls, accounting activation or permission expansion. Existing paid-card/date/principal/independent-commission behavior untouched. git diff --check clean.",
     "fixture_cleanup": "Owned isolated Mongo8.0.12 replica-set process28612/loopback27307 checked against exact native executable/data path/listener PID/setName and stopped via native admin shutdown, exit0. Process and listener confirmed absent; data retained. Full Windows admin serverStatus inspection returned malformed UTF8 in host metadata; no product code/settings changed, ownership proved independently through native process/listener and hello before shutdown.",
-    "focused_junit_sha256": "9655b0a93fae0d3fd0bc56dd3a71cc1eca3a8ad0b72e186e700bc55c5949d535"
+    "focused_junit_sha256": "9655b0a93fae0d3fd0bc56dd3a71cc1eca3a8ad0b72e186e700bc55c5949d535",
+    "current_integration": "Task runtime/API/UI source files are exact copies of reviewed A1, with newer Production changes preserved. Fresh focused integrated checks and exact current-source CI pending; prior-A1 results are not presented as current-source CI. Git source transition and clean source reviewed; current Production intent untouched."
   },
   "production_changed": false,
   "lease_created": false,
-  "next": "Push reviewed source A and open attached Draft PR. Require exact-A source/frontend/Backend/governed candidate CI, mechanically freeze validated v5 artifact as intent-only B, then exact-B CI/clean-clone rehearsals before normal native browser merge/release. Native fresh inactive lease required before shared /app change or rehearsal. After newer green success and exact full verification, read actual original unsupported statements and inspect exact provider UUID/order links before implementing additional financial support. Completed supplier recovery must not be replayed.",
-  "updated_utc": "2026-12-13T19:13:33.344578+00:00",
+  "next": "Open a new attached Draft PR for this current-base source and preserve/link old PR2395. Run fresh integrated original-reader/dashboard checks and exact CI. Wait for foreign exact lease owner to finish their release, without touching shared /app or verifying/clearing their lease. Freeze only a NEW Linux-validated candidate into intent-only B after all current exact CI and fresh inactive native guard. All normal browser merge, shared adapter, prepare/prepublish/newer native success/original full verify gates remain required. Then inspect actual original files and native order links before financial support; never replay completed supplier recovery.",
+  "updated_utc": "2026-12-13T19:35:26.219289+00:00",
   "changed_files": [
     "backend/operational_statement_original.py",
     "backend/operational_provider_statement_routes.py",
@@ -33,5 +34,22 @@
     "frontend/src/pages/operational/api.js",
     "frontend/src/pages/operational/providerStatementsApi.test.js"
   ],
-  "implementation": "Private no-store authenticated original attachment, exact session/file hash, source/blob metadata and raw-byte size/SHA verification, bounded joined source reads and fresh owner recheck. Owner UI explicitly requests and independently verifies exact bytes before download, discards stale/hidden/unmounted responses and makes no automatic retry. No financial snapshot hydration/posting or provider calls."
+  "implementation": "Private no-store authenticated original attachment, exact session/file hash, source/blob metadata and raw-byte size/SHA verification, bounded joined source reads and fresh owner recheck. Owner UI explicitly requests and independently verifies exact bytes before download, discards stale/hidden/unmounted responses and makes no automatic retry. No financial snapshot hydration/posting or provider calls.",
+  "prior_source": {
+    "A": "a8921d433972570d24e5b508a9b807cc043257cf",
+    "branch": "codex/operational-statement-original-read-20261213",
+    "pr": 2395,
+    "all_exact_ci_passed": true,
+    "backend": "8868passed+151subtests;113durable demand-read;16shipping+18subtests;zero skips/failures/errors",
+    "frontend": "1912tests/119suites and browser/mobile/stock/security/CodeQL passed",
+    "candidate": "Original exact Linux candidate retained but superseded for publication by newer Production source. No B/lease/publication ever created for A1.",
+    "history_preserved": true
+  },
+  "production_integration": {
+    "M": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+    "pr": 2394,
+    "scope": "Official Salla small card excess dashboard estimate/detail label; no change to original-reader, operational posting, dependencies or repository release instructions.",
+    "strategy": "Fresh task branch from new Production M, cherry-pick only the three original-reader source commits with provenance. Original branch/A1/candidate preserved; never force-pushed/rebased. Current Production intent unchanged and no intent-changing commit in new J-to-source history.",
+    "foreign_lease": "Active actor chatgpt-salla-fees-2394-root; preserve it, no /app changes/rehearsal/abort/prepare/verify or financial writes on its behalf."
+  }
 }
