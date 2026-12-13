@@ -5,6 +5,8 @@ on:
     paths:
       - 'backend/operational_recorded_scope_projection.py'
       - 'backend/tests/test_operational_balance_recorded_scope_parity.py'
+      - 'backend/tests/test_operational_recorded_scope_routes.py'
+      - 'backend/operational_recorded_scope_routes.py'
       - '.github/workflows/operational-recorded-scope-parity.yml'
   workflow_dispatch:
 
@@ -39,4 +41,4 @@ jobs:
             mongomock-motor==0.0.36 openpyxl==3.1.5 \
             email-validator==2.3.0 python-dotenv==1.2.2 requests==2.34.2
       - name: Verify existing report parity, no source monitor or financial writes
-        run: python -B -m pytest --noconftest -q backend/tests/test_operational_balance_recorded_scope_parity.py --asyncio-mode=auto --tb=short -ra
+        run: python -B -m pytest --noconftest -q backend/tests/test_operational_balance_recorded_scope_parity.py backend/tests/test_operational_recorded_scope_routes.py --asyncio-mode=auto --tb=short -ra
