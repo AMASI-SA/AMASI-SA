@@ -158,6 +158,9 @@ def _sniff(workbook):
 
 
 def _normalize_row(provider, raw, cols, position, *, statement_ref, salla_currency=None):
+    if provider == 'emkan' and 'merchant_invoice_number' in cols:
+        from operational_emkan_statement import normalize_native_sale
+        return normalize_native_sale(raw, cols, position, statement_ref)
     get = lambda field: _cell(raw, cols, field)
     blocks = []
     installments = None
@@ -353,6 +356,11 @@ def normalize_statement(content: bytes) -> dict:
                         break
             preamble = parser._read_preamble(raw_rows, header_index)
             ref, source_ccy = preamble.get('statement_id') or None, 'SAR' if provider == 'emkan' else None
+            if provider == 'emkan':
+                from operational_emkan_statement import native_invoice_columns
+                native_columns = native_invoice_columns(raw_rows[header_index])
+                if native_columns is not None:
+                    cols = native_columns
         _unique_headers(raw_rows[header_index], cols)
         rows = []
         for index, raw in enumerate(raw_rows[header_index + 1:], start=header_index + 2):
