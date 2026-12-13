@@ -114,7 +114,8 @@ def provider_file():
     return content(book)
 
 
-async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_ids=(), matched=2):
+async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_ids=(), matched=2,
+                 refund_rows=()):
     if seed_orders:
         await db.unified_orders.insert_many([{"user_id": "owner", "order_number": number}
                                              for number in ("8101", "8102")])
@@ -124,11 +125,24 @@ async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_
     assert source["matched"] == matched and Decimal(str(source["totals"]["net"])) == Decimal(receipt["amount"])
     draft = await build_currency_guarded_create(_create_draft_from_file)(
         db, owner_id="owner", actor=ACTOR, file_doc=source, bank_account_id="bank")
-    if refund_ids:
+    if refund_ids or refund_rows:
         from accounting_order_refunds import link_statement_refund
-        row = await db.settlement_entries.find_one({"file_id": source["id"], "event_type": "refund"})
-        await link_statement_refund(db, owner="owner", actor=ACTOR, draft_id=draft["id"],
-                                    entry_id=row["id"], refund_ids=refund_ids)
+        if refund_ids:
+            row = await db.settlement_entries.find_one({"file_id": source["id"], "event_type": "refund"})
+            await link_statement_refund(db, owner="owner", actor=ACTOR, draft_id=draft["id"],
+                                        entry_id=row["id"], refund_ids=refund_ids)
+        if refund_rows:
+            rows = await db.settlement_entries.find({"file_id": source["id"], "event_type": "refund"}).to_list(30)
+            used = set()
+            for amount, identities in refund_rows:
+                matches = [row for row in rows if row["id"] not in used
+                           and Decimal(str(row["actual_partial_refund_amount"])) == Decimal(str(amount))]
+                assert len(matches) == 1, "ambiguous_refund_row_in_fixture"
+                row = matches[0]
+                await link_statement_refund(db, owner="owner", actor=ACTOR, draft_id=draft["id"],
+                                            entry_id=row["id"], refund_ids=identities)
+                used.add(row["id"])
+            assert len(used) == len(rows)
     linked = await link_receipt(db, owner="owner", actor=ACTOR, draft_id=draft["id"], receipt_id=receipt["id"])
     if not post:
         return linked
@@ -418,6 +432,32 @@ def refund_file(provider, *, full=False, earlier_sale=False):
     return content(book)
 
 
+def multiple_refunds_one_file(provider, amounts, *, dates=None):
+    """Real provider-shaped file: one order, several distinct refund rows."""
+    dates = dates or tuple("2026-10-05" for _ in amounts)
+    assert len(dates) == len(amounts)
+    if provider == "tamara":
+        rows = [[DAY, "HIDDEN-" + number, number, None, "PAY_BY_INSTALMENTS", "captured",
+                 "SAR", gross, "Captured", gross, DAY, 0, 4, 10, 10, 1.50, gross - 11.50, 4]
+                for number, gross in (("8101", 115), ("8102", 885))]
+        rows.extend([[stamp, "HIDDEN-8101", "8101", None, "PAY_BY_INSTALMENTS", "partially_refunded",
+                      "SAR", 115, "Refunded", -amount, stamp, 0, 0, 0, 0, 0, -amount, 4]
+                     for amount, stamp in zip(amounts, dates)])
+        book = workbook(provider, rows=rows)
+        book.active.insert_rows(2)
+        book.active["A2"], book.active["B2"] = "Statement Date", DAY
+    else:
+        rows = [[number, DAY, "Synthetic", "synthetic-account", "Installments", "sale",
+                 "SAR", gross, 4, 10, 0, 0, 10, 1.5, .15, 11.50, gross - 11.50, DAY]
+                for number, gross in (("8101", 115), ("8102", 885))]
+        rows.extend([["8101", stamp, "Synthetic", "synthetic-account", "Installments", "partial refund",
+                      "SAR", -amount, 4, -1, 0, 0, -1, -.15, .15, -1.15, 1.15 - amount, DAY]
+                     for amount, stamp in zip(amounts, dates)])
+        book = workbook(provider, rows=rows)
+        book.active["B2"] = DAY
+    return content(book)
+
+
 async def approved_refund(db, provider, amounts, *, days=None):
     from accounting_customer_refunds import create_case, create_bank_payment, post_bank_payment
     from accounting_receivable_service import execute
@@ -448,6 +488,51 @@ async def approved_refund(db, provider, amounts, *, days=None):
         await post_bank_payment(db, owner="owner", actor=ACTOR, payment_id=payment["id"])
         refs.append(rid)
     return refs
+
+
+@pytest.mark.parametrize("provider,net", [
+    ("tamara", "954.00"), ("tabby", "956.30"),
+])
+def test_two_partial_refund_rows_of_one_order_in_same_native_statement(monkeypatch, provider, net):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, provider=provider, amount=net)
+        refs = await approved_refund(db, provider, ["10.00", "13.00"])
+        await settle(db, receipt, data=multiple_refunds_one_file(provider, (10, 13)),
+                     refund_rows=[("10.00", [refs[0]]), ("13.00", [refs[1]])])
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["status"] == "posted" and result["journal_verified"], result
+        assert result["statement_verified"] and result["receipt_recorded"], result
+        assert result["refunds_total"] == "23.00" and result["verified_refund_payments"] == 2
+        assert result["gross"] == "1000.00" and result["amount"] == net
+        assert result["order_allocation_verified"] is None
+    run(execute)
+
+
+@pytest.mark.parametrize("fault", ["missing_link", "wrong_entry"])
+def test_same_file_refunds_incomplete_identity_remains_under_review(monkeypatch, fault):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db, amount="954.00")
+        refs = await approved_refund(db, "tamara", ["10.00", "13.00"])
+        await settle(db, receipt, data=multiple_refunds_one_file("tamara", (10, 13)),
+                     refund_rows=[("10.00", [refs[0]]), ("13.00", [refs[1]])])
+        links = await db.mz2_statement_refund_links.find({"user_id": "owner"}).to_list(3)
+        assert len(links) == 2
+        if fault == "missing_link":
+            await db.mz2_statement_refund_links.delete_one({"_id": links[0]["_id"]})
+        else:
+            await db.mz2_statement_refund_links.update_one(
+                {"_id": links[0]["_id"]}, {"$set": {"entry_id": links[1]["entry_id"]}})
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["receipt_recorded"] and result["amount"] == "954.00"
+        assert result["status"] == "needs_review" and result["journal_verified"] is None
+        assert result["statement_verified"] is None
+    run(execute)
 
 
 @pytest.mark.parametrize("provider,full,split,net", [
