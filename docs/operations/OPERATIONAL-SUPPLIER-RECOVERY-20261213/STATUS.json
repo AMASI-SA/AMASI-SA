@@ -84,8 +84,8 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Release PR2382 is completed and immutable; do not prepare, republish or replay verification. Continue actual native supplier source reconciliation, authoritative canonical-order refresh and evidence-backed correction design. Prior supplier credits/openings are not invoice-paid proof. Preserve uncertain allocation references. Financial recovery is not complete. Retrieve stored verifier report digest from the existing Cloud workspace when available.",
-  "updated_utc": "2026-12-13T13:22:57.725Z",
+  "next": "Continue OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213 from its dedicated pushed WIP branch. Finish renamed focused verification, combined review, source A/Draft PR CI, governed intent-only B and every native release gate. Apply only the exact source-proven legacy currency repair after official deployment verification. Source refresh-held missing components are recovered; do not replay refreshes or prior approvals. Overall financial source/date completeness remains unverified.",
+  "updated_utc": "2026-12-13T13:44:47.044Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -178,9 +178,13 @@
       "matching_lease_closed": true,
       "post_verify_active": false,
       "native_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
-      "report_sha256": null,
-      "frontend_requests_per_round": null,
-      "evidence": "Observed complete original guard result verified:true and SUPPLIER_FULL_VERIFY_PROCESS_EXIT=0; wrapper asserted checks3 and exact A/M/R/artifact. Original subsequent status active:false. Cloud editor later disconnected; stored report hash/request count retrieval remains pending and is not invented."
+      "report_sha256": "7abc1b2ccd0bee88e2efc417f885e63349f91ccadea7871eed2236a11814f051",
+      "frontend_requests_per_round": 776,
+      "evidence": "Original stored report re-read from recovered native Cloud workspace. Asserted verified:true/checks3, exact A/M/R/artifact; report SHA256 and full776frontend-request list length extracted. Fresh native guard still active:false, source HEAD exact M and tracked files clean. No repeat verification/publication.",
+      "boot_started_at_observations": [
+        "2026-12-13T01:50:52.544641+00:00",
+        "2026-12-13T01:49:35.031002+00:00"
+      ]
     }
   },
   "post_release_source_review": {
@@ -188,6 +192,20 @@
     "source_scope": "Complete per-invoice movement pagination and canonical piece/receiving evidence read under the native saved source timestamp. Some current canonical records require authoritative refresh. A direct source currency discrepancy is independently identified. Prior payment existence is not paid-invoice proof; an unresolved other-reference allocation remains explicit. Private details retained only on owner host.",
     "writer_added": false,
     "authoritative_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
-    "normal_calculation": "Native existing full source/balance refresh submitted once after fresh scheduler status inspection. The latest pre-refresh native report was downloaded privately. Recent scheduler timeout remains a diagnosis target; do not overlap or repeat this submission until its outcome is read."
+    "normal_calculation": "Historical visible refresh timed out without saving. It was not replayed. The subsequent existing authorized scheduler saved a newer native comparison and source-proven recovery; no schedule setting changed.",
+    "result": "The original authorized scheduler subsequently committed after the exact canonical-source refreshes. Fresh native receiving coverage and original recovery report independently prove source-refresh-held approved receiving components recovered at their original invoice dates. Existing manual/automatic/opening/request records have matching complete native preservation digests; no new duplicate keys. The remaining denomination error is separate. Exact private counts, invoices and amounts stay only in owner Downloads."
+  },
+  "current_followup": {
+    "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
+    "branch": "codex/supplier-receipt-currency-repair-20261213",
+    "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "checkpoint_sha": "213ecacaa582a414b914bb70f5d2b2bc2c8cb17d",
+    "state": "WIP_INDEPENDENT_SOURCE_BOUND_CURRENCY_REPAIR_LOCAL_VERIFICATION",
+    "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
+    "runtime_changed": false,
+    "financial_writer_added": true,
+    "production_financial_correction_applied": false,
+    "lease_created": false,
+    "verification": "152 affected backend real Mongo/HTTP/pure tests and22 affected UI tests passed. New tests are being aligned with the existing operational CI discovery prefix; final renamed focused run pending. No root authority, payment or timing guard relaxed."
   }
 }

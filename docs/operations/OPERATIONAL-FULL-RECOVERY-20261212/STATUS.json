@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Release PR2382 is completed and immutable; do not prepare, republish or replay verification. Continue actual native supplier source reconciliation, authoritative canonical-order refresh and evidence-backed correction design. Prior supplier credits/openings are not invoice-paid proof. Preserve uncertain allocation references. Financial recovery is not complete. Retrieve stored verifier report digest from the existing Cloud workspace when available.",
+  "next": "Continue OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213 from its dedicated pushed WIP branch. Finish renamed focused verification, combined review, source A/Draft PR CI, governed intent-only B and every native release gate. Apply only the exact source-proven legacy currency repair after official deployment verification. Source refresh-held missing components are recovered; do not replay refreshes or prior approvals. Overall financial source/date completeness remains unverified.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -124,7 +124,11 @@
       "mezan-post-statement-acceptance-r17789-2026-12-13.json",
       "mezan-recovery-proof-2026-12-12-r17790.json",
       "mezan-residual-source-audit-2026-12-13.json",
-      "mezan-supplier-source-review-2026-12-13.json"
+      "mezan-supplier-source-review-2026-12-13.json",
+      "mezan-supplier-bound-evidence-2026-12-13-r17837.json",
+      "mezan-supplier-bound-refresh-2026-12-13-r17837.json",
+      "mezan-supplier-recovery-acceptance-r17839-2026-12-13.json",
+      "mezan-recovery-proof-2026-12-13-r17839.json"
     ],
     "owner_financial_data_published": false,
     "independent_preservation": "Independently re-read every page of the complete projected physical movement registry under one revision fence and compared every entire record to the pre-recovery baseline: no missing or changed records. This is physical movement preservation, not a claim that the entire virtual aggregate was hydrated.",
@@ -136,7 +140,8 @@
     "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority.",
     "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only.",
     "supplier_current_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
-    "current_normal_refresh": "Native existing full source/balance refresh submitted once after fresh scheduler status inspection. The latest pre-refresh native report was downloaded privately. Recent scheduler timeout remains a diagnosis target; do not overlap or repeat this submission until its outcome is read."
+    "current_normal_refresh": "Historical visible refresh timed out without saving. It was not replayed. The subsequent existing authorized scheduler saved a newer native comparison and source-proven recovery; no schedule setting changed.",
+    "supplier_source_recovery": "The original authorized scheduler subsequently committed after the exact canonical-source refreshes. Fresh native receiving coverage and original recovery report independently prove source-refresh-held approved receiving components recovered at their original invoice dates. Existing manual/automatic/opening/request records have matching complete native preservation digests; no new duplicate keys. The remaining denomination error is separate. Exact private counts, invoices and amounts stay only in owner Downloads."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -154,8 +159,21 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T13:22:57.725Z",
+  "last_checkpoint_utc": "2026-12-13T13:44:47.044Z",
   "active_followup": {
+    "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
+    "branch": "codex/supplier-receipt-currency-repair-20261213",
+    "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "checkpoint_sha": "213ecacaa582a414b914bb70f5d2b2bc2c8cb17d",
+    "state": "WIP_INDEPENDENT_SOURCE_BOUND_CURRENCY_REPAIR_LOCAL_VERIFICATION",
+    "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
+    "runtime_changed": false,
+    "financial_writer_added": true,
+    "production_financial_correction_applied": false,
+    "lease_created": false,
+    "verification": "152 affected backend real Mongo/HTTP/pure tests and22 affected UI tests passed. New tests are being aligned with the existing operational CI discovery prefix; final renamed focused run pending. No root authority, payment or timing guard relaxed."
+  },
+  "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
     "branch": "codex/supplier-evidence-recovery-20261213",
     "checkpoint_sha": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
@@ -242,9 +260,13 @@
         "matching_lease_closed": true,
         "post_verify_active": false,
         "native_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
-        "report_sha256": null,
-        "frontend_requests_per_round": null,
-        "evidence": "Observed complete original guard result verified:true and SUPPLIER_FULL_VERIFY_PROCESS_EXIT=0; wrapper asserted checks3 and exact A/M/R/artifact. Original subsequent status active:false. Cloud editor later disconnected; stored report hash/request count retrieval remains pending and is not invented."
+        "report_sha256": "7abc1b2ccd0bee88e2efc417f885e63349f91ccadea7871eed2236a11814f051",
+        "frontend_requests_per_round": 776,
+        "evidence": "Original stored report re-read from recovered native Cloud workspace. Asserted verified:true/checks3, exact A/M/R/artifact; report SHA256 and full776frontend-request list length extracted. Fresh native guard still active:false, source HEAD exact M and tracked files clean. No repeat verification/publication.",
+        "boot_started_at_observations": [
+          "2026-12-13T01:50:52.544641+00:00",
+          "2026-12-13T01:49:35.031002+00:00"
+        ]
       }
     }
   }
