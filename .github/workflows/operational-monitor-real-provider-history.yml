@@ -8,6 +8,8 @@ on:
       - 'backend/operational_monitor_native_paid_probe.py'
       - 'backend/operational_monitor_paid_page*.py'
       - 'backend/tests/test_operational_monitor_real_paid_page.py'
+      - 'backend/tests/test_operational_monitor_real_same_order_refund_lines.py'
+      - 'backend/operational_monitor_provider_receipt_settlement.py'
       - 'backend/tests/test_operational_monitor_paid_page.py'
       - 'backend/operational_monitor_post_repair_readback.py'
       - 'backend/operational_monitor_provider_history_guard.py'
@@ -57,4 +59,5 @@ jobs:
           backend/tests/test_operational_monitor_real_provider_history.py
           backend/tests/test_operational_monitor_real_bank_seal_parity.py
           backend/tests/test_operational_monitor_real_paid_page.py
+          backend/tests/test_operational_monitor_real_same_order_refund_lines.py
           --tb=short -ra
