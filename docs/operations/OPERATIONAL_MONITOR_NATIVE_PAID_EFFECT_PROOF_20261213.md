@@ -321,3 +321,59 @@ posting, merge or deployment. Draft PR #2399 records the commit and workflow
 results. Next reconcile receipts already linked to completed provider
 settlement files. Preserve review for unallocated payouts and incomplete
 alternative posting coverage before certifying any missing journal.
+
+## Accountant-entered provider receipts, 2026-12-14
+
+Draft #2399 continues on feature/monitor-payment-proof-continuity-20261213.
+An accountant records the amount that actually arrived in the selected bank
+account. The provider statement explains that remittance. Neither uploading
+the statement nor rechecking the receipt should create another inflow.
+
+The unmounted read_one_provider_receipt function is off by default under
+MEZAN_MONITOR_PROVIDER_RECEIPT_READ_ENABLED. Pass the bound active owner,
+a fresh permission callback and exactly one existing movement_id or
+receipt_id. There is no search by amount and no Salla request. The check
+requires no uploaded bank workbook. It reads evidence twice before returning
+a positive result and discloses no order numbers, bank references, actors,
+messages, original files or journal identities.
+
+* For an account-level provider collection in the operational snapshot,
+  recorded_on_account establishes a saved incoming movement. An empty
+  allocation is normal. No order share, fee or settlement is inferred.
+* For a saved native receipt, waiting_statement means the receipt exists.
+  The accountant can enter a receipt directly or confirm a manual daily
+  inflow. A later import can confirm the same daily row. An imported receipt
+  can also originate from an explicit bank row with a verified binding.
+* linked identifies an existing one-to-one receipt and verified original
+  provider statement. posted additionally requires an intact, unreversed
+  MZ2 journal. Rebuild the preview and compare the bank debit, fee and tax
+  legs, provider credit, business identity, file, dates and sealed metadata.
+  A second use of the file, settlement, bank reference or journal is a
+  conflict. A later reversal keeps the receipt visible for review.
+* The separate paid-page bank check can validate linked or posted imported
+  receipts only when this additional reader is enabled. It checks every
+  original per-order share against the existing allocation. Matching a net
+  total cannot cover a shift between two orders. The bank evidence flag
+  and the paid-detail flag remain independently disabled.
+
+An isolated example uses two 5,250 SAR charges. Their original fees and
+tax total 500, so the single incoming receipt is 10,000 and the provider
+credit is 10,500. A saved unallocated receipt of 10,000 also stands alone
+without any order, statement or journal. The two examples use separate
+sources. The monitor never adds them together.
+
+Scope is partial. Only sale-only, explicitly linked SAR statements with
+up to 256 unambiguous orders and agreement between both original readers
+can qualify. Refunds, adjustments, uncertain sources, unverified links,
+missing bounded journal indexes and unavailable evidence remain for review.
+This reader neither attests bank connectivity nor certifies missing postings.
+No routes, new recording checks, writer changes, production actions, merge,
+release operation or deployment. The PR tracks the full SHA and checks.
+Next isolate statements with refunds and fee credits, and verify the signed
+components before admitting additional formats.
+
+Local verification completed with exit 0 for compileall, git diff --cached
+--check and pytest --noconftest. Focused tests passed 708, real provider
+tests passed 140 and isolated replica set tests passed 113, including 47
+new receipt cases. The second-journal test reproduced an incorrect positive
+before the file reuse check was added.

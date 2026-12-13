@@ -8,7 +8,7 @@ from datetime import date, datetime
 from hashlib import sha256
 from io import BytesIO
 import re
-from zoneinfo import ZoneInfo
+import os
 
 from fastapi import HTTPException
 from openpyxl import load_workbook
@@ -16,7 +16,7 @@ from pymongo.errors import PyMongoError
 
 from accounting_daily_movements import MAX_FILE_BYTES
 from accounting_financial_identity import find_financial_account
-from accounting_module_contract import accounting_owner_id, is_owner, require_accounting_permission
+from accounting_ledger_v2 import AccountingLedgerV2Error
 from accounting_receipt_service import digest as receipt_digest
 from accounting_settlement_routes import _verified_binding_bank_id
 from operational_balance_store import digest
@@ -25,38 +25,12 @@ from operational_driver_bank_statements import MOVEMENT_PREFIX, parse_original
 from operational_driver_bank_store import MOVEMENTS
 from operational_driver_review_store import EVENTS
 from operational_monitor_paid_page_allocations import bank_reference
+from operational_monitor_provider_receipt_common import RIYADH, _authorized, _one, _require, _Review
+from operational_monitor_provider_receipt import FLAG as RECEIPT_FLAG, checked_native_receipt
 from operational_payment_evidence import _amount, _instant
 
 MAX_PAYOUTS = 4
-RIYADH = ZoneInfo("Asia/Riyadh")
 NATIVE = "mz2_daily_movements"
-
-
-class _Review(ValueError):
-    pass
-
-
-def _require(condition, code="statement_conflict"):
-    if not condition:
-        raise _Review(code)
-
-
-async def _one(collection, query, *, optional=False, projection=None):
-    rows = await collection.find(query, projection, max_time_ms=1500).limit(2).to_list(2)
-    if not rows and optional:
-        return None
-    _require(len(rows) == 1, "statement_ambiguous" if rows else "statement_evidence_missing")
-    return rows[0]
-
-
-async def _authorized(db, owner):
-    user = await _one(db.users, {"id": owner}, optional=True,
-                      projection={"id": 1, "role": 1, "is_active": 1, "accounting_permissions": 1})
-    if (not user or user.get("is_active") is not True or not is_owner(user)
-            or accounting_owner_id(user) != owner):
-        raise PermissionError
-    require_accounting_permission(user, "accounting.movements.view")
-    require_accounting_permission(user, "accounting.settlements.view")
 
 
 def _exact_day(value, parsed):
@@ -148,8 +122,8 @@ async def _original(db, owner, bank, row, cache):
     return digest(file)
 
 
-async def _receipt(db, owner, row, binding):
-    """A linked waiting receipt is the SAME evidence. Reject any other use."""
+async def _receipt(db, owner, row, binding, payout, snapshot, cache):
+    """A linked receipt is the SAME credit. Never attach unrelated settlement lines."""
     bank, ref = row["bank_account_id"], row["reference"]
     identity = receipt_digest([owner, bank, "reference", ref])
     choices = [{"_id": identity}, {"bank_account_id": bank, "bank_reference": ref},
@@ -163,17 +137,29 @@ async def _receipt(db, owner, row, binding):
     _require(row["status"] == "provider_receipt_created" and binding and receipt
              and row["confirmed_provider"] == row["explicit_provider"]
              and receipt["_id"] == identity and receipt["id"] == row["receipt_id"] and receipt["id"]
-             and receipt["user_id"] == owner and receipt["status"] == "waiting_statement"
+             and receipt["user_id"] == owner
              and receipt["source"] == "bank_statement_import" and receipt["source_daily_movement_id"] == row["id"]
              and receipt["source_file_id"] == row["file_id"] and receipt["source_file_hash"] == row["file_hash"]
              and receipt["source_row_no"] == row["row_no"] and receipt["bank_reference"] == ref
-             and receipt["currency"] == "SAR" and not receipt["ledger_txn_group_id"] and not receipt["settlement_id"])
+             and receipt["currency"] == "SAR")
     message = (row["description"] or "Bank statement movement") + " | reference: " + ref
     expected = dict(provider=row["explicit_provider"], amount=row["amount"], bank_message=message,
                     received_on=row["movement_date"], bank_account_id=bank)
     _require(receipt["fingerprint"] == receipt_digest(expected)
              and all(receipt[k] == v for k, v in expected.items()))
-    return digest(receipt)
+    if os.environ.get(RECEIPT_FLAG) != "1":
+        _require(receipt["status"] == "waiting_statement" and not receipt["settlement_id"]
+                 and not receipt["ledger_txn_group_id"])
+        return digest(receipt)
+    await _authorized(db, owner, journal=True)
+    claims = snapshot["engine"]["obligations"]
+    shares = {claims[a["obligation_id"]]["order_number"]: format(_amount(a["amount"], "SAR"), ".2f")
+              for a in payout["allocations"]}
+    _require(len(shares) == len(payout["allocations"]))
+    result, token = await checked_native_receipt(db, owner, receipt["id"],
+        cache.setdefault("provider", {}), expected_receipt=receipt, expected_shares=shares)
+    _require(result["status"] in ("waiting_statement", "linked", "posted"), "statement_receipt_conflict")
+    return token
 
 
 async def _exclude_other_uses(db, owner, bank, ref, row, key):
@@ -192,7 +178,7 @@ async def _exclude_other_uses(db, owner, bank, ref, row, key):
                  "statement_ambiguous")
 
 
-async def _verify(db, owner, start, payout, cache):
+async def _verify(db, owner, start, payout, cache, snapshot):
     bank, ref, party = payout["bank_id"], bank_reference(payout["reference"]), payout["party_id"]
     _require(ref and party in ("salla", "tabby", "tamara", "emkan"))
     at = _instant(payout["occurred_at"]).astimezone(RIYADH).date()
@@ -218,8 +204,8 @@ async def _verify(db, owner, start, payout, cache):
              and not any(row.get(k) for k in ("accounting_event_id", "operational_event_id",
                                                 "operational_consumed_at", "reversed", "voided")))
     await _exclude_other_uses(db, owner, bank, ref, row, key)
-    receipt = await _receipt(db, owner, row, binding)
-    file = await _original(db, owner, bank, row, cache)
+    receipt = await _receipt(db, owner, row, binding, payout, snapshot, cache)
+    file = await _original(db, owner, bank, row, cache.setdefault("bank", {}))
     return digest([payout["id"], account, binding, row, receipt, file])
 
 
@@ -236,12 +222,12 @@ async def bank_evidence(db, owner, snapshot, oid, cache):
         rows = [row for row in snapshot["movements"] if any(
             line["obligation_id"] == "provider:" + oid for line in row.get("allocations", []))]
         _require(0 < len(rows) <= MAX_PAYOUTS, "statement_scope_exceeded")
-        tokens = [await _verify(db, owner, start, row, cache) for row in rows]
+        tokens = [await _verify(db, owner, start, row, cache, snapshot) for row in rows]
         await _authorized(db, owner)
         return {"status": "matched", "scope": "imported_payout_net", "verified_movements": len(rows)}, tokens
     except _Review as error:
         return _review(str(error)), None
     except (PermissionError, PyMongoError):
         return _review("statement_unavailable", "source_unavailable"), None
-    except (HTTPException, KeyError, IndexError, TypeError, AttributeError, ValueError, ArithmeticError, StopIteration):
+    except (AccountingLedgerV2Error, HTTPException, KeyError, IndexError, TypeError, AttributeError, ValueError, ArithmeticError, StopIteration):
         return _review("statement_unverified"), None
