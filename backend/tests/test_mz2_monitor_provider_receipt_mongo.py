@@ -134,9 +134,14 @@ async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_
         if refund_rows:
             rows = await db.settlement_entries.find({"file_id": source["id"], "event_type": "refund"}).to_list(30)
             used = set()
-            for amount, identities in refund_rows:
+            for spec in refund_rows:
+                assert len(spec) in (2, 3)
+                amount, identities = spec[:2]
+                event_date = spec[2] if len(spec) == 3 else None
                 matches = [row for row in rows if row["id"] not in used
-                           and Decimal(str(row["actual_partial_refund_amount"])) == Decimal(str(amount))]
+                           and Decimal(str(row["actual_partial_refund_amount"])) == Decimal(str(amount))
+                           and (event_date is None or
+                                row.get("event_date", row["settlement_date"]) == event_date)]
                 assert len(matches) == 1, "ambiguous_refund_row_in_fixture"
                 row = matches[0]
                 await link_statement_refund(db, owner="owner", actor=ACTOR, draft_id=draft["id"],
@@ -509,6 +514,39 @@ def test_equal_refund_amounts_with_distinct_original_dates_can_be_compared(provi
     assert Decimal(str(amounts["refund_partial"])) == Decimal("20")
     assert len(shares) == 2
     assert Decimal(str(totals["refund_principal"])) == Decimal("20")
+
+
+@pytest.mark.parametrize("provider,net", [
+    ("tamara", "957.00"), ("tabby", "959.30"),
+])
+def test_equal_refunds_distinct_dates_require_exact_execution_links(monkeypatch, provider, net):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        dates = ("2026-10-05", "2026-10-06")
+        receipt = await voucher(db, provider=provider, amount=net)
+        refs = await approved_refund(db, provider, ["10.00", "10.00"], days=dates)
+        await settle(db, receipt, data=multiple_refunds_one_file(provider, (10, 10), dates=dates),
+                     refund_rows=[("10.00", [refs[0]], dates[0]), ("10.00", [refs[1]], dates[1])])
+        valid = await read(db, receipt_id=receipt["id"])
+        assert valid["status"] == "posted" and valid["journal_verified"] is True, valid
+        assert valid["statement_verified"] is True and valid["receipt_recorded"] is True
+        assert valid["amount"] == net and valid["refunds_total"] == "20.00"
+        assert valid["verified_refund_payments"] == 2
+
+        # Each same-amount refund is a different posted execution. Swapping
+        # its original source row must never reconcile just because totals match.
+        links = await db.mz2_statement_refund_links.find({"user_id": "owner"}).to_list(3)
+        assert len(links) == 2 and links[0]["entry_id"] != links[1]["entry_id"]
+        for left, right in ((links[0], links[1]), (links[1], links[0])):
+            await db.mz2_statement_refund_links.update_one(
+                {"_id": left["_id"]}, {"$set": {"entry_id": right["entry_id"]}})
+        swapped = await read(db, receipt_id=receipt["id"])
+        assert swapped["receipt_recorded"] is True and swapped["amount"] == net
+        assert swapped["status"] == "needs_review" and swapped["statement_verified"] is None
+        assert swapped["journal_verified"] is None and swapped["reason_code"] == "refund_execution_conflict"
+    run(execute)
 
 
 @pytest.mark.parametrize("provider,net", [
