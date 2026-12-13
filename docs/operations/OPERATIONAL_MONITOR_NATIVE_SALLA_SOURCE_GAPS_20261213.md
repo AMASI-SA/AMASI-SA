@@ -28,3 +28,34 @@ This new candidate answers that source gap by **reading original Salla `GET /ord
 - Complete candidate scan with authoritative pagination/replay consistency before claiming zero missing entries. Monitor downtime never blocks existing posting or reports.
 
 Original developer reference: [Salla List Orders, updated 2026-10-08](https://docs.salla.dev/5394146e0). The source route is `GET /orders` and requires `orders.read`. The target date ranges must be selected and authorized by the eventual owner worker; no active scanning or schedule is installed in this candidate.
+
+
+## Immutable source-audit storage — separate from financial monitor categories
+
+A second, explicitly opt-in pure monitor writer has been added at
+`backend/operational_monitor_native_salla_audit_store.py` with  owner-only
+`stage_native_salla_source_audit`. It accepts **only** a fully paged bounded
+daily source-window result from `collect_native_salla_day_windows`, and stages
+the redacted source diagnostics into the separate collection
+`operational_accounting_monitor_native_salla_audits_v1` using a deterministic
+insert-only SHA-256 document ID. Owner, period, source digest, reason codes,
+timestamps and allowed fields are strictly validated; free-form Salla labels,
+customer data and financial amounts are not retained.
+
+The source-audit writer is **not** a new ledger/accounting writer. It does not
+write to `operational_accounting_monitor_headers_v1` (the existing merged
+`orders` monitor producer), `unified_orders`, payments, suppliers, refunds
+or operational balances. Its output is a partial **source synchronization
+observation**, never a certified financial missing-entry count, and no
+source-audit generation becomes a posted journal instruction.
+
+The source-audit collector and staging function are currently **unmounted,
+unscheduled and disabled by default**. A trusted owner-bound service invocation
+is required to initiate each independent scan and to persist it. The current
+PR contains no production run or actual store evidence.
+
+Acceptance: synthetic unit tests, plus a disposable local Mongo replica-set
+test (`test_mz2_monitor_native_salla_mongo.py`) that verifies isolation,
+idempotence, immutable generations and writes only to the source-audit
+collection. The CI workflow uses `127.0.0.1:27306` with no production database
+fallback.
