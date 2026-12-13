@@ -265,7 +265,19 @@ def classify_verified_native_capture(
             if isinstance(movement.get("allocations"), list)
         ) for movement in movements
     )
-    if other_facts or alt_claims or manual or allocated or obligation_key in reports:
+    provider_report = reports.get(obligation_key)
+    if provider_report is not None and (
+        not isinstance(provider_report, dict)
+        or not isinstance(obligation, dict)
+        or obligation.get("projection") != provider_report
+    ):
+        return _review(order_id, order_number, "needs_review",
+            "recorded_provider_report_projection_conflict",
+            "إسقاط مستحق منصة الدفع لا يطابق الالتزام المحفوظ؛ راجع أثره",
+            effect=obligation_key)
+    if other_facts or alt_claims or manual or allocated or (
+        provider_report is not None and not (matching_fact and matching_obligation)
+    ):
         return _review(order_id, order_number, "needs_review",
             "alternate_recorded_payment_or_settlement_requires_matching",
             "توجد آثار أو تسويات مالية بديلة؛ راجعها لمنع تكرار القيد",
