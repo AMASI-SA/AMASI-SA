@@ -29,7 +29,7 @@ class CountdownReader(SallaOriginalOrderReader):
         first, last, earliest, latest = previous
         low, high = max(low, earliest), min(high, latest)
         if seconds > last or low >= high:
-            raise SallaReadError("salla_reader_order_changed")
+            raise SallaReadError("salla_reader_deadline_changed")
         session["payment_deadline"] = (first, seconds, low, high)
         # The signed order and its hashes retain the exact first value.
         # All other fields, including payment state, still compare byte-for-byte.

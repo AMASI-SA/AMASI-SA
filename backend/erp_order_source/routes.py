@@ -67,12 +67,14 @@ def make_erp_order_source_router(service, metadata):
 
     @router.post("/original-order", include_in_schema=False)
     async def original_order(request: Request):
-        def failure(code, detail, *, diagnostic=None):
+        def failure(code, detail, *, diagnostic=None, stage=None):
             response_headers = dict(NO_STORE)
             # This diagnostic is restricted to a successfully HMAC-verified
             # caller. Never return provider exception text or business data.
             if authenticated and diagnostic is not None:
                 response_headers["X-Mezan-Erp-Source-Diagnostic"] = diagnostic
+                if stage is not None:
+                    response_headers["X-Mezan-Erp-Observation-Stage"] = stage
             return JSONResponse({"detail": detail}, status_code=code, headers=response_headers)
 
         authenticated = False
@@ -95,7 +97,7 @@ def make_erp_order_source_router(service, metadata):
         except MetadataUnavailable:
             return failure(503, "erp_source_unavailable")
         except SourceUnavailable as error:
-            return failure(503, "erp_source_unavailable", diagnostic=error.diagnostic)
+            return failure(503, "erp_source_unavailable", diagnostic=error.diagnostic, stage=error.stage)
         except asyncio.CancelledError:
             raise
         except BaseException:
