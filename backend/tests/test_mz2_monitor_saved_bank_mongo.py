@@ -50,7 +50,7 @@ def row(owner="owner", identity="a"*64, amount="100.00"):
         "status":"unclassified",
     }
     movement["seal"]=_digest({
-        key:value for key,value in movement.items() if key not in EXCLUDE_SEAL,
+        key:value for key,value in movement.items() if key not in EXCLUDE_SEAL
     })
     return movement
 
