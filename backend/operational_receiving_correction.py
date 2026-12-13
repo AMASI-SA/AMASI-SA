@@ -265,6 +265,10 @@ async def load_correction(scoped, owner, state, invoice, row, as_of):
             cross_claim = True
     clear = await _native_clear(scoped, owner, invoice, as_of) if not cross_claim else False
     try:
-        return component_proposal(state, invoice, row, native_clear=clear, order_proofs=proofs, cross_claim=cross_claim)
+        result = component_proposal(state, invoice, row, native_clear=clear, order_proofs=proofs, cross_claim=cross_claim)
+        from operational_receiving_review_evidence import review_evidence
+        result['evidence_review'] = review_evidence(state, invoice, row, events=events, orders=orders,
+            order_proofs=proofs, native_clear=clear, cross_claim=cross_claim)
+        return result
     except (ValueError, KeyError, TypeError, AttributeError, InvalidOperation):
         return _result(invoice, ["invoice_evidence_incomplete"])

@@ -1,0 +1,56 @@
+{
+  "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
+  "state": "WIP_INVOICE_EVIDENCE_SLICE_VERIFIED_CI_PENDING_FINANCIAL_RECOVERY_NOT_COMPLETE",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/supplier-evidence-recovery-20261213",
+  "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
+  "parent_task": "OPERATIONAL-FULL-RECOVERY-20261212",
+  "parent_checkpoint": "6051ccc38a87c29a651c9d642a2707c34428c183",
+  "canonical_continuation": "https://github.com/AMASI-SA/AMASI-SA/pull/2361; Issue1006 is full.",
+  "authorization": "Owner requested completing all operational recovery and explicitly asked the agent to find a solution for residual supplier invoices because the owner cannot identify prior repayment/opening allocation. Prior task push/Draft PR/CI/merge/browser release authorization persists. Unknown source facts are not permission to invent payment, original dates, receiving evidence or opening coverage.",
+  "outcome": "Recover the residual original supplier invoice components using exact native receiving, invoice, ledger and existing payment evidence while preserving historical movements and avoiding duplicated supplier debt.",
+  "plan": [
+    "Expose exact per-invoice source, prior-payment/opening and physical-unit proof differences through the existing authenticated consistent native read boundary; distinguish a supplier-level payment from payment covering this invoice.",
+    "Use the recovered source evidence to implement the smallest valid correction or allocation behavior. Keep unsupported, ambiguous or contradictory evidence explicit; never guess a paid/unpaid assertion or bypass repayment/opening/identity guards.",
+    "Verify with synthetic pure and real-Mongo storage/HTTP regression checks, affected adjacent suites and fresh exact-head CI. Publish only a final governed reviewed v5 source/intent pair after every current shared release gate.",
+    "Read current native outcomes and exact correction receipts, independently compare preservation, finish supported recovery and retain private original case evidence plus a recoverable final handoff."
+  ],
+  "confirmed_root_observations": [
+    "The native receiving-component comparison works and identifies residual missing/currency-discrepant source components.",
+    "The existing read-only correction model withholds proposals on any supplier payment, movement or opening; it does not yet explain their exact invoice coverage. It also withholds missing finalized/unique canonical order proof. No correction writer exists in that model.",
+    "The broad supplier invoice/payment preview reads full operational state and all source families before the supplier-only reducer. The native attempt returned a consistent snapshot unavailable error; do not assume a specific Mongo failure without reproduction.",
+    "The development Cloud owner/revision read fence refused the requested native owner. Do not use that database as production evidence."
+  ],
+  "invariants": [
+    "No invented financial fact, guessed repayment allocation or opening coverage",
+    "Preserve manual/automatic bank movements, existing allocations and opening values",
+    "Supplier original SAR invoice currency stays independent of customer/native order currency",
+    "Canonical owner/invoice/physical unit identity and repeated-import protection remain enforced",
+    "No re-execution of completed original release, mutation of frozen pairs, foreign lease, credentials or automation"
+  ],
+  "verification": {
+    "resume": "Fresh origin production fetch at base above; newly created attached worktree clean. Applicable AGENTS v5/continuity, prior task STATUS/canonical PR handoffs and the current native original source previews read. No additional scoped AGENTS found.",
+    "red": "Five source evidence examples failed before the feature because the evidence seam was absent; synthetic fixtures only.",
+    "final_backend": "Explicit isolated loopback Mongo8.0.12 Replica Set, OPERATIONAL_TEST_MONGO_URI and MZ2_TEST_MONGO_URI: five receiving/reconciliation/supplier preview files,112 passed,0 failures/errors/skips,exit0 in49.17s. Includes real HTTP+Mongo source reads, unchanged stored state after blocked re-reads, allocation/currency distinction, foreign-owner refusal and output-cap refusal. Owner-local mezan-supplier-evidence-adjacent-2026-12-13.xml.",
+    "final_frontend": "Node24.19.0,Yarn1.22.22,frozen-lockfile install exit0. Three affected supplier/receiving UI suites:45 passed,exit0,11.817s. Existing hidden-page cancellation, stale session/invoice/revision and write-capable-response refusal remain green.",
+    "environment_diagnosis": "CRA/Jest default testMatch escapes the Windows .codex root as a backslash. The first ordinary invocation discovered no tests (exit1). The successful run overrides only testMatch with the exact three affected suite names, retaining the actual repository resolver/configuration and tests. No lockfile or test suppression change.",
+    "diff": "git diff --check exit0. Only the listed runtime/tests plus this status changed; no new financial writer or permission scope.",
+    "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner."
+  },
+  "private_evidence": "Owner host Downloads only; no real invoice references, original financial rows, private amounts/counts or customer/employee data in Git/CI.",
+  "production_changed_by_this_stage": false,
+  "manual_financial_writes": false,
+  "lease_created": false,
+  "next": "Push this verified read-only evidence slice and open a Draft PR with exact-head CI. Inspect its actual combined diff and CI, then freeze a new governed source/intent pair only after it is final. Before shared workspace changes/rehearsal re-read inactive guard status. Publish through the native browser with every v5 gate and full post-deploy proof before any financial correction. Re-read each residual invoice's now-visible actual source/payment/opening evidence and implement/apply only source-proven corrections; current financial recovery remains incomplete.",
+  "updated_utc": "2026-12-13T00:40:27.149Z",
+  "changed_files": [
+    "backend/operational_receiving_review_evidence.py",
+    "backend/operational_receiving_correction.py",
+    "backend/tests/test_operational_balance_receiving_review_evidence.py",
+    "backend/tests/test_operational_balance_receiving_correction.py",
+    "frontend/src/pages/operational/ReceivingInvoiceEvidence.jsx",
+    "frontend/src/pages/operational/ReceivingInvoiceCoverage.jsx",
+    "frontend/src/pages/operational/ReceivingInvoiceCoverage.test.jsx"
+  ],
+  "completed_slice": "Existing authenticated per-invoice correction preview now explains exact owner/invoice/component-related saved obligations, supplier opening rows, actual outgoing payment allocation identities, separate unrelated allocations, unallocated arithmetic only when currency/identity/amounts are valid, and finalized receiving/canonical-order evidence. Free text and unrelated parties are excluded; foreign-owner rows refuse the read, oversized output refuses instead of truncating. UI presents this evidence in readable paginated tables and links the exact supplier ledger. Existing source/admission guards, original facts, allocations and all financial balances are unchanged."
+}
