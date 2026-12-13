@@ -30,7 +30,7 @@ class Collection:
     def __init__(self, items):
         self.items = items
         self.read_queries = []
-    def find(self, query, projection):
+    def find(self, query, projection, **kwargs):
         self.read_queries.append(query)
         values = [v for v in self.items if v.get("owner_id") == query.get("owner_id")
                   and v.get("schema") == query.get("schema")
