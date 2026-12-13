@@ -178,3 +178,23 @@ def test_signed_salla_order_hold_never_proves_due_sales_invoice():
     assert proof["effects_complete"] is False
     assert items[0]["status"] == "needs_review"
     assert "amount" not in items[0]
+
+
+def test_cash_and_driver_held_jobs_are_review_only_and_partial():
+    for category in ("cash_receipts","drivers"):
+        data={
+            "category":category,"coverage":"partial","count":None,
+            "observed_count":1,"findings":[{
+                "source_id":"delivery-event-1","reference":"123",
+                "source_type":"saved_cash_delivery_job" if category=="cash_receipts" else "saved_noncash_driver_job",
+                "status":"needs_review",
+                "reason_code":"driver_delivery_post_held_for_review",
+                "reason_label":"حركة توصيل تتطلب مراجعة",
+            }],
+            "source_reads_performed":True,"financial_posting_performed":False,
+        }
+        proof,rows=candidate_proof("owner",data,observed_at="2026-12-13T03:00:00Z")
+        assert proof["category"]==category
+        assert proof["source_complete"] is False
+        assert proof["effects_complete"] is False
+        assert rows[0]["status"]=="needs_review"
