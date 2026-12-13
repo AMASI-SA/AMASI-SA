@@ -28,12 +28,13 @@ Date: 2026-12-13. **Draft-only; no release or background task installed.**
 | Signed Salla order payment event holds | Yes, partial; explicitly held or conflicting durable receipts only, not all paid orders | No | Existing signed Salla inbox and prospective capture writer |
 | Held store-driver cash-delivery job | Yes, partial; failed source proof review, not proof money was unposted | No | Existing cash delivery/driver custody writer |
 | Held store-driver noncash delivery job | Yes, partial; source or fee review, pending jobs not treated as failure | No | Existing noncash delivery writer and receipt approval |
-| Other 17 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+| Saved provider settlement statements and their review summaries | Yes, partial; unmatched/missing/blocked statement rows or missing review only | No | Existing provider statement reconciliation and fee confirmation |
+| Other 16 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
 
 ## Source worker gate
 The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
 - It reads one category at a time so it cannot saturate the financial database with parallel scans.
-- The candidate worker now recognizes eight categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, and `drivers`; all remain partial source hints, NOT a complete verified live inventory.
+- The candidate worker now recognizes nine categories: `refund_sources`, `driver_receipts`, `suppliers`, `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`, and `settlements`; all remain partial source hints, NOT a complete verified live inventory.
 - It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
 - It preserves a newer generation and retains prior verified results on source failure.
 - It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
@@ -59,3 +60,6 @@ The saved signed Salla `salla_payment_update_inbox` is a sixth **partial-only** 
 The seventh/eighth partial sources are `store_delivery_events` embedded `operational_cash_job` and `operational_noncash_job`. A held source with a stored reason is reviewable, a completed job with matching posted marker is not booked again, and a pending/processing/retry job is not misclassified as a failed journal. Read-only metadata excludes customer contact, driver receipt image bytes and private signed events. Missing silent deliveries/receipts still need authoritative source enumeration and exact posted-effect comparison.
 
 These modules require the independently owner-bound, default-off worker; no automatic posting, driver approval, or historical backfill is authorized.
+
+## Provider settlement review monitoring
+The ninth optional saved-only source is `operational_provider_statements_v1` combined with the existing Mezan `provider_statement_reconciliation.statement_summaries` metadata. It verifies owner, statement identity, stored metadata digest and a bounded count of source rows. It surfaces unreviewed statements, mismatched/blocked/missing rows or inconsistent saved summaries as review cases, never as evidence that an external fee or bank payment was booked. Original XLSX cells, uploaded files, customer contact and bank information are never included in the monitor result. An independently complete provider/bank reconciliation is still needed for a certified missing-fees count or a zero.
