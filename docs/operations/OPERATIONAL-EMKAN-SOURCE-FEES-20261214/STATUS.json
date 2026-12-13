@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "FINAL_SOURCE_LOCAL270_GREEN_EXACT_SOURCE_CI_PENDING",
+  "state": "B_FROZEN_EXACT_A_GREEN_EXACT_B_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -172,8 +172,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Wait for every applicable exact-source CI result (Operational49179023985/Stock49179024016/G4749179023960 pending last observed), inspect exact jobs and evidence. Fresh origin must still equal J before committing the exact original current candidate as intent-only B; never use superseded candidates. Then all exact-B checks and both full host rehearsals, normal native browser merge/tree proof, fresh inactive shared guard/full normal adapter/own prepare/prepublish/single native publish/newer green/full original3verify. Only then actual source-backed fee acceptance/readback. No replay of completed original-reader/supplier work.",
-  "updated_utc": "2026-12-13T23:37:12.609806+00:00",
+  "next": "Wait every applicable exact-B CI including both full clean-clone Host20.20.2/24.19.0 adapter rehearsals; inspect original evidence and generated archives. Fresh origin and native guard must remain valid before native normal browser merge. Verify M tree equals B, then fresh inactive shared guard/full normal adapter/own prepare/prepublish/single publish/newer explicit success/full original3verify before source-backed actual fees. Preserve completed original-reader/supplier recovery.",
+  "updated_utc": "2026-12-13T23:51:49.832897+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
@@ -281,6 +281,116 @@
     "build_meta_sha256": "2a37bbe9f6ca2c0b4a507936b4d9dc2eec7c90fbe15052b2ebcbc69d09edd7b3",
     "canonical_Git_provenance_all_matches": true,
     "independent_report_sha256": "f196685f1511c1667b1d499bac8d55e76782268c932f2ffb331427e7fdf8ed6d",
-    "B_created": false
+    "B_created": true,
+    "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba"
+  },
+  "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+  "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
+  "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
+  "exact_A_ci": {
+    "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
+    "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+    "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
+    "branch": "codex/operational-emkan-fees-courier-current-20261214",
+    "state": "B_FROZEN_EXACT_A_GREEN_EXACT_B_CI_PENDING",
+    "exact_A_runs": [
+      {
+        "id": 49179024006,
+        "name": "Snapchat Settings Management V2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023971,
+        "name": "Snapchat Direct Active Publication",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023990,
+        "name": "Emkan provider statement evidence-only intake",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023959,
+        "name": "Qoyod Payment Freshness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023997,
+        "name": "Mezan Release Readiness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023967,
+        "name": "Security Gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023963,
+        "name": "Mobile Order Tracking",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023980,
+        "name": "MZ2 Employee Salary and Password",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023972,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023960,
+        "name": "G47 Focused Integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179024016,
+        "name": "Operational Stock Eligibility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49179023985,
+        "name": "Operational Balance Web",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "source_backend": {
+      "passed": 8938,
+      "subtests": 151,
+      "seconds": 1126.71,
+      "demand_passed": 113,
+      "demand_seconds": 71.9,
+      "shipping_passed": 16,
+      "shipping_subtests": 18
+    },
+    "source_frontend": {
+      "passed": 1919,
+      "suites": 119
+    },
+    "source_stock": {
+      "passed": 7369,
+      "subtests": 97,
+      "seconds": 900.98
+    },
+    "only_intent_after_A": true,
+    "raw_Git_intent_matches_original_candidate": true,
+    "production_changed": false,
+    "financial_acceptance": false,
+    "lease_created": false,
+    "next": "Wait every applicable exact-B CI including both full clean-clone Host20.20.2/24.19.0 adapter rehearsals; inspect original evidence and generated archives. Fresh origin and native guard must remain valid before native normal browser merge. Verify M tree equals B, then fresh inactive shared guard/full normal adapter/own prepare/prepublish/single publish/newer explicit success/full original3verify before source-backed actual fees. Preserve completed original-reader/supplier recovery."
   }
 }
