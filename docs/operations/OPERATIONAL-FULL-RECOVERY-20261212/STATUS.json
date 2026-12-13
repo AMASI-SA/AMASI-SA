@@ -168,7 +168,7 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": true,
-    "state": "EXACT_B_CLEAN_CLONE_HOST_REHEARSALS_VERIFIED_REMAINING_B_CI_PENDING",
+    "state": "ALL_EXACT_B_CI_AND_BOTH_HOST_REHEARSALS_PASSED_READY_FOR_AUTHORIZED_NORMAL_BROWSER_MERGE",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -264,7 +264,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Finish all exact-B checks and inspect both executed clean-clone adapter proofs. Fresh origin must still be J; require authorized native normal merge with M tree exactly B, A ancestor and intent-only post-A diff. Fresh inactive native guard before shared source update/rehearsal; ff-only exact M, full actual adapter, prepare/prepublish, single native publication/newer green and original full three-probe verify. No own lease/merge/publication or financial write yet. Then actual original downloads/source parsing and exact mappings before any additional fee support. Never deploy this evidence-only branch or replay supplier recovery.",
+    "next": "Fresh unchanged origin J and exact PR head B; authorized native browser Ready for review then Create a merge commit, never squash/rebase. Assert M tree exactly B/A ancestor/intent-only post-A diff. Fresh native inactive guard and tracked-clean production branch before ff-only exact M and full same-entry cd frontend/yarn build rehearsal with durable original log/exit receipts. Only after exact adapter success prepare/prepublish, native single publication, explicit newer green and original full3 verify. Then inspect actual originals before source-backed fee support; no financial write until full release proof. Never deploy evidence-only branch or replay completed supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -322,11 +322,11 @@
     "fixture_cleanup": "Only owned isolated Mongo8.0.12 PID36368/loopback27307 checked against exact executable/data path/native listener PID/hello setName before native shutdown. Process and listener confirmed absent; retained data untouched.",
     "B_ci": {
       "head": "2d2459505c7b39267c29db7286b30f4cca20702c",
-      "state": "running",
+      "state": "passed",
       "readiness_run": 49163635119,
       "operational_run": 49163635089,
       "stock_run": 49163635212,
-      "all_applicable_passed": false,
+      "all_applicable_passed": true,
       "scope_skip": "Expected TikTok branch-specific candidate workflow skip: .github/workflows/tiktok-content-release-candidate.yml requires head codex/tiktok-content-ci-20261011. Its code does not apply to this branch. Readiness manual-redeploy notice is push-only, correctly skipped on PR. No acceptance-test skip or missing required B rehearsal.",
       "native_host_rehearsals": {
         "both_executed_and_passed": true,
@@ -350,7 +350,20 @@
         "frontend_artifact_tree_sha256": "32570b0664fb9fc1694bd181d88903cd473b91396b66c980276f5436f4d470f7",
         "verification": "Exact B host jobs succeeded, both original logs contain exact R99/source A and deployment B. Connector-downloaded evidence archives matched exact GitHub artifact digests; original report/log/env/runtime files retained owner-local. Independently asserted actual host Node/Yarn/Linux, exact source A/R, standalone Backend health/identity and Frontend artifact/JSON content type; package proof bytes identical across hosts. This proves clean-clone candidate contents, not Emergent snapshot order or actual outer Cloud argv."
       },
-      "latest": "Readiness including both actual hosts passed; remaining exact-B operational/stock/CodeQL/G47 workflows were still running at observation. No all-B success claim."
+      "latest": "All13 applicable exact-B workflows passed, including actual both-host clean-clone adapter rehearsals, full operational/frontend/stock/CodeQL/security/G47 gates. Unrelated conditional workflows/jobs remain correctly skipped; no acceptance-test skip.",
+      "applicable_workflows": 13,
+      "backend_job": 151238032197,
+      "backend": "8868passed plus151subtests in833.32s;113durable demand-read in49.38s, zero missing/skipped/failing acceptance;16shipping plus18subtests in0.35s",
+      "frontend_job": 151238032117,
+      "frontend": "1912tests/119suites in53.599s, missing/skipped guard passed; browser/mobile/worker all passed",
+      "stock_job": 151238032408,
+      "stock": "7304passed plus97subtests in674.29s;7304 executed cases, zero skips/failures/errors"
+    },
+    "last_native_gate": {
+      "active": false,
+      "head": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+      "tracked_clean": true,
+      "scope": "Read-only original guard status before merge; no shared source change, own lease or publication."
     }
   },
   "completed_supplier_evidence_release": {
@@ -651,5 +664,6 @@
       "customer_financial_card_preserved_after_normal_reconciliation": true,
       "completion_confirmed": true
     }
-  }
+  },
+  "updated_utc": "2026-12-13T21:21:40.136803+00:00"
 }
