@@ -98,7 +98,7 @@ def test_invalid_case_identity_or_owner_scope_fails_closed():
         classify(cases=[item_case(), item_case()])
     with pytest.raises(ValueError, match="tenant"):
         classify(cases=[item_case(owner_id="foreign")])
-    with pytest.raises(ValueError, match="scope"):
+    with pytest.raises(ValueError, match="category"):
         prepared_saved_item_returns(
             snapshot(), owner_id="owner", category="expenses")
     with pytest.raises(ValueError, match="bounded"):
