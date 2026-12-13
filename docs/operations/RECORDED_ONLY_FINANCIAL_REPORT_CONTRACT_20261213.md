@@ -24,3 +24,24 @@ This standalone backend module **does not change operational reports yet**. It i
 5. Do not merge/deploy a fake "100%" completion flag based solely on this pure synthetic test.
 
 This candidate is separate from monitor UI/worker PR #2384 and its base UI #2375. None of the above changes has been deployed to Amasi production.
+
+
+## Opt-in owner preview, still not the normal reports page
+A separate `GET /api/operational-balances/financial-position/recorded-scope-preview`
+is now mounted on this **draft branch only** and returns **404 by default**.
+It requires explicit `MEZAN_RECORDED_SCOPE_PREVIEW_ENABLED=1`, a current
+authenticated owner browser session (never staff/mobile), the existing
+integrity-checked stored financial snapshot, operational accounting still
+active, a final recheck of snapshot revision and owner membership, and
+`Cache-Control: no-store`. It reads no Salla/monitor/courier/supplier data
+and never posts/retries.
+
+The existing `/financial-position`, `/reports`, all recorded balances,
+financial writer routes, and every current source-coverage warning remain
+UNCHANGED. The preview is explicit and does not run while an ordinary report
+is opened. It exposes `preview_only:true` and a scoped recorded-only 100%
+statement, not a claim of global reconciliation. ASGI security and pure
+calculations are tested separately from live financial posting.
+
+**No production activation, no current report replacement, no claim that all
+externally eligible Salla business events have been received.**
