@@ -144,3 +144,15 @@ def test_no_registered_party_is_created_by_source_incidents():
     value=recorded_scope_projection(report)
     assert value["currencies"]["SAR"]["recorded_party_count"]==7
     assert "salla:missing-123" not in str(value)
+
+
+def test_advertising_credit_and_debt_are_separate_and_once_only():
+    report=stored_report()
+    ad=next(row for row in report["parties"] if row["party_type"]=="ad_account")
+    ad["outstanding_payable"]="10.00"
+    result=recorded_scope_projection(report)
+    sar=result["currencies"]["SAR"]
+    assert sar["prepaid_ad_credit"]=="50.00"
+    assert sar["recorded_payable"]=="290.00"
+    assert sar["recorded_monetary_position"]=="1210.00"
+    assert sar["recorded_scope_processed_percent"]==100
