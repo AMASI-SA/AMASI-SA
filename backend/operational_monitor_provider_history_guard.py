@@ -67,6 +67,13 @@ def review_for_prior_provider_effect(
     # The same order may already have a COD collection or receivable even
     # without a bank/provider movement. That proof belongs to the existing
     # delivery workflow, never to another automatic gateway capture.
+    if (any(not isinstance(row, dict) for row in openings.values())
+            or any(not isinstance(row, dict) for row in movements)
+            or any(not isinstance(row, dict) for rows in (
+                customer_returns, customer_exchanges, collections
+            ) for row in rows)):
+        return True, "provider_history_inventory_unverified"
+
     if ("cod_collection:" + order_id in facts
             or "cod:" + order_id in obligations):
         return True, "cod_collection_or_receivable_overlap"
