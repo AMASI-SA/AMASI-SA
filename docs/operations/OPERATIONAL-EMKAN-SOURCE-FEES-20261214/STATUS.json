@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_VALID_SYNTHETIC_RED_REGRESSION_BEFORE_PRODUCTION_EDITS",
+  "state": "WIP_FIRST_FEE_ONLY_SOURCE_SLICE_GREEN_ADVERSARIAL_AND_UI_VERIFICATION_NEXT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
@@ -31,6 +31,14 @@
       "exit": 1,
       "result": "5 failed,1 passed in5.66s. Intended failures: ignored explicit Invoice Number, real fractional-minor-unit fee evidence rejected, missing separate actual commission despite independently booked native page-policy principal. Legacy missing-invoice review-only guard already passes. Production source unchanged.",
       "fixture_diagnosis": "Initial projection fixture lacked existing order-page policy recognition fields and failed before reaching the actual gap. Reused existing payment-entry journal page_inputs fixture; fresh run proves independent Emkan principal is booked and now fails specifically because commission is absent. No production/guard expectations relaxed."
+    },
+    "public_upload_red": "After correcting test level to the actual public upload/owner acceptance path (not unapproved document presence during refresh),5 intended failures and2 passing legacy/unapproved guards in7.99s. Independent page principal is already booked before upload. No Emkan statement principal path added.",
+    "first_green": "Focused new synthetic source/HTTP-upload/fee-entry/replay cases:7 passed, exit0 in5.47s. First run exposed own Python3.13 re.split positional-maxsplit deprecation warnings; corrected to maxsplit keyword. Fresh warning-free run and adversarial/adjacent/UI/real-Mongo validation still pending.",
+    "actual_private_offline_normalization": {
+      "all_actual_target_rows_accepted": true,
+      "all_independent_native_invoice_and_source_precision_values_match": true,
+      "owner_local_report_sha256": "e962012528d4501d9b9f38dd35eb67be07fa4fc4703dd33475497970f1b593b5",
+      "scope": "Offline exact downloaded original bytes only; no DB or financial write. Actual IDs/values/counts remain private."
     }
   },
   "original_reader_release": {
@@ -62,6 +70,18 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Implement strict explicit-invoice NO REFUND format admission and preserved decimal source arithmetic, disclosed source rounding, fee-only Emkan projection/revalidation and UI/source reuse. Add no estimated Emkan profile or new principal path. Expand tamper/duplicate/refund/owner/currency/later-receipt boundaries. Sole original-reader verifier still running, do not repeat/change shared /app or make financial writes.",
-  "updated_utc": "2026-12-13T21:58:18.879944+00:00"
+  "next": "Independently inspect current patch; bind all retained Emkan source terms to the exact accepted normalized-row fingerprint and add invalid/missing/ambiguous/tampered/refund/rounding/foreign/re-export/later-receipt/owner guards. Verify same-entry real Mongo source reuse/refresh/replay and affected frontend. Preserve/recover sole original-reader full verifier110286; no repeat/shared /app edits/financial writes before its full proof.",
+  "updated_utc": "2026-12-13T22:05:11.872637+00:00",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+  "implementation": {
+    "files": [
+      "backend/operational_emkan_statement.py",
+      "backend/operational_provider_statement_intake.py",
+      "backend/operational_provider_statement_fees.py",
+      "backend/operational_provider_statement_reconciliation.py",
+      "frontend/src/pages/operational/ProviderStatements.jsx",
+      "backend/tests/test_operational_balance_emkan_statement_fees.py"
+    ],
+    "behavior": "Strict native explicit-invoice header contract, complete exact original no-refund arithmetic and source precision retained. Round actual source total deduction; reported net fee and source rounding adjustment separate, with UI disclosure. Fee-only actual Emkan provider scope separated from estimated average/wallet profiles. Missing-event admission disabled for Emkan. Existing independently booked principal/source receipt/refund/owner/currency/settlement/replay protections preserved. Legacy reference-less Emkan and PayPal remain review-only; no global cent parser relaxation. No old document rewrite."
+  }
 }

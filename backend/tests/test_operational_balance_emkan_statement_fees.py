@@ -9,8 +9,10 @@ import pytest
 from operational_provider_statement_intake import normalize_statement
 from operational_provider_statement_reconciliation import statement_document
 from operational_provider_statement_fees import commission_entries
+from operational_balance_store import read
 from tests.test_operational_statement_payment import calculate, provider_claims, sources, state, FILE_AT
 from test_operational_payment_entry_journal import inputs as page_inputs
+from test_operational_balance_statement_reconciliation import client_for, upload
 
 
 HEADERS = [
@@ -99,15 +101,20 @@ def test_reported_precision_and_rounding_are_separate_and_exact(principal, repor
     assert (row['fee_net'], row['fee_vat'], row['fee_total'], row['transferred_amount']) == (
         net_fee, tax, total, transferred)
     assert Decimal(row['fee_net']) == Decimal(reported) + Decimal(adjustment)
-    assert row['emkan_source']['raw']['total_fee'] == str(Decimal(principal) * Decimal('.0725') + Decimal('1.25'))
+    assert Decimal(row['emkan_source']['raw']['total_fee']) == Decimal(principal) * Decimal('.0725') + Decimal('1.25')
     assert Decimal(row['principal_amount']) == Decimal(total) + Decimal(transferred)
 
 
-def test_actual_deduction_creates_only_one_separate_commission_over_booked_principal():
+@pytest.mark.asyncio
+async def test_actual_deduction_creates_only_one_separate_commission_over_booked_principal():
     booked, inputs = independently_booked()
     before = deepcopy((booked, inputs))
-    inputs['provider_statements'] = [saved_statement()]
-    result = calculate(booked, inputs)
+    db, client = await client_for(booked)
+    async with client:
+        response = await upload(client, original())
+    assert response.status_code == 200, response.text
+    assert response.json()['counts']['matched'] == 1
+    result = await read(db, 'owner')
     assert provider_claims(result) == provider_claims(booked)
     assert result['movements'] == booked['movements'] and result['openings'] == booked['openings']
     assert all(result['engine']['facts'].get(k) == v for k, v in booked['engine']['facts'].items())
@@ -122,4 +129,12 @@ def test_legacy_report_without_explicit_invoice_remains_review_only():
     row = normalize_statement(original(headers=HEADERS[:23]))['rows'][0]
     assert row['event_type'] == 'unsupported'
     assert 'statement_event_unsupported' in row['blockers']
+
+
+def test_document_presence_cannot_approve_emkan_fees_or_create_principal():
+    _, inputs = independently_booked()
+    inputs['provider_statements'] = [saved_statement()]
+    fresh = calculate(state(), inputs)
+    assert commission_entries(fresh) == []
+    assert provider_claims(fresh)['emkan']['confirmed'] == '88.88'
 
