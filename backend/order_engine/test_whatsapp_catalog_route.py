@@ -62,6 +62,19 @@ class SallaCatalogTest(unittest.TestCase):
         self.assertNotIn("supplier_cost",str(info))
         self.assertNotIn("customer_mobile",str(info))
 
+    def test_editor_bom_is_removed_only_from_public_description(self):
+        plain="<p>ساعة أنيقة</p><p>مناسبة للإهداء</p>"
+        edited="<p>ساعة أنيقة\ufeff</p><p>مناسبة للإهداء&#65279;</p>"
+        for detailed in (False, True):
+            expected=public_salla_product(product(description=plain),
+                                          fetched_at=NOW,detailed=detailed)
+            actual=public_salla_product(product(description=edited),
+                                        fetched_at=NOW,detailed=detailed)
+            self.assertEqual(actual,expected)
+            self.assertEqual(actual["description_public"],"ساعة أنيقة مناسبة للإهداء")
+            self.assertEqual(actual["display_price_sar"],"106.92")
+            self.assertNotIn("\ufeff",actual["description_public"])
+
     def test_salla_discount_price_not_free_zero(self):
         sale=public_salla_product(
             product(sale_price={"amount":80,"currency":"SAR"},
