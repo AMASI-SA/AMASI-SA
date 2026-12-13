@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
-  "state": "FROZEN_SOURCE_A_INTENT_ONLY_B_EXACT_B_CI_RUNNING",
+  "state": "FROZEN_A_B_BOTH_CLONE_REHEARSALS_PASSED_REMAINING_EXACT_B_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-receipt-currency-repair-20261213",
   "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
@@ -24,7 +24,7 @@
     "fixture_cleanup": "Owned isolated Mongo8.0.12 replica-set process44084/loopback27306 was checked against its exact executable/data path/setName, shut down through native admin command, and process plus listener confirmed absent. Test data retained.",
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "frozen_intent": "Candidate artifact16678005201 downloaded from successful exact-A run; canonical JSON SHA256 f0812b5994773a3d95529282de67ef19e133d280dcc19319bcee6d8c81ac478f. Mechanical exact-byte copy to tracked intent. Post-commit Git blob matches; B changes only intent relative A. Fresh production origin remains exact J. No guard/mode/limit modifications.",
-    "exact_b_ci": "Running in Draft PR2390: readiness49136580771 and Operational Balance Web49136580794. Require all applicable gates plus both real-host clean-clone adapter rehearsals before normal merge."
+    "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
   "production_changed": false,
   "production_financial_write": false,
@@ -32,7 +32,7 @@
   "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
   "incomplete": "No release pair frozen yet; Draft PR/exact-source CI, governed intent-only B and every native deployment gate remain required. No production currency correction or repayment allocation applied. Other original-source/date gaps in parent recovery remain explicit.",
   "next": "Do not edit, squash or rebase frozen A/B. Inspect exact-B CI and both clean-clone rehearsals. Normal browser merge only against unchanged reviewed J, verify M tree exactly B. Then fresh native inactive guard/shared fast-forward/actual adapter/prepare/prepublish/single publish/newer success/original full3-probe verify/closed lease before actual currency repair.",
-  "updated_utc": "2026-12-13T16:51:40.625Z",
+  "updated_utc": "2026-12-13T16:58:45.425Z",
   "current_production_acceptance": "The existing authorized scheduler subsequently saved a new complete native comparison after the exact source refreshes. Native receiving coverage and original downloaded report independently confirm recovery of the source-refresh-held invoices with original approved dates. All prior movements/openings/requests preserved by full native digests, no new duplicate keys. One saved supplier-denomination discrepancy remains. Exact financial details only owner-local; no correction applied.",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2390",
   "release": {

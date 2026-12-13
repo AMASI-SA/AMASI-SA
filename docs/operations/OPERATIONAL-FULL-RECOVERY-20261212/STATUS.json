@@ -141,7 +141,8 @@
     "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only.",
     "supplier_current_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
     "current_normal_refresh": "Historical visible refresh timed out without saving. It was not replayed. The subsequent existing authorized scheduler saved a newer native comparison and source-proven recovery; no schedule setting changed.",
-    "supplier_source_recovery": "The original authorized scheduler subsequently committed after the exact canonical-source refreshes. Fresh native receiving coverage and original recovery report independently prove source-refresh-held approved receiving components recovered at their original invoice dates. Existing manual/automatic/opening/request records have matching complete native preservation digests; no new duplicate keys. The remaining denomination error is separate. Exact private counts, invoices and amounts stay only in owner Downloads."
+    "supplier_source_recovery": "The original authorized scheduler subsequently committed after the exact canonical-source refreshes. Fresh native receiving coverage and original recovery report independently prove source-refresh-held approved receiving components recovered at their original invoice dates. Existing manual/automatic/opening/request records have matching complete native preservation digests; no new duplicate keys. The remaining denomination error is separate. Exact private counts, invoices and amounts stay only in owner Downloads.",
+    "bank_receipt_latest_read": "A fresh native bank-transaction matching read of a previously pending driver transfer receipt remains unavailable with approval disabled. Newer automatic order-to-bank movements are separately classified and were not substituted for imported bank-transaction matches. No receipt approval/rejection or fabricated cash."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -159,13 +160,13 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T16:51:40.625Z",
+  "last_checkpoint_utc": "2026-12-13T16:58:45.425Z",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "checkpoint_sha": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
-    "state": "FROZEN_SOURCE_A_INTENT_ONLY_B_EXACT_B_CI_RUNNING",
+    "state": "FROZEN_A_B_BOTH_CLONE_REHEARSALS_PASSED_REMAINING_EXACT_B_CI_PENDING",
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
     "runtime_changed": false,
     "financial_writer_added": true,
@@ -178,7 +179,7 @@
     "release_id": "rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742",
     "frontend_artifact_tree_sha256": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
-    "exact_b_ci": "Running in Draft PR2390: readiness49136580771 and Operational Balance Web49136580794. Require all applicable gates plus both real-host clean-clone adapter rehearsals before normal merge."
+    "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
