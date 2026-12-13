@@ -963,3 +963,24 @@ test('revoking owner approval access aborts the pending source approval and igno
     expect(host.textContent).not.toContain('SYNTHETIC-STATEMENT');
     expect(api.approveProviderStatementPaymentProof).toHaveBeenCalledTimes(1);
 });
+
+test.each([
+    ['7.70', '7.69', '1.15', '8.85', '0.01'],
+    ['8.50', '8.51', '1.28', '9.78', '-0.01'],
+])('Emkan shows the reported source fee and its separate rounding adjustment', async (net, reported, vat, total, rounding) => {
+    const value = fixture('emkan');
+    value.rows = [{...value.rows[0], order_number:'91001', fee_net:net, reported_fee_net:reported,
+        fee_vat:vat, fee_total:total, source_rounding_adjustment:rounding}];
+    value.statement.row_count = 1;
+    value.counts = {matched:1, missing:0, different:0, blocked:0, confirmed:0};
+    api.providerStatements.mockResolvedValue(history({items:[{...statement, provider:'emkan', counts:{...counts}, status:'needs_review'}]}));
+    api.providerStatementReview.mockResolvedValue(value);
+    await render({providerId:'emkan'}); await review();
+    const row = [...host.querySelectorAll('tbody tr')].find(node => node.textContent.includes('91001'));
+    expect(row.textContent).toContain(`مجموع الرسم ${reported}`);
+    expect(row.textContent).toContain(`فرق تقريب الكشف ${rounding}`);
+    expect(row.textContent).toContain(`الإجمالي ${total}`);
+    expect(button('رفع الكشف ومطابقته')).toBeDefined();
+    expect(host.textContent).toContain('تُطابق عمولات إمكان برقم فاتورة الطلب');
+    expect(api.confirmProviderStatement).not.toHaveBeenCalled();
+});

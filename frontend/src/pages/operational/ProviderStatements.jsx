@@ -112,7 +112,7 @@ export default function ProviderStatements({ providerId: selectedProvider } = {}
     if (!user || (!owner && !grant)) return <Frame providerId={providerId}><p role="alert" className="op-error">تحتاج صلاحية كشوف منصات الدفع لعرض هذه الصفحة.</p></Frame>;
     if (!supported) return <Frame providerId={providerId}><section className="op-statement-upload" role="status">
         <h2>{providerNames[providerId] ? `كشوف ${providerNames[providerId]}` : "منصة غير معروفة"}</h2>
-        <p>الاستيراد المتاح لكشوف تابي وتمارا وسلة وإمكان وباي بال؛ إمكان وباي بال للمراجعة فقط. لا يوجد مستورد معتمد لهذه المنصة في هذه الصفحة.</p>
+        <p>الاستيراد متاح لكشوف تابي وتمارا وسلة وإمكان وباي بال؛ كشوف باي بال للمراجعة فقط. لا يوجد مستورد معتمد لهذه المنصة في هذه الصفحة.</p>
         <a className="op-statement-link" href={statementPath()}>عرض الكشوف المدعومة</a>
     </section></Frame>;
     return <Frame providerId={providerId}><StatementWorkspace key={JSON.stringify([identity, providerId])} providerId={providerId} owner={owner} writable={owner || grant?.mode === "write"} /></Frame>;
@@ -525,7 +525,7 @@ function StatementWorkspace({ writable, providerId, owner }) {
                                     <td><bdi>{statementMoney(row.principal_amount)}</bdi><small>{statementText(row.native_currency)}</small></td>
                                     <td><span>المتغير قبل الضريبة <bdi>{statementMoney(row.fee_variable_net)}</bdi></span>
                                         <span>الثابت قبل الضريبة <bdi>{statementMoney(row.fee_fixed_net)}</bdi></span>
-                                        <span>مجموع الرسم <bdi>{statementMoney(row.reported_fee_net ?? row.fee_net)}</bdi></span><span>الضريبة <bdi>{statementMoney(row.fee_vat)}</bdi></span>
+                                        <span>مجموع الرسم <bdi>{statementMoney(row.provider === "emkan" ? row.reported_fee_net ?? row.fee_net : row.fee_net)}</bdi></span><span>الضريبة <bdi>{statementMoney(row.fee_vat)}</bdi></span>
                                         {row.provider === "emkan" && row.source_rounding_adjustment != null && row.source_rounding_adjustment !== "0.00" && <small>فرق تقريب الكشف <bdi>{statementMoney(row.source_rounding_adjustment)} {statementText(row.native_currency)}</bdi></small>}
                                         <strong>الإجمالي <bdi>{statementMoney(row.fee_total)}</bdi></strong><small>{statementText(row.native_currency)}</small></td>
                                     <td>{row.existing.length ? <>
