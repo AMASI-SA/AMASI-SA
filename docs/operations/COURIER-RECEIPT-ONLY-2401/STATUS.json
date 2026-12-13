@@ -34,7 +34,7 @@
   },
   "shared_workspace": {
     "head": "a1379557d754d692b1bbd3f684ed466f112c771c",
-    "guard_active": true,
+    "guard_active": false,
     "tracked_clean": true,
     "untracked_entries": 15,
     "unrelated_files_preserved": true,
@@ -45,9 +45,9 @@
   "merge_performed": true,
   "lease_created": true,
   "publish_clicked": true,
-  "employee_grants_changed": false,
+  "employee_grants_changed": true,
   "financial_writes": false,
-  "next_safe_action": "Original official verify is RUNNING as owned PID164434 and may hold the release operation lock. Monitor only this PID/result/log; do not queue status or another verify. Require exit0, three exact identity/artifact/critical-file proofs, then original status inactive. Only afterwards apply and read back the authorized receipt-only receiving-bank grant. No republish, prepare, abort, source change, financial write or receipt decision.",
+  "next_safe_action": "COMPLETE. No further publication or permission change is required. Frozen A/B/M and the original public proof are recorded. The evidence branch must never be deployed. No real receipt decision, settlement, payment, transfer, customer communication or financial ledger write occurred.",
   "isolated_actual_host_rehearsal": {
     "deployment": "cb68587494699df4b59b111398aada56ef690172",
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
@@ -118,8 +118,9 @@
     "release_id": "rg5-3e96ed6bbc14255813159c19a61c47d4ac58f4c9c6f5136c844225d727268a60",
     "prepared_at_utc": "2026-12-14T02:15:23.285734+03:00",
     "prepare_exit": 0,
-    "lease_active": true,
-    "receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepare.json"
+    "lease_active": false,
+    "receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepare.json",
+    "closed_by": "Successful original V5 verify, three consecutive exact proofs"
   },
   "publication": {
     "attempted_at_utc": "2026-12-13T23:17:48.276Z",
@@ -127,22 +128,54 @@
     "final_button": "Publish changes",
     "prepublish_exit": 0,
     "prepublish_receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepublish-before-publish-changes.json",
-    "observed_platform_state": "Deployment finished, green; newer platform completion at Dec14 02:29 Riyadh; 100th publish now fac91cb. Modern platform UI uses Deployment finished. Runtime proof still pending.",
+    "observed_platform_state": "Newer green Deployment finished at Dec14 02:29 Riyadh, platform fac91cb; original V5 verify passed three consecutive rounds, post-verify status inactive.",
     "platform_started_time_riyadh": "2026-12-14T02:17:00+03:00",
     "time_precision": "minute displayed by platform",
     "previous_publish_hash": "e3e1fcc",
     "previous_publish_time_riyadh": "2026-12-14T01:22:00+03:00",
     "new_explicit_success_observed": true,
     "official_verify_started": true,
-    "live_identity_verified": false,
+    "live_identity_verified": true,
     "platform_success_label": "Deployment finished",
     "platform_success_time_riyadh": "2026-12-14T02:29:00+03:00",
     "platform_publish_hash": "fac91cb",
     "official_verify_pid": 164434,
     "official_verify_receipt": "/tmp/mezan-2401-preserve-pxagom3p/verify-launch.json",
-    "official_verify_result": "/tmp/mezan-2401-preserve-pxagom3p/verify-result.json",
+    "official_verify_result": {
+      "source_git_sha": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
+      "deployment_git_sha": "a1379557d754d692b1bbd3f684ed466f112c771c",
+      "release_id": "rg5-3e96ed6bbc14255813159c19a61c47d4ac58f4c9c6f5136c844225d727268a60",
+      "official_verify_exit": 0,
+      "checks": 3,
+      "completed_at_utc": "2026-12-13T23:46:31.994103+00:00",
+      "frontend_artifact_tree_sha256": "4dfe817c107b1843533a63a63b9eb3663f9195dff277eb2046115654e653a7f7",
+      "boot_started_at_observations": [
+        "2026-12-13T23:29:07.451011+00:00",
+        "2026-12-13T23:29:07.457003+00:00"
+      ],
+      "guard_status_active": false,
+      "verify_log_sha256": "5ae74cafcb5c5b9e24cb7732c6d7a04b937525a5385231ee3c4eee70a463a031",
+      "status_log_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
     "official_verify_log": "/tmp/mezan-2401-preserve-pxagom3p/verify.log",
-    "official_verify_worker_sha256": "6f4efe2ccff33b0853a30562bd8047d7e58825bc493bd8b0b92832e3bd83ee04"
+    "official_verify_worker_sha256": "6f4efe2ccff33b0853a30562bd8047d7e58825bc493bd8b0b92832e3bd83ee04",
+    "official_verify_completed": true,
+    "official_verify_pid_finished": true,
+    "post_verify_status_receipt": "/tmp/mezan-2401-preserve-pxagom3p/post-verify-status.json"
   },
-  "checkpoint_updated_at_utc": "2026-12-13T23:31:34.892231+00:00"
+  "checkpoint_updated_at_utc": "2026-12-13T23:50:07.332971+00:00",
+  "completed": true,
+  "permission_verification": {
+    "saved": true,
+    "fresh_server_reload_readback": true,
+    "controls_compared": 586,
+    "changed_controls": 1,
+    "receipt_review_action_retained": true,
+    "only_authorized_receiving_bank_scope_changed": true,
+    "general_bank_use_movements_balance_statement_print_denied": true,
+    "other_controls_unchanged": true,
+    "verified_at_utc": "2026-12-13T23:48:49.985Z",
+    "native_employee_session_impersonated": false,
+    "real_receipt_decisions_changed": false
+  }
 }
