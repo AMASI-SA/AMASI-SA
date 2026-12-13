@@ -1,9 +1,9 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_FINAL_BOUNDARIES_GREEN_AFFECTED_INTEGRATED_CHECKS_NEXT",
+  "state": "COURIER_CURRENT_SOURCE_INTEGRATED_FRESH_COMBINED_CHECKS_AND_NEW_CI_REQUIRED",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/operational-emkan-source-fees-20261214",
-  "base": "faa9271033af9b82ac27db7c9756cb89712cce6d",
+  "branch": "codex/operational-emkan-fees-courier-current-20261214",
+  "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
   "authorization": "Existing owner request to complete actual uploaded platform fees and full operational recovery, including commit/push/Draft PR/CI and normal native browser merge/publication, persists. No actual payment/refund/bank transfer or invented evidence authorized.",
   "parent": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
   "canonical_continuation": "This task STATUS and its forthcoming task PR. Issue1006 is full. Parent evidence-only branch records original-reader release; never deploy evidence-only branch.",
@@ -72,7 +72,8 @@
       "exit": 0,
       "result": "140passed/1suite in21.566s. Existing suite plus both rounding signs and malformed/incomplete Emkan reported/rounding response refusal; no weakened validator or action bypass.",
       "report_sha256": "45de624324d9cb3f2f4a50824aee67607eec8d6aff0e921feb411527ffdb5961"
-    }
+    },
+    "current_integration": "Independently computed clean merge tree equals exact integrated tree before this status-only update, including both disjoint changes to operational_balance_workspace.py. All source-only commits copied onto fresh Production; current Production intent preserved. Frozen old A/B unchanged. Fresh combined Emkan/receipt-only/access/source/ERP and UI checks plus exact new CI required; old results are not presented as this new source acceptance."
   },
   "original_reader_release": {
     "A": "76df653492b403d4389cea863c1e886f936fb38e",
@@ -131,9 +132,9 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Fresh combined affected backend/source/real-Mongo/ERP source+mount and affected frontend checks, complete diff review, then final A and exact CI/candidate/B. Keep actual settlement guards unchanged. No Emkan release lease/publication/financial acceptance yet.",
-  "updated_utc": "2026-12-13T22:40:48.028656+00:00",
-  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+  "next": "Push this current-base source/Draft PR, run fresh combined Emkan real-Mongo/receipt-only/access/source/ERP and affected UI checks. New source needs its own exact Linux candidate and intent-only B; never reuse old candidate. Wait for all exact new checks and both host rehearsals before native normal merge. Fresh inactive shared guard required before any shared source change or rehearsal. No financial write before newer native success and full original3verify.",
+  "updated_utc": "2026-12-13T23:10:12.022022+00:00",
+  "pr": "New current-base Draft PR pending; supersedes PR2403 for publication only.",
   "implementation": {
     "files": [
       "backend/operational_emkan_statement.py",
@@ -158,7 +159,7 @@
     "port": 27308,
     "replica_set": "emkanfees2403",
     "version": "8.0.12",
-    "running": true,
+    "running": false,
     "scope": "Only new isolated owned fixture used. Preserve data; stop only this exact PID/executable/data/listener/setName after remaining tests, using native shutdown. No default/Production database."
   },
   "production_integration": {
@@ -177,5 +178,39 @@
     "intent_history_after_fresh_base_empty": true,
     "method": "Only unfrozen WIP commits rebased after exact remote backup; force-with-lease limited to the exact prior task head. No frozen original-reader A/B or Production branch rewrite, no shared /app change."
   },
-  "production_evidence_read": "Native provider order summary confirms principal and zero recorded fees, but detailed settlement ledger timed out after fresh native retry. No inference from amounts or relaxation of existing settlement conflict guards; owner-scoped source/settlement evidence remains private. No financial write."
+  "production_evidence_read": "Native provider order summary confirms principal and zero recorded fees, but detailed settlement ledger timed out after fresh native retry. No inference from amounts or relaxation of existing settlement conflict guards; owner-scoped source/settlement evidence remains private. No financial write.",
+  "superseded_frozen_pair": {
+    "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+    "B": "74a7663d95a9a3037937af1a249bfd75c501002c",
+    "branch": "codex/operational-emkan-source-fees-20261214",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+    "unchanged": true,
+    "all_exact_A_workflows_passed": true,
+    "exact_B_both_host_rehearsals_and_all_downloaded_bytes_verified": true,
+    "artifact_acceptance_parent_checkpoint": "56ba7d19b0450fde1be8d4041294284769a972a1",
+    "reason": "Production advanced with reviewed courier receiving-bank receipt-only access PR2401. Preserve all bank permission/revocation checks. Old exact candidate/intent are historical proof only and must not be reused for this new source."
+  },
+  "current_production_integration": {
+    "branch": "codex/operational-emkan-fees-courier-current-20261214",
+    "new_base": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "old_A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+    "old_B": "74a7663d95a9a3037937af1a249bfd75c501002c",
+    "old_pair_unchanged": true,
+    "source_only_commits_copied": [
+      "bb081fbd2371c2f4027e0f5a9d604b7273fe6bc4",
+      "dd46c0353757ab7b4960521c82d0beea1152771e",
+      "9892c7893cb0a151c9fb1b7fceba294b85921743",
+      "1b3e351e423f428a2896240df778e0cdcf0b5a13",
+      "93de54b77cf2a24cc2653ff31311b3acc44b287d",
+      "cd09670d0b054a82ae98ef267f38e27f6f393fb8",
+      "c41e99ed4ce40f2818a59cd1ab4165bad55d888a",
+      "3af2d23158d548a18c4ef8558ea9a76d5bf7e960",
+      "52831c7980327dd934d8c76f30d889c02d6555bf"
+    ],
+    "expected_merged_tree": "190e244a157ae7b28fa0d7089f390c21bf15d8b7",
+    "actual_tree": "190e244a157ae7b28fa0d7089f390c21bf15d8b7",
+    "new_unfrozen_head": "6d2027b6c44073656bf040a20862aed57dff001f",
+    "new_base_intent_preserved": true,
+    "no_shared_source_change": true
+  }
 }
