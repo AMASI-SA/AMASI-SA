@@ -214,7 +214,7 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
         lower, upper = date.fromisoformat(from_date), date.fromisoformat(to_date)
     except ValueError as exc:
         raise ValueError("native Salla monitor date window invalid") from exc
-    opened = _time(opening_at).date()
+    opened = _time(opening_at).astimezone(ZoneInfo("Asia/Riyadh")).date()
     if (lower > upper or (upper - lower).days > 30 or lower < opened):
         raise ValueError("native Salla date window outside live scope")
     if not callable(read_page):
@@ -228,6 +228,11 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
         total, pages = meta["total"], meta["pages"]
         for row in rows:
             source = _source_order(row)
+            created = source["created"]
+            if created is not None and not (
+                lower <= created.astimezone(ZoneInfo("Asia/Riyadh")).date() <= upper
+            ):
+                raise ValueError("native Salla source returned order outside requested date window")
             if source["order_id"] in seen_ids or source["order_number"] in seen_numbers:
                 raise ValueError("native Salla order repeated across pages")
             seen_ids.add(source["order_id"]); seen_numbers.add(source["order_number"])
