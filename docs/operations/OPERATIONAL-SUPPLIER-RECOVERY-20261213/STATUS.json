@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
-  "state": "WIP_SOURCE_BUILD_VERIFIED_PENDING_COMPREHENSIVE_BACKEND_CI",
+  "state": "FROZEN_V5_SOURCE_INTENT_PAIR_PUSHED_EXACT_B_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-evidence-recovery-20261213",
   "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
@@ -38,14 +38,16 @@
     "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner.",
     "manual_combined_review": "Reviewed the exact d714 source diff, affected storage/HTTP/UI regression additions and adjacent integration seams. No new financial writer, allocation mutation, admission guard relaxation, unrelated source edit or private record found. Original currency separation, owner/snapshot refusal, cooperative budget and explicit allocation uncertainty retained.",
     "test_fixture_cleanup": "Owned loopback Mongo8.0.12 test process38580 shut down through native admin shutdown after checking exact executable/arguments/replica set and loopback listener. Process and port27305 listener subsequently absent; fixture files retained.",
-    "ci_progress": "Exact d714 source:10 of11 workflows successful including candidate release readiness with governed build, CodeQL/security, operational UI/browser, canonical worker, adjacent tracking/stock/G47/employee checks. Operational full backend tests are actively running; no failure observed. PR inline review threads empty."
+    "ci_progress": "Exact d714 source:10 of11 workflows successful including candidate release readiness with governed build, CodeQL/security, operational UI/browser, canonical worker, adjacent tracking/stock/G47/employee checks. Operational full backend tests are actively running; no failure observed. PR inline review threads empty.",
+    "source_ci": "All11 exact-A workflows passed. Operational job150866561820:8821 passed plus151 subtests in794.56s;113 durable demand-read cases zero skips/failures/errors;16 shipping tests plus18 subtests. Candidate readiness official Linux full validation passed. No inline review threads.",
+    "exact_b_ci": "Triggered after B push. Readiness run49049038488; Operational Balance Web run49049038376. Pending results and both clean-clone adapter rehearsals; no CI success assumed."
   },
   "private_evidence": "Owner host Downloads only; no real invoice references, original financial rows, private amounts/counts or customer/employee data in Git/CI.",
   "production_changed_by_this_stage": false,
   "manual_financial_writes": false,
   "lease_created": false,
-  "next": "Allow the currently running exact-A comprehensive backend run49046952142/job150866561820 to finish before pushing B, because the workflow cancels older PR revisions. Review the complete source results. Fresh-fetch Production; if J unchanged and A final, copy exact candidate artifact bytes into the tracked intent and commit B with only release/release-intent-v5.json. Push and require exact-B CI and both clean-clone rehearsals. Then complete native v5 release and post-deploy proof before any source-proven financial correction.",
-  "updated_utc": "2026-12-13T00:59:32.181Z",
+  "next": "Keep frozen A/B immutable. Review exact-B readiness49049038488 and operational49049038376 plus every PR check. If all pass and Production source has not advanced with a governed change, mark ready and normally merge PR2382 using the authorized browser. Re-read inactive /app guard before shared changes, fast-forward exact reviewed Production M without touching unrelated files; actual adapter rehearsal, prepare/prepublish, one native publish, explicit newer native success, official full3-probe verify and inactive lease are all still required. Then use native invoice evidence to continue supported recovery; no further financial writes yet.",
+  "updated_utc": "2026-12-13T01:04:33.575Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -56,7 +58,7 @@
     "frontend/src/pages/operational/ReceivingInvoiceCoverage.test.jsx"
   ],
   "completed_slice": "Existing authenticated per-invoice correction preview now explains exact owner/invoice/component-related saved obligations, supplier opening rows, actual outgoing payment allocation identities, separate unrelated allocations, unallocated arithmetic only when currency/identity/amounts are valid, and finalized receiving/canonical-order evidence. Free text and unrelated parties are excluded; foreign-owner rows refuse the read, oversized output refuses instead of truncating. UI presents this evidence in readable paginated tables and links the exact supplier ledger. Existing source/admission guards, original facts, allocations and all financial balances are unchanged.",
-  "current_source_checkpoint": "d714a8633564e269342639beab216c664edd860a",
+  "current_source_checkpoint": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
   "evidence_branch": "codex/operational-full-recovery-handoff-20261213",
   "evidence_only": true,
@@ -73,7 +75,8 @@
     "candidate_frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
     "verified": "Official Linux candidate clean A/B build and full candidate intent validation passed. Owner-local independent Git-blob comparison confirms complete Frontend, Backend/control manifests, exact J->A transition, critical hashes and identity field agreement.",
     "not_verified": "Windows full filesystem candidate loader refused NTFS0666 source mode. No code/mode or validator change was made; this is not claimed as a Linux filesystem rehearsal or release gate. Exact-B Linux CI and native shared adapter rehearsal remain mandatory.",
-    "frozen_intent_commit": null,
-    "deployed": false
+    "frozen_intent_commit": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
+    "deployed": false,
+    "pair_proof": "Fresh unchanged J, clean exact A before artifact copy. B changes only release/release-intent-v5.json; artifact bytes checked before commit. Pushed remote branch equals full B. No squash/rebase or other source change after A."
   }
 }
