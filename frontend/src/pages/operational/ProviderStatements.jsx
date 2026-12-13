@@ -16,6 +16,7 @@ import "./operational.css";
 import "./providerStatements.css";
 import OperationalToolBack from './OperationalToolBack';
 import { ResourceIcon } from './ApprovedFinanceUI';
+import ProviderStatementOriginal from './ProviderStatementOriginal';
 
 const providerNames = { ...STATEMENT_PROVIDERS, emkan: "إمكان", paypal: "باي بال" };
 const statementPath = provider => `/operational-balances/provider-statements${provider ? `?provider=${encodeURIComponent(provider)}` : ""}`;
@@ -567,7 +568,8 @@ function StatementWorkspace({ writable, providerId, owner }) {
                                     <small>آخر مطابقة محفوظة: {date(item.reviewed_at)}</small>
                                     {item.review_as_of && <small>مصادرها كما في: {date(item.review_as_of)}</small>}
                                 </>}</td>
-                                <td><button type="button" onClick={() => read("review", item.id)} disabled={Boolean(busy) || !readable}>عرض المطابقة</button></td>
+                                <td><button type="button" onClick={() => read("review", item.id)} disabled={Boolean(busy) || !readable}>عرض المطابقة</button>
+                                    {owner && <ProviderStatementOriginal statement={item} sessionScope={history.session_scope} disabled={Boolean(busy) || !readable || denied} />}</td>
                             </tr>)}</tbody></table></div>}
                     </PaginatedReportTable>}
                 </section>

@@ -1,0 +1,68 @@
+{
+  "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
+  "state": "CURRENT_ERP_PRODUCTION_SOURCE_INTEGRATED_FRESH_EXACT_CI_PENDING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/operational-statement-original-read-20261213-erp-current",
+  "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+  "parent": "OPERATIONAL-FULL-RECOVERY-20261212",
+  "canonical_continuation": "New ERP-current-base Draft PR to open, superseding PR2397. Parent evidence-only branch and task STATUS; Issue1006 is full.",
+  "authorization": "Existing user task authorizes full operational repair, source inspection, task commit/push/Draft PR/CI, native normal merge and publication. No real-money transaction is authorized by this read-only slice.",
+  "contract": "Owner-only explicit download of exact preserved operational provider-statement bytes, fenced by expected session and file hash, full source/document/blob identity and size/digest validation, current owner recheck before response, private no-store attachment. No financial aggregate hydration, format reinterpretation, source approval, posting, provider call, accounting activation or permission expansion.",
+  "privacy": "Only synthetic fixtures and technical release metadata in Git/CI. Real source bytes, IDs, values, rows and counts stay owner-local.",
+  "verification": {
+    "regression": "Fresh exact original-download HTTP test failed on current baseline because route returned404, before implementation.",
+    "focused_backend": "14 HTTP owner/read-only/unsupported-source/cross-owner/employee/source-hash/session/late-revocation cases passed, exit0 in23.54s.",
+    "frontend": "151 affected full original-download/page/API cases passed; one subsequently added public owner-history download integration case passed separately. Production UI unchanged between these runs. Final unique affected coverage152cases. Existing dependency tree used only via external Jest modulePaths; no resolver/dependency changes or inherited generated outputs committed.",
+    "adjacent_real_mongo": "137 unchanged adjacent statement/intake/employee/accounting-source/projection cases passed. Final original-reader cases20passed across fresh18-case Mongo8/HTTP run and2 actual granted/borrowed-mobile actor denial cases. Real Mongo command monitoring proves declared oversized content is rejected before a content query; actual byte/SHA and cross-owner refusal plus full saved-record preservation confirmed. No skips in exercised cases.",
+    "probe_diagnosis": "Initial broader run154passed/1test-probe failure: mongomock collection-instance interception observed no queries, although API correctly refused oversize409. Replaced that probe with actual Mongo CommandListener observation; focused18cases passed, including original-byte read/cap/sha and private scopes. No product code was changed to hide the failure.",
+    "review": "Full runtime/API/UI diff manually reviewed against exact base53cad. Owner-only no-store binary attachment; exact source/session/size/SHA; owned source cancellation; no whole financial aggregate read, financial mutations, provider network calls, accounting activation or permission expansion. Existing paid-card/date/principal/independent-commission behavior untouched. git diff --check clean.",
+    "fixture_cleanup": "Owned isolated Mongo8.0.12 replica-set process28612/loopback27307 checked against exact native executable/data path/listener PID/setName and stopped via native admin shutdown, exit0. Process and listener confirmed absent; data retained. Full Windows admin serverStatus inspection returned malformed UTF8 in host metadata; no product code/settings changed, ownership proved independently through native process/listener and hello before shutdown.",
+    "focused_junit_sha256": "9655b0a93fae0d3fd0bc56dd3a71cc1eca3a8ad0b72e186e700bc55c5949d535",
+    "current_integration": "Reader runtime/UI/test files match prior fully reviewed A2 exactly. New ERP source and current Production intent are preserved. Fresh combined original-reader/ERP checks and exact new-source CI pending; old A1/A2 CI is not presented as current-source CI."
+  },
+  "production_changed": false,
+  "lease_created": false,
+  "next": "Run fresh integrated original-reader/real-Mongo/ERP boundary checks and exact current-source CI. Generate and validate a NEW Linux candidate tied to the new A/J; never use either old candidate. Fresh inactive native guard required before any rehearsal/shared /app change. Then exact intent-only B, all exact-B CI and both clean-clone rehearsals, normal native browser merge/tree proof, actual shared adapter, prepare/prepublish/newer native success/original full three-probe verification. Inspect actual authenticated original source bytes/order links before financial support. Never replay completed supplier recovery.",
+  "updated_utc": "2026-12-13T20:33:41.504468+00:00",
+  "changed_files": [
+    "backend/operational_statement_original.py",
+    "backend/operational_provider_statement_routes.py",
+    "backend/tests/test_operational_balance_statement_original.py",
+    "frontend/src/pages/operational/ProviderStatementOriginal.jsx",
+    "frontend/src/pages/operational/ProviderStatementOriginal.test.jsx",
+    "frontend/src/pages/operational/ProviderStatements.jsx",
+    "frontend/src/pages/operational/api.js",
+    "frontend/src/pages/operational/providerStatementsApi.test.js"
+  ],
+  "implementation": "Private no-store authenticated original attachment, exact session/file hash, source/blob metadata and raw-byte size/SHA verification, bounded joined source reads and fresh owner recheck. Owner UI explicitly requests and independently verifies exact bytes before download, discards stale/hidden/unmounted responses and makes no automatic retry. No financial snapshot hydration/posting or provider calls.",
+  "prior_source": {
+    "A": "a8921d433972570d24e5b508a9b807cc043257cf",
+    "branch": "codex/operational-statement-original-read-20261213",
+    "pr": 2395,
+    "all_exact_ci_passed": true,
+    "backend": "8868passed+151subtests;113durable demand-read;16shipping+18subtests;zero skips/failures/errors",
+    "frontend": "1912tests/119suites and browser/mobile/stock/security/CodeQL passed",
+    "candidate": "Original exact Linux candidate retained but superseded for publication by newer Production source. No B/lease/publication ever created for A1.",
+    "history_preserved": true
+  },
+  "production_integration": {
+    "M": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
+    "A": "aaf860719805861ea137f9867281d545c0f91930",
+    "B": "fa2b6b3d4617f2f8b0947db35b0be445872ee825",
+    "pr": 2398,
+    "scope": "Bound signed ERP header mismatch diagnostics to reviewed field names; existing original-reader, operational writer, dependencies and AGENTS unchanged.",
+    "strategy": "Fresh source branch from new Production M, provenance-preserving cherry-pick of the three original-reader source commits only. Prior frozen A1/A2 branches, candidates and Draft history preserved, no force push/rebase. New J intent unchanged in full source history.",
+    "native_gate": "After user reports unlock, unmodified native guard returned active:false and exact shared HEAD/fresh remote both new J, tracked clean. No shared source changes, rehearsal or own lease."
+  },
+  "prior_source_a2": {
+    "A": "3bfc1dc932b6160bff174c6c320cc1b26af96998",
+    "J": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
+    "branch": "codex/operational-statement-original-read-20261213-current",
+    "pr": 2397,
+    "all_exact_ci_passed": true,
+    "backend": "8868passed+151subtests;113durable demand-read;16shipping+18subtests;zero missing/skipped/failed acceptance",
+    "frontend": "1912tests/119suites;all13applicable workflows",
+    "candidate": "Superseded for publication because origin advanced. Exact candidate d85b51b60e86160d5f880810b73751f99e11a47ae7ee230d30896cb50c2c6de9 retained owner-local; no B or own lease/merge/publication ever created.",
+    "history_preserved": true
+  }
+}

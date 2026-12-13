@@ -23,6 +23,8 @@ export const operationalApi = {
   providerStatementSavedFiles: (config = {}) => data(api.get(`${base}/provider-statements/saved-files`, {timeout: 30000, ...config})),
   useSavedProviderStatement: (id, body, config = {}) => data(api.post(`${base}/provider-statements/saved-files/${encodeURIComponent(id)}/use`, body, {timeout: 60000, ...config})),
   providerStatementReview: (id, config = {}) => data(api.get(`${base}/provider-statements/${encodeURIComponent(id)}/review`, {timeout: 30000, ...config})),
+  providerStatementOriginal: (id, params, config = {}) => api.get(`${base}/provider-statements/${encodeURIComponent(id)}/original`,
+    {timeout: 12000, ...config, responseType: 'blob', params}),
   uploadProviderStatement: (file, body, config = {}) => {
     const form = new FormData();
     form.append('file', file);
