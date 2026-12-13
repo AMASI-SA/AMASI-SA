@@ -218,3 +218,24 @@ def test_provider_statement_review_candidate_keeps_undocumented_money_unposted()
     assert proof["source_complete"] is False
     assert proof["effects_complete"] is False
     assert "amount" not in rows[0]
+
+
+def test_item_returns_and_shipping_candidates_do_not_certify_refund_or_carrier_liability():
+    for category in ("returns","return_shipping"):
+        row={
+            "source_id":"case-1","case_id":"case-1","reference":"123",
+            "source_type":"saved_item_return",
+            "status":"awaiting_execution",
+            "reason_code":"item_return_pending_execution",
+            "reason_label":"مرتجع قيد الإجراء",
+        }
+        source={"category":category,"coverage":"partial","count":None,
+                "observed_count":1,"findings":[row],
+                "source_reads_performed":True,
+                "financial_posting_performed":False}
+        proof, data=candidate_proof(
+            "owner",source,observed_at="2026-12-13T04:00:00+03:00")
+        assert proof["category"]==category
+        assert proof["source_complete"] is False
+        assert proof["effects_complete"] is False
+        assert data[0]["status"]=="awaiting_execution"
