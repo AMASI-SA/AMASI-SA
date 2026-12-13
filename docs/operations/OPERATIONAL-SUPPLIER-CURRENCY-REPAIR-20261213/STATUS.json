@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
-  "state": "SOURCE_RELEASE_ORIGINAL_THREE_PROBE_VERIFIED_FOREIGN_RELEASE_ACTIVE_RECOVERY_PENDING",
+  "state": "CURRENT_RELEASE_GATE_PASSED_READY_FOR_SOURCE_BOUND_CORRECTION",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-receipt-currency-repair-20261213",
   "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
@@ -30,9 +30,9 @@
   "production_financial_write": false,
   "lease_created": true,
   "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
-  "incomplete": "Own release fully verified; actual audited source-bound currency correction still pending. Later independent foreign release active, preserved. Broader source/date gaps remain explicit.",
-  "next": "Own original supplier currency release fully verified and lease closed; do not republish or rerun its verify. Current shared /app belongs to later PR2392 release with active foreign owner lease. Preserve it. Read fresh native supplier comparison/preview only while later release is pending. Confirm current deployed release/full gate completion before one source-bound audited correction, then fresh full receiving comparison, principal and complete projected movement/opening preservation. Owner-local baseline intact; broader source/date gaps remain explicit.",
-  "updated_utc": "2026-12-13T18:15:53.200955+00:00",
+  "incomplete": "Actual source-bound supplier denomination correction and post-write native preservation/matching remain required. Overall original-source/date gaps remain explicit.",
+  "next": "Current release native green and original full3probe verification passed; both prior own and later foreign leases closed by their original verification. No release replay. Read fresh native owner invoice preview at current revision, submit exact source-bound denomination correction once, then read fresh receiving comparison/audit and compare customer principal plus all projected movements/openings. Do not assert invoice repayment/opening allocation or global completeness.",
+  "updated_utc": "2026-12-13T18:34:36.435859+00:00",
   "current_production_acceptance": "The existing authorized scheduler subsequently saved a new complete native comparison after the exact source refreshes. Native receiving coverage and original downloaded report independently confirm recovery of the source-refresh-held invoices with original approved dates. All prior movements/openings/requests preserved by full native digests, no new duplicate keys. One saved supplier-denomination discrepancy remains. Exact financial details only owner-local; no correction applied.",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2390",
   "release": {
@@ -49,7 +49,7 @@
   "current_source_checkpoint": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
   "source_status_is_frozen_at_a": true,
   "evidence_only": true,
-  "last_checkpoint_utc": "2026-12-13T18:15:53.200955+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:34:36.435859+00:00",
   "merge": {
     "M": "45e54683b21ff0ab201d1d7fe0f44a4efb312d2a",
     "merged_at": "2026-12-13T17:14:33Z",
@@ -176,17 +176,26 @@
     "evidence": "Original report and exit receipt recovered through native Cloud UI, exact A/M/R and3checks asserted, SHA independently matched; stderr empty and original verification process absent. Native newer green08:36PM already observed. No financial correction submitted."
   },
   "subsequent_foreign_release": {
-    "active": true,
-    "actor": "owner",
-    "deployment_git_sha": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+    "active": false,
+    "verified": true,
+    "checks": 3,
     "source_git_sha": "365234c24832d6ad632a48a7e7e8bd084eab97ff",
+    "deployment_git_sha": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
     "release_id": "rg5-ae6f289e40f33ca6359d952831e08c58a410da73e7c93b92a83e3d46b1c29d9e",
-    "pr": 2392,
-    "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay.",
-    "runtime_observed": true,
-    "boot_started_at": "2026-12-13T18:12:47.685797+00:00",
-    "prepared_at": "2026-12-13T18:01:08.265922+00:00",
-    "completion_unverified": true
+    "frontend_artifact_tree_sha256": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
+    "frontend_requests_per_round": 776,
+    "boot_started_at_observations": [
+      "2026-12-13T18:12:49.969964+00:00",
+      "2026-12-13T18:12:47.685797+00:00"
+    ],
+    "native_green": "Deployment finished Dec13,09:13PM, actual salla-analytics/mezansalla.com UI observed",
+    "native_original": "/tmp/rg2392.Jmyt0SpR/verify",
+    "preserved_owned_copy": ".git/supplier-currency-9cd78e9b4dd/subsequent-2392-original-verify.json",
+    "report_sha256": "8a06a5777690e22427ae11a399ec2aae058437b52bf9df1f252c97b82d0133e8",
+    "owner_original_process_finished": true,
+    "fresh_guard_active": false,
+    "foreign_lease_untouched": true,
+    "no_repeat_verify_or_publish": true
   },
   "native_recovery_preview": "Fresh native owner comparison still identifies only the original saved-denomination discrepancy. Exact source-bound repair preview is eligible; approved invoice/unit link, absent supplier opening and unchanged unallocated SAR payments displayed. No paid/unpaid claim or correction submitted. Exact values/identities remain in owner-local evidence."
 }
