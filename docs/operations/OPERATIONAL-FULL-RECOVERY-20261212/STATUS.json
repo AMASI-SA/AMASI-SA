@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T19:57:38.977422+00:00",
+  "last_checkpoint_utc": "2026-12-13T20:07:58.428859+00:00",
   "active_followup": {
     "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
     "branch": "codex/operational-statement-original-read-20261213-current",
@@ -168,7 +168,7 @@
     "base": "c9629c6b5a3032ca60f3fac89ad5a89290300cc9",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2397",
     "draft": true,
-    "state": "CURRENT_EXACT_SOURCE_CI_ALL_PASSED_WAITING_FOREIGN_RELEASE_CLOSURE",
+    "state": "SOURCE_READY_BLOCKED_ON_OTHER_OWNERS_ACTIVE_RELEASE_LEASE",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -187,7 +187,8 @@
       "lease_untouched": true,
       "shared_app_matches_new_origin": true,
       "scope": "Separate official Salla small card excess dashboard estimate and detail label; operational original-reader/financial writer modules and dependencies unchanged.",
-      "latest_native_status": "Active exact foreign actor/A/M/R observed through native /app. New native green Deployment finished Dec13,10:43PM visible. No original verify process located by exact script argv; this is not proof of verification completion. Foreign lease preserved; no prepare/verify/abort or shared workspace update."
+      "latest_native_status": "Fresh unmodified native guard status still active for exact PR2394 actor/A/M/R; origin and shared HEAD remain its M, shared tracked files clean. Other lease preserved; no own B, rehearsal, merge, prepare, publish, verify or financial action.",
+      "last_native_gate_utc": "2026-12-13T20:06:42.874924+00:00"
     },
     "source_a1_is_superseded_for_publication": true,
     "prior_source_release": {
@@ -247,7 +248,12 @@
       "readiness_run": 49154209866,
       "candidate_is_current_A_only": true
     },
-    "next": "Fresh native status must be inactive before any release rehearsal/shared /app change. Preserve foreign owner lease. Confirm origin remains J, copy only exact current Linux candidate d85b51b60e86160d5f880810b73751f99e11a47ae7ee230d30896cb50c2c6de9 into tracked intent and commit intent-only B. Require all exact-B CI including both clean-clone adapter rehearsals, native normal merge/tree proof, full shared adapter, prepare/prepublish/newer native success/original three-probe verify. Then inspect actual original statement bytes before financial support. Completed supplier acceptance must not be replayed."
+    "next": "The exact foreign lease owner must finish verification and close their lease; this chat may not verify/abort/clear it. Fresh native guard must report inactive before any rehearsal or shared /app change. If origin is still J, freeze only current Linux candidate d85b51b60e86160d5f880810b73751f99e11a47ae7ee230d30896cb50c2c6de9 into intent-only B. Require all exact-B CI and both clean-clone rehearsals, authorized native normal merge/tree proof, actual adapter and full v5 prepare/prepublish/newer green/original three-probe verification. Then inspect actual original source bytes and native mappings before Emkan fee support. Never replay completed supplier corrections or previous releases.",
+    "bounded_native_source_read": {
+      "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
+      "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
+      "owner_local_evidence_sha256": "90db0bb10fcf697de2c1650329b928d3d60f66959401d8eae1d8dd41cea83a00"
+    }
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
