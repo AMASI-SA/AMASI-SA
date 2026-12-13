@@ -151,6 +151,12 @@ class SourceMountShapeTests(unittest.TestCase):
         updates = {row["path"]: row for row in field["files"]}
         self.assertEqual(set(updates), set(observed))
         replacements.update(updates)
+        links = json.loads((PROVENANCE.parent / "URL-COHERENCE.json").read_text())
+        self.assertEqual(links["source_commit"], "3146bb1b26c03117be94f6fff3d5b6b1fac40f2d")
+        rotation = {row["path"]: row for row in links["files"]}
+        self.assertEqual(set(rotation), {"backend/erp_order_source/countdown_reader.py",
+                                         "backend/tests/test_erp_order_source.py"})
+        replacements.update(rotation)
         for entry in [*value["transplanted_files"], changes["backend/erp_order_source/countdown_reader.py"]]:
             with self.subTest(path=entry["path"]):
                 data = (ROOT / entry["path"]).read_bytes()
