@@ -50,7 +50,7 @@
     "verify_base": ".git/statement-original-2400/verify-20261213T214932Z",
     "collector_pid": 110284,
     "verifier_pid": 110286,
-    "state": "Original unmodified full3verify running last observed. Do not repeat/abort/prepare/change shared source while lease active. No financial writes until full proof and inactive status.",
+    "state": "Full original verifier passed and matching lease automatically closed; read-only original downloads verified. No repeat required.",
     "last_process_observation": {
       "verifier_pid": 110286,
       "process_exists": true,
@@ -58,6 +58,34 @@
       "exit_receipt_exists": false,
       "stdout_bytes": 0,
       "stderr_bytes": 0
+    },
+    "original_verification": {
+      "state": "PASSED",
+      "verified": true,
+      "checks": 3,
+      "exit": 0,
+      "elapsed_seconds": 929.73,
+      "finished_at": "2026-12-13T22:05:02.469418+00:00",
+      "A": "76df653492b403d4389cea863c1e886f936fb38e",
+      "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+      "R": "rg5-99f2f1f6af4a366cc0b81dee932e50482b951c56cc24a4bcd4d839ad684af4ea",
+      "frontend_artifact_tree_sha256": "32570b0664fb9fc1694bd181d88903cd473b91396b66c980276f5436f4d470f7",
+      "frontend_requests_per_round": 776,
+      "boot_started_at_observations": [
+        "2026-12-13T21:47:19.168151+00:00",
+        "2026-12-13T21:48:11.641745+00:00"
+      ],
+      "native_report": ".git/statement-original-2400/verify-20261213T214932Z.json",
+      "report_sha256": "27f355b9819150b640ee0418de59db1285cdb41a3e64107ae8a92b9f69b32c9d",
+      "native_exit_receipt": ".git/statement-original-2400/verify-20261213T214932Z.exit.json",
+      "original_unmodified_guard": true,
+      "original_process_finished": true,
+      "exit_report_hash_independently_matches_original_stdout": true,
+      "stderr_bytes": 0,
+      "matching_lease_automatically_closed": true,
+      "fresh_status_active": false,
+      "native_newer_green": "Deployment finished Dec14,12:47AM",
+      "repeat_publish_or_verify": false
     }
   },
   "privacy": "Only synthetic fixtures and technical release metadata enter Git/CI. Actual source files/order references/financial values/counts stay owner-local.",
@@ -70,8 +98,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Independently inspect current patch; bind all retained Emkan source terms to the exact accepted normalized-row fingerprint and add invalid/missing/ambiguous/tampered/refund/rounding/foreign/re-export/later-receipt/owner guards. Verify same-entry real Mongo source reuse/refresh/replay and affected frontend. Preserve/recover sole original-reader full verifier110286; no repeat/shared /app edits/financial writes before its full proof.",
-  "updated_utc": "2026-12-13T22:05:11.872637+00:00",
+  "next": "Parent original-reader release fully verified/inactive; do not repeat it. Continue adversarial source-fingerprint/actual fee/later-receipt/owner/currency/settlement/no-refund checks, affected UI and real-Mongo original reuse/refresh/replay. New Emkan repair is WIP, not yet Production; actual fees still unposted. No new release until source final and full fresh v5 gates.",
+  "updated_utc": "2026-12-13T22:06:22.459416+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
