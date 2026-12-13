@@ -34,6 +34,8 @@ jobs:
           # The actual canonical provider-history integration suite has its
           # own dependency-pinned workflow (operational-monitor-real-provider-history).
           # Keep the focused synthetic suite independently executable.
-          python -m pytest --noconftest -q backend/tests/test_operational_monitor*.py \
-            --ignore=backend/tests/test_operational_monitor_real_provider_history.py \
-            --tb=short -ra
+          mapfile -t cases < <(find backend/tests -maxdepth 1 -type f \
+            -name 'test_operational_monitor*.py' \
+            ! -name 'test_operational_monitor_real_provider_history.py' | sort)
+          test "${#cases[@]}" -ge 10
+          python -m pytest --noconftest -q "${cases[@]}" --tb=short -ra
