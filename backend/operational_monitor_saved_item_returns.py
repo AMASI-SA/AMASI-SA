@@ -36,9 +36,11 @@ def prepared_saved_item_returns(snapshot, *, owner_id, category):
         case_id, oid, number = (
             case.get("id"), case.get("order_id"), case.get("order_number"))
         if (not isinstance(case_id, str) or not case_id or len(case_id) > 180
-                or case_id in seen or not isinstance(oid, str) or not oid
+                or not isinstance(oid, str) or not oid
                 or not isinstance(number, (str, int)) or not str(number).strip()):
             raise ValueError("return monitor case identity invalid")
+        if case_id in seen:
+            raise ValueError("return monitor duplicate case identity")
         seen.add(case_id)
         if case.get("owner_id") not in (None, owner_id):
             raise ValueError("return monitor tenant mismatch")
