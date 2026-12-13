@@ -129,7 +129,7 @@ def classify_native_salla_gaps(source_orders, local_orders, *, owner_id, started
     findings, seen_ids, seen_numbers = [], set(), set()
     for source in source_orders:
         native = _source_order(source)
-        oid, num, created = native.values()
+        oid, num, created = native["order_id"], native["order_number"], native["created"]
         if oid in seen_ids or num in seen_numbers:
             raise ValueError("native Salla source identities duplicated")
         seen_ids.add(oid)
@@ -157,10 +157,12 @@ def classify_native_salla_gaps(source_orders, local_orders, *, owner_id, started
                 "reason_label": "الطلب موجود في سلة ولم يظهر في مصدر الطلبات المحفوظ بميزان؛ راجع مزامنته وقيده",
             })
             continue
+        matched = by_id[0] if len(by_id) == 1 else {}
+        raw = ((matched.get("raw_by_source") or {}).get("salla_direct") or {})
         if (len(by_id) != 1 or len(by_number) != 1 or by_id[0] is not by_number[0]
-                or (by_id[0].get("g47_salla_snapshot") or {}).get("requires_authoritative_refresh")
-                or _id((by_id[0].get("raw_by_source") or {}).get("salla_direct", {}).get("reference_id")
-                       or (by_id[0].get("raw_by_source") or {}).get("salla_direct", {}).get("order_number")) != num):
+                or (matched.get("g47_salla_snapshot") or {}).get("requires_authoritative_refresh")
+                or not isinstance(raw, dict)
+                or _id(raw.get("reference_id") or raw.get("order_number")) != num):
             findings.append({
                 **base, "status": "needs_review",
                 "reason_code": "salla_order_local_identity_or_freshness_conflict",
@@ -194,7 +196,11 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
         return {"enabled": False, "source_reads_performed": False,
                 "financial_posting_performed": False, "categories": []}
     if (type(start_page) is not int or start_page < 1
-            or (expected_total is None) != (expected_pages is None)):
+            or (expected_total is None) != (expected_pages is None)
+            or expected_total is not None and (
+                type(expected_total) is not int or expected_total < 0
+                or type(expected_pages) is not int or expected_pages < 1
+                or start_page > expected_pages)):
         raise ValueError("native Salla cursor invalid")
     if opening_at is None or _time(opening_at) is None:
         raise ValueError("native Salla verified opening required")
