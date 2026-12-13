@@ -48,6 +48,7 @@ def saved():
         "engine":{"as_of":"2026-12-13T10:00:00+03:00",
                   "facts":{},"obligations":{},"provider_reports":{}},
         "movements":[],"customer_collections":[],
+        "customer_returns":[],"customer_exchanges":[],
         "customer_name":"PRIVATE CUSTOMER",
     }
 
