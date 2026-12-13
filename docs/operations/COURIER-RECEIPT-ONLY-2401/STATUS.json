@@ -30,7 +30,7 @@
     "source_A_candidate_artifact": 16701222335,
     "source_A_readiness": "passed, exact candidate provenance validated by Linux workflow",
     "intent_B_changes": "release/release-intent-v5.json only",
-    "intent_B_ci": "Host Node20.20.2 and24.19.0 clean-clone adapter rehearsals succeeded in readiness49174651287. At22:53UTC only Operational Balance Backend, Stock and Python CodeQL remained pending, no failures."
+    "intent_B_ci": "All applicable exact-B checks passed before normal merge. Backend8880 +113 demand +16 shipping passed, zero acceptance skips. Both Host20/24 adapter rehearsals passed; Stock, CodeQL, security, frontend, browser/mobile and G47 passed."
   },
   "shared_workspace": {
     "head": "faa9271033af9b82ac27db7c9756cb89712cce6d",
@@ -42,12 +42,12 @@
   },
   "authorization": "User explicitly approved publication and the narrow bank receipt grant on 2026-12-14; user requested the cloud browser.",
   "production_changed_by_this_task": false,
-  "merge_performed": false,
+  "merge_performed": true,
   "lease_created": false,
   "publish_clicked": false,
   "employee_grants_changed": false,
   "financial_writes": false,
-  "next_safe_action": "Require exact-B CI and isolated configured Emergent adapter proof. Fresh-check Production and shared guard, merge preserving A/B, fast-forward /app preserving all unrelated files, run configured adapter, prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then apply only the authorized receiving-bank receipt grant and read it back.",
+  "next_safe_action": "Read /tmp/mezan-2401-preserve-pxagom3p/shared-update.json and actual-adapter.exit through the cloud terminal. Do not start another worker, prepare or publish while PID150211 holds the official operation lock. Require configured_adapter_passed and exit0, exact M/source/runtime plus1411 preserved files; then fresh official prepare/prepublish, one publish, newer explicit success and official verify3/inactive, then authorized narrow receipt grant/readback.",
   "isolated_actual_host_rehearsal": {
     "deployment": "cb68587494699df4b59b111398aada56ef690172",
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
@@ -60,5 +60,26 @@
     "tracked_clean_after_validation": true,
     "diagnostic_correction": "A supplemental import without -B generated temporary scripts/backend bytecode in this owned isolated clone and the official validator rejected it. Only these generated cache directories were removed within the verified clone root; -B validation then passed. Source and original successful adapter log were unchanged."
   },
-  "canonical_ledger_url": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-5656360988"
+  "canonical_ledger_url": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-5656360988",
+  "deployment_merge": {
+    "sha": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "tree": "2592ae963d10841b39321095ecec10fe3fdbe3d6",
+    "tree_equals_reviewed_B": true,
+    "merged_at_utc": "2026-12-13T23:06:12Z"
+  },
+  "actual_shared_update": {
+    "pid": 150211,
+    "directory": "/tmp/mezan-2401-preserve-pxagom3p",
+    "program_sha256": "b0d26beeb263931e3f501c04607696bcb6733d5e234241b5671185b0dcf4b8b7",
+    "observed_stage": "validating_and_backing_up",
+    "shared_fast_forward_not_yet_observed": true,
+    "configured_command": "cd /app/frontend && yarn build",
+    "lease_created": false,
+    "official_operation_lock_used": true,
+    "preservation_manifest_sha256": "2e146d23300a4038adee83e695d5b0ec05c14db04299a98b3fbe2aecfc12f852",
+    "untracked_files": 1411,
+    "untracked_bytes": 96461814,
+    "generated_outputs_backed_up": true,
+    "guard_status_generated_cache": "Two cache files from the first status invocation will be preserved outside the package; subsequent Python calls use -B."
+  }
 }
