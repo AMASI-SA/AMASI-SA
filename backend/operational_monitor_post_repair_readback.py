@@ -147,59 +147,6 @@ def recheck_after_writer_repair(
     }
 
 
-def current_native_capture_effect(
-    state, *, owner_id, order_id, provider, capture_reference,
-    source_id, expected_effect,
-):
-    """Read native provider facts+receivable saved by the EXISTING writer.
-
-    The Codex prospective/recovery writer atomically persists
-    engine.facts['capture:<ref>'] and engine.obligations['provider:<order>']
-    in the same monetary state. A done inbox marker alone is NOT a posting.
-    This returns an uncommitted/conflicted witness rather than silently
-    granting credit when either side is missing or disagrees.
-    """
-    if (not isinstance(state, dict) or state.get("owner_id") != owner_id
-            or state.get("status") != "active"
-            or any(not _id(v) for v in (owner_id, order_id, provider,
-                                         capture_reference, source_id, expected_effect))):
-        raise ValueError("native financial snapshot scope invalid")
-    engine = state.get("engine")
-    if not isinstance(engine, dict):
-        raise ValueError("native financial snapshot engine invalid")
-    facts, obligations = engine.get("facts"), engine.get("obligations")
-    if not isinstance(facts, dict) or not isinstance(obligations, dict):
-        raise ValueError("native financial snapshot incomplete")
-    fact = facts.get("capture:" + capture_reference)
-    claim = obligations.get("provider:" + order_id)
-    if fact is None and claim is None:
-        return []
-    if not isinstance(fact, dict) or not isinstance(claim, dict):
-        return [{
-            "owner_id": owner_id, "source_id": source_id,
-            "expected_effect": expected_effect, "reference": capture_reference,
-            "amount": "0.00", "currency": "SAR", "state": "conflicted",
-        }]
-    money = _money(fact.get("amount"))
-    matched = (str(fact.get("order_id")) == order_id
-               and fact.get("provider") == provider and money is not None and money > 0
-               and claim.get("id") == "provider:" + order_id
-               and claim.get("kind") == "provider"
-               and claim.get("party_type") == "provider"
-               and claim.get("party_id") == provider
-               and claim.get("currency") == "SAR"
-               and claim.get("direction") == "receivable"
-               and _money(claim.get("confirmed")) == money)
-    return [{
-        "owner_id": owner_id, "source_id": source_id,
-        "expected_effect": expected_effect, "reference": capture_reference,
-        "amount": format(money if money is not None else Decimal(0), ".2f"),
-        "currency": "SAR", "state": "committed" if matched else "conflicted",
-        # The caller MUST run the existing overlap/provider-history checks.
-        # This witness can never independently certify alternative paths.
-        "alternative_paths_clear": False,
-    }]
-
 def recheck_native_payment_after_repair(
     previous_finding, *, owner_id, order_id, order_number,
     native_order, native_transactions, current_state, observed_at,
