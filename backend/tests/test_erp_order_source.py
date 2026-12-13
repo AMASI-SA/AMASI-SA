@@ -578,3 +578,63 @@ def test_header_field_is_bounded(before, after, code):
     assert _changed_field(before, after) == code
     assert SourceUnavailable("blocked", diagnostic="observation_changed",
                              stage="header", field="private-key").field is None
+
+
+@pytest.mark.parametrize("change", [
+    "rotate", "host", "scheme", "credentials", "missing", "new_key", "null",
+    "nested", "amount", "payment", "status", "items", "third", "malformed",
+])
+def test_navigation_rotation_preserves_first_signed_observation(change):
+    with loopback_provider() as (provider, factory):
+        provider.header["urls"] = {"admin": "https://shop.test/orders/a?sig=one",
+                                   "gift_confirmation": None}
+        original = provider.payload
+        if change == "items":
+            provider.mode = "changed_items"
+
+        def payload(path):
+            value = original(path)
+            if not path.endswith("?format=light") or provider.header_count == 1:
+                return value
+            data = value["data"]
+            links = data["urls"]
+            links["admin"] = "https://shop.test/orders/b?sig=" + str(provider.header_count)
+            if change == "host":
+                links["admin"] = "https://other.test/orders/a"
+            elif change == "scheme":
+                links["admin"] = "http://shop.test/orders/a"
+            elif change == "credentials":
+                links["admin"] = "https://buyer@shop.test/orders/a"
+            elif change == "malformed":
+                links["admin"] = "https://[invalid"
+            elif change == "missing":
+                del links["admin"]
+            elif change == "new_key":
+                links["extra"] = None
+            elif change == "null":
+                links["admin"] = None
+            elif change == "nested":
+                links["admin"] = {"amount": 1}
+            elif change == "amount" or (change == "third" and provider.header_count == 3):
+                data["amounts"]["total"]["amount"] = "0"
+            elif change == "payment":
+                data["payment_actions"] = {}
+            elif change == "status":
+                data["status"]["slug"] = "cancelled"
+            return value
+
+        provider.payload = payload
+        fernet = Fernet(Fernet.generate_key())
+        db = Database(fernet.encrypt(TOKEN.encode()))
+        request, body, headers = request_bytes()
+        response = asyncio.run(send(make_app(db, factory, fernet), body, headers))
+        if change == "rotate":
+            assert response.status_code == 200
+            verified = verify_source_response(response.content, expected_request=request,
+                key_id=CONFIG.key_id, secret=CONFIG.secret, now=NOW.isoformat())
+            assert verified["original_order"] == {**provider.header, "items": provider.items}
+            assert (provider.header_count, provider.item_count) == (3, 2)
+        else:
+            assert response.status_code == 503
+            assert response.json() == {"detail": "erp_source_unavailable"}
+            assert "shop.test" not in str(response.headers)
