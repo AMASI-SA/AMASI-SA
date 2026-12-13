@@ -490,6 +490,27 @@ async def approved_refund(db, provider, amounts, *, days=None):
     return refs
 
 
+@pytest.mark.parametrize("provider", ["tamara", "tabby"])
+def test_equal_refund_amounts_same_day_are_not_proven_distinct(provider):
+    from operational_monitor_provider_receipt_common import _Review
+    from operational_monitor_provider_receipt_settlement import _workbook
+    data = multiple_refunds_one_file(provider, (10, 10))
+    with pytest.raises(_Review, match="statement_lines_review"):
+        _workbook(data)
+
+
+@pytest.mark.parametrize("provider", ["tamara", "tabby"])
+def test_equal_refund_amounts_with_distinct_original_dates_can_be_compared(provider):
+    from operational_monitor_provider_receipt_settlement import _workbook
+    data = multiple_refunds_one_file(provider, (10, 10),
+        dates=("2026-10-05", "2026-10-06"))
+    parsed, totals, shares, amounts, merchant = _workbook(data)
+    assert len(parsed["entries"]) == 4
+    assert Decimal(str(amounts["refund_partial"])) == Decimal("20")
+    assert len(shares) == 2
+    assert Decimal(str(totals["refund_principal"])) == Decimal("20")
+
+
 @pytest.mark.parametrize("provider,net", [
     ("tamara", "954.00"), ("tabby", "956.30"),
 ])
