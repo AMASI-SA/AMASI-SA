@@ -10,4 +10,8 @@ export const operationalMonitoringApi = {
     base + '/' + encodeURIComponent(category),
     { params: { offset, limit: 25 }, signal, timeout: 15000 },
   ).then(unwrap),
+  nativeSallaGaps: signal => http.get(
+    base + '/orders/native-salla-gaps',
+    { signal, timeout: 15000 },
+  ).then(unwrap),
 };
