@@ -23,7 +23,7 @@ async def inventory(db):
 
 @pytest.mark.parametrize("scenario", [
     "absent", "synced_unposted", "synced_posted", "increment", "foreign_copy",
-    "tampered_audit", "wrong_number", "foreign_owner", "changed_ledger", "settled", "part_settled",
+    "tampered_audit", "wrong_number", "foreign_owner", "changed_ledger", "settled", "part_settled", "pooled",
 ])
 def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(monkeypatch, scenario):
     assert os.environ.get("MONITOR_TEST_MONGO_URI") == os.environ.get("OPERATIONAL_TEST_MONGO_URI") == URI
@@ -61,9 +61,12 @@ def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(mo
         audit = await stage_native_salla_source_audit(db, owner_id="owner", bound_owner_id="owner",
             source=source, observed_at=T1)
         args = dict(**auth, order_id=oid, order_number=number, audit_generation=audit["generation"])
-        settling = scenario in ("settled", "part_settled")
+        settling = scenario in ("settled", "part_settled", "pooled")
         if settling or scenario.startswith("synced") or scenario in ("increment", "changed_ledger"):
             await db.unified_orders.insert_one(deepcopy(doc))
+        if scenario == "pooled":
+            peer = order_document("mada", "100.00", None, number="8102")
+            await db.unified_orders.insert_one(peer)
         if settling or scenario in ("synced_posted", "increment", "changed_ledger"):
             await refresh(db, "owner", clock=T2)
         if settling:
@@ -73,6 +76,11 @@ def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(mo
                           direction="incoming", kind="settlement", amount=net, actual_fee_amount="3.00",
                           reference="SYNTHETIC-BANK-REFERENCE",
                           allocations=[{"obligation_id": "provider:" + oid, "amount": gross}])
+            if scenario == "pooled":
+                payout.update(amount="194.00", actual_fee_amount="6.00", allocations=[
+                    {"obligation_id": "provider:" + peer["salla_order_id"], "amount": "100.00"},
+                    {"obligation_id": "provider:" + oid, "amount": "100.00"},
+                ])
             original = await create_movement(db, "owner", "owner", payout, clock=T3)
             assert (await create_movement(db, "owner", "owner", payout, clock=T3))["id"] == original["id"]
             await refresh(db, "owner", clock=T4)
@@ -106,7 +114,13 @@ def test_paid_detail_is_rechecked_after_original_discovery_without_any_writes(mo
             assert result["saved_absence_rechecked"] and not result["financial_posting_performed"]
             assert "HIDDEN CUSTOMER" not in repr(result) and result["count"] is None
             assert calls == ["/orders", "/orders/" + oid, "/orders/" + oid]
-            if settling:
+            if scenario == "pooled":
+                assert result["saved_provider_allocation"] == {
+                    "currency": "SAR", "allocated": "100.00", "actual_fee": None, "bank_net": None,
+                    "allocation_scope": "full", "bank_statement_verified": False, "pooled_movements": 1,
+                }
+                assert "SYNTHETIC-BANK-REFERENCE" not in repr(result)
+            elif settling:
                 assert result["saved_provider_allocation"] == {
                     "currency": "SAR", "allocated": gross, "actual_fee": "3.00", "bank_net": net,
                     "allocation_scope": "full" if scenario == "settled" else "partial",

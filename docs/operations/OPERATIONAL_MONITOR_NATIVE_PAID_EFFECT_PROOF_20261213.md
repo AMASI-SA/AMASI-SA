@@ -251,3 +251,30 @@ all exit 0. The PR records exact checkpoint SHAs and CI. No live calls,
 merge, deployment, activation or writer changes. Next validate pooled
 settlement allocation coverage and external evidence separately without
 attributing aggregate fees to orders by assumption.
+
+## Grouped provider payments, 2026-12-14
+
+The paid-page monitor follows the connected set of explicit allocations that
+contains the target provider claim. For example, a second payout on the other
+order in a pair must not cause the other order to exceed its receipts. The
+check uses each order's owner-bound immutable registry, dates, confirmed
+claim, cumulative entry digests, alternative effects and available principal
+at each payout. Only the target order has been independently read from Salla.
+The remaining orders are checked against saved Mezan evidence. Credit links,
+a separate reversal pointing at the payout, duplicate normalized bank
+references, mixed providers, missing entries or unexplained money keep the
+case under review. The scope is bounded at 256 connected claims and a
+4-million-row overlap scan estimate. No prefix of an oversized scope passes.
+
+For a 200 SAR payout with 194 net and 6 actual fee, the saved principal
+shares 132.68 and 67.32 are reported on their respective orders only.
+Net and commission on those orders are unknown. Pooled and direct legs may
+coexist. No fee is prorated. No unallocated movement is attached by amount.
+No bank arrival is inferred. The ordinary posting and report paths are unchanged.
+
+Draft #2399 tracks the full commit. Local focused, actual provider and
+isolated MongoDB acceptance ran with 708, 122 and 26 passes respectively,
+all exit 0. The new end-to-end test uses a real Mezan movement, replay and
+refresh in an isolated database. There are no production calls or activation.
+Next verify an individual original bank statement row against the complete
+payout net independently of the amount attributed to any particular order.

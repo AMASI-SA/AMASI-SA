@@ -17,7 +17,7 @@ REGISTRY = "provider_payment_registry:" + OID
 SUMMARY = "provider_order_balance:" + OID
 
 
-def paid_state(totals=("132.68",), method="mada"):
+def paid_state(totals=("132.68",), method="mada", *, oid=OID, number=NUMBER):
     state = saved()
     engine = state["engine"]
     created = "2026-12-10T05:00:00+00:00"
@@ -27,14 +27,15 @@ def paid_state(totals=("132.68",), method="mada"):
             party_type=party_type, currency=currency, expected="0.00", **fields)
 
     for i, total in enumerate(totals):
-        raw = dict(detail(), payment_method=method)
+        raw = dict(detail(), payment_method=method, id=oid, reference_id=number)
         raw["total"]["amount"] = total
         raw["payment_actions"]["remaining_action"]["paid_amount"] = total
         stamp = datetime.fromisoformat(f"2026-12-11T{10+i}:00:00+00:00")
         payment = fully_paid_order_page_payment(raw, "SAR", raw["total"], CREATED,
-            stamp, owner=OWNER, order_number=NUMBER, provider_order_id=OID, source=local(raw))
-        engine["order_versions"] = {OID: "2026-12-11T06:00:00+00:00"}
-        order = dict(id=OID, order_number=NUMBER, created_at=created, payment=payment, currency="SAR")
+            stamp, owner=OWNER, order_number=number, provider_order_id=oid,
+            source=dict(local(raw), salla_order_id=oid, order_number=number))
+        engine["order_versions"] = {oid: "2026-12-11T06:00:00+00:00"}
+        order = dict(id=oid, order_number=number, created_at=created, payment=payment, currency="SAR")
         assert apply_paid_page(state, order, stamp, put)
     return state
 
@@ -185,3 +186,118 @@ def test_pooled_provider_payout_without_order_link_is_not_an_order_allocation():
     result = check(state)
     assert result["recorded_principal_matched"] is True
     assert "saved_provider_allocation" not in result
+
+
+def combined():
+    state = paid_state(("100.00", "132.68"))
+    for oid, number, gross in (("456", "452", "67.32"), ("789", "453", "75.00")):
+        peer = paid_state((gross,), oid=oid, number=number)
+        for collection in ("facts", "obligations", "order_versions"):
+            state["engine"][collection].update(peer["engine"][collection])
+    return state
+
+
+def pooled(*shares, serial="X", net="194.00", fee="6.00", **extra):
+    return payout(serial, net=net, fee=fee, allocations=[
+        {"obligation_id": "provider:" + oid, "amount": amount} for oid, amount in shares
+    ], **extra)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_two_order_allocation_reports_only_this_principal_not_the_whole_bank_or_fee(reverse):
+    state = combined()
+    shares = [(OID, "132.68"), ("456", "67.32")]
+    state["movements"] = [pooled(*(shares[::-1] if reverse else shares))]
+    result = check(state)
+    assert result["recorded_principal_matched"] is True and result["findings"] == []
+    assert result["saved_provider_allocation"] == {
+        "allocated": "132.68", "allocation_scope": "full", "currency": "SAR",
+        "actual_fee": None, "bank_net": None, "pooled_movements": 1,
+        "bank_statement_verified": False,
+    }
+    assert all(value not in repr(result) for value in ("BANK-X", "67.32", "194.00", "6.00"))
+
+
+@pytest.mark.parametrize(("extra", "allocated", "scope"), [
+    ([], "100.00", "partial"),
+    ([payout("2", net="31.68", fee="1.00", applied="32.68")], "132.68", "full"),
+    ([pooled((OID, "32.68"), ("789", "75.00"), serial="Y", net="104.68", fee="3.00")],
+     "132.68", "full"),
+])
+def test_mixed_direct_and_pooled_preserve_exact_order_allocation(extra, allocated, scope):
+    state = combined()
+    state["movements"] = [*extra, pooled((OID, "100.00"), ("456", "67.32"), net="161.32")]
+    result = check(state)
+    assert result["recorded_principal_matched"] is True
+    summary = result["saved_provider_allocation"]
+    assert (summary["allocated"], summary["allocation_scope"]) == (allocated, scope)
+    assert summary["bank_net"] is summary["actual_fee"] is None
+
+
+def test_second_linked_payout_to_other_orders_does_not_raise_first_order_total():
+    state = combined()
+    state["movements"] = [
+        pooled((OID, "132.68"), ("456", "27.32"), net="154.00"),
+        pooled(("456", "40.00"), ("789", "75.00"), serial="Y", net="109.00"),
+    ]
+    row = check(state)["saved_provider_allocation"]
+    assert row["allocated"] == "132.68" and row["pooled_movements"] == 1
+
+
+@pytest.mark.parametrize("damage", [
+    "orphan", "foreign_owner", "provider", "currency", "repeated_order_number", "incomplete",
+    "wrong_scope", "truncated_receipt", "overdrawn", "duplicate_line", "empty_line",
+    "wrong_net", "wrong_fee", "late_receipt", "credited", "refunded", "manual", "unbound",
+    "aggregate_reversal", "another_payout", "invalid_downstream", "duplicate_reference_case",
+])
+def test_any_ambiguous_share_keeps_whole_payout_under_review(damage):
+    state = combined()
+    engine = state["engine"]
+    claim = engine["obligations"]["provider:456"]
+    registry = engine["facts"]["provider_payment_registry:456"]
+    entry = engine["facts"][registry["entries"][0]]
+    row = pooled((OID, "132.68"), ("456", "67.32"))
+    state["movements"] = [row]
+    if damage == "orphan": del engine["obligations"]["provider:456"]
+    if damage == "foreign_owner": entry["owner_id"] = "elsewhere"
+    if damage == "provider": claim["party_id"] = "tamara"
+    if damage == "currency": claim["currency"] = "KWD"
+    if damage == "repeated_order_number": claim["order_number"] = NUMBER
+    if damage == "incomplete": claim["incomplete"] = True
+    if damage == "wrong_scope": row["order_number"] = NUMBER
+    if damage == "truncated_receipt": del engine["facts"][entry["id"]]
+    if damage == "overdrawn":
+        row["allocations"][0]["amount"] = "132.67"
+        row["allocations"][1]["amount"] = "67.33"
+    if damage == "duplicate_line":
+        row["allocations"][1]["amount"] = "67.31"
+        row["allocations"].append({"obligation_id": "provider:456", "amount": "0.01"})
+    if damage == "empty_line": row["allocations"].append({"obligation_id": "provider:789", "amount": "0.00"})
+    if damage == "wrong_net": row["amount"] = "193.99"
+    if damage == "wrong_fee": row["actual_fee_amount"] = "6.01"
+    if damage == "late_receipt": entry["recorded_at"] = OBSERVED
+    if damage == "credited": engine["obligations"]["credit:provider:456"] = {}
+    if damage == "refunded": engine["facts"]["refund:salla:1"] = {"order_id": "456"}
+    if damage == "manual": state["customer_collections"] = [{"order_number": "452"}]
+    if damage == "unbound": row["allocations"][1]["obligation_id"] = "provider:456:tabby"
+    if damage == "aggregate_reversal": state["movements"].append({"id": "other", "reverse_of": row["id"]})
+    if damage == "another_payout":
+        state["movements"].append(pooled(("456", "0.01"), serial="Y", net="0.01", fee="0"))
+    if damage == "invalid_downstream":
+        state["movements"] = [pooled((OID, "132.68"), ("456", "27.32"), net="154"),
+            pooled(("456", "40.00"), ("789", "75.00"), serial="Y", net="108.99")]
+    if damage == "duplicate_reference_case":
+        state["movements"].append(payout("2", reference="bank-x", allocations=[]))
+    result = check(state)
+    assert result["recorded_principal_matched"] is None
+    assert result["findings"][0]["status"] == "needs_review" and "saved_provider_allocation" not in result
+
+
+@pytest.mark.parametrize("damage", ["reversal", "reference"])
+def test_direct_bank_reference_and_reversal_links_cannot_hide_outside_allocations(damage):
+    state = paid_state()
+    row = payout()
+    other = ({"id": "other", "reverse_of": row["id"]} if damage == "reversal" else
+             payout("2", reference=" bank-1 ", allocations=[]))
+    state["movements"] = [row, other]
+    assert check(state)["recorded_principal_matched"] is None

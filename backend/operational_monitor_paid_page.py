@@ -162,7 +162,8 @@ def classify_paid_page(*, owner_id, order_id, order_number, native_order, local_
 
     checked, allocation = set(), None
     if payment and parent in claims:
-        from operational_monitor_paid_page_receipts import checked_allocations, verified_page_keys
+        from operational_monitor_paid_page_receipts import verified_page_keys
+        from operational_monitor_paid_page_allocations import checked_allocations
         try:
             checked = verified_page_keys(state, oid, number, payment, created, sealed, reference)
             view, allocation = checked_allocations(view, oid, number, provider, sealed)
