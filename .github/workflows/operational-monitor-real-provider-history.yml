@@ -8,6 +8,8 @@ on:
       - 'backend/operational_monitor_verified_paid_effects.py'
       - 'backend/operational_monitor_provider_history_guard.py'
       - 'backend/tests/test_operational_monitor_real_provider_history.py'
+      - 'backend/tests/test_operational_monitor_real_bank_seal_parity.py'
+      - 'backend/operational_monitor_saved_bank_receipts.py'
       - '.github/workflows/operational-monitor-real-provider-history.yml'
   workflow_dispatch:
 
@@ -49,4 +51,5 @@ jobs:
         run: >-
           python -B -m pytest --noconftest -q
           backend/tests/test_operational_monitor_real_provider_history.py
+          backend/tests/test_operational_monitor_real_bank_seal_parity.py
           --tb=short -ra
