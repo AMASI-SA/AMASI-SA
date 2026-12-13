@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Supplier recovery and normal-reconciliation acceptance are complete: never replay correction or deployments. Parent unsupported-source work needs original uploaded bytes and exact owner-native transaction links, currently absent from available native download/read surfaces; development Cloud database owner assertion previously failed and must not be bypassed. Review a minimal owner-bound original-source reader before any new Emkan parser or financial posting. Preserve bank-match/refund/original-date gaps as evidence cases.",
+  "next": "Follow attached Draft PR2395 at exact A a8921d433972570d24e5b508a9b807cc043257cf. Require all exact CI and validated governed candidate before intent-only B. No shared /app change/rehearsal before fresh native inactive lease; normal authorized browser merge and full v5 publication/verification gates still apply. Then inspect actual private original unsupported files and provider UUID/order links. Completed supplier correction/recovery must not be repeated. Preserve all other original-source holds.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,8 +160,119 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T18:56:53.054604+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:14:23.992414+00:00",
   "active_followup": {
+    "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
+    "branch": "codex/operational-statement-original-read-20261213",
+    "source_a": "a8921d433972570d24e5b508a9b807cc043257cf",
+    "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2395",
+    "draft": true,
+    "state": "REVIEWED_SOURCE_EXACT_A_CI_PENDING",
+    "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
+    "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
+    "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
+    "production_changed": false,
+    "lease_created": false
+  },
+  "completed_supplier_evidence_release": {
+    "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
+    "branch": "codex/supplier-evidence-recovery-20261213",
+    "checkpoint_sha": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
+    "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
+    "runtime_changed": true,
+    "financial_writer_added": false,
+    "tests": "All11 applicable exact-B workflows passed; unrelated TikTok workflow skipped as designed. Native GitHub shows All checks have passed,23successful/6skipped checks and no base conflicts. Backend150873377193:8821passed+151subtests in748.08s;113durable demand-read cases,zero skips/failures/errors;16shipping tests+18subtests. Both clean-clone adapter rehearsals and all adjacent/security/UI/stock checks successful.",
+    "source_a": "d714a8633564e269342639beab216c664edd860a",
+    "intent_b": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
+    "state": "MERGED_PUBLISHED_ORIGINAL_THREE_PROBE_VERIFIED_LEASE_CLOSED_RECOVERY_ACTIVE",
+    "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained.",
+    "merge_commit": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "production_branch_changed": true,
+    "shared_app_head": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "native_rehearsal": {
+      "process_exit": 0,
+      "elapsed_seconds": 69.44,
+      "log_sha256": "f6c7022c887ae6d08b6410e0d793ea43a8558a25e7498e235e1e82b86531965d",
+      "native_log": ".git/supplier-evidence-4e7b9d2fe087/adapter-20261213T013056Z.log",
+      "runtime_release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
+      "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
+      "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
+      "frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
+      "backend_identity_sha256": "3246ca54ebe090961baeb2cf24b699ea83d100526be44acf40a581f66e81ad93",
+      "backend_package_tree_sha256": "2d8853ca35d51fb3fe954105a3498b7ffe16100e04c4c6cb714a56940b7d2857",
+      "frontend_package_tree_sha256": "82aa45bc08b99b86c3a03e56b0d9251b9894f2f9a671c1dc80c9bfa92c7be2e4",
+      "build_meta_sha256": "e5ca0f36437a57aa2a37198bf005bbff2bb220b1f31501e490e2101c131bb29e",
+      "proof": "Actual native shared adapter exited0 after fresh inactive guard, exact M and clean tracked checks. Complete isolated Backend health and Frontend artifact/runtime package proofs match reviewed R/A/artifact. Final guard remained inactive. Generated cache bytes preserved outside source; PYTHONDONTWRITEBYTECODE=1 and python -B used."
+    },
+    "owned_release_lease": {
+      "active": false,
+      "actor": "OPERATIONAL-SUPPLIER-RECOVERY-20261213/root",
+      "prepared_at": "2026-12-13T01:34:08.523403+00:00",
+      "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
+      "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
+      "release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
+      "prepare_exit": 0,
+      "prepare_report": ".git/supplier-evidence-4e7b9d2fe087/prepare-20261213T013406Z.json",
+      "prepare_report_sha256": "b4db73411b2aceb0c28fe52d224f47c0fd8d14a2a5d8097e931e5cc41da02069",
+      "prepublish_run": true,
+      "publish_clicked": true,
+      "prepublish_reports": [
+        {
+          "native_report": ".git/supplier-evidence-4e7b9d2fe087/prepublish-20261213T013717Z.json",
+          "sha256": "93dc426ba4d38a6f8d91bbd00217f9df9d762ebadaa50035da53df4592957237",
+          "exit": 0
+        },
+        {
+          "native_report": ".git/supplier-evidence-4e7b9d2fe087/prepublish-20261213T013814Z.json",
+          "sha256": "93dc426ba4d38a6f8d91bbd00217f9df9d762ebadaa50035da53df4592957237",
+          "exit": 0,
+          "final_gate": true
+        }
+      ]
+    },
+    "runtime_verified": true,
+    "native_publication": {
+      "project": "salla-analytics",
+      "domain": "https://mezansalla.com",
+      "single_final_publish_click": true,
+      "final_control": "Publish changes",
+      "native_started_text": "Deployment Started Dec 13,04:38AM",
+      "prior_completed_text": "Deployment finished Dec13,02:44AM",
+      "prior_publish": "100th,0b47aa8",
+      "native_success_observed": true,
+      "official_verification_run": true,
+      "sequence": "Prepublish exited0/exact M/A/R before opening Republish. Dialog confirmed same domain and Free republishes. Fresh prepublish again exited0/exact identity immediately before one final Publish changes click. Native UI changed to Publishing... and newer Deployment Started. No repeated publish or financial action.",
+      "native_completion_observed": true,
+      "native_completion_text": "Green Deployment finished Dec13,04:50AM",
+      "native_publish_version": "c065a46 (UI displays100th; previous0b47aa8 now99th; do not use numbering as proof)",
+      "official_verification_complete": true,
+      "verification_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
+      "verification_start_proof": "Historical start proof superseded by successful original full verification and closed matching lease.",
+      "official_verification": {
+        "verified": true,
+        "process_exit": 0,
+        "checks": 3,
+        "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
+        "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
+        "release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
+        "frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
+        "original_guard": true,
+        "matching_lease_closed": true,
+        "post_verify_active": false,
+        "native_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
+        "report_sha256": "7abc1b2ccd0bee88e2efc417f885e63349f91ccadea7871eed2236a11814f051",
+        "frontend_requests_per_round": 776,
+        "evidence": "Original stored report re-read from recovered native Cloud workspace. Asserted verified:true/checks3, exact A/M/R/artifact; report SHA256 and full776frontend-request list length extracted. Fresh native guard still active:false, source HEAD exact M and tracked files clean. No repeat verification/publication.",
+        "boot_started_at_observations": [
+          "2026-12-13T01:50:52.544641+00:00",
+          "2026-12-13T01:49:35.031002+00:00"
+        ]
+      }
+    }
+  },
+  "completed_supplier_currency_repair": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
@@ -361,103 +472,6 @@
       "owner_local_acceptance_sha256": "3464c65cda73db701b6df74f146fcb0a9979b413fe77c6694108bbfc77ec1135",
       "customer_financial_card_preserved_after_normal_reconciliation": true,
       "completion_confirmed": true
-    }
-  },
-  "completed_supplier_evidence_release": {
-    "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
-    "branch": "codex/supplier-evidence-recovery-20261213",
-    "checkpoint_sha": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
-    "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
-    "runtime_changed": true,
-    "financial_writer_added": false,
-    "tests": "All11 applicable exact-B workflows passed; unrelated TikTok workflow skipped as designed. Native GitHub shows All checks have passed,23successful/6skipped checks and no base conflicts. Backend150873377193:8821passed+151subtests in748.08s;113durable demand-read cases,zero skips/failures/errors;16shipping tests+18subtests. Both clean-clone adapter rehearsals and all adjacent/security/UI/stock checks successful.",
-    "source_a": "d714a8633564e269342639beab216c664edd860a",
-    "intent_b": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
-    "state": "MERGED_PUBLISHED_ORIGINAL_THREE_PROBE_VERIFIED_LEASE_CLOSED_RECOVERY_ACTIVE",
-    "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained.",
-    "merge_commit": "8dc7874326cda96da2ea8f479726f0e52012a229",
-    "production_branch_changed": true,
-    "shared_app_head": "8dc7874326cda96da2ea8f479726f0e52012a229",
-    "native_rehearsal": {
-      "process_exit": 0,
-      "elapsed_seconds": 69.44,
-      "log_sha256": "f6c7022c887ae6d08b6410e0d793ea43a8558a25e7498e235e1e82b86531965d",
-      "native_log": ".git/supplier-evidence-4e7b9d2fe087/adapter-20261213T013056Z.log",
-      "runtime_release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
-      "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
-      "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
-      "frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
-      "backend_identity_sha256": "3246ca54ebe090961baeb2cf24b699ea83d100526be44acf40a581f66e81ad93",
-      "backend_package_tree_sha256": "2d8853ca35d51fb3fe954105a3498b7ffe16100e04c4c6cb714a56940b7d2857",
-      "frontend_package_tree_sha256": "82aa45bc08b99b86c3a03e56b0d9251b9894f2f9a671c1dc80c9bfa92c7be2e4",
-      "build_meta_sha256": "e5ca0f36437a57aa2a37198bf005bbff2bb220b1f31501e490e2101c131bb29e",
-      "proof": "Actual native shared adapter exited0 after fresh inactive guard, exact M and clean tracked checks. Complete isolated Backend health and Frontend artifact/runtime package proofs match reviewed R/A/artifact. Final guard remained inactive. Generated cache bytes preserved outside source; PYTHONDONTWRITEBYTECODE=1 and python -B used."
-    },
-    "owned_release_lease": {
-      "active": false,
-      "actor": "OPERATIONAL-SUPPLIER-RECOVERY-20261213/root",
-      "prepared_at": "2026-12-13T01:34:08.523403+00:00",
-      "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
-      "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
-      "release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
-      "prepare_exit": 0,
-      "prepare_report": ".git/supplier-evidence-4e7b9d2fe087/prepare-20261213T013406Z.json",
-      "prepare_report_sha256": "b4db73411b2aceb0c28fe52d224f47c0fd8d14a2a5d8097e931e5cc41da02069",
-      "prepublish_run": true,
-      "publish_clicked": true,
-      "prepublish_reports": [
-        {
-          "native_report": ".git/supplier-evidence-4e7b9d2fe087/prepublish-20261213T013717Z.json",
-          "sha256": "93dc426ba4d38a6f8d91bbd00217f9df9d762ebadaa50035da53df4592957237",
-          "exit": 0
-        },
-        {
-          "native_report": ".git/supplier-evidence-4e7b9d2fe087/prepublish-20261213T013814Z.json",
-          "sha256": "93dc426ba4d38a6f8d91bbd00217f9df9d762ebadaa50035da53df4592957237",
-          "exit": 0,
-          "final_gate": true
-        }
-      ]
-    },
-    "runtime_verified": true,
-    "native_publication": {
-      "project": "salla-analytics",
-      "domain": "https://mezansalla.com",
-      "single_final_publish_click": true,
-      "final_control": "Publish changes",
-      "native_started_text": "Deployment Started Dec 13,04:38AM",
-      "prior_completed_text": "Deployment finished Dec13,02:44AM",
-      "prior_publish": "100th,0b47aa8",
-      "native_success_observed": true,
-      "official_verification_run": true,
-      "sequence": "Prepublish exited0/exact M/A/R before opening Republish. Dialog confirmed same domain and Free republishes. Fresh prepublish again exited0/exact identity immediately before one final Publish changes click. Native UI changed to Publishing... and newer Deployment Started. No repeated publish or financial action.",
-      "native_completion_observed": true,
-      "native_completion_text": "Green Deployment finished Dec13,04:50AM",
-      "native_publish_version": "c065a46 (UI displays100th; previous0b47aa8 now99th; do not use numbering as proof)",
-      "official_verification_complete": true,
-      "verification_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
-      "verification_start_proof": "Historical start proof superseded by successful original full verification and closed matching lease.",
-      "official_verification": {
-        "verified": true,
-        "process_exit": 0,
-        "checks": 3,
-        "source_git_sha": "d714a8633564e269342639beab216c664edd860a",
-        "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229",
-        "release_id": "rg5-8c90ce742ff51326432fa2aee83466bdd3aedd2079b4deacfbd0abdc1135af37",
-        "frontend_artifact_tree_sha256": "a446c5ec38e4af92184818d06dac006ed0013c7fb4647c017c1e4ae07c1a03cc",
-        "original_guard": true,
-        "matching_lease_closed": true,
-        "post_verify_active": false,
-        "native_report": ".git/supplier-evidence-4e7b9d2fe087/verify-20261213T022204Z.json",
-        "report_sha256": "7abc1b2ccd0bee88e2efc417f885e63349f91ccadea7871eed2236a11814f051",
-        "frontend_requests_per_round": 776,
-        "evidence": "Original stored report re-read from recovered native Cloud workspace. Asserted verified:true/checks3, exact A/M/R/artifact; report SHA256 and full776frontend-request list length extracted. Fresh native guard still active:false, source HEAD exact M and tracked files clean. No repeat verification/publication.",
-        "boot_started_at_observations": [
-          "2026-12-13T01:50:52.544641+00:00",
-          "2026-12-13T01:49:35.031002+00:00"
-        ]
-      }
     }
   }
 }

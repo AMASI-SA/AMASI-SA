@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Supplier recovery and normal-reconciliation acceptance are complete: never replay correction or deployments. Parent unsupported-source work needs original uploaded bytes and exact owner-native transaction links, currently absent from available native download/read surfaces; development Cloud database owner assertion previously failed and must not be bypassed. Review a minimal owner-bound original-source reader before any new Emkan parser or financial posting. Preserve bank-match/refund/original-date gaps as evidence cases.",
+  "next": "Follow attached Draft PR2395 at exact A a8921d433972570d24e5b508a9b807cc043257cf. Require all exact CI and validated governed candidate before intent-only B. No shared /app change/rehearsal before fresh native inactive lease; normal authorized browser merge and full v5 publication/verification gates still apply. Then inspect actual private original unsupported files and provider UUID/order links. Completed supplier correction/recovery must not be repeated. Preserve all other original-source holds.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -388,7 +388,7 @@
     },
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json"
   },
-  "last_checkpoint_utc": "2026-12-13T18:56:53.054604+00:00",
+  "last_checkpoint_utc": "2026-12-13T19:14:23.994678+00:00",
   "active_currency_release_checkpoint": {
     "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -580,5 +580,19 @@
       "customer_financial_card_preserved_after_normal_reconciliation": true,
       "completion_confirmed": true
     }
+  },
+  "original_statement_followup": {
+    "task": "OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213",
+    "branch": "codex/operational-statement-original-read-20261213",
+    "source_a": "a8921d433972570d24e5b508a9b807cc043257cf",
+    "base": "53cad0edcb00a20dcc7254c227045f3dd4171d6c",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2395",
+    "draft": true,
+    "state": "REVIEWED_SOURCE_EXACT_A_CI_PENDING",
+    "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
+    "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
+    "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
+    "production_changed": false,
+    "lease_created": false
   }
 }
