@@ -41,7 +41,7 @@ FINANCIAL_SOURCE_FIELDS = (
     "status", "currency", "payment", "payment_methods", "payment_actions",
     "is_pending_payment", "payment_status", "payment_collection_status",
     "payment_method", "paid_at", "paid_amount", "remaining_amount",
-    "has_remaining_amount", "total_amount", *REVERSAL_FIELDS,
+    "has_remaining_amount", "total_amount", "refund_amount", *REVERSAL_FIELDS,
 )
 
 

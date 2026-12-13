@@ -173,3 +173,53 @@ The 31 previously failing cases and one unrelated-order control pass in
 the local 636-case focused suite, alongside nine real provider/bank tests.
 The draft PR records the exact revision. No writer or runtime changed.
 Next verify cumulative paid-page evidence independently of transactions.
+
+## Independent cumulative order-detail comparison
+
+The separate owner-only read_one_paid_page in operational_monitor_paid_page_probe
+defaults off (MEZAN_MONITOR_PAID_ORDER_DETAIL_READ_ENABLED). There is no caller
+in HTTP, scheduling, refresh, repair or posting. It is never called as a
+fallback from the paused transaction probe. Only two authenticated GETs of a
+single order detail are allowed. The normal transport can rotate OAuth tokens.
+The probe rereads the scoped local order, merchant binding, authorization and
+financial revision. It rejects changes to the evidence including refund_amount.
+Optional audit_generation requires the owner-scoped stored source audit to
+pass its existing integrity checks and contain the precise absent-order finding
+before and after the comparison. That earlier observation identifies which
+order to inspect. It does not establish current absence or payment.
+
+The order-detail classifier uses the same provider and paid/due logic as
+Order Details. It covers a full SAR balance from one online provider. A
+missing local order, a conflicting local version, and an unverified
+recording have separate review reasons. The comparison never fabricates a
+capture, payment date or provider fee. It cannot emit not_posted, certify
+a merchant count or close an existing capture finding. There are no new
+monitor database writes, permissions or browser fields.
+
+For a positive match the stored version must agree with the detail and pass
+the existing fully_paid_order_page_payment reader. The checked snapshot must
+cover that version. The receipt reader reuses the canonical registry and
+verified_original_obligation, checks individual immutable receipt identities
+and business dates, sums the receipts and reconciles the confirmed provider
+claim. The first retained page can predate later receipts. Only reconciled
+facts are excluded from the alternative-path scan. An allocation, orphan,
+refund, competing claim, mixed tender or legacy reference needs separate
+review. Lazily created optional return, exchange and collection arrays are
+interpreted as in the store on the checked snapshot. Explicit nulls and bad
+rows remain ambiguous. The stricter original capture gate is unchanged.
+
+On the task branch of draft #2399, local focused pytest passed 708 tests,
+real provider and bank parity passed 56, and 23 tests passed in a disposable
+MongoDB 7.0.14 replica. Nine use real Mezan source discovery, saved audit,
+operational refresh and receipt reads with a synthetic Salla transport.
+Cases include a newly synchronized order, a subsequent payment increase,
+foreign copies, corrupt audits and a concurrent ledger change. The stable
+database contents before and after the monitor call were identical.
+All commands exited 0. The PR carries exact SHAs and remote checks.
+
+This is one-order principal evidence only. No activation, production reads,
+report changes, release intent, writer changes or deployment. Complete
+enumeration, mixed-provider and settlement allocations, and independent
+posting eligibility remain open. Per-category source coverage remains 12/25
+partial. Next check exact allocation links against confirmed receipts before
+broadening what can be matched. Do not assume a cleared balance is unpaid.

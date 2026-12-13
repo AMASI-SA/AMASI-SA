@@ -24,12 +24,14 @@ def _linked_effect(key, parent):
     return _linked_claim(key, parent) or _linked_claim(key, "credit:" + parent)
 
 
-def _fact_overlap(facts, oid, number, reference):
+def _fact_overlap(facts, oid, number, reference, page_keys):
     """Inspect the same page, split tender and statement identities as the ledger."""
     budget = MAX_NESTED_ROWS
     for key, row in facts.items():
         if not isinstance(key, str):
             return UNVERIFIED
+        if page_keys is not None and key in page_keys:
+            continue  # Already reconciled by the cumulative paid-page reader.
         if not key.startswith(("capture:", "refund:", "provider_order_balance:",
                                "provider_payment_registry:", "provider_payment:",
                                "provider_split:", "provider_statement_payment:")):
@@ -48,6 +50,12 @@ def _fact_overlap(facts, oid, number, reference):
                 if (key != "provider_payment_registry:" + str(row["order_id"])
                         or not isinstance(links, dict) or len(links) > 5):
                     return UNVERIFIED
+                if page_keys is not None:
+                    linked = row.get("entries")
+                    if (not isinstance(linked, list) or len(linked) > min(1024, budget)
+                            or any(not isinstance(k, str) or k in page_keys for k in linked)):
+                        return UNVERIFIED
+                    budget -= len(linked)
                 identities = links.values()
             else:
                 if row.get("id") != key:
@@ -72,10 +80,12 @@ def _fact_overlap(facts, oid, number, reference):
                 return UNVERIFIED
             rows, field = evidence.get("tenders"), "reference"
         else:
-            if key != "capture:" + reference and (
+            if page_keys is not None and reference and key == "capture:" + reference:
+                return REUSED
+            if (page_keys is not None or key != "capture:" + reference) and (
                     _same_order(row, oid, number) or key == "provider_order_balance:" + oid):
                 return ALTERNATE
-            if key.startswith("provider_order_balance:") and row.get("transaction_reference") == reference:
+            if reference and key.startswith("provider_order_balance:") and row.get("transaction_reference") == reference:
                 return REUSED
             if not row.get("order_id"):
                 return UNVERIFIED
@@ -87,7 +97,7 @@ def _fact_overlap(facts, oid, number, reference):
             if not isinstance(item, dict):
                 return UNVERIFIED
             value = item.get(field)
-            if value == reference:
+            if reference and value == reference:
                 return REUSED
             # A statement may have no provider reference. A split leg must have one.
             if (field == "reference" or value is not None) and (
@@ -119,6 +129,18 @@ def explicit_order_effect_overlap(
         for x in (order_id, order_number, provider, capture_reference)
     ):
         return True, "explicit_provider_overlap_identity_invalid"
+    return _overlap(state, order_id, order_number, capture_reference, page_keys=None)
+
+
+def paid_page_overlap(state, order_id, order_number, reference, checked_keys):
+    """A page may legitimately have no gateway reference. Never skip a capture."""
+    if not isinstance(checked_keys, set) or (reference is not None and (
+            not isinstance(reference, str) or not 0 < len(reference) <= 180)):
+        return True, UNVERIFIED
+    return _overlap(state, order_id, order_number, reference, page_keys=checked_keys)
+
+
+def _overlap(state, order_id, order_number, capture_reference, *, page_keys):
     engine = state.get("engine")
     facts = engine.get("facts") if isinstance(engine, dict) else None
     obligations = engine.get("obligations") if isinstance(engine, dict) else None
@@ -135,15 +157,17 @@ def explicit_order_effect_overlap(
         movements, collections, returns, exchanges
     ) for row in rows):
         return True, "explicit_provider_alternative_inventory_unverified"
-    reason = _fact_overlap(facts, order_id, order_number, capture_reference)
+    reason = _fact_overlap(facts, order_id, order_number, capture_reference, page_keys)
     if reason:
         return True, reason
 
     parent = "provider:" + order_id
-    for key in obligations:
+    for key, obligation in obligations.items():
         if not isinstance(key, str):
             return True, UNVERIFIED
-        if key != parent and _linked_effect(key, parent):
+        if key != parent and (_linked_effect(key, parent) or (
+                key.startswith(("provider:", "credit:provider:", "cod:"))
+                and _same_order(obligation, order_id, order_number))):
             return True, ALTERNATE
 
     if ("cod_collection:" + order_id in facts
@@ -157,7 +181,7 @@ def explicit_order_effect_overlap(
     # treat only approved entries as a second source of truth.
     for row in collections:
         if (_same_order(row, order_id, order_number)
-                or row.get("reference") == capture_reference):
+                or capture_reference and row.get("reference") == capture_reference):
             if row.get("status") == "confirmed" and _same_order(row, order_id, order_number):
                 return True, ALTERNATE
             return True, "customer_collection_pending_or_existing"
@@ -168,8 +192,8 @@ def explicit_order_effect_overlap(
                 or row.get("party_type") in ("bank", "cash") and (
                     _same_order(row, order_id, order_number)
                     or str(row.get("original_order_number")) == order_number
-                    or row.get("reference") == capture_reference
-                    or row.get("transaction_reference") == capture_reference)):
+                    or capture_reference and row.get("reference") == capture_reference
+                    or capture_reference and row.get("transaction_reference") == capture_reference)):
             return True, "bank_or_cash_order_receipt_overlap"
         allocations = row.get("allocations", [])
         if not isinstance(allocations, list) or len(allocations) > budget:
