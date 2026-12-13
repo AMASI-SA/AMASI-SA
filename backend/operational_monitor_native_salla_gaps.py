@@ -12,13 +12,15 @@ a frozen Salla listing or proof that every eligible financial event was posted.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 import os
 
 FLAG = "MEZAN_MONITOR_NATIVE_SALLA_ORDER_SCAN_ENABLED"
-PAGE_SIZE = 50
-MAX_PAGES_PER_CALL = 2
+# List Orders explicitly recommends per_page=30 and sequential page=1..N.
+# A single invocation stays in the provider's cached pagination window.
+PAGE_SIZE = 30
+MAX_PAGES_PER_CALL = 6
 MAX_SOURCE_ROWS = PAGE_SIZE * MAX_PAGES_PER_CALL
 MAX_LOCAL_ROWS = 2 * MAX_SOURCE_ROWS + 1
 CANONICAL = "raw_by_source.salla_direct"
@@ -95,6 +97,9 @@ def validated_list_page(payload, *, page, expected_total=None, expected_pages=No
         or (expected_pages is not None and pages != expected_pages)
         or page > pages or (page < pages and not rows)):
         raise ValueError("native Salla pagination changed")
+    if (pagination.get("perPage") is not None and pagination["perPage"] != PAGE_SIZE
+            or pagination.get("count") is not None and pagination["count"] != len(rows)):
+        raise ValueError("native Salla pagination page-size inconsistent")
     required_pages = max(1, (total + PAGE_SIZE - 1) // PAGE_SIZE)
     required_rows = max(0, min(PAGE_SIZE, total - PAGE_SIZE * (page - 1)))
     if pages != required_pages or len(rows) != required_rows:
@@ -185,33 +190,38 @@ def classify_native_salla_gaps(source_orders, local_orders, *, owner_id, started
 
 
 async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
-                                     read_page, start_page=1,
-                                     expected_total=None, expected_pages=None,
-                                     opening_at=None):
-    """Read at most two authentic pages and one owner-scoped local lookup.
+                                     read_page, from_date, to_date, opening_at):
+    """Read one bounded Salla date window, starting at page ONE in this call.
 
-    read_page is a trusted owner-authenticated function taking
-    (owner_id, page, per_page). It MUST perform only a Salla GET. No worker
-    or web route invokes this when the separate opt-in is off.
+    The provider's List Orders route requires sequential pages, with 30 rows
+    per page and a 15-minute cached-pagination window. We never jump to a
+    previously unseen page from a later invocation. A window exceeding six
+    pages remains PARTIAL and must be split into smaller source date windows,
+    not silently certified or resumed at an unsafe page number.
+    read_page is an injected trusted owner-authenticated Salla GET.
     """
     if (os.environ.get(FLAG) != "1"
             or not isinstance(owner_id, str) or not owner_id.strip()
             or bound_owner_id != owner_id):
         return {"enabled": False, "source_reads_performed": False,
                 "financial_posting_performed": False, "categories": []}
-    if (type(start_page) is not int or start_page < 1
-            or (expected_total is None) != (expected_pages is None)
-            or expected_total is not None and (
-                type(expected_total) is not int or expected_total < 0
-                or type(expected_pages) is not int or expected_pages < 1
-                or start_page > expected_pages)):
-        raise ValueError("native Salla cursor invalid")
     if opening_at is None or _time(opening_at) is None:
         raise ValueError("native Salla verified opening required")
+    if (not isinstance(from_date, str) or not isinstance(to_date, str)
+            or len(from_date) != 10 or len(to_date) != 10):
+        raise ValueError("native Salla monitor explicit date window required")
+    try:
+        lower, upper = date.fromisoformat(from_date), date.fromisoformat(to_date)
+    except ValueError as exc:
+        raise ValueError("native Salla monitor date window invalid") from exc
+    opened = _time(opening_at).date()
+    if (lower > upper or (upper - lower).days > 30 or lower < opened):
+        raise ValueError("native Salla date window outside live scope")
     if not callable(read_page):
         raise ValueError("native Salla owner reader unavailable")
-    all_rows, seen_ids, seen_numbers, total, pages, next_page = [], set(), set(), expected_total, expected_pages, None
-    for page in range(start_page, start_page + MAX_PAGES_PER_CALL):
+    all_rows, seen_ids, seen_numbers, total, pages = [], set(), set(), None, None
+    last_page = 0
+    for page in range(1, MAX_PAGES_PER_CALL + 1):
         response = await read_page(owner_id, page, PAGE_SIZE)
         rows, meta = validated_list_page(
             response, page=page, expected_total=total, expected_pages=pages)
@@ -222,11 +232,11 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
                 raise ValueError("native Salla order repeated across pages")
             seen_ids.add(source["order_id"]); seen_numbers.add(source["order_number"])
         all_rows.extend(rows)
+        last_page = page
         if page == pages:
-            next_page = None
             break
-        next_page = page + 1
-    if len(all_rows) > MAX_SOURCE_ROWS or not all_rows and next_page is not None:
+    window_complete = pages <= MAX_PAGES_PER_CALL
+    if len(all_rows) > MAX_SOURCE_ROWS or not all_rows and not window_complete:
         raise ValueError("native Salla source batch invalid")
 
     ids = {str(row["id"]) for row in all_rows}
@@ -243,15 +253,17 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
             raise ValueError("local order identity lookup incomplete")
     result = classify_native_salla_gaps(all_rows, local, owner_id=owner_id,
                                         started_at=opening_at)
-    return {**result, "enabled": True, "page_start": start_page,
-            "page_last": start_page + min(MAX_PAGES_PER_CALL, pages-start_page+1)-1,
-            "next_page": next_page,
+    return {**result, "enabled": True, "page_start": 1,
+            "page_last": last_page, "next_page": None,
+            "window_from_date": from_date, "window_to_date": to_date,
+            "window_list_pages_complete": window_complete,
+            "window_requires_narrower_range": not window_complete,
             "list_total_observed": total, "source_full_inventory_verified": False}
 
 
 async def collect_authenticated_native_salla_order_gaps(
         db, *, owner_id, bound_owner_id, authorize_owner, opening_at,
-        start_page=1, expected_total=None, expected_pages=None):
+        from_date, to_date):
     """Private, explicit opt-in owner-worker adapter to the EXISTING Salla GET.
 
     No HTTP route or background scheduler imports this adapter. Salla's token
@@ -296,13 +308,13 @@ async def collect_authenticated_native_salla_order_gaps(
             raise ValueError("native Salla monitor owner changed")
         return await call_salla(
             db, owner, "GET", "/orders",
-            params={"page": page, "per_page": per_page},
+            params={"page": page, "per_page": per_page,
+                    "from_date": from_date, "to_date": to_date},
         )
 
     value = await compare_native_order_batch(
         db, owner_id, bound_owner_id, read_page=read_page,
-        start_page=start_page, expected_total=expected_total,
-        expected_pages=expected_pages, opening_at=opening_at,
+        from_date=from_date, to_date=to_date, opening_at=opening_at,
     )
     if await authorize_owner() != owner_id:
         raise ValueError("native Salla monitor owner changed after source read")
