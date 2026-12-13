@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T18:11:07.762372+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:15:53.200955+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
@@ -313,8 +313,13 @@
       "source_git_sha": "365234c24832d6ad632a48a7e7e8bd084eab97ff",
       "release_id": "rg5-ae6f289e40f33ca6359d952831e08c58a410da73e7c93b92a83e3d46b1c29d9e",
       "pr": 2392,
-      "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay."
-    }
+      "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay.",
+      "runtime_observed": true,
+      "boot_started_at": "2026-12-13T18:12:47.685797+00:00",
+      "prepared_at": "2026-12-13T18:01:08.265922+00:00",
+      "completion_unverified": true
+    },
+    "native_recovery_preview": "Fresh native owner comparison still identifies only the original saved-denomination discrepancy. Exact source-bound repair preview is eligible; approved invoice/unit link, absent supplier opening and unchanged unallocated SAR payments displayed. No paid/unpaid claim or correction submitted. Exact values/identities remain in owner-local evidence."
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",

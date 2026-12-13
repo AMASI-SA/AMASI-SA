@@ -215,7 +215,7 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T18:11:07.762372+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:15:53.200955+00:00",
   "active_currency_release_checkpoint": {
     "state": "SOURCE_RELEASE_ORIGINAL_THREE_PROBE_VERIFIED_FOREIGN_RELEASE_ACTIVE_RECOVERY_PENDING",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -357,7 +357,12 @@
       "source_git_sha": "365234c24832d6ad632a48a7e7e8bd084eab97ff",
       "release_id": "rg5-ae6f289e40f33ca6359d952831e08c58a410da73e7c93b92a83e3d46b1c29d9e",
       "pr": 2392,
-      "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay."
-    }
+      "scope": "Bounded authenticated ERP online-observation diagnostic header. Fresh Git comparison confirms existing supplier correction/API/UI paths unchanged. Preserve this foreign lease and workspace; no abort/status mutation/deploy/replay.",
+      "runtime_observed": true,
+      "boot_started_at": "2026-12-13T18:12:47.685797+00:00",
+      "prepared_at": "2026-12-13T18:01:08.265922+00:00",
+      "completion_unverified": true
+    },
+    "native_recovery_preview": "Fresh native owner comparison still identifies only the original saved-denomination discrepancy. Exact source-bound repair preview is eligible; approved invoice/unit link, absent supplier opening and unchanged unallocated SAR payments displayed. No paid/unpaid claim or correction submitted. Exact values/identities remain in owner-local evidence."
   }
 }
