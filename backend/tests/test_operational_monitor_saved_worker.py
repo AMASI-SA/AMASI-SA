@@ -192,3 +192,12 @@ def test_provider_statement_review_joins_ninth_partial_source_without_bank_write
     assert result["categories"][0]["status"] == "published_partial"
     assert result["categories"][0]["certified_count"] is None
     assert result["financial_posting_performed"] is False
+
+
+def test_item_returns_and_return_shipping_preserve_distinct_review_only_categories(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    result,calls,_=asyncio.run(run(monkeypatch,categories=("returns","return_shipping")))
+    assert calls==["returns","return_shipping"]
+    assert [r["category"] for r in result["categories"]]==["returns","return_shipping"]
+    assert all(row["certified_count"] is None for row in result["categories"])
+    assert result["financial_posting_performed"] is False
