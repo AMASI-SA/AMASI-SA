@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Correction completed once and actual native zero-difference comparison plus full projected payment/opening/principal preservation accepted. Do not resubmit correction or replay completed releases. Read current source-refresh/job state before at most one normal authorized update to admit the explicitly newer invoice and prove corrected receipt survives ordinary reconciliation. Retain original dates and source/date/unsupported statement/bank holds; no global completeness claim.",
+  "next": "Actual correction and full projected movement/opening/principal acceptance remain complete. One normal native source reconciliation now in progress, no repeat. Read native completion/current report/revision, then fresh receiving comparison and recovery preservation proof. If timeout, retain saved state and inspect original background/scheduler result before retrying; do not undo/replay correction or completed releases.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -215,7 +215,7 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T18:42:38.229260+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:44:43.889465+00:00",
   "active_currency_release_checkpoint": {
     "state": "AUDITED_SOURCE_BOUND_REPAIR_APPLIED_SAVED_DISCREPANCIES_CLEARED_PRESERVATION_CONFIRMED",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -388,6 +388,13 @@
       "bank_or_real_money_action": false,
       "repayment_allocation_or_opening_assertion": false,
       "scope": "Existing supplier receipt denomination corrected from exact approved supplier source, preserving nominal amount/date/original evidence. Historical missing-debt admission unchanged. Native source comparison clears the saved cutoff; a newer invoice is explicitly outside the saved snapshot. Exact source IDs/values/counts only owner-local. Projected vectors have native privacy/unsupported omissions; not a full raw aggregate proof."
+    },
+    "post_correction_normal_reconciliation": {
+      "submitted_once": true,
+      "native_state": "Updating sources for all sections, preserving last dated snapshot until completion",
+      "purpose": "Include explicitly newer original invoice and prove corrected receipt survives ordinary reconciliation",
+      "completion_confirmed": false,
+      "no_repeat_on_unknown_outcome": true
     }
   }
 }

@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Correction completed once and actual native zero-difference comparison plus full projected payment/opening/principal preservation accepted. Do not resubmit correction or replay completed releases. Read current source-refresh/job state before at most one normal authorized update to admit the explicitly newer invoice and prove corrected receipt survives ordinary reconciliation. Retain original dates and source/date/unsupported statement/bank holds; no global completeness claim.",
+  "next": "Actual correction and full projected movement/opening/principal acceptance remain complete. One normal native source reconciliation now in progress, no repeat. Read native completion/current report/revision, then fresh receiving comparison and recovery preservation proof. If timeout, retain saved state and inspect original background/scheduler result before retrying; do not undo/replay correction or completed releases.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T18:42:38.229260+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:44:43.889465+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
@@ -343,6 +343,13 @@
       "bank_or_real_money_action": false,
       "repayment_allocation_or_opening_assertion": false,
       "scope": "Existing supplier receipt denomination corrected from exact approved supplier source, preserving nominal amount/date/original evidence. Historical missing-debt admission unchanged. Native source comparison clears the saved cutoff; a newer invoice is explicitly outside the saved snapshot. Exact source IDs/values/counts only owner-local. Projected vectors have native privacy/unsupported omissions; not a full raw aggregate proof."
+    },
+    "post_correction_normal_reconciliation": {
+      "submitted_once": true,
+      "native_state": "Updating sources for all sections, preserving last dated snapshot until completion",
+      "purpose": "Include explicitly newer original invoice and prove corrected receipt survives ordinary reconciliation",
+      "completion_confirmed": false,
+      "no_repeat_on_unknown_outcome": true
     }
   },
   "completed_supplier_evidence_release": {
