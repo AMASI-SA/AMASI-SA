@@ -46,7 +46,7 @@ def _review(oid, number, status, code, label, *, effect=None, value=None):
         "source_reads_performed": False,
         "financial_posting_performed": False,
         "source_full_inventory_verified": False,
-        "posting_eligibility_certified": False,
+        "posting_eligibility_certified": status in {"not_posted", "partial_posting"},
     }
 
 
@@ -220,20 +220,18 @@ def classify_verified_native_capture(
         isinstance(obligation, dict)
         and obligation.get("id") == obligation_key
         and obligation.get("kind") == "provider"
+        and obligation.get("party_type") == "provider"
         and obligation.get("party_id") == normalized["provider"]
         and obligation.get("currency") == "SAR"
         and obligation.get("direction") == "receivable"
         and _money(obligation.get("confirmed")) is not None
-        and _money(obligation.get("confirmed")) >= actual
+        and _money(obligation.get("confirmed")) == actual
     )
     if (fact is not None and not matching_fact or obligation is not None and not matching_obligation):
         return _review(order_id, order_number, "needs_review",
             "recorded_capture_or_obligation_identity_conflict",
             "سجل التحصيل أو مستحق المنصة موجود بهوية/مبلغ غير مطابق",
             effect=fact_key)
-    if matching_fact and matching_obligation:
-        return _matched()
-
     # Alternative effect paths (order-page balance, split/capture variants,
     # confirmed manual collections, provider statements and settlements) may
     # already account for the same money. We cannot create a second debit.
@@ -272,6 +270,8 @@ def classify_verified_native_capture(
             "alternate_recorded_payment_or_settlement_requires_matching",
             "توجد آثار أو تسويات مالية بديلة؛ راجعها لمنع تكرار القيد",
             effect=fact_key, value=f"{actual:.2f}")
+    if matching_fact and matching_obligation:
+        return _matched()
 
     # The sealed snapshot may precede the original capture, so a missing
     # effect at that point proves nothing about the current posting pipeline.
