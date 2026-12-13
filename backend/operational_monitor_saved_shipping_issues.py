@@ -53,7 +53,9 @@ def prepared_saved_shipping_issues(snapshot, *, owner_id):
             # Anonymous source faults are not a proven missing courier entry.
             # A complete source collector must later resolve its identity.
             continue
-        identity = ("shipping_issue:" + source + ":" + code)[:180]
+        identity = "shipping_issue:" + source + ":" + code
+        if len(identity) > 180:
+            raise ValueError("saved shipping monitor identity too long")
         if identity in seen:
             continue
         seen.add(identity)
