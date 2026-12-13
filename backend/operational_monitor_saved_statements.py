@@ -88,7 +88,7 @@ def prepared_saved_statement_reviews(snapshot, documents, *, owner_id):
                 "reason_label": "ملخص مطابقة الكشف غير متسق مع عدد العمليات",
             })
             continue
-        unresolved = sum(counts[k] for k in ("missing", "different", "blocked"))
+        unresolved = sum(counts.get(k, 0) for k in ("missing", "different", "blocked"))
         if unresolved > 0:
             findings.append({
                 **base, "status": "needs_review",
