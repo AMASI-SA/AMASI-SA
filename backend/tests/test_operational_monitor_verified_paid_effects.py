@@ -761,3 +761,47 @@ def test_suffixed_provider_report_is_not_an_empty_order_inventory():
     data = saved()
     data["engine"]["provider_reports"]["provider:" + OID + ":tamara"] = {"gross": "300.00"}
     assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("key, row", [
+    ("provider_payment_registry:123", {"order_id": OID, "order_number": NUMBER, "entries": ["provider_payment:A"]}),
+    ("provider_payment_registry:123", {"order_id": "456", "order_number": "457"}),
+    ("provider_payment_registry:456", {"order_id": "456", "order_number": NUMBER}),
+    ("provider_payment:A", {"order_id": OID, "order_number": NUMBER, "amount": "300.00"}),
+    ("provider_payment:A", {"order_id": "456", "order_number": NUMBER}),
+    ("provider_payment:A", {"order_id": "456", "order_number": "457", "legacy_obligation_id": "provider:123"}),
+    ("provider_payment:A", None),
+    ("provider_payment_registry:123", {}),
+])
+@pytest.mark.parametrize("committed", ["neither", "claim_only", "both"])
+def test_immutable_order_page_receipts_cannot_be_ignored_when_summary_is_absent(key, row, committed):
+    state = saved()
+    state["engine"]["facts"][key] = row
+    if committed in ("both", "claim_only"):
+        state["engine"]["obligations"]["provider:" + OID] = obligation()
+    if committed == "both":
+        state["engine"]["facts"]["capture:" + REF] = fact()
+    result = classify(state=state)
+    assert one(result)["status"] == "needs_review"
+    assert not result["posting_eligibility_certified"]
+
+
+def test_unrelated_order_payment_registry_does_not_mask_a_confirmed_native_gap():
+    state = saved()
+    state["engine"]["facts"].update({
+        "provider_payment_registry:456": {"order_id": "456", "order_number": "789",
+            "entries": ["provider_payment:B"], "obligation_ids": {"tamara": "provider:456"}},
+        "provider_payment:B": {"order_id": "456", "order_number": "789", "id": "provider_payment:B"},
+    })
+    assert one(classify(state=state))["status"] == "not_posted"
+
+
+@pytest.mark.parametrize("metadata", [
+    {"recognition_basis": "order_page_payment_events_v1"}, {"recognition_basis": "order_page_paid_v1"},
+    {"payment_entry_ids": ["provider_payment:A"]}, {"incomplete": True}, {"superseded": True},
+    {"order_number": "123999"}, {"order_id": "123999"},
+])
+def test_alternate_or_inconsistent_claim_without_its_original_fact_is_ambiguous(metadata):
+    state = saved()
+    state["engine"]["obligations"]["provider:" + OID] = obligation(**metadata)
+    assert one(classify(state=state))["status"] == "needs_review"

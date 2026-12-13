@@ -31,10 +31,34 @@ def _fact_overlap(facts, oid, number, reference):
         if not isinstance(key, str):
             return UNVERIFIED
         if not key.startswith(("capture:", "refund:", "provider_order_balance:",
+                               "provider_payment_registry:", "provider_payment:",
                                "provider_split:", "provider_statement_payment:")):
             continue
         if not isinstance(row, dict):
             return UNVERIFIED
+        # Current paid pages create immutable receipts and a registry. The
+        # retained first-page summary can be absent even when money exists.
+        if key.startswith(("provider_payment_registry:", "provider_payment:")):
+            if key == "provider_payment_registry:" + oid or _same_order(row, oid, number):
+                return ALTERNATE
+            if not row.get("order_id") or not row.get("order_number"):
+                return UNVERIFIED
+            if key.startswith("provider_payment_registry:"):
+                links = row.get("obligation_ids")
+                if (key != "provider_payment_registry:" + str(row["order_id"])
+                        or not isinstance(links, dict) or len(links) > 5):
+                    return UNVERIFIED
+                identities = links.values()
+            else:
+                if row.get("id") != key:
+                    return UNVERIFIED
+                identities = [row[k] for k in ("ledger_id", "legacy_obligation_id") if k in row]
+            for identity in identities:
+                if not isinstance(identity, str) or not identity:
+                    return UNVERIFIED
+                if _linked_effect(identity, "provider:" + oid):
+                    return ALTERNATE
+            continue
         if key.startswith("provider_statement_payment:"):
             if (_linked_claim(key, "provider_statement_payment:" + oid)
                     or _same_order(row, oid, number)):

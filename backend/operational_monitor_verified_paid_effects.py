@@ -316,6 +316,11 @@ def classify_verified_native_capture(
     matching_obligation = (
         isinstance(obligation, dict)
         and obligation.get("id") == obligation_key
+        and str(obligation.get("order_id", order_id)) == order_id
+        and str(obligation.get("order_number", order_number)) == order_number
+        and not any(obligation.get(k) for k in ("superseded", "incomplete", "derived_credit"))
+        and "payment_entry_ids" not in obligation
+        and not str(obligation.get("recognition_basis", "")).startswith("order_page_")
         and obligation.get("kind") == "provider"
         and obligation.get("party_type") == "provider"
         and obligation.get("party_id") == normalized["provider"]

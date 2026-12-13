@@ -160,3 +160,16 @@ case across unresolved generations and checks the case before removing an
 open item. The isolated Mongo acceptance test follows an equal-value
 replacement through a review generation and then a matching observation of
 the original transaction. A partial projection never reports a certified zero.
+
+## Immutable receipt overlap checkpoint on #2399
+
+The current balance engine records individual provider_payment facts and
+a provider_payment_registry for the order. The retained first-page total
+alone is insufficient to exclude previous collections. A native capture
+match now checks the registry, receipt identities, legacy claim links and
+claim provenance even when that summary was lost. Incomplete, superseded,
+wrong-order or page-backed claims cannot certify the native capture.
+The 31 previously failing cases and one unrelated-order control pass in
+the local 636-case focused suite, alongside nine real provider/bank tests.
+The draft PR records the exact revision. No writer or runtime changed.
+Next verify cumulative paid-page evidence independently of transactions.
