@@ -90,3 +90,24 @@ def test_unknown_customer_fields_are_excluded_before_staging_and_digest():
     safe=candidate()
     other=candidate_proof("owner",safe,observed_at="2026-12-13T00:00:00Z")[0]
     assert proof["source_digest"]==other["source_digest"]
+
+
+def test_supplier_receiving_candidates_remain_partial_not_a_global_zero():
+    findings=[{
+        "reference":"SI-20261213", "source_id":"receipt:SI-1:item-1:product",
+        "source_type":"approved_supplier_receiving_invoice",
+        "status":"not_posted", "reason_code":"supplier_receipt_component_missing",
+        "reason_label":"مكون استلام معتمد لم يسجل","amount":"70.00","currency":"SAR",
+    }]
+    supplier={
+        "category":"suppliers", "coverage":"partial", "count":None,
+        "observed_count":1, "findings":findings,
+        "source_reads_performed":True, "financial_posting_performed":False,
+        "provenance":"verified_saved_receiving_comparison_not_live_source_completeness",
+    }
+    proof,rows=candidate_proof(
+        "owner",supplier,observed_at="2026-12-13T01:30:00+03:00")
+    assert proof["category"]=="suppliers"
+    assert proof["source_complete"] is False
+    assert proof["effects_complete"] is False
+    assert rows[0]["source_id"]=="receipt:SI-1:item-1:product"
