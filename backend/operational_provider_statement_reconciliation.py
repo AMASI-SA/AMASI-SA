@@ -1432,6 +1432,79 @@ def _save_statement_average(state, document, actor, stamp):
     return statement_average_summary(profile)
 
 
+def _emkan_original_successor(owner, actor, proof, prior_link, predecessor, document, records):
+    """One exact original may succeed its unaccepted reference-less pilot view."""
+    from operational_emkan_statement import SCHEMA as EMKAN_SCHEMA, emkan_sale_terms
+    if (actor != owner or proof.get('provider') != 'emkan'
+            or any(prior_link.get(key) != proof.get(key) for key in ('file_id', 'provider', 'file_hash'))):
+        raise ValueError('saved_source_changed')
+    old, new = predecessor['statement'], document['statement']
+    if (old.get('provider') != 'emkan' or new.get('provider') != 'emkan'
+            or old.get('file_hash') != proof['file_hash'] or new.get('file_hash') != proof['file_hash']
+            or old.get('schema_version') != 'operational_statement_v1'
+            or new.get('schema_version') != 'operational_statement_v1'):
+        raise ValueError('saved_source_changed')
+    old_fingerprints = set()
+    for row in checked_rows(old['rows']):
+        if (row.get('event_type') != 'unsupported' or row.get('emkan_source') is not None
+                or 'statement_event_unsupported' not in row.get('blockers', [])):
+            raise ValueError('saved_source_already_interpreted')
+        old_fingerprints.add(row['row_fingerprint'])
+    events, decisions = records.get('events', {}), records.get('decisions', {})
+    if not isinstance(events, dict) or not isinstance(decisions, dict):
+        raise ValueError('saved_source_history_invalid')
+    for event in checked_rows(events.values()):
+        if not isinstance(event, dict) or (event.get('source') or {}).get('row_fingerprint') in old_fingerprints:
+            raise ValueError('saved_source_already_accepted')
+    for decision in checked_rows(decisions.values()):
+        if not isinstance(decision, dict) or decision.get('statement_id') == predecessor['id']:
+            raise ValueError('saved_source_already_accepted')
+    for row in checked_rows(new['rows']):
+        source = row.get('emkan_source') or {}
+        if (row.get('provider') != 'emkan' or row.get('event_type') != 'sale' or row.get('blockers')
+                or row.get('native_currency') != 'SAR' or source.get('schema_version') != EMKAN_SCHEMA
+                or any(row.get(key) != value for key, value in emkan_sale_terms(source).items())):
+            raise ValueError('saved_source_new_interpretation_invalid')
+    return {**proof, 'previous_statement_id': predecessor['id'],
+            'normalization_schema': EMKAN_SCHEMA, 'normalized_fingerprint': new['fingerprint']}
+
+
+async def _link_saved_original(db, current, saved_source, document, actor, stamp):
+    records = current.setdefault(RECONCILIATION, {})
+    links = records.setdefault('source_links', {})
+    key = digest(saved_source['file_id'])
+    prior_link = links.get(key)
+    proof = {**saved_source, 'statement_id': document['id']}
+    if prior_link is None:
+        links[key] = {**proof, 'linked_by': actor, 'linked_at': stamp}
+        audit(current, actor, 'provider_statement_saved_source_linked', None, proof,
+            'استخدام الأصل المحفوظ لإعادة المطابقة التشغيلية دون إعادة الاستيراد أو الترحيل', 'provider_statement', stamp)
+        return
+    if isinstance(prior_link, dict) and all(prior_link.get(name) == value for name, value in proof.items()):
+        return
+    message = 'تغير أصل الكشف المرتبط بالمطابقة؛ أعد المراجعة'
+    if (not isinstance(prior_link, dict) or not _file_hash(prior_link.get('statement_id'))
+            or actor != current['owner_id'] or proof.get('provider') != 'emkan'
+            or any(prior_link.get(name) != proof.get(name) for name in ('file_id', 'provider', 'file_hash'))):
+        fail('provider_statement_saved_file_changed', message, 409)
+    predecessor = await _document(db, current['owner_id'], prior_link['statement_id'], frozenset({'emkan'}))
+    try:
+        successor = await prepare_in_thread(_emkan_original_successor, current['owner_id'], actor,
+            proof, prior_link, predecessor, document, records)
+    except (ValueError, TypeError, KeyError):
+        fail('provider_statement_saved_file_changed', message, 409)
+    interpretations = records.setdefault('source_interpretations', {})
+    identity = digest([saved_source['file_id'], document['id']])
+    previous = interpretations.get(identity)
+    if previous is not None:
+        if not isinstance(previous, dict) or any(previous.get(name) != value for name, value in successor.items()):
+            fail('provider_statement_saved_file_changed', message, 409)
+        return
+    interpretations[identity] = {**successor, 'linked_by': actor, 'linked_at': stamp}
+    audit(current, actor, 'provider_statement_source_interpreted', None, successor,
+        'إعادة قراءة أصل إمكان المحفوظ مع إبقاء المستند والربط السابقين دون تغيير أصل الطلب', 'provider_statement', stamp)
+
+
 async def upload(db, owner, actor, *, content, filename, request_id, expected_session_scope, expected_started_at, clock=None, saved_source=None, selected_provider=None):
     _, uploadable, _ = await _access(db, owner, actor)
     if expected_session_scope != digest([owner, actor]):
@@ -1510,16 +1583,7 @@ async def upload(db, owner, actor, *, content, filename, request_id, expected_se
         if prior is not None:
             return await _replay_review(db, owner, actor, current, prior)
         if saved_source:
-            key = digest(saved_source['file_id'])
-            links = current.setdefault(RECONCILIATION, {}).setdefault('source_links', {})
-            prior_link = links.get(key)
-            proof = {**saved_source, 'statement_id': document['id']}
-            if prior_link and any(prior_link.get(name) != value for name, value in proof.items()):
-                fail('provider_statement_saved_file_changed', 'تغير أصل الكشف المرتبط بالمطابقة؛ أعد المراجعة', 409)
-            if not prior_link:
-                links[key] = {**proof, 'linked_by': actor, 'linked_at': stamp}
-                audit(current, actor, 'provider_statement_saved_source_linked', None, proof,
-                    'استخدام الأصل المحفوظ لإعادة المطابقة التشغيلية دون إعادة الاستيراد أو الترحيل', 'provider_statement', stamp)
+            await _link_saved_original(db, current, saved_source, document, actor, stamp)
         external = await _external_evidence(db, owner, document, current)
         # This new receipt always commits one aggregate revision. Compute its
         # preview once at that revision; a missing-only upload must not run its
