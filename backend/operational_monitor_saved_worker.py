@@ -1,0 +1,116 @@
+"""Explicit worker-only runner for saved monitoring observations.
+
+NOT attached to FastAPI, payment, Salla sync, finance reads, boot, or a timer.
+Enabled only by a dedicated owner-bound worker's exact environment switch.
+This does not activate the production worker by itself.
+
+Only the monitor snapshot publisher can write, solely to monitor collections.
+Source scanners return partial saved evidence, NEVER certified missing totals.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import os
+
+from operational_monitor_snapshot_publisher import HEADERS, SCHEMA, fingerprint
+
+ENABLED = "MEZAN_MONITOR_SAVED_SCAN_ENABLED"
+CATEGORIES = ("refund_sources", "driver_receipts", "suppliers")
+
+
+def enabled():
+    return os.environ.get(ENABLED, "").strip().lower() == "true"
+
+
+async def _read_category(db, owner_id, category):
+    if category == "refund_sources":
+        from operational_monitor_saved_refund_candidates import collect_saved_refund_candidates
+        return await collect_saved_refund_candidates(db, owner_id)
+    if category == "driver_receipts":
+        from operational_monitor_saved_driver_receipts import collect_saved_driver_receipt_candidates
+        return await collect_saved_driver_receipt_candidates(db, owner_id)
+    if category == "suppliers":
+        from operational_monitor_saved_supplier_receiving import collect_saved_receiving_candidates
+        return await collect_saved_receiving_candidates(db, owner_id)
+    raise ValueError("unknown monitor preview category")
+
+
+def _stamp(value):
+    if value is None:
+        return datetime.now(timezone.utc).isoformat()
+    if not isinstance(value, str):
+        raise ValueError("monitor observation time invalid")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("monitor observation time invalid") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError("monitor observation time must have timezone")
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
+                                  categories=CATEGORIES, observed_at=None):
+    """May run ONLY from a separately authenticated owner-bound worker.
+
+    The explicit bound_owner_id is its server-side identity, not caller input
+    from a request. This function intentionally has no API route or scheduler.
+    """
+    if (not isinstance(owner_id, str) or not owner_id.strip()
+            or owner_id != bound_owner_id):
+        raise ValueError("monitor worker owner binding invalid")
+    if not isinstance(categories, (tuple, list)) or len(categories) > len(CATEGORIES):
+        raise ValueError("monitor category scope invalid")
+    if len(categories) != len(set(categories)) or not set(categories).issubset(CATEGORIES):
+        raise ValueError("monitor category scope invalid")
+    if not enabled():
+        return {"enabled": False, "source_reads_performed": False,
+                "financial_posting_performed": False, "categories": []}
+    stamp = _stamp(observed_at)
+    from operational_monitor_partial_candidate_bridge import publish_partial_candidates
+    results = []
+    # Deliberately one category at a time to bound connection pressure on the
+    # existing financial owner state. This is outside all web request paths.
+    for category in categories:
+        try:
+            candidate = await _read_category(db, owner_id, category)
+            if not isinstance(candidate, dict) or candidate.get("category") != category:
+                raise ValueError("monitor candidate category invalid")
+            identity = fingerprint(["monitor-header", owner_id, category])
+            previous = await db[HEADERS].find_one(
+                {"_id": identity, "owner_id": owner_id,
+                 "schema": SCHEMA, "category": category},
+                {"_id": 0, "generation": 1, "coverage": 1, "scanned_at": 1},
+            )
+            # A weaker saved-source scan must never replace a fully verified
+            # original-source/effect comparison already committed.
+            if previous is not None and previous.get("coverage") == "complete":
+                results.append({"category": category, "status": "verified_generation_preserved"})
+                continue
+            if previous is not None and previous.get("scanned_at"):
+                try:
+                    last = _stamp(previous["scanned_at"])
+                except ValueError as exc:
+                    raise ValueError("monitor saved header time invalid") from exc
+                if last > stamp:
+                    results.append({"category": category, "status": "newer_generation_preserved"})
+                    continue
+            outcome = await publish_partial_candidates(
+                db, owner_id, candidate, observed_at=stamp,
+                expected_generation=previous.get("generation") if previous else None,
+            )
+            results.append({
+                "category": category,
+                "status": "published_partial" if outcome.get("published") else
+                          "unchanged_partial",
+                "coverage": "partial",
+                "certified_count": None,
+            })
+        except Exception:
+            # A failure cannot erase an earlier header or invent a zero count.
+            # Do not leak customer/receipt/DB exceptions in these worker results.
+            results.append({"category": category, "status": "source_unavailable",
+                            "certified_count": None})
+    return {"enabled": True, "source_reads_performed": True,
+            "financial_posting_performed": False, "categories": results,
+            "observed_at": stamp}
