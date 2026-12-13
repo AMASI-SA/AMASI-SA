@@ -168,12 +168,12 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": false,
-    "state": "ACTUAL_NATIVE_NORMAL_ENTRY_ADAPTER_PASSED_M_PUSH_CHECKS_PENDING",
+    "state": "OWN_EXACT_V5_LEASE_PREPARED_M_CODEQL_STILL_RUNNING_NO_PUBLISH",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
     "production_changed": false,
-    "lease_created": false,
+    "lease_created": true,
     "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
     "foreign_release": {
       "pr": 2398,
@@ -243,7 +243,7 @@
         "full_validation": "Current exact-A Linux producer passed unmodified full candidate loader, reproducible frontend A/B builds, Git-derived backend/control manifests and clean worktree. Plugin downloaded archive, exact artifact digest and A/J checked, original JSON bytes retained owner-local. Independent Git backend/control manifest equality passed. Windows full POSIX mode validation remains unsupported; no mode/guard/limit bypass."
       },
       "production_changed": false,
-      "lease_created": false,
+      "lease_created": true,
       "intent_git_proof": "Only current exact Linux artifact JSON copied. Git blob SHA2564b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc, source A ancestor, J-to-A intent history empty, A-to-B diff only release/release-intent-v5.json. Official verify_release_intent_git re-derived exact Backend/control manifests and passed; worktree clean, B pushed. Windows full POSIX loader remains unsupported; both exact-B clean-clone Linux gates required.",
       "before_B_gate": "Fresh unmodified native status inactive; original foreign3-check report exact A/M/R verified read-only and original bytes preserved after closure, shared tracked files clean and fresh origin unchanged J2256. No other owner lease operation.",
       "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e"
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Finish current-M push readiness and CodeQL. Then fresh exact-origin/tracked-clean guard checks and prepare actor chatgpt-operational-statement-original-2400-root; no lease during rehearsal. Fresh prepublish immediately before one authorized native final Publish changes, explicit newer native success and original unmodified full3verify with durable start/stdout/stderr/exit receipts. No own lease or publication or financial write yet. Actual originals inspection next after verified release. Preserve frozen source/evidence and never replay completed supplier recovery.",
+    "next": "Original own v5 lease is active for exact A76df/M1b34/R99; do not create another lease/rehearsal/source update or treat preparation as publication. Finish current-M CodeQL Python analyze (JS/security/readiness both host rehearsals passed), then unmodified prepublish immediately before the one authorized final native Publish changes to mezansalla.com. Preserve prepublish output/exit, observe newer explicit success and run original full3verify once with durable receipts; never duplicate while original process unknown/running. Verify closes matching lease; status inactive then source-backed accounting work. No own publish or financial write yet.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -412,12 +412,28 @@
       },
       "readiness": {
         "run": 49165707740,
-        "state": "running"
+        "state": "passed"
       },
       "codeql": {
         "run": 49165707723,
         "state": "running"
       }
+    },
+    "owned_release_lease": {
+      "active": true,
+      "actor": "chatgpt-operational-statement-original-2400-root",
+      "prepared_at": "2026-12-13T21:31:33.360471+00:00",
+      "A": "76df653492b403d4389cea863c1e886f936fb38e",
+      "M": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
+      "R": "rg5-99f2f1f6af4a366cc0b81dee932e50482b951c56cc24a4bcd4d839ad684af4ea",
+      "protocol_version": 5,
+      "prepare_exit": 0,
+      "stderr_bytes": 0,
+      "native_report": ".git/statement-original-2400/prepare-20261213T213131Z.json",
+      "report_sha256": "4900429289262b71de3c10d9577f030c99718600b8673d4d4347bb538dd3fd52",
+      "prepublish_run": false,
+      "publish_clicked": false,
+      "scope": "Prepared only after exact actual adapter exit0/full package proof. Fresh original status confirms this actor/A/M/R, untouched other leases. No publication/financial write."
     }
   },
   "completed_supplier_evidence_release": {
@@ -719,5 +735,5 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T21:27:55.138312+00:00"
+  "updated_utc": "2026-12-13T21:33:21.360908+00:00"
 }
