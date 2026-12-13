@@ -8,7 +8,7 @@ from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
 from .vendor.order_source_wire import (
     MAX_CLOCK_SKEW_SECONDS, MAX_REQUEST_AGE_SECONDS, PURPOSE, _instant, seal_source_response,
 )
-from .countdown_reader import CountdownReader as SallaOriginalOrderReader
+from .countdown_reader import FIELD_CODES, CountdownReader as SallaOriginalOrderReader
 from .vendor.salla_original_order_reader import SallaReadError
 
 
@@ -23,9 +23,10 @@ _OBSERVATION_STAGES = {
 class SourceUnavailable(ValueError):
     """Fixed diagnostics only; never retain upstream exceptions or payloads."""
 
-    def __init__(self, reason, *, diagnostic="source_unavailable", stage=None):
+    def __init__(self, reason, *, diagnostic="source_unavailable", stage=None, field=None):
         super().__init__(reason)
         self.stage = stage if diagnostic == "observation_changed" and stage in _OBSERVATION_STAGES.values() else None
+        self.field = field if self.stage == "header" and type(field) is str and field in FIELD_CODES else None
         self.diagnostic = diagnostic if diagnostic in _SAFE_DIAGNOSTICS else "source_unavailable"
 
 
@@ -170,6 +171,7 @@ class OriginalSourceService:
                 "erp_source_observation_unavailable",
                 diagnostic=_safe_reader_diagnostic(error),
                 stage=_OBSERVATION_STAGES.get(str(error)),
+                field=getattr(error, "field_code", None),
             ) from None
         except TimeoutError:
             raise SourceUnavailable(
