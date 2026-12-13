@@ -31,7 +31,7 @@ def _money(value):
     return amount if amount.is_finite() and amount >= 0 and amount == amount.quantize(Decimal("0.01")) else None
 
 
-def _identity(row, owner_id):
+def _identity(row, owner_id, *, allow_zero=False):
     if not isinstance(row, dict) or row.get("owner_id") != owner_id:
         raise ValueError("post-repair monitor owner scope invalid")
     if not all(_id(row.get(field)) for field in (
@@ -39,7 +39,7 @@ def _identity(row, owner_id):
     )):
         raise ValueError("post-repair monitor effect identity incomplete")
     amount = _money(row.get("amount"))
-    if amount is None or amount <= 0:
+    if amount is None or (amount <= 0 and not allow_zero):
         raise ValueError("post-repair monitor monetary evidence invalid")
     return (row["source_id"], row["expected_effect"]), amount
 
@@ -73,7 +73,7 @@ def recheck_after_writer_repair(
 
     indexed = {}
     for effect in current_effects:
-        key, amount = _identity(effect, owner_id)
+        key, amount = _identity(effect, owner_id, allow_zero=effect.get("state") != "committed")
         if effect.get("state") not in {"committed", "pending", "reversed", "conflicted"}:
             raise ValueError("unknown writer effect state")
         indexed.setdefault(key, []).append((effect, amount))
@@ -199,3 +199,105 @@ def current_native_capture_effect(
         # This witness can never independently certify alternative paths.
         "alternative_paths_clear": False,
     }]
+
+def recheck_native_payment_after_repair(
+    previous_finding, *, owner_id, order_id, order_number,
+    native_order, native_transactions, current_state, observed_at,
+    previous_finance_revision, owner_source_verified=False,
+    native_transactions_complete=False, finance_snapshot_verified=False,
+    committed_effects_complete=False, alternative_paths_complete=False,
+    existing_writer_eligibility_verified=False,
+    partial_payment_admission_verified=False,
+):
+    """Re-use Mezan's existing exact native payment/financial classifier.
+
+    This is the preferred bridge for Codex-repaired Salla captures. A saved
+    webhook 'done' marker or recovery receipt is not enough; the classified
+    CURRENT saved fact and provider claim must match the original transaction.
+    A resolved old exception is removed from OPEN findings on the next governed
+    monitoring generation, never by changing/reversing the financial journal.
+    """
+    if (not isinstance(previous_finding, dict) or not _id(owner_id)
+            or previous_finding.get("status") not in OPEN_STATUSES
+            or previous_finding.get("source_id") != "salla-native-payment:" + order_id
+            or previous_finding.get("reference") != order_number
+            or not isinstance(current_state, dict)
+            or current_state.get("owner_id") != owner_id
+            or type(previous_finance_revision) is not int
+            or previous_finance_revision < 0):
+        raise ValueError("previous monitor case or owner scope invalid")
+    revision = current_state.get("revision")
+    if type(revision) is not int or revision <= previous_finance_revision:
+        return {"status": "needs_review", "reason_code": "post_repair_financial_snapshot_stale",
+                "open_findings": [dict(previous_finding)], "resolved_findings": [],
+                "financial_posting_performed": False}
+    flags = (
+        owner_source_verified, native_transactions_complete, finance_snapshot_verified,
+        committed_effects_complete, alternative_paths_complete,
+        existing_writer_eligibility_verified, partial_payment_admission_verified,
+    )
+    if any(type(v) is not bool for v in flags):
+        raise ValueError("native post-repair source proof flags invalid")
+    if not (owner_source_verified and native_transactions_complete
+            and finance_snapshot_verified and committed_effects_complete
+            and alternative_paths_complete):
+        return {"status": "needs_review", "reason_code": "post_repair_complete_source_or_recorded_proof_missing",
+                "open_findings": [dict(previous_finding)], "resolved_findings": [],
+                "financial_posting_performed": False}
+    # Use the original normalized transaction identity rather than trusting
+    # source reference and amount written by an old monitor observation.
+    from operational_provider_transaction_evidence import native_transaction_evidence
+    if not isinstance(native_transactions, (list, tuple)) or len(native_transactions) != 1:
+        return {"status": "needs_review", "reason_code": "post_repair_native_transaction_scope_changed",
+                "open_findings": [dict(previous_finding)], "resolved_findings": [],
+                "financial_posting_performed": False}
+    native = native_transaction_evidence(native_transactions[0], order_id)
+    if not isinstance(native, dict) or not _id(native.get("reference")):
+        return {"status": "needs_review", "reason_code": "post_repair_native_reference_unverified",
+                "open_findings": [dict(previous_finding)], "resolved_findings": [],
+                "financial_posting_performed": False}
+    original_amount = _money(previous_finding.get("amount"))
+    native_amount = _money(native.get("amount"))
+    if (original_amount is None or native_amount != original_amount
+            or previous_finding.get("currency") != "SAR"
+            or previous_finding.get("expected_effect") not in {
+                "capture:" + native["reference"], "provider:" + order_id,
+            }):
+        return {"status": "needs_review", "reason_code": "post_repair_original_effect_identity_changed",
+                "open_findings": [dict(previous_finding)], "resolved_findings": [],
+                "financial_posting_performed": False}
+
+    from operational_monitor_verified_paid_effects import classify_verified_native_capture
+    result = classify_verified_native_capture(
+        owner_id=owner_id, order_id=order_id, order_number=order_number,
+        native_order=native_order, native_transactions=native_transactions,
+        recorded_state=current_state, observed_at=observed_at,
+        owner_source_verified=owner_source_verified,
+        native_transactions_complete=native_transactions_complete,
+        finance_snapshot_verified=finance_snapshot_verified,
+        committed_effects_complete=committed_effects_complete,
+        alternative_paths_complete=alternative_paths_complete,
+        existing_writer_eligibility_verified=existing_writer_eligibility_verified,
+        partial_payment_admission_verified=partial_payment_admission_verified,
+    )
+    if result["findings"]:
+        return {
+            "status": result["findings"][0]["status"],
+            "open_findings": result["findings"], "resolved_findings": [],
+            "financial_posting_performed": False,
+            "current_finance_revision": revision,
+        }
+    return {
+        "status": "resolved",
+        "open_findings": [],
+        "resolved_findings": [{
+            "source_id": previous_finding["source_id"],
+            "reference": order_number,
+            "expected_effect": previous_finding["expected_effect"],
+            "status": "resolved",
+            "reason_code": "original_capture_committed_after_codex_repair",
+            "previous_status": previous_finding["status"],
+        }],
+        "current_finance_revision": revision,
+        "financial_posting_performed": False,
+    }
