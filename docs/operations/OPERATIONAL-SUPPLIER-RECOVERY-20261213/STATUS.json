@@ -84,7 +84,7 @@
   "production_changed_by_this_stage": true,
   "manual_financial_writes": false,
   "lease_created": true,
-  "next": "Actual correction and full projected movement/opening/principal acceptance remain complete. One normal native source reconciliation now in progress, no repeat. Read native completion/current report/revision, then fresh receiving comparison and recovery preservation proof. If timeout, retain saved state and inspect original background/scheduler result before retrying; do not undo/replay correction or completed releases.",
+  "next": "Read fresh native receiving comparison against the newly saved cutoff without repeating the financial correction or refresh. Verify corrected receipt and newer invoice disposition, retain original preservation report and checkpoint parent source limits. Investigate manual refresh performance only from exact current-request trace; do not raise deadlines or claim the scheduled job failed.",
   "updated_utc": "2026-12-13T16:58:45.425Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
@@ -215,7 +215,7 @@
     "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
     "exact_b_ci": "Exact-B readiness49136580771 passed. Both real-host clean-clone adapter rehearsals passed:Host20.20.2/job151151899756 andHost24.19.0/job151151899785. Retrieved logs independently match exact R rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742 and frontend tree674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98, complete isolated package/runtime proofs. Operational UI/browser/mobile/canonical worker, payment policy/security and adjacent gates passed; comprehensive backend151151625839, CodeQL and stock workflow still pending at this checkpoint."
   },
-  "last_checkpoint_utc": "2026-12-13T18:44:43.889465+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:53:55.033675+00:00",
   "active_currency_release_checkpoint": {
     "state": "AUDITED_SOURCE_BOUND_REPAIR_APPLIED_SAVED_DISCREPANCIES_CLEARED_PRESERVATION_CONFIRMED",
     "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
@@ -390,11 +390,18 @@
       "scope": "Existing supplier receipt denomination corrected from exact approved supplier source, preserving nominal amount/date/original evidence. Historical missing-debt admission unchanged. Native source comparison clears the saved cutoff; a newer invoice is explicitly outside the saved snapshot. Exact source IDs/values/counts only owner-local. Projected vectors have native privacy/unsupported omissions; not a full raw aggregate proof."
     },
     "post_correction_normal_reconciliation": {
-      "submitted_once": true,
-      "native_state": "Updating sources for all sections, preserving last dated snapshot until completion",
-      "purpose": "Include explicitly newer original invoice and prove corrected receipt survives ordinary reconciliation",
-      "completion_confirmed": false,
-      "no_repeat_on_unknown_outcome": true
+      "manual_refresh_submitted_once": true,
+      "manual_response": "operational_refresh_timeout; prior saved state retained; not retried",
+      "scheduled_reconciliation_confirmed": true,
+      "native_schedule_last_success_visible": true,
+      "original_native_recovery_report_downloaded": true,
+      "owner_local_report_sha256": "6e65d8266989893d58f9d6a116fcaeb9514385ebb3bf5daa579cc1f11e3401fa",
+      "native_preservation_groups_all_exact": true,
+      "new_duplicate_keys": false,
+      "saved_repair_amount_currency_original_date_preserved_by_normal_reconciliation": true,
+      "source_completeness_verified": false,
+      "fresh_receiving_comparison_pending": true,
+      "scope": "Existing enabled scheduler completed its normal bounded job. Native report proves existing manual/automatic movements, openings and request identities preserved, and no new duplicate keys. Exact real values/counts/identities remain only owner-local. The trace shown during a running attempt was the previous finished attempt; do not present it as the current job completion. No new source code/release or real-money action."
     }
   }
 }
