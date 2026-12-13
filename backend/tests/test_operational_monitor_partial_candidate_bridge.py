@@ -77,3 +77,16 @@ def test_repeated_identical_cached_refund_facts_keep_deterministic_generation():
     assert one["source_digest"]==two["source_digest"]
     assert one["effects_digest"]==two["effects_digest"]
     assert one["observed_at"]!=two["observed_at"]
+
+
+def test_unknown_customer_fields_are_excluded_before_staging_and_digest():
+    source=candidate()
+    source["findings"][0].update(customer_phone="0551234567",
+        customer_name="PRIVATE CUSTOMER", receipt_image_url="SECRET-URL")
+    proof, rows=candidate_proof("owner",source,observed_at="2026-12-13T00:00:00Z")
+    assert "PRIVATE CUSTOMER" not in repr(rows)
+    assert "0551234567" not in repr(rows)
+    assert "SECRET-URL" not in repr(rows)
+    safe=candidate()
+    other=candidate_proof("owner",safe,observed_at="2026-12-13T00:00:00Z")[0]
+    assert proof["source_digest"]==other["source_digest"]
