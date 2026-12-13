@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Newer explicit native green success observed. Run original unmodified full3probe verify exactly once for owned A89890c259bd20fd8cfc5a24da195cc14c9050e2e/M45e54683b21ff0ab201d1d7fe0f44a4efb312d2a/Rrg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742. Retain complete report/exit/3checks/hashes and matching closed lease before any actual correction. If terminal disconnects, recover original report/process before rerunning.",
+  "next": "Original unmodified full verification is running from owned native Terminal2. Recover its exact original report/process/exit before any retry. Newer native green08:36PM proved. Require original exit0/verifiedtrue/3checks/exact A/M/R/all hashes and matching closed lease before actual source-bound supplier correction. Do not repeat publication.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -160,13 +160,13 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T17:39:09.814799+00:00",
+  "last_checkpoint_utc": "2026-12-13T17:40:27.021962+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "checkpoint_sha": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
-    "state": "NEWER_NATIVE_GREEN_SUCCESS_ORIGINAL_FULL_VERIFICATION_NEXT",
+    "state": "NEWER_NATIVE_SUCCESS_ORIGINAL_FULL_THREE_PROBE_VERIFY_RUNNING",
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
     "runtime_changed": false,
     "financial_writer_added": true,
@@ -237,7 +237,7 @@
       "native_previous_completion": "Deployment finished Dec13,04:50AM",
       "native_state": "Publishing...",
       "newer_success_observed": true,
-      "official_full_verification_run": false,
+      "official_full_verification_run": true,
       "prepublish_reports": [
         {
           "path": ".git/supplier-currency-9cd78e9b4dd/prepublish-20261213T172259Z.json",
@@ -252,7 +252,17 @@
         }
       ],
       "native_success_text": "Green Deployment finished Dec13,08:36PM; Republish controls restored",
-      "native_success_evidence": "Actual native project/domain observed in screenshot, newer than prior04:50AM. No second publish click."
+      "native_success_evidence": "Actual native project/domain observed in screenshot, newer than prior04:50AM. No second publish click.",
+      "original_verification": {
+        "started_at": "2026-12-13T17:39:45.962856+00:00",
+        "native_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.json",
+        "native_stderr": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.stderr.log",
+        "native_exit_report": ".git/supplier-currency-9cd78e9b4dd/verify-20261213T173945Z.exit.json",
+        "original_guard": true,
+        "state": "RUNNING",
+        "process_exit": null,
+        "success_not_yet_claimed": true
+      }
     },
     "acceptance_preparation": "Complete native projected physical-movement and opening registries read at one revision, every page/index covered and final next_offset null; owner-local baseline saved and hashed before correction. Projection omits private/unsupported fields and is not a full raw aggregate or complete source-coverage proof. No financial mutation. Native publication remains in website build, one submission only; owned exact lease retained. All actual-M push workflows passed."
   },
