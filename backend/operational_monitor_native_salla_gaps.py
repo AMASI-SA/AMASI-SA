@@ -247,3 +247,70 @@ async def compare_native_order_batch(db, owner_id, bound_owner_id, *,
             "page_last": start_page + min(MAX_PAGES_PER_CALL, pages-start_page+1)-1,
             "next_page": next_page,
             "list_total_observed": total, "source_full_inventory_verified": False}
+
+
+async def collect_authenticated_native_salla_order_gaps(
+        db, *, owner_id, bound_owner_id, authorize_owner, opening_at,
+        start_page=1, expected_total=None, expected_pages=None):
+    """Private, explicit opt-in owner-worker adapter to the EXISTING Salla GET.
+
+    No HTTP route or background scheduler imports this adapter. Salla's token
+    service may refresh OAuth credentials, but no Salla order, Mezan ledger,
+    payment, local order, or journal entry is written by this monitor.
+    authorize_owner is injected by the server's authenticated worker and must
+    re-confirm the exact owner identity before AND after source acquisition.
+    """
+    if os.environ.get(FLAG) != "1":
+        return {"enabled": False, "source_reads_performed": False,
+                "financial_posting_performed": False, "categories": []}
+    if (not isinstance(owner_id, str) or not owner_id
+            or owner_id != bound_owner_id or not callable(authorize_owner)):
+        raise ValueError("native Salla monitor owner authorization required")
+    if await authorize_owner() != owner_id:
+        raise ValueError("native Salla monitor owner authorization changed")
+
+    # Reuse the *existing* uniquely selected merchant binding; a latest-token
+    # guess or a foreign store row is not permission to inspect Salla orders.
+    from salla_binding_authority import BINDING_FIELDS, select_merchant_binding
+    from salla_integration.service import call_salla
+    collection = db["salla_integrations"]
+    owned = await collection.find(
+        {"user_id": owner_id}, BINDING_FIELDS, max_time_ms=1500
+    ).limit(2).to_list(2)
+    if len(owned) != 1 or owned[0].get("status") != "connected":
+        raise ValueError("native Salla monitor unique connected store required")
+    original = owned[0]
+    merchant = _id(original.get("store_id"))
+    if not merchant:
+        raise ValueError("native Salla monitor merchant identity invalid")
+    candidates = await collection.find(
+        {"store_id": {"$in": _variants({merchant})}},
+        BINDING_FIELDS, max_time_ms=1500,
+    ).limit(3).to_list(3)
+    binding = await select_merchant_binding(db, candidates, owner_id)
+    if not binding or binding.get("_id") != original.get("_id"):
+        raise ValueError("native Salla monitor store binding ambiguous")
+
+    async def read_page(owner, page, per_page):
+        if owner != owner_id:
+            raise ValueError("native Salla monitor owner changed")
+        return await call_salla(
+            db, owner, "GET", "/orders",
+            params={"page": page, "per_page": per_page},
+        )
+
+    value = await compare_native_order_batch(
+        db, owner_id, bound_owner_id, read_page=read_page,
+        start_page=start_page, expected_total=expected_total,
+        expected_pages=expected_pages, opening_at=opening_at,
+    )
+    if await authorize_owner() != owner_id:
+        raise ValueError("native Salla monitor owner changed after source read")
+    latest = await collection.find(
+        {"user_id": owner_id}, BINDING_FIELDS, max_time_ms=1500
+    ).limit(2).to_list(2)
+    if (len(latest) != 1 or latest[0].get("_id") != original.get("_id")
+            or _id(latest[0].get("store_id")) != merchant
+            or latest[0].get("status") != "connected"):
+        raise ValueError("native Salla monitor store changed after source read")
+    return {**value, "merchant_binding_verified": True}
