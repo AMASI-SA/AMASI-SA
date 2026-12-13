@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
-  "state": "FROZEN_PAIR_EXACT_B_REHEARSALS_PASSED_COMPREHENSIVE_BACKEND_RUNNING",
+  "state": "NORMAL_BROWSER_MERGE_VERIFIED_SHARED_ADAPTER_REHEARSAL_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-evidence-recovery-20261213",
   "base": "7528df9db6f667cbb101e112b29ad3abdc3fd5a5",
@@ -35,21 +35,22 @@
     "final_frontend": "Node24.19.0,Yarn1.22.22,frozen-lockfile install exit0. Three affected supplier/receiving UI suites:45 passed,exit0,11.817s. Existing hidden-page cancellation, stale session/invoice/revision and write-capable-response refusal remain green.",
     "environment_diagnosis": "CRA/Jest default testMatch escapes the Windows .codex root as a backslash. The first ordinary invocation discovered no tests (exit1). The successful run overrides only testMatch with the exact three affected suite names, retaining the actual repository resolver/configuration and tests. No lockfile or test suppression change.",
     "diff": "git diff --check exit0. Only the listed runtime/tests plus this status changed; no new financial writer or permission scope.",
-    "cloud_readiness": "Read-only native /app guard status reports active:false; HEAD exactly7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared source mutation, rehearsal, prepare, publish or lease created by this stage. Native Emergent shows latest previous deployment finished02:44Riyadh; prior release belongs to its owner.",
+    "cloud_readiness": "Fresh native /app guard status after browser merge reports active:false; branch hotfix/prod-snap-meta-final; HEAD still prior7528df9db6f667cbb101e112b29ad3abdc3fd5a5, tracked status clean. No shared update, rehearsal, new lease or publish yet. Unrelated/untracked files and unsaved editor remain preserved.",
     "manual_combined_review": "Reviewed the exact d714 source diff, affected storage/HTTP/UI regression additions and adjacent integration seams. No new financial writer, allocation mutation, admission guard relaxation, unrelated source edit or private record found. Original currency separation, owner/snapshot refusal, cooperative budget and explicit allocation uncertainty retained.",
     "test_fixture_cleanup": "Owned loopback Mongo8.0.12 test process38580 shut down through native admin shutdown after checking exact executable/arguments/replica set and loopback listener. Process and port27305 listener subsequently absent; fixture files retained.",
     "ci_progress": "Exact d714 source:10 of11 workflows successful including candidate release readiness with governed build, CodeQL/security, operational UI/browser, canonical worker, adjacent tracking/stock/G47/employee checks. Operational full backend tests are actively running; no failure observed. PR inline review threads empty.",
     "source_ci": "All11 exact-A workflows passed. Operational job150866561820:8821 passed plus151 subtests in794.56s;113 durable demand-read cases zero skips/failures/errors;16 shipping tests plus18 subtests. Candidate readiness official Linux full validation passed. No inline review threads.",
-    "exact_b_ci": "Exact-B Release Readiness49049038488 passed, including official tracked-intent build and both real clean-clone adapter rehearsals:job150875101424 Host20.20.2 and150875101511 Host24.19.0. Retrieved logs explicitly match expected R and complete artifact tree. Governed runtime JSON/cache/package-boundary assertions and clean tracked worktree all passed. Exact-B operational UI/browser/mobile and canonical-worker jobs passed. Comprehensive backend150873377193/run49049038376 remains active.",
+    "exact_b_ci": "All11 applicable exact-B workflows passed; unrelated TikTok workflow skipped as designed. Native GitHub shows All checks have passed,23successful/6skipped checks and no base conflicts. Backend150873377193:8821passed+151subtests in748.08s;113durable demand-read cases,zero skips/failures/errors;16shipping tests+18subtests. Both clean-clone adapter rehearsals and all adjacent/security/UI/stock checks successful.",
     "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only.",
-    "browser_preparation": "Recovered the native project management overview in a fresh tab after an unresponsive temporary project view. Confirmed correct published project/domain and unchanged latest native publish; no Republish control was clicked. Owned Cloud terminal remains available; no shared mutation or lease created. GitHub PR browser shows exact frozen branch, no base conflicts, draft and pending full backend check."
+    "browser_preparation": "Recovered the native project management overview in a fresh tab after an unresponsive temporary project view. Confirmed correct published project/domain and unchanged latest native publish; no Republish control was clicked. Owned Cloud terminal remains available; no shared mutation or lease created. GitHub PR browser shows exact frozen branch, no base conflicts, draft and pending full backend check.",
+    "normal_merge": "Owner-authorized native browser Ready for review, normal Merge pull request then Confirm merge once. UI explicitly reports successfully merged and closed. PR2382 closed merged at2026-12-13T01:22:23Z, M8dc7874326cda96da2ea8f479726f0e52012a229. Fresh Git fetch proves parents exactly[J7528df9db6f667cbb101e112b29ad3abdc3fd5a5,B4e7b9d2fe08756d2c88663c39edd97a32a9e703c], no content diff B->M, A ancestry present; frozen branch still clean at B. Branch not deleted."
   },
   "private_evidence": "Owner host Downloads only; no real invoice references, original financial rows, private amounts/counts or customer/employee data in Git/CI.",
   "production_changed_by_this_stage": false,
   "manual_financial_writes": false,
   "lease_created": false,
-  "next": "Wait for exact-B comprehensive backend150873377193/run49049038376 and all remaining PR checks. Re-check exact frozen HEAD and current Production base; then mark ready and normally merge PR2382 via the already-open authorized browser. Fresh inactive /app guard before changes, fast-forward to exact reviewed Production M, actual shared adapter rehearsal before prepare, fresh prepublish, one native publish, explicit newer native success and full original3-probe verify plus inactive matching lease remain mandatory. Only afterward inspect actual per-invoice source evidence and complete supported financial recovery.",
-  "updated_utc": "2026-12-13T01:16:50.162Z",
+  "next": "Before any /app update re-read guard inactive and tracked clean, fetch exact origin M8dc7874326cda96da2ea8f479726f0e52012a229 and fast-forward only. Run actual shared package adapter rehearsal under exact reviewed public client origin; capture its native exit0, full identity/artifact/package proofs and clean tracked state. Only then prepare owned lease, fresh prepublish immediately before one native publish, require explicit newer Deployment Succeeded, original full3-probe verification and closed matching lease. No financial correction until all gates pass; actual invoice source review/recovery remains outstanding.",
+  "updated_utc": "2026-12-13T01:24:08.642Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -80,5 +81,8 @@
     "frozen_intent_commit": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
     "deployed": false,
     "pair_proof": "Fresh unchanged J, clean exact A before artifact copy. B changes only release/release-intent-v5.json; artifact bytes checked before commit. Pushed remote branch equals full B. No squash/rebase or other source change after A."
-  }
+  },
+  "production_branch_changed": true,
+  "production_runtime_changed": false,
+  "deployment_git_sha": "8dc7874326cda96da2ea8f479726f0e52012a229"
 }

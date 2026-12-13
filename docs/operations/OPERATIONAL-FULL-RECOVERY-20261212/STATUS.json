@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Wait for exact-B comprehensive backend150873377193/run49049038376 and all remaining PR checks. Re-check exact frozen HEAD and current Production base; then mark ready and normally merge PR2382 via the already-open authorized browser. Fresh inactive /app guard before changes, fast-forward to exact reviewed Production M, actual shared adapter rehearsal before prepare, fresh prepublish, one native publish, explicit newer native success and full original3-probe verify plus inactive matching lease remain mandatory. Only afterward inspect actual per-invoice source evidence and complete supported financial recovery. Preserve all completed original recovery/source approvals and private evidence. No new financial writer has been added by the evidence slice; overall source completeness is not yet verified.",
+  "next": "Before any /app update re-read guard inactive and tracked clean, fetch exact origin M8dc7874326cda96da2ea8f479726f0e52012a229 and fast-forward only. Run actual shared package adapter rehearsal under exact reviewed public client origin; capture its native exit0, full identity/artifact/package proofs and clean tracked state. Only then prepare owned lease, fresh prepublish immediately before one native publish, require explicit newer Deployment Succeeded, original full3-probe verification and closed matching lease. No financial correction until all gates pass; actual invoice source review/recovery remains outstanding. Preserve original completed recovery/source approvals and private original records.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -152,7 +152,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T01:16:50.162Z",
+  "last_checkpoint_utc": "2026-12-13T01:24:08.642Z",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
     "branch": "codex/supplier-evidence-recovery-20261213",
@@ -161,10 +161,12 @@
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
     "runtime_changed": false,
     "financial_writer_added": false,
-    "tests": "Exact-B Release Readiness49049038488 passed, including official tracked-intent build and both real clean-clone adapter rehearsals:job150875101424 Host20.20.2 and150875101511 Host24.19.0. Retrieved logs explicitly match expected R and complete artifact tree. Governed runtime JSON/cache/package-boundary assertions and clean tracked worktree all passed. Exact-B operational UI/browser/mobile and canonical-worker jobs passed. Comprehensive backend150873377193/run49049038376 remains active.",
+    "tests": "All11 applicable exact-B workflows passed; unrelated TikTok workflow skipped as designed. Native GitHub shows All checks have passed,23successful/6skipped checks and no base conflicts. Backend150873377193:8821passed+151subtests in748.08s;113durable demand-read cases,zero skips/failures/errors;16shipping tests+18subtests. Both clean-clone adapter rehearsals and all adjacent/security/UI/stock checks successful.",
     "source_a": "d714a8633564e269342639beab216c664edd860a",
     "intent_b": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
-    "state": "FROZEN_PAIR_EXACT_B_REHEARSALS_PASSED_COMPREHENSIVE_BACKEND_RUNNING",
-    "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained."
+    "state": "NORMAL_BROWSER_MERGE_VERIFIED_SHARED_ADAPTER_REHEARSAL_PENDING",
+    "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained.",
+    "merge_commit": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "production_branch_changed": true
   }
 }
