@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Release PR2382 is completed and immutable; do not prepare, republish or replay verification. Continue actual native supplier source reconciliation, authoritative canonical-order refresh and evidence-backed correction design. Prior supplier credits/openings are not invoice-paid proof. Preserve uncertain allocation references. Financial recovery is not complete. Retrieve stored verifier report digest from the existing Cloud workspace when available.",
-  "updated_utc": "2026-12-13T13:16:57.122Z",
+  "updated_utc": "2026-12-13T13:22:57.725Z",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -186,6 +186,8 @@
   "post_release_source_review": {
     "state": "OWNER_NATIVE_PER_INVOICE_EVIDENCE_READ_CORRECTION_NOT_YET_APPLIED",
     "source_scope": "Complete per-invoice movement pagination and canonical piece/receiving evidence read under the native saved source timestamp. Some current canonical records require authoritative refresh. A direct source currency discrepancy is independently identified. Prior payment existence is not paid-invoice proof; an unresolved other-reference allocation remains explicit. Private details retained only on owner host.",
-    "writer_added": false
+    "writer_added": false,
+    "authoritative_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
+    "normal_calculation": "Native existing full source/balance refresh submitted once after fresh scheduler status inspection. The latest pre-refresh native report was downloaded privately. Recent scheduler timeout remains a diagnosis target; do not overlap or repeat this submission until its outcome is read."
   }
 }

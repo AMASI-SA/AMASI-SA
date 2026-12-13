@@ -134,7 +134,9 @@
     "emkan": "Read every currently uploaded original Emkan matching preview, including all rows. The operational intake explicitly preserves this format as unsupported/review-only; generic UI 'other transfer' wording is not proof of its true original business event. Code inspection identifies native provider UUID mapping and mixed sale/refund/precision semantics. No Emkan posting was claimed or forced. Original source bytes plus exact owner-bound payment-transaction links must be inspected before implementing safe additional support.",
     "supplier_native_diagnostic": "The native invoice-bound evidence slice is normally merged, published and accepted by the original complete three-probe verifier, with the matching lease closed. Actual bound source/payment/opening evidence has now been read completely. Current canonical-source refresh holds and a genuine saved supplier-currency discrepancy are identified; unresolved allocation references remain explicit. The slice is read-only, no correction writer/admission bypass or repayment guess added. Continue source-proven recovery; private case details remain owner-local.",
     "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority.",
-    "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only."
+    "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only.",
+    "supplier_current_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
+    "current_normal_refresh": "Native existing full source/balance refresh submitted once after fresh scheduler status inspection. The latest pre-refresh native report was downloaded privately. Recent scheduler timeout remains a diagnosis target; do not overlap or repeat this submission until its outcome is read."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -152,7 +154,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T13:16:57.122Z",
+  "last_checkpoint_utc": "2026-12-13T13:22:57.725Z",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
     "branch": "codex/supplier-evidence-recovery-20261213",
