@@ -71,3 +71,71 @@ def test_receipt_must_be_posted_not_a_preparation_marker():
     entry = receipt()
     entry["state"] = "pending"
     assert check([item()], [entry])["findings"][0]["status"] == "not_received"
+
+
+from operational_monitor_supplier_receipts import supplier_receipt_gaps_from_mezan_stock_preparation
+
+
+def native_order(status="ready_for_receipt"):
+    return {"user_id": "amasi", "id": "stockprep_1", "supplier_id": "s1",
+            "status": status, "items": [{"id": "line1", "quantity": 3}]}
+
+
+def native_receipt(quantity=3, status="posted"):
+    return {"user_id": "amasi", "id": "receipt1",
+            "source_type": "stock_preparation_order",
+            "source_id": "stockprep_1", "source_line_id": "line1",
+            "quantity": quantity, "status": status}
+
+
+def test_real_mezan_ready_for_receipt_status_without_receipt_is_detected():
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [], merchant_id="amasi",
+        orders_complete=True, receipts_complete=True)
+    assert result["findings"][0]["status"] == "not_received"
+    assert result["findings"][0]["missing_quantity"] == 3
+
+
+def test_real_mezan_inventory_receipt_clears_preparation_gap():
+    assert supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [native_receipt()], merchant_id="amasi",
+        orders_complete=True, receipts_complete=True)["findings"] == []
+
+
+def test_real_mezan_partial_receipt_reports_supplier_quantity_gap():
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [native_receipt(1)], merchant_id="amasi",
+        orders_complete=True, receipts_complete=True)
+    assert result["findings"][0]["missing_quantity"] == 2
+
+
+def test_real_mezan_incomplete_source_inventory_never_proves_missing():
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [], merchant_id="amasi",
+        orders_complete=False, receipts_complete=True)
+    assert result["findings"][0]["status"] == "needs_review"
+
+
+def test_real_mezan_pending_inventory_receipt_not_a_posted_receipt():
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [native_receipt(status="pending")],
+        merchant_id="amasi", orders_complete=True, receipts_complete=True)
+    assert result["findings"][0]["status"] == "not_received"
+
+
+def test_real_mezan_stock_receipt_other_supplier_batch_does_not_clear():
+    other = native_receipt()
+    other["source_id"] = "stockprep_other"
+    result = supplier_receipt_gaps_from_mezan_stock_preparation(
+        [native_order()], [other], merchant_id="amasi",
+        orders_complete=True, receipts_complete=True)
+    assert result["findings"][0]["status"] == "not_received"
+
+
+def test_real_mezan_malformed_receipt_identity_fails_closed():
+    bad = native_receipt()
+    bad["id"] = None
+    with pytest.raises(ValueError):
+        supplier_receipt_gaps_from_mezan_stock_preparation(
+            [native_order()], [bad], merchant_id="amasi",
+            orders_complete=True, receipts_complete=True)
