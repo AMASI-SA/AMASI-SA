@@ -182,3 +182,13 @@ def test_cash_receipts_and_drivers_are_new_independent_review_only_candidates(mo
     assert all(c["status"]=="published_partial" and c["certified_count"] is None
                for c in result["categories"])
     assert result["financial_posting_performed"] is False
+
+
+def test_provider_statement_review_joins_ninth_partial_source_without_bank_writes(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED, "true")
+    result, calls, _ = asyncio.run(run(
+        monkeypatch, categories=("settlements",)))
+    assert calls == ["settlements"]
+    assert result["categories"][0]["status"] == "published_partial"
+    assert result["categories"][0]["certified_count"] is None
+    assert result["financial_posting_performed"] is False
