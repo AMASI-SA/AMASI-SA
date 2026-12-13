@@ -80,7 +80,8 @@ def enforce_operational_web_pages(modes, path, method, query=None):
     # This saved projection is separately restricted to the owner by its
     # route. Staff page grants never authorize its contents.
     if (path == "/workspace/monitoring"
-            or re.fullmatch(r"/workspace/monitoring/[a-z_]+", path)):
+            or re.fullmatch(r"/workspace/monitoring/[a-z_]+", path)
+            or path == "/workspace/monitoring/orders/native-salla-gaps"):
         if method == "GET":
             return
         _deny()
