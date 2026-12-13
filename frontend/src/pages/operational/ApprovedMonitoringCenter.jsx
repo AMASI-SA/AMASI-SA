@@ -85,16 +85,22 @@ function Coverage({ meta }) {
 
 function SectionCard({ entry, meta, onOpen }) {
   const [id, title, icon, description] = entry;
-  const known = meta?.coverage === 'complete' && Number.isSafeInteger(meta?.count);
+  const known = meta?.coverage === 'complete' && Number.isSafeInteger(meta?.count) && meta.count >= 0;
+  const partial = meta?.coverage === 'partial'
+    && Number.isSafeInteger(meta?.observed_count) && meta.observed_count >= 0;
+  const count = known ? meta.count : partial ? meta.observed_count : null;
   return <button type="button" className="monitor-category panel" onClick={() => onOpen(id)}
     data-testid={'monitor-category-' + id}>
     <span className="monitor-category-top"><Icon name={icon}/><strong>{title}</strong><Icon name="chevron-left"/></span>
     <small>{description}</small>
     <span className="monitor-category-bottom">
       <Coverage meta={meta}/>
-      <b aria-label={known ? meta.count + ' عنصرًا معلقًا' : 'عدد غير معروف'}>
-        {known ? meta.count.toLocaleString('ar-SA') : '—'}
-      </b>
+      <span className="monitor-category-count"
+        aria-label={known ? count + ' حالة معلقة مثبتة بنطاق الفحص'
+          : partial ? count + ' حالة مرصودة جزئيًا، الإجمالي غير معروف' : 'عدد غير معروف'}>
+        <b>{count == null ? '—' : count.toLocaleString('ar-SA')}</b>
+        {partial && <small>مرصود جزئيًا</small>}
+      </span>
     </span>
   </button>;
 }
