@@ -95,11 +95,13 @@ def test_owner_sees_only_owned_saved_projection_and_no_pii(monkeypatch):
     api, context, headers, items = app_with_data(monkeypatch)
     response = api.get("/operational-balances/workspace/monitoring")
     assert response.status_code == 200
+    assert response.headers.get("cache-control") == "no-store"
     categories=response.json()["categories"]
     refund=next(row for row in categories if row["category"]=="refund_sources")
     assert refund["count"] is None and refund["coverage"] == "partial"
     page=api.get("/operational-balances/workspace/monitoring/refund_sources")
     assert page.status_code == 200
+    assert page.headers.get("cache-control") == "no-store"
     body=page.json()
     assert body["items"][0]["amount"] == "80.00"
     assert body["items"][0]["status"] == "awaiting_account_source"
