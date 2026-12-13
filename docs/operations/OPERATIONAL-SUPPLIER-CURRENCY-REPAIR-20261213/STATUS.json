@@ -1,0 +1,51 @@
+{
+  "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
+  "state": "FROZEN_SOURCE_A_INTENT_ONLY_B_EXACT_B_CI_RUNNING",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/supplier-receipt-currency-repair-20261213",
+  "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
+  "parent_task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
+  "parent_pr": 2382,
+  "authorization": "User authorized root operational repair, reconstruction from stored evidence, task push/Draft PR/CI and normal native browser merge/publication. No new permission request needed.",
+  "contract": "Repair only an existing source-proven legacy supplier receipt's denomination to the approved SAR supplier invoice. Preserve nominal source amount, historical date, original immutable receipt payload, every movement/allocation/opening and customer payment principal. Append owner-bound exact before/after repair proof and audit. Never infer paid/unpaid, add missing debt, execute a payment or infer FX.",
+  "risk_gates": [
+    "Exact finalized canonical unit/order proof and full receiving comparison",
+    "No source/physical/native-document overlap",
+    "No supplier opening, linked allocation, return, incompatible foreign movement or changed gross",
+    "Current owner/accounting mode and exact session/revision/source preview",
+    "Atomic state CAS, preserved original facts, idempotent receipt and precommit revalidation"
+  ],
+  "implemented": "Source-bound denomination repair of existing legacy receipt liabilities only; unchanged original receiving facts and every payment/allocation/opening. Owner snapshot preview, exact native invoice/payment overlap checks (including native operation request and ledger metadata shapes), atomic audited CAS, immediate precommit source revalidation, idempotent response and stale/cancelled UI isolation. Historical missing-debt admission and all existing financial/security/time limits remain unchanged.",
+  "verification": {
+    "pure_and_integration": "Eight affected real Mongo8/HTTP/pure supplier/receiving/engine files:152 passed, zero failures/errors/skips, exit0 in78.45s. Includes final-source-admission refusal, actual competing Mongo CAS, owner/session/refreshed canonical proof, tax and native operation/ledger conflicts, existing SAR payment preservation, immutable receipt and before/after audit, and paged financial-state/archive replay preservation. JUnit owner-local SHA2562320c69fa58e6375d92fa78d6da828bc1f6009c86e52c957b21867cecd216857.",
+    "ci_discovery": "Renamed new test files to existing test_operational_balance*.py discovery; focused exact-renamed suites27passed, exit0 in45.55s. JUnit SHA256d4e52573d097a303caaf0f66c8c50769a6c8c675516696846ecba9b3c9f079d2. Existing workflow unchanged; new backend and UI tests included by its actual patterns.",
+    "frontend": "Affected receiving/repair suites22 passed, exit0 in6.049s. Source-bound display/submission, exact same-request retry after unknown response, stale invoice/session/revision response isolation and unsafe-candidate refusal. Unchanged CRA/Jest dependencies and resolver; exact testMatch override handles existing Windows .codex escaping issue.",
+    "review": "Complete runtime/API/UI and regression diff manually reviewed against J. Original invoice-paid/unpaid, cash, FX, dates, receiving identity and other admission contracts remain explicit; no real source data or unrelated edits included. git diff --check exit0.",
+    "fixture_cleanup": "Owned isolated Mongo8.0.12 replica-set process44084/loopback27306 was checked against its exact executable/data path/setName, shut down through native admin command, and process plus listener confirmed absent. Test data retained.",
+    "exact_a_ci": "All12 applicable exact-A workflows successful. Operational backend151090299982:8848 passed plus151subtests in818.81s;113durable demand-read tests zero skips/failures/errors;16shipping tests plus18subtests. Official Linux governed A/B build, candidate full validation and exact Git-derived backend/control source manifests succeeded at readiness49117269646/job151090299779.",
+    "frozen_intent": "Candidate artifact16678005201 downloaded from successful exact-A run; canonical JSON SHA256 f0812b5994773a3d95529282de67ef19e133d280dcc19319bcee6d8c81ac478f. Mechanical exact-byte copy to tracked intent. Post-commit Git blob matches; B changes only intent relative A. Fresh production origin remains exact J. No guard/mode/limit modifications.",
+    "exact_b_ci": "Running in Draft PR2390: readiness49136580771 and Operational Balance Web49136580794. Require all applicable gates plus both real-host clean-clone adapter rehearsals before normal merge."
+  },
+  "production_changed": false,
+  "production_financial_write": false,
+  "lease_created": false,
+  "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
+  "incomplete": "No release pair frozen yet; Draft PR/exact-source CI, governed intent-only B and every native deployment gate remain required. No production currency correction or repayment allocation applied. Other original-source/date gaps in parent recovery remain explicit.",
+  "next": "Do not edit, squash or rebase frozen A/B. Inspect exact-B CI and both clean-clone rehearsals. Normal browser merge only against unchanged reviewed J, verify M tree exactly B. Then fresh native inactive guard/shared fast-forward/actual adapter/prepare/prepublish/single publish/newer success/original full3-probe verify/closed lease before actual currency repair.",
+  "updated_utc": "2026-12-13T16:51:40.625Z",
+  "current_production_acceptance": "The existing authorized scheduler subsequently saved a new complete native comparison after the exact source refreshes. Native receiving coverage and original downloaded report independently confirm recovery of the source-refresh-held invoices with original approved dates. All prior movements/openings/requests preserved by full native digests, no new duplicate keys. One saved supplier-denomination discrepancy remains. Exact financial details only owner-local; no correction applied.",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2390",
+  "release": {
+    "J": "8dc7874326cda96da2ea8f479726f0e52012a229",
+    "A": "89890c259bd20fd8cfc5a24da195cc14c9050e2e",
+    "B": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
+    "R": "rg5-6d168a3e2a4955e6d1ecfc8b4b13fc78297da28a459e4dc571029493299ff742",
+    "frontend_tree": "674252a739b9b40fafa7e3103b300e402fed05f14bed0e9b43c2cd15acba9d98",
+    "intent_json_sha256": "f0812b5994773a3d95529282de67ef19e133d280dcc19319bcee6d8c81ac478f",
+    "artifact_id": 16678005201,
+    "candidate_run": 49117269646
+  },
+  "current_source_checkpoint": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
+  "source_status_is_frozen_at_a": true,
+  "evidence_only": true
+}
