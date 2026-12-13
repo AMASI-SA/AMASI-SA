@@ -46,6 +46,7 @@ def _signed(value):
 
 def _lines(rows, entries, provider, reference, day):
     sales, refunds, provider_orders, order_ids = {}, set(), {}, {}
+    refund_totals = {}
     amounts = dict(refund_full=0, refund_partial=0, commission_credit=0, commission_vat_credit=0)
     for row, entry in zip(rows, entries, strict=True):
         number, kind = row["order_number"], row["event_type"]
@@ -71,12 +72,14 @@ def _lines(rows, entries, provider, reference, day):
                      and _signed(row["transferred_amount"]) >= 0, "statement_lines_review")
             sales[number] = row["principal_amount"]
             continue
-        _require(kind == "refund" and provider in ("tamara", "tabby") and number not in refunds
+        _require(kind == "refund" and provider in ("tamara", "tabby") and entry["id"] not in refunds
                  and (full > 0) != (partial > 0) and amount == full + partial
                  and _signed(row["transferred_amount"]) < 0
                  and (provider != "tamara" or identity and identity == entry["tamara_order_id"]),
                  "statement_refund_line_conflict")
-        refunds.add(number)
+        refunds.add(entry["id"])
+        refund_totals[number] = refund_totals.get(number, Decimal("0")) + amount
+        _require(refund_totals[number] <= _money(entry["actual_gross_amount"]), "statement_refund_line_conflict")
         amounts["refund_full"] += full
         amounts["refund_partial"] += partial
         amounts["commission_credit"] += min(_signed(row["fee_net"]), 0)
