@@ -36,6 +36,6 @@ jobs:
           # Keep the focused synthetic suite independently executable.
           mapfile -t cases < <(find backend/tests -maxdepth 1 -type f \
             -name 'test_operational_monitor*.py' \
-            ! -name 'test_operational_monitor_real_provider_history.py' | sort)
+            ! -name 'test_operational_monitor_real_*.py' | sort)
           test "${#cases[@]}" -ge 10
           python -m pytest --noconftest -q "${cases[@]}" --tb=short -ra
