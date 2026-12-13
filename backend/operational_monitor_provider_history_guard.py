@@ -45,20 +45,36 @@ def review_for_prior_provider_effect(
         return True, "provider_history_scope_unverified"
     engine = state.get("engine")
     facts = engine.get("facts") if isinstance(engine, dict) else None
+    obligations = engine.get("obligations") if isinstance(engine, dict) else None
     movements = state.get("movements")
     openings = state.get("openings", {})
     reviews = state.get("provider_history_reviews", {})
     customer_returns = state.get("customer_returns", [])
     customer_exchanges = state.get("customer_exchanges", [])
-    if (not isinstance(facts, dict) or not isinstance(movements, list)
+    collections = state.get("customer_collections", [])
+    if (not isinstance(facts, dict) or not isinstance(obligations, dict)
+            or not isinstance(movements, list)
             or len(movements) > MAX_MOVEMENTS
             or not isinstance(openings, dict) or len(openings) > MAX_OPENINGS
             or not isinstance(reviews, dict) or len(reviews) > MAX_REVIEWS
             or not isinstance(customer_returns, list)
             or len(customer_returns) > MAX_RETURNS
             or not isinstance(customer_exchanges, list)
-            or len(customer_exchanges) > MAX_RETURNS):
+            or len(customer_exchanges) > MAX_RETURNS
+            or not isinstance(collections, list) or len(collections) > MAX_MOVEMENTS):
         return True, "provider_history_inventory_unverified"
+
+    # The same order may already have a COD collection or receivable even
+    # without a bank/provider movement. That proof belongs to the existing
+    # delivery workflow, never to another automatic gateway capture.
+    if ("cod_collection:" + order_id in facts
+            or "cod:" + order_id in obligations):
+        return True, "cod_collection_or_receivable_overlap"
+
+    # A pending/manual bank receipt may not be committed yet, but it still
+    # demands an accountant decision before declaring a second receipt due.
+    if any(_same_order(row, order_id, order_number) for row in collections):
+        return True, "customer_collection_pending_or_existing"
 
     # A principal already settled via an approved provider statement is not
     # another capture to post. Even a malformed stored statement key is a
