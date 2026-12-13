@@ -61,3 +61,42 @@ claiming true missing money. Original `source_complete` remains the
 external-event enumeration certificate and is distinct from the recorded
 inventory. These changes remain **monitor-only**, not additional gates on the
 financial writer or normal balances.
+
+
+## Existing provider-history, COD and original-source race safety
+
+The independent classifier now invokes
+`operational_monitor_provider_history_guard.review_for_prior_provider_effect`
+**before** certifying a missing committed capture. The guard reuses
+`operational_provider_history.late_payment_blocks` from the existing Mezan
+financial writer when opening balances, pooled provider settlements, provider
+movements, or previous provider-history decisions may overlap the order.
+
+It also refuses a definitive missing label if a saved
+`provider_statement_payment:<order_id>:<provider>` effect, COD collection
+fact, COD receivable, pending/confirmed manual customer collection, or saved
+customer return/exchange may already account for all or part of the principal.
+Malformed saved openings, movements, returns or collections are treated as
+**unknown**, never as an empty inventory. The guard itself does not alter the
+existing writer and cannot approve a new posting.
+
+Tests cover the actual canonical provider history implementation — pooled
+unallocated payout, valid payout fully allocated to another order, exceeded
+opening balance, and unallocated opening settlement — in the separate
+dependency-pinned `operational-monitor-real-provider-history.yml` workflow.
+The synthetic monitor suite remains independent of real API/DB packages.
+
+The optional one-order native Salla reader also **re-reads the original order's
+financial source fields** after downloading its transaction pages and verifying
+the saved ledger revision. A concurrent change to original paid amount,
+payment/cancellation/refund status, or payment references invalidates the
+observation. Purely customer-display changes are not returned or retained.
+This costs another Salla GET **only when the separate optional owner worker is
+explicitly enabled** and has no effect on ordinary financial reports or
+posting paths.
+
+No full merchant order inventory, production OAuth session or live Mezan
+ledger has been queried in this development change. Per-order classification
+still has `coverage=partial`, `count=null`; missing or uncertain accounting
+effects stay under review until the independent current writer-eligibility
+and complete alternative effect proofs are present.
