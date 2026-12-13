@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Continue frozen supplier A/B at exact pushed B4e7b9d2fe08756d2c88663c39edd97a32a9e703c and Draft PR2382. Wait/review exact-B readiness49049038488 and Operational Balance Web49049038376 plus all PR checks and both clean-clone adapter rehearsals. Then normal browser merge and native v5 release only with inactive shared guard, reviewed exact source, successful actual adapter rehearsal, prepare/prepublish, one publish, explicit newer native success, official full3-probe verify and closed lease. Only afterward inspect actual supplier invoice source/payment/opening and physical-unit evidence for supported corrections. Original release/source approvals and independent preservation work remain completed; do not replay. Unsupported Emkan/bank/refund/identity/original-date evidence remains explicit; no invented paid/unpaid or opening allocation.",
+  "next": "Wait for exact-B comprehensive backend150873377193/run49049038376 and all remaining PR checks. Re-check exact frozen HEAD and current Production base; then mark ready and normally merge PR2382 via the already-open authorized browser. Fresh inactive /app guard before changes, fast-forward to exact reviewed Production M, actual shared adapter rehearsal before prepare, fresh prepublish, one native publish, explicit newer native success and full original3-probe verify plus inactive matching lease remain mandatory. Only afterward inspect actual per-invoice source evidence and complete supported financial recovery. Preserve all completed original recovery/source approvals and private evidence. No new financial writer has been added by the evidence slice; overall source completeness is not yet verified.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -133,7 +133,8 @@
     "bank_receipts": "Freshly read the native actual bank matching for every pending bank-transfer courier receipt. No incoming imported bank transaction is available for any; approvals are disabled. A separate native collection/delivery evidence alert also exists on one case. No receipt was approved/rejected and no bank cash was fabricated.",
     "emkan": "Read every currently uploaded original Emkan matching preview, including all rows. The operational intake explicitly preserves this format as unsupported/review-only; generic UI 'other transfer' wording is not proof of its true original business event. Code inspection identifies native provider UUID mapping and mixed sale/refund/precision semantics. No Emkan posting was claimed or forced. Original source bytes plus exact owner-bound payment-transaction links must be inspected before implementing safe additional support.",
     "supplier_native_diagnostic": "Ran the complete native approved receiving-invoice comparison and individually read every flagged historical correction preview. Concrete missing piece/order/receiving linkage, prior repayment allocation and opening coverage guards prevent admission. A separate saved supplier currency mismatch is explicitly identified, but its correction is also blocked by prior repayment coverage. No unpaid/opening assertion or correction was invented. Separate purchase/payment reconciliation is a read-only preview still in progress. The separate native purchase/payment reconciliation finished with a snapshot-consistency-unavailable error; no financial state changed. The owner cannot identify prior allocations and explicitly requested reconstruction from saved records. An isolated read-only evidence feature is now locally verified and in Draft PR2382; original guards remain intact.",
-    "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority."
+    "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority.",
+    "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only."
   },
   "subsequent_releases": {
     "retained_recovery_merge": true,
@@ -151,7 +152,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T01:05:13.480Z",
+  "last_checkpoint_utc": "2026-12-13T01:16:50.162Z",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
     "branch": "codex/supplier-evidence-recovery-20261213",
@@ -160,10 +161,10 @@
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2382",
     "runtime_changed": false,
     "financial_writer_added": false,
-    "tests": "112 affected local backend and45 UI checks passed. All11 exact-A CI workflows passed, including8821 operational tests+151subtests,113 durable demand-read cases and16 shipping tests+18subtests. Governed candidate intent validation passed under Linux; exact-B CI/readiness/rehearsals pending. Complete stage status mirrored in docs/operations/OPERATIONAL-SUPPLIER-RECOVERY-20261213/STATUS.json on this evidence-only branch; keep frozen source pair untouched.",
+    "tests": "Exact-B Release Readiness49049038488 passed, including official tracked-intent build and both real clean-clone adapter rehearsals:job150875101424 Host20.20.2 and150875101511 Host24.19.0. Retrieved logs explicitly match expected R and complete artifact tree. Governed runtime JSON/cache/package-boundary assertions and clean tracked worktree all passed. Exact-B operational UI/browser/mobile and canonical-worker jobs passed. Comprehensive backend150873377193/run49049038376 remains active.",
     "source_a": "d714a8633564e269342639beab216c664edd860a",
     "intent_b": "4e7b9d2fe08756d2c88663c39edd97a32a9e703c",
-    "state": "FROZEN_PAIR_PUSHED_EXACT_B_CI_PENDING",
+    "state": "FROZEN_PAIR_EXACT_B_REHEARSALS_PASSED_COMPREHENSIVE_BACKEND_RUNNING",
     "local_fixture": "Owned isolated test Mongo38580 natively stopped; exact process and27305loopback listener absent; data retained."
   }
 }
