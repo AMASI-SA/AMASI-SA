@@ -96,7 +96,7 @@ def test_monitor_overview_reads_saved_metadata_only_and_owner_scoped():
 
 
 def test_section_reads_only_own_generation_and_preserves_pending_approval():
-    headers = FakeCollection([{**GOOD, "owner_id": "owner"}])
+    headers = FakeCollection([{**GOOD, "owner_id": "owner", "count": 1}])
     items = FakeCollection([
         {"owner_id": "owner", "schema": SCHEMA, "category": "orders",
          "generation": GOOD["generation"], "reference": "order-1",
@@ -150,3 +150,64 @@ def test_monitor_has_full_25_category_registry_and_refund_account_statuses():
     assert "DO-NOT-LEAK" not in repr(item)
     assert public_item({"reference": "123", "source_id": "123",
                         "status": "awaiting_execution"}) is not None
+
+
+def test_short_or_missing_saved_items_never_certify_a_healthy_generation():
+    header = FakeCollection([{**GOOD, "owner_id": "owner", "count": 2}])
+    items = FakeCollection([{
+        "owner_id": "owner", "schema": SCHEMA, "category": "orders",
+        "generation": GOOD["generation"], "reference": "order-1",
+        "source_id": "1", "status": "not_posted",
+    }])
+    db = {"operational_accounting_monitor_headers_v1": header,
+          "operational_accounting_monitor_items_v1": items}
+    report = asyncio.run(section(db, "owner", "orders"))
+    assert report["coverage"] == "invalid_projection"
+    assert report["count"] is None
+    assert report["items"] == []
+
+
+def test_zero_header_with_phantom_item_does_not_say_no_missing_entries():
+    header = FakeCollection([{**GOOD, "owner_id": "owner", "count": 0}])
+    items = FakeCollection([{
+        "owner_id": "owner", "schema": SCHEMA, "category": "orders",
+        "generation": GOOD["generation"], "reference": "phantom",
+        "source_id": "1", "status": "not_posted",
+    }])
+    db = {"operational_accounting_monitor_headers_v1": header,
+          "operational_accounting_monitor_items_v1": items}
+    report = asyncio.run(section(db, "owner", "orders"))
+    assert report["coverage"] == "invalid_projection"
+    assert report["count"] is None
+
+
+def test_page_count_and_lookahead_are_verified_for_each_offset():
+    header = FakeCollection([{**GOOD, "owner_id": "owner", "count": 2}])
+    items = FakeCollection([{
+        "owner_id": "owner", "schema": SCHEMA, "category": "orders",
+        "generation": GOOD["generation"], "reference": "order-"+str(i),
+        "source_id": str(i), "status": "not_posted",
+    } for i in range(2)])
+    db = {"operational_accounting_monitor_headers_v1": header,
+          "operational_accounting_monitor_items_v1": items}
+    page1 = asyncio.run(section(db, "owner", "orders", limit=1))
+    assert len(page1["items"]) == 1 and page1["next_offset"] == 1
+    page2 = asyncio.run(section(db, "owner", "orders", offset=1, limit=1))
+    assert len(page2["items"]) == 1 and page2["next_offset"] is None
+    page3 = asyncio.run(section(db, "owner", "orders", offset=2, limit=1))
+    assert page3["items"] == [] and page3["count"] == 2
+
+
+def test_partial_saved_generation_missing_one_observed_item_stays_unknown():
+    header = FakeCollection([{**GOOD, "owner_id": "owner",
+                              "coverage": "partial", "count": 2}])
+    items = FakeCollection([{
+        "owner_id": "owner", "schema": SCHEMA, "category": "orders",
+        "generation": GOOD["generation"], "reference": "known-order",
+        "source_id": "1", "status": "awaiting_account_source",
+    }])
+    db = {"operational_accounting_monitor_headers_v1": header,
+          "operational_accounting_monitor_items_v1": items}
+    report = asyncio.run(section(db, "owner", "orders"))
+    assert report["coverage"] == "invalid_projection"
+    assert report["count"] is None
