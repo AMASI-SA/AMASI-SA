@@ -1,0 +1,309 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Heading, Icon } from './ApprovedFinanceUI';
+import { operationalMonitoringApi as api } from './operationalMonitoringApi';
+import './approvedMonitoring.css';
+
+// Presentation taxonomy only. No category triggers a live scan on page load.
+export const MONITOR_GROUPS = [
+  { id: 'sales', title: 'الطلبات والاسترجاعات', items: [
+    ['orders', 'قيود الطلبات', 'shopping-bag', 'الطلبات المؤهلة التي لم تُسجل قيودها.'],
+    ['order_payments', 'تحصيلات الطلبات', 'credit-card', 'دفعات الطلبات الجزئية أو الإضافية غير المسجلة.'],
+    ['returns', 'المرتجعات الكلية والجزئية', 'arrow-left-right', 'مبالغ الاسترجاع والتعويض التي لم يكتمل إثباتها.'],
+    ['refund_sources', 'استرجاعات دون حساب صرف', 'wallet', 'استرجاع تم رصده لكن لم يُحدد البنك أو المنصة التي أعادت المبلغ.'],
+    ['return_shipping', 'شحن المرتجعات', 'truck', 'رسوم شحن وإعادة منتجات مستحقة ولم تُثبت.'],
+  ]},
+  { id: 'suppliers', title: 'الموردون والمخزون', items: [
+    ['suppliers', 'فواتير الموردين', 'file-text', 'فواتير معتمدة لم يُسجل قيدها.'],
+    ['supplier_payments', 'سداد الموردين', 'hand-coins', 'سداد معتمد لم يُقفل مستحق المورد.'],
+    ['inventory', 'المخزون والتكلفة', 'package-check', 'حركات الاستلام وتكلفة المبيعات التي تستوجب قيدًا.'],
+  ]},
+  { id: 'shipping', title: 'شركات الشحن والموصلون', items: [
+    ['shipping', 'قيود شركات الشحن', 'truck', 'أجرة الشحن والتحصيل والتسويات غير المسجلة.'],
+    ['drivers', 'قيود الموصلين', 'users', 'العهد والتحصيلات ومستحقات التوصيل غير المسجلة.'],
+    ['driver_receipts', 'إيصالات الموصلين غير المعتمدة', 'receipt-text', 'إيصالات شبكة أو كاش بانتظار اعتماد المسؤول.'],
+  ]},
+  { id: 'payments', title: 'التحصيلات والمنصات والتسويات', items: [
+    ['pos_receipts', 'إيصالات الشبكة', 'credit-card', 'الإيصالات التي تحتاج اعتمادًا أو إثبات وصول البنك.'],
+    ['cash_receipts', 'إيصالات النقد', 'banknote', 'المبالغ المقبوضة دون استكمال تسجيلها.'],
+    ['providers', 'منصات الدفع', 'wallet', 'مدفوعات المنصات واسترداداتها غير المسجلة.'],
+    ['gateway_fees', 'رسوم بوابات الدفع', 'coins', 'العمولات الفعلية والرسوم المحسومة ولم تُثبت.'],
+    ['settlements', 'التسويات والكشوف', 'list-checks', 'كشف معتمد لم تُطابق أو تُرحّل حركاته المستحقة.'],
+    ['bank_transfers', 'التحويلات البنكية', 'landmark', 'حوالات مثبتة لم تسجل آثارها على الحساب الصحيح.'],
+  ]},
+  { id: 'obligations', title: 'الالتزامات والمصروفات', items: [
+    ['commissions', 'العمولات', 'coins', 'عمولات بيع وشحن وموصلين مستحقة لم تُثبت.'],
+    ['expenses', 'المصروفات', 'receipt-text', 'صرفيات ومصاريف معتمدة دون قيودها.'],
+    ['advertising', 'الإعلانات', 'megaphone', 'صرف إعلاني وتمويل حسابات لم يُثبت محاسبيًا.'],
+    ['payroll', 'الرواتب', 'users', 'استحقاقات الرواتب والمكافآت غير المسجلة.'],
+    ['custody', 'العهد والسلف', 'hand-coins', 'عهد ومصروفات عهد وسلف غير مثبتة.'],
+  ]},
+  { id: 'control', title: 'الضرائب والفروقات والقيود الأخرى', items: [
+    ['taxes', 'الضرائب', 'file-text', 'ضريبة مستحقة أو تسوية ضريبية غير مسجلة.'],
+    ['fx', 'فروقات العملات', 'coins', 'فروق صرف مثبتة تستوجب قيدًا ولم تسجل.'],
+    ['other', 'قيود وتسويات أخرى', 'layers', 'باقي القيود المستحقة التي لا تنتمي للأقسام السابقة.'],
+  ]},
+];
+export const MONITOR_SECTIONS = MONITOR_GROUPS.flatMap(group => group.items);
+const SECTIONS_BY_ID = Object.fromEntries(MONITOR_SECTIONS.map(s => [s[0], s]));
+
+const EXISTING_REVIEW_ROUTES = {
+  driver_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة تحصيلات الموصلين'],
+  pos_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة الإيصالات'],
+  shipping: ['/operational-balances/shipping-review', 'فتح مراجعة أجور الشحن'],
+  suppliers: ['/operational-balances?view=parties', 'فتح حسابات الموردين'],
+};
+
+const stateLabel = {
+  not_posted: 'لم يسجل قيد', posting_failed: 'فشل الترحيل',
+  partial_posting: 'ترحيل جزئي', awaiting_approval: 'بانتظار الاعتماد',
+  source_unavailable: 'مصدر غير متاح', needs_review: 'تحتاج مراجعة',
+  unmatched_receipt: 'إيصال غير مطابق', awaiting_account_source: 'حدد حساب الصرف',
+  awaiting_execution: 'بانتظار التنفيذ', pending_settlement: 'بانتظار التسوية',
+};
+const coverageLabel = {
+  complete: 'مُطابَق بالمصدر', partial: 'فحص جزئي',
+  unavailable: 'المصدر غير متاح', not_connected: 'لم يُربط المصدر',
+  invalid_projection: 'نتيجة فحص غير صالحة',
+};
+const initial = { loading: true, data: null, error: null };
+const dateLabel = value => {
+  if (!value) return 'لم يُفحص بعد';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'تاريخ غير متاح' : date.toLocaleString('ar-SA');
+};
+const messageForError = error => error?.response?.status === 403
+  ? 'ليست لديك صلاحية قراءة إدارة المراقبة.'
+  : 'تعذر قراءة نتيجة المراقبة المحفوظة. لا يعني هذا عدم وجود قيود معلقة.';
+
+function Coverage({ meta }) {
+  if (!meta) return <span className="monitor-status">غير مفحوص</span>;
+  return <span className="monitor-status" data-coverage={meta.coverage}>
+    {coverageLabel[meta.coverage] || 'حالة غير معلومة'}
+  </span>;
+}
+
+function SectionCard({ entry, meta, onOpen }) {
+  const [id, title, icon, description] = entry;
+  const known = meta?.coverage === 'complete' && Number.isSafeInteger(meta?.count) && meta.count >= 0;
+  const partial = meta?.coverage === 'partial'
+    && Number.isSafeInteger(meta?.observed_count) && meta.observed_count >= 0;
+  const count = known ? meta.count : partial ? meta.observed_count : null;
+  return <button type="button" className="monitor-category panel" onClick={() => onOpen(id)}
+    data-testid={'monitor-category-' + id}>
+    <span className="monitor-category-top"><Icon name={icon}/><strong>{title}</strong><Icon name="chevron-left"/></span>
+    <small>{description}</small>
+    <span className="monitor-category-bottom">
+      <Coverage meta={meta}/>
+      <span className="monitor-category-count"
+        aria-label={known ? count + ' حالة معلقة مثبتة بنطاق الفحص'
+          : partial ? count + ' حالة مرصودة جزئيًا، الإجمالي غير معروف' : 'عدد غير معروف'}>
+        <b>{count == null ? '—' : count.toLocaleString('ar-SA')}</b>
+        {partial && <small>مرصود جزئيًا</small>}
+      </span>
+    </span>
+  </button>;
+}
+
+function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
+  const meta = data;
+  const rows = Array.isArray(meta?.items) ? meta.items : [];
+  return <section className="panel sheet monitor-results" data-testid="monitor-results">
+    <div className="section-head">
+      <h2>العمليات المعلقة — {selected[1]}</h2>
+      <button type="button" className="textbtn" onClick={onRetry}>إعادة قراءة النتائج المحفوظة</button>
+    </div>
+    {loading ? <p role="status">جارٍ قراءة نتائج المراقبة المحفوظة…</p>
+      : error ? <p role="alert" className="note">{messageForError(error)}</p>
+      : <>
+        <div className="monitor-coverage-line">
+          <Coverage meta={meta}/>
+          <span>آخر فحص: {dateLabel(meta?.scanned_at)}</span>
+        </div>
+        {meta?.coverage !== 'complete' && <p className="note" role="status">
+          {meta?.coverage === 'partial'
+            ? 'الفحص جزئي. العناصر الظاهرة موثقة، لكن العدد الإجمالي غير معروف.'
+            : 'لم تجهز بيانات هذا المصدر للمراقبة بعد. عدم ظهور سجلات لا يعني أن القيود مكتملة.'}
+        </p>}
+        {meta?.coverage === 'complete' && meta.count === 0 && <p className="empty">
+          لم تُكتشف قيود معلقة ضمن نطاق الفحص المثبت بتاريخ أعلاه.
+        </p>}
+        {rows.length > 0 && <div className="monitor-table-wrap">
+          <table className="monitor-table"><thead><tr>
+            <th>المرجع</th><th>العملية</th><th>المبلغ</th>
+            {['returns','refund_sources'].includes(selected[0]) && <th>نوع الاسترجاع</th>}
+            {['returns','refund_sources'].includes(selected[0]) && <th>الحساب الذي صُرف منه</th>}
+            <th>المشكلة</th><th>الحالة</th><th>أثر القيد</th>
+          </tr></thead><tbody>{rows.map((item, index) =>
+            <tr key={(item.case_id || item.source_id || 'row') + ':' + index}>
+              <td><bdi>{item.reference || item.source_id}</bdi>
+                {item.refund_reference && <small>مرجع الاسترجاع: <bdi>{item.refund_reference}</bdi></small>}</td>
+              <td>{item.source_type || 'عملية مالية'}</td>
+              <td><bdi>{item.amount == null ? '—' : item.amount + ' ' + (item.currency === 'SAR' ? 'ر.س' : item.currency || '')}</bdi></td>
+              {['returns','refund_sources'].includes(selected[0]) && <td>{
+                item.refund_scope === 'partial' ? 'جزئي' : item.refund_scope === 'full' ? 'كامل' : 'غير مثبت'
+              }</td>}
+              {['returns','refund_sources'].includes(selected[0]) && <td>{
+                item.refund_source_label ||
+                (item.refund_source_type && item.refund_source_id
+                  ? item.refund_source_type === 'bank' ? 'بنك مسجل' : 'منصة مسجلة'
+                  : 'لم يُحدد بعد')
+              }</td>}
+              <td>{item.reason_label || item.reason_code || 'لم يُحدد السبب'}</td>
+              <td>{stateLabel[item.status] || 'غير معروف'}</td>
+              <td>{item.recorded_effect_id
+                ? <bdi>{item.recorded_effect_id}</bdi>
+                : item.expected_effect || 'لم يُثبت الأثر'}</td>
+            </tr>)}</tbody></table>
+        </div>}
+        {EXISTING_REVIEW_ROUTES[selected[0]] && <p className="monitor-refund-advice">
+          لمعالجة المشكلة استخدم صفحة المراجعة الحالية، دون إنشاء مسار ترحيل إضافي.
+          <Link to={EXISTING_REVIEW_ROUTES[selected[0]][0]}>{EXISTING_REVIEW_ROUTES[selected[0]][1]}</Link>
+        </p>}
+        {['returns', 'refund_sources'].includes(selected[0]) && <p className="monitor-refund-advice">
+          تحديد مصدر الصرف يحتاج مستندًا فعليًا من البنك أو منصة الدفع، وليس طريقة الدفع الأصلية للطلب.
+          <Link to="/operational-balances?view=refund">افتح مسار تسجيل الاسترجاع الموجود في ميزان</Link>
+          ؛ عرض المراقبة لا يُنشئ قيدًا.
+        </p>}
+        {rows.length > 0 && <div className="monitor-pagination">
+          <button type="button" disabled={offset === 0} onClick={() => onPage(Math.max(0, offset - 25))}>السابق</button>
+          <span>من {offset + 1} إلى {offset + rows.length}</span>
+          <button type="button" disabled={meta?.next_offset == null}
+            onClick={() => onPage(meta.next_offset)}>التالي</button>
+        </div>}
+      </>}
+  </section>;
+}
+
+/**
+ * Original Salla order-list gaps are separate saved source observations.
+ * They do NOT replace the signed payment inbox monitor or prove due journals.
+ * Only mounted when the owner explicitly opens the orders monitor category.
+ */
+function OriginalSallaSourceGaps() {
+  const [read, setRead] = useState(initial);
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setRead(initial);
+    api.nativeSallaGaps(controller.signal).then(data => {
+      if (!controller.signal.aborted) setRead({ loading: false, data, error: null });
+    }).catch(error => {
+      if (!controller.signal.aborted) setRead({ loading: false, data: null, error });
+    });
+    return () => controller.abort();
+  }, [version]);
+  const meta = read.data;
+  const rows = Array.isArray(meta?.items) ? meta.items : [];
+  const valid = meta?.coverage === 'partial';
+  return <section className="panel sheet monitor-native-salla" data-testid="monitor-original-salla-source-gaps">
+    <div className="section-head">
+      <h2>طلبات سلة التي لم تصل إلى ميزان</h2>
+      <button type="button" className="textbtn" onClick={() => setVersion(n => n + 1)}>
+        إعادة قراءة نتائج المصدر المحفوظة
+      </button>
+    </div>
+    <p className="monitor-source-disclaimer">
+      هذه مقارنة بين قائمة طلبات سلة المحفوظة وبيانات مصدر الطلبات بميزان.
+      عدم وجود طلب في ميزان ليس دليلًا كافيًا أنه مدفوع أو يستحق قيدًا.
+      هذه الصفحة لا تشغّل فحص سلة الحي ولا تُنشئ أي قيد.
+    </p>
+    {read.loading ? <p role="status">جارٍ فتح نتائج سلة المحفوظة…</p> : read.error
+      ? <p role="alert" className="note">{messageForError(read.error)}</p>
+      : !valid ? <p className="note" role="status">
+        {meta?.coverage === 'invalid_projection'
+          ? 'نتيجة مصدر سلة المحفوظة غير صالحة؛ لم تُعتمد أي حالات.'
+          : 'لم تُحفظ بعد نتيجة صالحة لفحص طلبات سلة الأصلية. لا يعني ذلك اكتمال الطلبات.'}
+      </p>
+      : <>
+        <p className="monitor-coverage-line">
+          <span className="monitor-status" data-coverage="partial">فحص جزئي فقط</span>
+          <span>آخر قراءة: {dateLabel(meta.as_of)}</span>
+          <span>{meta.observed_count?.toLocaleString('ar-SA') || '٠'} حالات مرصودة من النوافذ المحفوظة، الإجمالي غير معروف</span>
+        </p>
+        {rows.length ? <div className="monitor-table-wrap">
+          <table className="monitor-table"><thead><tr>
+            <th>رقم الطلب في سلة</th><th>نوع المشكلة</th><th>حالة المراجعة</th>
+          </tr></thead><tbody>{rows.map(item => <tr key={item.source_id}>
+            <td><bdi>{item.reference}</bdi></td>
+            <td>{item.reason_label}</td>
+            <td>مطابقة مصدر الطلب، لا قيد مالي مؤكد</td>
+          </tr>)}</tbody></table>
+        </div> : <p className="note">لا توجد حالات مرصودة داخل النوافذ المحفوظة فقط؛ بقية الطلبات لم يثبت اكتمال فحصها.</p>}
+        {(meta.more_items || meta.more_audits) &&
+          <p className="note" role="status">توجد نتائج أخرى خارج حدود العرض. هذا ليس كشفًا كاملًا لجميع طلبات سلة.</p>}
+      </>}
+  </section>;
+}
+
+export default function ApprovedMonitoringCenter() {
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('section');
+  const selected = SECTIONS_BY_ID[requested] || null;
+  const [overview, setOverview] = useState(initial);
+  const [result, setResult] = useState(initial);
+  const [offset, setOffset] = useState(0);
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setOverview(initial);
+    api.overview(controller.signal).then(data => {
+      if (!controller.signal.aborted) setOverview({ loading: false, data, error: null });
+    }).catch(error => {
+      if (!controller.signal.aborted) setOverview({ loading: false, data: null, error });
+    });
+    return () => controller.abort();
+  }, [reload]);
+
+  useEffect(() => {
+    if (!selected) { setResult({ loading: false, data: null, error: null }); return; }
+    const controller = new AbortController();
+    setResult(initial);
+    api.section(selected[0], offset, controller.signal).then(data => {
+      if (!controller.signal.aborted) setResult({ loading: false, data, error: null });
+    }).catch(error => {
+      if (!controller.signal.aborted) setResult({ loading: false, data: null, error });
+    });
+    return () => controller.abort();
+  }, [selected, offset, reload]);
+
+  const byId = useMemo(() => Object.fromEntries((overview.data?.categories || [])
+    .map(item => [item.category, item])), [overview.data]);
+
+  const select = category => {
+    const next = new URLSearchParams(params);
+    if (category) next.set('section', category);
+    else next.delete('section');
+    next.set('view', 'monitor');
+    setOffset(0);
+    setParams(next);
+  };
+
+  return <div className="monitor-page" data-testid="operational-monitor-page">
+    <Heading title="إدارة المراقبة المحاسبية"
+      subtitle="تكتشف القيود التي لم تُسجل، دون تغيير مسار تسجيل الأرصدة التشغيلية."/>
+    <div className="monitor-intro">
+      <Icon name="shield-check"/>
+      <p>هذه الصفحة مستقلة عن تقارير الأرصدة. تقرأ نتائج فحص محفوظة فقط؛ ولا تُنشئ قيودًا أو تحدّث الأرصدة أو تعيد الترحيل تلقائيًا.</p>
+    </div>
+    {overview.error && <p role="alert" className="note">{messageForError(overview.error)}</p>}
+    {overview.loading && <p role="status">جارٍ قراءة ملخص المراقبة…</p>}
+    {selected && <div className="monitor-breadcrumb">
+      <button type="button" onClick={() => select(null)}>جميع أقسام المراقبة</button>
+      <Icon name="chevron-left"/><strong>{selected[1]}</strong>
+    </div>}
+    {!selected ? <div className="monitor-groups" data-testid="monitor-sections">
+      {MONITOR_GROUPS.map(group => <section key={group.id} aria-label={group.title}>
+        <h2 className="monitor-group-title">{group.title}</h2>
+        <div className="monitor-grid">{group.items.map(entry =>
+          <SectionCard key={entry[0]} entry={entry}
+            meta={byId[entry[0]]} onOpen={select}/>)}</div>
+      </section>)}
+    </div> : <Results selected={selected} data={result.data} error={result.error}
+      loading={result.loading} onRetry={() => setReload(n => n + 1)}
+      offset={offset} onPage={setOffset}/>}
+    {selected?.[0] === 'orders' && <OriginalSallaSourceGaps/>}
+    <p className="monitor-footer">العدد «—» يعني أن مصدر هذا القسم لم يقدّم فحصًا مكتملًا، وليس صفر قيود مفقودة.</p>
+  </div>;
+}
