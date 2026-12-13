@@ -1,0 +1,28 @@
+{
+  "accepted_mezan_deployment_sha": "fbfc103ef6a8941af4ef0ffa6b2dad545941a24f",
+  "bundle_digest_sha256": "6d600156098fb4f8b054020690c81ea285804ac26138be5d7278a836b92f1302",
+  "cache_unit_passed": 22,
+  "command": "python3 -B -m unittest discover -s ops/whatsapp_commercial -p 'test_*.py' -v",
+  "connection_passed": 30,
+  "credential_passed": 16,
+  "discovered": 70,
+  "exit_code": 0,
+  "independent_review": "source and boundary review passed; six source hashes verified against accepted deployment; live acceptance not implied",
+  "live_credential_generation": false,
+  "passed": 68,
+  "production_calls": false,
+  "production_mutation": false,
+  "resolved_initial_ci_failure": {
+    "cause": "unsupported list_indexes keyword; BSON SON index mapping compatibility also corrected",
+    "executed": 70,
+    "failed": 1,
+    "isolated_only": true,
+    "passed": 69,
+    "run_id": 48128992121,
+    "skipped": 0,
+    "source_sha": "6e0503665d0b96f24e2a00e5f4ed399ab82f1575"
+  },
+  "schema": "whatsapp_readiness_local_verification_v1",
+  "skipped": 2,
+  "skips": "isolated Mongo opt-in absent locally; CI must execute both tests"
+}
