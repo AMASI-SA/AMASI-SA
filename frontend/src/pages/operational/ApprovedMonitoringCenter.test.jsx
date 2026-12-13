@@ -109,3 +109,24 @@ test('partial refund missing payout account is explicit and the existing refund 
   expect(host.querySelector('a[href="/operational-balances?view=refund"]')).not.toBeNull();
   expect(host.textContent).not.toContain('لا توجد قيود مفقودة');
 });
+
+test('overview shows observed partial findings but never certifies total or zero', async () => {
+  api.overview.mockResolvedValueOnce({ categories: [
+    { category: 'refund_sources', coverage: 'partial', count: null,
+      observed_count: 3, scanned_at: '2026-12-13T01:00:00Z' },
+    { category: 'driver_receipts', coverage: 'partial', count: null,
+      observed_count: 0, scanned_at: '2026-12-13T01:00:00Z' },
+  ] });
+  await open();
+  const refund = host.querySelector('[data-testid="monitor-category-refund_sources"]');
+  const driver = host.querySelector('[data-testid="monitor-category-driver_receipts"]');
+  expect(refund.textContent).toContain('مرصود جزئيًا');
+  expect(refund.querySelector('.monitor-category-count').getAttribute('aria-label'))
+    .toContain('الإجمالي غير معروف');
+  expect(refund.textContent).toContain((3).toLocaleString('ar-SA'));
+  expect(driver.textContent).toContain('مرصود جزئيًا');
+  expect(driver.querySelector('.monitor-category-count').getAttribute('aria-label'))
+    .toContain('الإجمالي غير معروف');
+  expect(driver.textContent).toContain((0).toLocaleString('ar-SA'));
+  expect(api.section).not.toHaveBeenCalled();
+});
