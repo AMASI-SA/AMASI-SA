@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue exact current-A3bfc1dc932b6160bff174c6c320cc1b26af96998 CI on Draft PR2397. Await all applicable current workflows and foreign PR2394 lease closure. Fresh native status must be inactive before rehearsal or /app change; never abort/verify foreign lease. Then copy NEW JSONd85b51... as intent-only B and require exact-B CI/two clean-clone rehearsals/native normal merge/all v5 gates. Superseded A1 candidate8a3b.../old PR2395 must not be used. Actual unsupported original files remain unread, no Emkan fee support/posting claimed. Keep supplier recovery accepted, do not repeat.",
-  "updated_utc": "2026-12-13T21:36:31.665112+00:00",
+  "updated_utc": "2026-12-13T21:48:46.260967+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -588,11 +588,11 @@
     "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2400",
     "draft": false,
-    "state": "SINGLE_NATIVE_PUBLICATION_STARTED_AWAIT_NEWER_SUCCESS_AND_ORIGINAL_FULL_VERIFY",
+    "state": "NEWER_NATIVE_GREEN_SUCCESS_OBSERVED_ORIGINAL_FULL_THREE_PROBE_VERIFY_NEXT",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
-    "production_changed": false,
+    "production_changed": true,
     "lease_created": true,
     "native_reference_reader_limit": "Read-only native legacy provider-list route does not expose Emkan and existing accounting source path is unavailable. These UI/API failures do not prove payment transaction mappings absent. No configuration/accounting activation or financial write attempted. Inspect actual original file/PO references first after the governed original-reader publication.",
     "foreign_release": {
@@ -662,7 +662,7 @@
         "producer_log_json_sha256": "2364e906daa94b98c2269bc96f77e6d734a2d508d11395f94725dafd8791bac4",
         "full_validation": "Current exact-A Linux producer passed unmodified full candidate loader, reproducible frontend A/B builds, Git-derived backend/control manifests and clean worktree. Plugin downloaded archive, exact artifact digest and A/J checked, original JSON bytes retained owner-local. Independent Git backend/control manifest equality passed. Windows full POSIX mode validation remains unsupported; no mode/guard/limit bypass."
       },
-      "production_changed": false,
+      "production_changed": true,
       "lease_created": true,
       "intent_git_proof": "Only current exact Linux artifact JSON copied. Git blob SHA2564b1fe493e9fe8ef4f4688d181dea1ce4faa28bc953f31bd5c6f0383e4d8e2dfc, source A ancestor, J-to-A intent history empty, A-to-B diff only release/release-intent-v5.json. Official verify_release_intent_git re-derived exact Backend/control manifests and passed; worktree clean, B pushed. Windows full POSIX loader remains unsupported; both exact-B clean-clone Linux gates required.",
       "before_B_gate": "Fresh unmodified native status inactive; original foreign3-check report exact A/M/R verified read-only and original bytes preserved after closure, shared tracked files clean and fresh origin unchanged J2256. No other owner lease operation.",
@@ -685,7 +685,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Continue existing single native publication, no repeat. Require explicit newer native green success later than Dec13,11:44PM, then original unmodified guard verify --url https://mezansalla.com once with durable stdout/stderr/start/exit. Preserve exact A76df/M1b34/R99 lease until full3checks verified and automatically closed; never duplicate original verifier while running/unknown. Keep no financial writes until both UI success and full proof. Read-only originals may be inspected from newly deployed UI while verification runs. Never deploy evidence-only branch or replay supplier recovery.",
+    "next": "Run original unmodified guard verify --url https://mezansalla.com once, preserving worker/verifier PIDs and durable original stdout/stderr/start/exit. Require exact A76df/M1b34/R99 and three full rounds, not one replica. Never rerun while original verifier running or state unknown. Matching own lease stays active until original full success closes it; fresh status inactive required. Read-only original downloads/inspection may proceed from newly published owner UI while verifier runs. No financial writes until both native success and full proof. Never deploy evidence-only branch or repeat supplier recovery.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -861,17 +861,19 @@
       "publish_clicked_once": true,
       "native_started_text": "Deployment Started Dec14,12:35AM",
       "native_previous_completion": "Deployment finished Dec13,11:44PM",
-      "state": "Packaging latest changes",
+      "state": "Succeeded",
       "prepublish_exit": 0,
       "prepublish_checked_at": "2026-12-13T21:34:53.067654+00:00",
       "prepublish_report": ".git/statement-original-2400/prepublish-20261213T213448Z.json",
       "prepublish_sha256": "0cc919b3cdf700516e209652f5f992af5d168c4f600cb984e6fd6c658e78a332",
       "final_gate_immediately_before_single_native_publish": true,
-      "newer_success_observed": false,
+      "newer_success_observed": true,
       "official_full_verification_run": false,
       "production_acceptance": false,
       "financial_write": false,
-      "scope": "Actual native final Publish changes clicked once only after all exact-M push workflows passed and fresh original prepublish exit0/exact A/M/R. Native started/packaging snapshot visible. This is not deployment success; matching own lease stays active. Never click publish again while pending."
+      "scope": "Actual native final Publish changes clicked once only after all exact-M push workflows passed and fresh original prepublish exit0/exact A/M/R. Native started/packaging snapshot visible. This is not deployment success; matching own lease stays active. Never click publish again while pending.",
+      "native_success_text": "Green Deployment finished Dec14,12:47AM",
+      "native_success_evidence": "Actual correct salla-analytics/mezansalla.com native screenshot shows newer green completion than prior Dec13,11:44PM, and Republish controls restored. One final publish click only. Not full Production acceptance until original3verify succeeds."
     }
   }
 }
