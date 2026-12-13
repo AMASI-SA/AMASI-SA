@@ -15,7 +15,7 @@ import os
 from operational_monitor_snapshot_publisher import HEADERS, SCHEMA, fingerprint
 
 ENABLED = "MEZAN_MONITOR_SAVED_SCAN_ENABLED"
-CATEGORIES = ("refund_sources", "driver_receipts", "suppliers", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements")
+CATEGORIES = ("refund_sources", "driver_receipts", "suppliers", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping")
 
 
 def enabled():
@@ -47,6 +47,9 @@ async def _read_category(db, owner_id, category):
     if category == "settlements":
         from operational_monitor_saved_statements import collect_saved_statement_review_candidates
         return await collect_saved_statement_review_candidates(db, owner_id)
+    if category in {"returns", "return_shipping"}:
+        from operational_monitor_saved_item_returns import collect_saved_item_return_cases
+        return await collect_saved_item_return_cases(db, owner_id, category=category)
     raise ValueError("unknown monitor preview category")
 
 
