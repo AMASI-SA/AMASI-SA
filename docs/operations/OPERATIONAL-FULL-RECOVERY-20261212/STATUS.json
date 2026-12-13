@@ -163,12 +163,12 @@
   "last_checkpoint_utc": "2026-12-13T21:11:50.496911+00:00",
   "active_followup": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-    "branch": "codex/operational-emkan-source-fees-20261214",
+    "branch": "codex/operational-emkan-fees-courier-current-20261214",
     "source_a": "76df653492b403d4389cea863c1e886f936fb38e",
-    "base": "2256ccf0df614b05f19c9b5b8d1b41884c3a447b",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+    "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
     "draft": false,
-    "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
+    "state": "COURIER_CURRENT_CANDIDATE_VERIFIED_LOCAL_DEPENDENCY_FIXED_COMBINED_RECHECK_NEXT",
     "status_path": "docs/operations/OPERATIONAL-STATEMENT-ORIGINAL-READ-20261213/STATUS.json on source branch",
     "contract": "Owner-only exact preserved original statement attachment. Private bounded read with source/session/hash/size/current-owner verification and explicit cancellable browser download; no financial aggregate hydrate/approval/post/provider call or employee permission expansion. Required before inspecting actual unsupported source bytes safely.",
     "verification": "20 final new HTTP/real Mongo8 original-reader cases and137 adjacent existing cases passed.152 unique affected UI/API/public-history cases passed. Real Mongo content-read cap observer replaces an invalid mongomock interception probe. Owned test fixture stopped, data preserved.",
@@ -265,7 +265,7 @@
       "frontend_job": 151227739870,
       "frontend": "1912tests/119suites in63.21s; browser/mobile/worker isolation,stock,CodeQL/security passed"
     },
-    "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
+    "next": "Run fresh exact-Git-byte ERP source+mount checks, restore all22 original Windows inputs exactly, then repeat the entire265-case combined current-source test selection after installing CI-pinned missing local dependency. Then verify remaining exact-current-A CI and fresh origin. Source needs new exact candidate intent-only B; never reuse old pair. No actual financial write until normal native browser merge/shared full adapter/own prepare/prepublish/newer native success/full original3verify.",
     "bounded_native_source_read": {
       "outcome": "Exact authenticated owner history references were read through native rendered JSON. A bounded metadata-only lookup for the selected exact visible statement did not find it in configured development context. No original bytes read, no alternate database or tenant search; this does not prove absence in Production. Resume through the authenticated owner original-download UI after verified publication.",
       "isolation": "Default interpreter lacked reader modules. Dedicated transient reader outside /app used exact tracked dependency versions; existing app dependencies/config/source/permissions untouched. No environment values or secrets printed, no DB or financial writes. Reader processes exited.",
@@ -503,7 +503,7 @@
       "status": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json"
     },
     "repository": "AMASI-SA/AMASI-SA",
-    "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
+    "A": "87dd2a7b244a5aad4e6e5345f7a80a8b1968690e",
     "J": "faa9271033af9b82ac27db7c9756cb89712cce6d",
     "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
     "new_release_or_financial_write": false,
@@ -808,18 +808,16 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T23:06:06.551320+00:00",
+  "updated_utc": "2026-12-13T23:18:22.221505+00:00",
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-    "state": "BOTH_EXACT_B_HOST_REHEARSALS_AND_DOWNLOADED_ARTIFACTS_VERIFIED_REMAINING_CI_RUNNING",
-    "repository": "AMASI-SA/AMASI-SA",
-    "branch": "codex/operational-emkan-source-fees-20261214",
-    "A": "52831c7980327dd934d8c76f30d889c02d6555bf",
-    "J": "faa9271033af9b82ac27db7c9756cb89712cce6d",
-    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
+    "state": "COURIER_CURRENT_CANDIDATE_VERIFIED_LOCAL_DEPENDENCY_FIXED_COMBINED_RECHECK_NEXT",
+    "branch": "codex/operational-emkan-fees-courier-current-20261214",
+    "A": "87dd2a7b244a5aad4e6e5345f7a80a8b1968690e",
+    "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
+    "next": "Run fresh exact-Git-byte ERP source+mount checks, restore all22 original Windows inputs exactly, then repeat the entire265-case combined current-source test selection after installing CI-pinned missing local dependency. Then verify remaining exact-current-A CI and fresh origin. Source needs new exact candidate intent-only B; never reuse old pair. No actual financial write until normal native browser merge/shared full adapter/own prepare/prepublish/newer native success/full original3verify.",
     "status_document": "docs/operations/OPERATIONAL-EMKAN-SOURCE-FEES-20261214/STATUS.json",
-    "new_release_or_financial_write": false,
-    "next": "Wait for remaining exact-B Operational/Stock/CodeQL checks and inspect results. Both host adapter jobs actually executed and passed; all original archives/GitHub digests, generated frontend bytes/proof/identity/exact intent and isolated package proofs independently matched. Preserve A/B. Then normal native browser merge/tree/ancestry proof; fresh inactive shared guard and normal exact-M adapter; prepare/prepublish/single native publish/newer green/full original3verify before financial acceptance.",
-    "B": "74a7663d95a9a3037937af1a249bfd75c501002c"
+    "new_release_or_financial_write": false
   }
 }
