@@ -31,4 +31,9 @@ jobs:
           PYTHON_DOTENV_DISABLED: "1"
         run: |
           set -euo pipefail
-          python -m pytest --noconftest -q backend/tests/test_operational_monitor*.py --tb=short -ra
+          # The actual canonical provider-history integration suite has its
+          # own dependency-pinned workflow (operational-monitor-real-provider-history).
+          # Keep the focused synthetic suite independently executable.
+          python -m pytest --noconftest -q backend/tests/test_operational_monitor*.py
+            --ignore=backend/tests/test_operational_monitor_real_provider_history.py
+            --tb=short -ra
