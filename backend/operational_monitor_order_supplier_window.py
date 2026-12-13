@@ -127,3 +127,58 @@ def customer_order_supplier_receipt_gaps(
         "observed_count": len(findings), "findings": findings,
         "financial_posting_performed": False, "stock_mutation_performed": False,
     }
+
+def reconcile_supplier_receipts_with_workflow_assignments(
+    order_items, supplier_acceptances, workflow_rows, *,
+    owner_id, allowed_receiving_statuses,
+    orders_complete=False, acceptances_complete=False,
+    assignments_complete=False,
+):
+    """Join original supplier line evidence to Mezan reviewed-preparation workflow.
+
+    Real workflow source: last_preparation_assignment by order_number.
+    Never infer assignment from order status or unrelated preparation file.
+    """
+    if any(type(v) is not bool for v in (
+        orders_complete, acceptances_complete, assignments_complete,
+    )):
+        raise ValueError("explicit source coverage required")
+    if not isinstance(workflow_rows, (list, tuple)) or len(workflow_rows) > MAX_ROWS:
+        raise ValueError("bounded assignment inventory required")
+    assignments = {}
+    for workflow in workflow_rows:
+        if not isinstance(workflow, dict) or workflow.get("user_id") != owner_id:
+            raise ValueError("preparation assignment tenant scope mismatch")
+        number = workflow.get("order_number")
+        if not _id(number):
+            raise ValueError("missing assignment order number")
+        if number in assignments:
+            raise ValueError("ambiguous preparation assignment for order")
+        raw = workflow.get("last_preparation_assignment")
+        if raw is not None and not isinstance(raw, dict):
+            raise ValueError("corrupt preparation assignment")
+        if isinstance(raw, dict):
+            employee = raw.get("responsible_employee_id")
+            if not _id(employee) or not _id(raw.get("batch_id")):
+                raise ValueError("incomplete assigned preparation file")
+            assignments[number] = employee.strip()
+        else:
+            assignments[number] = None
+    bound = []
+    for item in order_items:
+        if not isinstance(item, dict) or item.get("owner_id") != owner_id:
+            raise ValueError("source order owner mismatch")
+        number = item.get("order_number")
+        if not _id(number):
+            raise ValueError("order number required for workflow linkage")
+        assigned = assignments.get(number)
+        if _id(item.get("assigned_employee_id")) and item["assigned_employee_id"] != assigned:
+            raise ValueError("inline assignment conflicts with workflow source")
+        bound.append({**item, "assigned_employee_id": assigned})
+    return customer_order_supplier_receipt_gaps(
+        bound, supplier_acceptances, owner_id=owner_id,
+        allowed_receiving_statuses=allowed_receiving_statuses,
+        orders_complete=orders_complete,
+        acceptances_complete=acceptances_complete,
+        assignment_inventory_complete=assignments_complete,
+    )
