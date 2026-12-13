@@ -464,3 +464,36 @@ def test_provider_opening_with_unavailable_history_verification_cannot_be_missin
             sys.modules.pop("operational_provider_history",None)
         else:
             sys.modules["operational_provider_history"]=old
+
+
+def test_previously_recorded_cod_fact_vetoes_a_second_gateway_receipt():
+    data=saved()
+    data["engine"]["facts"]["cod_collection:"+OID]={
+        "order_id":OID,"amount":"300.00","party_type":"store_driver",
+    }
+    row=one(classify(state=data))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="cod_collection_or_receivable_overlap"
+
+
+def test_cod_obligation_still_needs_review_before_claiming_missing_platform_receivable():
+    data=saved()
+    data["engine"]["obligations"]["cod:"+OID]={
+        "id":"cod:"+OID,"kind":"cod","currency":"SAR",
+        "confirmed":"300.00","direction":"receivable",
+    }
+    row=one(classify(state=data))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="cod_collection_or_receivable_overlap"
+
+
+def test_pending_manual_receipt_cannot_be_laundered_into_new_gateway_payment():
+    data=saved()
+    data["customer_collections"]=[{
+        "status":"pending","order_id":OID,
+        "order_number":NUMBER,"amount":"300.00",
+        "destination_type":"bank",
+    }]
+    row=one(classify(state=data))
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="customer_collection_pending_or_existing"
