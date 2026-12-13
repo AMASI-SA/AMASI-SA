@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-FULL-RECOVERY-20261212",
-  "state": "ORIGINAL_RECOVERY_VERIFIED_SUPPLIER_FOLLOWUP_VERIFIED_FINANCIAL_RECOVERY_ACTIVE",
+  "state": "SUPPLIER_RECOVERY_ACCEPTED_PARENT_ORIGINAL_SOURCE_HOLDS_EXPLICIT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-full-recovery-handoff-20261213",
   "base": "04eae6f1f62868470eb9c8de1c70a93c67322d79",
@@ -71,7 +71,7 @@
   "lease_created": true,
   "local_fixture": "Owned isolated official Mongo8.0.12 was shut down using its native admin command after final verification; the owned process and loopback listener were confirmed stopped. Retained vendor binary, data and owner-local ownership evidence are preserved.",
   "privacy": "Only synthetic fixtures and technical verification evidence may enter Git/CI. Owner financial records, statement rows, amounts/counts and identifiers stay owner-local.",
-  "next": "Read fresh native receiving comparison against the newly saved cutoff without repeating the financial correction or refresh. Verify corrected receipt and newer invoice disposition, retain original preservation report and checkpoint parent source limits. Investigate manual refresh performance only from exact current-request trace; do not raise deadlines or claim the scheduled job failed.",
+  "next": "Supplier recovery and normal-reconciliation acceptance are complete: never replay correction or deployments. Parent unsupported-source work needs original uploaded bytes and exact owner-native transaction links, currently absent from available native download/read surfaces; development Cloud database owner assertion previously failed and must not be bypassed. Review a minimal owner-bound original-source reader before any new Emkan parser or financial posting. Preserve bank-match/refund/original-date gaps as evidence cases.",
   "handoff_base": "886d6801a46d50acf30ac20c5545a5079548b2b2",
   "frozen_release_branch": "codex/operational-full-recovery-20261212",
   "handoff_branch_is_evidence_only": true,
@@ -140,8 +140,8 @@
     "source_reader_limit": "A read-only attempt in the existing development Cloud workspace stopped at the exact owner/revision assertion. The requested owner metadata was absent there, so no original-source records were read. Never treat that database as production evidence or change credentials/config to bypass the mismatch. Native authenticated production reads remain the authority.",
     "latest_native_preservation": "Read and downloaded a newer original native recovery report without triggering calculation. All prior physical movement/opening/request sets are preserved with matching full-record digests, no missing/changed records and no new duplicate keys. New source recognition is reported separately; original-date/source completeness remains unverified. Complete actual report and calculations retained owner-local only.",
     "supplier_current_refresh": "The exact blocked canonical sources were each refreshed once through the native authorized order UI. Every success receipt was inspected; every resulting piece proof now verifies. The customer cancellation state was preserved. No invoice-paid or opening coverage assertion made.",
-    "current_normal_refresh": "Historical visible refresh timed out without saving. It was not replayed. The subsequent existing authorized scheduler saved a newer native comparison and source-proven recovery; no schedule setting changed.",
-    "supplier_source_recovery": "The original authorized scheduler subsequently committed after the exact canonical-source refreshes. Fresh native receiving coverage and original recovery report independently prove source-refresh-held approved receiving components recovered at their original invoice dates. Existing manual/automatic/opening/request records have matching complete native preservation digests; no new duplicate keys. The remaining denomination error is separate. Exact private counts, invoices and amounts stay only in owner Downloads.",
+    "current_normal_refresh": "One manual request timed out and was not repeated. The existing scheduler subsequently saved a newer native result. Fresh native comparison and downloaded original preservation report accepted; original-date/source completeness remains explicitly unverified.",
+    "supplier_source_recovery": "Historical approved supplier components and the saved currency discrepancy are recovered and remain correct after normal scheduled reconciliation. Fresh native receiving comparison has no discrepancy through the new cutoff. Native full-record preservation and no-new-duplicate proof verified. Private values/identities/counts remain owner-local; no paid/unpaid or opening assertion.",
     "bank_receipt_latest_read": "A fresh native bank-transaction matching read of a previously pending driver transfer receipt remains unavailable with approval disabled. Newer automatic order-to-bank movements are separately classified and were not substituted for imported bank-transaction matches. No receipt approval/rejection or fabricated cash."
   },
   "subsequent_releases": {
@@ -160,15 +160,15 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T18:53:55.033675+00:00",
+  "last_checkpoint_utc": "2026-12-13T18:56:53.054604+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
     "base": "8dc7874326cda96da2ea8f479726f0e52012a229",
     "checkpoint_sha": "9cd78e9b4dd878b26ec9276d8c1631bf01122c0c",
-    "state": "AUDITED_SOURCE_BOUND_REPAIR_APPLIED_SAVED_DISCREPANCIES_CLEARED_PRESERVATION_CONFIRMED",
+    "state": "SUPPLIER_SOURCE_AND_CURRENCY_RECOVERY_ACCEPTED_AFTER_NORMAL_RECONCILIATION",
     "status_path": "docs/operations/OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213/STATUS.json",
-    "runtime_changed": false,
+    "runtime_changed": true,
     "financial_writer_added": true,
     "production_financial_correction_applied": true,
     "lease_created": true,
@@ -355,8 +355,12 @@
       "new_duplicate_keys": false,
       "saved_repair_amount_currency_original_date_preserved_by_normal_reconciliation": true,
       "source_completeness_verified": false,
-      "fresh_receiving_comparison_pending": true,
-      "scope": "Existing enabled scheduler completed its normal bounded job. Native report proves existing manual/automatic movements, openings and request identities preserved, and no new duplicate keys. Exact real values/counts/identities remain only owner-local. The trace shown during a running attempt was the previous finished attempt; do not present it as the current job completion. No new source code/release or real-money action."
+      "fresh_receiving_comparison_pending": false,
+      "scope": "Existing enabled scheduler completed its normal bounded job. Native report proves existing manual/automatic movements, openings and request identities preserved, and no new duplicate keys. Exact real values/counts/identities remain only owner-local. The trace shown during a running attempt was the previous finished attempt; do not present it as the current job completion. No new source code/release or real-money action.",
+      "fresh_native_receiving_comparison_discrepancies_cleared": true,
+      "owner_local_acceptance_sha256": "3464c65cda73db701b6df74f146fcb0a9979b413fe77c6694108bbfc77ec1135",
+      "customer_financial_card_preserved_after_normal_reconciliation": true,
+      "completion_confirmed": true
     }
   },
   "completed_supplier_evidence_release": {
