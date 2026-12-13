@@ -160,7 +160,7 @@
   },
   "manual_financial_writes_scope": "Only the owner's explicitly authorized, natively guarded original-statement source approvals after both then-current production gates passed. All effects and source identities are private. No manual bank/real-money transfer, refund, guessed opening claim or forced customer payment.",
   "owned_release_lease_active": false,
-  "last_checkpoint_utc": "2026-12-13T17:24:48.346488+00:00",
+  "last_checkpoint_utc": "2026-12-13T17:31:58.185246+00:00",
   "active_followup": {
     "task": "OPERATIONAL-SUPPLIER-CURRENCY-REPAIR-20261213",
     "branch": "codex/supplier-receipt-currency-repair-20261213",
@@ -251,7 +251,8 @@
           "final_gate_immediately_before_publish": true
         }
       ]
-    }
+    },
+    "acceptance_preparation": "Complete native projected physical-movement and opening registries read at one revision, every page/index covered and final next_offset null; owner-local baseline saved and hashed before correction. Projection omits private/unsupported fields and is not a full raw aggregate or complete source-coverage proof. No financial mutation. Native publication remains in website build, one submission only; owned exact lease retained. All actual-M push workflows passed."
   },
   "completed_supplier_evidence_release": {
     "task": "OPERATIONAL-SUPPLIER-RECOVERY-20261213",
