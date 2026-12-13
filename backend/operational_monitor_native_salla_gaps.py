@@ -326,3 +326,68 @@ async def collect_authenticated_native_salla_order_gaps(
             or latest[0].get("status") != "connected"):
         raise ValueError("native Salla monitor store changed after source read")
     return {**value, "merchant_binding_verified": True}
+
+
+async def collect_native_salla_day_windows(
+        db, *, owner_id, bound_owner_id, authorize_owner, opening_at,
+        from_date, to_date):
+    """Inspect a maximum seven explicitly selected Salla calendar days.
+
+    Each day is paged sequentially from page 1 within one source-cache
+    window. This read-only output is for owner review; it does NOT publish to
+    the shared orders monitor category (whose signed-inbox producer must not
+    be overwritten by a partial native observation).
+    """
+    if os.environ.get(FLAG) != "1":
+        return {"enabled": False, "source_reads_performed": False,
+                "financial_posting_performed": False, "categories": []}
+    if (not isinstance(from_date, str) or not isinstance(to_date, str)
+            or len(from_date) != 10 or len(to_date) != 10):
+        raise ValueError("native Salla bounded daily dates required")
+    try:
+        low = date.fromisoformat(from_date)
+        high = date.fromisoformat(to_date)
+    except ValueError as exc:
+        raise ValueError("native Salla daily dates invalid") from exc
+    if high < low or (high - low).days >= 7:
+        raise ValueError("native Salla date-window scan limit exceeded")
+    # Owner authorization, connected merchant and existing Salla GET are
+    # rechecked for every day inside collect_authenticated_native_... .
+    from datetime import timedelta
+    results, identities, pages_checked = [], set(), 0
+    for index in range((high - low).days + 1):
+        day = (low + timedelta(days=index)).isoformat()
+        section = await collect_authenticated_native_salla_order_gaps(
+            db, owner_id=owner_id, bound_owner_id=bound_owner_id,
+            authorize_owner=authorize_owner, opening_at=opening_at,
+            from_date=day, to_date=day,
+        )
+        if (not isinstance(section, dict) or section.get("enabled") is not True
+                or section.get("category") != "orders"
+                or section.get("coverage") != "partial"
+                or section.get("count") is not None
+                or section.get("source_full_inventory_verified") is not False
+                or section.get("window_list_pages_complete") is not True
+                or section.get("financial_posting_performed") is not False
+                or not isinstance(section.get("findings"), list)):
+            raise ValueError("native Salla daily source incomplete; do not publish")
+        pages_checked += section["page_last"]
+        for row in section["findings"]:
+            if not isinstance(row, dict) or row.get("source_id") in identities:
+                raise ValueError("native Salla order repeated across date windows")
+            identities.add(row["source_id"])
+            results.append(row)
+    if len(results) > 7 * MAX_SOURCE_ROWS:
+        raise ValueError("native Salla daily candidate list exceeds bound")
+    return {
+        "enabled": True, "category": "orders", "coverage": "partial",
+        "count": None, "observed_count": len(results), "findings": results,
+        "source_reads_performed": True,
+        "financial_posting_performed": False,
+        "source_full_inventory_verified": False,
+        "financial_effects_checked": False,
+        "date_windows_checked": (high - low).days + 1,
+        "pages_checked": pages_checked,
+        "from_date": from_date, "to_date": to_date,
+        "provenance": "native_salla_daily_source_gap_review_only_not_posted_ledger",
+    }
