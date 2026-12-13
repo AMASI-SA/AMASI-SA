@@ -29,17 +29,17 @@ HEADERS = [
 ]
 
 
-def original(*, principal='88.88', patch=None, headers=None):
+def original(*, principal='88.88', rate='7.25', patch=None, headers=None):
     """Exact synthetic decimal source arithmetic, including both rounding signs."""
     gross = Decimal(principal)
-    commission = gross * Decimal('0.0725')
+    commission = gross * Decimal(rate) / 100
     fixed = Decimal('1.25')
     fee = commission + fixed
     tax = fee * Decimal('.15')
     fields = dict(zip(HEADERS, [
         'Synthetic merchant', 'synthetic-merchant', None, 'synthetic-provider-sale-a', None,
         '2026-11-03', str(gross), 'NO REFUND', '0', str(gross),
-        '7.25', str(commission), '0', '0', '0', '0', str(fixed), str(fee),
+        rate, str(commission), '0', '0', '0', '0', str(fixed), str(fee),
         '15', str(tax), str(fee + tax), str(gross - fee - tax),
         'synthetic-merchant-synthetic-application-synthetic-provider-sale-a',
         'synthetic-application', '91001',
@@ -121,6 +121,12 @@ async def test_actual_deduction_creates_only_one_separate_commission_over_booked
     entry, = commission_entries(result)
     assert (entry['party_id'], entry['currency'], entry['amount']) == ('emkan', 'SAR', '8.85')
     assert entry['reported_fee_net'] == '7.69' and entry['source_rounding_adjustment'] == '0.01'
+    journal = journal_rows(result, 'emkan')
+    fee_row, = [row for row in journal if row['reason'] == 'provider_commission']
+    assert fee_row['reported_fee_net'] == '7.69'
+    assert fee_row['source_rounding_adjustment'] == '0.01'
+    assert 'فرق تقريب الكشف 0.01' in fee_row['description']
+    assert journal_rows(result, 'emkan', indexed=True) == journal
     assert commission_entries(calculate(result, inputs)) == [entry]
     assert booked == before[0]
 
@@ -278,7 +284,8 @@ def test_actual_emkan_statement_does_not_enable_estimated_pricing():
 
 
 @pytest.mark.asyncio
-async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval():
+@pytest.mark.parametrize('borrowed', [False, True])
+async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval(borrowed):
     from operational_balance_store import STATES
     from test_provider_statement_employee_access import setup, grant, post_file
     booked, _ = independently_booked()
@@ -288,7 +295,8 @@ async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval()
         permission, _ = await grant(client, providers=['emkan'])
         assert permission.status_code == 200
         before = await read(db, 'owner')
-        staff = await post_file(client, original(), provider='emkan')
+        headers = {'X-Actor': 'staff', 'X-Mobile': '1', **({'X-Borrow': '1'} if borrowed else {})}
+        staff = await post_file(client, original(), provider='emkan', headers=headers)
         assert staff.status_code == 200, staff.text
         pending = await read(db, 'owner')
         assert commission_entries(pending) == []
@@ -302,6 +310,25 @@ async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval()
     accepted = await read(db, 'owner')
     assert len(commission_entries(accepted)) == 1
     assert provider_claims(accepted) == provider_claims(booked)
+
+
+@pytest.mark.asyncio
+async def test_valid_conflicting_source_keeps_the_first_accepted_commission_unchanged():
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    async with client:
+        first = await upload(client, original())
+        assert first.status_code == 200, first.text
+        accepted = deepcopy(commission_entries(await read(db, 'owner')))
+        conflict = await upload(client, original(rate='8.25'), request='different-valid-fee')
+        assert conflict.status_code == 200, conflict.text
+        row, = conflict.json()['rows']
+        assert row['status'] == 'different' and row['can_confirm'] is False
+        assert row['reason_code'] == 'statement_event_conflict'
+    saved = await read(db, 'owner')
+    assert commission_entries(saved) == accepted
+    assert provider_claims(saved) == provider_claims(booked)
+    assert saved['movements'] == booked['movements'] and saved['openings'] == booked['openings']
 
 
 async def prior_review_only_source(db, monkeypatch):
@@ -462,5 +489,37 @@ def test_real_mongo_original_reinterpretation_fee_refresh_reload_and_replay(monk
                 attachment = await client.get('/api/operational-balances/provider-statements/' + identity + '/original',
                     params={'expected_file_hash': payload['expected_file_hash'], 'expected_session_scope': digest(['owner', 'owner'])})
                 assert attachment.status_code == 200 and attachment.content == raw
+
+            # A later native paid-page increase is a new immutable receipt.
+            # Its own source commission cannot rewrite the earlier receipt/fee.
+            from test_operational_balance_order_page_payment_flow import remaining_action
+            later_source = deepcopy(source)
+            later_source['total']['amount'] = '100.88'
+            later_source['amounts'] = {'total': deepcopy(later_source['total'])}
+            later_source['updated_at'] = '2026-11-12T14:00:00+00:00'
+            later_source['payment_actions']['remaining_action'] = remaining_action('100.88', '0.00')
+            await db.unified_orders.update_one({'_id': native['_id']}, {'$set': {'raw_by_source.salla_direct': later_source}})
+            later = await refresh(db, 'owner', clock='2026-11-12T14:05:00+00:00')
+            receipts = entries(later, source['id'])
+            assert receipts[0] == entries(booked, source['id'])[0]
+            assert [(row['provider'], row['amount']) for row in receipts] == [('emkan', '88.88'), ('emkan', '12.00')]
+            assert commission_entries(later) == [commission]
+            second_raw = original(principal='12.00', patch={'Order ID': 'synthetic-provider-sale-b',
+                'PO: Merchant code - Application ID - Order ID.': 'synthetic-later-po', 'Order creation date': '2026-11-12'})
+            second = await upload(client, second_raw, request='later-native-receipt-fee')
+            assert second.status_code == 200, second.text
+            assert second.json()['counts']['matched'] == 1
+            second_saved = await read(db, 'owner')
+            fees = commission_entries(second_saved)
+            assert next(row for row in fees if row['id'] == commission['id']) == commission
+            assert sorted(row['amount'] for row in fees) == ['2.44', '8.85']
+            assert len({row['id'] for row in fees}) == 2
+            assert entries(second_saved, source['id']) == receipts
+            assert second_saved['movements'] == booked['movements'] and second_saved['openings'] == booked['openings']
+            assert balance(second_saved, 'emkan')['known_net'] == '89.59'
+            assert journal_rows(second_saved, 'emkan', indexed=True) == journal_rows(second_saved, 'emkan')
+            repeated = await upload(client, second_raw, request='later-native-receipt-fee')
+            assert repeated.status_code == 200 and repeated.json()['replayed'] is True
+            assert await read(db, 'owner') == second_saved
     run(scenario)
 
