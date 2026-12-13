@@ -190,3 +190,16 @@ def test_missing_obligation_inventory_is_not_certified_because_fact_scan_empty()
     data=state()
     data["engine"].pop("obligations")
     assert screen(data)==(True,"provider_history_inventory_unverified")
+
+
+@pytest.mark.parametrize("field,value",[
+    ("openings",{"bad":None}),
+    ("movements",[None]),
+    ("customer_returns",[None]),
+    ("customer_exchanges",["corrupt"]),
+    ("customer_collections",[False]),
+])
+def test_corrupted_saved_alternative_financial_rows_never_look_like_empty_inventory(field,value):
+    data=state()
+    data[field]=value
+    assert screen(data)==(True,"provider_history_inventory_unverified")
