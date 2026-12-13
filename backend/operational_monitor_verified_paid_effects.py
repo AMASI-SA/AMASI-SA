@@ -192,6 +192,23 @@ def classify_verified_native_capture(
         return _review(order_id, order_number, "source_unavailable",
             "native_capture_evidence_conflict",
             "تاريخ أو مرجع أو مبلغ التحصيل الأصلي غير مثبت بمطابقة المعاملات")
+    # Even if Salla omitted the order's paid_at, its own reference on the
+    # order detail must not conflict with the independently bound transaction.
+    order_payment = native_order.get("payment")
+    native_methods = native_order.get("payment_methods")
+    references = [
+        order_payment.get(key) for key in ("reference", "transaction_reference")
+        if isinstance(order_payment, dict) and order_payment.get(key) is not None
+    ]
+    if isinstance(native_methods, list):
+        references += [
+            row.get("transaction_reference") for row in native_methods
+            if isinstance(row, dict) and row.get("transaction_reference") is not None
+        ]
+    if any(value != reference for value in references):
+        return _review(order_id, order_number, "needs_review",
+            "native_capture_reference_conflicts_with_order_detail",
+            "مرجع المعاملة الأصلية لا يطابق مرجع الدفع الموجود في تفاصيل الطلب")
     if payment and (
         len(payment) != 1 or payment[0].get("id") != reference
         or _money(payment[0].get("amount")) != actual
