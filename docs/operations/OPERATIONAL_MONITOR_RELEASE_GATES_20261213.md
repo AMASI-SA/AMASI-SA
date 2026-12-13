@@ -1,0 +1,44 @@
+# Mezan 2 accounting monitoring — integration and activation gates
+Date: 2026-12-13. **Draft-only; no release or background task installed.**
+
+## User-approved architecture
+1. A financial event follows the **existing** successful Mezan posting path, with no extra monitoring check, no new validation gate, no second writer, no automatic retry. Recorded ledger values continue appearing in assets and reports without waiting for monitor source scans.
+2. Monitoring is isolated in the existing Operational Balances navigation. It reads only immutable saved exception snapshots with owner-only authorization, no-store headers, bounded 25-category pages, unknown instead of a fabricated zero and no PII.
+3. Original source eligibility, actual bank/provider of a refund, approval of courier POS receipts, supplier receipt provenance and committed financial effects must all be separately evidenced. A source hint and a ledger posting are not equivalent.
+4. Faults in persisted accounting data, balance snapshot integrity, currency conversion or storage capacity remain real errors; hiding unposted-source warnings must never force a broken balance to look valid or "100%".
+
+## Implementation tracks already staged, all unmerged
+- UI, owner monitor endpoints, category navigation and cached-reader count checks: #2375.
+- Verified original source-effect matcher, receiving invoice and driver-review projections: #2376.
+- Full/partial customer refund classification incl. unknown payout bank/platform: #2378.
+- Saving immutable owner/category finding generations with CAS: #2380.
+- Saved Salla refund-action candidates even with no local accountant refund case: #2383.
+- Saved POS/bank receipt metadata, waiting accountant approval vs missing proof: #2387.
+- Source-health isolation of assets, accounts, ledger, parties and reports: #2385.
+- **Combined candidate** with owner-scoped worker, supplier receiving comparisons and read-only staging: #2384.
+
+## Current source scope (NOT 25 live connected monitors)
+| Source | Candidate | Certified complete? | Approval / posting |
+|---|---|---|---|
+| Saved Salla refunds and existing Mezan refund cases | Yes, partial; documented missing bank/gateway only | No | Existing accountant refund workflow; no new debit |
+| Store-driver POS and bank-transfer receipts | Yes, partial; awaiting approval or missing evidence | No | Existing driver-accountant approval flow |
+| Saved supplier invoice receiving comparison | Yes, partial; exact receipt-component missing/conflicting | No | Existing approved receiving/posting flow |
+| Other 22 taxonomy sections | UI structure/contract only | No | Existing posting rules unchanged |
+
+## Source worker gate
+The source worker library is `backend/operational_monitor_saved_worker.py`; **no FastAPI route, startup hook, scheduler, cron, service, or Docker worker has been installed**. It requires explicit `MEZAN_MONITOR_SAVED_SCAN_ENABLED=true`, a trusted owner-bound service call, bounded source collection and a saved-snapshot-only writer.
+- It reads one category at a time so it cannot saturate the financial database with parallel scans.
+- It refuses to overwrite an already fully certified generation with weaker saved-source evidence.
+- It preserves a newer generation and retains prior verified results on source failure.
+- It records only owner-scoped, redacted findings in `operational_accounting_monitor_headers_v1` and `operational_accounting_monitor_items_v1`.
+- No verified full original-source/committed-effect reconciliation has been activated. Count remains **null** until that proof exists.
+
+## Before any production activation
+- The combined PR #2384 **and its base PR #2375** must pass fresh focused Python tests, focused frontend navigation tests, ASGI permission tests, full Operational Balance Web security/browser acceptance; review actual workflow job conclusions for latest exact head SHAs. A successful older head is not current proof.
+- Run real Mongo replica-set integration with immutable generation CAS and indexed pagination; verify open revision, source owner and expected source/financial effect digests. Avoid auto-approval and re-posting when existing proof is uncertain.
+- Confirm the web read routes carry `Cache-Control: no-store` and do not expose customer/employee receipt data.
+- Profile opening home, assets, reports and navigation with monitor not connected; confirm new monitors never query original sources during report requests.
+- The current server-generated financial position still uses source coverage to gate some totals. A **separate** reviewed recorded-only report implementation is required before claiming these reports are complete within their narrower recorded scope. Do not bypass storage-integrity errors.
+- Investigate preexisting finance read-model packet capacity separately; independent monitor does not repair this condition.
+
+**Neither the monitor, nor its worker, nor a new source search has been deployed to the active Amasi service.**
