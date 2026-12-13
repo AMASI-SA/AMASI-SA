@@ -2,6 +2,8 @@
 from copy import deepcopy
 
 from operational_balance_store import digest
+from operational_balance_sources import invoice_component_amounts
+from operational_financial_activity_runtime import checked_rows, preparation_checkpoint
 from operational_supplier_reconciliation import _money
 
 PREFIX = 'receipt_currency_repair:'
@@ -15,6 +17,7 @@ def proposal(state, invoice, coverage, *, proofs, cross_claim, native_conflict):
     foreign payment, return, overlapping document or changed amount withholds
     the entire invoice. No paid/unpaid attestation is inferred.
     """
+    preparation_checkpoint()
     reasons, legs = [], []
     iid, sid = invoice['id'], invoice['supplier_id']
     facts, obligations = state.get('engine', {}).get('facts', {}), state.get('engine', {}).get('obligations', {})
@@ -31,7 +34,8 @@ def proposal(state, invoice, coverage, *, proofs, cross_claim, native_conflict):
         refuse('unsupported_receipt_discrepancy')
     original, original_facts = {}, {}
     try:
-        for d in differences:
+        amounts = invoice_component_amounts(invoice)
+        for d in checked_rows(differences):
             piece, component = d['piece_id'], d['component']
             proof = proofs.get(piece)
             if not proof:
@@ -42,6 +46,9 @@ def proposal(state, invoice, coverage, *, proofs, cross_claim, native_conflict):
             key = f"supplier:{proof['order_id']}:{item}:{rid}"
             row, fact = obligations.get(key, {}), facts.get(rid, {})
             value, currency = d['source_amount_sar'], d.get('saved_currency')
+            declared = amounts[piece, component]
+            breakdown_conflict = any(field in saved and _money(saved[field]) != _money(declared[field])
+                for saved in (row, fact) for field in ('net_amount', 'tax_amount', 'gross_amount'))
             if (currency not in FOREIGN or row.get('currency') != currency
                     or row.get('confirmed') != value or d.get('saved_gross') != value
                     or fact.get('amount') != value or _money(row.get('expected', '0'))
@@ -51,21 +58,21 @@ def proposal(state, invoice, coverage, *, proofs, cross_claim, native_conflict):
                     or row.get('kind') != 'supplier' or row.get('direction') != 'payable'
                     or row.get('source_invoice_id') not in (None, '', iid)
                     or fact.get('order_id') != proof['order_id'] or fact.get('item_id') != item
-                    or fact.get('supplier_id') != sid or 'credit:' + key in obligations
+                    or fact.get('supplier_id') != sid or 'credit:' + key in obligations or breakdown_conflict
                     or any(k.startswith('receipt:') and k != rid and f.get('item_id') == item
-                           for k, f in facts.items())):
+                           for k, f in checked_rows(facts.items()))):
                 refuse('saved_amount_or_currency_requires_review')
                 continue
-            if any(k.startswith('return:') and f.get('receipt_id') == rid for k, f in facts.items()):
+            if any(k.startswith('return:') and f.get('receipt_id') == rid for k, f in checked_rows(facts.items())):
                 refuse('supplier_return_or_adjustment')
             legs.append(dict(obligation_id=key, receipt_id=rid, piece_id=piece, component=component,
                              amount=value, before_currency=currency, after_currency='SAR'))
             original[key], original_facts[rid] = deepcopy(row), deepcopy(fact)
-        for opening in state.get('openings', {}).values():
+        for opening in checked_rows(state.get('openings', {}).values()):
             if (opening.get('party_type'), opening.get('party_id')) == ('supplier', sid) and _money(opening['amount']):
                 refuse('supplier_opening_requires_allocation_review')
         old_currencies = {leg['before_currency'] for leg in legs}
-        for movement in state.get('movements', []):
+        for movement in checked_rows(state.get('movements', [])):
             if any(a.get('obligation_id') in original for a in movement.get('allocations', [])):
                 refuse('receipt_has_saved_allocation')
             if ((movement.get('party_type'), movement.get('party_id')) == ('supplier', sid)

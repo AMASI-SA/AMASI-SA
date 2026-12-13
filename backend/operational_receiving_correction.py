@@ -278,7 +278,8 @@ async def load_correction(scoped, owner, state, invoice, row, as_of):
                         {'invoice_id': iid}, {'metadata.supplier_invoice_id': iid},
                         {'allocations.invoice_id': iid}]}, {'_id': 1}, session=scoped.session):
                     native_conflict = True
-            result['currency_repair'] = proposal(state, invoice, row, proofs=proofs,
+            from operational_financial_activity_runtime import prepare_in_thread
+            result['currency_repair'] = await prepare_in_thread(proposal, state, invoice, row, proofs=proofs,
                 cross_claim=cross_claim, native_conflict=native_conflict)
         from operational_receiving_review_evidence import review_evidence
         result['evidence_review'] = review_evidence(state, invoice, row, events=events, orders=orders,

@@ -61,7 +61,7 @@ def test_repair_preserves_cash_facts_and_history_and_reconciles_in_source_curren
 
 
 @pytest.mark.parametrize('change', ['allocation', 'foreign-payment', 'opening', 'gross', 'return',
-    'proof', 'source-conflict', 'extra', 'reclassified', 'missing-movements', 'duplicate-unit'])
+    'proof', 'source-conflict', 'extra', 'reclassified', 'missing-movements', 'duplicate-unit', 'tax-breakdown'])
 def test_uncertain_or_settled_currency_is_not_reinterpreted(change):
     state, invoice, key, coverage, proofs = sample()
     if change == 'allocation':
@@ -79,6 +79,8 @@ def test_uncertain_or_settled_currency_is_not_reinterpreted(change):
     elif change == 'duplicate-unit':
         state['engine']['facts']['receipt:another:piece-one:product'] = deepcopy(
             state['engine']['facts']['receipt:test-invoice:piece-one:product'])
+    elif change == 'tax-breakdown':
+        state['engine']['facts']['receipt:test-invoice:piece-one:product'].update(net_amount='15.00', tax_amount='2.50')
     before = deepcopy(state)
     result = preview(state, invoice, coverage, proofs)
     assert result['can_correct'] is False and result['legs'] == [] and result['reasons']

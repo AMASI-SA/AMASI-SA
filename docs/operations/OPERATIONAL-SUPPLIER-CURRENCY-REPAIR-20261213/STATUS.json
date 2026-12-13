@@ -18,9 +18,9 @@
   "implemented": "Pure invoice denomination proposal and idempotent correction model, integration into existing owner snapshot preview, new native owner CAS writer and guarded route, UI exact-candidate review/correction control. Existing missing-debt admission remains unchanged.",
   "verification": {
     "pure": "13 passed, exit0. Disposable synthetic data only. Ordinary default Python lacked dependencies; reused an existing local test venv, no production environment/config change.",
-    "integration": "Pending real isolated Mongo/HTTP tests",
-    "frontend": "Pending affected UI tests",
-    "review": "Pending combined source/risk review"
+    "integration": "21 focused backend pure+real Mongo8 snapshot/HTTP tests passed, exit0 in20.63s. Added final-source-admission and real CAS race tests; expanded receiving/supplier/engine suite currently running in the owned isolated loopback fixture.",
+    "frontend": "ReceivingInvoiceCoverage and new ReceivingCurrencyRepair suites:21 passed, exit0 in8.832s. Includes source-bound amounts, single submission, same-request unknown-result retry, stale response and unsafe/unbound candidate refusal. Used unchanged repository CRA/Jest with exact testMatch override for the Windows .codex-path escaping issue, existing lockfile-equivalent dependency junction.",
+    "review": "Added tax-breakdown mismatch refusal and cooperative CPU preparation/checkpoints for large source evidence. Combined risk review pending."
   },
   "production_changed": false,
   "production_financial_write": false,
@@ -28,5 +28,6 @@
   "privacy": "No real invoices, source rows, private counts/amounts, customer/employee identities or credentials in Git/CI. Owner observations stored only under Downloads.",
   "incomplete": "This is WIP. Recent normal source refresh timed out with previous saved state preserved. Actual invoice-bound canonical refresh now succeeds but financial recovery/currency correction is not applied. No release pair frozen.",
   "next": "Complete real Mongo/HTTP preservation, stale evidence, owner and concurrency tests; affected UI acceptance; inspect exact diff. Then create Draft PR and governed source A/intent-only B, require CI and native full release gates before any actual correction.",
-  "updated_utc": "2026-12-13T13:31:03.623Z"
+  "updated_utc": "2026-12-13T13:35:24.664Z",
+  "current_production_acceptance": "The existing authorized scheduler subsequently saved a new complete native comparison after the exact source refreshes. Native receiving coverage and original downloaded report independently confirm recovery of the source-refresh-held invoices with original approved dates. All prior movements/openings/requests preserved by full native digests, no new duplicate keys. One saved supplier-denomination discrepancy remains. Exact financial details only owner-local; no correction applied."
 }
