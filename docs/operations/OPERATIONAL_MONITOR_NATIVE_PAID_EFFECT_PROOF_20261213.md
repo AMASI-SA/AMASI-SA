@@ -418,3 +418,37 @@ ID, a mismatched Tabby transfer day and a second payment journal. After the
 fixes, 13 targeted tests passed with pytest --noconftest on an isolated
 replica set, exit 0. Compileall and git diff checks passed. Full acceptance
 and any follow-up are recorded on the draft.
+
+## One refund across posted statements (2026-12-14 Riyadh)
+
+Draft #2399 continues from `5eb93f40e6b485e3b48f85239ffffe6b8099c597`
+on `AMASI-SA/AMASI-SA` branch `feature/monitor-payment-proof-continuity-20261213`.
+The PR handoff records the exact successor SHA and final checks.
+
+The monitor follows posted refund executions to their explicit statement
+links and validates each connected receipt, original file, line, fee and
+unreversed settlement journal. Both directions of that lookup must yield
+the same links. It reconciles all executed portions to a single confirmed
+case and its original sale. Each receipt retains only its own deposit, fees,
+refund amounts and execution count. A stable second read covers the entire
+history, including the related receipt evidence. No order shares are inferred.
+
+For a synthetic return of SAR 115, five executions (4, 6, 13, 42 and 50)
+belong to four files. The four reports show 10, 13, 42 and 50 respectively.
+Reassigning equal-sized executions to a different day fails verification.
+A separate check reproduced an incorrect positive with different merchant
+accounts on the same provider. Cross-file evidence now requires the same
+nonempty merchant identity on the original statements.
+
+The bounded read covers up to four statements, 256 lines per file and
+twelve payments total. A single linked statement keeps its prior workflow.
+Multiple files must all be posted. Missing, duplicate, changed, reversed or
+over-limit evidence requires review. One recognized case per sale and one
+refund line per order within a file remain the current limits. No receipt
+creation checks, writer changes, live reads, activation, merge, release or
+production changes. Next isolate multiple partial refund rows on the same
+order in one file using stable source identities.
+
+Two original cross-file cases failed on the previous revision. The new
+isolated cases passed for Tamara and Tabby, including the four-file case.
+Compileall and diff checks passed. The PR records final pytest and CI results.

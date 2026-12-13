@@ -120,7 +120,7 @@ async def _daily_evidence(db, owner, receipt):
     return digest([row, request])
 
 
-async def checked_native_receipt(db, owner, ident, cache, *, expected_receipt=None, expected_shares=None):
+async def _recorded_receipt(db, owner, ident, *, expected_receipt=None):
     _require(_id(ident))
     receipt = await _one(db.mz2_bank_receipts, {"user_id": owner, "id": ident}, optional=True)
     _require(receipt is not None, "receipt_identity_unverified")
@@ -171,16 +171,21 @@ async def checked_native_receipt(db, owner, ident, cache, *, expected_receipt=No
     else:
         _require(receipt["source"] == "bank_statement_import")
         origin = await _daily_evidence(db, owner, receipt)
-    base = {"receipt_recorded": True, "provider": party, "amount": receipt["amount"], "currency": "SAR"}
+    return receipt, digest([receipt, account, binding, origin])
+
+
+async def checked_native_receipt(db, owner, ident, cache, *, expected_receipt=None, expected_shares=None):
+    receipt, source = await _recorded_receipt(db, owner, ident, expected_receipt=expected_receipt)
+    base = {"receipt_recorded": True, "provider": receipt["provider"], "amount": receipt["amount"], "currency": "SAR"}
     try:
-        result, shares, stamp = await settlement_evidence(db, owner, receipt, cache)
+        result, shares, stamp = await settlement_evidence(db, owner, receipt, cache, _recorded_receipt)
         if expected_shares is not None and result["status"] != "waiting_statement":
             _require(shares == expected_shares, "receipt_allocation_conflict")
     except _Review as exc:
         result, stamp = {"status": "needs_review", "reason_code": str(exc)}, None
     except (AccountingLedgerV2Error, ValueError, KeyError, TypeError, AttributeError, ArithmeticError, OverflowError):
         result, stamp = {"status": "needs_review", "reason_code": "settlement_unverified"}, None
-    return {**base, **result}, digest([receipt, account, binding, origin, stamp])
+    return {**base, **result}, digest([source, stamp])
 
 
 async def read_one_provider_receipt(db, *, owner_id, bound_owner_id, authorize_owner,

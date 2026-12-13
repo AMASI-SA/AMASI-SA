@@ -114,14 +114,14 @@ def provider_file():
     return content(book)
 
 
-async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_ids=()):
+async def settle(db, receipt, *, post=True, seed_orders=True, data=None, refund_ids=(), matched=2):
     if seed_orders:
         await db.unified_orders.insert_many([{"user_id": "owner", "order_number": number}
                                              for number in ("8101", "8102")])
     imported = await import_accounting_settlement_file(db, "owner", filename="HIDDEN.xlsx",
                                                        content=data or provider_file(), provider_hint=receipt["provider"])
     source = await db.settlement_files.find_one({"id": imported["file_id"]})
-    assert source["matched"] == 2 and Decimal(str(source["totals"]["net"])) == Decimal(receipt["amount"])
+    assert source["matched"] == matched and Decimal(str(source["totals"]["net"])) == Decimal(receipt["amount"])
     draft = await build_currency_guarded_create(_create_draft_from_file)(
         db, owner_id="owner", actor=ACTOR, file_doc=source, bank_account_id="bank")
     if refund_ids:
@@ -418,7 +418,7 @@ def refund_file(provider, *, full=False, earlier_sale=False):
     return content(book)
 
 
-async def approved_refund(db, provider, amounts):
+async def approved_refund(db, provider, amounts, *, days=None):
     from accounting_customer_refunds import create_case, create_bank_payment, post_bank_payment
     from accounting_receivable_service import execute
     from accounting_refund_entitlements import recognize_entitlement
@@ -443,7 +443,7 @@ async def approved_refund(db, provider, amounts):
     for i, amount in enumerate(amounts):
         rid = f"HIDDEN-REFUND-{i}"
         payment = await create_bank_payment(db, **args, bank_account_id=None, amount=amount,
-            paid_at="2026-10-05T14:00:00Z", bank_reference=rid, proof_name="", proof_base64="",
+            paid_at=(days[i] if days else "2026-10-05") + "T14:00:00Z", bank_reference=rid, proof_name="", proof_base64="",
             execution_channel=provider, provider_refund_id=rid)
         await post_bank_payment(db, owner="owner", actor=ACTOR, payment_id=payment["id"])
         refs.append(rid)
@@ -644,3 +644,199 @@ def test_refund_workbook_rejects_ambiguous_original_lines(fault):
         sheet[column + str(sheet.max_row)] = value
     with pytest.raises(_Review):
         _workbook(content(book))
+
+
+REFUND_DAYS = ("2026-10-05", "2026-10-12", "2026-10-19", "2026-10-26")
+TRANSFER_DAYS = ("2026-10-06", "2026-10-13", "2026-10-20", "2026-10-27")
+
+
+def installment_file(provider, index, refund, *, sale_number=None, other_merchant=False):
+    day, transfer = REFUND_DAYS[index], TRANSFER_DAYS[index]
+    number = sale_number or str(8101 + index)
+    gross = 115 if number == "8101" else 215
+    if provider == "tamara":
+        rows = [[day, "HIDDEN-" + number, number, None, "PAY_BY_INSTALMENTS", "captured",
+                 "SAR", gross, "Captured", gross, day, 0, 4, 10, 10, 1.50, gross - 11.50, 4],
+                [day, "HIDDEN-8101", "8101", None, "PAY_BY_INSTALMENTS", "partially_refunded",
+                 "SAR", 115, "Refunded", -refund, day, 0, 0, 0, 0, 0, -refund, 4]]
+        book = workbook(provider, rows=rows)
+        book.active.insert_rows(2)
+        book.active["A2"] = "Statement Date"
+    else:
+        rows = [[number, day, "Synthetic", "synthetic-account", "Installments", "sale",
+                 "SAR", gross, 4, 10, 0, 0, 10, 1.5, .15, 11.50, gross - 11.50, transfer],
+                ["8101", day, "Synthetic", "synthetic-account", "Installments", "partial refund",
+                 "SAR", -refund, 4, -1, 0, 0, -1, -.15, .15, -1.15, 1.15 - refund, transfer]]
+        book = workbook(provider, rows=rows)
+    if other_merchant:
+        if provider == "tamara":
+            book.active["B3"] = "HIDDEN-other-account"
+        else:
+            book.active["D4"] = book.active["D5"] = "HIDDEN-other-account"
+    book.active["B1"] = "HIDDEN-INSTALLMENT-" + str(index)
+    book.active["B2"] = transfer
+    return content(book)
+
+
+async def split_statements(db, provider, *, post_second=True, repeat_capture=False, amounts=(10, 13),
+                           other_merchant=False):
+    credit = Decimal("1.15") if provider == "tabby" else Decimal("0")
+    first = await voucher(db, provider=provider, amount=str(Decimal("103.50") - amounts[0] + credit))
+    refs = await approved_refund(db, provider, [str(a) for a in amounts], days=REFUND_DAYS)
+    a = await settle(db, first, data=installment_file(provider, 0, amounts[0]), matched=1, refund_ids=refs[:1])
+    other_net = Decimal("103.50" if repeat_capture else "203.50") - amounts[1] + credit
+    second = await create_receipt(db, owner="owner", actor=ACTOR, provider=provider, amount=str(other_net),
+        received_on="2026-10-14", bank_message="HIDDEN credit | reference: SECOND-RECEIPT",
+        request_id="synthetic-second-request")
+    data = installment_file(provider, 1, amounts[1], sale_number="8101" if repeat_capture else None,
+                            other_merchant=other_merchant)
+    b = await settle(db, second, data=data, refund_ids=refs[1:], seed_orders=False, post=post_second,
+                     matched=1 if repeat_capture else 2)
+    return first, second, a, b
+
+
+@pytest.mark.parametrize("provider,nets", [("tamara", ("93.50", "190.50")), ("tabby", ("94.65", "191.65"))])
+def test_split_statement_refund_counts_only_the_current_payout(monkeypatch, provider, nets):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        first, second, a, b = await split_statements(db, provider)
+        assert a["ledger_txn_group_id"] != b["ledger_txn_group_id"]
+        for i, receipt in enumerate((first, second)):
+            result = await read(db, receipt_id=receipt["id"])
+            assert result["status"] == "posted", result.get("reason_code")
+            assert result["receipt_recorded"] and result["journal_verified"] and result["statement_verified"]
+            assert result["amount"] == nets[i] and result["gross"] == ("115.00", "215.00")[i]
+            assert result["refunds_total"] == ("10.00", "13.00")[i]
+            assert result["verified_refund_payments"] == 1
+            assert result["fees_returned_including_vat"] == ("1.15" if provider == "tabby" else "0.00")
+            assert result["order_allocation_verified"] is None
+    run(execute)
+
+
+@pytest.mark.parametrize("fault", [
+    "unposted", "other_merchant", "other_tabby_merchant", "owner", "missing_receipt", "receipt_amount",
+    "missing_link", "missing_original", "wrong_link_amount", "repeated_capture", "reversed_settlement",
+    "reversed_payment", "changed_case_total", "changed_row", "extra_execution", "limit", "payment_limit",
+])
+def test_split_statement_incomplete_history_keeps_first_inflow_for_review(monkeypatch, fault):
+    import operational_monitor_provider_receipt_refunds as refunds
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        provider = "tabby" if fault == "other_tabby_merchant" else "tamara"
+        first, second, _, b = await split_statements(db, provider, post_second=fault != "unposted",
+            repeat_capture=fault == "repeated_capture", other_merchant=fault.endswith("merchant"))
+        other = {"id": second["id"]}
+        link = {"draft_id": b["id"]}
+        if fault == "owner":
+            await db.mz2_bank_receipts.update_one(other, {"$set": {"user_id": "other"}})
+        elif fault == "missing_receipt":
+            await db.mz2_bank_receipts.delete_one(other)
+        elif fault == "receipt_amount":
+            await db.mz2_bank_receipts.update_one(other, {"$set": {"amount": "190.51"}})
+        elif fault == "missing_link":
+            await db.mz2_statement_refund_links.delete_one(link)
+        elif fault == "missing_original":
+            await db.accounting_source_files.delete_one({"file_id": b["source_file_id"]})
+        elif fault == "wrong_link_amount":
+            await db.mz2_statement_refund_links.update_one(link, {"$set": {"amount": "12.99"}})
+        elif fault.startswith("reversed_"):
+            item = b if fault == "reversed_settlement" else await db.mz2_statement_refund_links.find_one(link)
+            target = item["ledger_txn_group_id"] if fault == "reversed_settlement" else item["txn_group_id"]
+            async with await db.client.start_session() as session:
+                async with session.start_transaction():
+                    await reverse_journal_v2(db, user_id="owner", actor_id="owner", actor_name="owner",
+                        original_txn_group_id=target, effective_at="2026-10-14T08:00:00Z",
+                        reason="synthetic reversal", mongo_session=session)
+        elif fault == "changed_case_total":
+            await db.mz2_customer_refunds.update_one({}, {"$set": {"paid": "10.00"}})
+        elif fault == "changed_row":
+            await db.settlement_entries.update_one({"file_id": b["source_file_id"], "event_type": "refund"},
+                {"$set": {"actual_partial_refund_amount": 12.99}})
+        elif fault == "extra_execution":
+            payment = await db.mz2_customer_refund_payments.find_one({})
+            await db.mz2_customer_refund_payments.insert_one(dict(payment, _id="extra", id="extra",
+                provider_refund_id="HIDDEN-extra", txn_group_id="HIDDEN-extra-group"))
+        elif fault == "limit":
+            monkeypatch.setattr(refunds, "MAX_STATEMENTS", 1)
+        elif fault == "payment_limit":
+            monkeypatch.setattr(refunds, "MAX_PAYMENTS", 1)
+        result = await read(db, receipt_id=first["id"])
+        assert result["receipt_recorded"] is True and result["amount"] == first["amount"]
+        assert result["status"] == "needs_review" and result["statement_verified"] is None, result
+        assert result["journal_verified"] is None and "verified_refund_payments" not in result
+    run(execute)
+
+
+def test_split_statement_identical_amounts_keep_their_own_execution_and_day(monkeypatch):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        first, _, a, b = await split_statements(db, "tamara", amounts=(10, 10))
+        valid = await read(db, receipt_id=first["id"])
+        assert valid["status"] == "posted" and valid["refunds_total"] == "10.00"
+        links = db.mz2_statement_refund_links
+        left, right = [await links.find_one({"draft_id": draft["id"]}) for draft in (a, b)]
+        for original, other in ((left, right), (right, left)):
+            await links.update_one({"_id": original["_id"]},
+                {"$set": {key: other[key] for key in ("entry_id", "draft_id")}})
+        swapped = await read(db, receipt_id=first["id"])
+        assert swapped["receipt_recorded"] and swapped["status"] == "needs_review"
+        assert swapped["reason_code"] == "refund_execution_conflict"
+    run(execute)
+
+
+def test_split_statement_rereads_related_receipt_proof(monkeypatch):
+    from operational_monitor_provider_receipt import read_one_provider_receipt
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        first, _, _, b = await split_statements(db, "tabby")
+        calls = []
+
+        async def change():
+            calls.append(True)
+            if len(calls) == 2:
+                await db.mz2_statement_refund_links.update_one({"draft_id": b["id"]},
+                    {"$set": {"linked_by": "other"}})
+            return "owner"
+
+        result = await read_one_provider_receipt(db, owner_id="owner", bound_owner_id="owner",
+            authorize_owner=change, receipt_id=first["id"])
+        assert result["reason_code"] == "receipt_changed_during_read"
+        assert result["statement_verified"] is None and result["journal_verified"] is None
+    run(execute)
+
+
+def test_split_statement_full_refund_over_four_payouts_with_two_executions_on_one_day(monkeypatch):
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        amounts = ("10.00", "13.00", "42.00", "50.00")
+        nets = ("93.50", "190.50", "161.50", "153.50")
+        receipts = [await voucher(db, amount=nets[0])]
+        refs = await approved_refund(db, "tamara", ["4", "6", "13", "42", "50"],
+                                     days=(REFUND_DAYS[0], *REFUND_DAYS))
+        await db.unified_orders.insert_many([{"user_id": "owner", "order_number": str(8101 + i)}
+                                             for i in range(4)])
+        for i, amount in enumerate(amounts):
+            if i:
+                receipts.append(await create_receipt(db, owner="owner", actor=ACTOR, provider="tamara",
+                    amount=nets[i], received_on=TRANSFER_DAYS[i], bank_message=f"HIDDEN credit | reference: FOUR-{i}",
+                    request_id=f"synthetic-multi-request-{i}"))
+            await settle(db, receipts[i], data=installment_file("tamara", i, int(Decimal(amount))),
+                         refund_ids=refs[:2] if i == 0 else [refs[i + 1]],
+                         matched=1 if i == 0 else 2, seed_orders=False)
+        results = [await read(db, receipt_id=r["id"]) for r in receipts]
+        assert all(r["status"] == "posted" and r["journal_verified"] for r in results), results
+        assert tuple(r["amount"] for r in results) == nets
+        assert tuple(r["refunds_total"] for r in results) == amounts
+        assert [r["verified_refund_payments"] for r in results] == [2, 1, 1, 1]
+        assert sum(Decimal(r["refunds_total"]) for r in results) == Decimal("115.00")
+    run(execute)

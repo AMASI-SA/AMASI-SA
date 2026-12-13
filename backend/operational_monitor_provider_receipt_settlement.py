@@ -4,6 +4,7 @@ Reproduce imported totals from original lines and corroborate refunds separately
 Never infer an order allocation from a bank amount.
 """
 import asyncio
+from dataclasses import dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
 from hashlib import sha256
@@ -129,7 +130,10 @@ def _workbook(data):
              and refunds == expected["refund_full"] + expected["refund_partial"]
              and expected["gross_sales"] - refunds > 0
              and expected["gross_sales"] - refunds - _signed(totals["fee_total"]) == expected["reported_net"])
-    return parsed, totals, shares, amounts
+    merchant = normalized["merchant_account"]
+    if provider == "tabby" and any(r["merchant_account"] != merchant for r in rows):
+        merchant = None
+    return parsed, totals, shares, amounts, merchant
 
 
 async def _statement(db, owner, draft, cache):
@@ -151,7 +155,7 @@ async def _statement(db, owner, draft, cache):
             raise
         except Exception:
             raise _Review("statement_format_review") from None
-    parsed, totals, shares, amounts = cache[hashed]
+    parsed, totals, shares, amounts, merchant = cache[hashed]
     provider = draft["provider"]
     count = len(parsed["entries"])
     snapshot = draft["source_snapshot"]
@@ -181,11 +185,10 @@ async def _statement(db, owner, draft, cache):
                  and not row.get("review_required") and all(row[k] == v for k, v in expected.items()),
                  "statement_entry_conflict")
         ordered.append(row)
-    payments, proof = await refund_evidence(db, owner, draft, ordered, shares)
     credits = [{k: row.get(k) for k in ("id", "order_number", "event_date", "settlement_date",
                 "source_event_type", "actual_payment_fee", "actual_payment_vat", "settlement_reference")}
                for row in ordered if _signed(row["actual_payment_fee"]) < 0 or _signed(row["actual_payment_vat"]) < 0]
-    return totals, shares, payments, credits, digest([file, ordered, proof])
+    return totals, shares, ordered, credits, merchant, digest([file, ordered])
 
 
 async def _journal(db, owner, receipt, draft, group, credits):
@@ -229,7 +232,17 @@ async def _journal(db, owner, receipt, draft, group, credits):
     return head["content_hash"]
 
 
-async def settlement_evidence(db, owner, receipt, cache):
+@dataclass(frozen=True)
+class _Statement:
+    draft_id: str
+    merchant: str | None
+    entries: list
+    shares: dict
+    details: dict
+    stamp: str
+
+
+async def _one_statement(db, owner, receipt, cache, source=None):
     """A posted marker, preview, or equal net alone is never evidence of a posted journal."""
     rid, sid, gid = receipt["id"], receipt["settlement_id"], receipt["ledger_txn_group_id"]
     _require(all(v is None or isinstance(v, str) and v.strip() for v in (sid, gid)))
@@ -254,7 +267,7 @@ async def settlement_evidence(db, owner, receipt, cache):
                        "$or": links}, optional=True, projection={"_id": 1})
     if receipt["status"] == "waiting_statement":
         _require(not sid and not gid and not draft and not group, "receipt_link_conflict")
-        return {"status": "waiting_statement"}, {}, None
+        return None
     _require(draft and draft["user_id"] == owner and sid and draft["id"] == sid and draft["bank_receipt_id"] == rid
              and not draft.get("bank_transaction_id") and draft["operation_id"] == OPERATION_ID
              and draft["receipt_workflow_version"] == 2 and draft["source_kind"] == "provider_statement"
@@ -263,20 +276,18 @@ async def settlement_evidence(db, owner, receipt, cache):
              and all(receipt[k] == draft[k] for k in ("provider", "currency", "bank_account_id"))
              and _money(draft["amounts"]["reported_net"]) == _money(receipt["amount"]),
              "receipt_link_conflict")
-    totals, shares, payments, credits, stamp = await _statement(db, owner, draft, cache)
+    totals, shares, entries, credits, merchant, stamp = await _statement(db, owner, draft, cache)
     # Prevent reusing the same file or voucher under a second draft or journal.
     _require(not await db.accounting_settlements_v2.find_one({"user_id": owner, "_id": {"$ne": draft["_id"]},
         "$or": [{k: draft[k]} for k in ("source_file_id", "source_file_hash", "idempotency_key")]},
         {"_id": 1}, max_time_ms=1500), "statement_reused")
     details = {"statement_verified": True, "gross": totals["capture_principal"],
                "fees_including_vat": totals["fee_total"]}
-    if payments:
+    if _money(totals["refund_principal"]):
         returned = -sum(_signed(draft["amounts"][k]) for k in ("commission_credit", "commission_vat_credit"))
-        details.update(refunds_total=totals["refund_principal"], verified_refund_payments=payments,
+        details.update(refunds_total=totals["refund_principal"],
                        fees_returned_including_vat=format(abs(returned), ".2f"),
                        charged_fees_including_vat=format(_signed(totals["fee_total"]) + returned, ".2f"))
-        # Gross captures no longer represent the allocation of this net receipt.
-        shares = None
     seal = None
     if receipt["status"] == "linked":
         _require(not gid and not group and not draft["ledger_txn_group_id"]
@@ -286,4 +297,27 @@ async def settlement_evidence(db, owner, receipt, cache):
         _require(receipt["status"] == draft["status"] == "posted" and draft.get("workflow_state") == "posted")
         seal = await _journal(db, owner, receipt, draft, group, credits)
         details.update(status="posted", journal_verified=True)
-    return details, shares, digest([stamp, draft, seal])
+    return _Statement(sid, merchant, entries, shares, details, digest([source, stamp, draft, seal]))
+
+
+async def settlement_evidence(db, owner, receipt, cache, recorded_receipt):
+    """Gather proofs across statements without folding other deposits into this one."""
+    current = await _one_statement(db, owner, receipt, cache)
+    if current is None:
+        return {"status": "waiting_statement"}, {}, None
+
+    async def related_statement(sid):
+        match = await _one(db.mz2_bank_receipts, {"user_id": owner, "settlement_id": sid}, projection={"id": 1})
+        other, source = await recorded_receipt(db, owner, match["id"])
+        _require(other["settlement_id"] == sid and other["provider"] == receipt["provider"]
+                 and other["status"] == receipt["status"] == "posted", "refund_statement_unposted")
+        statement = await _one_statement(db, owner, other, cache, source)
+        _require(current.merchant and current.merchant == statement.merchant, "refund_merchant_conflict")
+        return statement
+
+    payments, proof = await refund_evidence(db, owner, current, related_statement)
+    details = dict(current.details)
+    if payments:
+        details["verified_refund_payments"] = payments
+    # A combined proof of refund execution gives no gross per-order allocation.
+    return details, None if payments else current.shares, digest([current.stamp, proof])
