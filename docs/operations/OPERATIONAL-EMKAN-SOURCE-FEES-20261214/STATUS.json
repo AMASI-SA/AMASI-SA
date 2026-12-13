@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "WIP_EXACT_ORIGINAL_SUCCESSOR_SOURCE_LINK_RED_GREEN_REAL_MONGO_AND_BROAD_VERIFICATION_NEXT",
+  "state": "WIP_REAL_MONGO_ORIGINAL_REUSE_REFRESH_RELOAD_REPLAY_VERIFIED_BROAD_CHECKS_NEXT",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-source-fees-20261214",
   "base": "1b34e3e6ed462605fee8c715f6969f1f61c9480e",
@@ -53,6 +53,12 @@
       "red": "Valid public owner saved-file reuse of identical preserved original failed409 provider_statement_saved_file_changed because old unsupported document and new exact-invoice normalization have different identities.1failed/46deselected in7.87s.",
       "green": "Same public lifecycle now1passed/46deselected, exit0 in5.76s. Old immutable document, original file/source link, all principal facts/obligations/as_of/manual/opening records preserved; one exact separate fee, linked new interpretation, both original attachments byte-identical, replay state exact.",
       "scope": "Only real-owner/same-file-id/provider/hash transition from wholly unaccepted reference-less Emkan pilot rows to wholly complete v1 no-refund native invoice rows. New immutable interpretation points to predecessor; old pointer never overwritten. Existing file/hash/owner/version guards remain; other formats cannot use transition. CPU validation runs in existing joined preparation thread."
+    },
+    "real_mongo_source_lifecycle": {
+      "command": "OPERATIONAL_TEST_MONGO_URI=owned loopback replica set python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_balance_emkan_statement_fees.py -k real_mongo/original-successor lifecycle subset",
+      "exit": 0,
+      "result": "5passed/46deselected in12.42s, no skips/errors/failures;2existing Pydantic deprecation warnings. Real Mongo8.0.12/actual native source collect+refresh books page-paid principal, owner HTTP uses exact preserved original into immutable successor, CAS/reload/normal source refresh/replay retains original receipt and one separate fee; direct/indexed journal and known balance agree. Old source link/document/blob, legacy source and native order unchanged; wrong hash/prior accepted decision/prior row source all refused. Fixture seeding uses canonical mutate, not raw header replacement, to exercise real paged storage.",
+      "report_sha256": "897d413bc53910425918799ccac1fb100eecec94a205ee5e6612428b6df68f9c"
     }
   },
   "original_reader_release": {
@@ -112,8 +118,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Verify real isolated Mongo/HTTP exact-original reuse, normal refresh/reload/replay and preservation, plus refused corrupt/source-link/accepted-predecessor transitions. Broaden affected backend/provider/granted-borrowed-employee/frontend presentation checks; complete combined verification/CI required before final source freeze. Parent original-reader release complete; never repeat it or supplier recovery. New Emkan code WIP, no financial write/new release.",
-  "updated_utc": "2026-12-13T22:21:04.638434+00:00",
+  "next": "Fresh origin comparison/integrate any new unrelated Production source before final combined checks; no final A/B chosen yet. Run remaining source/currency/owner/lineage/display boundary cases and complete affected backend/UI checks with real fixture. Review entire patch, native shutdown exact owned Mongo/preserve data, then final source checkpoint and all fresh exact-source CI/new v5 pair. No actual fee acceptance or new Production release yet. Parent original-reader release is complete and must not be replayed.",
+  "updated_utc": "2026-12-13T22:26:05.914343+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2403",
   "implementation": {
     "files": [
@@ -130,5 +136,14 @@
     "source_fingerprint": "Accepted source decimal evidence and context reconstruct every normalized source-row field and must match the exact immutable intake row fingerprint on each fee projection. Invoice/provider/owner/currency/covered existing fact/rounding/date are independently revalidated; foreign/FX/refund new effects refused.",
     "owner_scope": "Actual Emkan fee acceptance owner-only. Existing employee upload/read grants remain evidence-only for this newly supported format; no grant or access expansion and no extra owner confirmation step.",
     "source_successor": "Existing exact original reuse can add source_interpretations for the narrow pilot-to-native-invoice transition. Prior source_links/document/blob remain unchanged; old decision/event coverage prevents reinterpretation of accepted evidence. No GET reparse or bulk migration; explicit source-use POST only."
+  },
+  "fixture": {
+    "owner_local_metadata": "mezan-emkan-2403-owned-fixture-20261214.json",
+    "pid": 35856,
+    "port": 27308,
+    "replica_set": "emkanfees2403",
+    "version": "8.0.12",
+    "running": true,
+    "scope": "Only new isolated owned fixture used. Preserve data; stop only this exact PID/executable/data/listener/setName after remaining tests, using native shutdown. No default/Production database."
   }
 }

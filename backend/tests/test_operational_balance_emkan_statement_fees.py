@@ -306,7 +306,7 @@ async def test_existing_employee_upload_grant_does_not_gain_emkan_fee_approval()
 
 async def prior_review_only_source(db, monkeypatch):
     from accounting_source_files import preserve_original
-    from operational_balance_store import STATES, digest
+    from operational_balance_store import digest, mutate
     from operational_provider_statement_reconciliation import STATEMENTS, RECONCILIATION
     from test_operational_balance_statement_reconciliation import saved_legacy_file
     raw = original()
@@ -320,11 +320,12 @@ async def prior_review_only_source(db, monkeypatch):
     await db[STATEMENTS].insert_one(deepcopy(predecessor))
     await preserve_original(db, 'owner', predecessor['original_file_id'], raw)
     _, payload = await saved_legacy_file(db, raw=raw, provider='emkan')
-    value = await read(db, 'owner')
     link = {'file_id': 'legacy-week-one', 'provider': 'emkan', 'file_hash': normalized['file_hash'],
             'statement_id': predecessor['id'], 'linked_by': 'owner', 'linked_at': FILE_AT}
-    value.setdefault(RECONCILIATION, {}).setdefault('source_links', {})[digest('legacy-week-one')] = link
-    await db[STATES].replace_one({'_id': 'owner', 'owner_id': 'owner'}, value)
+    async def bind(value):
+        value.setdefault(RECONCILIATION, {}).setdefault('source_links', {})[digest('legacy-week-one')] = link
+        return {'seeded_prior_review': True}
+    await mutate(db, 'owner', bind)
     return raw, predecessor, payload, deepcopy(link)
 
 
@@ -363,4 +364,103 @@ async def test_same_preserved_original_can_get_an_immutable_supported_interpreta
         replay = await client.post('/api/operational-balances/provider-statements/saved-files/legacy-week-one/use', json=payload)
         assert replay.status_code == 200 and replay.json()['replayed'] is True
         assert await read(db, 'owner') == saved
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('corruption', ['different_hash', 'accepted_decision', 'accepted_row'])
+async def test_source_successor_cannot_replace_changed_or_already_accepted_evidence(monkeypatch, corruption):
+    from operational_balance_store import digest, mutate
+    from operational_provider_statement_reconciliation import RECONCILIATION
+    booked, _ = independently_booked()
+    db, client = await client_for(booked)
+    _, predecessor, payload, _ = await prior_review_only_source(db, monkeypatch)
+    async def corrupt(value):
+        records = value[RECONCILIATION]
+        if corruption == 'different_hash':
+            records['source_links'][digest('legacy-week-one')]['file_hash'] = '0' * 64
+        elif corruption == 'accepted_decision':
+            records.setdefault('decisions', {})['prior-decision'] = {'statement_id': predecessor['id']}
+        else:
+            records.setdefault('events', {})['prior-event'] = {'source': {
+                'row_fingerprint': predecessor['statement']['rows'][0]['row_fingerprint']}}
+        return {'seeded_guard_case': True}
+    await mutate(db, 'owner', corrupt)
+    before = await read(db, 'owner')
+    async with client:
+        response = await client.post('/api/operational-balances/provider-statements/saved-files/legacy-week-one/use', json=payload)
+    assert response.status_code == 409, response.text
+    assert response.json()['detail']['code'] == 'provider_statement_saved_file_changed'
+    assert await read(db, 'owner') == before
+
+
+def test_real_mongo_original_reinterpretation_fee_refresh_reload_and_replay(monkeypatch):
+    import httpx
+    from fastapi import FastAPI
+    from operational_balance_routes import make_operational_balance_router
+    from operational_balance_service import refresh
+    from operational_balance_store import STATES, digest
+    from operational_provider_statement_reconciliation import STATEMENTS, RECONCILIATION
+    from operational_order_payment_events import entries
+    from test_operational_balance_integration import run
+    from test_operational_balance_order_page_payment_flow import order_document
+    from test_operational_statement_payment import CREATED, NOW
+
+    async def scenario(db):
+        await db[STATES].insert_one(state())
+        native = order_document('emkan_installment', '88.88', '0.00', number='91001', created=CREATED)
+        source = native['raw_by_source']['salla_direct']
+        source['total']['amount'] = '88.88'
+        source['amounts'] = {'total': deepcopy(source['total'])}
+        await db.unified_orders.insert_one(native)
+        booked = await refresh(db, 'owner', clock=NOW)
+        assert provider_claims(booked)['emkan']['confirmed'] == '88.88'
+        assert len(entries(booked, source['id'])) == 1
+        raw, predecessor, payload, old_link = await prior_review_only_source(db, monkeypatch)
+        before = await read(db, 'owner')
+        old_document = await db[STATEMENTS].find_one({'_id': predecessor['id']})
+        legacy = await db.settlement_files.find_one({'user_id': 'owner'})
+        native_before = await db.unified_orders.find_one({'_id': native['_id']})
+        app = FastAPI()
+        async def principal():
+            return {'id': 'owner'}
+        app.include_router(make_operational_balance_router(db, principal), prefix='/api')
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://isolated') as client:
+            url = '/api/operational-balances/provider-statements/saved-files/legacy-week-one/use'
+            response = await client.post(url, json=payload)
+            assert response.status_code == 200, response.text
+            assert response.json()['counts']['matched'] == 1
+            accepted = await read(db, 'owner')
+            commission, = commission_entries(accepted)
+            assert (commission['amount'], commission['reported_fee_net'], commission['source_rounding_adjustment']) == ('8.85', '7.69', '0.01')
+            assert accepted[RECONCILIATION]['source_links'][digest('legacy-week-one')] == old_link
+            assert len(accepted[RECONCILIATION]['source_interpretations']) == 1
+            for key in ('facts', 'obligations', 'as_of'):
+                assert accepted['engine'][key] == before['engine'][key]
+            assert accepted['movements'] == before['movements'] and accepted['openings'] == before['openings']
+            assert await db[STATEMENTS].find_one({'_id': predecessor['id']}) == old_document
+            assert await db.settlement_files.find_one({'user_id': 'owner'}) == legacy
+            assert await db.unified_orders.find_one({'_id': native['_id']}) == native_before
+            replay = await client.post(url, json=payload)
+            assert replay.status_code == 200 and replay.json()['replayed'] is True
+            assert await read(db, 'owner') == accepted
+
+            refreshed = await refresh(db, 'owner', clock='2026-11-12T13:00:00+00:00')
+            loaded = await read(db, 'owner')
+            assert commission_entries(refreshed) == commission_entries(loaded) == [commission]
+            assert provider_claims(loaded) == provider_claims(booked)
+            assert entries(loaded, source['id']) == entries(booked, source['id'])
+            assert loaded['movements'] == booked['movements'] and loaded['openings'] == booked['openings']
+            assert balance(loaded, 'emkan')['known_net'] == '80.03'
+            assert journal_rows(loaded, 'emkan', indexed=True) == journal_rows(loaded, 'emkan')
+            again = await client.post(url, json={**payload, 'request_id': 'use-after-native-refresh'})
+            assert again.status_code == 200, again.text
+            final = await read(db, 'owner')
+            assert commission_entries(final) == [commission]
+            assert final[RECONCILIATION]['source_links'][digest('legacy-week-one')] == old_link
+            assert len(final[RECONCILIATION]['source_interpretations']) == 1
+            for identity in (predecessor['id'], response.json()['statement']['id']):
+                attachment = await client.get('/api/operational-balances/provider-statements/' + identity + '/original',
+                    params={'expected_file_hash': payload['expected_file_hash'], 'expected_session_scope': digest(['owner', 'owner'])})
+                assert attachment.status_code == 200 and attachment.content == raw
+    run(scenario)
 
