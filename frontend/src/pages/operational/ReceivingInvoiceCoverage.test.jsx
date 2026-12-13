@@ -88,6 +88,19 @@ test('explains a blocked invoice without showing any proposed amounts', async ()
   expect(section.querySelector('table')).toBeNull();
 });
 
+test('an independently proved currency repair does not claim that supplier account payments paid this invoice',async()=>{
+  api.receivingCorrectionPreview.mockResolvedValue({...preview,status:'blocked',legs:[],
+    reasons:['prior_movement_or_unallocated_payment','native_settlement_not_proven_clear'],currency_repair:{
+      schema:'supplier_receipt_currency_repair_v1',invoice_id:'two',can_correct:true,reasons:[],
+      bank_movements_created:0,allocations_changed:false,openings_changed:false,
+      source_hash:'a'.repeat(64),preview_hash:'b'.repeat(64),legs:[{obligation_id:'receipt-liability',receipt_id:'receipt',
+        piece_id:'piece',component:'product',amount:'5.00',before_currency:'QAR',after_currency:'SAR'}]}});
+  await loadCoverage();await click(previewButton);
+  expect(host.textContent).toContain('ثبتت عملة التكلفة');
+  expect(host.textContent).toContain('تصحيح عملة التكلفة من الفاتورة');
+  expect(host.textContent).not.toContain('لم يثبت سجل المورد أن الفاتورة خالية من السداد');
+});
+
 test('shows supplier-level payment evidence separately from exact invoice allocations', async () => {
   api.receivingCorrectionPreview.mockResolvedValue({...preview, status:'blocked', legs:[],
     reasons:['prior_movement_or_unallocated_payment'], evidence_review:{

@@ -3,6 +3,7 @@ import {operationalApi as api, messageFor} from './api';
 import PaginatedReportTable from './PaginatedReportTable';
 import {visibleOperationalRead} from './visibleOperationalRead';
 import ReceivingInvoiceEvidence from './ReceivingInvoiceEvidence';
+import ReceivingCurrencyRepair, {canRepairReceiptCurrency} from './ReceivingCurrencyRepair';
 
 const reasons = {
   missing: 'لا يوجد قيد مرتبط بدليل هذه القطعة',
@@ -61,7 +62,7 @@ function CorrectionPreview({invoiceId, asOf, revision, sessionScope}) {
     {busy && <p role="status">جارٍ التحقق من أدلة الفاتورة…</p>}
     {error && <p role="alert">{error}</p>}
     {proposal && <section aria-label="مقترح التصحيح التاريخي">
-      {proposal.status === 'blocked' ? <>
+      {canRepairReceiptCurrency(proposal.currency_repair, invoiceId) ? <p>ثبتت عملة التكلفة من فاتورة المورد.</p> : proposal.status === 'blocked' ? <>
         <p>تعذرت معاينة تصحيح هذه الفاتورة.</p>
         <ul>{proposal.reasons.map(reason => <li key={reason}>{correctionReasons[reason] || 'يحتاج دليل الفاتورة إلى مراجعة.'}</li>)}</ul>
       </> : <PaginatedReportTable rows={proposal.legs} label="القيمة قبل التصحيح المقترح وبعده" resetKey={invoiceId}>{rows => <div className="ofp-table-scroll">
@@ -74,6 +75,8 @@ function CorrectionPreview({invoiceId, asOf, revision, sessionScope}) {
         </table>
       </div>}</PaginatedReportTable>}
       <ReceivingInvoiceEvidence evidence={proposal.evidence_review} invoiceId={invoiceId} asOf={asOf}/>
+      <ReceivingCurrencyRepair plan={proposal.currency_repair} invoiceId={invoiceId} asOf={asOf}
+        revision={revision} sessionScope={sessionScope}/>
     </section>}
   </>;
 }

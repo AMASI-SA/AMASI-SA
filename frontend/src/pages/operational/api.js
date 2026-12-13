@@ -15,6 +15,7 @@ export const operationalApi = {
   receivingCorrectionPreview: (invoiceId, asOf, revision, config = {}) => data(api.get(
     `${base}/supplier-invoice-review/receiving/${encodeURIComponent(invoiceId)}/correction-preview`,
     {...config, params: {...config.params, expected_as_of: asOf, expected_revision: revision}})),
+  repairReceivingCurrency: body => data(api.post(`${base}/supplier-invoice-review/receiving/currency-repair`, body, {timeout: 60000})),
   supplierInvoiceReview: (config = {}) => data(api.get(`${base}/supplier-invoice-review`, config)),
   providerHistoryReviews: (config = {}) => data(api.get(`${base}/provider-history-reviews`, config)),
   approveProviderHistory: body => data(api.post(`${base}/provider-history-reviews/approve`, body)),
