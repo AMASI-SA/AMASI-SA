@@ -39,3 +39,7 @@
 .monitor-refund-advice{padding:12px 14px;border:1px solid #e5d8df;border-radius:12px;line-height:1.9;color:#554652;background:#faf8fa}
 .monitor-refund-advice a{margin-inline:8px;color:#5d2f4e;text-decoration:underline}
 .monitor-table td>small{display:block;margin-top:5px;font-size:.72rem;color:#766673}
+
+.monitor-category-count{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;gap:2px}
+.monitor-category-count b{font-size:1.1rem;white-space:nowrap}
+.monitor-category-count small{font-size:.7rem;color:#79541c;white-space:nowrap}
