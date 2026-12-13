@@ -1,0 +1,108 @@
+"""Read-only customer order item/service receiving exceptions.
+
+Detect supplier-owned item/service not confirmed received *after* customer
+order leaves the configured supplier-receiving window (e.g. reviewed,
+processing). Do not confuse warehouse stock-preparation receipts, fulfillment
+completion, or customer shipment with original supplier/service acceptance.
+
+All inputs are independently authenticated and bounded; no journal writes.
+"""
+from __future__ import annotations
+
+MAX_ROWS = 4000
+
+
+def _id(value):
+    return isinstance(value, str) and 0 < len(value.strip()) <= 180
+
+
+def customer_order_supplier_receipt_gaps(
+    order_items, supplier_acceptances, *,
+    owner_id, allowed_receiving_statuses,
+    orders_complete=False, acceptances_complete=False,
+):
+    """Compare order item/service quantity with committed supplier acceptance.
+
+    An item triggers only when its current order status is outside the caller's
+    certified receiving-eligible statuses. Incomplete evidence -> needs_review
+    rather than claiming 'not received'. A service uses acceptance quantity
+    (typically 1) instead of inventory receipt and must have an actual
+    service-acceptance record. Distinct suppliers/items never offset each other.
+    """
+    if not _id(owner_id) or any(type(x) is not bool for x in (
+        orders_complete, acceptances_complete,
+    )):
+        raise ValueError("owner and independent coverage must be explicit")
+    if (not isinstance(allowed_receiving_statuses, (tuple, list, set, frozenset))
+            or not allowed_receiving_statuses
+            or any(not _id(s) for s in allowed_receiving_statuses)):
+        raise ValueError("receiving-status policy not verified")
+    if any(not isinstance(x, (tuple, list)) or len(x) > MAX_ROWS
+           for x in (order_items, supplier_acceptances)):
+        raise ValueError("bounded source inventory required")
+    allowed = {s.strip().casefold() for s in allowed_receiving_statuses}
+    def key(row):
+        if not isinstance(row, dict) or row.get("owner_id") != owner_id:
+            raise ValueError("owner scope mismatch")
+        keys = ("order_id", "item_id", "supplier_id")
+        if not all(_id(row.get(k)) for k in keys):
+            raise ValueError("incomplete supplier item identity")
+        return tuple(row[k].strip() for k in keys)
+
+    receipts, receipt_ids = {}, set()
+    for a in supplier_acceptances:
+        k = key(a)
+        quantity = a.get("accepted_quantity")
+        if type(quantity) is not int or quantity < 0:
+            raise ValueError("invalid accepted quantity")
+        if a.get("state") != "confirmed":
+            continue
+        if not _id(a.get("acceptance_id")):
+            raise ValueError("missing supplier acceptance reference")
+        rid = (k, a["acceptance_id"])
+        if rid in receipt_ids:
+            raise ValueError("duplicate supplier acceptance")
+        receipt_ids.add(rid)
+        receipts[k] = receipts.get(k, 0) + quantity
+
+    seen, findings = set(), []
+    complete = orders_complete and acceptances_complete
+    for item in order_items:
+        k = key(item)
+        if k in seen:
+            raise ValueError("duplicate supplier order item")
+        seen.add(k)
+        if item.get("kind") not in ("product", "service"):
+            raise ValueError("supplier item kind unverified")
+        status = item.get("order_status")
+        if not _id(status):
+            raise ValueError("order status unavailable")
+        qty = item.get("required_quantity")
+        if type(qty) is not int or qty <= 0:
+            raise ValueError("invalid supplier quantity")
+        if item.get("supplier_receipt_required") is not True:
+            if item.get("supplier_receipt_required") is not False:
+                raise ValueError("supplier receiving applicability unverified")
+            continue
+        received = receipts.get(k, 0)
+        if received > qty:
+            findings.append({"order_id": k[0], "item_id": k[1],
+                "supplier_id": k[2], "kind": item["kind"],
+                "order_status": status, "status": "needs_review",
+                "reason": "supplier_acceptance_exceeds_required_quantity",
+                "received_quantity": received, "required_quantity": qty})
+        elif status.strip().casefold() not in allowed and received < qty:
+            findings.append({"order_id": k[0], "item_id": k[1],
+                "supplier_id": k[2], "kind": item["kind"],
+                "order_status": status,
+                "status": "not_received" if complete else "needs_review",
+                "reason": ("receiving_window_closed_without_supplier_acceptance"
+                           if complete else "source_or_receipt_coverage_incomplete"),
+                "received_quantity": received, "required_quantity": qty,
+                "missing_quantity": qty - received})
+    return {
+        "coverage": "complete" if complete else "partial",
+        "count": len(findings) if complete else None,
+        "observed_count": len(findings), "findings": findings,
+        "financial_posting_performed": False, "stock_mutation_performed": False,
+    }
