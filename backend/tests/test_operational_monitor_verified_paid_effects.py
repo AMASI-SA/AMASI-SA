@@ -548,3 +548,26 @@ def test_clean_matching_capture_requires_explicit_saved_return_and_manual_receip
     assert row["status"]=="needs_review"
     assert row["reason_code"]=="explicit_provider_alternative_inventory_unverified"
     assert result["count"] is None
+
+
+def test_future_native_capture_cannot_be_called_matched_by_an_older_financial_snapshot():
+    data=saved()
+    data["engine"]["as_of"]="2026-12-10T09:00:00+03:00"
+    data["engine"]["facts"]["capture:"+REF]=fact()
+    data["engine"]["obligations"]["provider:"+OID]=obligation()
+    result=classify(state=data)
+    row=one(result)
+    assert row["status"]=="needs_review"
+    assert row["reason_code"]=="saved_accounting_snapshot_precedes_capture"
+    assert result["posting_eligibility_certified"] is False
+    assert result["count"] is None
+
+
+def test_no_financial_as_of_never_certifies_exact_capture_as_matched():
+    data=saved()
+    data["engine"]["as_of"]=None
+    data["engine"]["facts"]["capture:"+REF]=fact()
+    data["engine"]["obligations"]["provider:"+OID]=obligation()
+    result=classify(state=data)
+    assert one(result)["status"]=="needs_review"
+    assert result["coverage"]=="partial"
