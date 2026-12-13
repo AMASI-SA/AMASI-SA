@@ -34,20 +34,20 @@
   },
   "shared_workspace": {
     "head": "a1379557d754d692b1bbd3f684ed466f112c771c",
-    "guard_active": false,
+    "guard_active": true,
     "tracked_clean": true,
     "untracked_entries": 15,
     "unrelated_files_preserved": true,
     "modified_by_this_task": true
   },
   "authorization": "User explicitly approved publication and the narrow bank receipt grant on 2026-12-14; user requested the cloud browser.",
-  "production_changed_by_this_task": false,
+  "production_changed_by_this_task": true,
   "merge_performed": true,
   "lease_created": true,
   "publish_clicked": true,
   "employee_grants_changed": false,
   "financial_writes": false,
-  "next_safe_action": "ONE publication is in progress under this owned V5 lease. Do not republish or prepare again. Monitor the same platform attempt for newer explicit success. Only after success run original production_release_guard.py verify --url https://mezansalla.com, require three internal exact identity/artifact/critical-hash proofs and inactive status. Then apply/read back only the authorized receiving-bank receipt scope. On failure preserve logs and inspect; never clear a foreign lease. No financial write/receipt decision.",
+  "next_safe_action": "Original official verify is RUNNING as owned PID164434 and may hold the release operation lock. Monitor only this PID/result/log; do not queue status or another verify. Require exit0, three exact identity/artifact/critical-file proofs, then original status inactive. Only afterwards apply and read back the authorized receipt-only receiving-bank grant. No republish, prepare, abort, source change, financial write or receipt decision.",
   "isolated_actual_host_rehearsal": {
     "deployment": "cb68587494699df4b59b111398aada56ef690172",
     "source": "ab7d05f5c7c89cdcba22d3acf7a276cda2adfbe2",
@@ -127,13 +127,22 @@
     "final_button": "Publish changes",
     "prepublish_exit": 0,
     "prepublish_receipt": "/tmp/mezan-2401-preserve-pxagom3p/prepublish-before-publish-changes.json",
-    "observed_platform_state": "Deployment Started; Publishing; Packaging your latest changes",
+    "observed_platform_state": "Deployment finished, green; newer platform completion at Dec14 02:29 Riyadh; 100th publish now fac91cb. Modern platform UI uses Deployment finished. Runtime proof still pending.",
     "platform_started_time_riyadh": "2026-12-14T02:17:00+03:00",
     "time_precision": "minute displayed by platform",
     "previous_publish_hash": "e3e1fcc",
     "previous_publish_time_riyadh": "2026-12-14T01:22:00+03:00",
-    "new_explicit_success_observed": false,
-    "official_verify_started": false,
-    "live_identity_verified": false
-  }
+    "new_explicit_success_observed": true,
+    "official_verify_started": true,
+    "live_identity_verified": false,
+    "platform_success_label": "Deployment finished",
+    "platform_success_time_riyadh": "2026-12-14T02:29:00+03:00",
+    "platform_publish_hash": "fac91cb",
+    "official_verify_pid": 164434,
+    "official_verify_receipt": "/tmp/mezan-2401-preserve-pxagom3p/verify-launch.json",
+    "official_verify_result": "/tmp/mezan-2401-preserve-pxagom3p/verify-result.json",
+    "official_verify_log": "/tmp/mezan-2401-preserve-pxagom3p/verify.log",
+    "official_verify_worker_sha256": "6f4efe2ccff33b0853a30562bd8047d7e58825bc493bd8b0b92832e3bd83ee04"
+  },
+  "checkpoint_updated_at_utc": "2026-12-13T23:31:34.892231+00:00"
 }
