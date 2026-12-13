@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "B_FROZEN_EXACT_A_GREEN_EXACT_B_CI_PENDING",
+  "state": "B_BOTH_FULL_HOST_ADAPTERS_AND_ORIGINAL_ARCHIVES_VERIFIED_REMAINING_CI_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -172,8 +172,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Wait every applicable exact-B CI including both full clean-clone Host20.20.2/24.19.0 adapter rehearsals; inspect original evidence and generated archives. Fresh origin and native guard must remain valid before native normal browser merge. Verify M tree equals B, then fresh inactive shared guard/full normal adapter/own prepare/prepublish/single publish/newer explicit success/full original3verify before source-backed actual fees. Preserve completed original-reader/supplier recovery.",
-  "updated_utc": "2026-12-13T23:51:49.832897+00:00",
+  "next": "Wait remaining exact-B Operational49181229999/Stock49181230037/CodeQL49181230120 and inspect all applicable final results. Both actual host rehearsals and all4 original archives already independently passed. Fresh origin must still equal J and native shared guard inactive before normal native browser merge/tree proof, then full shared adapter/own prepare/prepublish/single native publish/newer success/full original3verify before actual fee acceptance. Never deploy this evidence-only branch.",
+  "updated_utc": "2026-12-13T23:57:36.254011+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
@@ -392,5 +392,53 @@
     "financial_acceptance": false,
     "lease_created": false,
     "next": "Wait every applicable exact-B CI including both full clean-clone Host20.20.2/24.19.0 adapter rehearsals; inspect original evidence and generated archives. Fresh origin and native guard must remain valid before native normal browser merge. Verify M tree equals B, then fresh inactive shared guard/full normal adapter/own prepare/prepublish/single publish/newer explicit success/full original3verify before source-backed actual fees. Preserve completed original-reader/supplier recovery."
-  }
+  },
+  "B_artifact_acceptance": {
+    "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
+    "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+    "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
+    "both_archives_match_GitHub_digests": true,
+    "all_generated_bytes_match_each_other_and_exact_intent": true,
+    "frontend_static_files": 385,
+    "identity_sha256": "85f5a5c0edd2996a07407f5187c8bccc7eeca6e0fa8b01421273915c8d50f3fb",
+    "proof_sha256": "198c36799fc2393878181bebbf80f539d605b4be682c19a6b0a2beb5e5e9937a",
+    "both_host_package_proof_sha256": "e7577810d9f1c147e3aa53fbe10d55166754004dba28af73f20d3e48b4bd3f00",
+    "backend_package_tree_sha256": "807f9ff5a96687bce11f9c43ff3b7f5e705da0a1126dc5fc83c6cf99e9d5372b",
+    "frontend_package_tree_sha256": "7313d397d0239d779d4adee5207f40d66a4ba0fbacda45c6826d0c027bb4d8b9",
+    "cloud_snapshot_or_outer_build_argv_not_inferred": true,
+    "actual_cloud_rehearsal_and_native_publish_and_full3verify_still_required": true,
+    "owner_local_original_report_sha256": "c5bce3d3777444de4fbff6e205945ac17ca7bb157ad5368f3deefa014c71b70a"
+  },
+  "B_original_artifacts": [
+    {
+      "id": 16704905290,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "sha": "a77dbfc488269e2c0b32788ce7247d0881f0eec112ef657967e50150d3535b42",
+      "head": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+      "run": 49181230130
+    },
+    {
+      "id": 16704596594,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "sha": "4c9b2956c300d16485865c3ce212e070585a642541b676cf10aa2dd94a40abee",
+      "head": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+      "run": 49181230130
+    },
+    {
+      "id": 16704262614,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "sha": "6869db31d84a1845d1c354abe12de60dae8b6d554f7460b509d091a9d602c858",
+      "head": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+      "run": 49181230130
+    },
+    {
+      "id": 16704217654,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "sha": "a92d1b13d472b73d296f9904940a0c0ac451c0da568179120833e50f8b247bbd",
+      "head": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
+      "run": 49181230130
+    }
+  ],
+  "B_readiness_run": 49181230130,
+  "pr_native_ready_for_review": true
 }
