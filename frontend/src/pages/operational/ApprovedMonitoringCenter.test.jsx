@@ -9,7 +9,7 @@ jest.mock('react-router-dom', () => {
   return jest.requireActual('react-router');
 });
 jest.mock('./operationalMonitoringApi', () => ({
-  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn() },
+  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn() },
 }));
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -21,6 +21,11 @@ beforeEach(() => {
   document.body.appendChild(host);
   root = createRoot(host);
   api.overview.mockResolvedValue({ categories: [] });
+  api.nativeSallaGaps.mockResolvedValue({
+    category: 'orders', origin: 'original_salla_source',
+    coverage: 'not_connected', count: null, items: [], observed_count: null,
+    source_full_inventory_verified: false, financial_effects_checked: false,
+  });
   api.section.mockResolvedValue({
     category: 'pos_receipts', coverage: 'not_connected', count: null,
     scanned_at: null, items: [], next_offset: null,
