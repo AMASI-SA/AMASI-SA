@@ -170,5 +170,8 @@ async def collect_saved_refund_candidates(db, owner_id):
     documents = await cursor.to_list(MAX_CANDIDATES + 1)
     if len(documents) > MAX_CANDIDATES:
         raise ValueError("saved refund order inventory not complete within bounded page")
-    return prepared_candidates(snapshot, documents, owner_id=owner_id,
-                               observe=observed_salla_refund)
+    result = prepared_candidates(snapshot, documents, owner_id=owner_id,
+                                 observe=observed_salla_refund)
+    # Unlike the pure in-memory classifier, the dedicated worker has read
+    # cached source documents. It has not queried live Salla or posted money.
+    return {**result, "source_reads_performed": True}
