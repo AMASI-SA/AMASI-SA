@@ -159,7 +159,14 @@ test('orders shows the original Salla never-imported source separately from paym
     await flush();
   });
   expect(api.section).toHaveBeenCalledWith('orders', 0, expect.anything());
+  expect(api.nativeSallaGaps).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="monitor-original-salla-source-gaps"]')).toBeNull();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-source"]').click();
+    await flush();
+  });
   expect(api.nativeSallaGaps).toHaveBeenCalledTimes(1);
+  expect(host.querySelector('[data-testid="monitor-results"]')).toBeNull();
   const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
   expect(native).not.toBeNull();
   expect(native.textContent).toContain('طلبات سلة التي لم تصل إلى ميزان');
@@ -192,6 +199,10 @@ test('invalid or missing original Salla scan never produces a fake zero source c
     host.querySelector('[data-testid="monitor-category-orders"]').click();
     await flush();
   });
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-source"]').click();
+    await flush();
+  });
   const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
   expect(native.textContent).toContain('نتيجة مصدر سلة المحفوظة غير صالحة');
   expect(native.textContent).not.toContain('لا توجد قيود مفقودة');
@@ -212,6 +223,13 @@ test('settlements preview is mounted only in settlements and never reads until o
   });
   expect(api.section).toHaveBeenCalledWith('settlements', 0, expect.anything());
   expect(api.receiptPreview).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
+  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-source"]').click();
+    await flush();
+  });
+  expect(host.querySelector('[data-testid="monitor-results"]')).toBeNull();
   expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).not.toBeNull();
   expect(host.textContent).toContain('لن تبدأ قراءة سندات القبض');
   await act(async () => {
@@ -221,4 +239,56 @@ test('settlements preview is mounted only in settlements and never reads until o
   expect(api.receiptPreview).toHaveBeenCalledTimes(1);
   expect(api.receiptPreview).toHaveBeenCalledWith(0, null, expect.anything());
   expect(host.textContent).toContain('معاينة سندات القبض غير مفعّلة');
+});
+
+test('categories are in one scrollable desktop sidebar, never a 25-card results page', async () => {
+  await open();
+  const sidebar = host.querySelector('[data-testid="monitor-sections"]');
+  expect(sidebar).not.toBeNull();
+  expect(sidebar.querySelectorAll('[data-testid^="monitor-category-"]')).toHaveLength(25);
+  expect(host.querySelector('[data-testid="monitor-empty-category"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-results"]')).toBeNull();
+  expect(host.querySelectorAll('.monitor-workspace .monitor-nav-group')).toHaveLength(5);
+  expect(host.querySelectorAll('.monitor-groups')).toHaveLength(0);
+  expect(api.section).not.toHaveBeenCalled();
+});
+
+test('mobile top selector contains every category and offers one section at a time', async () => {
+  await open();
+  const picker = host.querySelector('[data-testid="monitor-mobile-select"]');
+  expect(picker).not.toBeNull();
+  expect(picker.querySelectorAll('optgroup')).toHaveLength(5);
+  expect(picker.querySelectorAll('option')).toHaveLength(26); // 25 + prompt
+  expect(picker.value).toBe('');
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-drivers"]').click();
+    await flush();
+  });
+  expect(picker.value).toBe('drivers');
+  expect(host.querySelector('[data-testid="monitor-empty-category"]')).toBeNull();
+  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  expect(api.section).toHaveBeenCalledWith('drivers', 0, expect.anything());
+});
+
+test('settlements and orders never stack saved results with source previews', async () => {
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-settlements"]').click();
+    await flush();
+  });
+  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-source"]').click();
+    await flush();
+  });
+  expect(host.querySelector('[data-testid="monitor-results"]')).toBeNull();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).not.toBeNull();
+  expect(api.receiptPreview).not.toHaveBeenCalled();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-saved"]').click();
+    await flush();
+  });
+  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
 });
