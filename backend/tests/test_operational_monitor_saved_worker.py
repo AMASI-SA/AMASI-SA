@@ -71,7 +71,7 @@ def test_owner_binding_rejected_before_any_scan(monkeypatch):
         ))
     with pytest.raises(ValueError, match="category"):
         asyncio.run(worker.run_saved_monitor_cycle(
-            {},owner_id="owner",bound_owner_id="owner",categories=["other"],
+            {},owner_id="owner",bound_owner_id="owner",categories=["unregistered_financial_category"],
         ))
 
 
