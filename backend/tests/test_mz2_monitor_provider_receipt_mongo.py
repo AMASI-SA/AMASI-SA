@@ -504,6 +504,9 @@ def test_owner_paged_receipt_manifest_over_25_does_not_drop_the_second_page(monk
         await db.mz2_bank_receipts.insert_many([
             {"user_id": "owner", "id": f"synthetic-source-{n:02d}"}
             for n in range(25)
+        ] + [
+            {"user_id": "foreign-owner", "id": f"foreign-receipt-{n}"}
+            for n in range(5)
         ])
         before = await inventory(db)
         kwargs = dict(owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
@@ -562,6 +565,34 @@ def test_owner_receipt_pagination_rejects_changed_inventory_between_pages(monkey
         assert second["count"] is None and second["observed_count"] is None
         assert second["findings"] == [] and second["next_offset"] is None
         assert second["financial_posting_performed"] is False
+        assert before == await inventory(db)
+    run(execute)
+
+
+def test_receipt_manifest_over_512_returns_unknown_without_a_truncated_success(monkeypatch):
+    from operational_monitor_provider_receipt_paging import (
+        FLAG as PAGING_FLAG, MAX_MANIFEST, inspect_provider_receipt_page,
+    )
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(PAGING_FLAG, "1")
+
+    async def execute(db):
+        await voucher(db)
+        await db.mz2_bank_receipts.insert_many([
+            {"user_id": "owner", "id": f"synthetic-extra-{i:04d}"}
+            for i in range(MAX_MANIFEST)
+        ])
+        before = await inventory(db)
+        result = await inspect_provider_receipt_page(
+            db, owner_id="owner", bound_owner_id="owner",
+            authorize_owner=authorize, offset=0)
+        assert result["status"] == "source_unavailable"
+        assert result["reason_code"] == "receipt_manifest_unverified_or_over_limit"
+        assert result["coverage"] == "unavailable" and result["count"] is None
+        assert result["observed_count"] is None and result["next_offset"] is None
+        assert result["findings"] == [] and result["financial_posting_performed"] is False
         assert before == await inventory(db)
     run(execute)
 
