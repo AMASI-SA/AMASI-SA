@@ -64,7 +64,7 @@ def test_bridge_refuses_unzoned_time_unknown_category_and_missing_owner():
         candidate_proof("owner",candidate(),
             observed_at="2026-12-13T00:00:00")
     with pytest.raises(ValueError):
-        candidate_proof("owner",candidate(category="taxes"),
+        candidate_proof("owner",candidate(category="not_a_monitor_category"),
             observed_at="2026-12-13T00:00:00Z")
     with pytest.raises(ValueError):
         candidate_proof("",candidate(),

@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **21 declared partial saved-source adapters** in the optional worker.
-- **4 still without that worker adapter**:
-  `providers`, `taxes`, `fx`, `other`.
+- **22 declared partial saved-source adapters** in the optional worker.
+- **3 still without that worker adapter**:
+  `providers`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -452,3 +452,53 @@ can be considered functionally complete.
 21 default-OFF partial adapters / 4 without any saved-source adapter:
 `providers`, `taxes`, `fx`, `other`. These counts refer to code
 declarations, not deployed monitoring or proven finance coverage.
+
+
+## Explicit approved supplier INPUT_VAT — 22nd optional partial adapter
+
+The `taxes` category now has a strictly narrow source reader,
+`backend/operational_monitor_saved_input_vat.py`. It observes only
+real owner-scoped `mezan_supplier_invoices_v2` documents with
+`purchase_tax.treatment=INPUT_VAT` and `experiment_mode=false`,
+according to the existing native `supplier_native_invoice_v2.py`
+contract.
+
+That contract requires an explicitly owner-confirmed purchase-tax
+`amount_halalas` (positive integer), a tax accounting entity,
+an original-source evidence-file ID and SHA256, SAR currency, and
+`total_halalas = subtotal_halalas + amount_halalas`. The existing
+native supplier-invoice writer sets `mz2_financial_contract` and
+`mz2_txn_group_id` after posting.
+
+The monitor performs ONLY saved-source consistency review:
+- Missing/malformed original evidence metadata, currency or precise
+  halala amount → `source_unavailable`.
+- Conflicting invoice subtotal / input-tax / total values →
+  `needs_review`.
+- Explicit source approval still `draft|pending` →
+  `awaiting_execution` as a source workflow queue.
+- Invoice marked `payable_posted` but missing the saved native journal
+  group link or approval timestamp → `needs_review` (NOT certified GL
+  absence and NOT a retry instruction).
+- Valid saved identifiers generate no issue, **not** a verified
+  tax journal debit or complete source coverage.
+
+The worker reads **no original evidence-file content**, supplier
+identity/line items, bank entries, GL journal legs, tax returns, ZATCA
+filings, customer PII, or proprietary tax documents. Its public result
+contains only a deterministic opaque invoice hash and fixed reason;
+amounts and original source references never leave the projection.
+Up to 350 real source invoices are read, bounded by owner and 1500 ms;
+source truncation or malformed data fails closed rather than reporting
+a certified zero.
+
+**Important limit:** This is ONLY supplier purchase INPUT_VAT. It does
+NOT cover Salla output VAT, customer refunds, employee taxes, accrued
+payable VAT, sales tax returns, ZATCA submissions, or original-to-GL
+full reconciliation. Those all remain separate source tasks.
+
+This remains default-OFF review-only code on top of clean accounting
+candidate #2421. The declared code inventory is **25 UI categories /
+22 optional partial adapters / 3 without adapters**: `providers`,
+`fx`, `other`. No production worker, tax or financial posting,
+source-data mutation, or real owner stage activation has occurred.
