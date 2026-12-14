@@ -1,0 +1,35 @@
+{
+  "task_id": "MEZAN-MCP-OPTIONS-20261214",
+  "scope": "Repair ChatGPT option-values editing ergonomics without changing the native Salla provider mutation boundary.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "fix/mezan-mcp-option-values-20261214",
+  "production_base_sha": "962da517dd4da953900d609c8eb248ff45ee412c",
+  "source_checkpoint_before_status": "2b57eac9a0031f17a00342c91461c7c03312d59f",
+  "changes": [
+    "backend/mezan_mcp/products_contract.py",
+    "backend/mezan_mcp/products.py",
+    "scripts/verify_mezan_mcp_products.py",
+    "backend/tests/test_mezan_mcp_products_gateway_writes.py",
+    "docs/integrations/mezan-mcp-products.md"
+  ],
+  "behavior": "New owner-scoped mezan_product_option_values_preview takes exact product_id, option_id, complete ordered value_names, idempotency_key; adapts to existing typed option_update proposal. Preview never mutates Salla; execution remains separately authorized. No changes to option provider update endpoint, inventory, prices, or media.",
+  "reproduction": "Previous calls supplied type instead of kind, flat values, and a duplicate top-level product_id for action=provider. Correct native operation format was previewed successfully on 2026-12-14 without executing. Live product AMS10998 already showed 6-9 months through age 12 at read time.",
+  "verification": {
+    "local_tests": "not_available_in_connected_GitHub_execution_environment",
+    "github_ci": "pending",
+    "provider_preview": "passed using existing native operation, read-only"
+  },
+  "states": {
+    "provider_live_product_changed_by_this_task": false,
+    "production_code_changed": false,
+    "github_merge": false,
+    "release_guard_lease": false,
+    "deployment": false
+  },
+  "blockers": [
+    "PR checks and review",
+    "v5 governed release intent/build and Release Guard",
+    "separately authorized production publish"
+  ],
+  "next_safe_action": "Review PR and CI first; complete protocol-v5 release preparation before any Emergent republish."
+}
