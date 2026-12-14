@@ -138,9 +138,11 @@ def _matches(operation, journal):
         expected_effective_at = _expected_utc_payment_instant(
             req.get("payment_date")
         )
+        original_metadata = group.get("metadata")
         if (expected_effective_at is None
+                or type(original_metadata) is not dict
                 or group.get("effective_at") != expected_effective_at
-                or _utc_text(group.get("metadata", {}).get("accounting_at"))
+                or _utc_text(original_metadata.get("accounting_at"))
                     != expected_effective_at):
             return False
         if (not _id(opid) or not _id(supplier) or not _id(bank) or not _id(gid)
