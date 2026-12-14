@@ -9,10 +9,10 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **17 declared partial saved-source adapters** in the optional worker.
-- **8 still without that worker adapter**:
-  `providers`, `commissions`, `expenses`,
-  `payroll`, `custody`, `taxes`, `fx`, `other`.
+- **18 declared partial saved-source adapters** in the optional worker.
+- **7 still without that worker adapter**:
+  `providers`, `commissions`, `payroll`,
+  `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -261,3 +261,54 @@ Reads stay bounded to 200 owner workflows, 1,000 materialized supplier
 pieces, and 1,000 final events. Both sources remain `partial` and
 `count=null`; no auto receiving, delivery status update, worker start,
 stock consumption, invoice posting, or ledger edit is permitted.
+
+## General expenses — 18th saved partial adapter (review only)
+
+A new `expenses` source reader in
+`backend/operational_monitor_saved_general_expenses.py` observes only
+bounded, owner-scoped `financial_movements` with
+`movement_type=general_expense`. The native financial writer records
+`status=ledger_failed` on a reported journal failure and
+`status=posted` on the source movement; after the journal write it may
+record `ledger_txn_group_id`. These source states have distinct meanings:
+
+- `ledger_failed` → `needs_review`, a **writer-reported failure**,
+  not proof of a missing committed journal. Check the existing GL before
+  retrying to prevent duplicate financial postings.
+- `posted` with no saved `ledger_txn_group_id` →
+  `needs_review` because the saved source marker lacks a group reference,
+  not because the journal was definitively absent.
+- `posted` with saved group ID → no metadata-only alert, but
+  **does not certify matching committed journal legs**.
+
+No original bank, supplier, employee, amount, receipt attachment,
+general-ledger group, or source notes are returned by this monitor.
+The source reader performs **no GL lookups** and cannot give an exact
+merchant-wide count of unposted expenses, nor cover `operating_daily_expenses`,
+`operating_prepaid_expenses`, or modern native expense rail sources that
+are not stored in `financial_movements`. A separately reviewed exact
+approved-expense-to-committed-journal comparison is required to classify
+any definitive missing financial effect.
+
+It runs only via the preexisting **default OFF** owner-bound saved-monitor
+worker, no finance/web/report/sync path changes. The query has a 350-record
+hard bound and 1500 ms read bound; an incomplete cursor or malformed
+source fails closed instead of fabricating zero.
+
+**Current draft-code coverage:** 25 UI sections / **18 optional partial
+saved-source adapters** / **7 without one** (`providers`,
+`commissions`, `payroll`, `custody`, `taxes`, `fx`, `other`).
+This is not evidence of real production source completeness.
+
+### Important release-base divergence — 2026-12-14
+
+The accounting release branch `hotfix/prod-snap-meta-final` has
+**16 newer commits** since parent #2405's pinned
+`fc857990d91387d0a88869cdad3ef27ce767c8a6`, including changes to
+courier operational balances/fees and
+`release/release-intent-v5.json`. The existing release-lineage workflow
+MUST refuse to certify this stale review stack. Preserve the newer
+accounting changes exactly and prepare a new clean integration candidate,
+followed by exact-head CI and separate real-owner isolated-stage
+acceptance; do not change the financial writer to bypass this block.
+No branch or production posting was changed by this review.

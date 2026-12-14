@@ -41,6 +41,15 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-customer-supplier-receipts-20261214)
+              # General-expense review: exact vetted draft parent #2414 only.
+              # The separate production-base ancestry gate MUST still block
+              # a stale review stack when newer Codex accounting fixes land.
+              if [[ "$EXPECTED_BASE" != "b1dceeeaa8287c1604deca09872e82b52f7fc9b5" ]]; then
+                echo "::error::General-expense review parent changed; re-review exact SHA"
+                exit 1
+              fi
+              ;;
             review/monitor-stock-receiving-saved-20261214)
               # Customer supplier-piece review: exact internal-stock parent #2413.
               # Do not relax financial path protection or release ancestry.
