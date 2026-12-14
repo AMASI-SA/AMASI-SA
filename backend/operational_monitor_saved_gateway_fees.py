@@ -107,7 +107,7 @@ def prepared_saved_gateway_fee_reviews(snapshot, documents, *, owner_id):
         "category": CATEGORY, "coverage": "partial", "count": None,
         "observed_count": len(findings), "findings": findings,
         "source_reads_performed": True, "financial_posting_performed": False,
-        "provenance": "saved_fee_statement_metadata_not_posted_fee_inventory",
+        "provenance": "saved_provider_statement_fee_review_only_no_gl_matching",
     }
 
 
