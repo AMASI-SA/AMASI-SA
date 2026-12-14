@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-supplier-payments-saved-20261214)
+              # Stacked advertising PR: only exact parent #2409 source head.
+              # Never loosen the financial writer diff or release ancestry.
+              if [[ "$EXPECTED_BASE" != "b5561b3ec432fa2d171481dbbff0d22b929e93a2" ]]; then
+                echo "::error::Advertising monitor stacked base changed; re-review and re-pin"
+                exit 1
+              fi
+              ;;
             review/monitor-source-coverage-contract-20261214)
               # Child PR: only the exact reviewed #2408 coverage contract base.
               # Never match arbitrary review branches or relax writer boundaries.
