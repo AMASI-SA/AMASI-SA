@@ -25,3 +25,11 @@ A match proves **one** source operation is linked to **one** consistent sealed V
 - This diagnostic is NOT attached to any FastAPI endpoint, monitoring UI, financial writer, on-startup worker or scheduler. Do not activate any environment flag on a production process to satisfy a test.
 
 **No merge, deployment, payment retry, release activation, journal insertion, receipt approval or balance change is allowed without a separate owner review and all current exact-head acceptance results.**
+
+## Exact Saudi payment-date to sealed effective-at reconciliation
+
+The original supplier payment writer converts the approved `request.payment_date` business date to **00:00 Asia/Riyadh** and then to **UTC** for `effective_at`, before calling the original native V2 posting function. The V2 header stores a canonical fixed-width UTC ISO timestamp, while the saved `metadata.accounting_at` may carry an equivalent timezone-offset timestamp.
+
+This independent monitor now checks both sealed group `effective_at` and original group `metadata.accounting_at` against the canonical UTC instant derived from the saved payment date. This prevents certifying a payment group whose amount and account happen to match but whose actual accounting date differs. A legitimate Riyadh midnight is 21:00 UTC on the preceding calendar day (at the current +03:00 fixed offset). Never compare the request date directly against a UTC calendar date, or rely on the host machine timezone. Missing/malformed dates or timestamps fail closed to `needs_review`, **not** `not_posted`. This check does not alter accounting periods, posting cutoffs or financial writes.
+
+Extra tests cover valid Saudi/UTC conversion, wrong source date, stale group effective-at, mismatched or timezone-naive `accounting_at`, malformed metadata, and a deliberately modified saved payment date in a disposable real-Mongo source after a native V2 journal was created. Owner-data stage acceptance remains independent and unperformed.
