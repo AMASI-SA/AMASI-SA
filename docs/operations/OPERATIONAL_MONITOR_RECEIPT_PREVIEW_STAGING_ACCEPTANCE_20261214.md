@@ -2,19 +2,22 @@
 
 ## Scope and deployment prohibition
 
-This is a **manual staging-only acceptance contract** for draft PR #2399.
+This is a **manual staging-only acceptance contract** for draft PR #2405 (which supersedes review-only drafts #2396 and #2399).
 It does not authorize a production merge, deployment, activation, worker, or
-financial repair. Obtain the exact full Git SHA from PR #2399 at test time;
-do not substitute an older SHA's passing CI results. Its parent draft PR
-#2396 must also be reviewed against the then-current separately deployed
-Codex financial-writing fixes. No financial writer or balance schema may be
+financial repair. Obtain the exact full Git SHA from PR #2405 at test time;
+do not substitute an older SHA's passing CI results. The current `hotfix/prod-snap-meta-final` release-target head must be rechecked
+against the candidate at test time; never reuse an older CI result if that
+accounting branch advances. No financial writer or balance schema may be
 modified to enable monitoring.
 
 The module exposes one **owner-click-only read-only GET** below the existing
 Mezan 2 monitoring workspace:
 `/operational-balances/workspace/monitoring/settlements/receipt-preview`.
-The frontend places the preview panel only inside the `settlements`
-category. Its saved monitor result above the preview is never overwritten.
+The frontend has a six-group responsive navigation covering 25 categories.
+Desktop uses a scrollable right sidebar; mobile uses a grouped top selector.
+Only the selected category is mounted. Inside `settlements`, the saved alerts
+and the owner-click source preview are **exclusive tabs**, not stacked panels;
+returning to saved alerts must preserve their results.
 This GET reads original stored provider receipts only after an explicit click;
 a plain monitoring-page load does not start a source scan.
 
@@ -56,7 +59,10 @@ for the per-page UI.
    A changed source manifest or extra voucher inserted between pages must
    invalidate continuation. A single manifest beyond 512 vouchers must be
    unavailable rather than silently truncated. No other owner's voucher
-   may appear. Previous saved shipping/refund/settlement alerts must remain.
+   may appear. Previous saved shipping/refund/settlement alerts must remain. Verify the
+saved-results tab is restored intact after visiting the source preview; on
+mobile, the category selector must retain the chosen section without opening
+all other categories or automatically requesting original receipts.
 3. In a disposable staging fixture, revoke the owner role or journal-view
    permission **during** a source read. The GET must return 403 and disclose
    no partial voucher evidence. Test the original role again only with a new
