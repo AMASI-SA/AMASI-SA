@@ -41,6 +41,15 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-current-accounting-base-20261214)
+              # Salary-liability monitoring: require exact tested current
+              # accounting-base integration draft #2417. No wildcard review
+              # permission; keep current release ancestry test unchanged.
+              if [[ "$EXPECTED_BASE" != "df4668d5af46af77b7eb21488888ac1c60245d67" ]]; then
+                echo "::error::Payroll monitor review base changed; manually re-review and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-customer-supplier-receipts-20261214)
               # General-expense review: exact vetted draft parent #2414 only.
               # The separate production-base ancestry gate MUST still block
