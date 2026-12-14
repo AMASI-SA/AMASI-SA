@@ -9,8 +9,8 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **16 declared partial saved-source adapters** in the optional worker.
-- **9 still without that worker adapter**: `inventory`,
+- **17 declared partial saved-source adapters** in the optional worker.
+- **8 still without that worker adapter**:
   `providers`, `commissions`, `expenses`,
   `payroll`, `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
@@ -113,7 +113,7 @@ a second charge or distinct monetary obligation. Results stay
 `coverage=partial` with `count=null`. Complete fee accounting
 requires an independent original fee-line-to-committed-GL check.
 
-Current code declaration inventory: **25 sections / 16 optional partial
+At the POS-receipt draft stage: **25 sections / 16 optional partial
 source adapters / 9 without source adapters**. This code is still
 review-only and default OFF. No stage or production owner-worker activation
 has been executed.
@@ -149,7 +149,65 @@ All counts remain `partial` and the certified count remains `null`
 even if the observed saved slice is empty. The code remains default OFF,
 without activation, approval, retry, re-posting or a new accounting writer.
 
-**Current child code inventory:** 25 UI categories, 16 declared optional
+**At the POS draft stage:** 25 UI categories, 16 declared optional
 partial saved-source adapters, 9 without saved-source adapters:
 `inventory`, `providers`, `commissions`, `expenses`, `payroll`,
 `custody`, `taxes`, `fx`, and `other`.
+
+## Internal stock-preparation receipt monitoring — 17th partial adapter
+
+This draft introduces `backend/operational_monitor_saved_stock_receiving.py`
+for **internal retained-stock preparation work orders**, based on two
+existing Mezan operational collections:
+
+- `mezan_stock_preparation_orders_v2` — only owner-scoped orders with
+  `status=ready_for_receipt|received`, `source_type=stock_preparation_order`,
+  `retention_mode=keep_in_inventory`, a verified assigned employee,
+  `customer_order_id=null`, and customer shipping disabled.
+- `mezan_inventory_receipts_v2` — only owner-scoped linked receipts for
+  those exact work-order and line IDs, with `pending|posted|failed` status,
+  quantity, and no original product/employee/supplier/customer text.
+
+For each preparation line, compare the **requested quantity** in the
+original internal work order to the **saved posted receiving quantity**
+from the exact source line IDs. Deliberately do **not** use a cached
+order quantity snapshot as independent proof.
+
+- Order `ready_for_receipt` with remaining receipt quantity
+  (including an in-progress `pending` receipt) →
+  `awaiting_execution`; this is a **normal work queue**, not a missing
+  financial journal.
+- Saved failed receipt attempt → `needs_review`; do not automatically
+  retry or consume stock.
+- Order `received` with fewer posted receipt quantities than required →
+  `needs_review` for source/state inconsistency, NOT an automatic
+  inventory correction.
+- Receipts exceeding required quantity or an order still `ready` with
+  exact full posted receipt evidence → `needs_review` for consistency.
+- Fully received order with matching saved quantities → no alert;
+  the monitor remains `coverage=partial`, `count=null`.
+
+Only opaque stock-preparation and line references enter the result.
+Supplier names, assigned employee identities, product names, warehouse
+barcodes, original receipt payloads, money amounts and ledger entries
+are excluded. Reads are bounded to 200 work orders, 1,500 receipt rows
+and at most 1,500 monitor findings; oversized/malformed sources fail
+closed rather than truncating and calling the remainder zero.
+
+**Important scope separation:** these are INTERNAL production-to-stock
+work orders, explicitly NOT customer Salla orders or their
+`تم التنفيذ / جاري التوصيل / تم التوصيل` stages. They do not certify
+the supplier handoff status of customer order items or physical inventory
+location contents. A separate verified customer-order component/operation
+receiving adapter is required to flag a supplier item that was not received
+after customer order processing advances. This implementation does not
+create that customer-order adapter or change any existing readiness gate.
+
+**Current stacked draft-code declaration:** **25 UI sections / 17 optional
+partial source adapters / 8 still without adapters**:
+`providers`, `commissions`, `expenses`, `payroll`, `custody`,
+`taxes`, `fx`, `other`.
+
+All monitor flags remain OFF. No financial writer, stock writer,
+order-state transition, receipt approval, accounting posting, live
+source scan, merge, or deployment has occurred through this draft.
