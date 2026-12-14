@@ -452,3 +452,26 @@ order in one file using stable source identities.
 Two original cross-file cases failed on the previous revision. The new
 isolated cases passed for Tamara and Tabby, including the four-file case.
 Compileall and diff checks passed. The PR records final pytest and CI results.
+
+## Posted voucher with no verified journal: review-only proof (2026-12-14)
+
+The read-only `operational_monitor_provider_receipt_settlement._one_statement`
+now explicitly reports `posted_receipt_journal_evidence_absent` when the
+accountant's **already-posted** provider receipt and its preserved original
+settlement source are verified, but no owner-and-operation-scoped native
+journal group was returned for the posted draft. This is **needs_review**,
+not a certified missing financial event or authorization to book it again.
+
+The reader distinguishes the three separate pieces of evidence:
+- `receipt_recorded: true` means the original accountant's receipt exists.
+- `statement_verified` and `journal_verified` remain unconfirmed when
+  required proof is missing; agreement of the net amount is not enough.
+- A legitimately `waiting_statement` receipt or a draft marked `linked`
+  is not misclassified as missing a posted journal.
+
+Original ledger writes, ordering, eligibility and native posting rules are
+untouched. A lost/failed database read is source-unavailable or review-only;
+missing group in one isolated read does not certify complete merchant-wide
+absence. The optional owner-scoped reader remains disabled, unmounted and
+unscheduled. A synthetic isolated MongoDB test deletes the group or changes
+its owner/operation and preserves the original SAR amount and merchant.
