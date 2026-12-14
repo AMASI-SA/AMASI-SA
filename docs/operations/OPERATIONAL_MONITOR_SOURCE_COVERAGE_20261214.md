@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **23 declared partial saved-source adapters** in the optional worker.
-- **2 still without that worker adapter**:
-  `providers`, `other`.
+- **24 declared partial saved-source adapters** in the optional worker.
+- **1 still without that worker adapter**:
+  `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -552,3 +552,59 @@ source and booked-effect matching before any definitive money claim.
 23 optional partial saved-source adapters, 2 without saved source
 adapters (`providers`, `other`). No live production monitor or
 complete FX accounting scan is authorized.
+
+
+## Stored BNPL provider settlement/account review — 24th partial adapter
+
+The independent `providers` category now reuses the native **pure
+read-only** `bnpl.settlements_service.compute_settlement_for_provider`
+for the three supported BNPL providers: Tabby, Tamara and Emkan. That
+existing function computes a projection from **local saved** merchant
+payment transactions, refunds, configured or saved official provider
+fees, provider-linked accounts and recorded account transfers. It does
+not issue live provider API calls or post ledger entries.
+
+The added `backend/operational_monitor_saved_bnpl_providers.py` collects
+only the latest fully completed **Riyadh Monday–Sunday settlement week**
+to avoid mixing incomplete current-week source facts into comparisons.
+The results remain `coverage=partial` and `count=null`.
+
+Classification is deliberately conservative:
+- Native `fees_complete=false`, missing/invalid settlement totals or
+  unsupported account evidence → `source_unavailable`. A missing fee
+  does **not** become zero estimated commission.
+- An officially sourced positive local payable without a linked
+  provider account → `needs_review` of the account link; if only
+  **computed/configured** fee estimates exist, `source_unavailable`
+  rather than a confirmed financial problem.
+- A linked official-file provider whose **weekly** projected net
+  payable minus saved transferred-out amount is negative by more than
+  one halala → `needs_review` of possible settlement period overlap,
+  **not** proof of excess bank cash, a duplicate receipt or an unposted
+  journal. A computed-only negative projection is `source_unavailable`.
+- A provider without an observed conflict creates no alert; this is
+  never evidence that all payment events, refunds, official statements,
+  bank transfers or GL entries were fully observed.
+
+The monitor publishes **only** the supported provider name, fixed
+completed-week dates, and safe static status/reason codes. Raw provider
+transactions, source amounts, customer names, linked account IDs,
+bank balances and bank transfer details never enter monitor findings.
+The native reader returns at most three provider summaries and each
+read has a 12-second timeout; no source refresh or financial write.
+
+**Critical scope limits:** This covers only locally available BNPL
+sources and the accounts the existing computation can read. It does
+NOT prove actual bank settlement, original provider source completeness,
+booked accounting legs or settled cash, and it does NOT cover other
+payment platforms such as Salla cards/Mada/Apple Pay or independent
+bank/POS terminals. The `gateway_fees`, `settlements`,
+`commissions`, `providers` and `pos_receipts` sections may observe
+**different aspects of the same underlying transactions**; their
+case counts must never be summed to create multiple money obligations.
+
+**Current review-only code inventory:** 25 displayed monitor categories,
+24 optional partial saved-source adapters, 1 category not connected to
+a saved-source adapter (`other`). Source implementation and passed
+synthetic tests are NOT real owner-verified source coverage or
+accounting-system deployment. All flags remain disabled by default.
