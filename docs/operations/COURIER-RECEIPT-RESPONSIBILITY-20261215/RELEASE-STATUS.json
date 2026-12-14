@@ -4,7 +4,7 @@
   "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
   "release_branch": "codex/courier-receipt-responsibility-20261215",
   "publication_authorized": true,
-  "status": "own_v5_lease_prepared_awaiting_final_prepublish_and_single_publication",
+  "status": "publication_submitted_awaiting_visible_success_and_original_verify",
   "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
   "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
   "production_merge_M": "363414c509dcb4d299969df03c745c8eda8f6dce",
@@ -54,15 +54,26 @@
   },
   "prepared": {
     "actor": "codex-courier-receipt-responsibility-2440-20261215",
-    "prepared_at": "2026-12-14T21:46:50.684035+00:00",
+    "prepared_at": "2026-12-15T00:46:50.684035+03:00",
     "original_prepare_exit_code": 0,
     "log": "/tmp/receipt-2440-prepare.log",
     "log_sha256": "d2ce0b9186ec1ed51d7038b098a9891f8937065deb9bd5e359da45ddd762970b"
   },
   "shared_helper_sha256": "a611ffd8f44c00bf06f94cd3b59725263a3663dfb672c98fca6a47be6957178d",
   "shared_helper_path": "/tmp/update-shared-2440.py",
-  "merge_or_lease_or_publish": "normal merge/shared build completed; OWN V5 LEASE ACTIVE; not published",
+  "merge_or_lease_or_publish": "normal merge/shared build/prepublish completed; OWN V5 LEASE ACTIVE; final publish clicked exactly once",
   "verification_wrapper_sha256": "ab3b46e617f17ede0e5ecb0adf1957d8819a163951b76208f138620206efa1d9",
   "financial_or_permission_writes": false,
-  "next_safe_action": "OWN V5 LEASE ACTIVE for the exact recorded A/M/runtime ID. Do not prepare again, change shared source, clear the lease or restart the completed adapter. Open the existing normal Republish flow, run original prepublish immediately before the final Publish changes button, click ONCE, then observe a newer explicit successful deployment. Only afterward launch the SHA-verified wrapper for the original verify command, require3 internal exact proofs and inactive status, then read the pending receipt without deciding it. Never deploy this evidence branch or use a live receipt as a test."
+  "next_safe_action": "Wait for the new publish attempt to visibly succeed. Do not click publish again, reprepare, change shared source, or clear the lease. Then run the SHA-verified wrapper for the original verify command, require three internal exact proofs and inactive status, and read the pending receipt without deciding it. Never deploy this evidence branch.",
+  "publication": {
+    "prepublish_exit_code": 0,
+    "prepublish_at": "2026-12-14T21:52:49.200756+00:00",
+    "final_click_count": 1,
+    "clicked_at": "2026-12-14T21:52:57.656Z",
+    "observed": "Publishing...; Deployment Started Dec 15, 12:52 AM; Packaging your latest changes...",
+    "baseline": "100th publish / ee5fc76",
+    "newer_success_observed": false,
+    "official_verification_started": false,
+    "lease_active": true
+  }
 }
