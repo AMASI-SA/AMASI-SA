@@ -1,0 +1,39 @@
+{
+  "task_id": "SUPPLIER-INVOICE-TIMEOUT-20261214",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/supplier-invoice-timeout-20261214",
+  "baseline_sha": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "status": "read_only_diagnosis_pending_exact_session_identity",
+  "scope": "Diagnose the employee supplier-receiving invoice verification timeout without recreating or approving a production invoice.",
+  "findings": [
+    "The displayed Arabic message maps to an aborted or timed-out mobile transport request. It does not establish that invoice persistence failed.",
+    "The matching native receiving flow preserves the original draft and disables approval until authoritative session and financial recovery proof settle. Catalog, draft refresh, close-operation proof and invoice readback are separate possible failure points.",
+    "The inspected native transport defaults JSON requests to 15 seconds. No exact installed APK identity or failing request has been captured.",
+    "The production supplier-account UI eventually completed its read and displayed an existing candidate invoice matching the screenshot total. Session, piece and close-operation identity have not been joined, so it is not certified as the affected attempt.",
+    "Generic integration timeout logs are not attributable to this supplier-invoice incident and are not root-cause evidence.",
+    "The existing production-source financial integrity, transaction and close-generation fences must remain intact. No application-data reset or automatic close replay is justified."
+  ],
+  "verification": [
+    "Fresh production-branch fetch and clean isolated worktree at baseline SHA.",
+    "Read-only cloud-browser inspection of the affected supplier account; account and candidate invoice visibly present.",
+    "Source inspection of backend receiving, financial integrity and recovery routes, and the matching native compact receiving/recovery/transport implementation.",
+    "Connected production system status reported reachable database. Its sanitized generic recent failures did not identify this request.",
+    "ADB inventory contained no attached device. No installed Android behavior was certified.",
+    "No implementation or runtime test change; no financial or deployment acceptance test attempted."
+  ],
+  "pending": [
+    "User question for the supplier/session/invoice identity remains pending; do not repeat cancellation or approval to reproduce.",
+    "Capture the exact failing route, response or safe server diagnostic and correlate the session to persisted invoice and financial proof through an authorized read surface.",
+    "Only after root-cause evidence, implement the narrow fix and verify it on disposable data."
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "mobile_changed": false,
+  "merge_deployment_or_lease": "none",
+  "unrelated_work_preserved": [
+    "Original dirty Qoyod checkout and all unsaved cloud editors.",
+    "Courier cancellation draft PR2438 and its separate branch/status.",
+    "Prior verified courier-balance release and outstanding financial-acceptance holds."
+  ],
+  "next_safe_action": "Obtain the pending session identity, then join the read-only session, invoice and close-operation proof. Do not infer the candidate invoice is the same attempt or change money, permissions, source release, recovery fences or app storage."
+}
