@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **20 declared partial saved-source adapters** in the optional worker.
-- **5 still without that worker adapter**:
-  `providers`, `custody`, `taxes`, `fx`, `other`.
+- **21 declared partial saved-source adapters** in the optional worker.
+- **4 still without that worker adapter**:
+  `providers`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -408,3 +408,47 @@ independently authenticated original fee-event-to-committed-GL check.
 partial adapters / 5 categories without adapters: `providers`,
 `custody`, `taxes`, `fx`, `other`. No production activation or
 real owner isolated-stage acceptance was performed.
+
+## Employee salary advances (partial custody subset) — 21st adapter
+
+The saved `custody` category now has a deliberately NARROW source:
+`liabilities` rows with `kind=salary_advance`, projected by the
+read-only `backend/operational_monitor_saved_employee_advances.py`.
+The preexisting salary-advance writer records cash-advanced
+`expected_amount == paid_amount`, `status=paid`,
+`advance_status=open` and `consumed_amount=0`; subsequent native
+salary deductions increase `consumed_amount` and may set the advance
+state to `fully_consumed`.
+
+This monitor checks only saved source consistency:
+- An ordinary open or partially consumed advance creates **no alert**.
+- An entirely consumed advance whose saved state is `fully_consumed`
+  creates **no alert**.
+- Paid amount mismatching expected, overconsumption, unusual payment
+  status, or a fully-consumed/open state inconsistent with consumed
+  amount → `needs_review`.
+- Unrecognized saved advance state → `source_unavailable`, never
+  certified zero or automatic repayment.
+
+The advance `due_date` is written with the cash-advance event and is
+**not** treated as an overdue salary or repayment deadline. This
+prevents a false missing-ledger alert merely because an employee has
+an outstanding valid advance.
+
+The optional worker reads at most 350 owner-scoped saved advance
+metadata rows, strips employee identities, money, account names,
+bank transactions and notes from findings, and returns an opaque
+hashed advance reference. It does **not** verify that bank cash was
+actually transferred or a committed GL posting exists. It never
+repays, deducts, approves, posts, retries or modifies advances.
+
+**Scope limitation:** This source is a subset of `custody`.
+It does **not** yet cover independent employee cash custody, custody
+transfers, custody returns or receipt-backed custody expenses. Those
+need their own authoritative source/GL matching before the category
+can be considered functionally complete.
+
+**Current review-only code declaration:** 25 visible categories /
+21 default-OFF partial adapters / 4 without any saved-source adapter:
+`providers`, `taxes`, `fx`, `other`. These counts refer to code
+declarations, not deployed monitoring or proven finance coverage.
