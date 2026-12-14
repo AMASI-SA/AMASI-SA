@@ -265,6 +265,108 @@ def test_native_bank_reference_pattern_is_not_an_unescaped_regular_expression():
     assert not re.fullmatch(pattern, "REFfoo(2026)", flags=re.IGNORECASE)
 
 
+def test_owner_receipt_batch_reads_native_posted_record_without_new_financial_writes(monkeypatch):
+    from operational_monitor_provider_receipt_batch import inspect_provider_receipt_sample
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        before = await inventory(db)
+        result = await inspect_provider_receipt_sample(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        assert before == await inventory(db)
+        assert result["status"] == "sampled" and result["coverage"] == "partial", result
+        assert result["count"] is None and result["inspected_receipts"] == 1
+        assert result["observed_count"] == 0 and result["findings"] == []
+        assert result["source_reads_performed"] is True
+        assert result["source_full_inventory_verified"] is False
+        assert result["eligible_for_independent_category_publication"] is False
+        assert result["financial_posting_performed"] is False
+        assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
+    run(execute)
+
+
+def test_owner_receipt_batch_shows_missing_posted_journal_but_never_reposts(monkeypatch):
+    from accounting_ledger_v2 import GROUPS_COLLECTION, OPERATION_ID
+    from operational_monitor_provider_receipt_batch import inspect_provider_receipt_sample
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        posted = await settle(db, receipt)
+        await db[GROUPS_COLLECTION].delete_one({
+            "user_id": "owner", "operation_id": OPERATION_ID,
+            "txn_group_id": posted["ledger_txn_group_id"]})
+        before = await inventory(db)
+        result = await inspect_provider_receipt_sample(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        assert before == await inventory(db)
+        assert result["status"] == "sampled" and result["observed_count"] == 1, result
+        row = result["findings"][0]
+        assert row["status"] == "needs_review"
+        assert row["reason_code"] == "posted_receipt_journal_evidence_absent"
+        assert row["amount"] == receipt["amount"] and row["currency"] == "SAR"
+        assert result["count"] is None and result["financial_posting_performed"] is False
+        assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
+    run(execute)
+
+
+def test_receipt_batch_source_inventory_change_does_not_claim_complete_scan(monkeypatch):
+    import operational_monitor_provider_receipt as native
+    from operational_monitor_provider_receipt_batch import inspect_provider_receipt_sample
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", "1")
+
+    async def execute(db):
+        await voucher(db)
+        original = native.read_one_provider_receipt
+        async def concurrent_new_receipt(database, **kw):
+            result = await original(database, **kw)
+            await database.mz2_bank_receipts.insert_one({
+                "user_id": "owner", "id": "synthetic-new-source-inventory"})
+            return result
+        monkeypatch.setattr(native, "read_one_provider_receipt", concurrent_new_receipt)
+        response = await inspect_provider_receipt_sample(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        assert response["coverage"] == "unavailable" and response["count"] is None
+        assert response["reason_code"] == "receipt_sample_inventory_changed"
+        assert response["observed_count"] is None and response["findings"] == []
+        assert response["financial_posting_performed"] is False
+    run(execute)
+
+
+def test_receipt_batch_refuses_silent_truncation_of_large_owner_inventory(monkeypatch):
+    from operational_monitor_provider_receipt_batch import (
+        MAX_RECEIPTS, inspect_provider_receipt_sample,
+    )
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", "1")
+
+    async def execute(db):
+        await voucher(db)
+        await db.mz2_bank_receipts.insert_many([
+            {"user_id": "owner", "id": f"synthetic-extra-{i}"}
+            for i in range(MAX_RECEIPTS)])
+        result = await inspect_provider_receipt_sample(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        assert result["status"] == "source_unavailable"
+        assert result["reason_code"] == "receipt_sample_inventory_unverified"
+        assert result["count"] is None and result["observed_count"] is None
+        assert result["findings"] == [] and result["financial_posting_performed"] is False
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
