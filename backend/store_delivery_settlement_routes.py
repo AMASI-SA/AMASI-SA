@@ -91,10 +91,10 @@ def _settlement_operations(kind):
 async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=None) -> dict[str, float]:
     from operational_shipping_fee_review import FIELDS
     earnings = await db[DRIVER_EARNINGS].find(
-        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1}
+        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1, "earned_at": 1}
     ).to_list(length=100000)
     collections = await db[DRIVER_COLLECTIONS].find(
-        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "cod_custody_amount": 1}
+        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "cod_custody_amount": 1, "collected_at": 1}
     ).to_list(length=100000)
     settlements = await db[SETTLEMENTS].find(
         {"user_id": user_id, "driver_id": driver_id},
@@ -168,13 +168,31 @@ async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=Non
                     "message": "تسوية الموصل المعتمدة تنتظر المطابقة مع الحساب التشغيلي"})
         account = snapshot["drivers"].get(driver_id)
         if account is None and (earnings or collections or settlements):
-            raise HTTPException(503, detail={"code": "operational_driver_account_pending",
-                "message": "توصيلات الموصل تنتظر الاحتساب في الحساب التشغيلي"})
+            from operational_delivery_evidence import _instant
+            try:
+                start = _instant(snapshot["started_at"])
+                prior_only = (all(_instant(row["earned_at"]) < start for row in earnings)
+                    and all(_instant(row["collected_at"]) < start for row in collections)
+                    and all(before_start(row, user_id, snapshot["started_at"], snapshot["as_of"])
+                            for row in settlements))
+            except (ValueError, TypeError, KeyError):
+                prior_only = False
+            if not prior_only:
+                raise HTTPException(503, detail={"code": "operational_driver_account_pending",
+                    "message": "توصيلات الموصل تنتظر الاحتساب في الحساب التشغيلي"})
         if account is not None:
             result.update(account)
         else:
+            # The approved opening, not a sum of pre-opening native history,
+            # defines the current book. A historical-only courier must not
+            # make every other courier in the directory unavailable.
+            result.update({key: 0.0 for key in ("delivery_earnings_total", "delivery_earnings_paid",
+                "delivery_earnings_due", "cod_cash_collected", "cod_cash_remitted", "cod_cash_custody",
+                "net_due_from_driver", "net_due_to_driver", "account_receivable", "account_payable",
+                "pending_noncash_responsibility")})
             result.update(balance_source="operational_balances_canonical", operational_revision=snapshot["revision"],
-                          operational_as_of=snapshot["as_of"], operational_started_at=snapshot["started_at"])
+                          operational_as_of=snapshot["as_of"], operational_started_at=snapshot["started_at"],
+                          operational_delivered_count=snapshot.get("delivery_counts", {}).get(driver_id, 0))
     return result
 
 

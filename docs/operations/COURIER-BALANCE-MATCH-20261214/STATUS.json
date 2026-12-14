@@ -3,12 +3,13 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP draft #2406: complete owner native earning/assignment/collection/review audit; additional receipt-decision fee-provenance defect reproduced and fixed; integrated verification next",
+  "status": "WIP draft #2406: source audit complete; receipt-provenance and pre-opening-only directory corrections verified narrowly; exact final-head checks and continuation ledger govern readiness",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
     "Operational DriverEarnings marks unallocated account-scoped payments as a pooled payout ambiguity, suppressing otherwise verified native fees while preserving older confirmed rows.",
-    "The operational receipt decision writer relabels a delivered assignment as operational. The native fee reader incorrectly rejects its otherwise unchanged native due earning after approval/rejection, including receipt resubmission."
+    "The operational receipt decision writer relabels a delivered assignment as operational. The native fee reader incorrectly rejects its otherwise unchanged native due earning after approval/rejection, including receipt resubmission.",
+    "A courier with only native history before the approved operating start has no current canonical party; the conservative missing-capture guard wrongly makes the entire courier directory unavailable."
   ],
   "implementation_files_changed": [
     "backend/operational_shipping_fee_review.py",
@@ -27,7 +28,8 @@
     "backend/tests/test_operational_balance_driver_native_settlements.py",
     "backend/tests/test_operational_balance_driver_direct_cash.py",
     "backend/tests/test_operational_balance_sources.py",
-    "backend/tests/test_operational_balance_driver_reviewed_fees.py"
+    "backend/tests/test_operational_balance_driver_reviewed_fees.py",
+    "backend/tests/test_operational_balance_driver_period_scope.py"
   ],
   "planned_seams": [
     "backend/operational_shipping_fee_review.py: DriverEarnings payout classification",
@@ -48,9 +50,12 @@
     "six_driver_common_reader": "Strengthened six-driver regression with different earnings, payment amounts and net balances per driver; common app account projection equals independent expected components and period-ledger closure for each driver. The 11-test file passed in 4.82s; production source unchanged after the 938-test run.",
     "private_acceptance": "Complete owner-filtered native assignments and earnings scanned and joined by exact IDs, driver, order, frozen fee and original clock; nonzero collections and every bank/POS review matched with the documented pending-status mapping. Canonical revision unchanged across audit; openings/manual payments and legacy transfer/invoice source scopes inspected. Historical cutoff, missing legacy earning and source/carrier exceptions remain explicit private holds. No settlement amount accepted; no production financial write.",
     "native_delivery_compatibility": "At b81bdc60dabb6cc505f1f1cd33c3c5357a763c79: 498 passed across all 22 native store-delivery test modules plus bank-statements and label-recovery modules; 6 pre-existing framework deprecation warnings; 220.71s; exit 0. Isolated loopback replica. No source edits during run.",
-    "hosted_ci": "At 4ccbc4d4475ca652e17d2ae8b4cac7c21e416dcd: 27 successful checks, 6 scope-skipped checks, no pending/failing check. New receipt-decision code and tests require fresh final-head CI.",
+    "hosted_ci": "Observed at source head 390985b824bff75503d9c51f03d0d5f07170685c: 25 successful, 6 scope-skipped, 2 pending, no failures. This checkpoint changes source; exact final-head PR checks and the latest #1006 task section must be read live before release.",
     "installed_client_contract": "Read-only installed staff APK string table includes the existing monetary field names and shared settlement route; it does not reference balance_source or legacy ledger-only amount fields. This is static contract evidence, not post-deployment Android behavior proof. An older mobile source copy was located but deliberately not modified or treated as the installed version.",
-    "receipt_decision_provenance": "Three intended regression failures before correction (approval, rejection, resubmission). After correction, 31 focused fee/account-payment cases passed. Full new file: 26 passed in 12.85s, including real-Mongo operational bank/POS approval and rejection followed by source refresh, original earning/provenance preservation and exact replay. Earlier test import and uninitiated local replica setup errors corrected; no product behavior bypass. New integrated suite remains pending."
+    "receipt_decision_provenance": "Three intended regression failures before correction (approval, rejection, resubmission). After correction, 31 focused fee/account-payment cases passed. Full new file: 26 passed in 12.85s, including real-Mongo operational bank/POS approval and rejection followed by source refresh, original earning/provenance preservation and exact replay. Earlier test import and uninitiated local replica setup errors corrected; no product behavior bypass. New integrated suite remains pending.",
+    "integrated_receipt_source": "At 390985b824bff75503d9c51f03d0d5f07170685c: 1312 passed, 1 failed, 7 pre-existing Pydantic warnings, 548.31s, 37 affected modules. The failure is test_operational_balance_delivery_context_index.py::test_missing_collection_parties_do_not_scan_every_unrelated_shipment. It deterministically reproduces with unchanged production-base financial-position core from fc857990d91387d0a88869cdad3ef27ce767c8a6 on local CPython 3.13.15, with the exact same FOR_ITER counts; classified as pre-existing local performance/instrumentation failure, not hidden or weakened. No source edit during the integrated run.",
+    "preopening_directory": "The new historical-only directory/dual-HTTP regression failed with 503 before correction. After correction, 50 combined period/shared-account/reviewed-fee tests passed in 19.77s, including actual Mongo bank/POS decisions. Only provably dated pre-opening native rows can yield the authoritative current zero account; current, boundary and undated source activity still returns a capture-required 503. Approved current opening remains authoritative.",
+    "private_handoff_replay": "Read exact saved metadata of every observed operational receipt-decision assignment and replayed only the new handoff predicate offline successfully. This is not a full production recalculation or balance certification. Historical-only native collection timestamps were independently read and verified before the approved operating start."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -63,8 +68,8 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Run the integrated affected suites including real receipt-writer/source refresh and shared account tests, self-review the final diff, push the verified checkpoint and inspect final-head PR CI. Keep publication separate from acceptance of real settlement amounts and source-exception recovery.",
-  "updated_at_utc": "2026-12-14T04:34:29.176146+00:00",
+  "next_safe_action": "Run the final native delivery/bank-label/account/fee/settlement regression slice on this checkpoint, self-review the final diff and inspect exact final-head PR CI. Record fresh results in the private evidence and latest #1006 task section. Keep publication authorization and v5 release gates separate from accepting real settlement amounts and recovering explicit held source exceptions.",
+  "updated_at_utc": "2026-12-14T04:49:40.403582+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
@@ -80,10 +85,11 @@
     "Source-backed automatic settlement dates participate in recovery-proof and freshness evidence.",
     "Canonical retained delivery-register counts are exposed with the same operating period; installed staff APK route strings confirm it uses the native settlement summary route.",
     "Frozen canonical books remain the account read authority; new native cash requests and approvals honor active-book and exact current source rules. Existing operation/resource permissions and mobile bank assignment remain required; receipt-review-only grants cannot authorize cash.",
-    "A delivered assignment carrying the exact operational receipt-review provenance remains eligible only with its unchanged, uniquely matched native due earning. Original identity, clock, frozen amount, currency, no-GL, tariff, payout, history and saved-fact checks remain required; receipt resubmission does not revoke the earned fee."
+    "A delivered assignment carrying the exact operational receipt-review provenance remains eligible only with its unchanged, uniquely matched native due earning. Original identity, clock, frozen amount, currency, no-GL, tariff, payout, history and saved-fact checks remain required; receipt resubmission does not revoke the earned fee.",
+    "A courier with only provably dated pre-opening native history no longer breaks the entire directory or either account API. Current canonical amounts remain zero unless an approved opening/current movement exists; old native money is not replayed. Current or undated unlinked activity still fails closed."
   ],
   "not_ready_for_release": [
-    "Run integrated affected fee/account/source/native/receipt suites after the newly reproduced receipt-decision provenance correction, then inspect final-head hosted CI.",
+    "Run the final native delivery/account lifecycle regression slice after the period-only directory correction, and inspect exact final-head hosted CI; retain the separately reproduced pre-existing local performance-test limitation.",
     "Review installed-client account labels and verify both apps against one canonical revision after an authorized deployment.",
     "Resolve explicit private historical/source exceptions before accepting actual settlement amounts; raw native totals are not accepted financial balances.",
     "Publication of this new balance fix still requires an explicit decision, followed by the repository release protocol and exact identity verification; no live refresh/backfill or financial write before those gates.",

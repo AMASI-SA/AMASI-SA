@@ -122,7 +122,8 @@ def project_accounts(state):
         if POLICY in register:
             drivers[driver]["operational_delivered_count"] = len(deliveries.get(driver, ()))
     return {"active": True, "drivers": drivers, "revision": state["revision"], "as_of": state["engine"]["as_of"],
-            "started_at": state["started_at"], "settlement_links": links}
+            "started_at": state["started_at"], "settlement_links": links,
+            "delivery_counts": {driver: len(orders) for driver, orders in deliveries.items()}}
 
 
 async def read_accounts(db, owner):
