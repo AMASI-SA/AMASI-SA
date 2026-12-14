@@ -1,52 +1,57 @@
-# Monitoring source coverage inventory — 2026-12-14
+# Monitoring source-coverage audit — review-only (2026-12-14)
 
-**Review-only preparatory work for issue #2407.** This is a static contract,
-not a deployed adapter, source scan, worker, ledger reconciliation, or posting
-authorization. It is intentionally a separate stacked review atop draft PR
-#2405 to preserve that candidate's tested SHA and pending owner-stage gate.
+This is a **stacked review**, not an active deployment. Issue #2407
+tracks the 13 originally uncovered categories. Parent draft #2405 contains
+the owner monitoring UI/receipt preview; draft #2408 adds the static source
+coverage guard. The child supplier-payments adapter is NOT an accounting
+writer and cannot start its own worker.
 
-## Existing declarations
+## Current source categories in this child candidate
 
-- UI taxonomy in `backend/operational_monitor_read_model.py`: **25**.
-- Optional saved-source workers in `backend/operational_monitor_saved_worker.py`:
-  **12**; candidate publication allowlist is independently required to match.
-- Those 12 are `refund_sources`, `driver_receipts`, `suppliers`,
-  `shipping`, `order_payments`, `orders`, `cash_receipts`, `drivers`,
-  `settlements`, `returns`, `return_shipping`, `bank_transfers`.
-- Without a saved-source worker adapter: **13**: `supplier_payments`,
-  `inventory`, `pos_receipts`, `providers`, `gateway_fees`,
-  `commissions`, `expenses`, `advertising`, `payroll`, `custody`,
-  `taxes`, `fx`, `other`.
+- UI taxonomy: **25 categories**, in six navigation groups.
+- **13 declared partial saved-source adapters** in the optional worker.
+- **12 still without that worker adapter**: `inventory`, `pos_receipts`,
+  `providers`, `gateway_fees`, `commissions`, `expenses`,
+  `advertising`, `payroll`, `custody`, `taxes`, `fx`, `other`.
+- Newly added 13th: **`supplier_payments`** (read-only,
+  `backend/operational_monitor_saved_supplier_payments.py`).
 
-## Contract behavior
+The adapter reads only saved Mezan V2 `mz2_supplier_payment_operations`
+metadata, owner-scoped by `user_id`, with bounded, indexed-read-friendly
+cursor semantics. Its source statuses are:
+- `pending` → **awaiting_execution**, no indication of a missing GL posting.
+- `failed` → **needs_review**, explicit failed operation, not proof a
+  bank payment or ledger debit was recorded.
+- `recovery_required` → **needs_review**, ambiguous commit; a human must
+  inspect prior effects before a retry.
 
-`operational_monitor_source_coverage.coverage_contract()` is a **pure,
-code-declaration-only inventory**. It does not connect to Mezan, run workers,
-read original Salla/provider/bank records, authenticate a customer, or
-report a live state. It reports which optional saved-source adapters are
-*declared in code* and refuses drift between the worker list and the bridge
-allowlist. Every category has `certified_missing_count = null`,
-`live_source_verified = false`, and `original_source_complete = false`.
-Even a declared adapter means only an available partial-source scan
-implementation, never a proven financial effect or zero outstanding items.
+The projection excludes supplier name, bank account, cash amount, request
+notes, payment payload, secret error text, and any original ledger rows.
+It reports `coverage=partial`, `count=null`, `financial_posting_performed=false`
+even when the returned observed results are empty. It deliberately does **not**
+classify succeeded operation markers as journal-missing entries. Full posting
+coverage would require an authenticated native source/effect reconciliation,
+which this monitor does not perform.
 
-The 13 uncovered categories MUST remain transparently unconnected rather
-than showing a fabricated numeric zero. Any future source adapter requires
-independent owner scoping, original event provenance, approved payment or
-supplier/inventory records, an exact committed effect identity when
-classifying missing postings, and explicit `partial/unavailable` status
-until independently complete coverage is established.
+## Safety contract
 
-Unit tests enforce the initial 25/12/13 registry, no fictional count,
-allowlist coherence and fail-closed drift detection. A future real adapter
-must intentionally update its corresponding test and code gate and receive
-its own review. No monitoring result can create or prevent journal posting.
+`backend/operational_monitor_source_coverage.py` compares category
+declarations, saved worker adapters, and monitor-only candidate allowlist,
+but never reads the DB. Its counts are **code coverage only** and all
+`certified_missing_count` values remain null. The 12 still-unconnected
+sections must never display zero as a certified financial conclusion.
 
-## Scope and release block
+Tests are synthetic and cover owner isolation, bound read-only projection,
+status classification, duplicate IDs, invalid states, redaction, and no
+financial writes. This candidate does not schedule the worker. The existing
+posting path, original provider/bank receipts, ledger balance, production
+flags and release intent remain unchanged.
 
-- **No change** to accounting writers, posted records, financial balances,
-  production flags, release-intent, schedules, or original receipts.
-- This branch is **not** a source collector for any of the 13 categories.
-- This preparatory PR is stacked on #2405 and does **not** approve its merge
-  or deployment. Both depend on independent exact-head CI and the
-  separately authorized owner-stage receipt preview acceptance.
+### Gates before deployment
+
+This child PR must pass its **own exact-head** CI including finance-writer
+boundary and current accounting release ancestry. Parent #2408 and its base
+#2405 remain unmerged review drafts. Real owner staging receipt-preview
+acceptance and before/after ledger-fingerprint verification are separate
+mandatory steps. No merge, production deployment, worker activation or
+journal posting is permitted by this document.
