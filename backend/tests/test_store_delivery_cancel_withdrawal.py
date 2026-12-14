@@ -57,6 +57,7 @@ async def case(monkeypatch):
     await db.store_delivery_assignments.insert_one(copy.deepcopy(assignment))
     await db.unified_orders.insert_one(copy.deepcopy(order))
     await db[WORKFLOWS].insert_one(copy.deepcopy(workflow))
+    await db.users.insert_many([copy.deepcopy(OWNER), copy.deepcopy(DRIVER)])
     await db.store_drivers.insert_one({"user_id": "merchant", "id": DID,
         "account_user_id": "courier-account", "status": "active", "name": "موصل تجريبي"})
     await db.store_delivery_events.insert_one({"user_id": "merchant", "id": "request-event",
@@ -68,6 +69,8 @@ async def case(monkeypatch):
     app = FastAPI()
     app.include_router(make_store_delivery_reassignment_router(db, current_user), prefix="/api")
     app.include_router(make_store_delivery_driver_app_router(db, current_user), prefix="/api")
+    from store_delivery_payment_evidence_routes import make_store_delivery_payment_evidence_router
+    app.include_router(make_store_delivery_payment_evidence_router(db, current_user), prefix="/api")
     calls = []
     async def salla(_db, owner, method, path, **kwargs):
         calls.append((method, path))

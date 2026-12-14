@@ -67,6 +67,9 @@ async def commit_cash_delivery(db, *, owner, actor, driver, assignment, collecti
             conflict("store_driver_profile_not_linked", 403)
         current = await scoped.store_delivery_assignments.find_one({"user_id": owner,
             "id": assignment["id"], "driver_id": driver["id"], "active": True})
+        from store_delivery_cancel_withdrawal import assert_delivery_may_proceed
+        if current:
+            assert_delivery_may_proceed(current)
         if current and current.get("status") == "delivered":
             return await cash_delivery_retry(scoped, owner=owner, actor=actor, driver=fresh_driver,
                 assignment=current, payment_method="cash", actual_amount=actual_amount, confirmed=True,

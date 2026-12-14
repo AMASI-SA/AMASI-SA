@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import api from "../../lib/api";
 
@@ -11,7 +11,7 @@ function newRequestId() {
   return globalThis.crypto?.randomUUID?.() || `withdraw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function CancellationWithdrawalAction({ request, actor = "staff", onResolved, onRefresh }) {
+export function CancellationWithdrawalAction({ request, onResolved, onRefresh }) {
   const identity = `${request?.assignment_id || ""}:${request?.expected_exception_at || ""}`;
   const current = useRef(identity);
   current.current = identity;
@@ -31,14 +31,12 @@ export function CancellationWithdrawalAction({ request, actor = "staff", onResol
     inFlight.current = true;
     setBusy(true); setError("");
     try {
-      const base = actor === "driver" ? "/store-delivery/app/deliveries" : "/store-delivery/assignments";
-      const action = actor === "driver" ? "withdraw-cancellation" : "reject-cancellation";
-      const { data } = await api.post(`${base}/${encodeURIComponent(request.assignment_id)}/${action}`, {
+      const { data } = await api.post(`/store-delivery/assignments/${encodeURIComponent(request.assignment_id)}/reject-cancellation`, {
         request_id: intent.current.id,
         expected_exception_at: request.expected_exception_at,
         customer_reconfirmed: true,
         reason: "عدل العميل عن الإلغاء ووافق على الاستلام",
-        ...(actor === "staff" ? { expected_driver_id: request.driver_id } : {}),
+        expected_driver_id: request.driver_id,
       });
       if (!mounted.current || current.current !== captured) return;
       if (data?.ok !== true || data?.status !== "cancellation_withdrawn") throw new Error("unconfirmed");
@@ -62,40 +60,41 @@ export function CancellationWithdrawalAction({ request, actor = "staff", onResol
       <p className="mt-2 text-sm">إذا عدل العميل عن الإلغاء ووافق على الاستلام، ارفع طلب الإلغاء ثم تابع تأكيد التسليم.</p>
       {resolved === identity ? <p role="status" className="mt-3 font-bold text-emerald-800">رُفع طلب الإلغاء.</p> :
         <button type="button" disabled={busy} onClick={withdraw} className="mt-3 min-h-11 w-full rounded-xl bg-emerald-700 px-4 py-3 font-black text-white disabled:opacity-50">
-          {busy ? "جارٍ تسجيل العدول…" : actor === "driver" ? "سحب طلبي للإلغاء بعد عدول العميل" : "اعتماد عدول العميل واستمرار التوصيل"}
+          {busy ? "جارٍ تسجيل العدول…" : "اعتماد عدول العميل واستمرار التوصيل"}
         </button>}
     </> : <p role="status" className="mt-2 text-sm">{request.blocked_message || "طلب الإلغاء قيد الاعتماد أو يحتاج مراجعة؛ راجع الموظف قبل متابعة التوصيل."}</p>}
     {error && <div role="alert" className="mt-3 text-sm text-rose-800">{error}{onRefresh && <button type="button" onClick={onRefresh} className="mr-2 underline">تحديث الشحنة</button>}</div>}
   </section>;
 }
 
-export function DriverCancellationWithdrawal({ assignment, onResolved, onRefresh }) {
-  return <CancellationWithdrawalAction actor="driver" request={{
-    pending: assignment?.delivery_exception_code === "customer_requested_cancel",
-    assignment_id: assignment?.id,
-    expected_exception_at: assignment?.delivery_exception_at,
-    note: assignment?.delivery_exception_note,
-    can_withdraw: assignment?.active !== false && ["assigned", "out_for_delivery"].includes(assignment?.status)
-      && !assignment?.cancel_approval_state,
-  }} onResolved={onResolved} onRefresh={onRefresh} />;
+export function DriverCancellationWithdrawal({ assignment }) {
+  if (assignment?.delivery_exception_code !== "customer_requested_cancel") return null;
+  const blocked = assignment.cancel_approval_state || assignment.active === false;
+  return <section aria-label="طلب إلغاء التوصيل" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm" dir="rtl">
+    <p>{blocked ? "بدأ الموظف اعتماد الإلغاء؛ راجعه قبل متابعة التوصيل." :
+      "إذا استلم العميل الطلب، أكد «تم التوصيل» مباشرة مع إثبات التسليم وتأكيد التحصيل. يبقى طلب الإلغاء السابق محفوظًا في السجل."}</p>
+  </section>;
 }
 
 export default function StaffCancellationWithdrawal({ orderNumber, onResolved }) {
-  const [request, setRequest] = useState(null);
-  const [error, setError] = useState("");
+  const [result, setResult] = useState(null);
   const generation = useRef(0);
-  async function load() {
+  const load = useCallback(async () => {
     const captured = ++generation.current;
-    setRequest(null); setError("");
+    setResult(null);
     if (!orderNumber) return;
     try {
       const { data } = await api.get("/store-delivery/assignments/cancellation-request", { params: { order_number: orderNumber } });
-      if (captured === generation.current) setRequest(data);
+      if (captured === generation.current) setResult({ order: orderNumber, request: data });
     } catch (failure) {
-      if (captured === generation.current && ![403, 404].includes(failure?.response?.status)) setError(message(failure));
+      if (captured === generation.current && ![403, 404].includes(failure?.response?.status)) {
+        setResult({ order: orderNumber, error: message(failure) });
+      }
     }
-  }
-  useEffect(() => { load(); return () => { generation.current += 1; }; }, [orderNumber]); // selected-order read only
+  }, [orderNumber]);
+  useEffect(() => { load(); return () => { generation.current += 1; }; }, [load]);
+  const request = result?.order === orderNumber ? result.request : null;
+  const error = result?.order === orderNumber ? result.error : "";
   return <>{error && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm">{error}<button type="button" onClick={load} className="mr-2 underline">تحديث طلب الإلغاء</button></p>}
     <CancellationWithdrawalAction key={`${orderNumber}:${request?.assignment_id}:${request?.expected_exception_at}`} request={request} onRefresh={load} onResolved={async () => { await load(); await onResolved?.(); }} />
   </>;

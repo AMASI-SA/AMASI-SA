@@ -56,12 +56,39 @@ def _pending(assignment: dict, driver_id: str) -> str:
         raise _error("cancel_assignment_not_active", "تغيرت حالة الشحنة؛ حدّث بيانات الطلب قبل المتابعة.")
     if normalize_text(assignment.get("cancel_approval_state")):
         raise _error("cancel_approval_in_progress", "بدأ الموظف اعتماد الإلغاء أو حسمه؛ راجع الموظف قبل متابعة التوصيل.")
+    if assignment.get("noncash_delivery_attempt") or assignment.get("pending_delivery_completion"):
+        raise _error("cancel_delivery_attempt_requires_review", "توجد محاولة تسليم سابقة قيد التحقق؛ حدّث الشحنة وراجع الموظف.")
     if assignment.get("delivery_exception_code") != CANCEL:
         raise _error("cancel_request_not_pending", "طلب الإلغاء لم يعد معلّقًا؛ حدّث بيانات الشحنة.")
     at = _clock(assignment.get("delivery_exception_at"))
     if not at or assignment.get("delivery_exception_by_driver_id") != driver_id:
         raise _error("cancel_request_requires_review", "يلزم مراجعة أصل طلب الإلغاء لدى الموظف.")
     return at
+
+
+def assert_delivery_may_proceed(assignment):
+    """A late request or staff reservation must never be erased by capture."""
+    if (assignment.get("delivery_exception_code") == CANCEL
+            or normalize_text(assignment.get("cancel_approval_state"))):
+        raise _error("driver_cancellation_pending_staff_approval",
+            "تغير طلب الإلغاء أو بدأ الموظف اعتماده؛ حدّث الشحنة قبل تأكيد التسليم.")
+
+
+async def _driver_authority(db, owner, aid, driver_id, actor_id, at, proof, *, session=None):
+    actor = await db.users.find_one({"id": actor_id}, session=session)
+    profile = await db.store_drivers.find_one({"user_id": owner, "id": driver_id,
+        "account_user_id": actor_id, "status": "active"}, session=session)
+    if (not actor or actor.get("role") != "store_driver" or actor.get("created_by") != owner
+            or actor.get("disabled") is True or actor.get("is_active") is False
+            or actor.get("deleted_at") or not profile):
+        raise _error("store_driver_account_required", "تعذر التحقق من حساب الموصل الحالي.", 403)
+    if proof is not None:
+        row = await db.store_delivery_delivery_proofs.find_one({"user_id": owner, "assignment_id": aid,
+            "driver_id": driver_id, "token": proof, "status": "uploaded",
+            "created_by_account_user_id": actor_id}, session=session)
+        if not row or not _clock(row.get("created_at")) or _clock(row["created_at"]) < at:
+            raise _error("cancel_delivery_proof_before_request",
+                "أرفق إثبات تسليم جديدًا بعد طلب الإلغاء لتأكيد استلام العميل.", 422)
 
 
 async def _one(db, collection, query, *, session=None):
@@ -98,7 +125,8 @@ def _response(event, *, replayed=False):
         "message": "رُفع طلب الإلغاء؛ يمكن للموصل متابعة تأكيد التسليم بعد استلام العميل."}
 
 
-async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_kind, payload):
+async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_kind, payload,
+                              confirmation_source="explicit_request", delivery_proof_reference=None):
     """One audited transaction clears only this request's three active projections.
 
     Authority, request clock and approval state are rechecked after provider GET.
@@ -114,7 +142,8 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
     if not actor_id:
         raise _error("cancel_actor_required", "تعذر التحقق من حساب منفذ القرار.", 403)
     event_key = "cancel-withdrawal:" + hashlib.sha256((owner + "\0" + request_id).encode()).hexdigest()
-    fingerprint = hashlib.sha256(json.dumps([owner, aid, driver_id, actor_id, actor_kind, at, reason],
+    fingerprint = hashlib.sha256(json.dumps([owner, aid, driver_id, actor_id, actor_kind, at, reason,
+        confirmation_source, delivery_proof_reference],
         ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
     async def replay(session=None):
@@ -129,6 +158,8 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
     if existing:
         return existing
     assignment, order, _ = await _context(db, owner, aid, driver_id, at)
+    if actor_kind == "driver":
+        await _driver_authority(db, owner, aid, driver_id, actor_id, at, delivery_proof_reference)
     # No provider POST and no revival of a canceled/delivered external order.
     from store_delivery_cancel_approval import _read_salla, _ALLOWED_SALLA
     from store_delivery_driver_app_routes import _salla_order_id
@@ -145,11 +176,14 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
                 if existing:
                     return existing
                 a, order, workflow = await _context(db, owner, aid, driver_id, at, session=tx)
+                if actor_kind == "driver":
+                    await _driver_authority(db, owner, aid, driver_id, actor_id, at, delivery_proof_reference, session=tx)
                 if _salla_order_id(order, a) != sid:
                     raise _error("cancel_assignment_projection_changed", "تغير ربط طلب سلة؛ حدّث الشحنة.")
                 now = datetime.now(timezone.utc).isoformat()
                 decision = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, event_key)), "at": now,
-                    "actor_id": actor_id, "actor_kind": actor_kind, "request_at": at}
+                    "actor_id": actor_id, "actor_kind": actor_kind, "request_at": at,
+                    "confirmation_source": confirmation_source}
                 changes = (
                     (ASSIGNMENTS, {"user_id": owner, "id": aid, "driver_id": driver_id, "active": True,
                         "status": a["status"], "delivery_exception_code": CANCEL,
@@ -178,6 +212,7 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
                     "order_number": a.get("order_number"), "driver_name_snapshot": a.get("driver_name_snapshot"),
                     "actor_account_user_id": actor_id, "actor_kind": actor_kind, "occurred_at": now,
                     "request_at": at, "note": reason, "customer_reconfirmed": True,
+                    "confirmation_source": confirmation_source, "delivery_proof_reference": delivery_proof_reference,
                     "original_request": {field: a[field] for field in ASSIGNMENT_FIELDS if field in a},
                     "withdrawal_fingerprint": fingerprint}
                 await db[EVENTS].insert_one(event, session=tx)
@@ -193,6 +228,22 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
         if exc.has_error_label("TransientTransactionError"):
             raise _error("cancel_request_changed", "تغير الطلب أثناء التنفيذ؛ حدّث الشحنة قبل المحاولة مجددًا.") from exc
         raise _error("cancel_withdrawal_result_unconfirmed", "تعذر تأكيد نتيجة العدول؛ حدّث الشحنة قبل إعادة المحاولة.", 503) from exc
+
+
+async def withdraw_for_delivery(db, *, owner, assignment, driver, actor, proof_reference):
+    """The installed app's proof-backed 'delivered' command is the withdrawal intent.
+
+    No new client field or separate approval is required. A newly uploaded proof
+    binds this intent to the current request; an old retry cannot erase a later
+    cancellation. Ordinary delivery/collection validation and capture still run.
+    """
+    at = _pending(assignment, driver["id"])
+    identity = [owner, assignment["id"], driver["id"], actor["id"], at, proof_reference]
+    key = "confirm-delivery:" + hashlib.sha256(json.dumps(identity, separators=(",", ":")).encode()).hexdigest()
+    await withdraw_cancellation(db, owner=owner, aid=assignment["id"], driver_id=driver["id"],
+        actor_id=actor["id"], actor_kind="driver", confirmation_source="driver_delivery_confirmation",
+        delivery_proof_reference=proof_reference, payload=CancellationWithdrawal(expected_exception_at=at,
+            request_id=key, customer_reconfirmed=True, reason="أكد الموصل استلام العميل للطلب بعد طلب الإلغاء"))
 
 
 def attach_staff_withdrawal_routes(router, db, current_user, *, require_operator, merchant_user_id):
