@@ -5,7 +5,7 @@ import pytest_asyncio
 from fastapi import FastAPI
 from jsonschema import Draft202012Validator
 
-from tests.test_mezan_mcp_products_write import h as native_h, hoodie, OWNER
+from tests.test_mezan_mcp_products_write import h as native_h, hoodie, OWNER, seed
 from mezan_mcp.gateway import make_mezan_mcp_router
 from mezan_mcp.google_ads import BINDINGS, binding_id
 from mezan_mcp.products import READ_SCOPE, WRITE_SCOPE
@@ -44,7 +44,7 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
     db, provider, rpc, call = gateway
     descriptors = (await rpc("tools/list"))["result"]["tools"]
     by_name = {t["name"]: t for t in descriptors}
-    assert len(descriptors) == 20
+    assert len(descriptors) == 21
     tool = by_name["mezan_product_preview"]
     Draft202012Validator.check_schema(tool["inputSchema"])
     Draft202012Validator(tool["inputSchema"]).validate(hoodie())
@@ -66,6 +66,62 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
     assert live["structuredContent"]["product"]["weight"] == .5
     assert live["structuredContent"]["product"]["status"] == "hidden"
     assert "user_id" not in str(execution["structuredContent"])
+
+
+
+@pytest.mark.asyncio
+async def test_flat_option_values_preview_is_valid_and_never_mutates_salla(gateway):
+    db, provider, rpc, call = gateway
+    await seed(db, provider)
+    provider.products["123"]["options"] = [{
+        "id": 300, "name": "المقاس", "type": "radio", "required": True,
+        "display_type": "text", "values": [{"id": 400, "name": "S", "price": 0},
+                                           {"id": 401, "name": "M", "price": 0}],
+    }]
+    by_name = {tool["name"]: tool for tool in (await rpc("tools/list"))["result"]["tools"]}
+    item = by_name["mezan_product_option_values_preview"]
+    Draft202012Validator.check_schema(item["inputSchema"])
+    args = {"product_id": "123", "option_id": "300",
+            "value_names": ["6–9 أشهر", "سنة", "12 سنة"],
+            "idempotency_key": "sizes_product_123_v1"}
+    Draft202012Validator(item["inputSchema"]).validate(args)
+    assert item["annotations"]["readOnlyHint"] is False
+    assert item["annotations"]["destructiveHint"] is False
+    prepared = await call("mezan_product_option_values_preview", args)
+    assert prepared["isError"] is False, prepared
+    plan = prepared["structuredContent"]
+    assert plan["status"] == "ready" and plan["effects"]["replaces_option_values"] is True
+    assert plan["planned"]["kind"] == "option_update"
+    assert plan["planned"]["product_id"] == "123" and plan["planned"]["option_id"] == "300"
+    assert [v["name"] for v in plan["planned"]["changes"]["values"]] == args["value_names"]
+    assert plan["provider_write_attempted"] is False
+    assert [v["name"] for v in provider.products["123"]["options"][0]["values"]] == ["S", "M"]
+    assert not provider.writes
+    repeat = await call("mezan_product_option_values_preview", args)
+    assert repeat["structuredContent"]["proposal_id"] == plan["proposal_id"]
+    assert not provider.writes
+    invalid = {**args, "value_names": ["6–9 أشهر", " 6–9 أشهر "] ,
+               "idempotency_key": "sizes_product_123_bad"}
+    rejected = await call("mezan_product_option_values_preview", invalid)
+    assert rejected["isError"] is True
+    assert not provider.writes
+
+
+def test_flat_option_values_adapter_rejects_missing_ids_and_coerced_values():
+    from pydantic import ValidationError
+    from mezan_mcp.products_contract import OptionValuesPreview
+    base = {"product_id": "123", "option_id": "300",
+            "value_names": [" 6–9 أشهر ", "12 سنة"],
+            "idempotency_key": "sizes_product_123_v1"}
+    mapped = OptionValuesPreview.model_validate(base).to_preview()
+    assert mapped == {"action": "provider", "idempotency_key": base["idempotency_key"],
+                      "operation": {"kind": "option_update", "product_id": "123", "option_id": "300",
+                                    "changes": {"values": [{"name": "6–9 أشهر"}, {"name": "12 سنة"}]}}}
+    for extra in ({"product_id": 123}, {"option_id": "0"}, {"value_names": [6, 9]},
+                  {"value_names": ["6–9 أشهر", " 6–9 أشهر "]},
+                  {"value_names": ["  "]}, {"action": "provider"}):
+        with pytest.raises(ValidationError):
+            OptionValuesPreview.model_validate({**base, **extra})
 
 
 @pytest.mark.asyncio
