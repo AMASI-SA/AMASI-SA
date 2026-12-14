@@ -157,6 +157,27 @@ class DriverEarnings:
         claims = self.assignments_by_order.get(order["id"], set()) | self.assignments_by_number.get(order["order_number"], set())
         return bool(claims) if assignment_id is None else bool(claims - {assignment_id})
 
+    def _native_assignment(self, assignment):
+        if assignment.get("financial_source") == NATIVE:
+            return True
+        # The operational receipt writer stamps the assignment as operational
+        # after approval or rejection. This changes receipt provenance, not the
+        # original delivered service. Its native earning must still pass every
+        # identity, amount, clock, currency and non-posted check below.
+        event = assignment.get("operational_event_id")
+        revision = assignment.get("operational_review_revision")
+        reviewer = assignment.get("reviewed_by")
+        if (assignment.get("financial_source") != "operational"
+                or assignment.get("operational_approval_status") not in {"approved", "rejected"}
+                or not isinstance(event, str) or len(event) != 64 or set(event) - set("0123456789abcdef")
+                or type(revision) is not int or revision < 1
+                or not isinstance(reviewer, str) or not reviewer.strip()
+                or assignment.get("payment_reviewed_by") != reviewer):
+            return False
+        reviewed = _instant(assignment.get("reviewed_at"))
+        return (self.start <= _instant(assignment.get("delivered_at")) <= reviewed <= self.as_of
+                and _instant(assignment.get("payment_reviewed_at")) == reviewed)
+
     def check(self, a, order, quote, matching_rates, *, ambiguous_setup=False, delivery_event=None):
         """None for original contract-only producers. No collection method input."""
         earning_rows = self.by_assignment.get(a.get("id"), [])
@@ -172,7 +193,7 @@ class DriverEarnings:
             if (a.get("user_id") != self.owner or a.get("active") is not True
                 or (a.get("status") not in {"assigned", "out_for_delivery", "delivered"} if undated else a.get("status") != "delivered")
                 or not _text(a.get("id")) or not _text(a.get("driver_id"))
-                or a.get("financial_source") != NATIVE or a.get("financial_handoff_status") != PENDING
+                or not self._native_assignment(a) or a.get("financial_handoff_status") != PENDING
                 or a.get("accounting_status") != "operational_only"
                 or a.get("ledger_txn_group_id") or a.get("accounting_operation_id")
                 or self.has_other_assignment(order, a["id"])
