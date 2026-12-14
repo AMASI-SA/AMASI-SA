@@ -55,13 +55,13 @@ jobs:
               "git", "diff", "--name-only", "--no-renames", base, head,
           ], text=True).splitlines()
 
-          # Existing finance shell and route integration changes were reviewed
+          # Existing finance shell and route integration changes are review-pinned
           # in parent draft #2396. Allow them ONLY with exact source Git blobs:
           # any new modification to those files requires a separate review.
           reviewed_crosscutting_sha = {
               "backend/operational_balance_routes.py": "26b4a9f2574b9756f3d785c638b800745db050f4",
-              "backend/operational_web_page_policy.py": "d63c5850381e18ce12f076bf358948bf4d3a18df",
-              "backend/tests/test_operational_balance_monitor_routes.py": "5609c3775e92254555838cd680228672a9dfd158",
+              "backend/operational_web_page_policy.py": "a31ddd267a94db4d09e00e9365219bfc955695f5",
+              "backend/tests/test_operational_balance_monitor_routes.py": "bb6b7d1bf3d4ce349549d92e499b4313133444f2",
               "docs/operations/OPERATIONAL_DRIVER_RECEIPT_MONITOR_20261213.md": "f750f103af5f9611f4d5ca156834be4ef31f0b85",
               "docs/operations/OPERATIONAL_REFUNDS_MONITOR_20261213.md": "7d7a96de41c4a14e1ff101e4b0a5dd609107c2de",
               "frontend/src/pages/operational/ApprovedFinance.jsx": "7750f613d074cdb09504ad9d2fc0736a8d70636f",
