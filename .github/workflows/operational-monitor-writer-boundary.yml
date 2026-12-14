@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-ad-spend-cached-20261214)
+              # Gateway-fee child: exact reviewed PR #2410 parent only.
+              # Do not relax finance writer paths or current release ancestry.
+              if [[ "$EXPECTED_BASE" != "433af96a7ef5a755a9d479e7101cd93207cb0127" ]]; then
+                echo "::error::Gateway fee review parent changed; re-review the source and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-supplier-payments-saved-20261214)
               # Stacked advertising PR: only exact parent #2409 source head.
               # Never loosen the financial writer diff or release ancestry.
