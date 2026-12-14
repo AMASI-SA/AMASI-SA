@@ -808,7 +808,7 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-14T00:44:46.731444+00:00",
+  "updated_utc": "2026-12-14T00:50:50.044170+00:00",
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
     "state": "FINAL_SOURCE_LOCAL270_GREEN_EXACT_SOURCE_CI_PENDING",
@@ -826,7 +826,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "AUTHORIZED_NATIVE_ACTUAL_FEE_ACCEPTANCE_IN_PROGRESS_CONFIRMED_ORIGINALS_NO_POST_INFLIGHT",
+    "state": "ACTUAL_ORIGINALS_ALL_MATCHED_DELIBERATE_DUPLICATE_RESPONSE_UNCERTAIN_NATIVE_ATTEMPT_PRESERVED",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -924,7 +924,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Release is completely verified; do NOT repeat prepare/publish/verify. Read exact confirmed submitted hashes and remaining hashes from owner-local native-acceptance-progress JSON; do not re-upload confirmed originals. Native tab7 holds the confirmed latest source result, no POST is in flight. Continue remaining exact original bytes one at a time through native owner chooser/upload, verify each response. Then all native fee rows/independent original totals, exact original principals/opening/settlements, manual-record preservation and safe duplicate/readback checks. Never blindly retry uncertain POST or clear unrelated source/bank/refund holds.",
+    "next": "Do NOT repeat publication or re-upload confirmed originals. Read owner-local progress for exact accepted hashes/rows and uncertain duplicate. Tab7 retains SAME native idempotency attempt; do not reload/replace it or create another nonce. Fresh manifest after the uncertain response confirms the verified running A/R, expected audit/unchanged movement/opening counts, and no extra history document. Read fresh native ledger tab10 for actual fees/principal/balance, then only the explicit preserved same-attempt replay is appropriate if needed. Verify replay response and unchanged committed state, all actual standalone fee rows/primary totals and manual/opening preservation before final completion. No bank approval/refund/FX or real money action.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -1049,18 +1049,24 @@
       "saved_source_picker": "Empty before this release; re-read only after full release proof. If still no native reusable original exists, use byte-identical original-filename copies through native owner file chooser/upload, preserving old immutable documents. No fallback direct DB or invented mapping."
     },
     "actual_acceptance": {
-      "state": "In progress; confirmed native owner original uploads after complete release gate",
+      "state": "All intended original uploads acknowledged by native owner UI; independent original cell totals match every displayed accepted fee. Deliberate duplicate check response uncertain; preserve same native attempt.",
       "current_verified_release_manifest_revision": 17896,
       "running_A_R_match": true,
-      "no_post_inflight_at_checkpoint": true,
+      "no_post_inflight_at_checkpoint": false,
       "owner_local_progress_file": "mezan-emkan-native-acceptance-progress-20261214.json",
-      "progress_sha256": "c37d5b40f2a3d9287674d1224d1330b27b158db30ad2ea8e90ac109a91841d10",
+      "progress_sha256": "3ca47f7f35a4de76738927603b20b07d8b7c53e6db5a40cb96529f7d38aa8735",
       "original_totals_independently_match_confirmed_native_rows": true,
       "unchanged_original_principal_before_verified": true,
       "old_documents_preserved": true,
       "real_money_payment_bank_receipt_approval_refund_or_FX": false,
       "final_fee_ledger_and_preservation_readback_pending": true,
-      "actual_ids_values_counts_private_only": true
+      "actual_ids_values_counts_private_only": true,
+      "all_original_native_rows_exactly_match_primary_source_totals": true,
+      "all_original_native_rows_already_have_saved_principal": true,
+      "duplicate_history_document_observed": false,
+      "duplicate_native_response_uncertain": true,
+      "same_native_attempt_preserved": true,
+      "current_manifest_running_A_R_match": true
     }
   }
 }
