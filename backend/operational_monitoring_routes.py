@@ -91,8 +91,18 @@ def attach_monitoring_routes(router, db, current_user, scope):
                 expected_manifest_digest=manifest_digest,
             )
 
+        async def guarded_owner_read():
+            try:
+                return await checked_read(user, read)
+            except PermissionError:
+                # A source or journal permission may disappear *after* initial
+                # HTTP authentication. Never leak partial receipt evidence or
+                # turn that revocation into an uncaught server error.
+                fail("operational_monitor_receipt_permission_revoked",
+                     "تغيرت صلاحيات معاينة سندات القبض أثناء القراءة", 403)
+
         return await run_visible_report_read(
-            request, lambda: checked_read(user, read),
+            request, guarded_owner_read,
         )
 
     return router
