@@ -26,6 +26,14 @@ RECEIPT_TYPE = "accountant_provider_bank_receipt"
 RECEIPT_PREFIX = "provider-bank-receipt:"
 
 
+def _field_id(value):
+    # The existing publisher allows public source references up to 180 chars.
+    # The receipt ID itself has a tighter bound in the source adapter.
+    return (isinstance(value, str) and 0 < len(value) <= MAX_FIELD
+            and value.strip() == value
+            and all(ord(char) >= 32 for char in value))
+
+
 def _public(row, owner):
     if (not isinstance(row, dict) or row.get("owner_id") != owner
             or row.get("status") not in VALID_STATUSES):
@@ -38,7 +46,7 @@ def _public(row, owner):
         if type(value) not in (str, int, float) or len(str(value)) > MAX_FIELD:
             raise ValueError("settlement prior field invalid")
         public[key] = str(value)
-    if not all(_id(public.get(k)) for k in ("source_id", "reference", "reason_code")):
+    if not all(_field_id(public.get(k)) for k in ("source_id", "reference", "reason_code")):
         raise ValueError("settlement prior source identity invalid")
     if public.get("source_type") == RECEIPT_TYPE:
         expected = project_one_provider_receipt(
