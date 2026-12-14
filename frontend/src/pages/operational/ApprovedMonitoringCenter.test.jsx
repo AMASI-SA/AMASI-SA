@@ -1,0 +1,224 @@
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+import ApprovedMonitoringCenter, { MONITOR_SECTIONS } from './ApprovedMonitoringCenter';
+import { operationalMonitoringApi as api } from './operationalMonitoringApi';
+
+jest.mock('react-router-dom', () => {
+  global.TextEncoder = require('util').TextEncoder;
+  return jest.requireActual('react-router');
+});
+jest.mock('./operationalMonitoringApi', () => ({
+  operationalMonitoringApi: {
+    overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn(),
+    receiptPreview: jest.fn(),
+  },
+}));
+
+global.IS_REACT_ACT_ENVIRONMENT = true;
+const flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
+let host, root;
+beforeEach(() => {
+  jest.clearAllMocks();
+  host = document.createElement('div');
+  document.body.appendChild(host);
+  root = createRoot(host);
+  api.overview.mockResolvedValue({ categories: [] });
+  api.nativeSallaGaps.mockResolvedValue({
+    category: 'orders', origin: 'original_salla_source',
+    coverage: 'not_connected', count: null, items: [], observed_count: null,
+    source_full_inventory_verified: false, financial_effects_checked: false,
+  });
+  api.section.mockResolvedValue({
+    category: 'pos_receipts', coverage: 'not_connected', count: null,
+    scanned_at: null, items: [], next_offset: null,
+  });
+});
+afterEach(async () => {
+  await act(async () => root.unmount());
+  host.remove();
+});
+const open = () => act(async () => {
+  root.render(<MemoryRouter initialEntries={['/operational-balances?view=monitor']}>
+    <ApprovedMonitoringCenter />
+  </MemoryRouter>);
+  await flush();
+});
+
+test('the monitor shows distinct business categories but no fabricated zero', async () => {
+  await open();
+  expect(api.overview).toHaveBeenCalledTimes(1);
+  expect(api.section).not.toHaveBeenCalled();
+  expect(host.querySelectorAll('[data-testid^="monitor-category-"]')).toHaveLength(MONITOR_SECTIONS.length);
+  expect(host.textContent).toContain('الطلبات');
+  expect(host.textContent).toContain('إيصالات الشبكة');
+  expect(host.textContent).toContain('«—»');
+  expect(host.textContent).not.toContain('لا توجد قيود مفقودة');
+});
+
+test('opens selected category lazily and clearly distinguishes pending approval', async () => {
+  api.section.mockResolvedValueOnce({
+    category: 'pos_receipts', coverage: 'complete', count: 1,
+    generation: 'a'.repeat(64), scanned_at: '2026-12-13T01:00:00Z',
+    items: [{ reference: 'POS-123', source_id: '123', status: 'awaiting_approval',
+      reason_label: 'لم يعتمد الموصل الإيصال', source_type: 'إيصال شبكة' }],
+    next_offset: null,
+  });
+  await open();
+  const target = host.querySelector('[data-testid="monitor-category-pos_receipts"]');
+  await act(async () => { target.click(); await flush(); });
+  expect(api.section).toHaveBeenCalledWith('pos_receipts', 0, expect.anything());
+  expect(host.textContent).toContain('POS-123');
+  expect(host.textContent).toContain('بانتظار الاعتماد');
+  expect(host.textContent).not.toContain('فشل الترحيل');
+});
+
+test('unavailable source is unknown, not a zero count or successful reconciliation', async () => {
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-shipping"]').click();
+    await flush();
+  });
+  expect(host.textContent).toContain('لم تجهز بيانات هذا المصدر للمراقبة بعد');
+  expect(host.textContent).not.toContain('لم تُكتشف قيود معلقة ضمن نطاق الفحص');
+});
+
+
+test('all 25 monitor paths include dedicated partial refunds and missing payout account', async () => {
+  await open();
+  expect(MONITOR_SECTIONS).toHaveLength(25);
+  expect(host.querySelectorAll('[data-testid^="monitor-category-"]')).toHaveLength(25);
+  expect(host.querySelector('[data-testid="monitor-category-returns"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-category-refund_sources"]')).not.toBeNull();
+  expect(host.textContent).toContain('استرجاعات دون حساب صرف');
+  expect(host.textContent).toContain('إيصالات الموصلين غير المعتمدة');
+  expect(api.section).not.toHaveBeenCalled();
+});
+
+test('partial refund missing payout account is explicit and the existing refund route is linked', async () => {
+  api.section.mockResolvedValueOnce({
+    category: 'refund_sources', coverage: 'partial', count: null,
+    generation: 'b'.repeat(64), scanned_at: '2026-12-13T01:00:00Z',
+    items: [{ source_id: 'salla:123', reference: '123', case_id: 'r-1',
+      refund_reference: 'REF80', refund_scope: 'partial', amount: '80.00',
+      currency: 'SAR', status: 'awaiting_account_source',
+      reason_label: 'لم يحدد المحاسب الحساب الذي صرف منه الاسترجاع' }], next_offset: null,
+  });
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-refund_sources"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('refund_sources', 0, expect.anything());
+  expect(host.textContent).toContain('جزئي');
+  expect(host.textContent).toContain('80.00');
+  expect(host.textContent).toContain('لم يُحدد بعد');
+  expect(host.textContent).toContain('حدد حساب الصرف');
+  expect(host.querySelector('a[href="/operational-balances?view=refund"]')).not.toBeNull();
+  expect(host.textContent).not.toContain('لا توجد قيود مفقودة');
+});
+
+test('overview shows observed partial findings but never certifies total or zero', async () => {
+  api.overview.mockResolvedValueOnce({ categories: [
+    { category: 'refund_sources', coverage: 'partial', count: null,
+      observed_count: 3, scanned_at: '2026-12-13T01:00:00Z' },
+    { category: 'driver_receipts', coverage: 'partial', count: null,
+      observed_count: 0, scanned_at: '2026-12-13T01:00:00Z' },
+  ] });
+  await open();
+  const refund = host.querySelector('[data-testid="monitor-category-refund_sources"]');
+  const driver = host.querySelector('[data-testid="monitor-category-driver_receipts"]');
+  expect(refund.textContent).toContain('مرصود جزئيًا');
+  expect(refund.querySelector('.monitor-category-count').getAttribute('aria-label'))
+    .toContain('الإجمالي غير معروف');
+  expect(refund.textContent).toContain((3).toLocaleString('ar-SA'));
+  expect(driver.textContent).toContain('مرصود جزئيًا');
+  expect(driver.querySelector('.monitor-category-count').getAttribute('aria-label'))
+    .toContain('الإجمالي غير معروف');
+  expect(driver.textContent).toContain((0).toLocaleString('ar-SA'));
+  expect(api.section).not.toHaveBeenCalled();
+});
+
+
+test('orders shows the original Salla never-imported source separately from payment inbox and not as posted money', async () => {
+  api.nativeSallaGaps.mockResolvedValueOnce({
+    category: 'orders', origin: 'original_salla_source', coverage: 'partial',
+    count: null, observed_count: 1, as_of: '2026-12-13T13:00:00Z',
+    items: [{
+      source_id: 'salla-source:123', reference: '451',
+      status: 'needs_review', reason_code: 'salla_order_absent_from_mezan_source',
+      reason_label: 'الطلب موجود في سلة ولم يصل إلى ميزان',
+    }],
+    more_items: false, more_audits: false,
+    source_full_inventory_verified: false, financial_effects_checked: false,
+  });
+  await open();
+  expect(api.nativeSallaGaps).not.toHaveBeenCalled();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-orders"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('orders', 0, expect.anything());
+  expect(api.nativeSallaGaps).toHaveBeenCalledTimes(1);
+  const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
+  expect(native).not.toBeNull();
+  expect(native.textContent).toContain('طلبات سلة التي لم تصل إلى ميزان');
+  expect(native.textContent).toContain('451');
+  expect(native.textContent).toContain('الطلب موجود في سلة ولم يصل إلى ميزان');
+  expect(native.textContent).toContain('الإجمالي غير معروف');
+  expect(native.textContent).toContain('ليس دليلًا كافيًا أنه مدفوع');
+  expect(native.textContent).not.toContain('مكتمل 100%');
+  expect(native.textContent).not.toContain('تم تسجيل القيد');
+});
+
+test('other finance monitor categories do not read native Salla source audits', async () => {
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-suppliers"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('suppliers', 0, expect.anything());
+  expect(api.nativeSallaGaps).not.toHaveBeenCalled();
+});
+
+test('invalid or missing original Salla scan never produces a fake zero source count', async () => {
+  api.nativeSallaGaps.mockResolvedValueOnce({
+    category: 'orders', origin: 'original_salla_source',
+    coverage: 'invalid_projection', count: null, observed_count: null,
+    items: [], source_full_inventory_verified: false,
+  });
+  await open();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-orders"]').click();
+    await flush();
+  });
+  const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
+  expect(native.textContent).toContain('نتيجة مصدر سلة المحفوظة غير صالحة');
+  expect(native.textContent).not.toContain('لا توجد قيود مفقودة');
+});
+
+
+test('settlements preview is mounted only in settlements and never reads until owner clicks', async () => {
+  api.receiptPreview.mockResolvedValueOnce({
+    enabled: false, status: 'source_unavailable', coverage: 'unavailable',
+    count: null, observed_count: null, findings: [],
+  });
+  await open();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
+  expect(api.receiptPreview).not.toHaveBeenCalled();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-settlements"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('settlements', 0, expect.anything());
+  expect(api.receiptPreview).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).not.toBeNull();
+  expect(host.textContent).toContain('لن تبدأ قراءة سندات القبض');
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-receipt-preview-start"]').click();
+    await flush();
+  });
+  expect(api.receiptPreview).toHaveBeenCalledTimes(1);
+  expect(api.receiptPreview).toHaveBeenCalledWith(0, null, expect.anything());
+  expect(host.textContent).toContain('معاينة سندات القبض غير مفعّلة');
+});

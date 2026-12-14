@@ -1,0 +1,75 @@
+name: Operational Monitoring Frontend Preview Build
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/src/pages/operational/SettlementReceiptPreview.jsx'
+      - 'frontend/src/pages/operational/ApprovedMonitoringCenter.jsx'
+      - 'frontend/src/pages/operational/operationalMonitoringApi.js'
+      - 'frontend/src/pages/operational/approvedMonitoring.css'
+      - 'backend/operational_monitoring_routes.py'
+      - 'backend/operational_monitor_provider_receipt_paging.py'
+      - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
+      - '.github/workflows/operational-monitor-frontend-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-monitor-ui-build:
+    name: Isolated React/Vite compile only — no release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - name: Verify exact review SHA and locked toolchain
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          test "$(node --version)" = "v22.23.2"
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          test "$(yarn --version)" = "1.22.22"
+          test "$(node -p "require('./frontend/build-contract.cjs').expectedNodeVersion")" = "22.23.2"
+          test "$(node -p "require('./frontend/build-contract.cjs').expectedYarnVersion")" = "1.22.22"
+      - name: Install exact frontend lockfile in ephemeral runner
+        working-directory: frontend
+        run: yarn install --frozen-lockfile --production=false --non-interactive --network-timeout 120000
+      - name: Compile full app and the monitoring preview with Vite only
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          # Direct Vite invocation ONLY. Never run Emergent/cloud build,
+          # release, preview server, backend, deployment or publish adapter.
+          node ./node_modules/vite/bin/vite.js build --outDir "$RUNNER_TEMP/monitor-vite-check"
+          test -s "$RUNNER_TEMP/monitor-vite-check/index.html"
+          test -n "$(find "$RUNNER_TEMP/monitor-vite-check" -type f -name '*.js' -print -quit)"
+          test ! -e .release
+      - name: Run actual React DOM tests for owner preview and monitor routing
+        working-directory: frontend
+        env:
+          NODE_ENV: test
+        run: |
+          set -euo pipefail
+          # Uses existing react-scripts/Jest and the pinned source lockfile.
+          # No API server, live browser, production data or release runner.
+          yarn test --watchAll=false --runInBand --runTestsByPath \
+            src/pages/operational/SettlementReceiptPreview.test.jsx \
+            src/pages/operational/ApprovedMonitoringCenter.test.jsx
+      - name: Ensure no source code was mutated by the isolated build
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- frontend/src/pages/operational
+          test -z "$(git status --porcelain --untracked-files=no)"
