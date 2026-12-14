@@ -218,6 +218,19 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
     return sorted(errors)
 
 
+def _reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate_json_key")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite_number(_value):
+    raise ValueError("nonfinite_json_number")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Offline stage evidence STRUCTURE check only")
     parser.add_argument("--evidence", type=Path, required=True)
@@ -229,7 +242,10 @@ def main(argv=None):
             raw = handle.read(1024 * 1024 + 1)
         if len(raw) > 1024 * 1024:
             raise ValueError("evidence_too_large")
-        data = json.loads(raw)
+        data = json.loads(
+            raw, object_pairs_hook=_reject_duplicate_keys,
+            parse_constant=_reject_nonfinite_number,
+        )
     except (OSError, ValueError, UnicodeError):
         print(json.dumps({"status": "rejected", "reason_codes": ["unreadable_evidence"],
                           "deployment_authorized": False}, sort_keys=True))
