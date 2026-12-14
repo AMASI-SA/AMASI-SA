@@ -74,7 +74,7 @@ def project_receipt_sample(*, owner_id, readings):
     }
 
 
-async def inspect_provider_receipt_sample(
+async def _inspect_owner_receipt_readbacks(
     db, *, owner_id, bound_owner_id, authorize_owner,
 ):
     """One explicit, authenticated, read-only and default-off sample.
@@ -132,4 +132,20 @@ async def inspect_provider_receipt_sample(
         "sample_identity_digest": sha256(json.dumps(
             [owner_id, first], ensure_ascii=False, separators=(",", ":"),
         ).encode()).hexdigest(),
+        # Internal-only input to candidate merge, never returned by the
+        # public one-batch reader or mounted on a route.
+        "_verified_readings": readings,
     }
+
+
+
+async def inspect_provider_receipt_sample(
+    db, *, owner_id, bound_owner_id, authorize_owner,
+):
+    """Public read-only summary omits private per-voucher evidence details."""
+    result = await _inspect_owner_receipt_readbacks(
+        db, owner_id=owner_id, bound_owner_id=bound_owner_id,
+        authorize_owner=authorize_owner,
+    )
+    return {key: value for key, value in result.items()
+            if key != "_verified_readings"}
