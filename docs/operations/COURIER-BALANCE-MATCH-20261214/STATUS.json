@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP: source 4a95940d0e66551371543c3cc3039e4c8928916a passes 938 affected regressions; private source reconciliation and app proof remain",
+  "status": "WIP draft PR #2406: implementation locally verified; production raw-source access and financial acceptance remain outstanding",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -44,7 +44,10 @@
     "cash_counterpart": "57 passed, 2 pre-existing Pydantic warnings, 27.04s. Covers actual native request/driver approval or rejection/import/replay, exact bank and cash counterparts including namespaced bank catalog IDs, zero-cash net offsets, source review holds, frozen reads/writes, current operation/resource grants, mobile bank assignment, receipt-only denial and revoked native management. Intended cash-counterpart regression failed 3 cases before correction.",
     "integrated_final_source": "At 4a95940d0e66551371543c3cc3039e4c8928916a: 938 passed, 7 pre-existing Pydantic warnings, 327.02s; 30 affected modules including driver source/account/native lifecycle/responsibility/direct-cash, delivery eligibility, source boundary, access, receipt-only, prepaid/Aramex, operational workspace/financial position, storage and statement contracts. Isolated loopback Mongo replica; no source edits during run. Exit 0.",
     "six_driver_common_reader": "Strengthened six-driver regression with different earnings, payment amounts and net balances per driver; common app account projection equals independent expected components and period-ledger closure for each driver. The 11-test file passed in 4.82s; production source unchanged after the 938-test run.",
-    "private_acceptance": "Current production report read for all six drivers; known partial totals remain unchanged. No fresh complete all-courier raw-source certification: available cloud workspace Mongo connection exposes preview only; production target is absent. Production UI and bounded connector sections are readable. Private evidence kept outside Git."
+    "private_acceptance": "Current production report read for all six drivers; known partial totals remain unchanged. No fresh complete all-courier raw-source certification: available cloud workspace Mongo connection exposes preview only; production target is absent. Production UI and bounded connector sections are readable. Private evidence kept outside Git.",
+    "native_delivery_compatibility": "At b81bdc60dabb6cc505f1f1cd33c3c5357a763c79: 498 passed across all 22 native store-delivery test modules plus bank-statements and label-recovery modules; 6 pre-existing framework deprecation warnings; 220.71s; exit 0. Isolated loopback replica. No source edits during run.",
+    "hosted_ci": "At b81bdc60dabb6cc505f1f1cd33c3c5357a763c79: 9 checks passed, 17 pending, no failures at last read. Hosted CI is not complete; a documentation checkpoint changes the head and requires checking final-head results.",
+    "installed_client_contract": "Read-only installed staff APK string table includes the existing monetary field names and shared settlement route; it does not reference balance_source or legacy ledger-only amount fields. This is static contract evidence, not post-deployment Android behavior proof. An older mobile source copy was located but deliberately not modified or treated as the installed version."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -57,8 +60,8 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Complete private direct all-courier native-vs-canonical reconciliation and original-date carrier evidence investigation. Review final API/report behavior and source eligibility gaps; then create a draft PR with exact verification and outstanding production acceptance limits. No publish or financial approval yet.",
-  "updated_at_utc": "2026-12-14T03:27:59.446612+00:00",
+  "next_safe_action": "Obtain the official Production Database viewer through the existing Emergent project, then complete a fresh read-only all-courier native-vs-canonical comparison (including the retained delivery count discrepancy) and accountant records. Check final-head PR CI. Do not merge/publish, refresh/backfill production finances or accept amounts before the required evidence and authorization.",
+  "updated_at_utc": "2026-12-14T03:33:10.601988+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
@@ -81,5 +84,13 @@
     "Review single-owner read performance/capacity and all app API consumers, including saved-period delivery counts and financial labels.",
     "Resolve private source eligibility gaps and compare all real courier balances and accountant records before accepting amounts.",
     "Diagnose prepaid carrier wallet cutoff from current source evidence; live carrier-report UI had a read failure."
-  ]
+  ],
+  "pull_request": {
+    "number": 2406,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2406",
+    "draft": true,
+    "mergeable_at_last_check": true,
+    "review": "self-reviewed; independent hosted CI pending",
+    "merged": false
+  }
 }
