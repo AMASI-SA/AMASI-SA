@@ -8,7 +8,9 @@ No source mutation, retry, payment, financial writer, scheduler, or API route.
 """
 from __future__ import annotations
 
+from datetime import date, datetime, time, timezone
 from decimal import Decimal, InvalidOperation
+from zoneinfo import ZoneInfo
 from hashlib import sha256
 import json
 import os
@@ -51,6 +53,42 @@ def _cents(value):
     except (ValueError, InvalidOperation, ArithmeticError, OverflowError):
         pass
     raise ValueError("supplier payment amount not exact cents")
+
+
+def _expected_utc_payment_instant(value):
+    """Exact original supplier-payment writer rule: Riyadh midnight -> UTC.
+
+    Supplier-payment requests use a business date, not a UTC date. The
+    canonical V2 header stores fixed-width UTC; never compare date strings
+    directly or reinterpret naive datetimes in the server's own timezone.
+    """
+    if type(value) is not str or len(value) != 10:
+        return None
+    try:
+        business_date = date.fromisoformat(value)
+        if business_date.isoformat() != value:
+            return None
+        instant = datetime.combine(
+            business_date, time.min, ZoneInfo("Asia/Riyadh"),
+        ).astimezone(timezone.utc)
+        return instant.isoformat(timespec="microseconds").replace("+00:00", "Z")
+    except (ValueError, OverflowError):
+        return None
+
+
+def _utc_text(value):
+    """Normalize the writer's offset-aware original metadata timestamp."""
+    if type(value) is not str:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return None
+        return parsed.astimezone(timezone.utc).isoformat(
+            timespec="microseconds"
+        ).replace("+00:00", "Z")
+    except (ValueError, OverflowError):
+        return None
 
 
 def _hash(value):
@@ -97,6 +135,14 @@ def _matches(operation, journal):
         bank = req.get("paid_from_account_id")
         gid = operation.get("txn_group_id")
         amount = _cents(req.get("amount"))
+        expected_effective_at = _expected_utc_payment_instant(
+            req.get("payment_date")
+        )
+        if (expected_effective_at is None
+                or group.get("effective_at") != expected_effective_at
+                or _utc_text(group.get("metadata", {}).get("accounting_at"))
+                    != expected_effective_at):
+            return False
         if (not _id(opid) or not _id(supplier) or not _id(bank) or not _id(gid)
                 or operation.get("status") != "succeeded"
                 or group.get("user_id") != operation.get("user_id")
