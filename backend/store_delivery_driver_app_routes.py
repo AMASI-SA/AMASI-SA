@@ -2444,6 +2444,9 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             "bank_transfer_pending_review": collected(PAYMENT_METHOD_BANK_TRANSFER, pending=True),
         }
 
+    from store_delivery_cancel_withdrawal import attach_driver_withdrawal_route
+    attach_driver_withdrawal_route(router, db, current_user, require_driver=_require_store_driver,
+        driver_for_user=_driver_for_user, merchant_id=_merchant_id)
     return router
 
 

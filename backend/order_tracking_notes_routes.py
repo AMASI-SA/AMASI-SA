@@ -100,6 +100,7 @@ STAGE_LABELS = {
 }
 
 EVENT_LABELS = {
+    "store_delivery_customer_cancellation_withdrawn": "عدل العميل عن الإلغاء واستؤنف التوصيل",
     "order_reviewed": "تمت مراجعة الطلب",
     "order_review_completed": "تمت مراجعة الطلب",
     "preparation_batch_created": "أُنشئ ملف التجهيز",

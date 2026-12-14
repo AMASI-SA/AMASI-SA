@@ -16,6 +16,7 @@ import { toast } from "sonner";
 
 import LateDeliveryEvidence from "../components/driver/LateDeliveryEvidence";
 import DriverPhysicalCash from "../components/driver/DriverPhysicalCash";
+import { DriverCancellationWithdrawal } from "../components/driver/CourierCancellationWithdrawal";
 import OperationalInstructionNotifications from "../components/driver/OperationalInstructionNotifications";
 import BarcodeCameraScanner from "../components/BarcodeCameraScanner";
 import { useAuth } from "../context/AuthContext";
@@ -233,6 +234,8 @@ export default function AmasiDeliveryApp() {
                 {selectedInstruction && <div className={`mt-4 rounded-2xl border p-3 text-sm font-black ${selectedInstruction.priority === "urgent" ? "border-rose-200 bg-rose-50 text-rose-900" : "border-amber-200 bg-amber-50 text-amber-900"}`}><WarningCircle className="ml-1 inline" />{selectedInstruction.note || "تعليمات من خدمة العملاء"}{(selectedInstruction.delivery_date || selectedInstruction.delivery_time) && <div className="mt-1 text-xs">الموعد: {selectedInstruction.delivery_date || ""} {selectedInstruction.delivery_time || ""}</div>}{!selectedInstruction.acknowledged_at && <button onClick={() => acknowledge(selectedInstruction.id)} className="mt-3 rounded-xl bg-white px-3 py-2 text-xs font-black">تم الاطلاع</button>}</div>}
                 <div className="mt-4 grid grid-cols-2 gap-2 text-sm font-bold"><div className="rounded-xl bg-slate-50 p-3">المدينة<br/><b>{selected.shipping_city_snapshot}</b></div><div className="rounded-xl bg-slate-50 p-3">أجرة التوصيل<br/><b>{money(selected.delivery_fee_snapshot)}</b></div><div className="rounded-xl bg-slate-50 p-3">العميل<br/><b>{selected.customer_name || "—"}</b></div><div className="rounded-xl bg-slate-50 p-3">{selectedRecovery ? "المبلغ المحفوظ للمحاولة" : "المبلغ المتبقي"}<br/><b>{selectedRecovery ? money(selectedRecovery.collection_amount) : selected.outstanding_amount_available ? money(selected.outstanding_amount) : "يحتاج تحديث"}</b></div></div>
                 <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm font-bold">الحالة: {deliveryStatusLabel(selected.status)}</div>
+                <DriverCancellationWithdrawal key={`${selected.id}:${selected.delivery_exception_at}`} assignment={selected}
+                  onResolved={() => refresh({ silent: true })} onRefresh={() => refresh({ silent: true })} />
                 {selected.pending_delivery_completion && <p role={selectedRecovery ? "status" : "alert"} className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900">{selectedRecovery
                   ? "توجد محاولة تسليم محفوظة بانتظار الاستكمال. يمكنك إعادة التأكيد بنفس الإثبات والإيصال."
                   : "تعذر استعادة محاولة التسليم. حدّث القائمة للتحقق من بيانات الشحنة قبل المتابعة."}</p>}

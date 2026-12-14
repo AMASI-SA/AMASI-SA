@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/driver-cancel-delivery-20261214",
   "source_baseline": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
-  "status": "Read-only diagnosis confirmed: a recorded customer-cancellation request intentionally blocks fresh courier delivery confirmation. Awaiting the customer's actual cancellation/reversal outcome before choosing a recovery workflow; no runtime fix or business-state change made.",
+  "status": "WIP: user confirmed customer reversal and own-courier withdrawal before staff approval. Audited staff/own-driver withdrawal APIs pass29 real-Mongo tests. User requires existing installed apps, without APK updates: compatible delivery-confirmation integration remains to implement/test. Separate settlement-permission catalogue omission confirmed in live employee UI; default-off native-only grant repair remains pending. No production/business-state change.",
   "scope": "Investigate the driver app showing driver_cancellation_pending_staff_approval when confirming delivered. Preserve staff decision authority and all original delivery, payment, proof and cancellation history.",
   "evidence": {
     "reported_boundary": "User screenshot shows a failed delivery-confirmation dialog containing the raw technical code, not a completed delivery.",
@@ -16,17 +16,19 @@
   },
   "acceptance_contract": {
     "cause": "confirmed by reported code, current native timeline event and exact source guard",
-    "business_resolution": "required clarification pending: whether the customer reversed cancellation and agreed to receive, or cancellation remains desired",
-    "code_change": "none; do not silently replace staff approval authority with courier override",
+    "business_resolution": "User confirmed customer reversal and requested that the courier may withdraw its own unapproved request; staff also retains the permitted resolution path. Staff approval reserved/completed/unknown states stay blocked.",
+    "code_change": "Implement compatible server/web behavior only. No mobile source change, APK build/update/publication or automatic delivery/cash confirmation. Existing proof, collection and approval-race controls remain mandatory.",
     "financial_behavior": "no collection, fee, order delivered/canceled state or bank/cash mutation"
   },
-  "user_clarification_pending": true,
-  "next_safe_action": "Obtain the actual customer outcome from the pending text question. If cancellation remains desired, retain the delivery block and prepare the permitted staff cancellation decision for the user. If the customer reversed it, define a staff-authorized rejection/withdrawal workflow retaining audit and race/financial guards; implement and test only that confirmed behavior, with a clear Arabic message. A future runtime change needs its own reviewed release; do not reuse the prior A/B intent or lease.",
+  "user_clarification_pending": false,
+  "requirements": {"customer_reversal_confirmed": true, "own_driver_may_withdraw_before_staff_approval": true, "staff_resolution_supported": true, "no_apk_update": true, "existing_installed_client_payload_must_work": true, "new_settlement_permission_must_be_explicit_and_default_off": true},
+  "verification": {"withdrawal_api": "29 passed,14.80s,exit0 using disposable Mongo8.0.12 replica on loopback and synthetic data; both actors, no money/status completion, proof still required, unknown/started/completed approval denial, current operator/driver/owner isolation, typed confirmation, provider terminal denial, request/approval/reassignment races, real transaction rollback, replay cannot erase a newer request, uploaded evidence and global attention preservation, GET-only context.", "regression_baseline": "Not yet demonstrated against pristine source. Initial test collection errors were isolated dependency setup, not intended regression failures; pinned CI dependencies installed outside repo plus Windows tzdata. Do not claim those errors establish the defect.", "frontend": "Frozen-lock dependency install completed with existing resolution/peer warnings. New web controls remain untested; installed-client compatible automatic withdrawal still pending.", "permission_catalog": "Live read-only employee permission modal exposes payment review but no courier settlement action. Backend currently requires store_delivery.settlements.manage. No checkbox changed or save clicked. App manager expansion must NOT automatically acquire the new financial action; keep new grant explicit like existing monetary exceptions."},
+  "next_safe_action": "Implement/test an audited withdrawal when the existing authenticated courier confirms delivered with its own valid proof, without requiring a new APK field/button, while preserving ordinary collection/proof and staff-approval races. Repair the missing native settlement grant in the server-provided employee catalogue, default-off even for existing app managers; preserve bank/resource/operation checks and current-grant revocation at commit. Finish web and integration verification, pristine regression evidence and review before a new release. Do not reuse prior intent/lease or perform a real settlement/permission grant from the informational screenshot.",
   "production_changed": false,
   "financial_writes": false,
-  "runtime_files_changed": [],
+  "runtime_files_changed": ["backend/store_delivery_cancel_withdrawal.py", "backend/store_delivery_driver_app_routes.py", "backend/store_delivery_reassignment_routes.py", "backend/order_tracking_notes_routes.py", "backend/mobile_order_tracking.py", "frontend/src/components/driver/CourierCancellationWithdrawal.jsx", "frontend/src/pages/AmasiDeliveryApp.jsx", "frontend/src/pages/OrderTrackingNotes.jsx"],
   "lease_created": false,
   "publish_performed": false,
   "unrelated_work_preserved": "Original user workspace has unrelated dirty Qoyod work and was not modified. Prior courier-balance task branch, partial financial acceptance, frozen release identity, unsaved cloud editors and other conversations' source remain untouched. New dedicated worktree uses only the fresh origin baseline.",
-  "updated_at_utc": "2026-12-14T19:09:44+00:00"
+  "updated_at_utc": "2026-12-14T19:44:46+00:00"
 }
