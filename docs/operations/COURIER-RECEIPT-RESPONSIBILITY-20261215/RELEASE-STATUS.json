@@ -79,11 +79,28 @@
   },
   "official_verifier": {
     "pid": 140211,
-    "started_at": "2026-12-14T22:05:31.264591+00:00",
+    "started_at": "2026-12-15T01:05:31.264591+03:00",
     "phase": "original_verifier_running",
     "receipt": "/tmp/receipt-2440-verification-20261215.json",
     "log": "/tmp/receipt-2440-verification-20261215.log",
     "wrapper_sha256": "ab3b46e617f17ede0e5ecb0adf1957d8819a163951b76208f138620206efa1d9",
     "financial_writes": false
+  },
+  "live_receipt_readback": {
+    "scope": "authenticated native balances UI; read-only sample",
+    "pending_review": true,
+    "old_responsibility_conflict_banner_present": false,
+    "normal_bank_matching_controls_visible": true,
+    "imported_incoming_match_available": false,
+    "approval_or_rejection_executed": false,
+    "limitation": "Live approval was not tested. A matching imported incoming bank movement is still required."
+  },
+  "platform_log_observation": {
+    "surface": "latest published version View Logs",
+    "all_logs": 100,
+    "error_logs": 0,
+    "warning_logs": 0,
+    "observed": "Runtime health GET responses 200",
+    "cloud_build_transcript_exposed": false
   }
 }
