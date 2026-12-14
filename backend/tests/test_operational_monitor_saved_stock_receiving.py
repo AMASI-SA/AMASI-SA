@@ -271,3 +271,18 @@ def test_invalid_owner_cannot_read_any_source():
         with pytest.raises(ValueError):
             asyncio.run(collect_saved_stock_receiving_candidates(db, owner))
         assert db.read_collections == []
+
+
+def test_large_internal_stock_receipt_backlog_fails_closed_before_cache_publishing():
+    # A 200 x 100 legal source scan can exceed the monitor publisher limit.
+    # Do not truncate or claim a certified count from the first 1,500 rows.
+    backlog = [
+        order(
+            id=f"stockprep_{n}",
+            reference=f"STK-20261214-{n:06X}",
+            items=[{"id": f"stock_item_{n}_{i}", "quantity": 1} for i in range(MAX_ITEMS)],
+        )
+        for n in range(16)
+    ]
+    with pytest.raises(ValueError, match="publication bound"):
+        project(orders=backlog, receipts=[])
