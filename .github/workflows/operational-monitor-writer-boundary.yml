@@ -41,6 +41,15 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-24-adapters-current-base-20261214)
+              # Narrow fixed-asset "other" source monitor: exact current
+              # accounting-base consolidated review #2427 only.
+              # Current release ancestry and finance writer denylist remain.
+              if [[ "$EXPECTED_BASE" != "480d3ef2b1c370af4dfbef992485a66c6ffd93d7" ]]; then
+                echo "::error::Fixed-asset monitor parent changed; review and pin"
+                exit 1
+              fi
+              ;;
             review/monitor-unified-23-adapters-current-base-20261214)
               # BNPL provider local saved settlement review: exact unified
               # #2425 head only; financial writer protection is unchanged.
