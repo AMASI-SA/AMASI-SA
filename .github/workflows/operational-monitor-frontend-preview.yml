@@ -10,6 +10,7 @@ on:
       - 'backend/operational_monitoring_routes.py'
       - 'backend/operational_monitor_provider_receipt_paging.py'
       - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
+      - 'scripts/testing/monitor_receipt_stage/**'
       - '.github/workflows/operational-monitor-frontend-preview.yml'
   workflow_dispatch:
 
@@ -68,6 +69,49 @@ jobs:
           yarn test --watchAll=false --runInBand --runTestsByPath \
             src/pages/operational/SettlementReceiptPreview.test.jsx \
             src/pages/operational/ApprovedMonitoringCenter.test.jsx
+      - name: Install Chromium for synthetic owner staging acceptance
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/monitor-stage-playwright" --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/monitor-stage-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run real Chromium against only the synthetic loopback owner preview
+        env:
+          MONITOR_RECEIPT_STAGE_OUTPUT: ${{ runner.temp }}/mezan-monitor-owner-stage
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/monitor-stage-playwright/node_modules/playwright
+        run: |
+          set -euo pipefail
+          node scripts/testing/monitor_receipt_stage/build.cjs
+          node scripts/testing/monitor_receipt_stage/browser.cjs
+          node - <<'JS'
+          const fs=require('node:fs'),path=require('node:path');
+          const dir=process.env.MONITOR_RECEIPT_STAGE_OUTPUT;
+          const p=JSON.parse(fs.readFileSync(path.join(dir,'browser-evidence.json'),'utf8'));
+          if(p.schema!=='mezan-monitor-owner-chromium-stage-v1' ||
+             p.synthetic_only!==true || p.production_contacted!==false ||
+             p.financial_posting_performed!==false ||
+             p.source_seal_before!==p.source_seal_after ||
+             p.checks.length!==9 || p.checks.some(x=>x.status!=='PASS') ||
+             p.counters.http_mutations!==0 || p.errors.length!==0)
+             throw Error('Isolated owner-preview stage acceptance incomplete');
+          for(const name of ['monitor-owner-before-click.png',
+            'monitor-owner-desktop-partial.png','monitor-owner-mobile-disabled.png']){
+            if(!fs.statSync(path.join(dir,name)).size)
+              throw Error('Missing synthetic Chromium screenshot '+name);
+          }
+          JS
+      - name: Retain synthetic owner preview screenshots and sanitized proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mezan-monitor-owner-synthetic-stage
+          path: |
+            ${{ runner.temp }}/mezan-monitor-owner-stage/browser-evidence.json
+            ${{ runner.temp }}/mezan-monitor-owner-stage/source-manifest.json
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-before-click.png
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-desktop-partial.png
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-mobile-disabled.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Ensure no source code was mutated by the isolated build
         run: |
           set -euo pipefail
