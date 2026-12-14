@@ -272,3 +272,44 @@ async def test_current_request_projection_is_read_only_and_marks_reserved_state(
     blocked = await client.get(url)
     assert blocked.status_code == 200 and blocked.json()["can_withdraw"] is False
     await assert_pending(db)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("denied", [False, True])
+async def test_native_staff_resolution_records_real_employee_and_current_page_grant(case, denied):
+    db, client, actor, _ = case
+    await db.users.insert_one({"id": "native-operator", "role": "viewer", "created_by": "merchant",
+        "denied_permissions": ["store_delivery.handover"] if denied else []})
+    await db.mezan_mobile_app_access_v1.insert_one({"owner_user_id": "merchant", "user_id": "native-operator",
+        "enabled": True, "permissions": ["app.page.couriers"]})
+    actor["user"] = {**OWNER, "_session_client": MOBILE_APP_CLIENT, "_mobile_actor_id": "native-operator"}
+    result = await client.post(f"/api/store-delivery/assignments/{AID}/reject-cancellation", json=payload(expected_driver_id=DID))
+    assert result.status_code == (403 if denied else 200), result.text
+    audit = await db.store_delivery_events.find_one({"event_type": "store_delivery_customer_cancellation_withdrawn"})
+    if denied:
+        assert audit is None
+        await assert_pending(db)
+    else:
+        assert audit["actor_account_user_id"] == "native-operator"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("native", [False, True])
+async def test_staff_permission_revocation_during_provider_read_prevents_withdrawal(case, monkeypatch, native):
+    db, client, actor, _ = case
+    if native:
+        await db.users.insert_one({"id": "native-operator", "role": "viewer", "created_by": "merchant"})
+        await db.mezan_mobile_app_access_v1.insert_one({"owner_user_id": "merchant", "user_id": "native-operator",
+            "enabled": True, "permissions": ["app.page.couriers"]})
+        actor["user"] = {**OWNER, "_session_client": MOBILE_APP_CLIENT, "_mobile_actor_id": "native-operator"}
+    async def revoke(_db, owner, method, path, **kwargs):
+        if native:
+            await db.mezan_mobile_app_access_v1.update_one({"user_id": "native-operator"}, {"$set": {"enabled": False}})
+        else:
+            await db.users.update_one({"id": "merchant"}, {"$set": {"denied_permissions": ["store_delivery.handover"]}})
+        return {"data": {"id": SID, "reference_id": NUMBER, "status": {"slug": "delivering"}}}
+    monkeypatch.setattr(cancellation, "_call_salla", revoke)
+    result = await client.post(f"/api/store-delivery/assignments/{AID}/reject-cancellation", json=payload(expected_driver_id=DID))
+    assert result.status_code == 403, result.text
+    await assert_pending(db)
+    assert await db.store_delivery_events.count_documents({"event_type": "store_delivery_customer_cancellation_withdrawn"}) == 0

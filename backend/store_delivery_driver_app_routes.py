@@ -943,6 +943,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[ORDERS].update_one(
             {
                 "user_id": merchant_id,
+                "store_delivery_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "$or": [
                     {"order_id": assignment.get("order_id")},
                     {"order_number": assignment.get("order_number")},
@@ -961,6 +962,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[WORKFLOWS].update_one(
             {
                 "user_id": merchant_id,
+                "store_courier_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "order_number": assignment.get("order_number"),
                 "store_delivery_assignment_id": assignment["id"],
             },
@@ -1034,6 +1036,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[ORDERS].update_one(
             {
                 "user_id": merchant_id,
+                "store_delivery_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "$or": [
                     {"order_id": assignment.get("order_id")},
                     {"order_number": assignment.get("order_number")},
@@ -1052,6 +1055,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[WORKFLOWS].update_one(
             {
                 "user_id": merchant_id,
+                "store_courier_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "order_number": assignment.get("order_number"),
                 "store_delivery_assignment_id": assignment["id"],
             },
@@ -1315,6 +1319,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
                 "driver_id": driver["id"],
                 "active": True,
                 "status": assignment.get("status"),
+                "delivery_exception_at": assignment.get("delivery_exception_at"),
+                "cancel_approval_state": {"$in": [None, ""]},
+                "noncash_delivery_attempt": {"$in": [None, {}]},
+                "pending_delivery_completion": {"$in": [None, False, {}]},
             },
             {"$set": patch},
             return_document=True,
@@ -1546,6 +1554,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[ORDERS].update_one(
             {
                 "user_id": merchant_id,
+                "store_delivery_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "$or": [
                     {"order_id": assignment.get("order_id")},
                     {"order_number": assignment.get("order_number")},
@@ -1564,6 +1573,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[WORKFLOWS].update_one(
             {
                 "user_id": merchant_id,
+                "store_courier_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "order_number": assignment.get("order_number"),
                 "store_delivery_assignment_id": assignment["id"],
             },
@@ -1637,6 +1647,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[ORDERS].update_one(
             {
                 "user_id": merchant_id,
+                "store_delivery_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "$or": [
                     {"order_id": assignment.get("order_id")},
                     {"order_number": assignment.get("order_number")},
@@ -1655,6 +1666,7 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         await db[WORKFLOWS].update_one(
             {
                 "user_id": merchant_id,
+                "store_courier_exception_code": {"$ne": DELIVERY_EXCEPTION_CUSTOMER_REQUESTED_CANCEL},
                 "order_number": assignment.get("order_number"),
                 "store_delivery_assignment_id": assignment["id"],
             },
@@ -1904,6 +1916,10 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
                 "driver_id": driver["id"],
                 "active": True,
                 "status": assignment.get("status"),
+                "delivery_exception_at": assignment.get("delivery_exception_at"),
+                "cancel_approval_state": {"$in": [None, ""]},
+                "noncash_delivery_attempt": {"$in": [None, {}]},
+                "pending_delivery_completion": {"$in": [None, False, {}]},
             },
             {"$set": patch},
             return_document=True,
@@ -2201,6 +2217,8 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             )
             if not assignment:
                 raise HTTPException(status_code=409, detail={"code": "driver_delivery_status_conflict"})
+            from store_delivery_cancel_withdrawal import assert_delivery_may_proceed
+            assert_delivery_may_proceed(assignment)
             current = DELIVERY_STATUS_OUT_FOR_DELIVERY
 
         now = _now()

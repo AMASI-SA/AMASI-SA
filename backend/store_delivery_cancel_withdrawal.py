@@ -126,7 +126,7 @@ def _response(event, *, replayed=False):
 
 
 async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_kind, payload,
-                              confirmation_source="explicit_request", delivery_proof_reference=None):
+                              confirmation_source="explicit_request", delivery_proof_reference=None, authorize=None):
     """One audited transaction clears only this request's three active projections.
 
     Authority, request clock and approval state are rechecked after provider GET.
@@ -157,6 +157,8 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
     existing = await replay()
     if existing:
         return existing
+    if authorize is not None:
+        await authorize(None)
     assignment, order, _ = await _context(db, owner, aid, driver_id, at)
     if actor_kind == "driver":
         await _driver_authority(db, owner, aid, driver_id, actor_id, at, delivery_proof_reference)
@@ -175,6 +177,8 @@ async def withdraw_cancellation(db, *, owner, aid, driver_id, actor_id, actor_ki
                 existing = await replay(tx)
                 if existing:
                     return existing
+                if authorize is not None:
+                    await authorize(tx)
                 a, order, workflow = await _context(db, owner, aid, driver_id, at, session=tx)
                 if actor_kind == "driver":
                     await _driver_authority(db, owner, aid, driver_id, actor_id, at, delivery_proof_reference, session=tx)
@@ -247,9 +251,34 @@ async def withdraw_for_delivery(db, *, owner, assignment, driver, actor, proof_r
 
 
 def attach_staff_withdrawal_routes(router, db, current_user, *, require_operator, merchant_user_id):
+    async def current_actor(user, session=None):
+        from mobile_app_permissions import MOBILE_APP_ACCESS, MOBILE_APP_CLIENT, effective_mobile_app_permissions
+        principal = require_operator(user)
+        owner = merchant_user_id(principal)
+        identity = normalize_text(principal.get("_mobile_actor_id") or principal.get("id"))
+        actor = await db.users.find_one({"id": identity}, {"_id": 0}, session=session)
+        if (not actor or actor.get("disabled") is True or actor.get("is_active") is False or actor.get("deleted_at")
+                or "store_delivery.handover" in set(actor.get("denied_permissions") or [])):
+            raise _error("store_delivery_handover_permission_required", "حساب الموظف غير مخول.", 403)
+        if principal.get("_mobile_actor_id"):
+            if principal.get("_session_client") != MOBILE_APP_CLIENT:
+                raise _error("store_delivery_handover_permission_required", "جلسة الموظف غير مخولة.", 403)
+            linked = normalize_text(actor.get("created_by"))
+            if not linked:
+                rows = await db.mezan_employees_v2.find({"account_user_id": identity}, {"user_id": 1}, session=session).limit(2).to_list(2)
+                linked = normalize_text(rows[0].get("user_id")) if len(rows) == 1 else ""
+            access = await db[MOBILE_APP_ACCESS].find_one({"owner_user_id": owner, "user_id": identity}, session=session)
+            if linked != owner or "app.page.couriers" not in effective_mobile_app_permissions(access):
+                raise _error("store_delivery_handover_permission_required", "صلاحية إدارة الموصلين غير متاحة.", 403)
+            return {**actor, "created_by": owner}
+        actor = require_operator(actor)
+        if merchant_user_id(actor) != owner:
+            raise _error("store_delivery_handover_permission_required", "تغير ارتباط الموظف بالمتجر.", 403)
+        return actor
+
     @router.get("/cancellation-request")
     async def pending_request(order_number: str = Query(min_length=1, max_length=80), user=Depends(current_user)):
-        actor = require_operator(user)
+        actor = await current_actor(user)
         owner = merchant_user_id(actor)
         rows = await db[ASSIGNMENTS].find({"user_id": owner, "order_number": normalize_text(order_number),
             "active": True}, {"_id": 0}).limit(2).to_list(2)
@@ -269,10 +298,12 @@ def attach_staff_withdrawal_routes(router, db, current_user, *, require_operator
 
     @router.post("/{assignment_id}/reject-cancellation")
     async def reject_request(assignment_id: str, payload: StaffCancellationWithdrawal, user=Depends(current_user)):
-        actor = require_operator(user)
+        actor = await current_actor(user)
+        async def authorize(session):
+            await current_actor(user, session)
         return await withdraw_cancellation(db, owner=merchant_user_id(actor), aid=normalize_text(assignment_id),
             driver_id=normalize_text(payload.expected_driver_id), actor_id=normalize_text(actor.get("id")),
-            actor_kind="staff", payload=payload)
+            actor_kind="staff", payload=payload, authorize=authorize)
 
 
 def attach_driver_withdrawal_route(router, db, current_user, *, require_driver, driver_for_user, merchant_id):

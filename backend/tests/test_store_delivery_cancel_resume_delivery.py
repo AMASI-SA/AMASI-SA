@@ -220,3 +220,51 @@ async def test_new_cancellation_during_assigned_cash_pickup_is_not_cleared(case,
     row = await db.store_delivery_assignments.find_one({})
     assert row["delivery_exception_code"] == "customer_requested_cancel" and row["status"] == "assigned"
     assert await db.store_delivery_driver_earnings.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_stale_exception_command_cannot_overwrite_a_new_delivery_journal(case, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorCollection
+    db, client, actor, _ = case
+    actor["user"] = deepcopy(DRIVER)
+    original = AsyncIOMotorCollection.find_one_and_update
+    async def journal_before_write(collection, selector, update, *args, **kwargs):
+        if collection.name == "store_delivery_assignments" and "delivery_exception_code" in update.get("$set", {}):
+            await db.store_delivery_assignments.update_one({"id": AID}, {"$set": {
+                "noncash_delivery_attempt": {"state": "dispatching", "token": "synthetic-in-flight"}}})
+        return await original(collection, selector, update, *args, **kwargs)
+    monkeypatch.setattr(AsyncIOMotorCollection, "find_one_and_update", journal_before_write)
+    response = await client.post("/api/store-delivery/app/deliveries/exception", json={
+        "barcode": NUMBER, "exception_code": "customer_requested_cancel", "note": "طلب إلغاء أحدث"})
+    assert response.status_code == 409, response.text
+    row = await db.store_delivery_assignments.find_one({"id": AID})
+    assert row["delivery_exception_at"] == AT
+    assert row["noncash_delivery_attempt"]["token"] == "synthetic-in-flight"
+
+
+@pytest.mark.asyncio
+async def test_late_cancellation_after_pickup_cas_preserves_every_projection(case, monkeypatch):
+    from motor.motor_asyncio import AsyncIOMotorCollection
+    db, client, _, _ = case
+    body, provider = await installed_payload(case, monkeypatch)
+    await db.store_delivery_assignments.update_one({}, {"$set": {"status": "assigned"}})
+    await db.unified_orders.update_one({}, {"$set": {"store_delivery_status": "assigned"}})
+    await db.order_review_workflows.update_one({}, {"$set": {"stage": "store_courier"}})
+    original = AsyncIOMotorCollection.find_one_and_update
+    async def request_after_pickup(collection, selector, update, *args, **kwargs):
+        row = await original(collection, selector, update, *args, **kwargs)
+        if row and collection.name == "store_delivery_assignments" and update.get("$set", {}).get("status") == "out_for_delivery":
+            at = datetime.now(timezone.utc).isoformat()
+            for name, prefix, driver_field in [("store_delivery_assignments", "delivery_exception_", "by_driver_id"),
+                    ("unified_orders", "store_delivery_exception_", "driver_id"), ("order_review_workflows", "store_courier_exception_", "driver_id")]:
+                await db[name].update_one({"order_number": NUMBER}, {"$set": {
+                    prefix+"code": "customer_requested_cancel", prefix+"at": at, prefix+driver_field: DID}})
+        return row
+    monkeypatch.setattr(AsyncIOMotorCollection, "find_one_and_update", request_after_pickup)
+    response = await client.post(URL, json=body)
+    assert response.status_code == 409, response.text
+    for name, field in [("store_delivery_assignments", "delivery_exception_code"),
+            ("unified_orders", "store_delivery_exception_code"), ("order_review_workflows", "store_courier_exception_code")]:
+        assert (await db[name].find_one({"order_number": NUMBER}))[field] == "customer_requested_cancel"
+    assert provider.await_count == 1  # pickup only; never a delivered POST
+    assert await db.store_delivery_collections.count_documents({}) == 0
