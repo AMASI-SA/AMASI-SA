@@ -761,6 +761,74 @@ def test_http_owner_receipt_preview_is_click_only_flagged_and_does_not_post(monk
     run(execute)
 
 
+def test_receipt_preview_rejects_revoked_owner_or_journal_access_mid_read(monkeypatch):
+    from operational_monitoring_routes import attach_monitoring_routes
+    import operational_monitor_provider_receipt_common as receipt_common
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_PAGING_ENABLED", "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED", "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        before = await inventory(db)
+
+        async def logged_in():
+            return {"id": "owner", "role": "owner"}
+
+        scope_calls = [0]
+        async def workspace_scope(database, user, target):
+            assert database is db and target == "workspace"
+            scope_calls[0] += 1
+            actor = dict(user)
+            if scope_calls[0] >= 5:
+                actor["role"] = "employee"
+            return actor, "owner", "mezan2"
+
+        router = APIRouter(prefix="/operational-balances")
+        attach_monitoring_routes(router, db, logged_in, workspace_scope)
+        app = FastAPI()
+        app.include_router(router)
+        url = "/operational-balances/workspace/monitoring/settlements/receipt-preview"
+
+        async with AsyncClient(transport=ASGITransport(app=app),
+                               base_url="http://synthetic") as client:
+            response = await client.get(url)
+            assert response.status_code == 403, response.text
+            assert "HIDDEN" not in response.text
+            assert "receipt_recorded" not in response.text
+            assert scope_calls[0] >= 5
+
+        # Reset owner status; now simulate an independent journal-view permission
+        # loss AFTER native source has been read but before page authorization.
+        stable_router = APIRouter(prefix="/operational-balances")
+        async def stable_scope(database, user, target):
+            return dict(user), "owner", "mezan2"
+        attach_monitoring_routes(stable_router, db, logged_in, stable_scope)
+        app2 = FastAPI()
+        app2.include_router(stable_router)
+        original = receipt_common._authorized
+        auth_checks = [0]
+        async def revoked_journal(database, owner, *, journal=False):
+            auth_checks[0] += 1
+            if auth_checks[0] == 2:
+                raise PermissionError("synthetic_revoked_journal_view")
+            return await original(database, owner, journal=journal)
+        monkeypatch.setattr(receipt_common, "_authorized", revoked_journal)
+        async with AsyncClient(transport=ASGITransport(app=app2),
+                               base_url="http://synthetic") as client:
+            response = await client.get(url)
+            assert response.status_code == 403, response.text
+            assert "HIDDEN" not in response.text
+            assert "receipt_recorded" not in response.text
+            assert auth_checks[0] >= 2
+        assert await inventory(db) == before
+        assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
