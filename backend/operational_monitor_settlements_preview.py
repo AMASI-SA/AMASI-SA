@@ -16,7 +16,8 @@ from operational_monitor_settlement_generation_read import (
     FLAG as GENERATION_FLAG, HEX, read_exact_saved_settlement_generation,
 )
 from operational_monitor_provider_receipt_batch import (
-    FLAG as BATCH_FLAG, RECEIPT_FLAG, _inspect_owner_receipt_readbacks,
+    FLAG as BATCH_FLAG, RECEIPT_FLAG, MAX_RECEIPTS,
+    _inspect_owner_receipt_readbacks,
 )
 from operational_monitor_provider_receipt_findings import _id
 
@@ -35,6 +36,32 @@ def _unavailable(code, *, enabled):
         "source_full_inventory_verified": False,
         "eligible_for_independent_category_publication": False,
     }
+
+
+def _verified_sample(value):
+    """A private native receipt read may not invent total coverage or writes."""
+    if not isinstance(value, dict):
+        return False
+    readings = value.get("_verified_readings")
+    return (
+        value.get("enabled") is True
+        and value.get("status") == "sampled"
+        and value.get("category") == "settlements"
+        and value.get("coverage") == "partial"
+        and value.get("count") is None
+        and value.get("source_reads_performed") is True
+        and value.get("financial_posting_performed") is False
+        and value.get("source_full_inventory_verified") is False
+        and value.get("eligible_for_independent_category_publication") is False
+        and isinstance(value.get("sample_identity_digest"), str)
+        and bool(HEX.fullmatch(value["sample_identity_digest"]))
+        and isinstance(readings, list)
+        and len(readings) <= MAX_RECEIPTS
+        and type(value.get("inspected_receipts")) is int
+        and value["inspected_receipts"] == len(readings)
+        and type(value.get("observed_count")) is int
+        and 0 <= value["observed_count"] <= len(readings)
+    )
 
 
 async def preview_owner_settlement_receipt_findings(
@@ -70,13 +97,11 @@ async def preview_owner_settlement_receipt_findings(
         return _unavailable("settlement_prior_generation_unavailable", enabled=True)
 
     observed = await _inspect_owner_receipt_readbacks(db, **kwargs)
-    if observed.get("status") != "sampled" or not isinstance(
-        observed.get("_verified_readings"), list
-    ):
+    if not _verified_sample(observed):
         return _unavailable("settlement_receipt_sample_unavailable", enabled=True)
 
     second = await _inspect_owner_receipt_readbacks(db, **kwargs)
-    if observed != second:
+    if not _verified_sample(second) or observed != second:
         return _unavailable("settlement_receipt_sample_changed_during_read", enabled=True)
 
     saved_after = await read_exact_saved_settlement_generation(
