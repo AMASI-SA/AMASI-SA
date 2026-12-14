@@ -296,6 +296,36 @@ def test_native_receipt_tracks_one_inflow_through_real_statement_and_posting(mon
     run(execute)
 
 
+@pytest.mark.parametrize("missing", ["deleted", "wrong_owner", "wrong_operation"])
+def test_posted_provider_receipt_without_its_verified_journal_is_review_not_a_second_post(monkeypatch, missing):
+    from accounting_ledger_v2 import GROUPS_COLLECTION, OPERATION_ID
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        posted = await settle(db, receipt)
+        groups = db[GROUPS_COLLECTION]
+        scope = {"user_id": "owner", "operation_id": OPERATION_ID,
+                 "txn_group_id": posted["ledger_txn_group_id"]}
+        assert await groups.count_documents(scope) == 1
+        if missing == "deleted":
+            await groups.delete_one(scope)
+        elif missing == "wrong_owner":
+            await groups.update_one(scope, {"$set": {"user_id": "other-owner"}})
+        else:
+            await groups.update_one(scope, {"$set": {"operation_id": "other-operation"}})
+        result = await read(db, receipt_id=receipt["id"])
+        assert result["status"] == "needs_review", result
+        assert result["reason_code"] == "posted_receipt_journal_evidence_absent", result
+        assert result["receipt_recorded"] is True and result["provider"] == "tamara"
+        assert result["amount"] == receipt["amount"] and result["currency"] == "SAR"
+        assert result["journal_verified"] is None and result["statement_verified"] is None
+        assert result["financial_posting_performed"] is False and result["coverage"] == "partial"
+    run(execute)
+
+
 @pytest.mark.parametrize("case", [
     "reversal", "extra_leg", "missing_leg", "wrong_bank_leg", "wrong_commission", "counterfeit_audit",
     "other_journal", "second_group", "reused_file", "duplicate_receipt", "wrong_link", "missing_file",
