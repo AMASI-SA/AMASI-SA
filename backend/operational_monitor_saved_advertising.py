@@ -97,18 +97,29 @@ def prepared_saved_advertising_gap_cases(result, *, owner_id,
         if not isinstance(evidence, dict):
             raise ValueError("advertising reconciliation evidence unavailable")
         status, basis = evidence.get("status"), evidence.get("comparison_basis")
+        incomplete = bool(
+            coverage["source_row_limit_reached"] or coverage["source_warnings"]
+        )
         if status == "matched" and basis == "account_day_aligned":
-            continue
-        kind = CLASSIFICATION.get((status, basis))
-        if kind is None:
-            raise ValueError("advertising reconciliation classification unverified")
-        public_status, code, label = kind
-        # A source-limit/warning cannot be used to certify a disagreement
-        # even if another cached status said it was aligned.
-        if coverage["source_row_limit_reached"] or coverage["source_warnings"]:
-            public_status = "source_unavailable"
-            code = "advertising_period_evidence_incomplete"
-            label = "تغطية مصدر الإعلانات غير مكتملة أو محدودة؛ يجب مراجعة المصدر قبل اعتبار فرق الصرف مؤكدًا"
+            if not incomplete:
+                continue
+            # A previously computed match is not sufficient when the wider
+            # source inventory is truncated or carries unresolved warnings.
+            public_status, code = (
+                "source_unavailable", "advertising_period_evidence_incomplete"
+            )
+            label = "تغطية مصدر الإعلانات غير مكتملة أو محدودة؛ نتيجة المطابقة تحتاج مراجعة"
+        else:
+            kind = CLASSIFICATION.get((status, basis))
+            if kind is None:
+                raise ValueError("advertising reconciliation classification unverified")
+            public_status, code, label = kind
+            if incomplete:
+                # A source-limit/warning cannot certify a disagreement even
+                # if the cached account/day recon said it was aligned.
+                public_status = "source_unavailable"
+                code = "advertising_period_evidence_incomplete"
+                label = "تغطية مصدر الإعلانات غير مكتملة أو محدودة؛ يجب مراجعة المصدر قبل اعتبار فرق الصرف مؤكدًا"
         findings.append({
             "source_id": "ads-saved-period:" + provider + ":" + expected_from + ":" + expected_to,
             "reference": "إعلانات " + provider + " " + expected_from + " / " + expected_to,
