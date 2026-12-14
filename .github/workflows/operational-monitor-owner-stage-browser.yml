@@ -1,0 +1,97 @@
+name: Operational Monitoring Owner Stage Chromium Acceptance
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/operational-monitor-owner-stage-browser.yml'
+      - 'scripts/testing/monitor_receipt_stage/**'
+      - 'frontend/src/pages/operational/ApprovedMonitoringCenter.jsx'
+      - 'frontend/src/pages/operational/SettlementReceiptPreview.jsx'
+      - 'frontend/src/pages/operational/operationalMonitoringApi.js'
+      - 'backend/operational_monitoring_routes.py'
+      - 'backend/operational_web_page_policy.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-stage-owner-browser:
+    name: Real Chromium with synthetic-only owner stage — no live access
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      NODE_ENV: production
+      CI: 'true'
+      MONITOR_RECEIPT_STAGE_OUTPUT: ${{ runner.temp }}/mezan-monitor-owner-stage
+      PLAYWRIGHT_MODULE: ${{ runner.temp }}/monitor-stage-playwright/node_modules/playwright
+    steps:
+      - name: Checkout exact PR head without credentials
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - name: Verify exact Git SHA and pinned Node/Yarn
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(node -v)" = "v22.23.2"
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          test "$(yarn --version)" = "1.22.22"
+      - name: Install locked source dependencies and isolated Playwright
+        run: |
+          set -euo pipefail
+          yarn --cwd frontend install --frozen-lockfile --production=false --non-interactive --network-timeout 120000
+          npm install --prefix "$RUNNER_TEMP/monitor-stage-playwright" --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/monitor-stage-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Build genuine monitoring React component into runner temp only
+        run: |
+          set -euo pipefail
+          mkdir -p "$MONITOR_RECEIPT_STAGE_OUTPUT"
+          node scripts/testing/monitor_receipt_stage/build.cjs
+          test -s "$MONITOR_RECEIPT_STAGE_OUTPUT/dist/index.html"
+          test -s "$MONITOR_RECEIPT_STAGE_OUTPUT/source-manifest.json"
+      - name: Run synthetic owner-click stage in real sandboxed Chromium
+        run: |
+          set -euo pipefail
+          node scripts/testing/monitor_receipt_stage/browser.cjs
+          node - <<'JS'
+          const fs=require('node:fs'),path=require('node:path');
+          const root=process.env.MONITOR_RECEIPT_STAGE_OUTPUT;
+          const proof=JSON.parse(fs.readFileSync(path.join(root,'browser-evidence.json'),'utf8'));
+          if(proof.schema!=='mezan-monitor-owner-chromium-stage-v1' ||
+             proof.synthetic_only!==true || proof.production_contacted!==false ||
+             proof.financial_posting_performed!==false ||
+             proof.source_full_inventory_verified!==false ||
+             proof.source_seal_before!==proof.source_seal_after ||
+             proof.checks.length!==9 || proof.checks.some(x=>x.status!=='PASS') ||
+             proof.counters.http_mutations!==0 || proof.errors.length){
+               throw Error('Owner-preview Chromium staged read-only acceptance failed');
+          }
+          for(const name of ['monitor-owner-before-click.png',
+            'monitor-owner-desktop-partial.png','monitor-owner-mobile-disabled.png']){
+              if(!fs.statSync(path.join(root,name)).size)throw Error('Missing sanitized stage screenshot');
+          }
+          JS
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain only synthetic screenshots and sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mezan-monitor-owner-synthetic-stage
+          path: |
+            ${{ runner.temp }}/mezan-monitor-owner-stage/browser-evidence.json
+            ${{ runner.temp }}/mezan-monitor-owner-stage/source-manifest.json
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-before-click.png
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-desktop-partial.png
+            ${{ runner.temp }}/mezan-monitor-owner-stage/monitor-owner-mobile-disabled.png
+          if-no-files-found: error
+          retention-days: 7
