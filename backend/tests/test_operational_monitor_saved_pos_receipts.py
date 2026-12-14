@@ -65,7 +65,7 @@ def test_pending_pos_receipt_is_approval_review_not_a_missing_journal():
     assert item["status"] == "awaiting_approval"
     assert item["reason_code"] == "driver_receipt_approval_pending"
     assert item["amount"] == "200.00" and item["currency"] == "SAR"
-    assert "لا" not in "none"  # Guard that test does not invent a financial posting.
+    assert "expected_effect" not in item and "recorded_effect_id" not in item
 
 
 def test_approved_pos_receipt_has_no_committed_effect_proof():
