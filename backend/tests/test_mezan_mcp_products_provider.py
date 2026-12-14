@@ -160,6 +160,25 @@ async def test_option_create_and_delete_readback(h):
     assert (await provider.readback(db, OWNER, plan, result))["verified"]
 
 
+@pytest.mark.asyncio
+async def test_acknowledged_option_delete_checks_current_product_membership(h, monkeypatch):
+    db, fake = h
+    plan = await provider.prepare(db, OWNER, {"kind": "option_delete", "product_id": "100", "option_id": "300"})
+    deleted_option = copy.deepcopy(fake.product["options"][0])
+    result = await provider.execute(db, OWNER, plan)
+
+    async def transport(db_arg, owner_id, method, path, **kwargs):
+        if method == "GET" and path == "/products/options/300":
+            return {"data": deleted_option}
+        return await fake(db_arg, owner_id, method, path, **kwargs)
+
+    monkeypatch.setattr(provider, "call_salla", transport)
+    assert (await provider.readback(db, OWNER, plan, result))["verified"]
+    assert not (await provider.readback(db, OWNER, plan))["verified"]
+    fake.product["options"].append(deleted_option)
+    assert not (await provider.readback(db, OWNER, plan, result))["verified"]
+
+
 def offer():
     return {"name": "هدية مع قطعتين", "start_date": "2026-12-12", "expiry_date": "2026-12-31",
             "buy": {"quantity": 2, "products": [100]},

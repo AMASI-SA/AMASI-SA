@@ -352,12 +352,21 @@ async def readback(db, owner_user, plan, execution_result=None):
     await _scope(db, owner_id, offers=kind.startswith("offer_"), write=False)
     if kind.startswith("option_"):
         parent_id, parent = await _parent(db, owner_id, operation["product_id"])
-        row = await _read(db, owner_id, "/products/options/" + provider_id, missing_ok=True)
         if kind == "option_delete":
-            present = any(isinstance(item, dict) and _id(item.get("id")) == provider_id for item in _bounded(parent.get("options", [])))
-            done = row is None and not present
+            # The standalone Salla detail can still return a removed option.
+            # For an acknowledged delete, the verified parent is authoritative
+            # about membership. For an uncertain write, also require a 404.
+            option_ids = [_id(item.get("id")) if isinstance(item, dict) else None
+                          for item in _bounded(parent.get("options"))]
+            if None in option_ids:
+                fail("provider_response_invalid", 502)
+            acknowledged = (execution_result or {}).get("mutation_acknowledged") is True
+            done = provider_id not in option_ids and (
+                acknowledged or await _read(db, owner_id, "/products/options/" + provider_id, missing_ok=True) is None
+            )
             return {"verified": done, "mismatches": [] if done else ["option_still_present"],
                     "provider_id": provider_id, "resource": {"id": provider_id, "deleted": done}}
+        row = await _read(db, owner_id, "/products/options/" + provider_id, missing_ok=True)
         if row is None or _id(row.get("id")) != provider_id:
             return {"verified": False, "mismatches": ["option_missing"], "provider_id": provider_id}
         _option_member(parent, provider_id)

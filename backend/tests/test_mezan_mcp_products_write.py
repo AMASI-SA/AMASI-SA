@@ -334,6 +334,21 @@ async def test_native_media_addition_and_metadata_are_read_back(h):
     await execute(db, proposal)
     assert len(provider.writes) == writes
 
+    cleanup = await bridge.preview(db, OWNER, {"action": "media", "product_id": "123", "idempotency_key": "media-1-cleanup",
+        "media": [{"id": "10", "url": "https://cdn.example/old.jpg", "alt": "Old photo", "is_main": True}]})
+    assert (await execute(db, cleanup))["verified"]
+    assert [row["id"] for row in provider.products["123"]["images"]] == [10]
+    assert [(method, path) for method, path, _ in provider.writes if method == "DELETE"] == [
+        ("DELETE", "/products/images/900")]
+
+
+def test_media_treats_null_salla_alt_as_empty_but_still_requires_nonempty_alt():
+    raw = {"images": [{"id": 10, "alt": None, "main": True, "sort": 1}]}
+    native = {"published_images": [{"id": "10"}]}
+    image = {"id": "10", "alt": "", "is_main": True}
+    assert not bridge._media_errors([image], raw, native)
+    assert bridge._media_errors([{**image, "alt": "عنوان الصورة"}], raw, native) == ["images.metadata"]
+
 
 @pytest.mark.asyncio
 async def test_public_proposal_omits_tenant_identity_and_internal_snapshots(h):
