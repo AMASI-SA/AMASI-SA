@@ -41,6 +41,15 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-25-partial-adapters-current-base-20261214)
+              # One-invoice read-only committed GL/VAT source proof;
+              # exact current-accounting-base unified review #2429 only.
+              # Financial-writer denylist and production ancestry remain.
+              if [[ "$EXPECTED_BASE" != "412d70001c91b996148f8bc320cb90c196c47480" ]]; then
+                echo "::error::Native VAT/GL proof parent changed; review exact SHA"
+                exit 1
+              fi
+              ;;
             review/monitor-unified-24-adapters-current-base-20261214)
               # Narrow fixed-asset "other" source monitor: exact current
               # accounting-base consolidated review #2427 only.
