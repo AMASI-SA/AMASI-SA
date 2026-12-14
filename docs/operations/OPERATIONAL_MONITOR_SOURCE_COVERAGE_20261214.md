@@ -9,8 +9,8 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **15 declared partial saved-source adapters** in the optional worker.
-- **10 still without that worker adapter**: `inventory`, `pos_receipts`,
+- **16 declared partial saved-source adapters** in the optional worker.
+- **9 still without that worker adapter**: `inventory`,
   `providers`, `commissions`, `expenses`,
   `payroll`, `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
@@ -38,7 +38,7 @@ which this monitor does not perform.
 `backend/operational_monitor_source_coverage.py` compares category
 declarations, saved worker adapters, and monitor-only candidate allowlist,
 but never reads the DB. Its counts are **code coverage only** and all
-`certified_missing_count` values remain null. The 10 still-unconnected
+`certified_missing_count` values remain null. The 9 still-unconnected
 sections must never display zero as a certified financial conclusion.
 
 Tests are synthetic and cover owner isolation, bound read-only projection,
@@ -79,9 +79,9 @@ inventory is not certified complete. No original campaign data, account
 identifiers, tokens, advertising metrics or bank information are
 published by this monitor.
 
-With `advertising` and `gateway_fees` included, the **remaining 10 categories without
+With `advertising`, `gateway_fees`, and `pos_receipts` included, the **remaining 9 categories without
 a declared saved-source worker adapter** are: `inventory`,
-`pos_receipts`, `providers`, `commissions`,
+`providers`, `commissions`,
 `expenses`, `payroll`, `custody`, `taxes`, `fx`, `other`.
 
 The adapter exists **only in a stacked draft review**. No stage/production
@@ -113,7 +113,43 @@ a second charge or distinct monetary obligation. Results stay
 `coverage=partial` with `count=null`. Complete fee accounting
 requires an independent original fee-line-to-committed-GL check.
 
-Current code declaration inventory: **25 sections / 15 optional partial
-source adapters / 10 without source adapters**. This code is still
+Current code declaration inventory: **25 sections / 16 optional partial
+source adapters / 9 without source adapters**. This code is still
 review-only and default OFF. No stage or production owner-worker activation
 has been executed.
+
+## Driver-card-terminal POS receipts — 16th partial adapter
+
+The added `pos_receipts` adapter reads **only** the existing
+`store_delivery_payment_reviews` rows whose verified, saved payment method
+is `card_terminal` and status is `pending` or `approved`, joined to
+owner-scoped `store_delivery_receipts` metadata by assignment and receipt
+token. It reuses the already-tested saved `driver_receipts` validation and
+redaction, but excludes bank transfers from this specialized view.
+
+- Pending with a correctly bound receipt → `awaiting_approval`.
+- Pending with missing, conflicting or invalid receipt proof →
+  `needs_review`.
+- Approved but without an independently verified committed journal or
+  actual bank/POS settlement effect → `source_unavailable`, **not**
+  `not_posted`.
+
+This is the **same original review record** that can also appear in the
+driver-receipts category, with the same source ID. The two visual
+categories are **not two receivables or two accounting payments** and
+must not be summed as distinct monetary obligations. The review amount,
+where shown, is only saved review evidence, not bank settlement proof.
+The underlying receipt binary, token, customer details and bank account
+never enter the public monitor projection.
+
+The source scope does **not** include other banks' standalone POS
+terminals, other shipping companies, or unimported payment transactions.
+Those need their own audited original-source and posted-effect matching.
+All counts remain `partial` and the certified count remains `null`
+even if the observed saved slice is empty. The code remains default OFF,
+without activation, approval, retry, re-posting or a new accounting writer.
+
+**Current child code inventory:** 25 UI categories, 16 declared optional
+partial saved-source adapters, 9 without saved-source adapters:
+`inventory`, `providers`, `commissions`, `expenses`, `payroll`,
+`custody`, `taxes`, `fx`, and `other`.

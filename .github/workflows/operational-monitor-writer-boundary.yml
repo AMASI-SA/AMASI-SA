@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-gateway-fees-saved-20261214)
+              # POS receipt child: exact reviewed PR #2411 parent only.
+              # This does not relax any protected financial file.
+              if [[ "$EXPECTED_BASE" != "d16223bce81c83c4fe7389db9b1c1586fc5e5035" ]]; then
+                echo "::error::POS receipt review parent changed; review and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-ad-spend-cached-20261214)
               # Gateway-fee child: exact reviewed PR #2410 parent only.
               # Do not relax finance writer paths or current release ancestry.

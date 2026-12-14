@@ -8,7 +8,7 @@ from operational_monitor_source_coverage import coverage_contract
 
 
 UNCONNECTED = frozenset({
-    "inventory", "pos_receipts", "providers",
+    "inventory", "providers",
     "commissions", "expenses", "payroll",
     "custody", "taxes", "fx", "other",
 })
@@ -17,7 +17,7 @@ UNCONNECTED = frozenset({
 def test_declared_monitor_taxonomy_has_exact_25_categories_without_duplicates():
     assert len(CATEGORIES) == 25
     assert len(set(CATEGORIES)) == 25
-    assert len(SAVED_CATEGORIES) == 15
+    assert len(SAVED_CATEGORIES) == 16
     assert frozenset(SAVED_CATEGORIES) == ALLOWED_CANDIDATES
     assert frozenset(CATEGORIES) - frozenset(SAVED_CATEGORIES) == UNCONNECTED
 
@@ -25,8 +25,8 @@ def test_declared_monitor_taxonomy_has_exact_25_categories_without_duplicates():
 def test_read_only_contract_never_claims_complete_or_missing_zero():
     report = coverage_contract()
     assert report["category_count"] == 25
-    assert report["saved_adapter_declared_count"] == 15
-    assert report["no_saved_adapter_count"] == 10
+    assert report["saved_adapter_declared_count"] == 16
+    assert report["no_saved_adapter_count"] == 9
     assert report["certified_missing_count"] is None
     assert report["source_reads_performed"] is False
     assert report["financial_posting_performed"] is False
@@ -43,7 +43,7 @@ def test_read_only_contract_never_claims_complete_or_missing_zero():
         assert row["saved_adapter_declared"] is (row["category"] not in UNCONNECTED)
 
 
-def test_all_10_missing_categories_stay_explicitly_unconnected():
+def test_all_9_missing_categories_stay_explicitly_unconnected():
     rows = {row["category"]: row for row in coverage_contract()["categories"]}
     for category in UNCONNECTED:
         assert rows[category]["saved_adapter_declared"] is False
