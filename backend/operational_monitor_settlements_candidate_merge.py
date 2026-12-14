@@ -82,22 +82,28 @@ def merge_receipt_sample_candidate(
             or sample["eligible_for_independent_category_publication"] is not False):
         raise ValueError("settlement sample not safe for combined preview")
 
-    old, order = {}, []
-    receipt_sources = {}
+    old, old_receipts, existing_source_ids, identities = [], {}, set(), set()
     for raw in prior_rows:
         row = _public(raw, owner_id)
-        # No two previous exceptions may claim the same source identity, even
-        # if their reason/status differs. Resolving either would be unsafe.
-        key = row["source_id"]
-        if key in old:
-            raise ValueError("settlement prior duplicate source identity")
-        old[key] = row
-        order.append(key)
+        # A single order can have multiple unrelated missing financial effects.
+        # Keep their distinct source/effect/reason identities, just as the
+        # existing immutable monitor publisher does.
+        key = tuple(row.get(field) for field in (
+            "source_id", "case_id", "refund_reference", "expected_effect",
+            "reason_code", "status",
+        ))
+        if key in identities:
+            raise ValueError("settlement prior duplicated finding")
+        identities.add(key)
+        old.append(row)
+        source = row["source_id"]
+        existing_source_ids.add(source)
         if row.get("source_type") == RECEIPT_TYPE:
-            receipt_sources[row["reference"]] = key
+            if source in old_receipts:
+                raise ValueError("settlement prior duplicate voucher source")
+            old_receipts[source] = len(old) - 1
 
-    replacements, cleared = {}, []
-    seen = set()
+    replacements, new_findings, cleared, seen = {}, [], [], set()
     for current in readings:
         ident, readback = current["receipt_id"], current["readback"]
         if ident in seen:
@@ -110,10 +116,12 @@ def merge_receipt_sample_candidate(
             owner_id=owner_id, receipt_id=ident,
             readback={"enabled": True, "status": "needs_review"},
         )["findings"][0]["source_id"]
-        original = old.get(source)
-        if original is not None and (original.get("source_type") != RECEIPT_TYPE
-                                     or original["reference"] != ident):
+        prior_index = old_receipts.get(source)
+        if source in existing_source_ids and prior_index is None:
             raise ValueError("settlement sample collides with another source")
+        original = old[prior_index] if prior_index is not None else None
+        if original is not None and original["reference"] != ident:
+            raise ValueError("settlement sample previous source identity changed")
         if not projected["findings"]:
             if original is None:
                 continue
@@ -123,7 +131,7 @@ def merge_receipt_sample_candidate(
                         and readback.get("journal_verified") is True
                         and readback.get("financial_posting_performed") is False)
             if verified:
-                replacements[source] = None
+                replacements[prior_index] = None
                 cleared.append({
                     "source_id": source, "reference": ident,
                     "prior_status": original["status"],
@@ -135,22 +143,15 @@ def merge_receipt_sample_candidate(
         finding = projected["findings"][0]
         if finding["source_id"] != source:
             raise ValueError("settlement sample receipt source changed")
-        replacements[source] = finding
+        if prior_index is not None:
+            replacements[prior_index] = finding
+        else:
+            new_findings.append(finding)
 
-    merged = [replacements.get(key, old[key])
-              for key in order if replacements.get(key, old[key]) is not None]
-    for current in readings:
-        key = project_one_provider_receipt(
-            owner_id=owner_id, receipt_id=current["receipt_id"],
-            readback={"enabled": True, "status": "needs_review"},
-        )["findings"][0]["source_id"]
-        if key not in old and key in replacements and replacements[key] is not None:
-            merged.append(replacements[key])
-
+    merged = [replacements.get(i, row) for i, row in enumerate(old)
+              if replacements.get(i, row) is not None] + new_findings
     if len(merged) > MAX_FINDINGS:
         raise ValueError("settlement candidate output exceeds projection bounds")
-    if len({row["source_id"] for row in merged}) != len(merged):
-        raise ValueError("settlement candidate conflicting sources")
     return {
         "category": "settlements", "coverage": "partial", "count": None,
         "observed_count": len(merged), "findings": merged,
