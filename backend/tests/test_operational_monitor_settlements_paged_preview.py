@@ -43,12 +43,12 @@ DIGEST = _digest(OWNER, [row["receipt_id"] for row in READINGS])
 def page(offset):
     selected = deepcopy(READINGS[offset:offset + PAGE_SIZE])
     sample_row = project_receipt_sample(owner_id=OWNER, readings=selected)
-    next_offset = offset + len(selected) if offset + len(READINGS) < offset + PAGE_SIZE else None
-    return dict(**sample_row, status="page_inspected",
-                source_reads_performed=True, manifest_digest=DIGEST,
-                page_offset=offset, next_offset=next_offset,
-                has_more=next_offset is not None,
-                _verified_readings=selected)
+    next_offset = offset + len(selected) if offset + len(selected) < len(READINGS) else None
+    return {**sample_row, "status": "page_inspected",
+            "source_reads_performed": True, "manifest_digest": DIGEST,
+            "page_offset": offset, "next_offset": next_offset,
+            "has_more": next_offset is not None,
+            "_verified_readings": selected}
 
 
 def saved():
