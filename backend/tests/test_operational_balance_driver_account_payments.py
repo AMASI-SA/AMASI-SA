@@ -87,16 +87,24 @@ def test_all_drivers_accrue_their_own_fees_and_cash_once_in_the_header_and_perio
         data["store_delivery_assignments"][-1]["delivery_fee_snapshot"] = 10 + index
         data["store_delivery_driver_earnings"][-1]["amount"] = str(10 + index)
         prior["movements"].append(payment(id="payment-" + str(index), party_id=driver,
-                                            amount=str(3 + index)))
+                                            amount=str(3 + 2 * index)))
     before = deepcopy(prior)
     result = calculated(data, prior)
     assert fee_total(result) == 75  # 10 + 11 + 12 + 13 + 14 + 15.
     assert not review(result)
     computed = report(result)
+    from operational_driver_account_read import project_accounts
+    result["revision"] = 1
+    result["engine"]["as_of"] = NOW
+    common = project_accounts(result)["drivers"]
     for index in range(6):
         identity = "synthetic-driver-" + str(index)
         party = next(p for p in computed["parties"] if p["party_type"] == "store_driver" and p["party_id"] == identity)
-        assert Decimal(party["outstanding_receivable"]) - Decimal(party["outstanding_payable"]) == 193
+        assert Decimal(party["outstanding_receivable"]) - Decimal(party["outstanding_payable"]) == 193 + index
+        assert common[identity]["delivery_earnings_total"] == 10 + index
+        assert common[identity]["delivery_earnings_paid"] == 3 + 2 * index
+        assert common[identity]["cod_cash_custody"] == 200
+        assert common[identity]["net_due_from_driver"] == 193 + index
         resource = {"kind": "store_driver", "id": identity, "name": identity, "currency": "SAR",
                     "access": {"movements": "all", "balance": True, "report": True, "print": True},
                     "balance": _balance(party, "store_driver")}
@@ -105,7 +113,7 @@ def test_all_drivers_accrue_their_own_fees_and_cash_once_in_the_header_and_perio
         body = statement(resource, rows, date_from="2026-10-05", date_to="2026-10-07",
                          actor={"id": "owner"}, generated_at=NOW, purpose="view", started_at=START)
         assert len(body["items"]) == 3  # Fee, cash responsibility, and the separate payment.
-        assert body["closing_balance"] == body["items"][-1]["balance_after"] == "-193.00"
+        assert body["closing_balance"] == body["items"][-1]["balance_after"] == format(Decimal(-193 - index), ".2f")
         fees = [r for r in body["items"] if r.get("side") == "for_party"]
         assert len(fees) == 1 and fees[0]["business_date"] == "2026-10-06"
     assert result["movements"] == before["movements"] and result["openings"] == before["openings"]
