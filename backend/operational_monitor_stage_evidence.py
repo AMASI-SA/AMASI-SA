@@ -30,6 +30,38 @@ MAX_PAGES = 21
 MAX_RECEIPTS = 512
 PAGE_SIZE = 25
 
+# Closed schemas: the stage handoff is metadata-only, not a channel for raw
+# bank messages, customer details, credentials, source rows or screenshots.
+# Reject even harmless-looking unexpected fields instead of silently ignoring
+# potentially sensitive payloads.
+TOP_LEVEL_FIELDS = frozenset({
+    "schema", "candidate_sha", "environment", "synthetic_only",
+    "production_contacted", "financial_posting_performed",
+    "independent_readonly_capture_attested", "sanitized_output_attested",
+    "owner_session", "access_tests", "interaction",
+    "immutable_before", "immutable_after", "pages",
+})
+OWNER_FIELDS = frozenset({"stage_owner_authenticated", "journal_view_permission"})
+ACCESS_FIELDS = frozenset({
+    "staff_status", "foreign_owner_status", "revoked_status",
+    "non_get_status", "denials_contain_source_data",
+})
+INTERACTION_FIELDS = frozenset({
+    "preview_gets_before_click", "mutating_http_requests",
+    "explicit_owner_click", "previous_alerts_preserved",
+    "switches_off_before", "switches_off_after", "source_logs_redacted",
+    "manifest_change_rejected", "overlarge_manifest_rejected",
+})
+PAGE_FIELDS = frozenset({
+    "coverage", "count", "page_offset", "manifest_digest",
+    "inspected_receipts", "next_offset", "financial_posting_performed",
+    "source_full_inventory_verified", "source_reads_performed",
+})
+
+
+def _closed_schema(payload, allowed):
+    return type(payload) is dict and set(payload) == allowed
+
 
 def _exact_bool(value, expected):
     return type(value) is bool and value is expected
@@ -55,6 +87,8 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
         return ["invalid_expected_sha"]
     if type(evidence) is not dict:
         return ["invalid_schema"]
+    if not _closed_schema(evidence, TOP_LEVEL_FIELDS):
+        errors.add("unrecognized_or_missing_evidence_fields")
 
     if evidence.get("schema") != SCHEMA:
         errors.add("invalid_schema")
@@ -73,6 +107,8 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
             errors.add("invalid_" + key)
 
     owner = evidence.get("owner_session")
+    if not _closed_schema(owner, OWNER_FIELDS):
+        errors.add("invalid_owner_field_schema")
     if type(owner) is not dict or any(
         not _exact_bool(owner.get(key), True)
         for key in ("stage_owner_authenticated", "journal_view_permission")
@@ -83,6 +119,8 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
     if type(access) is not dict:
         errors.add("missing_access_tests")
     else:
+        if not _closed_schema(access, ACCESS_FIELDS):
+            errors.add("invalid_access_field_schema")
         for key in ("staff_status", "foreign_owner_status", "revoked_status"):
             if access.get(key) != 403 or type(access.get(key)) is not int:
                 errors.add("access_denial_unverified")
@@ -95,6 +133,8 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
     if type(interaction) is not dict:
         errors.add("missing_interaction")
     else:
+        if not _closed_schema(interaction, INTERACTION_FIELDS):
+            errors.add("invalid_interaction_field_schema")
         for key in ("preview_gets_before_click", "mutating_http_requests"):
             if type(interaction.get(key)) is not int or interaction[key] != 0:
                 errors.add("unexpected_request_activity")
@@ -137,6 +177,8 @@ def evaluate_sanitized_evidence(evidence, *, expected_sha):
             if type(page) is not dict:
                 errors.add("invalid_page")
                 continue
+            if not _closed_schema(page, PAGE_FIELDS):
+                errors.add("invalid_page_field_schema")
             required = (
                 page.get("coverage") == "partial"
                 and "count" in page and page["count"] is None
