@@ -18,6 +18,7 @@ Mezan product projection without replacing its costs or inventory records.
 | `mezan_product_offers` | Existing special offers or one offer's configuration |
 | `mezan_product_preview` | Strictly typed immutable proposal plus native draft; no Salla mutation |
 | `mezan_product_option_values_preview` | Simple option-value replacement preview: product ID, option ID and ordered value-name list; no Salla mutation |
+| `mezan_product_option_manage_preview` | Create, edit or delete a choice option on an existing product through a safe flat preview, followed by optional separate execute |
 | `mezan_product_execute` | Execute the exact requested/approved proposal once and verify its result |
 | `mezan_product_proposal` | Read the proposal, its effects, native blockers and current outcome |
 | `mezan_product_reconcile` | Read provider evidence and repair only a missing local projection; never resend the provider mutation |
@@ -32,6 +33,54 @@ Existing options use dedicated typed create/update/delete operations. Existing
 variants use their dedicated update endpoint for SKU, barcode, price, sale
 price, weight, MPN and GTIN. Option updates that replace values disclose that
 effect in the proposal; images must belong to the selected product.
+
+### Add, edit and delete option choices on an existing product
+
+The recommended public tool is `mezan_product_option_manage_preview` for new or
+existing Salla/Mezan product IDs. Always read the current product with
+`mezan_get_product(source="salla")`; use the precise live `option_id` for
+updates/deletions. Do not use existing option names as identifiers.
+
+**Add an option** (e.g. gift packaging):
+```json
+{"mode":"create","product_id":"458846001","option_name":"تغليف هدية",
+ "required":false,"value_names":["بدون تغليف","بكج هدية"],
+ "idempotency_key":"amasi_option_add_unique_v1"}
+```
+
+**Edit an option** (rename only, preserving values):
+```json
+{"mode":"update","product_id":"458846001","option_id":"2089044645",
+ "option_name":"مقاس الطفل","idempotency_key":"amasi_option_rename_unique_v1"}
+```
+
+**Edit values** (full replacement; *not* an append):
+```json
+{"mode":"update","product_id":"458846001","option_id":"2089044645",
+ "value_names":["6-9 أشهر","9-12 شهرًا","سنة","سنتان","12 سنة"],
+ "idempotency_key":"amasi_option_sizes_unique_v1"}
+```
+
+**Delete an option** (may delete associated physical-product variants):
+```json
+{"mode":"delete","product_id":"458846001","option_id":"2089044645",
+ "idempotency_key":"amasi_option_delete_unique_v1"}
+```
+
+On service/customizable products, pass optional `value_prices` as a
+same-length numeric array alongside `value_names` to add a charge for each
+choice. On physical products, Salla regenerates variants for new option
+values and requires pricing through the *variant* path instead; the Mezan
+native preflight blocks direct paid physical options. Always review existing
+values/prices and the proposal's `effects` before a replacement or delete.
+An omitted value list does not remove existing values; a specified list
+replaces them and may change option-value IDs. All operations go through
+Mezan's existing owner-scoped proposal fingerprint, provider preflight and
+separate `mezan_product_execute` (never assume preview is publication).
+The flat interface supports choice labels/required status and optional
+service choice prices, **not** free-text entry fields or arbitrary option
+config. The advanced native provider operation remains available for
+supported conditional/image/color option settings.
 
 ### Editing an existing option's value names from ChatGPT
 
