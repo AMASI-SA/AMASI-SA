@@ -91,8 +91,8 @@ def test_missing_or_changed_page_cannot_be_misreported_as_complete(fault):
 
 
 def test_22_page_manifest_is_rejected_without_dropping_tail():
-    # 512 receipts require at most 21 internal pages.
-    readings = [reading(i) for i in range(513)]
+    # The 512-record cap permits at most 21 pages of 25 receipts.
+    readings = [reading(i) for i in range(526)]
     pages = [page(readings, offset) for offset in range(0, len(readings), PAGE_SIZE)]
     with pytest.raises(ValueError, match="bounds invalid"):
         assemble_verified_receipt_pages(pages, owner_id=OWNER)
