@@ -9,11 +9,78 @@ import json
 
 import pytest
 
-from test_operational_monitor_owner_effect_stage_evidence import fixture, HEAD, BASE
 from operational_monitor_owner_three_effect_stage_evidence import (
     SCHEMA, ONE_NEW_COLLECTION, PROTECTED, _supplier_proof,
     evaluate_owner_three_effect_stage_evidence, main, MAX_BYTES,
 )
+
+
+HEAD = "a" * 40
+BASE = "b" * 40
+
+
+def fixture():
+    state = {
+        name: {"sha256": sha256(name.encode()).hexdigest(), "row_count": 3}
+        for name in PROTECTED
+    }
+    return {
+        "schema": SCHEMA,
+        "candidate_sha": HEAD,
+        "accounting_base_sha": BASE,
+        "environment": "isolated_stage",
+        # This is a synthetic test illustration. These self-declared values
+        # are NOT genuine owner/stage attestations.
+        "synthetic_only": False,
+        "production_contacted": False,
+        "readonly_capture_attested": True,
+        "sanitization_attested": True,
+        "owner": {
+            "server_bound_owner_authenticated": True,
+            "foreign_owner_binding_denied": True,
+            "revoked_owner_denied": True,
+            "journal_view_permission_checked": True,
+            "no_new_http_route_exposed": True,
+            "denials_disclosed_original_data": False,
+        },
+        "flags": {
+            "production_monitor_flags_off": True,
+            "stage_flags_off_before": True,
+            "stage_flags_off_after": True,
+            "worker_not_started": True,
+            "finance_writer_unchanged": True,
+            "posting_or_replay_requested": False,
+        },
+        "probes": {
+            "native_input_vat": {
+                "enabled": True, "scope": "one_native_supplier_input_vat",
+                "status": "verified", "coverage": "partial", "count": None,
+                "source_reads_performed": True,
+                "original_source_full_inventory_verified": False,
+                "committed_gl_full_inventory_verified": False,
+                "one_journal_verified": True,
+                "financial_posting_performed": False, "writes_performed": False,
+            },
+            "legacy_general_expense": {
+                "enabled": True, "scope": "one_legacy_general_expense_group",
+                "status": "verified_partial", "coverage": "partial", "count": None,
+                "source_reads_performed": True,
+                "original_source_full_inventory_verified": False,
+                "committed_gl_full_inventory_verified": False,
+                "sealed_journal_verified": False,
+                "one_legacy_group_shape_matched": True,
+                "one_bank_cash_mirror_checked": True,
+                "one_bank_cash_mirror_matched": True,
+                "bank_statement_or_balance_verified": False,
+                "financial_posting_performed": False, "writes_performed": False,
+                "bank_paid_expense": True,
+            },
+        },
+        "immutable_before": deepcopy(state),
+        "immutable_after": deepcopy(state),
+    }
+
+
 
 
 def sample():
