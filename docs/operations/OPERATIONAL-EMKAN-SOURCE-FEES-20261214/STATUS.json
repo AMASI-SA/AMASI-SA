@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "SHARED_EXACT_M_FF_FULL_NORMAL_ADAPTER_RUNNING",
+  "state": "OWN_NORMAL_ADAPTER_PASSED_OWN_PREPARE_PREPUBLISH_PASSED_SINGLE_NATIVE_PUBLISH_STARTED",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -171,9 +171,9 @@
   ],
   "production_changed": false,
   "financial_write": false,
-  "lease_created": false,
-  "next": "Observe only existing owned adapter context/start/PIDs/original logs/exit receipt; never start a second builder while original state is uncertain. Exact full package proof must match CI e7577810d9f1c147e3aa53fbe10d55166754004dba28af73f20d3e48b4bd3f00. After actual adapter exit0, fresh inactive guard/own prepare, fresh prepublish immediately before single native final publish, newer explicit green and one original full3verify. No financial write yet.",
-  "updated_utc": "2026-12-14T00:10:17.645802+00:00",
+  "lease_created": true,
+  "next": "Observe this existing native publication only; never click publish again while uncertain. Require newer explicit native Deployment Succeeded/finished green. Then launch exactly one durable original full production_release_guard.py verify --url https://mezansalla.com, preserving PID/start/stdout/stderr/exit receipt and report hash. Never run another verifier/status while original holds the operation lock; inspect its files/process only. No actual financial write until native success AND full original3verify exit0/exact A/M/R with fresh inactive guard. Preserve owned lease; do not touch foreign leases or replay completed recovery.",
+  "updated_utc": "2026-12-14T00:12:49.070665+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
@@ -571,9 +571,42 @@
     "normal_frontend_yarn_build": true,
     "exit_receipt_last_observed": false,
     "last_log_bytes": 1047,
-    "initial_command_diagnosis": "Initial native Python command had a newline-literal quoting syntax error before any statement could run, so no source change, directory, process or lease was created by that attempt. Replaced command string newline literals with chr(10); corrected full command passed inactive guard, ff-only source and byte/manifest checks, then launched only the one recorded durable adapter. No guard/source expectation changed."
+    "initial_command_diagnosis": "Initial native Python command had a newline-literal quoting syntax error before any statement could run, so no source change, directory, process or lease was created by that attempt. Replaced command string newline literals with chr(10); corrected full command passed inactive guard, ff-only source and byte/manifest checks, then launched only the one recorded durable adapter. No guard/source expectation changed.",
+    "adapter_exit": 0,
+    "package_exit": 0,
+    "exit": 0,
+    "elapsed_seconds": 74.4,
+    "finished_at": "2026-12-14T00:10:11.868718+00:00",
+    "package_proof_sha256": "e7577810d9f1c147e3aa53fbe10d55166754004dba28af73f20d3e48b4bd3f00",
+    "package_matches_exact_CI": true,
+    "log_sha256": "3e8d1ecb1d2bd5d8607306dbc94eba291266c3dd4acf0d31119e84c9b79d97c2",
+    "log_bytes": 208322,
+    "stderr_bytes": 10274,
+    "stderr_sha256": "1da7d1e8381daba681d654a750000a885c7a8510e64d8ea5b6945182e3c91698",
+    "stderr_review": "Existing dependency/Vite dynamic import/chunk size warnings and expected temporary identity absence during materialization; final original adapter and complete isolated package proof both exit0 and byte-match reviewed CI. No expectations changed."
   },
   "shared_source_changed": true,
   "production_git_merged": true,
-  "production_runtime_changed_by_this_release": false
+  "production_runtime_changed_by_this_release": false,
+  "own_release": {
+    "actor": "chatgpt-operational-emkan-2404-root",
+    "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
+    "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
+    "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
+    "protocol_version": 5,
+    "prepared_at": "2026-12-14T00:11:04.435983+00:00",
+    "prepare_original_sha256": "6605babc7df1dbb131a4314eda6ed892d6f51d9ddecb7d8592634e81c17d21db",
+    "prepare_original_path": ".git/emkan-fees-2404/prepare.json",
+    "prepublish_exit": 0,
+    "prepublish_ready_to_publish": true,
+    "prepublish_original_sha256": "31d77c390f4b8847a31063c090aa29a9dfcd9fd9d07fa9c176cd5da45ee8a410",
+    "prepublish_original_path": ".git/emkan-fees-2404/prepublish.json",
+    "single_final_native_publish_click": true,
+    "native_status": "Deployment Started Dec14,03:11AM; expanded details Workspace ready / Packaging latest code snapshot, pending success",
+    "prior_publish": "100th / Deployment finished Dec14,02:29AM",
+    "newer_explicit_success_observed": false,
+    "full_original_verifier_started": false,
+    "actual_cloud_outer_argv_or_snapshot_order_not_inferred": true
+  },
+  "production_runtime_state": "Publishing; exact new identity and complete acceptance not yet verified"
 }
