@@ -612,12 +612,16 @@ def test_multi_page_candidate_does_not_clear_old_receipt_or_shipping_exception(m
     from operational_monitor_provider_receipt_findings import project_one_provider_receipt
     from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
     from operational_monitor_settlements_candidate_merge import compose_saved_settlements_with_receipt_pages
+    from operational_monitor_settlements_paged_preview import (
+        FLAG as PAGED_PREVIEW_FLAG, preview_owner_paged_settlement_findings,
+    )
     from operational_monitor_snapshot_publisher import publish_verified_projection
 
     isolated()
     monkeypatch.setenv(FLAG, "1")
     monkeypatch.setenv(PAGING_FLAG, "1")
     monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+    monkeypatch.setenv(PAGED_PREVIEW_FLAG, "1")
 
     async def execute(db):
         receipt = await voucher(db)
@@ -667,6 +671,18 @@ def test_multi_page_candidate_does_not_clear_old_receipt_or_shipping_exception(m
         assert preview["eligible_for_independent_category_publication"] is False
         assert preview["financial_posting_performed"] is False
         assert "_verified_readings" not in preview
+        # Exercise the full unmounted read-only orchestrator, which performs
+        # fresh saved-generation and provider source reads on both sides.
+        protected = await preview_owner_paged_settlement_findings(
+            db, **auth, expected_generation=published["generation"])
+        assert protected["status"] == "preview_only", protected
+        assert protected["coverage"] == "partial" and protected["count"] is None
+        assert protected["observed_count"] == 27 and protected["resolved_count"] == 0
+        assert protected["inspected_receipts"] == 26
+        assert protected["eligible_for_independent_category_publication"] is False
+        assert protected["financial_posting_performed"] is False
+        assert "_verified_readings" not in protected
+        assert before == await inventory(db)
     run(execute)
 
 
