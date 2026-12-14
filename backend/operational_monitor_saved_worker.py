@@ -15,7 +15,7 @@ import os
 from operational_monitor_snapshot_publisher import HEADERS, SCHEMA, fingerprint
 
 ENABLED = "MEZAN_MONITOR_SAVED_SCAN_ENABLED"
-CATEGORIES = ("refund_sources", "driver_receipts", "suppliers", "supplier_payments", "advertising", "gateway_fees", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping", "bank_transfers")
+CATEGORIES = ("refund_sources", "driver_receipts", "pos_receipts", "suppliers", "supplier_payments", "advertising", "gateway_fees", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping", "bank_transfers")
 
 
 def enabled():
@@ -29,6 +29,9 @@ async def _read_category(db, owner_id, category):
     if category == "driver_receipts":
         from operational_monitor_saved_driver_receipts import collect_saved_driver_receipt_candidates
         return await collect_saved_driver_receipt_candidates(db, owner_id)
+    if category == "pos_receipts":
+        from operational_monitor_saved_pos_receipts import collect_saved_pos_receipt_candidates
+        return await collect_saved_pos_receipt_candidates(db, owner_id)
     if category == "suppliers":
         from operational_monitor_saved_supplier_receiving import collect_saved_receiving_candidates
         return await collect_saved_receiving_candidates(db, owner_id)
