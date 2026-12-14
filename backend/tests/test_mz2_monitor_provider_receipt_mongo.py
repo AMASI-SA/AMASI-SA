@@ -724,12 +724,16 @@ def test_http_owner_receipt_preview_is_click_only_flagged_and_does_not_post(monk
             assert denied_by_flag.json()["source_reads_performed"] is False
             assert denied_by_flag.headers["cache-control"] == "no-store"
             assert (await client.post(url)).status_code == 405
+            assert (await client.get(url, params={"offset": 25})).status_code == 422
+            assert (await client.get(url, params={"manifest_digest": "invalid"})).status_code == 422
 
-            # An accountant/staff session has no permission even for an off preview.
+            # Staff or a different account cannot read even a disabled preview.
             session["role"] = "employee"
             denied_by_role = await client.get(url)
             assert denied_by_role.status_code == 403, denied_by_role.text
-            session["role"] = "owner"
+            session.update(role="owner", id="other-owner")
+            assert (await client.get(url)).status_code == 403
+            session.update(role="owner", id="owner")
 
             # Only with the separate HTTP opt-in plus already tested native
             # source switches does a single requested page inspect one voucher.
