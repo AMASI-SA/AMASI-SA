@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "Publication authorized; PR2406 normally merged and new runtime observed live. Official full three-round release verification is still running; source-backed refresh, installed-app acceptance and settlement acceptance remain pending.",
+  "status": "Reviewed courier release is live and officially verified in three rounds; lease inactive. Source-verified fee refresh and final dual-app/canonical reconciliation remain pending; no financial write or settlement acceptance.",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -60,10 +60,10 @@
     "final_review": "Final self-review retained original earning, fee snapshot, owner, clock, currency, no-GL, allocation/history and receipt-only access checks. Pre-opening zero is allowed only when every relevant native source clock is proven outside the current book; fresh/boundary/undated capture remains held. Existing local financial-position core/test were not modified to hide the independently reproduced baseline performance assertion.",
     "release_preparation": "Original /app guard active:false before safe fast-forward from J to exact origin M. All1411 actual untracked files retained; old unsaved editor untouched; generated caches/prior outputs preserved outside /app. Isolated Linux clone and original /app adapter both exited0 with exact identity/package proofs. Official prepare and final prepublish exited0. Active v5 lease belongs to this task, prepared2026-12-14T11:57:02.541542+00:00.",
     "deployment_ui": "Authorized Publish changes clicked once. Emergent built the site and applied database/settings, then showed a newer green Deployment finished Dec14,03:11PM, current version32f1ea6. The exact literal Deployment Succeeded was not displayed in the current UI; preserve the observed wording. Three error-log entries were initial upstream /health connection refusals before startup.",
-    "release_verify_in_progress": "Existing official /app verify --url https://mezansalla.com process PID15826 is checking384 public frontend files with canonical/cache-busted requests in three rounds. Last read-only observer confirmed it was alive and increasing read counts. Final stdout/stderr are captured to /tmp/courier-release-20261214-verify-1.json and .stderr only when it returns. Do not launch a duplicate verifier or clear the lease. Require verified:true, checks:3, exact A/M/rg5 identity and official inactive status before financial refresh.",
     "live_native_manifest": "Authorized read-only native Mezan manifest reports exact source A and expected runtime identity, with verified_identity_available:true and aware new boot timestamp. This is one live observation, not completion of the mandatory three-round gate and not complete financial-book proof.",
     "installed_app_after_deploy": "Read-only ADB staff-account capture now includes independently recorded operational payments and matches the previously saved canonical account before source refresh. Saved fees are still the old capture; do not accept displayed amounts or call accrual completed. No receipt approved/rejected, payment, remittance or financial refresh performed. Current screenshots/XML and helper are stored privately on D: due low C: capacity.",
-    "newer_cash_evidence": "Complete native financial-record pagination reread every canonical movement and opening at one newer revision; no new driver payment/opening component versus prior evidence. Other bank receipts changed the wider book. Reader-busy responses were retried sequentially; all pages completed. Customer amounts, aliases, identities and evidence remain outside GitHub."
+    "newer_cash_evidence": "Complete native financial-record pagination reread every canonical movement and opening at one newer revision; no new driver payment/opening component versus prior evidence. Other bank receipts changed the wider book. Reader-busy responses were retried sequentially; all pages completed. Customer amounts, aliases, identities and evidence remain outside GitHub.",
+    "release_completion": "Official existing /app verifier returned verified:true,checks:3, exact A/M/rg5 identity.776 public frontend requests per round,2328 total, matched; full Backend/control/critical hashes and Frontend proof passed under unchanged official guard. Aware boot observations2026-12-14T12:10:26.775545+00:00 and2026-12-14T12:10:39.984295+00:00 meet the allowed window. Official status active:false. Fresh origin production ref remains M962da517dd4da953900d609c8eb248ff45ee412c. Current Emergent UI displayed newer green Deployment finished Dec14,03:11PM; preserve that actual wording."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -76,8 +76,8 @@
   "financial_writes": false,
   "lease_created": true,
   "publication_authorized_for_this_fix": true,
-  "next_safe_action": "Read latest #1006 task section and this continuation; frozen deploy source is Afff5b2bd9242d10457e3db76e9e846509248e0a1 with intent B79f294d053f30b3c06e2b9a5fc9fbc39c2683db8 and production M962da517dd4da953900d609c8eb248ff45ee412c. This status-only continuation must never be deployed with the old intent. First inspect existing verify PID15826 or its saved result in /tmp/courier-release-20261214-verify-1.json; do not publish again or start another verifier. If verified:true and checks:3, run official /app status and require active:false. Then perform authorized source-verified fee refresh and installed-app/canonical comparison; retain explicit holds and read-access limits.",
-  "updated_at_utc": "2026-12-14T12:31:06.130226+00:00",
+  "next_safe_action": "Release completed: frozen Afff5b2bd9242d10457e3db76e9e846509248e0a1, intent B79f294d053f30b3c06e2b9a5fc9fbc39c2683db8, production M962da517dd4da953900d609c8eb248ff45ee412c and rg5 identity verified:true/checks:3; official lease inactive. Do not republish, rerun verify without a lease, or deploy this status-only continuation with the old intent. Next perform the already authorized source-verified courier fee refresh via current Mezan UI and compare both installed apps/canonical statements; no actual receipt decision or cash payout. Preserve source/access/period exceptions.",
+  "updated_at_utc": "2026-12-14T12:35:04.554285+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
@@ -110,7 +110,7 @@
   "production_merge_commit": "962da517dd4da953900d609c8eb248ff45ee412c",
   "runtime_release_id": "rg5-07d42895d1f83eb36668abe38dea60d923dd6f0d68b949858adc6f65ee8d3552",
   "prepared_at_utc": "2026-12-14T11:57:02.541542+00:00",
-  "release_fully_verified": false,
+  "release_fully_verified": true,
   "continuation_only_not_release_candidate": true,
   "read_access_limitations": [
     "Fresh MongoViewer connection using the official deployment-panel URL is rejected by its app-ownership gate. Do not bypass it, weaken network/TLS checks, extract credentials, or claim stale cached viewer rows as fresh evidence. Existing authorized native Mezan API reads still work; raw database ownership/session resolution may require the owner.",
@@ -118,8 +118,9 @@
     "Current operational-period retained delivery counts and all-history native delivery counters have different cohorts; preserve the documented original-date/period exception instead of removing an earned fee to force a count."
   ],
   "remaining_acceptance_work": [
-    "Collect the already running official release verify result, exact three successful rounds and inactive lease; report Emergent UI wording faithfully.",
-    "Only after all required release gates, refresh source-verified eligible services and compare staff Android, balances Android and canonical statements at a consistent revision.",
-    "Keep explicit historical/source/carrier exceptions under review; no actual settlement amount is accepted. Separate prepaid-carrier original-completion evidence remains unresolved."
-  ]
+    "Refresh only source-verified eligible courier services through permitted Mezan UI, retaining original dates/frozen fees and explicit source exceptions. No receipt decisions, bank/cash transfers or payouts are authorized by this accounting verification.",
+    "Compare both installed Android apps, canonical statements and accountant movements at a consistent revision. Do not accept unresolved settlement amounts or erase historical/source/carrier/period-cohort exceptions.",
+    "Raw MongoViewer app-ownership denial remains unresolved; do not bypass it or treat stale rows as fresh evidence. Prior complete private audit and permitted native reads remain available."
+  ],
+  "lease_active": false
 }
