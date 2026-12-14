@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Heading, Icon } from './ApprovedFinanceUI';
 import { operationalMonitoringApi as api } from './operationalMonitoringApi';
+import SettlementReceiptPreview from './SettlementReceiptPreview';
 import './approvedMonitoring.css';
 
 // Presentation taxonomy only. No category triggers a live scan on page load.
@@ -304,6 +305,7 @@ export default function ApprovedMonitoringCenter() {
       loading={result.loading} onRetry={() => setReload(n => n + 1)}
       offset={offset} onPage={setOffset}/>}
     {selected?.[0] === 'orders' && <OriginalSallaSourceGaps/>}
+    {selected?.[0] === 'settlements' && <SettlementReceiptPreview/>}
     <p className="monitor-footer">العدد «—» يعني أن مصدر هذا القسم لم يقدّم فحصًا مكتملًا، وليس صفر قيود مفقودة.</p>
   </div>;
 }

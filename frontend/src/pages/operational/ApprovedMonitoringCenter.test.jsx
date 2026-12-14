@@ -9,7 +9,10 @@ jest.mock('react-router-dom', () => {
   return jest.requireActual('react-router');
 });
 jest.mock('./operationalMonitoringApi', () => ({
-  operationalMonitoringApi: { overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn() },
+  operationalMonitoringApi: {
+    overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn(),
+    receiptPreview: jest.fn(),
+  },
 }));
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -192,4 +195,30 @@ test('invalid or missing original Salla scan never produces a fake zero source c
   const native = host.querySelector('[data-testid="monitor-original-salla-source-gaps"]');
   expect(native.textContent).toContain('نتيجة مصدر سلة المحفوظة غير صالحة');
   expect(native.textContent).not.toContain('لا توجد قيود مفقودة');
+});
+
+
+test('settlements preview is mounted only in settlements and never reads until owner clicks', async () => {
+  api.receiptPreview.mockResolvedValueOnce({
+    enabled: false, status: 'source_unavailable', coverage: 'unavailable',
+    count: null, observed_count: null, findings: [],
+  });
+  await open();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
+  expect(api.receiptPreview).not.toHaveBeenCalled();
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-category-settlements"]').click();
+    await flush();
+  });
+  expect(api.section).toHaveBeenCalledWith('settlements', 0, expect.anything());
+  expect(api.receiptPreview).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).not.toBeNull();
+  expect(host.textContent).toContain('لن تبدأ قراءة سندات القبض');
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-receipt-preview-start"]').click();
+    await flush();
+  });
+  expect(api.receiptPreview).toHaveBeenCalledTimes(1);
+  expect(api.receiptPreview).toHaveBeenCalledWith(0, null, expect.anything());
+  expect(host.textContent).toContain('معاينة سندات القبض غير مفعّلة');
 });

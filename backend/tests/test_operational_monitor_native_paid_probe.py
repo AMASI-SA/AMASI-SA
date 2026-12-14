@@ -138,7 +138,7 @@ def install(monkeypatch, *, raw=None, txns=None, financial=None,
     parent.__path__=[]
     monkeypatch.setitem(sys.modules,"salla_integration",parent)
     monkeypatch.setitem(sys.modules,"salla_integration.service",
-        types.SimpleNamespace(call_salla=call))
+        types.SimpleNamespace(call_salla=call, _PAUSED_COLLECTION_READS=frozenset()))
     monkeypatch.setitem(sys.modules,"salla_integration.courier_delivery_sync",
         types.SimpleNamespace(_complete_pages=page))
     monkeypatch.setitem(sys.modules,"operational_financial_position_state",
@@ -182,7 +182,9 @@ def test_verified_original_capture_with_absent_saved_fact_never_auto_certifies_m
     assert ("Salla",OWNER,"GET","/orders/"+OID) in calls
     assert ("transaction_pages",OWNER,"/transactions",3) in calls
     assert calls.count(("financial_snapshot",OWNER))==1
-    assert calls.count(("financial_revision",OWNER))==1
+    assert calls.count(("transaction_pages",OWNER,"/transactions",3)) == 2
+    assert calls.count(("financial_revision",OWNER)) == 2
+    assert calls[-1] == ("financial_revision",OWNER)
     assert calls.count(("owner_authorized",OWNER))==2
     assert len(db["salla_integrations"].queries)==4
     assert "PRIVATE CUSTOMER" not in repr(result)
@@ -246,6 +248,13 @@ def test_multiple_salla_transactions_are_not_single_proved_capture(monkeypatch):
 @pytest.mark.parametrize("change",[
     lambda raw: raw["payment"]["paid_amount"].update(amount="250.00"),
     lambda raw: raw.update(status={"slug":"cancelled"}),
+    lambda raw: raw.update(payment_method="bank_transfer"),
+    lambda raw: raw.update(pending_refund_amount="1.00"),
+    lambda raw: raw.update(refunded_amount="1.00"),
+    lambda raw: raw.update(remaining_amount="1.00"),
+    lambda raw: raw.update(paid_amount="299.00"),
+    lambda raw: raw.update(total_amount="299.00"),
+    lambda raw: raw.update(paid_at="2026-12-10T10:10:00+03:00"),
     lambda raw: raw.update(payment_actions={
         "refund_action":{"refunded_transactions":[{"id":"refund-1"}]}}),
 ])
@@ -291,3 +300,100 @@ def test_unrelated_customer_display_changes_do_not_invalidate_same_financial_bas
     assert result["findings"][0]["status"]=="needs_review"
     assert "DIFFERENT CUSTOMER DISPLAY" not in repr(result)
     assert attempts==["/orders/"+OID,"/orders/"+OID]
+
+
+def test_paused_transaction_collection_skips_order_oauth_and_ledger(monkeypatch):
+    monkeypatch.setenv(FLAG, "1")
+    db, calls, auth = install(monkeypatch)
+    sys.modules["salla_integration.service"]._PAUSED_COLLECTION_READS = frozenset({"/transactions"})
+    result = asyncio.run(read_one_native_paid_effect(
+        db, owner_id=OWNER, bound_owner_id=OWNER, authorize_owner=auth,
+        order_id=OID, order_number=NUMBER))
+    assert calls == [("owner_authorized", OWNER)]
+    assert db["salla_integrations"].queries == []
+    assert result["status"] == "source_unavailable"
+    assert result["coverage"] == "unavailable" and result["count"] is None
+    assert result["reason_code"] == "salla_transaction_collection_paused"
+    assert result["source_reads_performed"] is False
+    assert result["financial_posting_performed"] is False
+    assert result["posting_eligibility_certified"] is False
+    assert result["findings"] == []
+
+
+@pytest.mark.parametrize("change", [
+    lambda rows: rows[0].update(id="replacement"),
+    lambda rows: rows[0]["status"].update(slug="refunded"),
+    lambda rows: rows[0]["total"].update(amount="299.00"),
+    lambda rows: rows[0]["references"].update(transaction="different"),
+    lambda rows: rows[0].update(pending_refund_amount="5.00"),
+    lambda rows: rows.append({**transaction(), "id": "another"}),
+    lambda rows: rows.clear(),
+])
+def test_transaction_drift_alone_invalidates_a_matched_order(monkeypatch, change):
+    monkeypatch.setenv(FLAG, "1")
+    data = saved()
+    data["engine"]["facts"]["capture:" + REF] = fact()
+    data["engine"]["obligations"]["provider:" + OID] = obligation()
+    db, calls, auth = install(monkeypatch, financial=data)
+    pages = sys.modules["salla_integration.courier_delivery_sync"]
+    fetch = pages._complete_pages
+
+    async def read(*args, **kwargs):
+        rows = await fetch(*args, **kwargs)
+        if ("financial_snapshot", OWNER) in calls:
+            change(rows)
+        return rows
+
+    pages._complete_pages = read
+    with pytest.raises(ValueError, match="transactions changed"):
+        asyncio.run(read_one_native_paid_effect(
+            db, owner_id=OWNER, bound_owner_id=OWNER, authorize_owner=auth,
+            order_id=OID, order_number=NUMBER))
+
+
+def test_last_source_read_cannot_race_the_financial_revision_check(monkeypatch):
+    monkeypatch.setenv(FLAG, "1")
+    db, calls, auth = install(monkeypatch)
+    finance = sys.modules["operational_financial_position_state"]
+    check = finance.require_current_snapshot
+
+    async def revision(*args):
+        await check(*args)
+        if calls.count(("Salla", OWNER, "GET", "/orders/" + OID)) == 2:
+            raise ValueError("changed ledger revision")
+
+    finance.require_current_snapshot = revision
+    with pytest.raises(ValueError, match="changed ledger revision"):
+        asyncio.run(read_one_native_paid_effect(
+            db, owner_id=OWNER, bound_owner_id=OWNER, authorize_owner=auth,
+            order_id=OID, order_number=NUMBER))
+
+
+def test_transaction_display_changes_are_ignored_and_not_returned(monkeypatch):
+    monkeypatch.setenv(FLAG, "1")
+    db, calls, auth = install(monkeypatch)
+    pages = sys.modules["salla_integration.courier_delivery_sync"]
+    fetch = pages._complete_pages
+
+    async def read(*args, **kwargs):
+        rows = await fetch(*args, **kwargs)
+        if ("financial_snapshot", OWNER) in calls:
+            rows[0]["card_number"] = "PRIVATE OTHER MASK"
+        return rows
+
+    pages._complete_pages = read
+    result = asyncio.run(read_one_native_paid_effect(
+        db, owner_id=OWNER, bound_owner_id=OWNER, authorize_owner=auth,
+        order_id=OID, order_number=NUMBER))
+    assert calls.count(("transaction_pages", OWNER, "/transactions", 3)) == 2
+    assert "PRIVATE" not in repr(result)
+    assert result["posting_eligibility_certified"] is False
+
+
+def test_valid_paginated_list_over_single_capture_limit_never_uses_a_prefix(monkeypatch):
+    monkeypatch.setenv(FLAG, "1")
+    txns = [{**transaction(), "id": str(i)} for i in range(11)]
+    result, calls, _ = probe(monkeypatch, txns=txns)
+    assert result["findings"][0]["status"] == "source_unavailable"
+    assert result["count"] is None
+    assert calls.count(("transaction_pages", OWNER, "/transactions", 3)) == 1

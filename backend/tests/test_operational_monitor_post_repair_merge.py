@@ -166,3 +166,21 @@ def test_duplicate_repair_tasks_rejected():
 def test_private_customer_info_never_exposed_in_merged_monitor_snapshot():
     result = merge()
     assert "PRIVATE_NOT_FOR_MONITOR" not in repr(result)
+
+
+@pytest.mark.parametrize("case_id", [None, "b" * 64])
+def test_same_order_and_effect_cannot_clear_a_different_native_payment_case(case_id):
+    prior = {**previous(), "case_id": "a" * 64}
+    outcome = resolved()
+    if case_id is not None:
+        outcome["resolved_findings"][0]["case_id"] = case_id
+    with pytest.raises(ValueError, match="match prior exception"):
+        merge(rows=[prior], repairs=[case(outcome)])
+
+
+def test_unbound_provider_only_repair_cannot_clear_a_legacy_case():
+    task = case()
+    task["expected_effect"] = "provider:123"
+    task["readback"]["resolved_findings"][0]["expected_effect"] = "provider:123"
+    with pytest.raises(ValueError, match="match prior exception"):
+        merge(rows=[previous(effect="provider:123")], repairs=[task])

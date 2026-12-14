@@ -172,6 +172,12 @@ def test_partial_native_capture_requires_existing_partial_writer_admission():
     row=one(classify(raw=raw))
     assert row["status"]=="needs_review"
     assert row["reason_code"]=="partial_native_payment_requires_existing_writer_review"
+    # Admission alone cannot replace the existing writer's native remainder.
+    row=one(classify(raw=raw,partial_payment_admission_verified=True))
+    assert row["status"]=="needs_review"
+    raw["payment_actions"]={"remaining_action":{
+        "has_remaining_amount":True,"remaining_amount":{"amount":"200.00","currency":"SAR"},
+    }}
     row=one(classify(raw=raw,partial_payment_admission_verified=True))
     assert row["status"]=="not_posted"
     assert row["amount"]=="300.00"
@@ -571,3 +577,231 @@ def test_no_financial_as_of_never_certifies_exact_capture_as_matched():
     result=classify(state=data)
     assert one(result)["status"]=="needs_review"
     assert result["coverage"]=="partial"
+
+
+def _with_effects(components):
+    data = saved()
+    if components in ("fact", "both"):
+        data["engine"]["facts"]["capture:" + REF] = fact()
+    if components in ("claim", "both"):
+        data["engine"]["obligations"]["provider:" + OID] = obligation()
+    return data
+
+
+@pytest.mark.parametrize("components", ["neither", "fact", "claim", "both"])
+@pytest.mark.parametrize("path", [
+    "bank", "pending", "paid_page", "statement", "split", "credit_share",
+])
+def test_same_reference_or_obligation_vetoes_every_component_combination(components, path):
+    data = _with_effects(components)
+    facts = data["engine"]["facts"]
+    if path == "bank":
+        data["movements"] = [{"party_type": "bank", "transaction_reference": REF}]
+    elif path == "pending":
+        data["customer_collections"] = [{"order_id": "999", "reference": REF, "status": "pending"}]
+    elif path == "paid_page":
+        facts["provider_order_balance:999"] = {"order_id": "999", "transaction_reference": REF}
+    elif path == "statement":
+        facts["provider_statement_payment:999:tamara"] = {
+            "order_id": "999", "sources": [{"event_reference": "unrelated"}, {"event_reference": REF}],
+        }
+    elif path == "split":
+        facts["provider_split:999"] = {"evidence": {
+            "order_id": "999", "tenders": [{"reference": "other"}, {"reference": REF}],
+        }}
+    elif path == "credit_share":
+        data["movements"] = [{"allocations": [
+            {"obligation_id": "credit:provider:" + OID + ":tamara", "amount": "300.00"},
+        ]}]
+    before = deepcopy(data)
+    result = classify(state=data)
+    assert one(result)["status"] == "needs_review"
+    assert result["posting_eligibility_certified"] is False
+    assert data == before
+
+
+@pytest.mark.parametrize("missing", ["customer_returns", "customer_exchanges", "customer_collections"])
+def test_missing_alternative_inventory_is_not_proof_of_absence(missing):
+    data = saved()
+    del data[missing]
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("allocations", [None, {}, [None], [{}], [{"obligation_id": []}]])
+def test_malformed_allocation_is_reviewed_without_crashing_or_ignoring_it(allocations):
+    data = saved()
+    data["movements"] = [{"allocations": allocations}]
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("inventory, key, row", [
+    ("facts", "capture:" + REF, None),
+    ("obligations", "provider:" + OID, None),
+    ("provider_reports", "provider:" + OID, None),
+    ("facts", "provider_statement_payment:999:tamara", {"order_id": "999", "sources": [None]}),
+    ("facts", "provider_split:999", {"evidence": {"order_id": "999", "tenders": [None]}}),
+    ("facts", "refund:tamara:other", None),
+])
+def test_damaged_effects_are_not_absent(inventory, key, row):
+    data = saved()
+    data["engine"][inventory][key] = row
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("field, value", [
+    ("gross", "310.00"), ("confirmed_receivable", "299.99"),
+    ("refunded", "30.00"), ("cancelled", "10.00"), ("cancelled", None),
+])
+def test_matching_copies_of_incorrect_provider_report_do_not_prove_principal(field, value):
+    data = _with_effects("both")
+    report = {"gross": "300.00", "confirmed_receivable": "300.00",
+              "refunded": "0.00", "cancelled": "0.00", field: value}
+    data["engine"]["obligations"]["provider:" + OID]["projection"] = report
+    data["engine"]["provider_reports"]["provider:" + OID] = report.copy()
+    row = one(classify(state=data))
+    assert row["reason_code"] == "recorded_provider_report_projection_conflict"
+
+
+def test_unrelated_evidence_and_similar_order_prefix_do_not_hide_true_absence():
+    data = saved()
+    data["engine"]["facts"] = {
+        "provider_split:1234": {"evidence": {"order_id": "1234", "tenders": [{"reference": "other"}]}},
+        "provider_statement_payment:999:tamara": {
+            "order_id": "999", "sources": [{"event_reference": "different"}],
+        },
+    }
+    data["movements"] = [{"allocations": [{"obligation_id": "provider:1234:tamara", "amount": "1.00"}]}]
+    assert one(classify(state=data))["status"] == "not_posted"
+
+
+@pytest.mark.parametrize("components", ["neither", "both"])
+def test_future_saved_financial_basis_is_not_current(components):
+    data = _with_effects(components)
+    data["engine"]["as_of"] = "2026-12-13T11:00:01+03:00"
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("change", [
+    {"pending_refund_amount": "0.01"}, {"payment_status": "refunded"},
+    {"payment_collection_status": "failed"}, {"order_number": "999"},
+    {"currency": "USD"}, {"total_amount": "299.99"}, {"paid_amount": "250.00"},
+    {"remaining_amount": "50.00"}, {"has_remaining_amount": True},
+    {"paid_at": "2026-12-10T09:30:00+03:00"},
+    {"payment_actions": {"refund_action": {"pending_refund_amount": "50.00"}}},
+    {"amounts": ["bad"]},
+])
+@pytest.mark.parametrize("components", ["neither", "both"])
+def test_competing_original_order_evidence_cannot_prove_a_gap_or_a_match(change, components):
+    raw = {**original(), **change}
+    row = one(classify(raw=raw, state=_with_effects(components)))
+    assert row["status"] in {"needs_review", "source_unavailable"}
+
+
+@pytest.mark.parametrize("change", [
+    {"cancelled": "0.01"}, {"refunds": [{"id": "r1"}]}, {"cancellations": [{"id": "v1"}]},
+    {"status": "pending"}, {"status": "failed"}, {"status": "refunded"},
+    {"pending_refund_amount": {"amount": "1.00", "currency": "SAR"}},
+])
+def test_native_transaction_cannot_override_order_payment_conflicts(change):
+    raw = original()
+    raw["payment"].update(change)
+    assert one(classify(raw=raw))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("remaining", [
+    {"remaining_amount": "200.00"},
+    {"remaining_amount": "200.00", "has_remaining_amount": False},
+    {"has_remaining_amount": True},
+    {"remaining_amount": "200.01", "has_remaining_amount": True},
+    {"remaining_amount": {"amount": "200.00", "currency": "USD"}, "has_remaining_amount": True},
+])
+def test_partial_admission_requires_exact_sar_remaining_action(remaining):
+    raw = original()
+    raw["amounts"]["total"]["amount"] = "500.00"
+    raw["payment_actions"] = {"remaining_action": remaining}
+    result = classify(raw=raw, partial_payment_admission_verified=True)
+    assert one(result)["status"] == "needs_review"
+    assert result["posting_eligibility_certified"] is False
+
+
+@pytest.mark.parametrize("change", [
+    {"refunded_amount": "100.00"}, {"pending_refund_amount": "50.00"},
+    {"order_id": "999"}, {"refunds": [{"id": "r1"}]},
+])
+def test_single_transaction_cannot_disguise_a_reversal_or_conflicting_order(change):
+    row = one(classify(native=[{**transaction(), **change}]))
+    assert row["status"] in {"source_unavailable", "needs_review"}
+
+
+def test_malformed_transaction_is_not_a_captured_payment():
+    assert one(classify(native=[None]))["status"] == "source_unavailable"
+
+
+def test_native_captured_at_supplements_order_without_payment_timestamp():
+    raw = original()
+    del raw["payment"]["paid_at"]
+    raw["payment_actions"] = {"remaining_action": {
+        "has_remaining_amount": False, "paid_amount": {"amount": "300.00", "currency": "SAR"},
+    }}
+    raw["pending_refund_amount"] = "0.00"
+    assert one(classify(raw=raw))["status"] == "not_posted"
+
+
+def test_long_reference_cannot_produce_an_unpublishable_finding():
+    raw, txn = original(), transaction()
+    ref = "x" * 173  # 'capture:' plus this value exceeds the saved field limit.
+    raw["payment"]["reference"] = raw["payment_methods"][0]["transaction_reference"] = ref
+    txn["references"]["transaction"] = ref
+    item = one(classify(raw=raw, native=[txn]))
+    assert item["status"] == "source_unavailable"
+    assert ref not in repr(item)
+
+
+def test_suffixed_provider_report_is_not_an_empty_order_inventory():
+    data = saved()
+    data["engine"]["provider_reports"]["provider:" + OID + ":tamara"] = {"gross": "300.00"}
+    assert one(classify(state=data))["status"] == "needs_review"
+
+
+@pytest.mark.parametrize("key, row", [
+    ("provider_payment_registry:123", {"order_id": OID, "order_number": NUMBER, "entries": ["provider_payment:A"]}),
+    ("provider_payment_registry:123", {"order_id": "456", "order_number": "457"}),
+    ("provider_payment_registry:456", {"order_id": "456", "order_number": NUMBER}),
+    ("provider_payment:A", {"order_id": OID, "order_number": NUMBER, "amount": "300.00"}),
+    ("provider_payment:A", {"order_id": "456", "order_number": NUMBER}),
+    ("provider_payment:A", {"order_id": "456", "order_number": "457", "legacy_obligation_id": "provider:123"}),
+    ("provider_payment:A", None),
+    ("provider_payment_registry:123", {}),
+])
+@pytest.mark.parametrize("committed", ["neither", "claim_only", "both"])
+def test_immutable_order_page_receipts_cannot_be_ignored_when_summary_is_absent(key, row, committed):
+    state = saved()
+    state["engine"]["facts"][key] = row
+    if committed in ("both", "claim_only"):
+        state["engine"]["obligations"]["provider:" + OID] = obligation()
+    if committed == "both":
+        state["engine"]["facts"]["capture:" + REF] = fact()
+    result = classify(state=state)
+    assert one(result)["status"] == "needs_review"
+    assert not result["posting_eligibility_certified"]
+
+
+def test_unrelated_order_payment_registry_does_not_mask_a_confirmed_native_gap():
+    state = saved()
+    state["engine"]["facts"].update({
+        "provider_payment_registry:456": {"order_id": "456", "order_number": "789",
+            "entries": ["provider_payment:B"], "obligation_ids": {"tamara": "provider:456"}},
+        "provider_payment:B": {"order_id": "456", "order_number": "789", "id": "provider_payment:B"},
+    })
+    assert one(classify(state=state))["status"] == "not_posted"
+
+
+@pytest.mark.parametrize("metadata", [
+    {"recognition_basis": "order_page_payment_events_v1"}, {"recognition_basis": "order_page_paid_v1"},
+    {"payment_entry_ids": ["provider_payment:A"]}, {"incomplete": True}, {"superseded": True},
+    {"order_number": "123999"}, {"order_id": "123999"},
+])
+def test_alternate_or_inconsistent_claim_without_its_original_fact_is_ambiguous(metadata):
+    state = saved()
+    state["engine"]["obligations"]["provider:" + OID] = obligation(**metadata)
+    assert one(classify(state=state))["status"] == "needs_review"

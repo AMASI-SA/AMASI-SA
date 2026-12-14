@@ -111,6 +111,12 @@ def normalize(proof, rows):
         "count": len(normalized),
         "scanned_at": observed,
     }
+    # Immutable monitoring rows need their own independently verifiable
+    # content seal. The generation digest also incorporates private producer
+    # source digests, which are intentionally not stored in the page header;
+    # the row-content seal lets read-only consumers detect a changed saved
+    # reason/amount without exposing or re-reading those source credentials.
+    header["items_digest"] = fingerprint(["monitor-items-v1", normalized])
     header["generation"] = fingerprint([
         owner, category, proof["source_digest"], proof["effects_digest"],
         header["coverage"], normalized,
