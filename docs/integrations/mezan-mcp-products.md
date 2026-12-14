@@ -17,6 +17,7 @@ Mezan product projection without replacing its costs or inventory records.
 | `mezan_product_variants` | A page of live SKU variants, prices, weights and option-value identities |
 | `mezan_product_offers` | Existing special offers or one offer's configuration |
 | `mezan_product_preview` | Strictly typed immutable proposal plus native draft; no Salla mutation |
+| `mezan_product_option_values_preview` | Simple option-value replacement preview: product ID, option ID and ordered value-name list; no Salla mutation |
 | `mezan_product_execute` | Execute the exact requested/approved proposal once and verify its result |
 | `mezan_product_proposal` | Read the proposal, its effects, native blockers and current outcome |
 | `mezan_product_reconcile` | Read provider evidence and repair only a missing local projection; never resend the provider mutation |
@@ -31,6 +32,39 @@ Existing options use dedicated typed create/update/delete operations. Existing
 variants use their dedicated update endpoint for SKU, barcode, price, sale
 price, weight, MPN and GTIN. Option updates that replace values disclose that
 effect in the proposal; images must belong to the selected product.
+
+### Editing an existing option's value names from ChatGPT
+
+Read the exact Salla product/option IDs using `mezan_get_product(source="salla")`.
+Use the flat `mezan_product_option_values_preview` tool rather than inventing
+nested provider fields:
+
+```json
+{
+  "product_id": "458846001",
+  "option_id": "2089044645",
+  "value_names": ["6–9 أشهر", "سنة", "سنتان", "3 سنوات", "12 سنة"],
+  "idempotency_key": "size_preview_458846001_v1"
+}
+```
+
+`value_names` is the **complete ordered replacement list**, not an append.
+The tool rejects empty or duplicate names; it never changes the product during
+preview. Its native operation is the existing, fully validated
+`option_update`, which checks owner/product/option identity, fingerprints the
+existing state, saves an immutable idempotent proposal, and reports
+`effects.replaces_option_values=true`. New values have no extra fee or default
+selection, and existing option-value IDs may be replaced. If the existing
+values charge extra fees, read and review them before choosing replacement.
+Only the separately requested `mezan_product_execute` publishes an approved
+proposal. Do not execute a stale draft.
+
+The advanced alternative remains `mezan_product_preview` with
+`action="provider"` and an `operation` object containing
+`kind="option_update"`, `product_id`, `option_id` and nested
+`changes.values=[{"name":"..."}]`. For `action="provider"`, do **not** pass
+a duplicate top-level `product_id`: the complete product identity belongs
+inside `operation`. Do not use `type` in place of `kind`.
 
 Scheduled product sale pricing and special offers are distinct. Special-offer
 create/update/status operations currently support the documented product
