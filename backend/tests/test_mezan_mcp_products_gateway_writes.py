@@ -70,8 +70,9 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
 
 
 @pytest.mark.asyncio
-async def test_flat_option_values_preview_is_valid_and_never_mutates_salla(gateway):
+async def test_flat_option_values_preview_is_valid_and_never_mutates_salla(gateway, monkeypatch):
     db, provider, rpc, call = gateway
+    monkeypatch.setattr("mezan_mcp.products_provider.call_salla", provider.call)
     await seed(db, provider)
     provider.products["123"]["options"] = [{
         "id": 300, "name": "المقاس", "type": "radio", "required": True,
