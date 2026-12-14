@@ -127,7 +127,10 @@ daily_movements, settlement_drafts, journal_groups, journal_entries,
 operational_balances, monitor_headers and monitor_items. Missing sources,
 changed fingerprints even with unchanged row counts, inconsistent page
 cursors, or invalid permission tests cause a **rejected** result. The
-validator emits only reason codes, not the data it received.
+validator accepts only the documented metadata fields at every level; extra
+raw receipt text, customer identifiers, bank messages, cookies, or session
+data are rejected rather than silently ignored. It emits only reason codes,
+not the data it received.
 
 A structural pass **does not** verify the reviewer's signature, authenticity
 of owner credentials, correctness of original source reads, the integrity
