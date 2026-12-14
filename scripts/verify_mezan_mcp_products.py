@@ -24,7 +24,7 @@ WRITE_SCOPE = "mezan:products:write"
 READ_NAMES = frozenset({"mezan_products_capabilities", "mezan_search_products", "mezan_get_product",
                         "mezan_product_categories", "mezan_product_variants", "mezan_product_offers",
                         "mezan_product_proposal"})
-WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
+WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_option_values_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
 ALLOWED_READ_CALLS = frozenset({"mezan_products_capabilities", "mezan_search_products", "mezan_get_product"})
 OPEN_WORLD_NAMES = frozenset({"mezan_get_product", "mezan_product_categories", "mezan_product_variants",
                               "mezan_product_offers", *WRITE_NAMES})
@@ -135,6 +135,15 @@ EXPECTED_INPUTS = {
     "mezan_product_variants": _schema({"product_id": IDENTIFIER, "page": PAGE, "limit": LIMIT}, ["product_id"]),
     "mezan_product_offers": _schema({"offer_id": {"type": "string", "pattern": "^[0-9]{1,30}$"}, "page": PAGE, "limit": LIMIT}),
     "mezan_product_proposal": _schema({"proposal_id": PROPOSAL_ID}, ["proposal_id"]),
+    "mezan_product_option_values_preview": _schema({
+        "product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+        "option_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+        "value_names": {"type": "array", "minItems": 1, "maxItems": 100,
+                        "items": {"type": "string", "minLength": 1, "maxLength": 100}},
+        "option_name": {"type": "string", "minLength": 1, "maxLength": 100},
+        "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128,
+                            "pattern": "^[A-Za-z0-9_-]+$"}},
+        ["product_id", "option_id", "value_names", "idempotency_key"]),
     "mezan_product_reconcile": _schema({"proposal_id": PROPOSAL_ID}, ["proposal_id"]),
     "mezan_product_upload_file_image": _schema({
         "product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
