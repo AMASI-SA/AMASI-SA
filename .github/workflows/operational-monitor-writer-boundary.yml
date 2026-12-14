@@ -1,0 +1,287 @@
+name: Operational Monitor Financial Writer Boundary
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/operational-monitor-writer-boundary.yml'
+      - 'backend/operational_monitor*.py'
+      - 'backend/tests/test_operational_monitor*.py'
+      - 'backend/tests/test_mz2_monitor*.py'
+      - 'frontend/src/pages/operational/ApprovedMonitoringCenter*'
+      - 'frontend/src/pages/operational/SettlementReceiptPreview*'
+      - 'frontend/src/pages/operational/operationalMonitoringApi.js'
+
+permissions:
+  contents: read
+
+jobs:
+  check-monitor-only-diff:
+    name: Reject financial writer or accounting balance changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact reviewed PR head without credentials
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable base and forbidden write-file boundary
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          EXPECTED_BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "Not a pull request event: no base identity was supplied."
+            exit 1
+          fi
+          case "$EXPECTED_BASE_BRANCH" in
+            release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-24-adapters-current-base-20261214)
+              # Narrow fixed-asset "other" source monitor: exact current
+              # accounting-base consolidated review #2427 only.
+              # Current release ancestry and finance writer denylist remain.
+              if [[ "$EXPECTED_BASE" != "480d3ef2b1c370af4dfbef992485a66c6ffd93d7" ]]; then
+                echo "::error::Fixed-asset monitor parent changed; review and pin"
+                exit 1
+              fi
+              ;;
+            review/monitor-unified-23-adapters-current-base-20261214)
+              # BNPL provider local saved settlement review: exact unified
+              # #2425 head only; financial writer protection is unchanged.
+              if [[ "$EXPECTED_BASE" != "eda74ca678c2e9196fd72ef1c2eab16c10f047b6" ]]; then
+                echo "::error::BNPL monitor base changed; review and re-pin"
+                exit 1
+              fi
+              ;;
+            review/monitor-unified-22-adapters-current-base-20261214)
+              # Saved advertising FX source: exact vetted unified #2423 only.
+              # Protected finance paths and newest release-ancestry guard remain.
+              if [[ "$EXPECTED_BASE" != "bcfc358a2d0cc1cbf6ada4db4aee58ba582fd254" ]]; then
+                echo "::error::FX monitor review parent changed; re-review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-unified-21-adapters-current-base-20261214)
+              # Native supplier INPUT_VAT source review: exact clean 21-adapter
+              # parent #2421 only; preserve protected writer and ancestry tests.
+              if [[ "$EXPECTED_BASE" != "615d2561839bd917543b8f89baa5f71dbf23e4a1" ]]; then
+                echo "::error::Native INPUT_VAT monitor parent changed; review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-approved-commissions-20261214)
+              # Employee advances review: exact approved-commission #2419 head.
+              # No change to protected accounting paths or release ancestry.
+              if [[ "$EXPECTED_BASE" != "ae5bb9c5575b55b5e94d35cac8c6b2eec908b389" ]]; then
+                echo "::error::Employee advance monitor base changed; re-review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-payroll-liabilities-20261214)
+              # Saved approved commission review: exact parent #2418 only.
+              # Preserve current accounting release ancestry and writer checks.
+              if [[ "$EXPECTED_BASE" != "68afea9c95c770f6aa72b000240a8f18abb9b368" ]]; then
+                echo "::error::Approved commission review parent changed; re-review and pin"
+                exit 1
+              fi
+              ;;
+            review/monitor-unified-current-accounting-base-20261214)
+              # Salary-liability monitoring: require exact tested current
+              # accounting-base integration draft #2417. No wildcard review
+              # permission; keep current release ancestry test unchanged.
+              if [[ "$EXPECTED_BASE" != "df4668d5af46af77b7eb21488888ac1c60245d67" ]]; then
+                echo "::error::Payroll monitor review base changed; manually re-review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-customer-supplier-receipts-20261214)
+              # General-expense review: exact vetted draft parent #2414 only.
+              # The separate production-base ancestry gate MUST still block
+              # a stale review stack when newer Codex accounting fixes land.
+              if [[ "$EXPECTED_BASE" != "b1dceeeaa8287c1604deca09872e82b52f7fc9b5" ]]; then
+                echo "::error::General-expense review parent changed; re-review exact SHA"
+                exit 1
+              fi
+              ;;
+            review/monitor-stock-receiving-saved-20261214)
+              # Customer supplier-piece review: exact internal-stock parent #2413.
+              # Do not relax financial path protection or release ancestry.
+              if [[ "$EXPECTED_BASE" != "e385290d55972d9ffd1cd1121ce03b74c7ec9f71" ]]; then
+                echo "::error::Customer supplier monitor base changed; review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-pos-receipts-saved-20261214)
+              # Stock receiving child: exact reviewed #2412 parent only.
+              # Financial writers and the production ancestry gate stay protected.
+              if [[ "$EXPECTED_BASE" != "c7ec9590aa695582e4576396bb14c4fb387f4e58" ]]; then
+                echo "::error::Stock monitor parent changed; re-review exact base"
+                exit 1
+              fi
+              ;;
+            review/monitor-gateway-fees-saved-20261214)
+              # POS receipt child: exact reviewed PR #2411 parent only.
+              # This does not relax any protected financial file.
+              if [[ "$EXPECTED_BASE" != "d16223bce81c83c4fe7389db9b1c1586fc5e5035" ]]; then
+                echo "::error::POS receipt review parent changed; review and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-ad-spend-cached-20261214)
+              # Gateway-fee child: exact reviewed PR #2410 parent only.
+              # Do not relax finance writer paths or current release ancestry.
+              if [[ "$EXPECTED_BASE" != "433af96a7ef5a755a9d479e7101cd93207cb0127" ]]; then
+                echo "::error::Gateway fee review parent changed; re-review the source and repin"
+                exit 1
+              fi
+              ;;
+            review/monitor-supplier-payments-saved-20261214)
+              # Stacked advertising PR: only exact parent #2409 source head.
+              # Never loosen the financial writer diff or release ancestry.
+              if [[ "$EXPECTED_BASE" != "b5561b3ec432fa2d171481dbbff0d22b929e93a2" ]]; then
+                echo "::error::Advertising monitor stacked base changed; re-review and re-pin"
+                exit 1
+              fi
+              ;;
+            review/monitor-source-coverage-contract-20261214)
+              # Child PR: only the exact reviewed #2408 coverage contract base.
+              # Never match arbitrary review branches or relax writer boundaries.
+              if [[ "$EXPECTED_BASE" != "71463f1ac4f940b2569461d48e92e926a8ce9cd2" ]]; then
+                echo "::error::Stacked supplier-monitor base changed; re-review exact parent SHA"
+                exit 1
+              fi
+              ;;
+            review/monitor-receipts-codex-preserved-20261214)
+              # Only the *exact* reviewed parent PR #2405 head may be used
+              # as a stacked review base. This never relaxes financial path
+              # checks or the separate current-production ancestry guard.
+              if [[ "$EXPECTED_BASE" != "a7a1aa82fc3d1cd7c9202e4192957dd17cb368be" ]]; then
+                echo "::error::Stacked monitor base changed; manually re-review and repin"
+                exit 1
+              fi
+              ;;
+            *) echo "::error::Unrecognized monitoring review base"; exit 1 ;;
+          esac
+          [[ "$EXPECTED_BASE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git merge-base "$EXPECTED_BASE" HEAD)" = "$EXPECTED_BASE"
+          python3 - "$EXPECTED_BASE" "$EXPECTED_HEAD" <<'PY'
+          import subprocess
+          import sys
+          from pathlib import PurePosixPath
+
+          base, head = sys.argv[1:]
+          changed = subprocess.check_output([
+              "git", "diff", "--name-only", "--no-renames", base, head,
+          ], text=True).splitlines()
+
+          # Existing finance shell and route integration changes are review-pinned
+          # in parent draft #2396. Allow them ONLY with exact source Git blobs:
+          # any new modification to those files requires a separate review.
+          reviewed_crosscutting_sha = {
+              "backend/operational_balance_routes.py": "26b4a9f2574b9756f3d785c638b800745db050f4",
+              "backend/operational_web_page_policy.py": "a31ddd267a94db4d09e00e9365219bfc955695f5",
+              "backend/tests/test_operational_balance_monitor_routes.py": "bb6b7d1bf3d4ce349549d92e499b4313133444f2",
+              "docs/operations/OPERATIONAL_DRIVER_RECEIPT_MONITOR_20261213.md": "f750f103af5f9611f4d5ca156834be4ef31f0b85",
+              "docs/operations/OPERATIONAL_REFUNDS_MONITOR_20261213.md": "7d7a96de41c4a14e1ff101e4b0a5dd609107c2de",
+              "frontend/src/pages/operational/ApprovedFinance.jsx": "7750f613d074cdb09504ad9d2fc0736a8d70636f",
+              "frontend/src/pages/operational/ApprovedFinance.monitorIsolation.test.jsx": "85c199ee604ecaee9196a23cc72d73e5aa9ebc08",
+              "frontend/src/pages/operational/approvedFinance.css": "e5b9f64280a9c1a76e883725b1b03bc0c1139984",
+              "frontend/src/pages/operational/approvedMonitoring.css": "38f316e3e159a2e951dba7f78551be698ab09a99",
+              "frontend/src/pages/operational/useVisibleBalanceFreshness.js": "522ed77bcfeedffb498b3ec4629e879f095ed83d",
+              "frontend/src/pages/operational/useVisibleBalanceFreshness.test.jsx": "8bf2bfbbc42d099979cd4421ac5892a6861bee78",
+          }
+
+          def allowed(path):
+              if path.startswith("backend/operational_monitor") and path.endswith(".py"):
+                  return True
+              if path == "backend/operational_monitoring_routes.py":
+                  return True
+              if (path.startswith("backend/tests/test_operational_monitor")
+                      or path.startswith("backend/tests/test_mz2_monitor")) and path.endswith(".py"):
+                  return True
+              if (path.startswith(".github/workflows/operational-monitor-")
+                      and path.endswith((".yml", ".yaml"))):
+                  return True
+              # Exact synthetic staging fixture only. No production UI,
+              # deployment or financial writer scripts may enter by this path.
+              if path in {
+                  "scripts/testing/monitor_receipt_stage/index.html",
+                  "scripts/testing/monitor_receipt_stage/main.jsx",
+                  "scripts/testing/monitor_receipt_stage/build.cjs",
+                  "scripts/testing/monitor_receipt_stage/browser.cjs",
+                  "scripts/testing/monitor_receipt_stage/README.md",
+              }:
+                  return True
+              if (path.startswith("docs/operations/OPERATIONAL_MONITOR_")
+                      and path.endswith(".md")):
+                  return True
+              if path.startswith("frontend/src/pages/operational/"):
+                  filename = PurePosixPath(path).name
+                  if (filename.startswith("ApprovedMonitoringCenter")
+                          or filename.startswith("SettlementReceiptPreview")
+                          or filename == "operationalMonitoringApi.js"):
+                      return True
+              # Crosscutting reviewed UI source is pinned by Git blob identity:
+              # never short-circuit this check with a broad path allow rule.
+              if path in reviewed_crosscutting_sha:
+                  actual = subprocess.check_output([
+                      "git", "rev-parse", f"{head}:{path}",
+                  ], text=True).strip()
+                  return actual == reviewed_crosscutting_sha[path]
+              return False
+
+          forbidden = [path for path in changed if not allowed(path)]
+          print("monitor_files_changed", len(changed))
+          print("financial_writer_paths_changed", len(forbidden))
+          if forbidden:
+              print("UNAPPROVED PATHS:")
+              for filename in forbidden:
+                  print(filename)
+              sys.exit(1)
+          if not changed:
+              raise SystemExit("Empty monitoring candidate diff is not accepted")
+          print("PASS: monitoring-only paths; no accounting writer, balances, or deployment files changed")
+          PY
+      - name: Confirm original finance writer and balances stay untouched
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=no)"
+
+  verify-production-base-included:
+    name: Release BLOCKED if newer Mezan production-base changes are absent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact monitoring candidate and remote refs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify candidate includes current approved production-base lineage
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          PRODUCTION_REF: refs/remotes/origin/hotfix/prod-snap-meta-final
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          if ! git show-ref --verify --quiet "$PRODUCTION_REF"; then
+            echo "::error::Production reference is missing: cannot certify release currency."
+            exit 1
+          fi
+          production_head="$(git rev-parse "$PRODUCTION_REF")"
+          common_base="$(git merge-base "$production_head" HEAD)"
+          missing="$(git rev-list --count "$common_base..$production_head")"
+          echo "monitor_candidate_sha=$EXPECTED_HEAD"
+          echo "current_production_base_sha=$production_head"
+          echo "production_commits_missing_from_candidate=$missing"
+          if ! git merge-base --is-ancestor "$production_head" HEAD; then
+            echo "::error::RELEASE_BLOCKED: monitoring draft does not include the current Mezan production-base commits. Review newer Codex financial fixes and create a fresh clean integration candidate. Do not change original accounting writers in place."
+            exit 1
+          fi
+          echo "PASS: current production-base lineage is included in this candidate."
