@@ -231,3 +231,59 @@ def test_saved_generation_loader_refuses_untrusted_owner_and_generation_before_r
             None, owner_id=OWNER, bound_owner_id=OWNER,
             expected_generation="not-a-generation", authorize_owner=lambda: OWNER,
         ))
+
+
+def verified_saved_preview(previous=None):
+    rows = [other(), saved("voucher-a"), other("returns:456", "refund_credit")]
+    if previous is not None:
+        rows = previous
+    return {
+        "enabled": True, "status": "verified_saved_generation",
+        "category": "settlements", "coverage": "partial",
+        "previous_coverage": "complete", "count": None,
+        "observed_count": len(rows), "recorded_prior_rows": len(rows),
+        "monitor_projection_reads_performed": True,
+        "source_reads_performed": False, "financial_posting_performed": False,
+        "eligible_for_independent_category_publication": False,
+        "generation": GEN, "rows": rows,
+    }
+
+
+def test_verified_saved_generation_can_compose_without_financial_writer():
+    from operational_monitor_settlements_candidate_merge import compose_verified_saved_settlement_preview
+    original = verified_saved_preview()
+    before = deepcopy(original)
+    merged = compose_verified_saved_settlement_preview(
+        original, [receipt("voucher-a", "posted")], owner_id=OWNER)
+    assert before == original
+    assert merged["resolved_count"] == 1
+    assert merged["observed_count"] == 2
+    assert all(row["reference"] != "voucher-a" for row in merged["findings"])
+    assert merged["coverage"] == "partial" and merged["count"] is None
+    assert merged["eligible_for_independent_category_publication"] is False
+
+
+@pytest.mark.parametrize("change", [
+    {"status": "source_unavailable"},
+    {"enabled": False}, {"count": 0},
+    {"coverage": "complete"},
+    {"recorded_prior_rows": 1}, {"observed_count": 999},
+    {"monitor_projection_reads_performed": False},
+    {"source_reads_performed": True},
+    {"financial_posting_performed": True},
+    {"eligible_for_independent_category_publication": True},
+])
+def test_unverified_saved_generation_never_enters_merger(change):
+    from operational_monitor_settlements_candidate_merge import compose_verified_saved_settlement_preview
+    snapshot = {**verified_saved_preview(), **change}
+    with pytest.raises(ValueError, match="not verified"):
+        compose_verified_saved_settlement_preview(snapshot,
+            [receipt("voucher-a", "posted")], owner_id=OWNER)
+
+
+def test_wrong_owner_of_valid_stored_rows_is_rejected_during_compose():
+    from operational_monitor_settlements_candidate_merge import compose_verified_saved_settlement_preview
+    source = verified_saved_preview()
+    with pytest.raises(ValueError, match="owner"):
+        compose_verified_saved_settlement_preview(source,
+            [receipt("voucher-a")], owner_id="foreign-owner")
