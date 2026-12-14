@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-pos-receipts-saved-20261214)
+              # Stock receiving child: exact reviewed #2412 parent only.
+              # Financial writers and the production ancestry gate stay protected.
+              if [[ "$EXPECTED_BASE" != "c7ec9590aa695582e4576396bb14c4fb387f4e58" ]]; then
+                echo "::error::Stock monitor parent changed; re-review exact base"
+                exit 1
+              fi
+              ;;
             review/monitor-gateway-fees-saved-20261214)
               # POS receipt child: exact reviewed PR #2411 parent only.
               # This does not relax any protected financial file.
