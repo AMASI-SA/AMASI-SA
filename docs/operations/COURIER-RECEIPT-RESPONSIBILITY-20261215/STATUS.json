@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-receipt-responsibility-20261215",
   "baseline_sha": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
-  "status": "WIP_unit_regression_verified_real_mongo_verification_pending",
+  "status": "implementation_verified_pending_review_and_separate_release",
   "scope": "Fix false operational_driver_responsibility_conflict after catalogue-name refresh while preserving exact receipt financial evidence and approval authority.",
   "live_evidence": [
     "User reports the separate supplier invoice was accepted; new incident is courier receipt approval.",
@@ -17,8 +17,12 @@
   "verification": [
     "Before fix: focused display-name regression failed with exact operational_driver_responsibility_conflict; eleven neighboring cases passed.",
     "After fix: twelve focused pure tests passed, including financial and identity tampering rejection and legacy full-row compatibility.",
-    "Added six real replica-set lifecycle cases covering bank/POS and inline/packed/paged storage; execution pending.",
-    "git diff --check passed. No native application or API contract change."
+    "Final affected suite: 183 passed, no failures or skips, 51.16 seconds, exit 0, eight modules on an owned disposable Mongo 8 replica set.",
+    "All six bank/POS x inline/packed/paged lifecycle cases passed: original name-less proof survives refresh without rewriting; options are read-only; exact approval and replay release once; prior openings, fee, facts and audit survive; later rename preserves the completed proof; no general-ledger writes.",
+    "Existing destination proof, tampering, rollback, concurrency, rejected receipt, durable queue, report and fee regressions passed in the same suite.",
+    "Initial added lifecycle fixtures omitted synthetic facts/audit/issues fields; corrected the fixtures before final verification without changing the production fix.",
+    "The responsibility module at the reported running source and production base has the same Git blob dbc8605de3c00f5b74003251c0d0f26f388fa911. This proves source equivalence, not exact live row content.",
+    "AST, STATUS JSON validation and git diff --check passed. No native application or API contract change."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -28,5 +32,5 @@
     "Original dirty Qoyod checkout, previous supplier diagnosis and unsaved cloud editors.",
     "Separate courier cancellation draft PR2438 and prior balance-release acceptance holds."
   ],
-  "next_safe_action": "Run new and existing responsibility, receipt review, real-Mongo atomicity and projection regressions on an owned disposable localhost replica set. Inspect diff and create a draft review checkpoint. No live approval, historical repair, APK update or production deployment is authorized by this test."
+  "next_safe_action": "Create and inspect the draft PR and current-head hosted checks. Any separately authorized server publication must freeze a new reviewed v5 source/intent pair and complete all repository release gates; no inherited identity, live financial test, historical reseal or APK update. After verified publication, read back the affected pending receipt before its authorized accountant decision."
 }

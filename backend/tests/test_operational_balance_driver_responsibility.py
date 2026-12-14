@@ -94,6 +94,9 @@ def test_refreshed_name_allows_evidenced_approval_and_replay_without_changing_pr
     async def scenario(db):
         aid, payload, key, state = await prepare(db, method)
         original_claim = deepcopy(state["engine"]["obligations"][key])
+        state["engine"]["facts"] = {"unrelated": {"amount": "17.25", "proof": "retained"}}
+        state["engine"]["audit"] = [{"id": "prior-reconciliation", "proof": "retained"}]
+        state["engine"]["issues"] = []
         _apply_refreshed_party_names(state, {"store_driver": {"driver": "Refreshed driver name"}})
         if storage == "packed":
             encoded = compact_financial_snapshot(state, MAX_STATE_BYTES)
