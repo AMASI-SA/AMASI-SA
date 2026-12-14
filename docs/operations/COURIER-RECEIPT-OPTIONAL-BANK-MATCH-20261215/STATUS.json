@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "wip_align_strict_statement_tests_and_manual_http_journey_pending",
+  "status": "frozen_v5_source_intent_hosted_B_verification_and_cloud_rehearsal_pending",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -38,19 +38,21 @@
     "Affected UI:4suites/73tests passed,15.404s,exit0,zero skipped. Both approved queued and accounting-hold states display saved approval without a false failure.",
     "Removed unreachable earlier approval context-pinning branches after the manual early dispatch; rejection path retains its original strict authorizer. Final hosted CI must exercise this source candidate.",
     "Hosted native-contract and Store Delivery collection exposed an unchanged re-export still importing the renamed HTTP acceptance test. Updated that registration to the manual-ack test name. Its full evidence module now collects86cases, and the registered real HTTP case passed locally:1passed/85deselected,7.29s,exit0. Source829 readiness/other checks are superseded for final identity; fresh exact-head hosted CI is required. No runtime source change in this follow-up fix.",
-    "Hosted Store Delivery2aa:393passed/35failed. All failures were old HTTP expectations requiring original statement matching/phase gates; new manual API deliberately accepts those decisions. Preserve the strict writer original-byte, namespace-duplicate and historical-claim checks as direct strict reconciliation tests; update actual HTTP bank journeys to saved fast acknowledgement, durable manual posting, unmatched statement status and no import requirement. These test adaptations are WIP and require a full Store Delivery rerun. No new runtime change and no intent from2aa may be deployed."
+    "Hosted Store Delivery2aa:393passed/35failed. All failures were old HTTP expectations requiring original statement matching/phase gates; new manual API deliberately accepts those decisions. Preserve the strict writer original-byte, namespace-duplicate and historical-claim checks as direct strict reconciliation tests; update actual HTTP bank journeys to saved fast acknowledgement, durable manual posting, unmatched statement status and no import requirement. These test adaptations are WIP and require a full Store Delivery rerun. No new runtime change and no intent from2aa may be deployed.",
+    "SourceA7b hosted Store Delivery:428passed,79.41s,exit0. All original strict byte/claim/namespace assertions retained on the strict reconciliation service; manual HTTP paths separately assert queued ACK, worker once, saved bank and unmatched original statement. Candidate source Readiness frontend passed and froze intent artifact16826450219 on run49423759058. Archive SHA25614f0cb1615ce11e7c62911ddc7050b8d08d6767e51b5f5bac890a28a2659bae7 verified; exact A/J/backend1593/control353 Git manifests verified. Windows full original candidate validator correctly refused local0666 mode metadata; did not bypass or modify guard. Linux original validation/rehearsal remains mandatory.",
+    "B a57 committed only release/release-intent-v5.json afterA7b; exact candidate bytes/staged blob SHA256 matched. B pushed and full remote SHA matched, tracked clean. B hosted checks and adapter rehearsals pending. An overlapping full local428delivery run is still in progress; no local428pass claim yet."
   ],
   "production_changed": false,
   "production_financial_writes": false,
   "mobile_changed": false,
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2444",
-  "release_lease_or_publish": "none for this follow-up; prior PR2440 completed and its lease is inactive",
+  "release_lease_or_publish": "none for this follow-up; original shared preflight was inactive/clean at baseJ; original gates still required",
   "unrelated_work_preserved": [
     "Original dirty Qoyod checkout and unsaved cloud editors",
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Push this WIP test-policy checkpoint, run full Store Delivery CI-equivalent locally against owned loopback Mongo and inspect failures. Runtime source remains unchanged since829. Then exact-head hosted operational/security/background/readiness checks and a fresh governed candidate intent; never use2aa or earlier artifacts for the final release.",
+  "next_safe_action": "Run original inactive guard then isolated cloud clone/B configured yarn build adapter without changing shared source. Await exactB hosted checks, inspect all failures and source-preserving tree relation. Only then ready/normal merge with J/B parents, source/tree equality, preserved shared update, original prepare/prepublish, one final click, newer visible success, original verify3/inactive. Update only this NEVER DEPLOY evidence branch after freeze.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -92,5 +94,12 @@
     "frontend/src/pages/operational/SimpleBalanceReviews.jsx",
     "frontend/src/pages/operational/SimpleBalanceReviews.test.jsx"
   ],
-  "cloud_preflight": "Recovered the existing environment via a fresh own browser tab29, preserving unsaved editors. Original /app guard status returned active=false; branch production, HEAD363414c509dcb4d299969df03c745c8eda8f6dce, tracked clean. No shared source mutation/rehearsal/lease/publish."
+  "cloud_preflight": "Recovered the existing environment via a fresh own browser tab29, preserving unsaved editors. Original /app guard status returned active=false; branch production, HEAD363414c509dcb4d299969df03c745c8eda8f6dce, tracked clean. No shared source mutation/rehearsal/lease/publish.",
+  "evidence_branch": "codex/receipt-ack-release-evidence-20261215",
+  "evidence_branch_policy": "NEVER DEPLOY: status/evidence updates after frozen sourceA and intent-onlyB live on this separate branch. Only the reviewed production-branch merge of A/B may publish.",
+  "source_a": "7b820b8b56db2114679a44b4c7634ee7c84dba9e",
+  "intent_b": "a57bb2c55680815aad53984ac510f806dffe6b94",
+  "runtime_release_id": "rg5-b4b103ce730bc615a2d1b9d8107915ce8434ee06f850ddbc8dd0262b5b0adbea",
+  "intent_sha256": "1d2defce8dde1ec73bdcae89f833b1f4ddb902515c88f872ccc869d9d11e78d3",
+  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b"
 }
