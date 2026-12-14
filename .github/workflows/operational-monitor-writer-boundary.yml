@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-21-adapters-current-base-20261214)
+              # Native supplier INPUT_VAT source review: exact clean 21-adapter
+              # parent #2421 only; preserve protected writer and ancestry tests.
+              if [[ "$EXPECTED_BASE" != "615d2561839bd917543b8f89baa5f71dbf23e4a1" ]]; then
+                echo "::error::Native INPUT_VAT monitor parent changed; review and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-approved-commissions-20261214)
               # Employee advances review: exact approved-commission #2419 head.
               # No change to protected accounting paths or release ancestry.
