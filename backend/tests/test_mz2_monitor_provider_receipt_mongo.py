@@ -445,7 +445,7 @@ def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings
     run(execute)
 
 
-@pytest.mark.parametrize("fault", ["missing_item", "tampered_sort_key", "changed_header", "other_owner"])
+@pytest.mark.parametrize("fault", ["missing_item", "tampered_sort_key", "tampered_reason", "changed_header", "missing_seal", "other_owner"])
 def test_saved_settlement_generation_reader_rejects_missing_or_mixed_snapshot(monkeypatch, fault):
     from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
     from operational_monitor_snapshot_publisher import HEADERS, ITEMS, publish_verified_projection
@@ -469,9 +469,17 @@ def test_saved_settlement_generation_reader_rejects_missing_or_mixed_snapshot(mo
         elif fault == "tampered_sort_key":
             await db[ITEMS].update_one({"owner_id": "owner", "sort_key": 0},
                                        {"$set": {"sort_key": 99}})
+        elif fault == "tampered_reason":
+            # Preserve generation, count and locator: detect silent edits to
+            # the underlying exception itself, not only malformed paging.
+            await db[ITEMS].update_one({"owner_id": "owner", "sort_key": 0},
+                                       {"$set": {"reason_code": "tampered_reason"}})
         elif fault == "changed_header":
             await db[HEADERS].update_one({"owner_id": "owner"},
                                          {"$set": {"generation": "f" * 64}})
+        elif fault == "missing_seal":
+            await db[HEADERS].update_one({"owner_id": "owner"},
+                                         {"$unset": {"items_digest": ""}})
         else:
             await db[ITEMS].update_one({"owner_id": "owner", "sort_key": 0},
                                        {"$set": {"owner_id": "other-owner"}})
