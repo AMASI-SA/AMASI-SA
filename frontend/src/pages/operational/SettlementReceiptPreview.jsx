@@ -36,13 +36,27 @@ export default function SettlementReceiptPreview() {
     setTarget(current => ({ offset: 0, digest: null, revision: current.revision + 1 }));
   };
   const data = read.data;
+  // Fail closed on inconsistent source evidence. One incomplete page is NOT
+  // proof that all source receipts were matched or that money was posted.
   const valid = data?.enabled === true && data?.status === 'page_inspected'
     && data?.coverage === 'partial' && data?.count == null
+    && data?.financial_posting_performed === false
+    && data?.source_full_inventory_verified === false
+    && data?.eligible_for_independent_category_publication === false
+    && data?.source_reads_performed === true
     && Array.isArray(data?.findings)
     && Number.isSafeInteger(data?.inspected_receipts)
-    && data.inspected_receipts >= 0
+    && data.inspected_receipts >= 0 && data.inspected_receipts <= 25
     && Number.isSafeInteger(data?.observed_count)
-    && data.observed_count >= 0;
+    && data.observed_count === data.findings.length
+    && data.observed_count <= data.inspected_receipts
+    && Number.isSafeInteger(data?.page_offset)
+    && data.page_offset === target.offset
+    && /^[a-f0-9]{64}$/.test(data?.manifest_digest || '')
+    && ((data?.has_more === false && data?.next_offset == null)
+      || (data?.has_more === true && Number.isSafeInteger(data?.next_offset)
+        && data.next_offset === target.offset + data.inspected_receipts
+        && data.next_offset > target.offset && data.next_offset < 512));
   const rows = valid ? data.findings : [];
 
   const changePage = offset => {
