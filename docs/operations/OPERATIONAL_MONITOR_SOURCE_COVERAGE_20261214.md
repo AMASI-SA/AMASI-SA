@@ -9,10 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **19 declared partial saved-source adapters** in the optional worker.
-- **6 still without that worker adapter**:
-  `providers`, `commissions`,
-  `custody`, `taxes`, `fx`, `other`.
+- **20 declared partial saved-source adapters** in the optional worker.
+- **5 still without that worker adapter**:
+  `providers`, `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -368,3 +367,44 @@ PR #2417. Inventory of **declared adapters in code only**:
 `providers`, `commissions`, `custody`, `taxes`, `fx`, `other`.
 No production worker, live source scan, journal posting, merge, or
 original owner isolated-stage acceptance is included.
+
+## Accepted provider commission source consistency — 20th partial adapter
+
+This child introduces the strictly read-only
+`backend/operational_monitor_saved_commissions.py` source adapter.
+It reads only the saved owner-state
+`provider_statement_reconciliation.events` accepted-event map by the
+existing `operational_state_pages.read_view` path. Its source is
+**approved fee evidence**, separate from the `gateway_fees` adapter,
+which observes statement metadata and saved **pending reviews**.
+
+Each accepted event has an opaque event key, provider, kind, native
+currency, source file hash, normalized row fingerprint,
+`covered_event` link, fee net, fee VAT and fee total. The monitor:
+- Validates bounded saved event identity, source provenance and exact
+  signed-cent fee amounts;
+- Flags malformed source/provenance or fee components as
+  `source_unavailable`;
+- Flags `fee_net + fee_vat != fee_total` as `needs_review`;
+- Suppresses correctly formed accepted events **without** claiming their
+  financial GL fee recognition is fully verified.
+
+The monitor does **not** read original statement bytes or committed GL
+journal legs and cannot conclusively label a provider commission
+`not_posted`. Refund commission credits may legitimately be negative;
+their signed values are not converted to sales or payment obligations.
+No amount, order or employee ID, bank account, statement reference,
+original receipt or provider payload leaves the sanitized output.
+The accepted-state map is bounded to 350 events; an oversized snapshot
+is marked unavailable, never truncated and treated as zero.
+
+The pre-existing optional owner-bound saved worker remains **OFF by
+default**, with no new schedule, approval, mutation, financial posting
+or release request. Source coverage remains *partial with count null*,
+even for an empty map. Complete commission accounting requires an
+independently authenticated original fee-event-to-committed-GL check.
+
+**Current review-only code declarations:** 25 UI categories / 20 optional
+partial adapters / 5 categories without adapters: `providers`,
+`custody`, `taxes`, `fx`, `other`. No production activation or
+real owner isolated-stage acceptance was performed.

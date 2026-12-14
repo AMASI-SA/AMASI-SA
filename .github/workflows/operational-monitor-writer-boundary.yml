@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-payroll-liabilities-20261214)
+              # Saved approved commission review: exact parent #2418 only.
+              # Preserve current accounting release ancestry and writer checks.
+              if [[ "$EXPECTED_BASE" != "68afea9c95c770f6aa72b000240a8f18abb9b368" ]]; then
+                echo "::error::Approved commission review parent changed; re-review and pin"
+                exit 1
+              fi
+              ;;
             review/monitor-unified-current-accounting-base-20261214)
               # Salary-liability monitoring: require exact tested current
               # accounting-base integration draft #2417. No wildcard review
