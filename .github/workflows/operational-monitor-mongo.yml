@@ -79,6 +79,10 @@ jobs:
           PYTHONPATH: backend:backend/tests
           OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
         run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
+      - name: Install existing native fixture's isolated-test-only mock dependency
+        # Imported upstream native accounting test fixture references mongomock_motor.
+        # This adds no package to any application or production dependency.
+        run: python -m pip install --disable-pip-version-check mongomock-motor==0.0.36
       - name: Real disposable native supplier INPUT_VAT → verified sealed journal readback
         env:
           # The imported native Mongo fixture fails without this strict local URI.
