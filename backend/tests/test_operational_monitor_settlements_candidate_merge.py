@@ -198,3 +198,36 @@ def test_new_sample_is_not_a_cas_publisher_and_never_writes_money():
     assert result["inspected_receipts"] == 1
     assert result["source_reads_performed"] is False
     assert result["eligible_for_independent_category_publication"] is False
+
+
+def test_saved_generation_loader_disabled_never_touches_any_database(monkeypatch):
+    import asyncio
+    from operational_monitor_settlement_generation_read import (
+        read_exact_saved_settlement_generation,
+    )
+    monkeypatch.delenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", raising=False)
+    result = asyncio.run(read_exact_saved_settlement_generation(
+        None, owner_id=OWNER, bound_owner_id=OWNER,
+        expected_generation=GEN, authorize_owner=None,
+    ))
+    assert result["coverage"] == "unavailable" and result["count"] is None
+    assert result["rows"] == [] and not result["source_reads_performed"]
+    assert result["eligible_for_independent_category_publication"] is False
+
+
+def test_saved_generation_loader_refuses_untrusted_owner_and_generation_before_read(monkeypatch):
+    import asyncio
+    from operational_monitor_settlement_generation_read import (
+        read_exact_saved_settlement_generation,
+    )
+    monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+    with pytest.raises(ValueError, match="scope invalid"):
+        asyncio.run(read_exact_saved_settlement_generation(
+            None, owner_id=OWNER, bound_owner_id="other-owner",
+            expected_generation=GEN, authorize_owner=lambda: OWNER,
+        ))
+    with pytest.raises(ValueError, match="scope invalid"):
+        asyncio.run(read_exact_saved_settlement_generation(
+            None, owner_id=OWNER, bound_owner_id=OWNER,
+            expected_generation="not-a-generation", authorize_owner=lambda: OWNER,
+        ))
