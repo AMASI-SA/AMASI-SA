@@ -1,0 +1,32 @@
+{
+  "task": "DRIVER-CANCEL-DELIVERY-20261214",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/driver-cancel-delivery-20261214",
+  "source_baseline": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "status": "Read-only diagnosis confirmed: a recorded customer-cancellation request intentionally blocks fresh courier delivery confirmation. Awaiting the customer's actual cancellation/reversal outcome before choosing a recovery workflow; no runtime fix or business-state change made.",
+  "scope": "Investigate the driver app showing driver_cancellation_pending_staff_approval when confirming delivered. Preserve staff decision authority and all original delivery, payment, proof and cancellation history.",
+  "evidence": {
+    "reported_boundary": "User screenshot shows a failed delivery-confirmation dialog containing the raw technical code, not a completed delivery.",
+    "live_read_only": "Permitted native order read and cloud-browser order detail agree that the selected parcel is still delivering. The order tracking UI identifies the same courier and contains a recent native customer-requested-cancellation event after a prior unreachable-customer event. Customer identifiers, amounts, notes and event clocks are private and not copied into GitHub.",
+    "source_guard": "backend/store_delivery_driver_app_routes.py update_status rejects before delivery proof, provider delivery transition or financial posting when delivery_exception_code is customer_requested_cancel, or cancellation approval is reserved/completed. Exception replacement is also blocked while the request is pending.",
+    "source_unchanged": "Fresh fetched origin production baseline is recorded above. These native route/reassignment/cancellation files are unchanged from the prior reviewed courier-release production merge; no assumption that the newest origin commit has already deployed.",
+    "existing_specification": "backend/tests/test_store_delivery_cancel_approval.py::test_pending_cancellation_blocks_driver_delivery_and_exception_replacement explicitly expects this409 and zero earning/collection side effects. Inspected only; no fresh test execution claimed.",
+    "resolution_surface": "Inspected native staff cancellation approval and reassignment modules. They expose guarded approval that confirms Salla cancellation and preserves financial evidence. No explicit staff reject/withdraw-cancellation route was found in the searched native modules; do not substitute unassign/reassign or remove the flag behind the user's back.",
+    "android_limit": "The previously used emulator is currently disconnected; adb devices returns no attached device. No live Android mutation/reproduction, app reinstall or emulator boot attempted. Browser and source evidence provide the diagnosis."
+  },
+  "acceptance_contract": {
+    "cause": "confirmed by reported code, current native timeline event and exact source guard",
+    "business_resolution": "required clarification pending: whether the customer reversed cancellation and agreed to receive, or cancellation remains desired",
+    "code_change": "none; do not silently replace staff approval authority with courier override",
+    "financial_behavior": "no collection, fee, order delivered/canceled state or bank/cash mutation"
+  },
+  "user_clarification_pending": true,
+  "next_safe_action": "Obtain the actual customer outcome from the pending text question. If cancellation remains desired, retain the delivery block and prepare the permitted staff cancellation decision for the user. If the customer reversed it, define a staff-authorized rejection/withdrawal workflow retaining audit and race/financial guards; implement and test only that confirmed behavior, with a clear Arabic message. A future runtime change needs its own reviewed release; do not reuse the prior A/B intent or lease.",
+  "production_changed": false,
+  "financial_writes": false,
+  "runtime_files_changed": [],
+  "lease_created": false,
+  "publish_performed": false,
+  "unrelated_work_preserved": "Original user workspace has unrelated dirty Qoyod work and was not modified. Prior courier-balance task branch, partial financial acceptance, frozen release identity, unsaved cloud editors and other conversations' source remain untouched. New dedicated worktree uses only the fresh origin baseline.",
+  "updated_at_utc": "2026-12-14T19:09:44+00:00"
+}
