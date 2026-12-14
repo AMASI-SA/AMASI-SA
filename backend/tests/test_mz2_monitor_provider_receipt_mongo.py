@@ -649,9 +649,13 @@ def test_multi_page_candidate_does_not_clear_old_receipt_or_shipping_exception(m
         assert preview["observed_count"] == 27
         assert preview["newly_observed_count"] == 25
         assert preview["inspected_receipts"] == 26
-        assert preview["findings"][0]["source_id"] == "shipping:old"
+        assert any(x["source_id"] == "shipping:old"
+                   and x["expected_effect"] == "shipping_cost"
+                   and x["reason_code"] == "shipping_not_posted"
+                   and x["status"] == "not_posted" for x in preview["findings"])
         assert any(x["source_id"] == old_voucher["source_id"]
-                   and x["reason_code"] == "receipt_duplicate" for x in preview["findings"])
+                   and x["reason_code"] == "receipt_duplicate"
+                   and x["status"] == "needs_review" for x in preview["findings"])
         assert preview["eligible_for_independent_category_publication"] is False
         assert preview["financial_posting_performed"] is False
         assert "_verified_readings" not in preview
