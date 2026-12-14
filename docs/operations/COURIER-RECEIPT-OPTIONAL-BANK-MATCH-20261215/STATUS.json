@@ -40,7 +40,8 @@
     "Hosted native-contract and Store Delivery collection exposed an unchanged re-export still importing the renamed HTTP acceptance test. Updated that registration to the manual-ack test name. Its full evidence module now collects86cases, and the registered real HTTP case passed locally:1passed/85deselected,7.29s,exit0. Source829 readiness/other checks are superseded for final identity; fresh exact-head hosted CI is required. No runtime source change in this follow-up fix.",
     "Hosted Store Delivery2aa:393passed/35failed. All failures were old HTTP expectations requiring original statement matching/phase gates; new manual API deliberately accepts those decisions. Preserve the strict writer original-byte, namespace-duplicate and historical-claim checks as direct strict reconciliation tests; update actual HTTP bank journeys to saved fast acknowledgement, durable manual posting, unmatched statement status and no import requirement. These test adaptations are WIP and require a full Store Delivery rerun. No new runtime change and no intent from2aa may be deployed.",
     "SourceA7b hosted Store Delivery:428passed,79.41s,exit0. All original strict byte/claim/namespace assertions retained on the strict reconciliation service; manual HTTP paths separately assert queued ACK, worker once, saved bank and unmatched original statement. Candidate source Readiness frontend passed and froze intent artifact16826450219 on run49423759058. Archive SHA25614f0cb1615ce11e7c62911ddc7050b8d08d6767e51b5f5bac890a28a2659bae7 verified; exact A/J/backend1593/control353 Git manifests verified. Windows full original candidate validator correctly refused local0666 mode metadata; did not bypass or modify guard. Linux original validation/rehearsal remains mandatory.",
-    "B a57 committed only release/release-intent-v5.json afterA7b; exact candidate bytes/staged blob SHA256 matched. B pushed and full remote SHA matched, tracked clean. B hosted checks and adapter rehearsals pending. An overlapping full local428delivery run is still in progress; no local428pass claim yet."
+    "B a57 committed only release/release-intent-v5.json afterA7b; exact candidate bytes/staged blob SHA256 matched. B pushed and full remote SHA matched, tracked clean. B hosted checks and adapter rehearsals pending. An overlapping full local428delivery run is still in progress; no local428pass claim yet.",
+    "Full local CI-equivalent Store Delivery suite completed:428passed,231.44s,exit0; no failures or skips. This independently confirms the hosted sourceA428pass after all strict/manual policy test adaptations."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -101,5 +102,6 @@
   "intent_b": "a57bb2c55680815aad53984ac510f806dffe6b94",
   "runtime_release_id": "rg5-b4b103ce730bc615a2d1b9d8107915ce8434ee06f850ddbc8dd0262b5b0adbea",
   "intent_sha256": "1d2defce8dde1ec73bdcae89f833b1f4ddb902515c88f872ccc869d9d11e78d3",
-  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b"
+  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+  "rehearsal_helper": "REHEARSE_RELEASE.py in this NEVER DEPLOY evidence branch; pins A/B/J and exact reviewed intent bytes, calls original inactive guard and configured yarn build in a clean isolated clone. No lease/publish/business write."
 }
