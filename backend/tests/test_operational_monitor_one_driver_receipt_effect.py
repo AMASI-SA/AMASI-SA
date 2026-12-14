@@ -41,13 +41,15 @@ def fixtures(method="bank_transfer"):
     }
     receipt = {
         "user_id": OWNER, "assignment_id": ASSIGN, "driver_id": DRIVER,
+        "order_id": ORDER, "order_number": "1234",
         "token": TOKEN, "sha256": SHA, "status": "bound",
         "review_status": "approved", "operational_event_id": EV,
     }
     fact = {
         "id": EV, "review_id": REVIEW, "review_revision": 1,
         "financial_source": "operational", "assignment_id": ASSIGN,
-        "driver_id": DRIVER, "order_id": ORDER, "payment_method": method,
+        "driver_id": DRIVER, "order_id": ORDER, "order_number": "1234",
+        "payment_method": method,
         "amount": "120.50", "currency": "SAR", "receipt_reference": TOKEN,
         "receipt_hash": SHA, "movement_id": movement_id, "obligation_id": obligation_id,
     }
@@ -216,6 +218,9 @@ def test_one_original_review_receipt_decision_and_effect_match_with_partial_scop
     ("review", "operational_approval_status", "pending"),
     ("review", "payment_method", "cash"),
     ("review", "amount", "120.55"),
+    ("review", "order_number", "other-number"),
+    ("receipt", "order_id", "another-order"),
+    ("receipt", "order_number", "other-number"),
     ("receipt", "review_status", "pending"),
     ("receipt", "sha256", "invalid"),
     ("receipt", "operational_event_id", "wrong"),
