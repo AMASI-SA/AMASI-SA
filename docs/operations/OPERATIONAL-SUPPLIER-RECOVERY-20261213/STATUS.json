@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue task-specific OPERATIONAL-EMKAN-SOURCE-FEES-20261214 STATUS; completed original-reader and supplier recovery must not be replayed. Evidence-only parent branch must never be deployed.",
-  "updated_utc": "2026-12-14T00:12:49.070665+00:00",
+  "updated_utc": "2026-12-14T00:23:04.907972+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -940,7 +940,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "OWN_NORMAL_ADAPTER_PASSED_OWN_PREPARE_PREPUBLISH_PASSED_SINGLE_NATIVE_PUBLISH_STARTED",
+    "state": "NATIVE_BUILD_COMPLETED_CLOUD_ROLLOUT_PENDING_NO_FINANCIAL_WRITE",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -1038,7 +1038,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Observe this existing native publication only; never click publish again while uncertain. Require newer explicit native Deployment Succeeded/finished green. Then launch exactly one durable original full production_release_guard.py verify --url https://mezansalla.com, preserving PID/start/stdout/stderr/exit receipt and report hash. Never run another verifier/status while original holds the operation lock; inspect its files/process only. No actual financial write until native success AND full original3verify exit0/exact A/M/R with fresh inactive guard. Preserve owned lease; do not touch foreign leases or replay completed recovery.",
+    "next": "Observe the existing cloud rollout only. Require newer explicit native success then exactly one durable original full3 verifier, with original logs/exits and exact identity checks. After both pass and own guard is inactive, refresh owner source context and preserve before/after receipts, manual movements/openings; use saved originals if available, otherwise verified exact original bytes via native owner upload. Native acceptance/readback and duplicate/replay evidence are still outstanding. Do not claim all historical review cases resolved or unproved bank receipts approved.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -1105,11 +1105,22 @@
       "prepublish_original_sha256": "31d77c390f4b8847a31063c090aa29a9dfcd9fd9d07fa9c176cd5da45ee8a410",
       "prepublish_original_path": ".git/emkan-fees-2404/prepublish.json",
       "single_final_native_publish_click": true,
-      "native_status": "Deployment Started Dec14,03:11AM; expanded details Workspace ready / Packaging latest code snapshot, pending success",
+      "native_status": "Publishing website to cloud after build / Database ready; Deployment Started Dec14,03:11AM, newer explicit success still pending",
       "prior_publish": "100th / Deployment finished Dec14,02:29AM",
       "newer_explicit_success_observed": false,
       "full_original_verifier_started": false,
       "actual_cloud_outer_argv_or_snapshot_order_not_inferred": true
+    },
+    "owner_private_acceptance_preparation": {
+      "scope": "Owner-local originals, independently calculated source fee totals and pre-mutation projected records only; no financial write. No private identities, values or counts committed.",
+      "original_filename_byte_copy_manifest_sha256": "5d600cc6bed5cf3d4a6a92eacb34a982b1e471c79c814529b9856dedb12309da",
+      "independent_original_fee_totals_sha256": "ffb1f58e2f16a819757fa62d991d5e60415febaea1e053ba6e8b7f69d0e1eefb",
+      "pre_release_manifest_and_complete_projected_openings_sha256": "269fb0ef2c611ccd512fa837899b34a5e23efd16837de43ccbbb1e4ba40870cb",
+      "complete_projected_movements_sha256": "1758cd560db31996705e1f9ed9980809325c2ae04815ffd1a329a016c37b0f2b",
+      "all_prior_projected_movements_exact": true,
+      "projection_omissions_retained": true,
+      "independent_reader_diagnosis": "An incorrect original declared worksheet dimension initially yielded no rows and correctly stopped before saving a report. Bounded actual-cell reading after reset_dimensions verifies source arithmetic; no original bytes, parser expectations, app source or financial data changed.",
+      "saved_source_picker": "Empty before this release; re-read only after full release proof. If still no native reusable original exists, use byte-identical original-filename copies through native owner file chooser/upload, preserving old immutable documents. No fallback direct DB or invented mapping."
     }
   }
 }
