@@ -15,8 +15,12 @@ ROUTES = ROOT / "backend/operational_monitoring_routes.py"
 def test_receipt_preview_is_visible_only_in_settlements_category():
     page = PAGE.read_text(encoding="utf-8")
     assert "import SettlementReceiptPreview" in page
-    assert "selected?.[0] === 'settlements' && <SettlementReceiptPreview/>" in page
-    assert "selected?.[0] === 'orders' && <OriginalSallaSourceGaps/>" in page
+    assert "isSourcePanel && selected[0] === 'settlements' && <SettlementReceiptPreview/>" in page
+    assert "isSourcePanel && selected[0] === 'orders' && <OriginalSallaSourceGaps/>" in page
+    assert "className=\"monitor-sidebar\"" in page
+    assert 'data-testid="monitor-mobile-select"' in page
+    assert 'data-testid="monitor-tab-source"' in page
+    assert "next.delete('detail')" in page
 
 
 def test_preview_is_click_only_and_requires_explicit_owner_action():
