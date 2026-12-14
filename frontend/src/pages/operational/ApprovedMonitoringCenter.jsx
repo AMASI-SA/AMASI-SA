@@ -241,6 +241,8 @@ export default function ApprovedMonitoringCenter() {
   const [params, setParams] = useSearchParams();
   const requested = params.get('section');
   const selected = SECTIONS_BY_ID[requested] || null;
+  const isSourcePanel = Boolean(selected && ['orders', 'settlements'].includes(selected[0])
+    && params.get('detail') === 'source');
   const [overview, setOverview] = useState(initial);
   const [result, setResult] = useState(initial);
   const [offset, setOffset] = useState(0);
@@ -258,7 +260,12 @@ export default function ApprovedMonitoringCenter() {
   }, [reload]);
 
   useEffect(() => {
-    if (!selected) { setResult({ loading: false, data: null, error: null }); return; }
+    // Read the currently displayed saved section only. Opening a native
+    // source panel must not start a hidden saved-results fetch.
+    if (!selected || isSourcePanel) {
+      setResult({ loading: false, data: null, error: null });
+      return;
+    }
     const controller = new AbortController();
     setResult(initial);
     api.section(selected[0], offset, controller.signal).then(data => {
@@ -267,45 +274,105 @@ export default function ApprovedMonitoringCenter() {
       if (!controller.signal.aborted) setResult({ loading: false, data: null, error });
     });
     return () => controller.abort();
-  }, [selected, offset, reload]);
+  }, [selected, isSourcePanel, offset, reload]);
 
   const byId = useMemo(() => Object.fromEntries((overview.data?.categories || [])
     .map(item => [item.category, item])), [overview.data]);
 
   const select = category => {
     const next = new URLSearchParams(params);
-    if (category) next.set('section', category);
+    if (category && SECTIONS_BY_ID[category]) next.set('section', category);
     else next.delete('section');
+    next.delete('detail');
     next.set('view', 'monitor');
+    setOffset(0);
+    setParams(next);
+  };
+  const setDetail = detail => {
+    if (!selected || !['orders', 'settlements'].includes(selected[0])) return;
+    const next = new URLSearchParams(params);
+    if (detail === 'source') next.set('detail', 'source');
+    else next.delete('detail');
     setOffset(0);
     setParams(next);
   };
 
   return <div className="monitor-page" data-testid="operational-monitor-page">
     <Heading title="إدارة المراقبة المحاسبية"
-      subtitle="تكتشف القيود التي لم تُسجل، دون تغيير مسار تسجيل الأرصدة التشغيلية."/>
+      subtitle="كل قسم مستقل لعرض القيود والعمليات التي تحتاج مراجعة، دون تغيير تسجيل الأرصدة."/>
     <div className="monitor-intro">
       <Icon name="shield-check"/>
-      <p>هذه الصفحة مستقلة عن تقارير الأرصدة. تقرأ نتائج فحص محفوظة فقط؛ ولا تُنشئ قيودًا أو تحدّث الأرصدة أو تعيد الترحيل تلقائيًا.</p>
+      <p>المراقبة تعرض النتائج المحفوظة فقط. لا تُنشئ قيودًا أو تُحدّث الأرصدة أو تعيد الترحيل تلقائيًا.</p>
     </div>
     {overview.error && <p role="alert" className="note">{messageForError(overview.error)}</p>}
     {overview.loading && <p role="status">جارٍ قراءة ملخص المراقبة…</p>}
-    {selected && <div className="monitor-breadcrumb">
-      <button type="button" onClick={() => select(null)}>جميع أقسام المراقبة</button>
-      <Icon name="chevron-left"/><strong>{selected[1]}</strong>
-    </div>}
-    {!selected ? <div className="monitor-groups" data-testid="monitor-sections">
-      {MONITOR_GROUPS.map(group => <section key={group.id} aria-label={group.title}>
-        <h2 className="monitor-group-title">{group.title}</h2>
-        <div className="monitor-grid">{group.items.map(entry =>
-          <SectionCard key={entry[0]} entry={entry}
-            meta={byId[entry[0]]} onOpen={select}/>)}</div>
-      </section>)}
-    </div> : <Results selected={selected} data={result.data} error={result.error}
-      loading={result.loading} onRetry={() => setReload(n => n + 1)}
-      offset={offset} onPage={setOffset}/>}
-    {selected?.[0] === 'orders' && <OriginalSallaSourceGaps/>}
-    {selected?.[0] === 'settlements' && <SettlementReceiptPreview/>}
-    <p className="monitor-footer">العدد «—» يعني أن مصدر هذا القسم لم يقدّم فحصًا مكتملًا، وليس صفر قيود مفقودة.</p>
+
+    <div className="monitor-workspace">
+      <aside className="monitor-sidebar" aria-label="أقسام المراقبة" data-testid="monitor-sections">
+        <div className="monitor-sidebar-head">
+          <strong>أقسام المراقبة</strong>
+          <small>اختر قسمًا لعرض عملياته فقط</small>
+        </div>
+        <nav className="monitor-sidebar-scroll" aria-label="التنقل بين أقسام المراقبة">
+          {MONITOR_GROUPS.map(group => <section className="monitor-nav-group"
+            key={group.id} aria-label={group.title}>
+            <h2 className="monitor-group-title">{group.title}</h2>
+            <div className="monitor-nav-items">{group.items.map(entry =>
+              <SectionCard key={entry[0]} entry={entry} meta={byId[entry[0]]}
+                active={selected?.[0] === entry[0]} onOpen={select}/>)}</div>
+          </section>)}
+        </nav>
+      </aside>
+
+      <div className="monitor-content">
+        <div className="monitor-mobile-navigation">
+          <label htmlFor="monitor-mobile-section">القسم الذي تريد مراقبته</label>
+          <select id="monitor-mobile-section" data-testid="monitor-mobile-select"
+            value={selected?.[0] || ''} onChange={event => select(event.target.value)}
+            aria-label="اختر قسم المراقبة">
+            <option value="">اختر قسم المراقبة</option>
+            {MONITOR_GROUPS.map(group => <optgroup key={group.id} label={group.title}>
+              {group.items.map(([id, title]) => <option value={id} key={id}>{title}</option>)}
+            </optgroup>)}
+          </select>
+        </div>
+        {!selected ? <section className="panel sheet monitor-empty-category"
+            data-testid="monitor-empty-category">
+          <Icon name="list-checks"/>
+          <h2>اختر القسم الذي تريد متابعته</h2>
+          <p>الطلبات المعلقة، التواصيل، الموردون، التسويات وغيرها؛ كل قسم له صفحة نتائج مستقلة.</p>
+          <p>العدد «—» يعني أن الفحص غير مكتمل أو أن المصدر غير مربوط، وليس صفر قيود مفقودة.</p>
+        </section> : <>
+          <div className="monitor-section-heading">
+            <div>
+              <small>إدارة المراقبة / {MONITOR_GROUPS.find(group =>
+                group.items.some(item => item[0] === selected[0]))?.title}</small>
+              <h2>{selected[1]}</h2>
+              <p>{selected[3]}</p>
+            </div>
+            <Coverage meta={byId[selected[0]]}/>
+          </div>
+          {['orders', 'settlements'].includes(selected[0]) && <div
+              className="monitor-detail-tabs" aria-label="طريقة عرض القسم">
+            <button type="button" aria-pressed={!isSourcePanel}
+              data-testid="monitor-tab-saved"
+              className={!isSourcePanel ? 'monitor-detail-active' : ''}
+              onClick={() => setDetail('saved')}>العمليات المعلقة</button>
+            <button type="button" aria-pressed={isSourcePanel}
+              data-testid="monitor-tab-source"
+              className={isSourcePanel ? 'monitor-detail-active' : ''}
+              onClick={() => setDetail('source')}>
+              {selected[0] === 'orders' ? 'طلبات سلة التي لم تصل' : 'معاينة سندات القبض'}
+            </button>
+          </div>}
+          {!isSourcePanel && <Results selected={selected} data={result.data}
+            error={result.error} loading={result.loading}
+            onRetry={() => setReload(n => n + 1)} offset={offset} onPage={setOffset}/>}
+          {isSourcePanel && selected[0] === 'orders' && <OriginalSallaSourceGaps/>}
+          {isSourcePanel && selected[0] === 'settlements' && <SettlementReceiptPreview/>}
+        </>}
+      </div>
+    </div>
+    <p className="monitor-footer">كل قسم يعرض نتائج فحصه فقط، والنتائج الجزئية لا تثبت اكتمال تسجيل جميع القيود.</p>
   </div>;
 }
