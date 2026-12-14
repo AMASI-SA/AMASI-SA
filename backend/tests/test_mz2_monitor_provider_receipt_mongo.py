@@ -486,6 +486,86 @@ def test_saved_settlement_generation_reader_rejects_missing_or_mixed_snapshot(mo
     run(execute)
 
 
+def test_owner_paged_receipt_manifest_over_25_does_not_drop_the_second_page(monkeypatch):
+    from operational_monitor_provider_receipt_paging import (
+        FLAG as PAGING_FLAG, inspect_provider_receipt_page,
+        _read_private_receipt_page, assemble_verified_receipt_pages,
+    )
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(PAGING_FLAG, "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        # Distinct stored IDs are discovered; deliberately incomplete rows
+        # stay as review/unknown rather than being discarded as no liability.
+        await db.mz2_bank_receipts.insert_many([
+            {"user_id": "owner", "id": f"synthetic-source-{n:02d}"}
+            for n in range(25)
+        ])
+        before = await inventory(db)
+        kwargs = dict(owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        first = await _read_private_receipt_page(db, **kwargs, offset=0)
+        assert first["status"] == "page_inspected", first
+        assert first["inspected_receipts"] == 25 and first["next_offset"] == 25
+        second = await _read_private_receipt_page(
+            db, **kwargs, offset=25,
+            expected_manifest_digest=first["manifest_digest"])
+        assert second["status"] == "page_inspected", second
+        assert second["inspected_receipts"] == 1 and second["has_more"] is False
+        combined = assemble_verified_receipt_pages([first, second], owner_id="owner")
+        assert combined["inspected_receipts"] == 26
+        assert combined["coverage"] == "partial" and combined["count"] is None
+        assert combined["source_full_inventory_verified"] is False
+        assert combined["eligible_for_independent_category_publication"] is False
+        assert len(combined["findings"]) == 25  # One real posted receipt is clean.
+        assert all(item["status"] in ("needs_review", "source_unavailable")
+                   for item in combined["findings"])
+        public = await inspect_provider_receipt_page(
+            db, **kwargs, offset=25,
+            expected_manifest_digest=first["manifest_digest"])
+        assert "_verified_readings" not in public
+        assert public["next_offset"] is None and public["count"] is None
+        assert before == await inventory(db)
+        assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
+    run(execute)
+
+
+def test_owner_receipt_pagination_rejects_changed_inventory_between_pages(monkeypatch):
+    from operational_monitor_provider_receipt_paging import (
+        FLAG as PAGING_FLAG, inspect_provider_receipt_page,
+    )
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(PAGING_FLAG, "1")
+
+    async def execute(db):
+        await voucher(db)
+        await db.mz2_bank_receipts.insert_many([
+            {"user_id": "owner", "id": f"synthetic-source-{n:02d}"}
+            for n in range(25)
+        ])
+        kwargs = dict(owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        first = await inspect_provider_receipt_page(db, **kwargs, offset=0)
+        assert first["status"] == "page_inspected" and first["next_offset"] == 25
+        await db.mz2_bank_receipts.insert_one({
+            "user_id": "owner", "id": "synthetic-new-record"})
+        before = await inventory(db)
+        second = await inspect_provider_receipt_page(
+            db, **kwargs, offset=25,
+            expected_manifest_digest=first["manifest_digest"])
+        assert second["status"] == "source_unavailable"
+        assert second["reason_code"] == "receipt_manifest_changed_since_previous_page"
+        assert second["count"] is None and second["observed_count"] is None
+        assert second["findings"] == [] and second["next_offset"] is None
+        assert second["financial_posting_performed"] is False
+        assert before == await inventory(db)
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
