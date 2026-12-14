@@ -9,14 +9,14 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **13 declared partial saved-source adapters** in the optional worker.
-- **12 still without that worker adapter**: `inventory`, `pos_receipts`,
+- **14 declared partial saved-source adapters** in the optional worker.
+- **11 still without that worker adapter**: `inventory`, `pos_receipts`,
   `providers`, `gateway_fees`, `commissions`, `expenses`,
-  `advertising`, `payroll`, `custody`, `taxes`, `fx`, `other`.
+  `payroll`, `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
-The adapter reads only saved Mezan V2 `mz2_supplier_payment_operations`
+The supplier-payment adapter reads only saved Mezan V2 `mz2_supplier_payment_operations`
 metadata, owner-scoped by `user_id`, with bounded, indexed-read-friendly
 cursor semantics. Its source statuses are:
 - `pending` → **awaiting_execution**, no indication of a missing GL posting.
@@ -38,7 +38,7 @@ which this monitor does not perform.
 `backend/operational_monitor_source_coverage.py` compares category
 declarations, saved worker adapters, and monitor-only candidate allowlist,
 but never reads the DB. Its counts are **code coverage only** and all
-`certified_missing_count` values remain null. The 12 still-unconnected
+`certified_missing_count` values remain null. The 11 still-unconnected
 sections must never display zero as a certified financial conclusion.
 
 Tests are synthetic and cover owner isolation, bound read-only projection,
@@ -55,3 +55,34 @@ boundary and current accounting release ancestry. Parent #2408 and its base
 acceptance and before/after ledger-fingerprint verification are separate
 mandatory steps. No merge, production deployment, worker activation or
 journal posting is permitted by this document.
+
+## Advertising source adapter (stacked review)
+
+The 14th declared partial-source adapter is `advertising`:
+`backend/operational_monitor_saved_advertising.py`. It uses the **existing
+read-only local AdsManagerService** to compare saved Snapchat, TikTok and
+Meta platform-reported spend against already posted `general_ledger`
+advertising expense. It does not contact those platforms or post money.
+
+It reads **seven completed Riyadh business days**, not today's incomplete
+day; the report must use `observe_only` policy with all advertising
+mutations disabled. Source currencies, FX evidence, local data freshness,
+source-row limits and account/day alignment are governed by the existing
+AdsManagerService contracts.
+
+Only an explicitly aligned `drift` is labeled `needs_review` and it
+**still does not prove an unposted journal**. Aggregate-period-only
+differences, unavailable spend/ledger values and unverified source limits
+are labeled `source_unavailable`. Matching providers generate no new
+exception; all reported totals remain `count=null` because the source
+inventory is not certified complete. No original campaign data, account
+identifiers, tokens, advertising metrics or bank information are
+published by this monitor.
+
+With `advertising` included, the **remaining 11 categories without
+a declared saved-source worker adapter** are: `inventory`,
+`pos_receipts`, `providers`, `gateway_fees`, `commissions`,
+`expenses`, `payroll`, `custody`, `taxes`, `fx`, `other`.
+
+The adapter exists **only in a stacked draft review**. No stage/production
+worker has been activated and no full financial reconciliation is certified.
