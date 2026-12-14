@@ -156,6 +156,74 @@ class OptionValuesPreview(Input):
                               "option_id": self.option_id, "changes": changes}}
 
 
+class OptionManagementPreview(Input):
+    """Safe flat create/update/delete of a choice option on an existing product.
+
+    Reuses the existing native Salla provider proposal and execution fences.
+    A complete values array replaces prior option values; omission preserves them.
+    """
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+
+    mode: Literal["create", "update", "delete"]
+    product_id: str = Field(pattern=r"^[1-9][0-9]{0,29}$")
+    idempotency_key: str = Field(min_length=8, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
+    option_id: str | None = Field(default=None, pattern=r"^[1-9][0-9]{0,29}$")
+    option_name: str | None = Field(default=None, min_length=1, max_length=100)
+    required: StrictBool | None = None
+    value_names: list[str] | None = Field(default=None, min_length=1, max_length=100)
+    value_prices: list[Money] | None = Field(default=None, min_length=1, max_length=100)
+
+    @model_validator(mode="after")
+    def check_mode(self):
+        if self.option_name is not None:
+            self.option_name = self.option_name.strip()
+            if not self.option_name:
+                raise ValueError("product_option_name_empty")
+        if self.value_names is not None:
+            if any(type(name) is not str for name in self.value_names):
+                raise ValueError("product_option_value_name_string_required")
+            self.value_names = [name.strip() for name in self.value_names]
+            if (any(not name or len(name) > 100 for name in self.value_names)
+                    or len({name.casefold() for name in self.value_names}) != len(self.value_names)):
+                raise ValueError("product_option_values_duplicate_or_empty")
+        if self.value_prices is not None:
+            if self.value_names is None or len(self.value_prices) != len(self.value_names):
+                raise ValueError("product_option_price_count_mismatch")
+            if any(type(value) is bool for value in self.value_prices):
+                raise ValueError("product_option_price_must_be_number")
+        if self.mode == "create":
+            if self.option_id is not None or not self.option_name or not self.value_names:
+                raise ValueError("product_option_create_requires_name_and_values_without_id")
+        elif self.mode == "update":
+            if self.option_id is None or not any(key in self.model_fields_set for key in (
+                    "option_name", "required", "value_names")):
+                raise ValueError("product_option_update_requires_id_and_changes")
+        else:
+            if (self.option_id is None or self.option_name is not None or self.required is not None
+                    or self.value_names is not None or self.value_prices is not None):
+                raise ValueError("product_option_delete_requires_only_id")
+        if self.option_id is None and "option_id" in self.model_fields_set:
+            raise ValueError("product_option_id_null_disallowed")
+        return self
+
+    def to_preview(self) -> dict:
+        operation = {"kind": "option_" + self.mode, "product_id": self.product_id}
+        if self.option_id:
+            operation["option_id"] = self.option_id
+        if self.mode != "delete":
+            fields = {}
+            if self.option_name is not None:
+                fields["name"] = self.option_name
+            if self.required is not None:
+                fields["required"] = self.required
+            if self.value_names is not None:
+                fields["values"] = [
+                    {"name": name, **({"price": float(self.value_prices[i])} if self.value_prices is not None else {})}
+                    for i, name in enumerate(self.value_names)
+                ]
+            operation["option" if self.mode == "create" else "changes"] = fields
+        return {"action": "provider", "idempotency_key": self.idempotency_key, "operation": operation}
+
 class Preview(Input):
     action: Literal["create", "update", "media", "provider"]
     idempotency_key: str = Field(strict=True, min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
