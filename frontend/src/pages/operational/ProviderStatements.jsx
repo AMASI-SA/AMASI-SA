@@ -93,7 +93,7 @@ function Frame({ children, providerId }) {
     const pages = managedWebPages(useOptionalAuth()?.user);
     return <main className="op-page op-statements mz-finance-tool" dir="rtl" data-testid="provider-statements-page">
         <OperationalToolBack/><header><span className="op-eyebrow">ميزان 2 · الأرصدة التشغيلية</span><h1>مطابقة كشوف منصات الدفع{providerNames[providerId] ? ` · ${providerNames[providerId]}` : ""}</h1>
-            <p>ارفع كشف تابي أو تمارا أو سلة أو إمكان أو باي بال. تُحفظ كشوف إمكان وباي بال للمراجعة فقط دون قيود محاسبية تلقائية.</p>
+            <p>ارفع كشف تابي أو تمارا أو سلة أو إمكان أو باي بال. تُسجل الرسوم الفعلية بقيد منفصل عن قيمة الطلب. كشوف باي بال للمراجعة فقط.</p>
             {grantedWebLink(pages, "/operational-balances/financial-position?view=providers") && <a className="op-statement-link" href="/operational-balances/financial-position?view=providers">عرض أرصدة منصات الدفع</a>}
         </header>{children}
     </main>;
@@ -112,7 +112,7 @@ export default function ProviderStatements({ providerId: selectedProvider } = {}
     if (!user || (!owner && !grant)) return <Frame providerId={providerId}><p role="alert" className="op-error">تحتاج صلاحية كشوف منصات الدفع لعرض هذه الصفحة.</p></Frame>;
     if (!supported) return <Frame providerId={providerId}><section className="op-statement-upload" role="status">
         <h2>{providerNames[providerId] ? `كشوف ${providerNames[providerId]}` : "منصة غير معروفة"}</h2>
-        <p>الاستيراد المتاح لكشوف تابي وتمارا وسلة وإمكان وباي بال؛ إمكان وباي بال للمراجعة فقط. لا يوجد مستورد معتمد لهذه المنصة في هذه الصفحة.</p>
+        <p>الاستيراد متاح لكشوف تابي وتمارا وسلة وإمكان وباي بال؛ كشوف باي بال للمراجعة فقط. لا يوجد مستورد معتمد لهذه المنصة في هذه الصفحة.</p>
         <a className="op-statement-link" href={statementPath()}>عرض الكشوف المدعومة</a>
     </section></Frame>;
     return <Frame providerId={providerId}><StatementWorkspace key={JSON.stringify([identity, providerId])} providerId={providerId} owner={owner} writable={owner || grant?.mode === "write"} /></Frame>;
@@ -467,13 +467,13 @@ function StatementWorkspace({ writable, providerId, owner }) {
                         </form>}
                 </section>}
                 {writable && <form id="upload" tabIndex={-1} ref={revealAnchor} onSubmit={upload} className="op-statement-upload" data-testid="provider-statement-upload">
-                    <h2>رفع كشف{providerId ? ` ${providerNames[providerId]}` : ""}{providerId === "emkan" ? " للمراجعة" : " للمطابقة"}</h2>
+                    <h2>رفع كشف{providerId ? ` ${providerNames[providerId]}` : ""}{providerId === "paypal" ? " للمراجعة" : " للمطابقة"}</h2>
                     <label className="op-field">ملف كشف المنصة
                         <input key={fileKey} type="file" accept={providerId === "paypal" ? ".csv,text/csv" : providerId ? ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : ".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"}
                             aria-label="ملف كشف المنصة" disabled={disabled || !history.permissions.upload || !history.started_at} onChange={chooseFile} />
                     </label>
-                    <p className="op-muted">{providerId === "emkan" || providerId === "paypal" ? `${providerId === "paypal" ? "باي بال: كشف Activity Download بصيغة CSV" : "إمكان: كشف Excel"} للمراجعة فقط، بلا قيود أو رسوم أو استرجاعات تلقائية.` : "ملف Excel أصلي · حتى 10 ميجابايت و10,000 سطر. تُعتمد رسوم العمليات المطابقة من الكشف، وتبقى الفروق للمراجعة."}</p>
-                    <button type="submit" className="op-primary" disabled={disabled || !history.permissions.upload || !history.started_at || !file}>{providerId === "emkan" || providerId === "paypal" ? `رفع كشف ${providerNames[providerId]} للمراجعة` : "رفع الكشف ومطابقته"}</button>
+                    <p className="op-muted">{providerId === "paypal" ? "باي بال: كشف Activity Download بصيغة CSV للمراجعة فقط، بلا قيود أو رسوم أو استرجاعات تلقائية." : providerId === "emkan" ? "تُطابق عمولات إمكان برقم فاتورة الطلب في الكشف مع قيمة الطلب المسجلة مسبقًا. يظهر فرق تقريب الكشف منفصلًا؛ وتبقى سطور الاسترجاع والبيانات الناقصة للمراجعة." : "ملف Excel أصلي · حتى 10 ميجابايت و10,000 سطر. تُعتمد رسوم العمليات المطابقة من الكشف، وتبقى الفروق للمراجعة."}</p>
+                    <button type="submit" className="op-primary" disabled={disabled || !history.permissions.upload || !history.started_at || !file}>{providerId === "paypal" ? "رفع كشف باي بال للمراجعة" : "رفع الكشف ومطابقته"}</button>
                     <p className="op-muted">رفع الكشف أو اعتماد مطابقته لا يثبت وصول تحويل إلى البنك.</p>
                 </form>}
                 {detail && <section className="op-statement-review" aria-label="مطابقة الكشف" data-testid="provider-statement-review">
@@ -525,7 +525,8 @@ function StatementWorkspace({ writable, providerId, owner }) {
                                     <td><bdi>{statementMoney(row.principal_amount)}</bdi><small>{statementText(row.native_currency)}</small></td>
                                     <td><span>المتغير قبل الضريبة <bdi>{statementMoney(row.fee_variable_net)}</bdi></span>
                                         <span>الثابت قبل الضريبة <bdi>{statementMoney(row.fee_fixed_net)}</bdi></span>
-                                        <span>مجموع الرسم <bdi>{statementMoney(row.fee_net)}</bdi></span><span>الضريبة <bdi>{statementMoney(row.fee_vat)}</bdi></span>
+                                        <span>مجموع الرسم <bdi>{statementMoney(row.provider === "emkan" ? row.reported_fee_net ?? row.fee_net : row.fee_net)}</bdi></span><span>الضريبة <bdi>{statementMoney(row.fee_vat)}</bdi></span>
+                                        {row.provider === "emkan" && row.source_rounding_adjustment != null && row.source_rounding_adjustment !== "0.00" && <small>فرق تقريب الكشف <bdi>{statementMoney(row.source_rounding_adjustment)} {statementText(row.native_currency)}</bdi></small>}
                                         <strong>الإجمالي <bdi>{statementMoney(row.fee_total)}</bdi></strong><small>{statementText(row.native_currency)}</small></td>
                                     <td>{row.existing.length ? <>
                                         <ul className="op-statement-records">{row.existing.map(record => <li key={record.id}>

@@ -18,6 +18,7 @@ MAX_AVERAGE_PROFILES = 32
 AVERAGE_SCHEMA = "statement_variable_weighted_average_v1"
 AVERAGE_CALCULATION = "sale_variable_fees_before_vat_over_sale_principal"
 PROVIDERS = frozenset(("tabby", "tamara", "salla"))
+ACTUAL_FEE_PROVIDERS = PROVIDERS | {'emkan'}
 REVIEW = "provider_statement_fee_review_required"
 RIYADH = timezone(timedelta(hours=3))
 
@@ -438,11 +439,11 @@ def prepare_statement_fee_context(state):
             continue
         oid = str(fact.get("order_id") or "")
         try:
-            if key.startswith("capture:") and oid and fact.get("provider") in PROVIDERS:
+            if key.startswith("capture:") and oid and fact.get("provider") in ACTUAL_FEE_PROVIDERS:
                 context["captures"][oid, fact["provider"]][key] = _positive(fact.get("amount"))
-            elif key.startswith("refund:") and oid and key.split(":", 2)[1] in PROVIDERS:
+            elif key.startswith("refund:") and oid and key.split(":", 2)[1] in ACTUAL_FEE_PROVIDERS:
                 context["refunds"][oid, key.split(":", 2)[1]][key] = _positive(fact.get("amount"))
-            elif key == "provider_order_balance:" + oid and fact.get("provider") in PROVIDERS:
+            elif key == "provider_order_balance:" + oid and fact.get("provider") in ACTUAL_FEE_PROVIDERS:
                 context["pages"][oid, fact["provider"]] = _positive(fact.get("paid"))
         except ValueError:
             continue
@@ -520,7 +521,7 @@ def prepare_statement_fee_context(state):
             except ValueError:
                 pass
     for movement in context["movements"].values():
-        if (movement.get("party_type") != "provider" or movement.get("party_id") not in PROVIDERS
+        if (movement.get("party_type") != "provider" or movement.get("party_id") not in ACTUAL_FEE_PROVIDERS
                 or movement.get("kind") == "correction" or movement.get("direction") != "incoming"):
             continue
         scope = movement.get("currency"), movement["party_id"]
@@ -583,7 +584,7 @@ def _check_event(state, event, context):
         raise ValueError(REVIEW)
     provider, oid = event.get("provider"), str(event.get("order_id") or "")
     kind, currency = event.get("kind"), event.get("native_currency")
-    if (provider not in PROVIDERS or not oid or kind not in {"capture", "refund"}
+    if (provider not in ACTUAL_FEE_PROVIDERS or not oid or kind not in {"capture", "refund"}
             or not isinstance(event.get("event_key"), str) or not event["event_key"].strip()
             or event.get("confirmation") not in {"exact_match", "owner_approved"}
             or not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency)):
@@ -608,6 +609,12 @@ def _check_event(state, event, context):
     order = context["orders"].get(oid)
     if not isinstance(order, dict):
         raise ValueError("provider_statement_fee_currency_conflict")
+    if provider == 'emkan':
+        from operational_emkan_statement import check_emkan_event
+        try:
+            check_emkan_event(event, order)
+        except (ValueError, TypeError):
+            raise ValueError('provider_statement_fee_emkan_source_invalid') from None
     if order.get("currency") != currency:
         if not isinstance(event.get("statement_fx"), dict):
             raise ValueError("provider_statement_fee_currency_conflict")
@@ -775,13 +782,17 @@ def commission_entries(state):
             identity = "provider_commission:" + statement_evidence_fingerprint([state["owner_id"], *pair, item["cover"]])
             business_day = (str(event["event_date"])[:10] if event.get("event_date") else
                             _stamp(event["accepted_at"]).astimezone(RIYADH).date().isoformat())
-            result.append({"id": identity, "kind": "provider_commission", "party_type": "provider",
+            entry = {"id": identity, "kind": "provider_commission", "party_type": "provider",
                 "party_id": pair[1], "currency": event["native_currency"], "amount": format(abs(fee), ".2f"),
                 "side": "for_party" if fee > 0 else "for_us", "business_date": business_day,
                 "recorded_at": event["accepted_at"], "order_id": pair[0], "order_number": claim.get("order_number")
                     or context["orders"][pair[0]].get("order_number"), "obligation_id": claim_id,
                 "covered_payment_id": item["cover"][1], "fee_net": event["fee_net"], "fee_vat": event["fee_vat"],
-                "source_file_hash": event["source"]["file_hash"], "actor_id": "operational_worker"})
+                "source_file_hash": event["source"]["file_hash"], "actor_id": "operational_worker"}
+            if event['provider'] == 'emkan':
+                entry.update(reported_fee_net=event['reported_fee_net'],
+                             source_rounding_adjustment=event['source_rounding_adjustment'])
+            result.append(entry)
     return result
 
 

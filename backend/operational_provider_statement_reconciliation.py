@@ -39,6 +39,8 @@ MESSAGES = {
     'statement_payment_proved': 'أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة؛ لا يشترط تاريخ التحصيل ولا مساواة حصة المنصة بكامل الطلب.',
     'statement_order_total_fee_only': 'أصل دفعة العميل مسجل مسبقًا؛ احتسبت عمولة الكشف الفعلية بالريال بقيد مستقل دون تغيير أصل الدفعة.',
     'statement_row_incomplete': 'بيانات السطر أو العملة أو العمولة غير مكتملة؛ راجع أصل الكشف.',
+    'statement_emkan_source_review': 'تعذر إثبات عمولة هذا السطر؛ راجع رقم فاتورة الطلب وبيانات رسوم الكشف. السطور التي تتضمن استرجاعًا تبقى للمراجعة.',
+    'statement_emkan_owner_required': 'اعتماد عمولات إمكان من الكشف متاح لمالك المؤسسة.',
     'statement_non_order_event': 'هذا رسم تحويل أو خصم مستقل؛ لا يثبت دفعة عميل أو استرجاعًا ولا يُحوّل للبنك تلقائيًا.',
     'statement_order_missing': 'الطلب غير موجود في لقطة الأرصدة المحفوظة؛ راجع الطلب وإثبات دفعه ثم حدّث الأرصدة من الصفحة الرئيسية.',
     'statement_order_ambiguous': 'رقم الطلب مرتبط بأكثر من هوية في اللقطة؛ يلزم تصحيح الربط قبل المطابقة.',
@@ -841,7 +843,7 @@ def _event(state, document, row, candidate, oid, confirmation):
     native = row['native_currency']
     key = digest([state['owner_id'], row['provider'], native, KINDS[row['event_type']], candidate['effect_id']])
     event_day = row.get('event_date') or candidate.get('event_date')
-    return {'event_key': key, 'provider': row['provider'], 'order_id': oid,
+    event = {'event_key': key, 'provider': row['provider'], 'order_id': oid,
         'native_currency': native, 'kind': KINDS[row['event_type']],
         'principal_amount': row['principal_amount'], 'fee_net': row['fee_net'],
         'fee_vat': row['fee_vat'], 'fee_total': row['fee_total'],
@@ -855,11 +857,25 @@ def _event(state, document, row, candidate, oid, confirmation):
                if str(candidate.get('id') or '').startswith('provider_split:') else {})},
         **({'statement_fx': deepcopy(candidate['statement_fx'])} if candidate.get('statement_fx') else {}),
         'confirmation': confirmation, 'accepted_at': document['uploaded_at']}
+    if row['provider'] == 'emkan':
+        event.update(reported_fee_net=row.get('reported_fee_net'),
+                     source_rounding_adjustment=row.get('source_rounding_adjustment'))
+        event['source']['emkan_source'] = deepcopy(row.get('emkan_source'))
+        event['source']['emkan_row_context'] = {key: row.get(key)
+            for key in ('merchant_account', 'statement_reference')}
+    return event
 
 
 def _event_terms(event):
-    return {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
+    terms = {key: event.get(key) for key in ('event_key', 'provider', 'order_id', 'native_currency', 'kind',
         'principal_amount', 'fee_net', 'fee_vat', 'fee_total', 'statement_fx')}
+    if event.get('provider') == 'emkan':
+        terms.update(reported_fee_net=event.get('reported_fee_net'),
+                     source_rounding_adjustment=event.get('source_rounding_adjustment'),
+                     emkan_row_context=deepcopy((event.get('source') or {}).get('emkan_row_context')),
+                     emkan_source={key: value for key, value in
+                         ((event.get('source') or {}).get('emkan_source') or {}).items() if key != 'po_reference'})
+    return terms
 
 
 def _action(row, code):
@@ -884,6 +900,9 @@ def _review(state, document, actor, external=None):
     quota = {'remaining': MAX_MISSING_PREVIEWS}
 
     def offer_missing(source, row, oid):
+        if source.get('provider') == 'emkan':
+            _action(row, 'statement_effect_missing')
+            return  # This format prices existing principal only.
         plan, reason = _missing_plan(state, document, source, oid, actor, external, quota)
         if plan is None:
             _action(row, reason)
@@ -899,9 +918,13 @@ def _review(state, document, actor, external=None):
             'event_date', 'plan_id', 'payment_method', 'source_row', 'installments')}
         row.update(kind=kind, status='blocked', existing=[], can_confirm=False, allowed_actions=[],
                    source_issues=list(source.get('blockers') or []))
+        if source.get('provider') == 'emkan':
+            row.update(reported_fee_net=source.get('reported_fee_net'),
+                       source_rounding_adjustment=source.get('source_rounding_adjustment'))
         rows.append(row)
         if kind not in {'capture', 'refund'}:
-            _action(row, 'statement_non_order_event'); continue
+            _action(row, 'statement_emkan_source_review' if source.get('provider') == 'emkan'
+                    else 'statement_non_order_event'); continue
         amounts = [_amount(source.get(k)) for k in ('principal_amount', 'fee_net', 'fee_vat', 'fee_total')]
         if (source.get('blockers') or source.get('provider') != data['provider']
                 or not isinstance(source.get('native_currency'), str) or len(source['native_currency']) != 3
@@ -918,6 +941,10 @@ def _review(state, document, actor, external=None):
         providers = {payment.get('provider')}
         providers.update(leg.get('provider') for leg in (payment.get('split') or {}).get('tenders', []))
         providers.update(share.get('provider') for share in (payment.get('statement_basis') or {}).get('shares', []))
+        # A later payment may change the page's current method. An immutable
+        # receipt still proves its own provider for this same order's fee.
+        if fee_context['receipts'].get((oid, source['provider'])):
+            providers.add(source['provider'])
         proof = statement_proofs.get((oid, source['provider']))
         from operational_statement_fx import ORDER_FEE_BASIS, record_basis, order_basis, native_amount
         conversion = record_basis(proof) if proof else None
@@ -1061,6 +1088,14 @@ def _review(state, document, actor, external=None):
         if row['id'] in duplicated:
             row.update(status='blocked', can_confirm=False, allowed_actions=[])
             _action(row, 'statement_duplicate_effect'); proposals.pop(row['id'], None)
+    if data.get('provider') == 'emkan' and actor != state['owner_id']:
+        # Existing employee upload access was evidence-only for this format.
+        # Supporting actual fees must not silently expand that authority.
+        for row in rows:
+            if row['id'] in proposals:
+                row.update(status='blocked', can_confirm=False, allowed_actions=[])
+                _action(row, 'statement_emkan_owner_required')
+            proposals.pop(row['id'], None)
     counts = {key: 0 for key in COUNTS}
     for row in rows:
         counts['confirmed' if row['status'] == 'already_confirmed' else row['status']] += 1
@@ -1349,6 +1384,8 @@ async def _replay_review(db, owner, actor, state, receipt):
 
 def _save_events(state, events, document, actor, stamp):
     from operational_provider_statement_fees import freeze_statement_fee_events, statement_event_issues
+    if actor != state['owner_id'] and any(event.get('provider') == 'emkan' for event in events.values()):
+        fail('provider_statement_owner_required', MESSAGES['statement_emkan_owner_required'], 403)
     stamped = {key: {**{name: value for name, value in event.items() if not name.startswith('_')},
                      'accepted_at': stamp} for key, event in events.items()}
     if any(statement_event_issues(state, list(stamped.values()))):
@@ -1374,6 +1411,9 @@ def _save_statement_average(state, document, actor, stamp):
     data = document['statement']
     profile = derive_statement_average_profile(state, data, statement_id=document['id'], accepted_at=document['uploaded_at'])
     if profile is None:
+        if data.get('provider') == 'emkan':
+            return {'available': False, 'reason_code': 'statement_average_not_enabled_for_provider',
+                    'message': 'تستخدم رسوم إمكان الفعلية من الكشف؛ لا يُستنتج متوسط تسعير للطلبات الأخرى.'}
         sales = [row for row in data['rows'] if row.get('event_type') == 'sale']
         if not sales:
             code, message = 'statement_average_no_sales', 'لا يحتوي هذا الكشف على مبيعات صالحة لاشتقاق متوسط العمولة.'
@@ -1394,6 +1434,79 @@ def _save_statement_average(state, document, actor, stamp):
              'calculation': profile['calculation']},
             'حفظ متوسط العمولة المتغيرة قبل الضريبة من الكشف مع فصل الرسم الثابت والضريبة', 'provider_statement', stamp)
     return statement_average_summary(profile)
+
+
+def _emkan_original_successor(owner, actor, proof, prior_link, predecessor, document, records):
+    """One exact original may succeed its unaccepted reference-less pilot view."""
+    from operational_emkan_statement import SCHEMA as EMKAN_SCHEMA, emkan_sale_terms
+    if (actor != owner or proof.get('provider') != 'emkan'
+            or any(prior_link.get(key) != proof.get(key) for key in ('file_id', 'provider', 'file_hash'))):
+        raise ValueError('saved_source_changed')
+    old, new = predecessor['statement'], document['statement']
+    if (old.get('provider') != 'emkan' or new.get('provider') != 'emkan'
+            or old.get('file_hash') != proof['file_hash'] or new.get('file_hash') != proof['file_hash']
+            or old.get('schema_version') != 'operational_statement_v1'
+            or new.get('schema_version') != 'operational_statement_v1'):
+        raise ValueError('saved_source_changed')
+    old_fingerprints = set()
+    for row in checked_rows(old['rows']):
+        if (row.get('event_type') != 'unsupported' or row.get('emkan_source') is not None
+                or 'statement_event_unsupported' not in row.get('blockers', [])):
+            raise ValueError('saved_source_already_interpreted')
+        old_fingerprints.add(row['row_fingerprint'])
+    events, decisions = records.get('events', {}), records.get('decisions', {})
+    if not isinstance(events, dict) or not isinstance(decisions, dict):
+        raise ValueError('saved_source_history_invalid')
+    for event in checked_rows(events.values()):
+        if not isinstance(event, dict) or (event.get('source') or {}).get('row_fingerprint') in old_fingerprints:
+            raise ValueError('saved_source_already_accepted')
+    for decision in checked_rows(decisions.values()):
+        if not isinstance(decision, dict) or decision.get('statement_id') == predecessor['id']:
+            raise ValueError('saved_source_already_accepted')
+    for row in checked_rows(new['rows']):
+        source = row.get('emkan_source') or {}
+        if (row.get('provider') != 'emkan' or row.get('event_type') != 'sale' or row.get('blockers')
+                or row.get('native_currency') != 'SAR' or source.get('schema_version') != EMKAN_SCHEMA
+                or any(row.get(key) != value for key, value in emkan_sale_terms(source).items())):
+            raise ValueError('saved_source_new_interpretation_invalid')
+    return {**proof, 'previous_statement_id': predecessor['id'],
+            'normalization_schema': EMKAN_SCHEMA, 'normalized_fingerprint': new['fingerprint']}
+
+
+async def _link_saved_original(db, current, saved_source, document, actor, stamp):
+    records = current.setdefault(RECONCILIATION, {})
+    links = records.setdefault('source_links', {})
+    key = digest(saved_source['file_id'])
+    prior_link = links.get(key)
+    proof = {**saved_source, 'statement_id': document['id']}
+    if prior_link is None:
+        links[key] = {**proof, 'linked_by': actor, 'linked_at': stamp}
+        audit(current, actor, 'provider_statement_saved_source_linked', None, proof,
+            'استخدام الأصل المحفوظ لإعادة المطابقة التشغيلية دون إعادة الاستيراد أو الترحيل', 'provider_statement', stamp)
+        return
+    if isinstance(prior_link, dict) and all(prior_link.get(name) == value for name, value in proof.items()):
+        return
+    message = 'تغير أصل الكشف المرتبط بالمطابقة؛ أعد المراجعة'
+    if (not isinstance(prior_link, dict) or not _file_hash(prior_link.get('statement_id'))
+            or actor != current['owner_id'] or proof.get('provider') != 'emkan'
+            or any(prior_link.get(name) != proof.get(name) for name in ('file_id', 'provider', 'file_hash'))):
+        fail('provider_statement_saved_file_changed', message, 409)
+    predecessor = await _document(db, current['owner_id'], prior_link['statement_id'], frozenset({'emkan'}))
+    try:
+        successor = await prepare_in_thread(_emkan_original_successor, current['owner_id'], actor,
+            proof, prior_link, predecessor, document, records)
+    except (ValueError, TypeError, KeyError):
+        fail('provider_statement_saved_file_changed', message, 409)
+    interpretations = records.setdefault('source_interpretations', {})
+    identity = digest([saved_source['file_id'], document['id']])
+    previous = interpretations.get(identity)
+    if previous is not None:
+        if not isinstance(previous, dict) or any(previous.get(name) != value for name, value in successor.items()):
+            fail('provider_statement_saved_file_changed', message, 409)
+        return
+    interpretations[identity] = {**successor, 'linked_by': actor, 'linked_at': stamp}
+    audit(current, actor, 'provider_statement_source_interpreted', None, successor,
+        'إعادة قراءة أصل إمكان المحفوظ مع إبقاء المستند والربط السابقين دون تغيير أصل الطلب', 'provider_statement', stamp)
 
 
 async def upload(db, owner, actor, *, content, filename, request_id, expected_session_scope, expected_started_at, clock=None, saved_source=None, selected_provider=None):
@@ -1474,16 +1587,7 @@ async def upload(db, owner, actor, *, content, filename, request_id, expected_se
         if prior is not None:
             return await _replay_review(db, owner, actor, current, prior)
         if saved_source:
-            key = digest(saved_source['file_id'])
-            links = current.setdefault(RECONCILIATION, {}).setdefault('source_links', {})
-            prior_link = links.get(key)
-            proof = {**saved_source, 'statement_id': document['id']}
-            if prior_link and any(prior_link.get(name) != value for name, value in proof.items()):
-                fail('provider_statement_saved_file_changed', 'تغير أصل الكشف المرتبط بالمطابقة؛ أعد المراجعة', 409)
-            if not prior_link:
-                links[key] = {**proof, 'linked_by': actor, 'linked_at': stamp}
-                audit(current, actor, 'provider_statement_saved_source_linked', None, proof,
-                    'استخدام الأصل المحفوظ لإعادة المطابقة التشغيلية دون إعادة الاستيراد أو الترحيل', 'provider_statement', stamp)
+            await _link_saved_original(db, current, saved_source, document, actor, stamp)
         external = await _external_evidence(db, owner, document, current)
         # This new receipt always commits one aggregate revision. Compute its
         # preview once at that revision; a missing-only upload must not run its

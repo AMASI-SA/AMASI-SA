@@ -811,9 +811,17 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
                 or not _can_row(policy, resource, commission)):
             continue
         commissioned_claims.add(commission["obligation_id"])
-        row = make_row(policy, resource, commission, Decimal(commission["amount"]), commission["side"], "عمولة طلب من كشف التحصيل")
+        description = "عمولة طلب من كشف التحصيل"
+        emkan_source = commission.get("party_id") == "emkan" and "reported_fee_net" in commission
+        if emkan_source and Decimal(commission["source_rounding_adjustment"]):
+            description += (" · رسم الكشف " + commission["reported_fee_net"]
+                            + " · فرق تقريب الكشف " + commission["source_rounding_adjustment"])
+        row = make_row(policy, resource, commission, Decimal(commission["amount"]), commission["side"], description)
         if not index_only:
             row.update(related_event_id=commission["covered_payment_id"], fee_net=commission["fee_net"], fee_vat=commission["fee_vat"])
+            if emkan_source:
+                row.update(reported_fee_net=commission["reported_fee_net"],
+                           source_rounding_adjustment=commission["source_rounding_adjustment"])
         result.append(row)
     result.extend(_movement_rows(resource, policy, sources["movements"], make_row, reversals=reversals,
                                  commissioned_claims=commissioned_claims))

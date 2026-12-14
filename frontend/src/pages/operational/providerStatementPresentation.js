@@ -10,6 +10,7 @@ export const STATEMENT_RECORD_EFFECTS = {
     already_recorded: "مسجل ماليًا", evidence_only: "دليل للمراجعة", bank_recorded: "مسجل في البنك", operational_fee: "رسم تشغيلي مسجل",
 };
 export const STATEMENT_AVERAGE_REASONS = {
+    statement_average_not_enabled_for_provider: "تستخدم رسوم إمكان الفعلية من الكشف؛ لا يُستنتج متوسط تسعير للطلبات الأخرى.",
     statement_average_no_sales: "لا يحتوي هذا الكشف على مبيعات صالحة لاشتقاق متوسط العمولة.",
     statement_average_component_split_missing: "لا يفصل الكشف العمولة المتغيرة عن الرسم الثابت؛ لم يُفترض أي متوسط.",
     statement_average_sale_evidence_incomplete: "بيانات المبيعات أو العملة أو مكونات الرسوم غير مكتملة أو متعارضة؛ لم يُعتمد متوسط لهذا الكشف.",
@@ -17,6 +18,11 @@ export const STATEMENT_AVERAGE_REASONS = {
 };
 export const MAX_STATEMENT_FILE_BYTES = 10 * 1024 * 1024;
 export const STATEMENT_REASONS = {
+    statement_emkan_source_review: "تعذر إثبات عمولة هذا السطر؛ راجع رقم فاتورة الطلب وبيانات رسوم الكشف. السطور التي تتضمن استرجاعًا تبقى للمراجعة.",
+    statement_emkan_owner_required: "اعتماد عمولات إمكان من الكشف متاح لمالك المؤسسة.",
+    statement_emkan_source_rounding_conflict: "تقريب الخصومات وصافي الكشف لا يتفق مع مبلغ الطلب؛ راجع الأصل قبل الاعتماد.",
+    statement_emkan_source_tax_mismatch: "ضريبة الكشف لا تتفق مع قيمته الأصلية ونسبته المعلنة.",
+    statement_emkan_source_invalid: "بيانات مصدر عمولة إمكان غير مكتملة؛ راجع الكشف الأصلي.",
     statement_payment_proved: "أثبت الكشف حصة المنصة وسُجل أصلها وعمولتها مرة واحدة، بما فيها الدفع الموزع مع منصة أخرى أو المحفظة.",
     statement_currency_missing: "عملة العملية غير موضحة في الكشف.",
     statement_amount_missing: "بعض المبالغ المطلوبة غير موضحة في الكشف.",
@@ -173,6 +179,10 @@ export function isStatementReview(value) {
             || !amounts.every(key => row[key] === null || (typeof row[key] === "string" && decimal.test(row[key])))
             || !row.existing.every(record => object(record) && text(record.id))) return false;
         if (row.can_confirm && row.allowed_actions.some(action => Object.hasOwn(missingActions, action) || action === "link_native_refund") && !statementConfirmationAction(row)) return false;
+        if (row.provider === "emkan" && (Object.hasOwn(row, "reported_fee_net") || Object.hasOwn(row, "source_rounding_adjustment"))) {
+            const parts = [row.reported_fee_net, row.source_rounding_adjustment];
+            if (!parts.every(value => value === null) && !parts.every(value => typeof value === "string" && decimal.test(value))) return false;
+        }
         ids.add(row.id);
         return true;
     });

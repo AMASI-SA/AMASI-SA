@@ -42,6 +42,93 @@ def net(rows):
     return sum((Decimal(row["amount"]) * (1 if row["side"] == "for_us" else -1) for row in rows), Decimal(0))
 
 
+def original_statement_for_receipt(provider):
+    from test_operational_balance_statement_intake import content, workbook, sale
+    if provider == 'emkan':
+        from test_operational_balance_emkan_statement_fees import original
+        return original()
+    if provider == 'salla':
+        return content(workbook('salla', [['91001', 88.88, 'مدى', 7.70, 81.18, 1.15, 80.03]]))
+    if provider == 'tabby':
+        return content(workbook('tabby', [sale(**{'Order Number': '91001',
+            'Sale/Refund Date': '2026-11-03', 'Order Amount': 88.88,
+            'Refundable Commission': 8.85, 'Non Refundable Commission': 0, 'Fixed Fee': 0,
+            'Total Fee': 8.85, 'VAT Amount': 0, 'VAT Rate': 0,
+            'Total Deduction': 8.85, 'Transferred amount': 80.03})]))
+    return content(workbook('tamara', [['03/11/2026', 'synthetic-original-provider-order',
+        '91001', None, 'PAY_BY_INSTALMENTS', 'partially_captured', 'SAR', 88.88,
+        'Captured', 88.88, '03/11/2026', 0, 0, 8.85, 8.85, 0, 80.03, 4]]))
+
+
+def named_inputs(total, provider, number='91001'):
+    value = inputs(total, provider)
+    value['orders'][0]['order_number'] = number
+    value['orders'][0]['payment']['order_page_balance']['order_number'] = number
+    return value
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('original_provider,later_provider', [
+    ('emkan', 'tabby'), ('salla', 'tabby'), ('tabby', 'salla'), ('tamara', 'salla'),
+])
+async def test_late_original_statement_matches_its_immutable_receipt_after_another_platform_payment(original_provider, later_provider):
+    from operational_balance_store import read
+    from operational_provider_statement_fees import commission_entries
+    from operational_provider_statement_intake import normalize_statement
+    from test_operational_balance_statement_reconciliation import client_for, upload
+    first = calculate(state(), named_inputs('88.88', original_provider))
+    fresh = calculate(first, named_inputs('100.88', later_provider))
+    receipts = deepcopy(entries(fresh, 'order-one'))
+    assert [(r['provider'], r['amount']) for r in receipts] == [(original_provider, '88.88'), (later_provider, '12.00')]
+    raw = original_statement_for_receipt(original_provider)
+    source, = normalize_statement(raw)['rows']
+    assert source['blockers'] == [] and source['principal_amount'] == '88.88'
+    db, client = await client_for(fresh)
+    async with client:
+        response = await upload(client, raw, request='original-file-arrives-later')
+        assert response.status_code == 200, response.text
+        assert response.json()['counts']['matched'] == 1, response.text
+        saved = await read(db, 'owner')
+        commission, = commission_entries(saved)
+        assert (commission['party_id'], commission['amount']) == (original_provider, '8.85')
+        assert commission['covered_payment_id'] == receipts[0]['id']
+        assert entries(saved, 'order-one') == receipts
+        assert saved['engine']['facts'] == fresh['engine']['facts']
+        assert saved['engine']['obligations'] == fresh['engine']['obligations']
+        assert saved['movements'] == fresh['movements'] and saved['openings'] == fresh['openings']
+        assert rows(saved, original_provider, indexed=True) == rows(saved, original_provider)
+        replay = await upload(client, raw, request='original-file-arrives-later')
+        assert replay.status_code == 200 and replay.json()['replayed'] is True
+        assert await read(db, 'owner') == saved
+
+
+@pytest.mark.asyncio
+async def test_another_orders_frozen_provider_does_not_authorize_the_statement_invoice():
+    from operational_balance_store import read
+    from operational_provider_statement_fees import commission_entries
+    from test_operational_balance_statement_reconciliation import client_for, upload
+    value = named_inputs('88.88', 'tabby')
+    other = named_inputs('88.88', 'emkan', '91002')['orders'][0]
+    other['id'] = 'order-two'
+    other['payment']['order_page_balance']['order_id'] = 'order-two'
+    value['orders'].append(other)
+    booked = calculate(state(), value)
+    assert entries(booked, 'order-one')[0]['provider'] == 'tabby'
+    assert entries(booked, 'order-two')[0]['provider'] == 'emkan'
+    db, client = await client_for(booked)
+    async with client:
+        response = await upload(client, original_statement_for_receipt('emkan'))
+    assert response.status_code == 200, response.text
+    row, = response.json()['rows']
+    assert row['can_confirm'] is False and row['allowed_actions'] == []
+    assert row['reason_code'] == 'statement_provider_or_currency_conflict'
+    saved = await read(db, 'owner')
+    assert commission_entries(saved) == []
+    assert saved['engine']['facts'] == booked['engine']['facts']
+    assert saved['engine']['obligations'] == booked['engine']['obligations']
+    assert saved['movements'] == booked['movements'] and saved['openings'] == booked['openings']
+
+
 def test_order_principal_is_full_even_when_commission_terms_exist():
     source = inputs()
     source["provider_fee_settings"] = {"payment_methods": [
