@@ -166,3 +166,57 @@ async def test_real_loopback_disabled_probe_does_not_read_or_write(
     assert result["source_reads_performed"] is False
     assert auth_calls == []
     assert await saved_fingerprints(db) == before
+
+
+@pytest.mark.asyncio
+async def test_real_loopback_revocation_after_native_journal_aborts_without_writes(
+    native_env, monkeypatch,
+):
+    """An owner losing access at the second check cannot receive a verified result."""
+    db, _ = native_env
+    row = await local_tax_fixture(db)
+    before = await saved_fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+    auth_checks = []
+
+    async def authorize():
+        auth_checks.append(True)
+        return OWNER if len(auth_checks) == 1 else "revoked-owner"
+
+    with pytest.raises(ValueError, match="revoked"):
+        await read_one_native_input_vat_journal(
+            db, owner_id=OWNER, bound_owner_id=OWNER,
+            authorize_owner=authorize, invoice_id=row["id"],
+        )
+    assert len(auth_checks) == 2
+    assert await saved_fingerprints(db) == before
+
+
+@pytest.mark.asyncio
+async def test_real_loopback_foreign_owner_cannot_resolve_other_owner_invoice(
+    native_env, monkeypatch,
+):
+    """Exact owner-scoped Mongo projection must not expose another owner's source."""
+    db, _ = native_env
+    row = await local_tax_fixture(db)
+    before = await saved_fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+    foreign = "foreign-owner-synthetic"
+
+    async def authorize():
+        return foreign
+
+    result = await read_one_native_input_vat_journal(
+        db, owner_id=foreign, bound_owner_id=foreign,
+        authorize_owner=authorize, invoice_id=row["id"],
+    )
+    assert result["status"] == "source_unavailable"
+    assert result["one_journal_verified"] is False
+    assert result["count"] is None
+    assert result["original_source_full_inventory_verified"] is False
+    assert result["committed_gl_full_inventory_verified"] is False
+    assert result["financial_posting_performed"] is False
+    assert result["writes_performed"] is False
+    for sensitive in (row["id"], row["mz2_txn_group_id"], "input-tax"):
+        assert sensitive not in repr(result)
+    assert await saved_fingerprints(db) == before
