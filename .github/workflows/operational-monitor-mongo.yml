@@ -74,11 +74,6 @@ jobs:
           reportlab==4.5.1 PyMuPDF==1.28.2 qrcode==8.2
           bcrypt==4.1.3 PyJWT==2.15.0 openpyxl==3.1.5
           email-validator==2.3.0 python-dotenv==1.2.2 requests==2.34.2
-      - name: Compare isolated paid orders, accountant receipts and settlement journals
-        env:
-          PYTHONPATH: backend:backend/tests
-          OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
-        run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
       - name: Install existing native fixture's isolated-test-only mock dependency
         # Imported upstream native accounting test fixture references mongomock_motor.
         # This adds no package to any application or production dependency.
@@ -93,6 +88,11 @@ jobs:
           python -B -m pytest --noconftest -q
           backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py
           --asyncio-mode=auto --tb=short -ra
+      - name: Compare isolated paid orders, accountant receipts and settlement journals
+        env:
+          PYTHONPATH: backend:backend/tests
+          OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
+        run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
       - name: Remove isolated MongoDB container
         if: always()
         run: docker rm -f monitor-acceptance-mongo || true
