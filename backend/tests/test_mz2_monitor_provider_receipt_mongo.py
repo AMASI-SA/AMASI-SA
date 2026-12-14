@@ -686,6 +686,72 @@ def test_multi_page_candidate_does_not_clear_old_receipt_or_shipping_exception(m
     run(execute)
 
 
+def test_http_owner_receipt_preview_is_click_only_flagged_and_does_not_post(monkeypatch):
+    from operational_monitoring_routes import attach_monitoring_routes
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_PAGING_ENABLED", "1")
+    monkeypatch.delenv("MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED", raising=False)
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        before = await inventory(db)
+        session = {"id": "owner", "role": "owner"}
+        seen = []
+
+        async def logged_in():
+            return dict(session)
+
+        async def workspace_scope(database, user, requested):
+            assert database is db and requested == "workspace"
+            seen.append((user["id"], user["role"]))
+            return dict(user), "owner", "mezan2"
+
+        router = APIRouter(prefix="/operational-balances")
+        attach_monitoring_routes(router, db, logged_in, workspace_scope)
+        app = FastAPI()
+        app.include_router(router)
+        url = "/operational-balances/workspace/monitoring/settlements/receipt-preview"
+
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://synthetic") as client:
+            # The default production behavior cannot open the source.
+            denied_by_flag = await client.get(url)
+            assert denied_by_flag.status_code == 200, denied_by_flag.text
+            assert denied_by_flag.json()["enabled"] is False
+            assert denied_by_flag.json()["count"] is None
+            assert denied_by_flag.json()["source_reads_performed"] is False
+            assert denied_by_flag.headers["cache-control"] == "no-store"
+            assert await client.post(url) and (await client.post(url)).status_code == 405
+
+            # An accountant/staff session has no permission even for an off preview.
+            session["role"] = "employee"
+            denied_by_role = await client.get(url)
+            assert denied_by_role.status_code == 403, denied_by_role.text
+            session["role"] = "owner"
+
+            # Only with the separate HTTP opt-in plus already tested native
+            # source switches does a single requested page inspect one voucher.
+            monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED", "1")
+            allowed = await client.get(url)
+            assert allowed.status_code == 200, allowed.text
+            payload = allowed.json()
+            assert payload["enabled"] is True and payload["status"] == "page_inspected", payload
+            assert payload["coverage"] == "partial" and payload["count"] is None
+            assert payload["inspected_receipts"] == 1 and payload["observed_count"] == 0
+            assert payload["financial_posting_performed"] is False
+            assert payload["eligible_for_independent_category_publication"] is False
+            assert payload["source_reads_performed"] is True
+            assert "_verified_readings" not in payload
+            assert "HIDDEN" not in allowed.text
+            assert allowed.headers["cache-control"] == "no-store"
+            assert await inventory(db) == before
+            assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
+        assert seen and all(user_id == "owner" for user_id, _ in seen)
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
