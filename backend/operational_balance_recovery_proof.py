@@ -30,7 +30,7 @@ MAX_GROUPS = 1024
 MAX_BYTES = 262_144
 READ_SECONDS = 8
 RIYADH = ZoneInfo("Asia/Riyadh")
-AUTO_FLAGS = ("automatic_order_bank", "automatic_prepaid_shipping")
+AUTO_FLAGS = ("automatic_order_bank", "automatic_prepaid_shipping", "automatic_driver_settlement")
 OBSERVATION_BASES = {"delivered_order_created_after_start", "owner_confirmed_after_start",
                      "aramex_status_created_after_start", "aramex_owner_approved_status_v2"}
 DISPLAY_FIELDS = {"name", "label"}
@@ -144,7 +144,8 @@ def _source_indexes(sources, state):
             "recurring": _index(sources.get("recurring", sources.get("recurring_obligations", [])),
                                 lambda row: str(row.get("id", ""))),
             "completed_shipping": _index(sources.get("completed_shipping_events", []), lambda row: str(row.get("order_id", ""))),
-            "prepaid": _index(sources.get("prepaid_shipping_events", []), lambda row: str(row.get("order_id", "")))}
+            "prepaid": _index(sources.get("prepaid_shipping_events", []), lambda row: str(row.get("order_id", ""))),
+            "driver_settlements": _index(sources.get("native_driver_settlements", []), lambda row: str(row.get("id", "")))}
 
 
 def _ad_original(state, sources, row, day, stamp):
@@ -275,6 +276,14 @@ def _original_date(state, sources, identity, row, stamp, *, movement=False):
     if day is None or day > stamp.astimezone(RIYADH).date():
         return False, "invalid_original_date"
     try:
+        if movement and row.get("automatic_driver_settlement") is True:
+            from operational_driver_settlement_bridge import LINKS, normalize, admissible, movements
+            proof = normalize(sources["driver_settlements"].get(row.get("native_driver_settlement_id")),
+                              state.get("owner_id"), state.get("started_at"), stamp)
+            valid = (proof is not None and state.get(LINKS, {}).get(proof["id"]) == proof
+                     and admissible(state, proof, saved=True) and row in movements(proof)
+                     and _instant(proof["posted_at"]) == _instant(row.get("occurred_at")))
+            return valid, "native_driver_approval" if valid else "native_driver_settlement_mismatch"
         if row.get("business_date_basis") == "recognition_recorded_at" or row.get("recognition_basis") in OBSERVATION_BASES:
             return False, "recognition_observation_date"
         if movement and row.get("automatic_order_bank") is True:

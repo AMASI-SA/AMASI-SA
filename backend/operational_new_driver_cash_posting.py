@@ -21,7 +21,7 @@ from operational_balance_store import STATES, MAX_STATE_BYTES, fail, initial, lo
 from operational_completed_shipping_sources import _read, _values
 from operational_delivery_evidence import resolve_delivery_event
 from operational_financial_activity_runtime import prepare_in_thread
-from operational_shipping_fee_review import DriverEarnings, amount
+from operational_shipping_fee_review import DriverEarnings, amount, independent_driver_cash
 from operational_supplier_invoice_preview import SnapshotReads
 
 from store_delivery_cash_post_inbox import FLAG, CUTOFF, EVENTS, JOB, claim_filter
@@ -152,6 +152,7 @@ def project_cash(state, event, order, data, *, cutoff, as_of):
         require(not any(a.get("obligation_id") in okeys for a in allocations)
                 and not (movement.get("party_type") == "store_driver" and movement.get("party_id") == driver
                          and movement.get("direction") == "incoming"
+                         and not independent_driver_cash(movement)
                          and (not allocations or sum((amount(a["amount"]) for a in allocations), Decimal(0))
                               != amount(movement["amount"]))),
                 "driver_direct_prior_settlement_review_required")

@@ -21,7 +21,7 @@ FIELDS = {
     "store_delivery_driver_settlements": ("id", "user_id", "driver_id", "settlement_type", "status", "currency",
         "posting_scope", "financial_source", "financial_handoff_status", "accounting_status", "posted_at",
         "created_at", "driver_decision", "driver_decision_by", "driver_decision_at", "amount",
-        "delivery_fee_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id"),
+        "delivery_fee_settled_amount", "cod_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id"),
 }
 REASONS = {
     "driver_fee_history_review_required": "هذه الأجرة مرتبطة بمطابقة محفوظة للافتتاح والسداد؛ تُطبق وفق الاعتماد المسجل.",
@@ -72,15 +72,24 @@ def _independent_driver_payment(movement):
     # An explicit on-account cash leg already reduces the aggregate balance.
     # It is not evidence that an individual delivery fee was booked or paid.
     # Legacy pooled payouts and any order/claim-linked cash still need matching.
-    return (movement.get("settlement_scope") == "account"
-            and movement.get("direction") == "outgoing" and movement.get("currency") == "SAR"
-            and movement.get("allocations") == [] and amount(movement.get("amount")) > 0
-            and not any(movement.get(key) for key in
-                        ("order_id", "order_number", "shipment_id", "waybill", "obligation_id")))
+    return movement.get("direction") == "outgoing" and independent_driver_cash(movement)
+
+
+def independent_driver_cash(movement):
+    try:
+        return (movement.get("party_type") == "store_driver" and movement.get("settlement_scope") == "account"
+                and (movement.get("kind"), movement.get("direction")) in
+                    {("payment", "outgoing"), ("collection", "incoming")}
+                and movement.get("currency") == "SAR" and movement.get("allocations") == []
+                and amount(movement.get("amount")) > 0 and amount(movement.get("actual_fee_amount", 0)) == 0
+                and not any(movement.get(key) for key in ("order_id", "order_number", "shipment_id", "waybill",
+                    "obligation_id", "ledger_txn_group_id", "accounting_operation_id")))
+    except (ValueError, TypeError, ArithmeticError):
+        return False
 
 
 class DriverEarnings:
-    def __init__(self, data, owner, state, start, as_of):
+    def __init__(self, data, owner, state, start, as_of, *, admitted_settlements=()):
         self.owner, self.start, self.as_of = owner, start, as_of
         self.by_assignment = defaultdict(list)
         self.native_order_ids, self.native_order_numbers = set(), set()
@@ -107,6 +116,14 @@ class DriverEarnings:
         payout_ids = Counter(p.get("id") for p in payouts)
         for p in payouts:
             driver = p.get("driver_id")
+            from operational_driver_settlement_bridge import admissible, normalize, pending
+            proof = normalize(p, owner, start, as_of)
+            if payout_ids[p.get("id")] == 1 and pending(p, owner, start, as_of):
+                continue
+            if (proof is not None and payout_ids[p["id"]] == 1
+                    and ((p["id"] in admitted_settlements and admissible(state or {}, proof))
+                         or admissible(state or {}, proof, saved=True))):
+                continue  # This exact approved payment is already part of the account.
             if p.get("status") == "rejected":
                 if p.get("posted_at") or p.get("ledger_txn_group_id") or p.get("accounting_operation_id"):
                     self.payout_drivers.add(driver)

@@ -300,6 +300,9 @@ def reconcile(state, sources, as_of):
         issue_scope["issues"] = issues
         append_unique_issue(issue_scope, entry)
 
+    from operational_driver_settlement_bridge import apply as apply_driver_settlements
+    apply_driver_settlements(result, sources.get("native_driver_settlements", []), start, now, issue)
+
     shipping_keys = {}
     supplier_keys = {}
 

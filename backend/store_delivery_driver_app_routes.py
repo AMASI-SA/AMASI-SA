@@ -2407,6 +2407,8 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
         totals = await _totals(db, merchant_id, driver["id"])
         counts = {state: sum(1 for row in assignments if row.get("status") == state)
                   for state in (DELIVERY_STATUS_ASSIGNED, DELIVERY_STATUS_OUT_FOR_DELIVERY, DELIVERY_STATUS_DELIVERED)}
+        if "operational_delivered_count" in totals:
+            counts[DELIVERY_STATUS_DELIVERED] = totals["operational_delivered_count"]
         def collected(method, *, pending=False):
             return round(sum(float(row.get("amount") or 0) for row in collections
                 if row.get("payment_method") == method

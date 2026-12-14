@@ -73,6 +73,7 @@ async def _driver_or_404(db: Any, user_id: str, driver_id: str) -> dict[str, Any
 
 
 async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=None) -> dict[str, float]:
+    from operational_shipping_fee_review import FIELDS
     earnings = await db[DRIVER_EARNINGS].find(
         {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1}
     ).to_list(length=100000)
@@ -81,14 +82,7 @@ async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=Non
     ).to_list(length=100000)
     settlements = await db[SETTLEMENTS].find(
         {"user_id": user_id, "driver_id": driver_id},
-        {
-            "_id": 0,
-            "amount": 1,
-            "settlement_type": 1,
-            "status": 1,
-            "cod_settled_amount": 1,
-            "delivery_fee_settled_amount": 1,
-        },
+        {"_id": 0, **dict.fromkeys(FIELDS[SETTLEMENTS], 1)},
     ).to_list(length=100000)
     posted_settlements = [
         row for row in settlements if row.get("status") == "posted"
@@ -148,12 +142,23 @@ async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=Non
     from operational_driver_account_read import read_accounts
     snapshot = account_snapshot if account_snapshot is not None else await read_accounts(db, user_id)
     if snapshot["active"]:
+        from operational_driver_settlement_bridge import normalize, before_start
+        for posted in posted_settlements:
+            if before_start(posted, user_id, snapshot["started_at"], snapshot["as_of"]):
+                continue
+            proof = normalize(posted, user_id, snapshot["started_at"], snapshot["as_of"])
+            if proof is None or snapshot["settlement_links"].get(posted.get("id")) != proof:
+                raise HTTPException(409, detail={"code": "operational_driver_settlement_pending",
+                    "message": "تسوية الموصل المعتمدة تنتظر المطابقة مع الحساب التشغيلي"})
         account = snapshot["drivers"].get(driver_id)
-        if account is None and (earnings or collections):
+        if account is None and (earnings or collections or settlements):
             raise HTTPException(503, detail={"code": "operational_driver_account_pending",
                 "message": "توصيلات الموصل تنتظر الاحتساب في الحساب التشغيلي"})
         if account is not None:
             result.update(account)
+        else:
+            result.update(balance_source="operational_balances_canonical", operational_revision=snapshot["revision"],
+                          operational_as_of=snapshot["as_of"], operational_started_at=snapshot["started_at"])
     return result
 
 

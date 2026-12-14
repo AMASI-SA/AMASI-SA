@@ -170,3 +170,30 @@ async def test_no_saved_calculation_is_unavailable_instead_of_zero():
     with pytest.raises(HTTPException) as error:
         await read_accounts(db, "owner")
     assert error.value.status_code == 503
+
+
+@pytest.mark.asyncio
+async def test_posted_native_payment_waits_for_canonical_capture_then_is_counted_once():
+    from test_operational_balance_driver_native_settlements import settled
+    from operational_driver_settlement_bridge import LINKS
+    db = AsyncMongoMockClient().driver_shared_native_settlement
+    state = account_state()
+    await seed(db, state)
+    await db.store_delivery_driver_settlements.insert_one(settled())
+    with pytest.raises(HTTPException) as error:
+        await _totals(db, "owner", "driver")
+    assert error.value.status_code == 409
+    # A captured approved payment is an additional leg, not a second debit
+    # inferred from matching the existing independent manual payment.
+    from operational_driver_settlement_bridge import apply
+    apply(state, [settled()], START, NOW, lambda *a, **k: pytest.fail("valid native payment held"))
+    state["revision"] = 2
+    await db[STATES].replace_one({"_id": "owner"}, deepcopy(state))
+    actual = await _totals(db, "owner", "driver")
+    assert actual["delivery_earnings_paid"] == 18
+    assert actual["net_due_to_driver"] == 27
+    assert actual["pending_earning_payment"] == 5
+    assert len(state[LINKS]) == 1
+    before = await db[STATES].find_one({"_id": "owner"})
+    assert (await _totals(db, "owner", "driver")) == actual
+    assert await db[STATES].find_one({"_id": "owner"}) == before

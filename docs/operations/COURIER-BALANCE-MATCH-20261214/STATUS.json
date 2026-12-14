@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP: shared canonical account read and fee accrual verified in focused tests; settlement bridge and full audit remain",
+  "status": "WIP: canonical native settlement bridge implemented; further integrated verification and private audit required",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -16,7 +16,15 @@
     "backend/store_delivery_driver_app_routes.py",
     "backend/tests/test_operational_balance_driver_account_payments.py",
     "backend/tests/test_operational_balance_driver_shared_account.py",
-    "backend/tests/test_store_delivery_operational_v2_contract.py"
+    "backend/tests/test_store_delivery_operational_v2_contract.py",
+    "backend/operational_driver_settlement_bridge.py",
+    "backend/operational_balance_sources.py",
+    "backend/operational_balance_engine.py",
+    "backend/operational_new_driver_cash_posting.py",
+    "backend/operational_balance_recovery_proof.py",
+    "backend/operational_entity_freshness.py",
+    "backend/tests/test_operational_balance_driver_native_settlements.py",
+    "backend/tests/test_operational_balance_driver_direct_cash.py"
   ],
   "planned_seams": [
     "backend/operational_shipping_fee_review.py: DriverEarnings payout classification",
@@ -30,7 +38,8 @@
     "new_regressions": "Baseline failed 3 cases for pooled payout suppression; after patch all seven focused cases pass.",
     "tests": "159 passed (focused fee sources, delivery eligibility/start, actual native delivery writer and six synthetic driver header/period ledger consistency), using isolated MongoDB 8.0.12 replica on loopback port 27305. Two pre-existing Pydantic warnings. Earlier connection/disk fixture errors resolved by placing owned test Mongo data on D:; no product/test behavior bypass.",
     "all_driver_ledger_regression": "Six distinct synthetic drivers each accrue their own frozen fee and independent payment once; canonical header equals period ledger; no ineligible undelivered fee and no repeat accrual.",
-    "shared_account": "32 passed: both account HTTP endpoints, manual payment plus opening reconciliation, native-only compatibility, owner isolation, inline/compressed/paged state, corrupted manifests/markers/pages, unavailable snapshots. Historical audit and unrelated facts are not hydrated. New shared-account regression failed before implementation with wrong net balance."
+    "shared_account": "32 passed: both account HTTP endpoints, manual payment plus opening reconciliation, native-only compatibility, owner isolation, inline/compressed/paged state, corrupted manifests/markers/pages, unavailable snapshots. Historical audit and unrelated facts are not hydrated. New shared-account regression failed before implementation with wrong net balance.",
+    "settlement_bridge": "Four intended baseline failures reproduced. Initial integrated bridge/source/account/direct-cash regression run: 124 passed. Further automatic-evidence/count/HTTP/invalid-source cases added; latest integrated run is being collected. No production data in tests."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -42,8 +51,8 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Add a focused approved-native-settlement regression, inspect original posted/pending provenance, implement idempotent canonical settlement effects without GL/bank writes or amount/date heuristics; preserve historical/owner/date/currency guards. Then broaden verification and audit all couriers privately. This is WIP, not publication-ready.",
-  "updated_at_utc": "2026-12-14T02:31:59.040743+00:00",
+  "next_safe_action": "Collect the current regression run, preserve any failure as WIP, complete real-Mongo native settlement and noncash/API/storage/race checks, then perform an independent integrated review and broader CI. Audit all couriers privately. Do not merge/publish or approve financial amounts yet.",
+  "updated_at_utc": "2026-12-14T02:46:40.263396+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
@@ -52,13 +61,18 @@
   "completed_behavior": [
     "Explicit account-level manual payments no longer suppress independently verified native delivery earnings.",
     "Both native account read APIs delegate to the same revision-bound canonical operational account projection, including openings and manual movements.",
-    "Pending native confirmations remain separate and do not reduce balances; the driver list reuses one canonical snapshot per request."
+    "Pending native confirmations remain separate and do not reduce balances; the driver list reuses one canonical snapshot per request.",
+    "Complete driver-approved native settlements create canonical driver-only settlement legs with original approval dates and stable source IDs; no bank/GL leg is inferred. Net offsets create their two exact account legs.",
+    "Valid pending native payments reserve availability without stopping gross fee accrual; ambiguous legacy/native evidence remains under review.",
+    "A prior explicit on-account cash remittance no longer blocks a new prospective delivery posting.",
+    "Source-backed automatic settlement dates participate in recovery-proof and freshness evidence.",
+    "Canonical retained delivery-register counts are exposed with the same operating period; installed staff APK route strings confirm it uses the native settlement summary route."
   ],
   "not_ready_for_release": [
-    "Integrate or explicitly reconcile posted native settlements into the canonical operational account exactly once; current read integration alone must not silently omit this source.",
-    "Add broader pending noncash, reversal, revision-race and real Mongo HTTP/storage regressions.",
-    "Resolve unmatched native delivery eligibility through private source audit before accepting real amounts.",
-    "Check runtime performance and all courier reports on the completed candidate; UI report completeness and as-of semantics need verification.",
-    "Prepaid carrier cutoff remains a separate unverified source diagnostic."
+    "Collect final focused run and fix any test/implementation problems; broaden to affected full integration suites.",
+    "Verify real Mongo refresh and native approved settlement capture, pending/rejected/noncash lifecycle, reversals, concurrent revisions, and replay/failure behavior.",
+    "Review single-owner read performance/capacity and all app API consumers, including saved-period delivery counts and financial labels.",
+    "Resolve private source eligibility gaps and compare all real courier balances and accountant records before accepting amounts.",
+    "Diagnose prepaid carrier wallet cutoff from current source evidence; live carrier-report UI had a read failure."
   ]
 }
