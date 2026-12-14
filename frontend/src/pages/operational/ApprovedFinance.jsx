@@ -40,10 +40,12 @@ const ReviewCollections = lazy(()=>import('./SimpleBalanceReviews'));
 const SpecializedEntry = lazy(()=>import('./SimpleBalances').then(m=>({default:m.EntryForm})));
 const History = lazy(()=>import('./SimpleBalances').then(m=>({default:m.AutomaticHistory})));
 const Reports = lazy(()=>import('./ApprovedReports'));
+const Monitoring = lazy(()=>import('./ApprovedMonitoringCenter'));
 
 const navigation=[
   ['home','الرئيسية','layout-dashboard'],['assets','الأصول والحسابات','wallet'],['log','سجل الحركات','receipt-text'],
-  ['parties','الأشخاص والجهات','users'],['reviews','تحتاج مراجعة','list-checks'],['position','المركز المالي','chart-no-axes-column'],
+  ['parties','الأشخاص والجهات','users'],['reviews','تحتاج مراجعة','list-checks'],
+  ['monitor','إدارة المراقبة','shield-check'],['position','المركز المالي','chart-no-axes-column'],
   ['reports','التقارير','chart-no-axes-column'],['tools','العمليات والكشوف','layers'],
 ];
 const titles = Object.fromEntries(navigation.map(([key,label])=>[key,label]));
@@ -64,12 +66,12 @@ export function ApprovedFinanceShell({context,view,title,active,to,user,children
   const pages=managedWebPages(user);
   const firstFinance=pages?.find(p=>p.section==='balances')?.to || to('home');
   const backTo=pages?.find(p=>!p.to.startsWith('/operational-balances'))?.to || (managedWebPages(user)?'/':'/dashboard-v2');
-  const destination=key=>key==='position' && pages && !grantedWebLink(pages,to(key)) && grantedWebLink(pages,'/operational-balances/financial-position')
+  const destination=key=>key==='monitor' ? '/operational-balances?view=monitor' : key==='position' && pages && !grantedWebLink(pages,to(key)) && grantedWebLink(pages,'/operational-balances/financial-position')
     ? '/operational-balances/financial-position' : to(key);
   return <div className="mz-finance" dir="rtl"><div className={'shell'+(drawer?' mobile-nav-open':'')}>
     {drawer&&<button className="mobile-mask" aria-label="إغلاق القائمة" onClick={()=>setDrawer(false)}/>}
     <aside className="side"><Link className="brand" to={firstFinance}><span className="brand-mark"><Icon name="scale"/></span><div><b>ميزان ٢</b><small>{user?.store_name||user?.company_name||'الأرصدة التشغيلية'}</small></div></Link>
-    <nav className="nav" aria-label="صفحات الأرصدة">{navigation.filter(([key])=>(key!=='position'||context.actor.is_owner||pages) && (key!=='reports'||context.actor.is_owner) && grantedWebLink(pages,destination(key))).map(([key,label,icon])=>
+    <nav className="nav" aria-label="صفحات الأرصدة">{navigation.filter(([key])=>(key!=='monitor'||context.actor.is_owner) && (key!=='position'||context.actor.is_owner||pages) && (key!=='reports'||context.actor.is_owner) && ((key==='monitor' && context.actor.is_owner) || grantedWebLink(pages,destination(key)))).map(([key,label,icon])=>
       <Link key={key} to={destination(key)} className={active===key?'on':''} aria-current={active===key?'page':undefined}><Icon name={icon}/>{label}</Link>)}</nav>
     <div className="side-foot"><div className="profile"><span className="avatar">{context.actor.name?.slice(0,1)||'م'}</span><div><b>{context.actor.name}</b><small>{context.actor.is_owner?'مالك المؤسسة':'موظف العمليات'}</small></div></div><Link to={backTo} className="textbtn finance-return"><Icon name="chevron-left"/>العودة إلى ميزان</Link></div></aside>
     <div className="workspace"><header className="bar"><div className="trail"><button className="desktop-hide glyph-btn" aria-label="القائمة" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}><Icon name="menu"/></button><Link to={firstFinance}>ميزان ٢</Link><span className="sep">/</span><b>{title}</b></div>
@@ -113,7 +115,11 @@ function FinanceWorkspace({context:bootstrap,identity,user,view,to,params,reload
     if(value?.kind!==selectedKind || value.id!==selectedId || !value.access || typeof value.name!=='string')throw new Error('invalid selected resource');
     return value;
   },selectionKey,Boolean(scoped&&selectedKind&&selectedId&&!ownerLedger));
+  // Only the home and explicit operations/tools page may check owner
+  // source freshness. Accounts, movements, parties, financial-position and
+  // reports remain saved-ledger reads without any source-health request.
   const freshness=useVisibleBalanceFreshness({context,identity,
+    enabled: view==='home'||view==='tools',
     canRefresh:!modal&&!['entry','special-entry','refund','customer-collections','collections'].includes(view),
     onConfirmed:()=>{setSourceGeneration(value=>value+1);selectedRead.reload();},
   });
@@ -277,5 +283,13 @@ export default function ApprovedFinance({defaultView='home'}) {
   if(!read.data)return <div className="mz-finance" dir="rtl"><main className="content"><Heading title="الأرصدة التشغيلية"/>{error?
     <><p role="alert" className="note">{error}</p><button className="button" onClick={retry}>{sessionUnavailable?'إعادة التحقق من الجلسة':'إعادة المحاولة'}</button>
     {!sessionUnavailable&&grantedWebLink(pages,'/operational-balances?view=specialized')&&<Link className="textbtn" to="/operational-balances?view=specialized">الإعدادات والعمليات المتخصصة</Link>}</>:<p role="status">{auth?.loading?'جارٍ التحقق من الجلسة…':'جارٍ تحميل الأرصدة…'}</p>}</main></div>;
+  // Monitor intentionally bypasses FinanceWorkspace: no balance freshness hook,
+  // resource selection, report read, or auto-refresh on monitor navigation.
+  if (view === 'monitor') return <ApprovedFinanceShell context={read.data}
+    user={auth?.user} view={view} title="إدارة المراقبة" active="monitor" to={to}>
+    {read.data.actor?.is_owner === true
+      ? <Suspense fallback={<p role="status">جارٍ فتح إدارة المراقبة…</p>}><Monitoring/></Suspense>
+      : <p className="note" role="alert">إدارة المراقبة متاحة للمالك فقط.</p>}
+  </ApprovedFinanceShell>;
   return <FinanceWorkspace key={JSON.stringify([identity,read.data.session_scope,read.data.permission_version])} identity={identity} user={auth?.user} context={read.data} view={view} params={params} to={to} reload={read.reload}/>;
 }
