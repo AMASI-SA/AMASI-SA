@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue task-specific OPERATIONAL-EMKAN-SOURCE-FEES-20261214 STATUS; completed original-reader and supplier recovery must not be replayed. Evidence-only parent branch must never be deployed.",
-  "updated_utc": "2026-12-14T00:25:48.194814+00:00",
+  "updated_utc": "2026-12-14T00:41:15.991409+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -940,7 +940,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "NATIVE_NEWER_GREEN_ORIGINAL_SINGLE_FULL3_VERIFY_RUNNING_NO_FINANCIAL_WRITE",
+    "state": "FULL_PRODUCTION_RELEASE_VERIFIED_OWN_LEASE_CLOSED_NATIVE_ACTUAL_FEES_PENDING",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -1038,7 +1038,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Observe ONLY existing original verifier186956 and durable start/stdout/stderr/exit receipt. No duplicate verify/prepare/prepublish/publish/status while it holds the release-operation lock. On original exit0, independently validate full report/hash/exact A/M/R/three rounds and fresh inactive guard recorded by collector. Only then fresh owner source context, exact originals native acceptance and separate fee/principal/no-bank/duplicate/replay/readback checks. If original exits nonzero, preserve own exact lease and diagnose original stderr; never touch foreign lease or blindly republish. No actual fee acceptance yet.",
+    "next": "Do NOT repeat completed publication/prepare/fullverify. Fresh owner manifest release must equal verified A/R and actual native source context must be current. Saved-source picker is empty in the new native UI; use exact owner-local original-filename byte copies via native chooser/upload, one at a time, then reconcile actual separate fees/source totals and unchanged native principals/opening/settlements/manual records. Do not blindly retry uncertain POST; inspect immutable receipt/history/audit/manifest and preserve native idempotency intent. Native actual fee acceptance, readback and safe duplicate/replay verification remain pending. Other unproved refund/bank/source holds stay unproved.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -1090,7 +1090,7 @@
       "stderr_sha256": "1da7d1e8381daba681d654a750000a885c7a8510e64d8ea5b6945182e3c91698",
       "stderr_review": "Existing dependency/Vite dynamic import/chunk size warnings and expected temporary identity absence during materialization; final original adapter and complete isolated package proof both exit0 and byte-match reviewed CI. No expectations changed."
     },
-    "production_runtime_changed_by_this_release": false,
+    "production_runtime_changed_by_this_release": true,
     "own_release": {
       "actor": "chatgpt-operational-emkan-2404-root",
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
@@ -1111,7 +1111,7 @@
       "full_original_verifier_started": true,
       "actual_cloud_outer_argv_or_snapshot_order_not_inferred": true,
       "original_verification": {
-        "state": "RUNNING",
+        "state": "PASSED",
         "base": ".git/emkan-fees-2404/verify-20261214T002444Z",
         "collector_pid": 186954,
         "verifier_pid": 186956,
@@ -1119,18 +1119,36 @@
         "original_unmodified_guard": true,
         "exact_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
         "last_observation": {
-          "elapsed_seconds": 28.1,
-          "process_exists": true,
-          "process_state": "S",
-          "exit_receipt_exists": false,
-          "stdout_bytes": 0,
+          "process_exists": false,
+          "exit_receipt_exists": true,
+          "stdout_bytes": 43425,
           "stderr_bytes": 0,
           "collector_stderr_bytes": 0
         },
         "original_stdout_path": ".git/emkan-fees-2404/verify-20261214T002444Z.json",
         "original_stderr_path": ".git/emkan-fees-2404/verify-20261214T002444Z.stderr",
         "exit_receipt_path": ".git/emkan-fees-2404/verify-20261214T002444Z.exit.json",
-        "do_not_duplicate_while_running_or_uncertain": true
+        "do_not_duplicate_while_running_or_uncertain": true,
+        "original_exit": 0,
+        "exit": 0,
+        "verified": true,
+        "checks": 3,
+        "elapsed_seconds": 913.64,
+        "finished_at": "2026-12-14T00:39:58.085375+00:00",
+        "report_bytes": 43425,
+        "report_sha256": "ce4cbb8e60f3db6bc615fdc5c4e20217cb4c970369ac26546e242d0fd6161717",
+        "stderr_bytes": 0,
+        "frontend_requests_per_round": 776,
+        "boot_started_at_observations": [
+          "2026-12-14T00:23:07.592325+00:00",
+          "2026-12-14T00:23:49.003376+00:00"
+        ],
+        "original_process_finished": true,
+        "independent_full_report_hash_and_A_M_R_source_summaries_match": true,
+        "independent_acceptance_path": ".git/emkan-fees-2404/full-verification-acceptance.json",
+        "matching_lease_automatically_closed": true,
+        "fresh_status_active": false,
+        "repeat_verify_prepare_or_publish": false
       }
     },
     "owner_private_acceptance_preparation": {
