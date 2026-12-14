@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "source_candidate_local_checks_passed_hosted_ci_pending",
+  "status": "source_candidate_ci_import_registration_corrected_hosted_ci_pending",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -36,7 +36,8 @@
     "Revised combined neighboring/focused backend:205passed,92.57s,exit0; earlier14 failures resolved by the explicit new manual contract plus the genuine audit-field projection fix. An immediately preceding command named a nonexistent test file and collected none; that launch is not product evidence.",
     "Additional overlapping access/workspace/worker suite:42passed,46.00s,exit0. Includes fresh-client durable worker startup/index/cancellation, permission revocation after job insertion rolls back all metadata and job, saved-destination-only posting context, independent raw bank authorization and both workspace methods posting exactly once.",
     "Affected UI:4suites/73tests passed,15.404s,exit0,zero skipped. Both approved queued and accounting-hold states display saved approval without a false failure.",
-    "Removed unreachable earlier approval context-pinning branches after the manual early dispatch; rejection path retains its original strict authorizer. Final hosted CI must exercise this source candidate."
+    "Removed unreachable earlier approval context-pinning branches after the manual early dispatch; rejection path retains its original strict authorizer. Final hosted CI must exercise this source candidate.",
+    "Hosted native-contract and Store Delivery collection exposed an unchanged re-export still importing the renamed HTTP acceptance test. Updated that registration to the manual-ack test name. Its full evidence module now collects86cases, and the registered real HTTP case passed locally:1passed/85deselected,7.29s,exit0. Source829 readiness/other checks are superseded for final identity; fresh exact-head hosted CI is required. No runtime source change in this follow-up fix."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -48,7 +49,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Push this final source candidate and verify exact remote SHA; update ledger, await exact-head PR2444 hosted checks and governed Linux intent candidate. Do not freeze intent until source is final; do not merge/publish before required checks. Before any shared /app mutation run its original inactive status. Use a fresh v5 A/B pair and all original gates. No production receipt decision as a test. Owned loopback Mongo40508 remains running pending hosted checks.",
+  "next_safe_action": "Push corrected source candidate, verify remote full SHA, update ledger and await exact new-head PR2444 hosted CI. Do not use an intent from829 or earlier. Before cloud mutation original guard status inactive. No production source mutation/lease/publish yet; owned local Mongo40508 remains.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -65,7 +66,7 @@
   ],
   "acknowledgement_boundary": "Nonfinancial manual_review profile commits decision/status/job in a majority Mongo transaction but cannot access monetary state or receipt bytes, stage pages, replace state, classify statements, or acquire the financial owner mutex. It performs bounded metadata point reads and fresh authorization; retries of already-approved decisions are reads.",
   "worker_boundary": "manual_post runs in the already separate background process, consumes only its own sealed queued decisions, preserves compact/archive representation and uses owner/revision CAS. It never writes a native general ledger or fabricates a statement row. Unknown saved monetary data is explicitly pending_accounting, not a rejected approval or zero amount.",
-  "last_verified_source_checkpoint": "a6e00651d491d3206ae1c1ee57ed260ec2f36d01",
+  "last_verified_source_checkpoint": "82905271955db488b351b114817dbd132c0f7f02",
   "changed_files": [
     ".github/workflows/operational-balance-web.yml",
     "backend/background_worker_runtime.py",
