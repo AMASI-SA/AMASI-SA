@@ -300,15 +300,30 @@ saved-source adapters** / **7 without one** (`providers`,
 `commissions`, `payroll`, `custody`, `taxes`, `fx`, `other`).
 This is not evidence of real production source completeness.
 
-### Important release-base divergence — 2026-12-14
+### Reconciled source-code lineage — clean review candidate, 2026-12-14
 
-The accounting release branch `hotfix/prod-snap-meta-final` has
-**16 newer commits** since parent #2405's pinned
-`fc857990d91387d0a88869cdad3ef27ce767c8a6`, including changes to
-courier operational balances/fees and
-`release/release-intent-v5.json`. The existing release-lineage workflow
-MUST refuse to certify this stale review stack. Preserve the newer
-accounting changes exactly and prepare a new clean integration candidate,
-followed by exact-head CI and separate real-owner isolated-stage
-acceptance; do not change the financial writer to bypass this block.
-No branch or production posting was changed by this review.
+The historical stacked draft PRs #2405–#2415 were based on
+`fc857990d91387d0a88869cdad3ef27ce767c8a6`, 16 commits behind
+the subsequently approved `hotfix/prod-snap-meta-final` reference.
+
+A fresh **review-only** integration branch
+`review/monitor-unified-current-accounting-base-20261214` now has
+**direct parent `962da517dd4da953900d609c8eb248ff45ee412c`**,
+the verified newer accounting base. It reapplies **149 source-monitor
+and test/documentation file changes** from the reviewed monitor stack.
+The 20 changed accounting/base files and the new
+`release/release-intent-v5.json` are preserved from the later base:
+there were **zero path overlaps** between these two diffs.
+
+This is an isolated code candidate, **not a release or a deployed system**.
+The historical CI success of each old PR does not certify the new integration
+head. Require full exact-head integration, focused monitor, finance-writer
+boundary, release ancestry, browser, Mongo and security CI; **recheck the
+production release branch for further advancement before any merge**.
+The separate real-owner isolated-stage click-only receipt preview,
+permission tests and independent before/after bank/GL/balance/monitor
+fingerprints are not yet completed, nor is a separate owner approval.
+
+Never bypass a newer-accounting-base CI failure or overwrite the
+financial writer to force monitoring deployment. No production financial
+posting, source scan, runtime flag change, or worker activation was made.
