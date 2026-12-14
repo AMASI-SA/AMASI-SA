@@ -19,10 +19,10 @@ PRODUCTS = "mezan_products_v2"
 NAMES = frozenset({
     "mezan_products_capabilities", "mezan_search_products", "mezan_get_product",
     "mezan_product_categories", "mezan_product_variants", "mezan_product_offers",
-    "mezan_product_preview", "mezan_product_execute", "mezan_product_proposal",
+    "mezan_product_preview", "mezan_product_option_values_preview", "mezan_product_execute", "mezan_product_proposal",
     "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt",
 })
-WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
+WRITE_NAMES = frozenset({"mezan_product_preview", "mezan_product_option_values_preview", "mezan_product_execute", "mezan_product_reconcile", "mezan_product_upload_file_image", "mezan_product_file_image_receipt"})
 IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"}
 PROPOSAL_ID = {"type": "string", "minLength": 32, "maxLength": 32, "pattern": "^[a-f0-9]{32}$"}
 PAGE = {"type": "integer", "minimum": 1, "maximum": 10000, "default": 1}
@@ -75,6 +75,20 @@ def descriptors(factory):
         preview = factory("mezan_product_preview", "Prepare product change",
                           "Prepare an exact Mezan product create, edit, image change, option/variant change or supported special offer. Saves a native draft/proposal; no Salla mutation. Provide complete requested fields. Reuse an idempotency key only for identical input. Preserve the returned confirmation_digest and proposal_id.", open_world=True)
         preview["inputSchema"] = preview_schema()
+        # The general provider operation is deliberately strict and nested.
+        # A separate, simple interface prevents accidental top-level product_id
+        # or untyped values while retaining the exact same native preflight.
+        option_values_preview = factory(
+            "mezan_product_option_values_preview", "Prepare product option values",
+            "Prepare the COMPLETE ordered replacement list of names for an existing product option (e.g. children's sizes). First read mezan_get_product with source=salla and copy its exact product and option IDs. Pass product_id, option_id, value_names (strings), idempotency_key; optional option_name changes the label. No nested operation/action fields. This saves a proposal only; it does not change the Salla product. New values start without extra fees/default flags; old option value identities may be replaced. Review the effects before mezan_product_execute.",
+            {"product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+             "option_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
+             "value_names": {"type": "array", "minItems": 1, "maxItems": 100,
+                             "items": {"type": "string", "minLength": 1, "maxLength": 100}},
+             "option_name": {"type": "string", "minLength": 1, "maxLength": 100},
+             "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128,
+                                 "pattern": "^[A-Za-z0-9_-]+$"}},
+            ["product_id", "option_id", "value_names", "idempotency_key"], open_world=True)
         # Host file parameters supply a temporary signed download URL; images
         # flow directly from ChatGPT to Mezan and onward to Salla, without public
         # third-party hosting. Each invocation attaches exactly one image.
@@ -101,6 +115,7 @@ def descriptors(factory):
         upload_file["_meta"]["openai/fileParams"] = ["file"]
         tools.extend([
             preview,
+            option_values_preview,
             upload_file,
             factory("mezan_product_file_image_receipt", "Check product image upload",
                     "Read back the exact Salla image ID attached by a prior file upload using its idempotency key. Never uploads the file again, even when an earlier result is unknown.",
@@ -303,10 +318,14 @@ async def invoke(db, name, principal, arguments):
         if name == "mezan_product_upload_file_image":
             return await products_file_upload.upload(db, actor, dict(arguments))
         return await products_file_upload.receipt(db, actor, dict(arguments))
-    if name in {"mezan_product_preview", "mezan_product_execute", "mezan_product_proposal", "mezan_product_reconcile"}:
+    if name in {"mezan_product_preview", "mezan_product_option_values_preview", "mezan_product_execute", "mezan_product_proposal", "mezan_product_reconcile"}:
         from . import products_write
         if name == "mezan_product_preview":
             return await products_write.preview(db, actor, dict(arguments))
+        if name == "mezan_product_option_values_preview":
+            from .products_contract import OptionValuesPreview
+            body = OptionValuesPreview.model_validate(dict(arguments))
+            return await products_write.preview(db, actor, body.to_preview())
         if name == "mezan_product_execute":
             return await products_write.execute(db, actor, arguments["proposal_id"], arguments["confirmation_digest"])
         if name == "mezan_product_reconcile":
@@ -327,6 +346,7 @@ async def invoke(db, name, principal, arguments):
                 "create_fields": list(ProductCreationDraftRequest.model_fields), "update_fields": list(ContentChanges.model_fields),
                 "creation_weight_unit": "kg", "edit_weight_units": ["kg", "g"], "currency": "SAR",
                 "creation_options": ["choice", "text"], "option_conditions": True,
+                "option_values_preview_tool": "mezan_product_option_values_preview",
                 "option_price_additions": {"service_products": "option_value_prices", "physical_products": "variant_update_after_creation"},
                 "photos": {"create_limit": 20, "edit_limit": 10, "input": "public_https_urls_or_chatgpt_file_attachment", "exactly_one_main_on_edit": True, "chatgpt_upload_tool": "mezan_product_upload_file_image", "chatgpt_upload_status_tool": "mezan_product_file_image_receipt"},
                 "sale_price_and_schedule": True, "visibility": ["sale", "hidden", "out"],
