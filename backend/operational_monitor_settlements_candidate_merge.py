@@ -202,3 +202,86 @@ def compose_verified_saved_settlement_preview(saved, receipt_readings, *, owner_
         read_generation=generation,
         expected_row_count=saved["recorded_prior_rows"],
     )
+
+
+def compose_saved_settlements_with_receipt_pages(saved, pages, *, owner_id):
+    """Add page-observed receipt alerts without ever closing old findings.
+
+    A series of page reads cannot provide an atomic cross-system snapshot.
+    Therefore even a clean-looking voucher in the pages is NOT proof that an
+    old exception is now fixed. Only the separate exact native/journal
+    recheck of the already-tested single-receipt workflow may resolve it.
+    """
+    from operational_monitor_provider_receipt_paging import assemble_verified_receipt_pages
+
+    if (not _id(owner_id) or not isinstance(saved, dict)
+            or saved.get("enabled") is not True
+            or saved.get("status") != "verified_saved_generation"
+            or saved.get("category") != "settlements"
+            or saved.get("coverage") != "partial"
+            or saved.get("count") is not None
+            or saved.get("monitor_projection_reads_performed") is not True
+            or saved.get("source_reads_performed") is not False
+            or saved.get("financial_posting_performed") is not False
+            or saved.get("eligible_for_independent_category_publication") is not False
+            or not isinstance(saved.get("generation"), str)
+            or not GENERATION.fullmatch(saved["generation"])
+            or not isinstance(saved.get("rows"), (tuple, list))
+            or type(saved.get("recorded_prior_rows")) is not int
+            or saved["recorded_prior_rows"] != len(saved["rows"])
+            or type(saved.get("observed_count")) is not int
+            or saved["observed_count"] != len(saved["rows"])
+            or len(saved["rows"]) > MAX_FINDINGS):
+        raise ValueError("paged settlements require a fully verified saved generation")
+
+    assembled = assemble_verified_receipt_pages(pages, owner_id=owner_id)
+    prior, source_types, identities = [], {}, set()
+    for raw in saved["rows"]:
+        row = _public(raw, owner_id)
+        key = tuple(row.get(field) for field in (
+            "source_id", "case_id", "refund_reference", "expected_effect",
+            "reason_code", "status",
+        ))
+        if key in identities:
+            raise ValueError("paged settlement duplicate prior exception")
+        identities.add(key)
+        prior.append(row)
+        source = row["source_id"]
+        if source in source_types and (
+            source_types[source] == RECEIPT_TYPE
+            or row.get("source_type") == RECEIPT_TYPE
+        ):
+            raise ValueError("paged settlement ambiguous receipt source")
+        source_types[source] = row.get("source_type")
+
+    append, seen, held = [], set(), 0
+    for finding in assembled["findings"]:
+        source = finding["source_id"]
+        if source in seen:
+            raise ValueError("paged settlement duplicate receipt evidence")
+        seen.add(source)
+        if source in source_types:
+            if source_types[source] != RECEIPT_TYPE:
+                raise ValueError("paged settlement receipt identity collision")
+            # Preserve the old alert, including its original status, even if
+            # its latest source happens to be absent from a partial page.
+            held += 1
+            continue
+        append.append(finding)
+    if len(prior) + len(append) > MAX_FINDINGS:
+        raise ValueError("paged settlement projection bounds exceeded")
+    return {
+        "category": "settlements", "status": "preview_only",
+        "coverage": "partial", "count": None,
+        "observed_count": len(prior) + len(append),
+        "newly_observed_count": len(append), "held_prior_receipt_count": held,
+        "inspected_receipts": assembled["inspected_receipts"],
+        "findings": prior + append,
+        "resolved_count": 0, "resolved_evidence": [],
+        "read_generation": saved["generation"],
+        "manifest_digest": assembled["manifest_digest"],
+        "source_reads_performed": False,
+        "financial_posting_performed": False,
+        "source_full_inventory_verified": False,
+        "eligible_for_independent_category_publication": False,
+    }
