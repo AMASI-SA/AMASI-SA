@@ -21,6 +21,8 @@ def proof(**other):
 def result(status="posted", **other):
     row = dict(enabled=True, status=status, receipt_recorded=True,
                provider="tamara", amount="9500.00", currency="SAR",
+               statement_verified=True if status in ("posted", "linked") else None,
+               journal_verified=True if status == "posted" else None,
                financial_posting_performed=False, count=None)
     row.update(other)
     return row
@@ -44,6 +46,19 @@ def test_linked_receipt_is_only_pending_settlement_not_missing_financial_journal
     assert item["findings"][0]["status"] == "pending_settlement"
     assert item["findings"][0]["reason_code"] == "accountant_receipt_settlement_not_posted"
     assert item["findings"][0]["amount"] == "9500.00"
+
+
+@pytest.mark.parametrize("row", [
+    result("posted", journal_verified=None),
+    result("posted", journal_verified=False),
+    result("posted", statement_verified=None),
+    result("linked", statement_verified=None),
+])
+def test_saved_posted_or_linked_marker_without_verified_evidence_stays_open(row):
+    finding = project(row)["findings"][0]
+    assert finding["status"] == "needs_review"
+    assert finding["reason_code"] == "provider_receipt_state_unverified"
+    assert finding["amount"] == "9500.00"
 
 
 @pytest.mark.parametrize("reason", [
