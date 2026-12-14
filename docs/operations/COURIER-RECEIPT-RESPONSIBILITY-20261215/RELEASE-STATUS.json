@@ -1,0 +1,27 @@
+{
+  "task_id": "COURIER-RECEIPT-RESPONSIBILITY-20261215",
+  "evidence_only_never_deploy_this_branch": true,
+  "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
+  "release_branch": "codex/courier-receipt-responsibility-20261215",
+  "publication_authorized": true,
+  "status": "frozen_intent_B_pushed_cloud_rehearsal_and_exact_B_CI_pending",
+  "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
+  "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
+  "production_base_J": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "runtime_release_id": "rg5-d6fc2ed420a4121c4b18eb9ac876b7bbf6fd7412798c72b7f7d75d7837c67ca8",
+  "intent_sha256": "c62eeed8e436071daffcccdffeacdc847c59f52f6a93c536e2cd920a29791c49",
+  "candidate_readiness_run": 49394026063,
+  "candidate_artifact_id": 16809969058,
+  "candidate_artifact_digest": "sha256:d6fab32dea814ed06d1bef23f67ad771ca4f19246a0b2694dd31c61ebe7f9cd5",
+  "evidence": [
+    "Source A frontend readiness built twice under pinned Node/Yarn, validated full A/J candidate, and uploaded the frozen intent; frontend and Backend release-preflight jobs passed.",
+    "Intent B changes only the reviewed tracked intent after A; exact bytes match the downloaded candidate. Task branch pushed, remote B verified.",
+    "The original cloud /app official status visibly returned active:false. Cloud branch is Production, HEAD is exact J and tracked status clean. Unrelated untracked files and unsaved editors retained.",
+    "Local Windows candidate validation refused Windows-reported source permissions 0666. No guard changed or bypassed. Linux candidate workflow passed; actual original adapter validation on an isolated Linux clone remains mandatory.",
+    "Source implementation had 183 affected local cases pass. Source-A hosted checks were still finishing; exact-B hosted checks and Host Node20/24 rehearsals must pass before merge."
+  ],
+  "production_changed": false,
+  "merge_or_lease_or_publish": "none",
+  "financial_or_permission_writes": false,
+  "next_safe_action": "Run the owned isolated Linux configured adapter on exact B; inspect exact-B CI and current Production ref. Establish the normal Emergent publication session, then only after all gates pass perform the authorized normal merge and preserved shared update, configured build, official prepare/prepublish, one publish and completion verification. Never deploy this evidence branch, alter frozen A/B, clear another lease or use a live receipt as a test."
+}
