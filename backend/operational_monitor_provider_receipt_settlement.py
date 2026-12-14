@@ -315,6 +315,10 @@ async def _one_statement(db, owner, receipt, cache, source=None):
         details["status"] = "linked"
     else:
         _require(receipt["status"] == draft["status"] == "posted" and draft.get("workflow_state") == "posted")
+        # The posted label is not a journal. A missing exact committed group is
+        # a specific monitor exception, never permission to create a new entry.
+        # An incomplete DB read remains source-unavailable in the caller.
+        _require(group is not None, "posted_receipt_journal_evidence_absent")
         seal = await _journal(db, owner, receipt, draft, group, credits)
         details.update(status="posted", journal_verified=True)
     return _Statement(sid, merchant, entries, shares, details, digest([source, stamp, draft, seal]))
