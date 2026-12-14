@@ -752,7 +752,12 @@ def test_http_owner_receipt_preview_is_click_only_flagged_and_does_not_post(monk
             assert allowed.headers["cache-control"] == "no-store"
             assert await inventory(db) == before
             assert await db.operational_accounting_monitor_headers_v1.count_documents({}) == 0
-        assert seen and all(user_id == "owner" for user_id, _ in seen)
+        # Denied probes deliberately reach the workspace permission guard;
+        # their appearance in this local test audit must not count as access.
+        assert ("owner", "owner") in seen
+        assert ("owner", "employee") in seen
+        assert ("other-owner", "owner") in seen
+        assert await inventory(db) == before
     run(execute)
 
 
