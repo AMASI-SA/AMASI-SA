@@ -367,6 +367,106 @@ def test_receipt_batch_refuses_silent_truncation_of_large_owner_inventory(monkey
     run(execute)
 
 
+def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings(monkeypatch):
+    from operational_monitor_provider_receipt import read_one_provider_receipt
+    from operational_monitor_provider_receipt_findings import project_one_provider_receipt
+    from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
+    from operational_monitor_settlements_candidate_merge import merge_receipt_sample_candidate
+    from operational_monitor_snapshot_publisher import publish_verified_projection
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        prior_voucher = project_one_provider_receipt(
+            owner_id="owner", receipt_id=receipt["id"],
+            readback={"enabled": True, "status": "needs_review",
+                      "reason_code": "receipt_duplicate", "receipt_recorded": True,
+                      "provider": "tamara", "currency": "SAR", "amount": receipt["amount"]},
+        )["findings"][0]
+        prior_shipping = dict(
+            source_id="shipping:other", reference="shipment-other",
+            source_type="shipping", expected_effect="shipping_cost",
+            status="not_posted", reason_code="shipping_cost_pending",
+            reason_label="Shipping charge not posted", amount="50.00",
+            currency="SAR", private_customer="DO-NOT-LEAK",
+        )
+        proof = dict(owner_id="owner", category="settlements",
+                     observed_at="2026-10-07T01:00:00+03:00",
+                     source_complete=False, effects_complete=False, source_available=True,
+                     source_digest="a" * 64, effects_digest="b" * 64)
+        published = await publish_verified_projection(
+            db, proof, [prior_voucher, prior_shipping])
+        before = await inventory(db)
+        saved = await read_exact_saved_settlement_generation(
+            db, owner_id="owner", bound_owner_id="owner",
+            authorize_owner=authorize, expected_generation=published["generation"])
+        assert saved["status"] == "verified_saved_generation", saved
+        assert saved["coverage"] == "partial" and saved["count"] is None
+        assert saved["recorded_prior_rows"] == 2 and len(saved["rows"]) == 2
+        assert "DO-NOT-LEAK" not in repr(saved)
+        native = await read_one_provider_receipt(
+            db, owner_id="owner", bound_owner_id="owner",
+            authorize_owner=authorize, receipt_id=receipt["id"])
+        assert native["status"] == "posted"
+        candidate = merge_receipt_sample_candidate(
+            saved["rows"], [{"receipt_id": receipt["id"], "readback": native}],
+            owner_id="owner", expected_generation=published["generation"],
+            read_generation=saved["generation"], expected_row_count=saved["recorded_prior_rows"])
+        assert before == await inventory(db)
+        assert candidate["category"] == "settlements" and candidate["coverage"] == "partial"
+        assert candidate["count"] is None and candidate["resolved_count"] == 1
+        assert candidate["observed_count"] == 1
+        assert candidate["findings"][0]["source_id"] == "shipping:other"
+        assert candidate["eligible_for_independent_category_publication"] is False
+        assert candidate["financial_posting_performed"] is False
+    run(execute)
+
+
+@pytest.mark.parametrize("fault", ["missing_item", "tampered_sort_key", "changed_header", "other_owner"])
+def test_saved_settlement_generation_reader_rejects_missing_or_mixed_snapshot(monkeypatch, fault):
+    from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
+    from operational_monitor_snapshot_publisher import HEADERS, ITEMS, publish_verified_projection
+
+    isolated()
+    monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+
+    async def execute(db):
+        await voucher(db)
+        proof = dict(owner_id="owner", category="settlements",
+                     observed_at="2026-10-07T01:00:00+03:00",
+                     source_complete=False, effects_complete=False, source_available=True,
+                     source_digest="c" * 64, effects_digest="d" * 64)
+        rows = [dict(source_id="settlement:source-a", reference="voucher-a",
+                     status="needs_review", reason_code="statement_unverified"),
+                dict(source_id="settlement:source-b", reference="voucher-b",
+                     status="needs_review", reason_code="receipt_duplicate")]
+        published = await publish_verified_projection(db, proof, rows)
+        if fault == "missing_item":
+            await db[ITEMS].delete_one({"owner_id": "owner", "sort_key": 0})
+        elif fault == "tampered_sort_key":
+            await db[ITEMS].update_one({"owner_id": "owner", "sort_key": 0},
+                                       {"$set": {"sort_key": 99}})
+        elif fault == "changed_header":
+            await db[HEADERS].update_one({"owner_id": "owner"},
+                                         {"$set": {"generation": "f" * 64}})
+        else:
+            await db[ITEMS].update_one({"owner_id": "owner", "sort_key": 0},
+                                       {"$set": {"owner_id": "other-owner"}})
+        before = await inventory(db)
+        saved = await read_exact_saved_settlement_generation(
+            db, owner_id="owner", bound_owner_id="owner",
+            authorize_owner=authorize, expected_generation=published["generation"])
+        assert saved["status"] == "source_unavailable"
+        assert saved["count"] is None and saved["observed_count"] is None
+        assert saved["rows"] == [] and saved["financial_posting_performed"] is False
+        assert before == await inventory(db)
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
