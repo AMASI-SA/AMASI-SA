@@ -112,6 +112,19 @@ def test_source_row_limit_downgrades_drift_to_unavailable_not_posting():
     assert out["findings"][0]["reason_code"] == "advertising_period_evidence_incomplete"
 
 
+def test_cached_match_does_not_suppress_truncated_source_warning():
+    data = overview()
+    data["coverage"]["source_warnings"] = ["incomplete provider source"]
+    out = project(data)
+    assert out["count"] is None
+    assert out["observed_count"] == 3
+    assert all(
+        row["status"] == "source_unavailable"
+        and row["reason_code"] == "advertising_period_evidence_incomplete"
+        for row in out["findings"]
+    )
+
+
 def test_no_source_fields_secrets_or_original_reports_leak():
     data = overview()
     data["providers"][0] = provider("snapchat", "drift", "account_day_aligned")
