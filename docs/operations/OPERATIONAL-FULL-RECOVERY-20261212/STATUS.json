@@ -808,7 +808,7 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-14T00:07:30.944541+00:00",
+  "updated_utc": "2026-12-14T00:10:17.645802+00:00",
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
     "state": "FINAL_SOURCE_LOCAL270_GREEN_EXACT_SOURCE_CI_PENDING",
@@ -826,7 +826,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "NATIVE_NORMAL_MERGE_TREE_PROVED_ALL_EXACT_B_CI_GREEN_SHARED_ADAPTER_PENDING",
+    "state": "SHARED_EXACT_M_FF_FULL_NORMAL_ADAPTER_RUNNING",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -924,7 +924,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Fresh native /app guard must report active=false. Preserve tracked clean production branch, all untracked files and unsaved editor; fetch/ff-only exact merged M. Launch durable full normal frontend yarn build adapter, preserve original logs/exits and full package proof matching reviewed CI intent/R. Only after actual adapter succeeds: own prepare, immediately fresh prepublish then one native publish, newer explicit success and one original full3verify. No financial write until both success proofs. Never deploy this evidence-only branch.",
+    "next": "Observe only existing owned adapter context/start/PIDs/original logs/exit receipt; never start a second builder while original state is uncertain. Exact full package proof must match CI e7577810d9f1c147e3aa53fbe10d55166754004dba28af73f20d3e48b4bd3f00. After actual adapter exit0, fresh inactive guard/own prepare, fresh prepublish immediately before single native final publish, newer explicit green and one original full3verify. No financial write yet.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -943,6 +943,27 @@
     },
     "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
     "M_tree_equal_B": true,
-    "all_exact_B_applicable_checks_passed": true
+    "all_exact_B_applicable_checks_passed": true,
+    "shared_adapter": {
+      "base": ".git/emkan-fees-2404/adapter-20261214T000857Z",
+      "collector_pid": 181681,
+      "builder_pid": 181683,
+      "started_at": "2026-12-14T00:08:57.470059+00:00",
+      "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
+      "before_HEAD": "a1379557d754d692b1bbd3f684ed466f112c771c",
+      "fresh_native_guard_active": false,
+      "ff_only": true,
+      "tracked_clean": true,
+      "untracked_count": 1411,
+      "untracked_path_manifest_sha256": "65a8ba147eee1bca8b18aae236c8d500cfac905c62e53fd41afe610b0a8dc17b",
+      "all_untracked_paths_preserved": true,
+      "unsaved_editor_preserved": true,
+      "runtime_origin": "https://mezansalla.com",
+      "normal_frontend_yarn_build": true,
+      "exit_receipt_last_observed": false,
+      "last_log_bytes": 1047,
+      "initial_command_diagnosis": "Initial native Python command had a newline-literal quoting syntax error before any statement could run, so no source change, directory, process or lease was created by that attempt. Replaced command string newline literals with chr(10); corrected full command passed inactive guard, ff-only source and byte/manifest checks, then launched only the one recorded durable adapter. No guard/source expectation changed."
+    },
+    "production_runtime_changed_by_this_release": false
   }
 }
