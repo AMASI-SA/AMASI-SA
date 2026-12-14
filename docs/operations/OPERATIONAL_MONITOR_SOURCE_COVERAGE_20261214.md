@@ -211,3 +211,53 @@ partial source adapters / 8 still without adapters**:
 All monitor flags remain OFF. No financial writer, stock writer,
 order-state transition, receipt approval, accounting posting, live
 source scan, merge, or deployment has occurred through this draft.
+
+
+## Customer-order supplier-piece receiving review (same inventory category)
+
+A separate **review-only child** extends the existing `inventory` category
+with `backend/operational_monitor_saved_customer_supplier_receipts.py`.
+It does not add another UI category and does **not** change the 25/17/8
+code coverage inventory. Two saved partial sources are combined strictly
+(one internal stock-preparation source and one customer-order supplier
+piece source); failure in either leaves inventory monitoring unavailable
+rather than treating the other as the complete store inventory.
+
+This customer-order path is limited to **materialized, saved supplier
+bundle-leaf pieces** for a Mezan `order_review_workflows` with an
+explicit `claimed_by` employee and stage `completed`, `delivering`, or
+`delivered`. It reads the stored `mezan_preparation_pieces_v1`
+`bundle_supplier_reference` identity and linked
+`mezan_supplier_receiving_events_v1` final
+`supplier_piece_service_recorded` event metadata. These are exact
+existing source collection/field names, **not** a new workflow.
+
+- Advanced assigned order + materialized supplier piece without a final
+  matching saved receipt event or `received` marker: `needs_review`
+  as a **potential supplier handoff discrepancy**, not a confirmed missing
+  physical unit or accounting invoice.
+- Piece marked `received` but no final event: `needs_review`.
+- Final event present but saved piece status not `received`:
+  `needs_review` for inconsistent event/status evidence.
+- Piece marked received with matching final event but its
+  `financial_invoice_created/liability_created` marker incomplete:
+  `source_unavailable`, not a recommendation to post a new invoice.
+- Matching markers do not create an alert; a completely separate original
+  supplier invoice, receipt, and committed GL effect check is required
+  before any financially conclusive claim.
+
+**Coverage limitations:** This checks only materialized bundle supplier
+pieces, not all custom-order items, unmaterialized supplier allocations,
+legacy customer-order workflows, or external Salla status updates that
+have not reached the saved local source. An empty saved slice cannot
+certify that every customer order or supplier item was received. The
+`claimed_by` gate intentionally excludes workflows without provable
+assignment. `completed/delivering/delivered` here are Mezan saved
+workflow stages, **not proof of physical delivery**.
+
+Source results exclude customer/employee/supplier names, invoices,
+original receipt images, payment details, and raw Salla payloads.
+Reads stay bounded to 200 owner workflows, 1,000 materialized supplier
+pieces, and 1,000 final events. Both sources remain `partial` and
+`count=null`; no auto receiving, delivery status update, worker start,
+stock consumption, invoice posting, or ledger edit is permitted.

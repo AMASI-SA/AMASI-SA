@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-stock-receiving-saved-20261214)
+              # Customer supplier-piece review: exact internal-stock parent #2413.
+              # Do not relax financial path protection or release ancestry.
+              if [[ "$EXPECTED_BASE" != "e385290d55972d9ffd1cd1121ce03b74c7ec9f71" ]]; then
+                echo "::error::Customer supplier monitor base changed; review and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-pos-receipts-saved-20261214)
               # Stock receiving child: exact reviewed #2412 parent only.
               # Financial writers and the production ancestry gate stay protected.

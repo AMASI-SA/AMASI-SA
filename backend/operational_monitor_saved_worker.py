@@ -33,8 +33,8 @@ async def _read_category(db, owner_id, category):
         from operational_monitor_saved_pos_receipts import collect_saved_pos_receipt_candidates
         return await collect_saved_pos_receipt_candidates(db, owner_id)
     if category == "inventory":
-        from operational_monitor_saved_stock_receiving import collect_saved_stock_receiving_candidates
-        return await collect_saved_stock_receiving_candidates(db, owner_id)
+        from operational_monitor_saved_inventory import collect_saved_inventory_receiving_candidates
+        return await collect_saved_inventory_receiving_candidates(db, owner_id)
     if category == "suppliers":
         from operational_monitor_saved_supplier_receiving import collect_saved_receiving_candidates
         return await collect_saved_receiving_candidates(db, owner_id)
