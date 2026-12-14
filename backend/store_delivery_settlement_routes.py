@@ -72,7 +72,7 @@ async def _driver_or_404(db: Any, user_id: str, driver_id: str) -> dict[str, Any
     return row
 
 
-async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
+async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=None) -> dict[str, float]:
     earnings = await db[DRIVER_EARNINGS].find(
         {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1}
     ).to_list(length=100000)
@@ -126,7 +126,7 @@ async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
         for row in pending_settlements
         if row.get("settlement_type") in {"earning_payment", "net_settlement"}
     ), 2)
-    return {
+    result = {
         "delivery_earnings_total": earned,
         "delivery_earnings_paid": earnings_paid,
         "delivery_earnings_due": operational_fee,
@@ -145,6 +145,16 @@ async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
         "ledger_delivery_fee_payable": None,
         "ledger_net_balance": None,
     }
+    from operational_driver_account_read import read_accounts
+    snapshot = account_snapshot if account_snapshot is not None else await read_accounts(db, user_id)
+    if snapshot["active"]:
+        account = snapshot["drivers"].get(driver_id)
+        if account is None and (earnings or collections):
+            raise HTTPException(503, detail={"code": "operational_driver_account_pending",
+                "message": "توصيلات الموصل تنتظر الاحتساب في الحساب التشغيلي"})
+        if account is not None:
+            result.update(account)
+    return result
 
 
 def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., Any]) -> APIRouter:
@@ -184,6 +194,8 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             {"user_id": user_id},
             {"_id": 0, "user_id": 0, "city_key": 0, "notes": 0},
         ).sort([("status", 1), ("name", 1)]).to_list(length=1000)
+        from operational_driver_account_read import read_accounts
+        account_snapshot = await read_accounts(db, user_id) if drivers else {"active": False}
         items = []
         for driver in drivers:
             items.append({
@@ -192,7 +204,7 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
                 "phone": driver.get("phone"),
                 "city": driver.get("city"),
                 "status": driver.get("status"),
-                **await _totals(db, user_id, driver.get("id")),
+                **await _totals(db, user_id, driver.get("id"), account_snapshot=account_snapshot),
             })
         return {"items": items, "total": len(items)}
 

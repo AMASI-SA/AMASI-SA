@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP: fee accrual regression fixed and verified; canonical account read integration pending",
+  "status": "WIP: shared canonical account read and fee accrual verified in focused tests; settlement bridge and full audit remain",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -11,7 +11,12 @@
   ],
   "implementation_files_changed": [
     "backend/operational_shipping_fee_review.py",
-    "backend/tests/test_operational_balance_driver_account_payments.py"
+    "backend/operational_driver_account_read.py",
+    "backend/store_delivery_settlement_routes.py",
+    "backend/store_delivery_driver_app_routes.py",
+    "backend/tests/test_operational_balance_driver_account_payments.py",
+    "backend/tests/test_operational_balance_driver_shared_account.py",
+    "backend/tests/test_store_delivery_operational_v2_contract.py"
   ],
   "planned_seams": [
     "backend/operational_shipping_fee_review.py: DriverEarnings payout classification",
@@ -24,7 +29,8 @@
     "source_inspection": "Both root mechanisms located; current production base uses the same native totals implementation",
     "new_regressions": "Baseline failed 3 cases for pooled payout suppression; after patch all seven focused cases pass.",
     "tests": "159 passed (focused fee sources, delivery eligibility/start, actual native delivery writer and six synthetic driver header/period ledger consistency), using isolated MongoDB 8.0.12 replica on loopback port 27305. Two pre-existing Pydantic warnings. Earlier connection/disk fixture errors resolved by placing owned test Mongo data on D:; no product/test behavior bypass.",
-    "all_driver_ledger_regression": "Six distinct synthetic drivers each accrue their own frozen fee and independent payment once; canonical header equals period ledger; no ineligible undelivered fee and no repeat accrual."
+    "all_driver_ledger_regression": "Six distinct synthetic drivers each accrue their own frozen fee and independent payment once; canonical header equals period ledger; no ineligible undelivered fee and no repeat accrual.",
+    "shared_account": "32 passed: both account HTTP endpoints, manual payment plus opening reconciliation, native-only compatibility, owner isolation, inline/compressed/paged state, corrupted manifests/markers/pages, unavailable snapshots. Historical audit and unrelated facts are not hydrated. New shared-account regression failed before implementation with wrong net balance."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -36,11 +42,23 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Implement and verify a bounded owner-bound canonical driver balance read, reuse it at staff/driver account endpoints, and preserve pending native settlements. Handle missing/corrupt snapshots as unavailable, not zero. Prove opening/payment/reversal/noncash/fee differences and snapshot consistency with HTTP and paged/legacy storage tests. No PR/merge/deployment or production financial writes yet.",
-  "updated_at_utc": "2026-12-14T02:25:47.905196+00:00",
+  "next_safe_action": "Add a focused approved-native-settlement regression, inspect original posted/pending provenance, implement idempotent canonical settlement effects without GL/bank writes or amount/date heuristics; preserve historical/owner/date/currency guards. Then broaden verification and audit all couriers privately. This is WIP, not publication-ready.",
+  "updated_at_utc": "2026-12-14T02:31:59.040743+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
     "Investigate prepaid shipping wallet deduction cutoff from source evidence; browser carrier report returned a read error, so the reported cutoff is not yet independently confirmed."
+  ],
+  "completed_behavior": [
+    "Explicit account-level manual payments no longer suppress independently verified native delivery earnings.",
+    "Both native account read APIs delegate to the same revision-bound canonical operational account projection, including openings and manual movements.",
+    "Pending native confirmations remain separate and do not reduce balances; the driver list reuses one canonical snapshot per request."
+  ],
+  "not_ready_for_release": [
+    "Integrate or explicitly reconcile posted native settlements into the canonical operational account exactly once; current read integration alone must not silently omit this source.",
+    "Add broader pending noncash, reversal, revision-race and real Mongo HTTP/storage regressions.",
+    "Resolve unmatched native delivery eligibility through private source audit before accepting real amounts.",
+    "Check runtime performance and all courier reports on the completed candidate; UI report completeness and as-of semantics need verification.",
+    "Prepaid carrier cutoff remains a separate unverified source diagnostic."
   ]
 }
