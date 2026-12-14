@@ -31,6 +31,7 @@ REVIEW_FIELDS = {
 }
 RECEIPT_FIELDS = {
     "_id": 0, "user_id": 1, "assignment_id": 1, "driver_id": 1,
+    "order_id": 1, "order_number": 1,
     "token": 1, "status": 1, "review_status": 1,
     "sha256": 1, "operational_event_id": 1,
     # No content bytes, receipt URL, address, bank reference or customer info.
@@ -125,6 +126,8 @@ def _source_matches(owner, review, receipt, event, state):
         if (receipt.get("user_id") != owner
                 or receipt.get("assignment_id") != review["assignment_id"]
                 or receipt.get("driver_id") != review["driver_id"]
+                or str(receipt.get("order_id")) != str(review["order_id"])
+                or str(receipt.get("order_number")) != str(review.get("order_number"))
                 or receipt.get("token") != review["receipt_reference"]
                 or receipt.get("status") != "bound"
                 or receipt.get("review_status") != "approved"
@@ -151,6 +154,7 @@ def _source_matches(owner, review, receipt, event, state):
                 or fact.get("assignment_id") != review["assignment_id"]
                 or fact.get("driver_id") != review["driver_id"]
                 or str(fact.get("order_id")) != str(review["order_id"])
+                or str(fact.get("order_number")) != str(review.get("order_number"))
                 or fact.get("payment_method") != method
                 or _amount(fact.get("amount")) != amount
                 or fact.get("currency") != "SAR"
