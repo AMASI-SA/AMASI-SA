@@ -372,11 +372,15 @@ def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings
     from operational_monitor_provider_receipt_findings import project_one_provider_receipt
     from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
     from operational_monitor_settlements_candidate_merge import compose_verified_saved_settlement_preview
+    from operational_monitor_settlements_preview import preview_owner_settlement_receipt_findings
+    from operational_monitor_provider_receipt_batch import inspect_provider_receipt_sample
     from operational_monitor_snapshot_publisher import publish_verified_projection
 
     isolated()
     monkeypatch.setenv(FLAG, "1")
     monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+    monkeypatch.setenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", "1")
+    monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENTS_COMBINED_PREVIEW_ENABLED", "1")
 
     async def execute(db):
         receipt = await voucher(db)
@@ -422,6 +426,22 @@ def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings
         assert candidate["findings"][0]["source_id"] == "shipping:other"
         assert candidate["eligible_for_independent_category_publication"] is False
         assert candidate["financial_posting_performed"] is False
+        summary = await inspect_provider_receipt_sample(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        assert summary["status"] == "sampled"
+        assert "_verified_readings" not in summary and "proof_bytes" not in repr(summary)
+        combined = await preview_owner_settlement_receipt_findings(
+            db, owner_id="owner", bound_owner_id="owner", authorize_owner=authorize,
+            expected_generation=published["generation"])
+        assert combined["status"] == "preview_only" and combined["coverage"] == "partial", combined
+        assert combined["count"] is None and combined["resolved_count"] == 1
+        assert combined["findings"][0]["source_id"] == "shipping:other"
+        assert combined["inspected_receipts"] == 1
+        assert combined["source_reads_performed"] is True
+        assert combined["financial_posting_performed"] is False
+        assert combined["eligible_for_independent_category_publication"] is False
+        assert "_verified_readings" not in combined
+        assert before == await inventory(db)
     run(execute)
 
 
