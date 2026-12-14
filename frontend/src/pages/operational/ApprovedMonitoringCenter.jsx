@@ -8,7 +8,7 @@ import './approvedMonitoring.css';
 // Presentation taxonomy only. No category triggers a live scan on page load.
 export const MONITOR_GROUPS = [
   { id: 'sales', title: 'الطلبات والاسترجاعات', items: [
-    ['orders', 'قيود الطلبات', 'shopping-bag', 'الطلبات المؤهلة التي لم تُسجل قيودها.'],
+    ['orders', 'الطلبات المعلقة', 'shopping-bag', 'الطلبات المؤهلة التي لم تُسجل قيودها.'],
     ['order_payments', 'تحصيلات الطلبات', 'credit-card', 'دفعات الطلبات الجزئية أو الإضافية غير المسجلة.'],
     ['returns', 'المرتجعات الكلية والجزئية', 'arrow-left-right', 'مبالغ الاسترجاع والتعويض التي لم يكتمل إثباتها.'],
     ['refund_sources', 'استرجاعات دون حساب صرف', 'wallet', 'استرجاع تم رصده لكن لم يُحدد البنك أو المنصة التي أعادت المبلغ.'],
@@ -20,8 +20,8 @@ export const MONITOR_GROUPS = [
     ['inventory', 'المخزون والتكلفة', 'package-check', 'حركات الاستلام وتكلفة المبيعات التي تستوجب قيدًا.'],
   ]},
   { id: 'shipping', title: 'شركات الشحن والموصلون', items: [
-    ['shipping', 'قيود شركات الشحن', 'truck', 'أجرة الشحن والتحصيل والتسويات غير المسجلة.'],
-    ['drivers', 'قيود الموصلين', 'users', 'العهد والتحصيلات ومستحقات التوصيل غير المسجلة.'],
+    ['shipping', 'شركات الشحن المعلقة', 'truck', 'أجرة الشحن والتحصيل والتسويات غير المسجلة.'],
+    ['drivers', 'التواصيل المعلقة', 'users', 'العهد والتحصيلات ومستحقات التوصيل غير المسجلة.'],
     ['driver_receipts', 'إيصالات الموصلين غير المعتمدة', 'receipt-text', 'إيصالات شبكة أو كاش بانتظار اعتماد المسؤول.'],
   ]},
   { id: 'payments', title: 'التحصيلات والمنصات والتسويات', items: [
@@ -84,24 +84,24 @@ function Coverage({ meta }) {
   </span>;
 }
 
-function SectionCard({ entry, meta, onOpen }) {
+function SectionCard({ entry, meta, onOpen, active = false }) {
   const [id, title, icon, description] = entry;
   const known = meta?.coverage === 'complete' && Number.isSafeInteger(meta?.count) && meta.count >= 0;
   const partial = meta?.coverage === 'partial'
     && Number.isSafeInteger(meta?.observed_count) && meta.observed_count >= 0;
   const count = known ? meta.count : partial ? meta.observed_count : null;
-  return <button type="button" className="monitor-category panel" onClick={() => onOpen(id)}
-    data-testid={'monitor-category-' + id}>
-    <span className="monitor-category-top"><Icon name={icon}/><strong>{title}</strong><Icon name="chevron-left"/></span>
-    <small>{description}</small>
-    <span className="monitor-category-bottom">
-      <Coverage meta={meta}/>
-      <span className="monitor-category-count"
-        aria-label={known ? count + ' حالة معلقة مثبتة بنطاق الفحص'
-          : partial ? count + ' حالة مرصودة جزئيًا، الإجمالي غير معروف' : 'عدد غير معروف'}>
-        <b>{count == null ? '—' : count.toLocaleString('ar-SA')}</b>
-        {partial && <small>مرصود جزئيًا</small>}
-      </span>
+  return <button type="button"
+    className={'monitor-category' + (active ? ' monitor-category-active' : '')}
+    onClick={() => onOpen(id)} aria-current={active ? 'page' : undefined}
+    title={description} data-testid={'monitor-category-' + id}>
+    <span className="monitor-category-top">
+      <Icon name={icon}/><strong>{title}</strong>
+    </span>
+    <span className="monitor-category-count"
+      aria-label={known ? count + ' حالة معلقة مثبتة بنطاق الفحص'
+        : partial ? count + ' حالة مرصودة جزئيًا، الإجمالي غير معروف' : 'عدد غير معروف'}>
+      <b>{count == null ? '—' : count.toLocaleString('ar-SA')}</b>
+      {partial && <small>مرصود جزئيًا</small>}
     </span>
   </button>;
 }
