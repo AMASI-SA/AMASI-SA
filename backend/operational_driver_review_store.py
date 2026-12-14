@@ -38,8 +38,9 @@ MANUAL_META = {'manual_approval_policy', 'manual_approval_event_id',
                'accounting_posting_status', 'accounting_posting_note'}
 MANUAL_SETS = {name: fields | MANUAL_META for name, fields in SETS.items()
                if name in {'store_delivery_payment_reviews', 'store_delivery_collections',
-                           'store_delivery_receipts', 'store_delivery_assignments'}}
+                           'store_delivery_receipts', 'store_delivery_assignments', 'unified_orders'}}
 POST_EVENT_FIELDS = {'posting_status', 'posting_note', 'posting_result', 'posted_at', 'fact'}
+MANUAL_READ_EXTRAS = {'mezan_employees_v2', 'mezan_mobile_app_access_v1'}
 RECEIPT_BANK_FIELDS = {'bank_account_id', 'bank_name_snapshot', 'bank_identity_source', 'bank_identity_version',
                        'bank_financial_source', 'bank_operational_started_at'}
 RESUBMISSION_SETS = {
@@ -107,10 +108,10 @@ class ReviewDatabase:
         await stage_pages(self.__root, pages)
 
     def __getitem__(self, name):
-        if name not in READS:
+        if name not in READS and not (self.__operation == 'manual_review' and name in MANUAL_READ_EXTRAS):
             self.reject()
         if self.__operation == 'manual_review' and name not in {'users', EVENTS, 'store_delivery_payment_reviews',
-                'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_receipts'}:
+                'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_receipts', 'unified_orders'} | MANUAL_READ_EXTRAS:
             self.reject()
         return _Collection(self, self.__root[name], self.__session, self.__owner, self.__operation)
 
@@ -131,6 +132,12 @@ class _Collection:
             self.__db.reject()
         if name == 'users':
             valid = isinstance(query.get('id'), str) and bool(query['id'])
+        elif name == 'mezan_employees_v2':
+            valid = (self.__operation == 'manual_review' and query.get('user_id') == self.__owner
+                     and isinstance(query.get('account_user_id'), str) and bool(query['account_user_id']))
+        elif name == 'mezan_mobile_app_access_v1':
+            valid = (self.__operation == 'manual_review' and query.get('owner_user_id') == self.__owner
+                     and isinstance(query.get('user_id'), str) and bool(query['user_id']))
         elif name == 'store_delivery_events':
             valid = (self.__operation == 'review' and set(query) == {
                 'user_id', 'assignment_id', 'event_type', 'operational_noncash_job'}
@@ -149,12 +156,16 @@ class _Collection:
 
     def find(self, query, *args, **kwargs):
         self._check(query)
-        if 'session' in kwargs or self.__collection.name == AUDIT_PAGES:
+        if 'session' in kwargs or self.__collection.name == AUDIT_PAGES or self.__operation == 'manual_review':
             self.__db.reject()
         return self.__collection.find(query, *args, session=self.__session, **kwargs)
 
     async def find_one(self, query, *args, **kwargs):
         self._check(query)
+        if (self.__operation == 'manual_review' and self.__collection.name in {
+                'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_receipts', 'unified_orders'}
+                and (args != ({'_id': 1},) or kwargs)):
+            self.__db.reject()
         if 'session' in kwargs or (self.__collection.name == AUDIT_PAGES and (args or kwargs)):
             self.__db.reject()
         return await self.__collection.find_one(query, *args, session=self.__session, **kwargs)
@@ -186,7 +197,7 @@ class _Collection:
                     self.__db.reject()
             elif (name not in MANUAL_SETS or set(update) != {'$set'} or not set(values) <= MANUAL_SETS[name]
                     or query.get('_id') is None or not values
-                    or values.get('financial_source') not in {'manual', 'operational'}):
+                    or name != 'unified_orders' and values.get('financial_source') not in {'manual', 'operational'}):
                 self.__db.reject()
             return await self.__collection.update_one(query, update, session=self.__session)
         if self.__operation == 'receipt_resubmission':

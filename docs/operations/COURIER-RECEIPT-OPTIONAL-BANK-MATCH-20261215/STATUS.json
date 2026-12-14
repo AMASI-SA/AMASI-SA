@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "wip_manual_permission_policy_and_durable_fast_ack_implemented_focused_checks_partial",
+  "status": "wip_manual_fast_ack_14_backend_and_71_ui_passed_broader_verification_pending",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "A valid receipt and receiving-bank identity can be approved without any statement file or bank movement.",
@@ -27,7 +27,9 @@
     "Attempted broader run did not collect because backend/tests was absent from PYTHONPATH. Correct the isolated test path; no broad passing claim.",
     "Current focused backend:4passed,9.49s,exit0. Includes legacy Android-shaped bank/POS calls by a staff actor with only courier.review, saved approval plus queued accounting, worker posting and changed-note retry; and the earlier optional-bank slice.",
     "Current local UI run using existing dependency cache:3suites/63tests passed; SimpleBalanceReviews suite could not run because the reused local cache lacks the project-locked react-router development entry. This is not a four-suite passing claim. Initial Jest discovery also hit the Windows .codex glob path; explicit testMatch corrected discovery.",
-    "Eight changed backend modules passed AST parsing before the latest small release-validation changes; fresh full diff and broader checks remain required."
+    "Eight changed backend modules passed AST parsing before the latest small release-validation changes; fresh full diff and broader checks remain required.",
+    "Fresh deterministic manual acknowledgement/worker suite plus optional-bank suite:14passed,15.17s,exit0. Includes a real unresolved financial-owner write while acknowledgements and retries finish; three concurrent acknowledgements/workers; worker rollback/resumption; active permission/tenant denial and no raw monetary/receipt-byte acknowledgement capability. XML retained privately.",
+    "Fresh affected UI4suites71tests passed,14.329s,exit0 with the repository Jest exports resolver and isolated project-locked react-router/react-router-dom7.18.5. Explicit Windows testMatch fixes discovery under .codex. Earlier local dependency/discovery failures are not product passes. UI JSON retained privately."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -39,7 +41,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Finish deterministic slow-accounting/owner-lock/lost-ack tests, replay/concurrency/rollback/permission-revocation/tenant/storage and web checks. Correct isolated backend PYTHONPATH with backend/tests and use project-locked UI dependencies. Review new profile capability boundaries and manual release/report integration before Draft PR/CI. This remains WIP, not published. Owned loopback Mongo40508 remains running; preserve exact fixture identity and stop after verification. No live receipt decision as a test. A new governed A/B release and all original gates are required.",
+  "next_safe_action": "Verify archived/packed/paged states, prospective responsibility release/report integrity, native live-grant revocation/legacy owner-link, restart/pending-accounting diagnostics and background registration. Run neighboring backend contracts with corrected backend/tests PYTHONPATH, assess and update only superseded user-facing policy expectations, include new suites in CI, review diff, then Draft PR and exact-head CI. No release is ready or deployed; Mongo40508 remains owned/running. Prior2440 complete/inactive must not be reused.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -53,5 +55,7 @@
     "A separate existing background-worker process resumes queued accounting exactly once using the same operational state and revision CAS; explicit pending-accounting status is retained for unknown financial data rather than fabricating balances.",
     "Existing already-approved retries are authorized reads and return the saved acknowledgement without the financial owner lock. Existing strict review helpers remain separately available.",
     "Both web interfaces expose the manual flow; native choices remain compatible without an APK change."
-  ]
+  ],
+  "acknowledgement_boundary": "Nonfinancial manual_review profile commits decision/status/job in a majority Mongo transaction but cannot access monetary state or receipt bytes, stage pages, replace state, classify statements, or acquire the financial owner mutex. It performs bounded metadata point reads and fresh authorization; retries of already-approved decisions are reads.",
+  "worker_boundary": "manual_post runs in the already separate background process, consumes only its own sealed queued decisions, preserves compact/archive representation and uses owner/revision CAS. It never writes a native general ledger or fabricates a statement row. Unknown saved monetary data is explicitly pending_accounting, not a rejected approval or zero amount."
 }

@@ -19,6 +19,9 @@ from operational_salary_start import instant, RIYADH
 
 POLICY = 'employee_manual_receipt_approval_v1'
 REVIEWS = 'store_delivery_payment_reviews'
+REVIEW_FIELDS = ('id', 'user_id', 'assignment_id', 'driver_id', 'order_id', 'order_number', 'amount', 'currency',
+    'payment_method', 'bank_account_id', 'bank_name_snapshot', 'receipt_reference', 'receipt_url', 'status', 'revision',
+    'submitted_at', 'financial_source', 'operational_event_id', 'manual_approval_event_id', 'accounting_posting_status')
 
 
 class ReceiptDecisionInput(BaseModel):
@@ -34,22 +37,43 @@ class ReceiptDecisionInput(BaseModel):
 
 
 async def access(db, principal, *, expected_owner=None, assignment_id=None, **ignored):
-    actor, owner = await fresh_identity(db, principal, expected_owner)
+    try:
+        actor, owner = await fresh_identity(db, principal, expected_owner)
+    except HTTPException as error:
+        if not isinstance(error.detail, dict) or error.detail.get('code') != 'operational_owner_missing':
+            raise
+        identity = principal.get('_mobile_actor_id') or principal.get('id')
+        actor = await db.users.find_one({'id': identity}, {'_id': 0})
+        query = {'account_user_id': identity}
+        hint = expected_owner or principal.get('_mobile_owner_id')
+        if hint:
+            query['user_id'] = hint
+        employee = await db['mezan_employees_v2'].find_one(query, {'_id': 0, 'user_id': 1}) or {}
+        owner = employee.get('user_id')
+        if not owner or expected_owner is not None and owner != expected_owner:
+            raise error
+        owner_user = await db.users.find_one({'id': owner}, {'_id': 0})
+        if (not owner_user or owner_user.get('role') != 'owner' or owner_user.get('disabled')
+                or owner_user.get('is_active') is False or owner_user.get('deleted_at')):
+            fail('operational_owner_inactive', status=403)
     saved_policy = normalized_policy(actor.get(POLICY_FIELD), owner=owner)
     denied = set(actor.get('denied_permissions') or [])
     extras = set(actor.get('extra_permissions') or [])
-    mobile = set(principal.get('_mobile_app_permissions') or []) if principal.get('_mobile_actor_id') == actor['id'] else set()
     permitted = (saved_policy['enabled'] and 'courier.review' in saved_policy['operations']
         or actor.get('role') in {'owner', 'admin', 'accountant'}
-        or 'store_delivery.payments.review' in extras or 'app.action.couriers.payment_review' in extras
-        or 'app.action.couriers.payment_review' in mobile)
+        or 'store_delivery.payments.review' in extras or 'app.action.couriers.payment_review' in extras)
+    if not permitted and principal.get('_mobile_actor_id') == actor['id']:
+        from mobile_app_permissions import find_mobile_app_access, effective_mobile_app_permissions
+        current = await find_mobile_app_access(db, owner_user_id=owner, user_id=actor['id'])
+        permitted = 'app.action.couriers.payment_review' in effective_mobile_app_permissions(current)
     if not permitted or denied.intersection({'store_delivery.payments.review', 'app.action.couriers.payment_review'}):
         fail('accountant_permission_required', 'ليست لديك صلاحية اعتماد إيصالات الموصلين', 403)
     policy = AccessPolicy(actor=actor, owner_id=owner, owner_override=actor.get('role') == 'owner',
         enabled=True, version=saved_policy['version'], operations=('courier.review',), resources=[])
     review = None
     if assignment_id:
-        review = await db[REVIEWS].find_one({'user_id': owner, 'assignment_id': assignment_id})
+        review = await db[REVIEWS].find_one({'user_id': owner, 'assignment_id': assignment_id},
+                                          {key: 1 for key in REVIEW_FIELDS})
         if not review:
             fail('driver_payment_review_required', 'الإيصال غير موجود ضمن هذه المؤسسة', 404)
     return actor, owner, policy, review
@@ -65,8 +89,14 @@ def pos_identity(owner, state):
 async def options(db, *, principal, assignment_id):
     actor, owner, policy, review = await access(db, principal, assignment_id=assignment_id)
     from operational_state_pages import read_view
-    state = await read_view(db, {'_id': owner, 'owner_id': owner},
-                            {'started_at': 1, 'pos_receivable_binding': 1}) or {}
+    state = {}
+    if review.get('payment_method') == 'card_terminal':
+        try:
+            state = await read_view(db, {'_id': owner, 'owner_id': owner},
+                                    {'started_at': 1, 'pos_receivable_binding': 1}) or {}
+        except HTTPException:
+            # Setup/storage diagnostics are not business approval gates.
+            state = {}
     bank = review.get('bank_account_id')
     name = review.get('bank_name_snapshot') or bank or 'البنك المسجل في الإيصال'
     pos, pos_name = pos_identity(owner, state)
@@ -168,6 +198,7 @@ def release_valid(state, fact):
 async def _post(scoped, owner, actor, review, collection, assignment, receipt, key, stamp):
     from operational_driver_payment_review import financial_source, _encode_review_state
     from operational_state_pages import PAGED, prepare as prepare_paged
+    from operational_balance_archive import unpack_financial_snapshot
     from operational_balance_store import MAX_STATE_BYTES
     if await financial_source(scoped, owner) != 'operational':
         return None, 'financial_phase_unavailable'
@@ -181,7 +212,9 @@ async def _post(scoped, owner, actor, review, collection, assignment, receipt, k
     if not review.get('driver_id') or not (review.get('order_id') or assignment.get('order_id')):
         return None, 'saved_financial_identity_requires_accounting'
     before = await logical_state(scoped, owner, original)
-    state = deepcopy(before)
+    # Validate history without embedding an archived audit back into the owner
+    # head. Keep the existing compact representation just like the strict writer.
+    state = deepcopy(before if PAGED in original else unpack_financial_snapshot(original))
     oid = str(review.get('order_id') or assignment['order_id'])
     if any(row.get('order_id') == oid for row in state.get('driver_payment_review_facts', {}).values()) or any(
             row.get('direction') == 'incoming' and str(row.get('order_id')) == oid for row in state.get('movements', [])):
@@ -291,6 +324,12 @@ async def approve(db, *, principal, assignment_id, note='', clock=None):
         ]:
             if row.get('_id') is not None:
                 await scoped[name].update_one({'_id': row['_id'], 'user_id': owner}, {'$set': {**meta, **extra}})
+        if review.get('order_number'):
+            order = await scoped.unified_orders.find_one({'user_id': owner, 'order_number': review['order_number']}, {'_id': 1})
+            if order:
+                await scoped.unified_orders.update_one({'_id': order['_id'], 'user_id': owner}, {'$set': {
+                    'store_delivery_payment_review_status': 'approved', 'store_delivery_payment_confirmed': True,
+                    'store_delivery_payment_status': 'paid', 'store_delivery_operational_event_id': None}})
         result = {'decision': 'approved', 'state': 'manually_approved',
             'financial_source': 'manual', 'event_id': key, 'review_id': review.get('id')}
         decision = {'_id': key, 'user_id': owner, 'kind': 'decision', 'decision': 'approved', 'approval_policy': POLICY,
@@ -344,6 +383,11 @@ async def process_one(db, *, owner, event_id):
                           ('store_delivery_assignments', assignment), ('store_delivery_receipts', receipt)):
             if row.get('_id') is not None:
                 await scoped[name].update_one({'user_id': owner, '_id': row['_id']}, {'$set': meta})
+        if snapshot.get('order_number') and fact:
+            order = await scoped.unified_orders.find_one({'user_id': owner, 'order_number': snapshot['order_number']}, {'_id': 1})
+            if order:
+                await scoped.unified_orders.update_one({'user_id': owner, '_id': order['_id']},
+                    {'$set': {'store_delivery_operational_event_id': event_id}})
         await scoped[EVENTS].update_one({'user_id': owner, '_id': event_id}, {'$set': {
             'posting_status': status, 'posting_note': issue, 'posting_result': result, 'fact': fact,
             'posted_at': __import__('operational_driver_payment_review').now()}})
