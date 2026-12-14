@@ -513,3 +513,48 @@ boundary, changed source/evidence/owner/cursor proofs, unknown and empty
 sources. Disposable MongoDB tests cover 26 receipts across two pages and a
 new receipt arriving between pages. Test results must be verified for the
 exact head SHA before acceptance.
+
+
+## Owner-click-only settlement receipt preview route and UI
+
+The draft includes an **owner-only optional GET** under the existing saved
+monitoring API:
+`GET /operational-balances/workspace/monitoring/settlements/receipt-preview`
+with optional `offset` and a lowercase 64-character
+`manifest_digest` continuation. Each response is `Cache-Control: no-store`.
+The existing authenticated `mezan2` owner workspace check runs before
+returning any preview status, and the native source reader also verifies
+the active owner and journal-view permissions. A non-owner is rejected;
+offset greater than zero without the manifest is an invalid request.
+`POST` does not exist.
+
+This is a **new and separate** owner GET, not part of the saved monitoring
+overview or section read, and is never run by a page load. Three switches
+must be explicitly opted into on the server:
+`MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED=1`,
+`MEZAN_MONITOR_PROVIDER_RECEIPT_PAGING_ENABLED=1`, and
+`MEZAN_MONITOR_PROVIDER_RECEIPT_READ_ENABLED=1`. They **all default off**.
+With the HTTP switch disabled, the endpoint returns unavailable without
+reading native provider receipt source collections. It neither posts nor
+updates financial or monitoring collections.
+
+The frontend `ApprovedMonitoringCenter.jsx` mounts
+`SettlementReceiptPreview.jsx` **only when the owner selects
+"settlements"**. The preview initially shows an explicit button and makes
+no API request until the click. When the feature is disabled, it displays
+"not activated" without claiming the receipts are matched. A verified
+page shows a partial-only list of review findings and an owner-bound
+continuation cursor; it never changes the saved existing category results
+or silently removes a prior exception. A changing manifest, missing or
+invalid source, non-owner session, or over-512 manifest does not yield a
+healthy zero. A visible zero on one page means only "no exceptions
+observed on this page", not complete financial coverage.
+
+This UI page uses an **explicit read action**; it does not mount a source
+collector, background scheduler or immutable monitoring publisher.
+No live production data, deployment, feature flag activation or ledger
+posting was performed by this PR. Real owner session/route behavior is
+checked with FastAPI + HTTPX against a disposable Mongo acceptance fixture;
+frontend source wiring and on-click intent have structural unit checks.
+A frontend bundle/build test and independently reviewed release gate remain
+necessary before enabling it for the production owner.
