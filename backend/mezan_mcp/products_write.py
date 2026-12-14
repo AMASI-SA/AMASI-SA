@@ -432,7 +432,10 @@ def _media_errors(planned, raw, native):
         if not image or (expected.get("id") and str(expected["id"]) != image_id):
             errors.append("images.identity")
             continue
-        if (image.get("alt", image.get("alt_seo", "")) != expected.get("alt", "")
+        actual_alt = image.get("alt", image.get("alt_seo"))
+        if actual_alt is None:
+            actual_alt = ""
+        if (actual_alt != expected.get("alt", "")
                 or (image.get("main", image.get("default", image.get("is_main", False))) in (True, 1, "true", "1")) != bool(expected.get("is_main"))
                 or int(image.get("sort") or 0) != index):
             errors.append("images.metadata")
