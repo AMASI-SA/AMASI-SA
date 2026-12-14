@@ -9,9 +9,10 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **24 declared partial saved-source adapters** in the optional worker.
-- **1 still without that worker adapter**:
-  `other`.
+- **25 declared partial saved-source adapters** in the optional worker.
+- **0 categories without a worker adapter declaration.** Every
+  adapter remains PARTIAL, default OFF and source-limited; this
+  is NOT proof of complete financial monitoring.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -608,3 +609,49 @@ case counts must never be summed to create multiple money obligations.
 a saved-source adapter (`other`). Source implementation and passed
 synthetic tests are NOT real owner-verified source coverage or
 accounting-system deployment. All flags remain disabled by default.
+
+## Saved fixed-asset purchase posting metadata — 25th partial adapter
+
+The newly declared `other` category adapter is
+`backend/operational_monitor_saved_fixed_assets.py`. It is a narrow
+read-only view of the existing legacy `financial_movements`
+original source, specifically `movement_type=fixed_asset`.
+The same native financial movement POST code also handles
+`general_expense` and `supplier_invoice`; the existing writer
+initially saves a `posted` source status with no
+`ledger_txn_group_id`, attempts to post the original journal
+and writes the group reference after confirmed success. A reported
+exception sets `status=ledger_failed`.
+
+The independent source monitor reports only:
+- Saved `ledger_failed`: `needs_review` to independently check the
+  original journal effect BEFORE any retry. This marker does NOT prove
+  an unposted or partially committed journal.
+- Saved `posted` without a journal group reference:
+  `needs_review` for missing linkage metadata, NOT an automatic
+  journal replay or second asset purchase.
+- `posted` with a saved group marker: no metadata-only alert.
+  The actual committed GL group and legs are NOT verified here.
+
+Only owner-bound, max 350-row, max 1500ms metadata reads are used.
+Source amounts, supplier, asset invoice attachment, customer,
+bank account, raw reference and ledger data are omitted entirely;
+public output uses opaque asset ID hashes and fixed static reasons.
+Truncated, malformed, duplicated or foreign-owner data fails closed.
+The existing saved monitor worker remains disabled by default.
+
+**Critical scope**: `other` has only this narrow fixed-asset source.
+It does **NOT** cover every miscellaneous journal, manual adjustment,
+revaluation, migrated opening, reversal, unusual COD action, or other
+financial event. Source completeness and committed journal effect
+reconciliation remain unknown with `coverage=partial` and
+certified `count=null`. No financial writer validations were added.
+
+**Current review-only CODE declaration:** 25 UI categories /
+25 optional PARTIAL saved-source worker adapters / zero categories
+without any worker adapter declaration. This does NOT mean the
+original merchant sources are exhaustively connected or that
+all 25 categories detect every missed entry. The owner real
+isolated staging acceptance, original-to-committed-GL matching,
+full monetary source reconciliation and production activation
+remain separate unfinished requirements.
