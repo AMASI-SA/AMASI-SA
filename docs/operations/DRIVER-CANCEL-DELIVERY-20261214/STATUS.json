@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/driver-cancel-delivery-20261214",
   "source_baseline": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
-  "status": "Implementation complete for review; no APK/new client field or separate withdrawal step. Original request/final canceled attribution preserved. Focused68 real-Mongo tests passed, additional4 current staff-auth checks passed after deny refinement;134 web tests passed. Wider482-test run passed on pre-review checkpoint; final CI/build still required before release.",
+  "status": "Implemented; draft PR2438 open. Exact runtime source98581f71e98b7b9a8e991a8b5ca762f68e8dc12f passed488 Store Delivery backend tests,134 frontend tests and reproducible frontend builds.25 checks passed,6 skipped; one general Operational Balance Backend check remains running, no failures observed. No merge/release/production mutation. This final checkpoint changes status documentation only.",
   "scope": "Investigate the driver app showing driver_cancellation_pending_staff_approval when confirming delivered. Preserve staff decision authority and all original delivery, payment, proof and cancellation history.",
   "evidence": {
     "reported_boundary": "User screenshot shows a failed delivery-confirmation dialog containing the raw technical code, not a completed delivery.",
@@ -37,7 +37,7 @@
   "verification": {
     "withdrawal_api": "29 passed,14.80s,exit0 using disposable Mongo8.0.12 replica on loopback and synthetic data; both actors, no money/status completion, proof still required, unknown/started/completed approval denial, current operator/driver/owner isolation, typed confirmation, provider terminal denial, request/approval/reassignment races, real transaction rollback, replay cannot erase a newer request, uploaded evidence and global attention preservation, GET-only context.",
     "regression_baseline": "Before implementation, all four existing installed-client payment scenarios failed409 driver_cancellation_pending_staff_approval with valid multipart proof/receipt and confirmed cash. No new client fields were supplied. These intended failures were recorded against checkpoint71cb728443277efb4b585fc24477c38d926acb85, before runtime edits. Earlier import/setup errors do not count as baseline proof.",
-    "frontend": "134 passed in11.578s,exit0 across6 affected/neighboring suites: courier withdrawal notice/control, order tracking, driver UI, employee payment review and operational receipt/bank-statement review. Final browser assets/build await CI. Windows generic testMatch CLI override plus repository resolver used; no lock/dependency source change.",
+    "frontend": "134 passed in11.578s,exit0 across6 affected/neighboring suites: courier withdrawal notice/control, order tracking, driver UI, employee payment review and operational receipt/bank-statement review. Final browser assets/build await CI. Windows generic testMatch CLI override plus repository resolver used; no lock/dependency source change. Final-source GitHub job151984744868 independently passed134 tests and matching two-clean-build reproducibility proof.",
     "permission_catalog": "Live read-only employee permission modal exposes payment review but no courier settlement action. Backend currently requires store_delivery.settlements.manage. No checkbox changed or save clicked. App manager expansion must NOT automatically acquire the new financial action; keep new grant explicit like existing monetary exceptions. Latest steering: user says permission has been added through balances app. Stop the separate catalogue proposal; do not implement or grant it from this question. A synthetic regression proposal was archived privately outside the repository after it demonstrated missing catalogue and native403 (2 expected failures); dependency-path collection issues before that are not regression evidence. Runtime permission source remains unchanged.",
     "canceled_orders_read_only": {
       "scope": "Native Mezan order/Salla GET-only comparisons plus cloud-browser canceled filter, selected-order timeline and current stored financial manifest.",
@@ -48,10 +48,30 @@
       "mutations": "No production order, fee, receipt, settlement, permission, provider status, financial state or refresh/write performed."
     },
     "installed_client": "68 passed in36.97s,exit0 across all three cancellation files after review races and fresh staff actor/grant revalidation. A subsequent deny-list refinement passed all4 native/staff revocation checks (4.48s,exit0). Current test inventory70. No actual Android device/production mutation used; the public HTTP payload and multipart proof/evidence routes exercise the installed-client contract.",
-    "wider_regression": "482 passed,6 existing deprecation warnings,218.06s,exit0 using current Store Delivery CI command on pre-review checkpoint7bd4677309efefdd029fddf2a2dfdd2b2567bfdc. Subsequent self-review reproduced two further race gaps (2 intended failures), fixed stale exception CAS and guarded pickup order/workflow clearing plus post-pickup check; focused2 passed. Full final CI is still required and this earlier run is not presented as proof of the later edits.",
-    "self_review": "Added fresh stored staff identity/owner/page-or-operator authorization before provider read and again inside withdrawal transaction. Native audit records actual employee rather than borrowed merchant principal; current denial/revocation wins. CAS fences prevent stale exception command after delivery journal and later request/projections from being erased during pickup. No live financial or permission change."
+    "wider_regression": "482 passed,6 existing deprecation warnings,218.06s,exit0 using current Store Delivery CI command on pre-review checkpoint7bd4677309efefdd029fddf2a2dfdd2b2567bfdc. Subsequent self-review reproduced two further race gaps (2 intended failures), fixed stale exception CAS and guarded pickup order/workflow clearing plus post-pickup check; focused2 passed. Full final CI is still required and this earlier run is not presented as proof of the later edits. Final-source Store Delivery CI subsequently passed488 tests; see final_source_ci. General operational-balance CI is still pending and must be inspected before any merge/release. No general CI failure was waived.",
+    "self_review": "Added fresh stored staff identity/owner/page-or-operator authorization before provider read and again inside withdrawal transaction. Native audit records actual employee rather than borrowed merchant principal; current denial/revocation wins. CAS fences prevent stale exception command after delivery journal and later request/projections from being erased during pickup. No live financial or permission change.",
+    "final_source_ci": {
+      "source_sha": "98581f71e98b7b9a8e991a8b5ca762f68e8dc12f",
+      "store_delivery_run": 49382527837,
+      "backend_job": 151984744153,
+      "backend_tests": "488 passed,6 existing deprecation warnings,116.96s,exit0; includes70 cancellation tests on final runtime source",
+      "frontend_job": 151984744868,
+      "frontend_tests": "134 passed,6 suites,4.051s,exit0",
+      "frontend_build": "Two clean builds matched; reproducibility proof65618b0a8aaf3e393d17c13f6397a533db1419dfae6d2198fee892fbe52b06c6",
+      "release_readiness_run": 49382527788,
+      "release_readiness": "Frontend build, Backend preflight and both host dispatcher contracts successful; unrequested adapter rehearsal/manual deployment skipped",
+      "all_ci_snapshot": {
+        "success": 25,
+        "skipped": 6,
+        "failed": [],
+        "pending": [
+          "Operational Balance Backend"
+        ]
+      },
+      "scope": "Final runtime source, not a production deployment identity; inherited release intent cannot be published."
+    }
   },
-  "next_safe_action": "Open/update a draft PR from exact new task checkpoint to production branch; inspect exact-head CI including frontend reproducible build and full Store Delivery tests, resolve failures, and update ledger/status. Publication remains separate: new reviewed A/B intent plus official prepare/prepublish and visible succeeded/three-round verification; no inherited identity/lease. Do not deploy or modify live orders/permissions from this task without current release authorization.",
+  "next_safe_action": "Read draft PR2438 current head and final CI, especially the general Operational Balance Backend check; this status-only checkpoint may trigger new identical-source CI. Verify only STATUS differs from tested source98581f71e98b7b9a8e991a8b5ca762f68e8dc12f. No source merge/publish performed. A separately authorized server release needs a new source/intent A/B contract, official inactive-lease check before cloud/rehearsal, prepare/prepublish, newer visible successful deployment and official three-probe verification. No Android/APK/OTA release is needed or authorized. Preserve final canceled driver history and do not claim complete financial reconciliation.",
   "production_changed": false,
   "financial_writes": false,
   "runtime_files_changed": [
@@ -69,6 +89,13 @@
   "lease_created": false,
   "publish_performed": false,
   "unrelated_work_preserved": "Original user workspace has unrelated dirty Qoyod work and was not modified. Prior courier-balance task branch, partial financial acceptance, frozen release identity, unsaved cloud editors and other conversations' source remain untouched. New dedicated worktree uses only the fresh origin baseline.",
-  "updated_at_utc": "2026-12-14T20:15:04.898049+00:00",
-  "test_process": "Owned disposable Mongo9168 restarted with retained test dbpath, loopback27319 and replica cancelWithdrawal20261214. Stop by exact executable/commandline identity at final handoff and retain files."
+  "updated_at_utc": "2026-12-14T20:29:35.813308+00:00",
+  "test_process": "Owned disposable Mongo9168 stopped after exact executable/dbpath/replica/port identity check; test data/logs retained. Local bounded CI watcher14396 stopped after exact task-parent identification when returning the source implementation for review; remote GitHub checks continue normally. No local helper remains running.",
+  "pull_request": {
+    "number": 2438,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2438",
+    "draft": true,
+    "merged": false,
+    "verified_runtime_source_sha": "98581f71e98b7b9a8e991a8b5ca762f68e8dc12f"
+  }
 }
