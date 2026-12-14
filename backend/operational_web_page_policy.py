@@ -81,7 +81,8 @@ def enforce_operational_web_pages(modes, path, method, query=None):
     # route. Staff page grants never authorize its contents.
     if (path == "/workspace/monitoring"
             or re.fullmatch(r"/workspace/monitoring/[a-z_]+", path)
-            or path == "/workspace/monitoring/orders/native-salla-gaps"):
+            or path == "/workspace/monitoring/orders/native-salla-gaps"
+            or path == "/workspace/monitoring/settlements/receipt-preview"):
         if method == "GET":
             return
         _deny()
