@@ -10,7 +10,6 @@ on:
       - 'frontend/src/pages/operational/ApprovedMonitoringCenter*'
       - 'frontend/src/pages/operational/SettlementReceiptPreview*'
       - 'frontend/src/pages/operational/operationalMonitoringApi.js'
-  workflow_dispatch:
 
 permissions:
   contents: read
