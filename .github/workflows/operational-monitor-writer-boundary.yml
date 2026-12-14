@@ -1,0 +1,92 @@
+name: Operational Monitor Financial Writer Boundary
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/operational-monitor-writer-boundary.yml'
+      - 'backend/operational_monitor*.py'
+      - 'backend/tests/test_operational_monitor*.py'
+      - 'backend/tests/test_mz2_monitor*.py'
+      - 'frontend/src/pages/operational/ApprovedMonitoringCenter*'
+      - 'frontend/src/pages/operational/SettlementReceiptPreview*'
+      - 'frontend/src/pages/operational/operationalMonitoringApi.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-monitor-only-diff:
+    name: Reject financial writer or accounting balance changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact reviewed PR head without credentials
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable base and forbidden write-file boundary
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          EXPECTED_BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "Not a pull request event: no base identity was supplied."
+            exit 1
+          fi
+          test "$EXPECTED_BASE_BRANCH" = "release/operational-monitor-clean-a-20261213"
+          [[ "$EXPECTED_BASE" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git merge-base "$EXPECTED_BASE" HEAD)" = "$EXPECTED_BASE"
+          python3 - "$EXPECTED_BASE" "$EXPECTED_HEAD" <<'PY'
+          import subprocess
+          import sys
+          from pathlib import PurePosixPath
+
+          base, head = sys.argv[1:]
+          changed = subprocess.check_output([
+              "git", "diff", "--name-only", "--no-renames", base, head,
+          ], text=True).splitlines()
+
+          def allowed(path):
+              if path.startswith("backend/operational_monitor") and path.endswith(".py"):
+                  return True
+              if path == "backend/operational_monitoring_routes.py":
+                  return True
+              if (path.startswith("backend/tests/test_operational_monitor")
+                      or path.startswith("backend/tests/test_mz2_monitor")) and path.endswith(".py"):
+                  return True
+              if (path.startswith(".github/workflows/operational-monitor-")
+                      and path.endswith((".yml", ".yaml"))):
+                  return True
+              if (path.startswith("docs/operations/OPERATIONAL_MONITOR_")
+                      and path.endswith(".md")):
+                  return True
+              if path.startswith("frontend/src/pages/operational/"):
+                  filename = PurePosixPath(path).name
+                  return (filename.startswith("ApprovedMonitoringCenter")
+                          or filename.startswith("SettlementReceiptPreview")
+                          or filename == "operationalMonitoringApi.js")
+              return False
+
+          forbidden = [path for path in changed if not allowed(path)]
+          print("monitor_files_changed", len(changed))
+          print("financial_writer_paths_changed", len(forbidden))
+          if forbidden:
+              print("UNAPPROVED PATHS:")
+              for filename in forbidden:
+                  print(filename)
+              sys.exit(1)
+          if not changed:
+              raise SystemExit("Empty monitoring candidate diff is not accepted")
+          print("PASS: monitoring-only paths; no accounting writer, balances, or deployment files changed")
+          PY
+      - name: Confirm original finance writer and balances stay untouched
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=no)"
