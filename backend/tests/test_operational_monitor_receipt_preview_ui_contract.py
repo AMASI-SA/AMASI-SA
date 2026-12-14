@@ -54,4 +54,4 @@ def test_receipt_preview_rows_are_separate_and_never_fabricate_whole_store_cover
     assert "عدم اكتمال" not in source or "الفحص الجزئي" in source
     assert "<th>مرجع السند</th>" in source
     assert "لا تغيّر النتائج المحفوظة أعلاه" in source
-    assert "القيود" in source
+    assert "أي قيد" in source
