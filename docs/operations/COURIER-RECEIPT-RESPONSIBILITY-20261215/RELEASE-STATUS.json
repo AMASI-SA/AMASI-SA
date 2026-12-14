@@ -4,7 +4,7 @@
   "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
   "release_branch": "codex/courier-receipt-responsibility-20261215",
   "publication_authorized": true,
-  "status": "new_visible_deployment_succeeded_awaiting_original_verify",
+  "status": "new_visible_success_original_verifier_running",
   "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
   "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
   "production_merge_M": "363414c509dcb4d299969df03c745c8eda8f6dce",
@@ -64,7 +64,7 @@
   "merge_or_lease_or_publish": "single final publication visibly succeeded; OWN V5 LEASE ACTIVE pending original three-probe verification",
   "verification_wrapper_sha256": "ab3b46e617f17ede0e5ecb0adf1957d8819a163951b76208f138620206efa1d9",
   "financial_or_permission_writes": false,
-  "next_safe_action": "Launch the staged SHA-verified original-verifier wrapper once, require exit0, checks3 and exact A/M/runtime identity, then official inactive status. Do not reprepare, republish or change shared source. After verification, read the affected pending receipt without approving or rejecting it. Never deploy this evidence branch.",
+  "next_safe_action": "Poll only the owned verifier receipt/log until it finishes. Do not run another guard status/verify, clear the lease, reprepare, republish, or mutate shared source while the original verifier holds its operation lock. Require exit0/checks3/exact A/M/runtime and inactive post-status. Then read the pending receipt without approving or rejecting. Never deploy this evidence branch.",
   "publication": {
     "prepublish_exit_code": 0,
     "prepublish_at": "2026-12-15T00:52:49.200756+03:00",
@@ -73,8 +73,17 @@
     "observed": "Deployment successful; Deployment finished Dec 15, 01:04 AM; new platform publish 17d7ccd (previous ee5fc76)",
     "baseline": "100th publish / ee5fc76",
     "newer_success_observed": true,
-    "official_verification_started": false,
+    "official_verification_started": true,
     "lease_active": true,
     "success_observed_at": "2026-12-14T22:04:40.235Z"
+  },
+  "official_verifier": {
+    "pid": 140211,
+    "started_at": "2026-12-14T22:05:31.264591+00:00",
+    "phase": "original_verifier_running",
+    "receipt": "/tmp/receipt-2440-verification-20261215.json",
+    "log": "/tmp/receipt-2440-verification-20261215.log",
+    "wrapper_sha256": "ab3b46e617f17ede0e5ecb0adf1957d8819a163951b76208f138620206efa1d9",
+    "financial_writes": false
   }
 }
