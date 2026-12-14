@@ -54,6 +54,15 @@ jobs:
           test -s "$RUNNER_TEMP/monitor-vite-check/index.html"
           test -n "$(find "$RUNNER_TEMP/monitor-vite-check" -type f -name '*.js' -print -quit)"
           test ! -e .release
+      - name: Run actual React DOM tests for owner preview and monitor routing
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          # Uses existing react-scripts/Jest and the pinned source lockfile.
+          # No API server, live browser, production data or release runner.
+          yarn test --watchAll=false --runInBand --runTestsByPath \
+            src/pages/operational/SettlementReceiptPreview.test.jsx \
+            src/pages/operational/ApprovedMonitoringCenter.test.jsx
       - name: Ensure no source code was mutated by the isolated build
         run: |
           set -euo pipefail
