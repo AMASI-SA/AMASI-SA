@@ -14,7 +14,7 @@ import pytest
 
 from test_supplier_native_invoice_v2 import env as native_env
 from operational_monitor_one_legacy_expense_gl import (
-    FLAG, read_one_legacy_general_expense_gl,
+    FLAG, CASH_FLAG, read_one_legacy_general_expense_gl,
 )
 
 URI = "mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance"
@@ -52,6 +52,7 @@ async def setup_expense(db):
         "remaining_amount": 100.0, "category_id": "rent-category",
         "supplier_id": "supplier-local", "paid_from_account_id": "bank-local",
         "pay_source": "bank", "custody_employee_id": None,
+        "doc_date": "2026-12-14",
     }
     await db.financial_movements.insert_one(source)
     common = {
@@ -75,6 +76,14 @@ async def setup_expense(db):
             "sub_account": sub, "amount": amount,
             "metadata": {**common, "leg": role, **extras},
         })
+    await db.account_transactions.insert_one({
+        "id": "cash-original-001", "user_id": OWNER,
+        "peer_movement_id": MOVEMENT, "account_id": "bank-local",
+        "amount": 25.55, "direction": "out",
+        "transaction_type": "general_expense",
+        "transaction_date": "2026-12-14",
+        "description": "PRIVATE_BANK_TRANSACTION_DESCRIPTION",
+    })
 
 
 @pytest.mark.asyncio
@@ -175,4 +184,68 @@ async def test_real_mongo_revocation_after_read_aborts_without_mutating(
             authorize_owner=authorize, movement_id=MOVEMENT,
         )
     assert len(checks) == 2
+    assert await fingerprints(db) == before
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_expense_GL_and_original_cash_transaction_match_read_only(
+    native_env, monkeypatch,
+):
+    db, _ = native_env
+    await setup_expense(db)
+    before = await fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(CASH_FLAG, "1")
+
+    async def authorize():
+        return OWNER
+
+    result = await read_one_legacy_general_expense_gl(
+        db, owner_id=OWNER, bound_owner_id=OWNER,
+        authorize_owner=authorize, movement_id=MOVEMENT,
+    )
+    assert result["status"] == "verified_partial"
+    assert result["one_legacy_group_shape_matched"] is True
+    assert result["one_bank_cash_mirror_checked"] is True
+    assert result["one_bank_cash_mirror_matched"] is True
+    assert result["bank_statement_or_balance_verified"] is False
+    assert result["sealed_journal_verified"] is False
+    assert result["committed_gl_full_inventory_verified"] is False
+    assert result["financial_posting_performed"] is False
+    assert result["writes_performed"] is False
+    assert await fingerprints(db) == before
+    for secret in (
+        MOVEMENT, GROUP, "bank-local", "supplier-local",
+        "cash-original-001", "25.55", "PRIVATE_BANK_TRANSACTION_DESCRIPTION",
+    ):
+        assert secret not in repr(result)
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_original_cash_mirror_tamper_is_review_only_no_writes(
+    native_env, monkeypatch,
+):
+    db, _ = native_env
+    await setup_expense(db)
+    await db.account_transactions.update_one(
+        {"user_id": OWNER, "id": "cash-original-001"},
+        {"$set": {"amount": 1.55}},
+    )
+    before = await fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(CASH_FLAG, "1")
+
+    async def authorize():
+        return OWNER
+
+    result = await read_one_legacy_general_expense_gl(
+        db, owner_id=OWNER, bound_owner_id=OWNER,
+        authorize_owner=authorize, movement_id=MOVEMENT,
+    )
+    assert result["status"] == "needs_review"
+    assert result["reason_code"] == "legacy_expense_cash_mirror_unverified"
+    assert result["one_legacy_group_shape_matched"] is True
+    assert result["one_bank_cash_mirror_matched"] is False
+    assert result["committed_gl_full_inventory_verified"] is False
+    assert "not_posted" not in repr(result)
     assert await fingerprints(db) == before
