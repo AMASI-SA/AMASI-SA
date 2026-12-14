@@ -20,7 +20,10 @@
 .mz-finance .brand-mark .ico{width:27px;height:27px;stroke-width:1.7}
 .mz-finance .brand b{font:700 23px/1.45 MzKufi,Tahoma}
 .mz-finance .brand small{display:block;color:var(--muted);font-size:12px}
-.mz-finance .nav{display:grid;gap:5px}
+/* A growing navigation never pushes the permanent owner exit below a
+   short desktop/mobile viewport. Only the navigation itself scrolls. */
+.mz-finance .side>.nav{display:grid;gap:5px;align-content:start;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior-y:contain}
+.mz-finance .side>.brand,.mz-finance .side>.side-foot{flex:0 0 auto}
 .mz-finance .nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:9px;font-size:15px;color:#625663}
 .mz-finance .nav a:hover,.mz-finance .nav a.on{background:var(--tint);color:#692a4d}
 .mz-finance .nav a.on{font-weight:bold}
