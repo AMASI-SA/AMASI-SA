@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/driver-cancel-delivery-20261214",
   "source_baseline": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
-  "status": "WIP: user confirmed customer reversal and own-courier withdrawal before staff approval. Audited staff/own-driver withdrawal APIs pass29 real-Mongo tests. User requires existing installed apps, without APK updates: compatible delivery-confirmation integration remains to implement/test. Separate settlement-permission catalogue omission confirmed in live employee UI; default-off native-only grant repair remains pending. No production/business-state change.",
+  "status": "WIP cancellation withdrawal APIs/web controls remain unshipped; existing installed-client compatibility still required. User reports settlement permission configured in balances app and redirected active work to read-only canceled-order review. No settlement permission feature implemented or granted. Read-only review completed with explicitly partial financial coverage.",
   "scope": "Investigate the driver app showing driver_cancellation_pending_staff_approval when confirming delivered. Preserve staff decision authority and all original delivery, payment, proof and cancellation history.",
   "evidence": {
     "reported_boundary": "User screenshot shows a failed delivery-confirmation dialog containing the raw technical code, not a completed delivery.",
@@ -21,14 +21,46 @@
     "financial_behavior": "no collection, fee, order delivered/canceled state or bank/cash mutation"
   },
   "user_clarification_pending": false,
-  "requirements": {"customer_reversal_confirmed": true, "own_driver_may_withdraw_before_staff_approval": true, "staff_resolution_supported": true, "no_apk_update": true, "existing_installed_client_payload_must_work": true, "new_settlement_permission_must_be_explicit_and_default_off": true},
-  "verification": {"withdrawal_api": "29 passed,14.80s,exit0 using disposable Mongo8.0.12 replica on loopback and synthetic data; both actors, no money/status completion, proof still required, unknown/started/completed approval denial, current operator/driver/owner isolation, typed confirmation, provider terminal denial, request/approval/reassignment races, real transaction rollback, replay cannot erase a newer request, uploaded evidence and global attention preservation, GET-only context.", "regression_baseline": "Not yet demonstrated against pristine source. Initial test collection errors were isolated dependency setup, not intended regression failures; pinned CI dependencies installed outside repo plus Windows tzdata. Do not claim those errors establish the defect.", "frontend": "Frozen-lock dependency install completed with existing resolution/peer warnings. New web controls remain untested; installed-client compatible automatic withdrawal still pending.", "permission_catalog": "Live read-only employee permission modal exposes payment review but no courier settlement action. Backend currently requires store_delivery.settlements.manage. No checkbox changed or save clicked. App manager expansion must NOT automatically acquire the new financial action; keep new grant explicit like existing monetary exceptions."},
-  "next_safe_action": "Implement/test an audited withdrawal when the existing authenticated courier confirms delivered with its own valid proof, without requiring a new APK field/button, while preserving ordinary collection/proof and staff-approval races. Repair the missing native settlement grant in the server-provided employee catalogue, default-off even for existing app managers; preserve bank/resource/operation checks and current-grant revocation at commit. Finish web and integration verification, pristine regression evidence and review before a new release. Do not reuse prior intent/lease or perform a real settlement/permission grant from the informational screenshot.",
+  "requirements": {
+    "customer_reversal_confirmed": true,
+    "own_driver_may_withdraw_before_staff_approval": true,
+    "staff_resolution_supported": true,
+    "no_apk_update": true,
+    "existing_installed_client_payload_must_work": true,
+    "new_settlement_permission_must_be_explicit_and_default_off": true,
+    "settlement_catalog_change_requested": false,
+    "settlement_user_reports_configured_in_balances_app": true
+  },
+  "verification": {
+    "withdrawal_api": "29 passed,14.80s,exit0 using disposable Mongo8.0.12 replica on loopback and synthetic data; both actors, no money/status completion, proof still required, unknown/started/completed approval denial, current operator/driver/owner isolation, typed confirmation, provider terminal denial, request/approval/reassignment races, real transaction rollback, replay cannot erase a newer request, uploaded evidence and global attention preservation, GET-only context.",
+    "regression_baseline": "Not yet demonstrated against pristine source. Initial test collection errors were isolated dependency setup, not intended regression failures; pinned CI dependencies installed outside repo plus Windows tzdata. Do not claim those errors establish the defect.",
+    "frontend": "Frozen-lock dependency install completed with existing resolution/peer warnings. New web controls remain untested; installed-client compatible automatic withdrawal still pending.",
+    "permission_catalog": "Live read-only employee permission modal exposes payment review but no courier settlement action. Backend currently requires store_delivery.settlements.manage. No checkbox changed or save clicked. App manager expansion must NOT automatically acquire the new financial action; keep new grant explicit like existing monetary exceptions. Latest steering: user says permission has been added through balances app. Stop the separate catalogue proposal; do not implement or grant it from this question. A synthetic regression proposal was archived privately outside the repository after it demonstrated missing catalogue and native403 (2 expected failures); dependency-path collection issues before that are not regression evidence. Runtime permission source remains unchanged.",
+    "canceled_orders_read_only": {
+      "scope": "Native Mezan order/Salla GET-only comparisons plus cloud-browser canceled filter, selected-order timeline and current stored financial manifest.",
+      "observed": "Canceled-order aggregate and one canceled courier-service order agree in Mezan and Salla. The previously reported courier order is still delivering in both; its latest native event is a cancellation request, not staff approval. No native completion/withdrawal event is visible after it.",
+      "financial_limit": "Only one page of redacted courier reports read at a pinned revision; unsupported field omissions prevent order-status/fee/custody joins. This is NOT an all-canceled-order financial audit. No inference of zero custody from generic order remaining_amount.",
+      "source_behavior": "Approved cancellation sets fee/COD due zero, removes active assignment, retains original request and physical-return-pending marker. Existing delivery/payment evidence blocks automatic cancellation/reversal.",
+      "tests": "python -m pytest -q tests/test_store_delivery_cancel_approval.py --tb=short: exit0;10 passed in4.02s, real disposable loopback Mongo replica, synthetic provider boundary. Current source file equals source declared by running native release and fetched origin production for these unchanged cancellation modules.",
+      "mutations": "No production order, fee, receipt, settlement, permission, provider status, financial state or refresh/write performed."
+    }
+  },
+  "next_safe_action": "Continue the authorized cancellation-withdrawal fix for the existing installed courier client, without APK/new required fields, preserving proof, collection, provider uncertainty and staff approval races. Existing explicit APIs pass29 tests but alone do not satisfy compatibility; web tests/pristine regression evidence/review remain pending. Settlement-catalog proposal is not active after user says permission configured in balances app. Do not claim every canceled order financially reconciled from the read-only sample; do not modify live orders or reuse inherited release intent/lease.",
   "production_changed": false,
   "financial_writes": false,
-  "runtime_files_changed": ["backend/store_delivery_cancel_withdrawal.py", "backend/store_delivery_driver_app_routes.py", "backend/store_delivery_reassignment_routes.py", "backend/order_tracking_notes_routes.py", "backend/mobile_order_tracking.py", "frontend/src/components/driver/CourierCancellationWithdrawal.jsx", "frontend/src/pages/AmasiDeliveryApp.jsx", "frontend/src/pages/OrderTrackingNotes.jsx"],
+  "runtime_files_changed": [
+    "backend/store_delivery_cancel_withdrawal.py",
+    "backend/store_delivery_driver_app_routes.py",
+    "backend/store_delivery_reassignment_routes.py",
+    "backend/order_tracking_notes_routes.py",
+    "backend/mobile_order_tracking.py",
+    "frontend/src/components/driver/CourierCancellationWithdrawal.jsx",
+    "frontend/src/pages/AmasiDeliveryApp.jsx",
+    "frontend/src/pages/OrderTrackingNotes.jsx"
+  ],
   "lease_created": false,
   "publish_performed": false,
   "unrelated_work_preserved": "Original user workspace has unrelated dirty Qoyod work and was not modified. Prior courier-balance task branch, partial financial acceptance, frozen release identity, unsaved cloud editors and other conversations' source remain untouched. New dedicated worktree uses only the fresh origin baseline.",
-  "updated_at_utc": "2026-12-14T19:44:46+00:00"
+  "updated_at_utc": "2026-12-14T19:54:37.193372+00:00",
+  "test_process": "Owned disposable Mongo identified by exact executable, dbpath, replica and port; stop at this handoff, retain data/logs. Restart a new owned isolated replica for further tests."
 }
