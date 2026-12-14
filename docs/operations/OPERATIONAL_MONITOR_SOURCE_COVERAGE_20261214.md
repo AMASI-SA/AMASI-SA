@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **14 declared partial saved-source adapters** in the optional worker.
-- **11 still without that worker adapter**: `inventory`, `pos_receipts`,
-  `providers`, `gateway_fees`, `commissions`, `expenses`,
+- **15 declared partial saved-source adapters** in the optional worker.
+- **10 still without that worker adapter**: `inventory`, `pos_receipts`,
+  `providers`, `commissions`, `expenses`,
   `payroll`, `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
@@ -38,7 +38,7 @@ which this monitor does not perform.
 `backend/operational_monitor_source_coverage.py` compares category
 declarations, saved worker adapters, and monitor-only candidate allowlist,
 but never reads the DB. Its counts are **code coverage only** and all
-`certified_missing_count` values remain null. The 11 still-unconnected
+`certified_missing_count` values remain null. The 10 still-unconnected
 sections must never display zero as a certified financial conclusion.
 
 Tests are synthetic and cover owner isolation, bound read-only projection,
@@ -79,10 +79,41 @@ inventory is not certified complete. No original campaign data, account
 identifiers, tokens, advertising metrics or bank information are
 published by this monitor.
 
-With `advertising` included, the **remaining 11 categories without
+With `advertising` and `gateway_fees` included, the **remaining 10 categories without
 a declared saved-source worker adapter** are: `inventory`,
-`pos_receipts`, `providers`, `gateway_fees`, `commissions`,
+`pos_receipts`, `providers`, `commissions`,
 `expenses`, `payroll`, `custody`, `taxes`, `fx`, `other`.
 
 The adapter exists **only in a stacked draft review**. No stage/production
 worker has been activated and no full financial reconciliation is certified.
+
+## Gateway payment fees — 15th partial saved-source adapter
+
+The source is **existing owner-scoped statement metadata** in
+`operational_provider_statements_v1` and the cached
+`provider_statement_reconciliation.statement_summaries` review statuses.
+The new read-only `operational_monitor_saved_gateway_fees.py` reuses the
+original saved-statement metadata-hash and summary-count verification.
+
+It reviews only **fee-bearing saved statements** with a missing, unresolved
+or internally inconsistent saved review summary, plus statements whose
+fee totals/currency cannot be verified. All fee money is validated as
+exact signed cent amounts; expected relationships of `fee_net`,
+`fee_vat`, `fee_total` and separate `payout_fee_total` are checked.
+An explicit verified zero-fee statement generates no fee alert, but is
+not evidence that other periods/providers have no fees. Unsupported
+currency or missing subtotal evidence is `source_unavailable`, not zero.
+
+The fee monitor reads no original Excel/CSV bytes, customer orders,
+account identifiers, raw bank references or original GL entries. It does
+**not** prove the fees have or have not been posted, cannot approve a
+statement, and never re-posts a payment. It is a narrower perspective on
+the SAME saved statement records already shown under `settlements`, not
+a second charge or distinct monetary obligation. Results stay
+`coverage=partial` with `count=null`. Complete fee accounting
+requires an independent original fee-line-to-committed-GL check.
+
+Current code declaration inventory: **25 sections / 15 optional partial
+source adapters / 10 without source adapters**. This code is still
+review-only and default OFF. No stage or production owner-worker activation
+has been executed.
