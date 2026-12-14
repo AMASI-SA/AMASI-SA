@@ -3,13 +3,16 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP root-cause and regression design",
+  "status": "WIP: first source fix verified; native account payment integration pending",
   "scope": "Make courier account totals and operational balances/ledger include authoritative native delivery earnings and existing account-scoped movements exactly once. Preserve owner/driver isolation, historic fee snapshots, reversals, pending settlements and receipt permissions.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
     "Operational DriverEarnings marks unallocated account-scoped payments as a pooled payout ambiguity, suppressing otherwise verified native fees while preserving older confirmed rows."
   ],
-  "implementation_files_changed": [],
+  "implementation_files_changed": [
+    "backend/operational_shipping_fee_review.py",
+    "backend/tests/test_operational_balance_driver_account_payments.py"
+  ],
   "planned_seams": [
     "backend/operational_shipping_fee_review.py: DriverEarnings payout classification",
     "backend/store_delivery_settlement_routes.py: native totals and settlement availability",
@@ -19,8 +22,8 @@
   "verification": {
     "private_runtime_baseline": "ADB application and direct production database audit completed; no customer data committed",
     "source_inspection": "Both root mechanisms located; current production base uses the same native totals implementation",
-    "new_regressions": "not written yet",
-    "tests": "not run yet"
+    "new_regressions": "Baseline failed 3 cases for pooled payout suppression; after patch all seven focused cases pass.",
+    "tests": "Focused source suites: 147 passed, 2 integration cases blocked by unavailable isolated Mongo at loopback port 27305. No production database used for tests."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -32,6 +35,6 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Add focused synthetic regressions proving account-level manual payments do not freeze later verified earnings; implement a bounded shared movement calculation for native totals; inspect period/opening/history semantics before changing any existing safeguards. Run focused then affected integration checks. Preserve private audit separately. Do not merge, deploy or mutate production balances.",
-  "updated_at_utc": "2026-12-14T02:09:29.111528+00:00"
+  "next_safe_action": "Implement the bounded canonical manual-payment reader and shared native totals, verify both account endpoints and period ledger against synthetic source data. Start isolated local Mongo and rerun the two integration cases. Existing native settlement/history/owner/amount/date guards remain. Do not merge, deploy or mutate production balances.",
+  "updated_at_utc": "2026-12-14T02:17:03.157872+00:00"
 }

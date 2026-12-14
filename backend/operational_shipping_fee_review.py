@@ -68,6 +68,17 @@ def _closed_payout_at(p):
     return None
 
 
+def _independent_driver_payment(movement):
+    # An explicit on-account cash leg already reduces the aggregate balance.
+    # It is not evidence that an individual delivery fee was booked or paid.
+    # Legacy pooled payouts and any order/claim-linked cash still need matching.
+    return (movement.get("settlement_scope") == "account"
+            and movement.get("direction") == "outgoing" and movement.get("currency") == "SAR"
+            and movement.get("allocations") == [] and amount(movement.get("amount")) > 0
+            and not any(movement.get(key) for key in
+                        ("order_id", "order_number", "shipment_id", "waybill", "obligation_id")))
+
+
 class DriverEarnings:
     def __init__(self, data, owner, state, start, as_of):
         self.owner, self.start, self.as_of = owner, start, as_of
@@ -115,7 +126,8 @@ class DriverEarnings:
         for m in (state or {}).get("movements", []):
             if m.get("party_type") == "store_driver" and m.get("kind") == "payment":
                 allocations = m.get("allocations") or []
-                if not allocations or sum((amount(v["amount"]) for v in allocations), Decimal(0)) != amount(m["amount"]):
+                if (not _independent_driver_payment(m) and (not allocations
+                        or sum((amount(v["amount"]) for v in allocations), Decimal(0)) != amount(m["amount"]))):
                     self.payout_drivers.add(m.get("party_id"))
             self.allocation_keys.update(v.get("obligation_id") for v in m.get("allocations", []))
 
