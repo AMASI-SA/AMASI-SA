@@ -140,7 +140,7 @@ def test_invalid_period_owner_duplicate_provider_or_unknown_status_rejected():
         with pytest.raises(ValueError):
             project(rows)
     with pytest.raises(ValueError):
-        project(owner="foreign-owner") if False else project(owner=" ")
+        project(owner=" ")
 
 
 @pytest.mark.parametrize("bad", [None, True, float("nan"), float("inf"), "bad"])
