@@ -12,7 +12,7 @@ import re
 
 from operational_monitor_settlements_candidate_merge import _public
 from operational_monitor_snapshot_publisher import (
-    HEADERS, ITEMS, MAX_FINDINGS, SCHEMA, fingerprint,
+    FIELDS, HEADERS, ITEMS, MAX_FINDINGS, SCHEMA, fingerprint,
 )
 
 FLAG = "MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED"
@@ -62,7 +62,8 @@ async def read_exact_saved_settlement_generation(
     async def snapshot():
         header = await db[HEADERS].find_one(
             query, {"_id": 1, "owner_id": 1, "schema": 1, "category": 1,
-                    "generation": 1, "coverage": 1, "count": 1, "scanned_at": 1},
+                    "generation": 1, "coverage": 1, "count": 1, "scanned_at": 1,
+                    "items_digest": 1},
             max_time_ms=1500,
         )
         if (not isinstance(header, dict)
@@ -71,7 +72,9 @@ async def read_exact_saved_settlement_generation(
                 or type(header.get("count")) is not int
                 or not 0 <= header["count"] <= MAX_FINDINGS
                 or not isinstance(header.get("scanned_at"), str)
-                or not header["scanned_at"]):
+                or not header["scanned_at"]
+                or not isinstance(header.get("items_digest"), str)
+                or not HEX.fullmatch(header["items_digest"])):
             return None
         count = header["count"]
         rows = await db[ITEMS].find(
@@ -93,6 +96,13 @@ async def read_exact_saved_settlement_generation(
                     or raw.get("schema") != SCHEMA):
                 return None
             public.append({"owner_id": owner_id, **_public(raw, owner_id)})
+        # A valid generation ID and row locator do not prove the row's actual
+        # content was unchanged. Verify the canonical field-allowlisted rows
+        # against the content digest published with this exact generation.
+        content = [{key: row[key] for key in FIELDS if key in row}
+                   for row in public]
+        if fingerprint(["monitor-items-v1", content]) != header["items_digest"]:
+            return None
         return header, public
 
     try:
