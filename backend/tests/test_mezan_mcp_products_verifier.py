@@ -134,7 +134,7 @@ def test_expected_catalog_and_authenticated_reads_never_mutate(server, capsys, w
     simulated = server(write_catalog)
     result = verifier.verify(ENDPOINT, write_catalog=write_catalog,
                              product_id=PRODUCT_ID if write_catalog else "")
-    assert result["product_tool_count"] == (13 if write_catalog else 7)
+    assert result["product_tool_count"] == (14 if write_catalog else 7)
     assert result["write_execution_tested"] is False
     assert result["provider_write_readiness_verified"] is False
     assert result["live_product_read_verified"] is write_catalog
