@@ -19,6 +19,7 @@ from store_delivery_driver_routes import STORE_DRIVERS
 from store_delivery_handover_routes import ASSIGNMENTS
 from accounting_driver_payment_review import DriverReviewInput as NativeReviewPayload, PosBankInput
 from operational_driver_payment_review import ReviewInput as ReviewPayload
+from operational_manual_receipt_review import ReceiptDecisionInput
 
 PAYMENT_EVENTS = "store_delivery_payment_review_events"
 
@@ -110,8 +111,8 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         limit: int = Query(default=250, ge=1, le=1000),
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
-        actor = await _require_accountant(db, user)
-        user_id = _merchant_user_id(actor)
+        from operational_manual_receipt_review import access
+        actor, user_id, _, _ = await access(db, user)
         query: dict[str, Any] = {"user_id": user_id, "status": "pending"}
         if method:
             query["payment_method"] = normalize_text(method)
@@ -155,172 +156,8 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         assignment_id: str,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
-        actor = await _require_accountant(db, user)
-        user_id = _merchant_user_id(actor)
-        from operational_driver_payment_review import financial_source, options
-        source = await financial_source(db, user_id)
-        if source == "operational":
-            from operational_balance_reviews import review_access
-            async def allowed(database):
-                return await review_access(database, actor, expected_owner=user_id, assignment_id=assignment_id)
-            from operational_balance_reviews import bank_movement_access
-            async def allowed_bank(database, bank_id):
-                return await bank_movement_access(database, actor, owner=user_id, assignment_id=assignment_id,
-                                                  bank_id=bank_id)
-            _, _, policy, review = await allowed(db)
-            bank_id = review.get('bank_account_id')
-            can_match_bank = (policy.can_review_bank_receipts(bank_id) or
-                policy.resource('bank', bank_id)['use'] and policy.resource('bank', bank_id)['movements'] == 'all')
-            result = await options(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,
-                                   authorize_review=allowed, authorize_bank_movements=allowed_bank if can_match_bank else None)
-            result["pos_receivables"] = [r for r in result["pos_receivables"]
-                                         if policy.resource("pos_receivable", r["id"])["use"]]
-            result['banks'] = [row for row in result.get('banks', [])
-                if policy.can_review_bank_receipts(row['id']) or policy.resource('bank', row['id'])['use']]
-            result['can_select_bank_movement'] = bool(can_match_bank)
-            if result.get('receipt_confirmation_option') and result['banks']:
-                # Compatibility DTO for the existing Android choice picker;
-                # the explicit option_type/source distinguish it from every
-                # real statement row. Modern workspace rows stay bank-only.
-                result['bank_movements'].append(result['receipt_confirmation_option'])
-            return result
-        review = await db[DRIVER_PAYMENT_REVIEWS].find_one(
-            {
-                "user_id": user_id,
-                "assignment_id": normalize_text(assignment_id),
-                "status": "pending",
-            },
-            {"_id": 0},
-        )
-        if not review:
-            raise HTTPException(
-                status_code=404,
-                detail={"code": "store_delivery_payment_review_not_found"},
-            )
-        if review.get("bank_financial_source") == "operational":
-            raise HTTPException(409, detail={"code": "driver_payment_bank_context_changed"})
-        method = normalize_text(review.get("payment_method"))
-        amount = str(review.get("amount") or "")
-        from operational_balance_store import digest
-        result: dict[str, Any] = {
-            "assignment_id": review.get("assignment_id"),
-            "financial_source": "native",
-            "session_scope": digest([user_id, normalize_text(actor.get("id"))]),
-            "expected_review_revision": review.get("revision", 1),
-            "payment_method": method,
-            "amount": review.get("amount"),
-            "bank_account_id": review.get("bank_account_id"),
-            "bank_name_snapshot": review.get("bank_name_snapshot"),
-            "pos_receivables": [],
-            "bank_movements": [],
-        }
-        if method == "card_terminal":
-            rows = await db[FACTS].find(
-                {
-                    "user_id": user_id,
-                    "status": "active",
-                    "category": "other_receivable",
-                    "source": "documented_opening_fact",
-                },
-                {
-                    "_id": 0,
-                    "id": 1,
-                    "display_name": 1,
-                    "reference": 1,
-                    "currency": 1,
-                    "cutover_date": 1,
-                    "evidence": 1,
-                },
-            ).sort("display_name", 1).to_list(500)
-            result["pos_receivables"] = [
-                row for row in rows
-                if row.get("currency") == "SAR" and normalize_text(row.get("id"))
-            ]
-        elif method == "bank_transfer":
-            bank_id = normalize_text(review.get("bank_account_id"))
-            if not bank_id:
-                result["blocker"] = "business_bank_account_required"
-                return result
-            accounts = await list_financial_accounts(
-                db,
-                user_id,
-                account_types=("bank",),
-                currency="SAR",
-            )
-            bank = next((row for row in accounts if row.get("id") == bank_id), None)
-            if not bank:
-                result["blocker"] = "MZ2_LINK_REQUIRED"
-                return result
-            try:
-                expected = Decimal(amount)
-            except (InvalidOperation, ValueError):
-                expected = Decimal("-1")
-            candidates = await db.mz2_daily_movements.find(
-                {
-                    "user_id": user_id,
-                    "bank_account_id": bank_id,
-                    "status": "unclassified",
-                    "direction": "in",
-                    "currency": "SAR",
-                    "source": {
-                        "$in": [
-                            "bank_statement_import",
-                            "manual_reconciled_bank_statement",
-                        ]
-                    },
-                },
-                {
-                    "_id": 0,
-                    "id": 1,
-                    "movement_date": 1,
-                    "amount": 1,
-                    "description": 1,
-                    "reference": 1,
-                    "bank_account_id": 1,
-                    "status": 1,
-                    "source": 1,
-                    "receipt_id": 1,
-                    "accounting_event_id": 1,
-                    "confirmed_provider": 1,
-                    "explicit_provider": 1,
-                    "suggested_provider": 1,
-                },
-            ).sort([("movement_date", -1), ("created_at", -1)]).limit(500).to_list(500)
-            safe: list[dict[str, Any]] = []
-            for row in candidates:
-                try:
-                    row_amount = Decimal(str(row.get("amount")))
-                except (InvalidOperation, ValueError):
-                    continue
-                if (
-                    row_amount != expected
-                    or any(
-                        row.get(key)
-                        for key in (
-                            "receipt_id",
-                            "accounting_event_id",
-                            "confirmed_provider",
-                            "explicit_provider",
-                            "suggested_provider",
-                        )
-                    )
-                ):
-                    continue
-                safe.append({
-                    key: row.get(key)
-                    for key in (
-                        "id",
-                        "movement_date",
-                        "amount",
-                        "description",
-                        "reference",
-                        "bank_account_id",
-                    )
-                })
-            result["bank_movements"] = safe
-        else:
-            result["blocker"] = "payment_review_not_required"
-        return result
+        from operational_manual_receipt_review import options
+        return await options(db, principal=user, assignment_id=assignment_id)
 
     @router.get("/bank-accounts")
     async def official_bank_accounts(user: dict = Depends(current_user)) -> dict[str, Any]:
@@ -332,9 +169,12 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
     @router.post("/{assignment_id}")
     async def review_payment(
         assignment_id: str,
-        payload: ReviewPayload,
+        payload: ReceiptDecisionInput,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
+        if payload.decision == 'approved':
+            from operational_manual_receipt_review import approve
+            return await approve(db, principal=user, assignment_id=assignment_id, note=payload.note)
         actor = await _require_accountant(db, user)
         user_id = _merchant_user_id(actor)
         if payload.decision == "rejected" and not normalize_text(payload.note):

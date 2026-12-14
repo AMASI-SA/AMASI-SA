@@ -179,6 +179,9 @@ def release_for_approval(state, key, fact):
 
 
 def approval_release_valid(state, fact):
+    if fact.get('approval_policy') == 'employee_manual_receipt_approval_v1':
+        from operational_manual_receipt_review import release_valid
+        return release_valid(state, fact)
     key = fact.get("responsibility_id")
     if key is None:
         return PREFIX + str(fact.get("assignment_id")) not in state.get("engine", {}).get("obligations", {})
@@ -203,6 +206,15 @@ def report_rows(state, rows, allocated):
     approved_ids = {f["id"] for f in validated_review_facts(state)[0]}
     projected, issues = [], []
     for row in rows:
+        if row.get('manual_review_release'):
+            release = row['manual_review_release']
+            fact = (state.get('driver_payment_review_facts') or {}).get(release.get('event_id')) or {}
+            if release.get('event_id') in approved_ids and approval_release_valid(state, fact):
+                outstanding = max(Decimal(row['confirmed']) - allocated.get(row['id'], Decimal(0)), Decimal(0))
+                projected.append({**row, 'settled': format(allocated.get(row['id'], Decimal(0)), '.2f'),
+                    'outstanding': format(outstanding, '.2f'), 'available_to_pay': '0.00',
+                    'pending_confirmation': outstanding > 0, 'incomplete': False, 'read_only': True})
+                continue
         try:
             s = checked(row, state["owner_id"])
             require(not allocated.get(row["id"], Decimal(0)))

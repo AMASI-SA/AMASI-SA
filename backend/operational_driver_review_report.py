@@ -40,7 +40,8 @@ def validated_review_facts(state):
         ok = (isinstance(row, dict) and row.get('id') == identity and row.get('financial_source') == 'operational'
               and row.get('seal') == digest({k: v for k, v in row.items() if k != 'seal'})
               and _positive(row.get('amount')) and row.get('currency') == 'SAR' and row.get('order_id') and row.get('driver_id')
-              and state.get('owner_id') and identity == digest([state['owner_id'], 'operational-driver-review',
+              and state.get('owner_id') and identity == digest([state['owner_id'],
+                  row.get('approval_policy') if row.get('approval_policy') == 'employee_manual_receipt_approval_v1' else 'operational-driver-review',
                   row.get('review_id'), row.get('review_revision')]))
         candidates.append((identity, row, ok))
         if ok and row.get('payment_method') == 'bank_transfer' and type(row.get('movement_id')) is str:

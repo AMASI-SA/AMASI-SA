@@ -84,6 +84,23 @@ test('proof Back preserves approval draft and bank approval needs matching proof
   expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:synthetic');
 });
 
+test.each(['bank_transfer', 'card_terminal'])('manual permission approval for %s does not require source setup or matching fields', async method => {
+  api.review.mockResolvedValue({ ...review, payment_method: method, has_receipt: false });
+  api.reviewOptions.mockResolvedValue({ ...options, manual_approval: true,
+    bank_match_required: false, can_select_bank_movement: false,
+    pos_receivables: [{ id: 'system-pos', display_name: 'ذمة الشبكة', is_default: true }] });
+  await render('/?review_id=a1');
+  expect(button('اعتماد الإيصال').disabled).toBe(false);
+  expect(host.querySelector('input[type="checkbox"]')).toBeNull();
+  expect(api.reviewBankMovements).not.toHaveBeenCalled();
+  await click(button('اعتماد الإيصال'));
+  expect(api.reviewDecision).toHaveBeenCalledWith('a1', {
+    decision: 'approved', note: 'اعتماد يدوي بصلاحية الموظف', expected_financial_source: 'operational',
+    expected_review_revision: 1, expected_session_scope: 'scope',
+  });
+  expect(host.textContent).toContain('تم الاعتماد');
+});
+
 test('missing order numbers do not turn assignment IDs into order numbers and decision audit is visible', async () => {
   api.review.mockResolvedValue({ ...review, order_number: null, customer_name: 'عميل معروف', status: 'approved',
     reviewed_by_name: 'مراجع تجريبي', reviewed_at: '2026-11-19T10:15:00Z' });

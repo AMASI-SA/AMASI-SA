@@ -86,8 +86,9 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const item = read.data?.item;
   const options = read.data?.options;
+  const manualApproval = options?.manual_approval === true;
   const update = (field, value) => setDraft(previous => ({ ...previous, [field]: value }));
-  const contextValid = options?.financial_source === 'operational' && options.session_scope && Number.isInteger(options.expected_review_revision);
+  const contextValid = manualApproval || options?.financial_source === 'operational' && options.session_scope && Number.isInteger(options.expected_review_revision);
   const bank = item?.payment_method === 'bank_transfer';
   const optionalBankMatch = options?.financial_source === 'operational' && options.bank_match_required === false;
   const defaultPos = options?.pos_receivables?.find(row => row.is_default);
@@ -108,16 +109,16 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
   const validTarget = bank
     ? options?.banks?.some(row => row.id === draft.bank) && draft.bank === item.bank_account_id && (optionalBankMatch || draft.movement.trim())
     : options?.pos_receivables?.some(row => row.id === selectedPos) && cents(draft.amount) !== null && cents(draft.amount) === cents(item?.amount);
-  const approved = Boolean(contextValid && options?.can_approve && item?.has_receipt && draft.matched && validTarget);
+  const approved = Boolean(contextValid && options?.can_approve && (manualApproval || item?.has_receipt && draft.matched && validTarget));
   async function decide(choice, retry = false) {
     if (lock.current || !item || !contextValid) return;
     if (!retry && (uncertain || (choice === 'approved' ? !approved : !options.can_reject || !draft.note.trim()))) return;
     const payload = retry ? uncertain : {
-      decision: choice, note: draft.note.trim() || (bank && !draft.movement ? 'تمت مراجعة الإيصال' : 'تمت مطابقة الإيصال'),
+      decision: choice, note: draft.note.trim() || (manualApproval ? 'اعتماد يدوي بصلاحية الموظف' : bank && !draft.movement ? 'تمت مراجعة الإيصال' : 'تمت مطابقة الإيصال'),
       expected_financial_source: options.financial_source,
       expected_review_revision: options.expected_review_revision,
       expected_session_scope: options.session_scope,
-      ...(choice === 'approved' ? bank
+      ...(choice === 'approved' && !manualApproval ? bank
         ? { destination_financial_id: draft.bank, ...(draft.movement.trim() ? { settlement_reference: draft.movement.trim() } : {}) }
         : { destination_financial_id: selectedPos, pos_reviewed_amount: draft.amount.trim(), ...(draft.reference.trim() ? { settlement_reference: draft.reference.trim() } : {}) }
         : {}),
@@ -157,7 +158,9 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
       {options?.blocker && <p role="alert" className="sb-notice sb-error">تعذر الاعتماد لعدم اكتمال دليل التحصيل أو التسليم. {options.note || ''}</p>}
       {!contextValid && <p role="alert" className="sb-notice sb-error">مسار الاعتماد غير متاح. حدّث تفاصيل الإيصال.</p>}
       <fieldset disabled={busy || Boolean(uncertain)} className="sbr-fields">
-        {bank ? <>
+        {manualApproval ? <p>اعتماد يدوي بصلاحية الموظف. الحساب المستلم: {bank
+          ? options.bank_name_snapshot || item.bank_name_snapshot || 'البنك المسجل في الإيصال'
+          : options.pos_receivables?.[0]?.display_name || 'ذمة الشبكة'}. يُحفظ الاعتماد مباشرة وتُحدّث الأرصدة تلقائيًا.</p> : bank ? <>
           <label className="sb-field"><span>البنك المستلم</span><select value={draft.bank} onChange={event => setDraft(previous => ({ ...previous, bank: event.target.value, movement: '', movementLabel: '' }))}><option value="">اختر البنك</option>{(options?.banks || []).map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
           {options && !options.banks?.length && <p className="sb-small-note">يلزم السماح باعتماد إيصالات البنك المستلم.</p>}
           {options?.can_select_bank_movement !== false && <BankMovements key={draft.bank} id={id} identity={identity} bank={draft.bank} selected={draft.movement} selectedLabel={draft.movementLabel} disabled={busy || Boolean(uncertain)} optional={optionalBankMatch} onSelect={(movement, movementLabel) => setDraft(previous => ({ ...previous, movement, movementLabel }))} />}
@@ -168,7 +171,7 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
           <label className="sb-field"><span>مرجع الشبكة · اختياري</span><input value={draft.reference} onChange={event => update('reference', event.target.value)} /></label>
         </>}
         <label className="sb-field"><span>ملاحظة · مطلوبة عند الرفض</span><textarea value={draft.note} onChange={event => update('note', event.target.value)} maxLength={1000} /></label>
-        <label className="sb-check"><input type="checkbox" checked={draft.matched} onChange={event => update('matched', event.target.checked)} /><span>راجعت الإيصال وطابقت المبلغ</span></label>
+        {!manualApproval && <label className="sb-check"><input type="checkbox" checked={draft.matched} onChange={event => update('matched', event.target.checked)} /><span>راجعت الإيصال وطابقت المبلغ</span></label>}
       </fieldset>
       {error && <p role="alert" className="sb-notice sb-error">{error}</p>}
       {uncertain ? <div className="sb-notice"><p>نتيجة الطلب غير مؤكدة. تحقق من حالته أو أعد نفس الطلب.</p><button type="button" disabled={busy} onClick={() => decide(uncertain.decision, true)}>إعادة نفس الطلب</button><button type="button" disabled={busy} onClick={read.reload}>التحقق من الحالة</button></div>

@@ -13,6 +13,7 @@ from fastapi import Depends, Query, Request, Response
 from operational_balance_access import fresh_identity, load_access
 from operational_balance_store import fail
 from operational_driver_payment_review import REVIEWS, RECEIPTS, ReviewInput
+from operational_manual_receipt_review import ReceiptDecisionInput, access as manual_access
 from operational_visible_report_read import run_visible_report_read
 
 
@@ -57,23 +58,9 @@ async def bank_movement_access(db, principal, *, owner, assignment_id, bank_id):
 
 def queue_query(owner, policy, *, status, driver_id=None, method=None, bank_id=None):
     query = {'user_id': owner, 'status': status}
-    if not policy.owner_override:
-        drivers = [r['id'] for r in policy.resources if r['kind'] == 'store_driver' and r['movements'] == 'all']
-        banks = list({r['id'] for r in policy.resources
-                      if r['kind'] == 'bank' and policy.can_reference('bank', r['id'])}
-                     | {bank for bank in policy.receipt_review_banks if policy.can_review_bank_receipts(bank)})
-        query['driver_id'] = {'$in': drivers}
-        query['$or'] = [{'bank_account_id': {'$in': banks}}, {'bank_account_id': None}, {'bank_account_id': ''}]
-        if driver_id and driver_id not in drivers:
-            fail('operational_review_not_found', 'الموصل غير متاح ضمن صلاحياتك', 404)
-        if bank_id and bank_id not in banks:
-            fail('operational_review_not_found', 'الحساب غير متاح ضمن صلاحياتك', 404)
-    if driver_id:
-        query['driver_id'] = driver_id
-    if method:
-        query['payment_method'] = method
-    if bank_id:
-        query['bank_account_id'] = bank_id
+    for key, value in (('driver_id', driver_id), ('payment_method', method), ('bank_account_id', bank_id)):
+        if value:
+            query[key] = value
     return query
 
 
@@ -104,6 +91,10 @@ def install_workspace_review_routes(router, db, current_user, scope):
             fail('operational_access_changed', 'تغيرت صلاحياتك؛ أعد فتح الصفحة', 409)
         return latest, review
 
+    async def manual_unchanged(principal, owner, policy, **kwargs):
+        _, _, latest, review = await manual_access(db, principal, expected_owner=owner, **kwargs)
+        return latest, review
+
     @router.get('/workspace/reviews')
     async def reviews(request: Request, status: Literal['pending', 'approved', 'rejected'] = 'pending',
                       driver_id: str | None = Query(default=None, max_length=200),
@@ -112,7 +103,7 @@ def install_workspace_review_routes(router, db, current_user, scope):
                       page: int = Query(default=1, ge=1), page_size: int = Query(default=5, ge=1, le=5),
                       user=Depends(current_user)):
         async def read():
-            _, owner, policy, _ = await review_access(db, user)
+            _, owner, policy, _ = await manual_access(db, user)
             query = queue_query(owner, policy, status=status, driver_id=driver_id, method=method, bank_id=bank_id)
             total = await db[REVIEWS].count_documents(query)
             pages = max(1, ceil(total / page_size))
@@ -123,41 +114,25 @@ def install_workspace_review_routes(router, db, current_user, scope):
             items = []
             for row in rows:
                 items.append(await public_review(owner, row))
-            await unchanged(user, owner, policy)
+            await manual_unchanged(user, owner, policy)
             return {'items': items, 'total': total, 'page': current_page, 'page_size': page_size, 'total_pages': pages}
         return await run_visible_report_read(request, read)
 
     @router.get('/workspace/reviews/{assignment_id}')
     async def detail(assignment_id: str, request: Request, user=Depends(current_user)):
         async def read():
-            _, owner, policy, row = await review_access(db, user, assignment_id=assignment_id)
+            _, owner, policy, row = await manual_access(db, user, assignment_id=assignment_id)
             result = await public_review(owner, row)
-            await unchanged(user, owner, policy, assignment_id=assignment_id)
+            await manual_unchanged(user, owner, policy, assignment_id=assignment_id)
             return result
         return await run_visible_report_read(request, read)
 
     @router.get('/workspace/reviews/{assignment_id}/options')
     async def approval_options(assignment_id: str, request: Request, user=Depends(current_user)):
+        from operational_manual_receipt_review import options
         async def read():
-            from operational_driver_payment_review import options
-            actor, owner, policy, _ = await review_access(db, user, assignment_id=assignment_id)
-            async def authorize(database):
-                await review_access(database, user, expected_owner=owner, assignment_id=assignment_id)
-            # The workspace reads bank rows through its bounded, paged endpoint.
-            # Its receipt options must not inherit the legacy embedded-list cap.
-            result = await options(db, owner=owner, actor=actor['id'], assignment_id=assignment_id,
-                                   authorize_review=authorize)
-            from store_delivery_bank_identity import collection_bank_accounts
-            banks = (await collection_bank_accounts(db, owner, actor_id=actor['id']))['items']
-            latest, _ = await unchanged(user, owner, policy, assignment_id=assignment_id)
-            result['pos_receivables'] = [item for item in result.get('pos_receivables', [])
-                                         if latest.resource('pos_receivable', item['id'])['use']]
-            result['banks'] = [{'id': item['id'], 'name': item.get('name') or item['id']} for item in banks
-                               if item['id'] == result.get('bank_account_id')
-                               and (latest.can_review_bank_receipts(item['id'])
-                                    or latest.resource('bank', item['id'])['use'])]
-            result['can_select_bank_movement'] = any(latest.can_review_bank_receipts(item['id'])
-                or latest.resource('bank', item['id'])['movements'] == 'all' for item in result['banks'])
+            result = await options(db, principal=user, assignment_id=assignment_id)
+            result['bank_movements'] = []
             return result
         return await run_visible_report_read(request, read)
 
@@ -234,7 +209,7 @@ def install_workspace_review_routes(router, db, current_user, scope):
     @router.get('/workspace/reviews/{assignment_id}/receipt')
     async def receipt(assignment_id: str, request: Request, user=Depends(current_user)):
         async def read():
-            _, owner, policy, review = await review_access(db, user, assignment_id=assignment_id)
+            _, owner, policy, review = await manual_access(db, user, assignment_id=assignment_id)
             token = review.get('receipt_reference')
             row = await db[RECEIPTS].find_one({'user_id': owner, 'driver_id': review['driver_id'],
                 'assignment_id': assignment_id, 'token': token, 'status': 'bound'}) if token else None
@@ -243,13 +218,16 @@ def install_workspace_review_routes(router, db, current_user, scope):
             if (not content or len(content) > 8 * 1024 * 1024 or mime not in {'image/jpeg', 'image/png', 'image/webp', 'application/pdf'}
                     or sha256(content).hexdigest() != row.get('sha256')):
                 fail('operational_review_receipt_unavailable', 'صورة الإيصال غير متاحة أو تعذر التحقق منها', 404)
-            await unchanged(user, owner, policy, assignment_id=assignment_id)
+            await manual_unchanged(user, owner, policy, assignment_id=assignment_id)
             return Response(content, media_type=mime, headers={'Cache-Control': 'no-store',
                 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'inline; filename="receipt"'})
         return await run_visible_report_read(request, read)
 
     @router.post('/workspace/reviews/{assignment_id}')
-    async def decide(assignment_id: str, payload: ReviewInput, user=Depends(current_user)):
+    async def decide(assignment_id: str, payload: ReceiptDecisionInput, user=Depends(current_user)):
+        if payload.decision == 'approved':
+            from operational_manual_receipt_review import approve
+            return await approve(db, principal=user, assignment_id=assignment_id, note=payload.note)
         from operational_driver_payment_review import review_payment
         destination = payload.destination_financial_id if payload.decision == 'approved' else None
         actor, owner, _, _ = await review_access(db, user, assignment_id=assignment_id, destination=destination)

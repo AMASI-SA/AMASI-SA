@@ -124,9 +124,9 @@ export default function StoreDeliveryPaymentReview() {
     cents(row.amount) !== null && cents(row.amount) === cents(item.amount));
   const validContext = item => {
     const value = optionsFor(item);
-    return !optionLoading[item.assignment_id] && ["native", "operational"].includes(value?.financial_source) &&
+    return !optionLoading[item.assignment_id] && (value?.manual_approval === true || ["native", "operational"].includes(value?.financial_source) &&
       typeof value.session_scope === "string" && value.session_scope.length > 0 &&
-      Number.isSafeInteger(value.expected_review_revision) && value.expected_review_revision > 0;
+      Number.isSafeInteger(value.expected_review_revision) && value.expected_review_revision > 0);
   };
   useEffect(() => {
     let active = true;
@@ -153,7 +153,7 @@ export default function StoreDeliveryPaymentReview() {
     destination(item).bank === optionsFor(item).bank_account_id &&
     banksFor(item).some(bank => bank.id === destination(item).bank);
   const canApprove = item => validContext(item) && !uploads[item.assignment_id]?.attempt && optionsFor(item).can_approve !== false && (
-    item.payment_method === "bank_transfer"
+    optionsFor(item).manual_approval === true || (item.payment_method === "bank_transfer"
       ? banksFor(item).some(bank => bank.id === destination(item).bank) && (optionsFor(item).financial_source === "operational"
         ? destination(item).bank === optionsFor(item).bank_account_id && (optionalBankMatch(item)
           ? !destination(item).movement || movementsFor(item).some(row => row.id === destination(item).movement)
@@ -161,7 +161,7 @@ export default function StoreDeliveryPaymentReview() {
         : destination(item).movement?.trim())
       : item.payment_method === "card_terminal" && Boolean(item.receipt_reference?.trim() && item.receipt_url?.trim()) &&
         posFor(item).some(fact => fact.id === destination(item).pos) && cents(item.amount) !== null &&
-        cents(destination(item).amount) === cents(item.amount));
+        cents(destination(item).amount) === cents(item.amount)));
   const updateDestination = (item, key, value) => {
     if (uploads[item.assignment_id]?.attempt) return;
     if (key === "bank" && value !== destination(item).bank) {
@@ -314,12 +314,13 @@ export default function StoreDeliveryPaymentReview() {
     if (retry && (!payload || payload.expected_session_scope !== optionsFor(item).session_scope ||
         payload.expected_financial_source !== optionsFor(item).financial_source)) return;
     if (!payload) {
-      const note = decision === "rejected" ? window.prompt("سبب الرفض للموصل:", "الإيصال غير واضح") : "تمت المطابقة";
+      const note = decision === "rejected" ? window.prompt("سبب الرفض للموصل:", "الإيصال غير واضح")
+        : optionsFor(item)?.manual_approval === true ? 'اعتماد يدوي بصلاحية الموظف' : "تمت المطابقة";
       if (decision === "rejected" && note === null) return;
       const context = optionsFor(item);
       payload = {decision, note: note || "", expected_financial_source: context.financial_source,
         expected_review_revision: context.expected_review_revision, expected_session_scope: context.session_scope};
-      if (decision === "approved") {
+      if (decision === "approved" && context.manual_approval !== true) {
         if (item.payment_method === "bank_transfer") {
           payload.destination_financial_id = destination(item).bank;
           const reference = destination(item).movement?.trim();
@@ -378,7 +379,7 @@ export default function StoreDeliveryPaymentReview() {
               {uncertain[item.assignment_id] && <div role="alert"><p>نتيجة الطلب غير مؤكدة؛ لا تنشئ اعتمادًا جديدًا.</p>
                 <button type="button" disabled={Boolean(busyId) || !validContext(item)} onClick={() => decide(item, uncertain[item.assignment_id].decision, true)}>إعادة إرسال نفس الطلب</button></div>}
             </div>
-            {item.payment_method === "bank_transfer" ? <div className="mt-4 space-y-2">
+            {optionsFor(item)?.manual_approval === true ? <p className="mt-4">اعتماد يدوي بصلاحية الموظف. يُحفظ القرار مباشرة وتُستكمل المعالجة المحاسبية تلقائيًا دون اشتراط مطابقة كشف البنك أو إعداد حساب الشبكة.</p> : item.payment_method === "bank_transfer" ? <div className="mt-4 space-y-2">
               <label className="block space-y-1 font-bold">البنك المستلم المؤكد<select
                 disabled={Boolean(busyId) || optionLoading[item.assignment_id] || Boolean(uploads[item.assignment_id]?.attempt)}
                 className="block w-full rounded-xl border bg-white p-3" value={destination(item).bank || ""}

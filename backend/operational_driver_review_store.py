@@ -34,6 +34,12 @@ SETS = {
     'mz2_daily_movements': {'status', 'operational_event_id', 'operational_consumed_at'},
     BANK_MOVEMENTS: {'status', 'operational_event_id', 'operational_consumed_at'},
 }
+MANUAL_META = {'manual_approval_policy', 'manual_approval_event_id',
+               'accounting_posting_status', 'accounting_posting_note'}
+MANUAL_SETS = {name: fields | MANUAL_META for name, fields in SETS.items()
+               if name in {'store_delivery_payment_reviews', 'store_delivery_collections',
+                           'store_delivery_receipts', 'store_delivery_assignments'}}
+POST_EVENT_FIELDS = {'posting_status', 'posting_note', 'posting_result', 'posted_at', 'fact'}
 RECEIPT_BANK_FIELDS = {'bank_account_id', 'bank_name_snapshot', 'bank_identity_source', 'bank_identity_version',
                        'bank_financial_source', 'bank_operational_started_at'}
 RESUBMISSION_SETS = {
@@ -50,7 +56,7 @@ RESUBMISSION_SETS = {
 class ReviewDatabase:
     """Reads are owner-scoped; writes are checked before reaching Mongo."""
     def __init__(self, root, session, owner, *, operation='review'):
-        if operation not in {'review', 'receipt_resubmission'}:
+        if operation not in {'review', 'receipt_resubmission', 'manual_review', 'manual_post'}:
             fail('operational_driver_review_capability_denied')
         self.__root, self.__session, self.__owner = root, session, owner
         self.__operation = operation
@@ -69,7 +75,7 @@ class ReviewDatabase:
         """
         from operational_balance_archive import ArchiveError, stage_pages, validated_events
         from operational_state_pages import LEGACY_CLAIM, is_page, validate_document, validate_legacy_claim
-        if self.__operation != 'review' or not isinstance(pages, list):
+        if self.__operation not in {'review', 'manual_post'} or not isinstance(pages, list):
             self.reject()
         for row in pages:
             if not isinstance(row, dict) or row.get('owner_id') != self.__owner:
@@ -102,6 +108,9 @@ class ReviewDatabase:
 
     def __getitem__(self, name):
         if name not in READS:
+            self.reject()
+        if self.__operation == 'manual_review' and name not in {'users', EVENTS, 'store_delivery_payment_reviews',
+                'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_receipts'}:
             self.reject()
         return _Collection(self, self.__root[name], self.__session, self.__owner, self.__operation)
 
@@ -151,14 +160,14 @@ class _Collection:
         return await self.__collection.find_one(query, *args, session=self.__session, **kwargs)
 
     async def insert_one(self, row):
-        if (self.__operation != 'review' or self.__collection.name != EVENTS or row.get('user_id') != self.__owner
+        if (self.__operation not in {'review', 'manual_review'} or self.__collection.name != EVENTS or row.get('user_id') != self.__owner
                 or not isinstance(row.get('_id'), str) or not row['_id']):
             self.__db.reject()
         return await self.__collection.insert_one(row, session=self.__session)
 
     async def replace_one(self, query, row):
         self._check(query)
-        if (self.__operation != 'review' or self.__collection.name != STATES or row.get('_id') != self.__owner
+        if (self.__operation not in {'review', 'manual_post'} or self.__collection.name != STATES or row.get('_id') != self.__owner
                 or row.get('owner_id') != self.__owner or type(query.get('revision')) is not int
                 or row.get('revision') != query['revision'] + 1):
             self.__db.reject()
@@ -170,6 +179,16 @@ class _Collection:
         self._check(query)
         name = self.__collection.name
         values = update.get('$set', {})
+        if self.__operation in {'manual_review', 'manual_post'}:
+            if self.__operation == 'manual_post' and name == EVENTS:
+                if (set(update) != {'$set'} or query.get('_id') is None or not values
+                        or not set(values) <= POST_EVENT_FIELDS):
+                    self.__db.reject()
+            elif (name not in MANUAL_SETS or set(update) != {'$set'} or not set(values) <= MANUAL_SETS[name]
+                    or query.get('_id') is None or not values
+                    or values.get('financial_source') not in {'manual', 'operational'}):
+                self.__db.reject()
+            return await self.__collection.update_one(query, update, session=self.__session)
         if self.__operation == 'receipt_resubmission':
             if (name not in RESUBMISSION_SETS or set(update) != {'$set'}
                     or not set(values) <= RESUBMISSION_SETS[name] or query.get('_id') is None or not values):
@@ -218,10 +237,13 @@ async def transact(db, owner, callback, authorize, *, operation='review'):
         fail('operational_review_requires_transactional_replica_set', status=503)
     async with await db.client.start_session() as session:
         async def commit(active_session):
-            from inventory_write_gate import fence
-            await fence(db, owner, active_session)
-            await db.mz2_atomic_owners.update_one({'_id': owner}, {'$inc': {'revision': 1}},
-                                                 upsert=True, session=active_session)
+            if operation != 'manual_review':
+                # A saved acknowledgement has no financial/state capability.
+                # It must not wait behind a long monetary owner transaction.
+                from inventory_write_gate import fence
+                await fence(db, owner, active_session)
+                await db.mz2_atomic_owners.update_one({'_id': owner}, {'$inc': {'revision': 1}},
+                                                     upsert=True, session=active_session)
             scoped = ReviewDatabase(db, active_session, owner, operation=operation)
             await authorize(db)  # fresh external role check, not just a transaction snapshot
             await authorize(scoped)
