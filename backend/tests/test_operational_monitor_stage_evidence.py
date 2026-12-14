@@ -175,3 +175,45 @@ def test_cli_rejects_broken_evidence_without_echoing_private_strings(tmp_path, c
     assert "DO_NOT_LEAK" not in output
     assert "invalid_immutable_inventory" in output
     assert "deployment_authorized" in output
+
+
+def test_raw_bank_message_or_unknown_top_level_fields_are_rejected():
+    data = example()
+    data["bank_source_payload"] = {"message": "PRIVATE_REDACTED_UNIT_TEST"}
+    assert "unrecognized_or_missing_evidence_fields" in reasons(data)
+
+
+def test_extra_owner_staff_identity_or_access_fields_rejected():
+    data = example()
+    data["owner_session"]["owner_email"] = "not-a-real-address"
+    assert "invalid_owner_field_schema" in reasons(data)
+    data = example()
+    data["access_tests"]["response_body"] = "PRIVATE_REDACTED_UNIT_TEST"
+    assert "invalid_access_field_schema" in reasons(data)
+
+
+def test_extra_interaction_or_receipt_page_fields_rejected():
+    data = example()
+    data["interaction"]["auth_cookie"] = "PRIVATE_REDACTED_UNIT_TEST"
+    assert "invalid_interaction_field_schema" in reasons(data)
+    data = example()
+    data["pages"][0]["bank_reference"] = "PRIVATE_REDACTED_UNIT_TEST"
+    assert "invalid_page_field_schema" in reasons(data)
+
+
+def test_missing_required_evidence_field_must_fail_closed():
+    data = example()
+    del data["sanitized_output_attested"]
+    assert "unrecognized_or_missing_evidence_fields" in reasons(data)
+
+
+def test_cli_does_not_echo_sensitive_extra_fields(tmp_path, capsys):
+    path = tmp_path / "reject-unknown.json"
+    data = example()
+    data["bank_source_message"] = "PRIVATE_REDACTED_UNIT_TEST"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert main(["--evidence", str(path), "--expected-sha", SHA]) == 1
+    result = capsys.readouterr().out
+    assert "unrecognized_or_missing_evidence_fields" in result
+    assert "PRIVATE_REDACTED_UNIT_TEST" not in result
+    assert "deployment_authorized" in result
