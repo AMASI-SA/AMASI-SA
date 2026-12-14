@@ -11,6 +11,7 @@ import asyncio
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
 
 import pytest
 
@@ -21,6 +22,15 @@ from accounting_source_files import preserve_original
 from operational_monitor_one_native_input_vat_journal import (
     FLAG, read_one_native_input_vat_journal,
 )
+
+LOCAL_URI = "mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance"
+
+@pytest.fixture(autouse=True)
+def require_exact_disposable_loopback_mongo():
+    assert os.environ.get("MZ2_TEST_MONGO_URI") == LOCAL_URI, (
+        "Only the named disposable loopback acceptance Mongo is permitted"
+    )
+
 
 PROTECTED = (
     "mezan_supplier_invoices_v2",
