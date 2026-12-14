@@ -85,7 +85,7 @@
   "manual_financial_writes": false,
   "lease_created": true,
   "next": "Continue task-specific OPERATIONAL-EMKAN-SOURCE-FEES-20261214 STATUS; completed original-reader and supplier recovery must not be replayed. Evidence-only parent branch must never be deployed.",
-  "updated_utc": "2026-12-14T00:50:50.044170+00:00",
+  "updated_utc": "2026-12-14T01:03:58.153234+00:00",
   "changed_files": [
     "backend/operational_receiving_review_evidence.py",
     "backend/operational_receiving_correction.py",
@@ -940,7 +940,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "ACTUAL_ORIGINALS_ALL_MATCHED_DELIBERATE_DUPLICATE_RESPONSE_UNCERTAIN_NATIVE_ATTEMPT_PRESERVED",
+    "state": "COMPLETE_RELEASE_AND_NATIVE_ACTUAL_FEE_ACCEPTANCE_VERIFIED_EXTERNAL_SOURCE_HOLDS_RETAINED",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -1038,7 +1038,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Do NOT repeat publication or re-upload confirmed originals. Read owner-local progress for exact accepted hashes/rows and uncertain duplicate. Tab7 retains SAME native idempotency attempt; do not reload/replace it or create another nonce. Fresh manifest after the uncertain response confirms the verified running A/R, expected audit/unchanged movement/opening counts, and no extra history document. Read fresh native ledger tab10 for actual fees/principal/balance, then only the explicit preserved same-attempt replay is appropriate if needed. Verify replay response and unchanged committed state, all actual standalone fee rows/primary totals and manual/opening preservation before final completion. No bank approval/refund/FX or real money action.",
+    "next": "Scoped correction and actual acceptance are complete. Do NOT replay successful original uploads, same-intent replay, prior supplier/original-reader recovery, Mongo tests, prepare/publish/fullverify. The frozen source/task branch remains recoverable and unchanged. Keep original source evidence, original full3 report/exit receipt and private acceptance reports. Future investigations may read current native state; unproved bank/refund/identity/overlap cases need actual source evidence, not invented allocations, FX or cash. Never deploy this evidence-only handoff branch.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -1163,24 +1163,50 @@
       "saved_source_picker": "Empty before this release; re-read only after full release proof. If still no native reusable original exists, use byte-identical original-filename copies through native owner file chooser/upload, preserving old immutable documents. No fallback direct DB or invented mapping."
     },
     "actual_acceptance": {
-      "state": "All intended original uploads acknowledged by native owner UI; independent original cell totals match every displayed accepted fee. Deliberate duplicate check response uncertain; preserve same native attempt.",
+      "state": "PASSED: all intended original uploads acknowledged, actual standalone fee journal and exact primary source totals verified, full original principal preserved, duplicate/same-intent replay resolved with unchanged committed state",
       "current_verified_release_manifest_revision": 17896,
       "running_A_R_match": true,
-      "no_post_inflight_at_checkpoint": false,
+      "no_post_inflight_at_checkpoint": true,
       "owner_local_progress_file": "mezan-emkan-native-acceptance-progress-20261214.json",
-      "progress_sha256": "3ca47f7f35a4de76738927603b20b07d8b7c53e6db5a40cb96529f7d38aa8735",
+      "progress_sha256": "f50dea22ec67f5aa7c7a7b7fa0027621a1126069b8d9686fa073c6aca24dca61",
       "original_totals_independently_match_confirmed_native_rows": true,
       "unchanged_original_principal_before_verified": true,
       "old_documents_preserved": true,
       "real_money_payment_bank_receipt_approval_refund_or_FX": false,
-      "final_fee_ledger_and_preservation_readback_pending": true,
+      "final_fee_ledger_and_preservation_readback_pending": false,
       "actual_ids_values_counts_private_only": true,
       "all_original_native_rows_exactly_match_primary_source_totals": true,
       "all_original_native_rows_already_have_saved_principal": true,
       "duplicate_history_document_observed": false,
-      "duplicate_native_response_uncertain": true,
-      "same_native_attempt_preserved": true,
-      "current_manifest_running_A_R_match": true
+      "duplicate_native_response_uncertain": false,
+      "same_native_attempt_preserved": false,
+      "current_manifest_running_A_R_match": true,
+      "native_duplicate_recovered_same_intent": true,
+      "duplicate_and_replay_committed_revision_unchanged": true,
+      "native_duplicate_message": "Already saved; review shown without repeating operations",
+      "native_standalone_fee_entries_verified": true,
+      "all_original_totals_exact": true,
+      "original_native_principal_labels_dates_references_and_status_preserved": true,
+      "opening_and_existing_settlements_preserved": true,
+      "all_prior_projected_movements_and_openings_exact": true,
+      "projection_omissions_retained": true,
+      "stored_fact_obligation_reconciliation_bytes_source_cutoff_and_period_preserved": true,
+      "global_financial_source_completeness": false,
+      "final_owner_local_acceptance_file": "mezan-emkan-final-native-financial-acceptance-20261214.json",
+      "final_owner_local_acceptance_sha256": "030945340fa432c6f293c663c77b61b9b01bcd9a8349c5e98585bea153828e8b",
+      "final_owner_local_preservation_sha256": "9f1e356dc4d6323217e681e240519c473df2a98880630df174bd1cd59e7b9ce9",
+      "latest_verified_core_revision": 17902,
+      "unproved_external_bank_refund_and_source_cases_retained": true
+    },
+    "completion": {
+      "scope": "Reviewed source repair, complete release proof and actual native original-based fee-only acceptance/readback are finished. Existing original-reader and supplier recovery remain finished; no replay.",
+      "confirmed_source_recovery_complete": true,
+      "universal_financial_completeness_claimed": false,
+      "bank_receipt_or_refund_or_payment_evidence_invented": false,
+      "remaining_external_evidence": "Unproved imported bank arrivals, refund execution, source order identity and overlapping settlement/payment cases retain their native holds. Native current data and actual source proof remain authoritative.",
+      "private_audit_files": "Owner Downloads mezan-operational-current-native-read, mezan-operational-payroll-native, mezan-operational-carriers-native and prior supplier reconciliation acceptance; private content/counts/values not published.",
+      "release_frozen_A_B_M_R_unchanged": true,
+      "evidence_only_parent_must_never_deploy": true
     }
   }
 }
