@@ -173,6 +173,10 @@ def test_cash_expense_balanced_source_linked_group_is_partial_not_sealed(monkeyp
     }
     assert db.source.queries[0][2] == probe.SOURCE_FIELDS
     assert db.ledger.queries[0][2] == probe.LEG_FIELDS
+    assert "metadata" not in probe.LEG_FIELDS
+    assert "metadata.doc_number" not in probe.LEG_FIELDS
+    assert "metadata.supplier_id" not in probe.LEG_FIELDS
+    assert "metadata.custody_employee_name" not in probe.LEG_FIELDS
 
 
 def test_partial_cash_and_supplier_payable_matches(monkeypatch):
