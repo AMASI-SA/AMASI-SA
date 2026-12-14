@@ -95,12 +95,12 @@ def test_bounded_sample_fails_closed_instead_of_truncating():
         project_receipt_sample(owner_id=OWNER, readings=cases)
 
 
-@pytest.mark.asyncio
-async def test_batch_flags_disabled_never_open_any_source(monkeypatch):
+def test_batch_flags_disabled_never_open_any_source(monkeypatch):
+    import asyncio
     monkeypatch.delenv("MEZAN_MONITOR_PROVIDER_RECEIPT_BATCH_ENABLED", raising=False)
     monkeypatch.delenv("MEZAN_MONITOR_PROVIDER_RECEIPT_READ_ENABLED", raising=False)
-    result = await inspect_provider_receipt_sample(
-        None, owner_id="owner", bound_owner_id="owner", authorize_owner=None)
+    result = asyncio.run(inspect_provider_receipt_sample(
+        None, owner_id="owner", bound_owner_id="owner", authorize_owner=None))
     assert result["coverage"] == "unavailable" and result["count"] is None
     assert result["source_reads_performed"] is False
     assert result["eligible_for_independent_category_publication"] is False
