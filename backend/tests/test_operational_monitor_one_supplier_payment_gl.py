@@ -39,9 +39,11 @@ def journal():
             "idempotency_key": OP, "txn_type": "supplier_payment",
             "source": "supplier_payment", "status": "posted",
             "currency": "SAR", "reversal_of_txn_group_id": None,
+            "effective_at": "2026-12-13T21:00:00.000000Z",
             "metadata": {
                 "payment_operation_id": OP, "supplier_entity_id": SUPPLIER,
                 "notes": "PRIVATE_FINANCE_NOTES",
+                "accounting_at": "2026-12-13T21:00:00+00:00",
             },
         },
         "entries": [{
@@ -280,3 +282,49 @@ def test_source_id_must_be_opaque_not_original_op(monkeypatch):
     result,_=asyncio.run(invoke(DB()))
     assert result["source_id"].startswith("supplier-payment-proof:")
     assert OP not in result["source_id"]
+
+
+@pytest.mark.parametrize("invalid_date", [
+    "2026-12-13", "2026-12-15", "2026-02-30",
+    "2026/12/14", "2026-12-14T00:00:00Z", "",
+])
+def test_mismatched_or_invalid_original_business_date_fails_closed(
+    monkeypatch, invalid_date,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    native(monkeypatch)
+    source = operation(request={
+        "amount": "123.45", "paid_from_account_id": BANK,
+        "payment_date": invalid_date,
+    })
+    out, _ = asyncio.run(invoke(DB(row=source)))
+    assert out["status"] == "needs_review"
+    assert out["one_sealed_journal_verified"] is False
+    assert out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("change", [
+    lambda item: item["group"].update(effective_at="2026-12-14T00:00:00.000000Z"),
+    lambda item: item["group"]["metadata"].update(accounting_at="2026-12-14T00:00:00Z"),
+    lambda item: item["group"]["metadata"].update(accounting_at="2026-12-13T21:00:00"),
+])
+def test_sealed_group_date_or_original_metadata_cannot_disagree(
+    monkeypatch, change,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    j = journal()
+    change(j)
+    native(monkeypatch, group=j)
+    out, _ = asyncio.run(invoke(DB()))
+    assert out["status"] == "needs_review"
+    assert out["one_sealed_journal_verified"] is False
+
+
+def test_original_riyadh_midnight_maps_to_utc_previous_day_without_host_timezone():
+    assert probe._expected_utc_payment_instant("2026-12-14") == (
+        "2026-12-13T21:00:00.000000Z"
+    )
+    assert probe._utc_text("2026-12-13T21:00:00+00:00") == (
+        "2026-12-13T21:00:00.000000Z"
+    )
+    assert probe._utc_text("2026-12-13T21:00:00") is None
