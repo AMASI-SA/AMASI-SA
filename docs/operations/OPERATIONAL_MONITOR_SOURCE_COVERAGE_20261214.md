@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **18 declared partial saved-source adapters** in the optional worker.
-- **7 still without that worker adapter**:
-  `providers`, `commissions`, `payroll`,
+- **19 declared partial saved-source adapters** in the optional worker.
+- **6 still without that worker adapter**:
+  `providers`, `commissions`,
   `custody`, `taxes`, `fx`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
@@ -327,3 +327,44 @@ fingerprints are not yet completed, nor is a separate owner approval.
 Never bypass a newer-accounting-base CI failure or overwrite the
 financial writer to force monitoring deployment. No production financial
 posting, source scan, runtime flag change, or worker activation was made.
+
+
+## Payroll liability review — 19th optional partial monitor adapter
+
+New `backend/operational_monitor_saved_payroll.py` is a read-only
+owner-scoped 350-row metadata projection of the **existing**
+`liabilities` collection, limited to `kind=salary` and documented
+`status=unpaid|partial|paid`. The native salary-obligation generator uses
+Employee OS V2 contracts, but this monitor **does not recalculate salary
+accrual**, generate obligations, or create payment entries.
+
+- A **past-due** liability whose saved expected amount exceeds the paid
+  amount → `awaiting_execution`, a payroll payment work queue, **NOT**
+  evidence that a general-ledger journal is missing.
+- Paid amount above expected, or advance deduction above recorded paid
+  amount → `needs_review` to investigate source consistency.
+- Saved status inconsistent with the native status computation from
+  `expected_amount` and `paid_amount` → `needs_review`.
+- Not yet due or fully settled according to saved markers → no alert;
+  this does **not** verify corresponding bank payments or journal postings.
+
+Amounts are checked as finite nonnegative exact cents and due dates as
+canonical ISO dates. Owner and liability identities are validated,
+duplicates and over-limit scans fail closed. The output contains only an
+opaque source hash, due date, fixed review reason and status — **no**
+employee identity/name, salary amount, bank account, attached receipt,
+description, cash movement or GL source row.
+
+Payroll remains **partial** with certified missing count `null` even
+when the observed saved subset is empty. The legacy salary liability
+source is **not** the complete modern employee payroll/finance ledger;
+a future independent approved-payment-to-committed-journal check is
+necessary before classifying any truly unposted payroll movement.
+No new automatic payroll or financial writer condition is introduced.
+
+This candidate is a stacked DRAFT child of clean new-accounting-base
+PR #2417. Inventory of **declared adapters in code only**:
+**25 UI categories / 19 optional partial adapters / 6 without adapters**:
+`providers`, `commissions`, `custody`, `taxes`, `fx`, `other`.
+No production worker, live source scan, journal posting, merge, or
+original owner isolated-stage acceptance is included.
