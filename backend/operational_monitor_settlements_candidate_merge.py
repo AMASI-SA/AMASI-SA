@@ -171,3 +171,34 @@ def merge_receipt_sample_candidate(
         "eligible_for_independent_category_publication": False,
         "source_full_inventory_verified": False,
     }
+
+
+def compose_verified_saved_settlement_preview(saved, receipt_readings, *, owner_id):
+    """Combine only an independently verified *whole* saved generation.
+
+    The returned rows are a read-only, partial-coverage preview. This is NOT
+    publication authorization, even if its source generation said complete.
+    """
+    if (not isinstance(saved, dict)
+            or saved.get("enabled") is not True
+            or saved.get("status") != "verified_saved_generation"
+            or saved.get("category") != "settlements"
+            or saved.get("coverage") != "partial"
+            or saved.get("count") is not None
+            or saved.get("monitor_projection_reads_performed") is not True
+            or saved.get("source_reads_performed") is not False
+            or saved.get("financial_posting_performed") is not False
+            or saved.get("eligible_for_independent_category_publication") is not False
+            or not isinstance(saved.get("rows"), (list, tuple))
+            or type(saved.get("recorded_prior_rows")) is not int
+            or saved["recorded_prior_rows"] != len(saved["rows"])
+            or type(saved.get("observed_count")) is not int
+            or saved["observed_count"] != len(saved["rows"])):
+        raise ValueError("saved settlement generation is not verified for a preview")
+    generation = saved.get("generation")
+    return merge_receipt_sample_candidate(
+        saved["rows"], receipt_readings,
+        owner_id=owner_id, expected_generation=generation,
+        read_generation=generation,
+        expected_row_count=saved["recorded_prior_rows"],
+    )
