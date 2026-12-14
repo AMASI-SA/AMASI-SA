@@ -71,6 +71,10 @@ def attach_monitoring_routes(router, db, current_user, scope):
             _unavailable_page, inspect_provider_receipt_page,
         )
 
+        if offset > 0 and manifest_digest is None:
+            fail("operational_monitor_receipt_continuation_invalid",
+                 "يلزم مرجع الفحص السابق للانتقال إلى صفحة سندات أخرى", 422)
+
         async def read(owner):
             # One extra HTTP boundary: no native source read can happen when
             # this independently reviewed switch has not been activated.
