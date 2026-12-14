@@ -1,0 +1,38 @@
+{
+  "task_id": "COURIER-RECEIPT-OPTIONAL-BANK-MATCH-20261215",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/receipt-optional-bank-match-20261215",
+  "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
+  "status": "wip_focused_regression_reproduced_before_implementation",
+  "user_requirement": "An authorized employee may approve a courier bank-transfer receipt without matching an imported bank movement. Statement matching is optional. Support the existing Android app without a new APK.",
+  "acceptance": [
+    "A valid receipt and receiving-bank identity can be approved without any statement file or bank movement.",
+    "The existing Android approval-options shape includes an explicitly labeled receipt-only confirmation choice; it is not represented or stored as an imported statement movement.",
+    "An optional real movement still requires original-bytes, tenant, bank, amount, currency, period and exactly-once evidence checks; an invalid supplied reference never falls back to receipt-only approval.",
+    "A receipt-only approval records the accountant-confirmed bank book entry and releases the courier responsibility exactly once; the record explicitly remains unmatched to a bank statement.",
+    "Actor permissions, source phase, review revision, receipt integrity, order/delivery identity, idempotent replay, rollback, prior fees, openings and historical financial data remain protected.",
+    "Both current web approval surfaces allow receipt-only approval and continue to support optional real bank matching. No permission expansion or Android build is introduced."
+  ],
+  "root_cause": "The operational writer always calls _bank_proof and dereferences an actual imported movement. Web approval controls require a movement selection. The existing native employee screen also rejects an empty bank_movements list before it opens the approval dialog.",
+  "planned_seams": [
+    "backend/operational_driver_payment_review.py and a small receipt-confirmation helper",
+    "backend/store_delivery_payment_review_routes.py for a context-bound legacy Android choice",
+    "backend/operational_balance_reviews.py and both existing web review components",
+    "Focused public API, realistic Mongo transaction, storage-format, UI and legacy-client contract regressions"
+  ],
+  "verification": [
+    "Initial test launch lacked the isolated pytest dependencies and did not exercise product behavior; no product conclusion drawn.",
+    "With the existing isolated test dependencies, the new receipt-only options regression fails on the unchanged Production baseline because optional bank-match support is absent: expected bank_match_required false, actual missing. One failed, one deselected; exit1. Existing native code independently rejects an empty matching list before opening approval."
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "mobile_changed": false,
+  "pr": null,
+  "release_lease_or_publish": "none for this follow-up; prior PR2440 completed and its lease is inactive",
+  "unrelated_work_preserved": [
+    "Original dirty Qoyod checkout and unsaved cloud editors",
+    "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
+    "Separate cancellation PR2438 and existing financial-acceptance holds"
+  ],
+  "next_safe_action": "Demonstrate the new receipt-only regression fails on the unchanged Production baseline, then implement the smallest coherent path and verify it. Commit/push each material milestone and update Issue1006. Any authorized server publication requires a new frozen v5 A/B pair and every original release gate; do not reuse PR2440 identity or approve a live receipt as a test."
+}
