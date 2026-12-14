@@ -26,7 +26,7 @@ def test_chatgpt_schema_supports_file_params_without_changing_existing_tools(mon
     monkeypatch.setenv("MEZAN_MCP_PRODUCTS_WRITE_ENABLED", "true")
     descriptors = products.descriptors(_tool)
     by_name = {x["name"]: x for x in descriptors}
-    assert len(descriptors) == 12
+    assert len(descriptors) == 13
     x = by_name["mezan_product_upload_file_image"]
     Draft202012Validator.check_schema(x["inputSchema"])
     assert x["_meta"]["openai/fileParams"] == ["file"]
