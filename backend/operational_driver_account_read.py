@@ -142,7 +142,9 @@ async def read_accounts(db, owner):
                 state = await hydrate_view(db, owner, raw, projection=PROJECTION)
                 if SNAPSHOT in state:
                     state = await prepare_in_thread(lambda: unpack_financial_snapshot(state, selected={"obligations", "delivery_register"}))
-                if state.get("status") != "active":
+                if state.get("status") not in {"active", "frozen"}:
+                    if state.get("started_at"):
+                        raise ArchiveError("driver account status unavailable")
                     return {"active": False}
                 if (type(state.get("revision")) is not int or state["revision"] < 1
                         or not state.get("engine", {}).get("as_of") or not state.get("started_at")

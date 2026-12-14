@@ -2297,6 +2297,25 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             )
         now = _now()
         final_status = "posted" if payload.decision == "approved" else "rejected"
+        if payload.decision == "approved":
+            from store_delivery_settlement_routes import _operational_context
+            context = await _operational_context(db, merchant_id)
+            if context is not None:
+                from operational_balance_service import active_gate
+                from operational_driver_settlement_bridge import capture_accounts, cash_source, pending
+                from store_delivery_domain import money
+                await active_gate(db, merchant_id, context)
+                original = await db[DRIVER_SETTLEMENTS].find_one({"user_id": merchant_id,
+                    "id": normalize_text(settlement_id), "driver_id": driver["id"], "status": "pending_driver_confirmation"})
+                if original is not None:
+                    valid = pending(original, merchant_id, context["started_at"], now)
+                    if money(original.get("amount")) > 0:
+                        source = cash_source(original)
+                        allowed = await capture_accounts(db, merchant_id, [original], context)
+                        valid = valid and source is not None and (source["kind"], source["id"]) in allowed
+                    if not valid:
+                        raise HTTPException(409, detail={"code": "operational_driver_settlement_source_review_required",
+                            "message": "تحتاج التسوية مطابقة البنك أو الصندوق التشغيلي قبل اعتمادها"})
         patch: dict[str, Any] = {
             "status": final_status,
             "driver_decision": payload.decision,

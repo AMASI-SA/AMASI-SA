@@ -21,7 +21,8 @@ FIELDS = {
     "store_delivery_driver_settlements": ("id", "user_id", "driver_id", "settlement_type", "status", "currency",
         "posting_scope", "financial_source", "financial_handoff_status", "accounting_status", "posted_at",
         "created_at", "driver_decision", "driver_decision_by", "driver_decision_at", "amount",
-        "delivery_fee_settled_amount", "cod_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id"),
+        "delivery_fee_settled_amount", "cod_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id",
+        "account_id", "created_by", "operational_account_snapshot"),
 }
 REASONS = {
     "driver_fee_history_review_required": "هذه الأجرة مرتبطة بمطابقة محفوظة للافتتاح والسداد؛ تُطبق وفق الاعتماد المسجل.",

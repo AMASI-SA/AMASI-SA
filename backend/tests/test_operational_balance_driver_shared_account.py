@@ -70,6 +70,18 @@ async def test_staff_summary_matches_canonical_opening_payment_and_pending_settl
 
 
 @pytest.mark.asyncio
+async def test_frozen_canonical_book_keeps_the_same_balance_instead_of_native_fallback():
+    db = AsyncMongoMockClient().driver_frozen_account
+    state = account_state()
+    state["status"] = "frozen"
+    await seed(db, state)
+    actual = await _totals(db, "owner", "driver")
+    assert actual["net_due_to_driver"] == 30
+    assert actual["delivery_earnings_paid"] == 15
+    assert actual["balance_source"] == "operational_balances_canonical"
+
+
+@pytest.mark.asyncio
 async def test_staff_and_driver_http_summaries_use_identical_canonical_money():
     from store_delivery_driver_app_routes import make_store_delivery_driver_app_router
     from store_delivery_settlement_routes import make_store_delivery_settlement_router
