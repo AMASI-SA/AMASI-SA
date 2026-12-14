@@ -89,6 +89,7 @@ jobs:
           backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py
           backend/tests/test_mz2_monitor_one_legacy_expense_gl_mongo.py
           backend/tests/test_mz2_monitor_one_supplier_payment_mongo.py
+          backend/tests/test_mz2_monitor_one_driver_receipt_effect_mongo.py
           --asyncio-mode=auto --tb=short -ra
       - name: Compare isolated paid orders, accountant receipts and settlement journals
         env:
