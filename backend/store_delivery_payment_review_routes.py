@@ -167,11 +167,22 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
             async def allowed_bank(database, bank_id):
                 return await bank_movement_access(database, actor, owner=user_id, assignment_id=assignment_id,
                                                   bank_id=bank_id)
-            _, _, policy, _ = await allowed(db)
+            _, _, policy, review = await allowed(db)
+            bank_id = review.get('bank_account_id')
+            can_match_bank = (policy.can_review_bank_receipts(bank_id) or
+                policy.resource('bank', bank_id)['use'] and policy.resource('bank', bank_id)['movements'] == 'all')
             result = await options(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,
-                                   authorize_review=allowed, authorize_bank_movements=allowed_bank)
+                                   authorize_review=allowed, authorize_bank_movements=allowed_bank if can_match_bank else None)
             result["pos_receivables"] = [r for r in result["pos_receivables"]
                                          if policy.resource("pos_receivable", r["id"])["use"]]
+            result['banks'] = [row for row in result.get('banks', [])
+                if policy.can_review_bank_receipts(row['id']) or policy.resource('bank', row['id'])['use']]
+            result['can_select_bank_movement'] = bool(can_match_bank)
+            if result.get('receipt_confirmation_option') and result['banks']:
+                # Compatibility DTO for the existing Android choice picker;
+                # the explicit option_type/source distinguish it from every
+                # real statement row. Modern workspace rows stay bank-only.
+                result['bank_movements'].append(result['receipt_confirmation_option'])
             return result
         review = await db[DRIVER_PAYMENT_REVIEWS].find_one(
             {
@@ -339,13 +350,33 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         prior_operational_decision = (prior.get("financial_source") == "operational"
             and prior.get("status") in {"approved", "rejected"}
             and prior.get("operational_review_revision") == prior.get("revision", 1))
+        # Older Android echoes only its selected choice ID. The receipt-only
+        # choice binds the exact actor/review/bank/revision/operational period,
+        # so it can pin the missing context without accepting an unscoped or
+        # stale ordinary bank-movement request. The transactional writer checks
+        # that choice and the complete receipt/delivery proof again.
+        from operational_driver_receipt_confirmation import PREFIX, choice_id
+        if (payload.decision == 'approved' and prior.get('payment_method') == 'bank_transfer'
+                and (source == 'operational' or prior_operational_decision)
+                and isinstance(payload.settlement_reference, str) and payload.settlement_reference.startswith(PREFIX)
+                and payload.expected_financial_source is None and payload.expected_review_revision is None
+                and payload.expected_session_scope is None):
+            from operational_balance_store import read, digest
+            state = await read(db, user_id)
+            if payload.settlement_reference != choice_id(user_id, actor['id'], prior, state['started_at']):
+                raise HTTPException(409, detail={'code': 'operational_driver_receipt_confirmation_context_changed'})
+            payload = payload.model_copy(update={'expected_financial_source': 'operational',
+                'expected_review_revision': prior.get('revision', 1),
+                'expected_session_scope': digest([user_id, actor['id']])})
         if payload.expected_financial_source == "operational" or prior_operational_decision:
             from operational_balance_reviews import review_access
             async def allowed(database):
                 destination = payload.destination_financial_id if payload.decision == "approved" else None
                 _, _, policy, saved = await review_access(database, actor, expected_owner=user_id,
                                                          assignment_id=assignment_id, destination=destination)
-                if payload.decision == 'approved' and saved.get('payment_method') == 'bank_transfer':
+                from operational_driver_receipt_confirmation import is_receipt_confirmation
+                if (payload.decision == 'approved' and saved.get('payment_method') == 'bank_transfer'
+                        and not is_receipt_confirmation(payload.settlement_reference)):
                     from operational_balance_reviews import require_bank_movements
                     require_bank_movements(policy, saved.get('bank_account_id'))
             return await review_payment(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,

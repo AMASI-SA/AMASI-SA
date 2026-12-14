@@ -3,8 +3,8 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "wip_focused_regression_reproduced_before_implementation",
-  "user_requirement": "An authorized employee may approve a courier bank-transfer receipt without matching an imported bank movement. Statement matching is optional. Support the existing Android app without a new APK.",
+  "status": "wip_initial_optional_bank_path_passed_scope_expanded_to_permission_only_manual_approval",
+  "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "A valid receipt and receiving-bank identity can be approved without any statement file or bank movement.",
     "The existing Android approval-options shape includes an explicitly labeled receipt-only confirmation choice; it is not represented or stored as an imported statement movement.",
@@ -22,7 +22,9 @@
   ],
   "verification": [
     "Initial test launch lacked the isolated pytest dependencies and did not exercise product behavior; no product conclusion drawn.",
-    "With the existing isolated test dependencies, the new receipt-only options regression fails on the unchanged Production baseline because optional bank-match support is absent: expected bank_match_required false, actual missing. One failed, one deselected; exit1. Existing native code independently rejects an empty matching list before opening approval."
+    "With the existing isolated test dependencies, the new receipt-only options regression fails on the unchanged Production baseline because optional bank-match support is absent: expected bank_match_required false, actual missing. One failed, one deselected; exit1. Existing native code independently rejects an empty matching list before opening approval.",
+    "Initial focused options plus real Mongo receipt-only approval/replay:2passed,4.21s,exit0 on an owned loopback Mongo8 fixture. No production data or financial write.",
+    "Attempted broader run did not collect because backend/tests was absent from PYTHONPATH. Correct the isolated test path; no broad passing claim."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -34,5 +36,11 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Demonstrate the new receipt-only regression fails on the unchanged Production baseline, then implement the smallest coherent path and verify it. Commit/push each material milestone and update Issue1006. Any authorized server publication requires a new frozen v5 A/B pair and every original release gate; do not reuse PR2440 identity or approve a live receipt as a test."
+  "next_safe_action": "Implement the latest permission-only manual approval policy for both methods and all user-facing routes. This checkpoint contains only the earlier optional-bank slice and is WIP, not ready to publish. Expand focused HTTP, permissions, legacy-client, storage/concurrency/rollback and UI verification, then freeze a fresh governed release only after evidence is green.",
+  "latest_scope": [
+    "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
+    "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
+    "Preserve exactly-once accounting and truthful saved amounts. Do not fabricate statement movements, bank evidence, money, ownership or approval history.",
+    "Keep current Android compatible without publishing a new APK. No real receipt decision will be used as a test."
+  ]
 }

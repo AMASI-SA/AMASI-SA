@@ -155,9 +155,9 @@ def install_workspace_review_routes(router, db, current_user, scope):
             result['banks'] = [{'id': item['id'], 'name': item.get('name') or item['id']} for item in banks
                                if item['id'] == result.get('bank_account_id')
                                and (latest.can_review_bank_receipts(item['id'])
-                                    or latest.resource('bank', item['id'])['use']
-                                    and latest.resource('bank', item['id'])['movements'] == 'all')]
-            result['can_select_bank_movement'] = bool(result['banks'])
+                                    or latest.resource('bank', item['id'])['use'])]
+            result['can_select_bank_movement'] = any(latest.can_review_bank_receipts(item['id'])
+                or latest.resource('bank', item['id'])['movements'] == 'all' for item in result['banks'])
             return result
         return await run_visible_report_read(request, read)
 

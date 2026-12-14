@@ -22,9 +22,8 @@ def test_options_offer_explicit_receipt_confirmation_without_statement():
         options = await service.options(db, owner='owner', actor='owner', assignment_id=assignment, clock=NOW)
         assert options['can_approve'] is True
         assert options.get('bank_match_required') is False
-        choices = [row for row in options['bank_movements'] if row.get('option_type') == 'receipt_confirmation']
-        assert len(choices) == 1
-        choice = choices[0]
+        assert options['bank_movements'] == []
+        choice = options['receipt_confirmation_option']
         assert choice['id'].startswith('receipt-confirmation:')
         assert choice['bank_account_id'] == 'bank' and choice['amount'] == '200.00'
         assert 'دون مطابقة' in choice['reference']

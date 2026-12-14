@@ -41,12 +41,14 @@ function Receipt({ id, identity, onBack }) {
   </section>;
 }
 
-function BankMovements({ id, identity, bank, selected, selectedLabel, disabled, onSelect }) {
+function BankMovements({ id, identity, bank, selected, selectedLabel, disabled, optional, onSelect }) {
   const [page, setPage] = useState(1);
   const read = useBalanceRead(config => api.reviewBankMovements(id, { page, page_size: 5 }, config),
     JSON.stringify([identity, id, bank, page, 'bank-candidates']), Boolean(bank));
   return <section className="sbr-bank-candidates" aria-label="حركات البنك المطابقة">
-    <strong>الحركة الواردة في كشف البنك</strong>
+    <strong>الحركة الواردة في كشف البنك{optional ? ' · اختياري' : ''}</strong>
+    {optional && <label className="sbr-bank-candidate"><input type="radio" name={`bank-movement-${id}`}
+      checked={!selected} disabled={disabled} onChange={() => onSelect('', '')}/><span>اعتماد الإيصال دون مطابقة كشف البنك</span></label>}
     {!bank && <p className="sb-small-note">اختر البنك لعرض الحركات الواردة بالمبلغ نفسه.</p>}
     {read.error && <p role="alert">{read.error}</p>}
     {bank && read.loading && <p role="status">جارٍ تحميل حركات البنك…</p>}
@@ -57,7 +59,9 @@ function BankMovements({ id, identity, bank, selected, selectedLabel, disabled, 
         <span><b dir="ltr">{money(row.amount)} ريال</b><small>{row.movement_date}</small>
           {row.reference && <small>المرجع: <bdi>{row.reference}</bdi></small>}{row.description && <small>{row.description}</small>}</span>
       </label>)}
-      {!read.data.items.length && <p className="sb-small-note">لا توجد حركة واردة مطابقة متاحة. استورد كشف البنك ثم حدّث القائمة.</p>}
+      {!read.data.items.length && <p className="sb-small-note">{optional
+        ? 'لا توجد حركة واردة مطابقة متاحة. يمكنك اعتماد الإيصال بعد مراجعته دون ربطه بكشف البنك.'
+        : 'لا توجد حركة واردة مطابقة متاحة. استورد كشف البنك ثم حدّث القائمة.'}</p>}
       <div className="sb-pagination"><button type="button" disabled={disabled || read.data.page <= 1} onClick={() => setPage(read.data.page - 1)}>الأحدث</button><span>{read.data.page} من {read.data.total_pages}</span><button type="button" disabled={disabled || read.data.page >= read.data.total_pages} onClick={() => setPage(read.data.page + 1)}>الأقدم</button></div>
     </>}
     {selected && <p className="sb-small-note">الحركة المختارة: <bdi>{selectedLabel}</bdi></p>}
@@ -85,6 +89,7 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
   const update = (field, value) => setDraft(previous => ({ ...previous, [field]: value }));
   const contextValid = options?.financial_source === 'operational' && options.session_scope && Number.isInteger(options.expected_review_revision);
   const bank = item?.payment_method === 'bank_transfer';
+  const optionalBankMatch = options?.financial_source === 'operational' && options.bank_match_required === false;
   const defaultPos = options?.pos_receivables?.find(row => row.is_default);
   const selectedPos = defaultPos?.id || draft.pos;
   async function bindPos() {
@@ -101,19 +106,19 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
     }
   }
   const validTarget = bank
-    ? options?.banks?.some(row => row.id === draft.bank) && draft.bank === item.bank_account_id && draft.movement.trim()
+    ? options?.banks?.some(row => row.id === draft.bank) && draft.bank === item.bank_account_id && (optionalBankMatch || draft.movement.trim())
     : options?.pos_receivables?.some(row => row.id === selectedPos) && cents(draft.amount) !== null && cents(draft.amount) === cents(item?.amount);
   const approved = Boolean(contextValid && options?.can_approve && item?.has_receipt && draft.matched && validTarget);
   async function decide(choice, retry = false) {
     if (lock.current || !item || !contextValid) return;
     if (!retry && (uncertain || (choice === 'approved' ? !approved : !options.can_reject || !draft.note.trim()))) return;
     const payload = retry ? uncertain : {
-      decision: choice, note: draft.note.trim() || 'تمت مطابقة الإيصال',
+      decision: choice, note: draft.note.trim() || (bank && !draft.movement ? 'تمت مراجعة الإيصال' : 'تمت مطابقة الإيصال'),
       expected_financial_source: options.financial_source,
       expected_review_revision: options.expected_review_revision,
       expected_session_scope: options.session_scope,
       ...(choice === 'approved' ? bank
-        ? { destination_financial_id: draft.bank, settlement_reference: draft.movement.trim() }
+        ? { destination_financial_id: draft.bank, ...(draft.movement.trim() ? { settlement_reference: draft.movement.trim() } : {}) }
         : { destination_financial_id: selectedPos, pos_reviewed_amount: draft.amount.trim(), ...(draft.reference.trim() ? { settlement_reference: draft.reference.trim() } : {}) }
         : {}),
     };
@@ -148,14 +153,14 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
     {item.has_receipt && <button type="button" className="sb-secondary" onClick={onProof}>عرض الإيصال</button>}
     {item.review_note && <p>{item.review_note}</p>}
     {readOnly && currentStatus === 'pending' ? <p>بانتظار المراجعة</p> : currentStatus !== 'pending' ? <p role="status" className="sb-notice">{currentStatus === 'approved' ? 'تم الاعتماد. سيظهر الإيصال ضمن المعتمدة، وتُحدّث حالته عند قراءة الموصل لحسابه.' : 'الإيصال مرفوض. يظهر سبب الرفض للموصل.'}</p> : <>
-      <p className="sb-small-note">{bank ? 'طابق الإيصال بحركة البنك الواردة المستوردة.' : 'الاعتماد يثبت المبلغ في ذمة الشبكة حتى تسويته للبنك.'} لا يضيف مبلغ العميل إلى أجرة الموصل.</p>
+      <p className="sb-small-note">{bank ? optionalBankMatch ? 'يمكن اعتماد الإيصال بعد مراجعته. ربطه بحركة كشف البنك اختياري.' : 'طابق الإيصال بحركة البنك الواردة المستوردة.' : 'الاعتماد يثبت المبلغ في ذمة الشبكة حتى تسويته للبنك.'} لا يضيف مبلغ العميل إلى أجرة الموصل.</p>
       {options?.blocker && <p role="alert" className="sb-notice sb-error">تعذر الاعتماد لعدم اكتمال دليل التحصيل أو التسليم. {options.note || ''}</p>}
       {!contextValid && <p role="alert" className="sb-notice sb-error">مسار الاعتماد غير متاح. حدّث تفاصيل الإيصال.</p>}
       <fieldset disabled={busy || Boolean(uncertain)} className="sbr-fields">
         {bank ? <>
           <label className="sb-field"><span>البنك المستلم</span><select value={draft.bank} onChange={event => setDraft(previous => ({ ...previous, bank: event.target.value, movement: '', movementLabel: '' }))}><option value="">اختر البنك</option>{(options?.banks || []).map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
-          {options && !options.banks?.length && <p className="sb-small-note">يلزم السماح باستخدام البنك ومشاهدة حركاته لمطابقة هذا الإيصال.</p>}
-          <BankMovements key={draft.bank} id={id} identity={identity} bank={draft.bank} selected={draft.movement} selectedLabel={draft.movementLabel} disabled={busy || Boolean(uncertain)} onSelect={(movement, movementLabel) => setDraft(previous => ({ ...previous, movement, movementLabel }))} />
+          {options && !options.banks?.length && <p className="sb-small-note">يلزم السماح باعتماد إيصالات البنك المستلم.</p>}
+          {options?.can_select_bank_movement !== false && <BankMovements key={draft.bank} id={id} identity={identity} bank={draft.bank} selected={draft.movement} selectedLabel={draft.movementLabel} disabled={busy || Boolean(uncertain)} optional={optionalBankMatch} onSelect={(movement, movementLabel) => setDraft(previous => ({ ...previous, movement, movementLabel }))} />}
         </> : <>
           <label className="sb-field"><span>حساب الشبكة</span><select value={selectedPos} disabled={Boolean(defaultPos)} onChange={event => update('pos', event.target.value)}><option value="">اختر الشبكة</option>{(options?.pos_receivables || []).map(row => <option key={row.id} value={row.id}>{row.display_name}</option>)}</select></label>
           {options?.can_configure_pos && <button type="button" className="sb-secondary" disabled={busy || Boolean(options.pos_receivables?.length && !draft.pos)} onClick={bindPos}>{options.pos_receivables?.length ? 'اعتماد الذمة المختارة لتحصيلات الشبكة القادمة' : 'إنشاء وربط ذمة الشبكة دون رصيد افتتاحي'}</button>}

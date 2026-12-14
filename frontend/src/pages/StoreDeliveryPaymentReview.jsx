@@ -113,7 +113,8 @@ export default function StoreDeliveryPaymentReview() {
   useEffect(() => { alive.current = true; return () => { alive.current = false; loadVersion.current += 1; }; }, []);
   const optionsFor = item => reviewOptions[item.assignment_id];
   const posFor = item => optionsFor(item)?.financial_source === "operational" ? optionsFor(item).pos_receivables || [] : posFacts;
-  const banksFor = item => optionsFor(item)?.financial_source === "operational"
+  const optionalBankMatch = item => optionsFor(item)?.financial_source === 'operational' && optionsFor(item).bank_match_required === false;
+  const banksFor = item => optionalBankMatch(item) ? optionsFor(item).banks || [] : optionsFor(item)?.financial_source === "operational"
     ? (statementContexts[item.assignment_id]?.items || []).filter(bank => bank.account_type === "bank" && bank.currency === "SAR" && bank.status === "active")
     : bankSource === "native" ? banks : [];
   const movementsFor = item => (optionsFor(item)?.bank_movements || []).filter(row =>
@@ -154,8 +155,9 @@ export default function StoreDeliveryPaymentReview() {
   const canApprove = item => validContext(item) && !uploads[item.assignment_id]?.attempt && optionsFor(item).can_approve !== false && (
     item.payment_method === "bank_transfer"
       ? banksFor(item).some(bank => bank.id === destination(item).bank) && (optionsFor(item).financial_source === "operational"
-        ? statementContextMatches(statementContexts[item.assignment_id], optionsFor(item)) &&
-          destination(item).bank === optionsFor(item).bank_account_id && movementsFor(item).some(row => row.id === destination(item).movement)
+        ? destination(item).bank === optionsFor(item).bank_account_id && (optionalBankMatch(item)
+          ? !destination(item).movement || movementsFor(item).some(row => row.id === destination(item).movement)
+          : statementContextMatches(statementContexts[item.assignment_id], optionsFor(item)) && movementsFor(item).some(row => row.id === destination(item).movement))
         : destination(item).movement?.trim())
       : item.payment_method === "card_terminal" && Boolean(item.receipt_reference?.trim() && item.receipt_url?.trim()) &&
         posFor(item).some(fact => fact.id === destination(item).pos) && cents(item.amount) !== null &&
@@ -189,7 +191,7 @@ export default function StoreDeliveryPaymentReview() {
 
   useEffect(() => { load(); }, [filter]);
 
-  async function loadOptions(item) {
+  async function loadOptions(item, includeStatement = false) {
     const version = loadVersion.current;
     const id = item.assignment_id;
     const optionVersion = (optionVersions.current[id] || 0) + 1;
@@ -203,7 +205,8 @@ export default function StoreDeliveryPaymentReview() {
       if (data.assignment_id !== item.assignment_id || data.payment_method !== item.payment_method ||
           cents(data.amount) === null || cents(data.amount) !== cents(item.amount)) throw Error("review_context_mismatch");
       let statementContext = null;
-      if (item.payment_method === "bank_transfer" && data.financial_source === "operational") {
+      if (item.payment_method === "bank_transfer" && data.financial_source === "operational" &&
+          (data.bank_match_required !== false || includeStatement || statementContexts[id])) {
         statementContext = (await api.get("/store-delivery/payment-review/bank-statements/context")).data;
         if (!current()) return;
         if (!statementContextMatches(statementContext, data)) {
@@ -317,10 +320,12 @@ export default function StoreDeliveryPaymentReview() {
       payload = {decision, note: note || "", expected_financial_source: context.financial_source,
         expected_review_revision: context.expected_review_revision, expected_session_scope: context.session_scope};
       if (decision === "approved") {
-        if (item.payment_method === "bank_transfer") Object.assign(payload, {
-          destination_financial_id: destination(item).bank, settlement_reference: context.financial_source === "operational"
-            ? destination(item).movement : destination(item).movement.trim(),
-        });
+        if (item.payment_method === "bank_transfer") {
+          payload.destination_financial_id = destination(item).bank;
+          const reference = destination(item).movement?.trim();
+          if (reference) payload.settlement_reference = reference;
+          if (optionalBankMatch(item) && !reference) payload.note = 'تمت مراجعة إيصال التحويل دون مطابقة كشف البنك';
+        }
         else {
           payload.destination_financial_id = destination(item).pos;
           payload.pos_reviewed_amount = destination(item).amount;
@@ -382,12 +387,15 @@ export default function StoreDeliveryPaymentReview() {
               {optionsFor(item)?.financial_source === "operational" ? <>
                 {destination(item).bank && destination(item).bank !== optionsFor(item).bank_account_id &&
                   <p role="alert" className="text-sm font-bold text-rose-700">اختر البنك المرتبط بتحويل الموصل؛ لا يمكن تغيير البنك عند المطابقة.</p>}
+                {optionalBankMatch(item) && <p className="text-sm text-slate-600">يمكن اعتماد الإيصال بعد مراجعته دون مطابقة كشف البنك. ربط حركة واردة اختياري.</p>}
+                {optionalBankMatch(item) && !statementContexts[item.assignment_id] && <button type="button"
+                  disabled={Boolean(busyId) || optionLoading[item.assignment_id]} onClick={() => loadOptions(item, true)}>تحميل خيارات كشف البنك · اختياري</button>}
                 <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <label className="block space-y-2 font-bold">كشف البنك الأصلي (XLSX)<input type="file" accept=".xlsx"
                     key={`${statementContexts[item.assignment_id]?.started_at}-${statementContexts[item.assignment_id]?.session_scope}-${uploads[item.assignment_id]?.inputVersion || 0}`}
                     disabled={Boolean(busyId) || Boolean(uploads[item.assignment_id]?.attempt) || Boolean(uncertain[item.assignment_id]) || !canUpload(item)}
                     className="block w-full text-sm" onChange={e => chooseStatement(item, e.target.files?.[0] || null, e.target)} /></label>
-                  <p className="text-sm text-slate-600">ارفع كشف البنك، ثم اختر الحركة الواردة المطابقة. يبقى التحويل بانتظار المراجعة حتى تضغط «اعتماد مدفوع».</p>
+                  <p className="text-sm text-slate-600">{optionalBankMatch(item) ? 'يمكنك رفع كشف البنك وربط الحركة عند توفرها. رفع الكشف ليس شرطًا لاعتماد الإيصال.' : 'ارفع كشف البنك، ثم اختر الحركة الواردة المطابقة. يبقى التحويل بانتظار المراجعة حتى تضغط «اعتماد مدفوع».'}</p>
                   {statementContexts[item.assignment_id]?.max_file_bytes && <p className="text-xs text-slate-500">الحد الأقصى للملف: {Math.ceil(statementContexts[item.assignment_id].max_file_bytes / 1024)} كيلوبايت.</p>}
                   {statementContexts[item.assignment_id]?.can_upload === false && <p role="status" className="text-sm font-bold text-amber-800">ليست لديك صلاحية رفع كشوف البنك. يمكنك مطابقة التحويل مع حركة محفوظة في القائمة.</p>}
                   {uploads[item.assignment_id]?.file && <p className="break-words text-sm">الملف المختار: <bdi>{uploads[item.assignment_id].file.name}</bdi></p>}
@@ -405,9 +413,9 @@ export default function StoreDeliveryPaymentReview() {
                 <label className="block space-y-1 font-bold">حركة البنك الواردة المطابقة<select
                   disabled={Boolean(busyId) || optionLoading[item.assignment_id] || Boolean(uploads[item.assignment_id]?.attempt) || destination(item).bank !== optionsFor(item).bank_account_id}
                   className="block w-full rounded-xl border bg-white p-3" value={destination(item).movement || ""}
-                  onChange={e => updateDestination(item, "movement", e.target.value)}><option value="">اختر الحركة بعد مراجعة الكشف</option>
+                  onChange={e => updateDestination(item, "movement", e.target.value)}><option value="">{optionalBankMatch(item) ? 'اعتماد الإيصال دون مطابقة كشف البنك' : 'اختر الحركة بعد مراجعة الكشف'}</option>
                   {movementsFor(item).map(row => <option key={row.id} value={row.id}>{row.movement_date} · {money(row.amount)} · {row.reference || row.description || `الصف ${row.row_no}`}</option>)}</select></label>
-                {!movementsFor(item).length && <p role="status" className="text-sm text-slate-600">لا توجد حركات واردة مؤهلة لهذا البنك والمبلغ. ارفع الكشف أو حدّث خيارات الاعتماد بعد إضافته.</p>}
+                {!movementsFor(item).length && <p role="status" className="text-sm text-slate-600">{optionalBankMatch(item) ? 'لا توجد حركة واردة مطابقة متاحة. يمكنك اعتماد الإيصال بعد مراجعته دون ربطه بحركة كشف.' : 'لا توجد حركات واردة مؤهلة لهذا البنك والمبلغ. ارفع الكشف أو حدّث خيارات الاعتماد بعد إضافته.'}</p>}
                 <p className="text-sm text-slate-600">راجع التاريخ والمرجع قبل اختيار الحركة. تطابق المبلغ وحده لا يعتمد التحويل تلقائيًا.</p>
               </> : <>
                 <label>معرف حركة البنك الواردة المستوردة<input value={destination(item).movement || ""} onChange={e => updateDestination(item, "movement", e.target.value)} /></label>

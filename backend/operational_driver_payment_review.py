@@ -272,6 +272,8 @@ async def options(db, *, owner, actor, assignment_id, clock=None, authorize_revi
     blocker = None
     can_reject = False
     bank_movements = []
+    bank = None
+    receipt_confirmation_option = None
     from fastapi import HTTPException
     try:
         review, _, collection, _, event, value = await _evidence(db, owner, assignment_id, state, stamp)
@@ -279,12 +281,18 @@ async def options(db, *, owner, actor, assignment_id, clock=None, authorize_revi
         pending_for_review(state, event, review, collection)
         can_reject = True
         await _receipt(db, owner, review, collection, event, state, stamp)
+        if review['payment_method'] == 'bank_transfer':
+            from operational_driver_receipt_confirmation import receiving_bank
+            bank = await receiving_bank(db, owner, review, collection)
         # Permission to read a receipt does not grant its bank statement. The
         # scoped workspace must supply a separate server-owned movement gate.
         if review['payment_method'] == 'bank_transfer' and (authorize_review is None or authorize_bank_movements is not None):
             from operational_driver_bank_statements import candidates
             bank_movements = (await candidates(db, owner=owner, actor=actor,
                 assignment_id=assignment_id, clock=stamp, authorize_bank_movements=authorize_bank_movements))['items']
+        if bank is not None:
+            from operational_driver_receipt_confirmation import approval_choice
+            receipt_confirmation_option = approval_choice(owner, actor, review, state, value)
     except HTTPException as error:
         if error.status_code != 409 or not isinstance(error.detail, dict):
             raise
@@ -310,7 +318,11 @@ async def options(db, *, owner, actor, assignment_id, clock=None, authorize_revi
             'pos_receivables': [{'id': r['id'], 'display_name': r['name'], 'is_default': r['is_default']} for r in destinations],
             'can_configure_pos': actor == owner and not default and review['payment_method'] == 'card_terminal',
             'bank_movements': bank_movements, 'started_at': state['started_at'],
-            'note': 'الشبكة ذمة للمتجر وليست نقدًا؛ التحويل يتطلب حركة بنك مثبتة بعد يوم القطع.'}
+            'bank_match_required': False,
+            'receipt_confirmation_option': receipt_confirmation_option,
+            'banks': [{'id': bank['id'], 'name': bank['name'], 'account_type': 'bank',
+                       'currency': bank['currency'], 'status': 'active'}] if blocker is None and bank else [],
+            'note': 'مطابقة كشف البنك اختيارية؛ يمكن اعتماد إيصال التحويل بعد مراجعته دون ربطه بحركة كشف. الشبكة ذمة للمتجر وليست نقدًا.'}
 
 
 async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None, authorize_review=None):
@@ -365,6 +377,7 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
                 fail("operational_driver_responsibility_pending", "لم يكتمل تسجيل عهدة التسليم؛ أعد المحاولة بعد اكتمال التسجيل", 409)
         receipt = movement = None
         fact = None
+        decision_note = payload.note
         if payload.decision == 'approved':
             receipt, hashed = await _receipt(scoped, owner, review, collection, event, state, stamp)
             method, target = review['payment_method'], payload.destination_financial_id
@@ -373,7 +386,15 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
             if method == 'bank_transfer':
                 if target != review.get('bank_account_id') or target != collection.get('bank_account_id'):
                     fail('driver_payment_destination_proof_invalid')
-                bank, movement, proof = await _bank_proof(scoped, owner, target, payload.settlement_reference, value, state, stamp)
+                from operational_driver_receipt_confirmation import is_receipt_confirmation, proof as receipt_proof
+                if is_receipt_confirmation(payload.settlement_reference):
+                    bank, movement, proof = await receipt_proof(scoped, owner=owner, actor=actor,
+                        review=review, collection=collection, receipt=receipt, state=state,
+                        reference=payload.settlement_reference)
+                    from operational_driver_receipt_confirmation import decision_note as receipt_note
+                    decision_note = receipt_note(payload.note)
+                else:
+                    bank, movement, proof = await _bank_proof(scoped, owner, target, payload.settlement_reference, value, state, stamp)
                 from operational_driver_bank_store import MOVEMENTS as OPERATIONAL_BANK_MOVEMENTS
                 if (proof['source_namespace'] == OPERATIONAL_BANK_MOVEMENTS or
                         any(field in review or field in collection for field in ('bank_identity_version', 'bank_financial_source'))):
@@ -429,19 +450,25 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
             if proof.get('bank_fact_fingerprint'):
                 fact.update({key: proof[key] for key in ('bank_fact_namespace', 'bank_fact_fingerprint')})
             if method == 'bank_transfer':
+                fact['approval_basis'] = proof.get('approval_basis', 'bank_statement_match')
+                fact['bank_reconciliation_status'] = proof.get('bank_reconciliation_status', 'matched')
+            if method == 'bank_transfer':
                 fact['movement_id'] = 'driver-review:' + key
                 item = {'id': fact['movement_id'], 'request_id': fact['movement_id'],
                     'party_type': 'bank', 'party_id': target, 'bank_kind': 'bank', 'bank_id': target,
                     'bank_name': name, 'name': name, 'currency': 'SAR', 'amount': value, 'direction': 'incoming',
                     'kind': 'collection', 'allocations': [], 'actual_fee_amount': '0.00', 'actor_id': actor,
                     'occurred_at': stamp, 'source': 'operational_driver_review', 'order_id': event['order_id'],
-                    'order_number': event['order_number'], 'reference': payload.settlement_reference,
-                    'receipt_hash': hashed, 'driver_review_event_id': key, 'business_date': movement['movement_date']}
+                    'order_number': event['order_number'], 'reference': payload.settlement_reference if movement else None,
+                    'receipt_hash': hashed, 'driver_review_event_id': key,
+                    'approval_basis': fact['approval_basis'], 'bank_reconciliation_status': fact['bank_reconciliation_status'],
+                    'business_date': movement['movement_date'] if movement else instant(stamp).astimezone(RIYADH).date().isoformat()}
                 state['movements'].append(item)
-                changed = await scoped[proof['source_namespace']].update_one({'_id': movement['_id'], 'user_id': owner, 'status': 'unclassified'},
-                    {'$set': {'status': 'operational_consumed', 'operational_event_id': key, 'operational_consumed_at': stamp}})
-                if changed.matched_count != 1:
-                    fail('shipping_movement_changed')
+                if movement:
+                    changed = await scoped[proof['source_namespace']].update_one({'_id': movement['_id'], 'user_id': owner, 'status': 'unclassified'},
+                        {'$set': {'status': 'operational_consumed', 'operational_event_id': key, 'operational_consumed_at': stamp}})
+                    if changed.matched_count != 1:
+                        fail('shipping_movement_changed')
             else:
                 fact['obligation_id'] = 'pos:driver-review:' + key
                 state.setdefault('engine', {}).setdefault('obligations', {})[fact['obligation_id']] = {
@@ -456,7 +483,7 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         meta = {'financial_source': 'operational', 'operational_event_id': key, 'operational_review_revision': revision,
                 'operational_approval_status': payload.decision, 'reviewed_at': stamp, 'reviewed_by': actor}
         for name, row, extra in [
-            (REVIEWS, review, {'status': payload.decision, 'review_note': payload.note}),
+            (REVIEWS, review, {'status': payload.decision, 'review_note': decision_note}),
             (COLLECTIONS, collection, {'review_status': payload.decision, 'payment_confirmed': confirmed,
                                       'payment_status': 'paid' if confirmed else 'payment_evidence_rejected'}),
             ('store_delivery_assignments', assignment, {'payment_review_status': payload.decision,
@@ -483,7 +510,7 @@ async def review_payment(db, *, owner, actor, assignment_id, payload, clock=None
         decision['seal'] = digest({k: v for k, v in decision.items() if k != '_id'})
         await scoped[EVENTS].insert_one(decision)
         audit(state, actor, 'driver_payment_review_' + payload.decision, None, fact or result,
-              payload.note or 'مطابقة تحصيل المندوب في النظام التشغيلي', 'operational_driver_review', stamp)
+              decision_note or 'مطابقة تحصيل المندوب في النظام التشغيلي', 'operational_driver_review', stamp)
         state['revision'] = original_revision + 1
         if PAGED in original_state:
             encoded, pages = prepare_paged(owner, original_state, before_logical, state, MAX_STATE_BYTES)
