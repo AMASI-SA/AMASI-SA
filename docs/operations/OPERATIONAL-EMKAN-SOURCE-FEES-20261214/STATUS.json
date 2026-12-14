@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "NATIVE_BUILD_COMPLETED_CLOUD_ROLLOUT_PENDING_NO_FINANCIAL_WRITE",
+  "state": "NATIVE_NEWER_GREEN_ORIGINAL_SINGLE_FULL3_VERIFY_RUNNING_NO_FINANCIAL_WRITE",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -172,8 +172,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": true,
-  "next": "Observe the existing cloud rollout only. Require newer explicit native success then exactly one durable original full3 verifier, with original logs/exits and exact identity checks. After both pass and own guard is inactive, refresh owner source context and preserve before/after receipts, manual movements/openings; use saved originals if available, otherwise verified exact original bytes via native owner upload. Native acceptance/readback and duplicate/replay evidence are still outstanding. Do not claim all historical review cases resolved or unproved bank receipts approved.",
-  "updated_utc": "2026-12-14T00:23:04.907972+00:00",
+  "next": "Observe ONLY existing original verifier186956 and durable start/stdout/stderr/exit receipt. No duplicate verify/prepare/prepublish/publish/status while it holds the release-operation lock. On original exit0, independently validate full report/hash/exact A/M/R/three rounds and fresh inactive guard recorded by collector. Only then fresh owner source context, exact originals native acceptance and separate fee/principal/no-bank/duplicate/replay/readback checks. If original exits nonzero, preserve own exact lease and diagnose original stderr; never touch foreign lease or blindly republish. No actual fee acceptance yet.",
+  "updated_utc": "2026-12-14T00:25:48.194814+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
@@ -602,13 +602,35 @@
     "prepublish_original_sha256": "31d77c390f4b8847a31063c090aa29a9dfcd9fd9d07fa9c176cd5da45ee8a410",
     "prepublish_original_path": ".git/emkan-fees-2404/prepublish.json",
     "single_final_native_publish_click": true,
-    "native_status": "Publishing website to cloud after build / Database ready; Deployment Started Dec14,03:11AM, newer explicit success still pending",
+    "native_status": "Newer green Deployment finished Dec14,03:23AM and green Deployment successful toast visually observed in correct project/domain. Prior green was02:29AM. Publish list number alone was not used.",
     "prior_publish": "100th / Deployment finished Dec14,02:29AM",
-    "newer_explicit_success_observed": false,
-    "full_original_verifier_started": false,
-    "actual_cloud_outer_argv_or_snapshot_order_not_inferred": true
+    "newer_explicit_success_observed": true,
+    "full_original_verifier_started": true,
+    "actual_cloud_outer_argv_or_snapshot_order_not_inferred": true,
+    "original_verification": {
+      "state": "RUNNING",
+      "base": ".git/emkan-fees-2404/verify-20261214T002444Z",
+      "collector_pid": 186954,
+      "verifier_pid": 186956,
+      "started_at": "2026-12-14T00:24:44.448982+00:00",
+      "original_unmodified_guard": true,
+      "exact_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "last_observation": {
+        "elapsed_seconds": 28.1,
+        "process_exists": true,
+        "process_state": "S",
+        "exit_receipt_exists": false,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "collector_stderr_bytes": 0
+      },
+      "original_stdout_path": ".git/emkan-fees-2404/verify-20261214T002444Z.json",
+      "original_stderr_path": ".git/emkan-fees-2404/verify-20261214T002444Z.stderr",
+      "exit_receipt_path": ".git/emkan-fees-2404/verify-20261214T002444Z.exit.json",
+      "do_not_duplicate_while_running_or_uncertain": true
+    }
   },
-  "production_runtime_state": "Publishing; exact new identity and complete acceptance not yet verified",
+  "production_runtime_state": "Native publication successful, original exact-source full3 verification running; financial gate remains closed",
   "owner_private_acceptance_preparation": {
     "scope": "Owner-local originals, independently calculated source fee totals and pre-mutation projected records only; no financial write. No private identities, values or counts committed.",
     "original_filename_byte_copy_manifest_sha256": "5d600cc6bed5cf3d4a6a92eacb34a982b1e471c79c814529b9856dedb12309da",
@@ -619,5 +641,11 @@
     "projection_omissions_retained": true,
     "independent_reader_diagnosis": "An incorrect original declared worksheet dimension initially yielded no rows and correctly stopped before saving a report. Bounded actual-cell reading after reset_dimensions verifies source arithmetic; no original bytes, parser expectations, app source or financial data changed.",
     "saved_source_picker": "Empty before this release; re-read only after full release proof. If still no native reusable original exists, use byte-identical original-filename copies through native owner file chooser/upload, preserving old immutable documents. No fallback direct DB or invented mapping."
+  },
+  "M_push_ci": {
+    "readiness": 49182816292,
+    "security": 49182816333,
+    "CodeQL": 49182816337,
+    "all_completed_success": true
   }
 }
