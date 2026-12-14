@@ -25,6 +25,7 @@ RECEIVED = "received"
 MAX_ORDERS = 200
 MAX_RECEIPTS = 1500
 MAX_ITEMS = 100
+MAX_FINDINGS = 1500
 ORDER_FIELDS = {
     "_id": 0, "user_id": 1, "id": 1, "reference": 1,
     "source_type": 1, "retention_mode": 1,
@@ -159,6 +160,8 @@ def prepared_saved_stock_receiving_candidates(orders, receipts, *, owner_id):
             ("stock-preparation-receipt-review-v1\0" + owner_id
              + "\0" + oid + "\0" + line).encode("utf-8")
         ).hexdigest()
+        if len(findings) >= MAX_FINDINGS:
+            raise ValueError("inventory monitor findings over publication bound")
         findings.append({
             "source_id": "stock-receiving:" + identity,
             "reference": reference + " / " + line[-8:],
