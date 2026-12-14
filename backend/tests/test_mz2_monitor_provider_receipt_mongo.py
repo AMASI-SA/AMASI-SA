@@ -371,7 +371,7 @@ def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings
     from operational_monitor_provider_receipt import read_one_provider_receipt
     from operational_monitor_provider_receipt_findings import project_one_provider_receipt
     from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
-    from operational_monitor_settlements_candidate_merge import merge_receipt_sample_candidate
+    from operational_monitor_settlements_candidate_merge import compose_verified_saved_settlement_preview
     from operational_monitor_snapshot_publisher import publish_verified_projection
 
     isolated()
@@ -412,10 +412,9 @@ def test_saved_settlement_generation_read_and_merge_preserves_unrelated_findings
             db, owner_id="owner", bound_owner_id="owner",
             authorize_owner=authorize, receipt_id=receipt["id"])
         assert native["status"] == "posted"
-        candidate = merge_receipt_sample_candidate(
-            saved["rows"], [{"receipt_id": receipt["id"], "readback": native}],
-            owner_id="owner", expected_generation=published["generation"],
-            read_generation=saved["generation"], expected_row_count=saved["recorded_prior_rows"])
+        candidate = compose_verified_saved_settlement_preview(
+            saved, [{"receipt_id": receipt["id"], "readback": native}],
+            owner_id="owner")
         assert before == await inventory(db)
         assert candidate["category"] == "settlements" and candidate["coverage"] == "partial"
         assert candidate["count"] is None and candidate["resolved_count"] == 1
