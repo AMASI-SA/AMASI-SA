@@ -1,0 +1,200 @@
+"""A partial receipt scan must not erase unrelated monitoring findings."""
+from copy import deepcopy
+
+import pytest
+
+from operational_monitor_provider_receipt_findings import project_one_provider_receipt
+from operational_monitor_settlements_candidate_merge import merge_receipt_sample_candidate
+from operational_monitor_snapshot_publisher import normalize
+
+OWNER = "owner"
+GEN = "a" * 64
+
+
+def saved(ident, reason="journal_not_recorded", status="needs_review"):
+    row = project_one_provider_receipt(
+        owner_id=OWNER, receipt_id=ident,
+        readback=dict(enabled=True, status="needs_review", reason_code=reason,
+                      receipt_recorded=True, provider="tamara",
+                      amount="9500.00", currency="SAR"),
+    )["findings"][0]
+    return {"owner_id": OWNER, **row}
+
+
+def other(source="shipping:123", effect="shipping_owed", *, reason="shipping_charge_not_posted"):
+    return dict(owner_id=OWNER, source_id=source, reference="order-123",
+                source_type="shipping", expected_effect=effect, status="not_posted",
+                reason_code=reason, reason_label="قيد ناقص",
+                amount="50.00", currency="SAR", customer_phone="PRIVATE-123")
+
+
+def receipt(ident, status="needs_review", **changes):
+    row = dict(enabled=True, status=status, coverage="partial", count=None,
+               financial_posting_performed=False, receipt_recorded=True,
+               provider="tamara", amount="9500.00", currency="SAR",
+               statement_verified=True if status == "posted" else None,
+               journal_verified=True if status == "posted" else None,
+               reason_code="receipt_duplicate")
+    row.update(changes)
+    return {"receipt_id": ident, "readback": row}
+
+
+def merge(previous=None, scans=None, **overrides):
+    rows = [other(), saved("voucher-a"), other("returns:456", "refund_credit")]
+    if previous is not None:
+        rows = previous
+    kwargs = dict(owner_id=OWNER, expected_generation=GEN,
+                  read_generation=GEN, expected_row_count=len(rows))
+    kwargs.update(overrides)
+    return merge_receipt_sample_candidate(rows,
+        [receipt("voucher-a")] if scans is None else scans, **kwargs)
+
+
+def test_checked_receipt_is_replaced_but_other_financial_exceptions_survive():
+    rows = [other(), saved("voucher-a"), other("returns:456", "refund_credit")]
+    baseline = deepcopy(rows)
+    result = merge(rows)
+    assert rows == baseline
+    assert result["category"] == "settlements" and result["coverage"] == "partial"
+    assert result["count"] is None and result["observed_count"] == 3
+    assert result["findings"][0]["source_id"] == "shipping:123"
+    assert result["findings"][2]["source_id"] == "returns:456"
+    assert result["findings"][1]["reason_code"] == "receipt_duplicate"
+    assert result["financial_posting_performed"] is False
+    assert result["source_full_inventory_verified"] is False
+    assert result["eligible_for_independent_category_publication"] is False
+    assert "PRIVATE" not in repr(result)
+    # A later reviewed publisher may use these rows only after verified
+    # independent multi-source proof, never with source_complete=True.
+    proof = dict(owner_id=OWNER, category="settlements",
+                 observed_at="2026-12-14T11:00:00+03:00",
+                 source_complete=False, effects_complete=False, source_available=True,
+                 source_digest="b" * 64, effects_digest="c" * 64)
+    normalized = normalize(proof, result["findings"])
+    assert normalized["header"]["coverage"] == "partial"
+    assert normalized["header"]["count"] == 3
+
+
+def test_different_errors_on_same_unrelated_order_are_both_preserved():
+    rows = [other(), other("shipping:123", "shipping_vat", reason="vat_missing"),
+            saved("voucher-a")]
+    result = merge(rows, [])
+    assert result["observed_count"] == 3
+    assert [f["expected_effect"] for f in result["findings"][:2]] == [
+        "shipping_owed", "shipping_vat",
+    ]
+
+
+def test_new_receipt_exception_is_added_without_erasing_other_sources():
+    rows = [other(), other("returns:456", "refund_credit")]
+    result = merge(rows, [receipt("new-receipt")])
+    assert result["observed_count"] == 3
+    assert result["findings"][:2] == [{k: v for k, v in x.items()
+                                      if k not in ("owner_id", "customer_phone")}
+                                     for x in rows]
+    assert result["findings"][2]["reason_code"] == "receipt_duplicate"
+
+
+def test_cleanly_reposted_exact_receipt_resolves_only_its_own_old_exception():
+    rows = [other(), saved("voucher-a"), saved("voucher-b"),
+            other("returns:456", "refund_credit")]
+    result = merge(rows, [receipt("voucher-a", "posted")])
+    assert result["observed_count"] == 3
+    assert result["resolved_count"] == 1
+    assert result["resolved_evidence"][0]["reference"] == "voucher-a"
+    assert "voucher-a" not in [row["reference"] for row in result["findings"]]
+    assert "voucher-b" in [row["reference"] for row in result["findings"]]
+    assert result["count"] is None and result["coverage"] == "partial"
+
+
+@pytest.mark.parametrize("scan", [
+    receipt("voucher-a", "waiting_statement"),
+    receipt("voucher-a", "recorded_on_account"),
+    receipt("voucher-a", "posted", statement_verified=None),
+    receipt("voucher-a", "posted", journal_verified=None),
+])
+def test_partial_or_unproven_receipt_never_erases_previous_exception(scan):
+    old = saved("voucher-a")
+    result = merge([old], [scan])
+    assert result["observed_count"] == 1 and result["resolved_count"] == 0
+    assert result["findings"][0]["source_id"] == old["source_id"]
+
+
+def test_one_sample_can_resolve_one_receipt_and_create_another_issue():
+    rows = [other(), saved("voucher-a"), saved("voucher-b")]
+    result = merge(rows, [receipt("voucher-a", "posted"),
+                          receipt("voucher-b", "needs_review",
+                                  reason_code="posted_receipt_journal_evidence_absent"),
+                          receipt("voucher-c", "needs_review",
+                                  reason_code="receipt_duplicate")])
+    assert result["observed_count"] == 3
+    assert result["resolved_count"] == 1
+    assert set(x["reference"] for x in result["findings"]) == {
+        "order-123", "voucher-b", "voucher-c",
+    }
+
+
+@pytest.mark.parametrize("change", [
+    {"read_generation": "b" * 64},
+    {"expected_generation": "invalid"},
+    {"expected_row_count": 1},
+    {"owner_id": "another-owner"},
+])
+def test_wrong_owner_stale_generation_or_short_page_is_rejected(change):
+    with pytest.raises(ValueError):
+        merge(**change)
+
+
+def test_unchecked_cross_owner_previous_exception_is_rejected():
+    rows = [other(), saved("voucher-a", status="needs_review")]
+    rows[1]["owner_id"] = "other"
+    with pytest.raises(ValueError, match="owner"):
+        merge(rows)
+
+
+def test_saved_receipt_identity_is_proven_not_only_the_public_reference():
+    row = saved("voucher-a")
+    row["source_id"] = "provider-bank-receipt:" + "b" * 64
+    with pytest.raises(ValueError, match="receipt identity conflict"):
+        merge([row])
+
+
+def test_same_receipt_cannot_hide_multiple_prior_exceptions():
+    old = saved("voucher-a")
+    other_reason = dict(old, reason_code="another_reason")
+    with pytest.raises(ValueError, match="duplicate voucher source"):
+        merge([old, other_reason])
+
+
+def test_exact_duplicate_source_effect_reason_is_rejected():
+    row = other()
+    with pytest.raises(ValueError, match="duplicated finding"):
+        merge([row, dict(row)])
+
+
+def test_duplicate_receipt_in_new_sample_rejected():
+    with pytest.raises(ValueError, match="identity invalid"):
+        merge(scans=[receipt("voucher-a"), receipt("voucher-a")])
+
+
+@pytest.mark.parametrize("bad", [
+    {"financial_posting_performed": True}, {"coverage": "complete"},
+    {"count": 0}, {"enabled": False},
+])
+def test_untrusted_single_receipt_readback_does_not_clear_previous_finding(bad):
+    with pytest.raises(ValueError):
+        merge(scans=[receipt("voucher-a", "posted", **bad)])
+
+
+def test_large_existing_generation_is_not_silently_overwritten():
+    rows = [other(f"shipping:{i}", f"effect:{i}") for i in range(2001)]
+    with pytest.raises(ValueError, match="generation"):
+        merge(rows, [])
+
+
+def test_new_sample_is_not_a_cas_publisher_and_never_writes_money():
+    result = merge()
+    assert result["read_generation"] == GEN
+    assert result["inspected_receipts"] == 1
+    assert result["source_reads_performed"] is False
+    assert result["eligible_for_independent_category_publication"] is False
