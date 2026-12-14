@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP: paired canonical driver/cash settlement correction passes focused integration; broader verification and private reconciliation remain",
+  "status": "WIP: source 4a95940d0e66551371543c3cc3039e4c8928916a passes 938 affected regressions; private source reconciliation and app proof remain",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -41,7 +41,8 @@
     "all_driver_ledger_regression": "Six distinct synthetic drivers each accrue their own frozen fee and independent payment once; canonical header equals period ledger; no ineligible undelivered fee and no repeat accrual.",
     "shared_account": "32 passed: both account HTTP endpoints, manual payment plus opening reconciliation, native-only compatibility, owner isolation, inline/compressed/paged state, corrupted manifests/markers/pages, unavailable snapshots. Historical audit and unrelated facts are not hydrated. New shared-account regression failed before implementation with wrong net balance.",
     "settlement_bridge": "At source 13ae17f691fbf848af859dbafb73c787918aa11e: 399 passed, 7 pre-existing Pydantic warnings, 109.83s. Then 36 lifecycle/API/race/reversal tests passed, 2 pre-existing warnings, 13.86s. Review nevertheless found the native settlement bank-invariance test specification incorrect: positive cash settlements require an exact authorized canonical bank/cash counterpart. Tests and implementation must be corrected before publication. No production data in tests.",
-    "cash_counterpart": "57 passed, 2 pre-existing Pydantic warnings, 27.04s. Covers actual native request/driver approval or rejection/import/replay, exact bank and cash counterparts including namespaced bank catalog IDs, zero-cash net offsets, source review holds, frozen reads/writes, current operation/resource grants, mobile bank assignment, receipt-only denial and revoked native management. Intended cash-counterpart regression failed 3 cases before correction."
+    "cash_counterpart": "57 passed, 2 pre-existing Pydantic warnings, 27.04s. Covers actual native request/driver approval or rejection/import/replay, exact bank and cash counterparts including namespaced bank catalog IDs, zero-cash net offsets, source review holds, frozen reads/writes, current operation/resource grants, mobile bank assignment, receipt-only denial and revoked native management. Intended cash-counterpart regression failed 3 cases before correction.",
+    "integrated_final_source": "At 4a95940d0e66551371543c3cc3039e4c8928916a: 938 passed, 7 pre-existing Pydantic warnings, 327.02s; 30 affected modules including driver source/account/native lifecycle/responsibility/direct-cash, delivery eligibility, source boundary, access, receipt-only, prepaid/Aramex, operational workspace/financial position, storage and statement contracts. Isolated loopback Mongo replica; no source edits during run. Exit 0."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -53,8 +54,8 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Run affected source, account, shipping, access, receipt-only, workspace, report and storage integration suites at this checkpoint. Complete fresh self-review and private all-courier/app/accountant reconciliation. Preserve unresolved source evidence; do not publish or accept amounts yet.",
-  "updated_at_utc": "2026-12-14T03:15:50.457385+00:00",
+  "next_safe_action": "Complete private direct all-courier native-vs-canonical reconciliation and original-date carrier evidence investigation. Review final API/report behavior and source eligibility gaps; then create a draft PR with exact verification and outstanding production acceptance limits. No publish or financial approval yet.",
+  "updated_at_utc": "2026-12-14T03:22:43.995902+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
     "After correction, compare all driver reports with stored accountant records before acceptance.",
