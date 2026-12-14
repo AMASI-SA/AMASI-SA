@@ -83,6 +83,16 @@ jobs:
               if (path.startswith(".github/workflows/operational-monitor-")
                       and path.endswith((".yml", ".yaml"))):
                   return True
+              # Exact synthetic staging fixture only. No production UI,
+              # deployment or financial writer scripts may enter by this path.
+              if path in {
+                  "scripts/testing/monitor_receipt_stage/index.html",
+                  "scripts/testing/monitor_receipt_stage/main.jsx",
+                  "scripts/testing/monitor_receipt_stage/build.cjs",
+                  "scripts/testing/monitor_receipt_stage/browser.cjs",
+                  "scripts/testing/monitor_receipt_stage/README.md",
+              }:
+                  return True
               if (path.startswith("docs/operations/OPERATIONAL_MONITOR_")
                       and path.endswith(".md")):
                   return True
