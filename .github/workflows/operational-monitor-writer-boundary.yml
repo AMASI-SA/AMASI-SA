@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-23-adapters-current-base-20261214)
+              # BNPL provider local saved settlement review: exact unified
+              # #2425 head only; financial writer protection is unchanged.
+              if [[ "$EXPECTED_BASE" != "eda74ca678c2e9196fd72ef1c2eab16c10f047b6" ]]; then
+                echo "::error::BNPL monitor base changed; review and re-pin"
+                exit 1
+              fi
+              ;;
             review/monitor-unified-22-adapters-current-base-20261214)
               # Saved advertising FX source: exact vetted unified #2423 only.
               # Protected finance paths and newest release-ancestry guard remain.
