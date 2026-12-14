@@ -1,4 +1,4 @@
-"""Driver HTTP -> receipt -> delivery/fee -> original bank statement -> review.
+"""Driver HTTP -> receipt -> delivery/fee -> manual approval -> durable posting.
 
 The store starts with the observed phase shape: operational active, native paused,
 canonical cash only, and explicit legacy/operational bank identities.
@@ -116,7 +116,7 @@ async def assert_frozen_pending_capture(db):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("bank", [BANK, SECOND_BANK])
-async def test_operational_bank_full_http_journey_captures_once_then_requires_actual_statement_review(monkeypatch, bank):
+async def test_operational_bank_full_http_journey_captures_once_then_manually_approves_without_statement(monkeypatch, bank):
     async with live_shape(monkeypatch) as (db, driver, accountant, provider):
         choices = await driver.get("/store-delivery/app/bank-accounts")
         assert choices.status_code == 200, choices.text
@@ -143,27 +143,24 @@ async def test_operational_bank_full_http_journey_captures_once_then_requires_ac
         assert (await db[STATES].find_one({"_id": "merchant"}))["movements"] == []
         options = await accountant.get("/store-delivery/payment-review/assignment/approval-options")
         assert options.status_code == 200 and options.json()["can_approve"], options.text
-        assert options.json()["bank_movements"] == []
-        statement = await accountant.post("/store-delivery/payment-review/bank-statements/upload", data={
-            "assignment_id": "assignment", "bank_account_id": bank, "request_id": "full-http-original-statement",
-            "expected_started_at": START, "expected_session_scope": digest(["merchant", "merchant"])},
-            files={"file": ("original.xlsx", original_statement(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")})
-        assert statement.status_code == 200, statement.text
-        assert await pending_snapshot(db) == snapshot
-        assert (await db[STATES].find_one({"_id": "merchant"}))["movements"] == []
-        options = (await accountant.get("/store-delivery/payment-review/assignment/approval-options")).json()
-        movement = options["bank_movements"][0]
-        assert movement["bank_account_id"] == bank and movement["amount"] == "70.00"
-        decision = {"decision": "approved", "note": "Synthetic original statement matched", "destination_financial_id": bank,
-            "settlement_reference": movement["id"], "expected_financial_source": "operational",
-            "expected_review_revision": options["expected_review_revision"], "expected_session_scope": options["session_scope"]}
+        choice = options.json()['bank_movements'][0]
+        assert choice['option_type'] == 'receipt_confirmation' and choice['bank_account_id'] == bank
+        assert float(choice['amount']) == 70
+        decision = {'decision': 'approved', 'note': 'Synthetic manual approval',
+                    'destination_financial_id': bank, 'settlement_reference': choice['id']}
         approved = await accountant.post("/store-delivery/payment-review/assignment", json=decision)
         assert approved.status_code == 200, approved.text
         repeated = await accountant.post("/store-delivery/payment-review/assignment", json=decision)
         assert repeated.status_code == 200 and repeated.json() == approved.json()
+        assert (await db[STATES].find_one({'_id': 'merchant'}))['movements'] == []
+        from operational_manual_receipt_review import process_one
+        assert (await process_one(db, owner='merchant', event_id=approved.json()['event_id']))['status'] == 'posted'
         state = await db[STATES].find_one({"_id": "merchant"})
         assert len(state["movements"]) == 1 and state["movements"][0]["amount"] == "70.00"
         assert state["movements"][0]["bank_id"] == bank
+        assert state['movements'][0]['bank_reconciliation_status'] == 'unmatched'
+        from operational_driver_bank_store import MOVEMENTS, FILES
+        assert await db[MOVEMENTS].count_documents({}) == await db[FILES].count_documents({}) == 0
         assert (await db.store_delivery_driver_earnings.find_one({}))["amount"] == 20
         assert await db.store_delivery_driver_earnings.count_documents({}) == 1
         assert await db.store_delivery_collections.count_documents({}) == 1
@@ -213,12 +210,9 @@ async def test_bank_change_during_salla_preserves_real_delivery_fee_and_original
         assert repeated.status_code == 200, repeated.text
         assert await pending_snapshot(db) == snapshot
         options = await accountant.get("/store-delivery/payment-review/assignment/approval-options")
-        if change in {"native_phase", "unavailable_phase"}:
-            assert options.status_code == 409, options.text
-            assert options.json()["detail"]["code"] == "driver_payment_bank_context_changed"
-        else:
-            assert options.status_code == 200, options.text
-            assert not options.json()["can_approve"] and options.json()["blocker"]
+        assert options.status_code == 200, options.text
+        assert options.json()['manual_approval'] and options.json()['can_approve']
+        assert not options.json().get('blocker')
         assert await pending_snapshot(db) == snapshot
         provider.assert_awaited_once()
 
