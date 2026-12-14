@@ -88,9 +88,12 @@ jobs:
                   return True
               if path.startswith("frontend/src/pages/operational/"):
                   filename = PurePosixPath(path).name
-                  return (filename.startswith("ApprovedMonitoringCenter")
+                  if (filename.startswith("ApprovedMonitoringCenter")
                           or filename.startswith("SettlementReceiptPreview")
-                          or filename == "operationalMonitoringApi.js")
+                          or filename == "operationalMonitoringApi.js"):
+                      return True
+              # Crosscutting reviewed UI source is pinned by Git blob identity:
+              # never short-circuit this check with a broad path allow rule.
               if path in reviewed_crosscutting_sha:
                   actual = subprocess.check_output([
                       "git", "rev-parse", f"{head}:{path}",
