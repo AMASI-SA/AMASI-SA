@@ -4,7 +4,7 @@
   "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
   "release_branch": "codex/courier-receipt-responsibility-20261215",
   "publication_authorized": true,
-  "status": "frozen_intent_B_pushed_cloud_rehearsal_and_exact_B_CI_pending",
+  "status": "actual_linux_adapter_passed_awaiting_remaining_CI_and_normal_publication_login",
   "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
   "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
   "production_base_J": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
@@ -17,11 +17,24 @@
     "Source A frontend readiness built twice under pinned Node/Yarn, validated full A/J candidate, and uploaded the frozen intent; frontend and Backend release-preflight jobs passed.",
     "Intent B changes only the reviewed tracked intent after A; exact bytes match the downloaded candidate. Task branch pushed, remote B verified.",
     "The original cloud /app official status visibly returned active:false. Cloud branch is Production, HEAD is exact J and tracked status clean. Unrelated untracked files and unsaved editors retained.",
-    "Local Windows candidate validation refused Windows-reported source permissions 0666. No guard changed or bypassed. Linux candidate workflow passed; actual original adapter validation on an isolated Linux clone remains mandatory.",
-    "Source implementation had 183 affected local cases pass. Source-A hosted checks were still finishing; exact-B hosted checks and Host Node20/24 rehearsals must pass before merge."
+    "Local Windows candidate validation refused Windows-reported source permissions 0666. No guard changed or bypassed. The actual official Linux clone validation and original configured yarn build later passed with the frozen identity.",
+    "Actual isolated cloud configured adapter passed exit 0 at exact B; generated identity exactly equals the reviewed intent, clean tracked/untracked clone and package-boundary validation passed. No shared tracked source changed.",
+    "Exact B Host Node20.20.2 and24.19.0 clean-clone adapter rehearsals passed in readiness run49395470969. Last B snapshot:20 successful checks,6 skipped,1 neutral; Python CodeQL, G47 Mongo, Operational Balance Backend and Stock still running, no failed check.",
+    "Emergent publication landing shows sign-in options. Normal Google sign-in returned to the same unauthenticated page without establishing a session. Manual normal sign-in is required; no credential extraction or alternate publication API attempted."
   ],
+  "cloud_rehearsal": {
+    "phase": "configured_adapter_passed",
+    "exit_code": 0,
+    "pid": 127180,
+    "helper_sha256": "68f907f7634c3af9f6fc3569811e9d72a51118288c49c95ba53c66c0d9e905cd",
+    "receipt": "/tmp/receipt-2440-rehearsal-20261215.json",
+    "clone": "/tmp/receipt-2440-rehearsal-if15noec/source",
+    "log": "/tmp/receipt-2440-rehearsal-if15noec/configured-adapter.log",
+    "adapter_log_sha256": "2b3b240329906799aacc054174fcec210100e0a3eaa9a2c40b54e0a1f8fec06a",
+    "frontend_tree": "4c37d27da5009fa2fb8193c4b3ca44f00cdbeb37397c1d25c158164827a582de"
+  },
   "production_changed": false,
   "merge_or_lease_or_publish": "none",
   "financial_or_permission_writes": false,
-  "next_safe_action": "Run the owned isolated Linux configured adapter on exact B; inspect exact-B CI and current Production ref. Establish the normal Emergent publication session, then only after all gates pass perform the authorized normal merge and preserved shared update, configured build, official prepare/prepublish, one publish and completion verification. Never deploy this evidence branch, alter frozen A/B, clear another lease or use a live receipt as a test."
+  "next_safe_action": "Complete normal Emergent user sign-in and inspect remaining exact-B CI. Preserve the successful isolated rehearsal; do not restart it or change frozen A/B. After all gates pass, fresh-fetch exact Production ref and official /app inactive status before the authorized normal tree-equivalent merge and preserved shared update, configured build, prepare/prepublish, one publish and completion verification. Never deploy this evidence branch, clear another lease or use a live receipt as a test."
 }
