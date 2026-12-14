@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-unified-22-adapters-current-base-20261214)
+              # Saved advertising FX source: exact vetted unified #2423 only.
+              # Protected finance paths and newest release-ancestry guard remain.
+              if [[ "$EXPECTED_BASE" != "bcfc358a2d0cc1cbf6ada4db4aee58ba582fd254" ]]; then
+                echo "::error::FX monitor review parent changed; re-review and repin"
+                exit 1
+              fi
+              ;;
             review/monitor-unified-21-adapters-current-base-20261214)
               # Native supplier INPUT_VAT source review: exact clean 21-adapter
               # parent #2421 only; preserve protected writer and ancestry tests.

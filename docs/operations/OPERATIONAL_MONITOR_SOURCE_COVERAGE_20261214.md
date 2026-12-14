@@ -9,9 +9,9 @@ writer and cannot start its own worker.
 ## Current source categories in this child candidate
 
 - UI taxonomy: **25 categories**, in six navigation groups.
-- **22 declared partial saved-source adapters** in the optional worker.
-- **3 still without that worker adapter**:
-  `providers`, `fx`, `other`.
+- **23 declared partial saved-source adapters** in the optional worker.
+- **2 still without that worker adapter**:
+  `providers`, `other`.
 - Newly added 13th: **`supplier_payments`** (read-only,
   `backend/operational_monitor_saved_supplier_payments.py`).
 
@@ -502,3 +502,53 @@ candidate #2421. The declared code inventory is **25 UI categories /
 22 optional partial adapters / 3 without adapters**: `providers`,
 `fx`, `other`. No production worker, tax or financial posting,
 source-data mutation, or real owner stage activation has occurred.
+
+
+## Stored advertising USD/SAR conversion snapshots — 23rd optional partial adapter
+
+The new `fx` category reader
+`backend/operational_monitor_saved_advertising_fx.py` uses the
+existing `liabilities` source for `kind=ad_account`, created through
+the native `ads_currency_routes.compute_ads_amounts` and
+`liabilities_routes` contract. It checks **saved original currency,
+original amount, conversion rate used at bill creation, and resulting
+SAR amount** — NO market/online exchange-rate call.
+
+- Native USD ad-account bills store positive USD→SAR
+  `exchange_rate_used`; a saved currency conversion that disagrees
+  beyond a 1-halala tolerance with `original_amount × rate` is
+  `needs_review`. The source is for historical original bill
+  arithmetic; it is NOT the user's current exchange rate.
+- Native SAR ad-account bills store `exchange_rate_used=0`, because
+  no currency conversion applies. This is correct, **not a missing FX
+  rate**. An unexpected nonzero SAR FX rate is flagged for review.
+- Legacy or incomplete foreign-currency source snapshots, nonfinite
+  values, unsupported currencies or absent USD conversion rate are
+  `source_unavailable`; they never become zero-cost or missing
+  journal assertions.
+- A matching conversion source yields no alert, **not** proof that
+  bank payment, ad spend, tax, commission or GL posting reconciled.
+
+The adapter deliberately does NOT recalculate bank commission or
+expected payable amounts: those may change independently of the
+original conversion snapshot and do not establish an unposted
+financial effect. Original rate and principal are never overwritten.
+
+Only a bounded 350-row, 1500ms, owner-scoped projection is read,
+and results contain hashed bill IDs plus fixed category reason labels.
+Customer identity, provider account, payment account, source amounts,
+exchange rates, ledger entries, source attachments and bank files
+are not published. The existing default-OFF saved monitor worker
+is the only caller; no finance write path is altered.
+
+**Scope limitation:** this is a narrow ad-account payable USD/SAR
+source consistency reader, NOT all Salla foreign-currency orders,
+non-ad FX postings, bank FX settlements, realized gains/losses,
+refund exchange-rate differences or historical committed journal
+verification. All these require independent authenticated original
+source and booked-effect matching before any definitive money claim.
+
+**Current review-only code declaration:** 25 visible categories,
+23 optional partial saved-source adapters, 2 without saved source
+adapters (`providers`, `other`). No live production monitor or
+complete FX accounting scan is authorized.
