@@ -328,3 +328,17 @@ def test_original_riyadh_midnight_maps_to_utc_previous_day_without_host_timezone
         "2026-12-13T21:00:00.000000Z"
     )
     assert probe._utc_text("2026-12-13T21:00:00") is None
+
+
+@pytest.mark.parametrize("invalid_metadata", [None, [], "not-a-dict"])
+def test_malformed_sealed_group_metadata_is_review_not_uncaught_error(
+    monkeypatch, invalid_metadata,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    j = journal()
+    j["group"]["metadata"] = invalid_metadata
+    native(monkeypatch, group=j)
+    out, _ = asyncio.run(invoke(DB()))
+    assert out["status"] == "needs_review"
+    assert out["one_sealed_journal_verified"] is False
+    assert "not_posted" not in repr(out)
