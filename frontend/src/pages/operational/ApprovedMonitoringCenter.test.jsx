@@ -248,7 +248,7 @@ test('categories are in one scrollable desktop sidebar, never a 25-card results 
   expect(sidebar.querySelectorAll('[data-testid^="monitor-category-"]')).toHaveLength(25);
   expect(host.querySelector('[data-testid="monitor-empty-category"]')).not.toBeNull();
   expect(host.querySelector('[data-testid="monitor-results"]')).toBeNull();
-  expect(host.querySelectorAll('.monitor-workspace .monitor-nav-group')).toHaveLength(5);
+  expect(host.querySelectorAll('.monitor-workspace .monitor-nav-group')).toHaveLength(6);
   expect(host.querySelectorAll('.monitor-groups')).toHaveLength(0);
   expect(api.section).not.toHaveBeenCalled();
 });
@@ -257,7 +257,7 @@ test('mobile top selector contains every category and offers one section at a ti
   await open();
   const picker = host.querySelector('[data-testid="monitor-mobile-select"]');
   expect(picker).not.toBeNull();
-  expect(picker.querySelectorAll('optgroup')).toHaveLength(5);
+  expect(picker.querySelectorAll('optgroup')).toHaveLength(6);
   expect(picker.querySelectorAll('option')).toHaveLength(26); // 25 + prompt
   expect(picker.value).toBe('');
   await act(async () => {
