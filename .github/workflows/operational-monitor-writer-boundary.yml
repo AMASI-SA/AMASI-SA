@@ -67,7 +67,7 @@ jobs:
               "frontend/src/pages/operational/ApprovedFinance.jsx": "7750f613d074cdb09504ad9d2fc0736a8d70636f",
               "frontend/src/pages/operational/ApprovedFinance.monitorIsolation.test.jsx": "85c199ee604ecaee9196a23cc72d73e5aa9ebc08",
               "frontend/src/pages/operational/approvedFinance.css": "e5b9f64280a9c1a76e883725b1b03bc0c1139984",
-              "frontend/src/pages/operational/approvedMonitoring.css": "1c8fbfc07b41292ee2cf2f352694ee988a1d8bed",
+              "frontend/src/pages/operational/approvedMonitoring.css": "38f316e3e159a2e951dba7f78551be698ab09a99",
               "frontend/src/pages/operational/useVisibleBalanceFreshness.js": "522ed77bcfeedffb498b3ec4629e879f095ed83d",
               "frontend/src/pages/operational/useVisibleBalanceFreshness.test.jsx": "8bf2bfbbc42d099979cd4421ac5892a6861bee78",
           }
