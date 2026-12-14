@@ -13,6 +13,8 @@ on:
       - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
       - 'backend/operational_monitor_paid_effect_overlaps.py'
       - 'backend/operational_monitor_native_paid_probe.py'
+      - 'backend/operational_monitor_one_native_input_vat_journal.py'
+      - 'backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py'
       - 'backend/tests/test_mz2_monitor_paid_page_mongo.py'
       - 'backend/operational_monitor_native_salla_audit_store.py'
       - 'backend/tests/test_mz2_monitor_native_salla_mongo.py'
@@ -77,6 +79,16 @@ jobs:
           PYTHONPATH: backend:backend/tests
           OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
         run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
+      - name: Real disposable native supplier INPUT_VAT → verified sealed journal readback
+        env:
+          # The imported native Mongo fixture fails without this strict local URI.
+          MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
+          PYTHONPATH: backend:backend/tests
+          PYTHON_DOTENV_DISABLED: '1'
+        run: >-
+          python -B -m pytest --noconftest -q
+          backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py
+          --asyncio-mode=auto --tb=short -ra
       - name: Remove isolated MongoDB container
         if: always()
         run: docker rm -f monitor-acceptance-mongo || true
