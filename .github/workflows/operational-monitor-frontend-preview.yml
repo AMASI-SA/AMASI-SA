@@ -43,7 +43,7 @@ jobs:
           test "$(node -p "require('./frontend/build-contract.cjs').expectedYarnVersion")" = "1.22.22"
       - name: Install exact frontend lockfile in ephemeral runner
         working-directory: frontend
-        run: yarn install --frozen-lockfile --non-interactive --network-timeout 120000
+        run: yarn install --frozen-lockfile --production=false --non-interactive --network-timeout 120000
       - name: Compile full app and the monitoring preview with Vite only
         working-directory: frontend
         run: |
@@ -56,6 +56,8 @@ jobs:
           test ! -e .release
       - name: Run actual React DOM tests for owner preview and monitor routing
         working-directory: frontend
+        env:
+          NODE_ENV: test
         run: |
           set -euo pipefail
           # Uses existing react-scripts/Jest and the pinned source lockfile.
