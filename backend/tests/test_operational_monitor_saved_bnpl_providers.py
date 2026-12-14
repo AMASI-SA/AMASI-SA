@@ -196,11 +196,12 @@ def test_native_bnpl_settlement_engine_called_read_only_for_all_three_providers(
     fake.PROVIDERS = adapter.PROVIDERS
     fake.compute_settlement_for_provider = fake_compute
     monkeypatch.setitem(sys.modules, "bnpl.settlements_service", fake)
-    real_datetime = datetime
     class FixedDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
-            t = real_datetime(2026, 12, 14, 9, tzinfo=timezone.utc)
+            # Keep the mocked instant an instance of the patched clock type,
+            # as required by the source's strict timezone-aware validator.
+            t = cls(2026, 12, 14, 9, tzinfo=timezone.utc)
             return t if tz is None else t.astimezone(tz)
     monkeypatch.setattr(adapter, "datetime", FixedDateTime)
     db = object()
