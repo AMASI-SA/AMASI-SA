@@ -221,3 +221,30 @@ async def test_switch_off_never_reads_original_receipt_or_payment(
     assert out["source_reads_performed"] is False
     assert calls == []
     assert await fingerprints(db) == before
+
+
+@pytest.mark.asyncio
+async def test_approved_original_receipt_wrong_order_number_cannot_certify_money(
+    native_env, monkeypatch,
+):
+    db = native_env
+    review, _ = await approved(db, "bank_transfer")
+    await db.store_delivery_receipts.update_one(
+        {"user_id": OWNER, "assignment_id": review["assignment_id"]},
+        {"$set": {"order_number": "other-order"}},
+    )
+    before = await fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+
+    async def authorize():
+        return OWNER
+
+    out = await read_one_approved_operational_driver_receipt(
+        db, owner_id=OWNER, bound_owner_id=OWNER,
+        authorize_owner=authorize, review_id=review["id"],
+    )
+    assert out["status"] == "needs_review"
+    assert out["one_saved_operational_effect_verified"] is False
+    assert out["one_native_v2_journal_verified"] is False
+    assert out["financial_posting_performed"] is False
+    assert await fingerprints(db) == before
