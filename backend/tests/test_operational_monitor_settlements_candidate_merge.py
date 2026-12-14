@@ -287,3 +287,95 @@ def test_wrong_owner_of_valid_stored_rows_is_rejected_during_compose():
     with pytest.raises(ValueError, match="owner"):
         compose_verified_saved_settlement_preview(source,
             [receipt("voucher-a")], owner_id="foreign-owner")
+
+
+def test_multi_page_receipt_observations_can_append_but_never_erase_old_money_alerts():
+    from operational_monitor_provider_receipt_paging import (
+        PAGE_SIZE, _digest, assemble_verified_receipt_pages,
+    )
+    from operational_monitor_provider_receipt_batch import project_receipt_sample
+    from operational_monitor_settlements_candidate_merge import (
+        compose_saved_settlements_with_receipt_pages,
+    )
+
+    items = [
+        {"receipt_id": f"voucher-{i:03d}", "readback": {
+            "enabled": True, "coverage": "partial", "count": None,
+            "financial_posting_performed": False,
+            "status": "needs_review", "reason_code": "receipt_duplicate",
+            "receipt_recorded": True, "provider": "tamara",
+            "amount": "9500.00", "currency": "SAR",
+        }}
+        for i in range(40)
+    ]
+    manifest = _digest(OWNER, [x["receipt_id"] for x in items])
+    def part(offset):
+        selected = deepcopy(items[offset:offset + PAGE_SIZE])
+        projected = project_receipt_sample(owner_id=OWNER, readings=selected)
+        next_offset = offset + len(selected) if offset + len(selected) < len(items) else None
+        return {
+            **projected, "status": "page_inspected", "page_offset": offset,
+            "next_offset": next_offset, "has_more": next_offset is not None,
+            "manifest_digest": manifest, "source_reads_performed": True,
+            "_verified_readings": selected,
+        }
+    previous = [
+        other(), other("shipping:123", "shipping_vat", reason="vat_missing"),
+        saved("voucher-001"),
+        other("returns:456", "refund_credit"),
+    ]
+    source = verified_saved_preview(previous)
+    original = deepcopy(source)
+    result = compose_saved_settlements_with_receipt_pages(
+        source, [part(0), part(25)], owner_id=OWNER)
+    assert source == original
+    assert result["coverage"] == "partial" and result["count"] is None
+    assert result["inspected_receipts"] == 40
+    assert result["newly_observed_count"] == 39
+    assert result["held_prior_receipt_count"] == 1
+    assert result["observed_count"] == 43
+    assert result["resolved_count"] == 0 and result["resolved_evidence"] == []
+    assert result["findings"][:4] == [
+        {k: v for k, v in x.items() if k != "owner_id" and k != "customer_phone"}
+        for x in previous
+    ]
+    assert result["findings"][2]["reason_code"] == "journal_not_recorded"
+    assert result["financial_posting_performed"] is False
+    assert result["eligible_for_independent_category_publication"] is False
+    assert "PRIVATE" not in repr(result)
+
+
+def test_multi_page_previous_receipt_alert_not_closed_by_clean_page():
+    from operational_monitor_provider_receipt_paging import _digest
+    from operational_monitor_provider_receipt_batch import project_receipt_sample
+    from operational_monitor_settlements_candidate_merge import (
+        compose_saved_settlements_with_receipt_pages,
+    )
+    receipt_id = "voucher-a"
+    readback = receipt(receipt_id, "posted")
+    projected = project_receipt_sample(owner_id=OWNER, readings=[readback])
+    part = {
+        **projected, "status": "page_inspected",
+        "page_offset": 0, "next_offset": None, "has_more": False,
+        "source_reads_performed": True,
+        "manifest_digest": _digest(OWNER, [receipt_id]),
+        "_verified_readings": [readback],
+    }
+    result = compose_saved_settlements_with_receipt_pages(
+        verified_saved_preview([saved(receipt_id), other()]),
+        [part], owner_id=OWNER)
+    assert result["observed_count"] == 2 and result["resolved_count"] == 0
+    assert result["newly_observed_count"] == 0
+    assert result["held_prior_receipt_count"] == 0
+    assert result["findings"][0]["reference"] == receipt_id
+    assert result["findings"][0]["status"] == "needs_review"
+
+
+def test_multi_page_saved_generation_cannot_be_forged_complete():
+    from operational_monitor_settlements_candidate_merge import (
+        compose_saved_settlements_with_receipt_pages,
+    )
+    source = verified_saved_preview()
+    source["source_reads_performed"] = True
+    with pytest.raises(ValueError, match="fully verified"):
+        compose_saved_settlements_with_receipt_pages(source, [], owner_id=OWNER)
