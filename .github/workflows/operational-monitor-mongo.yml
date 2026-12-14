@@ -5,6 +5,9 @@ on:
     paths:
       - 'backend/operational_monitor_snapshot_publisher.py'
       - 'backend/operational_monitor_read_model.py'
+      - 'backend/operational_web_page_policy.py'
+      - 'backend/operational_balance_routes.py'
+      - 'backend/tests/test_operational_balance_monitor_routes.py'
       - 'backend/operational_monitor_paid_page*.py'
       - 'backend/operational_monitor_provider_receipt*.py'
       - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
@@ -73,7 +76,7 @@ jobs:
         env:
           PYTHONPATH: backend:backend/tests
           OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
-        run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py --tb=short -ra
+        run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
       - name: Remove isolated MongoDB container
         if: always()
         run: docker rm -f monitor-acceptance-mongo || true
