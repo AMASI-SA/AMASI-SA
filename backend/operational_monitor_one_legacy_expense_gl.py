@@ -14,14 +14,19 @@ import json
 import os
 
 FLAG = "MEZAN_MONITOR_ONE_LEGACY_EXPENSE_GL_READ_ENABLED"
+# Optional stronger *original transaction* evidence, still default OFF.
+CASH_FLAG = "MEZAN_MONITOR_ONE_LEGACY_EXPENSE_CASH_MIRROR_READ_ENABLED"
 SOURCE = "financial_movements"
 GL = "general_ledger"
+CASH = "account_transactions"
 MAX_LEGS = 10
+MAX_CASH_ROWS = 3
 MAX_BYTES = 262144
 SOURCE_FIELDS = {
     "_id": 0, "user_id": 1, "id": 1, "movement_type": 1, "status": 1,
     "total_amount": 1, "paid_amount": 1, "remaining_amount": 1,
     "category_id": 1, "supplier_id": 1, "paid_from_account_id": 1,
+    "doc_date": 1,
     "custody_employee_id": 1, "pay_source": 1,
     "ledger_txn_group_id": 1, "ledger_idempotency_key": 1,
 }
@@ -34,6 +39,12 @@ LEG_FIELDS = {
     "metadata.movement_id": 1, "metadata.movement_type": 1,
     "metadata.idempotency_key": 1, "metadata.leg": 1,
     "metadata.source": 1, "metadata.pay_source": 1,
+}
+CASH_FIELDS = {
+    "_id": 0, "id": 1, "user_id": 1,
+    "peer_movement_id": 1, "account_id": 1,
+    "direction": 1, "amount": 1, "transaction_type": 1,
+    "transaction_date": 1,
 }
 
 
@@ -68,7 +79,8 @@ def _fingerprint(value):
     return sha256(data).hexdigest()
 
 
-def _report(owner, movement, status, reason, *, matched=False):
+def _report(owner, movement, status, reason, *, matched=False,
+            bank_mirror_checked=False, bank_mirror_matched=False):
     digest = sha256(("legacy-expense-gl-v1\0" + owner + "\0" + movement).encode()).hexdigest()
     return {
         "enabled": True, "scope": "one_legacy_general_expense_group",
@@ -81,7 +93,37 @@ def _report(owner, movement, status, reason, *, matched=False):
         "committed_gl_full_inventory_verified": False,
         "sealed_journal_verified": False,
         "one_legacy_group_shape_matched": bool(matched),
+        "one_bank_cash_mirror_checked": bool(bank_mirror_checked),
+        "one_bank_cash_mirror_matched": bool(bank_mirror_matched),
+        "bank_statement_or_balance_verified": False,
     }
+
+
+def _cash_matches(source, rows):
+    """Exact one original saved cash movement, never a bank-statement proof."""
+    try:
+        if type(rows) is not list or len(rows) != 1:
+            return False
+        row = rows[0]
+        if type(row) is not dict:
+            return False
+        paid = _cents(source.get("paid_amount"))
+        return bool(
+            paid > 0
+            and _id(row.get("id"))
+            and row.get("user_id") == source.get("user_id")
+            and row.get("peer_movement_id") == source.get("id")
+            and row.get("account_id") == source.get("paid_from_account_id")
+            and _id(row.get("account_id"))
+            and row.get("direction") == "out"
+            and row.get("transaction_type") == "general_expense"
+            and row.get("transaction_date") == source.get("doc_date")
+            and type(source.get("doc_date")) is str
+            and len(source["doc_date"]) == 10
+            and _cents(row.get("amount")) == paid
+        )
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return False
 
 
 def _matches(source, rows):
@@ -219,20 +261,54 @@ async def read_one_legacy_general_expense_gl(
         return rows
 
     rows = await read_gl()
-    # Do not infer absence of a posting from an empty/unbalanced snapshot.
+    # This is an independently opt-in read of the saved cash double-write.
+    # It is not a bank statement, bank-clearing, or balance confirmation.
+    cash_required = False
+    if os.environ.get(CASH_FLAG) == "1":
+        try:
+            cash_required = (
+                source.get("pay_source") == "bank"
+                and _cents(source.get("paid_amount")) > 0
+            )
+        except (ValueError, TypeError):
+            cash_required = False
+
+    async def read_cash():
+        cursor = db[CASH].find(
+            {"user_id": owner_id, "peer_movement_id": movement_id},
+            CASH_FIELDS, max_time_ms=1500,
+        ).limit(MAX_CASH_ROWS + 1)
+        cash_rows = await cursor.to_list(MAX_CASH_ROWS + 1)
+        if type(cash_rows) is not list or len(cash_rows) > MAX_CASH_ROWS:
+            raise ValueError("expense proof cash rows outside bounded range")
+        return cash_rows
+
+    cash_rows = await read_cash() if cash_required else None
     matched = _matches(source, rows)
+    cash_match = _cash_matches(source, cash_rows) if cash_required else False
     if await authorize_owner() != owner_id:
         raise ValueError("expense proof authorization revoked")
     after_source = await read_source()
     after_rows = await read_gl()
+
     def normalized(records):
         return sorted(records, key=lambda item: str(item.get("id", "")))
+
     if (_fingerprint(after_source) != before_source
             or _fingerprint(normalized(rows)) != _fingerprint(normalized(after_rows))):
         raise ValueError("expense proof source or GL changed during read")
+    if cash_required and _fingerprint(normalized(cash_rows)) != _fingerprint(
+        normalized(await read_cash())
+    ):
+        raise ValueError("expense proof cash mirror changed during read")
+
+    combined_match = matched and (not cash_required or cash_match)
+    reason = ("legacy_expense_group_unverified" if not matched else
+              "legacy_expense_cash_mirror_unverified" if cash_required and not cash_match
+              else "legacy_expense_group_shape_matched")
     return _report(
         owner_id, movement_id,
-        "verified_partial" if matched else "needs_review",
-        "legacy_expense_group_shape_matched" if matched else "legacy_expense_group_unverified",
-        matched=matched,
+        "verified_partial" if combined_match else "needs_review",
+        reason, matched=matched,
+        bank_mirror_checked=cash_required, bank_mirror_matched=cash_match,
     )
