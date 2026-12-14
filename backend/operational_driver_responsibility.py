@@ -69,11 +69,18 @@ def source_for(state, delivery, review, collection, event_id):
 
 
 def seal(row):
-    return digest({k: v for k, v in row.items() if k != "responsibility_seal"})
+    # Refresh regenerates the catalogue label independently of the immutable
+    # driver ID and financial source. It cannot invalidate their saved proof.
+    return digest({k: v for k, v in row.items() if k not in {"responsibility_seal", "name"}})
 
 
 def checked(row, owner):
-    require(isinstance(row, dict) and row.get("responsibility_seal") == seal(row))
+    require(isinstance(row, dict))
+    # Existing full-row seals remain valid as recorded. Original name-less
+    # seals also survive a later display-name refresh, without rewriting them.
+    require(row.get("responsibility_seal") == seal(row)
+            or row.get("responsibility_seal") == digest({k: v for k, v in row.items()
+                                                        if k != "responsibility_seal"}))
     s = row["responsibility_source"]
     require(isinstance(s, dict) and s.get("schema") == SCHEMA and s.get("owner_id") == owner
             and row.get("kind") == KIND and row.get("id") == PREFIX + identity(s["assignment_id"])

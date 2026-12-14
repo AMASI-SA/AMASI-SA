@@ -80,6 +80,65 @@ def test_rejection_keeps_original_responsibility():
     run(scenario)
 
 
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
+@pytest.mark.parametrize("storage", ["inline", "packed", "paged"])
+def test_refreshed_name_allows_evidenced_approval_and_replay_without_changing_prior_money(method, storage, monkeypatch):
+    from copy import deepcopy
+    from operational_balance_service import _apply_refreshed_party_names
+    from operational_balance_archive import compact_financial_snapshot, stage_pages
+    from operational_driver_responsibility import checked
+    from operational_state_pages import PAGED, prepare as prepare_pages
+
+    monkeypatch.setenv("OPERATIONAL_STATE_PAGES_WRITE_ENABLED", "true")
+
+    async def scenario(db):
+        aid, payload, key, state = await prepare(db, method)
+        original_claim = deepcopy(state["engine"]["obligations"][key])
+        state["engine"]["facts"] = {"unrelated": {"amount": "17.25", "proof": "retained"}}
+        state["engine"]["audit"] = [{"id": "prior-reconciliation", "proof": "retained"}]
+        state["engine"]["issues"] = []
+        _apply_refreshed_party_names(state, {"store_driver": {"driver": "Refreshed driver name"}})
+        if storage == "packed":
+            encoded = compact_financial_snapshot(state, MAX_STATE_BYTES)
+        elif storage == "paged":
+            encoded, pages = prepare_pages("owner", state, state, state, 2500)
+            assert "engine.obligations" in encoded[PAGED]["fields"]
+            await stage_pages(db, pages)
+        else:
+            encoded = state
+        await db[STATES].replace_one({"_id": "owner", "owner_id": "owner"}, encoded)
+        before = await read(db, "owner")
+        assert before == state
+        options = await service.options(db, owner="owner", actor="owner", assignment_id=aid, clock=NOW)
+        assert options["can_approve"] and options["can_reject"] and not options["blocker"]
+        assert await read(db, "owner") == before
+        assert before["engine"]["obligations"][key]["responsibility_seal"] == original_claim["responsibility_seal"]
+        result = await service.review_payment(db, owner="owner", actor="owner", assignment_id=aid,
+                                              payload=payload, clock=NOW)
+        saved = await read(db, "owner")
+        assert saved["openings"] == before["openings"]
+        assert saved["engine"]["facts"] == before["engine"]["facts"]
+        assert saved["engine"]["audit"] == before["engine"]["audit"]
+        assert saved["engine"]["obligations"]["shipping:order-1"] == before["engine"]["obligations"]["shipping:order-1"]
+        released = saved["engine"]["obligations"][key]
+        assert released["responsibility_status"] == "released" and released["confirmed"] == "0.00"
+        assert released["responsibility_source"] == original_claim["responsibility_source"]
+        assert checked(released, "owner") == original_claim["responsibility_source"]
+        assert len(validated_review_facts(saved)[0]) == 1
+        assert report(saved)["summary"]["actual_liquidity"] == ("1200.00" if method == "bank_transfer" else "1000.00")
+        assert await service.review_payment(db, owner="owner", actor="owner", assignment_id=aid,
+                                            payload=payload, clock=NOW) == result
+        assert await read(db, "owner") == saved
+        # A later catalogue rename cannot undo the exact completed release.
+        _apply_refreshed_party_names(saved, {"store_driver": {"driver": "Later driver name"}})
+        verified, issues = validated_review_facts(saved)
+        assert len(verified) == 1 and not issues
+        assert checked(saved["engine"]["obligations"][key], "owner") == original_claim["responsibility_source"]
+        assert await db.general_ledger.count_documents({}) == 0
+        assert await db[service.EVENTS].count_documents({"kind": "decision"}) == 1
+    run(scenario)
+
+
 @pytest.mark.parametrize("block", ["changed_source", "cash_allocation", "tampered_seal"])
 def test_conflict_never_releases_or_credits_destination(block):
     async def scenario(db):

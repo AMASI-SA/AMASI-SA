@@ -1,0 +1,40 @@
+{
+  "task_id": "COURIER-RECEIPT-RESPONSIBILITY-20261215",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-receipt-responsibility-20261215",
+  "baseline_sha": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "tested_source_sha": "35b6619b7d636d08f830dc66b9254afc2314e2a0",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2440",
+  "status": "implementation_verified_pending_review_and_separate_release",
+  "scope": "Fix false operational_driver_responsibility_conflict after catalogue-name refresh while preserving exact receipt financial evidence and approval authority.",
+  "live_evidence": [
+    "User reports the separate supplier invoice was accepted; new incident is courier receipt approval.",
+    "Read-only order lookup confirms delivered status and matching screenshot total.",
+    "Owner cloud UI independently shows the same receipt pending with approval and rejection disabled by evidence validation. No live decision was attempted.",
+    "Connected manifest identified running source dbe08586601316cfc873affb186df20a8c455197. It is stored evidence and does not certify current monetary completeness.",
+    "No raw production responsibility record was exposed by the available read surfaces. Exact production seal mismatch is not independently certified."
+  ],
+  "reproduced_mechanism": "The existing refresh adds or changes obligation.name after responsibility registration. The full-row seal then fails even though the financial source, amount, driver and order are unchanged.",
+  "implementation": "Exclude only mutable display name from newly computed responsibility seals and retain verification of exact legacy full-row seals. Existing name-less proofs validate without rewriting historical records. All source, identity, currency, amount, release, allocation and destination checks remain.",
+  "verification": [
+    "Before fix: focused display-name regression failed with exact operational_driver_responsibility_conflict; eleven neighboring cases passed.",
+    "After fix: twelve focused pure tests passed, including financial and identity tampering rejection and legacy full-row compatibility.",
+    "Final affected suite: 183 passed, no failures or skips, 51.16 seconds, exit 0, eight modules on an owned disposable Mongo 8 replica set.",
+    "All six bank/POS x inline/packed/paged lifecycle cases passed: original name-less proof survives refresh without rewriting; options are read-only; exact approval and replay release once; prior openings, fee, facts and audit survive; later rename preserves the completed proof; no general-ledger writes.",
+    "Existing destination proof, tampering, rollback, concurrency, rejected receipt, durable queue, report and fee regressions passed in the same suite.",
+    "Initial added lifecycle fixtures omitted synthetic facts/audit/issues fields; corrected the fixtures before final verification without changing the production fix.",
+    "The responsibility module at the reported running source and production base has the same Git blob dbc8605de3c00f5b74003251c0d0f26f388fa911. This proves source equivalence, not exact live row content.",
+    "AST, STATUS JSON validation and git diff --check passed. No native application or API contract change."
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "mobile_changed": false,
+  "merge_release_lease_or_publish": "none",
+  "owned_fixture": "Disposable Mongo stopped by executable, task dbpath, replica-set and port identity after test exit 0; no helper remains running.",
+  "verification_command": "python -B -m pytest --noconftest -q --asyncio-mode=auto --tb=short backend/tests/test_operational_balance_driver_responsibility.py backend/tests/test_operational_balance_driver_responsibility_names.py backend/tests/test_operational_driver_review_mongo.py backend/tests/test_operational_driver_review_packed_state.py backend/tests/test_store_delivery_noncash_review.py backend/tests/test_operational_balance_driver_review_report.py backend/tests/test_operational_balance_driver_reviewed_fees.py backend/tests/test_operational_refresh_party_issue_index.py",
+  "unrelated_work_preserved": [
+    "Original dirty Qoyod checkout, previous supplier diagnosis and unsaved cloud editors.",
+    "Separate courier cancellation draft PR2438 and prior balance-release acceptance holds."
+  ],
+  "next_safe_action": "Inspect draft PR2440 and current-head hosted checks. Only this status document changes after tested source 35b6619b7d636d08f830dc66b9254afc2314e2a0. Any separately authorized server publication must freeze a new reviewed v5 source/intent pair and complete all repository release gates; no inherited identity, live financial test, historical reseal or APK update. After verified publication, read back the affected pending receipt before its authorized accountant decision."
+}
