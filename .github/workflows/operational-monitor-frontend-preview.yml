@@ -7,6 +7,9 @@ on:
       - 'frontend/src/pages/operational/ApprovedMonitoringCenter.jsx'
       - 'frontend/src/pages/operational/operationalMonitoringApi.js'
       - 'frontend/src/pages/operational/approvedMonitoring.css'
+      - 'backend/operational_monitoring_routes.py'
+      - 'backend/operational_monitor_provider_receipt_paging.py'
+      - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
       - '.github/workflows/operational-monitor-frontend-preview.yml'
   workflow_dispatch:
 
