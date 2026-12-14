@@ -24,6 +24,10 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
         "operational_monitor_native_paid_probe",
         "read_one_native_paid_effect",
         "classify_verified_native_capture",
+        "operational_monitor_one_native_input_vat_journal",
+        "read_one_native_input_vat_journal",
+        "operational_monitor_one_legacy_expense_gl",
+        "read_one_legacy_general_expense_gl",
     )
     for path in (
         "operational_balance_service.py",
