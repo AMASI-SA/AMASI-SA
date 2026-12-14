@@ -723,7 +723,7 @@ def test_http_owner_receipt_preview_is_click_only_flagged_and_does_not_post(monk
             assert denied_by_flag.json()["count"] is None
             assert denied_by_flag.json()["source_reads_performed"] is False
             assert denied_by_flag.headers["cache-control"] == "no-store"
-            assert await client.post(url) and (await client.post(url)).status_code == 405
+            assert (await client.post(url)).status_code == 405
 
             # An accountant/staff session has no permission even for an off preview.
             session["role"] = "employee"
