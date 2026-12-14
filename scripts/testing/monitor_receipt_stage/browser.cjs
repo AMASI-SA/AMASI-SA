@@ -127,13 +127,18 @@ async function main(){
       assert(await page.getByTestId('monitor-category-orders').count()===1);
     });
     await page.getByTestId('monitor-category-settlements').click();
-    const preview=page.getByTestId('monitor-receipt-preview');
-    await preview.waitFor();
-    await test('Selecting settlements preserves saved shipping warning without source reads',async()=>{
+    await page.getByTestId('monitor-results').waitFor();
+    await test('Selecting settlements shows saved alert only and never reads vouchers',async()=>{
       assert.equal(countReads(),0);
       await page.getByText('SHIP-SYN-MISSING-1').waitFor();
-      assert.equal(await preview.getByRole('button',{name:'معاينة سندات القبض'}).count(),1);
+      assert.equal(await page.getByTestId('monitor-receipt-preview').count(),0);
+      assert.equal(await page.getByTestId('monitor-tab-source').count(),1);
     });
+    await page.getByTestId('monitor-tab-source').click();
+    const preview=page.getByTestId('monitor-receipt-preview');
+    await preview.waitFor();
+    assert.equal(await page.getByTestId('monitor-results').count(),0);
+    assert.equal(countReads(),0,'Opening source tab cannot perform native voucher reads');
     await page.screenshot({path:path.join(out,'monitor-owner-before-click.png'),fullPage:false});
     const start=()=>preview.getByTestId('monitor-receipt-preview-start');
     await start().click();
@@ -145,19 +150,19 @@ async function main(){
     mode='ready';
     await start().click();
     const pager=preview.locator('.monitor-pagination');
-    await test('Explicit owner click displays partial evidence with old alert still present',async()=>{
+    await test('Explicit click shows one partial source panel, not a stacked results page',async()=>{
       await preview.getByText('SYN-RECEIPT-0').waitFor();
       assert.equal(countReads(),2);
       assert((await preview.innerText()).includes('فحص جزئي فقط'));
-      assert((await page.getByTestId('monitor-results').innerText()).includes('SHIP-SYN-MISSING-1'));
+      assert.equal(await page.getByTestId('monitor-results').count(),0);
     });
     await pager.getByRole('button',{name:'التالي'}).click();
-    await test('Second page requires the same source manifest and never closes old alert',async()=>{
+    await test('Second page uses manifest continuation without stacking saved results',async()=>{
       await preview.getByText('SYN-RECEIPT-25').waitFor();
       assert.equal(requests.at(-1).offset,'25');
       assert.equal(requests.at(-1).has_manifest,true);
       assert.equal(await pager.getByRole('button',{name:'التالي'}).isDisabled(),true);
-      assert((await page.getByTestId('monitor-results').innerText()).includes('SHIP-SYN-MISSING-1'));
+      assert.equal(await page.getByTestId('monitor-results').count(),0);
     });
     await page.screenshot({path:path.join(out,'monitor-owner-desktop-partial.png'),fullPage:false});
     mode='changed';await pager.getByRole('button',{name:'السابق'}).click();
@@ -171,9 +176,12 @@ async function main(){
       assert.equal(await preview.locator('table').count(),0);
     });
     mode='malformed';await start().click();
-    await test('Forged complete coverage and count are rejected by the real React UI',async()=>{
+    await test('Forged source coverage fails closed and saved older alerts remain on their tab',async()=>{
       await preview.getByText(/مصدر السندات غير مكتمل أو تغيّر خلال الفحص/).waitFor();
       assert.equal(await preview.locator('table').count(),0);
+      await page.getByTestId('monitor-tab-saved').click();
+      await page.getByText('SHIP-SYN-MISSING-1').waitFor();
+      assert.equal(await page.getByTestId('monitor-receipt-preview').count(),0);
     });
     mode='disabled';
     const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -183,11 +191,18 @@ async function main(){
     });
     const small=await mobile.newPage();small.on('pageerror',e=>errors.push('MOBILE '+e.message));
     await small.goto(origin+'/operational-balances?view=monitor');
-    await small.getByTestId('monitor-category-settlements').click();
+    const mobilePicker=small.getByTestId('monitor-mobile-select');
+    await mobilePicker.selectOption('settlements');
+    await small.getByTestId('monitor-results').waitFor();
+    assert.equal(await mobilePicker.inputValue(),'settlements');
+    await small.getByTestId('monitor-tab-source').click();
     await small.getByTestId('monitor-receipt-preview').waitFor();
-    await test('Mobile page opens without implicit bank reads and preserves owner click',async()=>{
+    await test('Mobile top picker shows only selected panel, with no implicit source reads',async()=>{
       const previous=countReads();
+      assert.equal(await small.getByTestId('monitor-sections').isVisible(),false);
+      assert.equal(await mobilePicker.isVisible(),true);
       assert(await small.getByTestId('monitor-receipt-preview-start').count()===1);
+      assert.equal(await small.getByTestId('monitor-results').count(),0);
       assert.equal(countReads(),previous);
       await small.getByTestId('monitor-receipt-preview-start').click();
       await small.getByText(/معاينة سندات القبض غير مفعّلة بعد/).waitFor();
