@@ -5,6 +5,8 @@ on:
       - "backend/operational_monitor*.py"
       - "backend/tests/test_operational_monitor*.py"
       - "frontend/src/pages/operational/ApprovedMonitoringCenter*"
+      - "frontend/src/pages/operational/SettlementReceiptPreview*"
+      - "frontend/src/pages/operational/operationalMonitoringApi.js"
       - ".github/workflows/operational-monitor-focused.yml"
   workflow_dispatch:
 
