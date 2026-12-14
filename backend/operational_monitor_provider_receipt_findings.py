@@ -25,12 +25,6 @@ REASONS = {
     "receipt_read_unavailable": "مصدر السند غير متاح للتحقق حاليًا",
 }
 CODE = re.compile(r"[a-z][a-z0-9_]{1,100}\Z")
-VALID = frozenset({
-    "recorded_on_account", "waiting_statement", "linked", "posted",
-    "needs_review", "source_unavailable",
-})
-
-
 def _id(value):
     return (isinstance(value, str) and 0 < len(value) <= 160
             and value == value.strip() and all(ord(c) >= 32 for c in value))
@@ -67,10 +61,17 @@ def project_one_provider_receipt(*, owner_id, receipt_id, readback):
 
     status = readback.get("status")
     recorded = readback.get("receipt_recorded") is True
-    if status in ("posted", "waiting_statement", "recorded_on_account") and recorded:
+    if status in ("waiting_statement", "recorded_on_account") and recorded:
+        return base
+    # A source may display a posted marker even though the ledger journal is
+    # missing or reversed. Never suppress it without independent journal and
+    # preserved statement verification supplied by the trusted reader.
+    if (status == "posted" and recorded
+            and readback.get("statement_verified") is True
+            and readback.get("journal_verified") is True):
         return base
 
-    if status == "linked" and recorded:
+    if status == "linked" and recorded and readback.get("statement_verified") is True:
         state = "pending_settlement"
         reason = "accountant_receipt_settlement_not_posted"
         label = "سند قبض مرتبط بكشف تسوية ولم يُرحّل بعد"
