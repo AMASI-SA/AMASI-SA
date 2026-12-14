@@ -597,6 +597,67 @@ def test_receipt_manifest_over_512_returns_unknown_without_a_truncated_success(m
     run(execute)
 
 
+def test_multi_page_candidate_does_not_clear_old_receipt_or_shipping_exception(monkeypatch):
+    from operational_monitor_provider_receipt_paging import (
+        FLAG as PAGING_FLAG, _read_private_receipt_page,
+    )
+    from operational_monitor_provider_receipt_findings import project_one_provider_receipt
+    from operational_monitor_settlement_generation_read import read_exact_saved_settlement_generation
+    from operational_monitor_settlements_candidate_merge import compose_saved_settlements_with_receipt_pages
+    from operational_monitor_snapshot_publisher import publish_verified_projection
+
+    isolated()
+    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.setenv(PAGING_FLAG, "1")
+    monkeypatch.setenv("MEZAN_MONITOR_SETTLEMENT_GENERATION_PREVIEW_ENABLED", "1")
+
+    async def execute(db):
+        receipt = await voucher(db)
+        await settle(db, receipt)
+        await db.mz2_bank_receipts.insert_many([
+            {"user_id": "owner", "id": f"synthetic-source-{n:02d}"}
+            for n in range(25)
+        ])
+        old_voucher = project_one_provider_receipt(
+            owner_id="owner", receipt_id=receipt["id"],
+            readback={"enabled": True, "status": "needs_review",
+                      "reason_code": "receipt_duplicate", "receipt_recorded": True,
+                      "provider": "tamara", "currency": "SAR", "amount": receipt["amount"]},
+        )["findings"][0]
+        shipping = dict(source_id="shipping:old", reference="shipment-old",
+                        source_type="shipping", expected_effect="shipping_cost",
+                        status="not_posted", reason_code="shipping_not_posted")
+        proof = dict(owner_id="owner", category="settlements",
+                     observed_at="2026-10-07T01:00:00+03:00",
+                     source_complete=False, effects_complete=False, source_available=True,
+                     source_digest="a" * 64, effects_digest="b" * 64)
+        published = await publish_verified_projection(db, proof, [shipping, old_voucher])
+        before = await inventory(db)
+        auth = dict(owner_id="owner", bound_owner_id="owner", authorize_owner=authorize)
+        a = await _read_private_receipt_page(db, **auth, offset=0)
+        b = await _read_private_receipt_page(
+            db, **auth, offset=25,
+            expected_manifest_digest=a["manifest_digest"])
+        saved = await read_exact_saved_settlement_generation(
+            db, **auth, expected_generation=published["generation"])
+        assert saved["status"] == "verified_saved_generation", saved
+        preview = compose_saved_settlements_with_receipt_pages(
+            saved, [a, b], owner_id="owner")
+        assert before == await inventory(db)
+        assert preview["status"] == "preview_only" and preview["coverage"] == "partial"
+        assert preview["count"] is None and preview["resolved_count"] == 0
+        assert preview["observed_count"] == 27
+        assert preview["newly_observed_count"] == 25
+        assert preview["inspected_receipts"] == 26
+        assert preview["findings"][0]["source_id"] == "shipping:old"
+        assert any(x["source_id"] == old_voucher["source_id"]
+                   and x["reason_code"] == "receipt_duplicate" for x in preview["findings"])
+        assert preview["eligible_for_independent_category_publication"] is False
+        assert preview["financial_posting_performed"] is False
+        assert "_verified_readings" not in preview
+    run(execute)
+
+
 @pytest.mark.parametrize("source", ["manual", "no_ref", "daily", "daily_later", "auto"])
 def test_receipt_exists_before_provider_statement(monkeypatch, source):
     isolated()
