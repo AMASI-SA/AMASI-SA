@@ -69,6 +69,21 @@ def test_prepare_refund_source_exception_drops_customer_pii():
     assert data["rows"][0]["owner_id"] == "owner1"
 
 
+def test_saved_row_content_seal_detects_changed_reason_without_changing_generation():
+    from operational_monitor_snapshot_publisher import fingerprint
+    prepared = normalize(PROOF, [ROW])
+    public = [dict((k, v) for k, v in prepared["rows"][0].items()
+                   if k in {"source_id", "reference", "source_type", "reason_code",
+                            "reason_label", "status", "expected_effect",
+                            "recorded_effect_id", "business_date", "amount",
+                            "currency", "case_id", "refund_reference",
+                            "refund_scope", "refund_source_type",
+                            "refund_source_id", "refund_source_label"})]
+    assert prepared["header"]["items_digest"] == fingerprint(["monitor-items-v1", public])
+    altered = [{**public[0], "reason_code": "unverified_change"}]
+    assert prepared["header"]["items_digest"] != fingerprint(["monitor-items-v1", altered])
+
+
 def test_complete_source_and_effect_coverage_are_both_required_for_certified_zero():
     assert normalize(PROOF, [])["header"]["coverage"] == "complete"
     assert normalize({**PROOF, "effects_complete": False}, [])["header"]["coverage"] == "partial"
