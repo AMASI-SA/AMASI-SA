@@ -475,3 +475,41 @@ missing group in one isolated read does not certify complete merchant-wide
 absence. The optional owner-scoped reader remains disabled, unmounted and
 unscheduled. A synthetic isolated MongoDB test deletes the group or changes
 its owner/operation and preserves the original SAR amount and merchant.
+
+
+## Paged native provider bank receipt scan: preview only
+
+The continuation branch of draft #2399 adds
+`backend/operational_monitor_provider_receipt_paging.py`. It is **not mounted**
+in HTTP, a scheduler or any financial workflow. The additional environment
+switch `MEZAN_MONITOR_PROVIDER_RECEIPT_PAGING_ENABLED` defaults off and
+requires the existing individual native receipt read switch before any scan.
+
+Each explicit owner-authorized call reads at most **25** original voucher IDs
+from a sorted owner-bound manifest (capped at **512** IDs). The list is read
+again after the page's individually verified native receipt checks. A later
+page must present the previous manifest fingerprint and its exact next
+offset; a changed manifest, duplicate/non-string identity, out-of-bounds
+continuation, over-limit source inventory or changed authorization returns
+unavailable or fails closed. The manifest fingerprint is for comparison
+only, **not** authorization, bank confirmation or proof of completeness.
+
+`assemble_verified_receipt_pages` requires contiguous, nonoverlapping pages
+from offset zero to the terminal page, identical manifest digests, and
+recalculates every page's candidate findings. A missing page never silently
+declares the last 25 receipts clean. The assembled result still states
+`coverage: partial`, `count: null`, and
+`eligible_for_independent_category_publication: false`.
+No ledger account balances, native receipts, monitoring headers or existing
+financial effect inventories are mutated. Results from separately requested
+pages cannot establish an atomic cross-system snapshot or settle an old
+missing-entry finding; those still require independently repeated exact
+source and journal proof. Do not present the assembled sample as a completed
+merchant-wide reconciliation or use it to overwrite unrelated monitoring
+findings.
+
+Focused isolated tests cover 40 receipts across two pages, a 25-receipt
+boundary, changed source/evidence/owner/cursor proofs, unknown and empty
+sources. Disposable MongoDB tests cover 26 receipts across two pages and a
+new receipt arriving between pages. Test results must be verified for the
+exact head SHA before acceptance.
