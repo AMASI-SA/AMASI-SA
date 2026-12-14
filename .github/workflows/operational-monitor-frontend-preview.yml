@@ -52,7 +52,7 @@ jobs:
           # release, preview server, backend, deployment or publish adapter.
           node ./node_modules/vite/bin/vite.js build --outDir "$RUNNER_TEMP/monitor-vite-check"
           test -s "$RUNNER_TEMP/monitor-vite-check/index.html"
-          find "$RUNNER_TEMP/monitor-vite-check" -type f -name '*.js' | grep -q .
+          test -n "$(find "$RUNNER_TEMP/monitor-vite-check" -type f -name '*.js' -print -quit)"
           test ! -e .release
       - name: Ensure no source code was mutated by the isolated build
         run: |
