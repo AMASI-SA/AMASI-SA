@@ -44,7 +44,7 @@ async def test_tool_schema_complete_hoodie_publication_and_repeat(gateway):
     db, provider, rpc, call = gateway
     descriptors = (await rpc("tools/list"))["result"]["tools"]
     by_name = {t["name"]: t for t in descriptors}
-    assert len(descriptors) == 21
+    assert len(descriptors) == 22
     tool = by_name["mezan_product_preview"]
     Draft202012Validator.check_schema(tool["inputSchema"])
     Draft202012Validator(tool["inputSchema"]).validate(hoodie())
@@ -123,6 +123,91 @@ def test_flat_option_values_adapter_rejects_missing_ids_and_coerced_values():
                   {"value_names": ["  "]}, {"action": "provider"}):
         with pytest.raises(ValidationError):
             OptionValuesPreview.model_validate({**base, **extra})
+
+
+@pytest.mark.asyncio
+async def test_manage_existing_product_option_create_update_delete_preview(gateway, monkeypatch):
+    db, provider, rpc, call = gateway
+    await seed(db, provider)
+    monkeypatch.setattr("mezan_mcp.products_provider.call_salla", provider.call)
+    provider.products["123"]["options"] = [{
+        "id": 300, "name": "المقاس", "type": "radio", "required": True,
+        "display_type": "text", "values": [{"id": 301, "name": "S", "price": 0},
+                                          {"id": 302, "name": "M", "price": 0}],
+    }]
+    tools = {item["name"]: item for item in (await rpc("tools/list"))["result"]["tools"]}
+    tool = tools["mezan_product_option_manage_preview"]
+    Draft202012Validator.check_schema(tool["inputSchema"])
+    assert tool["annotations"]["readOnlyHint"] is False
+    assert tool["annotations"]["destructiveHint"] is False
+
+    requests = (
+        {"mode": "create", "product_id": "123", "option_name": "تغليف هدية",
+         "value_names": ["بدون", "بكج هدية"], "required": False,
+         "idempotency_key": "option_create_test_1"},
+        {"mode": "update", "product_id": "123", "option_id": "300",
+         "option_name": "المقاس بالعمر", "value_names": ["6-9 أشهر", "12 سنة"],
+         "idempotency_key": "option_update_test_1"},
+        {"mode": "delete", "product_id": "123", "option_id": "300",
+         "idempotency_key": "option_delete_test_1"},
+    )
+    for request in requests:
+        Draft202012Validator(tool["inputSchema"]).validate(request)
+        first = await call("mezan_product_option_manage_preview", request)
+        assert first["isError"] is False, first
+        preview = first["structuredContent"]
+        assert preview["status"] == "ready" and not preview["provider_write_attempted"]
+        assert preview["planned"]["kind"] == "option_" + request["mode"]
+        assert preview["planned"]["product_id"] == "123"
+        if request["mode"] == "create":
+            assert preview["planned"]["option"]["name"] == "تغليف هدية"
+        elif request["mode"] == "update":
+            assert preview["effects"]["replaces_option_values"] is True
+        else:
+            assert preview["effects"]["removes_option_and_variants"] is True
+        repeat = await call("mezan_product_option_manage_preview", request)
+        assert repeat["structuredContent"]["proposal_id"] == preview["proposal_id"]
+        assert not provider.writes
+    assert [v["name"] for v in provider.products["123"]["options"][0]["values"]] == ["S", "M"]
+
+
+def test_option_management_adapter_validates_mode_values_and_prices():
+    from pydantic import ValidationError
+    from mezan_mcp.products_contract import OptionManagementPreview
+    common = {"product_id": "123", "idempotency_key": "option_manage_test"}
+    create = {"mode": "create", **common, "option_name": "تغليف",
+              "value_names": ["عادي", "بكج"], "value_prices": [0.0, 25.0]}
+    result = OptionManagementPreview.model_validate(create).to_preview()
+    assert result == {"action": "provider", "idempotency_key": "option_manage_test",
+                      "operation": {"kind": "option_create", "product_id": "123",
+                                    "option": {"name": "تغليف", "values": [
+                                        {"name": "عادي", "price": 0.0},
+                                        {"name": "بكج", "price": 25.0}]}}}
+    rename = OptionManagementPreview.model_validate(
+        {"mode": "update", **common, "option_id": "300", "option_name": "المقاس بالعمر"})
+    assert rename.to_preview()["operation"]["changes"] == {"name": "المقاس بالعمر"}
+    remove = OptionManagementPreview.model_validate(
+        {"mode": "delete", **common, "option_id": "300"})
+    assert remove.to_preview()["operation"] == {
+        "kind": "option_delete", "product_id": "123", "option_id": "300"}
+    invalid = (
+        {"mode": "create", **common, "option_name": "تغليف"},
+        {"mode": "create", **common, "option_id": "300", "option_name": "تغليف", "value_names": ["نعم"]},
+        {"mode": "create", **common, "option_name": "تغليف", "value_names": ["x", "x"]},
+        {"mode": "create", **common, "option_name": "تغليف", "value_names": ["x"], "value_prices": [1.0, 2.0]},
+        {"mode": "update", **common, "option_id": "300"},
+        {"mode": "update", **common, "option_name": "مقاس"},
+        {"mode": "delete", **common, "option_id": "300", "option_name": "حذف"},
+        {"mode": "delete", **common, "option_id": "300", "value_names": ["x"]},
+        {"mode": "delete", **common, "option_id": "300", "required": False},
+        {"mode": "delete", **common, "option_id": "300", "unexpected": True},
+        {"mode": "create", **common, "option_name": "x", "value_names": ["yes"], "value_prices": [True]},
+        {"mode": "create", **common, "option_name": "x", "value_names": [123]},
+        {"mode": "delete", **common, "option_id": "0"},
+    )
+    for bad in invalid:
+        with pytest.raises(ValidationError):
+            OptionManagementPreview.model_validate(bad)
 
 
 @pytest.mark.asyncio
