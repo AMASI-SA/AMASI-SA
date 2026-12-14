@@ -87,3 +87,50 @@ full accounting has been reconciled. Production eligibility additionally
 requires owner-authenticated release approval, unchanged production Codex
 writer identity, separately governed deployment, and a post-deployment
 read-only health check. None of those is performed by this document.
+
+
+## Offline evidence structure check (does not authenticate stage)
+
+The draft now includes `backend/operational_monitor_stage_evidence.py`, a
+**purely offline** validator of a sanitized JSON handoff. It never makes
+HTTP/database requests, opens a bank record, activates a feature flag, or
+approves deployment. Its output deliberately says
+`structure_valid_manual_verification_required`, NOT "owner accepted".
+
+Only an **independent authorized stage reviewer** may collect the evidence
+from a separately isolated stage after a real owner login. Do not create an
+attestation merely by copying unit-test fixtures or GitHub synthetic evidence.
+Do not upload any raw source receipts, customer data, session cookies,
+bank messages, tokens, or fingerprint collection credentials to GitHub.
+
+Run against a locally retained, sanitized evidence file:
+
+```sh
+PYTHONPATH=backend python -m operational_monitor_stage_evidence \
+  --evidence /private/stage/monitor-evidence-sanitized.json \
+  --expected-sha FULL_40_CHARACTER_CANDIDATE_COMMIT_SHA
+```
+
+Required schema: `mezan-monitor-owner-stage-evidence-v1`. It must contain
+the exact candidate SHA, isolated-stage and real-owner/journal-view
+attestations, staff/foreign-owner/revocation 403 test results, non-GET
+rejection, explicit click-only GET activity, zero mutating HTTP requests,
+all preview switches OFF before and after, preserved previously saved
+alerts, fail-closed manifest-change/oversize tests and partial-only
+receipt pages (at most 25 IDs per page, 512 in one manifest). The `count`
+field remains `null` and both posting and full-source-inventory flags
+are `false`.
+
+An independent source observer must supply **before and after**, for each
+of these eight collections, only `{sha256, row_count}`: bank_receipts,
+daily_movements, settlement_drafts, journal_groups, journal_entries,
+operational_balances, monitor_headers and monitor_items. Missing sources,
+changed fingerprints even with unchanged row counts, inconsistent page
+cursors, or invalid permission tests cause a **rejected** result. The
+validator emits only reason codes, not the data it received.
+
+A structural pass **does not** verify the reviewer's signature, authenticity
+of owner credentials, correctness of original source reads, the integrity
+of the independent fingerprint procedure, full merchant financial coverage,
+or release authorization. The separate human owner-session acceptance and
+production release/backup identity gates above remain mandatory.
