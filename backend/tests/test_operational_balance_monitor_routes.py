@@ -185,3 +185,28 @@ def test_nonowner_cannot_read_native_salla_source_audit_even_if_recorded(monkeyp
     assert api.post(
         "/operational-balances/workspace/monitoring/orders/native-salla-gaps"
     ).status_code == 405
+
+
+def test_managed_page_policy_only_allows_exact_receipt_preview_get():
+    """The managed browser policy must not block the owner preview, or open writes."""
+    import pytest
+    from fastapi import HTTPException
+    from operational_web_page_policy import API, enforce_operational_web_pages
+
+    managed = {"balances.home": "read"}
+    preview = API + "/workspace/monitoring/settlements/receipt-preview"
+    assert enforce_operational_web_pages(managed, preview, "GET") is None
+
+    for method in ("POST", "PUT", "PATCH", "DELETE"):
+        with pytest.raises(HTTPException) as rejected:
+            enforce_operational_web_pages(managed, preview, method)
+        assert rejected.value.status_code == 403
+
+    for unknown in (
+        preview + "/delete", preview + "/admin",
+        API + "/workspace/monitoring/settlements/receipt-preview-all",
+        API + "/workspace/monitoring/settlements/other-source",
+    ):
+        with pytest.raises(HTTPException) as rejected:
+            enforce_operational_web_pages(managed, unknown, "GET")
+        assert rejected.value.status_code == 403
