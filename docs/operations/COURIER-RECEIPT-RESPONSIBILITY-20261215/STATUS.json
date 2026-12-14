@@ -1,0 +1,32 @@
+{
+  "task_id": "COURIER-RECEIPT-RESPONSIBILITY-20261215",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-receipt-responsibility-20261215",
+  "baseline_sha": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
+  "status": "WIP_unit_regression_verified_real_mongo_verification_pending",
+  "scope": "Fix false operational_driver_responsibility_conflict after catalogue-name refresh while preserving exact receipt financial evidence and approval authority.",
+  "live_evidence": [
+    "User reports the separate supplier invoice was accepted; new incident is courier receipt approval.",
+    "Read-only order lookup confirms delivered status and matching screenshot total.",
+    "Owner cloud UI independently shows the same receipt pending with approval and rejection disabled by evidence validation. No live decision was attempted.",
+    "Connected manifest identified running source dbe08586601316cfc873affb186df20a8c455197. It is stored evidence and does not certify current monetary completeness.",
+    "No raw production responsibility record was exposed by the available read surfaces. Exact production seal mismatch is not independently certified."
+  ],
+  "reproduced_mechanism": "The existing refresh adds or changes obligation.name after responsibility registration. The full-row seal then fails even though the financial source, amount, driver and order are unchanged.",
+  "implementation": "Exclude only mutable display name from newly computed responsibility seals and retain verification of exact legacy full-row seals. Existing name-less proofs validate without rewriting historical records. All source, identity, currency, amount, release, allocation and destination checks remain.",
+  "verification": [
+    "Before fix: focused display-name regression failed with exact operational_driver_responsibility_conflict; eleven neighboring cases passed.",
+    "After fix: twelve focused pure tests passed, including financial and identity tampering rejection and legacy full-row compatibility.",
+    "Added six real replica-set lifecycle cases covering bank/POS and inline/packed/paged storage; execution pending.",
+    "git diff --check passed. No native application or API contract change."
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "mobile_changed": false,
+  "merge_release_lease_or_publish": "none",
+  "unrelated_work_preserved": [
+    "Original dirty Qoyod checkout, previous supplier diagnosis and unsaved cloud editors.",
+    "Separate courier cancellation draft PR2438 and prior balance-release acceptance holds."
+  ],
+  "next_safe_action": "Run new and existing responsibility, receipt review, real-Mongo atomicity and projection regressions on an owned disposable localhost replica set. Inspect diff and create a draft review checkpoint. No live approval, historical repair, APK update or production deployment is authorized by this test."
+}
