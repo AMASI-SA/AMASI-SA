@@ -1,7 +1,7 @@
-"""Explicit, scoped receipt review over the existing transactional writer.
+"""Tenant-wide manual receipt review with separately scoped statement reads.
 
-Only the saved queue is read. No source refresh, automatic approval, balance
-backfill, or second financial writer is introduced by the workspace.
+Read the saved queue without source refresh or historical balance backfill.
+Authorized decisions commit a durable accounting job before acknowledging.
 """
 from hashlib import sha256
 from math import ceil

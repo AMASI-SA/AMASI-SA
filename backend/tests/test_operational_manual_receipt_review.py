@@ -287,3 +287,65 @@ def test_unknown_saved_money_is_an_explicit_accounting_hold_without_rejecting_th
         assert review['status'] == 'approved' and review['accounting_posting_status'] == 'pending_accounting'
         assert review['accounting_posting_note']
     run(scenario)
+
+
+def test_permission_revoked_after_decision_staging_rolls_back_acknowledgement_and_job(monkeypatch):
+    from fastapi import HTTPException
+    from operational_driver_review_store import EVENTS, ReviewDatabase
+    from operational_manual_receipt_review import approve
+    original_get = ReviewDatabase.__getitem__
+
+    async def scenario(db):
+        assignment, _ = await seed(db, 'bank_transfer')
+        await db.users.insert_one({'id': 'staff', 'role': 'employee', 'created_by': 'owner', 'is_active': True,
+            'operational_balance_access': {'owner_id': 'owner', 'enabled': True, 'version': 1,
+                'operations': ['courier.review'], 'resources': []}})
+        before = await read(db, 'owner')
+        class RevokeAfterInsert:
+            def __init__(self, target): self.target = target
+            def __getattr__(self, name): return getattr(self.target, name)
+            async def insert_one(self, row):
+                result = await self.target.insert_one(row)
+                await db.users.update_one({'id': 'staff'}, {'$set': {'operational_balance_access.operations': []}})
+                return result
+        def get(self, name):
+            target = original_get(self, name)
+            return RevokeAfterInsert(target) if name == EVENTS else target
+        monkeypatch.setattr(ReviewDatabase, '__getitem__', get)
+        with pytest.raises(HTTPException) as error:
+            await approve(db, principal={'id': 'staff'}, assignment_id=assignment, clock=NOW)
+        assert error.value.status_code == 403
+        assert (await db.store_delivery_payment_reviews.find_one({'assignment_id': assignment}))['status'] == 'pending'
+        assert await db[EVENTS].count_documents({'approval_policy': 'employee_manual_receipt_approval_v1'}) == 0
+        assert await read(db, 'owner') == before
+    run(scenario)
+
+
+def test_worker_resumes_a_durable_decision_with_a_fresh_client_and_stops_cleanly():
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from operational_manual_receipt_review import approve
+    from operational_manual_receipt_worker import start_worker
+    from operational_driver_review_store import EVENTS
+    import os
+
+    async def scenario(db):
+        assignment, _ = await seed(db, 'card_terminal')
+        ack = await approve(db, principal={'id': 'owner'}, assignment_id=assignment, clock=NOW)
+        uri = os.environ['MZ2_TEST_MONGO_URI']
+        assert uri.startswith('mongodb://127.0.0.1:')
+        fresh_client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
+        task = await start_worker(fresh_client[db.name])
+        try:
+            async with asyncio.timeout(10):
+                while (await db[EVENTS].find_one({'_id': ack['event_id']}))['posting_status'] != 'posted':
+                    await asyncio.sleep(.05)
+            state = await read(db, 'owner')
+            assert len(state['driver_payment_review_facts']) == 1
+            assert (await db[EVENTS].index_information())['manual_receipt_post_queue_v1']['key'] == [
+                ('approval_policy', 1), ('posting_status', 1), ('at', 1)]
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            fresh_client.close()
+        assert task.cancelled()
+    run(scenario)

@@ -52,7 +52,7 @@ def test_receipt_only_queue_detail_and_exact_bank_candidates_do_not_open_ledger(
         await receipt_only(db)
         queue = await http.get(BASE + '/reviews', headers=STAFF)
         assert queue.status_code == 200, queue.text
-        assert queue.json()['total'] == 7
+        assert queue.json()['total'] == 8
         assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 200
         await db.mz2_daily_movements.insert_many([
             {'user_id': 'owner', 'id': key, 'bank_account_id': bank, 'amount': amount,
@@ -67,23 +67,17 @@ def test_receipt_only_queue_detail_and_exact_bank_candidates_do_not_open_ledger(
         with pytest.raises(HTTPException):
             async with guard_access(db, {'id': 'staff'}, 'owner', 'accounts.transfer', [('bank', 'bank')]):
                 pytest.fail('receipt approval granted general bank transfers')
-        assert (await http.get(BASE + '/reviews/hidden', headers=STAFF)).status_code == 404
+        assert (await http.get(BASE + '/reviews/hidden', headers=STAFF)).status_code == 200
         assert (await http.get(BASE + '/reviews/foreign', headers=STAFF)).status_code == 404
     run(scenario)
 
 
-def test_receipt_options_enable_only_the_authorized_receiving_bank(monkeypatch):
-    import operational_driver_payment_review as service
+def test_manual_options_expose_saved_bank_without_reading_other_bank_choices(monkeypatch):
     import store_delivery_bank_identity as banks
 
-    async def options(db, *, authorize_review, **kwargs):
-        await authorize_review(db)
-        return {'bank_account_id': 'bank', 'pos_receivables': []}
-
     async def bank_choices(*args, **kwargs):
-        return {'items': [{'id': 'bank', 'name': 'Receiving bank'}, {'id': 'foreign', 'name': 'Other bank'}]}
+        pytest.fail('Manual options must not read a general bank catalog')
 
-    monkeypatch.setattr(service, 'options', options)
     monkeypatch.setattr(banks, 'collection_bank_accounts', bank_choices)
 
     async def scenario(db, http):
@@ -91,8 +85,9 @@ def test_receipt_options_enable_only_the_authorized_receiving_bank(monkeypatch):
         await receipt_only(db)
         result = await http.get(BASE + '/reviews/assignment-0/options', headers=STAFF)
         assert result.status_code == 200, result.text
-        assert result.json()['banks'] == [{'id': 'bank', 'name': 'Receiving bank'}]
-        assert result.json()['can_select_bank_movement'] is True
+        assert [row['id'] for row in result.json()['banks']] == ['bank']
+        assert result.json()['can_select_bank_movement'] is False
+        assert result.json()['manual_approval'] and result.json()['can_approve']
     run(scenario)
 
 
@@ -119,7 +114,7 @@ def test_receipt_bank_picker_is_separate_from_general_payment_picker():
 
 
 @pytest.mark.parametrize('native_action', [True, False])
-def test_native_employee_options_use_receipt_scope_and_keep_native_action_required(monkeypatch, native_action):
+def test_native_employee_with_fresh_review_grant_needs_no_second_action_grant(monkeypatch, native_action):
     from fastapi import FastAPI
     import httpx
     from backend.tests.test_store_delivery_noncash_review import seed as complete_review, NOW
@@ -142,24 +137,15 @@ def test_native_employee_options_use_receipt_scope_and_keep_native_action_requir
         app.include_router(make_store_delivery_payment_review_router(db, lambda: principal))
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://test') as mobile:
             result = await mobile.get('/store-delivery/payment-review/' + assignment + '/approval-options')
-            assert result.status_code == (200 if native_action else 403), result.text
-            if native_action:
-                assert result.json()['can_approve'] is True
-                assert [row['id'] for row in result.json()['bank_movements']] == ['bank-movement-1']
+            assert result.status_code == 200, result.text
+            assert result.json()['can_approve'] is True
+            assert [row['option_type'] for row in result.json()['bank_movements']] == ['receipt_confirmation']
         assert await db[STATES].find_one({}) == before
     run(scenario)
 
 
-def test_receipt_approval_is_bound_to_saved_bank_and_grant_revocation(monkeypatch):
-    import operational_driver_payment_review as service
-    calls = []
-
-    async def writer(db, *, owner, actor, assignment_id, payload, authorize_review):
-        await authorize_review(db)
-        calls.append((actor, payload.destination_financial_id))
-        return {'decision': payload.decision, 'financial_source': 'operational'}
-
-    monkeypatch.setattr(service, 'review_payment', writer)
+def test_manual_approval_ignores_client_bank_override_and_rechecks_review_grant():
+    from operational_driver_review_store import EVENTS
 
     async def scenario(db, http):
         await seed(db)
@@ -169,14 +155,19 @@ def test_receipt_approval_is_bound_to_saved_bank_and_grant_revocation(monkeypatc
                    'expected_review_revision': 1, 'expected_session_scope': 'scope'}
         wrong = await http.post(BASE + '/reviews/assignment-0', json={**payload,
                                 'destination_financial_id': 'foreign'}, headers=STAFF)
-        assert wrong.status_code == 403 and not calls
+        assert wrong.status_code == 200, wrong.text
+        decision = await db[EVENTS].find_one({'_id': wrong.json()['event_id']})
+        assert decision['review_snapshot']['bank_account_id'] == 'bank'
         approved = await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)
         assert approved.status_code == 200, approved.text
-        assert calls == [('staff', 'bank')]
+        assert approved.json() == wrong.json()
         await receipt_only(db, version=2, banks=[])
-        assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 404
-        assert (await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)).status_code == 404
-        assert calls == [('staff', 'bank')]
+        assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 200
+        assert (await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)).json() == wrong.json()
+        await db.users.update_one({'id': 'staff'}, {'$set': {'operational_balance_access.operations': []}})
+        assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 403
+        assert (await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)).status_code == 403
+        assert await db[EVENTS].count_documents({'approval_policy': 'employee_manual_receipt_approval_v1'}) == 1
     run(scenario)
 
 

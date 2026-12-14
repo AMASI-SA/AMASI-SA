@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "wip_manual_fast_ack_25_backend_passed_neighbor_policy_and_audit_fix_pending",
+  "status": "source_candidate_local_checks_passed_hosted_ci_pending",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -32,19 +32,23 @@
     "Fresh affected UI4suites71tests passed,14.329s,exit0 with the repository Jest exports resolver and isolated project-locked react-router/react-router-dom7.18.5. Explicit Windows testMatch fixes discovery under .codex. Earlier local dependency/discovery failures are not product passes. UI JSON retained privately.",
     "Expanded manual/optional real-Mongo suite:25passed,25.575s,exit0,zero skips/errors. Includes inline/packed/paged/archived packed bank/POS responsibility release, unchanged history/fees/openings, live mobile grant revocation, legacy owner linkage and unknown-money explicit accounting hold.",
     "Neighboring backend180tests:166passed/14failed,76.622s,exit1. Thirteen failures assert superseded user-facing scope/matching contracts; one exposed a real detail projection omission of reviewer audit fields. Tests now state the controlling manual policy and retain raw statement/tenant security; audit projection fixed. Fresh validation pending; no all-green claim.",
-    "Two new approved-state UI indicators cover queued accounting and explicit accounting review. Prior4suites71tests passed; new cases and changed code still need fresh run."
+    "Two new approved-state UI indicators cover queued accounting and explicit accounting review. Prior4suites71tests passed; new cases and changed code still need fresh run.",
+    "Revised combined neighboring/focused backend:205passed,92.57s,exit0; earlier14 failures resolved by the explicit new manual contract plus the genuine audit-field projection fix. An immediately preceding command named a nonexistent test file and collected none; that launch is not product evidence.",
+    "Additional overlapping access/workspace/worker suite:42passed,46.00s,exit0. Includes fresh-client durable worker startup/index/cancellation, permission revocation after job insertion rolls back all metadata and job, saved-destination-only posting context, independent raw bank authorization and both workspace methods posting exactly once.",
+    "Affected UI:4suites/73tests passed,15.404s,exit0,zero skipped. Both approved queued and accounting-hold states display saved approval without a false failure.",
+    "Removed unreachable earlier approval context-pinning branches after the manual early dispatch; rejection path retains its original strict authorizer. Final hosted CI must exercise this source candidate."
   ],
   "production_changed": false,
   "production_financial_writes": false,
   "mobile_changed": false,
-  "pr": null,
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2444",
   "release_lease_or_publish": "none for this follow-up; prior PR2440 completed and its lease is inactive",
   "unrelated_work_preserved": [
     "Original dirty Qoyod checkout and unsaved cloud editors",
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Run revised neighboring backend plus25focused tests and4UI suites; investigate any genuine failures without weakening raw bank, tenant, permission or monetary integrity. Verify worker recovery/registration and diff; commit/push, Draft PR and exact-head hosted CI. No /app mutation, release lease or new deployment yet. Owned loopback Mongo40508 remains running.",
+  "next_safe_action": "Push this final source candidate and verify exact remote SHA; update ledger, await exact-head PR2444 hosted checks and governed Linux intent candidate. Do not freeze intent until source is final; do not merge/publish before required checks. Before any shared /app mutation run its original inactive status. Use a fresh v5 A/B pair and all original gates. No production receipt decision as a test. Owned loopback Mongo40508 remains running pending hosted checks.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -61,5 +65,29 @@
   ],
   "acknowledgement_boundary": "Nonfinancial manual_review profile commits decision/status/job in a majority Mongo transaction but cannot access monetary state or receipt bytes, stage pages, replace state, classify statements, or acquire the financial owner mutex. It performs bounded metadata point reads and fresh authorization; retries of already-approved decisions are reads.",
   "worker_boundary": "manual_post runs in the already separate background process, consumes only its own sealed queued decisions, preserves compact/archive representation and uses owner/revision CAS. It never writes a native general ledger or fabricates a statement row. Unknown saved monetary data is explicitly pending_accounting, not a rejected approval or zero amount.",
-  "last_verified_source_checkpoint": "895fcb7315a22c397b6a68d5ce9b4ee714cd2b14"
+  "last_verified_source_checkpoint": "a6e00651d491d3206ae1c1ee57ed260ec2f36d01",
+  "changed_files": [
+    ".github/workflows/operational-balance-web.yml",
+    "backend/background_worker_runtime.py",
+    "backend/operational_balance_reviews.py",
+    "backend/operational_driver_payment_review.py",
+    "backend/operational_driver_receipt_confirmation.py",
+    "backend/operational_driver_responsibility.py",
+    "backend/operational_driver_review_report.py",
+    "backend/operational_driver_review_store.py",
+    "backend/operational_manual_receipt_review.py",
+    "backend/operational_manual_receipt_worker.py",
+    "backend/store_delivery_payment_review_routes.py",
+    "backend/tests/test_operational_balance_receipt_only_access.py",
+    "backend/tests/test_operational_balance_review_mongo.py",
+    "backend/tests/test_operational_balance_reviews.py",
+    "backend/tests/test_operational_driver_optional_bank_match.py",
+    "backend/tests/test_operational_driver_review_mongo.py",
+    "backend/tests/test_operational_manual_receipt_review.py",
+    "docs/operations/COURIER-RECEIPT-OPTIONAL-BANK-MATCH-20261215/STATUS.json",
+    "frontend/src/pages/StoreDeliveryPaymentReview.jsx",
+    "frontend/src/pages/operational/DriverPaymentReview.test.jsx",
+    "frontend/src/pages/operational/SimpleBalanceReviews.jsx",
+    "frontend/src/pages/operational/SimpleBalanceReviews.test.jsx"
+  ]
 }

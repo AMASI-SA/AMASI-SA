@@ -190,35 +190,10 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         prior_operational_decision = (prior.get("financial_source") == "operational"
             and prior.get("status") in {"approved", "rejected"}
             and prior.get("operational_review_revision") == prior.get("revision", 1))
-        # Older Android echoes only its selected choice ID. The receipt-only
-        # choice binds the exact actor/review/bank/revision/operational period,
-        # so it can pin the missing context without accepting an unscoped or
-        # stale ordinary bank-movement request. The transactional writer checks
-        # that choice and the complete receipt/delivery proof again.
-        from operational_driver_receipt_confirmation import PREFIX, choice_id
-        if (payload.decision == 'approved' and prior.get('payment_method') == 'bank_transfer'
-                and (source == 'operational' or prior_operational_decision)
-                and isinstance(payload.settlement_reference, str) and payload.settlement_reference.startswith(PREFIX)
-                and payload.expected_financial_source is None and payload.expected_review_revision is None
-                and payload.expected_session_scope is None):
-            from operational_balance_store import read, digest
-            state = await read(db, user_id)
-            if payload.settlement_reference != choice_id(user_id, actor['id'], prior, state['started_at']):
-                raise HTTPException(409, detail={'code': 'operational_driver_receipt_confirmation_context_changed'})
-            payload = payload.model_copy(update={'expected_financial_source': 'operational',
-                'expected_review_revision': prior.get('revision', 1),
-                'expected_session_scope': digest([user_id, actor['id']])})
         if payload.expected_financial_source == "operational" or prior_operational_decision:
             from operational_balance_reviews import review_access
             async def allowed(database):
-                destination = payload.destination_financial_id if payload.decision == "approved" else None
-                _, _, policy, saved = await review_access(database, actor, expected_owner=user_id,
-                                                         assignment_id=assignment_id, destination=destination)
-                from operational_driver_receipt_confirmation import is_receipt_confirmation
-                if (payload.decision == 'approved' and saved.get('payment_method') == 'bank_transfer'
-                        and not is_receipt_confirmation(payload.settlement_reference)):
-                    from operational_balance_reviews import require_bank_movements
-                    require_bank_movements(policy, saved.get('bank_account_id'))
+                await review_access(database, actor, expected_owner=user_id, assignment_id=assignment_id)
             return await review_payment(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,
                                         payload=payload, authorize_review=allowed)
         if source == "operational":
