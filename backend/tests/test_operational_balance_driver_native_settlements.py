@@ -110,3 +110,60 @@ def test_saved_native_link_is_not_replayed_over_changed_or_missing_money(damage)
     after = calculated(data, before)
     assert after["movements"] == original
     assert any(r["code"] == "operational_driver_settlement_conflict" for r in after["engine"]["issues"])
+
+
+@pytest.mark.parametrize("decision", ["approved", "rejected"])
+def test_actual_native_request_decision_and_refresh_keep_one_operational_account(monkeypatch, decision):
+    from fastapi import FastAPI, HTTPException
+    from httpx import ASGITransport, AsyncClient
+    import store_delivery_settlement_routes as staff_routes
+    import store_delivery_driver_app_routes as driver_routes
+    from operational_balance_store import STATES, read
+    from operational_balance_service import refresh
+    from test_operational_balance_driver_direct_cash import seed
+    from test_operational_balance_integration import run
+    monkeypatch.setattr(staff_routes, "_now", lambda: NOW)
+    monkeypatch.setattr(driver_routes, "_now", lambda: NOW)
+    async def scenario(db):
+        await seed(db)
+        await db.store_drivers.insert_one({"id": "driver", "user_id": "owner", "status": "active",
+            "name": "Synthetic driver", "account_user_id": "driver-user"})
+        await db.accounts.insert_one({"id": "native-bank", "user_id": "owner", "status": "active",
+                                      "name": "Synthetic native bank", "account_type": "bank", "balance": 1000})
+        await refresh(db, "owner", clock=NOW)
+        async def owner():
+            return {"id": "owner", "role": "owner"}
+        async def driver():
+            return {"id": "driver-user", "created_by": "owner", "role": "store_driver", "_session_client": "amasi_mobile"}
+        app = FastAPI()
+        app.include_router(staff_routes.make_store_delivery_settlement_router(db, owner))
+        app.include_router(driver_routes.make_store_delivery_driver_app_router(db, driver))
+        async with AsyncClient(transport=ASGITransport(app), base_url="http://synthetic") as client:
+            response = await client.post("/store-delivery/settlements/driver/driver/earning-payment",
+                                         json={"amount": 3, "account_id": "native-bank"})
+            assert response.status_code == 201, response.text
+            request = response.json()
+            assert request["summary"]["delivery_earnings_due"] == 20
+            assert request["summary"]["pending_earning_payment"] == 3
+            pending = await refresh(db, "owner", clock=NOW)
+            assert pending["movements"] == []
+            assert pending["engine"]["obligations"]["shipping:100:base_shipping"]["confirmed"] == "20.00"
+            response = await client.post("/store-delivery/app/settlements/" + request["settlement"]["id"] + "/decision",
+                                         json={"decision": decision, "reason": "synthetic decision"})
+            assert response.status_code == 200, response.text
+        if decision == "approved":
+            with pytest.raises(HTTPException) as error:
+                await staff_routes._totals(db, "owner", "driver")
+            assert error.value.status_code == 409
+        result = await refresh(db, "owner", clock=NOW)
+        expected_paid = 3 if decision == "approved" else 0
+        assert len(result["movements"]) == (1 if decision == "approved" else 0)
+        assert (await staff_routes._totals(db, "owner", "driver"))["delivery_earnings_paid"] == expected_paid
+        assert (await staff_routes._totals(db, "owner", "driver"))["net_due_from_driver"] == 180 + expected_paid
+        next_result = await refresh(db, "owner", clock=NOW)
+        assert next_result["movements"] == result["movements"]
+        assert next_result["engine"]["obligations"] == result["engine"]["obligations"]
+        assert (await db.accounts.find_one({"id": "native-bank"}))["balance"] == 1000
+        assert await db.general_ledger.count_documents({}) == 0
+        assert await db.accounting_general_ledger_v2.count_documents({}) == 0
+    run(scenario)

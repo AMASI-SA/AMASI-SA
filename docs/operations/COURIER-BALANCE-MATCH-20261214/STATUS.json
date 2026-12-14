@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-balance-match-20261214",
   "production_base": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
-  "status": "WIP: canonical native settlement bridge implemented; further integrated verification and private audit required",
+  "status": "WIP: review found missing operational cash counterpart in native settlement bridge; correction and renewed verification required before release",
   "scope": "Unify courier balances across staff app, balances app and operational accounting from the same database-backed canonical account. Audit every courier: delivered services and frozen fees, cash custody, remittances, payments, pending receipts and settlements. First correct verified fee accrual; then reconcile reports and accountant records before accepting amounts.",
   "confirmed_mechanisms": [
     "Native store-delivery totals read only native earning, collection and settlement records; separate operational account payments are omitted.",
@@ -39,7 +39,7 @@
     "tests": "159 passed (focused fee sources, delivery eligibility/start, actual native delivery writer and six synthetic driver header/period ledger consistency), using isolated MongoDB 8.0.12 replica on loopback port 27305. Two pre-existing Pydantic warnings. Earlier connection/disk fixture errors resolved by placing owned test Mongo data on D:; no product/test behavior bypass.",
     "all_driver_ledger_regression": "Six distinct synthetic drivers each accrue their own frozen fee and independent payment once; canonical header equals period ledger; no ineligible undelivered fee and no repeat accrual.",
     "shared_account": "32 passed: both account HTTP endpoints, manual payment plus opening reconciliation, native-only compatibility, owner isolation, inline/compressed/paged state, corrupted manifests/markers/pages, unavailable snapshots. Historical audit and unrelated facts are not hydrated. New shared-account regression failed before implementation with wrong net balance.",
-    "settlement_bridge": "Four intended baseline failures reproduced. Initial integrated bridge/source/account/direct-cash regression run: 124 passed. Further automatic-evidence/count/HTTP/invalid-source cases added; latest integrated run is being collected. No production data in tests."
+    "settlement_bridge": "At source 13ae17f691fbf848af859dbafb73c787918aa11e: 399 passed, 7 pre-existing Pydantic warnings, 109.83s. Then 36 lifecycle/API/race/reversal tests passed, 2 pre-existing warnings, 13.86s. Review nevertheless found the native settlement bank-invariance test specification incorrect: positive cash settlements require an exact authorized canonical bank/cash counterpart. Tests and implementation must be corrected before publication. No production data in tests."
   },
   "risks": [
     "Do not infer payout links from equal amounts or free-text references.",
@@ -51,7 +51,7 @@
   "financial_writes": false,
   "lease_created": false,
   "publication_authorized_for_this_fix": false,
-  "next_safe_action": "Collect the current regression run, preserve any failure as WIP, complete real-Mongo native settlement and noncash/API/storage/race checks, then perform an independent integrated review and broader CI. Audit all couriers privately. Do not merge/publish or approve financial amounts yet.",
+  "next_safe_action": "Correct native positive-cash settlement adoption to require an exact canonical authorized bank/cash source and record its operational counterpart. Unknown legacy source links stay under review. Preserve receipt-only permissions. Recheck frozen-book reads, lifecycle, replay, offsets, cash balances and wealth invariance. Complete private all-courier/source audit and broader verification; do not merge/publish or approve amounts yet.",
   "updated_at_utc": "2026-12-14T02:46:40.263396+00:00",
   "user_requested_followup": [
     "Complete a common canonical driver-account read for both app APIs and operational statements; do not equate native-only arithmetic with complete account balances.",
@@ -62,14 +62,14 @@
     "Explicit account-level manual payments no longer suppress independently verified native delivery earnings.",
     "Both native account read APIs delegate to the same revision-bound canonical operational account projection, including openings and manual movements.",
     "Pending native confirmations remain separate and do not reduce balances; the driver list reuses one canonical snapshot per request.",
-    "Complete driver-approved native settlements create canonical driver-only settlement legs with original approval dates and stable source IDs; no bank/GL leg is inferred. Net offsets create their two exact account legs.",
+    "Native settlement source identity, original approval dates and stable IDs are implemented in WIP. Review found that driver-only cash legs are insufficient: exact authorized canonical bank/cash counterparts must be added before this behavior is accepted. GL remains untouched.",
     "Valid pending native payments reserve availability without stopping gross fee accrual; ambiguous legacy/native evidence remains under review.",
     "A prior explicit on-account cash remittance no longer blocks a new prospective delivery posting.",
     "Source-backed automatic settlement dates participate in recovery-proof and freshness evidence.",
     "Canonical retained delivery-register counts are exposed with the same operating period; installed staff APK route strings confirm it uses the native settlement summary route."
   ],
   "not_ready_for_release": [
-    "Collect final focused run and fix any test/implementation problems; broaden to affected full integration suites.",
+    "Fix native positive-cash settlement counterpart design and the incorrect bank-invariance test expectation, then rerun affected integration suites.",
     "Verify real Mongo refresh and native approved settlement capture, pending/rejected/noncash lifecycle, reversals, concurrent revisions, and replay/failure behavior.",
     "Review single-owner read performance/capacity and all app API consumers, including saved-period delivery counts and financial labels.",
     "Resolve private source eligibility gaps and compare all real courier balances and accountant records before accepting amounts.",

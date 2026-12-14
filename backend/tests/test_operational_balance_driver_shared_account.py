@@ -197,3 +197,61 @@ async def test_posted_native_payment_waits_for_canonical_capture_then_is_counted
     before = await db[STATES].find_one({"_id": "owner"})
     assert (await _totals(db, "owner", "driver")) == actual
     assert await db[STATES].find_one({"_id": "owner"}) == before
+
+
+def test_real_pending_noncash_and_approval_match_the_canonical_account():
+    from tests.test_operational_balance_driver_responsibility import prepare
+    from tests.test_operational_driver_review_mongo import run
+    from operational_balance_store import read
+    import operational_driver_payment_review as review_service
+    async def scenario(db):
+        assignment_id, payload, _, before = await prepare(db, "bank_transfer")
+        before_account = (await read_accounts(db, "owner"))["drivers"]["driver"]
+        assert before_account["pending_noncash_responsibility"] == 200
+        assert before_account["cod_cash_collected"] == before_account["cod_cash_custody"] == 0
+        assert before_account["net_due_from_driver"] == 180
+        await review_service.review_payment(db, owner="owner", actor="owner", assignment_id=assignment_id,
+                                           payload=payload, clock=NOW)
+        saved = await read(db, "owner")
+        after_account = (await read_accounts(db, "owner"))["drivers"]["driver"]
+        assert after_account["pending_noncash_responsibility"] == 0
+        assert after_account["net_due_to_driver"] == 20
+        assert after_account["cod_cash_collected"] == after_account["cod_cash_custody"] == 0
+        assert await read(db, "owner") == saved
+    run(scenario)
+
+
+@pytest.mark.asyncio
+async def test_revision_change_during_read_never_returns_a_mixed_account(monkeypatch):
+    from test_operational_balance_paged_format import ReadDatabase, ReadCollection
+    db = ReadDatabase()
+    await db.seed(account_state())
+    find_one = ReadCollection.find_one
+    changed = False
+    async def changing(collection, query, projection=None, **kw):
+        nonlocal changed
+        value = await find_one(collection, query, projection, **kw)
+        if collection.name == STATES and not changed:
+            changed = True
+            await db.raw[STATES].update_one({"_id": "owner"}, {"$inc": {"revision": 1}})
+        return value
+    monkeypatch.setattr(ReadCollection, "find_one", changing)
+    with pytest.raises(HTTPException) as error:
+        await read_accounts(db, "owner")
+    assert error.value.status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_reversed_cash_is_not_counted_as_a_second_remittance():
+    from operational_movement_reversal import build_reverse, reversal_id
+    db = AsyncMongoMockClient().driver_shared_reversal
+    state = account_state()
+    original = state["movements"][0]
+    original.update(source="mezan2", actor_id="owner")
+    state["movements"].append(build_reverse(original, reversal_id(original["id"]), {"id": "owner"},
+                                          "synthetic reversal", NOW))
+    await seed(db, state)
+    actual = await _totals(db, "owner", "driver")
+    assert actual["delivery_earnings_paid"] == actual["cod_cash_remitted"] == 0
+    assert actual["net_due_to_driver"] == 45
+    assert len((await db[STATES].find_one({"_id": "owner"}))["movements"]) == 2
