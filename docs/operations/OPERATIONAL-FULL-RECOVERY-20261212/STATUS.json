@@ -808,7 +808,7 @@
       "completion_confirmed": true
     }
   },
-  "updated_utc": "2026-12-13T23:57:36.254011+00:00",
+  "updated_utc": "2026-12-14T00:07:30.944541+00:00",
   "emkan_source_fee_repair": {
     "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
     "state": "FINAL_SOURCE_LOCAL270_GREEN_EXACT_SOURCE_CI_PENDING",
@@ -826,7 +826,7 @@
     "J": "a1379557d754d692b1bbd3f684ed466f112c771c",
     "R": "rg5-87c0737f0ac622e35c7fbca60f89f107f45e21e9a9fa268bfc38d64609d1074a",
     "branch": "codex/operational-emkan-fees-courier-current-20261214",
-    "state": "B_BOTH_FULL_HOST_ADAPTERS_AND_ORIGINAL_ARCHIVES_VERIFIED_REMAINING_CI_PENDING",
+    "state": "NATIVE_NORMAL_MERGE_TREE_PROVED_ALL_EXACT_B_CI_GREEN_SHARED_ADAPTER_PENDING",
     "exact_A_runs": [
       {
         "id": 49179024006,
@@ -924,7 +924,7 @@
     "production_changed": false,
     "financial_acceptance": false,
     "lease_created": false,
-    "next": "Wait remaining exact-B Operational49181229999/Stock49181230037/CodeQL49181230120 and inspect all applicable final results. Both actual host rehearsals and all4 original archives already independently passed. Fresh origin must still equal J and native shared guard inactive before normal native browser merge/tree proof, then full shared adapter/own prepare/prepublish/single native publish/newer success/full original3verify before actual fee acceptance. Never deploy this evidence-only branch.",
+    "next": "Fresh native /app guard must report active=false. Preserve tracked clean production branch, all untracked files and unsaved editor; fetch/ff-only exact merged M. Launch durable full normal frontend yarn build adapter, preserve original logs/exits and full package proof matching reviewed CI intent/R. Only after actual adapter succeeds: own prepare, immediately fresh prepublish then one native publish, newer explicit success and one original full3verify. No financial write until both success proofs. Never deploy this evidence-only branch.",
     "B_artifact_acceptance": {
       "A": "0ebe3ef01f9600b9b084b8e375e63a81b263271f",
       "B": "34fa6efc54c6f5a4c5fb861ba35288d4fdd472ba",
@@ -940,6 +940,9 @@
       "cloud_snapshot_or_outer_build_argv_not_inferred": true,
       "actual_cloud_rehearsal_and_native_publish_and_full3verify_still_required": true,
       "owner_local_original_report_sha256": "c5bce3d3777444de4fbff6e205945ac17ca7bb157ad5368f3deefa014c71b70a"
-    }
+    },
+    "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
+    "M_tree_equal_B": true,
+    "all_exact_B_applicable_checks_passed": true
   }
 }

@@ -1,6 +1,6 @@
 {
   "task": "OPERATIONAL-EMKAN-SOURCE-FEES-20261214",
-  "state": "B_BOTH_FULL_HOST_ADAPTERS_AND_ORIGINAL_ARCHIVES_VERIFIED_REMAINING_CI_PENDING",
+  "state": "NATIVE_NORMAL_MERGE_TREE_PROVED_ALL_EXACT_B_CI_GREEN_SHARED_ADAPTER_PENDING",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/operational-emkan-fees-courier-current-20261214",
   "base": "a1379557d754d692b1bbd3f684ed466f112c771c",
@@ -172,8 +172,8 @@
   "production_changed": false,
   "financial_write": false,
   "lease_created": false,
-  "next": "Wait remaining exact-B Operational49181229999/Stock49181230037/CodeQL49181230120 and inspect all applicable final results. Both actual host rehearsals and all4 original archives already independently passed. Fresh origin must still equal J and native shared guard inactive before normal native browser merge/tree proof, then full shared adapter/own prepare/prepublish/single native publish/newer success/full original3verify before actual fee acceptance. Never deploy this evidence-only branch.",
-  "updated_utc": "2026-12-13T23:57:36.254011+00:00",
+  "next": "Fresh native /app guard must report active=false. Preserve tracked clean production branch, all untracked files and unsaved editor; fetch/ff-only exact merged M. Launch durable full normal frontend yarn build adapter, preserve original logs/exits and full package proof matching reviewed CI intent/R. Only after actual adapter succeeds: own prepare, immediately fresh prepublish then one native publish, newer explicit success and one original full3verify. No financial write until both success proofs. Never deploy this evidence-only branch.",
+  "updated_utc": "2026-12-14T00:07:30.944541+00:00",
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2404",
   "implementation": {
     "files": [
@@ -440,5 +440,117 @@
     }
   ],
   "B_readiness_run": 49181230130,
-  "pr_native_ready_for_review": true
+  "pr_native_ready_for_review": true,
+  "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
+  "M_tree_equal_B": true,
+  "M_parents": 2,
+  "M_A_ancestor": true,
+  "M_only_intent_after_A": true,
+  "B_final_ci_runs": [
+    {
+      "id": 49181348821,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181348642,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230142,
+      "name": "TikTok Creator Release Candidate",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 49181230030,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181229934,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230016,
+      "name": "Emkan provider statement evidence-only intake",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230139,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230035,
+      "name": "Mobile Order Tracking",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230029,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181229990,
+      "name": "MZ2 Employee Salary and Password",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230130,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230062,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230120,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181230037,
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49181229999,
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "B_final_backend": {
+    "passed": 8938,
+    "subtests": 151,
+    "elapsed_seconds": 757.54,
+    "demand_passed": 113,
+    "shipping_passed": 16,
+    "shipping_subtests": 18
+  },
+  "native_normal_merge": {
+    "merged": true,
+    "merged_at": "2026-12-14T00:06:44Z",
+    "browser_success_observed": true,
+    "M": "fc857990d91387d0a88869cdad3ef27ce767c8a6",
+    "branch_not_deleted": true
+  }
 }
