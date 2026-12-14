@@ -1,4 +1,11 @@
-"""Owner-only saved-monitor API. Never starts source checks, refreshes, or posting."""
+"""Owner-only saved-monitor API, plus a separately disabled read-only receipt preview.
+
+Ordinary monitoring sections never start source checks, refresh balances or
+post accounting entries. The optional owner receipt preview is guarded by
+its own HTTP switch and the original native monitor read switches.
+"""
+import os
+
 from fastapi import Depends, Query, Response
 from starlette.requests import Request
 
@@ -49,5 +56,39 @@ def attach_monitoring_routes(router, db, current_user, scope):
         return await run_visible_report_read(
             request, lambda: checked_read(
                 user, lambda owner: saved_native_salla_gaps(db, owner)))
+
+    @router.get("/workspace/monitoring/settlements/receipt-preview")
+    async def monitoring_provider_receipt_preview(
+            request: Request, response: Response,
+            offset: int = Query(0, ge=0, lt=512),
+            manifest_digest: str | None = Query(
+                None, pattern=r"^[0-9a-f]{64}$",
+            ), user=Depends(current_user)):
+        """Explicit owner-click-only preview. Never mutates any finance/monitor row."""
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+        from operational_monitor_provider_receipt_paging import (
+            _unavailable_page, inspect_provider_receipt_page,
+        )
+
+        async def read(owner):
+            # One extra HTTP boundary: no native source read can happen when
+            # this independently reviewed switch has not been activated.
+            if os.environ.get("MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED") != "1":
+                return _unavailable_page("receipt_preview_http_disabled", False)
+
+            async def verify_owner():
+                _, current_owner = await owner_scope(user)
+                return current_owner
+
+            return await inspect_provider_receipt_page(
+                db, owner_id=owner, bound_owner_id=owner,
+                authorize_owner=verify_owner, offset=offset,
+                expected_manifest_digest=manifest_digest,
+            )
+
+        return await run_visible_report_read(
+            request, lambda: checked_read(user, read),
+        )
 
     return router
