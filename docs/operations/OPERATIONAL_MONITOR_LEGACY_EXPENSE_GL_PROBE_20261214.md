@@ -60,3 +60,16 @@ unknown rather than inventing complete financial reconciliation.
 
 **Never merge, deploy, activate this flag or an existing monitor worker,
 or change legacy/accounting_v2 writers, balances or journals through this work.**
+
+## Separate original saved cash movement comparison (default OFF)
+
+An additional switch `MEZAN_MONITOR_ONE_LEGACY_EXPENSE_CASH_MIRROR_READ_ENABLED` may be set to exactly `1` **only for the separately authorized isolated owner stage probe**, in addition to the main GL diagnostic flag. It is independently OFF by default. When enabled for an expense paid from a bank/cash account, the same one-expense inspection also checks the original `account_transactions` *double-write metadata*: the precise owner, original `peer_movement_id`, amount in exact SAR cents, account ID, outbound direction, expense transaction type and original document date.
+
+- The bank-cash source query is owner-bound and capped at three transactions with a fourth-row overflow guard. Exactly one matching original saved transaction is required; missing, duplicate, tampered or conflicting transactions require manual review.
+- Query projection omits receipt images, banking descriptions, customer data and any other unnecessary fields. The cash record is re-read after the second owner authorization check; changing data aborts the inspection.
+- The GL leg proof is still independently assessed. A GL shape match plus cash source match means **only these two original *stored* effects matched at that read**; it does not prove settlement against an external bank statement, current bank account balance, original card capture, or full financial inventory.
+- Credit-only and employee-custody-funded general expenses do not trigger the optional bank cash mirror read; custody cash account effects are not inferred.
+- The result remains `coverage=partial`, `count=null`, `sealed_journal_verified=false` and `bank_statement_or_balance_verified=false`. A missing or mismatched saved cash mirror is `needs_review`, never a certified absent journal or authorization to replay.
+- Synthetic tests exercise mismatched amounts/dates/direction, duplicates, oversized source, disabled mode, source changes, and no cash reads for custody. Disposable local Mongo acceptance verifies one matching GL/cash record and a deliberately mismatched cash amount, including before/after fingerprints of financial and monitoring collections.
+
+**The new switch is not wired to a route, user dashboard, existing worker, scheduler or financial writer.** No production flag enablement or current owner database read is authorized by this review.
