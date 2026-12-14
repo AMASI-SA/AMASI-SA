@@ -120,6 +120,42 @@ class MediaImage(Input):
         return self
 
 
+class OptionValuesPreview(Input):
+    """Small, strict ChatGPT interface for complete option-value replacement.
+
+    The native provider operation remains the sole source of execution and
+    identity checks. This model only removes the error-prone nested MCP shape.
+    """
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+
+    product_id: str = Field(pattern=r"^[1-9][0-9]{0,29}$")
+    option_id: str = Field(pattern=r"^[1-9][0-9]{0,29}$")
+    idempotency_key: str = Field(min_length=8, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
+    value_names: list[str] = Field(min_length=1, max_length=100)
+    option_name: str | None = Field(default=None, min_length=1, max_length=100)
+
+    @model_validator(mode="after")
+    def validate_option_values(self):
+        self.value_names = [value.strip() for value in self.value_names]
+        if any(not value for value in self.value_names):
+            raise ValueError("product_option_values_empty")
+        if len({value.casefold() for value in self.value_names}) != len(self.value_names):
+            raise ValueError("product_option_values_duplicate")
+        if self.option_name is not None:
+            self.option_name = self.option_name.strip()
+            if not self.option_name:
+                raise ValueError("product_option_name_empty")
+        return self
+
+    def to_preview(self) -> dict:
+        changes = {"values": [{"name": value} for value in self.value_names]}
+        if self.option_name is not None:
+            changes["name"] = self.option_name
+        return {"action": "provider", "idempotency_key": self.idempotency_key,
+                "operation": {"kind": "option_update", "product_id": self.product_id,
+                              "option_id": self.option_id, "changes": changes}}
+
+
 class Preview(Input):
     action: Literal["create", "update", "media", "provider"]
     idempotency_key: str = Field(strict=True, min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_-]+$")
