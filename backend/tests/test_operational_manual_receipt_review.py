@@ -5,7 +5,7 @@ from copy import deepcopy
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
-from .test_store_delivery_noncash_review import seed, NOW
+from .test_store_delivery_noncash_review import seed, NOW, START, DELIVERED
 from .test_operational_driver_review_mongo import run
 from operational_balance_store import STATES, read
 from operational_balance_service import report
@@ -181,4 +181,109 @@ def test_worker_failure_rolls_back_money_and_saved_job_resumes(method, monkeypat
         saved = await read(db, 'owner')
         assert len(saved['driver_payment_review_facts']) == 1
         assert await approve(db, principal={'id': 'owner'}, assignment_id=assignment, clock=NOW) == ack
+    run(scenario)
+
+
+@pytest.mark.parametrize('method', ['bank_transfer', 'card_terminal'])
+@pytest.mark.parametrize('storage', ['inline', 'packed', 'paged', 'archived_packed'])
+def test_worker_preserves_history_and_releases_saved_responsibility_for_every_storage(method, storage):
+    from operational_manual_receipt_review import approve, process_one
+    from operational_driver_responsibility import register_pending
+    from operational_driver_review_report import validated_review_facts
+    from operational_balance_archive import compact_financial_snapshot, stage_pages, MARKER, content_key, manifest
+
+    async def scenario(db):
+        assignment, _ = await seed(db, method)
+        state = await read(db, 'owner')
+        state['engine']['facts'] = {'retained': {'evidence': 'original-evidence' * 10000, 'amount': '17.25'}}
+        state['engine']['audit'] = []
+        state['engine']['issues'] = []
+        review = await db.store_delivery_payment_reviews.find_one({'assignment_id': assignment})
+        collection = await db.store_delivery_collections.find_one({'assignment_id': assignment})
+        delivery = {'schema': 'operational_delivery_event_v1', 'assignment_id': assignment,
+            'order_id': 'order-1', 'order_number': '1', 'party_id': 'driver', 'party_type': 'store_driver',
+            'currency': 'SAR', 'delivered_at': DELIVERED, 'order_created_at': '2026-10-05T10:00:00+00:00'}
+        responsibility, _ = register_pending(state, delivery, review, collection, event_id='delivery-event',
+                                             cutoff=START, as_of=NOW)
+        old_fee = deepcopy(state['engine']['obligations']['shipping:order-1'])
+        if storage == 'archived_packed':
+            from operational_balance_store import AUDIT_PAGES
+            events = [{'id': 'retained-reconciliation', 'note': 'immutable history'}]
+            page = content_key('owner', 0, events)
+            await db[AUDIT_PAGES].insert_one({'_id': page, 'owner_id': 'owner', 'start': 0, 'events': events})
+            state[MARKER] = manifest(1, [{'id': page, 'count': 1}])
+            state['engine']['audit'] = {'tail': []}
+        raw = deepcopy(state)
+        if storage in {'packed', 'archived_packed'}:
+            raw = compact_financial_snapshot(state, 20_000)
+        elif storage == 'paged':
+            from operational_state_pages import prepare
+            raw, pages = prepare('owner', state, state, state, 20_000)
+            await stage_pages(db, pages)
+        await db[STATES].replace_one({'_id': 'owner'}, raw)
+        before = await read(db, 'owner')
+        ack = await approve(db, principal={'id': 'owner'}, assignment_id=assignment, clock=NOW)
+        assert await db[STATES].find_one({'_id': 'owner'}) == raw
+        result = await process_one(db, owner='owner', event_id=ack['event_id'])
+        assert result['status'] == 'posted', result
+        saved = await read(db, 'owner')
+        assert saved['engine']['facts'] == before['engine']['facts']
+        assert saved['engine']['audit'] == before['engine']['audit']
+        assert saved['engine']['obligations']['shipping:order-1'] == old_fee
+        assert saved['openings'] == before['openings']
+        assert saved['engine']['obligations'][responsibility]['confirmed'] == '0.00'
+        facts, issues = validated_review_facts(saved)
+        assert len(facts) == 1 and not issues
+        driver = next(row for row in report(saved)['parties'] if row['party_type'] == 'store_driver')
+        assert driver['outstanding_receivable'] == '0.00' and driver['outstanding_payable'] == '20.00'
+        if storage == 'archived_packed':
+            head = await db[STATES].find_one({'_id': 'owner'})
+            assert head[MARKER] == raw[MARKER] and head['engine']['audit'] == raw['engine']['audit']
+    run(scenario)
+
+
+@pytest.mark.parametrize('legacy_link', [False, True])
+def test_mobile_receipt_permission_is_fresh_and_keeps_the_real_employee_actor(legacy_link):
+    from operational_manual_receipt_review import approve, options
+    from mobile_app_permissions import MOBILE_APP_ACCESS
+    from fastapi import HTTPException
+
+    async def scenario(db):
+        assignment, _ = await seed(db, 'card_terminal')
+        user = {'id': 'staff', 'role': 'employee', 'is_active': True}
+        if not legacy_link: user['created_by'] = 'owner'
+        await db.users.insert_one(user)
+        if legacy_link:
+            await db.mezan_employees_v2.insert_one({'user_id': 'owner', 'account_user_id': 'staff'})
+        await db[MOBILE_APP_ACCESS].insert_one({'owner_user_id': 'owner', 'user_id': 'staff', 'enabled': True,
+                                               'permissions': ['app.action.couriers.payment_review']})
+        principal = {'id': 'owner', '_mobile_actor_id': 'staff', '_mobile_owner_id': 'owner',
+                     '_mobile_app_permissions': ['app.action.couriers.payment_review']}
+        assert (await options(db, principal=principal, assignment_id=assignment))['can_approve']
+        await db[MOBILE_APP_ACCESS].update_one({'user_id': 'staff'}, {'$set': {'permissions': []}})
+        with pytest.raises(HTTPException) as error:
+            await approve(db, principal=principal, assignment_id=assignment, clock=NOW)
+        assert error.value.status_code == 403
+        await db[MOBILE_APP_ACCESS].update_one({'user_id': 'staff'}, {'$set': {
+            'permissions': ['app.action.couriers.payment_review']}})
+        assert (await approve(db, principal=principal, assignment_id=assignment, clock=NOW))['decision'] == 'approved'
+        row = await db.store_delivery_payment_reviews.find_one({'assignment_id': assignment})
+        assert row['reviewed_by'] == 'staff'
+    run(scenario)
+
+
+def test_unknown_saved_money_is_an_explicit_accounting_hold_without_rejecting_the_decision():
+    from operational_manual_receipt_review import approve, process_one
+
+    async def scenario(db):
+        assignment, _ = await seed(db, 'bank_transfer')
+        await db.store_delivery_payment_reviews.update_one({'assignment_id': assignment}, {'$set': {'amount': None}})
+        before = await read(db, 'owner')
+        ack = await approve(db, principal={'id': 'owner'}, assignment_id=assignment, clock=NOW)
+        assert ack['decision'] == 'approved'
+        assert (await process_one(db, owner='owner', event_id=ack['event_id']))['status'] == 'pending_accounting'
+        assert await read(db, 'owner') == before
+        review = await db.store_delivery_payment_reviews.find_one({'assignment_id': assignment})
+        assert review['status'] == 'approved' and review['accounting_posting_status'] == 'pending_accounting'
+        assert review['accounting_posting_note']
     run(scenario)

@@ -265,7 +265,7 @@ def test_real_pos_settlement_uses_existing_operational_allocation_without_second
     run(scenario)
 
 
-def test_real_http_dispatch_requires_pinned_operational_scope_and_supports_retry(monkeypatch):
+def test_real_http_manual_dispatch_accepts_legacy_payload_and_supports_saved_retry(monkeypatch):
     from store_delivery_payment_review_routes import make_store_delivery_payment_review_router
     monkeypatch.setattr(service, 'now', lambda: NOW)
     async def scenario(db):
@@ -276,10 +276,16 @@ def test_real_http_dispatch_requires_pinned_operational_scope_and_supports_retry
             url = '/store-delivery/payment-review/' + assignment
             options = await client.get(url + '/approval-options')
             assert options.status_code == 200 and options.json()['financial_source'] == 'operational'
-            assert (await client.post(url, json={'decision': 'approved'})).status_code == 409
+            response = await client.post(url, json={'decision': 'approved'})
+            assert response.status_code == 200, response.text
+            saved_ack = response.json()
+            assert saved_ack['state'] == 'manually_approved'
             response = await client.post(url, json=payload.model_dump(mode='json'))
             assert response.status_code == 200, response.text
-            assert (await client.post(url, json=payload.model_dump(mode='json'))).json() == response.json()
+            assert response.json() == saved_ack
+            assert (await client.post(url, json=payload.model_dump(mode='json'))).json() == saved_ack
+            assert (await db[STATES].find_one({'_id': 'owner'}))['movements'] == []
+            assert (await db.store_delivery_payment_reviews.find_one({'assignment_id': assignment}))['accounting_posting_status'] == 'queued'
     run(scenario)
 
 

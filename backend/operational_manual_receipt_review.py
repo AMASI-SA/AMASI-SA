@@ -21,7 +21,8 @@ POLICY = 'employee_manual_receipt_approval_v1'
 REVIEWS = 'store_delivery_payment_reviews'
 REVIEW_FIELDS = ('id', 'user_id', 'assignment_id', 'driver_id', 'order_id', 'order_number', 'amount', 'currency',
     'payment_method', 'bank_account_id', 'bank_name_snapshot', 'receipt_reference', 'receipt_url', 'status', 'revision',
-    'submitted_at', 'financial_source', 'operational_event_id', 'manual_approval_event_id', 'accounting_posting_status')
+    'submitted_at', 'financial_source', 'operational_event_id', 'manual_approval_event_id', 'accounting_posting_status',
+    'accounting_posting_note', 'reviewed_by', 'reviewed_at', 'review_note', 'driver_name_snapshot')
 
 
 class ReceiptDecisionInput(BaseModel):

@@ -1,4 +1,4 @@
-"""Scoped workspace receipt queue and canonical-writer authorization contract."""
+"""Manual receipt authority is tenant-wide; raw statement access stays scoped."""
 from hashlib import sha256
 
 import pytest
@@ -39,37 +39,39 @@ async def reviewer(db, *, movements='all', use=True, operations=None, version=1)
 STAFF = {'x-test-user': 'staff'}
 
 
-def test_queue_is_paged_scoped_and_status_history_is_separate():
+def test_queue_is_paged_tenant_scoped_and_status_history_is_separate():
     async def scenario(db, http):
         await seed(db)
         await reviewer(db)
         first = await http.get(BASE + '/reviews', headers=STAFF)
         assert first.status_code == 200, first.text
         page = first.json()
-        assert (page['total'], page['total_pages'], len(page['items'])) == (7, 2, 5)
+        assert (page['total'], page['total_pages'], len(page['items'])) == (8, 2, 5)
         assert {row['driver_id'] for row in page['items']} == {'driver'}
         assert all(row['customer_name'] == 'عميل تجريبي' for row in page['items'])
         assert all('user_id' not in row and 'receipt_url' not in row for row in page['items'])
         second = (await http.get(BASE + '/reviews', params={'page': 2}, headers=STAFF)).json()
-        assert len(second['items']) == 2
+        assert len(second['items']) == 3
+        assert {r['driver_id'] for r in page['items'] + second['items']} == {'driver', 'hidden-driver'}
         assert {r['assignment_id'] for r in page['items']}.isdisjoint(r['assignment_id'] for r in second['items'])
         history = (await http.get(BASE + '/reviews', params={'status': 'approved'}, headers=STAFF)).json()
         assert history['total'] == 1 and history['items'][0]['assignment_id'] == 'assignment-7'
-        assert (await http.get(BASE + '/reviews', params={'driver_id': 'hidden-driver'}, headers=STAFF)).status_code == 404
+        filtered = await http.get(BASE + '/reviews', params={'driver_id': 'hidden-driver'}, headers=STAFF)
+        assert filtered.status_code == 200 and filtered.json()['total'] == 1
         assert (await http.get(BASE + '/reviews/foreign', headers=STAFF)).status_code == 404
-        assert (await http.get(BASE + '/reviews/hidden', headers=STAFF)).status_code == 404
+        assert (await http.get(BASE + '/reviews/hidden', headers=STAFF)).status_code == 200
     run(scenario)
 
 
-def test_viewing_or_receiving_money_does_not_grant_review_and_own_does_not_expand():
+def test_review_requires_its_own_permission_but_not_movement_visibility():
     async def scenario(db, http):
         await seed(db)
         await reviewer(db, operations=['courier.receive'])
         assert (await http.get(BASE + '/reviews', headers=STAFF)).status_code == 403
         await reviewer(db, movements='own', version=2)
         result = await http.get(BASE + '/reviews', headers=STAFF)
-        assert result.status_code == 200 and result.json()['total'] == 0
-        assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 404
+        assert result.status_code == 200 and result.json()['total'] == 8
+        assert (await http.get(BASE + '/reviews/assignment-0', headers=STAFF)).status_code == 200
         await reviewer(db, version=3)
         await db.users.update_one({'id': 'staff'}, {'$set': {'denied_permissions': ['store_delivery.payments.review']}})
         assert (await http.get(BASE + '/reviews', headers=STAFF)).status_code == 403
@@ -87,36 +89,35 @@ def test_receipt_bytes_are_bound_to_authorized_review_and_hash():
         response = await http.get(BASE + '/reviews/assignment-0/receipt', headers=STAFF)
         assert response.status_code == 200 and response.content == content
         assert response.headers['cache-control'] == 'no-store'
-        await db.store_delivery_receipts.update_one({'token': 'receipt-0'}, {'$set': {'content': b'changed'}})
-        assert (await http.get(BASE + '/reviews/assignment-0/receipt', headers=STAFF)).status_code == 404
         await reviewer(db, movements='none', version=2)
+        assert (await http.get(BASE + '/reviews/assignment-0/receipt', headers=STAFF)).content == content
+        await db.store_delivery_receipts.update_one({'token': 'receipt-0'}, {'$set': {'content': b'changed'}})
         assert (await http.get(BASE + '/reviews/assignment-0/receipt', headers=STAFF)).status_code == 404
     run(scenario)
 
 
-def test_approval_reuses_existing_writer_and_rechecks_destination_before_any_dispatch(monkeypatch):
-    import operational_driver_payment_review as service
-    calls = []
-    async def writer(db, *, owner, actor, assignment_id, payload, authorize_review):
-        await authorize_review(db)
-        calls.append((owner, actor, assignment_id, payload.decision))
-        return {'decision': payload.decision, 'financial_source': 'operational'}
-    monkeypatch.setattr(service, 'review_payment', writer)
+def test_approval_needs_review_permission_without_bank_use_or_old_context_echo():
+    from operational_balance_store import STATES
+    from operational_driver_review_store import EVENTS
     async def scenario(db, http):
         await seed(db)
         await reviewer(db, use=False)
         payload = {'decision': 'approved', 'note': 'تمت المطابقة', 'destination_financial_id': 'bank',
             'settlement_reference': 'imported-1', 'expected_financial_source': 'operational',
             'expected_review_revision': 1, 'expected_session_scope': 'scope'}
-        denied = await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)
-        assert denied.status_code == 403 and not calls
-        await reviewer(db, use=True, version=2)
+        before = await db[STATES].find_one({'_id': 'owner'})
         response = await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)
         assert response.status_code == 200, response.text
-        assert calls == [('owner', 'staff', 'assignment-0', 'approved')]
-        assert (await http.post(BASE + '/reviews/assignment-0', json={**payload,
-            'expected_financial_source': 'native'}, headers=STAFF)).status_code == 409
-        assert len(calls) == 1
+        assert response.json()['state'] == 'manually_approved'
+        retry = await http.post(BASE + '/reviews/assignment-0', json={**payload,
+            'expected_financial_source': 'native', 'note': 'changed retry'}, headers=STAFF)
+        assert retry.status_code == 200 and retry.json() == response.json()
+        assert await db[EVENTS].count_documents({'approval_policy': 'employee_manual_receipt_approval_v1'}) == 1
+        assert await db[STATES].find_one({'_id': 'owner'}) == before
+        saved = await db.store_delivery_payment_reviews.find_one({'assignment_id': 'assignment-0'})
+        assert saved['status'] == 'approved' and saved['reviewed_by'] == 'staff'
+        await reviewer(db, operations=[], version=2)
+        assert (await http.post(BASE + '/reviews/assignment-0', json=payload, headers=STAFF)).status_code == 403
     run(scenario)
 
 
@@ -210,26 +211,28 @@ def test_bank_candidate_numeric_compatibility_preserves_exact_amount_before_coun
     run(scenario)
 
 
-def test_review_audit_name_is_owner_scoped_and_bank_selector_requires_full_bank_scope(monkeypatch):
-    import operational_driver_payment_review as service
-    async def options(*args, **kwargs):
-        return {'bank_account_id': 'bank', 'pos_receivables': []}
-    monkeypatch.setattr(service, 'options', options)
+def test_review_audit_name_is_owner_scoped_and_options_expose_only_saved_destination():
     async def scenario(db, http):
         await seed(db)
         await reviewer(db)
         await db.store_delivery_payment_reviews.update_one({'assignment_id': 'assignment-7'}, {'$set': {
-            'reviewed_by': 'staff', 'reviewed_at': '2026-11-18T12:00:00Z'}})
+            'reviewed_by': 'staff', 'reviewed_at': '2026-11-18T12:00:00Z',
+            'review_note': 'Saved decision', 'accounting_posting_status': 'pending_accounting',
+            'accounting_posting_note': 'saved_amount_or_method_requires_accounting'}})
         detail = (await http.get(BASE + '/reviews/assignment-7', headers=STAFF)).json()
         assert detail['reviewed_by_name'] == 'خالد أحمد' and detail['courier_balance_effect'] == '0.00'
+        assert detail['reviewed_at'] == '2026-11-18T12:00:00Z' and detail['review_note'] == 'Saved decision'
+        assert detail['accounting_posting_status'] == 'pending_accounting'
+        assert detail['accounting_posting_note'] == 'saved_amount_or_method_requires_accounting'
         await db.store_delivery_payment_reviews.update_one({'assignment_id': 'assignment-7'}, {'$set': {'reviewed_by': 'other'}})
         assert (await http.get(BASE + '/reviews/assignment-7', headers=STAFF)).json()['reviewed_by_name'] is None
         available = (await http.get(BASE + '/reviews/assignment-0/options', headers=STAFF)).json()
-        assert available['banks'] == [{'id': 'bank', 'name': 'الإنماء'}]
+        assert [b['id'] for b in available['banks']] == ['bank']
+        assert 'foreign' not in str(available) and not available['can_select_bank_movement']
         await grant(db, operations=['courier.review'], resources=[
             resource('store_driver', 'driver', movements='all'), resource('bank', 'bank', movements='none')], version=2)
         hidden = (await http.get(BASE + '/reviews/assignment-0/options', headers=STAFF)).json()
-        assert hidden['banks'] == [] and not hidden['can_select_bank_movement']
+        assert hidden['banks'] == available['banks'] and not hidden['can_select_bank_movement']
     run(scenario)
 
 
@@ -296,7 +299,8 @@ def test_scoped_receipt_reader_cannot_obtain_bank_rows_through_options(role, use
         response = await http.get(path + '/options')
         assert response.status_code == 200, response.text
         assert response.json()['bank_movements'] == []
-        assert response.json()['banks'] == []
+        assert [row['id'] for row in response.json()['banks']] == [bank]
+        assert response.json()['manual_approval'] and not response.json()['bank_match_required']
         assert not response.json()['can_select_bank_movement']
         assert (await http.get(path + '/receipt')).status_code == 200
         assert (await http.get(path + '/bank-movements')).status_code == 403
@@ -311,7 +315,7 @@ def test_full_scoped_reviewer_reads_actual_bank_candidates_without_import_permis
         path = BASE + '/reviews/' + assignment
         response = await http.get(path + '/options')
         assert response.status_code == 200, response.text
-        assert response.json()['can_approve'] and response.json()['can_select_bank_movement']
+        assert response.json()['can_approve'] and not response.json()['can_select_bank_movement']
         assert [row['id'] for row in response.json()['banks']] == [bank]
         assert response.json()['bank_movements'] == []
         rows = await http.get(path + '/bank-movements')
@@ -431,26 +435,18 @@ def test_revoked_bank_scope_during_candidate_read_does_not_return_rows(monkeypat
     scoped_options_case(scenario)
 
 
-def test_bank_scope_is_rechecked_after_the_final_catalog_read(monkeypatch):
+def test_manual_options_do_not_read_a_bank_catalog_or_statement(monkeypatch):
     import store_delivery_bank_identity as identity
-    original_catalog = identity.collection_bank_accounts
-    revoked = False
-    async def revoke_after_catalog(db, *args, **kwargs):
-        nonlocal revoked
-        result = await original_catalog(db, *args, **kwargs)
-        if kwargs.get('actor_id') == 'staff':
-            await db.users.update_one({'id': 'staff'}, {'$set': {
-                'operational_balance_access.resources.1.movements': 'none'}})
-            revoked = True
-        return result
-    monkeypatch.setattr(identity, 'collection_bank_accounts', revoke_after_catalog)
+    async def forbidden_catalog(*args, **kwargs):
+        raise AssertionError('Manual receipt options must use the saved destination only')
+    monkeypatch.setattr(identity, 'collection_bank_accounts', forbidden_catalog)
     async def scenario(db, http, assignment, bank):
         await operational_candidate(db, bank)
         response = await http.get(BASE + '/reviews/' + assignment + '/options')
-        assert revoked
         assert response.status_code == 200, response.text
         assert response.json()['can_approve']
-        assert response.json()['bank_movements'] == response.json()['banks'] == []
+        assert response.json()['bank_movements'] == []
+        assert [row['id'] for row in response.json()['banks']] == [bank]
         assert not response.json()['can_select_bank_movement']
     scoped_options_case(scenario)
 

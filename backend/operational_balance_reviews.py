@@ -75,7 +75,7 @@ def install_workspace_review_routes(router, db, current_user, scope):
         return {
             **{key: row.get(key) for key in ('assignment_id', 'driver_id', 'payment_method', 'amount',
                 'currency', 'status', 'submitted_at', 'reviewed_at', 'review_note', 'bank_account_id',
-                'bank_name_snapshot', 'receipt_reference')},
+                'bank_name_snapshot', 'receipt_reference', 'accounting_posting_status', 'accounting_posting_note')},
             'driver_name': driver.get('name') or row.get('driver_name_snapshot') or 'الموصل',
             'order_number': assignment.get('order_number') or row.get('order_number'),
             'customer_name': assignment.get('customer_name_snapshot') or assignment.get('customer_name'),

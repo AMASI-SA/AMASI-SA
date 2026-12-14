@@ -127,6 +127,8 @@ jobs:
           backend/tests/test_operational_new_supplier_posting.py
           backend/tests/test_store_delivery_noncash_review.py
           backend/tests/test_operational_driver_review_mongo.py
+          backend/tests/test_operational_manual_receipt_review.py
+          backend/tests/test_operational_driver_optional_bank_match.py
           backend/tests/test_operational_driver_review_packed_state.py
           backend/tests/test_provider_fee_source_terms.py
           backend/tests/test_provider_fee_runtime_binding.py

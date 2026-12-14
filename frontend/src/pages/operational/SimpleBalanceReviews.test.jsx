@@ -101,6 +101,15 @@ test.each(['bank_transfer', 'card_terminal'])('manual permission approval for %s
   expect(host.textContent).toContain('تم الاعتماد');
 });
 
+test.each(['queued', 'pending_accounting'])('saved approval remains approved while accounting status is %s', async accounting_posting_status => {
+  api.review.mockResolvedValue({ ...review, status: 'approved', accounting_posting_status });
+  await render('/?review_id=a1');
+  expect(host.textContent).toContain('تم الاعتماد');
+  expect(host.textContent).toContain(accounting_posting_status === 'queued' ? 'جارٍ تحديث الأرصدة' : 'الأثر المحاسبي يحتاج مراجعة');
+  expect(button('اعتماد الإيصال')).toBeUndefined();
+  expect(api.reviewOptions).not.toHaveBeenCalled();
+});
+
 test('missing order numbers do not turn assignment IDs into order numbers and decision audit is visible', async () => {
   api.review.mockResolvedValue({ ...review, order_number: null, customer_name: 'عميل معروف', status: 'approved',
     reviewed_by_name: 'مراجع تجريبي', reviewed_at: '2026-11-19T10:15:00Z' });

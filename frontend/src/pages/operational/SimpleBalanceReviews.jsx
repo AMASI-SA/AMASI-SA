@@ -153,7 +153,11 @@ function ReviewDetail({ id, identity, onProof, onChanged, readOnly, visible = tr
     <p className="sb-small-note">أثر مبلغ الإيصال على صافي مستحق الموصل: <bdi>0.00 ريال</bdi>. المبلغ محصل لحساب المنشأة.</p>
     {item.has_receipt && <button type="button" className="sb-secondary" onClick={onProof}>عرض الإيصال</button>}
     {item.review_note && <p>{item.review_note}</p>}
-    {readOnly && currentStatus === 'pending' ? <p>بانتظار المراجعة</p> : currentStatus !== 'pending' ? <p role="status" className="sb-notice">{currentStatus === 'approved' ? 'تم الاعتماد. سيظهر الإيصال ضمن المعتمدة، وتُحدّث حالته عند قراءة الموصل لحسابه.' : 'الإيصال مرفوض. يظهر سبب الرفض للموصل.'}</p> : <>
+    {readOnly && currentStatus === 'pending' ? <p>بانتظار المراجعة</p> : currentStatus !== 'pending' ? <p role="status" className="sb-notice">{currentStatus === 'approved'
+      ? item.accounting_posting_status === 'queued' ? 'تم الاعتماد. جارٍ تحديث الأرصدة تلقائيًا.'
+        : item.accounting_posting_status === 'pending_accounting' ? 'تم الاعتماد. الأثر المحاسبي يحتاج مراجعة؛ لم يُفترض مبلغ أو رصيد غير مسجل.'
+          : 'تم الاعتماد. سيظهر الإيصال ضمن المعتمدة، وتُحدّث حالته عند قراءة الموصل لحسابه.'
+      : 'الإيصال مرفوض. يظهر سبب الرفض للموصل.'}</p> : <>
       <p className="sb-small-note">{bank ? optionalBankMatch ? 'يمكن اعتماد الإيصال بعد مراجعته. ربطه بحركة كشف البنك اختياري.' : 'طابق الإيصال بحركة البنك الواردة المستوردة.' : 'الاعتماد يثبت المبلغ في ذمة الشبكة حتى تسويته للبنك.'} لا يضيف مبلغ العميل إلى أجرة الموصل.</p>
       {options?.blocker && <p role="alert" className="sb-notice sb-error">تعذر الاعتماد لعدم اكتمال دليل التحصيل أو التسليم. {options.note || ''}</p>}
       {!contextValid && <p role="alert" className="sb-notice sb-error">مسار الاعتماد غير متاح. حدّث تفاصيل الإيصال.</p>}
