@@ -41,6 +41,14 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-source-coverage-contract-20261214)
+              # Child PR: only the exact reviewed #2408 coverage contract base.
+              # Never match arbitrary review branches or relax writer boundaries.
+              if [[ "$EXPECTED_BASE" != "71463f1ac4f940b2569461d48e92e926a8ce9cd2" ]]; then
+                echo "::error::Stacked supplier-monitor base changed; re-review exact parent SHA"
+                exit 1
+              fi
+              ;;
             review/monitor-receipts-codex-preserved-20261214)
               # Only the *exact* reviewed parent PR #2405 head may be used
               # as a stacked review base. This never relaxes financial path
