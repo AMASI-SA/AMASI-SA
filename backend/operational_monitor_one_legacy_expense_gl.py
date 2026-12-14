@@ -30,7 +30,10 @@ LEG_FIELDS = {
     "entry_type": 1, "entity_type": 1, "entity_id": 1,
     "side": 1, "amount": 1, "sub_account": 1, "currency": 1,
     "status": 1, "reverses_entry_id": 1, "reversed_by_entry_id": 1,
-    "metadata": 1,
+    "metadata.iter": 1, "metadata.txn_type": 1,
+    "metadata.movement_id": 1, "metadata.movement_type": 1,
+    "metadata.idempotency_key": 1, "metadata.leg": 1,
+    "metadata.source": 1, "metadata.pay_source": 1,
 }
 
 
