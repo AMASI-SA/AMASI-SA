@@ -4,7 +4,7 @@
   "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
   "release_branch": "codex/courier-receipt-responsibility-20261215",
   "publication_authorized": true,
-  "status": "all_exact_B_gates_passed_normal_merge_verified_shared_update_pending",
+  "status": "own_v5_lease_prepared_awaiting_final_prepublish_and_single_publication",
   "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
   "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
   "production_merge_M": "363414c509dcb4d299969df03c745c8eda8f6dce",
@@ -40,9 +40,29 @@
     "frontend_tree": "4c37d27da5009fa2fb8193c4b3ca44f00cdbeb37397c1d25c158164827a582de"
   },
   "production_changed": false,
+  "shared_update": {
+    "phase": "shared_adapter_passed",
+    "pid": 132513,
+    "exit_code": 0,
+    "work": "/tmp/receipt-2440-preserve-1adl5rcq",
+    "receipt": "/tmp/receipt-2440-shared-20261215.json",
+    "adapter_log_sha256": "249195545b08ebe52a179f9211efe74782e0eb23c2a07c9dba821439653b32f9",
+    "untracked_count": 1411,
+    "before_and_after_manifest_sha256": "d1b3f157b93b707dcba47621fe11ed001dfd9657512336753aa5c34296b562e8",
+    "untracked_preserved": true,
+    "platform_metadata_appends": []
+  },
+  "prepared": {
+    "actor": "codex-courier-receipt-responsibility-2440-20261215",
+    "prepared_at": "2026-12-14T21:46:50.684035+00:00",
+    "original_prepare_exit_code": 0,
+    "log": "/tmp/receipt-2440-prepare.log",
+    "log_sha256": "d2ce0b9186ec1ed51d7038b098a9891f8937065deb9bd5e359da45ddd762970b"
+  },
   "shared_helper_sha256": "a611ffd8f44c00bf06f94cd3b59725263a3663dfb672c98fca6a47be6957178d",
   "shared_helper_path": "/tmp/update-shared-2440.py",
-  "merge_or_lease_or_publish": "normal merge completed; no lease or publish",
+  "merge_or_lease_or_publish": "normal merge/shared build completed; OWN V5 LEASE ACTIVE; not published",
+  "verification_wrapper_sha256": "ab3b46e617f17ede0e5ecb0adf1957d8819a163951b76208f138620206efa1d9",
   "financial_or_permission_writes": false,
-  "next_safe_action": "Launch only the SHA-verified preserved shared helper ONCE with exact M363414c509dcb4d299969df03c745c8eda8f6dce. It rechecks current origin, original inactive lease and J under the official operation lock. Require shared adapter and complete untracked-preservation proof before original prepare/prepublish, one publish and completion verification. Do not ask publication permission again or alter frozen A/B/M. Never deploy this evidence branch, clear another lease or use a live receipt as a test."
+  "next_safe_action": "OWN V5 LEASE ACTIVE for the exact recorded A/M/runtime ID. Do not prepare again, change shared source, clear the lease or restart the completed adapter. Open the existing normal Republish flow, run original prepublish immediately before the final Publish changes button, click ONCE, then observe a newer explicit successful deployment. Only afterward launch the SHA-verified wrapper for the original verify command, require3 internal exact proofs and inactive status, then read the pending receipt without deciding it. Never deploy this evidence branch or use a live receipt as a test."
 }
