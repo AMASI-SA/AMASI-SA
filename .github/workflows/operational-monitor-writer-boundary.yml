@@ -41,6 +41,15 @@ jobs:
           fi
           case "$EXPECTED_BASE_BRANCH" in
             release/operational-monitor-clean-a-20261213|hotfix/prod-snap-meta-final) ;;
+            review/monitor-receipts-codex-preserved-20261214)
+              # Only the *exact* reviewed parent PR #2405 head may be used
+              # as a stacked review base. This never relaxes financial path
+              # checks or the separate current-production ancestry guard.
+              if [[ "$EXPECTED_BASE" != "a7a1aa82fc3d1cd7c9202e4192957dd17cb368be" ]]; then
+                echo "::error::Stacked monitor base changed; manually re-review and repin"
+                exit 1
+              fi
+              ;;
             *) echo "::error::Unrecognized monitoring review base"; exit 1 ;;
           esac
           [[ "$EXPECTED_BASE" =~ ^[0-9a-f]{40}$ ]]
