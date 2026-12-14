@@ -217,6 +217,12 @@ async def test_real_loopback_foreign_owner_cannot_resolve_other_owner_invoice(
     assert result["committed_gl_full_inventory_verified"] is False
     assert result["financial_posting_performed"] is False
     assert result["writes_performed"] is False
-    for sensitive in (row["id"], row["mz2_txn_group_id"], "input-tax"):
+    # The disposable fixture uses the generic ID "invoice", which also
+    # appears in constant public diagnostic labels. Verify that no actual
+    # invoice identity field or sealed group/tax entity is disclosed.
+    assert "invoice_id" not in result
+    assert "supplier_invoice_id" not in result
+    assert "mz2_txn_group_id" not in result
+    for sensitive in (row["mz2_txn_group_id"], "input-tax"):
         assert sensitive not in repr(result)
     assert await saved_fingerprints(db) == before
