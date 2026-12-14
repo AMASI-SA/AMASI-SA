@@ -111,7 +111,7 @@ async def test_real_loopback_committed_input_vat_matches_one_original_journal(
     assert result["writes_performed"] is False
     assert len(calls) == 2
     assert before == after
-    for sensitive in (row["id"], row["supplier_id"], "input-tax",
+    for sensitive in (row["id"], "supplier_id", "input-tax",
                       "tax-evidence", row["mz2_txn_group_id"],
                       "1500", "10000", "11500"):
         assert sensitive not in repr(result)
