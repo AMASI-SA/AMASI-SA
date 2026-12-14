@@ -14,4 +14,11 @@ export const operationalMonitoringApi = {
     base + '/orders/native-salla-gaps',
     { signal, timeout: 15000 },
   ).then(unwrap),
+  // Explicit owner-triggered preview only. The HTTP + native source switches
+  // independently default OFF; this call never posts or publishes monitoring.
+  receiptPreview: (offset, manifestDigest, signal) => http.get(
+    base + '/settlements/receipt-preview',
+    { params: { offset, ...(manifestDigest ? { manifest_digest: manifestDigest } : {}) },
+      signal, timeout: 90000 },
+  ).then(unwrap),
 };
