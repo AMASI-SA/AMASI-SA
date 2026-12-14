@@ -1,0 +1,164 @@
+"""Pure, generation-bound merge of a bounded receipt sample into settlement findings.
+
+The existing monitoring center contains unrelated settlement exceptions.
+A provider receipt sample must never replace the whole category or certify
+merchant-wide coverage. This module prepares a candidate ONLY: it does not
+read sources, publish a saved monitor generation, modify a voucher or journal,
+or create an alternate financial posting path.
+"""
+from __future__ import annotations
+
+import re
+
+from operational_monitor_post_repair_merge import PUBLIC_FIELDS
+from operational_monitor_provider_receipt_batch import (
+    MAX_RECEIPTS, project_receipt_sample,
+)
+from operational_monitor_provider_receipt_findings import (
+    _id, project_one_provider_receipt,
+)
+from operational_monitor_snapshot_publisher import (
+    MAX_FIELD, MAX_FINDINGS, VALID_STATUSES,
+)
+
+GENERATION = re.compile(r"[0-9a-f]{64}\Z")
+RECEIPT_TYPE = "accountant_provider_bank_receipt"
+RECEIPT_PREFIX = "provider-bank-receipt:"
+
+
+def _public(row, owner):
+    if (not isinstance(row, dict) or row.get("owner_id") != owner
+            or row.get("status") not in VALID_STATUSES):
+        raise ValueError("settlement prior finding owner or state invalid")
+    public = {}
+    for key in PUBLIC_FIELDS:
+        value = row.get(key)
+        if value is None:
+            continue
+        if type(value) not in (str, int, float) or len(str(value)) > MAX_FIELD:
+            raise ValueError("settlement prior field invalid")
+        public[key] = str(value)
+    if not all(_id(public.get(k)) for k in ("source_id", "reference", "reason_code")):
+        raise ValueError("settlement prior source identity invalid")
+    if public.get("source_type") == RECEIPT_TYPE:
+        expected = project_one_provider_receipt(
+            owner_id=owner, receipt_id=public["reference"],
+            readback={"enabled": True, "status": "needs_review"},
+        )["findings"][0]["source_id"]
+        if public["source_id"] != expected:
+            raise ValueError("settlement prior receipt identity conflict")
+    return public
+
+
+def merge_receipt_sample_candidate(
+    prior_rows, readings, *, owner_id, expected_generation,
+    read_generation, expected_row_count,
+):
+    """Prepare a non-publishing settlement candidate from one verified sample.
+
+    A single original voucher may update its own stored exception. Only a
+    fully proven original posting (receipt+original statement+unreversed
+    journal) may resolve its exact prior exception. A sampled waiting receipt
+    or generic 'recorded on account' status NEVER clears an earlier issue.
+    Rows from all other settlement sources are preserved byte-for-byte within
+    the public allowlist. A separate authorized collector must verify the
+    exact immutable generation and recheck source proof before publication.
+    """
+    if (not _id(owner_id) or not isinstance(expected_generation, str)
+            or not GENERATION.fullmatch(expected_generation)
+            or read_generation != expected_generation
+            or type(expected_row_count) is not int
+            or expected_row_count < 0 or expected_row_count > MAX_FINDINGS
+            or not isinstance(prior_rows, (tuple, list))
+            or len(prior_rows) != expected_row_count
+            or not isinstance(readings, (tuple, list))
+            or len(readings) > MAX_RECEIPTS):
+        raise ValueError("settlement immutable generation or source batch incomplete")
+    sample = project_receipt_sample(owner_id=owner_id, readings=readings)
+    # The source sample is partial even when it happens to include every
+    # currently known receipt. Never turn that observation into 'complete'.
+    if (sample["coverage"] != "partial"
+            or sample["count"] is not None
+            or sample["eligible_for_independent_category_publication"] is not False):
+        raise ValueError("settlement sample not safe for combined preview")
+
+    old, order = {}, []
+    receipt_sources = {}
+    for raw in prior_rows:
+        row = _public(raw, owner_id)
+        # No two previous exceptions may claim the same source identity, even
+        # if their reason/status differs. Resolving either would be unsafe.
+        key = row["source_id"]
+        if key in old:
+            raise ValueError("settlement prior duplicate source identity")
+        old[key] = row
+        order.append(key)
+        if row.get("source_type") == RECEIPT_TYPE:
+            receipt_sources[row["reference"]] = key
+
+    replacements, cleared = {}, []
+    seen = set()
+    for current in readings:
+        ident, readback = current["receipt_id"], current["readback"]
+        if ident in seen:
+            raise ValueError("settlement sample duplicate receipt")
+        seen.add(ident)
+        projected = project_one_provider_receipt(
+            owner_id=owner_id, receipt_id=ident, readback=readback,
+        )
+        source = project_one_provider_receipt(
+            owner_id=owner_id, receipt_id=ident,
+            readback={"enabled": True, "status": "needs_review"},
+        )["findings"][0]["source_id"]
+        original = old.get(source)
+        if original is not None and (original.get("source_type") != RECEIPT_TYPE
+                                     or original["reference"] != ident):
+            raise ValueError("settlement sample collides with another source")
+        if not projected["findings"]:
+            if original is None:
+                continue
+            verified = (readback.get("status") == "posted"
+                        and readback.get("receipt_recorded") is True
+                        and readback.get("statement_verified") is True
+                        and readback.get("journal_verified") is True
+                        and readback.get("financial_posting_performed") is False)
+            if verified:
+                replacements[source] = None
+                cleared.append({
+                    "source_id": source, "reference": ident,
+                    "prior_status": original["status"],
+                    "reason_code": "verified_original_receipt_journal_reconciled",
+                })
+            # A waiting statement or unallocated on-account amount cannot
+            # prove a previously flagged missing/reversed posting resolved.
+            continue
+        finding = projected["findings"][0]
+        if finding["source_id"] != source:
+            raise ValueError("settlement sample receipt source changed")
+        replacements[source] = finding
+
+    merged = [replacements.get(key, old[key])
+              for key in order if replacements.get(key, old[key]) is not None]
+    for current in readings:
+        key = project_one_provider_receipt(
+            owner_id=owner_id, receipt_id=current["receipt_id"],
+            readback={"enabled": True, "status": "needs_review"},
+        )["findings"][0]["source_id"]
+        if key not in old and key in replacements and replacements[key] is not None:
+            merged.append(replacements[key])
+
+    if len(merged) > MAX_FINDINGS:
+        raise ValueError("settlement candidate output exceeds projection bounds")
+    if len({row["source_id"] for row in merged}) != len(merged):
+        raise ValueError("settlement candidate conflicting sources")
+    return {
+        "category": "settlements", "coverage": "partial", "count": None,
+        "observed_count": len(merged), "findings": merged,
+        "resolved_count": len(cleared), "resolved_evidence": cleared,
+        "read_generation": expected_generation,
+        "inspected_receipts": len(readings),
+        "source_reads_performed": False,
+        "financial_posting_performed": False,
+        "eligible_for_independent_category_publication": False,
+        "source_full_inventory_verified": False,
+    }
