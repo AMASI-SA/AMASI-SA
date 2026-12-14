@@ -19,6 +19,7 @@ def movement(**updates):
         "category_id": "expenses-rent", "supplier_id": None,
         "total_amount": 150.25, "paid_amount": 150.25,
         "remaining_amount": 0.0, "paid_from_account_id": "bank-a",
+        "doc_date": "2026-12-14",
         "custody_employee_id": None, "pay_source": "bank",
         "customer_phone": "PRIVATE_CUSTOMER_PHONE",
         "doc_number": "PRIVATE_DOCUMENT_NUMBER",
@@ -115,15 +116,58 @@ class Ledger:
         return Cursor(self, rows)
 
 
+def bank_cash(**changes):
+    row = {
+        "id": "bank-payment-cash-001", "user_id": OWNER,
+        "peer_movement_id": MV, "account_id": "bank-a", "amount": 150.25,
+        "transaction_date": "2026-12-14", "direction": "out",
+        "transaction_type": "general_expense", "notes": "PRIVATE_BANK_MESSAGE",
+    }
+    row.update(changes)
+    return row
+
+
+class CashCursor:
+    def __init__(self, cash, rows):
+        self.cash, self.rows, self.max = cash, rows, None
+
+    def limit(self, value):
+        self.max = value
+        return self
+
+    async def to_list(self, count):
+        assert self.max == count == probe.MAX_CASH_ROWS + 1
+        self.cash.read_count += 1
+        return deepcopy(self.rows[:count])
+
+
+class CashCollection:
+    def __init__(self, rows):
+        self.rows, self.queries = rows, []
+        self.read_count = 0
+        self.change_on_second = False
+
+    def find(self, query, projection, *, max_time_ms):
+        self.queries.append((deepcopy(query), deepcopy(projection), max_time_ms))
+        rows = [x for x in self.rows if x["user_id"] == query["user_id"]
+                and x["peer_movement_id"] == query["peer_movement_id"]]
+        if self.change_on_second and self.read_count:
+            rows = deepcopy(rows)
+            rows[0]["amount"] = 1.25
+        return CashCursor(self, rows)
+
+
 class DB:
-    def __init__(self, source=None, ledger=None):
+    def __init__(self, source=None, ledger=None, cash_rows=None):
         self.source = Source(movement() if source is None else source)
         self.ledger = Ledger(bank_legs() if ledger is None else ledger)
+        self.cash = CashCollection([bank_cash()] if cash_rows is None else cash_rows)
         self.names = []
 
     def __getitem__(self, name):
         self.names.append(name)
-        return {probe.SOURCE: self.source, probe.GL: self.ledger}[name]
+        return {probe.SOURCE: self.source, probe.GL: self.ledger,
+                probe.CASH: self.cash}[name]
 
 
 async def inspect(db, auth=None, *, owner=OWNER, bound=OWNER, invoice=MV):
@@ -303,3 +347,91 @@ def test_reject_unbounded_gl_ledger(monkeypatch):
     ])
     with pytest.raises(ValueError, match="bounded"):
         asyncio.run(inspect(db))
+
+
+def test_explicit_bank_cash_mirror_matches_original_source_and_gl(monkeypatch):
+    enabled(monkeypatch)
+    monkeypatch.setenv(probe.CASH_FLAG, "1")
+    db = DB()
+    out = asyncio.run(inspect(db))
+    assert out["status"] == "verified_partial"
+    assert out["one_legacy_group_shape_matched"] is True
+    assert out["one_bank_cash_mirror_checked"] is True
+    assert out["one_bank_cash_mirror_matched"] is True
+    assert out["bank_statement_or_balance_verified"] is False
+    assert db.names == [
+        probe.SOURCE, probe.GL, probe.CASH,
+        probe.SOURCE, probe.GL, probe.CASH,
+    ]
+    assert db.cash.queries == [
+        ({"user_id": OWNER, "peer_movement_id": MV}, probe.CASH_FIELDS, 1500)
+    ] * 2
+    for secret in ("PRIVATE_BANK_MESSAGE", MV, GROUP, "150.25", "bank-a"):
+        assert secret not in repr(out)
+
+
+@pytest.mark.parametrize("rows", [
+    [],
+    [bank_cash(amount=150.20)],
+    [bank_cash(account_id="other-bank")],
+    [bank_cash(direction="in")],
+    [bank_cash(transaction_date="2026-12-13")],
+    [bank_cash(), bank_cash(id="another-bank-mirror")],
+])
+def test_missing_changed_or_duplicate_original_bank_cash_is_review_only(monkeypatch, rows):
+    enabled(monkeypatch)
+    monkeypatch.setenv(probe.CASH_FLAG, "1")
+    out = asyncio.run(inspect(DB(cash_rows=rows)))
+    assert out["status"] == "needs_review"
+    assert out["one_legacy_group_shape_matched"] is True
+    assert out["one_bank_cash_mirror_checked"] is True
+    assert out["one_bank_cash_mirror_matched"] is False
+    assert out["reason_code"] == "legacy_expense_cash_mirror_unverified"
+    assert "not_posted" not in repr(out)
+
+
+def test_cash_double_write_probe_still_disabled_without_second_switch(monkeypatch):
+    enabled(monkeypatch)
+    monkeypatch.delenv(probe.CASH_FLAG, raising=False)
+    db = DB(cash_rows=[])
+    result = asyncio.run(inspect(db))
+    assert result["status"] == "verified_partial"
+    assert result["one_bank_cash_mirror_checked"] is False
+    assert db.cash.read_count == 0
+    assert probe.CASH not in db.names
+
+
+def test_optional_cash_mirror_rejects_changed_original_during_read(monkeypatch):
+    enabled(monkeypatch)
+    monkeypatch.setenv(probe.CASH_FLAG, "1")
+    db = DB()
+    db.cash.change_on_second = True
+    with pytest.raises(ValueError, match="cash mirror changed"):
+        asyncio.run(inspect(db))
+    assert db.cash.read_count == 2
+
+
+def test_optional_cash_mirror_rejects_oversized_original_source(monkeypatch):
+    enabled(monkeypatch)
+    monkeypatch.setenv(probe.CASH_FLAG, "1")
+    db = DB(cash_rows=[
+        bank_cash(id=f"cash-{i}") for i in range(probe.MAX_CASH_ROWS + 1)
+    ])
+    with pytest.raises(ValueError, match="outside bounded range"):
+        asyncio.run(inspect(db))
+
+
+def test_cash_mirror_off_for_employee_custody_even_when_enabled(monkeypatch):
+    enabled(monkeypatch)
+    monkeypatch.setenv(probe.CASH_FLAG, "1")
+    debit = bank_legs()[0]
+    credit = leg("gl-custody", "custody", "credit", "employee",
+                 "employee-a", 150.25, sub="custody",
+                 extra={"pay_source": "custody"})
+    db = DB(source=movement(paid_from_account_id=None,
+                            custody_employee_id="employee-a",
+                            pay_source="custody"), ledger=[debit, credit])
+    result = asyncio.run(inspect(db))
+    assert result["status"] == "verified_partial"
+    assert result["one_bank_cash_mirror_checked"] is False
+    assert probe.CASH not in db.names
