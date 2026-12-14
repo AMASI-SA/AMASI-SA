@@ -217,3 +217,26 @@ def test_cli_does_not_echo_sensitive_extra_fields(tmp_path, capsys):
     assert "unrecognized_or_missing_evidence_fields" in result
     assert "PRIVATE_REDACTED_UNIT_TEST" not in result
     assert "deployment_authorized" in result
+
+
+def test_duplicate_json_keys_cannot_hide_ambiguous_attestations(tmp_path, capsys):
+    path = tmp_path / "duplicated.json"
+    raw = json.dumps(example())
+    raw = raw.replace('"candidate_sha": "' + SHA + '"',
+                      '"candidate_sha": "' + SHA + '", "candidate_sha": "' + SHA + '"', 1)
+    path.write_text(raw, encoding="utf-8")
+    assert main(["--evidence", str(path), "--expected-sha", SHA]) == 2
+    output = json.loads(capsys.readouterr().out)
+    assert output["reason_codes"] == ["unreadable_evidence"]
+    assert output["deployment_authorized"] is False
+
+
+def test_nonfinite_json_numbers_are_rejected(tmp_path, capsys):
+    path = tmp_path / "nonfinite.json"
+    raw = json.dumps(example())
+    raw = raw.replace('"preview_gets_before_click": 0', '"preview_gets_before_click": NaN', 1)
+    path.write_text(raw, encoding="utf-8")
+    assert main(["--evidence", str(path), "--expected-sha", SHA]) == 2
+    output = json.loads(capsys.readouterr().out)
+    assert output["reason_codes"] == ["unreadable_evidence"]
+    assert output["deployment_authorized"] is False
