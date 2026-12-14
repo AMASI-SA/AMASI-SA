@@ -69,8 +69,9 @@ async def setup_payment(db):
             scoped._db, user_id=OWNER, actor_id=OWNER,
             actor_name=OWNER, idempotency_key=OP,
             txn_type="supplier_payment", source="supplier_payment",
-            effective_at="2026-09-30T00:00:00Z", entries=entries,
-            metadata={"payment_operation_id": OP, "supplier_entity_id": "supplier"},
+            effective_at="2026-09-29T21:00:00Z", entries=entries,
+            metadata={"payment_operation_id": OP, "supplier_entity_id": "supplier",
+                      "accounting_at": "2026-09-29T21:00:00+00:00"},
             mongo_session=scoped._session,
         )
     journal = await atomic_owner(db, OWNER, post)
@@ -210,4 +211,31 @@ async def test_real_native_supplier_payment_switch_off_prevents_any_proof_read(
     assert out["enabled"] is False
     assert out["source_reads_performed"] is False
     assert calls == []
+    assert await fingerprints(db) == before
+
+
+@pytest.mark.asyncio
+async def test_real_native_supplier_payment_wrong_saved_business_date_needs_review(
+    native_env, monkeypatch,
+):
+    db, _ = native_env
+    await setup_payment(db)
+    await db[SOURCE].update_one(
+        {"user_id": OWNER, "id": OP},
+        {"$set": {"request.payment_date": "2026-10-01"}},
+    )
+    before = await fingerprints(db)
+    monkeypatch.setenv(FLAG, "1")
+
+    async def authorize():
+        return OWNER
+
+    out = await read_one_native_supplier_payment_gl(
+        db, owner_id=OWNER, bound_owner_id=OWNER,
+        authorize_owner=authorize, operation_id=OP,
+    )
+    assert out["status"] == "needs_review"
+    assert out["one_sealed_journal_verified"] is False
+    assert out["committed_gl_full_inventory_verified"] is False
+    assert out["financial_posting_performed"] is False
     assert await fingerprints(db) == before
