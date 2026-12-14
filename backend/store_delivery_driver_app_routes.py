@@ -2297,6 +2297,25 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             )
         now = _now()
         final_status = "posted" if payload.decision == "approved" else "rejected"
+        if payload.decision == "approved":
+            from store_delivery_settlement_routes import _operational_context
+            context = await _operational_context(db, merchant_id)
+            if context is not None:
+                from operational_balance_service import active_gate
+                from operational_driver_settlement_bridge import capture_accounts, cash_source, pending
+                from store_delivery_domain import money
+                await active_gate(db, merchant_id, context)
+                original = await db[DRIVER_SETTLEMENTS].find_one({"user_id": merchant_id,
+                    "id": normalize_text(settlement_id), "driver_id": driver["id"], "status": "pending_driver_confirmation"})
+                if original is not None:
+                    valid = pending(original, merchant_id, context["started_at"], now)
+                    if money(original.get("amount")) > 0:
+                        source = cash_source(original)
+                        allowed = await capture_accounts(db, merchant_id, [original], context)
+                        valid = valid and source is not None and (source["kind"], source["id"]) in allowed
+                    if not valid:
+                        raise HTTPException(409, detail={"code": "operational_driver_settlement_source_review_required",
+                            "message": "تحتاج التسوية مطابقة البنك أو الصندوق التشغيلي قبل اعتمادها"})
         patch: dict[str, Any] = {
             "status": final_status,
             "driver_decision": payload.decision,
@@ -2397,127 +2416,32 @@ def make_store_delivery_driver_app_router(db: Any, current_user: Callable[..., A
             {"_id": 0, "status": 1, "order_id": 1, "order_number": 1},
         ).to_list(length=5000)
         assignments = await _enrich_assignments_with_order_state(db, merchant_id, assignments)
-        earnings = await db[DRIVER_EARNINGS].find(
-            {"user_id": merchant_id, "driver_id": driver["id"]},
-            {"_id": 0, "amount": 1},
-        ).to_list(length=5000)
         collections = await db[DRIVER_COLLECTIONS].find(
             {"user_id": merchant_id, "driver_id": driver["id"]},
-            {"_id": 0, "cod_custody_amount": 1, "amount": 1, "payment_method": 1, "review_status": 1},
+            {"_id": 0, "amount": 1, "payment_method": 1, "review_status": 1},
         ).to_list(length=5000)
-        settlements = await db[DRIVER_SETTLEMENTS].find(
-            {"user_id": merchant_id, "driver_id": driver["id"]},
-            {
-                "_id": 0,
-                "amount": 1,
-                "settlement_type": 1,
-                "status": 1,
-                "cod_settled_amount": 1,
-                "delivery_fee_settled_amount": 1,
-            },
-        ).to_list(length=5000)
-        posted_settlements = [
-            row for row in settlements if row.get("status") == "posted"
-        ]
-        pending_settlements = [
-            row for row in settlements
-            if row.get("status") == "pending_driver_confirmation"
-        ]
-        counts = {
-            state: sum(1 for row in assignments if row.get("status") == state)
-            for state in (
-                DELIVERY_STATUS_ASSIGNED,
-                DELIVERY_STATUS_OUT_FOR_DELIVERY,
-                DELIVERY_STATUS_DELIVERED,
-            )
-        }
-        earnings_total = round(sum(float(row.get("amount") or 0) for row in earnings), 2)
-        earnings_paid = round(sum(
-            float(
-                row.get("delivery_fee_settled_amount")
-                if row.get("delivery_fee_settled_amount") is not None
-                else row.get("amount") or 0
-            )
-            for row in posted_settlements
-            if row.get("settlement_type") in {"earning_payment", "net_settlement"}
-        ), 2)
-        cod_collected = round(sum(float(row.get("cod_custody_amount") or 0) for row in collections), 2)
-        cod_remitted = round(sum(
-            float(
-                row.get("cod_settled_amount")
-                if row.get("cod_settled_amount") is not None
-                else row.get("amount") or 0
-            )
-            for row in posted_settlements
-            if row.get("settlement_type") in {"cod_remittance", "net_settlement"}
-        ), 2)
-        cash_collected = round(sum(
-            float(row.get("amount") or 0)
-            for row in collections
-            if row.get("payment_method") == "cash"
-        ), 2)
-        card_collected = round(sum(
-            float(row.get("amount") or 0)
-            for row in collections
-            if row.get("payment_method") == PAYMENT_METHOD_CARD_TERMINAL
-        ), 2)
-        bank_transfer_collected = round(sum(
-            float(row.get("amount") or 0)
-            for row in collections
-            if row.get("payment_method") == PAYMENT_METHOD_BANK_TRANSFER
-        ), 2)
-        earnings_due = round(max(earnings_total - earnings_paid, 0), 2)
-        cod_cash_custody = round(max(cod_collected - cod_remitted, 0), 2)
-        pending_cod = round(sum(
-            float(
-                row.get("cod_settled_amount")
-                if row.get("cod_settled_amount") is not None
-                else row.get("amount") or 0
-            )
-            for row in pending_settlements
-            if row.get("settlement_type") in {"cod_remittance", "net_settlement"}
-        ), 2)
-        pending_fee = round(sum(
-            float(
-                row.get("delivery_fee_settled_amount")
-                if row.get("delivery_fee_settled_amount") is not None
-                else row.get("amount") or 0
-            )
-            for row in pending_settlements
-            if row.get("settlement_type") in {"earning_payment", "net_settlement"}
-        ), 2)
+        # Staff and driver screens share the canonical operational account.
+        # Local import avoids the route modules' existing constants dependency.
+        from store_delivery_settlement_routes import _totals
+        totals = await _totals(db, merchant_id, driver["id"])
+        counts = {state: sum(1 for row in assignments if row.get("status") == state)
+                  for state in (DELIVERY_STATUS_ASSIGNED, DELIVERY_STATUS_OUT_FOR_DELIVERY, DELIVERY_STATUS_DELIVERED)}
+        if "operational_delivered_count" in totals:
+            counts[DELIVERY_STATUS_DELIVERED] = totals["operational_delivered_count"]
+        def collected(method, *, pending=False):
+            return round(sum(float(row.get("amount") or 0) for row in collections
+                if row.get("payment_method") == method
+                and (not pending or row.get("review_status") in {"pending", "pending_accountant_review"})), 2)
         return {
-            "driver_id": driver["id"],
-            "balance_source": "store_delivery_operational",
-            "accounting_link_status": "pending_mz2_driver_balance_link",
-            "delivery_counts": counts,
-            "earnings_total": earnings_total,
-            "earnings_paid": earnings_paid,
-            "earnings_due": earnings_due,
-            "cod_cash_collected": cod_collected,
-            "cod_cash_remitted": cod_remitted,
-            "cod_cash_custody": cod_cash_custody,
-            "net_due_from_driver": round(max(cod_cash_custody - earnings_due, 0), 2),
-            "net_due_to_driver": round(max(earnings_due - cod_cash_custody, 0), 2),
-            "pending_driver_confirmation_count": len(pending_settlements),
-            "pending_cod_remittance": pending_cod,
-            "pending_earning_payment": pending_fee,
-            "posted_settlement_count": len(posted_settlements),
-            "cash_collected": cash_collected,
-            "card_collected": card_collected,
-            "bank_transfer_collected": bank_transfer_collected,
-            "card_pending_review": round(sum(
-                float(row.get("amount") or 0)
-                for row in collections
-                if row.get("payment_method") == PAYMENT_METHOD_CARD_TERMINAL
-                and row.get("review_status") in {"pending", "pending_accountant_review"}
-            ), 2),
-            "bank_transfer_pending_review": round(sum(
-                float(row.get("amount") or 0)
-                for row in collections
-                if row.get("payment_method") == PAYMENT_METHOD_BANK_TRANSFER
-                and row.get("review_status") in {"pending", "pending_accountant_review"}
-            ), 2),
+            "driver_id": driver["id"], **totals, "delivery_counts": counts,
+            "earnings_total": totals["delivery_earnings_total"],
+            "earnings_paid": totals["delivery_earnings_paid"],
+            "earnings_due": totals["delivery_earnings_due"],
+            "cash_collected": collected("cash"),
+            "card_collected": collected(PAYMENT_METHOD_CARD_TERMINAL),
+            "bank_transfer_collected": collected(PAYMENT_METHOD_BANK_TRANSFER),
+            "card_pending_review": collected(PAYMENT_METHOD_CARD_TERMINAL, pending=True),
+            "bank_transfer_pending_review": collected(PAYMENT_METHOD_BANK_TRANSFER, pending=True),
         }
 
     return router

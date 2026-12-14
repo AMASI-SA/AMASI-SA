@@ -401,8 +401,8 @@ def _source_cursor(db, owner, collection, *, refresh=False, fields=None, selecte
     if refresh and collection == 'unified_orders':
         projection = {'_id': 0, **{key: 1 for key in REFRESH_ORDER_FIELDS}}
         return db[collection].find({'user_id': owner}, projection)
-    # Only native fee proof and payout state belong in the financial reader.
-    # In particular never load receipt URLs, bank identifiers or note text here.
+    # Only native fee/payout proof and an exact canonical cash-source identity
+    # belong here. Never load receipt URLs, bank numbers or free-text notes.
     if collection in {'store_delivery_driver_earnings', 'store_delivery_driver_settlements'}:
         from operational_shipping_fee_review import FIELDS
         projection = {'_id': 0, **{key: 1 for key in FIELDS[collection]}}
@@ -1416,7 +1416,20 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         data['_fee_review_numbers'] = {r['candidate']['order_number'] for r in (operational_state or {}).get(APPROVALS, {}).values()}
         if historical_fee_order:
             data['_fee_review_numbers'].add(historical_fee_order)
-        data['_driver_fee_review'] = DriverEarnings(data, owner, operational_state, start, now)
+        from operational_driver_settlement_bridge import candidates as driver_settlements, before_start as prior_driver_settlement, capture_accounts
+        settlement_accounts = await capture_accounts(db, owner, data['store_delivery_driver_settlements'], operational_state or {})
+        out['native_driver_settlements'] = driver_settlements(data, owner, operational_state or {}, start, now,
+                                                           accounts=settlement_accounts)
+        captured_driver_settlements = {p['id'] for p in out['native_driver_settlements']}
+        for p in data['store_delivery_driver_settlements']:
+            if (p.get('user_id') == owner and p.get('status') == 'posted'
+                    and p.get('id') not in captured_driver_settlements
+                    and not prior_driver_settlement(p, owner, start, now)):
+                issue(out, 'operational_driver_settlement_conflict', p.get('id') or 'unknown',
+                    party_type='store_driver', party_id=p.get('driver_id'), currency='SAR', component='driver_account',
+                    required_action='تسوية موصل معتمدة تحتاج مطابقة أصل الموافقة والمبلغ قبل اعتماد الرصيد.')
+        data['_driver_fee_review'] = DriverEarnings(data, owner, operational_state, start, now,
+            admitted_settlements=captured_driver_settlements)
         from operational_ad_funding import bindings as funding_bindings
         data['mz2_ad_account_bindings_v2'], conflicts = funding_bindings(
             operational_state, owner, data['mz2_ad_account_bindings_v2'])

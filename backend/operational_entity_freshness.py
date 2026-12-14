@@ -565,11 +565,12 @@ def recovery_snapshot(state, first_day, last_day):
     if type(movements) is not list or any(type(value) is not dict for value in movements):
         raise ValueError('invalid_financial_evidence')
     manual = [value for value in movements if not any(value.get(flag) is True for flag in
-        ("automatic_order_bank", "automatic_prepaid_shipping"))]
+        ("automatic_order_bank", "automatic_prepaid_shipping", "automatic_driver_settlement"))]
     automatic_groups, duplicate_keys = {}, {'request_id': {}, 'order_number': {}, 'bank_transaction_reference': {}}
     unknown_automatic_dates = 0
     for value in _checked(movements):
-        automatic = any(value.get(flag) is True for flag in ('automatic_order_bank', 'automatic_prepaid_shipping'))
+        automatic = any(value.get(flag) is True for flag in
+                        ('automatic_order_bank', 'automatic_prepaid_shipping', 'automatic_driver_settlement'))
         if not automatic:
             continue
         for field, counts in duplicate_keys.items():

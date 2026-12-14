@@ -137,9 +137,18 @@ class Collection:
             return Cursor([r for r in self.db.data.get(self.name, []) if
                            (r.get('id') == 'owner' and r.get('role') == 'owner') or
                            (r.get('created_by') == 'owner' and r.get('role') == 'admin')])
-        assert query == {'user_id': 'owner'}
+        selected_ids = query.get('id', {}).get('$in') if isinstance(query.get('id'), dict) else None
+        if selected_ids is not None:
+            assert self.name in {'mz2_financial_accounts', 'accounts', 'mz2_operational_bank_accounts'}
+            assert query == {'user_id': 'owner', 'id': {'$in': selected_ids}}
+            assert selected_ids and len(selected_ids) <= src.MAX_ROWS and all(isinstance(i, str) for i in selected_ids)
+            assert projection and projection.get('_id') == 0 and not any(
+                key in projection for key in ('balance', 'amount', 'transactions', 'opening_balance'))
+        else:
+            assert query == {'user_id': 'owner'}
         self.db.reads.append(self.name)
-        return Cursor([r for r in self.db.data.get(self.name, []) if r.get('user_id') == query['user_id']])
+        return Cursor([r for r in self.db.data.get(self.name, []) if r.get('user_id') == query['user_id']
+                       and (selected_ids is None or r.get('id') in selected_ids)])
     def aggregate(self, pipeline):
         assert self.name in {'mezan_component_order_lifecycle_v1', 'mezan_component_consumption_plans_v1'}
         check_bundle_query(self.name, pipeline[0]['$match'])

@@ -82,6 +82,25 @@ def test_new_cash_fee_and_custody_commit_replay_and_full_reducer_parity(monkeypa
     run(scenario)
 
 
+@pytest.mark.parametrize("direction,kind,value", [("outgoing", "payment", "15.00"), ("incoming", "collection", "30.00")])
+def test_independent_account_cash_does_not_block_a_new_verified_delivery(monkeypatch, direction, kind, value):
+    from test_operational_balance_driver_account_payments import payment
+    enable(monkeypatch)
+    async def scenario(db):
+        await seed(db)
+        movement = payment(direction=direction, kind=kind, amount=value, occurred_at=START)
+        await db[STATES].update_one({"_id": "owner"}, {"$set": {"movements": [movement]}})
+        result = await post(db)
+        assert result["status"] == "posted", result
+        saved = await read(db, "owner")
+        assert saved["engine"]["obligations"]["shipping:100:base_shipping"]["confirmed"] == "20.00"
+        assert saved["engine"]["obligations"]["cod:100"]["confirmed"] == "200.00"
+        assert saved["movements"] == [movement]
+        assert (await post(db))["status"] == "already_posted"
+        assert await read(db, "owner") == saved
+    run(scenario)
+
+
 @pytest.mark.parametrize("block", ["disabled", "old_order", "variance", "native", "cutoff", "tamper"])
 def test_driver_source_holds_never_post_money(monkeypatch, block):
     enable(monkeypatch)

@@ -151,8 +151,8 @@ def test_operational_v2_delivery_finance_is_operational_only_until_dedicated_mz2
     assert '"accounting_status": "operational_only"' in router_source
     assert '"financial_handoff_status": "pending_mz2_driver_balance_link"' in router_source
     assert '"financial_source": "store_delivery_operational"' in router_source
-    assert '"balance_source": "store_delivery_operational"' in router_source
-    assert '"accounting_link_status": "pending_mz2_driver_balance_link"' in router_source
+    assert 'totals = await _totals(db, merchant_id, driver["id"])' in router_source
+    assert '"accounting_link_status": "pending_mz2_driver_balance_link"' in inspect.getsource(settlement_routes)
 
 
 def test_operational_v2_settlements_do_not_post_accounting_or_mutate_bank_balance():
@@ -187,6 +187,11 @@ class _RowsCursor:
 class _RowsCollection:
     def __init__(self, rows):
         self.rows = rows
+
+    async def find_one(self, query, projection=None):
+        # This fixture has no activated operational account. Native-only
+        # merchants retain their original settlement behavior.
+        return None
 
     def find(self, query, projection):
         driver_id = query.get("driver_id")

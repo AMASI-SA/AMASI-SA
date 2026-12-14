@@ -1,9 +1,8 @@
 """Operational settlements for store-delivery drivers.
 
-Courier balances remain in the Store Delivery operational subledger until a
-separately reviewed MZ2 driver-balance integration is authorized.  Bank/cash
-selection is retained as provenance for the settlement record; this route does
-not post a General Ledger journal or mutate accounting account balances.
+When operational balances are active, new settlements retain an exact,
+authorized operational bank/cash identity for the canonical account importer.
+This route creates a pending confirmation, never a GL journal or a cash effect.
 """
 from __future__ import annotations
 
@@ -55,7 +54,7 @@ class SettlementCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     amount: float = Field(ge=0, le=10_000_000)
     earning_offset: float = Field(default=0, ge=0, le=10_000_000)
-    account_id: str | None = Field(default=None, max_length=120)
+    account_id: str | None = Field(default=None, max_length=200)
     reference: str = Field(default="", max_length=240)
     note: str = Field(default="", max_length=1000)
 
@@ -72,23 +71,34 @@ async def _driver_or_404(db: Any, user_id: str, driver_id: str) -> dict[str, Any
     return row
 
 
-async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
+async def _operational_context(db, owner):
+    from operational_balance_store import fail
+    from operational_state_pages import read_view
+    state = await read_view(db, {"_id": owner, "owner_id": owner},
+        {"owner_id": 1, "status": 1, "revision": 1, "started_at": 1, "courier_tariffs": 1})
+    if not state or not state.get("started_at"):
+        return None
+    if state.get("status") not in {"active", "frozen"}:
+        fail("operational_driver_account_unavailable", "تعذر التحقق من الحساب التشغيلي", 503)
+    return state
+
+
+def _settlement_operations(kind):
+    return (("courier.receive", "courier.pay") if kind == "net_settlement" else
+            ("courier.pay",) if kind == "earning_payment" else ("courier.receive",))
+
+
+async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=None) -> dict[str, float]:
+    from operational_shipping_fee_review import FIELDS
     earnings = await db[DRIVER_EARNINGS].find(
-        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1}
+        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "amount": 1, "earned_at": 1}
     ).to_list(length=100000)
     collections = await db[DRIVER_COLLECTIONS].find(
-        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "cod_custody_amount": 1}
+        {"user_id": user_id, "driver_id": driver_id}, {"_id": 0, "cod_custody_amount": 1, "collected_at": 1}
     ).to_list(length=100000)
     settlements = await db[SETTLEMENTS].find(
         {"user_id": user_id, "driver_id": driver_id},
-        {
-            "_id": 0,
-            "amount": 1,
-            "settlement_type": 1,
-            "status": 1,
-            "cod_settled_amount": 1,
-            "delivery_fee_settled_amount": 1,
-        },
+        {"_id": 0, **dict.fromkeys(FIELDS[SETTLEMENTS], 1)},
     ).to_list(length=100000)
     posted_settlements = [
         row for row in settlements if row.get("status") == "posted"
@@ -126,7 +136,7 @@ async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
         for row in pending_settlements
         if row.get("settlement_type") in {"earning_payment", "net_settlement"}
     ), 2)
-    return {
+    result = {
         "delivery_earnings_total": earned,
         "delivery_earnings_paid": earnings_paid,
         "delivery_earnings_due": operational_fee,
@@ -145,6 +155,45 @@ async def _totals(db: Any, user_id: str, driver_id: str) -> dict[str, float]:
         "ledger_delivery_fee_payable": None,
         "ledger_net_balance": None,
     }
+    from operational_driver_account_read import read_accounts
+    snapshot = account_snapshot if account_snapshot is not None else await read_accounts(db, user_id)
+    if snapshot["active"]:
+        from operational_driver_settlement_bridge import normalize, before_start
+        for posted in posted_settlements:
+            if before_start(posted, user_id, snapshot["started_at"], snapshot["as_of"]):
+                continue
+            proof = normalize(posted, user_id, snapshot["started_at"], snapshot["as_of"])
+            if proof is None or snapshot["settlement_links"].get(posted.get("id")) != proof:
+                raise HTTPException(409, detail={"code": "operational_driver_settlement_pending",
+                    "message": "تسوية الموصل المعتمدة تنتظر المطابقة مع الحساب التشغيلي"})
+        account = snapshot["drivers"].get(driver_id)
+        if account is None and (earnings or collections or settlements):
+            from operational_delivery_evidence import _instant
+            try:
+                start = _instant(snapshot["started_at"])
+                prior_only = (all(_instant(row["earned_at"]) < start for row in earnings)
+                    and all(_instant(row["collected_at"]) < start for row in collections)
+                    and all(before_start(row, user_id, snapshot["started_at"], snapshot["as_of"])
+                            for row in settlements))
+            except (ValueError, TypeError, KeyError):
+                prior_only = False
+            if not prior_only:
+                raise HTTPException(503, detail={"code": "operational_driver_account_pending",
+                    "message": "توصيلات الموصل تنتظر الاحتساب في الحساب التشغيلي"})
+        if account is not None:
+            result.update(account)
+        else:
+            # The approved opening, not a sum of pre-opening native history,
+            # defines the current book. A historical-only courier must not
+            # make every other courier in the directory unavailable.
+            result.update({key: 0.0 for key in ("delivery_earnings_total", "delivery_earnings_paid",
+                "delivery_earnings_due", "cod_cash_collected", "cod_cash_remitted", "cod_cash_custody",
+                "net_due_from_driver", "net_due_to_driver", "account_receivable", "account_payable",
+                "pending_noncash_responsibility")})
+            result.update(balance_source="operational_balances_canonical", operational_revision=snapshot["revision"],
+                          operational_as_of=snapshot["as_of"], operational_started_at=snapshot["started_at"],
+                          operational_delivered_count=snapshot.get("delivery_counts", {}).get(driver_id, 0))
+    return result
 
 
 def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., Any]) -> APIRouter:
@@ -154,6 +203,30 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
     async def settlement_accounts(user: dict = Depends(current_user)) -> dict[str, Any]:
         actor = _require_accountant(user)
         user_id = _merchant_user_id(actor)
+        state = await _operational_context(db, user_id)
+        if state is not None:
+            from operational_balance_access import load_access
+            from operational_balance_sources import entities
+            from operational_balance_service import prepaid_shipping_cash
+            policy = await load_access(db, actor, user_id)
+            policy.require_enabled()
+            if not any(policy.can_operation(op) for op in ("courier.pay", "courier.receive")):
+                policy.require_operation("courier.pay")
+            assigned = None
+            if actor.get("_session_client") == "amasi_mobile":
+                from operational_app_banks import assigned_banks
+                assigned = await assigned_banks(db, user_id, policy.actor)
+            items = []
+            for kind in ("bank", "cash"):
+                for account in await entities(db, user_id, kind):
+                    if (account.get("currency") != "SAR" or account.get("ready") is False
+                            or not policy.resource(kind, account["id"])["use"]
+                            or kind == "cash" and prepaid_shipping_cash(state, account["id"])
+                            or assigned is not None and account["id"] not in assigned[kind + "_ids"]):
+                        continue
+                    items.append({"id": account["id"], "name": account["name"], "account_type": kind,
+                                  "currency": "SAR", "status": "active"})
+            return {"items": items, "total": len(items), "source": "operational_balances_canonical"}
         items = await db.accounts.find(
             {
                 "user_id": user_id,
@@ -184,6 +257,8 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             {"user_id": user_id},
             {"_id": 0, "user_id": 0, "city_key": 0, "notes": 0},
         ).sort([("status", 1), ("name", 1)]).to_list(length=1000)
+        from operational_driver_account_read import read_accounts
+        account_snapshot = await read_accounts(db, user_id) if drivers else {"active": False}
         items = []
         for driver in drivers:
             items.append({
@@ -192,7 +267,7 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
                 "phone": driver.get("phone"),
                 "city": driver.get("city"),
                 "status": driver.get("status"),
-                **await _totals(db, user_id, driver.get("id")),
+                **await _totals(db, user_id, driver.get("id"), account_snapshot=account_snapshot),
             })
         return {"items": items, "total": len(items)}
 
@@ -243,9 +318,27 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
         if fee_settled > available_fee + 0.0001:
             raise HTTPException(status_code=409, detail={"code": "store_delivery_settlement_exceeds_balance", "available": available_fee})
         account = None
+        operational = await _operational_context(db, user_id)
+        resources = [("store_driver", driver_id)]
         if amount > 0 and not payload.account_id:
             raise HTTPException(status_code=422, detail={"code": "settlement_account_required"})
-        if payload.account_id:
+        if operational is not None:
+            from operational_balance_service import active_gate, movement_source, prepaid_shipping_cash
+            from operational_balance_access import guard_access
+            from operational_balance_store import fail
+            await active_gate(db, user_id, operational)
+            if totals.get("operational_revision") != operational.get("revision"):
+                fail("operational_concurrent_change", "تغيرت الأرصدة؛ أعد قراءة الحساب", 409)
+            if amount > 0:
+                account = await movement_source(db, user_id, {"bank_id": normalize_text(payload.account_id)}, "SAR")
+                if account is None or account["kind"] == "cash" and prepaid_shipping_cash(operational, account["id"]):
+                    fail("settlement_account_invalid", "اختر بنكًا أو صندوقًا تشغيليًا متاحًا", 422)
+                resources.append((account["kind"], account["id"]))
+                if actor.get("_session_client") == "amasi_mobile":
+                    from operational_app_banks import require_assigned_bank
+                    await require_assigned_bank(db, user_id, actor,
+                        {"bank_id": account["id"], "source_account_type": account["kind"]})
+        elif payload.account_id:
             account = await db.accounts.find_one(
                 {"user_id": user_id, "id": normalize_text(payload.account_id), "status": "active"},
                 {"_id": 0, "id": 1, "name": 1, "provider": 1, "account_type": 1},
@@ -282,7 +375,25 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             "created_by": normalize_text(actor.get("id")),
             "created_by_name": normalize_text(actor.get("name") or actor.get("email")),
         }
-        await db[SETTLEMENTS].insert_one(row)
+        if operational is not None:
+            # Existing resource/operation grants are checked at the mutation
+            # boundary. Receipt review alone cannot authorize either cash leg.
+            async with guard_access(db, actor, user_id, _settlement_operations(settlement_type), resources) as policy:
+                _require_accountant(policy.actor)
+                current = await _operational_context(db, user_id)
+                if current is None or current.get("revision") != operational.get("revision"):
+                    fail("operational_concurrent_change", "تغيرت الأرصدة؛ أعد قراءة الحساب", 409)
+                await active_gate(db, user_id, current)
+                row["created_by"] = policy.actor["id"]
+                if amount > 0:
+                    from operational_driver_settlement_bridge import CASH_SCHEMA
+                    row["operational_account_snapshot"] = {
+                        "schema": CASH_SCHEMA, "owner_id": user_id, "id": account["id"], "kind": account["kind"],
+                        "currency": "SAR", "name": account["name"], "actor_id": policy.actor["id"],
+                        "validated_at": now, "revision": operational["revision"]}
+                await db[SETTLEMENTS].insert_one(row)
+        else:
+            await db[SETTLEMENTS].insert_one(row)
         await db[EVENTS].insert_one({
             "id": str(uuid.uuid4()),
             "user_id": user_id,

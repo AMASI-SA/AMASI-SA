@@ -21,7 +21,8 @@ FIELDS = {
     "store_delivery_driver_settlements": ("id", "user_id", "driver_id", "settlement_type", "status", "currency",
         "posting_scope", "financial_source", "financial_handoff_status", "accounting_status", "posted_at",
         "created_at", "driver_decision", "driver_decision_by", "driver_decision_at", "amount",
-        "delivery_fee_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id"),
+        "delivery_fee_settled_amount", "cod_settled_amount", "earning_offset", "ledger_txn_group_id", "accounting_operation_id",
+        "account_id", "created_by", "operational_account_snapshot"),
 }
 REASONS = {
     "driver_fee_history_review_required": "هذه الأجرة مرتبطة بمطابقة محفوظة للافتتاح والسداد؛ تُطبق وفق الاعتماد المسجل.",
@@ -68,8 +69,28 @@ def _closed_payout_at(p):
     return None
 
 
+def _independent_driver_payment(movement):
+    # An explicit on-account cash leg already reduces the aggregate balance.
+    # It is not evidence that an individual delivery fee was booked or paid.
+    # Legacy pooled payouts and any order/claim-linked cash still need matching.
+    return movement.get("direction") == "outgoing" and independent_driver_cash(movement)
+
+
+def independent_driver_cash(movement):
+    try:
+        return (movement.get("party_type") == "store_driver" and movement.get("settlement_scope") == "account"
+                and (movement.get("kind"), movement.get("direction")) in
+                    {("payment", "outgoing"), ("collection", "incoming")}
+                and movement.get("currency") == "SAR" and movement.get("allocations") == []
+                and amount(movement.get("amount")) > 0 and amount(movement.get("actual_fee_amount", 0)) == 0
+                and not any(movement.get(key) for key in ("order_id", "order_number", "shipment_id", "waybill",
+                    "obligation_id", "ledger_txn_group_id", "accounting_operation_id")))
+    except (ValueError, TypeError, ArithmeticError):
+        return False
+
+
 class DriverEarnings:
-    def __init__(self, data, owner, state, start, as_of):
+    def __init__(self, data, owner, state, start, as_of, *, admitted_settlements=()):
         self.owner, self.start, self.as_of = owner, start, as_of
         self.by_assignment = defaultdict(list)
         self.native_order_ids, self.native_order_numbers = set(), set()
@@ -96,6 +117,14 @@ class DriverEarnings:
         payout_ids = Counter(p.get("id") for p in payouts)
         for p in payouts:
             driver = p.get("driver_id")
+            from operational_driver_settlement_bridge import admissible, normalize, pending
+            proof = normalize(p, owner, start, as_of)
+            if payout_ids[p.get("id")] == 1 and pending(p, owner, start, as_of):
+                continue
+            if (proof is not None and payout_ids[p["id"]] == 1
+                    and ((p["id"] in admitted_settlements and admissible(state or {}, proof))
+                         or admissible(state or {}, proof, saved=True))):
+                continue  # This exact approved payment is already part of the account.
             if p.get("status") == "rejected":
                 if p.get("posted_at") or p.get("ledger_txn_group_id") or p.get("accounting_operation_id"):
                     self.payout_drivers.add(driver)
@@ -115,7 +144,8 @@ class DriverEarnings:
         for m in (state or {}).get("movements", []):
             if m.get("party_type") == "store_driver" and m.get("kind") == "payment":
                 allocations = m.get("allocations") or []
-                if not allocations or sum((amount(v["amount"]) for v in allocations), Decimal(0)) != amount(m["amount"]):
+                if (not _independent_driver_payment(m) and (not allocations
+                        or sum((amount(v["amount"]) for v in allocations), Decimal(0)) != amount(m["amount"]))):
                     self.payout_drivers.add(m.get("party_id"))
             self.allocation_keys.update(v.get("obligation_id") for v in m.get("allocations", []))
 
@@ -126,6 +156,27 @@ class DriverEarnings:
     def has_other_assignment(self, order, assignment_id=None):
         claims = self.assignments_by_order.get(order["id"], set()) | self.assignments_by_number.get(order["order_number"], set())
         return bool(claims) if assignment_id is None else bool(claims - {assignment_id})
+
+    def _native_assignment(self, assignment):
+        if assignment.get("financial_source") == NATIVE:
+            return True
+        # The operational receipt writer stamps the assignment as operational
+        # after approval or rejection. This changes receipt provenance, not the
+        # original delivered service. Its native earning must still pass every
+        # identity, amount, clock, currency and non-posted check below.
+        event = assignment.get("operational_event_id")
+        revision = assignment.get("operational_review_revision")
+        reviewer = assignment.get("reviewed_by")
+        if (assignment.get("financial_source") != "operational"
+                or assignment.get("operational_approval_status") not in {"approved", "rejected"}
+                or not isinstance(event, str) or len(event) != 64 or set(event) - set("0123456789abcdef")
+                or type(revision) is not int or revision < 1
+                or not isinstance(reviewer, str) or not reviewer.strip()
+                or assignment.get("payment_reviewed_by") != reviewer):
+            return False
+        reviewed = _instant(assignment.get("reviewed_at"))
+        return (self.start <= _instant(assignment.get("delivered_at")) <= reviewed <= self.as_of
+                and _instant(assignment.get("payment_reviewed_at")) == reviewed)
 
     def check(self, a, order, quote, matching_rates, *, ambiguous_setup=False, delivery_event=None):
         """None for original contract-only producers. No collection method input."""
@@ -142,7 +193,7 @@ class DriverEarnings:
             if (a.get("user_id") != self.owner or a.get("active") is not True
                 or (a.get("status") not in {"assigned", "out_for_delivery", "delivered"} if undated else a.get("status") != "delivered")
                 or not _text(a.get("id")) or not _text(a.get("driver_id"))
-                or a.get("financial_source") != NATIVE or a.get("financial_handoff_status") != PENDING
+                or not self._native_assignment(a) or a.get("financial_handoff_status") != PENDING
                 or a.get("accounting_status") != "operational_only"
                 or a.get("ledger_txn_group_id") or a.get("accounting_operation_id")
                 or self.has_other_assignment(order, a["id"])
