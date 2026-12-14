@@ -4,9 +4,10 @@
   "evidence_branch": "codex/courier-receipt-proof-release-evidence-20261215",
   "release_branch": "codex/courier-receipt-responsibility-20261215",
   "publication_authorized": true,
-  "status": "publication_session_restored_shared_helper_ready_awaiting_final_B_backend_check",
+  "status": "all_exact_B_gates_passed_normal_merge_verified_shared_update_pending",
   "source_A": "33187dd0ba58c0fe24c5c200b1a3e977c97c58bf",
   "intent_B": "5e958a99e20c13ec87f440cc3398e34c8e160a63",
+  "production_merge_M": "363414c509dcb4d299969df03c745c8eda8f6dce",
   "production_base_J": "e09c9f184d2d574b655170b454c3b7b01a75ff4f",
   "runtime_release_id": "rg5-d6fc2ed420a4121c4b18eb9ac876b7bbf6fd7412798c72b7f7d75d7837c67ca8",
   "intent_sha256": "c62eeed8e436071daffcccdffeacdc847c59f52f6a93c536e2cd920a29791c49",
@@ -22,7 +23,10 @@
     "Exact B Host Node20.20.2 and24.19.0 clean-clone adapter rehearsals passed in readiness run49395470969. Last B snapshot:20 successful checks,6 skipped,1 neutral; Python CodeQL, G47 Mongo, Operational Balance Backend and Stock still running, no failed check.",
     "User completed normal sign-in. Existing salla-analytics Manage panel and canonical domain visible. Baseline current publish100/ee5fc76; no publication action clicked.",
     "After user returned, original /app status again returned active:false, HEAD exact J and tracked status clean. Latest exact-B snapshot:24 success,6 skipped, only Operational Balance Backend running, no failed check.",
-    "Owned preserved-shared-update helper prepared, AST checked, and local exact byte/mode backup plus append-only metadata rejection probe passed. Exact helper bytes copied to cloud /tmp and SHA read back. Not executed; no shared source or generated-output mutation."
+    "Owned preserved-shared-update helper prepared, AST checked, and local exact byte/mode backup plus append-only metadata rejection probe passed. Exact helper bytes copied to cloud /tmp and SHA read back. Not executed; no shared source or generated-output mutation.",
+    "All exact-B hosted gates passed:25 successful checks,6 intended skips,0 pending/failure. Operational Backend run49395471020/job152030969212 completed success, including113 executed demand-read cases with zero skips/failures/errors.",
+    "Fresh original /app official status was inactive, HEAD and fetched origin both J with tracked status clean immediately before merge. PR2440 then marked ready and merged with method merge and expected exact head B.",
+    "Fresh origin M has exact ordered parents J,B, full tree equals B, and A..M changes only the reviewed intent. Normal merge and current origin verified; no squash/rebase."
   ],
   "cloud_rehearsal": {
     "phase": "configured_adapter_passed",
@@ -38,7 +42,7 @@
   "production_changed": false,
   "shared_helper_sha256": "a611ffd8f44c00bf06f94cd3b59725263a3663dfb672c98fca6a47be6957178d",
   "shared_helper_path": "/tmp/update-shared-2440.py",
-  "merge_or_lease_or_publish": "none",
+  "merge_or_lease_or_publish": "normal merge completed; no lease or publish",
   "financial_or_permission_writes": false,
-  "next_safe_action": "Wait for the final exact-B Backend gate. Preserve successful rehearsal and frozen A/B. Fresh-fetch exact Production ref and official /app inactive status before authorized normal tree-equivalent merge. Then launch only the SHA-verified preserved shared helper with exact merge SHA, require shared adapter and untracked-preservation proof before prepare/prepublish, one publish and completion verification. Do not ask publication permission again. Never deploy this evidence branch, clear another lease or use a live receipt as a test."
+  "next_safe_action": "Launch only the SHA-verified preserved shared helper ONCE with exact M363414c509dcb4d299969df03c745c8eda8f6dce. It rechecks current origin, original inactive lease and J under the official operation lock. Require shared adapter and complete untracked-preservation proof before original prepare/prepublish, one publish and completion verification. Do not ask publication permission again or alter frozen A/B/M. Never deploy this evidence branch, clear another lease or use a live receipt as a test."
 }
