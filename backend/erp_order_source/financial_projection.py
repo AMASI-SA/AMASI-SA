@@ -57,8 +57,8 @@ def _money(value):
         return None
 
 
-def project_manual_receipt(row, *, owner_id):
-    """One original row -> one monetary event or a fixed per-row diagnostic.
+def describe_manual_receipt(row, *, owner_id):
+    """One original row -> documentary facts or a fixed per-row diagnostic.
 
     No record is changed, and no fields from the receipt file, customer profile,
     mutable worker result or operational state are consulted. Original receipt
@@ -116,7 +116,7 @@ def project_manual_receipt(row, *, owner_id):
     # As in the original manual posting policy, an absent display reference
     # can use the already-proven order ID; it cannot invent a different order.
     order_number = _identity(snapshot.get("order_number")) or order_id
-    return {"status": "ready", "event": {
+    return {"status": "documentary", "document": {
         "event_id": "mezan:manual-receipt:" + safe_id,
         "kind": "collection", "source_namespace": SOURCE_NAMESPACE,
         "source_record_id": safe_id, "revision": supplied,
@@ -129,4 +129,21 @@ def project_manual_receipt(row, *, owner_id):
         "original_reference": {"namespace": "store_delivery_payment_reviews", "id": review_id,
                                "revision": str(revision), "assignment_id": assignment_id},
         "basis": {"policy": POLICY, "kind": "employee_manual_attestation", "approved_by": approved_by},
+        "party_role": "receipt_responsible_driver",
     }}
+
+
+def project_manual_receipt(row, *, owner_id):
+    """The saved decision lacks an independent original transfer identity.
+
+    The original writer credits incoming merchant-bank liquidity and may close
+    a noncash receipt-followup responsibility. It does not prove a Customer AR
+    or courier-cash credit. The seal does not distinguish a later receipt from
+    the same first bank payment already attested by bank-processing approval.
+    Never turn that missing monetary identity into another native PE.
+    """
+    result = describe_manual_receipt(row, owner_id=owner_id)
+    if result["status"] == "diagnostic":
+        return result
+    return {"status": "diagnostic", "source_record_id": result["document"]["source_record_id"],
+            "code": "transfer_identity_unproven"}

@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from erp_order_source.financial_projection import project_manual_receipt
+from erp_order_source.financial_projection import describe_manual_receipt
 
 
 OWNER = "synthetic-financial-owner-2457"
@@ -43,9 +43,9 @@ def decision(**snapshot_changes):
 def test_approved_receipt_exports_original_financial_identity_before_worker_posts():
     row = decision()
     before = deepcopy(row)
-    result = project_manual_receipt(row, owner_id=OWNER)
-    assert result["status"] == "ready"
-    event = result["event"]
+    result = describe_manual_receipt(row, owner_id=OWNER)
+    assert result["status"] == "documentary"
+    event = result["document"]
     assert event["kind"] == "collection"
     assert event["source_record_id"] == row["_id"]
     assert event["revision"] == row["seal"]
@@ -64,10 +64,10 @@ def test_approved_receipt_exports_original_financial_identity_before_worker_post
 @pytest.mark.parametrize("posting_status", ["queued", "pending_accounting", "posted", "future_worker_status"])
 def test_later_worker_metadata_never_changes_approved_event_or_revision(posting_status):
     row = decision()
-    expected = project_manual_receipt(row, owner_id=OWNER)
+    expected = describe_manual_receipt(row, owner_id=OWNER)
     row.update(posting_status=posting_status, fact={"unknown": PRIVATE}, posted_at=STAMP,
                posting_result={"private": PRIVATE}, posting_note=PRIVATE)
-    assert project_manual_receipt(row, owner_id=OWNER) == expected
+    assert describe_manual_receipt(row, owner_id=OWNER) == expected
 
 
 @pytest.mark.parametrize("changes,code", [
@@ -83,7 +83,7 @@ def test_later_worker_metadata_never_changes_approved_event_or_revision(posting_
 ])
 def test_missing_financial_evidence_is_a_fixed_per_event_diagnostic(changes, code):
     row = decision(**changes)
-    result = project_manual_receipt(row, owner_id=OWNER)
+    result = describe_manual_receipt(row, owner_id=OWNER)
     assert result == {"status": "diagnostic", "source_record_id": row["_id"], "code": code}
     assert PRIVATE not in json.dumps(result)
 
@@ -95,24 +95,33 @@ def test_missing_financial_evidence_is_a_fixed_per_event_diagnostic(changes, cod
 def test_changed_sealed_financial_snapshot_is_rejected(field, value):
     row = decision()
     row["review_snapshot"][field] = value
-    assert project_manual_receipt(row, owner_id=OWNER)["code"] == "decision_invalid"
+    assert describe_manual_receipt(row, owner_id=OWNER)["code"] == "decision_invalid"
 
 
 def test_foreign_owner_and_forged_original_id_are_never_accepted():
     row = decision()
-    assert project_manual_receipt(row, owner_id="foreign-owner")["code"] == "scope_invalid"
+    assert describe_manual_receipt(row, owner_id="foreign-owner")["code"] == "scope_invalid"
     row["_id"] = "f" * 64
-    assert project_manual_receipt(row, owner_id=OWNER)["code"] == "decision_identity_invalid"
+    assert describe_manual_receipt(row, owner_id=OWNER)["code"] == "decision_identity_invalid"
 
 
 def test_missing_or_changed_optional_contact_and_receipt_metadata_is_not_an_eligibility_gate():
     # The signed approval snapshot remains the source. No current customer or
     # receipt file lookup is needed to recover its approved amount/destination.
     row = decision(driver_name_snapshot=None, receipt_reference=None, receipt_url=None, review_note=None)
-    assert project_manual_receipt(row, owner_id=OWNER)["status"] == "ready"
+    assert describe_manual_receipt(row, owner_id=OWNER)["status"] == "documentary"
 
 
 def test_absent_display_order_number_uses_the_proven_original_order_id():
-    result = project_manual_receipt(decision(order_number=None), owner_id=OWNER)
-    assert result["status"] == "ready"
-    assert result["event"]["order"] == {"id": "60001", "number": "60001"}
+    result = describe_manual_receipt(decision(order_number=None), owner_id=OWNER)
+    assert result["status"] == "documentary"
+    assert result["document"]["order"] == {"id": "60001", "number": "60001"}
+
+
+def test_original_approval_is_documentary_until_transfer_identity_and_ar_semantics_are_proved():
+    from erp_order_source.financial_projection import project_manual_receipt
+    row = decision()
+    result = project_manual_receipt(row, owner_id=OWNER)
+    assert result == {"status": "diagnostic", "source_record_id": row["_id"], "code": "transfer_identity_unproven"}
+    assert PRIVATE not in json.dumps(result)
+    assert describe_manual_receipt(row, owner_id=OWNER)["document"]["party_role"] == "receipt_responsible_driver"

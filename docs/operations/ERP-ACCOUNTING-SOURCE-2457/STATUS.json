@@ -4,35 +4,59 @@
   "related_task": "https://github.com/AMASI-SA/mezan-erp-core/issues/446",
   "branch": "codex/erp-authoritative-source-446-20261216",
   "base_sha": "9d0e308475c98673ca2ea0e3a5492131af310dab",
-  "checkpoint_sha": null,
-  "state": "WIP: immutable manual bank receipt projection verified; wire and bounded discovery contract under review",
+  "checkpoint_sha": "47a2972f9baeac47985c087f012be0ffb0917803",
+  "state": "WIP: default-off real hook and complete OriginalSourceService/canonical composition locally verified; isolated Mongo CI and production activation remain pending",
   "production_changed": false,
   "default_enabled": false,
   "verified": [
     {
-      "command": "PYTHONPATH=.:backend:backend/tests python -m pytest -q backend/tests/test_erp_financial_projection.py",
+      "command": "PYTHONPATH=.:backend:backend/tests <isolated-venv>/python -m pytest -q backend/tests/test_erp_financial_projection.py backend/tests/test_erp_financial_wire.py backend/tests/test_erp_financial_order_wire.py backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_source.py backend/tests/test_erp_financial_order_source.py backend/tests/test_erp_financial_mount.py",
       "exit_status": 0,
-      "result": "21 passed; regression initially failed because the financial projection module was absent"
+      "result": "110 passed after FX currency-node checks, canonical status bundle, explicit COD/zero audit, and bank label-only ASGI case; actual original writer decision_seal compatibility executed"
+    },
+    {
+      "command": "Same seven financial suites plus backend/tests/test_erp_order_source.py backend/tests/test_erp_order_period.py backend/tests/test_erp_order_source_mount.py",
+      "exit_status": 1,
+      "result": "Before final five added financial cases: 259 passed plus 12 subtests; one historical provenance raw-byte hash failure caused by existing Windows CRLF checkout. No historical producer/provenance file was edited"
+    },
+    {
+      "command": "SHA256 of historical PROVENANCE.json bytes and LF-normalized bytes (read only)",
+      "exit_status": 0,
+      "result": "118 CRLF; local raw hash b3ce0961f56b67d4394c152907211a96e1b7652f05067a765dcdaeace05b30ad; LF-normalized hash a07db3437f86f15a8e7eb464b5c5cd4e26263e00ef9085e70fe8eb5a5a522013 exactly equals the existing frozen overlay. Historical guard unchanged; Linux CI pending"
+    },
+    {
+      "command": "ast.parse all new financial source/test Python files and SHA256 both fixed wires",
+      "exit_status": 0,
+      "result": "17 Python files parse successfully; wire hashes unchanged"
     }
   ],
   "implemented": [
-    "Pure projection of the original employee_manual_receipt_approval_v1 bank-transfer decision, without a worker-posted prerequisite or bank-match requirement",
-    "Stable original decision ID/revision, approved amount and destination, approval time, order/party IDs, fixed per-event diagnostics",
-    "Receipt capabilities, private notes, names, mutable posting results and raw customer details never appear in the projection"
+    "Purpose-separated strict signed event/order wires, closed privacy fields, decimal strings, null-versus-zero, request/scope/replay/freshness checks",
+    "Three-line actual server hook before app.include_router(api); independently default OFF; enabled unsigned routes return401 without database operations",
+    "Complete financial-order service composes unchanged OriginalSourceService with six loopback GETs in acceptance; canonical financial digest before/after prevents inconsistent snapshots",
+    "Canonical total source: unified_orders.total_amount via existing legacy adapt/normalize. Item authority: complete original_order.items, with comparisons of saved commercial product fields. Payment paid/remaining authority: original order, preventing a manual approval from being counted again. Order status: canonical code/label as one bundle; original fallback only when both canonical fields are absent",
+    "Exact monetary/identity/currency/FX conflicts remain per order; original tax/percentage and explicit COD provenance preserved without redefining native VAT policy",
+    "Local event authority retains unique active owner and connected selected store before/after, independent of OAuth token expiry; original source guards unchanged",
+    "Original manual receipt lookup exports transfer_identity_unproven with sanitized original decision ID. It never infers another receipt, Customer AR credit or StoreDriver credit",
+    "Documentary manual source semantics: incoming merchant-bank liquidity confirmation, optional release of noncash receipt-followup responsibility; driver role is receipt_responsible_driver",
+    "Bounded immutable-row projection and existing _id_ lookup <=50; fixed-window keyset replay behind separate readiness gate and exact dedicated-index verification; no runtime index creation",
+    "Targeted Mongo7 CI workflow and four required no-skip acceptance cases prepared: id lookup/nonce race/query plan; index gate/keyset/late commit/replay/damaged timestamp/worker metadata; oversized immutable record versus unused large worker fact; existing canonical index plus complete original source composition"
   ],
   "not_implemented": [
-    "Authenticated mounted route and consumer",
-    "Complete indexed discovery feed and stable cursor",
-    "Authoritative canonical total reconciliation when Mezan and Salla disagree",
-    "Sale, capture, remittance, credit, refund, provider settlement, supplier invoice, expense and POS receipt exporters"
+    "Real isolated Mongo query-plan/route acceptance has not been executed by this agent; CI remains required before index/window readiness can be claimed",
+    "Independent immutable transfer/receipt identity sufficient to admit a manual approval as another monetary event",
+    "General unresolved Mezan-versus-Salla difference approval; matching valid orders require no nonexistent difference decision",
+    "Capture/remittance/credit/refund/provider settlement/supplier invoice/expense exporters",
+    "Any production deployment, environment enablement, grant change, new production index or financial business write"
   ],
-  "pending_decisions": [
-    "Separate local financial binding must retain owner/store authority without depending on the Salla OAuth token expiry; original route binding remains untouched",
-    "Existing receipt queue index is not an owner/event-time feed index. No new index or business database mutation is authorized by this milestone"
-  ],
-  "ci": "not started",
+  "pending_decisions": [],
+  "ci": "Targeted workflow prepared; execution pending coordinator checkpoint/push and Draft PR",
   "pr": null,
   "release_guard": "not invoked; no lease",
   "grant_or_business_writes": "none",
-  "next_safe_action": "Review the proposed wire and indexed-read limits with the coordinator, then implement the approved bounded authenticated slice and real isolated Mongo acceptance"
+  "next_safe_action": "Coordinator checkpoints/pushes this WIP and runs exact-head ERP authoritative financial source CI. Require all four real Mongo cases, bounded query plans, old source compatibility and zero skipped tests. Keep production routes/financial writes disabled; do not activate window mode or claim complete financial-event coverage from local tests.",
+  "wire_sha256": {
+    "financial_wire.py": "11d6ad7ba8e7321a41845dc69b46383f429435f6fadafde946d70f39ee849012",
+    "financial_order_wire.py": "c0db9fd71295bbd0e20b4229cd6e1e2cb44863888e93cf098d820ae5c3e4c7d1"
+  }
 }
