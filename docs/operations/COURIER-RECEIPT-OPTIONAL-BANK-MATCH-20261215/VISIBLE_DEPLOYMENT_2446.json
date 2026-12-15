@@ -1,0 +1,20 @@
+{
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "visible_ui": {
+    "exact_text": "Deployment finished Dec 15, 03:54 AM",
+    "green_success_state_screenshot_observed": true,
+    "previous_success": "Dec15,01:04AM/platform17d7ccd",
+    "new_platform_publish": "02d6164",
+    "new_published_history_observed": true,
+    "publish_number_not_used_as_proof": true
+  },
+  "final_publish_clicks": 1,
+  "original_verifier_started": false,
+  "lease": "own ACTIVE awaiting original verify",
+  "production_changed": "new platform successful deployment visible; exact running identity still unverified",
+  "financial_writes": false,
+  "cloud_build_limitation": "UI exposes high-level packaging/build/install stages and runtime logs, not a complete Cloud Build command transcript. No unobserved Cloud argv/package snapshot order claim.",
+  "next": "Pinned NEW2446 verifier with exact M once, original internal3 probes and final inactive. Do not repeat publishing/preparation/source updates."
+}

@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "one_final_publish_started_new_visible_success_and_verify_pending",
+  "status": "new_visible_green_deployment_finished_exact_runtime_verify_pending",
   "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
@@ -56,7 +56,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Monitor only the ONE deployment started Dec15,03:42AM. No repeat prepare/source update/publish. Require NEW explicit visible success, then run pinned VERIFY_DEPLOYED_RELEASE_2446.py with exact M822e80970f376c086677fbc773a5516e54f9a21b once: original verify internal3 and final inactive. No business mutation as a test; frozen A/B and retired2444 prohibition remain.",
+  "next_safe_action": "NEW green Deployment finished Dec15,03:54AM and platform02d6164 observed after the single publish; VISIBLE_DEPLOYMENT_2446.json. Run pinned VERIFY_DEPLOYED_RELEASE_2446.py with exact M822e80970f376c086677fbc773a5516e54f9a21b ONCE: original verify internal3 then final inactive. Own lease remains active. No repeat prepare/source update/publish or business mutation as a test. Do not claim exact runtime success before original verification.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
