@@ -44,7 +44,9 @@ AST hash of the remaining runtime proves every existing job unchanged.
   test-dependency folder; application dependencies are unchanged.
 - Real isolated MongoDB service tests are prepared for actual replica lease
   exclusion, expired-holder fencing, revocation, timeout cleanup, idempotency
-  and unchanged financial sources. Execution/CI remain pending at this checkpoint.
+  and unchanged financial sources, including new/existing index compatibility.
+  The seven cases use an independent, strictly loopback fixture. Execution/CI
+  remain pending at this checkpoint.
 - Original-owner dataset acceptance remains **NOT PERFORMED**.
 
 ## Original data access

@@ -1,13 +1,30 @@
 """Real local MongoDB service checks; fixtures are synthetic, never owner acceptance."""
 import asyncio
+import os
+from uuid import uuid4
 
 import pytest
 
-from test_mz2_monitor_mongo_acceptance import db
+from motor.motor_asyncio import AsyncIOMotorClient
 import operational_monitor_worker_service as service
 import operational_monitor_saved_worker as worker
 from operational_monitor_read_model import section
 from operational_monitor_snapshot_publisher import HEADERS, ITEMS
+
+
+@pytest.fixture
+async def db():
+    uri = os.environ.get("MONITOR_TEST_MONGO_URI", "")
+    if uri != "mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance":
+        pytest.fail("explicit isolated monitor replica set required; no app DB fallback")
+    client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=5000)
+    await client.admin.command("ping")
+    name = "monitor_service_acceptance_" + uuid4().hex
+    try:
+        yield client[name]
+    finally:
+        await client.drop_database(name)
+        client.close()
 
 
 @pytest.fixture(autouse=True)
@@ -18,6 +35,24 @@ def configuration(monkeypatch):
 
 async def owner(db):
     await db.users.insert_one({"id": "owner-one", "role": "owner", "is_active": True})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("existing_index", [False, True])
+async def test_monitor_index_is_idempotent_and_preserves_its_existing_name(db, existing_index):
+    await owner(db)
+    keys = [("owner_id", 1), ("schema", 1), ("category", 1),
+            ("generation", 1), ("sort_key", -1), ("source_id", 1)]
+    if existing_index:
+        await db[ITEMS].create_index(keys, name="existing_reviewed_index")
+    await service.ensure_monitor_index(db)
+    before = await db[ITEMS].index_information()
+    await service.ensure_monitor_index(db)
+    assert await db[ITEMS].index_information() == before
+    assert len(before) == 2
+    if existing_index:
+        assert "existing_reviewed_index" in before
+    assert set(await db.list_collection_names()) == {"users", ITEMS}
 
 
 @pytest.mark.asyncio
