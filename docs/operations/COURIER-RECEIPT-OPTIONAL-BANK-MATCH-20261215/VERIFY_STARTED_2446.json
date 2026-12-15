@@ -1,0 +1,16 @@
+{
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "phase": "original_verifier_running",
+  "pid": 25956,
+  "started_at": "2026-12-15T00:57:02.830960+00:00",
+  "helper_git_sha": "39c7b74562b1ec6e64e832b5ed6f50ab1d3fb986",
+  "helper_sha256": "ec0b039a2eccc03e2f822f039add9143585ec15841e06b925f603c6197deb755",
+  "original_verify_invocations": 1,
+  "expected_internal_checks": 3,
+  "visible_success_prerequisite": "new green Deployment finished Dec15,03:54AM/platform02d6164",
+  "financial_writes": false,
+  "lease": "owned ACTIVE until original verification succeeds",
+  "next": "Read private verifier receipt/log to completion. No new verifier/prepare/source/publish. Require exit0, verified true/checks3/exact A M RID and final active=false."
+}
