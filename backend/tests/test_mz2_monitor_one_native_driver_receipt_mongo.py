@@ -18,6 +18,7 @@ from test_mz2_driver_payment_review import (
 )
 from accounting_shipping_native import recognize_cod
 from accounting_driver_payment_review import review_driver_payment
+from accounting_ledger_v2 import bounded_order_evidence_indexes_v2
 from operational_monitor_one_native_driver_receipt_v2 import (
     FLAG, read_one_native_approved_courier_receipt_v2,
 )
@@ -42,6 +43,11 @@ async def fingerprints(db):
 
 
 async def original_approval(db, method):
+    # LOCAL TEST DB ONLY: the canonical bounded/reversal read path requires
+    # its opt-in index. The original native shipping fixture sets up general
+    # accounting indexes but NOT this extra one-source read-only index.
+    # Never invoke install=True from the observer or production/stage.
+    await bounded_order_evidence_indexes_v2(db, install=True)
     assignment = await driver_delivery(db, method)
     await pos_opening(db)
     await recognize_cod(db, owner=OWNER, actor_id=OWNER, assignment_id=assignment)
