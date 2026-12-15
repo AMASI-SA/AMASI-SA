@@ -31,3 +31,14 @@ The module does not call the existing `approve`, `process_one` or `start_worker`
 - A partially observed 25-category monitor is never a complete merchant accounting system, never a certified count of missing entries and never permission to replay a queued approval or force financial posting.
 
 **No merge/deploy, real-owner production data contact, new worker activation, financial writer/balance modification, receipt approval or journal replay is authorized by this code review.**
+
+
+## Partial monitoring cards for approved driver and POS receipts
+
+The existing default-OFF saved-source worker reads the original `store_delivery_payment_reviews` projection, **not** the event or bank ledger. The monitor-only `operational_monitor_saved_driver_receipts.py` now recognizes the new policy and shows a *partial* status:
+- Original saved `approved`, `manual_approval_event_id` with valid digest shape, `financial_source=manual`, `accounting_posting_status=queued` → `awaiting_execution`. This signals only a saved source status, not an authenticated signed decision.
+- Same manual approval in `pending_accounting` → `needs_review`. The ordinary accounting worker remains the sole authorized writer/retry mechanism.
+- Manual approval marked `posted` and `financial_source=operational` → `source_unavailable` pending separate one-effect verification; never a certified successful posting from the status field alone.
+- Inconsistent original status/linkage → `needs_review`; historical non-manual approvals retain the prior `approved_receipt_effect_not_checked` caution.
+
+The POS receipt category shares the **same original review ID** and simply carries over `awaiting_execution`/review statuses. That second card is a second view, NOT a second receivable, journal or bank movement. The saved-source projection excludes receipt bytes/URLs, customer contact, free-form notes and bank details; no new workflow, source read, posting validation or financial balance refresh is introduced.
