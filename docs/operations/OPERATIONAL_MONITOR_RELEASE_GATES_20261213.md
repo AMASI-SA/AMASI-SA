@@ -88,3 +88,27 @@ driver receipt approval is a different earlier source. The same owner-only
 default-off worker and partial-only snapshot publisher apply. No bank statement
 import, receipt approval, accounting movement, bank allocation or Qoyod write
 is performed by monitoring.
+
+## Owner authorization on every one-record observation result
+
+The six standalone observers for operational/manual/native V2 courier receipts,
+legacy expenses, native INPUT_VAT and supplier payments must recheck their
+server-bound owner permission immediately before every source-derived result.
+This includes early `source_unavailable`, `awaiting_approval`, queued or pending
+acknowledgement, and `needs_review` outcomes as well as a matching journal.
+Revocation rejects the result; an unavailable authorization callback propagates
+its failure instead of being converted into a successful or review result.
+
+Initial owner binding, the intermediate permission check before the second
+observation, bounded reads, immutable evidence comparisons and partial coverage
+remain in place. The default-OFF path performs no authorization or source read.
+These observers have no HTTP route, worker startup or financial write.
+
+`test_operational_monitor_owner_result_authorization.py` uses existing synthetic
+source contracts with deterministic hooks after the final asynchronous read.
+Its 64 cases cover 20 early-result paths and 12 final-evidence scenarios, each
+with revocation and authorization unavailability; every case first checks the
+same authorized control result and preserves saved source data. Existing
+disposable Mongo success cases require the additional final permission check;
+their intermediate-revocation denials retain their earlier stopping point.
+These checks do not perform original-owner acceptance or authorize activation.

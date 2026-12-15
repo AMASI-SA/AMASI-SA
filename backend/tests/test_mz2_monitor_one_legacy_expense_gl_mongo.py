@@ -104,7 +104,7 @@ async def test_real_mongo_one_legacy_expense_group_matches_without_mutating_any_
         db, owner_id=OWNER, bound_owner_id=OWNER,
         authorize_owner=authorize, movement_id=MOVEMENT,
     )
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert result["status"] == "verified_partial"
     assert result["one_legacy_group_shape_matched"] is True
     assert result["sealed_journal_verified"] is False

@@ -109,7 +109,7 @@ async def test_real_loopback_committed_input_vat_matches_one_original_journal(
     assert result["committed_gl_full_inventory_verified"] is False
     assert result["financial_posting_performed"] is False
     assert result["writes_performed"] is False
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert before == after
     for sensitive in (row["id"], "supplier_id", "input-tax",
                       "tax-evidence", row["mz2_txn_group_id"],

@@ -113,7 +113,7 @@ def native(monkeypatch, *, group=None, reversed=False, fail=False, change_second
 
 async def invoke(db, *, owner=OWNER, bound=OWNER, op=OP, identity=None):
     auth = []
-    values = iter([OWNER, OWNER] if identity is None else identity)
+    values = iter([OWNER, OWNER, OWNER] if identity is None else identity)
 
     async def authorize():
         auth.append(True)
@@ -148,7 +148,7 @@ def test_one_real_shape_is_matched_but_not_entire_accounts(monkeypatch):
     assert result["bank_statement_or_balance_verified"] is False
     assert result["financial_posting_performed"] is False
     assert result["writes_performed"] is False
-    assert auth == [True, True]
+    assert auth == [True, True, True]
     assert db.names == [probe.OPERATIONS, probe.OPERATIONS]
     assert db.collection.queries == [
         ({"user_id": OWNER, "id": OP}, probe.SOURCE_FIELDS, 1500)
@@ -252,7 +252,7 @@ def test_foreign_owner_binding_cannot_resolve_original_payment(monkeypatch):
     native(monkeypatch)
     db=DB()
     foreign="synthetic-foreign"
-    result,_=asyncio.run(invoke(db,owner=foreign,bound=foreign,identity=[foreign]))
+    result,_=asyncio.run(invoke(db,owner=foreign,bound=foreign,identity=[foreign, foreign]))
     assert result["status"]=="source_unavailable"
     assert result["one_sealed_journal_verified"] is False
     assert db.names==[probe.OPERATIONS]

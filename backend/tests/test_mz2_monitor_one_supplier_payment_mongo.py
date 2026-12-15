@@ -114,7 +114,7 @@ async def test_real_native_supplier_payment_two_leg_seal_matches_original_source
     assert out["bank_statement_or_balance_verified"] is False
     assert out["financial_posting_performed"] is False
     assert out["writes_performed"] is False
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert await fingerprints(db) == before
 
 

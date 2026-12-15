@@ -153,6 +153,12 @@ async def read_one_native_input_vat_journal(
     if await authorize_owner() != owner_id:
         raise ValueError("native input VAT owner authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("native VAT owner authorization revoked")
+        return _result(*args, **kwargs)
+
     async def read_invoice():
         return await db[INVOICES].find_one(
             {"user_id": owner_id, "id": invoice_id},
@@ -161,7 +167,7 @@ async def read_one_native_input_vat_journal(
 
     invoice = await read_invoice()
     if invoice is None:
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "source_unavailable",
             "native_vat_invoice_not_available",
             "لم يُعثر على فاتورة ضريبة مدخلات ضمن هوية المالك المحددة",
@@ -172,13 +178,13 @@ async def read_one_native_input_vat_journal(
         raise ValueError("native input VAT source identity mismatch")
     if (type(invoice.get("purchase_tax")) is not dict
             or invoice["purchase_tax"].get("treatment") != "INPUT_VAT"):
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "source_unavailable",
             "native_vat_source_tax_contract_unverified",
             "الفاتورة لا تحمل إثبات ضريبة مدخلات أصليًا قابلًا للتحقق",
         )
     if invoice.get("status") != "payable_posted":
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "awaiting_approval",
             "native_vat_invoice_not_finalized",
             "فاتورة ضريبة المدخلات لم تستوفِ حالة الاعتماد المالي النهائي",
@@ -187,7 +193,7 @@ async def read_one_native_input_vat_journal(
     sid = invoice.get("session_id")
     if (not _id(sid) or not _id(gid)
             or invoice.get("mz2_financial_contract") != CONTRACT):
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "needs_review",
             "native_vat_group_link_unverified",
             "رابط القيد المختوم للفاتورة غير مكتمل؛ راجع الدفتر قبل أي إعادة",
@@ -201,7 +207,7 @@ async def read_one_native_input_vat_journal(
 
     session = await read_session()
     if session is None:
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "source_unavailable",
             "native_vat_receiving_session_unavailable",
             "جلسة استلام المورد الأصلية غير متاحة للتحقق",
@@ -250,12 +256,12 @@ async def read_one_native_input_vat_journal(
         raise ValueError("native input VAT source changed during verification")
 
     if not matched:
-        return _result(
+        return await authorized_result(
             owner_id, invoice_id, "needs_review",
             "native_vat_committed_effect_unverified",
             "تعذر تأكيد تطابق فاتورة المورد وضريبة المدخلات مع القيد المختوم؛ يلزم مراجعة الأصل",
         )
-    return _result(
+    return await authorized_result(
         owner_id, invoice_id, "verified",
         "native_vat_one_journal_tax_leg_matched",
         "تطابق بند ضريبة المدخلات مع قيد المورد المختوم في الفحص الحالي فقط",

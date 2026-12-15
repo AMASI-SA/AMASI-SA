@@ -218,6 +218,12 @@ async def read_one_durable_manual_courier_receipt(
     if await authorize_owner() != owner_id:
         raise ValueError("manual courier receipt authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("manual courier receipt authorization revoked")
+        return _report(*args, **kwargs)
+
     async def read_review():
         cursor = db[REVIEWS].find(
             {"user_id": owner_id, "id": review_id},
@@ -230,13 +236,13 @@ async def read_one_durable_manual_courier_receipt(
 
     review = await read_review()
     if review is None:
-        return _report(owner_id, review_id, "source_unavailable", "manual_receipt_source_unavailable")
+        return await authorized_result(owner_id, review_id, "source_unavailable", "manual_receipt_source_unavailable")
     if review.get("id") != review_id or review.get("user_id") != owner_id:
         raise ValueError("manual courier receipt source identity conflict")
     before_review = _fingerprint(review)
     event_id = review.get("manual_approval_event_id")
     if not _id(event_id):
-        return _report(owner_id, review_id, "needs_review", "manual_receipt_acknowledgement_missing")
+        return await authorized_result(owner_id, review_id, "needs_review", "manual_receipt_acknowledgement_missing")
 
     async def read_event():
         cursor = db[EVENTS].find({
@@ -250,7 +256,7 @@ async def read_one_durable_manual_courier_receipt(
 
     event = await read_event()
     if event is None:
-        return _report(owner_id, review_id, "needs_review", "manual_receipt_acknowledgement_unavailable")
+        return await authorized_result(owner_id, review_id, "needs_review", "manual_receipt_acknowledgement_unavailable")
     before_event = _fingerprint(event)
     posting = _checked_decision(owner_id, review, event)
 
@@ -287,17 +293,17 @@ async def read_one_durable_manual_courier_receipt(
             raise ValueError("manual courier posted effect changed during read")
 
     if posting == "queued":
-        return _report(owner_id, review_id, "awaiting_execution",
+        return await authorized_result(owner_id, review_id, "awaiting_execution",
                        "manual_receipt_approved_accounting_queued",
                        acknowledged=True)
     if posting == "pending_accounting":
-        return _report(owner_id, review_id, "needs_review",
+        return await authorized_result(owner_id, review_id, "needs_review",
                        "manual_receipt_approved_accounting_pending",
                        acknowledged=True)
     if posting == "posted" and kind:
-        return _report(owner_id, review_id, "verified_partial",
+        return await authorized_result(owner_id, review_id, "verified_partial",
                        "manual_receipt_one_saved_operational_effect_matched",
                        acknowledged=True, effect_matched=True, effect_kind=kind)
-    return _report(owner_id, review_id, "needs_review",
+    return await authorized_result(owner_id, review_id, "needs_review",
                    "manual_receipt_saved_effect_unverified",
                    acknowledged=posting is not None)

@@ -235,6 +235,12 @@ async def read_one_approved_operational_driver_receipt(
     if await authorize_owner() != owner_id:
         raise ValueError("driver receipt monitor authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("driver receipt monitor owner authorization revoked")
+        return _report(*args, **kwargs)
+
     async def one(collection, query, projection):
         rows = await db[collection].find(
             query, projection, max_time_ms=1500,
@@ -248,15 +254,15 @@ async def read_one_approved_operational_driver_receipt(
 
     review = await source()
     if review is None:
-        return _report(owner_id, review_id, "source_unavailable", "driver_review_source_unavailable")
+        return await authorized_result(owner_id, review_id, "source_unavailable", "driver_review_source_unavailable")
     if review.get("user_id") != owner_id or review.get("id") != review_id:
         raise ValueError("driver receipt owner identity conflict")
     if review.get("status") != "approved" or review.get("financial_source") != "operational":
-        return _report(owner_id, review_id, "needs_review", "approved_operational_driver_review_unverified")
+        return await authorized_result(owner_id, review_id, "needs_review", "approved_operational_driver_review_unverified")
     receipt_token = review.get("receipt_reference")
     event_id = review.get("operational_event_id")
     if not _id(receipt_token) or not _id(event_id):
-        return _report(owner_id, review_id, "needs_review", "driver_review_source_link_unverified")
+        return await authorized_result(owner_id, review_id, "needs_review", "driver_review_source_link_unverified")
 
     async def evidence():
         receipt = await one(
@@ -298,7 +304,7 @@ async def read_one_approved_operational_driver_receipt(
         if (not again or again_kind != kind
                 or _selected_state_fingerprint(after_state, event_id) != before_state):
             raise ValueError("driver receipt effect changed during read")
-    return _report(
+    return await authorized_result(
         owner_id, review_id,
         "verified_partial" if matched else "needs_review",
         "driver_review_one_saved_operational_effect_matched" if matched

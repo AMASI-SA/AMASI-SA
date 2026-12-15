@@ -231,6 +231,12 @@ async def read_one_legacy_general_expense_gl(
     if await authorize_owner() != owner_id:
         raise ValueError("expense proof owner authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("expense proof authorization revoked")
+        return _report(*args, **kwargs)
+
     async def read_source():
         return await db[SOURCE].find_one(
             {"user_id": owner_id, "id": movement_id, "movement_type": "general_expense"},
@@ -239,16 +245,16 @@ async def read_one_legacy_general_expense_gl(
 
     source = await read_source()
     if source is None:
-        return _report(owner_id, movement_id, "source_unavailable", "expense_source_unavailable")
+        return await authorized_result(owner_id, movement_id, "source_unavailable", "expense_source_unavailable")
     if (source.get("user_id") != owner_id or source.get("id") != movement_id
             or source.get("movement_type") != "general_expense"):
         raise ValueError("expense proof source identity mismatch")
     before_source = _fingerprint(source)
     if source.get("status") != "posted":
-        return _report(owner_id, movement_id, "needs_review", "expense_source_not_confirmed_posted")
+        return await authorized_result(owner_id, movement_id, "needs_review", "expense_source_not_confirmed_posted")
     group = source.get("ledger_txn_group_id")
     if not _id(group):
-        return _report(owner_id, movement_id, "needs_review", "expense_group_reference_unverified")
+        return await authorized_result(owner_id, movement_id, "needs_review", "expense_group_reference_unverified")
 
     async def read_gl():
         cursor = db[GL].find(
@@ -306,7 +312,7 @@ async def read_one_legacy_general_expense_gl(
     reason = ("legacy_expense_group_unverified" if not matched else
               "legacy_expense_cash_mirror_unverified" if cash_required and not cash_match
               else "legacy_expense_group_shape_matched")
-    return _report(
+    return await authorized_result(
         owner_id, movement_id,
         "verified_partial" if combined_match else "needs_review",
         reason, matched=matched,

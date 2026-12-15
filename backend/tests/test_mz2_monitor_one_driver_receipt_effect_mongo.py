@@ -97,7 +97,7 @@ async def test_original_operational_approval_real_mongo_then_monitor_is_read_onl
     assert out["external_bank_or_pos_settlement_verified"] is False
     assert out["writes_performed"] is False
     assert out["financial_posting_performed"] is False
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert await fingerprints(db) == before
 
 

@@ -212,6 +212,12 @@ async def read_one_native_supplier_payment_gl(
     if await authorize_owner() != owner_id:
         raise ValueError("one supplier payment owner authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("one supplier payment owner authorization revoked")
+        return _result(*args, **kwargs)
+
     async def read_operation():
         return await db[OPERATIONS].find_one(
             {"user_id": owner_id, "id": operation_id},
@@ -220,15 +226,15 @@ async def read_one_native_supplier_payment_gl(
 
     saved = await read_operation()
     if saved is None:
-        return _result(owner_id, operation_id, "source_unavailable", "supplier_payment_source_unavailable")
+        return await authorized_result(owner_id, operation_id, "source_unavailable", "supplier_payment_source_unavailable")
     if saved.get("user_id") != owner_id or saved.get("id") != operation_id:
         raise ValueError("supplier payment source owner mismatch")
     before = _hash(saved)
     if saved.get("status") != "succeeded":
-        return _result(owner_id, operation_id, "needs_review", "supplier_payment_source_not_finalized")
+        return await authorized_result(owner_id, operation_id, "needs_review", "supplier_payment_source_not_finalized")
     gid = saved.get("txn_group_id")
     if not _id(gid):
-        return _result(owner_id, operation_id, "needs_review", "supplier_payment_group_link_unverified")
+        return await authorized_result(owner_id, operation_id, "needs_review", "supplier_payment_group_link_unverified")
 
     from accounting_ledger_v2 import (
         read_bounded_verified_journal_v2,
@@ -262,7 +268,7 @@ async def read_one_native_supplier_payment_gl(
         matched_second, digest_after = await read_proof()
         if not matched_second or digest_after != original_digest:
             raise ValueError("supplier payment journal changed during proof")
-    return _result(owner_id, operation_id,
+    return await authorized_result(owner_id, operation_id,
                    "verified" if matched else "needs_review",
                    "supplier_payment_one_sealed_journal_matched" if matched
                    else "supplier_payment_committed_effect_unverified",

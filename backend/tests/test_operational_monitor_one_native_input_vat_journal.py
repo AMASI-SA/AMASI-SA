@@ -149,7 +149,7 @@ def native_stubs(monkeypatch, *, entry_journal=None,
 async def invoke(db, *, owner=OWNER, bound=OWNER,
                  invoice_id=INVOICE_ID, values=None):
     if values is None:
-        values = [OWNER, OWNER]
+        values = [OWNER, OWNER, OWNER]
     responses = iter(values)
     calls = []
     async def authorize():
@@ -187,7 +187,7 @@ def test_one_owner_native_invoice_and_tax_leg_verified_read_only(monkeypatch):
     assert result["committed_gl_full_inventory_verified"] is False
     assert result["financial_posting_performed"] is False
     assert result["writes_performed"] is False
-    assert auth == ["authorize", "authorize"]
+    assert auth == ["authorize", "authorize", "authorize"]
     assert ledger == [
         ("native_invoice_verify", INVOICE_ID, SESSION_ID, None),
         ("get_committed_journal", OWNER, GROUP_ID),

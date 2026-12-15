@@ -266,6 +266,12 @@ async def read_one_native_approved_courier_receipt_v2(
     if await authorize_owner() != owner_id:
         raise ValueError("native driver receipt owner authorization denied")
 
+    async def authorized_result(*args, **kwargs):
+        # No source-derived result may outlive owner permission, including early exits.
+        if await authorize_owner() != owner_id:
+            raise ValueError("native driver receipt owner authorization revoked")
+        return _result(*args, **kwargs)
+
     async def one(collection, query, fields=None):
         cursor = db[collection].find(
             query, fields, max_time_ms=1500,
@@ -280,18 +286,18 @@ async def read_one_native_approved_courier_receipt_v2(
 
     original = await source()
     if original is None:
-        return _result(owner_id, review_id, "source_unavailable",
+        return await authorized_result(owner_id, review_id, "source_unavailable",
                        "native_driver_receipt_source_unavailable")
     if original.get("user_id") != owner_id or original.get("id") != review_id:
         raise ValueError("native driver receipt owner/source identity conflict")
     if (original.get("status") != "approved"
             or original.get("financial_handoff_status") != "posted"
             or original.get("manual_approval_event_id") is not None):
-        return _result(owner_id, review_id, "needs_review",
+        return await authorized_result(owner_id, review_id, "needs_review",
                        "native_driver_approved_effect_not_finalized")
     gid, event_id = original.get("financial_txn_group_id"), original.get("financial_event_id")
     if not _id(gid) or not _id(event_id):
-        return _result(owner_id, review_id, "needs_review",
+        return await authorized_result(owner_id, review_id, "needs_review",
                        "native_driver_saved_journal_link_unverified")
 
     async def source_proofs(review):
@@ -350,11 +356,7 @@ async def read_one_native_approved_courier_receipt_v2(
                         for x in (event2, receipt2, bank2, journal2))
     if _digest(current) != before_review or after_parts != before_parts:
         raise ValueError("native driver receipt original source or journal changed during read")
-    # The final journal/reversal reads may outlive the earlier permission check.
-    # Reauthorize after all source reads before releasing their proof result.
-    if await authorize_owner() != owner_id:
-        raise ValueError("native driver receipt owner authorization revoked")
-    return _result(
+    return await authorized_result(
         owner_id, review_id, "verified_partial" if matched and matched2 else "needs_review",
         "native_driver_one_original_sealed_v2_journal_matched" if matched and matched2
         else "native_driver_original_committed_effect_unverified",
