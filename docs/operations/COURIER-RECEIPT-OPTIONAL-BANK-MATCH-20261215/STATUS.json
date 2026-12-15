@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "frozen_native_safe_v5_A_B_exactB_CI_and_new_cloud_rehearsal_pending",
+  "status": "new_native_safe_cloud_adapter_passed_exact_B_CI_pending",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -55,7 +55,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Run new pinned2446 original inactive gate and isolated clean-clone configured adapter. Await all exactB hosted checks including native, full operational backend and Node20/24 adapter. Keep A/B immutable; only this evidence branch may change. Then normal merge/tree equality, preserved shared update, original prepare/prepublish, one final click, newer visible success, original verify3/inactive. No live receipt test.",
+  "next_safe_action": "Await all NEW B19af hosted checks, including full operational backend and Host20/24 clean-clone adapter. Keep A/B frozen. After all required checks pass, update Draft2446 description/ready and normal merge with original J/B parents and B-tree equality. Run new pinned2446 preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Never use retired2444 helpers or identity.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -121,5 +121,28 @@
   "source_a": "f32eecdad55edd200d2583951b8380b17f935ca1",
   "runtime_release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
   "intent_sha256": "0442ada211f27eb187d0d996e76af1e09fae1afa5761ae514ec269f776b0ef6f",
-  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b"
+  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+  "isolated_rehearsal_2446": {
+    "phase": "configured_adapter_passed",
+    "exit_code": 0,
+    "source_a": "f32eecdad55edd200d2583951b8380b17f935ca1",
+    "intent_b": "19af14cb3840d9d0124411c120a0848932bc7052",
+    "base_j": "363414c509dcb4d299969df03c745c8eda8f6dce",
+    "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+    "frontend_tree": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+    "adapter_log_sha256": "2f0a801cffd7c730520c5a24859b5017b2c11b7ec955aae74e0abce45922f108",
+    "guard_before": {
+      "active": false
+    },
+    "command": [
+      "yarn",
+      "build"
+    ],
+    "cwd": "isolated clean-clone frontend",
+    "observation": "Cloud code-server own terminal; exact pinned2446 helper, original Linux intent/Git validators and configured adapter; materialized identity equals intent; clean tracked clone",
+    "production_changed": false,
+    "lease_created": false,
+    "published": false,
+    "financial_writes": false
+  }
 }

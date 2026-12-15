@@ -1,0 +1,23 @@
+{
+  "phase": "configured_adapter_passed",
+  "exit_code": 0,
+  "source_a": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "intent_b": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "base_j": "363414c509dcb4d299969df03c745c8eda8f6dce",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "frontend_tree": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+  "adapter_log_sha256": "2f0a801cffd7c730520c5a24859b5017b2c11b7ec955aae74e0abce45922f108",
+  "guard_before": {
+    "active": false
+  },
+  "command": [
+    "yarn",
+    "build"
+  ],
+  "cwd": "isolated clean-clone frontend",
+  "observation": "Cloud code-server own terminal; exact pinned2446 helper, original Linux intent/Git validators and configured adapter; materialized identity equals intent; clean tracked clone",
+  "production_changed": false,
+  "lease_created": false,
+  "published": false,
+  "financial_writes": false
+}
