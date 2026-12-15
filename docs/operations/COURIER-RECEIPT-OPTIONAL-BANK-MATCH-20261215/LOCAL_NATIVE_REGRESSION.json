@@ -1,0 +1,12 @@
+{
+  "source": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "test_count": 169,
+  "passed": 169,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 231.48,
+  "exit_code": 0,
+  "fixture": "owned isolated loopback Mongo8 replica set; no production data",
+  "junit_sha256": "aed5d9c4d7381ed594b1e179af54c178e4663fb57444cfd6b1e742c9d8be15d9"
+}
