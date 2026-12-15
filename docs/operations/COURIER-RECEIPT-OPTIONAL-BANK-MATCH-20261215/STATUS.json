@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "frozen_v5_isolated_cloud_adapter_passed_exact_B_ci_pending",
+  "status": "SUPERSEDED_DO_NOT_DEPLOY_2444_native_history_regression",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -53,7 +53,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Await all exactB hosted checks including full operational backend and Node20/24 clean-clone adapter. Keep A/B frozen; inspect failures. Then normal merge of J andB/tree equalB, pinned preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Update only this NEVER DEPLOY evidence branch.",
+  "next_safe_action": "Continue only PR2446 fresh native-preservation source. Preserve2444 files solely as audit evidence. NEVER run2444 helpers, merge2444, publish itsB, or reuse its identity. A completely new reviewed A/B and original release gates are mandatory.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -126,5 +126,9 @@
     "financial_writes": false,
     "lease_created": false,
     "published": false
-  }
+  },
+  "retired_reason": "Full native-contract CI exposed blanket manual dispatch bypassing unrelated native-v2 atomic journals and history. PR2444 closed UNMERGED. No shared update, prepare, lease, publish or financial write occurred. All2444 intent artifacts/runtime identity/helpers are retired and MUST NOT be used.",
+  "current_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2446",
+  "current_branch": "codex/receipt-ack-native-preservation-20261215",
+  "current_checkpoint": "f32eecdad55edd200d2583951b8380b17f935ca1"
 }
