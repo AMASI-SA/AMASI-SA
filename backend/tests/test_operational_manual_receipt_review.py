@@ -349,3 +349,26 @@ def test_worker_resumes_a_durable_decision_with_a_fresh_client_and_stops_cleanly
             fresh_client.close()
         assert task.cancelled()
     run(scenario)
+
+
+@pytest.mark.parametrize('context,expected', [('operational_bound', True), ('native_v2', False), ('operational_active', True)])
+def test_workflow_selection_preserves_native_journals_and_reads_only_the_phase_header(context, expected, monkeypatch):
+    from operational_manual_receipt_review import uses_manual_workflow
+    async def scenario(db):
+        assignment, _ = await seed(db, 'bank_transfer')
+        if context in {'operational_bound', 'native_v2'}:
+            await db.mz2_atomic_owners.update_one({'_id': 'owner'}, {'$set': {'ledger_backend_state': 'v2_active'}}, upsert=True)
+        if context == 'operational_bound':
+            await db.store_delivery_payment_reviews.update_one({'assignment_id': assignment},
+                {'$set': {'bank_financial_source': 'operational'}})
+        collection_type = type(db[STATES]); original_find = collection_type.find_one
+        reads = []
+        async def read(collection, query, *args, **kwargs):
+            if collection.name == STATES:
+                assert args == ({'_id': 0, 'status': 1},), 'Workflow dispatch read the monetary owner body'
+                reads.append(True)
+            return await original_find(collection, query, *args, **kwargs)
+        monkeypatch.setattr(collection_type, 'find_one', read)
+        assert await uses_manual_workflow(db, principal={'id': 'owner'}, assignment_id=assignment) is expected
+        assert bool(reads) is (context != 'operational_bound')
+    run(scenario)

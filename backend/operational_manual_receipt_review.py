@@ -22,7 +22,7 @@ REVIEWS = 'store_delivery_payment_reviews'
 REVIEW_FIELDS = ('id', 'user_id', 'assignment_id', 'driver_id', 'order_id', 'order_number', 'amount', 'currency',
     'payment_method', 'bank_account_id', 'bank_name_snapshot', 'receipt_reference', 'receipt_url', 'status', 'revision',
     'submitted_at', 'financial_source', 'operational_event_id', 'manual_approval_event_id', 'accounting_posting_status',
-    'accounting_posting_note', 'reviewed_by', 'reviewed_at', 'review_note', 'driver_name_snapshot')
+    'accounting_posting_note', 'reviewed_by', 'reviewed_at', 'review_note', 'driver_name_snapshot', 'bank_financial_source')
 
 
 class ReceiptDecisionInput(BaseModel):
@@ -78,6 +78,26 @@ async def access(db, principal, *, expected_owner=None, assignment_id=None, **ig
         if not review:
             fail('driver_payment_review_required', 'الإيصال غير موجود ضمن هذه المؤسسة', 404)
     return actor, owner, policy, review
+
+
+async def uses_manual_workflow(db, *, principal, assignment_id):
+    """Select operational receipt handling without reading the monetary body.
+
+    A receipt already bound to operational accounting keeps its manual path
+    through a phase/setup change. Unrelated native-v2 receipts retain their
+    established atomic journal and decision history.
+    """
+    _, owner, _, review = await access(db, principal, assignment_id=assignment_id)
+    if (review.get('bank_financial_source') == 'operational' or review.get('financial_source') == 'operational'
+            or review.get('manual_approval_event_id')):
+        return True
+    state = await db[STATES].find_one({'_id': owner, 'owner_id': owner}, {'_id': 0, 'status': 1}) or {}
+    control = await db.mz2_atomic_owners.find_one({'_id': owner}, {'_id': 0, 'ledger_backend_state': 1}) or {}
+    settings = await db.settings.find_one({'user_id': owner}, {'_id': 0, 'mezan2_financial_cutover.status': 1}) or {}
+    if (control.get('ledger_backend_state') == 'v2_active'
+            or (settings.get('mezan2_financial_cutover') or {}).get('status') == 'active'):
+        return False
+    return state.get('status') == 'active'
 
 
 def pos_identity(owner, state):
