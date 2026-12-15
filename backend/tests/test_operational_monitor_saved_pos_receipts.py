@@ -250,3 +250,26 @@ def test_partial_monitor_candidate_never_certifies_accounting_effects():
     assert len(rows) == 1 and rows[0]["source_id"] == "review-001"
     assert rows[0]["owner_id"] == OWNER
     assert "receipt_reference" not in rows[0]
+
+
+@pytest.mark.parametrize("stage,financial,expected", [
+    ("queued", "manual", "awaiting_execution"),
+    ("pending_accounting", "manual", "needs_review"),
+    ("posted", "operational", "source_unavailable"),
+])
+def test_shared_pos_view_keeps_original_manual_receipt_accounting_stage(
+    stage, financial, expected,
+):
+    row=review(status="approved",
+        manual_approval_policy="employee_manual_receipt_approval_v1",
+        manual_approval_event_id="b"*64, financial_source=financial,
+        accounting_posting_status=stage)
+    pos=project(reviews=[row])
+    from operational_monitor_saved_driver_receipts import prepared_driver_receipt_candidates
+    driver=prepared_driver_receipt_candidates([row], [receipt()], owner_id=OWNER)
+    assert pos["findings"][0]["status"]==driver["findings"][0]["status"]==expected
+    assert pos["findings"][0]["reason_code"]==driver["findings"][0]["reason_code"]
+    assert pos["findings"][0]["source_id"]==driver["findings"][0]["source_id"]
+    assert pos["financial_posting_performed"] is False
+    assert pos["coverage"]=="partial" and pos["count"] is None
+    assert "recorded_effect_id" not in pos["findings"][0]
