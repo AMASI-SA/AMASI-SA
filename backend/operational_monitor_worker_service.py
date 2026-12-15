@@ -157,7 +157,9 @@ async def _active_lease(db, owner, token):
 
 
 def _result(status, **extra):
-    return {"enabled": True, "status": status, "source_reads_performed": False,
+    no_scan = status in {"another_replica_running", "owner_or_coordination_unavailable"}
+    return {"enabled": True, "status": status,
+            "source_reads_performed": False if no_scan else None,
             "financial_posting_performed": False, "source_coverage": "partial",
             "categories": [], **extra}
 
@@ -173,6 +175,7 @@ async def _finish(db, owner, token, result):
         [{"$set": {
             "last_finished_at": "$$NOW", "lease_expires_at": "$$NOW",
             "last_status": result["status"], "categories": categories,
+            "source_reads_performed": result.get("source_reads_performed"),
             "source_coverage": "partial", "financial_posting_performed": False,
         }}, {"$unset": "lease_token"}],
     )
@@ -221,9 +224,9 @@ async def run_cycle(db):
         pass
     try:
         if not await asyncio.wait_for(_finish(db, owner, token, result), 2):
-            return _result("lease_lost")
+            return _result("lease_lost", source_reads_performed=result.get("source_reads_performed"))
     except Exception:
-        return _result("coordination_unavailable")
+        return _result("coordination_unavailable", source_reads_performed=result.get("source_reads_performed"))
     return result
 
 

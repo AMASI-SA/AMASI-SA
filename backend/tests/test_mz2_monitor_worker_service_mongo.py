@@ -152,5 +152,6 @@ async def test_timeout_cleans_its_own_lease_without_exposing_source_error(db, mo
     monkeypatch.setattr(service, "CYCLE_TIMEOUT_SECONDS", .02)
     result = await service.run_cycle(db)
     assert result["status"] == "cycle_unavailable"
+    assert result["source_reads_performed"] is None
     assert await service._claim(db, "owner-one", "next-holder")
     assert await db.general_ledger.count_documents({}) == 0

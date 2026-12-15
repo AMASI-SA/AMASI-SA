@@ -225,3 +225,26 @@ def test_existing_background_jobs_are_unchanged_apart_from_the_opt_in_hook():
     del body[index:index+3]
     assert sha256(json.dumps(canonical(tree), separators=(",", ":")).encode()).hexdigest() == (
         "7d2c11c400f03868da608ec638e1fe0a9c3b3004a026cbb580449f4ca0781db5")
+
+def test_interrupted_cycle_does_not_claim_that_no_source_read_happened(monkeypatch):
+    enabled(monkeypatch)
+    db = Database(users=Collection(actor()))
+    finished = []
+    async def claimed(*args):
+        return True
+    async def finish(_db, _owner, _token, result):
+        finished.append(result)
+        return True
+    async def interrupted(guarded, **kwargs):
+        await guarded["financial_movements"].find_one({"user_id": "owner-one"})
+        raise RuntimeError("PRIVATE SOURCE ERROR")
+    import operational_monitor_saved_worker as worker
+    monkeypatch.setattr(service, "_claim", claimed)
+    monkeypatch.setattr(service, "_finish", finish)
+    monkeypatch.setattr(worker, "run_saved_monitor_cycle", interrupted)
+    result = asyncio.run(service.run_cycle(db))
+    assert db["financial_movements"].reads == 1
+    assert result["status"] == "cycle_unavailable"
+    assert result["source_reads_performed"] is None
+    assert finished[0]["source_reads_performed"] is None
+    assert "PRIVATE" not in repr(result)

@@ -29,6 +29,8 @@ bank/balance writes and unregistered database methods are rejected. Source
 adapters, financial writers, existing page reads and receipt-preview flags
 are unchanged. Failed or unavailable categories retain previous generations;
 all saved-source findings remain partial, with uncertified totals.
+Interrupted reads are recorded as unknown, never as an attested absence of
+source reads. Completed read evidence survives a later coordinator failure.
 
 The only shared-runtime change is a four-line opt-in task registration.
 Its exact Git blob is pinned in the writer-boundary workflow. An independent
@@ -48,6 +50,10 @@ AST hash of the remaining runtime proves every existing job unchanged.
   The seven cases use an independent, strictly loopback fixture. Execution/CI
   remain pending at this checkpoint.
 - Original-owner dataset acceptance remains **NOT PERFORMED**.
+- Follow-up interruption regression: after one actual source read, the initial
+  service incorrectly returned source_reads_performed=false. The regression
+  failed before the fix; failure/timeout/cancellation now keep this evidence
+  unknown, with no raw exception text. Latest exact-head CI verifies the fix.
 
 ## Original data access
 
