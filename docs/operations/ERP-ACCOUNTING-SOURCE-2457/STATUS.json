@@ -1,0 +1,38 @@
+{
+  "task": "ERP-ACCOUNTING-SOURCE-2457",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
+  "related_task": "https://github.com/AMASI-SA/mezan-erp-core/issues/446",
+  "branch": "codex/erp-authoritative-source-446-20261216",
+  "base_sha": "9d0e308475c98673ca2ea0e3a5492131af310dab",
+  "checkpoint_sha": null,
+  "state": "WIP: immutable manual bank receipt projection verified; wire and bounded discovery contract under review",
+  "production_changed": false,
+  "default_enabled": false,
+  "verified": [
+    {
+      "command": "PYTHONPATH=.:backend:backend/tests python -m pytest -q backend/tests/test_erp_financial_projection.py",
+      "exit_status": 0,
+      "result": "21 passed; regression initially failed because the financial projection module was absent"
+    }
+  ],
+  "implemented": [
+    "Pure projection of the original employee_manual_receipt_approval_v1 bank-transfer decision, without a worker-posted prerequisite or bank-match requirement",
+    "Stable original decision ID/revision, approved amount and destination, approval time, order/party IDs, fixed per-event diagnostics",
+    "Receipt capabilities, private notes, names, mutable posting results and raw customer details never appear in the projection"
+  ],
+  "not_implemented": [
+    "Authenticated mounted route and consumer",
+    "Complete indexed discovery feed and stable cursor",
+    "Authoritative canonical total reconciliation when Mezan and Salla disagree",
+    "Sale, capture, remittance, credit, refund, provider settlement, supplier invoice, expense and POS receipt exporters"
+  ],
+  "pending_decisions": [
+    "Separate local financial binding must retain owner/store authority without depending on the Salla OAuth token expiry; original route binding remains untouched",
+    "Existing receipt queue index is not an owner/event-time feed index. No new index or business database mutation is authorized by this milestone"
+  ],
+  "ci": "not started",
+  "pr": null,
+  "release_guard": "not invoked; no lease",
+  "grant_or_business_writes": "none",
+  "next_safe_action": "Review the proposed wire and indexed-read limits with the coordinator, then implement the approved bounded authenticated slice and real isolated Mongo acceptance"
+}
