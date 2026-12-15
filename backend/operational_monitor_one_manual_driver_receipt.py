@@ -119,12 +119,12 @@ def _checked_decision(owner, review, event):
     if type(posting) is not str or posting != recorded:
         return None
     if posting in ("queued", "pending_accounting"):
-        if (review.get("financial_source") != "manual"
+        outcome = event.get("posting_result")
+        if (type(outcome) not in (type(None), dict)
+                or (type(outcome) is dict and outcome.get("status") != posting)
+                or review.get("financial_source") != "manual"
                 or review.get("operational_event_id") is not None
-                or event.get("fact") is not None
-                or event.get("posting_result", {}).get("status") not in (None, posting)
-                if type(event.get("posting_result")) in (type(None), dict)
-                else True):
+                or event.get("fact") is not None):
             return None
         return posting
     if posting == "posted":
