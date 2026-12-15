@@ -194,8 +194,20 @@ def test_dedicated_process_starts_a_named_cancellable_task(monkeypatch):
 
 def test_existing_background_jobs_are_unchanged_apart_from_the_opt_in_hook():
     import ast
+    import json
     from hashlib import sha256
     from pathlib import Path
+    def canonical(node):
+        if isinstance(node, ast.AST):
+            # Empty type_params was added in Python3.12; preserve nonempty
+            # generic declarations while comparing Python3.11 and3.13.
+            return [type(node).__name__, [
+                (name, canonical(value)) for name, value in ast.iter_fields(node)
+                if name != "type_params" or value
+            ]]
+        if isinstance(node, list):
+            return [canonical(value) for value in node]
+        return node
     tree = ast.parse(Path(service.__file__).with_name("background_worker_runtime.py").read_text())
     start = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef)
                  and n.name == "start_tasks")
@@ -211,5 +223,5 @@ def test_existing_background_jobs_are_unchanged_apart_from_the_opt_in_hook():
     index = indexes[0]
     assert [ast.dump(n) for n in body[index:index+3]] == [ast.dump(n) for n in expected]
     del body[index:index+3]
-    assert sha256(ast.dump(tree, include_attributes=False).encode()).hexdigest() == (
-        "023cf8366683cddd31574eceef187f3eb8d893700e3db71256ac43620ce0aacd")
+    assert sha256(json.dumps(canonical(tree), separators=(",", ":")).encode()).hexdigest() == (
+        "7d2c11c400f03868da608ec638e1fe0a9c3b3004a026cbb580449f4ca0781db5")
