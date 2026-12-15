@@ -21,6 +21,8 @@ A server-time lease prevents two replicas from scanning the same bound owner.
 The cycle has a 120-second timeout, a 180-second lease, a 30-second initial delay
 and a 15-minute cadence. Cancellation and failure release only the exact owned
 lease; an expired holder cannot release another replica's lease.
+The next due time is also reserved atomically using Mongo server time, so a
+staggered replica cannot immediately repeat a completed scan during that period.
 
 The scanner's database boundary allows only immutable item staging and header
 publication in the existing two monitor collections. A third monitor-only
@@ -47,7 +49,7 @@ AST hash of the remaining runtime proves every existing job unchanged.
 - Real isolated MongoDB service tests are prepared for actual replica lease
   exclusion, expired-holder fencing, revocation, timeout cleanup, idempotency
   and unchanged financial sources, including new/existing index compatibility.
-  The seven cases use an independent, strictly loopback fixture. Execution/CI
+  The eight cases use an independent, strictly loopback fixture. Execution/CI
   remain pending at this checkpoint.
 - Original-owner dataset acceptance remains **NOT PERFORMED**.
 - Follow-up interruption regression: after one actual source read, the initial

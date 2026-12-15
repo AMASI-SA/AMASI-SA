@@ -134,14 +134,19 @@ async def _claim(db, owner, token):
         {"$setOnInsert": {
             "_id": key, "owner_id": owner, "schema": "saved-monitor-worker-v1",
             "lease_expires_at": datetime(1970, 1, 1, tzinfo=timezone.utc),
+            "next_run_at": datetime(1970, 1, 1, tzinfo=timezone.utc),
         }}, upsert=True,
     )
     row = await db[STATE].find_one_and_update(
         {"_id": key, "owner_id": owner,
-         "$expr": {"$lte": ["$lease_expires_at", "$$NOW"]}},
+         "$expr": {"$and": [
+             {"$lte": ["$lease_expires_at", "$$NOW"]},
+             {"$lte": [{"$ifNull": ["$next_run_at", datetime(1970, 1, 1, tzinfo=timezone.utc)]}, "$$NOW"]},
+         ]}},
         [{"$set": {
             "lease_token": token, "last_started_at": "$$NOW",
             "lease_expires_at": {"$add": ["$$NOW", LEASE_SECONDS * 1000]},
+            "next_run_at": {"$add": ["$$NOW", INTERVAL_SECONDS * 1000]},
         }}],
         return_document=True,
     )
@@ -157,7 +162,7 @@ async def _active_lease(db, owner, token):
 
 
 def _result(status, **extra):
-    no_scan = status in {"another_replica_running", "owner_or_coordination_unavailable"}
+    no_scan = status in {"another_replica_running", "not_due", "owner_or_coordination_unavailable"}
     return {"enabled": True, "status": status,
             "source_reads_performed": False if no_scan else None,
             "financial_posting_performed": False, "source_coverage": "partial",
@@ -191,7 +196,12 @@ async def run_cycle(db):
     try:
         await authorize_owner(db, owner)
         if not await _claim(db, owner, token):
-            return _result("another_replica_running")
+            held = await db[STATE].find_one(
+                {"_id": _identity(owner), "owner_id": owner,
+                 "$expr": {"$gt": ["$lease_expires_at", "$$NOW"]}},
+                {"_id": 1},
+            )
+            return _result("another_replica_running" if held else "not_due")
     except Exception:
         return _result("owner_or_coordination_unavailable")
 

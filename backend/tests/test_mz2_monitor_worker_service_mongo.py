@@ -76,6 +76,9 @@ async def test_actual_saved_cycle_only_changes_monitor_collections(db):
     assert len(page["items"]) == 1
     assert page["items"][0]["source_id"] == "expense-one"
     assert "PRIVATE" not in repr(page) and "foreign" not in repr(page)
+    await db[service.STATE].update_one(
+        {"_id": service._identity("owner-one")},
+        [{"$set": {"next_run_at": {"$subtract": ["$$NOW", 1]}}}])
     second = await service.run_cycle(db)
     assert second["status"] == "cycle_completed"
     assert next(c for c in second["categories"] if c["category"] == "expenses")[
@@ -112,6 +115,22 @@ async def test_real_server_lease_excludes_another_replica(db, monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_staggered_replicas_cannot_repeat_a_finished_scan_before_its_due_time(db, monkeypatch):
+    await owner(db)
+    calls = []
+    async def observed_cycle(*args, **kwargs):
+        calls.append(1)
+        return {"enabled": True, "source_reads_performed": True,
+                "financial_posting_performed": False, "categories": []}
+    monkeypatch.setattr(worker, "run_saved_monitor_cycle", observed_cycle)
+    assert (await service.run_cycle(db))["status"] == "cycle_completed"
+    second = await service.run_cycle(db)
+    assert second["status"] == "not_due"
+    assert second["source_reads_performed"] is False
+    assert calls == [1]
+
+
+@pytest.mark.asyncio
 async def test_revoked_actual_owner_cannot_publish_prepared_source(db, monkeypatch):
     await owner(db)
 
@@ -136,7 +155,8 @@ async def test_expired_holder_cannot_release_a_new_holder(db):
     assert await service._claim(db, "owner-one", "old-token")
     await db[service.STATE].update_one(
         {"_id": service._identity("owner-one")},
-        [{"$set": {"lease_expires_at": {"$subtract": ["$$NOW", 1]}}}])
+        [{"$set": {"lease_expires_at": {"$subtract": ["$$NOW", 1]},
+                   "next_run_at": {"$subtract": ["$$NOW", 1]}}}])
     assert await service._claim(db, "owner-one", "new-token")
     assert not await service._finish(db, "owner-one", "old-token",
                                      service._result("cycle_completed"))
@@ -153,5 +173,9 @@ async def test_timeout_cleans_its_own_lease_without_exposing_source_error(db, mo
     result = await service.run_cycle(db)
     assert result["status"] == "cycle_unavailable"
     assert result["source_reads_performed"] is None
+    assert not await service._claim(db, "owner-one", "too-soon-holder")
+    await db[service.STATE].update_one(
+        {"_id": service._identity("owner-one")},
+        [{"$set": {"next_run_at": {"$subtract": ["$$NOW", 1]}}}])
     assert await service._claim(db, "owner-one", "next-holder")
     assert await db.general_ledger.count_documents({}) == 0
