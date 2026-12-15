@@ -129,6 +129,82 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
                 "two_leg_owner": all(leg.get("user_id") == OWNER for leg in legs),
                 "native_source_proof": _proof(OWNER, review, receipt_row, ev, journal, bank_row),
             })
+            # All diagnostics below are synthetic fixture-only boolean tests.
+            # Never print names/IDs/amounts/account numbers or source documents.
+            from operational_monitor_one_native_driver_receipt_v2 import _money, _id
+            expected_key = digest([OWNER, "driver-review", review["id"], review.get("revision", 1)])
+            diag.update({
+                "review_owner": review.get("user_id") == OWNER,
+                "review_event_id_valid": review.get("financial_event_id") == expected_key,
+                "review_manual_ack_absent": review.get("manual_approval_event_id") is None,
+                "review_currency_sar": review.get("currency", "SAR") == "SAR",
+                "event_owner": (ev or {}).get("user_id") == OWNER,
+                "event_kind": (ev or {}).get("kind") == "driver_payment_review",
+                "event_decision": (ev or {}).get("decision") == "approved",
+                "event_review_id": (ev or {}).get("review_id") == review.get("id"),
+                "event_review_revision": (ev or {}).get("review_revision") == review.get("revision",1),
+                "event_assignment": (ev or {}).get("assignment_id") == review.get("assignment_id"),
+                "event_driver": (ev or {}).get("party_id") == review.get("driver_id"),
+                "event_party_type": (ev or {}).get("party_type") == "store_driver",
+                "event_order_id": str((ev or {}).get("order_id")) == str(review.get("order_id")),
+                "event_order_number": str((ev or {}).get("order_number")) == str(review.get("order_number")),
+                "event_method": (ev or {}).get("payment_method") == review.get("payment_method"),
+                "event_receipt_ref": (ev or {}).get("receipt_reference") == review.get("receipt_reference"),
+                "event_amount": _money((ev or {}).get("amount")) == _money(review.get("amount")),
+                "event_review_idempotency": (ev or {}).get("review_idempotency_key") == expected_key,
+                "event_group": (ev or {}).get("txn_group_id") == posted["txn_group_id"],
+                "receipt_owner": (receipt_row or {}).get("user_id") == OWNER,
+                "receipt_assignment": (receipt_row or {}).get("assignment_id") == review.get("assignment_id"),
+                "receipt_driver": (receipt_row or {}).get("driver_id") == review.get("driver_id"),
+                "receipt_token": (receipt_row or {}).get("token") == review.get("receipt_reference"),
+                "receipt_bound": (receipt_row or {}).get("status") == "bound",
+                "receipt_digest_hex": isinstance((receipt_row or {}).get("sha256"), str) and
+                    len(receipt_row["sha256"]) == 64,
+                "dest_owner": dest.get("user_id") == OWNER,
+                "dest_status": dest.get("status") == "verified",
+                "dest_currency": dest.get("currency") == "SAR",
+                "dest_kind": dest.get("destination_kind") == ("bank" if method == "bank_transfer" else "pos_receivable"),
+                "dest_amount": _money(dest.get("amount")) == _money(review.get("amount")),
+                "dest_receipt_hash": dest.get("receipt_hash") == (receipt_row or {}).get("sha256"),
+                "dest_account_id": _id(dest.get("financial_account_id")),
+                "dest_entity_id": _id(dest.get("entity_id")),
+                "dest_entity_type": _id(dest.get("entity_type")),
+                "dest_sub_account": _id(dest.get("sub_account")),
+                "journal_group_owner": group.get("user_id") == OWNER,
+                "journal_group_id": group.get("txn_group_id") == posted["txn_group_id"],
+                "journal_group_status": group.get("status") == "posted",
+                "journal_group_currency": group.get("currency") == "SAR",
+                "journal_group_not_reversed": not group.get("reversal_of_txn_group_id"),
+                "journal_metadata_review_id": meta.get("review_id") == review.get("id"),
+                "journal_metadata_assignment": meta.get("assignment_id") == review.get("assignment_id"),
+                "journal_metadata_decision": meta.get("decision") == "approved",
+                "journal_metadata_method": meta.get("payment_method") == method,
+                "journal_metadata_party_type": meta.get("party_type") == "store_driver",
+                "journal_metadata_party_id": meta.get("party_id") == review.get("driver_id"),
+                "journal_metadata_amount": _money(meta.get("amount")) == _money(review.get("amount")),
+                "journal_metadata_idempotency": meta.get("review_idempotency_key") == expected_key,
+                "leg_group": all(x.get("txn_group_id") == posted["txn_group_id"] for x in legs),
+                "leg_currency": all(x.get("currency") == "SAR" for x in legs),
+                "leg_amount_minor": all(_money(x.get("amount")) == _money(review.get("amount")) for x in legs),
+                "leg_amount_int": all(type(x.get("amount_minor")) is int or
+                    type(x.get("amount_minor")).__name__ == "Int64" for x in legs),
+                "leg_destination_entity": any(x.get("leg_key") == "destination" and
+                    x.get("entity_id") == dest.get("entity_id") for x in legs),
+                "leg_destination_sub": any(x.get("leg_key") == "destination" and
+                    x.get("sub_account") == dest.get("sub_account") for x in legs),
+                "leg_driver_sub": any(x.get("leg_key") == "driver" and
+                    x.get("sub_account") == "cod_receivable" for x in legs),
+            })
+            if bank_row is not None:
+                diag.update({
+                    "bank_owner": bank_row.get("user_id") == OWNER,
+                    "bank_id": bank_row.get("id") == dest.get("bank_movement_id"),
+                    "bank_status": bank_row.get("status") == "accounting_posted",
+                    "bank_event": bank_row.get("accounting_event_id") == expected_key,
+                    "bank_source_account": bank_row.get("bank_account_id") == dest.get("financial_account_id"),
+                    "bank_direction": bank_row.get("direction") == "in",
+                    "bank_amount": _money(bank_row.get("amount")) == _money(review.get("amount")),
+                })
         except Exception as error:
             diag["canonical_journal_verified"] = False
             diag["canonical_reader_exception_type"] = type(error).__name__
