@@ -155,3 +155,51 @@ def test_bounded_review_cursor_does_not_truncate_and_claim_completeness():
         RECEIPTS:Collection([])}
     with pytest.raises(ValueError,match="bounded"):
         asyncio.run(collect_saved_driver_receipt_candidates(db,"owner"))
+
+
+@pytest.mark.parametrize("stage,financial,expected_status,expected_code", [
+    ("queued", "manual", "awaiting_execution", "manual_driver_receipt_accounting_queued"),
+    ("pending_accounting", "manual", "needs_review", "manual_driver_receipt_accounting_pending"),
+    ("posted", "operational", "source_unavailable", "manual_driver_receipt_posted_effect_unverified"),
+    ("posted", "manual", "needs_review", "manual_driver_receipt_accounting_status_conflict"),
+    ("queued", "operational", "needs_review", "manual_driver_receipt_accounting_status_conflict"),
+])
+def test_durable_employee_approval_status_is_not_committed_financial_proof(
+    stage, financial, expected_status, expected_code,
+):
+    out=scan(reviews=[review(
+        status="approved",
+        manual_approval_policy="employee_manual_receipt_approval_v1",
+        manual_approval_event_id="b"*64,
+        financial_source=financial, accounting_posting_status=stage,
+    )])
+    item=out["findings"][0]
+    assert item["status"]==expected_status
+    assert item["reason_code"]==expected_code
+    assert "not_posted" not in repr(item)
+    assert "recorded_effect_id" not in item
+    assert out["count"] is None and out["coverage"]=="partial"
+    assert out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("bad", ["", "invalid", "G"*64, None])
+def test_manual_approval_without_opaque_saved_event_id_is_review_only(bad):
+    out=scan(reviews=[review(
+        status="approved",
+        manual_approval_policy="employee_manual_receipt_approval_v1",
+        manual_approval_event_id=bad,
+        financial_source="manual",
+        accounting_posting_status="queued",
+    )])
+    assert out["findings"][0]["status"]=="needs_review"
+    assert out["findings"][0]["reason_code"]=="manual_driver_receipt_acknowledgement_unverified"
+
+
+def test_saved_driver_review_projection_keeps_only_queue_status_not_source_payload():
+    from operational_monitor_saved_driver_receipts import FIELDS_REVIEW
+    for field in ("manual_approval_event_id", "manual_approval_policy",
+                  "accounting_posting_status", "financial_source"):
+        assert field in FIELDS_REVIEW
+    for secret in ("content", "receipt_url", "customer_phone", "review_note",
+                   "accounting_posting_note", "bank_name_snapshot"):
+        assert secret not in FIELDS_REVIEW
