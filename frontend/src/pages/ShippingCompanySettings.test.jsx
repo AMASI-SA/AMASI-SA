@@ -43,6 +43,53 @@ async function change(input, value) {
   });
 }
 
+test('shows a carrier observed in orders and adds a draft without guessing its shipping fee',async()=>{
+  jest.resetAllMocks();global.IS_REACT_ACT_ENVIRONMENT=true;
+  const host=document.createElement('div');document.body.appendChild(host);const root=createRoot(host);
+  const settings={shipping_companies:[{name:'SMSA',cost_per_order:15,is_deferred:true}],payment_methods:[]};
+  const before=JSON.stringify(settings);
+  api.get.mockImplementation(path=>Promise.resolve({data:path==='/settings'?settings:{unconfigured:[{
+    name:'وتين الامداد',orders_count:2,avg_shipping_cost:24.07,salla_carrier_key:'262972013',
+  }]}}));
+  api.put.mockResolvedValue({data:{ok:true}});
+  try {
+    await act(async()=>root.render(<ShippingCompanySettings mezan2/>));
+    expect(api.get).toHaveBeenCalledWith('/shipping-companies/discover');
+    expect(host.textContent).toContain('وتين الامداد');
+    expect(api.put).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+    await act(async()=>host.querySelector('[data-testid="add-observed-carrier-وتين الامداد"]').click());
+    const row=host.querySelector('[data-testid="settings-row-وتين الامداد"]');
+    expect(row).not.toBeNull();
+    expect(row.querySelector('input[aria-label^="رمز الشركة الأصلي"]').value).toBe('262972013');
+    expect(row.querySelector('[data-testid="cost-وتين الامداد"]').value).toBe('0');
+    expect(host.querySelector('[data-testid="add-observed-carrier-وتين الامداد"]')).toBeNull();
+    expect(JSON.stringify(settings)).toBe(before);
+    expect(api.put).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+    await change(row.querySelector('[data-testid="cost-وتين الامداد"]'),'18');
+    await act(async()=>host.querySelector('[data-testid="settings-save"]').click());
+    expect(api.put).toHaveBeenCalledWith('/settings',expect.objectContaining({shipping_companies:[
+      expect.objectContaining({name:'SMSA',cost_per_order:15}),
+      expect.objectContaining({name:'وتين الامداد',salla_carrier_key:'262972013',cost_per_order:18}),
+    ]}));
+    expect(api.post).not.toHaveBeenCalled();
+  } finally {await act(async()=>root.unmount());host.remove();}
+});
+
+test('discovery failure keeps configured fees editable and reports that manual entry is available',async()=>{
+  jest.resetAllMocks();global.IS_REACT_ACT_ENVIRONMENT=true;
+  const host=document.createElement('div');document.body.appendChild(host);const root=createRoot(host);
+  api.get.mockImplementation(path=>path==='/settings'
+    ?Promise.resolve({data:{shipping_companies:[{name:'SMSA',cost_per_order:15,is_deferred:true}]}})
+    :Promise.reject(new Error('Synthetic discovery unavailable')));
+  try {
+    await act(async()=>root.render(<ShippingCompanySettings mezan2/>));
+    expect(host.querySelector('[data-testid="cost-SMSA"]').value).toBe('15');
+    expect(host.textContent).toContain('تعذّر قراءة شركات الشحن من الطلبات');
+    expect(host.querySelector('[data-testid="add-shipping-company"]').disabled).toBe(false);
+    expect(api.put).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+  } finally {await act(async()=>root.unmount());host.remove();}
+});
+
 test.each(['TestCarrier QZ','DHL Express'])('a new %s carrier can save its original code and choose prepaid mode from shipping settings',async(name)=>{
   jest.resetAllMocks(); global.IS_REACT_ACT_ENVIRONMENT=true;
   const prompt=jest.spyOn(window,'prompt').mockReturnValue(name);

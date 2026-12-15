@@ -128,7 +128,10 @@ it.each([
 ])('shipping settings preserves the caller’s return path at %s', async (path,mezan2,back) => {
   await show(<ShippingCompanySettings mezan2={mezan2}/>,path);
   expect(host.querySelector('[data-testid=settings-back]').getAttribute('href')).toBe(back);
-  expect(http.get).toHaveBeenCalledTimes(1); expect(http.put).not.toHaveBeenCalled();
+  expect(http.get).toHaveBeenCalledWith('/settings');
+  expect(http.get).toHaveBeenCalledWith('/shipping-companies/discover');
+  expect(http.get).toHaveBeenCalledTimes(2);
+  expect(http.put).not.toHaveBeenCalled();
 });
 
 it('shows SAR debt with the native USD amount and keeps prepaid funds separate',async()=>{
