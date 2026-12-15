@@ -203,3 +203,57 @@ async def test_manual_receipt_switch_off_does_not_touch_saved_originals(
     assert out["source_reads_performed"] is False
     assert called == []
     assert await snapshots(db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("stage,method,field,value", [
+    ("queued", "bank_transfer", "receipt_reference", "different-private-token"),
+    ("queued", "card_terminal", "bank_account_id", "unrelated-account"),
+    ("posted", "bank_transfer", "receipt_reference", "different-private-token"),
+    ("posted", "card_terminal", "bank_account_id", "unrelated-account"),
+])
+async def test_real_manual_ack_source_reference_drift_is_not_verified(
+    isolated_db, monkeypatch, stage, method, field, value,
+):
+    db = isolated_db
+    review, ack = await original_ack(db, method)
+    if stage == "posted":
+        result = await process_one(db, owner=OWNER, event_id=ack["event_id"])
+        assert result["status"] == "posted"
+    await db.store_delivery_payment_reviews.update_one(
+        {"user_id": OWNER, "id": review["id"]},
+        {"$set": {field: value}},
+    )
+    before = await snapshots(db)
+    monkeypatch.setenv(FLAG, "1")
+    out = await run_read(db, review)
+    assert out["status"] == "needs_review"
+    assert out["one_original_acknowledgement_verified"] is False
+    assert out["one_saved_operational_effect_verified"] is False
+    assert out["financial_posting_performed"] is False
+    assert await snapshots(db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field,value", [
+    ("posting_result.event_id", "unrelated-original-event"),
+    ("posting_result.movement_id", "unrelated-bank-movement"),
+    ("posting_result.obligation_id", "unrelated-pos-obligation"),
+])
+async def test_original_posted_decision_result_cannot_link_different_effect(
+    isolated_db, monkeypatch, field, value,
+):
+    db = isolated_db
+    review, ack = await original_ack(db, "bank_transfer")
+    assert (await process_one(db, owner=OWNER, event_id=ack["event_id"]))["status"] == "posted"
+    await db.operational_driver_review_events_v1.update_one(
+        {"user_id": OWNER, "_id": ack["event_id"]},
+        {"$set": {field: value}},
+    )
+    before = await snapshots(db)
+    monkeypatch.setenv(FLAG, "1")
+    out = await run_read(db, review)
+    assert out["status"] == "needs_review"
+    assert out["one_saved_operational_effect_verified"] is False
+    assert out["financial_posting_performed"] is False
+    assert await snapshots(db) == before
