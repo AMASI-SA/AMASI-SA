@@ -6,9 +6,9 @@ const base = '/operational-balances/workspace/monitoring';
 const unwrap = response => response.data;
 export const operationalMonitoringApi = {
   overview: signal => http.get(base, { signal, timeout: 15000 }).then(unwrap),
-  section: (category, offset, signal) => http.get(
+  section: (category, offset, signal, generation) => http.get(
     base + '/' + encodeURIComponent(category),
-    { params: { offset, limit: 25 }, signal, timeout: 15000 },
+    { params: { offset, limit: 25, ...(generation ? { generation } : {}) }, signal, timeout: 15000 },
   ).then(unwrap),
   nativeSallaGaps: signal => http.get(
     base + '/orders/native-salla-gaps',

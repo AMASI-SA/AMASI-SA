@@ -18,6 +18,8 @@ class Cursor:
         self.rows = self.rows[:size]
         return self
     def sort(self, keys):
+        for key, direction in reversed(keys):
+            self.rows.sort(key=lambda row: row.get(key, ""), reverse=direction < 0)
         return self
     def skip(self, offset):
         self.rows = self.rows[offset:]
@@ -53,28 +55,28 @@ def app_with_data(monkeypatch, *, native_audits=()):
         return await fn()
     monkeypatch.setattr(routes, "run_visible_report_read", visible_read)
 
-    headers = Collection([{
-        "owner_id": "owner-1", "schema": SCHEMA, "category": "refund_sources",
-        "generation": "a"*64, "coverage": "partial", "count": 1,
-        "scanned_at": "2026-12-13T00:01:00+00:00",
-    }, {
-        "owner_id": "owner-2", "schema": SCHEMA, "category": "refund_sources",
-        "generation": "b"*64, "coverage": "complete", "count": 999,
-        "scanned_at": "2026-12-13T00:01:00+00:00",
-    }])
-    items = Collection([{
-        "owner_id": "owner-1", "schema": SCHEMA, "category": "refund_sources",
-        "generation": "a"*64, "reference": "123", "source_id": "o123",
+    from operational_monitor_snapshot_publisher import normalize
+    proof = {
+        "owner_id": "owner-1", "category": "refund_sources",
+        "source_complete": False, "effects_complete": False,
+        "source_available": True, "source_digest": "a" * 64,
+        "effects_digest": "b" * 64,
+        "observed_at": "2026-12-13T00:01:00+00:00",
+    }
+    own = normalize(proof, [{
+        "reference": "123", "source_id": "o123",
         "reason_code": "refund_payout_account_missing",
-        "reason_label": "الحساب الذي خرج منه الاسترجاع غير محدد",
-        "status": "awaiting_account_source",
-        "refund_scope": "partial", "amount": "80.00", "currency": "SAR",
-        "customer_name": "PRIVATE CUSTOMER", "customer_phone": "0551234567",
-    }, {
-        "owner_id": "owner-2", "schema": SCHEMA, "category": "refund_sources",
-        "generation": "b"*64, "reference": "private", "source_id": "private",
-        "status": "not_posted", "amount": "999.00",
+        "reason_label": "Unspecified refund payout account",
+        "status": "awaiting_account_source", "refund_scope": "partial",
+        "amount": "80.00", "currency": "SAR",
     }])
+    foreign = normalize({**proof, "owner_id": "owner-2"}, [{
+        "reference": "private", "source_id": "private",
+        "reason_code": "private-review", "status": "not_posted", "amount": "999.00",
+    }])
+    own["rows"][0].update(customer_name="PRIVATE CUSTOMER", customer_phone="0551234567")
+    headers = Collection([own["header"], foreign["header"]])
+    items = Collection(own["rows"] + foreign["rows"])
     from operational_monitor_native_salla_audit_store import COLLECTION as SOURCE_AUDITS
     db={HEADERS:headers,ITEMS:items,SOURCE_AUDITS:Collection(list(native_audits))}
     async def current_user():
@@ -130,6 +132,26 @@ def test_unknown_category_404_and_posting_post_denied(monkeypatch):
     assert api.post("/operational-balances/workspace/monitoring").status_code == 405
     assert api.get("/operational-balances/workspace/monitoring/refund_sources?limit=1000").status_code == 422
     assert not items.read_queries
+
+
+def test_http_continuation_requires_matching_generation_and_invalid_input_reads_nothing(monkeypatch):
+    api, context, headers, items = app_with_data(monkeypatch)
+    base = "/operational-balances/workspace/monitoring/refund_sources"
+    first = api.get(base).json()
+    assert first["coverage"] == "partial" and first["items"]
+    items.read_queries.clear()
+    missing = api.get(base, params={"offset": 1}).json()
+    assert missing["coverage"] == "generation_required" and missing["count"] is None
+    assert not items.read_queries
+    changed = api.get(base, params={"offset": 1, "generation": "f" * 64}).json()
+    assert changed["coverage"] == "generation_changed" and changed["items"] == []
+    assert not items.read_queries
+    headers.read_queries.clear()
+    for invalid in ("invalid", "A" * 64, "a" * 63, "a" * 64 + "\n"):
+        assert api.get(base, params={"offset": 1, "generation": invalid}).status_code == 422
+    assert not headers.read_queries and not items.read_queries
+    pinned = api.get(base, params={"generation": first["generation"]}).json()
+    assert pinned["items"] == first["items"] and pinned["coverage"] == "partial"
 
 
 def test_owner_can_view_only_saved_original_salla_source_gaps_and_never_create_accounting_entry(monkeypatch):

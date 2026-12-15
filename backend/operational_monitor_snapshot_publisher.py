@@ -13,6 +13,10 @@ import json
 import re
 from datetime import datetime
 
+from operational_monitor_projection_integrity import (
+    FIELDS, MAX_SNAPSHOT_ROWS, ROW_INTEGRITY_SCHEMA, row_digest,
+)
+
 SCHEMA = "operational-accounting-monitor-v1"
 HEADERS = "operational_accounting_monitor_headers_v1"
 ITEMS = "operational_accounting_monitor_items_v1"
@@ -28,15 +32,9 @@ VALID_STATUSES = frozenset((
     "source_unavailable", "needs_review", "unmatched_receipt",
     "awaiting_account_source", "awaiting_execution", "pending_settlement",
 ))
-FIELDS = (
-    "reference", "source_type", "source_id", "reason_code", "reason_label",
-    "status", "expected_effect", "recorded_effect_id", "business_date",
-    "amount", "currency", "case_id", "refund_reference", "refund_scope",
-    "refund_source_type", "refund_source_id", "refund_source_label",
-)
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}T[^\s]{6,40}\Z")
-MAX_FINDINGS = 2000
+MAX_FINDINGS = MAX_SNAPSHOT_ROWS
 MAX_FIELD = 180
 
 
@@ -118,9 +116,17 @@ def normalize(proof, rows):
     # reason/amount without exposing or re-reading those source credentials.
     header["items_digest"] = fingerprint(["monitor-items-v1", normalized])
     header["generation"] = fingerprint([
-        owner, category, proof["source_digest"], proof["effects_digest"],
+        ROW_INTEGRITY_SCHEMA, owner, category, proof["source_digest"], proof["effects_digest"],
         header["coverage"], normalized,
     ])
+    # Bind each page row to its original position and content without loading
+    # the entire generation on every GET. This manifest stays in the private
+    # header; overview and public responses never include the digest array.
+    header["row_integrity_schema"] = ROW_INTEGRITY_SCHEMA
+    header["row_digests"] = [
+        row_digest(owner, category, header["generation"], i, row)
+        for i, row in enumerate(normalized)
+    ]
     return {
         "header": header, "owner_id": owner, "category": category,
         "rows": [

@@ -1,5 +1,10 @@
 """The monitor reader is a safe, bounded view; it never posts or scans Salla."""
 import asyncio
+from copy import deepcopy
+
+from operational_monitor_projection_integrity import (
+    EMPTY_ITEMS_DIGEST, FIELDS, ROW_INTEGRITY_SCHEMA, fingerprint, row_digest,
+)
 
 from operational_monitor_read_model import (
     CATEGORIES, SCHEMA, overview, public_header, public_item, section,
@@ -9,6 +14,7 @@ GOOD = {
     "schema": SCHEMA, "category": "orders", "generation": "a" * 64,
     "coverage": "complete", "count": 2,
     "scanned_at": "2026-12-13T01:00:00+00:00",
+    "row_integrity_schema": ROW_INTEGRITY_SCHEMA, "items_digest": "b" * 64,
 }
 
 
@@ -50,6 +56,8 @@ class FakeCursor:
         return self
 
     def sort(self, spec):
+        for key, direction in reversed(spec):
+            self.rows.sort(key=lambda row: row.get(key), reverse=direction < 0)
         return self
 
     def skip(self, n):
@@ -77,6 +85,21 @@ class FakeCollection:
     async def find_one(self, query, projection):
         self.calls.append(("find_one", query))
         return next((r for r in self.rows if all(r.get(k) == v for k, v in query.items())), None)
+
+
+def seal(headers, items):
+    """Give existing reader fixtures the publisher's private page manifest."""
+    header = headers.rows[0]
+    owned = [row for row in items.rows if row.get("owner_id") == header["owner_id"]]
+    header["row_integrity_schema"] = ROW_INTEGRITY_SCHEMA
+    for position, row in enumerate(owned):
+        row["sort_key"] = position
+        row["_id"] = fingerprint(["monitor-row", header["generation"], position])
+    content = [{key: row[key] for key in FIELDS if key in row} for row in owned]
+    header["items_digest"] = fingerprint(["monitor-items-v1", content])
+    header["row_digests"] = [row_digest(
+        header["owner_id"], header["category"], header["generation"], i, row,
+    ) for i, row in enumerate(owned)]
 
 
 def test_monitor_overview_reads_saved_metadata_only_and_owner_scoped():
@@ -109,6 +132,7 @@ def test_section_reads_only_own_generation_and_preserves_pending_approval():
         "operational_accounting_monitor_headers_v1": headers,
         "operational_accounting_monitor_items_v1": items,
     }
+    seal(headers, items)
     page = asyncio.run(section(db, "owner", "orders"))
     assert len(page["items"]) == 1
     assert page["items"][0]["status"] == "awaiting_approval"
@@ -161,6 +185,9 @@ def test_short_or_missing_saved_items_never_certify_a_healthy_generation():
     }])
     db = {"operational_accounting_monitor_headers_v1": header,
           "operational_accounting_monitor_items_v1": items}
+    items.rows.append({**items.rows[0], "source_id": "2", "reference": "order-2"})
+    seal(header, items)
+    items.rows.pop()
     report = asyncio.run(section(db, "owner", "orders"))
     assert report["coverage"] == "invalid_projection"
     assert report["count"] is None
@@ -168,7 +195,8 @@ def test_short_or_missing_saved_items_never_certify_a_healthy_generation():
 
 
 def test_zero_header_with_phantom_item_does_not_say_no_missing_entries():
-    header = FakeCollection([{**GOOD, "owner_id": "owner", "count": 0}])
+    header = FakeCollection([{**GOOD, "owner_id": "owner", "count": 0,
+                              "items_digest": EMPTY_ITEMS_DIGEST, "row_digests": []}])
     items = FakeCollection([{
         "owner_id": "owner", "schema": SCHEMA, "category": "orders",
         "generation": GOOD["generation"], "reference": "phantom",
@@ -190,11 +218,14 @@ def test_page_count_and_lookahead_are_verified_for_each_offset():
     } for i in range(2)])
     db = {"operational_accounting_monitor_headers_v1": header,
           "operational_accounting_monitor_items_v1": items}
+    seal(header, items)
     page1 = asyncio.run(section(db, "owner", "orders", limit=1))
     assert len(page1["items"]) == 1 and page1["next_offset"] == 1
-    page2 = asyncio.run(section(db, "owner", "orders", offset=1, limit=1))
+    page2 = asyncio.run(section(db, "owner", "orders", offset=1, limit=1,
+                               expected_generation=GOOD["generation"]))
     assert len(page2["items"]) == 1 and page2["next_offset"] is None
-    page3 = asyncio.run(section(db, "owner", "orders", offset=2, limit=1))
+    page3 = asyncio.run(section(db, "owner", "orders", offset=2, limit=1,
+                               expected_generation=GOOD["generation"]))
     assert page3["items"] == [] and page3["count"] == 2
 
 
@@ -208,6 +239,9 @@ def test_partial_saved_generation_missing_one_observed_item_stays_unknown():
     }])
     db = {"operational_accounting_monitor_headers_v1": header,
           "operational_accounting_monitor_items_v1": items}
+    items.rows.append({**items.rows[0], "source_id": "2", "reference": "other-order"})
+    seal(header, items)
+    items.rows.pop()
     report = asyncio.run(section(db, "owner", "orders"))
     assert report["coverage"] == "invalid_projection"
     assert report["count"] is None

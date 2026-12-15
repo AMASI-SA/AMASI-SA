@@ -8,6 +8,11 @@ from __future__ import annotations
 
 import re
 
+from operational_monitor_projection_integrity import (
+    EMPTY_ITEMS_DIGEST, FIELDS, MAX_SNAPSHOT_ROWS, ROW_INTEGRITY_SCHEMA,
+    fingerprint, row_digest,
+)
+
 SCHEMA = "operational-accounting-monitor-v1"
 HEADERS = "operational_accounting_monitor_headers_v1"
 ITEMS = "operational_accounting_monitor_items_v1"
@@ -51,8 +56,12 @@ def public_header(raw, category):
         raw.get("schema") != SCHEMA or raw.get("category") != category
         or not isinstance(generation, str) or not _GENERATION.fullmatch(generation)
         or coverage not in COVERAGE
-        or type(counted) is not int or counted < 0 or counted > 10000000
+        or type(counted) is not int or not 0 <= counted <= MAX_SNAPSHOT_ROWS
         or not isinstance(scanned_at, str) or not scanned_at
+        or raw.get("row_integrity_schema") != ROW_INTEGRITY_SCHEMA
+        or not isinstance(raw.get("items_digest"), str)
+        or not _GENERATION.fullmatch(raw["items_digest"])
+        or (counted == 0 and raw["items_digest"] != EMPTY_ITEMS_DIGEST)
     ):
         return unknown(category, "invalid_projection")
     # A partial count is an observed subset, not the number of all exceptions.
@@ -90,7 +99,8 @@ async def overview(db, owner):
     raw = await db[HEADERS].find(
         {"owner_id": owner, "schema": SCHEMA, "category": {"$in": list(CATEGORIES)}},
         {"_id": 0, "category": 1, "schema": 1, "generation": 1,
-         "coverage": 1, "count": 1, "scanned_at": 1, "message": 1},
+         "coverage": 1, "count": 1, "scanned_at": 1, "message": 1,
+         "row_integrity_schema": 1, "items_digest": 1},
     ).limit(len(CATEGORIES)).to_list(len(CATEGORIES))
     by_category = {row.get("category"): row for row in raw if isinstance(row, dict)}
     return {
@@ -102,26 +112,41 @@ async def overview(db, owner):
     }
 
 
-async def section(db, owner, category, offset=0, limit=MAX_ITEMS):
+async def section(db, owner, category, offset=0, limit=MAX_ITEMS, *, expected_generation=None):
     if category not in CATEGORIES:
         raise ValueError("unknown monitoring category")
     if type(offset) is not int or offset < 0 or offset > MAX_OFFSET:
         raise ValueError("invalid monitoring offset")
     if type(limit) is not int or not 1 <= limit <= MAX_ITEMS:
         raise ValueError("invalid monitoring limit")
+    if expected_generation is not None and (
+        not isinstance(expected_generation, str) or not _GENERATION.fullmatch(expected_generation)
+    ):
+        raise ValueError("invalid monitoring generation")
+    if offset > 0 and expected_generation is None:
+        return {**unknown(category, "generation_required"), "items": [], "next_offset": None}
     raw = await db[HEADERS].find_one(
         {"owner_id": owner, "schema": SCHEMA, "category": category},
         {"_id": 0, "category": 1, "schema": 1, "generation": 1,
-         "coverage": 1, "count": 1, "scanned_at": 1, "message": 1},
+         "coverage": 1, "count": 1, "scanned_at": 1, "message": 1,
+         "row_integrity_schema": 1, "items_digest": 1, "row_digests": 1},
     )
     header = public_header(raw, category)
     if header["coverage"] not in {"complete", "partial"}:
         return {**header, "items": [], "next_offset": None}
+    if expected_generation is not None and header["generation"] != expected_generation:
+        return {**unknown(category, "generation_changed"), "items": [], "next_offset": None}
+    digests = raw.get("row_digests")
+    if (type(digests) is not list or len(digests) != raw["count"]
+            or any(type(value) is not str or not _GENERATION.fullmatch(value) for value in digests)):
+        return {**unknown(category, "invalid_projection"), "items": [], "next_offset": None}
     query = {"owner_id": owner, "schema": SCHEMA, "category": category,
              "generation": header["generation"]}
     # An indexed immutable generation and stable row order prevent cross-scan
     # pagination. Any stale/invalid row makes the page unknown, not 'complete'.
-    rows = await db[ITEMS].find(query, {"_id": 0, "owner_id": 0}
+    fields = {key: 1 for key in (*FIELDS, "_id", "owner_id", "schema",
+                                "category", "generation", "sort_key")}
+    rows = await db[ITEMS].find(query, fields
     ).sort([("sort_key", -1), ("source_id", 1)]).skip(offset).limit(limit + 1).to_list(limit + 1)
     # Both complete and partial headers store the actual number of immutable
     # *observed* rows. Never display a certified empty page when even one
@@ -132,6 +157,21 @@ async def section(db, owner, category, offset=0, limit=MAX_ITEMS):
     if len(rows) != expected_visible + expected_lookahead:
         return {**unknown(category, "invalid_projection"), "items": [],
                 "next_offset": None}
+    for index, row in enumerate(rows):
+        position = total - offset - index - 1
+        try:
+            valid = (
+                isinstance(row, dict) and row.get("owner_id") == owner
+                and row.get("schema") == SCHEMA and row.get("category") == category
+                and row.get("generation") == header["generation"]
+                and type(row.get("sort_key")) is int and row["sort_key"] == position
+                and row.get("_id") == fingerprint(["monitor-row", header["generation"], position])
+                and row_digest(owner, category, header["generation"], position, row) == digests[position]
+            )
+        except (TypeError, ValueError, KeyError, IndexError):
+            valid = False
+        if not valid:
+            return {**unknown(category, "invalid_projection"), "items": [], "next_offset": None}
     page = [public_item(row) for row in rows[:expected_visible]]
     if any(item is None for item in page):
         return {**unknown(category, "invalid_projection"), "items": [],

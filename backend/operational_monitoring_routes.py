@@ -38,13 +38,15 @@ def attach_monitoring_routes(router, db, current_user, scope):
     async def monitoring_category(request: Request, response: Response, category: str,
                                   offset: int = Query(0, ge=0, le=10000),
                                   limit: int = Query(25, ge=1, le=25),
+                                  generation: str | None = Query(None, pattern=r"^[0-9a-f]{64}$"),
                                   user=Depends(current_user)):
         response.headers["Cache-Control"] = "no-store"
         if category not in CATEGORIES:
             fail("operational_monitor_category_invalid", "قسم المراقبة غير معروف", 404)
         return await run_visible_report_read(
             request, lambda: checked_read(
-                user, lambda owner: section(db, owner, category, offset, limit)))
+                user, lambda owner: section(
+                    db, owner, category, offset, limit, expected_generation=generation)))
 
     @router.get("/workspace/monitoring/orders/native-salla-gaps")
     async def monitoring_original_salla_gaps(

@@ -66,6 +66,7 @@ const coverageLabel = {
   complete: 'مُطابَق بالمصدر', partial: 'فحص جزئي',
   unavailable: 'المصدر غير متاح', not_connected: 'لم يُربط المصدر',
   invalid_projection: 'نتيجة فحص غير صالحة',
+  generation_changed: 'تغيرت نتيجة الفحص', generation_required: 'أعد فتح نتائج الفحص',
 };
 const initial = { loading: true, data: null, error: null };
 const dateLabel = value => {
@@ -109,6 +110,7 @@ function SectionCard({ entry, meta, onOpen, active = false }) {
 function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
   const meta = data;
   const rows = Array.isArray(meta?.items) ? meta.items : [];
+  const canPage = typeof meta?.generation === 'string' && /^[0-9a-f]{64}$/.test(meta.generation);
   return <section className="panel sheet monitor-results" data-testid="monitor-results">
     <div className="section-head">
       <h2>العمليات المعلقة — {selected[1]}</h2>
@@ -122,7 +124,9 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
           <span>آخر فحص: {dateLabel(meta?.scanned_at)}</span>
         </div>
         {meta?.coverage !== 'complete' && <p className="note" role="status">
-          {meta?.coverage === 'partial'
+          {['generation_changed', 'generation_required'].includes(meta?.coverage)
+            ? 'تغير الفحص المحفوظ أو انتهى ارتباط الصفحة به. أعد قراءة النتائج المحفوظة للبدء من الصفحة الأولى.'
+            : meta?.coverage === 'partial'
             ? 'الفحص جزئي. العناصر الظاهرة موثقة، لكن العدد الإجمالي غير معروف.'
             : 'لم تجهز بيانات هذا المصدر للمراقبة بعد. عدم ظهور سجلات لا يعني أن القيود مكتملة.'}
         </p>}
@@ -167,9 +171,9 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
           ؛ عرض المراقبة لا يُنشئ قيدًا.
         </p>}
         {rows.length > 0 && <div className="monitor-pagination">
-          <button type="button" disabled={offset === 0} onClick={() => onPage(Math.max(0, offset - 25))}>السابق</button>
+          <button type="button" disabled={offset === 0 || !canPage} onClick={() => onPage(Math.max(0, offset - 25))}>السابق</button>
           <span>من {offset + 1} إلى {offset + rows.length}</span>
-          <button type="button" disabled={meta?.next_offset == null}
+          <button type="button" disabled={meta?.next_offset == null || !canPage}
             onClick={() => onPage(meta.next_offset)}>التالي</button>
         </div>}
       </>}
@@ -245,8 +249,15 @@ export default function ApprovedMonitoringCenter() {
     && params.get('detail') === 'source');
   const [overview, setOverview] = useState(initial);
   const [result, setResult] = useState(initial);
-  const [offset, setOffset] = useState(0);
+  const [page, setPage] = useState({ category: null, offset: 0, generation: null });
   const [reload, setReload] = useState(0);
+  const category = selected?.[0];
+  const offset = page.category === category ? page.offset : 0;
+  const generation = page.category === category ? page.generation : null;
+  const requestKey = selected && !isSourcePanel
+    ? JSON.stringify([category, offset, generation, reload]) : null;
+  // Never paint the previous category/page while the next effect starts.
+  const visibleResult = result.requestKey === requestKey ? result : initial;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -267,14 +278,17 @@ export default function ApprovedMonitoringCenter() {
       return;
     }
     const controller = new AbortController();
-    setResult(initial);
-    api.section(selected[0], offset, controller.signal).then(data => {
-      if (!controller.signal.aborted) setResult({ loading: false, data, error: null });
+    setResult({ ...initial, requestKey });
+    const request = generation
+      ? api.section(category, offset, controller.signal, generation)
+      : api.section(category, offset, controller.signal);
+    request.then(data => {
+      if (!controller.signal.aborted) setResult({ loading: false, data, error: null, requestKey });
     }).catch(error => {
-      if (!controller.signal.aborted) setResult({ loading: false, data: null, error });
+      if (!controller.signal.aborted) setResult({ loading: false, data: null, error, requestKey });
     });
     return () => controller.abort();
-  }, [selected, isSourcePanel, offset, reload]);
+  }, [selected, category, isSourcePanel, offset, generation, requestKey]);
 
   const byId = useMemo(() => Object.fromEntries((overview.data?.categories || [])
     .map(item => [item.category, item])), [overview.data]);
@@ -285,7 +299,6 @@ export default function ApprovedMonitoringCenter() {
     else next.delete('section');
     next.delete('detail');
     next.set('view', 'monitor');
-    setOffset(0);
     setParams(next);
   };
   const setDetail = detail => {
@@ -293,7 +306,6 @@ export default function ApprovedMonitoringCenter() {
     const next = new URLSearchParams(params);
     if (detail === 'source') next.set('detail', 'source');
     else next.delete('detail');
-    setOffset(0);
     setParams(next);
   };
 
@@ -365,9 +377,14 @@ export default function ApprovedMonitoringCenter() {
               {selected[0] === 'orders' ? 'طلبات سلة التي لم تصل' : 'معاينة سندات القبض'}
             </button>
           </div>}
-          {!isSourcePanel && <Results selected={selected} data={result.data}
-            error={result.error} loading={result.loading}
-            onRetry={() => setReload(n => n + 1)} offset={offset} onPage={setOffset}/>}
+          {!isSourcePanel && <Results selected={selected} data={visibleResult.data}
+            error={visibleResult.error} loading={visibleResult.loading}
+            onRetry={() => {
+              setPage({ category, offset: 0, generation: null });
+              setReload(n => n + 1);
+            }} offset={offset} onPage={nextOffset => setPage({
+              category, offset: nextOffset, generation: visibleResult.data?.generation,
+            })}/>}
           {isSourcePanel && selected[0] === 'orders' && <OriginalSallaSourceGaps/>}
           {isSourcePanel && selected[0] === 'settlements' && <SettlementReceiptPreview/>}
         </>}

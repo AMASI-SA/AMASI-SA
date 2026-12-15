@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import ApprovedMonitoringCenter, { MONITOR_SECTIONS } from './ApprovedMonitoringCenter';
 import { operationalMonitoringApi as api } from './operationalMonitoringApi';
+import http from '../../lib/api';
+
+jest.mock('../../lib/api', () => ({ __esModule: true, default: { get: jest.fn() } }));
 
 jest.mock('react-router-dom', () => {
   global.TextEncoder = require('util').TextEncoder;
@@ -43,6 +46,94 @@ const open = () => act(async () => {
     <ApprovedMonitoringCenter />
   </MemoryRouter>);
   await flush();
+});
+
+const savedPage = (reference, extra = {}) => ({
+  category: 'pos_receipts', coverage: 'complete', count: 26,
+  generation: 'a'.repeat(64), scanned_at: '2026-12-15T12:00:00Z',
+  items: [{ source_id: reference, reference, amount: '10.00', status: 'needs_review' }],
+  next_offset: 25, ...extra,
+});
+const clickText = async text => act(async () => {
+  [...host.querySelectorAll('button')].find(button => button.textContent === text).click();
+  await flush();
+});
+
+test('next and previous pages retain the saved generation, while retry starts fresh', async () => {
+  api.section.mockResolvedValueOnce(savedPage('FIRST-PAGE'))
+    .mockResolvedValueOnce(savedPage('SECOND-PAGE', { next_offset: null }))
+    .mockResolvedValueOnce(savedPage('FIRST-PAGE'))
+    .mockResolvedValueOnce(savedPage('NEW-SCAN', { generation: 'b'.repeat(64) }));
+  await open();
+  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await clickText('التالي');
+  expect(api.section).toHaveBeenLastCalledWith('pos_receipts', 25, expect.anything(), 'a'.repeat(64));
+  expect(host.textContent).toContain('SECOND-PAGE');
+  expect(host.textContent).not.toContain('FIRST-PAGE');
+  await clickText('السابق');
+  expect(api.section).toHaveBeenLastCalledWith('pos_receipts', 0, expect.anything(), 'a'.repeat(64));
+  await clickText('إعادة قراءة النتائج المحفوظة');
+  expect(api.section).toHaveBeenLastCalledWith('pos_receipts', 0, expect.anything());
+  expect(host.textContent).toContain('NEW-SCAN');
+});
+
+test('changed generation clears old rows and retry opens the latest first page', async () => {
+  api.section.mockResolvedValueOnce(savedPage('OLD-SCAN'))
+    .mockResolvedValueOnce({ category: 'pos_receipts', coverage: 'generation_changed',
+      count: null, generation: null, items: [], next_offset: null })
+    .mockResolvedValueOnce(savedPage('LATEST-SCAN', { generation: 'c'.repeat(64) }));
+  await open();
+  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await clickText('التالي');
+  expect(host.textContent).not.toContain('OLD-SCAN');
+  expect(host.textContent).not.toContain('لم تُكتشف قيود معلقة ضمن نطاق الفحص');
+  expect(host.textContent).toContain('للبدء من الصفحة الأولى');
+  await clickText('إعادة قراءة النتائج المحفوظة');
+  expect(api.section).toHaveBeenLastCalledWith('pos_receipts', 0, expect.anything());
+  expect(host.textContent).toContain('LATEST-SCAN');
+});
+
+test('switching category clears a pinned page and ignores a late response', async () => {
+  let resolveOld;
+  api.section.mockResolvedValueOnce(savedPage('OWNED-FIRST'))
+    .mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }))
+    .mockResolvedValueOnce(savedPage('SUPPLIER-ONLY', { category: 'suppliers' }));
+  await open();
+  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await clickText('التالي');
+  expect(host.textContent).not.toContain('OWNED-FIRST');
+  const oldSignal = api.section.mock.calls[1][2];
+  await act(async () => { host.querySelector('[data-testid="monitor-category-suppliers"]').click(); await flush(); });
+  expect(oldSignal.aborted).toBe(true);
+  expect(api.section).toHaveBeenCalledTimes(3);
+  expect(api.section).toHaveBeenLastCalledWith('suppliers', 0, expect.anything());
+  await act(async () => { resolveOld(savedPage('STALE-RESPONSE')); await flush(); });
+  expect(host.textContent).toContain('SUPPLIER-ONLY');
+  expect(host.textContent).not.toContain('STALE-RESPONSE');
+});
+
+test.each([null, 'invalid-generation'])('unbound saved result cannot paginate (%s)', async generation => {
+  api.section.mockResolvedValueOnce(savedPage('UNBOUND', { generation }));
+  await open();
+  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  const next = [...host.querySelectorAll('button')].find(button => button.textContent === 'التالي');
+  expect(next.disabled).toBe(true);
+  expect(api.section).toHaveBeenCalledTimes(1);
+});
+
+test('HTTP continuation sends the generation and first-page refresh omits it', async () => {
+  const actual = jest.requireActual('./operationalMonitoringApi').operationalMonitoringApi;
+  const controller = new AbortController();
+  http.get.mockResolvedValue({ data: { coverage: 'generation_changed' } });
+  await expect(actual.section('orders', 25, controller.signal, 'a'.repeat(64)))
+    .resolves.toEqual({ coverage: 'generation_changed' });
+  expect(http.get).toHaveBeenLastCalledWith('/operational-balances/workspace/monitoring/orders', {
+    params: { offset: 25, limit: 25, generation: 'a'.repeat(64) }, signal: controller.signal, timeout: 15000,
+  });
+  await actual.section('orders', 0, controller.signal);
+  expect(http.get).toHaveBeenLastCalledWith('/operational-balances/workspace/monitoring/orders', {
+    params: { offset: 0, limit: 25 }, signal: controller.signal, timeout: 15000,
+  });
 });
 
 test('the monitor shows distinct business categories but no fabricated zero', async () => {

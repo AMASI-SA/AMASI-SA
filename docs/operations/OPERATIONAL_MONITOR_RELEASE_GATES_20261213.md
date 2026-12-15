@@ -112,3 +112,38 @@ same authorized control result and preserves saved source data. Existing
 disposable Mongo success cases require the additional final permission check;
 their intermediate-revocation denials retain their earlier stopping point.
 These checks do not perform original-owner acceptance or authorize activation.
+
+## Saved page content and generation continuity
+
+Saved category pages verify every displayed row and the one-row pagination
+lookahead against a private content manifest published in the category header.
+Each digest includes the owner, category, generation, exact row position and all
+17 allowlisted finding fields. A changed amount, reason, source reference or
+position makes the entire page `invalid_projection`; it never becomes a valid
+empty result. The existing whole-generation `items_digest` remains available
+to consumers that independently read the full saved generation.
+
+The internal `operational-monitor-row-content-v2` marker participates in new
+generation identities. Legacy headers without this marker or their required
+content seal are unknown, including an old claimed zero. No automatic backfill,
+source scan or production migration runs. A fresh snapshot needs its existing
+independently authorized producer; these changes do not enable that producer.
+
+The overview remains header-only and does not certify individual row contents.
+A category GET reads one private header (at most 2,000 digests) and at most 25
+rows plus one lookahead using the existing owner/generation/order index; it
+does not read the entire saved generation or any original financial source.
+The digest array and whole-generation digest never enter public page responses.
+
+Continuation offsets require the generation returned by the first page. If
+the current header changes, `generation_changed` returns no rows or certified
+count before reading items. The UI pins both next and previous requests, clears
+prior request results during navigation, ignores aborted responses, and offers
+a refresh from the latest first page when the generation changes. A refresh
+does not restart a live scan. Missing generation returns `generation_required`.
+
+Synthetic tests cover every finding field, row locators/order, malformed and
+legacy headers, empty content seals, maximum-size bounded pagination and late
+UI responses. Disposable Mongo acceptance also changes saved-only amount/reason
+fields and replaces a header between pages. None of this constitutes original
+owner-data acceptance, financial posting, activation or release approval.

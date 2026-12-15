@@ -144,7 +144,7 @@ async def test_real_mongo_safe_replacement_keeps_immutable_prior_generation(db):
     assert len(saved["items"]) == 1
     assert saved["next_offset"] == 1
     saved2 = await section(db, "test-owner-one", "refund_sources",
-                           offset=1, limit=1)
+                           offset=1, limit=1, expected_generation=saved["generation"])
     assert len(saved2["items"]) == 1
     assert saved2["next_offset"] is None
     old_items = await db[ITEMS].count_documents({
@@ -152,6 +152,41 @@ async def test_real_mongo_safe_replacement_keeps_immutable_prior_generation(db):
     assert old_items == 1
     assert await db[ITEMS].count_documents({
         "owner_id": "test-owner-one", "generation": later["generation"]}) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("field,value", [("amount", "999.00"), ("reason_code", "changed-reason")])
+async def test_real_mongo_changed_saved_content_is_never_a_valid_partial_page(db, field, value):
+    saved = await publish_verified_projection(db, PROOF, [ROW])
+    await db[ITEMS].update_one({"owner_id": PROOF["owner_id"], "generation": saved["generation"]},
+                               {"$set": {field: value}})
+    page = await section(db, PROOF["owner_id"], PROOF["category"])
+    assert page["coverage"] == "invalid_projection" and page["items"] == []
+    assert page["count"] is None and page["next_offset"] is None
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_header_replacement_rejects_a_pinned_continuation(db):
+    rows = [ROW, {**ROW, "source_id": "salla:124", "case_id": "refund-124", "reference": "124"}]
+    old = await publish_verified_projection(db, PROOF, rows)
+    first = await section(db, PROOF["owner_id"], PROOF["category"], limit=1)
+    await publish_verified_projection(db, {**PROOF, "source_digest": "c" * 64}, rows,
+                                      expected_generation=old["generation"])
+    page = await section(db, PROOF["owner_id"], PROOF["category"], offset=1, limit=1,
+                         expected_generation=first["generation"])
+    assert page["coverage"] == "generation_changed" and page["items"] == []
+    assert page["count"] is None and page["next_offset"] is None
+
+
+@pytest.mark.asyncio
+async def test_real_mongo_legacy_zero_cannot_certify_complete(db):
+    proof = {**PROOF, "source_complete": True, "effects_complete": True}
+    await publish_verified_projection(db, proof, [])
+    await db[HEADERS].update_one({"owner_id": PROOF["owner_id"]},
+                                {"$unset": {"row_integrity_schema": "", "row_digests": ""}})
+    page = await section(db, PROOF["owner_id"], PROOF["category"])
+    assert page["coverage"] == "invalid_projection" and page["count"] is None
+    assert page["items"] == []
 
 
 @pytest.mark.asyncio
