@@ -107,15 +107,22 @@ def _result(owner, rid, status, reason, *, matched=False, method=None):
     }
 
 
-def _proof(owner, review, receipt, event, journal, bank=None):
+def _proof(owner, review, receipt, event, journal, bank=None, *, _test_trace=None):
     """Pure check after the canonical V2 reader has VERIFIED the journal seal."""
     from accounting_shipping_native_contract import digest
+
+    def reject(code):
+        # Test-only categorical mismatch names: no private source values.
+        if type(_test_trace) is dict:
+            _test_trace["failed_stage"] = code
+        return False
+
     try:
         if not all(type(x) is dict for x in (review, receipt, event, journal)):
-            return False
+            return reject("invalid_shapes")
         group, legs = journal.get("group"), journal.get("entries")
         if type(group) is not dict or type(legs) is not list or len(legs) != 2:
-            return False
+            return reject("journal_shape")
         rid, assignment, driver = (review.get(k) for k in ("id", "assignment_id", "driver_id"))
         event_id, gid = review.get("financial_event_id"), review.get("financial_txn_group_id")
         method = review.get("payment_method")
@@ -131,7 +138,7 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                 or method not in ("bank_transfer", "card_terminal")
                 or event_id != digest([owner, "driver-review", rid, revision])
                 or not _id(review.get("receipt_reference"))):
-            return False
+            return reject("review_identity")
         if (receipt.get("user_id") != owner
                 or receipt.get("assignment_id") != assignment
                 or receipt.get("driver_id") != driver
@@ -141,7 +148,7 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                 or receipt.get("financial_txn_group_id") != gid
                 or type(receipt.get("sha256")) is not str
                 or not HEX64.fullmatch(receipt["sha256"])):
-            return False
+            return reject("receipt_link")
         if (event.get("_id") != event_id or event.get("user_id") != owner
                 or event.get("kind") != "driver_payment_review"
                 or event.get("decision") != "approved"
@@ -159,11 +166,11 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                 or event.get("review_idempotency_key") != event_id
                 or event.get("settlement_origin") != "driver_payment_review"
                 or event.get("seal") != digest({k: v for k, v in event.items() if k not in ("_id", "seal")})):
-            return False
+            return reject("signed_event")
         destination = event.get("destination")
         metadata = group.get("metadata")
         if type(destination) is not dict or type(metadata) is not dict:
-            return False
+            return reject("destination_shape")
         dest_type = "bank" if method == "bank_transfer" else "pos_receivable"
         if (destination.get("destination_kind") != dest_type
                 or destination.get("status") != "verified"
@@ -176,7 +183,7 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                 or (method == "bank_transfer" and destination.get("entity_type") != "bank")
                 or (method == "card_terminal" and destination.get("entity_type")
                     in ("bank", "cash", "store_driver", "courier", "revenue", "expense", "tax"))):
-            return False
+            return reject("destination_account")
         if (group.get("user_id") != owner or group.get("txn_group_id") != gid
                 or group.get("idempotency_key") != event_id
                 or group.get("txn_type") != "driver_payment_review_settlement"
@@ -196,7 +203,7 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                 or _money(metadata.get("amount")) != value
                 or _utc(group.get("effective_at")) != _utc(event.get("approval_at"))
                 or _utc(event.get("approval_at")) is None):
-            return False
+            return reject("journal_header")
         required = {
             "destination": (destination["entity_type"], destination["entity_id"],
                             destination.get("sub_account"), "debit"),
@@ -205,10 +212,10 @@ def _proof(owner, review, receipt, event, journal, bank=None):
         seen = set()
         for leg in legs:
             if type(leg) is not dict or leg.get("leg_key") not in required:
-                return False
+                return reject("leg_key")
             k = leg["leg_key"]
             if k in seen:
-                return False
+                return reject("leg_duplicate")
             seen.add(k)
             typ, ent, sub, side = required[k]
             if (leg.get("user_id") != owner or leg.get("txn_group_id") != gid
@@ -223,9 +230,9 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                     or not isinstance(leg.get("amount_minor"), int)
                     or type(leg.get("amount_minor")) is bool
                     or leg["amount_minor"] != value):
-                return False
+                return reject("leg_exact_amount_identity")
         if seen != set(required):
-            return False
+            return reject("leg_set")
         if method == "bank_transfer":
             if (type(bank) is not dict
                     or bank.get("user_id") != owner
@@ -238,12 +245,12 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                     or bank.get("currency") != "SAR"
                     or bank.get("bank_account_id") != destination["financial_account_id"]
                     or _money(bank.get("amount")) != value):
-                return False
+                return reject("bank_posting_link")
         elif bank is not None:
-            return False
+            return reject("unexpected_bank")
         return True
-    except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError):
-        return False
+    except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError) as exc:
+        return reject("source_exception_" + type(exc).__name__)
 
 
 async def read_one_native_approved_courier_receipt_v2(
