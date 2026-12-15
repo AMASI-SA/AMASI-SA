@@ -131,6 +131,35 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
                 "native_source_proof": _proof(OWNER, review, receipt_row, ev, journal, bank_row, _test_trace=trace),
             })
             diag["failed_proof_stage"] = trace.get("failed_stage")
+            # Compare the *exact bounded projections* that the observer sees.
+            # Only Boolean values and categorical error class leave this test.
+            from operational_monitor_one_native_driver_receipt_v2 import (
+                REVIEW_FIELDS, RECEIPT_FIELDS, BANK_FIELDS,
+            )
+            projected_review = await db.store_delivery_payment_reviews.find_one(
+                {"user_id": OWNER, "id": review["id"]}, REVIEW_FIELDS,
+            )
+            projected_receipt = await db.store_delivery_receipts.find_one(
+                {"user_id": OWNER, "assignment_id": review["assignment_id"]}, RECEIPT_FIELDS,
+            )
+            projected_bank = None
+            if bank_row is not None:
+                projected_bank = await db.mz2_daily_movements.find_one(
+                    {"user_id": OWNER, "id": bank_row["id"]}, BANK_FIELDS,
+                )
+            trace_projected = {}
+            diag["projected_source_proof"] = _proof(
+                OWNER, projected_review, projected_receipt, ev, journal,
+                projected_bank, _test_trace=trace_projected,
+            )
+            diag["projected_failure_stage"] = trace_projected.get("failed_stage")
+            from accounting_ledger_v2 import has_bounded_journal_reversal_v2
+            try:
+                diag["reversal_not_detected"] = not await has_bounded_journal_reversal_v2(
+                    db, user_id=OWNER, txn_group_id=posted["txn_group_id"],
+                )
+            except Exception as error:
+                diag["reversal_reader_exception_type"] = type(error).__name__
             # All diagnostics below are synthetic fixture-only boolean tests.
             # Never print names/IDs/amounts/account numbers or source documents.
             from operational_monitor_one_native_driver_receipt_v2 import _money, _id
@@ -235,7 +264,7 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
             diag["bank_row_exists"] = bank_row is not None
             diag["bank_action_correct"] = (bank_row or {}).get("accounting_action") == "driver_payment_review"
             diag["bank_group_matches"] = (bank_row or {}).get("accounting_txn_group_id") == posted["txn_group_id"]
-        assert out["status"] == "verified_partial", {"false_checks": sorted(k for k,v in diag.items() if v is False), "reader_error_type": diag.get("canonical_reader_exception_type"), "reason": out.get("reason_code"), "proof_stage": diag.get("failed_proof_stage")}
+        assert out["status"] == "verified_partial", {"false_checks": sorted(k for k,v in diag.items() if v is False), "reader_error_type": diag.get("canonical_reader_exception_type"), "reason": out.get("reason_code"), "proof_stage": diag.get("failed_proof_stage"), "projected_stage": diag.get("projected_failure_stage"), "reversal_reader_error": diag.get("reversal_reader_exception_type")}
     assert out["one_native_v2_journal_verified"] is True
     assert out["one_original_review_and_receipt_linked"] is True
     assert out["effect_kind"] == kind
