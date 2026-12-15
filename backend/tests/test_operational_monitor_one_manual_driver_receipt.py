@@ -40,6 +40,7 @@ def sample(mode="queued", method="bank_transfer"):
         **{key: original[key] for key in (
             "id", "user_id", "assignment_id", "driver_id", "order_id",
             "order_number", "payment_method", "amount", "currency", "revision",
+            "receipt_reference", "bank_account_id",
         )},
         "status": "approved", "operational_review_revision": 1,
         "operational_approval_status": "approved",
@@ -86,7 +87,11 @@ def sample(mode="queued", method="bank_transfer"):
         "result": result,
     }
     if mode == "posted":
-        record["posting_result"] = {"status": "posted", "event_id": EVENT_ID}
+        record["posting_result"] = {
+            "status": "posted", "event_id": EVENT_ID,
+            "movement_id": fact["movement_id"],
+            "obligation_id": fact["obligation_id"],
+        }
     if mode == "pending_accounting":
         record["posting_result"] = {"status": "pending_accounting", "event_id": EVENT_ID}
     record["seal"] = decision_seal(record)
@@ -261,6 +266,8 @@ def test_posted_proves_only_one_saved_operational_bank_or_pos_effect(
     ("review", "accounting_posting_status", "posted"),
     ("review", "manual_approval_policy", "other"),
     ("review", "amount", "207.00"),
+    ("review", "receipt_reference", "ANOTHER_RECEIPT"),
+    ("review", "bank_account_id", "ANOTHER_ACCOUNT"),
     ("review", "manual_approval_event_id", "wrong"),
     ("event", "decision", "rejected"),
     ("event", "seal", "wrong"),
@@ -367,3 +374,68 @@ def test_no_private_ids_amounts_notes_returned(monkeypatch):
     for secret in (REVIEW, ASSIGN, ORDER, DRIVER, EVENT_ID, "200.00",
                    "PRIVATE_NOTE", "PRIVATE_TOKEN", "PRIVATE_URL", "PRIVATE_BANK"):
         assert secret not in repr(out)
+
+
+@pytest.mark.parametrize("mode", ["queued", "pending_accounting", "posted"])
+@pytest.mark.parametrize("field,value", [
+    ("receipt_reference", "different-original-token"),
+    ("bank_account_id", "another-bank-identity"),
+])
+def test_original_signed_receipt_and_account_reference_cannot_drift(
+    monkeypatch, mode, field, value,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    mock_originals(monkeypatch)
+    db = DB(mode)
+    db.review[field] = value
+    out = asyncio.run(inspect(db))
+    assert out["status"] == "needs_review"
+    assert out["one_original_acknowledgement_verified"] is False
+    assert out["one_saved_operational_effect_verified"] is False
+    assert out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
+@pytest.mark.parametrize("field,value", [
+    ("event_id", "another-payment-event"),
+    ("movement_id", "unrelated-movement"),
+    ("obligation_id", "unrelated-obligation"),
+    ("status", "pending_accounting"),
+])
+def test_posted_accounting_result_must_name_exact_saved_effect(
+    monkeypatch, method, field, value,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    mock_originals(monkeypatch)
+    db = DB("posted", method)
+    db.event["posting_result"][field] = value
+    out = asyncio.run(inspect(db))
+    assert out["status"] == "needs_review"
+    assert out["one_saved_operational_effect_verified"] is False
+
+
+@pytest.mark.parametrize("field,value", [
+    ("event_id", "unrelated-payment"),
+    ("movement_id", "not-null"),
+    ("obligation_id", "not-null"),
+    ("status", "posted"),
+])
+def test_pending_accounting_must_link_only_its_original_pending_event(
+    monkeypatch, field, value,
+):
+    monkeypatch.setenv(probe.FLAG, "1")
+    mock_originals(monkeypatch)
+    db = DB("pending_accounting")
+    db.event["posting_result"][field] = value
+    out = asyncio.run(inspect(db))
+    assert out["status"] == "needs_review"
+    assert out["one_original_acknowledgement_verified"] is False
+    assert out["one_saved_operational_effect_verified"] is False
+
+
+def test_manual_saved_review_projection_never_reads_sensitive_note_or_url():
+    for name in ("receipt_reference", "bank_account_id"):
+        assert probe.REVIEW_FIELDS[name] == 1
+    for name in ("receipt_url", "review_note", "accounting_posting_note",
+                 "customer_phone", "bank_name_snapshot"):
+        assert name not in probe.REVIEW_FIELDS
