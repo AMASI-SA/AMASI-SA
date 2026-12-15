@@ -42,3 +42,14 @@ The existing default-OFF saved-source worker reads the original `store_delivery_
 - Inconsistent original status/linkage → `needs_review`; historical non-manual approvals retain the prior `approved_receipt_effect_not_checked` caution.
 
 The POS receipt category shares the **same original review ID** and simply carries over `awaiting_execution`/review statuses. That second card is a second view, NOT a second receivable, journal or bank movement. The saved-source projection excludes receipt bytes/URLs, customer contact, free-form notes and bank details; no new workflow, source read, posting validation or financial balance refresh is introduced.
+
+
+## Original receipt/bank provenance hardening — 15 Dec 2026
+
+A manually acknowledged review's original signed `review_snapshot` also saves the **receipt reference** and the **selected bank account ID**, which are security- and accounting-significant even though the monitor never displays them. The one-record stage observer now reads both as owner-bound private scalar metadata and requires exact equality with the immutable decision snapshot, rather than accepting a changed source token or different receiving account because the order/amount matched.
+
+The existing original `process_one` stores a `posting_result` with the **same event ID** and, only when `posted`, one matching original `movement_id` (bank) or `obligation_id` (network). The observer now matches these three identities to the signed event's selected saved operational effect; for `pending_accounting`, the original result must identify that pending event and must not claim any bank/POS effect. Any discrepancy becomes `needs_review`, never automatic retry or `not_posted`.
+
+Focused tests additionally reject tampered source references and wrong event/movement/obligation IDs. Disposable real-Mongo negative tests alter only test data **after** the authentic original reviewer/worker created the source, then verify the observer reported review-required with unchanged before/after hashes for all collections. None of the private references, financial amounts, receipts or bank labels is returned in monitor responses.
+
+**These safeguards do not replace independent original-owner stage/statement acceptance. Monitor and all native finance writers remain default-OFF/unchanged.**
