@@ -194,7 +194,9 @@ jobs:
           reviewed_crosscutting_sha = {
               "backend/operational_balance_routes.py": "26b4a9f2574b9756f3d785c638b800745db050f4",
               "backend/operational_web_page_policy.py": "a31ddd267a94db4d09e00e9365219bfc955695f5",
-              "backend/tests/test_operational_balance_monitor_routes.py": "bb6b7d1bf3d4ce349549d92e499b4313133444f2",
+              # #2453: sealed synthetic fixtures + generation query coverage;
+              # all six prior permission/privacy test bodies are unchanged.
+              "backend/tests/test_operational_balance_monitor_routes.py": "61e499fee6b350f73e0ae26a60d9213fe380fa97",
               "docs/operations/OPERATIONAL_DRIVER_RECEIPT_MONITOR_20261213.md": "f750f103af5f9611f4d5ca156834be4ef31f0b85",
               "docs/operations/OPERATIONAL_REFUNDS_MONITOR_20261213.md": "7d7a96de41c4a14e1ff101e4b0a5dd609107c2de",
               "frontend/src/pages/operational/ApprovedFinance.jsx": "7750f613d074cdb09504ad9d2fc0736a8d70636f",
