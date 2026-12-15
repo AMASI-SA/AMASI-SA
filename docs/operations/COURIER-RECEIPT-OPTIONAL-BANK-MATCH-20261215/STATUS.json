@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-optional-bank-match-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "frozen_v5_source_intent_hosted_B_verification_and_cloud_rehearsal_pending",
+  "status": "frozen_v5_isolated_cloud_adapter_passed_exact_B_ci_pending",
   "user_requirement": "Latest controlling user decision: granting the employee receipt approval permission is sufficient; suspend other business checks that can refuse bank or POS receipt approval. Cancellation workflow changes are explicitly excluded. User independently reports a live bank transfer approval now accepted; the current follow-up code is NOT deployed.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -53,7 +53,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Run original inactive guard then isolated cloud clone/B configured yarn build adapter without changing shared source. Await exactB hosted checks, inspect all failures and source-preserving tree relation. Only then ready/normal merge with J/B parents, source/tree equality, preserved shared update, original prepare/prepublish, one final click, newer visible success, original verify3/inactive. Update only this NEVER DEPLOY evidence branch after freeze.",
+  "next_safe_action": "Await all exactB hosted checks including full operational backend and Node20/24 clean-clone adapter. Keep A/B frozen; inspect failures. Then normal merge of J andB/tree equalB, pinned preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Update only this NEVER DEPLOY evidence branch.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -103,5 +103,28 @@
   "runtime_release_id": "rg5-b4b103ce730bc615a2d1b9d8107915ce8434ee06f850ddbc8dd0262b5b0adbea",
   "intent_sha256": "1d2defce8dde1ec73bdcae89f833b1f4ddb902515c88f872ccc869d9d11e78d3",
   "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
-  "rehearsal_helper": "REHEARSE_RELEASE.py in this NEVER DEPLOY evidence branch; pins A/B/J and exact reviewed intent bytes, calls original inactive guard and configured yarn build in a clean isolated clone. No lease/publish/business write."
+  "rehearsal_helper": "REHEARSE_RELEASE.py in this NEVER DEPLOY evidence branch; pins A/B/J and exact reviewed intent bytes, calls original inactive guard and configured yarn build in a clean isolated clone. No lease/publish/business write.",
+  "isolated_rehearsal": {
+    "phase": "configured_adapter_passed",
+    "exit_code": 0,
+    "source_a": "7b820b8b56db2114679a44b4c7634ee7c84dba9e",
+    "intent_b": "a57bb2c55680815aad53984ac510f806dffe6b94",
+    "base_j": "363414c509dcb4d299969df03c745c8eda8f6dce",
+    "release_id": "rg5-b4b103ce730bc615a2d1b9d8107915ce8434ee06f850ddbc8dd0262b5b0adbea",
+    "frontend_tree": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+    "adapter_log_sha256": "c5742f301fc5efb29235b1aaf2dea9e8f2b83ba631edf506dce05cc887290f05",
+    "guard_before": {
+      "active": false
+    },
+    "command": [
+      "yarn",
+      "build"
+    ],
+    "cwd": "isolated clean-clone frontend directory",
+    "observed_through": "Cloud browser own code-server terminal; pinned helper original validation and configured adapter; full logs retained privately",
+    "shared_source_changed": false,
+    "financial_writes": false,
+    "lease_created": false,
+    "published": false
+  }
 }
