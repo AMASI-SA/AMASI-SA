@@ -79,7 +79,64 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
     before = await fingerprints(db)
     monkeypatch.setenv(FLAG, "1")
     out = await inspect(db, review)
-    assert out["status"] == "verified_partial"
+    if out["status"] != "verified_partial":
+        # Synthetic-only BOOLEAN diagnostics: never emit raw originals,
+        # banking refs, amount, notes, receipt bytes, or account identity.
+        from accounting_shipping_native_contract import digest
+        from accounting_ledger_v2 import read_bounded_verified_journal_v2
+        from operational_monitor_one_native_driver_receipt_v2 import _proof, _utc
+        ev = await db.mz2_shipping_native_events_v2.find_one({
+            "user_id": OWNER, "_id": review.get("financial_event_id"),
+        })
+        receipt_row = await db.store_delivery_receipts.find_one({
+            "user_id": OWNER, "assignment_id": review["assignment_id"],
+        })
+        dest = (ev or {}).get("destination") or {}
+        bank_row = None
+        if method == "bank_transfer":
+            bank_row = await db.mz2_daily_movements.find_one({
+                "user_id": OWNER, "id": dest.get("bank_movement_id"),
+            })
+        diag = {"status_reason": out.get("reason_code"),
+                "saved_review_status_posted": review.get("financial_handoff_status") == "posted",
+                "receipt_approved": (receipt_row or {}).get("review_status") == "approved",
+                "receipt_group_same": (receipt_row or {}).get("financial_txn_group_id") == posted["txn_group_id"],
+                "event_exists": ev is not None,
+                "event_sealed": ev is not None and ev.get("seal") == digest({
+                    k:v for k,v in ev.items() if k not in ("_id","seal")
+                }),
+                "event_origin": (ev or {}).get("settlement_origin") == "driver_payment_review",
+                "event_approval_at_present": bool((ev or {}).get("approval_at"))}
+        try:
+            journal = await read_bounded_verified_journal_v2(
+                db, user_id=OWNER, txn_group_id=posted["txn_group_id"],
+            )
+            group, legs = journal["group"], journal["entries"]
+            meta=group.get("metadata") or {}
+            diag.update({
+                "canonical_journal_verified": True,
+                "journal_source_matches": group.get("source") == "mz2_shipping_native_v1",
+                "journal_idem_matches": group.get("idempotency_key") == review["financial_event_id"],
+                "journal_type_matches": group.get("txn_type") == "driver_payment_review_settlement",
+                "journal_time_matches": _utc(group.get("effective_at")) == _utc((ev or {}).get("approval_at")),
+                "metadata_dest_matches": meta.get("destination") == dest,
+                "metadata_review_rev_matches": meta.get("review_revision") == review.get("revision",1),
+                "metadata_receipt_matches": meta.get("receipt_reference") == review.get("receipt_reference"),
+                "two_legs": len(legs) == 2,
+                "two_leg_keys": {leg.get("leg_key") for leg in legs} == {"destination","driver"},
+                "two_leg_statuses": all(leg.get("status") == "posted" for leg in legs),
+                "two_leg_types": all(leg.get("entry_type") == "driver_payment_settlement" for leg in legs),
+                "two_leg_owner": all(leg.get("user_id") == OWNER for leg in legs),
+                "native_source_proof": _proof(OWNER, review, receipt_row, ev, journal, bank_row),
+            })
+        except Exception as error:
+            diag["canonical_journal_verified"] = False
+            diag["canonical_reader_exception_type"] = type(error).__name__
+        if method == "bank_transfer":
+            diag["bank_row_exists"] = bank_row is not None
+            diag["bank_action_correct"] = (bank_row or {}).get("accounting_action") == "driver_payment_review"
+            diag["bank_group_matches"] = (bank_row or {}).get("accounting_txn_group_id") == posted["txn_group_id"]
+        assert out["status"] == "verified_partial", diag
     assert out["one_native_v2_journal_verified"] is True
     assert out["one_original_review_and_receipt_linked"] is True
     assert out["effect_kind"] == kind
