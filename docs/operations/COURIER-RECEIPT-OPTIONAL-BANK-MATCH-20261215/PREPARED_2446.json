@@ -1,0 +1,33 @@
+{
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "intent_git_sha": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "shared_update": {
+    "phase": "shared_adapter_passed",
+    "exit_code": 0,
+    "pid": 18691,
+    "untracked_count": 1411,
+    "untracked_preserved": true,
+    "before_manifest_sha256": "b03a79cfe3383f9bb60c004ecf14a73fcf1b09c21bed52776edf731cde00dce4",
+    "after_manifest_sha256": "b03a79cfe3383f9bb60c004ecf14a73fcf1b09c21bed52776edf731cde00dce4",
+    "adapter_log_sha256": "de5dfc89fd0bb8f6569088db06f19aedc103f3271faaf9c0964d4dadc25e8013",
+    "configured_command": "cd frontend && yarn build",
+    "seconds": 67.05,
+    "generated_files_backed_up": true,
+    "tracked_clean": true,
+    "private_receipt_retained": true
+  },
+  "original_prepare": {
+    "exit_code": 0,
+    "active": true,
+    "actor": "receipt-fast-ack-2446",
+    "protocol_version": 5,
+    "prepared_at": "2026-12-15T00:40:01.994926+00:00",
+    "private_status_sha256": "156577b2efa47250f91702d896b1b6f98a131a4de000cb60c8a2b9e219d731e7"
+  },
+  "published": false,
+  "production_changed": false,
+  "financial_writes": false,
+  "next": "Open final confirmation, original prepublish immediately before exactly one final click; newer visible success then pinned original verifier3/inactive."
+}
