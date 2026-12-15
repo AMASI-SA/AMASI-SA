@@ -163,11 +163,14 @@ def _checked_decision(owner, review, event):
     return None
 
 
-def _saved_effect(state, event_id, fact):
+def _saved_effect(state, owner_id, event_id, fact):
     """Use the canonical original driver receipt effect/release verifier."""
     from operational_driver_review_report import validated_review_facts
     try:
         if (type(state) is not dict or type(fact) is not dict
+                or state.get("owner_id") != owner_id
+                or type(state.get("revision")) is not int
+                or state["revision"] < 0
                 or type(state.get("driver_payment_review_facts")) is not dict
                 or type(state.get("movements")) is not list
                 or len(state["driver_payment_review_facts"]) > MAX_FACTS
@@ -243,7 +246,7 @@ async def read_one_durable_manual_courier_receipt(
         from operational_financial_position_state import read_financial_position_state
         state = await read_financial_position_state(db, owner_id)
         fact = event.get("fact")
-        kind = _saved_effect(state, event_id, fact)
+        kind = _saved_effect(state, owner_id, event_id, fact)
         fingerprint = _fingerprint({
             "owner": state.get("owner_id"),
             "revision": state.get("revision"),
