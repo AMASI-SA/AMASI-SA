@@ -11,6 +11,7 @@ monitor worker, order reconciler, or proof of external bank statement clearing.
 from __future__ import annotations
 
 from hashlib import sha256
+from decimal import Decimal, InvalidOperation
 import json
 import os
 
@@ -27,7 +28,8 @@ REVIEW_FIELDS = {
     "payment_method": 1, "amount": 1, "currency": 1,
     "status": 1, "revision": 1, "financial_source": 1,
     "manual_approval_policy": 1, "manual_approval_event_id": 1,
-    "operational_approval_status": 1, "operational_event_id": 1,
+    "operational_approval_status": 1, "operational_review_revision": 1,
+    "operational_event_id": 1,
     "accounting_posting_status": 1,
 }
 
@@ -40,6 +42,18 @@ def _id(value):
     return (type(value) is str and 0 < len(value) <= 256
             and value == value.strip()
             and all(ord(c) >= 32 and ord(c) != 127 for c in value))
+
+
+def _exact_amount(value):
+    if type(value) not in (str, int, float, Decimal):
+        return None
+    try:
+        number = Decimal(str(value))
+        return (format(number, ".2f") if number.is_finite()
+                and number > 0 and number == number.quantize(Decimal(".01"))
+                else None)
+    except (ValueError, InvalidOperation, ArithmeticError):
+        return None
 
 
 def _fingerprint(value):
@@ -91,11 +105,13 @@ def _checked_decision(owner, review, event):
             or review.get("manual_approval_policy") != POLICY
             or review.get("payment_method") not in ("bank_transfer", "card_terminal")
             or review.get("currency", "SAR") != "SAR"
+            or _exact_amount(review.get("amount")) is None
             or event_id != digest([owner, POLICY, rid, revision])):
         return None
     original = event.get("review_snapshot")
     result = event.get("result")
     if (type(original) is not dict or type(result) is not dict
+            or event.get("_id") != event_id
             or event.get("user_id") != owner
             or event.get("kind") != "decision"
             or event.get("decision") != "approved"
@@ -133,6 +149,13 @@ def _checked_decision(owner, review, event):
                 or type(event.get("fact")) is not dict
                 or event.get("fact", {}).get("id") != event_id
                 or event["fact"].get("approval_policy") != POLICY
+                or event["fact"].get("review_id") != rid
+                or event["fact"].get("review_revision") != revision
+                or event["fact"].get("assignment_id") != assignment
+                or event["fact"].get("driver_id") != review.get("driver_id")
+                or str(event["fact"].get("order_id")) != str(review.get("order_id"))
+                or event["fact"].get("payment_method") != review.get("payment_method")
+                or _exact_amount(event["fact"].get("amount")) != _exact_amount(review.get("amount"))
                 or type(event.get("posting_result")) is not dict
                 or event["posting_result"].get("status") != "posted"):
             return None
@@ -156,9 +179,9 @@ def _saved_effect(state, event_id, fact):
                 and item.get("id") == event_id]) != 1:
             return None
         method = fact.get("payment_method")
-        if method == "bank_transfer" and _id(fact.get("movement_id")):
+        if method == "bank_transfer" and _id(fact.get("movement_id")) and fact.get("obligation_id") is None:
             return "saved_operational_bank_movement_unmatched_statement"
-        if method == "card_terminal" and _id(fact.get("obligation_id")):
+        if method == "card_terminal" and _id(fact.get("obligation_id")) and fact.get("movement_id") is None:
             return "saved_operational_pos_receivable"
     except (ValueError, TypeError, KeyError, OverflowError):
         pass
