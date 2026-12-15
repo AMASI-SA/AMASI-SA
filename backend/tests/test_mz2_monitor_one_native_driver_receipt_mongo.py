@@ -136,7 +136,7 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
             diag["bank_row_exists"] = bank_row is not None
             diag["bank_action_correct"] = (bank_row or {}).get("accounting_action") == "driver_payment_review"
             diag["bank_group_matches"] = (bank_row or {}).get("accounting_txn_group_id") == posted["txn_group_id"]
-        assert out["status"] == "verified_partial", diag
+        assert out["status"] == "verified_partial", {"false_checks": sorted(k for k,v in diag.items() if v is False), "reader_error_type": diag.get("canonical_reader_exception_type"), "reason": out.get("reason_code")}
     assert out["one_native_v2_journal_verified"] is True
     assert out["one_original_review_and_receipt_linked"] is True
     assert out["effect_kind"] == kind
