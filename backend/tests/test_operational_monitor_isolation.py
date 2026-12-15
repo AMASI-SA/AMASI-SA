@@ -34,8 +34,8 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
         "read_one_approved_operational_driver_receipt",
         "operational_monitor_one_manual_driver_receipt",
         "read_one_durable_manual_courier_receipt",
-        "operational_monitor_one_manual_driver_receipt",
-        "read_one_durable_manual_courier_receipt",
+        "operational_monitor_one_native_driver_receipt_v2",
+        "read_one_native_approved_courier_receipt_v2",
     )
     for path in (
         "operational_balance_service.py",
