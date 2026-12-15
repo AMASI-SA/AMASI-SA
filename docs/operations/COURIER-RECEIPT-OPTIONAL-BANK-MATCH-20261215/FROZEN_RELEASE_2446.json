@@ -1,0 +1,18 @@
+{
+  "source": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "base": "363414c509dcb4d299969df03c745c8eda8f6dce",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "intent_sha256": "0442ada211f27eb187d0d996e76af1e09fae1afa5761ae514ec269f776b0ef6f",
+  "frontend_tree": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+  "backend_files": 1593,
+  "control_files": 353,
+  "archive_sha256": "6a145b27d9c1f12d59ce85158bafd87d33e41fe19cfbcb84f3a6a205a997536a",
+  "archive_digest_verified": true,
+  "validation": "original Linux CI freeze passed; original Linux rehearsal remains mandatory; no Windows mode bypass",
+  "intent_b": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "candidate_run": 49426242834,
+  "candidate_artifact": 16826533101,
+  "production_changed": false,
+  "lease_created": false,
+  "published": false
+}

@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "corrected_source_169_native_and_operational_cases_passed_hosted_candidate_pending",
+  "status": "frozen_native_safe_v5_A_B_exactB_CI_and_new_cloud_rehearsal_pending",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -42,7 +42,8 @@
     "Full native-contract CI on retiredB exposed a genuine cross-workflow regression: blanket early manual dispatch bypassed native-v2 journal/history. Preserve that native writer and its original native options unchanged for receipts outside operational accounting; operational-bound receipts keep manual handling even across a phase/setup change. Dispatch uses only status/control headers, never the full monetary state. Existing native history tests are preserved unchanged, not weakened. New3scope/header cases added. Validation pending.",
     "Retired source7b full local Store Delivery428passed/231.44s and hosted428passed/79.41s. RetiredB isolated original cloud adapter passed. These remain evidence for unchanged paths, not validation of this correction or authority to deploy the retired identity.",
     "PR2444 explicitly closed UNMERGED as superseded; new Draft2446 created and attached. New source dfe4a3baafbbe923a4f93a336143944e08a329bd pushed/full SHA matched; intent history since J remains empty. Owned Mongo restarted hidden as22816 only after old40508 absent, exact retained executable/dbpath and free port27315 checks; replica primary verified. Fresh full native-history/manual regressions pending.",
-    "Fresh corrected sourcef32 real-Mongo combined suite169passed,231.48s,exit0,zero skips/failures. Includes UNCHANGED native decision history, native POS/manual and payment-review financial journals; operational permission/manual DTO, mutex/concurrency/rollback, storage formats,3projected scope-selector cases, real replay, workspace and operational full HTTP bank journeys. XML SHA retained in sanitized LOCAL_NATIVE_REGRESSION.json. Native history tests were not changed or weakened."
+    "Fresh corrected sourcef32 real-Mongo combined suite169passed,231.48s,exit0,zero skips/failures. Includes UNCHANGED native decision history, native POS/manual and payment-review financial journals; operational permission/manual DTO, mutex/concurrency/rollback, storage formats,3projected scope-selector cases, real replay, workspace and operational full HTTP bank journeys. XML SHA retained in sanitized LOCAL_NATIVE_REGRESSION.json. Native history tests were not changed or weakened.",
+    "Corrected sourceA hosted native-contract passed891tests plus549subtests,159.36s,exit0. Hosted Store Delivery428passed,58.93s,exit0. Source Readiness preflight, Host20/24 dispatcher and clean two-build Linux candidate passed run49426242834; candidate artifact16826533101 archive SHA2566a145b27d9c1f12d59ce85158bafd87d33e41fe19cfbcb84f3a6a205a997536a verified, original A/J/backend1593/control353 Git manifests exact. NewB19af committed exact candidate bytes and ONLY release-intent-v5.json; remote full SHA matched. No retired2444 identity reused."
   ],
   "production_changed": false,
   "production_financial_writes": false,
@@ -54,7 +55,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Await exact sourcef32 Linux Readiness candidate and current hosted checks. If no further governed change is needed, freeze NEW intent-onlyB, verify exact remote A/B and rerun original Linux adapter in a fresh2446 clone. No reuse of2444 artifacts, helpers or identity. Keep source branch frozen; evidence updates belong only here. No production source update/lease/publish yet.",
+  "next_safe_action": "Run new pinned2446 original inactive gate and isolated clean-clone configured adapter. Await all exactB hosted checks including native, full operational backend and Node20/24 adapter. Keep A/B immutable; only this evidence branch may change. Then normal merge/tree equality, preserved shared update, original prepare/prepublish, one final click, newer visible success, original verify3/inactive. No live receipt test.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -116,5 +117,9 @@
   "evidence_branch": "codex/receipt-ack-native-evidence-20261215",
   "evidence_branch_policy": "NEVER DEPLOY. This branch records verification after candidate sourcef32. Only a new reviewed A/B production-branch merge may deploy. Retired2444 identity/helpers remain forbidden.",
   "source_a_candidate": "f32eecdad55edd200d2583951b8380b17f935ca1",
-  "intent_b": null
+  "intent_b": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "source_a": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "runtime_release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "intent_sha256": "0442ada211f27eb187d0d996e76af1e09fae1afa5761ae514ec269f776b0ef6f",
+  "frontend_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b"
 }
