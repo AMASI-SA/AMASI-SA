@@ -3721,6 +3721,9 @@ from erp_order_source import mount_erp_order_source_if_enabled as mount_erp_orde
 app.state.erp_order_source_routes_mounted = mount_erp_order_source(api, db)
 from erp_order_source.period_routes import mount_erp_order_period_if_enabled as mount_erp_order_period
 app.state.erp_order_period_routes_mounted = mount_erp_order_period(api, db)
+# Reconciled monetary facts use an independent default-off source capability.
+from erp_order_source.financial_routes import mount_erp_financial_source_if_enabled as mount_erp_financial_source
+app.state.erp_financial_source_routes_mounted = mount_erp_financial_source(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.

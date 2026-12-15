@@ -1,0 +1,113 @@
+{
+  "task": "ERP-ACCOUNTING-SOURCE-2457",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
+  "related_task": "https://github.com/AMASI-SA/mezan-erp-core/issues/446",
+  "branch": "codex/erp-authoritative-source-446-20261216",
+  "base_sha": "9d0e308475c98673ca2ea0e3a5492131af310dab",
+  "checkpoint_sha": "d3fe469399084237433dade036560360fc293ee9",
+  "state": "Candidate source slice verified on exact pushed source: complete canonical order and signed documentary event diagnostics; production activation and broader financial-event types remain out of scope/pending",
+  "production_changed": false,
+  "default_enabled": false,
+  "verified": [
+    {
+      "command": "Exact-head hosted workflow ERP authoritative financial source on d3fe469399084237433dade036560360fc293ee9",
+      "exit_status": 0,
+      "result": "276 cases+33subtests passed; four actual Mongo cases, no skips, bounded query plans, actual complete OriginalSourceService composition. All three standalone original/period/mount workflows also succeeded on the same source."
+    },
+    {
+      "command": "Same seven new financial suites with strict Motor index_information signature regression",
+      "exit_status": 0,
+      "result": "111 passed after bounded index metadata API fix. Real Mongo retry still required; no wire or production change."
+    },
+    {
+      "command": "PYTHONPATH=.:backend:backend/tests <isolated-venv>/python -m pytest -q backend/tests/test_erp_financial_projection.py backend/tests/test_erp_financial_wire.py backend/tests/test_erp_financial_order_wire.py backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_source.py backend/tests/test_erp_financial_order_source.py backend/tests/test_erp_financial_mount.py",
+      "exit_status": 0,
+      "result": "110 passed after FX currency-node checks, canonical status bundle, explicit COD/zero audit, and bank label-only ASGI case; actual original writer decision_seal compatibility executed"
+    },
+    {
+      "command": "Same seven financial suites plus backend/tests/test_erp_order_source.py backend/tests/test_erp_order_period.py backend/tests/test_erp_order_source_mount.py",
+      "exit_status": 1,
+      "result": "Before final five added financial cases: 259 passed plus 12 subtests; one historical provenance raw-byte hash failure caused by existing Windows CRLF checkout. No historical producer/provenance file was edited"
+    },
+    {
+      "command": "SHA256 of historical PROVENANCE.json bytes and LF-normalized bytes (read only)",
+      "exit_status": 0,
+      "result": "118 CRLF; local raw hash b3ce0961f56b67d4394c152907211a96e1b7652f05067a765dcdaeace05b30ad; LF-normalized hash a07db3437f86f15a8e7eb464b5c5cd4e26263e00ef9085e70fe8eb5a5a522013 exactly equals the existing frozen overlay. Historical guard unchanged; Linux CI pending"
+    },
+    {
+      "command": "ast.parse all new financial source/test Python files and SHA256 both fixed wires",
+      "exit_status": 0,
+      "result": "17 Python files parse successfully; wire hashes unchanged"
+    }
+  ],
+  "implemented": [
+    "Purpose-separated strict signed event/order wires, closed privacy fields, decimal strings, null-versus-zero, request/scope/replay/freshness checks",
+    "Three-line actual server hook before app.include_router(api); independently default OFF; enabled unsigned routes return401 without database operations",
+    "Complete financial-order service composes unchanged OriginalSourceService with six loopback GETs in acceptance; canonical financial digest before/after prevents inconsistent snapshots",
+    "Canonical total source: unified_orders.total_amount via existing legacy adapt/normalize. Item authority: complete original_order.items, with comparisons of saved commercial product fields. Payment paid/remaining authority: original order, preventing a manual approval from being counted again. Order status: canonical code/label as one bundle; original fallback only when both canonical fields are absent",
+    "Exact monetary/identity/currency/FX conflicts remain per order; original tax/percentage and explicit COD provenance preserved without redefining native VAT policy",
+    "Local event authority retains unique active owner and connected selected store before/after, independent of OAuth token expiry; original source guards unchanged",
+    "Original manual receipt lookup exports transfer_identity_unproven with sanitized original decision ID. It never infers another receipt, Customer AR credit or StoreDriver credit",
+    "Documentary manual source semantics: incoming merchant-bank liquidity confirmation, optional release of noncash receipt-followup responsibility; driver role is receipt_responsible_driver",
+    "Bounded immutable-row projection and existing _id_ lookup <=50; fixed-window keyset replay behind separate readiness gate and exact dedicated-index verification; no runtime index creation",
+    "Targeted Mongo7 CI workflow and four required no-skip acceptance cases prepared: id lookup/nonce race/query plan; index gate/keyset/late commit/replay/damaged timestamp/worker metadata; oversized immutable record versus unused large worker fact; existing canonical index plus complete original source composition"
+  ],
+  "not_implemented": [
+    "Independent immutable transfer/receipt identity sufficient to admit a manual approval as another monetary event",
+    "General unresolved Mezan-versus-Salla difference approval; matching valid orders require no nonexistent difference decision",
+    "Capture/remittance/credit/refund/provider settlement/supplier invoice/expense exporters",
+    "Any production deployment, environment enablement, grant change, new production index or financial business write"
+  ],
+  "pending_decisions": [],
+  "ci": {
+    "source_sha": "d3fe469399084237433dade036560360fc293ee9",
+    "financial_source": {
+      "run_id": 49659001903,
+      "job_id": 152952167174,
+      "conclusion": "success",
+      "result": "276 passed,33 subtests passed in10.75s",
+      "required_real_mongo_cases": 4,
+      "no_skip_gate": "ERP_FINANCIAL_SIGNED_SOURCE_REAL_MONGO_ZERO_SKIP_PASS276; zero skipped/error/failure",
+      "artifact_id": 16936035650,
+      "artifact_sha256": "e72a350f822edac768579f3d917ec41329eb52ba80a98f1c61bc82e1a48313ff"
+    },
+    "legacy_original": {
+      "run_id": 49659010791,
+      "job_id": 152952197384,
+      "conclusion": "success"
+    },
+    "legacy_period": {
+      "run_id": 49659001601,
+      "job_id": 152952165976,
+      "conclusion": "success"
+    },
+    "legacy_mount": {
+      "run_id": 49659001828,
+      "job_id": 152952167130,
+      "conclusion": "success"
+    },
+    "initial_failure_and_fix": {
+      "run_id": 49657848079,
+      "job_id": 152948083232,
+      "result": "2 failed,273 passed,33 subtests passed",
+      "artifact_id": 16933569997,
+      "no_skip_gate": "not executed because pytest failed",
+      "failures": [
+        "By-ID document bound passed(3<=4), but actual6keys exceeded incorrect4key expectation. Point interval termination keys now explicitly bounded at2*N without relaxing N document limit or no-COLLSCAN/no-SORT.",
+        "Window index readiness returned503 because index_information(maxTimeMS=1500) is unsupported by pinned PyMongo4.18.3/Motor3.7.1. Fixed to supported API under1.5s async deadline; new strict-signature regression failed before fix. Window keyset/replay acceptance has not yet run."
+      ]
+    }
+  },
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2459",
+  "adjacent_ci_limits": [
+    "Review Completion Resumable run49659001762 failed docker.io token HTTP403 pulling mongo8.0.12 before application tests; unchanged workflow blob db267df37d742390a9391c477238e8da96e726a7 matches base9d0. This is infrastructure evidence, not a source-code failure.",
+    "MZ2 advertising run49659001915:289 passed, one static guard failure. The guard test and both offending operational_monitor_owner_* modules have identical blobs on base9d0 and this candidate; financial source/server changes are not offenders. Full baseline workflow was not rerun. Monitoring-owned code was preserved."
+  ],
+  "release_guard": "not invoked; no lease",
+  "grant_or_business_writes": "none",
+  "next_safe_action": "Coordinator preserves this evidence checkpoint and performs scoped review/consumer-native integration. This acceptance does not authorize production deployment, environment flags, grants, new production index or financial writes. Any separately authorized v5 release must freeze a new source/intent A/B; all9financial modules are automatically covered by the complete Backend runtime manifest.",
+  "wire_sha256": {
+    "financial_wire.py": "11d6ad7ba8e7321a41845dc69b46383f429435f6fadafde946d70f39ee849012",
+    "financial_order_wire.py": "c0db9fd71295bbd0e20b4229cd6e1e2cb44863888e93cf098d820ae5c3e4c7d1"
+  }
+}

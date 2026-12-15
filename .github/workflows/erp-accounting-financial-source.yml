@@ -1,0 +1,84 @@
+name: ERP authoritative financial source
+
+on:
+  pull_request:
+    paths:
+      - 'backend/erp_order_source/**'
+      - 'backend/tests/test_erp_financial*.py'
+      - 'backend/tests/test_erp_order_source*.py'
+      - 'backend/tests/test_erp_order_period*.py'
+      - 'backend/server.py'
+      - '.github/workflows/erp-accounting-financial-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signed-source-and-bounded-mongo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: .:backend:backend/tests
+      PYTHONNOUSERSITE: '1'
+      MEZAN_ERP_FINANCIAL_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+      MEZAN_ERP_SOURCE_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+    services:
+      mongo:
+        image: mongo:7.0.14
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact candidate source
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Install isolated source-only dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/erp-financial-source-venv"
+          "$RUNNER_TEMP/erp-financial-source-venv/bin/python" -m pip --isolated install \
+            'fastapi==0.141.1' 'httpx==0.28.1' 'pytest==9.2.0' \
+            'cryptography>=42,<50' 'pymongo==4.18.3' 'motor==3.7.1' \
+            'openpyxl==3.1.5'
+      - name: Prove signed financial source, original compatibility, and real bounded Mongo reads
+        run: >-
+          "$RUNNER_TEMP/erp-financial-source-venv/bin/python" -m pytest -q
+          backend/tests/test_erp_financial_*.py
+          backend/tests/test_erp_order_source.py backend/tests/test_erp_order_source_mongo.py
+          backend/tests/test_erp_order_period.py backend/tests/test_erp_order_period_mongo.py
+          backend/tests/test_erp_order_source_mount.py
+          --junitxml="$RUNNER_TEMP/erp-financial-source.xml"
+      - name: Require actual query-plan acceptance and zero skipped tests
+        run: |
+          "$RUNNER_TEMP/erp-financial-source-venv/bin/python" - <<'PY'
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          report = ET.parse(Path(os.environ['RUNNER_TEMP']) / 'erp-financial-source.xml').getroot()
+          cases = list(report.iter('testcase'))
+          assert len(cases) >= 200, 'required_source_tests_not_executed'
+          assert not any(list(report.iter(kind)) for kind in ('skipped','failure','error'))
+          mongo = [case for case in cases if 'test_erp_financial_mongo' in case.attrib.get('classname','')]
+          assert len(mongo) == 4, 'required_real_query_plan_cases_missing'
+          print('ERP_FINANCIAL_SIGNED_SOURCE_REAL_MONGO_ZERO_SKIP_PASS', len(cases))
+          PY
+          git diff --check
+      - name: Retain synthetic source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-financial-source-2457-evidence
+          retention-days: 7
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/erp-financial-source.xml
