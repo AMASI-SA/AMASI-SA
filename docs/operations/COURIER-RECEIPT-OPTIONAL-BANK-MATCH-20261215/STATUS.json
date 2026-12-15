@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "new_native_safe_cloud_adapter_passed_exact_B_CI_pending",
+  "status": "exact_B_all_checks_green_ready_for_normal_merge",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -55,7 +55,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Await all NEW B19af hosted checks, including full operational backend and Host20/24 clean-clone adapter. Keep A/B frozen. After all required checks pass, update Draft2446 description/ready and normal merge with original J/B parents and B-tree equality. Run new pinned2446 preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Never use retired2444 helpers or identity.",
+  "next_safe_action": "All exact B checks passed. Keep A/B frozen. Update PR2446 validation/ready, fresh-check J/B and normal merge with original J/B parents and B-tree equality. Record actual M. Run new pinned2446 preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Never use retired2444 helpers or identity.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -72,7 +72,7 @@
   ],
   "acknowledgement_boundary": "Nonfinancial manual_review profile commits decision/status/job in a majority Mongo transaction but cannot access monetary state or receipt bytes, stage pages, replace state, classify statements, or acquire the financial owner mutex. It performs bounded metadata point reads and fresh authorization; retries of already-approved decisions are reads.",
   "worker_boundary": "manual_post runs in the already separate background process, consumes only its own sealed queued decisions, preserves compact/archive representation and uses owner/revision CAS. It never writes a native general ledger or fabricates a statement row. Unknown saved monetary data is explicitly pending_accounting, not a rejected approval or zero amount.",
-  "last_verified_source_checkpoint": "2aa639b959d8f1a4c083e40d26df0e5c207680f3",
+  "last_verified_source_checkpoint": "f32eecdad55edd200d2583951b8380b17f935ca1",
   "changed_files": [
     ".github/workflows/operational-balance-web.yml",
     "backend/background_worker_runtime.py",
@@ -146,5 +146,5 @@
     "financial_writes": false
   },
   "verification_helper": "VERIFY_DEPLOYED_RELEASE_2446.py binds newA/runtime identity and exact prepared production merge SHA argv. Run only after NEW visible Deployment Succeeded. It runs the original guard verify once (internal3), checks exact identity and final inactive status. No financial writes or publishing; preserve log/receipt privately.",
-  "hosted_state": "ExactB Readiness including both Host20/24 clean-clone adapter jobs, frontend/browser acceptance, native shipping, security and CodeQL passed. Latest snapshot32success/6expected-skipped/twoin-progress: full operational backend and stock eligibility. No failed check; no merge/lease/shared source mutation/publish yet."
+  "hosted_state": "Exact B all40 completed:34 success and6 expected out-of-scope job skips, no failures/pending. Operational9091tests+151subtests, demand113 and shipping16+18subtests passed; missing/skipped-test gates passed. Stock7492tests+97subtests passed with zero skips/failures/errors. Full snapshot HOSTED_CHECKS_2446.json. Fresh cloud original status inactive, shared HEAD still J/tracked clean; no merge/lease/shared update/publish yet."
 }
