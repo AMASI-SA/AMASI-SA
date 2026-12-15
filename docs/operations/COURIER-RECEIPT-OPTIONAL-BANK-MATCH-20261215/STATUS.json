@@ -144,5 +144,6 @@
     "lease_created": false,
     "published": false,
     "financial_writes": false
-  }
+  },
+  "verification_helper": "VERIFY_DEPLOYED_RELEASE_2446.py binds newA/runtime identity and exact prepared production merge SHA argv. Run only after NEW visible Deployment Succeeded. It runs the original guard verify once (internal3), checks exact identity and final inactive status. No financial writes or publishing; preserve log/receipt privately."
 }
