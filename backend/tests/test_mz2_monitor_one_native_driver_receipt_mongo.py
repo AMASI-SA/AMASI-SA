@@ -194,6 +194,27 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
                     x.get("sub_account") == dest.get("sub_account") for x in legs),
                 "leg_driver_sub": any(x.get("leg_key") == "driver" and
                     x.get("sub_account") == "cod_receivable" for x in legs),
+                "native_minor_is_int_subclass": all(isinstance(x.get("amount_minor"),int) for x in legs),
+                "native_minor_equal_review": all(x.get("amount_minor") == _money(review.get("amount")) for x in legs),
+                "event_original_id": (ev or {}).get("_id") == expected_key,
+                "source_original_ids_valid": all(_id(review.get(k)) for k in (
+                    "id","assignment_id","driver_id","financial_event_id","financial_txn_group_id")),
+                "receipt_original_sha_hex": type((receipt_row or {}).get("sha256")) is str
+                    and all(c in "0123456789abcdef" for c in receipt_row["sha256"]),
+                "event_approval_at_valid": _utc((ev or {}).get("approval_at")) is not None,
+                "review_idempotency_exact": review.get("financial_event_id") == expected_key,
+                "journal_destination_bank_kind": dest.get("entity_type") == "bank"
+                    if method == "bank_transfer" else dest.get("entity_type") not in (
+                    "bank","cash","store_driver","courier","revenue","expense","tax"),
+                "leg_tuples_exact": all(
+                    (x.get("entity_type"),x.get("entity_id"),x.get("sub_account"),x.get("side")) ==
+                    ((dest.get("entity_type"),dest.get("entity_id"),dest.get("sub_account"),"debit")
+                    if x.get("leg_key")=="destination" else
+                    ("store_driver",review.get("driver_id"),"cod_receivable","credit"))
+                    for x in legs
+                ),
+                "group_metadata_source_review": meta.get("review_id") == review.get("id"),
+                "group_metadata_orig_assignment": meta.get("assignment_id") == review.get("assignment_id"),
             })
             if bank_row is not None:
                 diag.update({
