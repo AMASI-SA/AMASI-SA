@@ -47,8 +47,15 @@ def test_workspace_scoped_staff_real_approval_is_once_without_courier_credit(met
             assert (await client.post(path, json=payload.model_dump(mode='json'))).json() == response.json()
             detail = (await client.get(path)).json()
             assert detail['status'] == 'approved' and detail['reviewed_by_name'] == 'Synthetic reviewer'
+            assert detail['accounting_posting_status'] == 'queued'
+            assert await db[STATES].find_one({'_id': 'owner'}) == before
+            from operational_manual_receipt_review import process_one
+            posted = await process_one(db, owner='owner', event_id=response.json()['event_id'])
+            assert posted['status'] == 'posted'
+            assert (await client.get(path)).json()['accounting_posting_status'] == 'posted'
         saved = await db[STATES].find_one({'_id': 'owner'})
         assert saved['openings'] == before['openings']
+        assert len(saved.get('driver_payment_review_facts', {})) == 1
         driver = next(row for row in report(saved)['parties'] if row['party_type'] == 'store_driver')
         assert driver['outstanding_payable'] == '20.00' and driver['outstanding_receivable'] == '0.00'
         assert await db[EVENTS].count_documents({'kind': 'decision'}) == 1

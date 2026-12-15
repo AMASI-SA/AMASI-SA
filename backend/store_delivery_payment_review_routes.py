@@ -19,6 +19,7 @@ from store_delivery_driver_routes import STORE_DRIVERS
 from store_delivery_handover_routes import ASSIGNMENTS
 from accounting_driver_payment_review import DriverReviewInput as NativeReviewPayload, PosBankInput
 from operational_driver_payment_review import ReviewInput as ReviewPayload
+from operational_manual_receipt_review import ReceiptDecisionInput
 
 PAYMENT_EVENTS = "store_delivery_payment_review_events"
 
@@ -110,8 +111,8 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         limit: int = Query(default=250, ge=1, le=1000),
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
-        actor = await _require_accountant(db, user)
-        user_id = _merchant_user_id(actor)
+        from operational_manual_receipt_review import access
+        actor, user_id, _, _ = await access(db, user)
         query: dict[str, Any] = {"user_id": user_id, "status": "pending"}
         if method:
             query["payment_method"] = normalize_text(method)
@@ -155,24 +156,12 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         assignment_id: str,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
+        from operational_manual_receipt_review import options, uses_manual_workflow
+        if await uses_manual_workflow(db, principal=user, assignment_id=assignment_id):
+            return await options(db, principal=user, assignment_id=assignment_id)
+        # Native-v2 decisions retain their established atomic journal and history.
         actor = await _require_accountant(db, user)
         user_id = _merchant_user_id(actor)
-        from operational_driver_payment_review import financial_source, options
-        source = await financial_source(db, user_id)
-        if source == "operational":
-            from operational_balance_reviews import review_access
-            async def allowed(database):
-                return await review_access(database, actor, expected_owner=user_id, assignment_id=assignment_id)
-            from operational_balance_reviews import bank_movement_access
-            async def allowed_bank(database, bank_id):
-                return await bank_movement_access(database, actor, owner=user_id, assignment_id=assignment_id,
-                                                  bank_id=bank_id)
-            _, _, policy, _ = await allowed(db)
-            result = await options(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,
-                                   authorize_review=allowed, authorize_bank_movements=allowed_bank)
-            result["pos_receivables"] = [r for r in result["pos_receivables"]
-                                         if policy.resource("pos_receivable", r["id"])["use"]]
-            return result
         review = await db[DRIVER_PAYMENT_REVIEWS].find_one(
             {
                 "user_id": user_id,
@@ -321,9 +310,13 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
     @router.post("/{assignment_id}")
     async def review_payment(
         assignment_id: str,
-        payload: ReviewPayload,
+        payload: ReceiptDecisionInput,
         user: dict = Depends(current_user),
     ) -> dict[str, Any]:
+        if payload.decision == 'approved':
+            from operational_manual_receipt_review import approve, uses_manual_workflow
+            if await uses_manual_workflow(db, principal=user, assignment_id=assignment_id):
+                return await approve(db, principal=user, assignment_id=assignment_id, note=payload.note)
         actor = await _require_accountant(db, user)
         user_id = _merchant_user_id(actor)
         if payload.decision == "rejected" and not normalize_text(payload.note):
@@ -342,12 +335,7 @@ def make_store_delivery_payment_review_router(db: Any, current_user: Callable[..
         if payload.expected_financial_source == "operational" or prior_operational_decision:
             from operational_balance_reviews import review_access
             async def allowed(database):
-                destination = payload.destination_financial_id if payload.decision == "approved" else None
-                _, _, policy, saved = await review_access(database, actor, expected_owner=user_id,
-                                                         assignment_id=assignment_id, destination=destination)
-                if payload.decision == 'approved' and saved.get('payment_method') == 'bank_transfer':
-                    from operational_balance_reviews import require_bank_movements
-                    require_bank_movements(policy, saved.get('bank_account_id'))
+                await review_access(database, actor, expected_owner=user_id, assignment_id=assignment_id)
             return await review_payment(db, owner=user_id, actor=actor["id"], assignment_id=assignment_id,
                                         payload=payload, authorize_review=allowed)
         if source == "operational":

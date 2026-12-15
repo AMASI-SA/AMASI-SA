@@ -49,6 +49,19 @@ test('opening and option load read only; approval needs explicit matching POS am
     expected_session_scope:scope,destination_financial_id:'pos',pos_reviewed_amount:'200.00'});
 });
 
+test.each(['bank_transfer', 'card_terminal'])('permission-only manual %s approval has no bank statement or POS setup dependency',async method=>{
+  item.payment_method=method;
+  context={...context,payment_method:method,manual_approval:true,bank_match_required:false,
+    bank_movements:[],banks:[],pos_receivables:[]};
+  await render();await click('تحميل خيارات الاعتماد');
+  expect(button('اعتماد مدفوع').disabled).toBe(false);
+  expect(api.get.mock.calls.some(([url])=>url.endsWith('/bank-statements/context'))).toBe(false);
+  await click('اعتماد مدفوع');
+  expect(api.post).toHaveBeenCalledWith('/store-delivery/payment-review/assignment',{
+    decision:'approved',note:'اعتماد يدوي بصلاحية الموظف',expected_financial_source:'operational',
+    expected_review_revision:1,expected_session_scope:scope});
+});
+
 test('bank approval pins submitted bank and exact statement movement',async()=>{
   const started_at='2026-11-01T12:00:00Z';
   item.payment_method='bank_transfer';context={...context,payment_method:'bank_transfer',bank_account_id:'bank',started_at,

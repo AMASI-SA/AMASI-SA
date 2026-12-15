@@ -106,6 +106,15 @@ def decision(movement, *, bank=BANK):
         "expected_session_scope": digest(["owner", "owner"])}
 
 
+async def strict_statement_approval(db, assignment, payload):
+    # Preserve original-bytes and cross-namespace bank proof acceptance on the
+    # strict reconciliation writer. Employee HTTP approval is now a separate
+    # manual attestation, covered below and in the manual acknowledgement suite.
+    from operational_driver_payment_review import ReviewInput, review_payment
+    return await review_payment(db, owner='owner', actor='owner', assignment_id=assignment,
+                                payload=ReviewInput.model_validate(payload))
+
+
 async def financial_snapshot(db):
     names = (STATES, "store_delivery_assignments", "store_delivery_collections", "store_delivery_payment_reviews",
              "store_delivery_receipts", "store_delivery_driver_earnings", "unified_orders", EVENTS)
@@ -136,12 +145,16 @@ async def test_actual_paused_operational_intake_and_review_preserve_delivery_fee
         assert duplicate.status_code == 200 and duplicate.json()["status"] == "duplicate"
         options = await client.get(f"/store-delivery/payment-review/{assignment}/approval-options")
         assert options.status_code == 200, options.text
-        assert options.json()["can_approve"] and options.json()["bank_movements"][0]["id"] == item["id"]
+        assert options.json()["can_approve"] and options.json()['manual_approval']
+        assert options.json()["bank_movements"][0]['option_type'] == 'receipt_confirmation'
         payload = decision(item["id"], bank=bank)
         result = await client.post(f"/store-delivery/payment-review/{assignment}", json=payload)
         assert result.status_code == 200, result.text
         replay = await client.post(f"/store-delivery/payment-review/{assignment}", json=payload)
         assert replay.status_code == 200 and replay.json() == result.json()
+        assert (await db[STATES].find_one({'_id': 'owner'})) == before[STATES][0]
+        from operational_manual_receipt_review import process_one
+        assert (await process_one(db, owner='owner', event_id=result.json()['event_id']))['status'] == 'posted'
     state = await db[STATES].find_one({"_id": "owner"})
     assert len(state["movements"]) == 1
     assert state["movements"][0]["bank_id"] == bank and state["movements"][0]["amount"] == "200.00"
@@ -150,7 +163,8 @@ async def test_actual_paused_operational_intake_and_review_preserve_delivery_fee
     assert await db.mz2_financial_accounts.find({}).to_list(None) == accounts_before
     control = await db.mz2_atomic_owners.find_one({"_id": "owner"})
     assert control["writes_paused"] is True and control["ledger_backend_state"] == "legacy_active"
-    assert (await db[MOVEMENTS].find_one({"id": item["id"]}))["status"] == "operational_consumed"
+    assert (await db[MOVEMENTS].find_one({"id": item["id"]}))["status"] == "unclassified"
+    assert state['movements'][0]['bank_reconciliation_status'] == 'unmatched'
     assert (await db.store_delivery_assignments.find_one({"id": assignment}))["status"] == "delivered"
     assert all([await db[name].count_documents({}) == 0 for name in NATIVE])
 
@@ -173,8 +187,9 @@ async def test_invalid_or_changed_bank_proof_never_changes_money_or_delivery(db,
         if case == "disabled_bank": await db.accounts.update_one({"id": "legacy-1"}, {"$set": {"status": "inactive"}})
         if case == "native_phase": await db.mz2_atomic_owners.update_one({"_id": "owner"}, {"$set": {"ledger_backend_state": "v2_active"}})
         before = await financial_snapshot(db)
-        refused = await client.post("/store-delivery/payment-review/assignment-1", json=decision(item["id"]))
-        assert refused.status_code == 409, refused.text
+        with pytest.raises(HTTPException) as refused:
+            await strict_statement_approval(db, 'assignment-1', decision(item['id']))
+        assert refused.value.status_code == 409
         assert await financial_snapshot(db) == before
         assert (await db[MOVEMENTS].find_one({"id": item["id"]}))["status"] != "operational_consumed"
 
@@ -236,19 +251,20 @@ async def test_original_row_is_consumed_once_across_native_and_operational_names
             parsed=parse_daily_movement_xlsx(content))
         native_id = native["items"][0]["id"]
         assert operational_id != native_id
-        canonical_options = await client.get("/store-delivery/payment-review/assignment-2/approval-options")
-        assert canonical_options.status_code == 200, canonical_options.text
-        assert canonical_options.json()["bank_movements"][0]["id"] == native_id
-        assert canonical_options.json()["bank_movements"][0]["source_namespace"] == "mz2_daily_movements"
+        from operational_driver_payment_review import options
+        canonical_options = await options(db, owner='owner', actor='owner', assignment_id='assignment-2')
+        assert canonical_options['bank_movements'][0]['id'] == native_id
+        assert canonical_options['bank_movements'][0]['source_namespace'] == 'mz2_daily_movements'
         attempts = [("assignment-1", decision(operational_id)),
                     ("assignment-2", decision(native_id, bank="native-bank"))]
         if first_namespace == "native": attempts.reverse()
-        first = await client.post("/store-delivery/payment-review/" + attempts[0][0], json=attempts[0][1])
-        assert first.status_code == 200, first.text
+        first = await strict_statement_approval(db, attempts[0][0], attempts[0][1])
+        assert first['decision'] == 'approved'
         before = await financial_snapshot(db)
-        duplicate = await client.post("/store-delivery/payment-review/" + attempts[1][0], json=attempts[1][1])
-        assert duplicate.status_code == 409, duplicate.text
-        assert duplicate.json()["detail"]["code"] == "driver_payment_reference_already_consumed"
+        with pytest.raises(HTTPException) as duplicate:
+            await strict_statement_approval(db, attempts[1][0], attempts[1][1])
+        assert duplicate.value.status_code == 409
+        assert duplicate.value.detail['code'] == 'driver_payment_reference_already_consumed'
         assert await financial_snapshot(db) == before
     assert len((await db[STATES].find_one({"_id": "owner"}))["movements"]) == 1
     assert (await db.mz2_atomic_owners.find_one({"_id": "owner"}))["writes_paused"] is True
@@ -297,8 +313,8 @@ async def test_resaved_statement_cannot_repeat_a_bank_fact_across_namespaces_or_
             return imported["items"][0]["id"], "mz2_daily_movements"
 
         first_id, first_source = await ingest(first_namespace, original, "assignment-1")
-        first = await client.post("/store-delivery/payment-review/assignment-1", json=decision(first_id, bank=bank))
-        assert first.status_code == 200, first.text
+        first = await strict_statement_approval(db, 'assignment-1', decision(first_id, bank=bank))
+        assert first['decision'] == 'approved'
         if historical_claim_only:
             # Simulate an approval before shared bank-fact claims existed. The
             # legacy source claim must still block a new namespace even if the
@@ -310,13 +326,14 @@ async def test_resaved_statement_cannot_repeat_a_bank_fact_across_namespaces_or_
         second_id, _ = await ingest("native" if first_namespace == "operational" else "operational",
             resaved, "assignment-2")
         before = await financial_snapshot(db)
-        duplicate = await client.post("/store-delivery/payment-review/assignment-2", json=decision(second_id, bank=bank))
-        assert duplicate.status_code == 409, duplicate.text
-        assert duplicate.json()["detail"]["code"] in {
+        with pytest.raises(HTTPException) as duplicate:
+            await strict_statement_approval(db, 'assignment-2', decision(second_id, bank=bank))
+        assert duplicate.value.status_code == 409
+        assert duplicate.value.detail['code'] in {
             "driver_payment_reference_already_consumed", "operational_driver_bank_fact_reconciliation_required"}
         if case != "reference_metadata":
-            assert duplicate.json()["detail"]["code"] == "operational_driver_bank_fact_reconciliation_required"
-            assert "message" in duplicate.json()["detail"]
+            assert duplicate.value.detail['code'] == 'operational_driver_bank_fact_reconciliation_required'
+            assert 'message' in duplicate.value.detail
         assert await financial_snapshot(db) == before
     assert len((await db[STATES].find_one({"_id": "owner"}))["movements"]) == 1
     assert (await db.mz2_atomic_owners.find_one({"_id": "owner"}))["writes_paused"] is True

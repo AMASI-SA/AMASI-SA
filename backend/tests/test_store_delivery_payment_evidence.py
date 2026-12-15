@@ -169,6 +169,6 @@ from .test_operational_driver_review_mongo import (
     test_real_failure_after_metadata_or_money_rolls_back_everything,
     test_real_failures_have_no_partial_financial_or_review_effect,
     test_real_pos_settlement_uses_existing_operational_allocation_without_second_driver_cash,
-    test_real_http_dispatch_requires_pinned_operational_scope_and_supports_retry,
+    test_real_http_manual_dispatch_accepts_legacy_payload_and_supports_saved_retry,
     test_real_rejection_has_no_money_and_cannot_be_replayed_as_approval,
 )

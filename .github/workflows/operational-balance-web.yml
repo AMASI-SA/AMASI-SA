@@ -127,6 +127,8 @@ jobs:
           backend/tests/test_operational_new_supplier_posting.py
           backend/tests/test_store_delivery_noncash_review.py
           backend/tests/test_operational_driver_review_mongo.py
+          backend/tests/test_operational_manual_receipt_review.py
+          backend/tests/test_operational_driver_optional_bank_match.py
           backend/tests/test_operational_driver_review_packed_state.py
           backend/tests/test_provider_fee_source_terms.py
           backend/tests/test_provider_fee_runtime_binding.py
@@ -212,6 +214,11 @@ jobs:
               assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]) >= minimum, suite + ' customer money contracts missing'
           assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_workspace_statements']) >= 10, 'Scoped period statements missing'
           assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_balance_reviews']) >= 7, 'Scoped receipt-review permissions missing'
+          for suite, minimum in (('test_operational_manual_receipt_review', 25),
+                                 ('test_operational_driver_optional_bank_match', 2)):
+              selected = [c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == suite]
+              assert len(selected) >= minimum, suite + ' receipt acknowledgement contracts missing'
+              assert not any(c.find('skipped') is not None for c in selected), suite + ' skipped'
           assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_balance_review_mongo']) == 3, 'Real scoped review transactions missing'
           assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_balance_pending_commands']) >= 33, 'Authenticated pending-command recovery contracts missing'
           assert len([c for c in cases if c.get('classname', '').rsplit('.', 1)[-1] == 'test_operational_balance_courier_bank_receipt']) >= 44, 'Courier bank receipt proof and concurrent replay contracts missing'
