@@ -1,0 +1,24 @@
+{
+  "pr": 2446,
+  "merged": true,
+  "merge_method": "merge",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "intent_git_sha": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "parents": [
+    "363414c509dcb4d299969df03c745c8eda8f6dce",
+    "19af14cb3840d9d0124411c120a0848932bc7052"
+  ],
+  "tree": "2116aee2b0b66fbe106aaae6f92de19ebffde026",
+  "merge_tree_equals_B": true,
+  "only_intent_changed_after_A": true,
+  "source_is_ancestor": true,
+  "fresh_origin_matches_M": true,
+  "frozen_task_head_remains_B": true,
+  "tracked_clean": true,
+  "production_changed": false,
+  "lease_created": false,
+  "published": false,
+  "financial_writes": false,
+  "next": "Run original inactive status and pinned NEW2446 preservation/update helper with exact M. No prepare/publish until helper passes."
+}

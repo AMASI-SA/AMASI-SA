@@ -3,7 +3,8 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "exact_B_all_checks_green_ready_for_normal_merge",
+  "status": "normal_merge_exact_B_tree_verified_shared_update_pending",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -55,7 +56,7 @@
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "All exact B checks passed. Keep A/B frozen. Update PR2446 validation/ready, fresh-check J/B and normal merge with original J/B parents and B-tree equality. Record actual M. Run new pinned2446 preserved shared update, original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Never use retired2444 helpers or identity.",
+  "next_safe_action": "PR2446 normal-merged as M822e80970f376c086677fbc773a5516e54f9a21b. Fresh origin/parents[J,B]/B-tree equality/source ancestry/intent-only diff verified in MERGE_2446.json. Run original inactive status then pinned NEW2446 preserved shared update with exact M. Require successful build/preservation receipt before original prepare/prepublish, one final publish click, newer visible success, original verify3/inactive. Frozen A/B and retired2444 prohibition remain.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
