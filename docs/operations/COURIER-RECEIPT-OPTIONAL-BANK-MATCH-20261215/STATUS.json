@@ -112,7 +112,7 @@
     "replica": "optionalReceipt1215",
     "owner_record": "private fixture-owner-native-preservation.json",
     "production": false,
-    "state": "owned loopback primary verified; prior40508 stopped, same retained disposable dbpath"
+    "state": "gracefully stopped after exact PID22816/executable/dbpath/listener/replica checks; all disposable data/logs/evidence retained; no other process or Mongo targeted"
   },
   "evidence_branch": "codex/receipt-ack-native-evidence-20261215",
   "evidence_branch_policy": "NEVER DEPLOY. This branch records verification after candidate sourcef32. Only a new reviewed A/B production-branch merge may deploy. Retired2444 identity/helpers remain forbidden.",
@@ -145,5 +145,6 @@
     "published": false,
     "financial_writes": false
   },
-  "verification_helper": "VERIFY_DEPLOYED_RELEASE_2446.py binds newA/runtime identity and exact prepared production merge SHA argv. Run only after NEW visible Deployment Succeeded. It runs the original guard verify once (internal3), checks exact identity and final inactive status. No financial writes or publishing; preserve log/receipt privately."
+  "verification_helper": "VERIFY_DEPLOYED_RELEASE_2446.py binds newA/runtime identity and exact prepared production merge SHA argv. Run only after NEW visible Deployment Succeeded. It runs the original guard verify once (internal3), checks exact identity and final inactive status. No financial writes or publishing; preserve log/receipt privately.",
+  "hosted_state": "ExactB Readiness including both Host20/24 clean-clone adapter jobs, frontend/browser acceptance, native shipping, security and CodeQL passed. Latest snapshot32success/6expected-skipped/twoin-progress: full operational backend and stock eligibility. No failed check; no merge/lease/shared source mutation/publish yet."
 }
