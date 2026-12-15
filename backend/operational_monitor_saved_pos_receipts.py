@@ -50,7 +50,7 @@ def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id):
     findings = []
     for item in scoped["findings"]:
         if item.get("status") not in {
-            "awaiting_approval", "needs_review", "source_unavailable",
+            "awaiting_approval", "awaiting_execution", "needs_review", "source_unavailable",
         }:
             raise ValueError("pos receipt monitor unexpected review status")
         out = {
