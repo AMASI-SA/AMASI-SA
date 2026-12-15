@@ -4,11 +4,16 @@
   "related_task": "https://github.com/AMASI-SA/mezan-erp-core/issues/446",
   "branch": "codex/erp-authoritative-source-446-20261216",
   "base_sha": "9d0e308475c98673ca2ea0e3a5492131af310dab",
-  "checkpoint_sha": "47a2972f9baeac47985c087f012be0ffb0917803",
-  "state": "WIP: default-off real hook and complete OriginalSourceService/canonical composition locally verified; isolated Mongo CI and production activation remain pending",
+  "checkpoint_sha": "34d8181e1cb923667e08fb9c8716146d75a25a03",
+  "state": "WIP: initial real Mongo CI found two bounded-read harness/API issues; fixes locally verified, next exact-head Mongo acceptance pending",
   "production_changed": false,
   "default_enabled": false,
   "verified": [
+    {
+      "command": "Same seven new financial suites with strict Motor index_information signature regression",
+      "exit_status": 0,
+      "result": "111 passed after bounded index metadata API fix. Real Mongo retry still required; no wire or production change."
+    },
     {
       "command": "PYTHONPATH=.:backend:backend/tests <isolated-venv>/python -m pytest -q backend/tests/test_erp_financial_projection.py backend/tests/test_erp_financial_wire.py backend/tests/test_erp_financial_order_wire.py backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_source.py backend/tests/test_erp_financial_order_source.py backend/tests/test_erp_financial_mount.py",
       "exit_status": 0,
@@ -50,11 +55,39 @@
     "Any production deployment, environment enablement, grant change, new production index or financial business write"
   ],
   "pending_decisions": [],
-  "ci": "Targeted workflow prepared; execution pending coordinator checkpoint/push and Draft PR",
+  "ci": {
+    "source_sha": "34d8181e1cb923667e08fb9c8716146d75a25a03",
+    "financial_source": {
+      "run_id": 49657848079,
+      "job_id": 152948083232,
+      "result": "2 failed,273 passed,33 subtests passed",
+      "artifact_id": 16933569997,
+      "no_skip_gate": "not executed because pytest failed",
+      "failures": [
+        "By-ID document bound passed(3<=4), but actual6keys exceeded incorrect4key expectation. Point interval termination keys now explicitly bounded at2*N without relaxing N document limit or no-COLLSCAN/no-SORT.",
+        "Window index readiness returned503 because index_information(maxTimeMS=1500) is unsupported by pinned PyMongo4.18.3/Motor3.7.1. Fixed to supported API under1.5s async deadline; new strict-signature regression failed before fix. Window keyset/replay acceptance has not yet run."
+      ]
+    },
+    "legacy_original": {
+      "run_id": 49657846925,
+      "job_id": 152948079376,
+      "result": "85 unit+3realMongo=88 passed; required acceptance marker printed"
+    },
+    "legacy_period": {
+      "run_id": 49657847922,
+      "job_id": 152948082635,
+      "result": "147 passed; ERP_PERIOD_SOURCE_AND_REAL_MONGO_ZERO_SKIP_PASS"
+    },
+    "legacy_mount": {
+      "run_id": 49657847016,
+      "job_id": 152948079634,
+      "result": "161 passed,33 subtests; ERP_ACTUAL_SERVER_MOUNTS_AND_REAL_MONGO_ZERO_SKIP_PASS; frozen provenance passed onLinux"
+    }
+  },
   "pr": null,
   "release_guard": "not invoked; no lease",
   "grant_or_business_writes": "none",
-  "next_safe_action": "Coordinator checkpoints/pushes this WIP and runs exact-head ERP authoritative financial source CI. Require all four real Mongo cases, bounded query plans, old source compatibility and zero skipped tests. Keep production routes/financial writes disabled; do not activate window mode or claim complete financial-event coverage from local tests.",
+  "next_safe_action": "Coordinator reviews and pushes the three-file Mongo API/query-plan correction plus this evidence update, then reruns exact-head financial-source CI. Require all four Mongo cases and the no-skip marker; keep all production flags/index/financial writes unchanged.",
   "wire_sha256": {
     "financial_wire.py": "11d6ad7ba8e7321a41845dc69b46383f429435f6fadafde946d70f39ee849012",
     "financial_order_wire.py": "c0db9fd71295bbd0e20b4229cd6e1e2cb44863888e93cf098d820ae5c3e4c7d1"

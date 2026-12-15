@@ -1,4 +1,5 @@
 """Bounded indexed financial decision reads. No index creation or business I/O writes."""
+import asyncio
 from datetime import timezone
 
 from . import financial_wire as wire
@@ -52,7 +53,10 @@ class MongoFinancialEventReader:
             allowDiskUse=False).to_list(length=len(identities))
 
     async def discovery_index_ready(self):
-        info = await self._db[SOURCE_NAMESPACE].index_information(maxTimeMS=1500)
+        # Motor/PyMongo index_information accepts session/comment only. Index
+        # metadata is finite (Mongo's per-collection index limit); bound the
+        # await without passing an unsupported server option to this API.
+        info = await asyncio.wait_for(self._db[SOURCE_NAMESPACE].index_information(), timeout=1.5)
         index = info.get(DISCOVERY_INDEX_NAME)
         return (type(index) is dict and list(index.get("key", [])) == DISCOVERY_INDEX_KEYS
             and not index.get("sparse") and not index.get("partialFilterExpression")

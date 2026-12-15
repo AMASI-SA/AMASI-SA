@@ -10,6 +10,7 @@ import pytest
 from erp_order_source import financial_wire as wire
 from erp_order_source.financial_routes import make_financial_source_router, mount_erp_financial_source_if_enabled
 from erp_order_source.financial_service import FinancialSourceService
+from erp_order_source.financial_reader import MongoFinancialEventReader, DISCOVERY_INDEX_KEYS, DISCOVERY_INDEX_NAME
 from erp_order_source.metadata import MongoSourceMetadata, NONCES, RATES
 from test_erp_financial_projection import decision, OWNER, PRIVATE
 from test_erp_financial_wire import CONFIG, NOW, request
@@ -191,3 +192,26 @@ def test_default_off_mount_performs_no_database_access():
     router = APIRouter(prefix="/api")
     assert mount_erp_financial_source_if_enabled(router, NoDatabase(), env={}) is False
     assert not router.routes
+
+
+def test_discovery_index_metadata_uses_the_actual_motor_signature_and_only_an_exact_complete_index():
+    class Indexes:
+        info = {}
+        # PyMongo4.18.3/Motor3.7.1 accept session/comment, not maxTimeMS.
+        async def index_information(self, session=None, comment=None):
+            return deepcopy(self.info)
+    class MetadataDatabase:
+        def __init__(self):
+            self.indexes = Indexes()
+        def __getitem__(self, name):
+            assert name == "operational_driver_review_events_v1"
+            return self.indexes
+    async def scenario():
+        db = MetadataDatabase()
+        reader = MongoFinancialEventReader(db)
+        assert await reader.discovery_index_ready() is False
+        for extra in ({}, {"sparse": True}, {"partialFilterExpression": {"decision": "approved"}},
+                      {"hidden": True}, {"expireAfterSeconds": 0}, {"collation": {"locale": "en"}}):
+            db.indexes.info = {DISCOVERY_INDEX_NAME: {"key": DISCOVERY_INDEX_KEYS, **extra}}
+            assert await reader.discovery_index_ready() is (not extra)
+    asyncio.run(scenario())

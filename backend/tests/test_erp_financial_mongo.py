@@ -154,7 +154,12 @@ def test_real_mongo_id_lookup_is_bounded_and_durable_nonce_race_returns_one_sign
         assert PRIVATE not in response.text and TOKEN not in response.text
         query = {"user_id": CONFIG.owner_id, "_id": {"$in": identities}}
         stats = await explain(db, SOURCE_NAMESPACE, bounded_pipeline(query, limit=4), "_id_")
-        assert stats["totalDocsExamined"] <= 4 and stats["totalKeysExamined"] <= 4
+        # Each point interval may also examine its terminating index key.
+        # Mongo7 reports three matched/fetched docs and six keys here, not one
+        # key per requested ID. Preserve the strict document bound and require
+        # O(number of IDs) keys, with neither a collection scan nor sort.
+        assert stats["totalDocsExamined"] <= len(identities)
+        assert stats["totalKeysExamined"] <= 2 * len(identities)
         assert await db[SOURCE_NAMESPACE].find({"_id": {"$in": [good["_id"], bad["_id"], foreign["_id"]]}}).sort("_id", 1).to_list(3) == protected
         assert await db[NONCES].count_documents({}) == 1
         assert (await db[RATES].find_one({}))["count"] == 1
