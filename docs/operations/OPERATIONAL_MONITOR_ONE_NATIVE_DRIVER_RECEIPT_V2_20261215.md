@@ -32,3 +32,12 @@ Even a successful result remains `coverage=partial`, `count=null`, `original_sou
 - The approved accounting base including #2446 must be preserved. This observer never introduces a new writer or financial business gate, and the 25-category monitor remains **partial**, not an authoritative total of all missing postings.
 
 **Hard block: NO merge/deployment, original production owner data access, financial posting/replay/retry, automatic flag/worker activation, bank account or ledger mutation under this review.**
+
+
+## Strict read-only index precondition
+
+The canonical native V2 bounded journal and **reversal** readers enforce fixed covered indexes on group/ledger/audit collections and never create them during a read. A review-only probe must report `needs_review` if the required original indexes are absent; absence of an index is **not** evidence a valid journal or reversal is absent.
+
+The disposable Mongo acceptance now explicitly calls `accounting_ledger_v2.bounded_order_evidence_indexes_v2(db, install=True)` only in its UUID-named localhost test database, *before* generating its synthetic original native courier approval. The upstream original native shipping fixture installs ordinary V2 ledger indexes, which need not include the distinct bounded reversal evidence index. This test-only setup never changes the monitoring observer or the original accounting writer, nor does it contact or install indexes in the live owner database.
+
+An independent stage operator must verify any existing indexes in a genuinely authorized clone and separately approve any schema operations outside this review; the monitor does not install them automatically. Never weaken the bounded reader, skip reversal checks or infer completed accounting from source approval merely to make a test pass.
