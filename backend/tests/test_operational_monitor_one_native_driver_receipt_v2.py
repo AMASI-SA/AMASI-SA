@@ -325,3 +325,30 @@ def test_private_receipt_bank_and_order_source_details_not_exposed(monkeypatch):
               "PRIVATE_RECEIPT_BYTES","PRIVATE_RECEIPT_URL","PRIVATE_CUSTOMER_PHONE",
               "PRIVATE_ACCOUNTANT_NOTE","PRIVATE_BANK_OR_POS_REF"):
         assert v not in repr(out)
+
+
+class NativeBsonInt64Like(int):
+    """Mimic bson.Int64's int subclass in the dependency-free focused suite."""
+
+
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
+def test_native_bson_int64_like_halalas_subclass_is_accepted(monkeypatch, method):
+    monkeypatch.setenv(probe.FLAG, "1")
+    stubs(monkeypatch)
+    db = DB(method)
+    for leg in db.journal["entries"]:
+        leg["amount_minor"] = NativeBsonInt64Like(VALUE)
+    out = asyncio.run(verify(db))
+    assert out["status"] == "verified_partial"
+    assert out["one_native_v2_journal_verified"] is True
+
+
+@pytest.mark.parametrize("invalid", [True, False, 12050.0, "12050", None])
+def test_noninteger_halalas_never_valid_even_if_equal_to_numeric_amount(monkeypatch, invalid):
+    monkeypatch.setenv(probe.FLAG, "1")
+    stubs(monkeypatch)
+    db = DB()
+    db.journal["entries"][0]["amount_minor"] = invalid
+    out = asyncio.run(verify(db))
+    assert out["status"] == "needs_review"
+    assert out["one_native_v2_journal_verified"] is False
