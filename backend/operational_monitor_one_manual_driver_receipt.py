@@ -27,6 +27,7 @@ REVIEW_FIELDS = {
     "driver_id": 1, "order_id": 1, "order_number": 1,
     "payment_method": 1, "amount": 1, "currency": 1,
     "status": 1, "revision": 1, "financial_source": 1,
+    "receipt_reference": 1, "bank_account_id": 1,
     "manual_approval_policy": 1, "manual_approval_event_id": 1,
     "operational_approval_status": 1, "operational_review_revision": 1,
     "operational_event_id": 1,
@@ -125,7 +126,8 @@ def _checked_decision(owner, review, event):
             or result.get("financial_source") != "manual"):
         return None
     fields = ("id", "assignment_id", "driver_id", "order_id", "order_number",
-              "amount", "currency", "payment_method", "revision")
+              "amount", "currency", "payment_method", "revision",
+              "receipt_reference", "bank_account_id")
     if any(original.get(field) != review.get(field)
            for field in fields if field != "revision"):
         return None
@@ -137,7 +139,12 @@ def _checked_decision(owner, review, event):
     if posting in ("queued", "pending_accounting"):
         outcome = event.get("posting_result")
         if (type(outcome) not in (type(None), dict)
-                or (type(outcome) is dict and outcome.get("status") != posting)
+                or (type(outcome) is dict and (
+                    outcome.get("status") != posting
+                    or outcome.get("event_id") != event_id
+                    or outcome.get("movement_id") is not None
+                    or outcome.get("obligation_id") is not None
+                ))
                 or review.get("financial_source") != "manual"
                 or review.get("operational_event_id") is not None
                 or event.get("fact") is not None):
@@ -157,7 +164,12 @@ def _checked_decision(owner, review, event):
                 or event["fact"].get("payment_method") != review.get("payment_method")
                 or _exact_amount(event["fact"].get("amount")) != _exact_amount(review.get("amount"))
                 or type(event.get("posting_result")) is not dict
-                or event["posting_result"].get("status") != "posted"):
+                or event["posting_result"].get("status") != "posted"
+                or event["posting_result"].get("event_id") != event_id
+                or event["posting_result"].get("movement_id")
+                    != event["fact"].get("movement_id")
+                or event["posting_result"].get("obligation_id")
+                    != event["fact"].get("obligation_id")):
             return None
         return posting
     return None
