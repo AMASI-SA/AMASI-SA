@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "shared_build_preservation_passed_original_v5_prepare_active_unpublished",
+  "status": "one_final_publish_started_new_visible_success_and_verify_pending",
   "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
@@ -50,13 +50,13 @@
   "production_financial_writes": false,
   "mobile_changed": false,
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2446",
-  "release_lease_or_publish": "Own original v5 lease ACTIVE for A f32/M822/rg5-a3a918, actor receipt-fast-ack-2446, prepared2026-12-15T00:40:01.994926+00:00. PREPARED_2446.json. No publish click yet; do not prepare again or clear another lease.",
+  "release_lease_or_publish": "Own original v5 lease ACTIVE for A f32/M822/rg5-a3a918, actor receipt-fast-ack-2446. Original prepublish passed2026-12-15T00:42:15.062151+00:00; exactly ONE final Publish changes click then NEW Deployment Started Dec15,03:42AM/packaging observed. PUBLISH_STARTED_2446.json. No visible success/verify yet; never publish or prepare again.",
   "unrelated_work_preserved": [
     "Original dirty Qoyod checkout and unsaved cloud editors",
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Shared M822 preservation and configured adapter passed, all1411 untracked members unchanged; original prepare exit0 with exact A/M/RID, own lease ACTIVE. Open Emergent Republish confirmation then original prepublish immediately before exactly ONE final Re-publish changes click. Require NEW visible success, then pinned NEW2446 original verifier3/inactive. Do not rerun prepare or source update. Frozen A/B and retired2444 prohibition remain.",
+  "next_safe_action": "Monitor only the ONE deployment started Dec15,03:42AM. No repeat prepare/source update/publish. Require NEW explicit visible success, then run pinned VERIFY_DEPLOYED_RELEASE_2446.py with exact M822e80970f376c086677fbc773a5516e54f9a21b once: original verify internal3 and final inactive. No business mutation as a test; frozen A/B and retired2444 prohibition remain.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",

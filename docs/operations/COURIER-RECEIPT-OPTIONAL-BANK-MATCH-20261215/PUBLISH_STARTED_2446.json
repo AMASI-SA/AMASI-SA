@@ -1,0 +1,22 @@
+{
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "original_prepublish": {
+    "exit_code": 0,
+    "ready_to_publish": true,
+    "at": "2026-12-15T00:42:15.062151+00:00",
+    "protocol_version": 5,
+    "private_stdout_sha256": "9c90659010dbdf855dcc5671ed10c89728119b26407d3e17a9a1a1880efed247"
+  },
+  "final_publish_clicks": 1,
+  "observed_emergent_status": "Deployment Started Dec 15, 03:42 AM",
+  "observed_stage": "Packaging your latest changes",
+  "previous_visible_success": "Dec15,01:04AM / platform17d7ccd",
+  "success_observed": false,
+  "original_verify_started": false,
+  "lease": "owned ACTIVE; no second prepare/update/publish",
+  "production_changed": "deployment_in_progress; not yet proved",
+  "financial_writes": false,
+  "next": "Monitor this deployment only. After NEW explicit visible success, run pinned NEW2446 original verify3 helper with exact M and require post-status inactive."
+}
