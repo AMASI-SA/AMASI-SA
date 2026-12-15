@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "new_visible_success_original_three_probe_verifier_running",
+  "status": "COMPLETE_published_exact_identity_verified_three_probes_lease_inactive",
   "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
@@ -46,17 +46,17 @@
     "Fresh corrected sourcef32 real-Mongo combined suite169passed,231.48s,exit0,zero skips/failures. Includes UNCHANGED native decision history, native POS/manual and payment-review financial journals; operational permission/manual DTO, mutex/concurrency/rollback, storage formats,3projected scope-selector cases, real replay, workspace and operational full HTTP bank journeys. XML SHA retained in sanitized LOCAL_NATIVE_REGRESSION.json. Native history tests were not changed or weakened.",
     "Corrected sourceA hosted native-contract passed891tests plus549subtests,159.36s,exit0. Hosted Store Delivery428passed,58.93s,exit0. Source Readiness preflight, Host20/24 dispatcher and clean two-build Linux candidate passed run49426242834; candidate artifact16826533101 archive SHA2566a145b27d9c1f12d59ce85158bafd87d33e41fe19cfbcb84f3a6a205a997536a verified, original A/J/backend1593/control353 Git manifests exact. NewB19af committed exact candidate bytes and ONLY release-intent-v5.json; remote full SHA matched. No retired2444 identity reused."
   ],
-  "production_changed": false,
+  "production_changed": true,
   "production_financial_writes": false,
   "mobile_changed": false,
   "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2446",
-  "release_lease_or_publish": "Own original v5 lease ACTIVE for A f32/M822/rg5-a3a918, actor receipt-fast-ack-2446. Original prepublish passed2026-12-15T00:42:15.062151+00:00; exactly ONE final Publish changes click then NEW Deployment Started Dec15,03:42AM/packaging observed. PUBLISH_STARTED_2446.json. No visible success/verify yet; never publish or prepare again.",
+  "release_lease_or_publish": "Exactly one publish after original prepublish success. NEW visible green Deployment finished Dec15,03:54AM/platform02d6164. Original verify exit0/verified true/checks3 exact A/M/RID, completed2026-12-15T01:09:39.651291+00:00; final original status active=false. VERIFIED_DEPLOYMENT_2446.json.",
   "unrelated_work_preserved": [
     "Original dirty Qoyod checkout and unsaved cloud editors",
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Pinned NEW2446 verifier already RUNNING as ownPID25956, started2026-12-15T00:57:02.830960+00:00 after new visible success. VERIFY_STARTED_2446.json. Read private /tmp/receipt-2446-verification-20261215.json/log to completion; do not start another. Require original exit0/verified true/checks3/exact A M RID and final inactive. No repeat prepare/source update/publish or business mutation. Do not claim exact runtime success before completion.",
+  "next_safe_action": "No further deployment, source update, prepare, verifier or business action required for this task. Report the saved-acknowledgement fix and no APK update. Any future reported device failure must be investigated with a fresh trace; do not re-approve saved receipts as a test or reuse this release.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -147,5 +147,50 @@
     "financial_writes": false
   },
   "verification_helper": "VERIFY_DEPLOYED_RELEASE_2446.py binds newA/runtime identity and exact prepared production merge SHA argv. Run only after NEW visible Deployment Succeeded. It runs the original guard verify once (internal3), checks exact identity and final inactive status. No financial writes or publishing; preserve log/receipt privately.",
-  "hosted_state": "Exact B all40 completed:34 success and6 expected out-of-scope job skips, no failures/pending. Operational9091tests+151subtests, demand113 and shipping16+18subtests passed; missing/skipped-test gates passed. Stock7492tests+97subtests passed with zero skips/failures/errors. Full snapshot HOSTED_CHECKS_2446.json. Fresh cloud original status inactive, shared HEAD still J/tracked clean; no merge/lease/shared update/publish yet."
+  "hosted_state": "All exact B40 checks completed:34success/6expected job skips, zero failed/pending; unit-test missing/skipped gates passed. HOSTED_CHECKS_2446.json. Normal M has J/B parents and exact B tree. MERGE_2446.json.",
+  "final_verification": {
+    "verified": true,
+    "checks": 3,
+    "protocol_version": 5,
+    "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+    "intent_git_sha": "19af14cb3840d9d0124411c120a0848932bc7052",
+    "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+    "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+    "frontend_artifact_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+    "frontend_checked_requests_per_probe": 776,
+    "backend_file_count": 1593,
+    "backend_tree_sha256": "584c6d298cfe67de9f59f9c6ebaf849b85e3ba4a9515ad506c2f6412a69bb09f",
+    "release_control_file_count": 353,
+    "release_control_tree_sha256": "7ef2c1611994ea83d30da3e8970bae58d90239291b02103ad75e5f882f5278ad",
+    "boot_observations": [
+      "2026-12-15T00:54:06.652688+00:00",
+      "2026-12-15T00:53:36.272883+00:00"
+    ],
+    "original_verify_started_at": "2026-12-15T00:57:02.830960+00:00",
+    "finished_at": "2026-12-15T01:09:39.651291+00:00",
+    "exit_code": 0,
+    "post_status": {
+      "active": false
+    },
+    "original_log_sha256": "708f5feeaa47313d73da46ae3dcde0d3378cfc8196928d509ccd3a03a0f6e608",
+    "original_log_bytes": 43425,
+    "command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "original_verify_invocations": 1,
+    "visible_platform_success": "new green Deployment finished Dec15,03:54AM/platform02d6164",
+    "publish_clicks": 1,
+    "production_changed": true,
+    "financial_writes_as_tests": false,
+    "apk_changed": false,
+    "limitations": [
+      "No real production receipt decision was performed as a test; actual installed Android request latency remains unmeasured.",
+      "This change does not resolve or certify unrelated historic/global balance acceptance holds.",
+      "Platform UI exposes high-level build stages/runtime logs, not a complete Cloud Build command transcript; exact running artifact/source proof comes from the original verifier."
+    ]
+  },
+  "remaining_work_for_this_task": [],
+  "limits": [
+    "Actual installed Android binary/request latency was not measured; no production receipt was approved as a test.",
+    "Existing unrelated global/historical financial acceptance holds remain PARTIAL; no100percent balance certification.",
+    "Platform build UI lacks a complete Cloud command transcript; original deployed artifact/source verification passed."
+  ]
 }

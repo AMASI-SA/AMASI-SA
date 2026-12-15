@@ -1,0 +1,39 @@
+{
+  "verified": true,
+  "checks": 3,
+  "protocol_version": 5,
+  "source_git_sha": "f32eecdad55edd200d2583951b8380b17f935ca1",
+  "intent_git_sha": "19af14cb3840d9d0124411c120a0848932bc7052",
+  "deployment_git_sha": "822e80970f376c086677fbc773a5516e54f9a21b",
+  "release_id": "rg5-a3a9185c353c0834c59c77a088ec7ed0fdda2b19f6241c0d6f0617307b1e60d8",
+  "frontend_artifact_tree_sha256": "f4e94f580b9357a5cdf1cee741da386a5677d79fab8e28253c85acec65ee450b",
+  "frontend_checked_requests_per_probe": 776,
+  "backend_file_count": 1593,
+  "backend_tree_sha256": "584c6d298cfe67de9f59f9c6ebaf849b85e3ba4a9515ad506c2f6412a69bb09f",
+  "release_control_file_count": 353,
+  "release_control_tree_sha256": "7ef2c1611994ea83d30da3e8970bae58d90239291b02103ad75e5f882f5278ad",
+  "boot_observations": [
+    "2026-12-15T00:54:06.652688+00:00",
+    "2026-12-15T00:53:36.272883+00:00"
+  ],
+  "original_verify_started_at": "2026-12-15T00:57:02.830960+00:00",
+  "finished_at": "2026-12-15T01:09:39.651291+00:00",
+  "exit_code": 0,
+  "post_status": {
+    "active": false
+  },
+  "original_log_sha256": "708f5feeaa47313d73da46ae3dcde0d3378cfc8196928d509ccd3a03a0f6e608",
+  "original_log_bytes": 43425,
+  "command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+  "original_verify_invocations": 1,
+  "visible_platform_success": "new green Deployment finished Dec15,03:54AM/platform02d6164",
+  "publish_clicks": 1,
+  "production_changed": true,
+  "financial_writes_as_tests": false,
+  "apk_changed": false,
+  "limitations": [
+    "No real production receipt decision was performed as a test; actual installed Android request latency remains unmeasured.",
+    "This change does not resolve or certify unrelated historic/global balance acceptance holds.",
+    "Platform UI exposes high-level build stages/runtime logs, not a complete Cloud Build command transcript; exact running artifact/source proof comes from the original verifier."
+  ]
+}
