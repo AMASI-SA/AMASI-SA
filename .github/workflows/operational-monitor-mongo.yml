@@ -1,0 +1,103 @@
+name: Operational Monitoring Isolated Mongo Acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'backend/operational_monitor_snapshot_publisher.py'
+      - 'backend/operational_monitor_read_model.py'
+      - 'backend/operational_web_page_policy.py'
+      - 'backend/operational_balance_routes.py'
+      - 'backend/tests/test_operational_balance_monitor_routes.py'
+      - 'backend/operational_monitor_paid_page*.py'
+      - 'backend/operational_monitor_provider_receipt*.py'
+      - 'backend/tests/test_mz2_monitor_provider_receipt_mongo.py'
+      - 'backend/operational_monitor_paid_effect_overlaps.py'
+      - 'backend/operational_monitor_native_paid_probe.py'
+      - 'backend/operational_monitor_one_native_input_vat_journal.py'
+      - 'backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py'
+      - 'backend/tests/test_mz2_monitor_paid_page_mongo.py'
+      - 'backend/operational_monitor_native_salla_audit_store.py'
+      - 'backend/tests/test_mz2_monitor_native_salla_mongo.py'
+      - 'backend/tests/test_mz2_monitor_mongo_acceptance.py'
+      - 'backend/operational_monitor_saved_bank_receipts.py'
+      - 'backend/tests/test_mz2_monitor_saved_bank_mongo.py'
+      - '.github/workflows/operational-monitor-mongo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  saved-monitor-mongo:
+    name: Real isolated MongoDB monitor snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: backend
+      PYTHON_DOTENV_DISABLED: '1'
+      MONITOR_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install isolated Mongo/pytest packages only
+        run: python -m pip install --disable-pip-version-check pytest==9.1.1 pytest-asyncio==1.3.0 motor==3.7.1 pymongo==4.18.3
+      - name: Start a disposable local MongoDB replica set
+        run: |
+          set -euo pipefail
+          docker run -d --name monitor-acceptance-mongo -p 127.0.0.1:27306:27306 mongo:8.0.12 --port 27306 --replSet monitoracceptance --bind_ip_all --wiredTigerCacheSizeGB 0.25
+          for attempt in $(seq 1 40); do
+            if docker exec monitor-acceptance-mongo mongosh --port 27306 --quiet --eval 'db.adminCommand({ping:1})'; then break; fi
+            sleep 1
+          done
+          docker exec monitor-acceptance-mongo mongosh --port 27306 --quiet --eval 'rs.initiate({_id:"monitoracceptance",members:[{_id:0,host:"127.0.0.1:27306"}]})'
+          for attempt in $(seq 1 40); do
+            if docker exec monitor-acceptance-mongo mongosh --port 27306 --quiet --eval 'if(!db.hello().isWritablePrimary){quit(1)}'; then break; fi
+            sleep 1
+          done
+          docker exec monitor-acceptance-mongo mongosh --port 27306 --quiet --eval 'if(!db.hello().isWritablePrimary){quit(1)}'
+      - name: Verify pinned isolated source
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+      - name: Real MongoDB only monitoring collections and owner-state checks
+        run: python -m pytest --noconftest -q backend/tests/test_mz2_monitor_mongo_acceptance.py backend/tests/test_mz2_monitor_native_salla_mongo.py backend/tests/test_mz2_monitor_saved_bank_mongo.py --asyncio-mode=auto --tb=short -ra
+      - name: Install existing order page and operational balance test dependencies
+        run: >-
+          python -m pip install --disable-pip-version-check
+          fastapi==0.142.2 pydantic==2.13.5 httpx==0.28.1 python-multipart==0.0.32
+          opentelemetry-api==1.45.3 cryptography==50.0.0
+          reportlab==4.5.1 PyMuPDF==1.28.2 qrcode==8.2
+          bcrypt==4.1.3 PyJWT==2.15.0 openpyxl==3.1.5
+          email-validator==2.3.0 python-dotenv==1.2.2 requests==2.34.2
+      - name: Install existing native fixture's isolated-test-only mock dependency
+        # Imported upstream native accounting test fixture references mongomock_motor.
+        # This adds no package to any application or production dependency.
+        run: python -m pip install --disable-pip-version-check mongomock-motor==0.0.36
+      - name: Real disposable native VAT seal and legacy expense GL partial readbacks
+        env:
+          # The imported native Mongo fixture fails without this strict local URI.
+          MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
+          PYTHONPATH: backend:backend/tests
+          PYTHON_DOTENV_DISABLED: '1'
+        run: >-
+          python -B -m pytest --noconftest -q
+          backend/tests/test_mz2_monitor_one_native_vat_journal_mongo.py
+          backend/tests/test_mz2_monitor_one_legacy_expense_gl_mongo.py
+          backend/tests/test_mz2_monitor_one_supplier_payment_mongo.py
+          backend/tests/test_mz2_monitor_one_driver_receipt_effect_mongo.py
+          backend/tests/test_mz2_monitor_one_manual_driver_receipt_mongo.py
+          backend/tests/test_mz2_monitor_one_native_driver_receipt_mongo.py
+          --asyncio-mode=auto --tb=short -ra
+      - name: Compare isolated paid orders, accountant receipts and settlement journals
+        env:
+          PYTHONPATH: backend:backend/tests
+          OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27306/?replicaSet=monitoracceptance
+        run: python -B -m pytest --noconftest -q backend/tests/test_mz2_monitor_paid_page_mongo.py backend/tests/test_mz2_monitor_provider_receipt_mongo.py backend/tests/test_operational_balance_monitor_routes.py --tb=short -ra
+      - name: Remove isolated MongoDB container
+        if: always()
+        run: docker rm -f monitor-acceptance-mongo || true
