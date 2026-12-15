@@ -113,6 +113,7 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
             )
             group, legs = journal["group"], journal["entries"]
             meta=group.get("metadata") or {}
+            trace = {}
             diag.update({
                 "canonical_journal_verified": True,
                 "journal_source_matches": group.get("source") == "mz2_shipping_native_v1",
@@ -127,8 +128,9 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
                 "two_leg_statuses": all(leg.get("status") == "posted" for leg in legs),
                 "two_leg_types": all(leg.get("entry_type") == "driver_payment_settlement" for leg in legs),
                 "two_leg_owner": all(leg.get("user_id") == OWNER for leg in legs),
-                "native_source_proof": _proof(OWNER, review, receipt_row, ev, journal, bank_row),
+                "native_source_proof": _proof(OWNER, review, receipt_row, ev, journal, bank_row, _test_trace=trace),
             })
+            diag["failed_proof_stage"] = trace.get("failed_stage")
             # All diagnostics below are synthetic fixture-only boolean tests.
             # Never print names/IDs/amounts/account numbers or source documents.
             from operational_monitor_one_native_driver_receipt_v2 import _money, _id
@@ -233,7 +235,7 @@ async def test_real_original_native_driver_approval_sealed_two_legs_read_only(
             diag["bank_row_exists"] = bank_row is not None
             diag["bank_action_correct"] = (bank_row or {}).get("accounting_action") == "driver_payment_review"
             diag["bank_group_matches"] = (bank_row or {}).get("accounting_txn_group_id") == posted["txn_group_id"]
-        assert out["status"] == "verified_partial", {"false_checks": sorted(k for k,v in diag.items() if v is False), "reader_error_type": diag.get("canonical_reader_exception_type"), "reason": out.get("reason_code")}
+        assert out["status"] == "verified_partial", {"false_checks": sorted(k for k,v in diag.items() if v is False), "reader_error_type": diag.get("canonical_reader_exception_type"), "reason": out.get("reason_code"), "proof_stage": diag.get("failed_proof_stage")}
     assert out["one_native_v2_journal_verified"] is True
     assert out["one_original_review_and_receipt_linked"] is True
     assert out["effect_kind"] == kind
