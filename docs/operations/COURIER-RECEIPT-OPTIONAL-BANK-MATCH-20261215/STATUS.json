@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/receipt-ack-native-preservation-20261215",
   "baseline_sha": "363414c509dcb4d299969df03c745c8eda8f6dce",
-  "status": "wip_preserve_unrelated_native_v2_journal_history_new_source_validation_pending",
+  "status": "source_candidate_operational_fast_ack_native_preservation_validation_pending",
   "user_requirement": "Fast durable permission-authorized bank/POS approvals for the current operational accounting workflow, without mandatory statement matching/setup/source proof gates and without a new APK. Preserve unrelated native-v2 atomic journal and native decision history.",
   "acceptance": [
     "One fresh employee receipt-review grant authorizes tenant-wide manual bank/POS receipt decisions; no bank use or statement visibility grant is implied.",
@@ -40,19 +40,20 @@
     "Hosted native-contract and Store Delivery collection exposed an unchanged re-export still importing the renamed HTTP acceptance test. Updated that registration to the manual-ack test name. Its full evidence module now collects86cases, and the registered real HTTP case passed locally:1passed/85deselected,7.29s,exit0. Source829 readiness/other checks are superseded for final identity; fresh exact-head hosted CI is required. No runtime source change in this follow-up fix.",
     "Hosted Store Delivery2aa:393passed/35failed. All failures were old HTTP expectations requiring original statement matching/phase gates; new manual API deliberately accepts those decisions. Preserve the strict writer original-byte, namespace-duplicate and historical-claim checks as direct strict reconciliation tests; update actual HTTP bank journeys to saved fast acknowledgement, durable manual posting, unmatched statement status and no import requirement. These test adaptations are WIP and require a full Store Delivery rerun. No new runtime change and no intent from2aa may be deployed.",
     "Full native-contract CI on retiredB exposed a genuine cross-workflow regression: blanket early manual dispatch bypassed native-v2 journal/history. Preserve that native writer and its original native options unchanged for receipts outside operational accounting; operational-bound receipts keep manual handling even across a phase/setup change. Dispatch uses only status/control headers, never the full monetary state. Existing native history tests are preserved unchanged, not weakened. New3scope/header cases added. Validation pending.",
-    "Retired source7b full local Store Delivery428passed/231.44s and hosted428passed/79.41s. RetiredB isolated original cloud adapter passed. These remain evidence for unchanged paths, not validation of this correction or authority to deploy the retired identity."
+    "Retired source7b full local Store Delivery428passed/231.44s and hosted428passed/79.41s. RetiredB isolated original cloud adapter passed. These remain evidence for unchanged paths, not validation of this correction or authority to deploy the retired identity.",
+    "PR2444 explicitly closed UNMERGED as superseded; new Draft2446 created and attached. New source dfe4a3baafbbe923a4f93a336143944e08a329bd pushed/full SHA matched; intent history since J remains empty. Owned Mongo restarted hidden as22816 only after old40508 absent, exact retained executable/dbpath and free port27315 checks; replica primary verified. Fresh full native-history/manual regressions pending."
   ],
   "production_changed": false,
   "production_financial_writes": false,
   "mobile_changed": false,
-  "pr": null,
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2446",
   "release_lease_or_publish": "none for this follow-up; prior PR2440 completed and its lease is inactive",
   "unrelated_work_preserved": [
     "Original dirty Qoyod checkout and unsaved cloud editors",
     "Frozen PR2440 source, intent, verified release and never-deploy evidence branch",
     "Separate cancellation PR2438 and existing financial-acceptance holds"
   ],
-  "next_safe_action": "Push WIP branch, retire PR2444 and its release/helpers in ledger. Restart only the owned disposable Mongo after identity/port checks; run unchanged real native review/history + operational manual/HTTP suites. Create new Draft PR, await all hosted checks, freeze a completely new A/B identity after source is final; never run retired2444 helpers or deployB.",
+  "next_safe_action": "Await and inspect exact current-source CI; run unchanged native journal/history/POS/payment review plus operational manual, real Mongo replay and full HTTP bank journey regressions against owned local fixture22816. If green, freeze a NEW Linux candidate A/B for2446; old2444 release/helpers remain prohibited. No shared source change, lease or publish.",
   "latest_scope": [
     "Permission-authorized manual approval for both bank and POS, with actor/time audit and tenant isolation.",
     "Suspend matching, source evidence and setup business blockers on the user-facing manual approval path; retain the old strict path separately.",
@@ -102,5 +103,13 @@
     "release_id": "rg5-b4b103ce730bc615a2d1b9d8107915ce8434ee06f850ddbc8dd0262b5b0adbea",
     "policy": "DO NOT MERGE OR DEPLOY. Isolated adapter passed but full native history CI failed; no shared source mutation, lease, publication or production writes occurred."
   },
-  "source_ancestry": "New source branch starts from retired sourceA7b before intentB. No reset/rebase or v5 intent-history reuse: J..new-source has no release-intent changes. A new final source/candidate/intent-only pair and PR are mandatory."
+  "source_ancestry": "New source branch starts from retired sourceA7b before intentB. No reset/rebase or v5 intent-history reuse: J..new-source has no release-intent changes. A new final source/candidate/intent-only pair and PR are mandatory.",
+  "local_fixture": {
+    "pid": 22816,
+    "port": 27315,
+    "replica": "optionalReceipt1215",
+    "owner_record": "private fixture-owner-native-preservation.json",
+    "production": false,
+    "state": "owned loopback primary verified; prior40508 stopped, same retained disposable dbpath"
+  }
 }
