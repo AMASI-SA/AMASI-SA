@@ -15,11 +15,15 @@ MAX_RECEIPTS = 500
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 REVIEWS = "store_delivery_payment_reviews"
 RECEIPTS = "store_delivery_receipts"
+MANUAL_POLICY = "employee_manual_receipt_approval_v1"
 FIELDS_REVIEW = {
     "_id": 0, "user_id": 1, "id": 1, "assignment_id": 1,
     "driver_id": 1, "order_id": 1, "order_number": 1,
     "status": 1, "payment_method": 1, "receipt_reference": 1,
     "amount": 1, "currency": 1,
+    "manual_approval_policy": 1, "manual_approval_event_id": 1,
+    "financial_source": 1, "accounting_posting_status": 1,
+    "operational_event_id": 1,
 }
 FIELDS_RECEIPT = {
     "_id": 0, "user_id": 1, "assignment_id": 1, "driver_id": 1,
@@ -93,11 +97,45 @@ def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id):
         matches = [receipt for receipt in candidates
                    if receipt.get("driver_id") == driver and receipt.get("token") == token]
         if status == "approved":
-            # A signed approval and a real bank/POS effect must be independently
-            # verified via existing validated_review_facts. This is NOT 'missing'.
-            row.update(
-                status="source_unavailable", reason_code="approved_receipt_effect_not_checked",
-                reason_label="تم اعتماد الإيصال ولم تكتمل مطابقة القيد الفعلي")
+            # The approved #2446 policy separately acknowledges a receipt
+            # BEFORE the existing financial worker has posted any bank/POS
+            # effect. These are saved source-status observations ONLY, not
+            # signed-decision/GL/bank proof. Do not read or trigger the worker.
+            if review.get("manual_approval_policy") == MANUAL_POLICY:
+                ack = review.get("manual_approval_event_id")
+                stage = review.get("accounting_posting_status")
+                financial = review.get("financial_source")
+                if (type(ack) is not str or not HEX.fullmatch(ack)):
+                    row.update(
+                        status="needs_review",
+                        reason_code="manual_driver_receipt_acknowledgement_unverified",
+                        reason_label="اعتماد الإيصال مسجل لكن رابط القرار الأصلي غير مثبت")
+                elif stage == "queued" and financial == "manual":
+                    row.update(
+                        status="awaiting_execution",
+                        reason_code="manual_driver_receipt_accounting_queued",
+                        reason_label="اعتماد الإيصال محفوظ والمعالجة المحاسبية في الانتظار؛ لم يثبت تسجيل الأثر المالي")
+                elif stage == "pending_accounting" and financial == "manual":
+                    row.update(
+                        status="needs_review",
+                        reason_code="manual_driver_receipt_accounting_pending",
+                        reason_label="اعتماد الإيصال محفوظ لكن المعالجة المحاسبية تحتاج مراجعة")
+                elif stage == "posted" and financial == "operational":
+                    row.update(
+                        status="source_unavailable",
+                        reason_code="manual_driver_receipt_posted_effect_unverified",
+                        reason_label="تظهر علامة تسجيل الأثر المالي؛ يلزم تحقق مستقل من الحركة الأصلية")
+                else:
+                    row.update(
+                        status="needs_review",
+                        reason_code="manual_driver_receipt_accounting_status_conflict",
+                        reason_label="حالة الاعتماد لا تطابق حالة معالجة الإيصال؛ راجع المصدر")
+            else:
+                # A legacy approval still needs independent canonical effect
+                # verification, never treat approved as a sealed journal.
+                row.update(
+                    status="source_unavailable", reason_code="approved_receipt_effect_not_checked",
+                    reason_label="تم اعتماد الإيصال ولم تكتمل مطابقة القيد الفعلي")
             found.append(row)
             continue
         if (not isinstance(token, str) or not token.strip() or len(matches) != 1
