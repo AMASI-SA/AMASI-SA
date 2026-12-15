@@ -287,6 +287,43 @@ def test_revocation_during_original_sealed_read_rejects(monkeypatch):
         asyncio.run(verify(DB(),auth=iter([OWNER,"revoked"])))
 
 
+@pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
+@pytest.mark.parametrize("boundary", [
+    "read_bounded_verified_journal_v2", "has_bounded_journal_reversal_v2",
+])
+def test_permission_revoked_during_final_journal_read_rejects(monkeypatch, method, boundary):
+    monkeypatch.setenv(probe.FLAG, "1")
+    stubs(monkeypatch)
+    db = DB(method)
+    before = {name: deepcopy(col.rows) for name, col in db.originals.items()}
+    authorization = {"allowed": True}
+    ledger = sys.modules["accounting_ledger_v2"]
+    original_read = getattr(ledger, boundary)
+    reads = 0
+
+    async def revoke_during_final_read(*args, **kwargs):
+        nonlocal reads
+        result = await original_read(*args, **kwargs)
+        reads += 1
+        if reads == 2:
+            authorization["allowed"] = False
+        return result
+
+    async def authorize():
+        return OWNER if authorization["allowed"] else "revoked"
+
+    async def inspect():
+        return await probe.read_one_native_approved_courier_receipt_v2(
+            db, owner_id=OWNER, bound_owner_id=OWNER,
+            authorize_owner=authorize, review_id=REVIEW,
+        )
+
+    monkeypatch.setattr(ledger, boundary, revoke_during_final_read)
+    with pytest.raises(ValueError, match="authorization revoked"):
+        asyncio.run(inspect())
+    assert {name: col.rows for name, col in db.originals.items()} == before
+
+
 def test_source_changed_between_two_readbacks_fails_closed(monkeypatch):
     monkeypatch.setenv(probe.FLAG,"1")
     stubs(monkeypatch)

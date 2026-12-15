@@ -41,3 +41,9 @@ The canonical native V2 bounded journal and **reversal** readers enforce fixed c
 The disposable Mongo acceptance now explicitly calls `accounting_ledger_v2.bounded_order_evidence_indexes_v2(db, install=True)` only in its UUID-named localhost test database, *before* generating its synthetic original native courier approval. The upstream original native shipping fixture installs ordinary V2 ledger indexes, which need not include the distinct bounded reversal evidence index. This test-only setup never changes the monitoring observer or the original accounting writer, nor does it contact or install indexes in the live owner database.
 
 An independent stage operator must verify any existing indexes in a genuinely authorized clone and separately approve any schema operations outside this review; the monitor does not install them automatically. Never weaken the bounded reader, skip reversal checks or infer completed accounting from source approval merely to make a test pass.
+
+## Final owner authorization after bounded evidence reads
+
+The standalone observer rechecks owner authorization after both source/journal readbacks and their consistency comparison, immediately before returning the proof result. Its intermediate authorization check remains before the second readback, so an already revoked owner cannot start that second observation. Revocation during the final journal or reversal read must also reject the result, including bank and POS receipts. This is a read-only authorization check; it adds no route, worker, financial write or monitor activation.
+
+Four deterministic synthetic regression cases revoke permission inside the final canonical journal or reversal read for both payment methods. They must reject the result and preserve all synthetic source records. These tests do not perform the independently required original-owner acceptance in #2436.

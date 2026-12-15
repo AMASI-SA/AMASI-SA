@@ -350,6 +350,10 @@ async def read_one_native_approved_courier_receipt_v2(
                         for x in (event2, receipt2, bank2, journal2))
     if _digest(current) != before_review or after_parts != before_parts:
         raise ValueError("native driver receipt original source or journal changed during read")
+    # The final journal/reversal reads may outlive the earlier permission check.
+    # Reauthorize after all source reads before releasing their proof result.
+    if await authorize_owner() != owner_id:
+        raise ValueError("native driver receipt owner authorization revoked")
     return _result(
         owner_id, review_id, "verified_partial" if matched and matched2 else "needs_review",
         "native_driver_one_original_sealed_v2_journal_matched" if matched and matched2
