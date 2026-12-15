@@ -257,7 +257,7 @@ async def read_one_native_approved_courier_receipt_v2(
 
     async def one(collection, query, fields=None):
         cursor = db[collection].find(
-            query, fields or {"_id": 0}, max_time_ms=1500,
+            query, fields, max_time_ms=1500,
         ).limit(2)
         rows = await cursor.to_list(2)
         if type(rows) is not list or len(rows) > 1:
@@ -284,14 +284,11 @@ async def read_one_native_approved_courier_receipt_v2(
                        "native_driver_saved_journal_link_unverified")
 
     async def source_proofs(review):
+        # The ORIGINAL full event is necessary to recompute its seal.
+        # It is never returned to users or placed in monitor projections.
         event = await one(EVENTS, {
             "user_id": owner_id, "_id": event_id, "kind": "driver_payment_review",
-        }, {"_id": 1})
-        # Fetch FULL original event for its original immutable seal.
-        if event is not None:
-            event = await one(EVENTS, {
-                "user_id": owner_id, "_id": event_id, "kind": "driver_payment_review",
-            }, {})
+        })
         receipt = await one(RECEIPTS, {
             "user_id": owner_id, "driver_id": review.get("driver_id"),
             "assignment_id": review.get("assignment_id"),
