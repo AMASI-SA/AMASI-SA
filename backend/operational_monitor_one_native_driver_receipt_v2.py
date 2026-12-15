@@ -217,7 +217,11 @@ def _proof(owner, review, receipt, event, journal, bank=None):
                     or leg.get("entry_type") != "driver_payment_settlement"
                     or (leg.get("entity_type"), leg.get("entity_id"),
                         leg.get("sub_account"), leg.get("side")) != (typ, ent, sub, side)
-                    or type(leg.get("amount_minor")) is not int
+                    # Native Mongo persists exact halalas as bson.Int64,
+                    # an int subclass. Reject bool/float/str without falsely
+                    # rejecting the ledger writer's own verified integer.
+                    or not isinstance(leg.get("amount_minor"), int)
+                    or type(leg.get("amount_minor")) is bool
                     or leg["amount_minor"] != value):
                 return False
         if seen != set(required):
