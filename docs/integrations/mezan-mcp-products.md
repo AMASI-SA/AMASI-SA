@@ -317,3 +317,44 @@ the EXISTING Mezan ChatGPT connection. The already consented
 `mezan:products:read` and `mezan:products:write` grants suffice. Acceptance
 requires seeing the new tool in ChatGPT and uploading a test image with a
 verified image ID, Salla CDN URL and product readback.
+
+### Recoverable image upload outcomes
+
+The attachment tool uses a bounded three-attempt retry loop **only** when
+HTTPX reports connection establishment or pool acquisition failure before the
+product POST is transmitted. The durable receipt records total provider
+attempts, a sanitized failure stage/code and a numeric provider HTTP status
+when available. It never returns or logs the exception text, signed
+attachment URL or response body.
+
+- `completed` and `verified=true`: the exact image is present in the provider gallery.
+- `not_sent` and `safe_to_retry=true`: all attempts failed before transmission.
+  Resubmit the identical attachment, metadata and **same idempotency key**;
+  the receipt checks exact file identity and bytes and atomically claims the
+  next attempt. Do not change the key.
+- `unknown` with `safe_to_retry=false`: a request may have arrived (HTTP rejection,
+  read/write failure, missing response ID). Do not resubmit. The read-only
+  receipt check can recover a unique new image ID only if its original bytes
+  match the recorded SHA-256 from the upload. This bounded check uses the
+  exact authenticated Salla gallery and the pinned `https://cdn.salla.sa`
+  origin without redirects. Changed/transformed images, multiple new IDs,
+  legacy receipts without a before snapshot or an empty gallery are
+  inconclusive; no repeat provider write occurs.
+- `unverified` with a known image ID: check the receipt; never post again.
+- An interrupted `executing` receipt also remains non-retryable.
+
+The initial provider image-ID snapshot and persisted receipt fence prevent
+reconciliation from attributing a previously existing image or replaying an
+ambiguous operation. This is not proof of total deduplication across different
+idempotency keys; clients must retain the original key.
+
+### Customer product link for sharing or advertising
+
+Use `mezan_get_product(product_id="...", source="salla")`. Its additive
+`storefront` summary returns the provider's exact public HTTPS
+`product_url` (customer URL, never the admin link), `provider_status`,
+`status_is_live`, `has_images` and `ready_to_share`. The latter is true only
+for a live `sale` product with a valid URL and an image gallery. Hidden,
+out-of-stock, cached or incomplete products are not considered ready.
+This metadata is based on provider readback, not a public HTTP page probe,
+stock guarantee, ad-policy review or ad-platform approval.

@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from fastapi import HTTPException
 
 from .google_ads import BINDINGS, binding_id
-from .security import Principal, sanitize_output
+from .security import Principal, sanitize_output, validate_public_https_url
 
 READ_SCOPE = "mezan:products:read"
 WRITE_SCOPE = "mezan:products:write"
@@ -54,7 +54,7 @@ def descriptors(factory):
                  "category_id": {"type": "string", "pattern": "^[0-9]{1,30}$"},
                  "offset": {"type": "integer", "minimum": 0, "maximum": 100000, "default": 0}, "limit": LIMIT}),
         factory("mezan_get_product", "Read full product",
-                "Read title, description, prices, weight, images, options and gift fields for a product belonging to this Mezan store. source=salla reads current provider data without publishing changes. Embedded variants may be partial; use mezan_product_variants for paginated live variants.",
+                "Read title, description, prices, weight, images, options and gift fields for a product belonging to this Mezan store. For the official customer product link to copy into an ad, request source=salla and use storefront.product_url; storefront.ready_to_share is true only for a live sale product with images and a valid customer link, not an ad-platform approval. Embedded variants may be partial; use mezan_product_variants for paginated live variants.",
                 {"product_id": IDENTIFIER, "source": {"type": "string", "enum": ["mezan", "salla"], "default": "mezan"}},
                 ["product_id"], open_world=True),
         factory("mezan_product_categories", "Read product categories",
@@ -119,7 +119,7 @@ def descriptors(factory):
             "additionalProperties": False,
         }
         upload_file = factory("mezan_product_upload_file_image", "Upload ChatGPT image to product",
-            "Attach one image supplied in this ChatGPT conversation directly to an existing Salla product through Mezan. Use this for uploaded image files, not a local path or text-only HTTPS link. Product ownership and OAuth grants are checked; the original file is downloaded privately and then transferred to Salla, with idempotency and provider readback. Set is_main=true only for the first/main image; never blindly retry an unknown result.",
+            "Attach one image supplied in this ChatGPT conversation directly to an existing Salla product through Mezan. Use this for uploaded image files, not a local path or text-only HTTPS link. Product ownership and OAuth grants are checked; the original file is downloaded privately and then transferred to Salla, with idempotency and provider readback. Set is_main=true only for the first/main image. Bounded automatic retry is only for pre-send connection failures. If safe_to_retry=true, resume the identical file and metadata with the SAME key; otherwise check the receipt and never replay an unknown or executing POST. Failure codes and provider HTTP status are sanitized.",
             {"product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
              "file": image_file,
              "alt": {"type": "string", "maxLength": 250, "default": ""},
@@ -134,7 +134,7 @@ def descriptors(factory):
             option_manage_preview,
             upload_file,
             factory("mezan_product_file_image_receipt", "Check product image upload",
-                    "Read back the exact Salla image ID attached by a prior file upload using its idempotency key. Never uploads the file again, even when an earlier result is unknown.",
+                    "Read back the exact Salla image ID attached by a prior file upload using its idempotency key. Unknown responses can be reconciled only with an exact original-file hash and a unique new Salla image ID. Never uploads the file again or treats image absence as proof of failure.",
                     {"product_id": {"type": "string", "pattern": "^[1-9][0-9]{0,29}$"},
                      "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}},
                     ["product_id", "idempotency_key"], open_world=True),
@@ -287,6 +287,40 @@ def public_product(row):
     return result
 
 
+def product_storefront(product: dict, *, live: bool) -> dict:
+    """Expose the provider's customer URL, never invent a link or claim ad approval."""
+    urls = product.get("urls")
+    urls = urls if isinstance(urls, dict) else {}
+    candidate = urls.get("customer") or product.get("url")
+    link = None
+    if (isinstance(candidate, str) and 0 < len(candidate) <= 4096
+            and candidate == candidate.strip() and candidate != urls.get("admin")
+            and not any(ord(c) < 32 or ord(c) == 127 for c in candidate)):
+        try:
+            parsed = urlparse(validate_public_https_url(candidate))
+            host = (parsed.hostname or "").lower()
+            if (not parsed.username and not parsed.password and not parsed.fragment
+                    and parsed.port in (None, 443) and "." in host
+                    and not host.endswith((".localhost", ".local", ".internal", ".test"))
+                    and host != "s.salla.sa"):
+                link = candidate
+        except ValueError:
+            pass
+    raw_status = product.get("status")
+    status = raw_status if isinstance(raw_status, str) else None
+    images = product.get("images")
+    has_images = bool(images) if isinstance(images, list) else None
+    return {
+        "product_url": link,
+        "provider_status": status,
+        "status_is_live": live,
+        "has_images": has_images,
+        # This is catalogue evidence only, not a public HTTP probe, stock
+        # guarantee, policy check, or proof an ad was approved.
+        "ready_to_share": bool(live and status == "sale" and has_images and link),
+    }
+
+
 def details_current(row):
     if row.get("details_loaded") is not True:
         return False
@@ -411,7 +445,8 @@ async def invoke(db, name, principal, arguments):
                 product = public_product(remote)
             else:
                 product = public_product(row)
-            return {"product": product, "source": "salla_live" if source == "salla" else "mezan_saved_catalogue", "observed_at": now,
+            return {"product": product, "storefront": product_storefront(product, live=source == "salla"),
+                    "source": "salla_live" if source == "salla" else "mezan_saved_catalogue", "observed_at": now,
                     "details_complete": source == "salla" or details_current(row),
                     "embedded_variants_complete": False, "variants_tool": "mezan_product_variants"}
         await require_provider_scope(db, owner, {"products.read", "products.read_write"})
