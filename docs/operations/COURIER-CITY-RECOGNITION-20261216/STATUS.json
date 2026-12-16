@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "fresh-monitor-source-reviewed-ci-and-original-data-acceptance-running",
+  "state": "final-source-frozen-candidate-build-and-original-data-acceptance-running",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,21 +49,21 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Monitor owner creates fresh exact eight-path source branch from reviewed J2813, completes required checks and normal merge; final A is actual Production mergeM",
-    "Independently verify final source/manifests and exactM candidate, freeze final intent-only B and required checks/clean-clone proofs",
-    "After fresh active=false only: /app FF/local adapter/prepare/prepublish, authorized IAB publication, official verify3 and inactive lease",
-    "Activate requested courier policy at current time with separate VAT/COD; monitor owner handles its own activation after handoff"
+    "Complete official exactM candidate49902262707 and independently validate authenticated artifact/manifests; freeze final intent-onlyB and required CI/clean-clone host proofs",
+    "Receive monitor owner genuine execution/after PASS on actualM, with current original-data fingerprints and explicit partial/unavailable coverage",
+    "Only after both: freshactual active=false, /app FF/local adapter/prepare/prepublish, authorized IAB publication, newer green success, official verify3 and inactive lease",
+    "Activate Wateen current-time Riyadh10/restSaudi14 before separate VAT/COD, deferred out_for_delivery once; monitor owner handles its own activation after final handoff"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
   "provider_or_financial_writes": false,
-  "release_branch": "codex/courier-city-source-stage-v2-20261216",
-  "source_a": "ef2cad105dcd946e77d6405a18a0ba9c1972710e",
+  "release_branch": "codex/courier-monitor-final-release-20261216",
+  "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
   "intent_b": null,
-  "reviewed_base_j": "af4a717629cf58e82c074aa7c7e097a345e90721",
+  "reviewed_base_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
   "runtime_identity": null,
-  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2479",
+  "release_pr": null,
   "ci_receipts": [
     {
       "result": "exact ef2 source preflight, governed candidate build and host Node20/24 contracts SUCCESS",
@@ -83,7 +83,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Fresh monitor source6fe on reviewed J2813 in PR2482. Independent full application byte-equivalence,8path scope, untouched intent history and official base resolver all pass. Monitor owner owns CI transient retries and original-data before/after; this chat owns final publishing.",
+    "state": "Normal2482mergeM8589 is frozen finalA. Monitor owner completed independent before onS (tree-equivalent), runs genuine execution/after onM. Root official manual candidate49902262707 running; no shared workspace/publish before current acceptancePASS.",
     "live_settings": "Monitor owner directly checked Live start disabled via IAB; no Live configuration changed by this task. Owner activates only after final verify3/statusfalse.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -91,9 +91,9 @@
   "source_stage_only": true,
   "invalid_source_checkpoint": "026f86eab526eb574f11695f633ced6143142349 on courier-city-source-for-monitor has an intent merge-history event; do not use. Replaced by fresh direct-J branch ef2 with identical runtime content.",
   "latest_local_verification": "69 passed: source-stage timing + city policy + dispatch on exact ef2 source; diff whitespace clean and official resolve_candidate_source_base verifies exact Jaf4 transition and untouched full intent history",
-  "source_merge": "9ff5aa74b1b5da1c605a6233983b3ff75dfd3ffc",
-  "source_tree": "a052853a0cc0b4d9ee7c25aaa34f782cf132ec07",
-  "source_merge_proof": "Normal PR2479 merge is tree-identical to source ef2, exact source ancestor, inherited intent content and full history unchanged after Jaf4; current stage has no final B",
+  "source_merge": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
+  "source_tree": "7acd9afe08302e6ea29e813a893118793ddd6e23",
+  "source_merge_proof": "PR2482 normal mergeM equals frozenS6fe tree exactly; Sancestor, untouched fullJ2813..M intent history and official resolver exactJ2813 independently verified; all4required PASS.",
   "production_source_branch_changed": true,
   "production_runtime_changed": false,
   "active_lease_observation": {
@@ -137,7 +137,10 @@
     "fresh_source_s": "6fe543a0c8edce5bdb3d66d8bce40d823c805a1a",
     "fresh_tree": "7acd9afe08302e6ea29e813a893118793ddd6e23",
     "independent_review": "J2813 ancestor;8paths; no full-history intent event; all application/frontend/worker/test/workflow bytes identical19c except inherited intent and runbook; runtime hook blob42c823a7abd3c6c4be386da38c4e96f7d6008ce0; official resolve_candidate_source_base returns exactJ2813",
-    "fresh_ci": "Readiness49900583986 source candidate SUCCESS and focused/writer-boundary PASS; Security49900584136 pending. Several isolated Mongo jobs rejected by DockerHub429/unauthorized before tests; source owner diagnoses and retries once without source change. Genuine before snapshot in progress."
+    "fresh_ci": "All4required, source-candidate Readiness49900583986, security49900584136, writer/focused and3manual groups PASS. DockerHub pre-test failures persist after one retry, recorded honestly; no source/guard changes.",
+    "merge_m": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
+    "merged_at": "2026-12-16T20:51:41Z",
+    "current_local_mongo": "27 service/saved-worker synthetic Mongo tests PASS onS; full genuine execution and after fingerprints onM pending"
   },
   "current_workspace_observation": {
     "transport": "IAB tab8 scoped terminal4",
@@ -149,6 +152,14 @@
     "release_active": false,
     "workspace_changed_by_this_task": false
   },
-  "ci_infrastructure_receipt": "OperationalBalanceWeb49899310898 backend153781457655 and worker153781457957 failed before tests because DockerHub rejected mongo:8.0.12 with too many failed login attempts, exit125. No assertions ran. Required checks/release rehearsals all PASS. Retry failed jobs once after workflow completes; no source/guard change.",
-  "fees_chat_coordination": "Previously rate-limited messages unconfirmed; latest explicit coordination send to authorized fees chat succeeded. Requested no concurrent /app or publication work while final unified release is prepared."
+  "ci_infrastructure_receipt": "OperationalBalanceWeb49899310898 attempts1/2 backend/worker failed before tests: DockerHub auth/rate-limit exit125, second job IDs153786185369/153786186001. Frontend/browser/mobile PASS; no further retry without changed external state. SourceS application/tests/workflows byte-identical accepted19c; local genuine monitor acceptance supplements unavailable CI.",
+  "fees_chat_coordination": "Previously rate-limited messages unconfirmed; latest explicit coordination send to authorized fees chat succeeded. Requested no concurrent /app or publication work while final unified release is prepared.",
+  "shipping_source_merge_2479": "9ff5aa74b1b5da1c605a6233983b3ff75dfd3ffc",
+  "final_candidate": {
+    "run": 49902262707,
+    "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
+    "reviewed_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
+    "branch": "codex/courier-monitor-final-release-20261216",
+    "state": "Official workflow_dispatch running; push source candidate49901947884 correctly rejects Production push without reviewedB, no resolver/workflow change"
+  }
 }
