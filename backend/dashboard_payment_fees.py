@@ -981,6 +981,62 @@ def _saved_wallet_fees(order, context, settings):
     return net, vat, "legacy_settings_split_tenders"
 
 
+def _fee_observation(item, reason, result=None):
+    """Project only SAR amounts from matching native observations, never a ledger event."""
+    data = {"reason": reason, "order_sar": None, "paid_sar": None, "difference_sar": None,
+            "estimated_fee_sar": None, "actual_fee_sar": None}
+    try:
+        if result:
+            key = "actual_fee_sar" if result[2] == "actual_statement" else "estimated_fee_sar"
+            data[key] = float(_decimal(result[0]) + _decimal(result[1]))
+        if currency_code(item.get("original_currency") or item.get("currency")) != "SAR":
+            return data
+        total = _decimal(order_total_sar(item))
+        data["order_sar"] = float(total)
+        raw = item.get("_dashboard_fee_source")
+        if raw is None:
+            raw = (item.get("raw_by_source") or {}).get("salla_direct", {})
+        if (raw.get("currency") != "SAR"
+                or str(raw.get("reference_id") or raw.get("order_number")) != str(item["order_number"])
+                or item.get("salla_order_id") is not None and str(item["salla_order_id"]) != str(raw.get("id"))):
+            return data
+        actions = raw["payment_actions"]
+        values = [actions[k]["paid_amount"] for k in ("refund_action", "remaining_action")]
+        if not all(isinstance(v, dict) and v.get("currency") == "SAR" for v in values):
+            return data
+        paid = _decimal(money_decimal(values[0]))
+        if paid >= 0 and paid == money_decimal(values[1]):
+            data.update(paid_sar=float(paid), difference_sar=float(paid - total))
+    except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError):
+        pass
+    return data
+
+
+def _partial_profit(response, authority, totals):
+    """Keep the operational estimate separate from canonical profit and transfers."""
+    totals.pop("known_gateway_fees_sar", None)
+    totals.pop("profit_before_missing_fees_sar", None)
+    if (authority.get("complete") is not False or authority.get("legacy_analysis_fees_included")
+            or totals.get("sales_currency_conversion_complete") is not True
+            or not authority.get("has_priced_orders")):
+        return
+    try:
+        known = _decimal(authority["known_payment_fees_sar"])
+        totals["known_gateway_fees_sar"] = float(known)
+        if (response.get("dashboard_source") != "mezan_v2"
+                or (response.get("financial_cohort") or {}).get("complete") is not True
+                or totals.get("product_cost_complete") is not True
+                or totals.get("ads_spend_amount_available") is not True):
+            return
+        expenses = sum(_decimal(totals[k]) for k in (
+            "total_shipping_cost", "total_product_cost", "total_ads_cost",
+            "operating_expenses_total", "ad_bank_commission_fees"))
+        profit = _decimal(totals["total_sales"]) - expenses - known
+        totals["profit_before_missing_fees_sar"] = float(profit.quantize(Decimal(".01")))
+    except (KeyError, ValueError, TypeError, ArithmeticError):
+        return
+
+
 async def dashboard_fee_breakdown(orders, settings, context=None):
     """Numeric known amounts plus explicit completeness; consumers mask unknowns."""
     priced = [{**order, "payment_method": _method(order)} for order in orders]
@@ -999,7 +1055,9 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
     # the fee authority through this diagnostic channel.
     review_rows, review_keys, review_order_numbers = [], set(), set()
 
-    def note_review(item, reason):
+    observations, observed_keys = [], set()
+
+    def note_review(item, reason, result=None):
         owner = (context or {}).get("owner_id")
         if not owner or item.get("user_id") != owner:
             return
@@ -1011,7 +1069,12 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
                 and all(char.isalnum() or char in "-_" for char in number)):
             return
         identity = (number, reason)
-        if identity in review_keys:
+        if identity not in observed_keys:
+            observed_keys.add(identity)
+            if len(observations) < 100:
+                observations.append({"order_number": number, "method": str(item["payment_method"])[:64],
+                                     **_fee_observation(item, reason, result)})
+        if result is not None or identity in review_keys:
             return
         review_keys.add(identity)
         review_order_numbers.add(number)
@@ -1055,6 +1118,15 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
                 statement_orders.append((order, accepted, wallet))
             else:
                 overrides.setdefault(name, []).append(result)
+                metadata = result[3] if len(result) > 3 and isinstance(result[3], dict) else {}
+                if "paid_excess_amount" in metadata or "paid_shortfall_amount" in metadata:
+                    note_review(order, "paid_difference", result)
+                elif result[2] == EDITED_PAYMENT_SOURCE:
+                    note_review(order, "edited_payment", result)
+                elif result[2] == "actual_statement":
+                    observed = _fee_observation(order, "actual_difference", result)
+                    if observed["difference_sar"] not in (None, 0):
+                        note_review(order, "actual_difference", result)
     groups = {group['name']: dict(group) for group in parsed['payment_methods']}
     labels = {'salla': SALLA, 'tabby': TABBY, 'tamara': TAMARA, 'emkan': EMKAN, 'paypal': 'PayPal'}
     for order, accepted, wallet in statement_orders:
@@ -1135,6 +1207,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
         output.append({**row, **group, "base_commission": round(float(net), 2), "vat_amount": round(float(vat), 2),
             "fee_amount": fee, "net_amount": round(group["total_sales"] - fee, 2), "matched": complete,
             "internal_wallet_paid_sar": wallet_principal.get(name, 0.0),
+            "has_priced_orders": bool(overrides.get(name) or row.get("matched") is True),
             "fees_complete": complete, "fee_review_reasons": sorted(errors.get(name, [])),
             "fee_sources": sorted(sources),
             "fee_calculation_basis": _estimate_calculation_basis(row) if row.get("fees_estimated") else BASIS if overrides.get(name) or errors.get(name) else row.get("fee_calculation_basis")})
@@ -1147,6 +1220,8 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             "internal_wallet_paid_sar": wallet_total,
             "payment_fees_complete": all(row["fees_complete"] for row in output),
             "fee_review_reasons": sorted({reason for reasons in errors.values() for reason in reasons}),
+            "has_priced_orders": any(row["has_priced_orders"] for row in output),
+            "fee_observations": observations, "fee_observation_count": len(observed_keys),
             "fee_review_orders": review_rows,
             "fee_review_order_count": len(review_order_numbers),
             "fee_review_rows_truncated": max(0, len(review_keys) - len(review_rows)),
@@ -1161,6 +1236,7 @@ def enforce_dashboard_fee_completeness(response):
     if not authority:
         return response
     totals = response["totals"]
+    _partial_profit(response, authority, totals)
     totals["payment_fees_complete"] = authority["complete"]
     totals["payment_fee_review_reasons"] = authority["reason_codes"]
     if authority.get("payment_fees_estimated"):
@@ -1194,5 +1270,9 @@ def enforce_dashboard_fee_completeness(response):
                     row["known_" + field + "_sar"] = row[field]
                 row[field] = None
             for sub in row.get("sub_methods", []):
+                if sub.get("fees_complete") is True:
+                    continue
+                if sub.get("has_priced_orders") and sub.get("fee_amount") is not None:
+                    sub["known_fee_amount_sar"] = sub["fee_amount"]
                 sub["fee_amount"] = None
     return response

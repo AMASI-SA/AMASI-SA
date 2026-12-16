@@ -667,6 +667,8 @@ async def test_real_server_dashboard_fee_and_profit_share_actual_dated_authority
         assert result["totals"]["emkan_fees"] is None
         assert result["totals"]["net_profit"] is None
         assert result["payment_fee_authority"]["known_payment_fees_sar"] == 1.15
+        assert result["totals"]["known_gateway_fees_sar"] == 1.15
+        assert result["payment_breakdown"][0]["sub_methods"][0]["known_fee_amount_sar"] == 1.15
         assert result["payment_breakdown"][0]["fee_amount"] is None
     else:
         assert result["totals"]["total_payment_fees"] == result["totals"]["emkan_fees"] == 10.91
@@ -838,3 +840,62 @@ async def test_closed_fractional_shortfall_is_estimate_only(paid, changes, eligi
         assert "paid_excess_amount" not in evidence
     else:
         assert result["fee_review_reasons"] == ["provider_payment_amount_conflict"]
+
+
+@pytest.mark.asyncio
+async def test_unpriced_order_does_not_hide_99_independent_charges():
+    paid = [order(order_number=str(i), user_id="owner", payment_fee_status="actual",
+                  actual_payment_fee=1, actual_payment_vat=.15) for i in range(99)]
+    missing = order(order_number="missing", user_id="owner")
+    result = await dashboard_fee_breakdown([*paid, missing], [], context(owner_id="owner", policies=[]))
+    assert not result["payment_fees_complete"]
+    assert result["total_payment_fees"] == 113.85
+    assert result["has_priced_orders"]
+    row, = result["fee_observations"]
+    assert row["order_number"] == "missing"
+    assert row["actual_fee_sar"] is None and row["estimated_fee_sar"] is None
+    assert row["paid_sar"] is None and row["difference_sar"] is None
+
+
+@pytest.mark.asyncio
+async def test_fee_observation_separates_actuals_and_estimates():
+    source, ctx = difference_order()
+    first = await dashboard_fee_breakdown([source], [], ctx)
+    item, = first["fee_observations"]
+    assert (item["order_sar"], item["paid_sar"], item["difference_sar"]) == (110, 113, 3)
+    assert item["estimated_fee_sar"] == 11 and item["actual_fee_sar"] is None
+    assert "single-payment" not in str(item)
+    source.update(payment_fee_status="actual", actual_payment_fee=2, actual_payment_vat=.3)
+    actual, = (await dashboard_fee_breakdown([source], [], ctx))["fee_observations"]
+    assert actual["actual_fee_sar"] == 2.3 and actual["estimated_fee_sar"] is None
+    source.update(user_id="foreign")
+    assert (await dashboard_fee_breakdown([source], [], ctx))["fee_observations"] == []
+
+
+def test_known_fees_and_provisional_profit_do_not_certify_cash_or_invent_costs():
+    totals = dict(total_sales=200, total_shipping_cost=10, total_product_cost=40,
+                  operating_expenses_total=8, total_ads_cost=20, ad_bank_commission_fees=2,
+                  sales_currency_conversion_complete=True, product_cost_complete=True,
+                  ads_spend_amount_available=True)
+    children = [dict(fees_complete=True, fee_amount=3),
+                dict(fees_complete=False, has_priced_orders=True, fee_amount=2),
+                dict(fees_complete=False, has_priced_orders=False, fee_amount=0)]
+    response = dict(totals=totals, dashboard_source="mezan_v2", financial_cohort={"complete": True},
+                    payment_breakdown=[dict(key="salla", fee_amount=5, sub_methods=children)],
+                    payment_fee_authority=dict(complete=False, reason_codes=["provider_payment_amount_conflict"],
+                        known_payment_fees_sar=5, has_priced_orders=True, incomplete_buckets=["salla"]))
+    for _ in range(2):
+        enforce_dashboard_fee_completeness(response)
+        assert totals["known_gateway_fees_sar"] == 5
+        assert totals["profit_before_missing_fees_sar"] == 115
+        assert totals["net_profit"] is totals["total_payment_fees"] is totals["expected_salla_transfer"] is None
+        assert children[0]["fee_amount"] == 3
+        assert children[1]["known_fee_amount_sar"] == 2 and children[1]["fee_amount"] is None
+        assert children[2]["fee_amount"] is None and "known_fee_amount_sar" not in children[2]
+    for key in ("product_cost_complete", "sales_currency_conversion_complete", "ad_bank_commission_fees",
+                "total_shipping_cost", "ads_spend_amount_available"):
+        broken = deepcopy(response)
+        broken["totals"][key] = None
+        assert "profit_before_missing_fees_sar" not in enforce_dashboard_fee_completeness(broken)["totals"]
+    response["payment_fee_authority"]["has_priced_orders"] = False
+    assert "known_gateway_fees_sar" not in enforce_dashboard_fee_completeness(response)["totals"]
