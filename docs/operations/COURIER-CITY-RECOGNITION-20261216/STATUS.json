@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "final-intent-frozen-required-ci-and-data-acceptance-pending",
+  "state": "final-reviewed-deployment-merged-ready-for-cloud-rehearsal",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,10 +49,11 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Pass exactB PR2483 four required checks and BOTH clean-clone host adapter/package/runtime rehearsals, then normal merge preserving sourceA and intent-only transition",
-    "Receive monitor owner current original-data after-fingerprint acceptancePASS on actualM and preserve report references",
-    "After both: freshactual active=false, /app FF/local adapter/prepare/prepublish, authorized IAB publication, newer green success, official verify3 and inactive lease",
-    "Activate Wateen current-time Riyadh10/restSaudi14 before separate VAT/COD, deferred out_for_delivery once; monitor owner handles own activation after final handoff"
+    "Freshactual /app guard statusfalse, preserve tracked/untracked/ignored/unsaved work, FF exactProduction6a3 and run official local deployment adapter rehearsal",
+    "After local proof matches final intent: prepare ownlease, immediate prepublish, single authorized IAB publish and newer visible green Deployment finished",
+    "Official guard verify3 exactidentity/source/critical/frontend plus statusfalse; only then merchant courier policy edits",
+    "Fresh-read existing VAT/COD; set Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery, save/readback, approve current-time tariff and verify immutable terms",
+    "Leave final remote checkpoint and hand verified release/settings-complete receipt to monitor owner"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -83,7 +84,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Normal2482mergeM8589 is frozen finalA. Monitor owner completed independent before onS (tree-equivalent), runs genuine execution/after onM. Root official manual candidate49902262707 running; no shared workspace/publish before current acceptancePASS.",
+    "state": "All source work and current original-data acceptance completed. This chat owns cloud publication and Wateen activation; monitor owner explicitly waits for official verify3/statusfalse PLUS courier-settings completion before any own Live activation/re-publish.",
     "live_settings": "Monitor owner directly checked Live start disabled via IAB; no Live configuration changed by this task. Owner activates only after final verify3/statusfalse.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -140,7 +141,7 @@
     "fresh_ci": "All4required, source-candidate Readiness49900583986, security49900584136, writer/focused and3manual groups PASS. DockerHub pre-test failures persist after one retry, recorded honestly; no source/guard changes.",
     "merge_m": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
     "merged_at": "2026-12-16T20:51:41Z",
-    "current_local_mongo": "27 service/saved-worker synthetic Mongo tests PASS onS; full genuine execution and after fingerprints onM pending"
+    "current_local_mongo": "27 synthetic service cases onS and48 synthetic native readback cases onM PASS; no skip. No genuine financial receipt/bank proof claimed."
   },
   "current_workspace_observation": {
     "transport": "IAB tab8 scoped terminal4",
@@ -160,7 +161,7 @@
     "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
     "reviewed_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
     "branch": "codex/courier-monitor-final-release-20261216",
-    "state": "Official exactM workflow_dispatch49902262707 SUCCESS; authenticated raw ZIP and complete Git manifest/identity verification PASS; finalB434 intent-only frozen and pushed, Draft2483 CI running",
+    "state": "FinalB2483 merged normally as deployment6a3; exactB readiness49903057327 and security49903057343 SUCCESS, both host rehearsals SUCCESS. No source change afterA.",
     "artifact_id": 17045948983,
     "artifact_sha256": "ad3070008907f4b2e8932699e85a024ca4dbcd8aa3bef619e697a326f45fce38",
     "intent_sha256": "4c41cd8abe64f4056123f7f3af227c82305df277249089715d8ee0763b524209",
@@ -168,5 +169,31 @@
     "readiness_run": 49903057327,
     "security_run": 49903057343,
     "independent_validation": "1483 frontend Git blobs/modes/tree and complete backend/control manifests, critical hashes, frontend/proof/core bindings and deterministic identity all matched; M..B only release intent"
+  },
+  "deployment_git_sha": "6a3c740bf4d275c510cf4782731683a81a7af3a5",
+  "deployment_tree": "7d32482d059b95c52ef25952293abb36c4b8ec1c",
+  "final_merge_receipt": "PR2483 normal merge at2026-12-16T21:02:21Z; current remote Production6a3 equals reviewedB tree; sourceA and intentB ancestors, onlyintent changed afterA. All4required and both Host20/24 clean-clone adapter/package/runtime probes SUCCESS.",
+  "current_original_data_acceptance": {
+    "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
+    "baseline_s": "6fe543a0c8edce5bdb3d66d8bce40d823c805a1a",
+    "full_tree_equal": true,
+    "before_seconds": 110.71,
+    "after_seconds": 127.14,
+    "execution_seconds": 11.28,
+    "collections": 446,
+    "documents": 3501807,
+    "indexes": 1147,
+    "full_manifest_match": true,
+    "independent_sources_unchanged": true,
+    "outbound": 0,
+    "partial": 17,
+    "unavailable": 8,
+    "acceptance": "PASS partial saved-source observation only; no full financial coverage or external receipt/bank proof",
+    "acceptance_report": "outputs/MEZAN-OPERATIONAL-MONITOR-20261215-CONTINUATION/original-data-acceptance.json",
+    "acceptance_sha256": "01d0f832d1a3713dad12f081eb24983635fa1873f9d3c79ef1732a20717249ef",
+    "merge_report": "outputs/MEZAN-OPERATIONAL-MONITOR-20261215-CONTINUATION/final-source-merge-proof.json",
+    "merge_report_sha256": "3126c37ddc407457fe78007bbf25d5edfc7a15ec746c20d5c9e53924c7cb9297",
+    "root_review": "Actual report bytes/size/SHA256 and safe contents independently checked",
+    "original_archive": "Stopped authenticated after acceptance; evidence/data retained"
   }
 }
