@@ -273,3 +273,31 @@ test.each(["product_cost_complete", "sales_currency_conversion_complete", "finan
     expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).not.toContain("838.00");
     expect(container.querySelector('[data-testid="advanced-profit-net-margin"]')).toBeNull();
 });
+
+test("known charges stay visible while missing fees never become final profit", () => {
+    renderTotals({
+        payment_fees_complete: false, total_payment_fees_complete: false,
+        sales_currency_conversion_complete: true, total_payment_fees: null, net_profit: null,
+        known_gateway_fees_sar: 12.50, ad_bank_commission_fees: 2, profit_before_missing_fees_sar: 835.50,
+    }, [{ key: "salla", name: "سلة", fee_amount: null, sub_methods: [
+        { key: "mada", display: "مدى", orders_count: 3, fees_complete: false, fee_amount: null,
+            has_priced_orders: true, known_fee_amount_sar: 5 },
+        { key: "visa", display: "بطاقة", orders_count: 1, fees_complete: true, fee_amount: 7.5 },
+    ] }]);
+    const button = container.querySelector('[data-testid="advanced-profit-row-payment"]');
+    expect(button.textContent).toContain("14.50");
+    expect(container.querySelector('[data-testid="profit-before-missing-fees"]').textContent).toContain("835.50");
+    expect(container.querySelector('[data-testid="advanced-profit-net-hero"]').textContent).toContain("غير مكتمل");
+    act(() => button.click());
+    const details = container.querySelector('[data-testid="advanced-profit-payment-details"]').textContent;
+    expect(details).toContain("7.50");
+    expect(details).toContain("5.00");
+    expect(details).toContain("جزئي");
+});
+
+test("missing product cost still blocks the provisional amount", () => {
+    renderTotals({payment_fees_complete: false, net_profit: null, total_payment_fees: null,
+        sales_currency_conversion_complete: true, known_gateway_fees_sar: 12,
+        ad_bank_commission_fees: 2, profit_before_missing_fees_sar: 835, product_cost_complete: false});
+    expect(container.querySelector('[data-testid="profit-before-missing-fees"]')).toBeNull();
+});

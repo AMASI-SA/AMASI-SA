@@ -99,7 +99,9 @@ export function buildPaymentFeeRows(paymentBreakdown = [], { preserveUnknown = f
                 fixedFee: optionalNumber(child?.fixed_fee ?? group?.fixed_fee),
                 vatPercent: optionalNumber(child?.vat_percent ?? group?.vat_percent),
                 vatAmount: optionalNumber(child?.vat_amount),
-                feeAmount: optionalNumber(child?.fee_amount ?? group?.fee_amount) ?? (preserveUnknown ? null : 0),
+                knownFee: child?.fees_complete === false && child?.has_priced_orders === true
+                    && child?.currency_conversion_complete !== false ? optionalNumber(child?.known_fee_amount_sar) : null,
+                feeAmount: optionalNumber(child?.fees_complete === false ? null : child?.fee_amount ?? group?.fee_amount) ?? (preserveUnknown ? null : 0),
                 nativeCurrency: child?.native_currency || null,
                 exchangeRateToSar: optionalNumber(child?.exchange_rate_to_sar),
                 spendNative: optionalNumber(child?.spend_native),
