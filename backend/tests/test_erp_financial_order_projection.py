@@ -58,6 +58,49 @@ def test_existing_canonical_total_32624_reconciles_with_two_complete_original_li
     assert before == (row, observation)
 
 
+@pytest.mark.parametrize("discounts,expected", [
+    ([], "0"),
+    ([{"discount": "0.75", "currency": "SAR", "discounted_shipping": "0.25"}], "0.75"),
+    ([{"discount": "1.25", "currency": "SAR"},
+      {"discount": "2.50", "currency": "SAR"}], "3.75"),
+])
+def test_salla_discount_array_preserves_explicit_money_and_invoice_total(discounts, expected):
+    row, observation = facts()
+    amounts = observation["original_order"]["amounts"]
+    amounts.pop("discount")
+    amounts["discounts"] = deepcopy(discounts)
+    amounts["shipping_cost"] = amounts.pop("shipping")
+    before = deepcopy((row, observation))
+    result = project(row, observation)
+    assert result["status"] == "ready", result
+    assert result["canonical"]["discount_amount"] == expected
+    assert result["canonical"]["total_amount"] == "326.24"
+    assert result["canonical"]["shipping_amount"] == "26.24"
+    assert before == (row, observation)
+
+
+@pytest.mark.parametrize("entry,code", [
+    ({}, "financial_fields_missing"),
+    ({"discount": None}, "financial_fields_missing"),
+    ({"discount": True}, "financial_fields_missing"),
+    ({"discount": "not-money"}, "financial_fields_missing"),
+    ({"discount": "-1.00"}, "financial_fields_missing"),
+    ({"discount": "NaN"}, "financial_fields_missing"),
+    ({"discount": "1.00", "currency": "AED"}, "canonical_salla_currency_conflict"),
+    ({"discount": {"amount": "1.00", "currency": "AED"}, "currency": "SAR"},
+     "canonical_salla_currency_conflict"),
+    (None, "financial_fields_missing"),
+])
+def test_salla_discount_array_never_skips_unknown_or_foreign_money(entry, code):
+    row, observation = facts()
+    amounts = observation["original_order"]["amounts"]
+    amounts.pop("discount")
+    amounts["discounts"] = [{"discount": "0.75", "currency": "SAR"}, entry]
+    result = project(row, observation)
+    assert result["status"] == "conflict" and result["code"] == code
+    assert "canonical" not in result
+
+
 @pytest.mark.parametrize("change,code", [
     ({"total_amount": None}, "canonical_total_missing"),
     ({"total_amount": True}, "canonical_total_invalid"),

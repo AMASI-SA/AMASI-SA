@@ -1,0 +1,24 @@
+{
+  "task": "ERP-FINANCIAL-SALLA-DISCOUNTS-2457",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
+  "branch": "codex/erp-financial-salla-discounts-2457-20261216",
+  "base_sha": "9e50a9e93cfa71ed982efc26b49945837bd9ba53",
+  "state": "WIP RED: verified original discount-array shape reproduces financial_fields_missing",
+  "observed_contract": {
+    "real_financial_order_http": 200,
+    "real_financial_order_signed_conflict": "financial_fields_missing",
+    "negative_order_signed_canonical_missing_http": 200,
+    "verified_original_amounts_discounts_type": "list",
+    "verified_original_amounts_discounts_count": 0,
+    "customer_data_in_fixture": false
+  },
+  "verification": [{
+    "command": "python -B -m pytest -q backend/tests/test_erp_financial_order_projection.py -k salla_discount_array",
+    "exit_status": 1,
+    "result": "Expected RED:5 failures,7 passes,23 deselected; three valid array forms reject as financial_fields_missing and two foreign-money cases lack their specific conflict"
+  }],
+  "production_changed_by_this_task": false,
+  "production_index_grant_or_financial_writes": false,
+  "live_reader_accepted": false,
+  "next_safe_action": "Implement exact disclosed discount-array projection, preserve missing as null and existing total/currency/wire behavior, then run affected contracts and fresh exact-head CI before any new A/B release"
+}
