@@ -1,8 +1,11 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "source-ready-for-ci",
-  "branch": "codex/courier-city-recognition-20261216",
-  "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
+  "state": "source-only-review-before-monitor-service",
+  "branch": "codex/courier-city-source-stage-v2-20261216",
+  "implementation_branch": "codex/courier-city-recognition-20261216",
+  "implementation_checkpoint": "97c54484a1cf8c8910ad56dc8fd3aba647e52b43",
+  "baseline": "af4a717629cf58e82c074aa7c7e097a345e90721",
+  "source_equivalence": "Fresh branch directly from reviewed Jaf4; only the exact three reviewed shipping source commits and5c test-only patch were cherry-picked. All backend/frontend/CI source bytes match the prior prepared candidate, while the source interval history has never touched release intent. Old source-for-monitor branch026f is invalid for release-history purposes and must not be used.",
   "requirements": [
     "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
     "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
@@ -18,19 +21,59 @@
     "Concurrent refresh, contract approval versioning and native courier ledger regressions"
   ],
   "verification": [
-    {"command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q", "result": "51 passed", "exit_code": 0},
-    {"command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites", "result": "315 passed, 3 real-Mongo-only skips; latest additional policy cases independently passed", "exit_code": 0},
-    {"command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch", "result": "9 passed", "exit_code": 0},
-    {"command": "python -m compileall -q backend and git diff --check", "result": "passed", "exit_code": 0},
-    {"command": "in-app browser local component harness", "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes", "exit_code": 0}
+    {
+      "command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q",
+      "result": "51 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites",
+      "result": "317 passed, 3 real-Mongo-only skips on the integrated implementation checkpoint",
+      "exit_code": 0
+    },
+    {
+      "command": "dashboard dated and split fee compatibility suites after Production merge",
+      "result": "223 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch",
+      "result": "9 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m compileall -q backend and git diff --check",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "in-app browser local component harness",
+      "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes",
+      "exit_code": 0
+    }
   ],
   "limitations": [
     "Local real-Mongo direct-shipping suite could not run because loopback test Mongo is absent; CI isolated Replica Set verification is required",
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
-  "pending": ["Broader frozen-lock and isolated-Mongo CI", "Governed source A/intent B preparation and release gates"],
+  "pending": [
+    "All required checks and normal source-only merge; no B, /app, lease or publication",
+    "Monitor owner adds reviewed099 service with 8-path boundary and reports final exact source A/artifact",
+    "Final intent-only B, required checks and clean-clone adapter proofs, actual shared lease gate, local adapter and browser publish",
+    "Official verify3/statusfalse then current-time courier tariff activation; monitor activation belongs to its owner chat"
+  ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
-  "provider_or_financial_writes": false
+  "provider_or_financial_writes": false,
+  "previous_release": {
+    "state": "superseded before publication by Production source-only monitor update PR2474",
+    "intent_b": "4f10e157eee2793d06bd49bde90d6d97a730a139",
+    "source_a": "e1eb27850a4924dc440cbd0d834a5d7cab5713a7",
+    "pr": 2476
+  },
+  "activation_instruction": "Owner requested starting when the setting is activated after verified publication; VAT, COD percentage and fixed COD remain independent.",
+  "reviewed_release_base_j": "af4a717629cf58e82c074aa7c7e097a345e90721",
+  "coordinated_test_checkpoint": "5c3a246f9a2ff1ea19eb7512eeb3941788cd3ca3",
+  "coordinated_monitor_source": "099c1f7764f11ca5400f20a6fb8133c220e40da9, not yet included; monitor owner prepares its reviewed 8-path PR after this source merges"
 }
