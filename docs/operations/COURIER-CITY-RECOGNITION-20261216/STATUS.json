@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "wateen-settings-saved-and-readback-approval-pending",
+  "state": "complete",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -15,7 +15,11 @@
     "Fee-only dispatch source/reducer, preserved delivery/COD semantics and no duplicate base",
     "Destination-aware operational, prepaid and legacy report quote adapters",
     "Independent pricing/recognition UI and approved tariff preview",
-    "Concurrent refresh, contract approval versioning and native courier ledger regressions"
+    "Concurrent refresh, contract approval versioning and native courier ledger regressions",
+    "Protected source/intent release published from IAB; exact prepared identity, full critical/backend/frontend proof passed3consecutive official probes and matching leaseclosed",
+    "Wateen saved and reload-verified: Riyadh10/restSaudi14, independent existingVAT/COD, deferred base once at out_for_delivery",
+    "Owner tariff approved from current activationminute2026-12-17T00:57+03:00; reopened catalog confirms matching terms and persistedcurrent_from",
+    "Official release/settings-complete handoff delivered to authorized monitor owner, including separate laterMCP workspace identity warning"
   ],
   "verification": [
     {
@@ -48,12 +52,9 @@
     "Local real-Mongo direct-shipping suite could not run because loopback test Mongo is absent; CI isolated Replica Set verification is required",
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
-  "pending": [
-    "Review saved Wateen tariff city14/Riyadh10/out_for_delivery with preserved independentVAT/COD; approve current Riyadh activationminute under prior explicit user authorization",
-    "Reopen saved tariff and verify same_terms/current_from; final durable checkpoint and verified release/settings-complete handoff to monitor owner"
-  ],
+  "pending": [],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
-  "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
+  "release_note": "Courier city pricing and independent deferred fee recognition are published, officially verified three times, and the requested Wateen settings and current-time tariff are active. Later MCP workspace changes are separate from this verified deployment; monitor activation handoff is delivered.",
   "production_changed": true,
   "provider_or_financial_writes": true,
   "release_branch": "codex/courier-monitor-final-release-20261216",
@@ -81,7 +82,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Published code verified3 and statusfalse; NOT final monitor-activation handoff. Root now configures Wateen and current-time tariff, then sends settings-complete receipt. Monitor observer keeps all CUA/Live/source/guard work paused until that final handoff.",
+    "state": "FINAL HANDOFF DELIVERED successfully at2026-12-16T22:04:40Z to authorized monitor chat: exactverify3/statusfalse receipts, Wateen activationcomplete, later /appMCPa204 distinct from verifiedD6a3. Root CUA/source/publication work ended; owner must use fresh current branch/lease/gates for its own Live activation.",
     "live_settings": "Owner freshly checked Live via IAB: saved-scan start remains disabled and owner placeholder; no config changed. Explicitly waiting for root verify3/statusfalse plus Wateen settings completion.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -142,14 +143,16 @@
     "additional_native_cases": "Owner reports27S service+48M synthetic native+211M saved pages/receipts/owner-route=286PASS with no skip/fail. Reports retained separately; pinned acceptance/merge receipts unchanged."
   },
   "current_workspace_observation": {
-    "transport": "IAB tab8 scoped terminal4",
-    "head": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "transport": "IAB scoped Terminal4",
+    "head": "a2049da9f35f3b4623a11a3c33501764e7b8447f",
+    "origin_tracking": "a2049da9f35f3b4623a11a3c33501764e7b8447f",
     "branch": "hotfix/prod-snap-meta-final",
     "tracked_clean": true,
-    "untracked_count": 1411,
-    "untracked_roots": 14,
     "release_active": false,
-    "workspace_changed_by_this_task": false
+    "verified_deployment_ancestor": true,
+    "later_change": "Separate PR2484 merged00:51Riyadh after own D6a3 release;6MCP product/test/docs/intent paths only",
+    "changed_by_this_task": false,
+    "action_taken": "Read-only diagnosis and coordinated handoff; no reset, build, prepare or publish of later workspace"
   },
   "ci_infrastructure_receipt": "OperationalBalanceWeb49899310898 attempts1/2 backend/worker failed before tests: DockerHub auth/rate-limit exit125, second job IDs153786185369/153786186001. Frontend/browser/mobile PASS; no further retry without changed external state. SourceS application/tests/workflows byte-identical accepted19c; local genuine monitor acceptance supplements unavailable CI.",
   "fees_chat_coordination": "Previously rate-limited messages unconfirmed; latest explicit coordination send to authorized fees chat succeeded. Requested no concurrent /app or publication work while final unified release is prepared.",
@@ -170,7 +173,7 @@
   },
   "deployment_git_sha": "6a3c740bf4d275c510cf4782731683a81a7af3a5",
   "deployment_tree": "7d32482d059b95c52ef25952293abb36c4b8ec1c",
-  "final_merge_receipt": "PR2483 normal merge at2026-12-16T21:02:21Z; current remote Production6a3 equals reviewedB tree; sourceA and intentB ancestors, onlyintent changed afterA. All4required and both Host20/24 clean-clone adapter/package/runtime probes SUCCESS.",
+  "final_merge_receipt": "Own release PR2483 merged normally at2026-12-16T21:02:21Z as D6a3, tree-equivalent toB434 with A8589 ancestor and intent-only changes. All4required and both host rehearsals passed; newer platform511dc02 plus officialverify3/statusfalse prove this exact deployment. Production branch later advanced through separate PR2484.",
   "current_original_data_acceptance": {
     "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
     "baseline_s": "6fe543a0c8edce5bdb3d66d8bce40d823c805a1a",
@@ -230,7 +233,7 @@
     "publish_event": "64560c9c-18e6-5b3c-adae-17d5707d02b3",
     "observed_event": "Independent authorized IAB screenshot+AX: same64560c9c green Deployment finished Dec17 00:24 Riyadh; newplatform511dc02, previous43ae448",
     "observed_state": "Official verify100901 completed and processgone; compact receipt read inTerminal4 confirms exactidentity/checks3 and guard_activefalse. Terminal5 read-only /proc observation only; no parallel guard. 778 canonical/cache-busted frontend requests perprobe,2334total.",
-    "completion": "COMPLETE platform newgreen511dc02/event64560c9c plus official verifiedtrue/checks3 on exactD6a3/A8589/rg5-1d285; sequential official statusfalse. No merchant configuration write yet.",
+    "completion": "COMPLETE: newgreen511dc02/event64560c9c plus officialverified3 exactD6a3/A8589/rg5-1d285 and sequentialstatusfalse. Fresh post-configuration status alsofalse; laterworkspacea204 handled as separate update, not mixed with own deployedidentity.",
     "guard_active": false,
     "browser_recovery": "Root IAB Runtime/Input/DOM commands intermittently time out; visibilitytrue and one Manage reload restored shell but page controls remain intermittent. Same deployment only, no repeat publish/guard/lease/source changes. Authorized monitor chat provides read-only independent IAB event observation while root keeps sole publisher role.",
     "platform_hash": "511dc02",
@@ -255,14 +258,14 @@
     "verified_compact_file": "/tmp/courier-city-verification-compact.json"
   },
   "merchant_activation": {
-    "state": "Settings saved only after platformgreen+officialverify3/statusfalse. Full page reload persisted city14/Riyadh10/out_for_delivery; owner dated tariff approval pending.",
+    "state": "ACTIVE: settings persisted, dated owner tariff approved, and catalog reopened to confirm matching terms/current_from",
     "company": "وتين الامداد",
     "required_riyadh_base": 10,
     "required_other_saudi_base": 14,
     "vat_and_cod": "Preserve separate current fields",
     "payment": "deferred",
     "recognition": "out_for_delivery once",
-    "effective_time": "Current activation after verified publication",
+    "effective_time": "2026-12-17T00:57:00+03:00",
     "read_only_ui": "Reloaded live page shows new pricing/recognition controls; no settings write yet",
     "persisted": true,
     "city_aliases": [
@@ -272,9 +275,27 @@
     "other_couriers_unchanged": true,
     "existing_vat_cod_unchanged": true,
     "payment_and_existing_identity_unchanged": true,
-    "readback": "Compared all5DOMcourier rows before/after Save+fullreload. Only requested Wateen pricing/recognition fields changed; all4othercouriers and currentVAT/COD/payment/identity preserved. No recalc, journal/cash/bank, Salla or provider write."
+    "readback": "Saved then reloaded all5courier rows; only requested Wateen pricing/recognition changed. Compared other4rows and WateenVAT/COD/payment/identity unchanged. Reopened approved tariff confirms current_from and matching terms. No recalc, journal/cash/bank, Salla or provider write.",
+    "approved_effective_from_utc": "2026-12-16T21:57:00+00:00",
+    "approved": true,
+    "same_terms_reopened_catalog": true,
+    "approval_ui_confirmation": "Approved for operational calculation; reread shows base14, Riyadh10, deferred first out_for_delivery once, independent preservedVAT/COD, current tariff since21:57Z; approval inputs no longer shown because same_terms.",
+    "effective_time_precision": "Current Riyadh activationminute, as supported by datetime-local UI; after verified publication, no historical date or backfill"
   },
   "merchant_configuration_changed": true,
   "financial_postings_performed": false,
-  "provider_writes_performed": false
+  "provider_writes_performed": false,
+  "initial_workspace_observation": {
+    "transport": "IAB tab8 scoped terminal4",
+    "head": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "untracked_count": 1411,
+    "untracked_roots": 14,
+    "release_active": false,
+    "workspace_changed_by_this_task": false
+  },
+  "final_status_discrepancy": "Post-configuration combined assertion expecting old HEAD6a3 failed solely because another protectedMCP change advanced/app to a204. Actual status is activefalse and trackedclean; D6a3 ancestor. Read-only git history confirms PR2484, no shipping/monitor runtime path changes. Our official verified release remains D6a3; do not infer a204 was published by this task or reuse our preparation for it.",
+  "handoff_delivered": true,
+  "completion_scope": "COURIER-CITY-RECOGNITION-20261216 city/flat pricing and fee-trigger release plus requested Wateen activation; other chats own later monitoring activation/MCP releases."
 }
