@@ -476,6 +476,9 @@ class ShippingCompany(BaseModel):
     salla_carrier_key: Optional[str] = Field(default=None, min_length=1, max_length=200)
     cost_per_order: float = Field(ge=0)
     vat_percent: float = Field(ge=0, le=100, default=0.0)
+    pricing_mode: str = "flat"
+    city_rates: List[dict] = Field(default_factory=list)
+    fee_recognition_status: str = "delivered"
     # Iter-189 — `payment_mode` is the new merchant-facing label that
     # supersedes the boolean `is_deferred`. Both fields are accepted on
     # write and BOTH are returned on read so the existing UIs that
@@ -521,6 +524,8 @@ class ShippingCompany(BaseModel):
                 "deferred" if values.get("is_deferred") else "prepaid")
         try:
             validate_courier_cod_fee_tiers(values.get("cod_fee_tiers") or [])
+            from courier_shipping_policy import policy_terms
+            policy_terms(values)
         except ValueError as exc:
             raise ValueError(str(exc)) from exc
         return values

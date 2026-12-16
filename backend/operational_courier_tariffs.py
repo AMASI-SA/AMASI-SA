@@ -6,6 +6,7 @@ from courier_cod_fee_rules import (calculate_courier_cod_fee_decimal, split_tax_
                                   validate_courier_cod_fee_tiers)
 from operational_balance_store import audit, digest, fail, mutate, now, read, remember, replay
 from shipping_companies import SHIPPING_ALIASES, matches_courier_alias as matches, normalize_shipping_company
+from courier_shipping_policy import base_price, policy_terms
 
 
 def decimal_field(value, upper=None):
@@ -37,6 +38,7 @@ def terms(row):
                       cod_fee_fixed_per_order=str(decimal_field(row['cod_fee_fixed_per_order'])),
                       cod_fee_vat_percent=str(decimal_field(row['cod_fee_vat_percent'], 100)),
                       cod_fee_vat_included=included)
+    result.update(policy_terms(row))
     return result
 
 
@@ -314,9 +316,9 @@ def with_tariffs(setup, owner, state):
     return result, conflicts
 
 
-def charge(rate, cod_amount, cod_incomplete):
+def charge(rate, cod_amount, cod_incomplete, *, destination=None):
     t = rate['terms']
-    base = split_tax_amount(t['cost_per_order'], t['vat_percent'], inclusive=False)['gross']
+    base = split_tax_amount(base_price(t, destination), t['vat_percent'], inclusive=False)['gross']
     parts = [{'id': 'base_shipping', 'amount': str(base), 'complete': True}]
     commission, problem = Decimal('0'), None
     if cod_incomplete:

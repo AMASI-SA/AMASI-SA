@@ -10,6 +10,7 @@ import { Link, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import api from "../lib/api";
 import CourierTariffApproval from "./operational/CourierTariffApproval";
+import CourierPricingFields from "./CourierPricingFields";
 
 
 const fmt = (v) => Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -118,6 +119,14 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
     };
 
     const save = async () => {
+        const incomplete = companies.find(company => company.pricing_mode === 'city' && (
+            !(Number(company.cost_per_order ?? company.cost) > 0) || !(company.city_rates || []).length
+            || company.city_rates.some(rate => !(Number(rate.cost_per_order) > 0)
+                || !(rate.cities || []).some(city => city.trim()))));
+        if (incomplete) {
+            toast.error(`أكمل أسماء المدن وأسعارها وسعر باقي مدن السعودية لشركة ${incomplete.name}`);
+            return;
+        }
         setBusy(true);
         try {
             // Iter-178 — clamp every cod_fee_percent to its valid 0-1
@@ -130,6 +139,10 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                 ...settings,
                 shipping_companies: (settings.shipping_companies || []).map((c) => ({
                     ...c,
+                    city_rates: (c.city_rates || []).map(rate => ({
+                        cities: (rate.cities || []).map(city => city.trim()).filter(Boolean),
+                        cost_per_order: Number(rate.cost_per_order),
+                    })),
                     salla_carrier_key: c.salla_carrier_key?.trim() || null,
                     cod_fee_percent: Math.max(
                         0, Math.min(1, Number(c.cod_fee_percent) || 0)),
@@ -160,7 +173,9 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                 : Array.isArray(detail)
                     ? detail.map((d) => d?.msg || JSON.stringify(d)).join(" · ")
                     : "فشل الحفظ — راجع الكونسول";
-            toast.error(msg);
+            toast.error(msg.includes('shipping_city_rate_ambiguous')
+                ? 'تكررت المدينة في أكثر من سعر. اجمع أسماء المدينة في سطر واحد.'
+                : msg.includes('shipping_city_') ? 'راجع أسماء المدن وأسعارها؛ السعر يجب أن يكون موجبًا بمنزلتين عشريتين على الأكثر.' : msg);
             console.error("Settings save failed:", detail || e);
         } finally { setBusy(false); }
     };
@@ -210,13 +225,13 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                 <p className="text-sm text-slate-600">لربط أي شركة جديدة، أدخل رمزها الأصلي في سلة كما يظهر في بيانات الشحنة، وحدد طريقة السداد والتعرفة ثم احفظ الإعدادات. راجع التعرفة لاعتماد الربط واختيار صندوق الدفع المقدم. يُثبت رمز الشركة عند أول اعتماد، ويمكن بعدها تغيير التعرفة أو الصندوق لفترة جديدة.</p>
                 <CourierTariffApproval key={settingsRevision} />
             </>}
-            <div className="bg-white border-2 border-slate-200 rounded-xl overflow-hidden">
+            <div className="bg-white border-2 border-slate-200 rounded-xl overflow-x-auto">
                 <table className="w-full text-xs" data-testid="settings-table">
                     <thead className="bg-slate-50 text-slate-700">
                         <tr>
                             <th className="p-2 text-right">الاسم</th>
                             <th className="p-2 text-right">طريقة السداد</th>
-                            <th className="p-2 num text-right">تكلفة/طلب</th>
+                            <th className="p-2 text-right">تعرفة الشحن واستحقاق الأجرة</th>
                             <th className="p-2 num text-right">VAT %</th>
                             <th className="p-2 num text-right">رسوم COD %</th>
                             <th className="p-2 num text-right">رسوم COD ثابتة/طلب</th>
@@ -242,7 +257,7 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                                         clear two-card toggle showing icon + label. */}
                                     <div className="inline-flex gap-1 bg-slate-50 rounded-lg p-1 border border-slate-200">
                                         <button type="button"
-                                            onClick={() => updateCompany(idx, { is_deferred: false, payment_mode: "prepaid" })}
+                                            onClick={() => updateCompany(idx, { is_deferred: false, payment_mode: "prepaid", fee_recognition_status: "delivered" })}
                                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-extrabold transition-colors ${
                                                 !c.is_deferred
                                                     ? "bg-emerald-600 text-white shadow-sm"
@@ -272,7 +287,7 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                                                 : "أجرة الشحن مدفوعة مقدمًا."}
                                     </div>
                                 </td>
-                                <td className="p-2"><input type="number" step="0.01" value={c.cost_per_order ?? c.cost ?? 0} onChange={(e) => updateCompany(idx, { cost_per_order: Number(e.target.value), cost: Number(e.target.value) })} className="w-24 border border-slate-300 rounded px-1 py-1 text-xs num text-right" data-testid={`cost-${c.name}`} /></td>
+                                <td className="p-2"><CourierPricingFields company={c} onChange={patch => updateCompany(idx, patch)} /></td>
                                 <td className="p-2"><input type="number" step="0.01" value={(c.vat_percent ?? (c.vat_rate || 0) * 100) || 0} onChange={(e) => updateCompany(idx, { vat_percent: Number(e.target.value), vat_rate: Number(e.target.value) / 100 })} className="w-16 border border-slate-300 rounded px-1 py-1 text-xs num text-right" data-testid={`vat-${c.name}`} /></td>
                                 <td className="p-2">
                                     <div className="flex items-center border border-slate-300 rounded overflow-hidden bg-white">

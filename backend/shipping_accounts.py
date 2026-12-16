@@ -306,7 +306,7 @@ async def compute_owed_per_company(db, user_id: str) -> dict[str, dict]:
         # SSOT — same priority as the rest of the app: settings first,
         # Salla only when no settings cost.
         bd = shipping_breakdown(
-            {"shipping_company": canonical,
+            {**o, "shipping_company": canonical,
              "shipping_cost": float(o.get("shipping_cost") or 0)},
             {canonical: cfg},
         )

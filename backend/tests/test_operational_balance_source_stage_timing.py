@@ -279,16 +279,24 @@ def test_real_source_read_exit_is_identified_and_joined(monkeypatch, caplog, sta
             database.data[STATES]['owner']['inventory_purchases'] = [
                 {'supplier_id': 'private-source-stage-supplier', 'invoice_number': 'private-source-stage-invoice'}]
         original_state, original_sources = deepcopy(database.data[STATES]), deepcopy(database.sources.data)
+        async def requested_refresh():
+            if outcome == 'deadline':
+                # Exercise request cancellation, not the independent source
+                # timeout racing the same deadline during task cleanup.
+                # Source budget clamping has its own read-budget suites.
+                demand_context().read_deadline += 5
+            return await refresh(database)
+
         if outcome == 'deadline':
             with pytest.raises(HTTPException) as caught:
                 await run_visible_refresh(Request(), database, 'owner', ACTOR,
-                                          allowed, lambda: refresh(database))
+                                          allowed, requested_refresh)
             assert caught.value.status_code == 408
             assert caught.value.detail['code'] == 'operational_refresh_timeout'
         else:
             with pytest.raises(RuntimeError, match='private-source-stage'):
                 await run_visible_refresh(Request(), database, 'owner', ACTOR,
-                                          allowed, lambda: refresh(database))
+                                          allowed, requested_refresh)
         assert gate.entered and gate.stopped
         if stage == 'source_primary_reads':
             assert gate.sibling_entered and gate.sibling_stopped
