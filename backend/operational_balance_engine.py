@@ -544,6 +544,8 @@ def reconcile(state, sources, as_of):
     # Recognize the base before projecting a later delivery. That delivery owns
     # COD and its commission; it must not create a second base-shipping fact.
     from operational_completed_shipping import apply_deferred_events
+    from operational_courier_dispatch import apply_events as apply_dispatch_events
+    apply_dispatch_events(result, sources.get('dispatch_shipping_events', []), start, now, issue)
     apply_deferred_events(result, sources.get('completed_shipping_events', []), start, now, issue)
     # Only this loop needs order-local rollback. Save touched entries, including
     # writes made by split-payment helpers, instead of copying the whole ledger
@@ -679,7 +681,7 @@ def reconcile(state, sources, as_of):
                 # touch an already recorded row. Supplier/provider processing
                 # continues below and a later native event can use the same IDs.
                 carrier, frozen = None, None
-            completed_fee = facts.get('completed_shipping:' + oid)
+            completed_fee = facts.get('completed_shipping:' + oid) or facts.get('dispatch_shipping:' + oid)
             base_managed = bool(completed_fee or order.get('completed_shipping_base_managed'))
             if base_managed and carrier:
                 if completed_fee and (carrier.get('id') != completed_fee.get('party_id')

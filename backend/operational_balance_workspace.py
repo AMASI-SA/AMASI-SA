@@ -797,6 +797,8 @@ def ledger_items(state, computed, resource, policy, *, sources=None, make_row=No
                 row.update(description="أجرة بوليصة رجيع", salla_return_waybill=True,
                            system_recorded=not item.get("return_confirmed_manually"),
                            return_business_at=item.get("return_business_at"))
+            if item.get("recognition_event") == "out_for_delivery" and item.get("fee_component") == "base_shipping":
+                row.update(description="أجرة شحن عند جاري التوصيل", recognition_event="out_for_delivery")
             if family:
                 row.update(automatic_history=family, automatic_group=group)
                 row["description"] = "راتب تلقائي" if family == "salary" else "أجرة توصيل"

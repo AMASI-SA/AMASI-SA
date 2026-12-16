@@ -220,7 +220,8 @@ def _independent_cod_fixed(terms):
     return percent, split_tax_amount(fixed, vat, inclusive=included)['gross']
 
 
-def shipping_charge(rate, owner, party, at, cod_amount, setup=None, *, cod_incomplete=False, cod_currency=None):
+def shipping_charge(rate, owner, party, at, cod_amount, setup=None, *, cod_incomplete=False, cod_currency=None,
+                    destination=None):
     if not rate.get('confirmed_by') or not rate.get('confirmed_at'):
         raise ValueError('shipping_contract_approval_missing')
     currency = rate.get('currency')
@@ -236,7 +237,8 @@ def shipping_charge(rate, owner, party, at, cod_amount, setup=None, *, cod_incom
         known = _independent_cod_fixed(rate['terms']) if cod_issue else None
         if known and known[0] == 0:
             cod_issue = None
-        quote = charge(rate, None if cod_issue else cod_amount, cod_incomplete or bool(cod_issue))
+        quote = charge(rate, None if cod_issue else cod_amount, cod_incomplete or bool(cod_issue),
+                       destination=destination)
         if cod_issue:
             quote['component_issues'] = [{'code': cod_issue, 'component': 'cod_commission'}]
             if known and known[1] > 0:
@@ -1299,9 +1301,10 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             if (completed_assignment or (delivery_event and party_kind == 'store_driver')) and rate.get('currency') != ('SAR' if '_driver_groups' in data else order['currency']):
                 raise ValueError('operational_delivery_fee_currency_conflict')
             cod_incomplete = cod and 'cod' not in order
+            from courier_shipping_policy import destination
             quote = shipping_charge(rate, owner, party_id, when,
                 number(order['cod'].get('collection_amount', order['cod']['outstanding'])) if cod and not cod_incomplete else None,
-                setup, cod_incomplete=cod_incomplete, cod_currency=order['currency'])
+                setup, cod_incomplete=cod_incomplete, cod_currency=order['currency'], destination=destination(raw))
         if completed_assignment and data.get('_driver_fee_review'):
             checked = data['_driver_fee_review'].check(completed_assignment, order, quote, len(rates),
                 ambiguous_setup=len(data['mz2_shipping_setup_v2']) > 1, delivery_event=delivery_event)
@@ -1367,6 +1370,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
     if now < start:
         raise ValueError('operational_source_time_range_invalid')
     out = {key: [] for key in ('orders', 'delivery_events', 'prepaid_shipping_events', 'completed_shipping_events',
+                               'dispatch_shipping_events',
                                'completed_shipping_candidates', 'supplier_receipts', 'supplier_returns', 'employees',
                                'ad_snapshots', 'recurring', 'fee_policies', 'issues')}
     enable_issue_index(out)
@@ -1662,6 +1666,19 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                         courier_issue(out, code, raw, source, setup=setup, owner=owner)
                 if retained and watermark.get('requires_authoritative_refresh'):
                     raise ValueError('canonical_salla_refresh_required')
+                if identity not in data['_prepaid_orders']:
+                    from operational_courier_dispatch import source_event as dispatch_source_event
+                    try:
+                        dispatch = dispatch_source_event(data, setup, source, raw, operational_state,
+                            owner, start, now, shipment_conflicts, review_index=completion_review_index,
+                            assignment_index=assignment_index)
+                        if dispatch:
+                            out['dispatch_shipping_events'].append(dispatch)
+                    except (ValueError, TypeError, KeyError, InvalidOperation) as exc:
+                        reason = str(exc)
+                        issue(out, reason if reason.startswith(('shipping_', 'operational_delivery_'))
+                              else 'shipping_dispatch_evidence_invalid', identity, component='shipping_fee',
+                              required_action='راجع مدينة التوصيل وحالة الطلب وهوية الناقل والتعرفة المعتمدة قبل احتساب الأجرة.')
                 if identity not in data['_prepaid_orders']:
                     from operational_completed_shipping import deferred_source_event
                     try:
