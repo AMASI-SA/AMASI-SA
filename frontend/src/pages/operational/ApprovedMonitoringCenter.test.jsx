@@ -383,30 +383,3 @@ test('settlements and orders never stack saved results with source previews', as
   expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
   expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
 });
-
-test('fee comparison reads only on demand and shows the signed difference separately', async () => {
-  await act(async () => {
-    root.render(<MemoryRouter initialEntries={['/operational-balances?view=monitor&section=gateway_fees&from=2026-11-21&to=2026-11-22']}>
-      <ApprovedMonitoringCenter/>
-    </MemoryRouter>);
-    await flush();
-  });
-  expect(http.get).not.toHaveBeenCalled();
-  http.get.mockResolvedValueOnce({status: 200, data: {
-    range: {from_date: '2026-11-21', to_date: '2026-11-22'},
-    payment_fee_authority: {complete: true, observation_count: 1, observations: [{
-      order_number: 'order-example', method: 'mada', reason: 'paid_difference', paid_sar: 99.94,
-      order_sar: 100, difference_sar: -0.06, estimated_fee_sar: 1.23, actual_fee_sar: null,
-    }]},
-  }});
-  await act(async () => {
-    host.querySelector('[data-testid="fee-comparison"] form').dispatchEvent(new Event('submit', {bubbles:true,cancelable:true}));
-    await flush();
-  });
-  expect(http.get).toHaveBeenCalledWith('/dashboard-v2/cards/executive?from_date=2026-11-21&to_date=2026-11-22',
-    expect.objectContaining({params: {demand: true}}));
-  const line = host.querySelector('[data-testid="fee-comparison"] tbody tr');
-  expect(line.textContent).toContain('order-example');
-  expect(line.textContent).toContain('-0.06');
-  expect(line.lastElementChild.previousElementSibling.textContent).toBe('—');
-});

@@ -28,20 +28,20 @@ export default function PaymentFeeReview({ authority }) {
         return <p role="status">تفاصيل الفروقات غير متاحة لهذه القراءة.</p>;
     }
     if (!count) return <p>لم تظهر فروقات في رسوم الطلبات المشمولة.</p>;
-    return <section dir="rtl" className="my-3 rounded-xl border border-amber-200 bg-white p-3 text-right text-xs text-slate-800">
-        <h3 className="font-bold">فروقات رسوم الدفع ({count})</h3>
-        <p className="my-2">المبالغ بالريال. الفرق هو المدفوع ناقص قيمة الطلب. الشرطة تعني أن المبلغ غير متاح.</p>
+    return <details dir="rtl" className="my-3 rounded-xl border border-amber-200 bg-white p-3 text-right text-xs text-slate-800">
+        <summary className="cursor-pointer font-bold">فروقات رسوم الدفع ({count})</summary>
         {count > items.length && <p>تظهر أول {items.length} حالة. اختر فترة أقصر لمراجعة البقية.</p>}
-        <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-right">
-            <thead><tr>{["الطلب", "الطريقة", "قيمة الطلب", "المدفوع", "الفرق", "تقديرية", "فعلية", "سبب المراجعة"].map(label =>
-                <th key={label} className="p-2">{label}</th>)}</tr></thead>
-            <tbody>{items.map(item => <tr className="border-t" key={item.order_number + "/" + item.reason}>
-                <td className="p-2" dir="ltr">{item.order_number}</td>
-                <td>{method[String(item.method).toLowerCase()] || item.method}</td>
-                {["order_sar", "paid_sar", "difference_sar", "estimated_fee_sar", "actual_fee_sar"].map(key =>
-                    <td dir="ltr" className="p-2 tabular-nums" key={key}>{money(item[key])}</td>)}
-                <td className="p-2">{reasons[item.reason] || <span title={item.reason}>مراجعة مصدر العمولة ({item.reason})</span>}</td>
-            </tr>)}</tbody>
-        </table></div>
-    </section>;
+        <ul className="max-h-72 overflow-auto">
+            {items.map(item => <li key={item.order_number + "/" + item.reason} className="border-b py-2">
+                <strong><bdi>#{item.order_number}</bdi> · {method[String(item.method).toLowerCase()] || item.method}</strong>
+                <span> · {reasons[item.reason] || "مراجعة مصدر العمولة"}</span>
+                <div className="mt-1 flex flex-wrap gap-3">
+                    {Object.entries({order_sar: "الطلب", paid_sar: "المدفوع", difference_sar: "الفرق",
+                        estimated_fee_sar: "العمولة التقديرية", actual_fee_sar: "العمولة الفعلية"})
+                        .filter(([field]) => Number.isFinite(item[field]))
+                        .map(([field, label]) => <span key={field}>{label} <bdi>{money(item[field])}</bdi> ر.س</span>)}
+                </div>
+            </li>)}
+        </ul>
+    </details>;
 }
