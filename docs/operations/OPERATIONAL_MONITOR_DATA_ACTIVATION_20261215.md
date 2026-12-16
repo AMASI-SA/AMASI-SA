@@ -80,13 +80,15 @@ strings, credentials, email identity or tokens are stored in this document.
 ## Next safe action
 
 The original-data observation acceptance has passed on immutable source
-`675d6b524233887d6c96662fb3e39f3d03a65681`; retained evidence is private.
+`099c1f7764f11ca5400f20a6fb8133c220e40da9`; retained evidence is private.
 This acceptance covers the deliberately partial saved-source service, not the
 separate native one-record, external-bank or original-receipt proof gates.
 
-Finish the independent test-only request-deadline correction on the latest
-reviewed production lineage, then include its merge in the monitoring-only
-candidate and run fresh exact-head CI. Freeze a fresh governed A/B pair before
+Finish the coordinated courier source, including the independently tested
+request-deadline fixture correction, on the latest reviewed production lineage.
+Include its production merge in this eight-path monitoring candidate and run
+fresh exact-head CI. The courier chat owns the final combined code publication;
+this chat owns the saved-service activation after its verified handoff. Freeze a fresh governed A/B pair before
 changing the production workspace. Preserve all current financial changes,
 reviewed security fixes, unrelated files and the original cloud editor/terminal.
 
@@ -109,10 +111,11 @@ material, owner identity, credentials and expiring download links stay outside
 Git.
 
 The genuine-data acceptance source is
-`675d6b524233887d6c96662fb3e39f3d03a65681`. The current integration branch is
-`codex/mezan-monitor-owner-39-20261216`, based on reviewed production
-`39aa921d42850937771563750c314d5f64b9e40b` and the independent test-only request
-cancellation fixture correction. It carries that production intent unchanged.
+`099c1f7764f11ca5400f20a6fb8133c220e40da9`. The current integration branch is
+`codex/mezan-monitor-owner-af4-20261216`, based on reviewed production
+`af4a717629cf58e82c074aa7c7e097a345e90721`. The pending courier/test source must
+be included before the final monitoring PR. This branch carries the reviewed
+production intent unchanged.
 The saved-worker service and four-line runtime hook retain the accepted source
 bytes. Exact current candidate CI and final production ancestry remain required;
 historical checks do not certify a new Git head.
@@ -145,8 +148,8 @@ required; synthetic tests alone are not original-data acceptance.
 
 ## Current integration and coverage boundary
 
-Reviewed production39aa921d already contains Vite8.2.6/Rolldown1.2.19 and the
-reviewed v5 intent from #2470. The separate redundant8.3.7 proposal is closed
+Reviewed productionaf4a7176 contains Vite8.2.6/Rolldown1.2.19 from #2470, the
+three on-demand fee-review UI files from #2474, and reviewed v5 intent #2477. The separate redundant8.3.7 proposal is closed
 unmerged. Preserve the current patched dependency graph and release controls.
 The cancellation fixture correction changes only a test and keeps the real
 one-second outer request deadline,408 response, immutable sources, sibling
