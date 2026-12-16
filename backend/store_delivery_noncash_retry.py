@@ -235,6 +235,8 @@ async def _current(db, owner, actor, driver, assignment):
     if (not row or row.get("order_id") != assignment.get("order_id")
             or row.get("order_number") != assignment.get("order_number")):
         _conflict("driver_delivery_status_conflict")
+    from store_delivery_cancel_withdrawal import assert_delivery_may_proceed
+    assert_delivery_may_proceed(row)
     return row
 
 

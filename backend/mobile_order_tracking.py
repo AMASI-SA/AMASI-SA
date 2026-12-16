@@ -530,6 +530,7 @@ def _route_notice(piece: dict, status: str, label: str, location: dict, steps: l
 
 
 _DELIVERY_EVENT_LABELS = {
+    "store_delivery_customer_cancellation_withdrawn": "عدل العميل عن الإلغاء واستؤنف التوصيل",
     "store_delivery_customer_unreachable": "العميل لا يرد",
     "store_delivery_customer_requested_delay": "العميل طلب تأجيل التوصيل",
     "store_delivery_customer_requested_cancel": "العميل طلب إلغاء الطلب",
