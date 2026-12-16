@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "deployment-verified-three-times-wateen-activation-pending",
+  "state": "wateen-settings-saved-and-readback-approval-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,14 +49,13 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Fresh-read live settings, preserve all othercouriers/currentVAT/COD; set Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery, save and persisted readback",
-    "Review exact tariff terms, owner-approve current Riyadh activationminute with requested reason; review persisted same_terms/current_from",
-    "Final durable checkpoint and official verified3/statusfalse plus courier-settings-complete handoff to monitor owner"
+    "Review saved Wateen tariff city14/Riyadh10/out_for_delivery with preserved independentVAT/COD; approve current Riyadh activationminute under prior explicit user authorization",
+    "Reopen saved tariff and verify same_terms/current_from; final durable checkpoint and verified release/settings-complete handoff to monitor owner"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": true,
-  "provider_or_financial_writes": false,
+  "provider_or_financial_writes": true,
   "release_branch": "codex/courier-monitor-final-release-20261216",
   "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
   "intent_b": "434fa0606411947519607e4d5edccba033bba2c3",
@@ -250,13 +249,13 @@
     "frontend_artifact_tree_sha256": "8c52d3405ae3587c7b60293becaaca0ac7cf71bd4ad32b5783b746653651b927",
     "frontend_requests_per_probe": 778,
     "boot_observations": [
-      "2026-12-16T21:23:30.307004+00:00",
-      "2026-12-16T21:23:30.780112+00:00"
+      "2026-12-17T00:23:30.307004+03:00",
+      "2026-12-17T00:23:30.780112+03:00"
     ],
     "verified_compact_file": "/tmp/courier-city-verification-compact.json"
   },
   "merchant_activation": {
-    "state": "PENDING",
+    "state": "Settings saved only after platformgreen+officialverify3/statusfalse. Full page reload persisted city14/Riyadh10/out_for_delivery; owner dated tariff approval pending.",
     "company": "وتين الامداد",
     "required_riyadh_base": 10,
     "required_other_saudi_base": 14,
@@ -264,6 +263,18 @@
     "payment": "deferred",
     "recognition": "out_for_delivery once",
     "effective_time": "Current activation after verified publication",
-    "read_only_ui": "Reloaded live page shows new pricing/recognition controls; no settings write yet"
-  }
+    "read_only_ui": "Reloaded live page shows new pricing/recognition controls; no settings write yet",
+    "persisted": true,
+    "city_aliases": [
+      "الرياض",
+      "Riyadh"
+    ],
+    "other_couriers_unchanged": true,
+    "existing_vat_cod_unchanged": true,
+    "payment_and_existing_identity_unchanged": true,
+    "readback": "Compared all5DOMcourier rows before/after Save+fullreload. Only requested Wateen pricing/recognition fields changed; all4othercouriers and currentVAT/COD/payment/identity preserved. No recalc, journal/cash/bank, Salla or provider write."
+  },
+  "merchant_configuration_changed": true,
+  "financial_postings_performed": false,
+  "provider_writes_performed": false
 }
