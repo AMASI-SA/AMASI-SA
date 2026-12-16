@@ -2,6 +2,7 @@ name: Operational Monitoring Focused Acceptance
 on:
   pull_request:
     paths:
+      - "backend/background_worker_runtime.py"
       - "backend/operational_monitor*.py"
       - "backend/tests/test_operational_monitor*.py"
       - "frontend/src/pages/operational/ApprovedMonitoringCenter*"
