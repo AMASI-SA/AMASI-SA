@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "final-reviewed-deployment-merged-ready-for-cloud-rehearsal",
+  "state": "cloud-adapter-success-awaiting-prepare-and-publish",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,11 +49,10 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Freshactual /app guard statusfalse, preserve tracked/untracked/ignored/unsaved work, FF exactProduction6a3 and run official local deployment adapter rehearsal",
-    "After local proof matches final intent: prepare ownlease, immediate prepublish, single authorized IAB publish and newer visible green Deployment finished",
-    "Official guard verify3 exactidentity/source/critical/frontend plus statusfalse; only then merchant courier policy edits",
-    "Fresh-read existing VAT/COD; set Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery, save/readback, approve current-time tariff and verify immutable terms",
-    "Leave final remote checkpoint and hand verified release/settings-complete receipt to monitor owner"
+    "Read back local materialized identity/proof and run fresh prepare for this chat; immediate prepublish then IAB Publish changes once",
+    "Observe a newer explicit green Deployment finished and run official guard verify exactidentity/source/critical/frontend for3consecutive probes; then statusfalse",
+    "Fresh-read VAT/COD and save Wateen Riyadh10/restSaudi14 plus deferred out_for_delivery; current-time owner tariff approval and persisted readback",
+    "Final durable checkpoint and verified release/settings-complete handoff to monitor owner before its own activation"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -195,5 +194,23 @@
     "merge_report_sha256": "3126c37ddc407457fe78007bbf25d5edfc7a15ec746c20d5c9e53924c7cb9297",
     "root_review": "Actual report bytes/size/SHA256 and safe contents independently checked",
     "original_archive": "Stopped authenticated after acceptance; evidence/data retained"
+  },
+  "cloud_workspace_receipt": {
+    "transport": "IAB only, scoped Terminal4 in tab8",
+    "fresh_pre_mutation_guard_active": false,
+    "before_head": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "after_head": "6a3c740bf4d275c510cf4782731683a81a7af3a5",
+    "update": "git fetch + ff-only, no reset",
+    "tracked_clean": true,
+    "untracked_paths_preserved": 1411,
+    "existing_environment_bytes_preserved": true,
+    "unsaved_editor_and_other_terminals_preserved": true,
+    "local_adapter": "official frontend yarn build",
+    "adapter_exit_code": 0,
+    "adapter_guard_active": false,
+    "adapter_log": "/tmp/courier-city-local-adapter-v5.log",
+    "shared_source_updated": true,
+    "lease_created": false,
+    "browser_publish_clicked": false
   }
 }
