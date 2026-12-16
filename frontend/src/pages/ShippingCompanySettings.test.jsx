@@ -43,6 +43,57 @@ async function change(input, value) {
   });
 }
 
+test('city tariffs and deferred recognition are independent drafts and persist without changing another courier',async()=>{
+  jest.resetAllMocks(); global.IS_REACT_ACT_ENVIRONMENT=true;
+  const host=document.createElement('div');document.body.appendChild(host);const root=createRoot(host);
+  const fixed={name:'Flat Carrier',cost_per_order:18,vat_percent:15,is_deferred:true};
+  const carrier={name:'City Carrier',cost_per_order:14,vat_percent:15,is_deferred:true,
+    cod_fee_percent:.01,cod_fee_fixed_per_order:2};
+  api.get.mockImplementation(path=>Promise.resolve({data:path==='/settings'
+    ?{shipping_companies:[carrier,fixed],payment_methods:[]}:{unconfigured:[]}}));
+  api.put.mockResolvedValue({data:{ok:true}});
+  try {
+    await act(async()=>root.render(<ShippingCompanySettings mezan2/>));
+    expect(host.querySelector('[data-testid="pricing-mode-City Carrier"]').value).toBe('flat');
+    expect(host.querySelector('[data-testid="fee-recognition-City Carrier"]').value).toBe('delivered');
+    await change(host.querySelector('[data-testid="pricing-mode-City Carrier"]'),'city');
+    await change(host.querySelector('[data-testid="city-names-City Carrier-0"]'),'الرياض، Riyadh');
+    await change(host.querySelector('[data-testid="city-cost-City Carrier-0"]'),'10');
+    await change(host.querySelector('[data-testid="fee-recognition-City Carrier"]'),'out_for_delivery');
+    expect(host.textContent).toContain('باقي مدن السعودية');
+    expect(api.put).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
+    await act(async()=>host.querySelector('[data-testid="settings-save"]').click());
+    const [city,other]=api.put.mock.calls[0][1].shipping_companies;
+    expect(city).toEqual(expect.objectContaining({name:'City Carrier',cost_per_order:14,vat_percent:15,
+      pricing_mode:'city',city_rates:[{cities:['الرياض','Riyadh'],cost_per_order:10}],
+      fee_recognition_status:'out_for_delivery',is_deferred:true,cod_fee_percent:.01,cod_fee_fixed_per_order:2}));
+    expect(other).toEqual(expect.objectContaining(fixed));
+    expect(city.city_rates[0].city_names).toBeUndefined();
+    expect(api.post).not.toHaveBeenCalled();
+  } finally {await act(async()=>root.unmount());host.remove();}
+});
+
+test('an incomplete city tariff is not saved and choosing prepaid clears the deferred dispatch trigger',async()=>{
+  jest.resetAllMocks(); global.IS_REACT_ACT_ENVIRONMENT=true;
+  const host=document.createElement('div');document.body.appendChild(host);const root=createRoot(host);
+  api.get.mockResolvedValue({data:{shipping_companies:[{name:'City',cost_per_order:14,is_deferred:true,
+    pricing_mode:'city',city_rates:[{cities:[],cost_per_order:10}],fee_recognition_status:'out_for_delivery'}]}});
+  api.put.mockResolvedValue({data:{ok:true}});
+  try {
+    await act(async()=>root.render(<ShippingCompanySettings mezan2/>));
+    await act(async()=>host.querySelector('[data-testid="settings-save"]').click());
+    expect(api.put).not.toHaveBeenCalled();
+    await change(host.querySelector('[data-testid="city-names-City-0"]'),'الرياض');
+    await act(async()=>host.querySelector('[data-testid="payment-mode-prepaid-City"]').click());
+    expect(host.querySelector('[data-testid="fee-recognition-City"]')).toBeNull();
+    await act(async()=>host.querySelector('[data-testid="settings-save"]').click());
+    expect(api.put.mock.calls[0][1].shipping_companies[0]).toEqual(expect.objectContaining({
+      pricing_mode:'city',is_deferred:false,payment_mode:'prepaid',fee_recognition_status:'delivered',cost_per_order:14,
+      city_rates:[{cities:['الرياض'],cost_per_order:10}],
+    }));
+  } finally {await act(async()=>root.unmount());host.remove();}
+});
+
 test('shows a carrier observed in orders and adds a draft without guessing its shipping fee',async()=>{
   jest.resetAllMocks();global.IS_REACT_ACT_ENVIRONMENT=true;
   const host=document.createElement('div');document.body.appendChild(host);const root=createRoot(host);
@@ -128,7 +179,7 @@ test('saving a changed carrier code discards an already open tariff preview',asy
     expect(host.textContent).toContain('يُعتمد هذا الرمز كما هو');
     await change(host.querySelector('input[aria-label^="رمز الشركة الأصلي"]'),'updated-code');
     await press('حفظ الإعدادات');
-    expect(host.querySelector('select')).toBeNull();
+    expect(host.querySelector('section[aria-label="تعرفة الشحن في المركز المالي"] select')).toBeNull();
     expect(host.textContent).not.toContain('يُعتمد هذا الرمز كما هو');
     expect(api.post).not.toHaveBeenCalled();
   } finally {await act(async()=>root.unmount());host.remove();}

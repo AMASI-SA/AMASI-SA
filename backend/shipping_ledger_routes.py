@@ -170,7 +170,7 @@ def attach_shipping_ledger_routes(parent_router: APIRouter, db,
             # only as fallback. So we pass the raw Salla shipping_cost
             # and let SSOT resolve everything.
             ship_cost_from_order = float(o.get("shipping_cost") or 0)
-            bd_order = {"shipping_company": comp_display,
+            bd_order = {**o, "shipping_company": comp_display,
                          "shipping_cost": ship_cost_from_order}
             bd_cfgs = {comp_display: ssot_cfgs_by_key.get(comp_key)
                                        or ssot_cfgs_by_key.get(comp_display)

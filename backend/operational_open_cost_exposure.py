@@ -477,8 +477,9 @@ async def _project(db, owner, state, *, as_of=None):
             due = number(cod_facts(raw, number(amounts.get("total", raw.get("total"))))["outstanding"]) if is_cod else None
             # This historical adapter already admits only SAR contracts, with
             # an explicit SAR default for its legacy setup records above.
+            from courier_shipping_policy import destination
             quote = shipping_charge({**rates[0], 'currency': 'SAR'}, owner, party, stamp, due,
-                                    setup, cod_currency=currency)
+                                    setup, cod_currency=currency, destination=destination(raw))
             if not quote.get("fee_complete"):
                 raise ValueError("historical_shipping_fee_component_incomplete")
             amount = number(quote["cost"])
