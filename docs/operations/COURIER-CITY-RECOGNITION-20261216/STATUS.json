@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "reviewed-shipping-checkpoint-merged-awaiting-fresh-monitor-source",
+  "state": "fresh-monitor-source-reviewed-ci-and-original-data-acceptance-running",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -83,7 +83,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Reviewed Jshipping2813 delivered to monitor owner after normal2481merge. Fresh8path source branch/CI/normal merge next; finalA actual mergeM. Frozen19c remains preserved.",
+    "state": "Fresh monitor source6fe on reviewed J2813 in PR2482. Independent full application byte-equivalence,8path scope, untouched intent history and official base resolver all pass. Monitor owner owns CI transient retries and original-data before/after; this chat owns final publishing.",
     "live_settings": "Monitor owner directly checked Live start disabled via IAB; no Live configuration changed by this task. Owner activates only after final verify3/statusfalse.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -131,7 +131,13 @@
     "artifact_sha256": "39f9cc9db7ca4f282c06d08093bf51e2ee1e2f235a61056661cdb0bca188c89a",
     "result": "19 effective check groups successful, ordinary merge405 retains automatic Frontend build failure; no bypass",
     "original_data": "446 collections/3501807documents/1147indexes unchanged, two cycles, partial17/unavailable8, zero external connections",
-    "disposition": "Frozen; fresh8paths source from reviewed Jshipping, finalA actual mergeM"
+    "disposition": "Frozen; fresh8paths source from reviewed Jshipping, finalA actual mergeM",
+    "fresh_pr": 2482,
+    "fresh_branch": "codex/mezan-monitor-certified-shipping-20261216",
+    "fresh_source_s": "6fe543a0c8edce5bdb3d66d8bce40d823c805a1a",
+    "fresh_tree": "7acd9afe08302e6ea29e813a893118793ddd6e23",
+    "independent_review": "J2813 ancestor;8paths; no full-history intent event; all application/frontend/worker/test/workflow bytes identical19c except inherited intent and runbook; runtime hook blob42c823a7abd3c6c4be386da38c4e96f7d6008ce0; official resolve_candidate_source_base returns exactJ2813",
+    "fresh_ci": "Readiness49900583986 source candidate SUCCESS and focused/writer-boundary PASS; Security49900584136 pending. Several isolated Mongo jobs rejected by DockerHub429/unauthorized before tests; source owner diagnoses and retries once without source change. Genuine before snapshot in progress."
   },
   "current_workspace_observation": {
     "transport": "IAB tab8 scoped terminal4",
