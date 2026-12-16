@@ -30,6 +30,13 @@ export function paymentFeeSourceNotes(sources = []) {
         .map((source) => {
             const notes = [];
             if (source.provider === "tabby") notes.push("تابي");
+            if (source.basis === "order_total_with_reconciled_paid_difference" ||
+                (source.provider === "tabby" && source.paid_excess_amount != null)) {
+                const label = { salla: "سلة", emkan: "إمكان", tamara: "تمارا" }[source.provider];
+                if (label) notes.push(label);
+                notes.push(`تقدير العمولة على إجمالي الطلب ${source.current_order_amount} ر.س`,
+                    `فرق دفع ${source.paid_excess_amount} ر.س للمطابقة مع كشف التحصيل`);
+            }
             if (source.basis === "salla_order_total_with_small_paid_excess") {
                 notes.push("سلة", `العمولة التقديرية على إجمالي الطلب ${source.current_order_amount} ر.س`,
                     `زيادة الدفع ${source.paid_excess_amount} ر.س للمطابقة مع كشف سلة`);

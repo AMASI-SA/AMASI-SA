@@ -739,3 +739,68 @@ async def test_unknown_excluded_electronic_fee_masks_only_before_filter_subtotal
     assert result["totals"]["electronic_net_breakdown"]["fees_before_filter"] is None
     assert result["totals"]["electronic_net_breakdown"]["fees_after_filter"] == 1.15
     assert result["totals"]["total_payment_fees"] is None
+
+
+def difference_order(method="tamara_installment", provider="tamara"):
+    source = edited_salla_order()
+    source.update(total_amount=110, payment_method=method)
+    raw = source["_dashboard_fee_source"]
+    raw.update(payment_method=method, amounts={"total": {"amount": 110, "currency": "SAR"}},
+               payment_methods=[{"payment_method": method, "amount": "113.00",
+                                 "transaction_reference": "single-payment"}])
+    raw["payment_actions"] = {
+        "refund_action": {"paid_amount": {"amount": 113, "currency": "SAR"},
+            "refund_amount": {"amount": 3, "currency": "SAR"}, "has_refund_amount": True,
+            "refunded_transactions": [], "pending_refund_amount": None},
+        "remaining_action": {"paid_amount": {"amount": 113, "currency": "SAR"},
+                             "has_remaining_amount": False, "remaining_amount": None},
+    }
+    terms = policy(provider=provider, id="saved-terms")
+    if provider == "salla":
+        terms["payment_method"] = method
+    terms["components"][0].update(percentage="10", fixed_amount="0", vat_rate="0")
+    return source, context(owner_id="owner", policies=[terms])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method,provider", [("tamara_installment", "tamara"), ("mada", "salla"),
+    ("credit_card", "salla"), ("stc_pay", "salla"), ("EmkanInstallment", "emkan"), ("tabby_installment", "tabby")])
+async def test_dashboard_exact_unexecuted_excess(method, provider):
+    source, ctx = difference_order(method, provider)
+    before = deepcopy(source)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert source == before
+    assert result["payment_fees_complete"] and result["payment_fees_estimated"]
+    assert result["total_payment_fees"] == 11
+    assert result["payment_breakdown"][0]["total_sales"] == 110
+    assert result["payment_fee_estimate_sources"][0]["paid_excess_amount"] == "3.00"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("patch", [
+    {"refund_amount": {"amount": 2, "currency": "SAR"}},
+    {"refund_amount": {"amount": 3, "currency": "USD"}},
+    {"paid_amount": {"amount": 110, "currency": "SAR"}},
+    {"pending_refund_amount": {"amount": 3, "currency": "SAR"}},
+    {"refunded_transactions": [{"amount": 3}]}, {"has_refund_amount": False},
+])
+async def test_dashboard_does_not_infer_refund_or_ignore_conflicts(patch):
+    source, ctx = difference_order()
+    source["_dashboard_fee_source"]["payment_actions"]["refund_action"].update(patch)
+    assert not (await dashboard_fee_breakdown([source], [], ctx))["payment_fees_complete"]
+
+
+@pytest.mark.asyncio
+async def test_tabby_difference_uses_saved_average_only_for_missing_plan():
+    source, ctx = difference_order("tabby_installment", "tabby")
+    ctx["policies"][0]["plan_id"] = "p1"
+    ctx["weekly_statement_averages"] = {"SAR": {"available": False, "operational_fallback": {
+        "available": True, "profile": {"provider": "tabby", "native_currency": "SAR",
+            "profile_id": "accepted", "principal_total": "100", "fee_variable_net_total": "5",
+            "fee_fixed_net_total": "0", "eligible_sale_rows": 1, "rate_percent": "5",
+            "vat_rate": "0"}}}}
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] and result["total_payment_fees"] == 5.5
+    evidence = result["payment_fee_estimate_sources"][0]
+    assert evidence["basis"] == "operational_balance_average"
+    assert evidence["paid_excess_amount"] == "3.00"
