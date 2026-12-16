@@ -1,0 +1,18 @@
+{
+  "task": "COURIER-CITY-RECOGNITION-20261216",
+  "state": "WIP",
+  "branch": "codex/courier-city-recognition-20261216",
+  "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
+  "requirements": [
+    "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
+    "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
+    "Deferred courier base recognition at out_for_delivery or delivered, separate from payment mode",
+    "No duplicate base fee at later delivery and no manufactured delivery, COD, cash or bank evidence",
+    "Preserve prior immutable fees and existing courier defaults"
+  ],
+  "completed": ["Pure pricing/validation, saved settings model, approved tariff terms and shared report calculator"],
+  "verification": [{"command": "pytest --noconftest backend/tests/test_courier_city_policy.py backend/tests/test_shipping_cost_ssot.py -q", "result": "38 passed", "exit_code": 0}],
+  "pending": ["Recognition source/reducer and consumers", "Configuration UI and regression tests", "Integrated verification and review"],
+  "production_changed": false,
+  "provider_or_financial_writes": false
+}
