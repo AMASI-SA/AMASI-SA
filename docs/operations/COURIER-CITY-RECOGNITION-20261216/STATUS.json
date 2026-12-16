@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "coordinated-source-integration-pending",
+  "state": "source-pr-required-checks-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,37 +49,37 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Monitor owner completes reviewed source integration for2475 and 8-path service099; preserve latest production and all shipping changes",
-    "New final source A and intent-only B on completed reviewed source, required CI and clean-clone proofs",
-    "Actual shared lease check, /app adapter, prepare/prepublish, browser publication and verify3/statusfalse",
-    "Activate courier policy from current activation time, preserve independent VAT/COD; monitor activation belongs to its owner chat"
+    "PR2479 all4 required checks and actual lease read before normal source-only merge",
+    "Monitor owner adds reviewed0998-path service without modifying shipping source, then hands exact final A and build artifact",
+    "Final intent-only B, required checks/clean-clone proofs, actual /app lease gate/local adapter/prepare/prepublish and browser publication",
+    "Official verify3/statusfalse then current-time courier tariff activation; monitor activation remains with owner chat"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
   "provider_or_financial_writes": false,
-  "release_branch": "codex/courier-city-recognition-release-v3-20261216",
-  "source_a": "a8a134e721a33d093593232ac95d19e4af02fd1a",
+  "release_branch": "codex/courier-city-source-stage-v2-20261216",
+  "source_a": "ef2cad105dcd946e77d6405a18a0ba9c1972710e",
   "intent_b": null,
-  "reviewed_base_j": "39aa921d42850937771563750c314d5f64b9e40b",
+  "reviewed_base_j": "af4a717629cf58e82c074aa7c7e097a345e90721",
   "runtime_identity": null,
-  "release_pr": null,
+  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2479",
   "ci_receipts": [
     {
-      "run": 49876475753,
-      "result": "equivalent shipping source isolated Mongo, frontend, worker and mobile acceptance success"
+      "run": 49889654375,
+      "result": "exact ef2 source required preflight/build pending"
     },
     {
-      "run": 49884987099,
-      "result": "previous frozen pair governed build and BOTH Node20/24 clean-clone adapter rehearsals success"
-    },
-    {
-      "run": 49884986913,
-      "result": "all required security checks success"
+      "run": 49889655325,
+      "result": "exact ef2 source security requirements pending"
     },
     {
       "run": 49886709177,
-      "result": "unified a8 candidate artifact obtained and independently matched all1483 frontend Git files, backend/control manifests, critical hashes and identity; final source will include reviewed monitor service"
+      "result": "prior a8 unified source candidate successful; no B frozen"
+    },
+    {
+      "run": 49884987099,
+      "result": "older equivalent shipping code passed BOTH Node20/24 clean-clone adapters; not a current deploy identity"
     }
   ],
   "activation_instruction": "Owner chose effective time at activation after publication; no historical rewrite. VAT, COD percentage and fixed COD independent.",
@@ -87,9 +87,12 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Await owner review and merge of the 8-path default-off monitor service before final A/B; this chat owns final guarded publication",
+    "state": "Agreed source shipping+5c first, normal merge after required checks; monitor owner then adds only0998-path service and hands final A/artifact to this publisher",
     "live_settings": "No change by this task; monitor owner handles its authorized activation only after official release proof",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
-  }
+  },
+  "source_stage_only": true,
+  "invalid_source_checkpoint": "026f86eab526eb574f11695f633ced6143142349 on courier-city-source-for-monitor has an intent merge-history event; do not use. Replaced by fresh direct-J branch ef2 with identical runtime content.",
+  "latest_local_verification": "69 passed: source-stage timing + city policy + dispatch on exact ef2 source; diff whitespace clean and official resolve_candidate_source_base verifies exact Jaf4 transition and untouched full intent history"
 }
