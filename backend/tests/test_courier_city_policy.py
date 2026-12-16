@@ -64,6 +64,20 @@ def test_current_verified_delivery_address_precedes_an_old_order_address():
     assert base_price(terms(company()), destination(order)) == Decimal("10")
 
 
+def test_unified_root_address_cannot_override_canonical_provider_destination():
+    raw = address("جدة")
+    source = {"shipping_address_raw": {"city": "الرياض", "country": "SA"}}
+    assert base_price(terms(company()), destination(raw, source)) == Decimal("14")
+
+
+def test_conflicting_provider_delivery_addresses_hold_city_pricing_but_not_a_flat_rate():
+    raw = address("جدة")
+    raw["shipping_address"] = {"city": "الرياض", "country": "SA"}
+    with pytest.raises(ValueError, match="shipping_destination_ambiguous"):
+        base_price(terms(company()), destination(raw))
+    assert base_price({"cost_per_order": "18"}, destination(raw)) == Decimal("18")
+
+
 @pytest.mark.parametrize("changes", [
     {"pricing_mode": "unknown"}, {"fee_recognition_status": "completed"},
     {"city_rates": []},
@@ -90,6 +104,18 @@ def test_city_price_is_shared_with_existing_profit_and_shipping_reports():
     unknown = shipping_breakdown({"shipping_company": row["name"], "shipping_cost": 99}, configs)
     assert unknown["needs_review"] is True
     assert unknown["source"] == "none" and unknown["issue"] == "shipping_destination_missing"
+
+
+def test_city_pricing_also_preserves_the_existing_prepaid_completion_rule():
+    from test_operational_balance_prepaid_shipping import fixture, calculate
+    data, state = fixture(old=True)
+    state["courier_tariffs"][0]["terms"].update(pricing_mode="city", cost_per_order="14",
+        city_rates=[{"cities": ["الرياض"], "cost_per_order": "10"}])
+    raw = data["unified_orders"][0]["raw_by_source"]["salla_direct"]
+    raw["shipping"]["address"] = {"city": "Riyadh", "country": "SA"}
+    result = calculate(data, state)
+    assert result["engine"]["obligations"]["shipping-prepaid:100"]["confirmed"] == "11.50"
+    assert [m["amount"] for m in result["movements"]] == ["11.50"]
 
 
 def test_server_settings_model_retains_and_validates_the_policy_without_importing_the_app():
