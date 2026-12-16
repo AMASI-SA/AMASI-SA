@@ -1,11 +1,11 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
   "state": "source-ready-for-ci",
-  "branch": "codex/courier-city-recognition-release-v2-20261216",
+  "branch": "codex/courier-city-recognition-release-v3-20261216",
   "implementation_branch": "codex/courier-city-recognition-20261216",
   "implementation_checkpoint": "97c54484a1cf8c8910ad56dc8fd3aba647e52b43",
-  "baseline": "39aa921d42850937771563750c314d5f64b9e40b",
-  "source_equivalence": "Feature source is identical to the verified prior candidate f555. Only the latest reviewed production base (Vite8.2.6 and lockfile) and this task-status snapshot differ; previous frozen A/B pair remains recoverable and must not publish.",
+  "baseline": "5228c1fc103d2460b87cb0549cebf8627e87b945",
+  "source_equivalence": "Normal merge of staged Production source5228 (three owner-monitor UI files) into prior source A e1eb, without taking its intent B. Shipping code is unchanged. J39aa..A history and content do not modify the inherited release intent. Production base5228 is between reviewed J and this source.",
   "requirements": [
     "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
     "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
@@ -57,20 +57,21 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Fresh governed build against reviewed39aa base and intent-only B",
-    "Required checks, clean-clone rehearsals and normal merge without squash/rebase",
-    "Actual shared lease recheck, /app adapter, prepare/prepublish and authorized browser publication",
-    "Official production verify3 and inactive lease before activating current-time merchant tariff"
+    "Fresh candidate build with reviewed J39aa and staged Production base5228",
+    "Freeze intent-only B and fresh required checks; preserve immutable previous pair",
+    "Actual shared lease check, /app adapter, prepare/prepublish, browser publish and official verify3/statusfalse",
+    "Current-time requested merchant tariff activation after publication proof"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
   "provider_or_financial_writes": false,
   "previous_release": {
-    "intent_b": "a844f495c0088c77cb1c1188946fd8b8d6419311",
-    "state": "superseded before publication by reviewed production Vite security patch PR2470",
-    "source_a": "f555d532a2f77bec1617f94481b30ab7c92590dc",
-    "pr": 2471
+    "state": "superseded before publication by Production source-only monitor update PR2474",
+    "intent_b": "4f10e157eee2793d06bd49bde90d6d97a730a139",
+    "source_a": "e1eb27850a4924dc440cbd0d834a5d7cab5713a7",
+    "pr": 2476
   },
-  "activation_instruction": "Owner requested starting when the setting is activated after verified publication; VAT, COD percentage and fixed COD remain independent."
+  "activation_instruction": "Owner requested starting when the setting is activated after verified publication; VAT, COD percentage and fixed COD remain independent.",
+  "reviewed_release_base_j": "39aa921d42850937771563750c314d5f64b9e40b"
 }
