@@ -22,13 +22,20 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
     const [settings, setSettings] = useState(null);
     const [busy, setBusy] = useState(false);
     const [settingsRevision, setSettingsRevision] = useState(0);
+    const [observedCompanies, setObservedCompanies] = useState([]);
+    const [discoveryFailed, setDiscoveryFailed] = useState(false);
 
     useEffect(() => {
         api.get("/settings").then(({ data }) => setSettings(data)).catch(() => { });
+        api.get("/shipping-companies/discover")
+            .then(({ data }) => setObservedCompanies(Array.isArray(data?.unconfigured) ? data.unconfigured : []))
+            .catch(() => setDiscoveryFailed(true));
     }, []);
 
     if (!settings) return <div className="p-8 text-center text-slate-500">جاري التحميل…</div>;
     const companies = settings.shipping_companies || [];
+    const newCompanies = observedCompanies.filter(observed => observed.name?.trim()
+        && !companies.some(company => company.name?.trim().toLowerCase() === observed.name.trim().toLowerCase()));
 
     // Storage is 0-1 decimal (e.g. 0.05 = 5%); UI shows percent (e.g. 5).
     // These helpers do the conversion at the edge so users type "5" and
@@ -79,9 +86,8 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
         updateCompany(companyIndex, { cod_fee_tiers: tiers });
     };
 
-    // Iter-155 — add a brand-new shipping company row inline.
-    const addCompany = () => {
-        const name = (window.prompt("اسم شركة الشحن الجديدة:") || "").trim();
+    const addCompanyRow = (rawName, carrierKey = null) => {
+        const name = (rawName || "").trim();
         if (!name) return;
         if (companies.some((c) => (c.name || "").trim() === name)) {
             toast.error("شركة بهذا الاسم موجودة بالفعل");
@@ -89,7 +95,7 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
         }
         const next = [...companies, {
             name,
-            salla_carrier_key: null,
+            salla_carrier_key: carrierKey,
             cost_per_order: 0.0,
             vat_percent: 15.0,
             is_deferred: true,
@@ -100,6 +106,9 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
         }];
         setSettings({ ...settings, shipping_companies: next });
     };
+
+    // Both manual and observed companies remain drafts until Save is pressed.
+    const addCompany = () => addCompanyRow(window.prompt("اسم شركة الشحن الجديدة:"));
 
     const removeCompany = (idx) => {
         const name = companies[idx]?.name || "";
@@ -178,6 +187,25 @@ export default function ShippingCompanySettings({ mezan2 = false }) {
                 </div>
             </div>
 
+            {discoveryFailed && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                تعذّر قراءة شركات الشحن من الطلبات. يمكنك إضافة الشركة يدويًا من «إضافة شركة جديدة».
+            </p>}
+            {newCompanies.length > 0 && <section className="space-y-3 rounded-xl border border-sky-200 bg-sky-50 p-4" aria-label="شركات شحن جديدة من الطلبات">
+                <h2 className="text-base font-extrabold text-sky-950">شركات ظهرت في طلباتك وتحتاج إعداد الرسوم</h2>
+                <p className="text-sm text-sky-900">أضف الشركة إلى الجدول وأدخل تكلفتها الفعلية وطريقة السداد، ثم احفظ الإعدادات. مبلغ الشحن في الطلب لا يحدد تعرفة الشركة تلقائيًا.</p>
+                <div className="flex flex-wrap gap-3">
+                    {newCompanies.map(company => <div key={company.name} className="flex flex-wrap items-center gap-3 rounded-lg border border-sky-200 bg-white p-3 text-sm">
+                        <div>
+                            <strong>{company.name}</strong>
+                            <span className="mx-2 text-slate-600">{company.orders_count} طلب</span>
+                            {company.salla_carrier_key && <span className="text-xs text-slate-500">رمز سلة: <bdi>{company.salla_carrier_key}</bdi></span>}
+                        </div>
+                        <button type="button" disabled={busy} onClick={() => addCompanyRow(company.name, company.salla_carrier_key || null)}
+                            className="rounded-lg bg-sky-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
+                            data-testid={`add-observed-carrier-${company.name}`}>إضافة للإعدادات</button>
+                    </div>)}
+                </div>
+            </section>}
             {mezan2 && <>
                 <p className="text-sm text-slate-600">لربط أي شركة جديدة، أدخل رمزها الأصلي في سلة كما يظهر في بيانات الشحنة، وحدد طريقة السداد والتعرفة ثم احفظ الإعدادات. راجع التعرفة لاعتماد الربط واختيار صندوق الدفع المقدم. يُثبت رمز الشركة عند أول اعتماد، ويمكن بعدها تغيير التعرفة أو الصندوق لفترة جديدة.</p>
                 <CourierTariffApproval key={settingsRevision} />

@@ -1619,6 +1619,7 @@ async def discover_shipping_companies(user: dict = Depends(current_user)):
       configured: list of {name, cost, vat_rate, is_deferred, status}
         status ∈ {"ok", "missing_cost"} — flag for the UI.
       observed: distinct shipping_company strings in user's orders.
+        salla_carrier_key is supplied only when the observed code is unambiguous.
       unconfigured: observed names that don't match any configured company
         (case-insensitive partial match). UI can offer "Add to settings".
     """
@@ -1632,6 +1633,10 @@ async def discover_shipping_companies(user: dict = Depends(current_user)):
             "_id": "$shipping_company",
             "count": {"$sum": 1},
             "sum_cost": {"$sum": {"$ifNull": ["$shipping_cost", 0]}},
+            "carrier_keys": {"$addToSet": {"$cond": [
+                {"$ifNull": ["$salla_shipping_current", False]},
+                "$salla_shipping_current.company_code", "$shipping_company_code",
+            ]}},
         }},
         {"$sort": {"count": -1}},
     ]
@@ -1640,8 +1645,15 @@ async def discover_shipping_companies(user: dict = Depends(current_user)):
         name = (doc.get("_id") or "").strip()
         if not name:
             continue
+        carrier_keys = sorted({str(key) for key in doc.get("carrier_keys", [])
+                               if isinstance(key, (str, int)) and not isinstance(key, bool)
+                               and str(key) and str(key) == str(key).strip()
+                               and len(str(key)) <= 200
+                               and not any(ord(char) < 32 for char in str(key))})
         observed_raw.append({
             "name": name,
+            "salla_carrier_keys": carrier_keys,
+            "salla_carrier_key": carrier_keys[0] if len(carrier_keys) == 1 else None,
             "orders_count": int(doc.get("count") or 0),
             "sum_shipping_cost": round(float(doc.get("sum_cost") or 0), 2),
             "avg_shipping_cost": round((doc.get("sum_cost") or 0) / max(int(doc.get("count") or 0), 1), 2),
@@ -3721,6 +3733,9 @@ from erp_order_source import mount_erp_order_source_if_enabled as mount_erp_orde
 app.state.erp_order_source_routes_mounted = mount_erp_order_source(api, db)
 from erp_order_source.period_routes import mount_erp_order_period_if_enabled as mount_erp_order_period
 app.state.erp_order_period_routes_mounted = mount_erp_order_period(api, db)
+# Reconciled monetary facts use an independent default-off source capability.
+from erp_order_source.financial_routes import mount_erp_financial_source_if_enabled as mount_erp_financial_source
+app.state.erp_financial_source_routes_mounted = mount_erp_financial_source(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.
