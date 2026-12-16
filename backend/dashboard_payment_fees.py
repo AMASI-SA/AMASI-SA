@@ -178,8 +178,8 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
                     db, owner, missing, source_state=source_state, accepted_as_of=evidence_as_of))
             context["operational_statement_fees"] = {**prior, **accepted}
     # WIP-04: bounded, read-only historical re-evaluation. Most orders do
-    # not need an extra transaction query: request independent native evidence
-    # only where a split's order-page interval straddles a saved policy change.
+    # not need an extra transaction query. A policy change or a page updated
+    # after the report cutoff requires independently dated external tenders.
     # The existing canonical transaction reader enforces tenant bindings,
     # reference collisions and a total-row limit. No backfill or GL write.
     if context.get("complete") and context.get("policies"):
@@ -214,7 +214,9 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
                     and (beginning < _policy_day(row["effective_from"]) <= ending
                          or row.get("effective_to") and beginning <= _policy_day(row["effective_to"]) < ending)
                     for row in context["policies"] if isinstance(row, dict))
-                if not changes:
+                # A later shipping/status update alone cannot date a payment.
+                # Even an unchanged tariff needs proof for a historical report.
+                if not changes and updated <= _cutoff(context["as_of"]):
                     continue
             except (ValueError, TypeError, KeyError, AttributeError):
                 continue
@@ -223,7 +225,6 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
             if len(candidates) > 80:
                 break
         if candidates and len(candidates) <= 80:
-            from dashboard_split_payment_fees import _cutoff
             from operational_provider_transaction_evidence import load_transaction_rows
             from fastapi import HTTPException
             from pymongo.errors import PyMongoError

@@ -6,6 +6,7 @@ jest.mock("react-router-dom", () => ({
 }));
 
 import ProfitSummaryCard, { buildPaymentFeeRows } from "./ProfitSummaryCard";
+import { paymentFeeSourceNotes } from "../lib/paymentFeeRows";
 import { financialCohortCompleteness } from "../lib/paymentFeeCompleteness";
 
 test("deferred history explicitly blocks certified profit without inventing a fee", () => {
@@ -412,3 +413,14 @@ test("mixed dated ad-account rates do not inherit the portfolio percentage", () 
         sub_methods: [{ key: "mada", commission_percent: null, fee_amount: 4.6 }] }]);
     expect(customer).toMatchObject({ commissionPercent: 2.3, feeAmount: 4.6 });
 });
+
+test.each([["tamara", "تمارا"], ["salla", "سلة"], ["tabby", "تابي"]])(
+    "disclose an outstanding difference without reporting a completed refund for %s", (provider, label) => {
+        const [note] = paymentFeeSourceNotes([{provider, native_currency: "SAR",
+            basis: provider === "tabby" ? "operational_balance_average" : "order_total_with_reconciled_paid_difference",
+            current_order_amount: "110.00", paid_excess_amount: "3.00"}]);
+        expect(note).toContain(label);
+        expect(note).toContain("إجمالي الطلب 110.00");
+        expect(note).toContain("فرق دفع 3.00");
+        expect(note).not.toContain("المبلغ المسترجع");
+    });
