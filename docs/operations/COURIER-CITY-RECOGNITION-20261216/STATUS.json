@@ -217,7 +217,7 @@
   "release_gate_receipt": {
     "actor": "courier-city-recognition-20261216-01a27b94",
     "protocol": 5,
-    "prepared_at": "2026-12-16T21:11:03.623144+00:00",
+    "prepared_at": "2026-12-17T00:11:03.623144+03:00",
     "deployment_git_sha": "6a3c740bf4d275c510cf4782731683a81a7af3a5",
     "source_git_sha": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
     "source_base_git_sha": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
@@ -231,8 +231,9 @@
     "publish_action": "IAB tab5 Publish changes once immediately after successful prepublish",
     "publish_event": "64560c9c-18e6-5b3c-adae-17d5707d02b3",
     "observed_event": "Deployment Started Dec17 00:12 Riyadh",
-    "observed_state": "Publishing...",
+    "observed_state": "Independent IAB observation at2026-12-16T21:22:34Z: sameevent64560c9c, Publishing your website to cloud...10m31s, disabledPublishing, previouslistedversion100/43ae448. New green success still pending.",
     "completion": "PENDING newer explicit green Deployment finished and official verify3",
-    "guard_active": true
+    "guard_active": true,
+    "browser_recovery": "Root IAB Runtime/Input/DOM commands intermittently time out; visibilitytrue and one Manage reload restored shell but page controls remain intermittent. Same deployment only, no repeat publish/guard/lease/source changes. Authorized monitor chat provides read-only independent IAB event observation while root keeps sole publisher role."
   }
 }
