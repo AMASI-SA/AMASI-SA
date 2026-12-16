@@ -25,9 +25,9 @@ def _has_completion(raw, current, history):
                    for row in history for proof in (row.get('native_status_transition') or [])))
 
 
-def _base_quote(rate, owner, party, at, evidence):
+def _base_quote(rate, owner, party, at, evidence, destination=None):
     from operational_balance_sources import shipping_charge
-    quote = shipping_charge(rate, owner, party, at, None, {'contract_evidence': evidence})
+    quote = shipping_charge(rate, owner, party, at, None, {'contract_evidence': evidence}, destination=destination)
     parts = [part for part in quote.get('fee_components', []) if part.get('id') == 'base_shipping']
     if (quote.get('currency') != 'SAR' or len(parts) != 1 or parts[0].get('complete') is not True):
         raise ValueError('operational_shipping_completion_tariff_incomplete')
@@ -73,6 +73,9 @@ def deferred_source_event(data, setup, source, raw, state, owner, start, end, hi
     if len(rates) != 1:
         raise ValueError('operational_shipping_completion_tariff_ambiguous')
     rate = rates[0]
+    if (rate.get('kind') == 'operational_courier_tariff'
+            and rate.get('terms', {}).get('fee_recognition_status') == 'out_for_delivery'):
+        return None  # Its independent dispatch rule owns the base; delivery still owns COD.
     if rate.get('payment_mode') == 'prepaid' or rate.get('context') == 'order_completed':
         return None
     if (not rate.get('confirmed_by') or not rate.get('confirmed_at') or rate.get('currency') != 'SAR'
@@ -83,7 +86,9 @@ def deferred_source_event(data, setup, source, raw, state, owner, start, end, hi
             for row in state.get('courier_tariffs', [])) != 1:
         raise ValueError('operational_shipping_completion_tariff_ambiguous')
     evidence = deepcopy(setup.get('contract_evidence', [])) if rate.get('kind') == 'rich' else []
-    amount = _base_quote(rate, owner, party, at, evidence)
+    from courier_shipping_policy import destination
+    delivery_address = destination(raw, source)
+    amount = _base_quote(rate, owner, party, at, evidence, delivery_address)
     event = {'schema': SCHEMA, 'owner_id': owner, 'order_id': oid, 'order_number': number,
              'party_type': 'courier', 'party_id': party, 'party_name': rate.get('name') or current.get('company_name') or party,
              'currency': 'SAR', 'amount': amount, 'completed_at': at.isoformat(), 'payment_mode': 'deferred',
@@ -91,6 +96,7 @@ def deferred_source_event(data, setup, source, raw, state, owner, start, end, hi
              'shipment_id': shipment, 'waybill': waybill, 'source_carrier_key': carrier_key,
              'contract_id': rate['id'], 'tariff_version_id': rate.get('version_id'),
              'contract_snapshot': deepcopy(rate), 'contract_evidence': evidence,
+             **({'destination': delivery_address} if rate.get('terms', {}).get('pricing_mode') == 'city' else {}),
              'contract_hash': digest([rate, evidence]), 'completion_admission_required': True}
     if not review_only:
         require_admission(state, event, review_index=review_index)
@@ -137,7 +143,7 @@ def apply_deferred_events(state, events, start, now, issue):
                         or any(matching[0].get(key) != rate.get(key) for key in matching[0] if key != 'id')
                         or any(_instant(rate['effective_from']) < _instant(row['effective_from']) <= at for row in versions)):
                     raise ValueError('operational_shipping_completion_tariff_changed')
-            amount = _base_quote(rate, state['owner_id'], event['party_id'], at, evidence)
+            amount = _base_quote(rate, state['owner_id'], event['party_id'], at, evidence, event.get('destination'))
             if amount != event.get('amount'):
                 raise ValueError('operational_shipping_completion_amount_invalid')
             check = review(state, event, review_index=review_index)
