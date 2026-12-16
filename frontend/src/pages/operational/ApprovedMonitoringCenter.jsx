@@ -3,6 +3,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Heading, Icon } from './ApprovedFinanceUI';
 import { operationalMonitoringApi as api } from './operationalMonitoringApi';
 import SettlementReceiptPreview from './SettlementReceiptPreview';
+import http from '../../lib/api';
+import { demandRead } from '../../lib/demandRead';
+import PaymentFeeReview from './ApprovedMonitoringCenterFeeReview';
 import './approvedMonitoring.css';
 
 // Presentation taxonomy only. No category triggers a live scan on page load.
@@ -241,6 +244,45 @@ function OriginalSallaSourceGaps() {
   </section>;
 }
 
+function FeeComparison({ from, to }) {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Riyadh' }).format(new Date());
+  const valid = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '');
+  const [start, setStart] = useState(valid(from) ? from : today);
+  const [end, setEnd] = useState(valid(to) ? to : valid(from) ? from : today);
+  const [request, setRequest] = useState(null);
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    if (!request) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const query = new URLSearchParams({ from_date: request.start, to_date: request.end });
+    demandRead(network => http.get('/dashboard-v2/cards/executive?' + query.toString(), {
+      ...network, params: { demand: true }, timeout: 60000,
+    }), { signal }, { maxWaitMs: 120000 }).then(data => {
+      if (signal.aborted) return;
+      if (data?.range?.from_date !== request.start || data?.range?.to_date !== request.end ||
+          !data?.payment_fee_authority) throw new Error('unavailable');
+      setResult({ authority: data.payment_fee_authority });
+    }).catch(() => { if (!signal.aborted) setResult({ error: true }); });
+    return () => controller.abort();
+  }, [request]);
+  const reset = () => { setRequest(null); setResult(null); };
+  return <section className="panel sheet" style={{ minWidth: 0, padding: 12 }} data-testid="fee-comparison">
+    <h3>فروقات رسوم الدفع</h3>
+    <p>جميع طرق الدفع في الفترة حسب تقرير الأرباح. هذه المقارنة لا تسجّل أي قيد أو استرداد.</p>
+    <form style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}
+      onSubmit={event => { event.preventDefault(); setResult(null); setRequest({ start, end }); }}>
+      <label>من <input type="date" required value={start} max={end} onChange={event => { reset(); setStart(event.target.value); }}/></label>
+      <label>إلى <input type="date" required value={end} min={start} onChange={event => { reset(); setEnd(event.target.value); }}/></label>
+      <button className="rounded-lg bg-emerald-800 px-3 py-2 text-white" type="submit"
+        disabled={Boolean(request && !result) || !start || !end || start > end}>عرض الفروقات</button>
+    </form>
+    {request && !result && <p role="status">جارٍ قراءة تقرير الأرباح…</p>}
+    {request && result?.error && <p role="alert">تعذرت قراءة تقرير الفترة. راجع صلاحية لوحة الأرباح أو أعد المحاولة.</p>}
+    {request && result?.authority && <PaymentFeeReview authority={result.authority}/>}
+  </section>;
+}
+
 export default function ApprovedMonitoringCenter() {
   const [params, setParams] = useSearchParams();
   const requested = params.get('section');
@@ -364,6 +406,7 @@ export default function ApprovedMonitoringCenter() {
             </div>
             <Coverage meta={byId[selected[0]]}/>
           </div>
+          {selected[0] === 'gateway_fees' && <FeeComparison key={params.toString()} from={params.get('from')} to={params.get('to')}/>}
           {['orders', 'settlements'].includes(selected[0]) && <div
               className="monitor-detail-tabs" aria-label="طريقة عرض القسم">
             <button type="button" aria-pressed={!isSourcePanel}
