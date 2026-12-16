@@ -1,5 +1,7 @@
 """ChatGPT file parameter ingestion to Mezan/Salla: schema, security and idempotency."""
+import asyncio
 import copy
+import hashlib
 
 import httpx
 import pytest
@@ -142,6 +144,10 @@ async def test_unknown_provider_result_is_not_automatically_resubmitted(monkeypa
     monkeypatch.setattr(images, "_salla_multipart", write)
     initial = await images.upload(db, {"id": "owner"}, _args())
     assert initial["status"] == "unknown" and initial["reconciliation_required"]
+    assert initial["failure_code"] == "provider_http_error"
+    assert initial["provider_http_status"] == 503
+    assert initial["safe_to_retry"] is False and initial["provider_attempts"] == 1
+    assert "downstream timeout" not in str(initial)
     repeat = await images.upload(db, {"id": "owner"}, _args())
     assert repeat["status"] == "unknown" and len(calls) == 1
 
@@ -161,3 +167,207 @@ def test_file_url_rejects_unconfigured_subdomains_and_userinfo_lookalikes():
     ):
         with pytest.raises(HTTPException):
             images._file_url(_file(url=url))
+
+
+def _mock_upload_transport(monkeypatch, state, write):
+    async def remote(_db, owner, product_id):
+        assert owner == "owner" and product_id == "1152623234"
+        return {"id": 1152623234, "images": copy.deepcopy(state["images"])}
+
+    async def download(_file):
+        return state.get("bytes", b"\xff\xd8\xffcontent"), "image/jpeg", "brown.jpg"
+
+    async def no_wait(_seconds):
+        pass
+
+    monkeypatch.setattr(images, "_remote", remote)
+    monkeypatch.setattr(images, "_download", download)
+    monkeypatch.setattr(images, "_salla_multipart", write)
+    monkeypatch.setattr(asyncio, "sleep", no_wait)
+
+
+@pytest.mark.asyncio
+async def test_pre_send_connect_failure_retries_then_verifies_without_duplicate(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        if state["attempts"] == 1:
+            raise httpx.ConnectTimeout("secret signed URL must not leak")
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/image.jpg"})
+        return {"data": {"id": 2222}}
+
+    _mock_upload_transport(monkeypatch, state, write)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["status"] == "completed" and result["verified"]
+    assert result["provider_attempts"] == 2 and result["safe_to_retry"] is False
+    assert len(state["images"]) == 1
+    repeat = await images.upload(db, {"id": "owner"}, _args())
+    assert repeat["verified"] and state["attempts"] == 2
+
+
+@pytest.mark.asyncio
+async def test_exhausted_pre_send_failures_allow_only_same_attachment_resume(monkeypatch, caplog):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0, "fail": True}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        if state["fail"]:
+            raise httpx.ConnectError("private-token=fixture")
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/image.jpg"})
+        return {"data": {"id": 2222}}
+
+    _mock_upload_transport(monkeypatch, state, write)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["status"] == "not_sent" and result["safe_to_retry"] is True
+    assert result["failure_code"] == "provider_connect_error"
+    assert result["provider_attempts"] == 3 and state["attempts"] == 3
+    assert result["reconciliation_required"] is False
+    assert "private-token" not in str(result) and "private-token" not in caplog.text
+    check = await images.receipt(db, {"id": "owner"}, _args())
+    assert check["safe_to_retry"] and state["attempts"] == 3
+    state["bytes"] = b"\xff\xd8\xffdifferent"
+    with pytest.raises(HTTPException) as exc:
+        await images.upload(db, {"id": "owner"}, _args())
+    assert exc.value.status_code == 409 and state["attempts"] == 3
+    state["bytes"] = b"\xff\xd8\xffcontent"
+    state["fail"] = False
+    resumed = await images.upload(db, {"id": "owner"}, _args())
+    assert resumed["verified"] and resumed["provider_attempts"] == 4
+    assert len(state["images"]) == 1 and resumed["safe_to_retry"] is False
+    assert "failure_code" not in resumed
+
+
+@pytest.mark.asyncio
+async def test_ambiguous_read_timeout_never_reposts_even_when_gallery_empty(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        raise httpx.ReadTimeout("private response")
+
+    _mock_upload_transport(monkeypatch, state, write)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["status"] == "unknown" and result["failure_code"] == "provider_read_timeout"
+    assert result["safe_to_retry"] is False and state["attempts"] == 1
+    for _ in range(2):
+        assert (await images.receipt(db, {"id": "owner"}, _args()))["status"] == "unknown"
+        assert (await images.upload(db, {"id": "owner"}, _args()))["status"] == "unknown"
+    assert state["attempts"] == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("exact, expected", [(True, "completed"), (False, "unknown")])
+async def test_missing_image_id_reconciles_only_unique_exact_original(monkeypatch, exact, expected):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [{"id": 100, "url": "https://cdn.salla.sa/store/old.jpg"}], "attempts": 0}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/new.jpg"})
+        return {"data": {}}
+
+    async def candidate(image):
+        assert image["id"] == 2222
+        return hashlib.sha256(b"\xff\xd8\xffcontent" if exact else b"different").hexdigest()
+
+    _mock_upload_transport(monkeypatch, state, write)
+    monkeypatch.setattr(images, "_candidate_digest", candidate)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["status"] == expected and result["safe_to_retry"] is False
+    assert state["attempts"] == 1
+    if exact:
+        assert result["verified"] and result["image_id"] == "2222"
+        assert result["verification_method"] == "exact_original_digest"
+    else:
+        assert not result["verified"] and result["failure_code"] == "provider_response_missing_image_id"
+
+
+@pytest.mark.asyncio
+async def test_ambiguous_multiple_new_images_are_never_attributed(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        state["images"].extend({"id": i, "main": True, "url": "https://cdn.salla.sa/store/new.jpg"}
+                               for i in (2222, 3333))
+        return {}
+
+    async def should_not_fetch(_image):
+        pytest.fail("multiple new candidates cannot identify a unique result")
+
+    _mock_upload_transport(monkeypatch, state, write)
+    monkeypatch.setattr(images, "_candidate_digest", should_not_fetch)
+    result = await images.upload(db, {"id": "owner"}, _args())
+    assert result["status"] == "unknown" and state["attempts"] == 1
+    assert result["safe_to_retry"] is False
+
+
+@pytest.mark.asyncio
+async def test_salla_cdn_digest_pins_exact_origin_and_blocks_redirect(monkeypatch):
+    original = httpx.AsyncClient
+    calls = []
+    content = b"test-original"
+    def respond(request):
+        calls.append(str(request.url))
+        if request.url.path == "/redirect":
+            return httpx.Response(302, headers={"Location": "https://elsewhere.example/file"})
+        return httpx.Response(200, content=content)
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: original(transport=httpx.MockTransport(respond), **kw))
+    assert await images._candidate_digest({"url": "https://cdn.salla.sa:443/img.jpg"}) == hashlib.sha256(content).hexdigest()
+    assert await images._candidate_digest({"url": "https://cdn.salla.sa.attacker.example/img.jpg"}) is None
+    assert await images._candidate_digest({"url": "https://cdn.salla.sa@127.0.0.1/img.jpg"}) is None
+    assert await images._candidate_digest({"url": "https://cdn.salla.sa/redirect"}) is None
+    assert calls == ["https://cdn.salla.sa/img.jpg", "https://cdn.salla.sa/redirect"]
+
+
+@pytest.mark.parametrize("status, live, count, ready", [
+    ("sale", True, 1, True), ("hidden", True, 1, False),
+    ("out", True, 1, False), ("sale", False, 1, False),
+    ("sale", True, 0, False),
+])
+def test_storefront_link_uses_provider_customer_url_and_live_readiness(status, live, count, ready):
+    customer_url = "https://amasi-sa.com/ar/قلادة/p1092557007"
+    product = {"urls": {"customer": customer_url, "admin": "https://s.salla.sa/products/1092557007"},
+               "status": status, "images": [{"id": 1}] * count}
+    result = products.product_storefront(product, live=live)
+    assert result["product_url"] == customer_url
+    assert result["provider_status"] == status and result["status_is_live"] is live
+    assert result["ready_to_share"] is ready
+
+
+@pytest.mark.parametrize("url", ["http://amasi-sa.com/a", "https://s.salla.sa/products/1",
+                                 "https://user:pass@amasi-sa.com/a", "https://127.0.0.1/a", None])
+def test_storefront_cannot_invent_or_use_admin_or_private_link(url):
+    result = products.product_storefront({"url": url, "status": "sale", "images": [{"id": 1}]}, live=True)
+    assert result["product_url"] is None and result["ready_to_share"] is False
+
+
+@pytest.mark.asyncio
+async def test_concurrent_same_key_cannot_duplicate_provider_post(monkeypatch):
+    db = AsyncMongoMockClient().amasi_images
+    state = {"images": [], "attempts": 0}
+    began, release = asyncio.Event(), asyncio.Event()
+
+    async def write(*args, **kwargs):
+        state["attempts"] += 1
+        began.set()
+        await release.wait()
+        state["images"].append({"id": 2222, "main": True, "url": "https://cdn.salla.sa/store/image.jpg"})
+        return {"data": {"id": 2222}}
+
+    _mock_upload_transport(monkeypatch, state, write)
+    initial = asyncio.create_task(images.upload(db, {"id": "owner"}, _args()))
+    try:
+        await asyncio.wait_for(began.wait(), timeout=2)
+        repeat = await images.upload(db, {"id": "owner"}, _args())
+        assert repeat["status"] == "executing" and repeat["safe_to_retry"] is False
+        assert state["attempts"] == 1
+    finally:
+        release.set()
+        result = await initial
+    assert result["verified"] and len(state["images"]) == 1
