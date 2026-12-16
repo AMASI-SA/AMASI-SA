@@ -804,3 +804,37 @@ async def test_tabby_difference_uses_saved_average_only_for_missing_plan():
     evidence = result["payment_fee_estimate_sources"][0]
     assert evidence["basis"] == "operational_balance_average"
     assert evidence["paid_excess_amount"] == "3.00"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("paid,changes,eligible", [
+    ("109.94", {}, True),
+    ("109.94", {"can_send_payment_link": True}, False),
+    ("109.94", {"can_mark_as_paid": None}, False),
+    ("109.94", {"has_remaining_amount": True}, False),
+    ("109.94", {"remaining_amount": {"amount": "0.06", "currency": "SAR"}}, False),
+    ("109.00", {}, False),
+    ("108.99", {}, False),
+])
+async def test_closed_fractional_shortfall_is_estimate_only(paid, changes, eligible):
+    source, ctx = difference_order()
+    raw = source["_dashboard_fee_source"]
+    raw["payment_methods"][0]["amount"] = paid
+    actions = raw["payment_actions"]
+    for action in actions.values():
+        action["paid_amount"]["amount"] = paid
+    actions["refund_action"].update(has_refund_amount=False, refund_amount={"amount": 0, "currency": "SAR"})
+    actions["remaining_action"].update(can_send_payment_link=False, can_mark_as_paid=False)
+    actions["remaining_action"].update(changes)
+    before = deepcopy(source)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert source == before
+    assert result["payment_fees_complete"] is eligible
+    if eligible:
+        assert result["payment_fees_estimated"] and result["total_payment_fees"] == 11
+        assert result["payment_breakdown"][0]["total_sales"] == 110
+        evidence, = result["payment_fee_estimate_sources"]
+        assert evidence["paid_shortfall_amount"] == "0.06"
+        assert "paid_excess_amount" not in evidence
+    else:
+        assert result["fee_review_reasons"] == ["provider_payment_amount_conflict"]

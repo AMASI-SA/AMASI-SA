@@ -424,3 +424,12 @@ test.each([["tamara", "تمارا"], ["salla", "سلة"], ["tabby", "تابي"]]
         expect(note).toContain("فرق دفع 3.00");
         expect(note).not.toContain("المبلغ المسترجع");
     });
+
+test.each(["tamara", "tabby"])("display a closed shortfall as a difference for %s", provider => {
+    const [note] = paymentFeeSourceNotes([{provider, native_currency: "SAR",
+        basis: provider === "tabby" ? "operational_balance_average" : "order_total_with_reconciled_paid_difference",
+        current_order_amount: "110.00", paid_shortfall_amount: "0.06"}]);
+    expect(note).toContain("إجمالي الطلب 110.00");
+    expect(note).toContain("المدفوع أقل من الإجمالي بمبلغ 0.06");
+    expect(note).not.toContain("زيادة الدفع");
+});
