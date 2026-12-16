@@ -70,7 +70,7 @@ jobs:
           assert len(cases) >= 200, 'required_source_tests_not_executed'
           assert not any(list(report.iter(kind)) for kind in ('skipped','failure','error'))
           mongo = [case for case in cases if 'test_erp_financial_mongo' in case.attrib.get('classname','')]
-          assert len(mongo) == 4, 'required_real_query_plan_cases_missing'
+          assert len(mongo) == 5, 'required_real_query_plan_cases_missing'
           print('ERP_FINANCIAL_SIGNED_SOURCE_REAL_MONGO_ZERO_SKIP_PASS', len(cases))
           PY
           git diff --check

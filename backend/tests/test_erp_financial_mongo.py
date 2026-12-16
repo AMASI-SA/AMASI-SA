@@ -4,12 +4,14 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import os
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 import uuid
 
 from cryptography.fernet import Fernet
 from fastapi import APIRouter, FastAPI
 from motor.motor_asyncio import AsyncIOMotorClient
+from pymongo.errors import OperationFailure
 import httpx
 import pytest
 
@@ -269,4 +271,39 @@ def test_real_mongo_canonical_query_and_actual_complete_original_read_are_bounde
             assert len(provider.requests) == 6
             assert PRIVATE not in response.text and TOKEN not in response.text
         print("ERP_FINANCIAL_CANONICAL_QUERY_PLAN_AND_COMPLETE_SOURCE_PASS", stats["totalDocsExamined"])
+    run(exercise)
+
+
+def test_real_mongo_duplicate_key_pattern_requires_existing_named_index_without_scope_or_query_plan_regression():
+    async def exercise(db, now):
+        await seed(db, now)
+        # Exactly the two existing documented writer definitions, CI database only:
+        # server._global_startup's default-named unique index, and BNPL's uo_num.
+        await db.unified_orders.create_index(ORDER_INDEX, name="uo_num")
+        row, _ = facts()
+        await db.unified_orders.insert_one(row)
+        foreign = {**deepcopy(row), "_id": "synthetic-foreign-order", "user_id": "synthetic-foreign-owner"}
+        await db.unified_orders.insert_one(foreign)
+        for number in ("60002", "99999999999999999999"):
+            with pytest.raises(OperationFailure) as ambiguous:
+                await db.unified_orders.aggregate(canonical_pipeline(CONFIG.owner_id, number),
+                    hint=dict(ORDER_INDEX), maxTimeMS=1500, allowDiskUse=False).to_list(length=2)
+            assert ambiguous.value.code == 27
+            assert "Hint matched multiple indexes" in str(ambiguous.value)
+
+        hints = []
+        class NamedReads(ReadOnlyCollection):
+            def aggregate(self, *args, **kwargs):
+                hints.append(kwargs["hint"])
+                return super().aggregate(*args, **kwargs)
+        reader = MongoCanonicalOrderReader(SimpleNamespace(unified_orders=NamedReads(db.unified_orders)))
+        selected = await reader.read(CONFIG.owner_id, "60002")
+        assert selected["user_id"] == CONFIG.owner_id and selected["total_amount"] == row["total_amount"]
+        assert await reader.read(CONFIG.owner_id, "99999999999999999999") is None
+        assert hints == ["user_id_1_order_number_1"] * 2
+        for number in ("60002", "99999999999999999999"):
+            stats = await explain(db, "unified_orders", canonical_pipeline(CONFIG.owner_id, number), hints[0])
+            assert stats["totalDocsExamined"] <= 1 and stats["totalKeysExamined"] <= 1
+        assert await db.unified_orders.count_documents({}) == 2
+        print("ERP_FINANCIAL_CANONICAL_DUPLICATE_KEY_PATTERN_NAMED_INDEX_QUERY_PLAN_PASS", flush=True)
     run(exercise)

@@ -1,0 +1,25 @@
+{
+  "task": "ERP-FINANCIAL-CANONICAL-INDEX-2457",
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
+  "branch": "codex/erp-financial-canonical-index-2457-20261216",
+  "base_sha": "1ff413c923ee3da5b5cd6b17b26c75531787f839",
+  "state": "Corrective WIP: duplicate-key-pattern regression prepared; named-index implementation and real Mongo acceptance pending",
+  "production_index_catalog_read": false,
+  "live_root_cause_confirmed": false,
+  "coordinator_reported_symptom": "Both a trusted matching pair and a deliberately nonexistent pair return financial-order503 rapidly; signed financial-event binding/_id_ reads and complete original-order reads succeed on the existing grant",
+  "hypothesis": "Canonical aggregate hint by key pattern can be ambiguous when the documented default unique and BNPL uo_num indexes coexist; the actual Production index catalog is unavailable and ambiguity is not confirmed there",
+  "production_changed_by_this_task": false,
+  "app_or_lease_access": false,
+  "production_index_or_grant_or_financial_writes": false,
+  "frozen_2459_source_and_status_preserved": true,
+  "verification": [
+    {
+      "command": "isolated-venv/python -B -m pytest -q backend/tests/test_erp_financial_canonical_index.py::test_two_documented_existing_indexes_are_addressed_by_unique_index_name",
+      "exit_status": 1,
+      "result": "Expected portable RED: existing_index_name_required; unchanged reader passes a key-pattern dict. The real Mongo regression is prepared but unexecuted. Initial collection needed the already available public IANA timezone directory; no dependency was installed."
+    }
+  ],
+  "real_mongo_acceptance": "unexecuted",
+  "native_erp_acceptance": "out_of_scope",
+  "next_safe_action": "Run the portable regression red, implement strict bounded selection of an existing suitable named index without query or financial policy changes, verify local focused suites, then checkpoint a Draft PR and observe normal exact-head financial-source CI once"
+}
