@@ -177,6 +177,75 @@ def test_unregistered_database_methods_are_not_available_to_scanners():
     with pytest.raises(PermissionError):
         boundary["general_ledger"].delete_many({})
 
+
+def test_snapshot_reads_keep_client_and_session_capabilities_restricted():
+    from types import SimpleNamespace
+    class Context:
+        async def __aenter__(self):
+            return self
+        async def __aexit__(self, *args):
+            return False
+    class Session(Context):
+        def start_transaction(self, **kwargs):
+            assert kwargs["read_concern"].level == "snapshot"
+            return Context()
+    class Client:
+        async def start_session(self):
+            return Session()
+    class Source(Collection):
+        async def find_one(self, query, **kwargs):
+            assert isinstance(kwargs["session"], Session)
+            return {"saved": True}
+    db = Database(financial_movements=Source())
+    db.client = Client()
+    boundary = scoped(db, [False])
+    async def scenario():
+        with pytest.raises(PermissionError):
+            boundary.client.drop_database("source")
+        async with await boundary.client.start_session() as session:
+            with pytest.raises(PermissionError):
+                session.start_transaction()
+            with pytest.raises(PermissionError):
+                session.commit_transaction()
+            async with session.start_transaction(read_concern=SimpleNamespace(level="snapshot")):
+                assert await boundary["financial_movements"].find_one({}, session=session) == {"saved": True}
+                cursor = boundary["financial_movements"].find({}, session=session)
+                with pytest.raises(PermissionError):
+                    await scoped(db, [False])["financial_movements"].find_one({}, session=session)
+                with pytest.raises(PermissionError):
+                    await boundary["financial_movements"].update_one({}, {"$set": {"balance": 0}}, session=session)
+                with pytest.raises(PermissionError):
+                    await boundary[HEADERS].insert_one({"owner_id": "owner-one", "schema": SCHEMA}, session=session)
+        with pytest.raises(PermissionError):
+            await boundary["financial_movements"].find_one({}, session=session)
+        with pytest.raises(PermissionError):
+            await cursor.to_list(1)
+    asyncio.run(scenario())
+
+
+def test_snapshot_session_rechecks_owner_before_entering_transaction():
+    class Session:
+        async def __aenter__(self):
+            return self
+        async def __aexit__(self, *args):
+            return False
+        def start_transaction(self, **kwargs):
+            raise AssertionError("revoked owner entered a snapshot transaction")
+    class Client:
+        async def start_session(self):
+            return Session()
+    from types import SimpleNamespace
+    db, revoked = Database(), [False]
+    db.client = Client()
+    boundary = scoped(db, revoked)
+    async def scenario():
+        async with await boundary.client.start_session() as session:
+            revoked[0] = True
+            with pytest.raises(PermissionError):
+                async with session.start_transaction(read_concern=SimpleNamespace(level="snapshot")):
+                    pytest.fail("revoked owner entered the transaction")
+    asyncio.run(scenario())
+
 def test_dedicated_process_starts_a_named_cancellable_task(monkeypatch):
     enabled(monkeypatch)
     monkeypatch.setenv("MEZAN_BACKGROUND_WORKER_PROCESS", "1")

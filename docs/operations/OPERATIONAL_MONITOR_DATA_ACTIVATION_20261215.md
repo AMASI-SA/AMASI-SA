@@ -123,3 +123,13 @@ immutable paginated observations without source reads. Status at this source
 checkpoint: restoration/acceptance in progress, monitoring inactive. Current
 results and exact-source CI are recorded in the task PR, #2436 and private
 durable evidence; historical checkpoint numbers above are not reused as passes.
+
+The original-data read exposed a missing scoped snapshot-session capability in
+the supplier receiving comparison. Its existing original adapter and reducer
+remain unchanged. The service now provides only owner-rechecked snapshot
+sessions, unwraps them solely for bound source reads, rejects unrelated client
+or session methods, and rejects monitor publication inside the source session.
+Closed, out-of-transaction or foreign-scope sessions cannot be reused. Two
+regressions failed before the fix; 46 service/saved-worker checks passed after
+it. The native replica integration case and genuine original-data check remain
+subject to fresh execution, not this local test count.

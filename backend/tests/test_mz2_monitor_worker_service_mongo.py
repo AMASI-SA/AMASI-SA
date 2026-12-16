@@ -38,6 +38,29 @@ async def owner(db):
 
 
 @pytest.mark.asyncio
+async def test_actual_read_snapshot_session_preserves_financial_source(db):
+    from pymongo.read_concern import ReadConcern
+    await owner(db)
+    original = {"_id": "saved-expense", "user_id": "owner-one", "amount": "12.34"}
+    await db.financial_movements.insert_one(dict(original))
+    async def authorize():
+        await service.authorize_owner(db, "owner-one")
+    async def no_write():
+        raise PermissionError("read snapshot cannot publish observations")
+    boundary = service.ScopedDatabase(db, "owner-one", authorize, no_write)
+    async with await boundary.client.start_session() as session:
+        async with session.start_transaction(read_concern=ReadConcern("snapshot")):
+            assert await boundary["financial_movements"].find_one(
+                {"user_id": "owner-one"}, session=session) == original
+            assert await boundary["financial_movements"].find(
+                {"user_id": "owner-one"}, session=session).to_list(1) == [original]
+            with pytest.raises(PermissionError):
+                await boundary["financial_movements"].update_one(
+                    {"user_id": "owner-one"}, {"$set": {"amount": "0.00"}}, session=session)
+    assert await db.financial_movements.find_one({"_id": original["_id"]}) == original
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("existing_index", [False, True])
 async def test_monitor_index_is_idempotent_and_preserves_its_existing_name(db, existing_index):
     await owner(db)

@@ -64,6 +64,63 @@ class _Cursor:
         return rows
 
 
+class _Snapshot:
+    def __init__(self, session, read_concern):
+        self.session, self.read_concern = session, read_concern
+
+    async def __aenter__(self):
+        await self.session.db.read_authorize()
+        self.context = self.session.raw.start_transaction(read_concern=self.read_concern)
+        await self.context.__aenter__()
+        self.session.snapshot = True
+        return self
+
+    async def __aexit__(self, *args):
+        try:
+            return await self.context.__aexit__(*args)
+        finally:
+            self.session.snapshot = False
+
+
+class _Session:
+    def __init__(self, db, raw):
+        self.db, self.raw, self.open, self.snapshot = db, raw, False, False
+
+    def __getattr__(self, name):
+        raise PermissionError("monitor session operation forbidden")
+
+    async def __aenter__(self):
+        await self.db.read_authorize()
+        await self.raw.__aenter__()
+        self.open = True
+        return self
+
+    async def __aexit__(self, *args):
+        try:
+            return await self.raw.__aexit__(*args)
+        finally:
+            self.open = self.snapshot = False
+
+    def start_transaction(self, **kwargs):
+        concern = kwargs.get("read_concern")
+        if (not self.open or self.snapshot or set(kwargs) != {"read_concern"}
+                or getattr(concern, "level", None) != "snapshot"):
+            raise PermissionError("monitor requires a read snapshot")
+        return _Snapshot(self, concern)
+
+
+class _Client:
+    def __init__(self, db):
+        self.db = db
+
+    def __getattr__(self, name):
+        raise PermissionError("monitor client operation forbidden")
+
+    async def start_session(self):
+        await self.db.read_authorize()
+        return _Session(self.db, await self.db.raw.client.start_session())
+
+
 class _Collection:
     def __init__(self, db, name):
         self.db, self.name = db, name
@@ -72,13 +129,27 @@ class _Collection:
     def __getattr__(self, name):
         raise PermissionError("monitor database operation forbidden")
 
+    def _read_kwargs(self, kwargs):
+        session = kwargs.get("session")
+        if session is not None:
+            if (not isinstance(session, _Session) or session.db is not self.db
+                    or not session.open or not session.snapshot):
+                raise PermissionError("monitor snapshot scope forbidden")
+            kwargs = {**kwargs, "session": session.raw}
+        return kwargs
+
     def find(self, *args, **kwargs):
-        return _Cursor(self.raw.find(*args, **kwargs), self.db.read_authorize)
+        cursor = self.raw.find(*args, **self._read_kwargs(kwargs))
+        async def authorize():
+            await self.db.read_authorize()
+            self._read_kwargs(kwargs)
+        return _Cursor(cursor, authorize)
 
     async def find_one(self, *args, **kwargs):
         await self.db.read_authorize()
-        value = await self.raw.find_one(*args, **kwargs)
+        value = await self.raw.find_one(*args, **self._read_kwargs(kwargs))
         await self.db.read_authorize()
+        self._read_kwargs(kwargs)
         return value
 
     def _owner_document(self, doc):
@@ -86,7 +157,8 @@ class _Collection:
                 and doc.get("schema") == SCHEMA)
 
     async def insert_one(self, doc, **kwargs):
-        if self.name != HEADERS or not self._owner_document(doc):
+        if (self.name != HEADERS or not self._owner_document(doc)
+                or kwargs.get("session") is not None):
             raise PermissionError("monitor header scope forbidden")
         await self.db.write_authorize()
         return await self.raw.insert_one(doc, **kwargs)
@@ -94,6 +166,7 @@ class _Collection:
     async def update_one(self, query, update, **kwargs):
         row = update.get("$setOnInsert") if isinstance(update, dict) else None
         if (self.name != ITEMS or not self._owner_document(row)
+                or kwargs.get("session") is not None
                 or set(update) != {"$setOnInsert"} or kwargs.get("upsert") is not True
                 or any(query.get(k) != row.get(k) for k in
                        ("_id", "owner_id", "generation"))):
@@ -103,6 +176,7 @@ class _Collection:
 
     async def replace_one(self, query, doc, **kwargs):
         if (self.name != HEADERS or not self._owner_document(doc)
+                or kwargs.get("session") is not None
                 or query.get("owner_id") != self.db.owner
                 or query.get("_id") != doc.get("_id")
                 or query.get("schema") != SCHEMA
@@ -117,6 +191,12 @@ class ScopedDatabase:
     def __init__(self, raw, owner, read_authorize, write_authorize):
         self.raw, self.owner = raw, owner
         self.read_authorize, self.write_authorize = read_authorize, write_authorize
+
+    @property
+    def client(self):
+        # Existing supplier receiving comparison requires a consistent snapshot.
+        # Expose only its session capability, never a general MongoDB client.
+        return _Client(self)
 
     def __getitem__(self, name):
         return _Collection(self, name)
