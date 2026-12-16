@@ -74,6 +74,10 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         from snapchat_v2.scheduler import shadow_scheduler_enabled, shadow_scheduler_loop
         if shadow_scheduler_enabled():
             tasks.append(asyncio.create_task(shadow_scheduler_loop(db), name='snapchat-shadow'))
+        from operational_monitor_worker_service import start_worker as saved_monitor
+        monitor_task = saved_monitor(db)
+        if monitor_task is not None:
+            tasks.append(monitor_task)
         return tasks
     except BaseException:
         await stop_tasks(tasks)

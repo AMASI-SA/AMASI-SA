@@ -3,6 +3,9 @@ name: Operational Monitoring Isolated Mongo Acceptance
 on:
   pull_request:
     paths:
+      - 'backend/background_worker_runtime.py'
+      - 'backend/operational_monitor_worker_service.py'
+      - 'backend/tests/test_mz2_monitor_worker_service_mongo.py'
       - 'backend/operational_monitor_snapshot_publisher.py'
       - 'backend/operational_monitor_read_model.py'
       - 'backend/operational_web_page_policy.py'
@@ -65,7 +68,7 @@ jobs:
           EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
       - name: Real MongoDB only monitoring collections and owner-state checks
-        run: python -m pytest --noconftest -q backend/tests/test_mz2_monitor_mongo_acceptance.py backend/tests/test_mz2_monitor_native_salla_mongo.py backend/tests/test_mz2_monitor_saved_bank_mongo.py --asyncio-mode=auto --tb=short -ra
+        run: python -m pytest --noconftest -q backend/tests/test_mz2_monitor_mongo_acceptance.py backend/tests/test_mz2_monitor_native_salla_mongo.py backend/tests/test_mz2_monitor_saved_bank_mongo.py backend/tests/test_mz2_monitor_worker_service_mongo.py --asyncio-mode=auto --tb=short -ra
       - name: Install existing order page and operational balance test dependencies
         run: >-
           python -m pip install --disable-pip-version-check
