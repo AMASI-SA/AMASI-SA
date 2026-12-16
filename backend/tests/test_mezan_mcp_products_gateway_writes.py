@@ -254,3 +254,26 @@ async def test_revoked_product_write_binding_blocks_chatgpt_file_upload(gateway,
     assert result["isError"]
     assert result["structuredContent"]["error"] == "products_mcp_write_binding_required"
     assert not provider.writes
+
+
+@pytest.mark.asyncio
+async def test_get_product_surfaces_live_customer_link_without_any_mutation(gateway):
+    db, provider, rpc, call = gateway
+    await seed(db, provider)
+    customer = "https://amasi-sa.com/ar/قلادة/p123"
+    provider.products["123"].update(
+        status="sale", urls={"customer": customer, "admin": "https://s.salla.sa/products/123"},
+        images=[{"id": 42, "url": "https://cdn.salla.sa/image.jpg", "main": True}])
+    live = (await call("mezan_get_product", {"product_id": "123", "source": "salla"}))["structuredContent"]
+    assert live["storefront"] == {
+        "product_url": customer, "provider_status": "sale",
+        "status_is_live": True, "has_images": True, "ready_to_share": True,
+    }
+    provider.products["123"]["status"] = "hidden"
+    hidden = (await call("mezan_get_product", {"product_id": "123", "source": "salla"}))["structuredContent"]
+    assert hidden["storefront"]["product_url"] == customer
+    assert hidden["storefront"]["ready_to_share"] is False
+    cached = (await call("mezan_get_product", {"product_id": "123", "source": "mezan"}))["structuredContent"]
+    assert cached["storefront"]["status_is_live"] is False
+    assert cached["storefront"]["ready_to_share"] is False
+    assert not provider.writes
