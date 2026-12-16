@@ -3,23 +3,60 @@
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
   "branch": "codex/erp-financial-canonical-index-2457-20261216",
   "base_sha": "1ff413c923ee3da5b5cd6b17b26c75531787f839",
-  "state": "Corrective WIP: duplicate-key-pattern regression prepared; named-index implementation and real Mongo acceptance pending",
+  "state": "Corrective WIP: strict existing named-index selection and closed diagnostics pass focused local contracts; exact-head real Mongo acceptance pending",
   "production_index_catalog_read": false,
   "live_root_cause_confirmed": false,
   "coordinator_reported_symptom": "Both a trusted matching pair and a deliberately nonexistent pair return financial-order503 rapidly; signed financial-event binding/_id_ reads and complete original-order reads succeed on the existing grant",
   "hypothesis": "Canonical aggregate hint by key pattern can be ambiguous when the documented default unique and BNPL uo_num indexes coexist; the actual Production index catalog is unavailable and ambiguity is not confirmed there",
   "production_changed_by_this_task": false,
-  "app_or_lease_access": false,
+  "app_or_lease_access_by_this_worker": false,
   "production_index_or_grant_or_financial_writes": false,
   "frozen_2459_source_and_status_preserved": true,
+  "coordinator_independent_red_reproduction": {
+    "source": "Published reader from exact HEAD1ff, independently exercised by root against an existing isolated loopback acceptance Mongo in a new randomly named synthetic database only",
+    "published_head": "1ff413c923ee3da5b5cd6b17b26c75531787f839",
+    "mongodb_version": "7.0.48",
+    "indexes": [
+      {"name": "user_id_1_order_number_1", "keys": [["user_id", 1], ["order_number", 1]], "unique": true},
+      {"name": "uo_num", "keys": [["user_id", 1], ["order_number", 1]], "unique": false}
+    ],
+    "reader_rejected": true,
+    "code": 27,
+    "code_name": "IndexNotFound",
+    "ambiguous_hint": true,
+    "named_hint_controls": {"user_id_1_order_number_1": {"rows": 1, "passed": true}, "uo_num": {"rows": 1, "passed": true}},
+    "synthetic_database_cleanup_verified": true,
+    "production_index_catalog_observed": false,
+    "corrective_reader_executed_by_this_evidence": false,
+    "reported_artifact": "/tmp/erp446-hint-reproduction.json",
+    "durability": "The nonsecret reproduction facts are embedded here; the temporary artifact alone is not the handoff"
+  },
   "verification": [
     {
       "command": "isolated-venv/python -B -m pytest -q backend/tests/test_erp_financial_canonical_index.py::test_two_documented_existing_indexes_are_addressed_by_unique_index_name",
       "exit_status": 1,
       "result": "Expected portable RED: existing_index_name_required; unchanged reader passes a key-pattern dict. The real Mongo regression is prepared but unexecuted. Initial collection needed the already available public IANA timezone directory; no dependency was installed."
+    },
+    {
+      "command": "isolated-venv/python -B -m pytest -q backend/tests/test_erp_financial_canonical_index.py",
+      "exit_status": 0,
+      "result": "22 portable contracts passed: deterministic suitable existing-name selection, metadata revalidation/deadline/supported API, no fallback on unsuitable or missing metadata, duplicate/capacity refusal and closed diagnostic privacy"
+    },
+    {
+      "command": "isolated-venv/python -B -m pytest -q backend/tests/test_erp_financial_projection.py backend/tests/test_erp_financial_wire.py backend/tests/test_erp_financial_order_wire.py backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_source.py backend/tests/test_erp_financial_order_source.py backend/tests/test_erp_financial_mount.py backend/tests/test_erp_financial_canonical_index.py",
+      "exit_status": 0,
+      "result": "133 passed in9.73s; original composition/signature/scope/financial conflicts/default-off route contracts preserved. This does not exercise an actual Mongo server."
     }
   ],
+  "changed_behavior": [
+    "Re-read supported index_information metadata under1.5s deadline and finite64-index catalog before each canonical query",
+    "Require exact owner/order-number keys and a nonhidden, nonsparse, nonpartial, non-TTL simple-collation existing index; prefer existing uniqueness then lexical name",
+    "Pass only the validated existing name to the unchanged bounded aggregate; no index creation/deletion, unhinted fallback, projection/scope/time-limit or financial-gate change",
+    "Server logs contain only closed canonical_index_metadata/canonical_index_selection/canonical_aggregate stage, allowlisted exception class and bounded numeric Mongo code; no exception text/details, query, source, request or credential",
+    "Actual Mongo regression creates both documented index definitions inside a random synthetic test database, asserts the original key-pattern ambiguity for existing and absent orders, then verifies the named reader and no-COLLSCAN/no-SORT point-read bounds; exact-head CI must execute all five real Mongo cases with zero skips"
+  ],
   "real_mongo_acceptance": "unexecuted",
+  "ci_at_source_checkpoint": "Normal exact-head financial-source run pending when this source was checkpointed; no manual rerun. Its observed conclusion is recorded in the PR and the owned ERP-FINANCIAL-CANONICAL-INDEX-2457 block in Issue1006 comment6238092776 without rewriting frozen source evidence.",
   "native_erp_acceptance": "out_of_scope",
-  "next_safe_action": "Run the portable regression red, implement strict bounded selection of an existing suitable named index without query or financial policy changes, verify local focused suites, then checkpoint a Draft PR and observe normal exact-head financial-source CI once"
+  "next_safe_action": "Preserve the corrective source checkpoint remotely and open a Draft PR against the Production branch, observe its normal exact-head financial-source CI once including five real Mongo cases/no skips, then hand off to root for independent review and any separately authorized fresh A/B release"
 }
