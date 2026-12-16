@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "shipping-certificate-pr-awaiting-required-checks",
+  "state": "reviewed-shipping-checkpoint-merged-awaiting-fresh-monitor-source",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,9 +49,8 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Pass required PR2481 checks and both clean-clone host rehearsals; merge intent-only B0 normally to reviewed Jshipping without a live publication",
-    "Monitor owner creates a fresh eight-path source branch from Jshipping, runs required checks and normally merges; final A must be the actual Production merge",
-    "Independently verify final source/manifests, freeze final intent-only B and required checks/clean-clone proofs",
+    "Monitor owner creates fresh exact eight-path source branch from reviewed J2813, completes required checks and normal merge; final A is actual Production mergeM",
+    "Independently verify final source/manifests and exactM candidate, freeze final intent-only B and required checks/clean-clone proofs",
     "After fresh active=false only: /app FF/local adapter/prepare/prepublish, authorized IAB publication, official verify3 and inactive lease",
     "Activate requested courier policy at current time with separate VAT/COD; monitor owner handles its own activation after handoff"
   ],
@@ -84,7 +83,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Monitor19c frozen and all19 effective groups pass; normal PR2480 merge rejected405 because automatic Frontend build sees an unreviewed source-stage base. Agreed intent-only B0 certification first, then fresh exact8-path monitor PR from reviewed Jshipping; no resolver/writer-boundary change.",
+    "state": "Reviewed Jshipping2813 delivered to monitor owner after normal2481merge. Fresh8path source branch/CI/normal merge next; finalA actual mergeM. Frozen19c remains preserved.",
     "live_settings": "Monitor owner directly checked Live start disabled via IAB; no Live configuration changed by this task. Owner activates only after final verify3/statusfalse.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -117,7 +116,10 @@
     "independent_verification": "All1483frontend Git blobs/modes/tree, complete backend/control manifests, critical hashes and deterministic identity match; only release intent differs after9ff",
     "readiness_run": 49899310844,
     "security_run": 49899310916,
-    "state": "Draft PR, exact-head required CI and clean-clone rehearsals running; no live publication at this checkpoint"
+    "state": "PR2481 merged normally; all four required checks and both host clean-clone rehearsals SUCCESS. GitHub metadata checkpoint only, no live publication.",
+    "reviewed_shipping_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
+    "merge_tree": "251d235ce6bd2908b428a48ed8d460e9f03a083f",
+    "merged_at": "2026-12-16T20:43:34Z"
   },
   "browser_mode": "Cloud IAB only, explicitly requested by user. Preserve unsaved Untitled-1 and other terminals; no local/native desktop controls.",
   "monitor_source_receipt": {
@@ -130,5 +132,17 @@
     "result": "19 effective check groups successful, ordinary merge405 retains automatic Frontend build failure; no bypass",
     "original_data": "446 collections/3501807documents/1147indexes unchanged, two cycles, partial17/unavailable8, zero external connections",
     "disposition": "Frozen; fresh8paths source from reviewed Jshipping, finalA actual mergeM"
-  }
+  },
+  "current_workspace_observation": {
+    "transport": "IAB tab8 scoped terminal4",
+    "head": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "untracked_count": 1411,
+    "untracked_roots": 14,
+    "release_active": false,
+    "workspace_changed_by_this_task": false
+  },
+  "ci_infrastructure_receipt": "OperationalBalanceWeb49899310898 backend153781457655 and worker153781457957 failed before tests because DockerHub rejected mongo:8.0.12 with too many failed login attempts, exit125. No assertions ran. Required checks/release rehearsals all PASS. Retry failed jobs once after workflow completes; no source/guard change.",
+  "fees_chat_coordination": "Previously rate-limited messages unconfirmed; latest explicit coordination send to authorized fees chat succeeded. Requested no concurrent /app or publication work while final unified release is prepared."
 }
