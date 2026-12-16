@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "source-ready-for-ci",
+  "state": "reviewed-intent-ci-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -18,19 +18,68 @@
     "Concurrent refresh, contract approval versioning and native courier ledger regressions"
   ],
   "verification": [
-    {"command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q", "result": "51 passed", "exit_code": 0},
-    {"command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites", "result": "315 passed, 3 real-Mongo-only skips; latest additional policy cases independently passed", "exit_code": 0},
-    {"command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch", "result": "9 passed", "exit_code": 0},
-    {"command": "python -m compileall -q backend and git diff --check", "result": "passed", "exit_code": 0},
-    {"command": "in-app browser local component harness", "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes", "exit_code": 0}
+    {
+      "command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q",
+      "result": "51 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites",
+      "result": "315 passed, 3 real-Mongo-only skips; latest additional policy cases independently passed",
+      "exit_code": 0
+    },
+    {
+      "command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch",
+      "result": "9 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m compileall -q backend and git diff --check",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "in-app browser local component harness",
+      "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes",
+      "exit_code": 0
+    }
   ],
   "limitations": [
     "Local real-Mongo direct-shipping suite could not run because loopback test Mongo is absent; CI isolated Replica Set verification is required",
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
-  "pending": ["Broader frozen-lock and isolated-Mongo CI", "Governed source A/intent B preparation and release gates"],
+  "pending": [
+    "Finish PR2471 required checks and clean-clone adapter rehearsals",
+    "Merge normally, recheck actual shared lease, update /app and run local adapter",
+    "Authorized browser publish with prepare/prepublish, visible deployment success and official verify3",
+    "Actual merchant contract activation requires its effective date; tax and COD fields remain independent"
+  ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
-  "provider_or_financial_writes": false
+  "provider_or_financial_writes": false,
+  "release_branch": "codex/courier-city-recognition-release-20261216",
+  "source_a": "f555d532a2f77bec1617f94481b30ab7c92590dc",
+  "intent_b": "a844f495c0088c77cb1c1188946fd8b8d6419311",
+  "reviewed_base_j": "70cde64a9dec481dea3e128376b71c82f458596a",
+  "runtime_identity": "rg5-145f50e0adc83aff213d4319e9bee5d933faa1d73835787d106976f54fbe4207",
+  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2471",
+  "ci_receipts": [
+    {
+      "result": "source operational frontend, isolated Mongo backend, worker and browser/mobile acceptance success",
+      "run": 49876475753
+    },
+    {
+      "result": "source candidate governed build and Node20/24 contracts success",
+      "run": 49879737825
+    },
+    {
+      "result": "reviewed-intent final build and clean-clone adapter rehearsals pending",
+      "run": 49882138690
+    },
+    {
+      "result": "reviewed-intent operational regression CI pending",
+      "run": 49882138401
+    }
+  ]
 }
