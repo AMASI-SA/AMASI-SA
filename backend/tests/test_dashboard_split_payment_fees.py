@@ -1042,7 +1042,7 @@ async def test_actual_tabby_fee_still_supersedes_dynamic_wallet_average():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("proof", ["matched", "absent", "late"])
+@pytest.mark.parametrize("proof", ["matched", "absent", "late", "pending", "page_late", "unavailable"])
 async def test_wallet_restatement_reads_bound_capture_without_tariff_change(monkeypatch, proof):
     import operational_provider_transaction_evidence as transaction_reader
 
@@ -1052,18 +1052,24 @@ async def test_wallet_restatement_reads_bound_capture_without_tariff_change(monk
     rows = bound_native_salla_captures(source)
     if proof == "late":
         rows = bound_native_salla_captures(source, paid_at="2026-11-25T01:00:00+03:00")
+    if proof == "pending":
+        source["raw_by_source"]["salla_direct"]["is_pending_payment"] = True
+    if proof == "page_late":
+        source["raw_by_source"]["salla_direct"]["payment"] = {"paid_at": "2026-11-25T01:00:00+03:00"}
     calls = []
 
     async def fake_load(db, owner, raw_sources, start, now, *, to_instant, max_rows):
         calls.append((owner, len(raw_sources), max_rows))
-        return {} if proof == "absent" else {source["order_number"]: rows}
+        if proof == "unavailable":
+            raise TimeoutError
+        return {} if proof in ("absent", "pending", "page_late") else {source["order_number"]: rows}
 
     monkeypatch.setattr(transaction_reader, "load_transaction_rows", fake_load)
     context = await load_dashboard_fee_context(object(), OWNER, [source], as_of=DAY,
                                                fee_context=fee_context(evidence_as_of="2026-11-26"))
     result = await dashboard_fee_breakdown([source], [], context)
     assert calls == [(OWNER, 1, 800)]
-    assert result["payment_fees_complete"] is (proof == "matched")
-    if proof == "matched":
+    assert result["payment_fees_complete"] is (proof in ("matched", "absent"))
+    if proof in ("matched", "absent"):
         assert result["internal_wallet_paid_sar"] == 33.01
         assert result["total_payment_fees"] == 4.84

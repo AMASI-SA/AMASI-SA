@@ -1,8 +1,8 @@
 """Read-only tariff estimates for fully evidenced Salla split payments.
 
 An order-page split proves its amounts and references, not a capture date or an
-accounting entry. Price each distinct external transaction only when its saved
-capture tariff is unchanged over the entire possible payment interval. Internal
+accounting entry. A fully paid wallet plus one undated electronic tender may use
+the order day for an estimate after a successful transaction lookup. Internal
 customer-wallet money is part of the sale, but is not a new gateway transaction.
 """
 from datetime import date, datetime, time
@@ -222,9 +222,19 @@ already one transaction there and must not acquire a second fixed charge.
     # Partial capture evidence is never used to establish a cheaper tariff.
     if set(dated) != external_refs:
         dated.clear()
-    # An order-page observation made after the report day can only restate
-    # that old day when EVERY externally funded tender proves an earlier
-    # native capture. Otherwise the current paid status is not dated evidence.
+    # Owner policy for dashboard estimates only. A successful empty lookup
+    # differs from a failed read. Never synthesize a native capture or move
+    # a known later payment into an earlier report.
+    if (not dated and not captures and wallet and len(external_refs) == 1
+            and isinstance(context.get("split_fee_transaction_rows"), dict)
+            and not scoped_rows and observed_paid is None
+            and all(row.get("paid_at") is None for row in methods)
+            and not raw.get("is_pending_payment")
+            and raw.get("payment_status") in (None, "paid")
+            and payment.get("status") in (None, "paid", "captured")
+            and isinstance(raw.get("status"), dict) and raw["status"].get("slug") in
+                ("under_review", "in_progress", "completed", "shipped", "delivering", "delivered")):
+        return tenders, start, start, cutoff, dated
     if end > cutoff and not dated:
         raise ValueError("provider_fee_transaction_date_required")
     return tenders, start, end, cutoff, dated
