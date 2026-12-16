@@ -28,14 +28,17 @@ from provider_fee_statement_actual_sources import load_operational_statement_fee
 from dashboard_split_payment_fees import (
     estimate_split_fees, external_wallet_tenders, split_reference_conflicts,
     internal_wallet_paid_sar, statement_payment_basis,
-    native_order_created,
+    native_order_created, _cutoff,
 )
 from operational_statement_payment import BASIS as STATEMENT_PAYMENT_BASIS
 from dashboard_edited_payment_fees import retained_edited_payment_fee, SOURCE as EDITED_PAYMENT_SOURCE
 
 BASIS = "actual_statement_then_dated_provider_policy_then_legacy_settings"
 AVERAGE_BASIS = "actual_statement_then_dated_provider_policy_then_weekly_statement_average_then_operational_balance_average_then_legacy_settings"
+PAID_DIFFERENCE_SOURCE = "order_total_with_reconciled_paid_difference"
 SALLA_SMALL_EXCESS_SOURCE = "salla_order_total_with_small_paid_excess"
+# Dashboard-only: restrict closed shortfalls to fractional riyal differences.
+CLOSED_SHORTFALL_EXCLUSIVE_LIMIT = Decimal("1.00")
 SALLA_SMALL_PAID_EXCESS_LIMIT = Decimal("0.02")
 FEE_SOURCE_PROJECTION = {
     "_id": 0, "order_number": 1,
@@ -177,8 +180,8 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
                     db, owner, missing, source_state=source_state, accepted_as_of=evidence_as_of))
             context["operational_statement_fees"] = {**prior, **accepted}
     # WIP-04: bounded, read-only historical re-evaluation. Most orders do
-    # not need an extra transaction query: request independent native evidence
-    # only where a split's order-page interval straddles a saved policy change.
+    # not need an extra transaction query. A policy change or a page updated
+    # after the report cutoff requires independently dated external tenders.
     # The existing canonical transaction reader enforces tenant bindings,
     # reference collisions and a total-row limit. No backfill or GL write.
     if context.get("complete") and context.get("policies"):
@@ -213,7 +216,9 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
                     and (beginning < _policy_day(row["effective_from"]) <= ending
                          or row.get("effective_to") and beginning <= _policy_day(row["effective_to"]) < ending)
                     for row in context["policies"] if isinstance(row, dict))
-                if not changes:
+                # A later shipping/status update alone cannot date a payment.
+                # Even an unchanged tariff needs proof for a historical report.
+                if not changes and updated <= _cutoff(context["as_of"]):
                     continue
             except (ValueError, TypeError, KeyError, AttributeError):
                 continue
@@ -222,7 +227,6 @@ async def load_dashboard_fee_context(db, owner, orders, *, as_of=None, fee_conte
             if len(candidates) > 80:
                 break
         if candidates and len(candidates) <= 80:
-            from dashboard_split_payment_fees import _cutoff
             from operational_provider_transaction_evidence import load_transaction_rows
             from fastapi import HTTPException
             from pymongo.errors import PyMongoError
@@ -268,7 +272,7 @@ def _estimate_calculation_basis(metadata):
 
 
 def _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded,
-                                *, verified_split=None):
+                                *, verified_split=None, verified_difference=None):
     """Price a proved Tabby principal whose sole missing qualifier is its plan.
 
     A split is admitted only through the existing owner-bound native split
@@ -293,7 +297,14 @@ def _statement_average_estimate(order, context, raw, payment, native_currency, c
     if native_gross is None or native_gross <= 0:
         raise ValueError("provider_weekly_average_paid_evidence_required")
     observed_at = raw.get("updated_at")
-    if verified_split is None:
+    if verified_difference is not None:
+        # The single tender and both paid observations were checked against
+        # the exact unexecuted difference before entering the plan fallback.
+        if (verified_split is not None or native_currency != "SAR"
+                or native_gross != Decimal(verified_difference["current_order_amount"])):
+            raise ValueError("provider_payment_amount_conflict")
+        operations_basis = "one_provider_order_estimate"
+    elif verified_split is None:
         as_of = context["as_of"]
         if isinstance(as_of, date) and not isinstance(as_of, datetime) or isinstance(as_of, str) and len(as_of) == 10:
             as_of = datetime.combine(_policy_day(as_of), time.max, tzinfo=RIYADH)
@@ -361,6 +372,10 @@ def _statement_average_estimate(order, context, raw, payment, native_currency, c
     else:
         metadata.update({key: profile.get(key) for key in ("source_as_of", "accepted_at", "source_date_basis")})
         metadata.update({key: average.get(key) for key in ("period_start", "period_end")})
+    if verified_difference is not None:
+        metadata.update({key: verified_difference[key] for key in
+                         ("current_order_amount", "paid_shortfall_amount", "paid_excess_amount")
+                         if key in verified_difference})
     return Decimal(str(net_sar)), Decimal(str(total_sar)) - Decimal(str(net_sar)), basis, metadata
 
 
@@ -546,13 +561,15 @@ def _check_accepted_current_basis(order, accepted, native_currency):
         raise ValueError("provider_statement_fee_order_conflict")
 
 
-def _salla_small_paid_excess(order, context, raw, payment, methods, rail, total, paid):
-    """Use the official SAR sale total for a fee estimate on a corroborated excess."""
+def _paid_difference_estimate(order, context, raw, payment, methods, rail, total, paid):
+    """Dashboard only. A refundable excess is not an executed refund."""
     difference = paid - total
-    if not (0 < difference <= SALLA_SMALL_PAID_EXCESS_LIMIT and len(methods) == 1
+    provider = payment["provider"]
+    if not (total > 0 and paid > 0 and difference != 0 and len(methods) == 1
             and difference == difference.quantize(Decimal("0.01"))
-            and rail in {"credit_card", "mada"} and fee_rail(methods[0].get("payment_method")) == rail
             and context.get("owner_id") and order.get("user_id") == context["owner_id"]):
+        return None
+    if provider == "salla" and (not rail or fee_rail(methods[0].get("payment_method")) != rail):
         return None
     native_id = raw.get("id")
     if (isinstance(native_id, bool) or not isinstance(native_id, (str, int)) or not str(native_id).strip()
@@ -567,6 +584,37 @@ def _salla_small_paid_excess(order, context, raw, payment, methods, rail, total,
     if not all(isinstance(field, dict) for field in (total_field, refund, remaining)):
         return None
     if total_field.get("currency") != "SAR" or money_decimal(total_field) != total:
+        return None
+    summary = refund.get("refund_amount")
+    # A closed collection is evidence for an estimate only. Neither mark the
+    # order paid nor infer a write-off from the disabled collection actions.
+    shortfall = (-CLOSED_SHORTFALL_EXCLUSIVE_LIMIT < difference < 0
+                 and remaining.get("can_send_payment_link") is False
+                 and remaining.get("can_mark_as_paid") is False
+                 and refund.get("has_refund_amount") is False
+                 and not payment.get("pending_refunds")
+                 and not methods[0].get("refunds")
+                 and not methods[0].get("cancellations")
+                 and isinstance(summary, dict) and money_decimal(summary) == 0)
+    reconciled = (provider in {"salla", "tabby", "tamara", "emkan"}
+                  and refund.get("refunded_transactions") == []
+                  and isinstance(summary, dict) and summary.get("currency") == "SAR"
+                  and (shortfall or (difference > 0 and refund.get("has_refund_amount") is True
+                                     and money_decimal(summary) == difference))
+                  and bool(methods[0].get("transaction_reference"))
+                  and raw.get("currency") == "SAR" and _stored_original_total(order) == total)
+    if reconciled:
+        if (not order.get("order_number") or not raw.get("payment_method") or _provider(raw["payment_method"]) != provider
+                or not raw.get("updated_at") or not native_order_created(raw)
+                or payment.get("refunded_transactions")
+                or payment.get("has_remaining_amount") is True
+                or any(money_decimal(container["remaining_amount"]) != 0 for container in (payment, refund)
+                       if container.get("remaining_amount") is not None)
+                or _instant(raw["updated_at"]) < _instant(native_order_created(raw))
+                or _instant(raw["updated_at"]) > _cutoff(context.get("evidence_as_of") or context["as_of"])):
+            return None
+    elif (difference < 0 or provider != "salla" or rail not in {"credit_card", "mada"}
+          or difference > SALLA_SMALL_PAID_EXCESS_LIMIT):
         return None
     if (remaining.get("has_remaining_amount") is not False or raw.get("has_remaining_amount") is True
             or raw.get("is_pending_payment") is True):
@@ -583,7 +631,7 @@ def _salla_small_paid_excess(order, context, raw, payment, methods, rail, total,
         return None
     if any(payment.get(key) for key in ("captures", "refunds", "cancellations", "split")) or any(
         raw.get(key) for key in ("refunds", "cancellations", "refunded_transactions")
-    ) or refund.get("refunded_transactions") or refund.get("has_refund_amount") is True:
+    ) or refund.get("refunded_transactions") or (not reconciled and refund.get("has_refund_amount") is True):
         return None
     if (payment.get("paid_at") is not None or payment.get("paid_amount") is not None
             or payment.get("status") in ("paid", "captured")):
@@ -592,7 +640,7 @@ def _salla_small_paid_excess(order, context, raw, payment, methods, rail, total,
         (order, ("actual_refund_amount", "actual_partial_refund_amount", "actual_canceled_amount")),
         (raw, ("remaining_amount", "refunded", "refunded_amount", "pending_refund_amount", "cancelled")),
         (payment, ("refunded", "refunded_amount", "pending_refund_amount", "cancelled")),
-        (refund, ("refund_amount", "pending_refund_amount")), (remaining, ("remaining_amount",)),
+        (refund, ("pending_refund_amount",) if reconciled else ("refund_amount", "pending_refund_amount")), (remaining, ("remaining_amount",)),
     ) for key in keys if container.get(key) is not None):
         return None
     paid_fields = (refund.get("paid_amount"), remaining.get("paid_amount"))
@@ -603,8 +651,9 @@ def _salla_small_paid_excess(order, context, raw, payment, methods, rail, total,
         return None
     if any(money_decimal(raw[key]) != total for key in ("total", "total_amount") if raw.get(key) is not None):
         return None
-    return {"provider": "salla", "basis": SALLA_SMALL_EXCESS_SOURCE, "native_currency": "SAR",
-            "current_order_amount": format(total, ".2f"), "paid_excess_amount": format(difference, ".2f")}
+    key = "paid_shortfall_amount" if shortfall else "paid_excess_amount"
+    return {"provider": provider, "basis": PAID_DIFFERENCE_SOURCE if reconciled else SALLA_SMALL_EXCESS_SOURCE,
+            "native_currency": "SAR", "current_order_amount": format(total, ".2f"), key: format(abs(difference), ".2f")}
 
 
 def _override(order, context):
@@ -733,17 +782,17 @@ def _override(order, context):
     if any(currency_code(value) != native_currency for value in (raw.get("currency"), payment.get("currency")) if value is not None):
         raise ValueError("provider_payment_currency_conflict")
     monetary_methods = any(any(key in item for key in ("amount", "transaction_reference", "plan_id")) for item in methods)
-    small_excess = None
+    paid_difference = None
     if monetary_methods:
         native_rows = _method_rows(raw, provider, native_currency, page_balance=True)
         if native_rows:
             _reference, native_amount, native_plan = native_rows[0]
             native_sar = order_amount_to_sar(native_amount, order)
             if native_sar is None or Decimal(str(native_sar)) != Decimal(str(gross)):
-                if provider == "salla" and native_currency == "SAR" and native_sar is not None:
-                    small_excess = _salla_small_paid_excess(
+                if native_currency == "SAR" and native_sar is not None:
+                    paid_difference = _paid_difference_estimate(
                         order, context, raw, payment, methods, rail, Decimal(str(gross)), native_amount)
-                if small_excess is None:
+                if paid_difference is None:
                     raise ValueError("provider_payment_amount_conflict")
             if native_plan is not None:
                 if payment.get("plan_id") is not None and payment["plan_id"] != native_plan:
@@ -828,7 +877,9 @@ def _override(order, context):
         # Native action records need their own execution/identity mapping. They
         # cannot silently disappear when canonical payment.refunds is absent.
         raise ValueError("provider_refund_execution_evidence_required")
-    for observed in (payment.get("refunded"), payment.get("refunded_amount"), raw.get("refunded_amount"), refund_action.get("refund_amount")):
+    difference = paid_difference if paid_difference and paid_difference["basis"] == PAID_DIFFERENCE_SOURCE else None
+    refund_summary = None if difference else refund_action.get("refund_amount")
+    for observed in (payment.get("refunded"), payment.get("refunded_amount"), raw.get("refunded_amount"), refund_summary):
         if observed is None:
             continue
         if isinstance(observed, dict) and currency_code(observed.get("currency"), default=native_currency) != native_currency:
@@ -878,14 +929,15 @@ def _override(order, context):
     except ValueError as error:
         if provider != "tabby" or str(error) != "provider_payment_plan_required":
             raise
-        return _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded)
+        return _statement_average_estimate(order, context, raw, payment, native_currency, created, refunds, refunded,
+                                           verified_difference=difference)
     if incomplete_capture:
         raise ValueError("provider_capture_evidence_incomplete")
     if projection is None:
         raise ValueError("provider_fee_policy_incomplete_or_ambiguous")
     fee, tax = _decimal(projection.get("estimated_fee_net")), _decimal(projection.get("estimated_fee_tax"))
-    if small_excess is not None:
-        return fee, tax, SALLA_SMALL_EXCESS_SOURCE, small_excess
+    if paid_difference is not None:
+        return fee, tax, paid_difference["basis"], paid_difference
     return fee, tax, "dated_provider_policy"
 
 
@@ -929,6 +981,62 @@ def _saved_wallet_fees(order, context, settings):
     return net, vat, "legacy_settings_split_tenders"
 
 
+def _fee_observation(item, reason, result=None):
+    """Project only SAR amounts from matching native observations, never a ledger event."""
+    data = {"reason": reason, "order_sar": None, "paid_sar": None, "difference_sar": None,
+            "estimated_fee_sar": None, "actual_fee_sar": None}
+    try:
+        if result:
+            key = "actual_fee_sar" if result[2] == "actual_statement" else "estimated_fee_sar"
+            data[key] = float(_decimal(result[0]) + _decimal(result[1]))
+        if currency_code(item.get("original_currency") or item.get("currency")) != "SAR":
+            return data
+        total = _decimal(order_total_sar(item))
+        data["order_sar"] = float(total)
+        raw = item.get("_dashboard_fee_source")
+        if raw is None:
+            raw = (item.get("raw_by_source") or {}).get("salla_direct", {})
+        if (raw.get("currency") != "SAR"
+                or str(raw.get("reference_id") or raw.get("order_number")) != str(item["order_number"])
+                or item.get("salla_order_id") is not None and str(item["salla_order_id"]) != str(raw.get("id"))):
+            return data
+        actions = raw["payment_actions"]
+        values = [actions[k]["paid_amount"] for k in ("refund_action", "remaining_action")]
+        if not all(isinstance(v, dict) and v.get("currency") == "SAR" for v in values):
+            return data
+        paid = _decimal(money_decimal(values[0]))
+        if paid >= 0 and paid == money_decimal(values[1]):
+            data.update(paid_sar=float(paid), difference_sar=float(paid - total))
+    except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError):
+        pass
+    return data
+
+
+def _partial_profit(response, authority, totals):
+    """Keep the operational estimate separate from canonical profit and transfers."""
+    totals.pop("known_gateway_fees_sar", None)
+    totals.pop("profit_before_missing_fees_sar", None)
+    if (authority.get("complete") is not False or authority.get("legacy_analysis_fees_included")
+            or totals.get("sales_currency_conversion_complete") is not True
+            or not authority.get("has_priced_orders")):
+        return
+    try:
+        known = _decimal(authority["known_payment_fees_sar"])
+        totals["known_gateway_fees_sar"] = float(known)
+        if (response.get("dashboard_source") != "mezan_v2"
+                or (response.get("financial_cohort") or {}).get("complete") is not True
+                or totals.get("product_cost_complete") is not True
+                or totals.get("ads_spend_amount_available") is not True):
+            return
+        expenses = sum(_decimal(totals[k]) for k in (
+            "total_shipping_cost", "total_product_cost", "total_ads_cost",
+            "operating_expenses_total", "ad_bank_commission_fees"))
+        profit = _decimal(totals["total_sales"]) - expenses - known
+        totals["profit_before_missing_fees_sar"] = float(profit.quantize(Decimal(".01")))
+    except (KeyError, ValueError, TypeError, ArithmeticError):
+        return
+
+
 async def dashboard_fee_breakdown(orders, settings, context=None):
     """Numeric known amounts plus explicit completeness; consumers mask unknowns."""
     priced = [{**order, "payment_method": _method(order)} for order in orders]
@@ -947,7 +1055,9 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
     # the fee authority through this diagnostic channel.
     review_rows, review_keys, review_order_numbers = [], set(), set()
 
-    def note_review(item, reason):
+    observations, observed_keys = [], set()
+
+    def note_review(item, reason, result=None):
         owner = (context or {}).get("owner_id")
         if not owner or item.get("user_id") != owner:
             return
@@ -959,7 +1069,12 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
                 and all(char.isalnum() or char in "-_" for char in number)):
             return
         identity = (number, reason)
-        if identity in review_keys:
+        if identity not in observed_keys:
+            observed_keys.add(identity)
+            if len(observations) < 100:
+                observations.append({"order_number": number, "method": str(item["payment_method"])[:64],
+                                     **_fee_observation(item, reason, result)})
+        if result is not None or identity in review_keys:
             return
         review_keys.add(identity)
         review_order_numbers.add(number)
@@ -1003,6 +1118,15 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
                 statement_orders.append((order, accepted, wallet))
             else:
                 overrides.setdefault(name, []).append(result)
+                metadata = result[3] if len(result) > 3 and isinstance(result[3], dict) else {}
+                if "paid_excess_amount" in metadata or "paid_shortfall_amount" in metadata:
+                    note_review(order, "paid_difference", result)
+                elif result[2] == EDITED_PAYMENT_SOURCE:
+                    note_review(order, "edited_payment", result)
+                elif result[2] == "actual_statement":
+                    observed = _fee_observation(order, "actual_difference", result)
+                    if observed["difference_sar"] not in (None, 0):
+                        note_review(order, "actual_difference", result)
     groups = {group['name']: dict(group) for group in parsed['payment_methods']}
     labels = {'salla': SALLA, 'tabby': TABBY, 'tamara': TAMARA, 'emkan': EMKAN, 'paypal': 'PayPal'}
     for order, accepted, wallet in statement_orders:
@@ -1075,7 +1199,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             vat += tax
             sources.add(source)
             if source in {"weekly_statement_average", "operational_balance_average", EDITED_PAYMENT_SOURCE,
-                          SALLA_SMALL_EXCESS_SOURCE}:
+                          SALLA_SMALL_EXCESS_SOURCE, PAID_DIFFERENCE_SOURCE}:
                 merge_statement_estimate_metadata(row, {"fees_estimated": True, "estimated_orders_count": 1,
                                                 "fee_estimate_sources": [override[3]]})
         complete = not errors.get(name)
@@ -1083,6 +1207,7 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
         output.append({**row, **group, "base_commission": round(float(net), 2), "vat_amount": round(float(vat), 2),
             "fee_amount": fee, "net_amount": round(group["total_sales"] - fee, 2), "matched": complete,
             "internal_wallet_paid_sar": wallet_principal.get(name, 0.0),
+            "has_priced_orders": bool(overrides.get(name) or row.get("matched") is True),
             "fees_complete": complete, "fee_review_reasons": sorted(errors.get(name, [])),
             "fee_sources": sorted(sources),
             "fee_calculation_basis": _estimate_calculation_basis(row) if row.get("fees_estimated") else BASIS if overrides.get(name) or errors.get(name) else row.get("fee_calculation_basis")})
@@ -1095,6 +1220,8 @@ async def dashboard_fee_breakdown(orders, settings, context=None):
             "internal_wallet_paid_sar": wallet_total,
             "payment_fees_complete": all(row["fees_complete"] for row in output),
             "fee_review_reasons": sorted({reason for reasons in errors.values() for reason in reasons}),
+            "has_priced_orders": any(row["has_priced_orders"] for row in output),
+            "fee_observations": observations, "fee_observation_count": len(observed_keys),
             "fee_review_orders": review_rows,
             "fee_review_order_count": len(review_order_numbers),
             "fee_review_rows_truncated": max(0, len(review_keys) - len(review_rows)),
@@ -1109,6 +1236,7 @@ def enforce_dashboard_fee_completeness(response):
     if not authority:
         return response
     totals = response["totals"]
+    _partial_profit(response, authority, totals)
     totals["payment_fees_complete"] = authority["complete"]
     totals["payment_fee_review_reasons"] = authority["reason_codes"]
     if authority.get("payment_fees_estimated"):
@@ -1142,5 +1270,9 @@ def enforce_dashboard_fee_completeness(response):
                     row["known_" + field + "_sar"] = row[field]
                 row[field] = None
             for sub in row.get("sub_methods", []):
+                if sub.get("fees_complete") is True:
+                    continue
+                if sub.get("has_priced_orders") and sub.get("fee_amount") is not None:
+                    sub["known_fee_amount_sar"] = sub["fee_amount"]
                 sub["fee_amount"] = None
     return response

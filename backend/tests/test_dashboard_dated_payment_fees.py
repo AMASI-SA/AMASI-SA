@@ -667,6 +667,8 @@ async def test_real_server_dashboard_fee_and_profit_share_actual_dated_authority
         assert result["totals"]["emkan_fees"] is None
         assert result["totals"]["net_profit"] is None
         assert result["payment_fee_authority"]["known_payment_fees_sar"] == 1.15
+        assert result["totals"]["known_gateway_fees_sar"] == 1.15
+        assert result["payment_breakdown"][0]["sub_methods"][0]["known_fee_amount_sar"] == 1.15
         assert result["payment_breakdown"][0]["fee_amount"] is None
     else:
         assert result["totals"]["total_payment_fees"] == result["totals"]["emkan_fees"] == 10.91
@@ -739,3 +741,161 @@ async def test_unknown_excluded_electronic_fee_masks_only_before_filter_subtotal
     assert result["totals"]["electronic_net_breakdown"]["fees_before_filter"] is None
     assert result["totals"]["electronic_net_breakdown"]["fees_after_filter"] == 1.15
     assert result["totals"]["total_payment_fees"] is None
+
+
+def difference_order(method="tamara_installment", provider="tamara"):
+    source = edited_salla_order()
+    source.update(total_amount=110, payment_method=method)
+    raw = source["_dashboard_fee_source"]
+    raw.update(payment_method=method, amounts={"total": {"amount": 110, "currency": "SAR"}},
+               payment_methods=[{"payment_method": method, "amount": "113.00",
+                                 "transaction_reference": "single-payment"}])
+    raw["payment_actions"] = {
+        "refund_action": {"paid_amount": {"amount": 113, "currency": "SAR"},
+            "refund_amount": {"amount": 3, "currency": "SAR"}, "has_refund_amount": True,
+            "refunded_transactions": [], "pending_refund_amount": None},
+        "remaining_action": {"paid_amount": {"amount": 113, "currency": "SAR"},
+                             "has_remaining_amount": False, "remaining_amount": None},
+    }
+    terms = policy(provider=provider, id="saved-terms")
+    if provider == "salla":
+        terms["payment_method"] = method
+    terms["components"][0].update(percentage="10", fixed_amount="0", vat_rate="0")
+    return source, context(owner_id="owner", policies=[terms])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method,provider", [("tamara_installment", "tamara"), ("mada", "salla"),
+    ("credit_card", "salla"), ("stc_pay", "salla"), ("EmkanInstallment", "emkan"), ("tabby_installment", "tabby")])
+async def test_dashboard_exact_unexecuted_excess(method, provider):
+    source, ctx = difference_order(method, provider)
+    before = deepcopy(source)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert source == before
+    assert result["payment_fees_complete"] and result["payment_fees_estimated"]
+    assert result["total_payment_fees"] == 11
+    assert result["payment_breakdown"][0]["total_sales"] == 110
+    assert result["payment_fee_estimate_sources"][0]["paid_excess_amount"] == "3.00"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("patch", [
+    {"refund_amount": {"amount": 2, "currency": "SAR"}},
+    {"refund_amount": {"amount": 3, "currency": "USD"}},
+    {"paid_amount": {"amount": 110, "currency": "SAR"}},
+    {"pending_refund_amount": {"amount": 3, "currency": "SAR"}},
+    {"refunded_transactions": [{"amount": 3}]}, {"has_refund_amount": False},
+])
+async def test_dashboard_does_not_infer_refund_or_ignore_conflicts(patch):
+    source, ctx = difference_order()
+    source["_dashboard_fee_source"]["payment_actions"]["refund_action"].update(patch)
+    assert not (await dashboard_fee_breakdown([source], [], ctx))["payment_fees_complete"]
+
+
+@pytest.mark.asyncio
+async def test_tabby_difference_uses_saved_average_only_for_missing_plan():
+    source, ctx = difference_order("tabby_installment", "tabby")
+    ctx["policies"][0]["plan_id"] = "p1"
+    ctx["weekly_statement_averages"] = {"SAR": {"available": False, "operational_fallback": {
+        "available": True, "profile": {"provider": "tabby", "native_currency": "SAR",
+            "profile_id": "accepted", "principal_total": "100", "fee_variable_net_total": "5",
+            "fee_fixed_net_total": "0", "eligible_sale_rows": 1, "rate_percent": "5",
+            "vat_rate": "0"}}}}
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert result["payment_fees_complete"] and result["total_payment_fees"] == 5.5
+    evidence = result["payment_fee_estimate_sources"][0]
+    assert evidence["basis"] == "operational_balance_average"
+    assert evidence["paid_excess_amount"] == "3.00"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("paid,changes,eligible", [
+    ("109.94", {}, True),
+    ("109.94", {"can_send_payment_link": True}, False),
+    ("109.94", {"can_mark_as_paid": None}, False),
+    ("109.94", {"has_remaining_amount": True}, False),
+    ("109.94", {"remaining_amount": {"amount": "0.06", "currency": "SAR"}}, False),
+    ("109.00", {}, False),
+    ("108.99", {}, False),
+])
+async def test_closed_fractional_shortfall_is_estimate_only(paid, changes, eligible):
+    source, ctx = difference_order()
+    raw = source["_dashboard_fee_source"]
+    raw["payment_methods"][0]["amount"] = paid
+    actions = raw["payment_actions"]
+    for action in actions.values():
+        action["paid_amount"]["amount"] = paid
+    actions["refund_action"].update(has_refund_amount=False, refund_amount={"amount": 0, "currency": "SAR"})
+    actions["remaining_action"].update(can_send_payment_link=False, can_mark_as_paid=False)
+    actions["remaining_action"].update(changes)
+    before = deepcopy(source)
+    result = await dashboard_fee_breakdown([source], [], ctx)
+    assert source == before
+    assert result["payment_fees_complete"] is eligible
+    if eligible:
+        assert result["payment_fees_estimated"] and result["total_payment_fees"] == 11
+        assert result["payment_breakdown"][0]["total_sales"] == 110
+        evidence, = result["payment_fee_estimate_sources"]
+        assert evidence["paid_shortfall_amount"] == "0.06"
+        assert "paid_excess_amount" not in evidence
+    else:
+        assert result["fee_review_reasons"] == ["provider_payment_amount_conflict"]
+
+
+@pytest.mark.asyncio
+async def test_unpriced_order_does_not_hide_99_independent_charges():
+    paid = [order(order_number=str(i), user_id="owner", payment_fee_status="actual",
+                  actual_payment_fee=1, actual_payment_vat=.15) for i in range(99)]
+    missing = order(order_number="missing", user_id="owner")
+    result = await dashboard_fee_breakdown([*paid, missing], [], context(owner_id="owner", policies=[]))
+    assert not result["payment_fees_complete"]
+    assert result["total_payment_fees"] == 113.85
+    assert result["has_priced_orders"]
+    row, = result["fee_observations"]
+    assert row["order_number"] == "missing"
+    assert row["actual_fee_sar"] is None and row["estimated_fee_sar"] is None
+    assert row["paid_sar"] is None and row["difference_sar"] is None
+
+
+@pytest.mark.asyncio
+async def test_fee_observation_separates_actuals_and_estimates():
+    source, ctx = difference_order()
+    first = await dashboard_fee_breakdown([source], [], ctx)
+    item, = first["fee_observations"]
+    assert (item["order_sar"], item["paid_sar"], item["difference_sar"]) == (110, 113, 3)
+    assert item["estimated_fee_sar"] == 11 and item["actual_fee_sar"] is None
+    assert "single-payment" not in str(item)
+    source.update(payment_fee_status="actual", actual_payment_fee=2, actual_payment_vat=.3)
+    actual, = (await dashboard_fee_breakdown([source], [], ctx))["fee_observations"]
+    assert actual["actual_fee_sar"] == 2.3 and actual["estimated_fee_sar"] is None
+    source.update(user_id="foreign")
+    assert (await dashboard_fee_breakdown([source], [], ctx))["fee_observations"] == []
+
+
+def test_known_fees_and_provisional_profit_do_not_certify_cash_or_invent_costs():
+    totals = dict(total_sales=200, total_shipping_cost=10, total_product_cost=40,
+                  operating_expenses_total=8, total_ads_cost=20, ad_bank_commission_fees=2,
+                  sales_currency_conversion_complete=True, product_cost_complete=True,
+                  ads_spend_amount_available=True)
+    children = [dict(fees_complete=True, fee_amount=3),
+                dict(fees_complete=False, has_priced_orders=True, fee_amount=2),
+                dict(fees_complete=False, has_priced_orders=False, fee_amount=0)]
+    response = dict(totals=totals, dashboard_source="mezan_v2", financial_cohort={"complete": True},
+                    payment_breakdown=[dict(key="salla", fee_amount=5, sub_methods=children)],
+                    payment_fee_authority=dict(complete=False, reason_codes=["provider_payment_amount_conflict"],
+                        known_payment_fees_sar=5, has_priced_orders=True, incomplete_buckets=["salla"]))
+    for _ in range(2):
+        enforce_dashboard_fee_completeness(response)
+        assert totals["known_gateway_fees_sar"] == 5
+        assert totals["profit_before_missing_fees_sar"] == 115
+        assert totals["net_profit"] is totals["total_payment_fees"] is totals["expected_salla_transfer"] is None
+        assert children[0]["fee_amount"] == 3
+        assert children[1]["known_fee_amount_sar"] == 2 and children[1]["fee_amount"] is None
+        assert children[2]["fee_amount"] is None and "known_fee_amount_sar" not in children[2]
+    for key in ("product_cost_complete", "sales_currency_conversion_complete", "ad_bank_commission_fees",
+                "total_shipping_cost", "ads_spend_amount_available"):
+        broken = deepcopy(response)
+        broken["totals"][key] = None
+        assert "profit_before_missing_fees_sar" not in enforce_dashboard_fee_completeness(broken)["totals"]
+    response["payment_fee_authority"]["has_priced_orders"] = False
+    assert "known_gateway_fees_sar" not in enforce_dashboard_fee_completeness(response)["totals"]

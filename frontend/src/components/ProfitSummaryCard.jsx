@@ -210,7 +210,8 @@ export default function ProfitSummaryCard({
         ? t.product_cost_complete : Number(t.incomplete_profit_orders_count || 0) === 0;
     const profitInputsComplete = paymentFeesState.allowsReportedProfit && cohortState.complete
         && adsSpendComplete && productCostComplete && t.sales_currency_conversion_complete !== false;
-    const feeAmountAvailable = paymentFeesState.complete || paymentFeesState.partial;
+    const showKnownFees = paymentFeesState.knownFees != null;
+    const feeAmountAvailable = paymentFeesState.complete || paymentFeesState.partial || showKnownFees;
     const [excludedOpen, setExcludedOpen] = useState(false);
     const [adsBreakdownOpen, setAdsBreakdownOpen] = useState(false);
     const [adsExpanded, setAdsExpanded] = useState(false);
@@ -238,7 +239,7 @@ export default function ProfitSummaryCard({
                             + Number(t.emkan_fees         || 0)
                             + Number(t.bank_fees          || 0)
                             + Number(t.ad_bank_commission_fees || 0));
-    const allPaymentFees = paymentFeesState.partial ? paymentFeesState.knownSubtotal
+    const allPaymentFees = showKnownFees ? paymentFeesState.knownFees : paymentFeesState.partial ? paymentFeesState.knownSubtotal
         : !paymentFeesState.complete ? null : t.total_payment_fees != null
         ? Number(t.total_payment_fees)
         : calculatedPaymentFees;
@@ -470,12 +471,12 @@ export default function ProfitSummaryCard({
                                                 : "—"}
                                     </td>
                                     <td className="p-1.5 text-left font-mono font-extrabold text-violet-800">
-                                        {row.feeAmount == null ? "غير مكتمل" : fmtSar(row.feeAmount)}
+                                        {row.knownFee != null ? <>{fmtSar(row.knownFee)} <small>جزئي</small></> : row.feeAmount == null ? "غير مكتمل" : fmtSar(row.feeAmount)}
                                     </td>
                                 </tr>
                             ))}
                             <tr className="border-t-2 border-violet-200 bg-violet-50/60">
-                                <td colSpan={6} className="p-1.5 font-extrabold text-slate-800">{paymentFeesState.partial ? "المجموع المثبت (غير مكتمل)" : "الإجمالي"}</td>
+                                <td colSpan={6} className="p-1.5 font-extrabold text-slate-800">{showKnownFees ? "المجموع المتاح (غير مكتمل)" : paymentFeesState.partial ? "المجموع المثبت (غير مكتمل)" : "الإجمالي"}</td>
                                 <td className="p-1.5 text-left font-mono font-extrabold text-violet-900">
                                     {feeAmountAvailable ? fmtSar(allPaymentFees) : "غير مكتمل"}
                                 </td>
@@ -613,9 +614,11 @@ export default function ProfitSummaryCard({
                 <Line icon={Package}    label="− تكاليف المنتجات"             value={fmtSar(productCost)}    share={sharePct(productCost, sales)}     color="amber"  onClick={() => setProductCostOpen(true)} testid="profit-line-product-cost" />
                 <Line icon={Megaphone}  label="− إجمالي تكاليف الإعلانات"      value={adsSpendComplete ? fmtSar(adsCost) : "غير مكتمل"} share={adsSpendComplete ? sharePct(adsCost, sales) : null}         color="rose"   tooltip={adsExecutiveTooltip} expandable={hasAdsExecutiveBreakdown} expanded={adsExpanded} onClick={() => hasAdsExecutiveBreakdown ? setAdsExpanded((value) => !value) : setAdsBreakdownOpen(true)} testid="profit-line-ads-cost" />
                 <Line icon={Truck}      label="− إجمالي تكاليف الشحن (مقدم + آجل)" value={fmtSar(shippingTotal)}  share={sharePct(shippingTotal, sales)}   color="sky"    tooltip={shippingTooltip} testid="profit-line-shipping" expandable expanded={shippingExpanded} onClick={() => setShippingExpanded(v => !v)} />
-                <Line icon={Receipt}    label={paymentFeesState.partial ? "− الرسوم المثبتة (غير مكتمل)" : "− إجمالي رسوم جميع طرق الدفع"} value={feeAmountAvailable ? fmtSar(allPaymentFees) : "غير مكتمل"} share={paymentFeesState.complete ? sharePct(allPaymentFees, sales) : null} color="violet" tooltip={paymentFeesTooltip} testid="profit-line-payment-fees" expandable expanded={paymentFeesExpanded} onClick={() => setPaymentFeesExpanded((value) => !value)} estimateLabel={feeAmountAvailable ? paymentFeesState.estimateLabel : null} />
+                <Line icon={Receipt}    label={showKnownFees ? (paymentFeesState.gatewayOnly ? "المتاح من رسوم الطلبات (غير مكتمل)" : "الرسوم المتاحة (غير مكتمل)") : paymentFeesState.partial ? "− الرسوم المثبتة (غير مكتمل)" : "− إجمالي رسوم جميع طرق الدفع"} value={feeAmountAvailable ? fmtSar(allPaymentFees) : "غير مكتمل"} share={paymentFeesState.complete ? sharePct(allPaymentFees, sales) : null} color="violet" tooltip={paymentFeesTooltip} testid="profit-line-payment-fees" expandable expanded={paymentFeesExpanded} onClick={() => setPaymentFeesExpanded((value) => !value)} estimateLabel={feeAmountAvailable ? paymentFeesState.estimateLabel : null} />
                 {cohortState.excludedOrders > 0 && <p data-testid="profit-financial-cohort-excluded-note" className="mx-3 my-2 rounded-lg bg-slate-50 p-2 text-xs text-slate-600">طلبات بانتظار الدفع: {fmtInt(cohortState.excludedOrders)} مستبعدة من المجاميع المالية، وتبقى ضمن عدد الطلبات.</p>}
                 {!cohortState.complete && <p data-testid="profit-financial-cohort-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">{cohortState.hint}؛ لم يُحسم صافي الربح بعد.</p>}
+                {cohortState.complete && productCostComplete && adsSpendComplete && paymentFeesState.provisionalProfit != null &&
+                    <p className="mx-3 rounded-lg bg-amber-50 p-2 text-xs font-bold">الربح التقديري قبل خصم العمولات الناقصة <bdi>{fmtSar(paymentFeesState.provisionalProfit)}</bdi> ر.س</p>}
                 {!paymentFeesState.complete && <p data-testid="profit-payment-fees-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">{paymentFeesState.hint}{!finalProfitComplete && "؛ لم يُحسم صافي الربح بعد."}</p>}
                 {!adsSpendComplete && <p data-testid="profit-ads-incomplete-hint" className="mx-3 my-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800">بيانات تكاليف الإعلانات غير مكتملة؛ لم يُحسم صافي الربح بعد.</p>}
                 {operatingExpenses > 0 && (

@@ -30,6 +30,15 @@ export function paymentFeeSourceNotes(sources = []) {
         .map((source) => {
             const notes = [];
             if (source.provider === "tabby") notes.push("تابي");
+            if (source.basis === "order_total_with_reconciled_paid_difference" ||
+                (source.provider === "tabby" && (source.paid_excess_amount != null || source.paid_shortfall_amount != null))) {
+                const label = { salla: "سلة", emkan: "إمكان", tamara: "تمارا" }[source.provider];
+                if (label) notes.push(label);
+                notes.push(`تقدير العمولة على إجمالي الطلب ${source.current_order_amount} ر.س`,
+                    source.paid_shortfall_amount != null
+                        ? `المدفوع أقل من الإجمالي بمبلغ ${source.paid_shortfall_amount} ر.س للمطابقة مع كشف التحصيل`
+                        : `فرق دفع ${source.paid_excess_amount} ر.س للمطابقة مع كشف التحصيل`);
+            }
             if (source.basis === "salla_order_total_with_small_paid_excess") {
                 notes.push("سلة", `العمولة التقديرية على إجمالي الطلب ${source.current_order_amount} ر.س`,
                     `زيادة الدفع ${source.paid_excess_amount} ر.س للمطابقة مع كشف سلة`);
@@ -90,7 +99,9 @@ export function buildPaymentFeeRows(paymentBreakdown = [], { preserveUnknown = f
                 fixedFee: optionalNumber(child?.fixed_fee ?? group?.fixed_fee),
                 vatPercent: optionalNumber(child?.vat_percent ?? group?.vat_percent),
                 vatAmount: optionalNumber(child?.vat_amount),
-                feeAmount: optionalNumber(child?.fee_amount ?? group?.fee_amount) ?? (preserveUnknown ? null : 0),
+                knownFee: child?.fees_complete === false && child?.has_priced_orders === true
+                    && child?.currency_conversion_complete !== false ? optionalNumber(child?.known_fee_amount_sar) : null,
+                feeAmount: optionalNumber(child?.fees_complete === false ? null : child?.fee_amount ?? group?.fee_amount) ?? (preserveUnknown ? null : 0),
                 nativeCurrency: child?.native_currency || null,
                 exchangeRateToSar: optionalNumber(child?.exchange_rate_to_sar),
                 spendNative: optionalNumber(child?.spend_native),

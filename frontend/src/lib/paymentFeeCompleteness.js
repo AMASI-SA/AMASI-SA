@@ -22,6 +22,12 @@ export function paymentFeeCompleteness(totals = {}, { legacySummary = false } = 
         && totals.total_payment_fees_complete !== false
         && totals.ad_bank_commission_fees !== null
         && (totals.total_payment_fees !== null || itemizedLegacyTotal);
+    const gateway = totals.payment_fees_complete === false && totals.sales_currency_conversion_complete === true
+        ? finiteAmount(totals.known_gateway_fees_sar) : null;
+    const bank = finiteAmount(totals.ad_bank_commission_fees);
+    const knownFees = gateway === null ? null : bank === null ? gateway : Math.round((gateway + bank) * 100) / 100;
+    const provisionalProfit = gateway !== null && bank !== null && totals.product_cost_complete === true
+        && totals.ads_spend_amount_available === true ? finiteAmount(totals.profit_before_missing_fees_sar) : null;
     const reportedNetProfit = finiteAmount(totals.net_profit);
     const reportedFees = finiteAmount(totals.total_payment_fees);
     const partial = !complete && totals.payment_fees_complete === true
@@ -48,7 +54,7 @@ export function paymentFeeCompleteness(totals = {}, { legacySummary = false } = 
     const estimated = totals.payment_fees_estimated === true;
     const estimateSources = estimated && Array.isArray(totals.payment_fee_estimate_sources)
         ? totals.payment_fee_estimate_sources : [];
-    return { complete, partial, knownSubtotal: partial ? reportedFees : null,
+    return { complete, partial, knownFees, provisionalProfit, gatewayOnly: bank === null, knownSubtotal: partial ? reportedFees : null,
         reportedNetProfit, allowsReportedProfit, hint, estimated, estimateSources,
         estimateLabel: estimated ? paymentFeeEstimateLabel(estimateSources) : null };
 }
