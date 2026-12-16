@@ -117,6 +117,19 @@ def test_default_delivered_contract_still_waits_for_delivery():
     assert delivered["engine"]["obligations"]["shipping:100:base_shipping"]["confirmed"] == "11.50"
 
 
+def test_a_later_delivered_contract_does_not_inherit_an_expired_dispatch_rule():
+    state, data = scenario()
+    next_version = deepcopy(state["courier_tariffs"][0])
+    next_version.update(version_id="synthetic-delivered-v2", effective_from="2026-11-22T00:00:00+00:00")
+    next_version["terms"].pop("fee_recognition_status")
+    state["courier_tariffs"].append(next_version)
+    data["unified_orders"][0]["raw_by_source"]["salla_direct"]["created_at"] = "2026-11-23T00:00:00+00:00"
+    result, sources = calculate(state, data)
+    assert not sources["dispatch_shipping_events"]
+    assert not any(i["code"].startswith("shipping_dispatch_") for i in sources["issues"])
+    assert "dispatch_shipping:100" not in result["engine"]["facts"]
+
+
 @pytest.mark.parametrize("change", ["city", "country", "stale", "old_order", "new_tariff", "foreign_owner"])
 def test_unproven_destination_source_or_tariff_is_never_charged(change):
     state, data = scenario()
