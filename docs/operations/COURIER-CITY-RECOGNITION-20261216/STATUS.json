@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "new-green-deployment-official-verify-running",
+  "state": "deployment-verified-three-times-wateen-activation-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,13 +49,13 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Wait for existing official verify100901 to finish; inspect courier-official-verified summary with verifiedtrue/checks3/exactD/A/runtime and sequential statusfalse. Never start parallel guard or repeat publish",
-    "Only afterboth platformgreen and officialproof: fresh-read existing VAT/COD, save Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery; current-time tariff approval and persisted readback",
-    "Final remote checkpoint and verified release/settings-complete handoff to monitor owner"
+    "Fresh-read live settings, preserve all othercouriers/currentVAT/COD; set Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery, save and persisted readback",
+    "Review exact tariff terms, owner-approve current Riyadh activationminute with requested reason; review persisted same_terms/current_from",
+    "Final durable checkpoint and official verified3/statusfalse plus courier-settings-complete handoff to monitor owner"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
-  "production_changed": false,
+  "production_changed": true,
   "provider_or_financial_writes": false,
   "release_branch": "codex/courier-monitor-final-release-20261216",
   "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
@@ -82,7 +82,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Monitor observer supplied newgreen/platform511dc02 and stopped ALL CUA, leaving browser visible for stable root input. No source/Live/guard/re-publish by observer; still waits for verify3/statusfalse plus Wateen completion.",
+    "state": "Published code verified3 and statusfalse; NOT final monitor-activation handoff. Root now configures Wateen and current-time tariff, then sends settings-complete receipt. Monitor observer keeps all CUA/Live/source/guard work paused until that final handoff.",
     "live_settings": "Owner freshly checked Live via IAB: saved-scan start remains disabled and owner placeholder; no config changed. Explicitly waiting for root verify3/statusfalse plus Wateen settings completion.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -94,7 +94,7 @@
   "source_tree": "7acd9afe08302e6ea29e813a893118793ddd6e23",
   "source_merge_proof": "PR2482 normal mergeM equals frozenS6fe tree exactly; Sancestor, untouched fullJ2813..M intent history and official resolver exactJ2813 independently verified; all4required PASS.",
   "production_source_branch_changed": true,
-  "production_runtime_changed": false,
+  "production_runtime_changed": true,
   "active_lease_observation": {
     "state": "Actual /app guard status completed via IAB Terminal4 with active=false and returned shell prompt; previous fees lease is closed. Fresh status is still required before shared workspace mutation/rehearsal/prepare.",
     "deployment": "af4a717629cf58e82c074aa7c7e097a345e90721",
@@ -230,9 +230,9 @@
     "publish_action": "IAB tab5 Publish changes once immediately after successful prepublish",
     "publish_event": "64560c9c-18e6-5b3c-adae-17d5707d02b3",
     "observed_event": "Independent authorized IAB screenshot+AX: same64560c9c green Deployment finished Dec17 00:24 Riyadh; newplatform511dc02, previous43ae448",
-    "observed_state": "Explicit newer platform success confirmed; official verify process100901 actively running, heartbeat30s observed. Root own page event view remains cached; no second publish.",
-    "completion": "New explicit green success PASS, official verify3/statusfalse PENDING. Parent heartbeat wrapper invokes exact official command, then status only after successful completion. Do not start another guard/status/prepare while100901 runs.",
-    "guard_active": true,
+    "observed_state": "Official verify100901 completed and processgone; compact receipt read inTerminal4 confirms exactidentity/checks3 and guard_activefalse. Terminal5 read-only /proc observation only; no parallel guard. 778 canonical/cache-busted frontend requests perprobe,2334total.",
+    "completion": "COMPLETE platform newgreen511dc02/event64560c9c plus official verifiedtrue/checks3 on exactD6a3/A8589/rg5-1d285; sequential official statusfalse. No merchant configuration write yet.",
+    "guard_active": false,
     "browser_recovery": "Root IAB Runtime/Input/DOM commands intermittently time out; visibilitytrue and one Manage reload restored shell but page controls remain intermittent. Same deployment only, no repeat publish/guard/lease/source changes. Authorized monitor chat provides read-only independent IAB event observation while root keeps sole publisher role.",
     "platform_hash": "511dc02",
     "green_success_receipt": "outputs/MEZAN-OPERATIONAL-MONITOR-20261215-CONTINUATION/independent-code-publish-success.json",
@@ -243,6 +243,27 @@
       "/tmp/courier-city-verification-stderr.log",
       "/tmp/courier-city-verification-summary.json",
       "/tmp/courier-city-postverify-status.json"
-    ]
+    ],
+    "verified": true,
+    "checks": 3,
+    "verified_receipt_sha256": "b0f76667ef4409078b9617c3587a817003d32af2054a5aacfbf67cfff28df1be",
+    "frontend_artifact_tree_sha256": "8c52d3405ae3587c7b60293becaaca0ac7cf71bd4ad32b5783b746653651b927",
+    "frontend_requests_per_probe": 778,
+    "boot_observations": [
+      "2026-12-16T21:23:30.307004+00:00",
+      "2026-12-16T21:23:30.780112+00:00"
+    ],
+    "verified_compact_file": "/tmp/courier-city-verification-compact.json"
+  },
+  "merchant_activation": {
+    "state": "PENDING",
+    "company": "وتين الامداد",
+    "required_riyadh_base": 10,
+    "required_other_saudi_base": 14,
+    "vat_and_cod": "Preserve separate current fields",
+    "payment": "deferred",
+    "recognition": "out_for_delivery once",
+    "effective_time": "Current activation after verified publication",
+    "read_only_ui": "Reloaded live page shows new pricing/recognition controls; no settings write yet"
   }
 }
