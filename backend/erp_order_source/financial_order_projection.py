@@ -5,7 +5,7 @@ canonical total contract, with decimal checks before/after their float DTO.
 Their absent-field defaults are never promoted to source evidence.
 """
 from datetime import datetime
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 import hashlib
 
 from integrations.qoyod.legacy_adapter import adapt
@@ -94,6 +94,24 @@ def _amount(value, *, required=False, positive=False, currency=None):
 
 def _first(*values):
     return next((value for value in values if value is not None and value != ""), None)
+
+
+def _discount_amount(amounts, currency):
+    value = _first(amounts.get("discount"), amounts.get("discounts"))
+    if type(value) is not list:
+        return _amount(value, currency=currency)
+    # The complete original order is already byte-bounded. An explicit empty
+    # array proves zero; a missing entry/amount never becomes a zero discount.
+    with localcontext() as context:
+        context.prec = 50
+        total = Decimal(0)
+        for entry in value:
+            if type(entry) is not dict:
+                raise ProjectionConflict("financial_fields_missing")
+            amount = _amount({"amount": entry.get("discount"), "currency": entry.get("currency")},
+                             required=True, currency=currency)
+            total += Decimal(amount)
+    return _amount(total, required=True, currency=currency)
 
 
 def _dict(value):
@@ -195,7 +213,18 @@ def _canonical_dto(row, original, lines, total, currency, shipping, discount, ta
         for key in ("quantity", "unit_price", "discount_amount", "tax_amount", "total"):
             if expected[key] is not None and Decimal(str(getattr(normalized, key))) != Decimal(expected[key]):
                 raise ProjectionConflict("canonical_normalization_conflict")
-    for key, expected in (("shipping_amount", shipping), ("discount_amount", discount), ("tax_amount", tax)):
+    # Legacy normalization exposes an aggregate display discount when the
+    # disclosed header is zero. Verify that separate derived value under its
+    # existing cent-rounding policy; the signed header remains original zero.
+    dto_discount = discount
+    if discount is not None and Decimal(discount) == 0:
+        aggregate = 0.0
+        for line in lines:
+            if line["discount_amount"] is not None:
+                aggregate += float(line["discount_amount"])
+        if aggregate > 0:
+            dto_discount = str(round(aggregate, 2))
+    for key, expected in (("shipping_amount", shipping), ("discount_amount", dto_discount), ("tax_amount", tax)):
         if expected is not None and Decimal(str(getattr(dto, key))) != Decimal(expected):
             raise ProjectionConflict("canonical_normalization_conflict")
     return dto
@@ -249,7 +278,7 @@ def project_financial_order(row, observation, request):
             return conflict("item_identity_conflict")
         _check_products(row.get("products"), lines, currency)
         shipping = _amount(_first(amounts.get("shipping"), amounts.get("shipping_cost")), currency=currency)
-        discount = _amount(_first(amounts.get("discount"), amounts.get("discounts")), currency=currency)
+        discount = _discount_amount(amounts, currency)
         tax_node = amounts.get("tax")
         tax = _amount(tax_node, currency=currency)
         percent = _amount(_first(_dict(tax_node).get("percent"), amounts.get("tax_percent"), original.get("tax_percent")))

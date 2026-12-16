@@ -4,6 +4,7 @@ from copy import deepcopy
 import pytest
 
 from erp_order_source.financial_order_projection import financial_revision, project_financial_order
+from erp_order_source import financial_order_projection as projection_module
 from test_erp_financial_order_wire import ready, request
 from test_erp_financial_wire import CONFIG, NOW
 
@@ -33,6 +34,32 @@ def facts():
         "products": [deepcopy(item) for item in order["items"]]}
     observation = {"original_order": original, "order_sha256": "b" * 64,
                    "source_revision": "original-revision-2457", "observed_at": NOW.isoformat()}
+    return row, observation
+
+
+def line_discount_facts(header):
+    row, observation = facts()
+    original = observation["original_order"]
+    item = original["items"][0]
+    item["quantity"] = "2"
+    item["amounts"]["price_without_tax"]["amount"] = "100.00"
+    item["amounts"]["total_discount"]["amount"] = "10.00"
+    item["amounts"]["tax"]["amount"]["amount"] = "28.50"
+    item["amounts"]["total"]["amount"] = "218.50"
+    original["items"] = [item]
+    amounts = original["amounts"]
+    amounts["total"]["amount"] = "218.50"
+    amounts["shipping"]["amount"] = "0.00"
+    amounts["tax"]["amount"]["amount"] = "28.50"
+    amounts.pop("discount")
+    if header == "array":
+        amounts["discounts"] = []
+    elif header == "zero":
+        amounts["discount"] = {"amount": "0.00", "currency": "SAR"}
+    original["payment_actions"]["remaining_action"]["paid_amount"]["amount"] = "218.50"
+    row["total_amount"] = "218.50"
+    row["products"] = [{"id": item["id"], "sku": item["sku"], "quantity": "2", "unit_price": "100.00",
+                        "discount_amount": "10.00", "tax_amount": "28.50", "total": "218.50"}]
     return row, observation
 
 
@@ -99,6 +126,49 @@ def test_salla_discount_array_never_skips_unknown_or_foreign_money(entry, code):
     result = project(row, observation)
     assert result["status"] == "conflict" and result["code"] == code
     assert "canonical" not in result
+
+
+@pytest.mark.parametrize("header,expected", [("array", "0"), ("zero", "0.00"), ("missing", None)])
+def test_line_discounts_remain_separate_from_original_header_discount(header, expected):
+    row, observation = line_discount_facts(header)
+    result = project(row, observation)
+    assert result["status"] == "ready", result
+    canonical = result["canonical"]
+    assert canonical["discount_amount"] == expected
+    assert canonical["items"][0]["discount_amount"] == "10.00"
+    assert canonical["items"][0]["quantity"] == "2"
+    assert canonical["total_amount"] == "218.50"
+
+
+@pytest.mark.parametrize("incorrect", [0.0, 11.0])
+def test_line_discount_dto_aggregate_is_still_verified(monkeypatch, incorrect):
+    actual_normalize = projection_module.normalize
+    def altered(raw):
+        return actual_normalize(raw).model_copy(update={"discount_amount": incorrect})
+    monkeypatch.setattr(projection_module, "normalize", altered)
+    row, observation = line_discount_facts("array")
+    result = project(row, observation)
+    assert result["status"] == "conflict" and result["code"] == "canonical_normalization_conflict"
+    assert "canonical" not in result
+
+
+def test_line_discount_dto_retains_existing_cent_rounding_without_rounding_source_evidence():
+    row, observation = line_discount_facts("array")
+    original = observation["original_order"]
+    item = original["items"][0]
+    item["amounts"]["total_discount"]["amount"] = "1.005"
+    item["amounts"]["tax"]["amount"]["amount"] = "29.84925"
+    item["amounts"]["total"]["amount"] = "228.84425"
+    original["amounts"]["total"]["amount"] = "228.84425"
+    original["amounts"]["tax"]["amount"]["amount"] = "29.84925"
+    original["payment_actions"]["remaining_action"]["paid_amount"]["amount"] = "228.84425"
+    row["total_amount"] = "228.84425"
+    row["products"][0].update(discount_amount="1.005", tax_amount="29.84925", total="228.84425")
+    result = project(row, observation)
+    assert result["status"] == "ready", result
+    assert result["canonical"]["discount_amount"] == "0"
+    assert result["canonical"]["items"][0]["discount_amount"] == "1.005"
+    assert result["canonical"]["total_amount"] == "228.84425"
 
 
 @pytest.mark.parametrize("change,code", [

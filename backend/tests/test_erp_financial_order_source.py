@@ -112,6 +112,36 @@ def test_canonical_is_compared_before_and_after_complete_original_observation(ch
         asyncio.run(scenario(provider, factory))
 
 
+@pytest.mark.parametrize("discounts,expected", [
+    ([], "0"),
+    ([{"discount": "0.75", "currency": "SAR", "title": PRIVATE, "code": PRIVATE}], "0.75"),
+])
+def test_complete_original_discount_array_is_signed_without_exporting_promotion_metadata(discounts, expected):
+    async def scenario(provider, factory):
+        db, fernet, rows = scenario_setup(provider)
+        amounts = provider.header["amounts"]
+        amounts.pop("discount")
+        amounts["discounts"] = deepcopy(discounts)
+        before = deepcopy((db.users.rows, db.salla_integrations.rows, rows.row))
+        response = await send(app_for(db, factory, fernet, rows))
+        assert response.status_code == 200, response.text
+        value = wire.verify_response(response.content, expected_request=request(),
+                                     key_id=CONFIG.key_id, secret=CONFIG.secret, now=NOW)
+        result = value["result"]
+        assert result["status"] == "ready", result
+        assert result["canonical"]["discount_amount"] == expected
+        assert result["canonical"]["total_amount"] == "326.24"
+        assert result["source_proof"]["complete_items"] is True
+        assert rows.calls == [(CONFIG.owner_id, "60002")] * 2
+        assert len(provider.requests) == 6 and all(method == "GET" for method, _ in provider.requests)
+        assert before == (db.users.rows, db.salla_integrations.rows, rows.row)
+        assert set(db.writes) == {NONCES, RATES}
+        for private in (PRIVATE, TOKEN, CONFIG.secret.hex()):
+            assert private not in response.text
+    with loopback_provider() as (provider, factory):
+        asyncio.run(scenario(provider, factory))
+
+
 def test_one_unresolved_total_conflict_does_not_block_a_different_valid_request():
     async def scenario(provider, factory):
         db, fernet, rows = scenario_setup(provider)

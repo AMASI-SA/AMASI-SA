@@ -3,7 +3,7 @@
   "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2457",
   "branch": "codex/erp-financial-salla-discounts-2457-20261216",
   "base_sha": "9e50a9e93cfa71ed982efc26b49945837bd9ba53",
-  "state": "WIP RED: verified original discount-array shape reproduces financial_fields_missing",
+  "state": "Local GREEN: disclosed discount arrays and independent header/line evidence preserved; exact-head CI and fresh A/B release pending",
   "observed_contract": {
     "real_financial_order_http": 200,
     "real_financial_order_signed_conflict": "financial_fields_missing",
@@ -16,9 +16,35 @@
     "command": "python -B -m pytest -q backend/tests/test_erp_financial_order_projection.py -k salla_discount_array",
     "exit_status": 1,
     "result": "Expected RED:5 failures,7 passes,23 deselected; three valid array forms reject as financial_fields_missing and two foreign-money cases lack their specific conflict"
+  }, {
+    "command": "python -B -m pytest -q backend/tests/test_erp_financial_order_projection.py -k line_discount",
+    "exit_status": 1,
+    "result": "Expected second RED before DTO correction:3 failures/2 passes; valid zero-header line-discount orders were rejected, while an incorrectly zeroed DTO aggregate was accepted"
+  }, {
+    "command": "python -B -m pytest -q backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_order_source.py",
+    "exit_status": 0,
+    "result": "50 passed:41 projection and9 complete signed-source composition cases, including unchanged header0/null, exact per-line discounts, quantity2, original1.005 precision and rejection of altered DTO aggregates0/11"
+  }, {
+    "command": "python -B -m pytest -q backend/tests/test_erp_financial_projection.py backend/tests/test_erp_financial_wire.py backend/tests/test_erp_financial_order_wire.py backend/tests/test_erp_financial_order_projection.py backend/tests/test_erp_financial_source.py backend/tests/test_erp_financial_order_source.py backend/tests/test_erp_financial_mount.py backend/tests/test_erp_financial_canonical_index.py",
+    "exit_status": 0,
+    "result": "153 affected contracts passed in11.80s;50-case subset above is included, not additional. AST parsing3 files and git diff --check passed. Actual Mongo not executed locally."
   }],
+  "wire_git_bytes_unchanged": {
+    "financial_wire_sha256": "11d6ad7ba8e7321a41845dc69b46383f429435f6fadafde946d70f39ee849012",
+    "financial_order_wire_sha256": "c0db9fd71295bbd0e20b4229cd6e1e2cb44863888e93cf098d820ae5c3e4c7d1"
+  },
+  "changed_behavior": [
+    "Disclosed Salla discounts[] becomes known zero; nonempty entries are summed exactly with individual currency and numeric validation; absent evidence remains null",
+    "discounted_shipping/promotion titles/codes are not exported or added to the official order total",
+    "Normalized DTO aggregate follows its existing header-positive or line-fallback/cent-rounding policy; this derived display value is checked separately from signed original header/line evidence",
+    "No wire, canonical total, posting authority, original-source connection, index, native VAT or posting-flag change"
+  ],
+  "independent_review": {
+    "result": "Accepted final source diff before A freeze; independent41 projection plus9 signed-source cases all passed, file hashes stable during review and diff check passed",
+    "scope": "Original zero/null header and per-line evidence, exact sums/currencies, unchanged official total, existing DTO display-aggregate policy and rejection of altered aggregate values"
+  },
   "production_changed_by_this_task": false,
   "production_index_grant_or_financial_writes": false,
   "live_reader_accepted": false,
-  "next_safe_action": "Implement exact disclosed discount-array projection, preserve missing as null and existing total/currency/wire behavior, then run affected contracts and fresh exact-head CI before any new A/B release"
+  "next_safe_action": "Preserve reviewed GREEN source remotely in Draft PR2462, observe exact-head financial CI with all5 real Mongo cases/zero skips and governed source-A readiness, then freeze intent-only B and require actual Host20/24 rehearsal before a fully ordered single-owner publication and signed live read acceptance"
 }

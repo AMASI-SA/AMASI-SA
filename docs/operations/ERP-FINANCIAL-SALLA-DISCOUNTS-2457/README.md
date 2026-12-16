@@ -13,10 +13,23 @@ again, altering the official order total, or promoting missing/malformed money
 to zero. Missing optional discount evidence must remain null. Existing scalar
 money forms, currency checks, wire, scope and native VAT policy are preserved.
 
-The initial focused regression has five expected failures and seven passes;
-the live reader has not yet accepted a complete financial order. No index,
-credential, source grant or business data is changed by this task. Any source
-correction requires a fresh governed A/B release and live signed read proof.
+The initial focused regression had five expected failures and seven passes.
+The correction uses exact Decimal addition for disclosed array entries. The
+legacy normalizer's separate display aggregate may include line discounts when
+the header is zero: its existing cent-rounding behavior is still verified,
+while the signed original header and individual line amounts remain unchanged.
+The quantity-two example retains one line discount of10, original header0 and
+official total218.50. Altering the normalized aggregate to0 or11 is rejected.
+
+Local affected contracts pass153 cases, including41 projection and9 complete
+signed loopback-source cases. The latter fetch all original items, reconcile
+before/after, verify signatures and exclude private promotion metadata. Initial
+line-discount controls produced three expected failures/two passes before the
+DTO-boundary correction. Wire Git bytes, canonical total, VAT policy, grants
+and native mapping are unchanged. Exact-head real Mongo/CI and a fresh governed
+A/B release remain required; the live reader has not yet accepted a complete
+financial order. No index, credential, source grant or business data is changed
+by this task.
 
 Focused command (with the repository Backend/test paths and an available IANA
 timezone database in the environment):
