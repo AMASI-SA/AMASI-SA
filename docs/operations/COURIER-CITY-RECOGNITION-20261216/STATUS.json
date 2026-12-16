@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "final-source-frozen-candidate-build-and-original-data-acceptance-running",
+  "state": "final-intent-frozen-required-ci-and-data-acceptance-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,10 +49,10 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Complete official exactM candidate49902262707 and independently validate authenticated artifact/manifests; freeze final intent-onlyB and required CI/clean-clone host proofs",
-    "Receive monitor owner genuine execution/after PASS on actualM, with current original-data fingerprints and explicit partial/unavailable coverage",
-    "Only after both: freshactual active=false, /app FF/local adapter/prepare/prepublish, authorized IAB publication, newer green success, official verify3 and inactive lease",
-    "Activate Wateen current-time Riyadh10/restSaudi14 before separate VAT/COD, deferred out_for_delivery once; monitor owner handles its own activation after final handoff"
+    "Pass exactB PR2483 four required checks and BOTH clean-clone host adapter/package/runtime rehearsals, then normal merge preserving sourceA and intent-only transition",
+    "Receive monitor owner current original-data after-fingerprint acceptancePASS on actualM and preserve report references",
+    "After both: freshactual active=false, /app FF/local adapter/prepare/prepublish, authorized IAB publication, newer green success, official verify3 and inactive lease",
+    "Activate Wateen current-time Riyadh10/restSaudi14 before separate VAT/COD, deferred out_for_delivery once; monitor owner handles own activation after final handoff"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -60,10 +60,10 @@
   "provider_or_financial_writes": false,
   "release_branch": "codex/courier-monitor-final-release-20261216",
   "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
-  "intent_b": null,
+  "intent_b": "434fa0606411947519607e4d5edccba033bba2c3",
   "reviewed_base_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
-  "runtime_identity": null,
-  "release_pr": null,
+  "runtime_identity": "rg5-1d2852083150c3875ac2b69709dfc179c427f51955ba214e0f1d577db2adf41f",
+  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2483",
   "ci_receipts": [
     {
       "result": "exact ef2 source preflight, governed candidate build and host Node20/24 contracts SUCCESS",
@@ -160,6 +160,13 @@
     "source_a": "8589f3ff5ea18245c38e58411e4a53025d1cbf2a",
     "reviewed_j": "2813b1316368b3a435314e3ac56d1af9f05c7b9b",
     "branch": "codex/courier-monitor-final-release-20261216",
-    "state": "Official workflow_dispatch running; push source candidate49901947884 correctly rejects Production push without reviewedB, no resolver/workflow change"
+    "state": "Official exactM workflow_dispatch49902262707 SUCCESS; authenticated raw ZIP and complete Git manifest/identity verification PASS; finalB434 intent-only frozen and pushed, Draft2483 CI running",
+    "artifact_id": 17045948983,
+    "artifact_sha256": "ad3070008907f4b2e8932699e85a024ca4dbcd8aa3bef619e697a326f45fce38",
+    "intent_sha256": "4c41cd8abe64f4056123f7f3af227c82305df277249089715d8ee0763b524209",
+    "bytes": 495364,
+    "readiness_run": 49903057327,
+    "security_run": 49903057343,
+    "independent_validation": "1483 frontend Git blobs/modes/tree and complete backend/control manifests, critical hashes, frontend/proof/core bindings and deterministic identity all matched; M..B only release intent"
   }
 }
