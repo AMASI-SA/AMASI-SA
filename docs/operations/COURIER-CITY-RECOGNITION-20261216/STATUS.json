@@ -1,11 +1,11 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "source-ready-for-ci",
-  "branch": "codex/courier-city-recognition-release-v3-20261216",
+  "state": "source-only-review-before-monitor-service",
+  "branch": "codex/courier-city-source-for-monitor-20261216",
   "implementation_branch": "codex/courier-city-recognition-20261216",
   "implementation_checkpoint": "97c54484a1cf8c8910ad56dc8fd3aba647e52b43",
-  "baseline": "5228c1fc103d2460b87cb0549cebf8627e87b945",
-  "source_equivalence": "Normal merge of staged Production source5228 (three owner-monitor UI files) into prior source A e1eb, without taking its intent B. Shipping code is unchanged. J39aa..A history and content do not modify the inherited release intent. Production base5228 is between reviewed J and this source.",
+  "baseline": "af4a717629cf58e82c074aa7c7e097a345e90721",
+  "source_equivalence": "Normal merge of reviewed Production Jaf4 into verified sourcea8 plus exact cherry-pick of5c test-only request-deadline isolation. Shipping runtime/UI source remains unchanged. Source interval after J does not change intent. This source-only PR precedes the separately bounded 8-path monitor service; no deployment or final identity is claimed.",
   "requirements": [
     "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
     "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
@@ -57,10 +57,10 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Fresh candidate build with reviewed J39aa and staged Production base5228",
-    "Freeze intent-only B and fresh required checks; preserve immutable previous pair",
-    "Actual shared lease check, /app adapter, prepare/prepublish, browser publish and official verify3/statusfalse",
-    "Current-time requested merchant tariff activation after publication proof"
+    "All required checks and normal source-only merge; no B, /app, lease or publication",
+    "Monitor owner adds reviewed099 service with 8-path boundary and reports final exact source A/artifact",
+    "Final intent-only B, required checks and clean-clone adapter proofs, actual shared lease gate, local adapter and browser publish",
+    "Official verify3/statusfalse then current-time courier tariff activation; monitor activation belongs to its owner chat"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -73,5 +73,7 @@
     "pr": 2476
   },
   "activation_instruction": "Owner requested starting when the setting is activated after verified publication; VAT, COD percentage and fixed COD remain independent.",
-  "reviewed_release_base_j": "39aa921d42850937771563750c314d5f64b9e40b"
+  "reviewed_release_base_j": "af4a717629cf58e82c074aa7c7e097a345e90721",
+  "coordinated_test_checkpoint": "5c3a246f9a2ff1ea19eb7512eeb3941788cd3ca3",
+  "coordinated_monitor_source": "099c1f7764f11ca5400f20a6fb8133c220e40da9, not yet included; monitor owner prepares its reviewed 8-path PR after this source merges"
 }
