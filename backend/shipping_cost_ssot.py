@@ -26,6 +26,7 @@ Every report module that reads shipping cost MUST go through:
     from shipping_cost_ssot import shipping_breakdown, get_company_configs
 """
 from __future__ import annotations
+from courier_shipping_policy import base_price, destination
 
 
 def shipping_breakdown(order: dict, company_cfgs: dict) -> dict:
@@ -51,6 +52,14 @@ def shipping_breakdown(order: dict, company_cfgs: dict) -> dict:
         or {}
     )
 
+    if cfg.get("pricing_mode") == "city":
+        try:
+            cfg = {**cfg, "cost_per_order": base_price(cfg, destination(order))}
+        except ValueError as error:
+            # A missing destination cannot become a guessed default or Salla's
+            # customer-facing shipping charge.
+            return {"base": 0.0, "tax": 0.0, "total": 0.0, "vat_rate": 0.0,
+                    "source": "none", "needs_review": True, "issue": str(error)}
     # Try company-config first
     cfg_cost = cfg.get("cost_per_order")
     if cfg_cost is None:
