@@ -1,11 +1,11 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
   "state": "source-ready-for-ci",
-  "branch": "codex/courier-city-recognition-release-20261216",
+  "branch": "codex/courier-city-recognition-release-v2-20261216",
   "implementation_branch": "codex/courier-city-recognition-20261216",
   "implementation_checkpoint": "97c54484a1cf8c8910ad56dc8fd3aba647e52b43",
-  "baseline": "70cde64a9dec481dea3e128376b71c82f458596a",
-  "source_equivalence": "Before this status-only update, the full tree excluding release/release-intent-v5.json exactly matched the verified implementation checkpoint. The fresh base includes the reviewed PR2467 intent for the Production dashboard update.",
+  "baseline": "39aa921d42850937771563750c314d5f64b9e40b",
+  "source_equivalence": "Feature source is identical to the verified prior candidate f555. Only the latest reviewed production base (Vite8.2.6 and lockfile) and this task-status snapshot differ; previous frozen A/B pair remains recoverable and must not publish.",
   "requirements": [
     "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
     "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
@@ -21,20 +21,56 @@
     "Concurrent refresh, contract approval versioning and native courier ledger regressions"
   ],
   "verification": [
-    {"command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q", "result": "51 passed", "exit_code": 0},
-    {"command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites", "result": "317 passed, 3 real-Mongo-only skips on the integrated implementation checkpoint", "exit_code": 0},
-    {"command": "dashboard dated and split fee compatibility suites after Production merge", "result": "223 passed", "exit_code": 0},
-    {"command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch", "result": "9 passed", "exit_code": 0},
-    {"command": "python -m compileall -q backend and git diff --check", "result": "passed", "exit_code": 0},
-    {"command": "in-app browser local component harness", "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes", "exit_code": 0}
+    {
+      "command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q",
+      "result": "51 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites",
+      "result": "317 passed, 3 real-Mongo-only skips on the integrated implementation checkpoint",
+      "exit_code": 0
+    },
+    {
+      "command": "dashboard dated and split fee compatibility suites after Production merge",
+      "result": "223 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch",
+      "result": "9 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m compileall -q backend and git diff --check",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "in-app browser local component harness",
+      "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes",
+      "exit_code": 0
+    }
   ],
   "limitations": [
     "Local real-Mongo direct-shipping suite could not run because loopback test Mongo is absent; CI isolated Replica Set verification is required",
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
-  "pending": ["Broader frozen-lock and isolated-Mongo CI", "Governed source A/intent B preparation and release gates"],
+  "pending": [
+    "Fresh governed build against reviewed39aa base and intent-only B",
+    "Required checks, clean-clone rehearsals and normal merge without squash/rebase",
+    "Actual shared lease recheck, /app adapter, prepare/prepublish and authorized browser publication",
+    "Official production verify3 and inactive lease before activating current-time merchant tariff"
+  ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
-  "provider_or_financial_writes": false
+  "provider_or_financial_writes": false,
+  "previous_release": {
+    "intent_b": "a844f495c0088c77cb1c1188946fd8b8d6419311",
+    "state": "superseded before publication by reviewed production Vite security patch PR2470",
+    "source_a": "f555d532a2f77bec1617f94481b30ab7c92590dc",
+    "pr": 2471
+  },
+  "activation_instruction": "Owner requested starting when the setting is activated after verified publication; VAT, COD percentage and fixed COD remain independent."
 }
