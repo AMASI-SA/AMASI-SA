@@ -80,9 +80,8 @@ def destination(order, source=None):
         return None
     source = source if isinstance(source, dict) else {}
     shipping = order.get("shipping") if isinstance(order.get("shipping"), dict) else {}
-    candidates = [order.get("_mezan_current_shipping_address"), order.get("shipping_address_raw"),
-                  order.get("shipping_address"), shipping.get("address"),
-                  shipping.get("ship_to")]
+    candidates = [order.get("shipping_address_raw"), order.get("shipping_address"),
+                  shipping.get("address"), shipping.get("ship_to")]
     current = source.get("salla_shipping_current") or order.get("salla_shipping_current") or {}
     shipments = order.get("shipments") or []
     if isinstance(shipments, list) and isinstance(current, dict):
@@ -90,11 +89,19 @@ def destination(order, source=None):
                    (str(s.get("id")) == str(current.get("shipment_id")) if current.get("shipment_id") else len(shipments) == 1)]
         if len(matched) == 1:
             candidates.extend([matched[0].get("ship_to"), matched[0].get("shipping_address")])
-    for address in candidates:
-        if isinstance(address, dict) and address:
-            return {"city": _label(address.get("city") or address.get("city_name")),
-                    "country": _country(address.get("country_code") or address.get("country")
-                                        or address.get("country_name"))}
+    def parsed(address):
+        return {"city": _label(address.get("city") or address.get("city_name")),
+                "country": _country(address.get("country_code") or address.get("country")
+                                    or address.get("country_name"))}
+    verified = order.get("_mezan_current_shipping_address")
+    if isinstance(verified, dict) and verified:
+        return parsed(verified)
+    addresses = [parsed(a) for a in candidates if isinstance(a, dict) and a]
+    if addresses:
+        if (len({city_key(a["city"]) for a in addresses if a["city"]}) > 1
+                or len({a["country"] for a in addresses if a["country"]}) > 1):
+            return {"ambiguous": True}
+        return next((a for a in addresses if a["city"] and a["country"]), addresses[0])
     if order.get("shipping_city"):
         return {"city": _label(order["shipping_city"]), "country": _country(order.get("shipping_country"))}
     return None
@@ -106,6 +113,8 @@ def base_price(terms, destination=None):
     normalized = policy_terms(terms)
     if not destination:
         raise ValueError("shipping_destination_missing")
+    if destination.get("ambiguous"):
+        raise ValueError("shipping_destination_ambiguous")
     city = city_key(destination.get("city"))
     if not city:
         raise ValueError("shipping_destination_city_missing")
