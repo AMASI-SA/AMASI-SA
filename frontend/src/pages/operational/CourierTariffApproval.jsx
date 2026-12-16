@@ -69,9 +69,13 @@ export default function CourierTariffApproval() {
         {item.salla_carrier_key && item.current_from && <p>هوية الشركة المعتمدة ثابتة؛ تعديل التعرفة أو الصندوق للفترة التالية يحفظ الأجور المثبتة سابقًا.</p>}
         <p>{prepaid
             ? 'دفع مقدم: تُسجّل أجرة الشحن مصروفًا مدفوعًا وتُخصم مرة واحدة من الصندوق عند «تم التنفيذ». انتقال الطلب لاحقًا إلى «تم التوصيل» لا يكرر الخصم.'
-            : 'دفع آجل: تُحتسب أجرة الشحن عند انتقال حالة الطلب إلى «تم التوصيل» خلال فترة التشغيل.'}</p>
+            : item.terms?.fee_recognition_status === 'out_for_delivery'
+                ? 'دفع آجل: تُحتسب الأجرة الأساسية مرة واحدة عند أول إثبات «جاري التوصيل». لا تتكرر عند «تم التوصيل»، وتبقى عمولة التحصيل مستقلة.'
+                : 'دفع آجل: تُحتسب أجرة الشحن عند انتقال حالة الطلب إلى «تم التوصيل» خلال فترة التشغيل.'}</p>
         {item.terms && <>
-            <p>أجرة الشحنة {item.terms.cost_per_order} ر.س. وضريبتها {item.terms.vat_percent}٪.</p>
+            <p>{item.terms.pricing_mode === 'city' ? 'أجرة باقي مدن السعودية' : 'أجرة الشحنة'} {item.terms.cost_per_order} ر.س. وضريبتها {item.terms.vat_percent}٪.</p>
+            {item.terms.pricing_mode === 'city' && <ul>{item.terms.city_rates.map((rate, index) =>
+                <li key={index}>{rate.cities.join('، ')}: {rate.cost_per_order} ر.س. قبل ضريبة الشحن وعمولة التحصيل.</li>)}</ul>}
             {item.terms.cod_fee_tiers?.length ? <ul>{item.terms.cod_fee_tiers.map((tier, i) =>
                 <li key={i}>من {tier.min_amount} {tier.min_inclusive ? '(شامل)' : '(غير شامل)'} إلى {tier.max_amount ?? 'بلا حد'} {tier.max_amount != null && (tier.max_inclusive ? '(شامل)' : '(غير شامل)')} ر.س. — {Number((tier.commission_percent * 100).toFixed(6))}٪ + {tier.fixed_fee} ر.س.، الضريبة {tier.vat_percent}٪ {tier.vat_included ? 'مشمولة' : 'إضافية'}.</li>)}</ul> :
                 <p>{item.terms.cod_fee_percent != null ? `عمولة التحصيل ${Number((item.terms.cod_fee_percent * 100).toFixed(6))}٪ + ${item.terms.cod_fee_fixed_per_order} ر.س.، الضريبة ${item.terms.cod_fee_vat_percent}٪ ${item.terms.cod_fee_vat_included ? 'مشمولة' : 'إضافية'}.` : 'رسوم التحصيل غير مكتملة.'}</p>}

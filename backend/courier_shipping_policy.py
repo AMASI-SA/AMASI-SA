@@ -37,6 +37,7 @@ def policy_terms(row):
         result["fee_recognition_status"] = recognition
     if mode == "flat":
         return result
+    _amount(row.get("cost_per_order", row.get("cost")))
     rates = row.get("city_rates")
     if not isinstance(rates, list) or not rates or len(rates) > 100:
         raise ValueError("shipping_city_rates_required")
@@ -54,7 +55,7 @@ def policy_terms(row):
             raise ValueError("shipping_city_rate_ambiguous")
         seen.update(keys)
         normalized.append({"cities": [city.strip() for city in cities],
-                           "cost_per_order": str(_amount(rate["cost_per_order"]))})
+                           "cost_per_order": format(_amount(rate["cost_per_order"]), ".2f")})
     result.update(pricing_mode="city", city_rates=normalized)
     return result
 
@@ -79,8 +80,8 @@ def destination(order, source=None):
         return None
     source = source if isinstance(source, dict) else {}
     shipping = order.get("shipping") if isinstance(order.get("shipping"), dict) else {}
-    candidates = [order.get("_mezan_current_shipping_address"), source.get("shipping_address_raw"),
-                  order.get("shipping_address_raw"), order.get("shipping_address"), shipping.get("address"),
+    candidates = [order.get("_mezan_current_shipping_address"), order.get("shipping_address_raw"),
+                  order.get("shipping_address"), shipping.get("address"),
                   shipping.get("ship_to")]
     current = source.get("salla_shipping_current") or order.get("salla_shipping_current") or {}
     shipments = order.get("shipments") or []

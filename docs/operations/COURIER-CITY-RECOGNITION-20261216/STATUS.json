@@ -10,9 +10,20 @@
     "No duplicate base fee at later delivery and no manufactured delivery, COD, cash or bank evidence",
     "Preserve prior immutable fees and existing courier defaults"
   ],
-  "completed": ["Pure pricing/validation, saved settings model, approved tariff terms and shared report calculator"],
-  "verification": [{"command": "pytest --noconftest backend/tests/test_courier_city_policy.py backend/tests/test_shipping_cost_ssot.py -q", "result": "38 passed", "exit_code": 0}],
-  "pending": ["Recognition source/reducer and consumers", "Configuration UI and regression tests", "Integrated verification and review"],
+  "completed": [
+    "Pure pricing/validation, settings model, approved immutable tariff terms and shared calculator",
+    "Fee-only dispatch source/reducer, preserved delivery/COD semantics and no duplicate base",
+    "Destination-aware operational, prepaid and legacy report quote adapters",
+    "Independent pricing/recognition UI and approved tariff preview",
+    "Concurrent refresh, contract approval versioning and native courier ledger regressions"
+  ],
+  "verification": [
+    {"command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q", "result": "48 passed", "exit_code": 0},
+    {"command": "focused city/dispatch/SSOT/courier/prepaid/currency/open-exposure regression suites", "result": "282 passed, 3 skipped before final expanded scenarios", "exit_code": 0},
+    {"command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch", "result": "9 passed", "exit_code": 0}
+  ],
+  "limitations": ["Real Mongo direct-shipping suite could not run locally because loopback test Mongo was not available; CI isolated Replica Set verification remains required"],
+  "pending": ["Rendered UI review", "Broader compatibility and isolated-Mongo CI", "Final source review and release preparation"],
   "production_changed": false,
   "provider_or_financial_writes": false
 }

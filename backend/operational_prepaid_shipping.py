@@ -185,14 +185,17 @@ def priced_event(data, setup, raw, owner, start, at, party, carrier_key, shipmen
             or accounts[0].get('status') != 'active' or not usable(accounts[0]) or accounts[0].get('currency') != 'SAR'
             or accounts[0].get('ready') is False or not (accounts[0].get('display_name') or accounts[0].get('name'))):
         raise ValueError('operational_prepaid_shipping_cash_account_unavailable')
-    base = split_tax_amount(rate['terms']['cost_per_order'], rate['terms']['vat_percent'], inclusive=False)
+    from courier_shipping_policy import base_price, destination
+    delivery_address = destination(raw)
+    base = split_tax_amount(base_price(rate['terms'], delivery_address), rate['terms']['vat_percent'], inclusive=False)
     event = {'schema': SCHEMA, 'owner_id': owner, 'order_id': str(raw['id']),
         'order_number': str(raw.get('reference_id') or raw.get('order_number')), 'party_type': 'courier', 'party_id': party,
         'party_name': rate['name'], 'currency': 'SAR', 'amount': str(base['gross']),
         'net_amount': str(base['net']), 'tax_amount': str(base['vat']),
         'completed_at': None if recognition else at.isoformat(), 'tariff_version_id': rate['version_id'],
         'cash_account': deepcopy(account), 'shipment_id': shipment, 'waybill': waybill,
-        'source_carrier_key': carrier_key, **recognition}
+        'source_carrier_key': carrier_key, **recognition,
+        **({'destination': delivery_address} if rate['terms'].get('pricing_mode') == 'city' else {})}
     if not recognition and (not shipment or not waybill):
         event['completion_admission_required'] = True
     return event
@@ -251,7 +254,8 @@ def apply_events(state, events, start, now, issue):
             account = event['cash_account']
             if account.get('kind') != 'cash' or account.get('currency') != 'SAR' or not account.get('id'):
                 raise ValueError('operational_prepaid_shipping_cash_binding_required')
-            price = split_tax_amount(rate['terms']['cost_per_order'], rate['terms']['vat_percent'], inclusive=False)
+            from courier_shipping_policy import base_price
+            price = split_tax_amount(base_price(rate['terms'], event.get('destination')), rate['terms']['vat_percent'], inclusive=False)
             if (Decimal(event['amount']) != price['gross'] or Decimal(event['net_amount']) != price['net']
                     or Decimal(event['tax_amount']) != price['vat'] or price['gross'] <= 0):
                 raise ValueError('operational_prepaid_shipping_amount_conflict')
