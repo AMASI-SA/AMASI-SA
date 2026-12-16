@@ -49,37 +49,39 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Finish PR2471 required checks and clean-clone adapter rehearsals",
-    "Merge normally, recheck actual shared lease, update /app and run local adapter",
-    "Authorized browser publish with prepare/prepublish, visible deployment success and official verify3",
-    "Actual merchant contract activation requires its effective date; tax and COD fields remain independent"
+    "PR2476 required checks and Node20/24 clean-clone rehearsals",
+    "Normal merge exact frozen tree, actual shared lease check, /app rehearsal and prepare/prepublish",
+    "Authorized browser publication, visible success, official verify3 and inactive lease",
+    "Activate requested courier city pricing and dispatch rule from activation time; retain separate tax and COD fields"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
   "provider_or_financial_writes": false,
-  "release_branch": "codex/courier-city-recognition-release-20261216",
-  "source_a": "f555d532a2f77bec1617f94481b30ab7c92590dc",
-  "intent_b": "a844f495c0088c77cb1c1188946fd8b8d6419311",
-  "reviewed_base_j": "70cde64a9dec481dea3e128376b71c82f458596a",
-  "runtime_identity": "rg5-145f50e0adc83aff213d4319e9bee5d933faa1d73835787d106976f54fbe4207",
-  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2471",
+  "release_branch": "codex/courier-city-recognition-release-v2-20261216",
+  "source_a": "e1eb27850a4924dc440cbd0d834a5d7cab5713a7",
+  "intent_b": "4f10e157eee2793d06bd49bde90d6d97a730a139",
+  "reviewed_base_j": "39aa921d42850937771563750c314d5f64b9e40b",
+  "runtime_identity": "rg5-338aab4057421632276f21ec56e4217a33f65f19960464c6a223c3233bb1b7f0",
+  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2476",
   "ci_receipts": [
     {
-      "result": "source operational frontend, isolated Mongo backend, worker and browser/mobile acceptance success",
-      "run": 49876475753
+      "run": 49876475753,
+      "result": "equivalent feature source isolated Mongo, frontend, worker and mobile acceptance success"
     },
     {
-      "result": "source candidate governed build and Node20/24 contracts success",
-      "run": 49879737825
+      "run": 49883600177,
+      "result": "fresh e1eb/J39aa candidate, reproducible build and Node20/24 contracts success"
     },
     {
-      "result": "reviewed-intent final build and clean-clone adapter rehearsals pending",
-      "run": 49882138690
+      "run": 49884987099,
+      "result": "fresh reviewed-intent build and clean-clone adapter rehearsals pending"
     },
     {
-      "result": "reviewed-intent operational regression CI pending",
-      "run": 49882138401
+      "run": 49884986913,
+      "result": "required security checks on inherited patched Vite8.2.6 pending"
     }
-  ]
+  ],
+  "activation_instruction": "Owner chose effective time at activation after publication; no historical rewrite. VAT, COD percentage and fixed COD independent.",
+  "known_unrelated_ci": "Prior nonrequired old frozen dashboard reference failed 39 cases. Artifact diff of43 responses found inherited payment/traffic fields only; no shipping differences. Relevant Production readers and oracle unchanged; no test weakened."
 }
