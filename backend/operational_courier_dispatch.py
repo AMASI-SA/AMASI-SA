@@ -45,7 +45,8 @@ def source_event(data, setup, source, raw, state, owner, start, end, shipment_co
         raise ValueError("shipping_dispatch_future_status")
     current, shipment, waybill = _current_shipping(raw, source, require_delivered=False, require_label=False)
     party, carrier_key = _courier(setup, owner, current)
-    if not any(r.get("party_id") == party for r in policies):
+    if not any(r.get("party_id") == party and _instant(r["effective_from"]) <= end
+               and (not r.get("effective_to") or created < _instant(r["effective_to"])) for r in policies):
         return None
     from operational_delivery_assignment_index import has_active_assignment_for_number
     if has_active_assignment_for_number(data.get("store_delivery_assignments", []), number,
@@ -61,6 +62,9 @@ def source_event(data, setup, source, raw, state, owner, start, end, shipment_co
     if len(rates) != 1:
         raise ValueError("shipping_dispatch_tariff_period_unproven")
     rate = rates[0]
+    if (rate.get("kind") != "operational_courier_tariff"
+            or rate.get("terms", {}).get("fee_recognition_status") != "out_for_delivery"):
+        return None
     if (rate.get("kind") != "operational_courier_tariff" or rate.get("payment_mode", "deferred") != "deferred"
             or rate.get("terms", {}).get("fee_recognition_status") != "out_for_delivery"
             or rate.get("currency") != "SAR" or rate.get("confirmed_by") != owner or not rate.get("confirmed_at")
