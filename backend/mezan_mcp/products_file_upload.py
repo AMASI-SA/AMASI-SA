@@ -7,6 +7,7 @@ drafts; those continue to use the native Product V2 approval workflow.
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -27,6 +28,11 @@ from salla_integration.service import SallaError, call_salla
 RECEIPTS = "mezan_mcp_product_image_file_receipts_v1"
 PRODUCTS = "mezan_products_v2"
 MAX_IMAGE_COUNT = 10
+MAX_PROVIDER_ATTEMPTS = 3
+# Only connection establishment/pool failures prove that this request was
+# not transmitted. A write/read timeout, HTTP error or missing response ID
+# never proves that a non-idempotent POST was not committed by Salla.
+_PRE_SEND_ERRORS = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 log = logging.getLogger("mezan.mcp.audit")
 
 
@@ -153,8 +159,14 @@ async def _download(file: dict) -> tuple[bytes, str, str]:
 def _public(row: dict) -> dict:
     fields = ("status", "product_id", "idempotency_key", "image_id", "image_url",
               "is_main", "sort", "alt", "verified", "provider_write_attempted",
-              "reconciliation_required", "updated_at", "local_projection_pending")
-    return {key: row[key] for key in fields if key in row}
+              "reconciliation_required", "updated_at", "local_projection_pending",
+              "failure_code", "failure_stage", "provider_http_status",
+              "provider_attempts", "verification_method")
+    result = {key: row[key] for key in fields if key in row}
+    # Old receipts must stay non-retryable. Absence from a GET alone is not
+    # evidence that an interrupted or ambiguous POST could not commit later.
+    result["safe_to_retry"] = row.get("status") == "not_sent" and row.get("safe_to_retry") is True
+    return result
 
 
 async def _remote(db, owner: str, product_id: str) -> dict:
@@ -166,6 +178,50 @@ async def _remote(db, owner: str, product_id: str) -> dict:
     if not isinstance(row, dict) or str(row.get("id")) != product_id:
         _fail("provider_product_identity_mismatch", 403)
     return row
+
+
+def _image_ids(remote: dict) -> list[str] | None:
+    images = remote.get("images")
+    if not isinstance(images, list):
+        return None
+    ids = []
+    for image in images:
+        image_id = str(image.get("id") or "") if isinstance(image, dict) else ""
+        if not re.fullmatch(r"[1-9][0-9]{0,29}", image_id) or image_id in ids:
+            return None
+        ids.append(image_id)
+    return ids
+
+
+def _provider_failure(exc: Exception) -> dict:
+    # Never persist exceptions, raw response text, credentials or signed URLs.
+    if isinstance(exc, SallaError):
+        code = "provider_reauth_required" if exc.needs_reauth else "provider_http_error"
+        status = exc.status_code
+    else:
+        code = {
+            httpx.ConnectTimeout: "provider_connect_timeout",
+            httpx.ConnectError: "provider_connect_error",
+            httpx.PoolTimeout: "provider_pool_timeout",
+            httpx.ReadTimeout: "provider_read_timeout",
+            httpx.WriteTimeout: "provider_write_timeout",
+        }.get(type(exc), "provider_transport_error")
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+    result = {"failure_code": code, "failure_stage": "provider_upload"}
+    if type(status) is int and 100 <= status <= 599:
+        result["provider_http_status"] = status
+    return result
+
+
+async def _save_failure(receipts, filter_: dict, failure: dict, *, status: str) -> dict:
+    retryable = status == "not_sent"
+    update = {**failure, "status": status, "safe_to_retry": retryable,
+              "reconciliation_required": not retryable, "updated_at": _now()}
+    await receipts.update_one(filter_, {"$set": update})
+    log.warning("mezan_product_image_upload_not_verified stage=%s code=%s status=%s http_status=%s",
+                failure["failure_stage"], failure["failure_code"], status,
+                failure.get("provider_http_status"))
+    return _public(await receipts.find_one(filter_, {"_id": 0}))
 
 
 async def upload(db, owner_user: dict, arguments: dict) -> dict:
@@ -189,49 +245,131 @@ async def upload(db, owner_user: dict, arguments: dict) -> dict:
     if existing:
         if existing["fingerprint"] != fp:
             _fail("image_idempotency_conflict", 409)
-        return _public(existing)
+        if existing.get("status") != "not_sent" or existing.get("safe_to_retry") is not True:
+            return _public(existing)
     remote = await _remote(db, owner, product_id)
     if len(remote.get("images") or []) >= MAX_IMAGE_COUNT:
         _fail("image_limit_reached", 409)
     data, mime, filename = await _download(file)
-    record = {**filter_, "fingerprint": fp, "status": "prepared", "sha256": hashlib.sha256(data).hexdigest(),
-              "is_main": main, "sort": sort, "alt": alt, "provider_write_attempted": False,
-              "verified": False, "updated_at": _now()}
-    try:
-        await receipts.insert_one(record.copy())
-    except DuplicateKeyError:
-        existing = await receipts.find_one(filter_, {"_id": 0})
-        if existing and existing.get("fingerprint") == fp:
-            return _public(existing)
-        _fail("image_idempotency_conflict", 409)
-    claim = await receipts.update_one({**filter_, "status": "prepared"}, {"$set": {
-        "status": "executing", "provider_write_attempted": True, "updated_at": _now(),
-    }})
+    digest = hashlib.sha256(data).hexdigest()
+    before_ids = _image_ids(remote)
+    if existing:
+        # A proven pre-send failure can be resumed ONLY with the same receipt
+        # and the same attachment bytes; never replay an unknown/executing POST.
+        if existing.get("sha256") != digest:
+            _fail("image_idempotency_conflict", 409)
+        claim_filter = {**filter_, "status": "not_sent", "safe_to_retry": True, "fingerprint": fp}
+    else:
+        record = {**filter_, "fingerprint": fp, "status": "prepared", "sha256": digest,
+                  "is_main": main, "sort": sort, "alt": alt, "provider_write_attempted": False,
+                  "provider_attempts": 0, "verified": False, "updated_at": _now()}
+        try:
+            await receipts.insert_one(record.copy())
+        except DuplicateKeyError:
+            existing = await receipts.find_one(filter_, {"_id": 0})
+            if existing and existing.get("fingerprint") == fp:
+                return _public(existing)
+            _fail("image_idempotency_conflict", 409)
+        claim_filter = {**filter_, "status": "prepared"}
+    claim = await receipts.update_one(claim_filter, {"$set": {
+        "status": "executing", "provider_write_attempted": True, "safe_to_retry": False,
+        "before_image_ids": before_ids, "reconciliation_required": True, "updated_at": _now(),
+    }, "$unset": {"failure_code": "", "failure_stage": "", "provider_http_status": ""}})
     if claim.modified_count != 1:
         _fail("image_concurrent_execution", 409)
-    try:
-        response = await _salla_multipart(
-            db, owner, "POST", f"/products/{product_id}/images",
-            {"default": 1 if main else 0, "sort": sort, "alt": alt},
-            photo=(filename, data, mime),
-        )
-    except (SallaError, httpx.HTTPError) as exc:
-        await receipts.update_one(filter_, {"$set": {"status": "unknown", "reconciliation_required": True, "updated_at": _now()}})
-        return _public({**record, "status": "unknown", "provider_write_attempted": True,
-                        "reconciliation_required": True, "updated_at": _now()})
+    for attempt in range(1, MAX_PROVIDER_ATTEMPTS + 1):
+        await receipts.update_one(filter_, {"$inc": {"provider_attempts": 1}, "$set": {"updated_at": _now()}})
+        try:
+            response = await _salla_multipart(
+                db, owner, "POST", f"/products/{product_id}/images",
+                {"default": 1 if main else 0, "sort": sort, "alt": alt},
+                photo=(filename, data, mime),
+            )
+        except _PRE_SEND_ERRORS as exc:
+            # The client could not establish/acquire a connection. This is the
+            # only automatic retry path; an interrupted execution stays fenced.
+            if attempt < MAX_PROVIDER_ATTEMPTS:
+                await asyncio.sleep(0.25 * attempt)
+                continue
+            return await _save_failure(receipts, filter_, _provider_failure(exc), status="not_sent")
+        except (SallaError, httpx.HTTPError) as exc:
+            await _save_failure(receipts, filter_, _provider_failure(exc), status="unknown")
+            return await receipt(db, owner_user, {"product_id": product_id, "idempotency_key": key})
+        break
     result = response.get("data") if isinstance(response, dict) else None
     image_id = str(result.get("id") or "") if isinstance(result, dict) else ""
     if not re.fullmatch(r"[1-9][0-9]{0,29}", image_id):
-        await receipts.update_one(filter_, {"$set": {"status": "unknown", "reconciliation_required": True, "updated_at": _now()}})
-        return _public({**record, "status": "unknown", "provider_write_attempted": True,
-                        "reconciliation_required": True, "updated_at": _now()})
+        await _save_failure(receipts, filter_,
+                            {"failure_code": "provider_response_missing_image_id",
+                             "failure_stage": "provider_response"}, status="unknown")
+        return await receipt(db, owner_user, {"product_id": product_id, "idempotency_key": key})
     image = result.get("image") or {}
-    original = image.get("original") or {}
+    original = image.get("original") if isinstance(image, dict) else None
     url = original.get("url") if isinstance(original, dict) else None
     await receipts.update_one(filter_, {"$set": {"image_id": image_id,
         "image_url": url if isinstance(url, str) and url.startswith("https://") else None,
         "status": "unverified", "reconciliation_required": True, "updated_at": _now()}})
     return await receipt(db, owner_user, {"product_id": product_id, "idempotency_key": key})
+
+
+def _salla_original_url(value) -> str | None:
+    # Never make requests to merchant-controlled hosts. Only the exact Salla
+    # CDN origin returned by the authenticated product GET is permitted.
+    if not isinstance(value, str) or not value or len(value) > 4096 or value != value.strip():
+        return None
+    if any(ord(c) < 32 or ord(c) == 127 for c in value):
+        return None
+    try:
+        parsed = urlsplit(value)
+        if (parsed.scheme != "https" or parsed.hostname != "cdn.salla.sa"
+                or parsed.username or parsed.password or parsed.fragment
+                or parsed.port not in (None, 443)
+                or not parsed.path.startswith("/") or parsed.path.startswith("//")):
+            return None
+    except ValueError:
+        return None
+    return "https://cdn.salla.sa" + parsed.path + ("?" + parsed.query if parsed.query else "")
+
+
+async def _candidate_digest(image: dict) -> str | None:
+    url = _salla_original_url(image.get("url"))
+    if url is None:
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0), follow_redirects=False, trust_env=False) as client:
+            async with client.stream("GET", url) as response:
+                if response.status_code != 200:
+                    return None
+                digest, size = hashlib.sha256(), 0
+                async for chunk in response.aiter_bytes():
+                    size += len(chunk)
+                    if size > MAX_IMAGE_BYTES:
+                        return None
+                    digest.update(chunk)
+                return digest.hexdigest() if size else None
+    except (httpx.HTTPError, ValueError):
+        return None
+
+
+async def _recover_image_id(row: dict, remote: dict) -> str | None:
+    # Reconciliation is deliberately conservative. A new image with identical
+    # metadata/name alone is not proof; require a unique new provider ID and
+    # the exact original file hash. CDN transformations or concurrent additions
+    # may make this inconclusive: never submit another POST in that case.
+    before = row.get("before_image_ids")
+    current = _image_ids(remote)
+    digest = row.get("sha256")
+    if not isinstance(before, list) or current is None or not isinstance(digest, str):
+        return None
+    new_ids = set(current) - set(before)
+    if len(new_ids) != 1:
+        return None
+    candidate = next(image for image in remote["images"] if str(image["id"]) in new_ids)
+    if row.get("is_main") and candidate.get("main") is not True and candidate.get("default") not in (True, 1):
+        return None
+    if await _candidate_digest(candidate) != digest:
+        return None
+    return str(candidate["id"])
 
 
 async def receipt(db, owner_user: dict, arguments: dict) -> dict:
@@ -242,12 +380,19 @@ async def receipt(db, owner_user: dict, arguments: dict) -> dict:
         _fail("image_receipt_not_found", 404)
     result = _public(row)
     image_id = row.get("image_id")
-    if not image_id:
+    if not image_id and (row.get("status") != "unknown" or not isinstance(row.get("before_image_ids"), list)):
         return result
     try:
         remote = await _remote(db, owner, product_id)
-    except HTTPException:
+    except (HTTPException, httpx.HTTPError):
         return result
+    method = "provider_image_id"
+    if not image_id:
+        image_id = await _recover_image_id(row, remote)
+        if not image_id:
+            return result
+        method = "exact_original_digest"
+        result["image_id"] = image_id
     found = next((image for image in remote.get("images", [])
                   if isinstance(image, dict) and str(image.get("id")) == image_id), None)
     if not found:
@@ -255,6 +400,8 @@ async def receipt(db, owner_user: dict, arguments: dict) -> dict:
     result["status"] = "completed"
     result["verified"] = True
     result["reconciliation_required"] = False
+    result["safe_to_retry"] = False
+    result["verification_method"] = row.get("verification_method") or method
     result["image_url"] = found.get("url") or result.get("image_url")
     # Existing Mezan projection is updated only if it exists. Never create an
     # incomplete independent product record from the upload tool.
@@ -266,5 +413,6 @@ async def receipt(db, owner_user: dict, arguments: dict) -> dict:
                       "details_synced_at": _now()}})
     await db[RECEIPTS].update_one({"user_id": owner, "product_id": product_id, "idempotency_key": key},
         {"$set": {"status": "completed", "verified": True, "reconciliation_required": False,
+                  "safe_to_retry": False, "image_id": image_id, "verification_method": result["verification_method"],
                   "image_url": result["image_url"], "updated_at": _now()}})
     return result
