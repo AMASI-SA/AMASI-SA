@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "source-pr-required-checks-pending",
+  "state": "source-merged-awaiting-bounded-monitor-service",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,10 +49,10 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "PR2479 all4 required checks and actual lease read before normal source-only merge",
-    "Monitor owner adds reviewed0998-path service without modifying shipping source, then hands exact final A and build artifact",
-    "Final intent-only B, required checks/clean-clone proofs, actual /app lease gate/local adapter/prepare/prepublish and browser publication",
-    "Official verify3/statusfalse then current-time courier tariff activation; monitor activation remains with owner chat"
+    "Monitor owner completes reviewed8-path service integration above9ff and supplies exact final source A, authenticated artifact and tree-equivalent merge proof",
+    "Independently verify combined source/manifests, freeze intent-only B and fresh required checks/clean-clone adapter proofs",
+    "After fresh active=false only: /app FF/local adapter/prepare/prepublish, authorized browser publication, official verify3 and inactive lease",
+    "Current-time requested courier policy activation with separate VAT/COD; monitor owner activates its own authorized configuration after handoff"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -66,20 +66,16 @@
   "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2479",
   "ci_receipts": [
     {
-      "run": 49889654375,
-      "result": "exact ef2 source required preflight/build pending"
+      "result": "exact ef2 source preflight, governed candidate build and host Node20/24 contracts SUCCESS",
+      "run": 49889654375
     },
     {
-      "run": 49889655325,
-      "result": "exact ef2 source security requirements pending"
+      "result": "exact ef2 all required security checks SUCCESS",
+      "run": 49889655325
     },
     {
-      "run": 49886709177,
-      "result": "prior a8 unified source candidate successful; no B frozen"
-    },
-    {
-      "run": 49884987099,
-      "result": "older equivalent shipping code passed BOTH Node20/24 clean-clone adapters; not a current deploy identity"
+      "result": "previous equivalent shipping source BOTH Node20/24 clean-clone adapter rehearsals succeeded; not a final deployment identity",
+      "run": 49884987099
     }
   ],
   "activation_instruction": "Owner chose effective time at activation after publication; no historical rewrite. VAT, COD percentage and fixed COD independent.",
@@ -87,12 +83,23 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Agreed source shipping+5c first, normal merge after required checks; monitor owner then adds only0998-path service and hands final A/artifact to this publisher",
+    "state": "Source2479 merged. Monitor owner adds only reviewed0998-path service above9ff, runs integration checks and hands exact final A/artifact and tree-equivalent merge to this publisher",
     "live_settings": "No change by this task; monitor owner handles its authorized activation only after official release proof",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
   },
   "source_stage_only": true,
   "invalid_source_checkpoint": "026f86eab526eb574f11695f633ced6143142349 on courier-city-source-for-monitor has an intent merge-history event; do not use. Replaced by fresh direct-J branch ef2 with identical runtime content.",
-  "latest_local_verification": "69 passed: source-stage timing + city policy + dispatch on exact ef2 source; diff whitespace clean and official resolve_candidate_source_base verifies exact Jaf4 transition and untouched full intent history"
+  "latest_local_verification": "69 passed: source-stage timing + city policy + dispatch on exact ef2 source; diff whitespace clean and official resolve_candidate_source_base verifies exact Jaf4 transition and untouched full intent history",
+  "source_merge": "9ff5aa74b1b5da1c605a6233983b3ff75dfd3ffc",
+  "source_tree": "a052853a0cc0b4d9ee7c25aaa34f782cf132ec07",
+  "source_merge_proof": "Normal PR2479 merge is tree-identical to source ef2, exact source ancestor, inherited intent content and full history unchanged after Jaf4; current stage has no final B",
+  "production_source_branch_changed": true,
+  "production_runtime_changed": false,
+  "active_lease_observation": {
+    "state": "Last actual status active=true; green Deployment finished observed for platform43ae448. GitHub source-only staging is independent of immutable verify; no /app or lease changed. Need fresh statusfalse before shared rehearsal/prepare/publish",
+    "deployment": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "runtime": "rg5-5c3ea8acf6b42749de4e0b974a384b3915fb7fc5a803eaf0a77c08e5987eb04c",
+    "actor": "codex-fees-2477"
+  }
 }
