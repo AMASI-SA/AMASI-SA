@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "cloud-publishing-awaiting-explicit-success-and-official-verification",
+  "state": "new-green-deployment-official-verify-running",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,9 +49,8 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Observe newer green Deployment finished for event64560c9c; Publishing/Started are not success",
-    "Run official guard verify once (internally3probes) at canonical URL, exactsource/runtime/hash/frontend proof; let it complete and confirm statusfalse, no parallel guard process",
-    "Only afterboth: fresh-read VAT/COD, configure Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery, save/readback and approve current-time immutable tariff",
+    "Wait for existing official verify100901 to finish; inspect courier-official-verified summary with verifiedtrue/checks3/exactD/A/runtime and sequential statusfalse. Never start parallel guard or repeat publish",
+    "Only afterboth platformgreen and officialproof: fresh-read existing VAT/COD, save Wateen city Riyadh10/restSaudi14 and deferred out_for_delivery; current-time tariff approval and persisted readback",
     "Final remote checkpoint and verified release/settings-complete handoff to monitor owner"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
@@ -83,7 +82,7 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "All source work and current original-data acceptance completed. This chat owns cloud publication and Wateen activation; monitor owner explicitly waits for official verify3/statusfalse PLUS courier-settings completion before any own Live activation/re-publish.",
+    "state": "Monitor observer supplied newgreen/platform511dc02 and stopped ALL CUA, leaving browser visible for stable root input. No source/Live/guard/re-publish by observer; still waits for verify3/statusfalse plus Wateen completion.",
     "live_settings": "Owner freshly checked Live via IAB: saved-scan start remains disabled and owner placeholder; no config changed. Explicitly waiting for root verify3/statusfalse plus Wateen settings completion.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
@@ -230,10 +229,20 @@
     "prepublish_file": "/tmp/courier-city-prepublish-release-v5.json",
     "publish_action": "IAB tab5 Publish changes once immediately after successful prepublish",
     "publish_event": "64560c9c-18e6-5b3c-adae-17d5707d02b3",
-    "observed_event": "Deployment Started Dec17 00:12 Riyadh",
-    "observed_state": "Independent IAB observation at2026-12-16T21:22:34Z: sameevent64560c9c, Publishing your website to cloud...10m31s, disabledPublishing, previouslistedversion100/43ae448. New green success still pending.",
-    "completion": "PENDING newer explicit green Deployment finished and official verify3",
+    "observed_event": "Independent authorized IAB screenshot+AX: same64560c9c green Deployment finished Dec17 00:24 Riyadh; newplatform511dc02, previous43ae448",
+    "observed_state": "Explicit newer platform success confirmed; official verify process100901 actively running, heartbeat30s observed. Root own page event view remains cached; no second publish.",
+    "completion": "New explicit green success PASS, official verify3/statusfalse PENDING. Parent heartbeat wrapper invokes exact official command, then status only after successful completion. Do not start another guard/status/prepare while100901 runs.",
     "guard_active": true,
-    "browser_recovery": "Root IAB Runtime/Input/DOM commands intermittently time out; visibilitytrue and one Manage reload restored shell but page controls remain intermittent. Same deployment only, no repeat publish/guard/lease/source changes. Authorized monitor chat provides read-only independent IAB event observation while root keeps sole publisher role."
+    "browser_recovery": "Root IAB Runtime/Input/DOM commands intermittently time out; visibilitytrue and one Manage reload restored shell but page controls remain intermittent. Same deployment only, no repeat publish/guard/lease/source changes. Authorized monitor chat provides read-only independent IAB event observation while root keeps sole publisher role.",
+    "platform_hash": "511dc02",
+    "green_success_receipt": "outputs/MEZAN-OPERATIONAL-MONITOR-20261215-CONTINUATION/independent-code-publish-success.json",
+    "green_success_receipt_sha256": "9bc05dceda9a1e1408aa27d51d2ba86038bf9e170515bd07f3784db62fde1786",
+    "official_verify_process": 100901,
+    "official_verify_receipts": [
+      "/tmp/courier-city-verified-release-v5.json",
+      "/tmp/courier-city-verification-stderr.log",
+      "/tmp/courier-city-verification-summary.json",
+      "/tmp/courier-city-postverify-status.json"
+    ]
   }
 }
