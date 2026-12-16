@@ -113,9 +113,10 @@ Git.
 The genuine-data acceptance source is
 `099c1f7764f11ca5400f20a6fb8133c220e40da9`. The current integration branch is
 `codex/mezan-monitor-owner-af4-20261216`, based on reviewed production
-`af4a717629cf58e82c074aa7c7e097a345e90721`. The pending courier/test source must
-be included before the final monitoring PR. This branch carries the reviewed
-production intent unchanged.
+`af4a717629cf58e82c074aa7c7e097a345e90721`, including reviewed courier/test source
+`ef2cad105dcd946e77d6405a18a0ba9c1972710e`. Confirm its natural production merge
+and include that ancestry before the final monitoring PR. This branch carries
+the reviewed production intent unchanged.
 The saved-worker service and four-line runtime hook retain the accepted source
 bytes. Exact current candidate CI and final production ancestry remain required;
 historical checks do not certify a new Git head.
