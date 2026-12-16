@@ -1,8 +1,11 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
   "state": "source-ready-for-ci",
-  "branch": "codex/courier-city-recognition-20261216",
-  "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
+  "branch": "codex/courier-city-recognition-release-20261216",
+  "implementation_branch": "codex/courier-city-recognition-20261216",
+  "implementation_checkpoint": "97c54484a1cf8c8910ad56dc8fd3aba647e52b43",
+  "baseline": "70cde64a9dec481dea3e128376b71c82f458596a",
+  "source_equivalence": "Before this status-only update, the full tree excluding release/release-intent-v5.json exactly matched the verified implementation checkpoint. The fresh base includes the reviewed PR2467 intent for the Production dashboard update.",
   "requirements": [
     "Per-courier flat or Saudi delivery-city pricing, preserving one courier identity",
     "Default city tariff with named city overrides, base amounts independent of VAT and COD fees",
@@ -19,7 +22,8 @@
   ],
   "verification": [
     {"command": "pytest --noconftest backend/tests/test_operational_courier_dispatch.py backend/tests/test_courier_city_policy.py -q", "result": "51 passed", "exit_code": 0},
-    {"command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites", "result": "315 passed, 3 real-Mongo-only skips; latest additional policy cases independently passed", "exit_code": 0},
+    {"command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites", "result": "317 passed, 3 real-Mongo-only skips on the integrated implementation checkpoint", "exit_code": 0},
+    {"command": "dashboard dated and split fee compatibility suites after Production merge", "result": "223 passed", "exit_code": 0},
     {"command": "frontend ShippingCompanySettings.test.jsx with Windows-compatible testMatch", "result": "9 passed", "exit_code": 0},
     {"command": "python -m compileall -q backend and git diff --check", "result": "passed", "exit_code": 0},
     {"command": "in-app browser local component harness", "result": "Arabic fields readable; flat/city switch retains city rates; no API calls or settings writes", "exit_code": 0}
