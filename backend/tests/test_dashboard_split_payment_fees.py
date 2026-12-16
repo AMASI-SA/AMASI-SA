@@ -1039,3 +1039,31 @@ async def test_actual_tabby_fee_still_supersedes_dynamic_wallet_average():
     assert result["total_payment_fees"] == 2.30
     assert not result.get("payment_fees_estimated")
     assert result["internal_wallet_paid_sar"] == 33.01
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("proof", ["matched", "absent", "late"])
+async def test_wallet_restatement_reads_bound_capture_without_tariff_change(monkeypatch, proof):
+    import operational_provider_transaction_evidence as transaction_reader
+
+    source = split_order("wallet")
+    source["raw_by_source"]["salla_direct"]["updated_at"]["date"] = "2026-11-25 04:00:00.000000"
+    source["g47_salla_snapshot"]["source_updated_at"] = "2026-11-25T04:00:00+03:00"
+    rows = bound_native_salla_captures(source)
+    if proof == "late":
+        rows = bound_native_salla_captures(source, paid_at="2026-11-25T01:00:00+03:00")
+    calls = []
+
+    async def fake_load(db, owner, raw_sources, start, now, *, to_instant, max_rows):
+        calls.append((owner, len(raw_sources), max_rows))
+        return {} if proof == "absent" else {source["order_number"]: rows}
+
+    monkeypatch.setattr(transaction_reader, "load_transaction_rows", fake_load)
+    context = await load_dashboard_fee_context(object(), OWNER, [source], as_of=DAY,
+                                               fee_context=fee_context(evidence_as_of="2026-11-26"))
+    result = await dashboard_fee_breakdown([source], [], context)
+    assert calls == [(OWNER, 1, 800)]
+    assert result["payment_fees_complete"] is (proof == "matched")
+    if proof == "matched":
+        assert result["internal_wallet_paid_sar"] == 33.01
+        assert result["total_payment_fees"] == 4.84

@@ -923,6 +923,8 @@ async def dashboard(user=None, from_date=None, to_date=None, payment_methods=Non
                     "orders_count": cnt,
                 })
                 s = b["sub_methods"][-1]
+            s["fees_complete"] = s.get("fees_complete", True) and r.get("fees_complete") is True
+            s["has_priced_orders"] = s.get("has_priced_orders", False) or r.get("has_priced_orders") is True
             merge_statement_estimate_metadata(s, r)
         # Sort sub_methods by sales desc, round everything for the response.
         out = []
@@ -1031,6 +1033,9 @@ async def dashboard(user=None, from_date=None, to_date=None, payment_methods=Non
             "basis": fee_result["basis"],
             "complete": fee_result["payment_fees_complete"],
             "known_payment_fees_sar": fee_result["total_payment_fees"],
+            "has_priced_orders": fee_result.get("has_priced_orders", False),
+            "observations": fee_result.get("fee_observations", []),
+            "observation_count": fee_result.get("fee_observation_count", 0),
             "reason_codes": fee_result["fee_review_reasons"],
             "review_orders": fee_result.get("fee_review_orders", []),
             "review_order_count": fee_result.get("fee_review_order_count", 0),
