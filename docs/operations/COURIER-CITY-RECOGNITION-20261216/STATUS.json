@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "reviewed-intent-ci-pending",
+  "state": "coordinated-source-integration-pending",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -49,39 +49,47 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "PR2476 required checks and Node20/24 clean-clone rehearsals",
-    "Normal merge exact frozen tree, actual shared lease check, /app rehearsal and prepare/prepublish",
-    "Authorized browser publication, visible success, official verify3 and inactive lease",
-    "Activate requested courier city pricing and dispatch rule from activation time; retain separate tax and COD fields"
+    "Monitor owner completes reviewed source integration for2475 and 8-path service099; preserve latest production and all shipping changes",
+    "New final source A and intent-only B on completed reviewed source, required CI and clean-clone proofs",
+    "Actual shared lease check, /app adapter, prepare/prepublish, browser publication and verify3/statusfalse",
+    "Activate courier policy from current activation time, preserve independent VAT/COD; monitor activation belongs to its owner chat"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
   "production_changed": false,
   "provider_or_financial_writes": false,
-  "release_branch": "codex/courier-city-recognition-release-v2-20261216",
-  "source_a": "e1eb27850a4924dc440cbd0d834a5d7cab5713a7",
-  "intent_b": "4f10e157eee2793d06bd49bde90d6d97a730a139",
+  "release_branch": "codex/courier-city-recognition-release-v3-20261216",
+  "source_a": "a8a134e721a33d093593232ac95d19e4af02fd1a",
+  "intent_b": null,
   "reviewed_base_j": "39aa921d42850937771563750c314d5f64b9e40b",
-  "runtime_identity": "rg5-338aab4057421632276f21ec56e4217a33f65f19960464c6a223c3233bb1b7f0",
-  "release_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2476",
+  "runtime_identity": null,
+  "release_pr": null,
   "ci_receipts": [
     {
       "run": 49876475753,
-      "result": "equivalent feature source isolated Mongo, frontend, worker and mobile acceptance success"
-    },
-    {
-      "run": 49883600177,
-      "result": "fresh e1eb/J39aa candidate, reproducible build and Node20/24 contracts success"
+      "result": "equivalent shipping source isolated Mongo, frontend, worker and mobile acceptance success"
     },
     {
       "run": 49884987099,
-      "result": "fresh reviewed-intent build and clean-clone adapter rehearsals pending"
+      "result": "previous frozen pair governed build and BOTH Node20/24 clean-clone adapter rehearsals success"
     },
     {
       "run": 49884986913,
-      "result": "required security checks on inherited patched Vite8.2.6 pending"
+      "result": "all required security checks success"
+    },
+    {
+      "run": 49886709177,
+      "result": "unified a8 candidate artifact obtained and independently matched all1483 frontend Git files, backend/control manifests, critical hashes and identity; final source will include reviewed monitor service"
     }
   ],
   "activation_instruction": "Owner chose effective time at activation after publication; no historical rewrite. VAT, COD percentage and fixed COD independent.",
-  "known_unrelated_ci": "Prior nonrequired old frozen dashboard reference failed 39 cases. Artifact diff of43 responses found inherited payment/traffic fields only; no shipping differences. Relevant Production readers and oracle unchanged; no test weakened."
+  "known_unrelated_ci": "Prior nonrequired old frozen dashboard reference failed 39 cases. Artifact diff of43 responses found inherited payment/traffic fields only; no shipping differences. Relevant Production readers and oracle unchanged; no test weakened.",
+  "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
+  "coordination": {
+    "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
+    "state": "Await owner review and merge of the 8-path default-off monitor service before final A/B; this chat owns final guarded publication",
+    "live_settings": "No change by this task; monitor owner handles its authorized activation only after official release proof",
+    "authorized_chat": "تابع مراقبة ميزان التشغيلي",
+    "test_pr": 2475
+  }
 }
