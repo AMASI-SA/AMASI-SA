@@ -91,6 +91,8 @@ class DashboardAdsCostCollector:
         if self.company_configs is None:
             return None
         breakdown = shipping_breakdown(order, self.company_configs)
+        if breakdown.get("needs_review"):
+            return None
         amount = _number(breakdown.get("total"))
         if amount is None:
             return None
