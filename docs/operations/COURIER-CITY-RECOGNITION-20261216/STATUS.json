@@ -1,6 +1,6 @@
 {
   "task": "COURIER-CITY-RECOGNITION-20261216",
-  "state": "source-merged-awaiting-bounded-monitor-service",
+  "state": "shipping-certificate-pr-awaiting-required-checks",
   "branch": "codex/courier-city-recognition-20261216",
   "baseline": "e4b16f71bb7cadb89c6975a3567136a25ed7d65f",
   "requirements": [
@@ -25,7 +25,7 @@
     },
     {
       "command": "focused city/dispatch/SSOT/courier/postopening/prepaid/currency/open-exposure regression suites",
-      "result": "315 passed, 3 real-Mongo-only skips; latest additional policy cases independently passed",
+      "result": "317 passed, 3 real-Mongo-only local skips; CI isolated-Mongo shipping/worker/browser acceptance separately passed",
       "exit_code": 0
     },
     {
@@ -49,10 +49,11 @@
     "Additional local ApprovedOperations frontend suite was blocked by an ESM React Router from shared PNPM dependencies; no test or resolver was weakened; frozen-lock CI remains required"
   ],
   "pending": [
-    "Monitor owner completes reviewed8-path service integration above9ff and supplies exact final source A, authenticated artifact and tree-equivalent merge proof",
-    "Independently verify combined source/manifests, freeze intent-only B and fresh required checks/clean-clone adapter proofs",
-    "After fresh active=false only: /app FF/local adapter/prepare/prepublish, authorized browser publication, official verify3 and inactive lease",
-    "Current-time requested courier policy activation with separate VAT/COD; monitor owner activates its own authorized configuration after handoff"
+    "Pass required PR2481 checks and both clean-clone host rehearsals; merge intent-only B0 normally to reviewed Jshipping without a live publication",
+    "Monitor owner creates a fresh eight-path source branch from Jshipping, runs required checks and normally merges; final A must be the actual Production merge",
+    "Independently verify final source/manifests, freeze final intent-only B and required checks/clean-clone proofs",
+    "After fresh active=false only: /app FF/local adapter/prepare/prepublish, authorized IAB publication, official verify3 and inactive lease",
+    "Activate requested courier policy at current time with separate VAT/COD; monitor owner handles its own activation after handoff"
   ],
   "continuation_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
   "release_note": "This is the source checkpoint. Immutable release/CI/runtime receipts and any subsequent handoff are recorded in the continuation ledger; no configured merchant tariff was activated by this patch.",
@@ -83,8 +84,8 @@
   "staged_production_base": "5228c1fc103d2460b87cb0549cebf8627e87b945",
   "coordination": {
     "source": "099c1f7764f11ca5400f20a6fb8133c220e40da9",
-    "state": "Source2479 merged. Monitor owner adds only reviewed0998-path service above9ff, runs integration checks and hands exact final A/artifact and tree-equivalent merge to this publisher",
-    "live_settings": "No change by this task; monitor owner handles its authorized activation only after official release proof",
+    "state": "Monitor19c frozen and all19 effective groups pass; normal PR2480 merge rejected405 because automatic Frontend build sees an unreviewed source-stage base. Agreed intent-only B0 certification first, then fresh exact8-path monitor PR from reviewed Jshipping; no resolver/writer-boundary change.",
+    "live_settings": "Monitor owner directly checked Live start disabled via IAB; no Live configuration changed by this task. Owner activates only after final verify3/statusfalse.",
     "authorized_chat": "تابع مراقبة ميزان التشغيلي",
     "test_pr": 2475
   },
@@ -97,9 +98,37 @@
   "production_source_branch_changed": true,
   "production_runtime_changed": false,
   "active_lease_observation": {
-    "state": "Last actual status active=true; green Deployment finished observed for platform43ae448. GitHub source-only staging is independent of immutable verify; no /app or lease changed. Need fresh statusfalse before shared rehearsal/prepare/publish",
+    "state": "Actual /app guard status completed via IAB Terminal4 with active=false and returned shell prompt; previous fees lease is closed. Fresh status is still required before shared workspace mutation/rehearsal/prepare.",
     "deployment": "af4a717629cf58e82c074aa7c7e097a345e90721",
     "runtime": "rg5-5c3ea8acf6b42749de4e0b974a384b3915fb7fc5a803eaf0a77c08e5987eb04c",
     "actor": "codex-fees-2477"
+  },
+  "shipping_certificate": {
+    "branch": "codex/courier-source-certificate-20261216",
+    "intent_b0": "714d23c966af5823a0664662b5372ff6639268c7",
+    "source_a0": "9ff5aa74b1b5da1c605a6233983b3ff75dfd3ffc",
+    "reviewed_j0": "af4a717629cf58e82c074aa7c7e097a345e90721",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2481",
+    "candidate_run": 49897778144,
+    "artifact": 17046890579,
+    "artifact_sha256": "578a19c9f0dd3b1a51b126098cbab8f47054e837668f983d0a6aa0082beebe6d",
+    "intent_sha256": "48dc9f32a88c3173f72391c5d70995e0dd68a3170a5da092aa7beb4fbba62e03",
+    "runtime_identity": "rg5-f6bc28cb22c2f231c329b575d80357d0e3d86c93bbe0717bb0fe07c6d7a5d00c",
+    "independent_verification": "All1483frontend Git blobs/modes/tree, complete backend/control manifests, critical hashes and deterministic identity match; only release intent differs after9ff",
+    "readiness_run": 49899310844,
+    "security_run": 49899310916,
+    "state": "Draft PR, exact-head required CI and clean-clone rehearsals running; no live publication at this checkpoint"
+  },
+  "browser_mode": "Cloud IAB only, explicitly requested by user. Preserve unsaved Untitled-1 and other terminals; no local/native desktop controls.",
+  "monitor_source_receipt": {
+    "pr": 2480,
+    "source": "19c27bccd32ecce31c23d166f2d221361f519844",
+    "tree": "b71070a9b36c75ad1350204e7be194c57072092c",
+    "candidate_run": 49895337678,
+    "artifact": 17042349753,
+    "artifact_sha256": "39f9cc9db7ca4f282c06d08093bf51e2ee1e2f235a61056661cdb0bca188c89a",
+    "result": "19 effective check groups successful, ordinary merge405 retains automatic Frontend build failure; no bypass",
+    "original_data": "446 collections/3501807documents/1147indexes unchanged, two cycles, partial17/unavailable8, zero external connections",
+    "disposition": "Frozen; fresh8paths source from reviewed Jshipping, finalA actual mergeM"
   }
 }
