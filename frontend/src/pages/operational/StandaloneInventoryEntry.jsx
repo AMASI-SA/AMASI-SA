@@ -148,6 +148,7 @@ export default function StandaloneInventoryEntry({context}) {
           {line.kind==='product'&&<InventoryProductOptions product={line} config={line.purchase_configuration} onChange={config=>update({purchase_configuration:config})}/>}
           <Field label="موقع التخزين"><select value={line.location_id} onChange={e=>update({location_id:e.target.value})}><option value="">اختر الموقع</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.name||l.code}{l.warehouse_name?' · '+l.warehouse_name:''}</option>)}</select></Field>
           <div className="mz-stock-amounts">
+          {opening?.review&&<div className="mz-stock-notice" role="status">لم تُعتمد كمية سلة افتتاحيًا لاحتمال وجود مرتجع. أدخل الكمية الموجودة فعليًا فقط بعد الجرد.</div>}
           {opening?.initial>0&&<div className="mz-stock-notice">
             <span>{opening.label} · الافتتاحي {opening.initial} · آخر كمية من سلة {opening.quantity??'—'}</span>
             {opening.initial===opening.quantity && (opening.variant || !(line.physical_option_ids||[]).length)
