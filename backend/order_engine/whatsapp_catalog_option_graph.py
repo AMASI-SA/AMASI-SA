@@ -24,7 +24,7 @@ def conditional_option_graph(raw, projected):
     _require(raw.get("skus") == [] and not projected.get("variants"))
     _require(_inactive(raw.get("active_advance")) and _inactive(raw.get("has_restriction")))
     rows=raw.get("options")
-    _require(type(rows) is list and 0 < len(rows) <= 8)
+    _require(type(rows) is list and 0 < len(rows) <= 32)
     options=projected["options"]
     _require(len(options)==len(rows))
     by_id={}

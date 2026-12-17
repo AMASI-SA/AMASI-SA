@@ -1,0 +1,121 @@
+{
+  "base_source_commit": "8d3aec77461d36acffc391803036d74030af1490",
+  "branch": "codex/whatsapp-option-graph-32-20261218",
+  "implementation": {
+    "runtime_change": "Only conditional graph record bound 8 -> 32",
+    "source_git_lf_sha256": "9a1972df87ba0c0c704871c51568409f6247d95ee470c1a10524de8905a00960",
+    "source_worktree_windows_crlf_sha256": "9f53a08e493f721a563eb5799d5922c7176a1c260b98cc189569a8f205f52fba",
+    "test_fixtures": "Synthetic nine-record form, 32-record boundary and 33-record refusal; no customer data",
+    "test_git_lf_sha256": "cbdce5f0367415f3e8d6e0efdbcc1b32a8aed8fffcc06182987a6aa315bd2970",
+    "test_worktree_windows_crlf_sha256": "4894254626a367c41818fa4a7132b647c45aa08187175a87362618b542976b23",
+    "unchanged_contracts": [
+      "v1 wire shape and auth",
+      "identity and options_verified checks",
+      "explicit source fee and stock markers",
+      "condition operators, parent/value references and cycles",
+      "advanced/date/SKU refusal",
+      "12 values per option; no customer-fee or tax conversion"
+    ],
+    "unchanged_files": [
+      "backend/order_engine/whatsapp_catalog_route.py",
+      "backend/order_engine/whatsapp_salla_catalog_projection.py",
+      "backend/order_engine/whatsapp_stage_service_auth.py",
+      "scripts/verify_whatsapp_catalog.py"
+    ]
+  },
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2495",
+  "next_action": "Push reviewed source A and open Draft PR; require original Linux catalog and release-readiness CI on that exact source. Freeze the generated reviewed intent only as commit B, without rewriting A. Before any shared /app rehearsal or change require inactive current v5 guard; publication is not performed by this checkpoint.",
+  "production_changed": false,
+  "record_kind": "SOURCE_A_REVIEW_CHECKPOINT_BEFORE_HOSTED_CI",
+  "repository": "AMASI-SA/AMASI-SA",
+  "review_and_checkpoint": {
+    "additional_independent_review": "ROOT_REVIEW_COMPLETE; no material finding",
+    "github_continuation_ledger": "Root to record the reviewed remote checkpoint on task issue and issue1006; no GitHub mutation by implementation agent",
+    "integrated_diff_readback": "CLEAR_ROOT: full changed runtime/test source and private126-test output/guard reviewed; baseline delta is exactly the cap literal",
+    "remote_checkpoint": "This is a pre-push source-A snapshot; exact verified commit, Draft PR and subsequent CI state are recorded in issue2495 and continuation ledger1006",
+    "root_source_test_review": "CLEAR_REPORTED_BY_ROOT"
+  },
+  "root_cause": {
+    "baseline_graph_lf_sha256": "69c33c5962ee377f8dafee9b620cdfbaca2788e33c2936653036f84c47b4bb16",
+    "baseline_graph_windows_crlf_sha256": "70ac3e29f7592e850eee822a94f490f120f6feb5eaf1c0821f665ffe5ce375d7",
+    "cause": "conditional_option_graph rejected more than 8 records while v1 projection and CSA consumer allow 32",
+    "confirmed_by_owner_live_metadata": true,
+    "v1_and_public_option_records": 9,
+    "v2_http_status": 200,
+    "v2_products_before_fix": 0
+  },
+  "safety": {
+    "app_workspace_or_release_lease_changed": false,
+    "branch_pushed_by_implementation_agent": false,
+    "commit_created_by_implementation_agent": false,
+    "financial_or_order_writes_performed": false,
+    "original_financial_worktree_changed": false,
+    "production_published": false,
+    "provider_or_model_calls_performed": false,
+    "real_mongo_used": false
+  },
+  "schema": "amasi-whatsapp-option-graph-32-task-status-v1",
+  "source_scope": [
+    "backend/order_engine/whatsapp_catalog_option_graph.py",
+    "backend/order_engine/test_whatsapp_catalog_route.py",
+    "docs/operations/WHATSAPP-OPTION-GRAPH-32-20261218/STATUS.json"
+  ],
+  "status": "IN_PROGRESS",
+  "task_id": "WHATSAPP-OPTION-GRAPH-32-20261218",
+  "updated_at_utc": "2026-12-17T23:28:48.439108+00:00",
+  "verification": {
+    "expected_linux_command": "python -B scripts/verify_whatsapp_catalog.py",
+    "green_adjacent_catalog": {
+      "errors": 0,
+      "exit_status": 0,
+      "failures": 0,
+      "private_command": "python -I -B <private-reviewed-wrapper> --suite catalog",
+      "provider_calls_mocked": true,
+      "real_mongo_used": false,
+      "run": 126,
+      "skips": 0,
+      "suite_source": "Original scripts/verify_whatsapp_catalog.py main.names, all six usual modules"
+    },
+    "green_focused": {
+      "errors": 0,
+      "exit_status": 0,
+      "failures": 0,
+      "run": 11,
+      "runner": "Reviewed thread-local stdlib socketpair exception only",
+      "skips": 0
+    },
+    "green_pure_graph": {
+      "errors": 0,
+      "exit_status": 0,
+      "failures": 0,
+      "network_policy": "connect/connect_ex/create_connection denied without any exception",
+      "run": 7,
+      "skips": 0
+    },
+    "initial_environment_failure": {
+      "classification": "Separate Windows interpreter socketpair limitation; not the signed-route RED result",
+      "exit_status": 1,
+      "product_cap_errors": 3,
+      "run": 11,
+      "windows_socketpair_errors": 17
+    },
+    "linux_ci": "PENDING; Windows logical checks are not Linux acceptance",
+    "platform": "Windows logical with existing Python 3.13.15 environment; no dependency installation",
+    "private_adjacent_log_sha256": "3f8627077d1550072bd1354be3fc4f5f27db01ab3516b96c1417b07f1a4892e4",
+    "private_command_record_sha256": "769cef02e0f29cbbac5dfecbe97331f83e6bf235224fb0c8b23f3989abd5abb2",
+    "private_wrapper_sha256": "9a48b30c4750119c0ec0e653b6e49983684d3c03e66028c45115a8859756c117",
+    "red_product_baseline": {
+      "empty_v2_product_failures": 2,
+      "exit_status": 1,
+      "expected_cap_rejections": 3,
+      "meaning": "Only the valid >8 acceptance paths fail; direct rejection is at the cap8 guard and signed v2 returns products=[]",
+      "pure_graph_tests": 7,
+      "record_counts_reproduced": [
+        9,
+        32
+      ],
+      "signed_route_tests": 4,
+      "skips": 0
+    }
+  }
+}
