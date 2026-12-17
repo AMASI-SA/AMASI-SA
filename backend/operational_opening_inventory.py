@@ -297,7 +297,8 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
                 normalized_names = [next(iter(canonical_specifications({v['name']: 'x'})), '') for v in labels]
                 if len(set(normalized_names)) != len(normalized_names) or '' in normalized_names:
                     fail('opening_inventory_ambiguous_options', 'أسماء خيارات المنتج متعارضة؛ يلزم تصحيح تعريفها', 422)
-            variants = raw.get('variants') or []
+            from salla_stock_opening import normalize_variants, valid_opening
+            variants = normalize_variants(raw).get('variants') or []
             if not isinstance(variants, list) or raw.get('variants_count', len(variants)) != len(variants):
                 fail('opening_inventory_options_incomplete', 'تركيبات المنتج غير مكتملة', 422)
             variant = None
@@ -313,6 +314,9 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
                 if len(matches) != 1 or not isinstance(matches[0].get('id'), str) or not matches[0]['id']:
                     fail('opening_inventory_variant_required', 'اختر تركيبة منتج واحدة مثبتة في ميزان 2', 422)
                 variant = matches[0]['id']
+            if standalone and str(request.get('request_id', '')).startswith('salla-opening-'):
+                if not valid_opening(raw, variant, line, request['request_id'], locs):
+                    fail('salla_opening_changed', 'يوجد مخزون سابق أو تغيرت كمية سلة أو الخيار. راجع الرصيد قبل الإضافة.', 409)
             state = 'ready_complete' if config['state'] == 'ready' else 'requires_preparation'
             sku = str((matches[0].get('sku') if variants else None) or raw.get('sku') or product['id'])
             if 'deferred_option_ids' in config:

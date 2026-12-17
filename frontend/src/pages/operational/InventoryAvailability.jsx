@@ -27,6 +27,8 @@ export default function InventoryAvailability({context,onOpeningInventory,view='
     },{onStart:()=>setLoading(true),onData:setResult,onError:e=>setError(messageFor(e)),onEnd:()=>setLoading(false)},readLane.current);
   },[allowed,context.session_scope,version]);
   if(!allowed)return <p role="alert">لا تتوفر صلاحية عرض المخزون.</p>;
+  const comparison=(result?.salla_comparison||[]).filter(row=>
+    [row.name,row.sku,row.option].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
   const allItems=result?.items||[];
   const items=allItems.filter(row=>(!kind||(row.resource_id?'component':'product')===kind)
     &&(!warehouse||String(row.warehouse_id||row.warehouse_name||'unknown')===warehouse)
@@ -49,6 +51,21 @@ export default function InventoryAvailability({context,onOpeningInventory,view='
       <label>المستودع<select value={warehouse} onChange={e=>{setWarehouse(e.target.value);setMobileDetail(false);}}><option value="">كل المستودعات</option>{warehouses.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
       <label>حالة المخزون<select value={condition} onChange={e=>{setCondition(e.target.value);setMobileDetail(false);}}><option value="">كل الحالات</option>{availableConditions.map(value=><option key={value} value={value}>{conditions[value]||'غير محدد'}</option>)}</select></label>
     </div>}
+    {view==='stock'&&!loading&&!error&&result?.salla_comparison?.length>0&&
+      <details className="mz-stock-surface" style={{padding:14}}>
+        <summary style={{cursor:'pointer',fontWeight:700}}>أرصدة سلة الافتتاحية ومخزون ميزان ({comparison.length})</summary>
+        <p>أول كمية موجبة لكل صنف أو خيار عند المزامنة. المقارنة تشمل كل المستودعات، والشرطة تعني أن الرصيد غير مثبت. الكمية الافتتاحية لا تُضاف إلى المتاح.</p>
+        <div style={{overflow:'auto',maxHeight:390}}><table style={{width:'100%',textAlign:'right',whiteSpace:'nowrap',borderSpacing:12}}>
+          <thead><tr>{['المنتج','الخيار','الافتتاحي','تاريخ الالتقاط','آخر كمية من سلة','الفعلي','المحجوز','المتاح'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+          <tbody>{comparison.slice(0,100).map(r=><tr key={r.id}>
+            <th scope="row">{r.name} <bdi>{r.sku}</bdi></th><td>{r.option}</td><td>{r.initial??'—'}</td>
+            <td><bdi>{r.captured?.slice(0,10)||'—'}</bdi></td><td>{r.unlimited?'غير محدود':(r.salla??'—')}
+              {r.initial!=null && r.salla>r.initial && <small style={{display:'block'}}>الزيادة لا تغيّر الافتتاحي</small>}</td>
+            <td>{r.physical??'—'}</td><td>{r.reserved??'—'}</td><td>{r.available??'—'}</td>
+          </tr>)}</tbody>
+        </table></div>
+        {comparison.length>100&&<p>تظهر أول 100 نتيجة. ابحث برمز المنتج أعلى الصفحة.</p>}
+      </details>}
     {loading&&<div className="mz-stock-empty" role="status"><ArrowsClockwise size={29} className="animate-spin"/>جارٍ قراءة مخزون ميزان…</div>}
     {error&&<p role="alert" className="mz-stock-notice is-error"><WarningCircle size={21}/>{error}</p>}
     {!!result?.warnings?.length&&<p role="alert" className="mz-stock-notice is-warning"><WarningCircle size={20}/>توجد بيانات مخزنية تحتاج مراجعة. الكميات غير المثبتة لا تُعرض كمتاحة للبيع.</p>}

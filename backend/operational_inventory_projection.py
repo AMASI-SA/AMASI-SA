@@ -59,20 +59,20 @@ class _SnapshotReads:
         return ReadCollection()
 
 
-async def projection(db,owner, *, cursor_wrapper=None, include_commercial_age=False):
+async def projection(db,owner, *, cursor_wrapper=None, include_commercial_age=False, include_salla=False):
     # One read-only snapshot: receipts, occupancy and reservations must describe
     # the same instant even when consumption or receipt status commits midway.
     async with await db.client.start_session() as session:
         async with session.start_transaction(read_concern=ReadConcern("snapshot")):
-            return await _projection(_SnapshotReads(db,session,cursor_wrapper),owner, include_commercial_age=include_commercial_age)
+            return await _projection(_SnapshotReads(db,session,cursor_wrapper),owner, include_commercial_age=include_commercial_age, include_salla=include_salla)
 
 
-async def _projection(db,owner, *, include_commercial_age=False):
+async def _projection(db,owner, *, include_commercial_age=False, include_salla=False):
     data={name:await records(db,owner,name) for name in sorted(SOURCES)}
     products, resources, warehouses, locations, warnings = await prepare_in_thread(_metadata, data)
     evidence=await _load_inventory_evidence(db,owner,list(locations.values()))
     return await prepare_in_thread(_project_rows, owner, data, products, resources,
-                                   warehouses, locations, evidence, warnings, include_commercial_age=include_commercial_age)
+                                   warehouses, locations, evidence, warnings, include_commercial_age=include_commercial_age, include_salla=include_salla)
 
 
 def _metadata(data):
@@ -108,7 +108,7 @@ def _authoritative_costs(cost_states):
     return costs
 
 
-def _project_rows(owner, data, products, resources, warehouses, locations, evidence, warnings, *, include_commercial_age=False):
+def _project_rows(owner, data, products, resources, warehouses, locations, evidence, warnings, *, include_commercial_age=False, include_salla=False):
     preparation_checkpoint()
     costs = _authoritative_costs(data['mz2_inventory_cost_states'])
     result=[];internal=[]
@@ -201,4 +201,7 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
         output['_commercial_age_by_product'] = summarize_native_ages(result, now=observed_at, warnings=warnings)
         for record in result:
             record.pop('_commercial_original_posted_at', None)
+    if include_salla:
+        from salla_stock_opening import comparison
+        output['salla_comparison'] = comparison(products, result)
     return output

@@ -98,6 +98,21 @@ def _matching_base_rows(
     ]
 
 
+def _has_shared_stock_options(product, rows):
+    if any(_text(row.get("salla_variant_id")) for row in rows):
+        return True
+    raw = product.get("raw_salla") or {}
+    for option in raw.get("options") or []:
+        if not isinstance(option, dict) or option.get("type") in {"text", "textarea", "file"}:
+            continue
+        name = _text(option.get("name")).casefold()
+        if option.get("display_type") == "color" or any(
+            word in name for word in ("لون", "ألوان", "الوان", "مقاس", "حجم", "color", "colour", "size")
+        ):
+            return True
+    return False
+
+
 def build_mezan_branch_targets(
     *,
     products: list[dict[str, Any]],
@@ -264,6 +279,7 @@ def build_mezan_branch_targets(
         )
         targets.append({
             "target_key": f"product:{salla_product_id}",
+            "shared_stock_warning": _has_shared_stock_options(product, base_rows),
             "identifier_type": "id",
             "identifier": salla_product_id,
             "mezan_product_id": product.get("mezan_product_id"),
