@@ -66,6 +66,7 @@ export function ApprovedFinanceShell({context,view,title,active,to,user,children
   useEffect(()=>{setDrawer(false);window.scrollTo(0,0)},[pathname,search]);
   useEffect(()=>{if(!drawer)return; const hide=e=>{if(e.key==='Escape')setDrawer(false)};document.addEventListener('keydown',hide);return()=>document.removeEventListener('keydown',hide)},[drawer]);
   const pages=managedWebPages(user);
+  const navigationActive=context.actor.is_owner&&active==='reviews'?'monitor':active;
   const firstFinance=pages?.find(p=>p.section==='balances')?.to || to('home');
   const backTo=pages?.find(p=>!p.to.startsWith('/operational-balances'))?.to || (managedWebPages(user)?'/':'/dashboard-v2');
   const destination=key=>key==='monitor' ? '/operational-balances?view=monitor' : key==='position' && pages && !grantedWebLink(pages,to(key)) && grantedWebLink(pages,'/operational-balances/financial-position')
@@ -74,7 +75,7 @@ export function ApprovedFinanceShell({context,view,title,active,to,user,children
     {drawer&&<button className="mobile-mask" aria-label="إغلاق القائمة" onClick={()=>setDrawer(false)}/>}
     <aside className="side"><Link className="brand" to={firstFinance}><span className="brand-mark"><Icon name="scale"/></span><div><b>ميزان ٢</b><small>{user?.store_name||user?.company_name||'الأرصدة التشغيلية'}</small></div></Link>
     <nav className="nav" aria-label="صفحات الأرصدة">{navigation.filter(([key])=>(key!=='monitor'||context.actor.is_owner) && (key!=='reviews'||!context.actor.is_owner) && (key!=='position'||context.actor.is_owner||pages) && (key!=='reports'||context.actor.is_owner) && ((key==='monitor' && context.actor.is_owner) || grantedWebLink(pages,destination(key)))).map(([key,label,icon])=>
-      <Link key={key} to={destination(key)} className={active===key?'on':''} aria-current={active===key?'page':undefined}><Icon name={icon}/>{label}</Link>)}</nav>
+      <Link key={key} to={destination(key)} className={navigationActive===key?'on':''} aria-current={navigationActive===key?'page':undefined}><Icon name={icon}/>{label}</Link>)}</nav>
     <div className="side-foot"><div className="profile"><span className="avatar">{context.actor.name?.slice(0,1)||'م'}</span><div><b>{context.actor.name}</b><small>{context.actor.is_owner?'مالك المؤسسة':'موظف العمليات'}</small></div></div><Link to={backTo} className="textbtn finance-return"><Icon name="chevron-left"/>العودة إلى ميزان</Link></div></aside>
     <div className="workspace"><header className="bar"><div className="trail"><button className="desktop-hide glyph-btn" aria-label="القائمة" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}><Icon name="menu"/></button><Link to={firstFinance}>ميزان ٢</Link><span className="sep">/</span><b>{title}</b></div>
       {view!=='tools'&&grantedWebLink(pages,to('tools'))&&<Link className="textbtn" to={to('tools')}><Icon name="layers"/>العمليات والكشوف</Link>}</header>

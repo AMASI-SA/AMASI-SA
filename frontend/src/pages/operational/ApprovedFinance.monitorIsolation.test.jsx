@@ -196,6 +196,7 @@ test('staff keep authorized review routes without receiving owner Monitoring', a
   expect(host.querySelector('a[href="/operational-balances?view=issues"]')).not.toBeNull();
   expect(host.querySelector('a[href="/operational-balances?view=collections"]')).not.toBeNull();
   expect(host.querySelector('nav.nav a[href*="view=monitor"]')).toBeNull();
+  expect(host.querySelector('nav.nav [aria-current="page"]').textContent).toBe('تحتاج مراجعة');
   expect(monitoring.overview).not.toHaveBeenCalled();
   expect(http.get).not.toHaveBeenCalled();
   expect(finance.home).not.toHaveBeenCalled();
