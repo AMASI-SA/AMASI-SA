@@ -1,0 +1,73 @@
+{
+  "task_id": "COURIER-PENDING-BALANCE-20261218",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-pending-balance-20261218",
+  "baseline_sha": "8d3aec77461d36acffc391803036d74030af1490",
+  "status": "verified_checkpoint_authorized_unified_mobile_release_in_progress",
+  "scope": "Consistent reserved responsibility for unapproved bank/POS receipts from proved post-opening operational deliveries in the canonical account and statement.",
+  "root_cause": "The source refresh did not read saved pending reviews. Only the prospective noncash inbox registered receipt responsibility, so an otherwise eligible saved review could remain missing from the common account.",
+  "implementation": [
+    "Read owner-scoped pending/rejected review metadata without receipt bytes, bank details or notes.",
+    "Read only delivery-event metadata for the bounded pending assignment cohort. Preserve the native event identity when refresh precedes its queued worker.",
+    "Reuse the existing sealed responsibility reducer after the canonical delivery fact is accepted. Preserve prior fees, openings, movements and existing responsibility proofs.",
+    "Retain source conflicts as explicit accounting issues rather than fabricating or duplicating a monetary effect.",
+    "No receipt approval, bank liquidity, pre-opening replay, mobile API arithmetic fork, native journal or APK change.",
+    "Allow receipt resubmission between original delivery and snapshot time without changing the delivery business date or duplicating responsibility.",
+    "Use native event identity only for prospective noncash bindings; legacy delivery logs cannot block an independently proved pending collection."
+  ],
+  "verification": [
+    "Before fix: two bank/POS regressions failed because the canonical pending responsibility was absent.",
+    "Initial focused source and receipt tests: 63 passed. Neighboring account/source/fee/name tests: 192 passed and one real-Mongo case deferred until its owned fixture was ready.",
+    "Real-Mongo neighboring approval/manual/fee tests before the final native-event metadata addition: 112 passed, exit 0.",
+    "Added lifecycle fixtures initially omitted the required opening name; corrected the synthetic fixture, then all 27 focused cases passed.",
+    "Refresh-before-worker regression initially lacked its fixture index; after fixture correction both bank/POS cases demonstrated a real event-identity conflict. Using the existing native event identity resolved both cases.",
+    "Focused run before the final compatibility refinements: 83 passed, zero skipped/errors/failures, exit 0. Includes 35 pending receipt cases, 12 bank/POS x approval/rejection x inline/packed/paged real-Mongo lifecycles, native queue ordering, fractional multi-driver balances, immutable openings/fees, read-only account and statement parity, tenant scope and conflicting evidence.",
+    "AST parsing of six changed Python files and git diff --check passed; CI explicitly registers the final 40 new regression cases.",
+    "The first wider launch was interrupted after detecting a second fixture family using its default local URI. It is not counted as complete verification; both test URI selectors were pinned to the owned fixture for the completed run.",
+    "Completed wider affected suite: 549 passed, zero failures/errors/skips, 177.51 seconds, exit 0, before the final resubmission-window and legacy-log refinements.",
+    "Both bank/POS resubmission regressions failed on an exact-delivery-time assumption. The actual resubmission producer updates submitted_at; accepting a bounded later submission preserves the original delivery date. After this refinement, 268 affected tests passed, 111.77 seconds, exit 0.",
+    "Legacy log-only event regression failed before excluding non-prospective event logs from the queued-worker identity read. Final source and strict boundary suite: 88 passed, zero failures/errors/skips, 28.43 seconds, exit 0. Includes all 40 new cases and 12 real-Mongo bank/POS x decision x storage lifecycles.",
+    "The stated opening/payment/prepaid-fee example also passed an independent synthetic canonical projection. This does not certify a historical production balance.",
+    "Owned disposable Mongo replica set shut down gracefully after verification; no background fixture helper remains."
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "receipt_decisions_executed_in_production": false,
+  "mobile_changed": false,
+  "commit_push_pr_ci_merge_release_publish": "User explicitly authorized combining fixes with mobile PR409, testing, merging and publishing a unified APK above Android95. Starting the backend source checkpoint; no release or financial write yet.",
+  "unrelated_work_preserved": [
+    "Original dirty Qoyod checkout and other chats' source, cloud workspace and release state.",
+    "Pre-opening settlement/carry-forward boundary and unrelated courier cancellation and manual approval policies."
+  ],
+  "next_safe_action": "Push the verified source checkpoint, then implement and verify courier statement printing and pending approval counters with native PR409 source 242b2a77a74468bd9e8b849c44a4be98b3dc5757. Preserve supplier services and invoice totals. Complete repository release gates before any server publication.",
+  "verification_commands": {
+    "base": "python -B -m pytest --noconftest -q --asyncio-mode=auto --tb=short",
+    "final_source_suites": [
+      "backend/tests/test_operational_driver_pending_receipts.py",
+      "backend/tests/test_operational_balance_sources.py"
+    ],
+    "fixture_requirement": "Both MZ2_TEST_MONGO_URI and OPERATIONAL_TEST_MONGO_URI must select the same owned disposable localhost replica set; no production environment.",
+    "final_source_exit": 0,
+    "final_source_cases": 88,
+    "new_regression_cases": 40
+  },
+  "acceptance": {
+    "canonical_pending_receipt_account_and_statement": "confirmed on final source",
+    "approval_release_once_rejection_and_resubmission_keep_original_responsibility": "confirmed on final source using disposable real Mongo",
+    "prospective_queue_after_refresh_and_legacy_compatibility": "confirmed on final source",
+    "preopening_carry_forward_fee_and_cash_preservation": "confirmed in focused and wider checks",
+    "production_application": "not performed; no publication or financial refresh",
+    "hosted_ci_and_remote_checkpoint": "not performed; authorization pending"
+  },
+  "local_fixture": "owned disposable loopback replica set stopped; synthetic evidence retained privately",
+  "changed_files": [
+    ".github/workflows/operational-balance-web.yml",
+    "backend/operational_balance_engine.py",
+    "backend/operational_balance_sources.py",
+    "backend/operational_driver_pending_receipts.py",
+    "backend/operational_driver_responsibility.py",
+    "backend/tests/test_operational_balance_sources.py",
+    "backend/tests/test_operational_driver_pending_receipts.py",
+    "docs/operations/COURIER-PENDING-BALANCE-20261218/STATUS.json"
+  ]
+}

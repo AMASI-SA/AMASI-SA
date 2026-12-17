@@ -130,6 +130,7 @@ jobs:
           backend/tests/test_store_delivery_noncash_review.py
           backend/tests/test_operational_driver_review_mongo.py
           backend/tests/test_operational_manual_receipt_review.py
+          backend/tests/test_operational_driver_pending_receipts.py
           backend/tests/test_operational_driver_optional_bank_match.py
           backend/tests/test_operational_driver_review_packed_state.py
           backend/tests/test_provider_fee_source_terms.py
@@ -256,6 +257,7 @@ jobs:
               ('test_operational_balance_native_partial_direct', 12),
               ('test_operational_balance_prospective_payment_mongo', 16),
               ('test_operational_balance_driver_responsibility', 35),
+              ('test_operational_driver_pending_receipts', 40),
               ('test_operational_completed_shipping_expansion', 10),
               ('test_operational_completed_shipping_integration', 16),
               ('test_operational_completed_shipping_preview_lifetime', 1),
