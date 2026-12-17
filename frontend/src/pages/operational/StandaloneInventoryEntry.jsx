@@ -38,7 +38,12 @@ export default function StandaloneInventoryEntry({context}) {
     }).catch(e => { if (alive) setError(messageFor(e)); });
     return () => { alive = false; };
   }, [allowed, version]);
-  const update = patch => setLine(current => ({...current, ...patch}));
+  const selectedChoices = new Map((line?.purchase_configuration?.selections||[]).map(s=>[String(s.option_id),String(s.value_id)]));
+  const counts = (line?.salla_counts||[]).filter(r=>!r.variant || (Object.keys(r.choices).length>0 &&
+    Object.entries(r.choices).every(([field,value])=>selectedChoices.get(field)===value)));
+  const opening = counts.length===1 ? counts[0] : null;
+  const update = patch => setLine(current => ({...current,
+    ...(current.openingId && patch.purchase_configuration ? {openingId:null,quantity:''} : {}), ...patch}));
   function applyOptionPolicy(result) {
     setCatalog(current => ({...current, products:current.products.map(product => product.id === result.product_id ? {...product,...result.product} : product)}));
     setLine(current => current?.id === result.product_id ? applyInventoryOptionDefinition(current, result.product) : current);
@@ -77,7 +82,7 @@ export default function StandaloneInventoryEntry({context}) {
             || !/^\d+(\.\d{1,6})?$/.test(line.quantity) || Number(line.quantity) <= 0 || Number(line.quantity) > 100000
             || (line.kind === 'product' && !Number.isInteger(Number(line.quantity)))) throw Error('أكمل الموقع والكمية الصحيحة والتكلفة الموجبة.');
         if(line.kind==='product')validateInventoryConfiguration(line,line.purchase_configuration);
-        const body = {request_id: requestId(), lines: [{kind: line.kind, item_id: line.id,
+        const body = {request_id: line.openingId || requestId(), lines: [{kind: line.kind, item_id: line.id,
           location_id: line.location_id, quantity: Number(line.quantity), unit_cost: line.unit_cost,
           ...(line.kind === 'product' ? {inventory_option_policy_revision:inventoryOptionPolicyRevision(line)} : {}),
           purchase_configuration: line.purchase_configuration}]};
@@ -98,7 +103,7 @@ export default function StandaloneInventoryEntry({context}) {
       }
     } catch (e) {
       const code = e.response?.data?.detail?.code;
-      if (e.response?.status === 409 && ['opening_inventory_preview_changed','inventory_option_policy_changed'].includes(code)) {
+      if (e.response?.status === 409 && ['opening_inventory_preview_changed','inventory_option_policy_changed','salla_opening_changed','standalone_inventory_request_conflict'].includes(code)) {
         localStorage.removeItem(storageKey);
         if (mounted.current) {
           setPending(null); setVersion(value => value + 1);
@@ -143,7 +148,15 @@ export default function StandaloneInventoryEntry({context}) {
           {line.kind==='product'&&<InventoryProductOptions product={line} config={line.purchase_configuration} onChange={config=>update({purchase_configuration:config})}/>}
           <Field label="موقع التخزين"><select value={line.location_id} onChange={e=>update({location_id:e.target.value})}><option value="">اختر الموقع</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.name||l.code}{l.warehouse_name?' · '+l.warehouse_name:''}</option>)}</select></Field>
           <div className="mz-stock-amounts">
-          <Field label={`الكمية (${unitLabel(line.unit || 'piece')})`}><input inputMode="decimal" value={line.quantity} onChange={e => update({quantity: e.target.value})}/></Field>
+          {opening?.initial>0&&<div className="mz-stock-notice">
+            <span>{opening.label} · الافتتاحي {opening.initial} · آخر كمية من سلة {opening.quantity??'—'}</span>
+            {opening.initial===opening.quantity && (opening.variant || !(line.physical_option_ids||[]).length)
+              ? <button type="button" disabled={busy||policyOpen} onClick={()=>update(line.openingId ?
+                {openingId:null,quantity:''} : {openingId:opening.opening,quantity:String(opening.initial)})}>
+                {line.openingId?'إلغاء استخدام الرصيد':'استخدام الافتتاحي في هذا الموقع'}</button>
+              : <span>راجع الكمية والتوزيع قبل الإدخال اليدوي.</span>}
+          </div>}
+          <Field label={`الكمية (${unitLabel(line.unit || 'piece')})`}><input inputMode="decimal" readOnly={Boolean(line.openingId)} value={line.quantity} onChange={e => update({quantity: e.target.value})}/></Field>
           <Field label="تكلفة الوحدة بالريال"><input inputMode="decimal" value={line.unit_cost} onChange={e => update({unit_cost: e.target.value})}/></Field>
           <div className="mz-stock-total"><span>إجمالي التكلفة</span><strong>{Number(line.quantity)>0&&Number(line.unit_cost)>0?(Number(line.quantity)*Number(line.unit_cost)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00'} ر.س</strong></div></div>
           <div className="mz-stock-actions"><button className="op-primary" aria-label="حفظ المنتج في المخزون" disabled={policyOpen || policyReview} onClick={save}>{busy?'جارٍ تأكيد الحفظ…':'حفظ المنتج في المخزون'}</button><button disabled={policyOpen} onClick={()=>{setLine(null);setPolicyReview(false);}}>إلغاء الإدخال</button></div>
