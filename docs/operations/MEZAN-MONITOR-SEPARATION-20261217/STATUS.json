@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "Single Live deployment started; owned lease active; visible success and official verify3 pending",
+  "status": "New event visibly green finished; official guard verify3 running, not yet claimed complete",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -63,20 +63,22 @@
     "user_action": "Account owner must resolve the GitHub billing lock; no payment or billing change performed by this task."
   },
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
-  "production_changed": false,
+  "production_changed": true,
   "deployment": {
     "event": "dab0777c-1be9-5250-88ff-9cda024ac293",
     "started_visible": "Dec18 00:33 Asia/Riyadh",
-    "stage": "Building Package",
+    "stage": "Deployment finished, visibly green",
     "publish_clicks": 1,
     "prepublish_exit": 0,
     "prepublish_ready": true,
     "prepublish_exact_identity": "Aef3f462/Dcc16ed312/rg5-1058d9af",
-    "platform_hash": "pending",
+    "platform_hash": "1c17a12",
     "completed": false,
-    "verify": "not run; waiting newer visible platform success"
+    "verify": "Official command running in owned Terminal4, stdout retained at /tmp/mezan-monitor-separation-verified-release-v5.json on completion. Do not claim PASS/closed lease before result.",
+    "finished_visible": "Dec18 00:46 Asia/Riyadh",
+    "platform_success_observed": true
   },
-  "next_safe_action": "Monitor only event dab0777c-1be9-5250-88ff-9cda024ac293 from IAB Emergent tab6. Never click Republish again or mutate /app/source/config/lease while running. Require new visible green success, then from owned IDE Terminal4 run official guard verify --url https://mezansalla.com; require all3 exact prepared identity/probes, statusfalse, preserve workspace, native UI checks. No financial writes.",
+  "next_safe_action": "Read owned Terminal4 completion of official guard verify --url https://mezansalla.com. Require verifiedtrue/checks3 exact A/J/D/rg5 and statusfalse. If not PASS, diagnose while respecting owned lease; never republish blindly. Then preserve current workspace/env and inspect native assets/Monitoring/legacy review bookmark. Final handoff only after actual proof.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
