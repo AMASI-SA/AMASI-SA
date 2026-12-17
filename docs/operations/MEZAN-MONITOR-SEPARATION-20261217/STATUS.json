@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "UI source merged; exact-merge candidate verified; intent-only B0 PR #2490 in CI",
+  "status": "Reviewed UI base merged; isolated two-path saved-result message PR #2491 in CI",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -32,7 +32,8 @@
     "commands": "yarn --cwd frontend test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}' --runTestsByPath [12 focused suites] --silent",
     "coverage": "Balance amounts and unknown values, cards/home/ledger/position, owner queue navigation and old bookmarks, session/resource mismatches, amount visibility, staff review permissions, monitor landing read isolation.",
     "backend_changes": "none",
-    "updated_ui_ci": "All four required checks passed on e2cef882; #2488 normal merge 87ad is tree-equivalent. Operational Web frontend, browser/mobile/visibility and canonical-worker passed; backend still in progress at checkpoint."
+    "updated_ui_ci": "All four required checks PASS on S2; source #2488 merge equivalent. Operational Balance Backend 9149 passed plus151 subtests, then113 durable-demand passed,16 shipping passed plus18subtests. Browser/mobile/visibility/frontend/canonical-worker all PASS.",
+    "certificate_full_frontend": "507 suites /5903 tests passed, zero skips in B0 security run50157440742."
   },
   "delivery_plan": [
     "Review this crosscutting UI source separately from the monitor-only saved-result message patch.",
@@ -64,7 +65,7 @@
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Wait for normal required checks and both Linux clean-clone rehearsals on exact B0, then normal merge. Create clean monitor-only source branch from reviewed B0 and transfer only the two preserved monitoring paths; do not merge this mixed WIP branch or include this STATUS.json in the monitor-only PR. Final candidate must use actual source merge, then intent-only B and one guarded Live release.",
+  "next_safe_action": "Wait for normal required checks and unchanged monitor writer boundary on 9e9dc956e; normal source-only merge. Build final A from the actual Production merge using reviewed Jui d346c7000, validate exact candidate, freeze intent-only final B, normal required checks and both clean-clone rehearsals, then one guarded v5 Live release. No /app/lease change yet.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
@@ -77,7 +78,9 @@
     "intent_sha256": "a1ee5c1f306833948d26b5c987bcd2b192b9a0da5a3dd55e8efb464f2e5b0f6c",
     "runtime_identity": "rg5-969128ab130921a5200b92812448d9e81c9cc3625b81cfde3c99e6dd098f602a",
     "git_validation": "1484 frontend / 1678 backend / 365 control / 6 critical files matched exact Git modes and blobs. Deterministic identity matched.",
-    "limitation": "Official candidate succeeded on Linux. Windows official loader cannot validate POSIX modes (0666 on NTFS); no validator weakened. Both Linux clean-clone B0 rehearsals pending."
+    "limitation": "Official candidate succeeded on Linux. Windows official loader cannot validate POSIX modes (0666 on NTFS); no validator weakened. Both Linux clean-clone B0 rehearsals pending.",
+    "merge": "d346c70001b153f84762d5c81494e9de1bd9d051",
+    "checks": "All four required checks and both official Linux Host20/24 clean-clone rehearsals PASS naturally. Normal merge #2490, tree-equivalent to B0."
   },
   "cloud_read_only": {
     "lease_active": false,
@@ -85,5 +88,17 @@
     "tracked_clean": true,
     "untracked_count": 1411,
     "writes": "none"
+  },
+  "reviewed_ui_base": "d346c70001b153f84762d5c81494e9de1bd9d051",
+  "monitor_source": {
+    "branch": "codex/monitor-saved-result-messages-20261217",
+    "head": "9e9dc956e860dcede67d5feb51fabe8e9b9141c8",
+    "pr": 2491,
+    "changed_paths": [
+      "frontend/src/pages/operational/ApprovedMonitoringCenter.jsx",
+      "frontend/src/pages/operational/ApprovedMonitoringCenter.test.jsx"
+    ],
+    "verification": "3 focused suites /55 tests passed; zero skips; exit0. No intent history event since reviewed base.",
+    "ci": "exact-head required checks, immutable writer boundary and focused monitoring acceptance pending"
   }
 }
