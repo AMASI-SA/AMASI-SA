@@ -1,10 +1,10 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "WIP follow-up preserved; UI PR blocked before CI execution by GitHub account billing lock",
+  "status": "UI source merged; exact-merge candidate verified; intent-only B0 PR #2490 in CI",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
-  "ui_source_head": "4a303c7ff469967f12a9d354ff945bcfac684272",
+  "ui_source_head": "e2cef88245514ee4b904057a67adbec13240ef68",
   "reviewed_base": "d69afc7f5f5158f99851c414a28bcc596521e054",
   "scope": [
     "Separate balance presentation from order-review and customer-adjustment exceptions.",
@@ -31,7 +31,8 @@
     "focused_frontend": "12 suites / 133 tests passed, zero skips, exit 0 (Node 24.19.0 / Yarn 1.22.22).",
     "commands": "yarn --cwd frontend test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}' --runTestsByPath [12 focused suites] --silent",
     "coverage": "Balance amounts and unknown values, cards/home/ledger/position, owner queue navigation and old bookmarks, session/resource mismatches, amount visibility, staff review permissions, monitor landing read isolation.",
-    "backend_changes": "none"
+    "backend_changes": "none",
+    "updated_ui_ci": "All four required checks passed on e2cef882; #2488 normal merge 87ad is tree-equivalent. Operational Web frontend, browser/mobile/visibility and canonical-worker passed; backend still in progress at checkpoint."
   },
   "delivery_plan": [
     "Review this crosscutting UI source separately from the monitor-only saved-result message patch.",
@@ -54,11 +55,35 @@
     "security_run": 50085712763,
     "failed_checks_started_steps": 0,
     "annotation": "The job was not started because your account is locked due to a billing issue.",
-    "confirmed_annotations": [154418074299, 154418076337],
+    "confirmed_annotations": [
+      154418074299,
+      154418076337
+    ],
     "user_action": "Account owner must resolve the GitHub billing lock; no payment or billing change performed by this task."
   },
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Finish available local verification. After the billing lock is lifted, rerun the failed required jobs on the exact #2488 head; normal source merge and reviewed B0 are required before transferring the two saved-result paths to the separate monitor-only PR. Do not bypass required CI, change the writer boundary, touch /app or publish."
+  "next_safe_action": "Wait for normal required checks and both Linux clean-clone rehearsals on exact B0, then normal merge. Create clean monitor-only source branch from reviewed B0 and transfer only the two preserved monitoring paths; do not merge this mixed WIP branch or include this STATUS.json in the monitor-only PR. Final candidate must use actual source merge, then intent-only B and one guarded Live release.",
+  "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
+  "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
+  "certificate": {
+    "branch": "codex/monitor-ui-reviewed-base-20261217",
+    "head": "23cd6a3ee7fba2d48b638de880f5d4923ee62c91",
+    "pr": 2490,
+    "candidate_run": 50155854366,
+    "artifact": 17164040486,
+    "zip_sha256": "f2dc93fe37a1ae0f65f043ed7823033d6d3bbbbf92e1d24acb3ad6b114d10074",
+    "intent_sha256": "a1ee5c1f306833948d26b5c987bcd2b192b9a0da5a3dd55e8efb464f2e5b0f6c",
+    "runtime_identity": "rg5-969128ab130921a5200b92812448d9e81c9cc3625b81cfde3c99e6dd098f602a",
+    "git_validation": "1484 frontend / 1678 backend / 365 control / 6 critical files matched exact Git modes and blobs. Deterministic identity matched.",
+    "limitation": "Official candidate succeeded on Linux. Windows official loader cannot validate POSIX modes (0666 on NTFS); no validator weakened. Both Linux clean-clone B0 rehearsals pending."
+  },
+  "cloud_read_only": {
+    "lease_active": false,
+    "app_head": "d69afc7f5f5158f99851c414a28bcc596521e054",
+    "tracked_clean": true,
+    "untracked_count": 1411,
+    "writes": "none"
+  }
 }
