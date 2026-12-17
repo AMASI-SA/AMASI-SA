@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "Official local adapter PASS; owned v5 lease prepared; prepublish and Live click next",
+  "status": "Single Live deployment started; owned lease active; visible success and official verify3 pending",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -64,8 +64,19 @@
   },
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
-  "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Use owned IAB IDE Terminal4 (Terminal2 build done; Terminal1 untouched). Run official prepublish and require exit0/exact A/J/D/identity. Immediately click Republish in Emergent Overview; if it opens Publish changes confirmation, rerun prepublish immediately before final single click. Do not republish twice. Record new own event, wait visible green success, official verify3 and statusfalse, native UI checks. No financial/data/config writes.",
+  "deployment": {
+    "event": "dab0777c-1be9-5250-88ff-9cda024ac293",
+    "started_visible": "Dec18 00:33 Asia/Riyadh",
+    "stage": "Building Package",
+    "publish_clicks": 1,
+    "prepublish_exit": 0,
+    "prepublish_ready": true,
+    "prepublish_exact_identity": "Aef3f462/Dcc16ed312/rg5-1058d9af",
+    "platform_hash": "pending",
+    "completed": false,
+    "verify": "not run; waiting newer visible platform success"
+  },
+  "next_safe_action": "Monitor only event dab0777c-1be9-5250-88ff-9cda024ac293 from IAB Emergent tab6. Never click Republish again or mutate /app/source/config/lease while running. Require new visible green success, then from owned IDE Terminal4 run official guard verify --url https://mezansalla.com; require all3 exact prepared identity/probes, statusfalse, preserve workspace, native UI checks. No financial writes.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
