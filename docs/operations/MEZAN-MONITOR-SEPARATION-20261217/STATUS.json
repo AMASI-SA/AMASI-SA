@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "Exact final A official manual candidate building after expected Production source-push refusal",
+  "status": "Exact final candidate verified; intent-only B #2492 in final CI",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -65,7 +65,7 @@
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Require official workflow_dispatch candidate50159990825 on exact Aef3f462 and reviewed Jui d346c7000 to succeed. Download/verify actual artifact ZIP and Git manifests/identity, freeze intent-only final B, normal required checks and both Linux clean-clone rehearsals, normal merge. Then fresh cloud status and one guarded v5 Live release.",
+  "next_safe_action": "Wait for normal four required checks and both official Linux clean-clone Host20/24 rehearsals on B3d38fbc31. Normal merge #2492 after fresh origin check; verify merge tree equivalent and A..D intent-only. Then fresh actual /app guard statusfalse, preserve all1411 untracked/env bytes, FF exact origin D, official local adapter rehearsal, own prepare then immediate prepublish, one Publish changes click, new visible success event plus official verify3/statusfalse. No financial writes/backfill/recalc.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
@@ -110,6 +110,19 @@
     "candidate_run": 50159990825,
     "resolver": "Exact J accepted by official Git resolver; no full-history intent event in J..A.",
     "ci": "All four required source checks, unchanged writer boundary, Monitoring focused Python and synthetic browser/compile acceptance PASS. #2491 merged normally; source merge tree equivalent to 9e9dc956e.",
-    "automatic_push_result": "50159637195 frontend refused source A by explicit rule: Production push must be reviewed schema-2 B, not candidate A. Not treated as PASS; no workflow/resolver/guard changed."
+    "automatic_push_result": "50159637195 frontend refused source A by explicit rule: Production push must be reviewed schema-2 B, not candidate A. Not treated as PASS; no workflow/resolver/guard changed.",
+    "candidate_result": "Official manual run50159990825 PASS; source A frozen."
+  },
+  "final_certificate": {
+    "branch": "codex/monitor-balance-final-release-20261217",
+    "B": "3d38fbc31b83d4933621b0fa7c3b526ca4202117",
+    "pr": 2492,
+    "artifact": 17166030560,
+    "artifact_bytes": 495599,
+    "zip_sha256": "76466651fd16fd8721a2d82fb22a41fb1e1358bfb59abb9ebaa2fc8293e4c672",
+    "intent_sha256": "650b96a56e9bec81f30ed01be18d4d35f53b48b0c97ad6f5ac3e5de1764af640",
+    "runtime_identity": "rg5-1058d9afabc4bad9ab199ea779fb7800f4d443dabfcde6358e8fdbf01fcb5728",
+    "validation": "Actual ZIP verified; all1484 frontend/1678 backend/365control Git records and6critical hashes matched; deterministic identity matched. Official Linux candidate validated. Both Linux clean-clone rehearsals and four required exact-B checks pending.",
+    "diff": "Only release/release-intent-v5.json after final A."
   }
 }
