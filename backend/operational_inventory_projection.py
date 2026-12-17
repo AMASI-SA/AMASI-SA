@@ -113,9 +113,6 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
     costs = _authoritative_costs(data['mz2_inventory_cost_states'])
     result=[];internal=[]
     observed_at = now() if include_commercial_age else None
-    if include_salla:
-        from salla_stock_opening import comparison
-        output['salla_comparison'] = comparison(products, result)
     if include_commercial_age:
         from order_engine.whatsapp_product_stock_age import original_posted_at, summarize_native_ages
     for location in checked_rows(locations.values()):
@@ -204,4 +201,7 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
         output['_commercial_age_by_product'] = summarize_native_ages(result, now=observed_at, warnings=warnings)
         for record in result:
             record.pop('_commercial_original_posted_at', None)
+    if include_salla:
+        from salla_stock_opening import comparison
+        output['salla_comparison'] = comparison(products, result)
     return output
