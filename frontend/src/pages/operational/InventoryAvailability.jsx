@@ -58,8 +58,9 @@ export default function InventoryAvailability({context,onOpeningInventory,view='
         <div style={{overflow:'auto',maxHeight:390}}><table style={{width:'100%',textAlign:'right',whiteSpace:'nowrap',borderSpacing:12}}>
           <thead><tr>{['المنتج','الخيار','الافتتاحي','تاريخ الالتقاط','آخر كمية من سلة','الفعلي','المحجوز','المتاح'].map(h=><th key={h}>{h}</th>)}</tr></thead>
           <tbody>{comparison.slice(0,100).map(r=><tr key={r.id}>
-            <th scope="row">{r.name} <bdi>{r.sku}</bdi></th><td>{r.option}</td><td>{r.initial??'—'}</td>
-            <td><bdi>{r.captured?.slice(0,10)||'—'}</bdi></td><td>{r.unlimited?'غير محدود':(r.salla??'—')}</td>
+            <th scope="row">{r.name} <bdi>{r.sku}</bdi></th><td>{r.option}</td><td>{r.review ? (r.review==='return'?'مرتجع · مراجعة':'يلزم جرد') : (r.initial??'—')}</td>
+            <td><bdi>{r.captured?.slice(0,10)||'—'}</bdi></td><td>{r.unlimited?'غير محدود':(r.salla??'—')}
+              {r.initial!=null && r.salla>r.initial && <small style={{display:'block'}}>الزيادة لا تغيّر الافتتاحي</small>}</td>
             <td>{r.physical??'—'}</td><td>{r.reserved??'—'}</td><td>{r.available??'—'}</td>
           </tr>)}</tbody>
         </table></div>
