@@ -371,7 +371,13 @@ export default function SallaInventorySync() {
                                 <tbody className="divide-y divide-slate-100">
                                     {(preview.rows || []).slice(0, 100).map((row) => (
                                         <tr key={`${row.salla_branch_id}:${row.target_key}`}>
-                                            <td className="p-3 font-bold">{row.name}{row.variant_name ? <span className="block text-xs text-violet-700">{row.variant_name}</span> : null}</td>
+                                            <td className="p-3 font-bold">{row.name}{row.variant_name ? <span className="block text-xs text-violet-700">{row.variant_name}</span> : null}
+                                                {row.shared_stock_warning && (
+                                                    <span className="mt-1 block text-xs text-amber-800">
+                                                        غيّر خيارات المنتج إلى خيارات تدعم المخزون في سلة
+                                                    </span>
+                                                )}
+                                            </td>
                                             <td className="p-3 text-slate-600">{row.salla_branch?.name || row.salla_branch_id}</td>
                                             <td className="p-3">{row.remote_unlimited ? "غير محدود" : row.remote_quantity}</td>
                                             <td className="p-3 font-black">{row.desired_unlimited ? "حجز مسبق" : row.desired_quantity}</td>

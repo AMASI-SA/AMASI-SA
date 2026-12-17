@@ -73,6 +73,10 @@ async def set_control(db, user, payload):
 async def preview(db, user, payload):
     request = request_body(payload)
     actor = await owner_actor(db, user)
+    if request['request_id'].startswith('salla-opening-'):
+        key = digest([SOURCE, actor['id'], request['request_id']])
+        if await db[ENTRIES].find_one({'_id': key, 'user_id': actor['id']}):
+            fail('salla_opening_recorded', 'سبق تثبيت الرصيد الافتتاحي لهذا الصنف.', 409)
     result = await compile_preview(db, actor['id'], request, standalone=True)
     result['writer_disabled'] = standalone_writes_paused(await read_control(root_db(db), actor['id']))
     return result
