@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "Live release officially verified3; lease closed; final native assets check pending",
+  "status": "COMPLETE: authorized Monitoring/balance UI separation and truthful missing-result messages published and verified",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -49,7 +49,7 @@
     "Provider order ledgers keep factual known/unknown amounts without rendering review reasons."
   ],
   "monitor_message_patch": "Applied unchanged to this explicitly WIP branch for remote recovery; do not open a mixed-scope monitor PR. Its two UI/test paths must be transferred to the exact reviewed UI B0 base before the separate monitor-only PR.",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2488",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2492",
   "ci_blocker": {
     "exact_head": "4a303c7ff469967f12a9d354ff945bcfac684272",
     "readiness_run": 50085713113,
@@ -83,7 +83,7 @@
       "active": false
     }
   },
-  "next_safe_action": "Read rendered native assets view in owned IAB product tab7; confirm financial cards load and review badges/adjustment notices absent, unknown values truthful. Do not click financial actions or recalc. Record final native evidence and completion checkpoint; no further deployment needed.",
+  "next_safe_action": "No further source or deployment work for this task. Reload the user's existing Mezan page to load the new UI. Future inventory publisher must inspect latest origin and actual guard status, build/certify its own exact A/B and follow the full protocol; never merge this mixed WIP branch or reuse our completed prepare/receipt.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
@@ -168,8 +168,27 @@
   "native_verification": {
     "monitor_saved_result": "PASS shipping unknown remains unknown; accurate no-saved-result wording and no false disconnected-source claim.",
     "owner_reviews": "PASS sidebar owner legacy Reviews entry absent; Monitoring review overview and loaded saved order reasons available, no visible error.",
-    "legacy_reviews_bookmark": "PASS ?view=reviews redirects to ?view=monitor&review=all.",
-    "assets": "Navigation started after verification; final rendered cards check pending.",
+    "legacy_reviews_bookmark": "PASS: old ?view=reviews redirects to ?view=monitor&review=all; owner legacy sidebar item absent; Monitoring remains available.",
+    "assets": "PASS: Salla/Tabby/Tamara cards and monetary values render; calculated-net label preserved; no review/matching prompts or pending customer-adjustment badges; no visible read error. No unknown-amount case present in sampled cards (covered by tests); native Monitoring unknown count directly confirmed.",
     "financial_writes": false
-  }
+  },
+  "completed_checkpoint_utc": "2026-12-17 22:10:34 UTC",
+  "final_post_release_audit": {
+    "published_and_verified_D": "cc16ed312b3f481c37c600eb6cdf2d0977ed3dfc",
+    "current_app_HEAD_observed": "cc16ed312b3f481c37c600eb6cdf2d0977ed3dfc",
+    "tracked_clean": true,
+    "guard_active": false,
+    "fresh_origin_observed": "ab31b4690df82e358a7d1d2a289764bfbf248ef8",
+    "origin_contains_verified_D": true,
+    "later_change": "Source-only inventory PR #2493 / #2489,14 paths, commit5f6a81f9cbfc309800164683634a65d0674d52de; not part of this deployed package.",
+    "later_intent": "At observed ab31 the tracked intent bytes still equal verified D intent and name our older A. Inventory source needs its own new exact A/B certification before any deployment; never reuse this lease/identity as certification of ab31.",
+    "app_action": "No further /app/source/config/lease mutation or publication for the later inventory source."
+  },
+  "completion_scope": "Display separation/truthful saved-result wording complete. Existing independent principal/commission behavior verified by fresh contracts; Backend financial writers unchanged in this released package.",
+  "remaining_limits": [
+    "Saved monitoring coverage remains partial/unknown where source proofs are missing; no claim that all sections are complete or disconnected.",
+    "Historical payment/allocation/refund/opening/settlement evidence gaps remain; no forced financial backfill, recalc, provider write or advertising write.",
+    "Later inventory source #2493 is outside this single verified release and needs a fresh reviewed release."
+  ],
+  "browser_preservation": "Owned product tab7 left on updated assets. Pre-existing unsaved Untitled-1 and Terminal1 untouched; IDE tab8 preserved for that unfinished user scratch. Owned diagnostics used Terminal2/4/5; no running task remains required for this release."
 }
