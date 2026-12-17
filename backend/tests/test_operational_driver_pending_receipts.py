@@ -380,4 +380,3 @@ def test_source_refresh_before_queued_delivery_keeps_the_native_job_idempotent(m
         assert (await inbox.run_once(db, clock=lambda: instant(NOW)))["claimed"] == 0
         assert await calculate(db, saved) == saved
     run(scenario)
-

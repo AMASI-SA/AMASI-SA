@@ -1,0 +1,35 @@
+{
+  "task_id": "COURIER-STATEMENTS-ALERTS-20261218",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-pending-balance-20261218",
+  "source_parent": "990965fd5f24cbd1170a6b1dddabeb5451d61c6e",
+  "native_repository": "AMASI-SA/amasi-mobile",
+  "native_branch": "codex/courier-statements-alerts-20261218",
+  "native_base": "242b2a77a74468bd9e8b849c44a4be98b3dc5757",
+  "native_integration_pr": "https://github.com/AMASI-SA/amasi-mobile/pull/409",
+  "authorization": "User explicitly requested combining the courier fixes and features with PR409, testing them together, merging and publishing one unified APK above Android95 with an installation link.",
+  "status": "wip_counters_verified_statement_and_native_implementation_pending",
+  "requirements": [
+    "Print one courier statement for an inclusive selected date range in Riyadh time, with a summary and delivery/movement table showing credits, debits and running balances.",
+    "Use canonical financial amounts, preserve pre-opening carry-forwards and distinguish native unbooked delivery fees from posted money.",
+    "Show all unresolved cancellation requests, bank receipt reviews and POS reviews on directory cards and detail tabs; update counts after decisions and on return.",
+    "Preserve PR409 supplier cost grouping, inclusive prices, service controls and invoice totals.",
+    "Publish only a verified new APK with versionCode greater than95, using repository release controls."
+  ],
+  "completed": [
+    "Earlier canonical pending-receipt fix checkpoint is remotely recoverable at source_parent; final-source focused88, earlier affected268 and wider549 tests passed as documented separately.",
+    "Courier directory and individual detail now expose owner/driver-scoped aggregate pending_approvals counts without reading receipt bytes or amounts and without queue-page truncation.",
+    "Four new counter tests passed, including1001 bank receipts, POS separation, unresolved cancellations, fresh HTTP list/detail counts after approval, manager denial, foreign tenant exclusion and read-only empty-directory behavior."
+  ],
+  "incomplete": [
+    "Canonical dated PDF route and reference-style rendering",
+    "Native date selection/printing and card/tab badges",
+    "Combined supplier/courier runtime verification and hosted CI",
+    "PR409 integration, release identity/build reservation, governed server release and signed APK publication"
+  ],
+  "production_changed": false,
+  "production_financial_writes": false,
+  "new_apk_published": false,
+  "release_lease_or_publish": "none",
+  "next_safe_action": "Implement a read-only owner-authorized canonical statement PDF path and native UI. Validate print permissions, date bounds, monetary reconciliation, unbooked fee notes, cancellation/session behavior and supplier compatibility before freezing any release."
+}
