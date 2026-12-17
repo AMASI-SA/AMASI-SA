@@ -103,7 +103,7 @@ export default function StandaloneInventoryEntry({context}) {
       }
     } catch (e) {
       const code = e.response?.data?.detail?.code;
-      if (e.response?.status === 409 && ['opening_inventory_preview_changed','inventory_option_policy_changed','salla_opening_changed','standalone_inventory_request_conflict'].includes(code)) {
+      if (e.response?.status === 409 && ['opening_inventory_preview_changed','inventory_option_policy_changed','salla_opening_changed'].includes(code)) {
         localStorage.removeItem(storageKey);
         if (mounted.current) {
           setPending(null); setVersion(value => value + 1);
