@@ -57,6 +57,7 @@
     "confirmed_annotations": [154418074299, 154418076337],
     "user_action": "Account owner must resolve the GitHub billing lock; no payment or billing change performed by this task."
   },
+  "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
   "next_safe_action": "Finish available local verification. After the billing lock is lifted, rerun the failed required jobs on the exact #2488 head; normal source merge and reviewed B0 are required before transferring the two saved-result paths to the separate monitor-only PR. Do not bypass required CI, change the writer boundary, touch /app or publish."
