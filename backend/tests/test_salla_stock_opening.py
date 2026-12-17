@@ -3,6 +3,7 @@ from salla_stock_opening import capture_openings, cached_counts, comparison, val
 
 
 def product(**extra):
+    extra.setdefault('raw_salla', {}).setdefault('sold_quantity', 0)
     return dict(user_id='owner', salla_product_id='p', mezan_product_id='m',
                 source_revision='revision', last_synced_at='2026-12-17', **extra)
 
@@ -19,7 +20,7 @@ class Catalog:
 
 
 def capture(store, p, previous=None):
-    asyncio.run(capture_openings(store, p, previous))
+    asyncio.run(capture_openings(store, p, previous, (set(), set())))
     return dict(p, salla_openings_v1=store.saved.copy())
 
 
@@ -80,3 +81,48 @@ def test_new_product_is_independent_and_parent_is_not_counted_twice():
     other = Catalog()
     capture(other, dict(product(quantity=8), salla_product_id='p2'))
     assert len(other.saved) == 1 and set(other.saved).isdisjoint(first.saved)
+
+
+def test_return_from_zero_is_not_an_opening_even_after_retry():
+    store = Catalog()
+    before = capture(store, product(quantity=0))
+    p = product(quantity=1)
+    asyncio.run(capture_openings(store, p, before, ({'p'}, set())))
+    after = capture(store, p)
+    row, = cached_counts(after)
+    assert row['review'] == 'return' and row['initial'] is None
+    assert not valid_opening(after, None, {'quantity': 1}, row['opening'], [])
+
+
+def test_return_20_to_21_is_only_a_remote_change():
+    store = Catalog()
+    before = capture(store, product(quantity=20))
+    p = product(quantity=21, raw_salla={'sold_quantity': 1})
+    asyncio.run(capture_openings(store, p, before, ({'p'}, set())))
+    after = dict(p, salla_openings_v1=store.saved)
+    item = dict(kind='product', product_id='m', physical=20, reserved=0, available=20)
+    row, = comparison({'m': after}, [item])
+    assert (row['initial'], row['salla'], row['physical'], row['available']) == (20, 21, 20, 20)
+    assert not valid_opening(after, None, {'quantity': 21}, row['id'], [])
+
+
+def test_first_observation_includes_possible_return():
+    for sales, evidence in [(1, (set(), set())), (None, (set(), set())), (0, None)]:
+        store = Catalog()
+        p = product(quantity=21, raw_salla={'sold_quantity': sales})
+        asyncio.run(capture_openings(store, p, None, evidence))
+        row, = cached_counts(dict(p, salla_openings_v1=store.saved))
+        assert row['initial'] is None and row['review']
+
+
+def test_return_does_not_raise_existing_variant_or_change_sibling():
+    store = Catalog()
+    previous = capture(store, colors(20, 15))
+    current = capture(store, colors(21, 15), previous)
+    assert [(r['initial'], r['quantity']) for r in cached_counts(current)] == [(20, 21), (15, 15)]
+
+
+def test_increase_before_first_adoption_does_not_import_21():
+    p = capture(Catalog(), product(quantity=21), product(quantity=20))
+    row, = cached_counts(p)
+    assert row['initial'] is None and row['review'] == 'unverified'
