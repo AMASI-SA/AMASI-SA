@@ -239,3 +239,22 @@ def test_plan_signature_changes_when_either_side_changes():
     assert plan_signature([row]) != plan_signature([
         {**row, "remote_quantity": 4, "operation_quantity": 1}
     ])
+
+
+@pytest.mark.parametrize("option, warn", [
+    ({"name": "اللون", "type": "radio"}, True),
+    ({"name": "المقاس"}, True),
+    ({"name": "ملاحظات", "type": "text"}, False),
+    ({"name": "كرت الإهداء"}, False),
+])
+def test_shared_stock_advisory_preserves_total(option, warn):
+    result = build_mezan_branch_targets(
+        products=[_product(raw_salla={"options": [option]})],
+        profiles=[_profile()],
+        stock_rows=[_stock(key="gold", remaining=17), _stock(key="silver", remaining=20)],
+        warehouse_id="wh-1",
+    )
+    assert not result["issues"]
+    target, = result["targets"]
+    assert target["shared_stock_warning"] is warn
+    assert target["desired_quantity"] == 37
