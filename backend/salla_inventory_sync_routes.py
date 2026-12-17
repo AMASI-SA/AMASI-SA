@@ -389,6 +389,9 @@ async def _inventory_facts(
             "sku": 1,
             "variants": 1,
             "variants_count": 1,
+            "raw_salla.options.name": 1,
+            "raw_salla.options.display_type": 1,
+            "raw_salla.options.type": 1,
         },
     ).to_list(length=30000)
     profiles = await db[PRODUCT_OPERATION_PROFILES].find(
