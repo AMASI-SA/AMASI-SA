@@ -1,8 +1,10 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "UI source implemented and locally verified; normal PR review pending",
+  "status": "WIP follow-up preserved; UI PR blocked before CI execution by GitHub account billing lock",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/monitor-balance-separation-20261217",
+  "branch": "codex/monitor-saved-result-messages-wip-20261217",
+  "ui_source_branch": "codex/monitor-balance-separation-20261217",
+  "ui_source_head": "4a303c7ff469967f12a9d354ff945bcfac684272",
   "reviewed_base": "d69afc7f5f5158f99851c414a28bcc596521e054",
   "scope": [
     "Separate balance presentation from order-review and customer-adjustment exceptions.",
@@ -44,9 +46,18 @@
     "Existing staff-scoped review and authorized manual processing routes remain available.",
     "Provider order ledgers keep factual known/unknown amounts without rendering review reasons."
   ],
-  "monitor_message_patch": "Preserved separately until the UI base is reviewed; combined 133-test verification includes the truthful missing-result wording.",
-  "pull_request": null,
+  "monitor_message_patch": "Applied unchanged to this explicitly WIP branch for remote recovery; do not open a mixed-scope monitor PR. Its two UI/test paths must be transferred to the exact reviewed UI B0 base before the separate monitor-only PR.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2488",
+  "ci_blocker": {
+    "exact_head": "4a303c7ff469967f12a9d354ff945bcfac684272",
+    "readiness_run": 50085713113,
+    "security_run": 50085712763,
+    "failed_checks_started_steps": 0,
+    "annotation": "The job was not started because your account is locked due to a billing issue.",
+    "confirmed_annotations": [154418074299, 154418076337],
+    "user_action": "Account owner must resolve the GitHub billing lock; no payment or billing change performed by this task."
+  },
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Run the focused suites on the UI-only split, push a recoverable source checkpoint and open a Draft PR against current production."
+  "next_safe_action": "Finish available local verification. After the billing lock is lifted, rerun the failed required jobs on the exact #2488 head; normal source merge and reviewed B0 are required before transferring the two saved-result paths to the separate monitor-only PR. Do not bypass required CI, change the writer boundary, touch /app or publish."
 }
