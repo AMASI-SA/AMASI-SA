@@ -30,7 +30,9 @@ test('opening a permitted provider reads eight order rows once and preserves a s
   expect(host.querySelectorAll('tbody tr')).toHaveLength(8);
   expect(host.querySelector('tbody a').getAttribute('href')).toBe('/orders-v2/100000');
   expect(host.querySelector('tbody').textContent).toContain('KWD');
-  expect(host.querySelector('tbody details').textContent).toContain('العمولة تحتاج مطابقة');
+  expect(host.querySelector('tbody details')).toBeNull();
+  expect(host.querySelector('tbody').textContent).toContain('غير محتسب');
+  expect(host.querySelector('tbody').textContent).not.toContain('العمولة تحتاج مطابقة');
   await click('التالي');
   expect(host.querySelectorAll('tbody tr')).toHaveLength(2);
   await click('كشف الحركات والتسويات');
@@ -51,14 +53,13 @@ test('provider scope alone exposes only the scoped order number without a full o
   expect(host.querySelector('tbody a')).toBeNull();
 });
 
-test('discloses excluded principal separately from calculated net without adding it to the balance', async()=>{
+test('preserves known net and unknown amounts without adding excluded principal or review notices', async()=>{
   const ProviderOrders=require('./ProviderOrders').default;
   const result={items:[],amounts:[{currency:'SAR',opening:'0.00',gross:'1567.66',refunded:'0.00',fees:'82.47',settled:'0.00',
     known_net:'1019.73',net:null,uncomputed_principal:'491.82',uncomputed_orders:2,uncomputed_principal_complete:true}]};
   await act(async()=>root.render(<ProviderOrders result={result} name="باي بال"/>));
-  expect(host.querySelector('.note').textContent).toContain('491.82');
-  expect(host.querySelector('.note').textContent).toContain('2 طلب');
-  expect(host.querySelector('.note').textContent).toContain('غير مشمولة في الصافي المحتسب');
+  expect(host.querySelector('.note')).toBeNull();
+  expect(host.textContent).not.toMatch(/491.82|2 طلب|غير مشمولة في الصافي المحتسب/);
   expect(host.querySelector('tbody').textContent).toContain('1,019.73');
   expect(host.querySelector('h3 [data-brand="paypal"] img').getAttribute('src')).toBe('/operational-ui/brands/paypal.png');
   expect(host.querySelector('h3').textContent).toBe('من أين جاء رصيد باي بال؟');

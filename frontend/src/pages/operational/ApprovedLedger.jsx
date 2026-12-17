@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { todaySA } from '../../lib/dates';
-import { AdAmount, AdBalance, Amount, Heading, Icon, IconBox, MovementIcon, ResourceIcon, isAsset, issueLabel, styleOf } from './ApprovedFinanceUI';
+import { AdAmount, AdBalance, Amount, Heading, Icon, MovementIcon, ResourceIcon, isAsset, styleOf } from './ApprovedFinanceUI';
 import { simpleBalancesApi as api, simpleBalanceError } from './simpleBalancesApi';
 import { assertWorkspace, retryWorkspaceRead, useWorkspaceRead } from './workspaceReadHooks';
 import { useReadDemand } from '../../lib/demandRead';
@@ -13,7 +13,6 @@ import { isStatement, minorUnits, movementDate, movementRecorder, movementTitle,
 import MovementReversal from './MovementReversal';
 import SupplierInvoiceDetail from './SupplierInvoiceDetail';
 import ProviderOrders from './ProviderOrders';
-import { CustomerAdjustmentBadges } from './CustomerAdjustments';
 
 const pageSize = 8;
 function defaultPeriod(start) {
@@ -129,7 +128,7 @@ function PeriodPrint({ resource, period, scope }) {
     {print?.scope === scope && createPortal(<div dir="rtl" className="sb-print-root"><print.StatementDocument statement={print.value} printing /></div>, document.body)}</>;
 }
 
-function LedgerPage({ context, identity, resource: suppliedResource, target, onResource, canOpenOrderDetails = false, initialInvoice, initialMovement, onDetail, onAdd, onPurchase, onBack, onReviewOrders, onHistory, onExpected, onReviewCollections, onReviewCustomerRefunds, onReviewCustomerCollections, onStatements, onProviderHistory, canUploadStatements = false }) {
+function LedgerPage({ context, identity, resource: suppliedResource, target, onResource, canOpenOrderDetails = false, initialInvoice, initialMovement, onDetail, onAdd, onPurchase, onBack, onHistory, onExpected, onReviewCollections, onStatements, onProviderHistory, canUploadStatements = false }) {
   const ownerLedger = Boolean(target?.kind && target.id && context.actor?.is_owner === true);
   const requestResource = target || suppliedResource;
   const initialDate = initialInvoice?.date || initialMovement?.date;
@@ -207,7 +206,6 @@ function LedgerPage({ context, identity, resource: suppliedResource, target, onR
     <Icon name="search" /><input type="search" maxLength={160} value={draft} aria-label={providerOrders ? 'بحث في طلبات ' + resource.name : resource ? 'بحث في حركات ' + resource.name : 'ابحث في الحركات'}
       placeholder={providerOrders ? 'ابحث برقم الطلب أو مرجع الدفع' : resource ? 'ابحث بالبيان أو المرجع أو اسم الموظف' : 'ابحث في الحركات'} onChange={e => setDraft(e.target.value)} /></form>;
   const show = row => { if (onDetail) onDetail(row); else { setDetail(row); } };
-  const issueCount = resource?.access?.movements === 'all' ? shownResource?.order_issues_count : undefined;
   const changeStatus = value => {
     if (['pending', 'rejected'].includes(value) && onReviewCollections) { onReviewCollections(selected || null, value); return; }
     setStatus(value); setPage(1);
@@ -242,20 +240,12 @@ function LedgerPage({ context, identity, resource: suppliedResource, target, onR
     {!providerOrders && resource?.kind === 'provider' && resource.id === 'paypal' && resource.access?.balance &&
       <div className="metric accent"><small>صافي رصيد باي بال الحالي بالريال</small><strong>{shownResource.balance
         ? <Amount value={shownResource.balance.side === 'for_party' ? '-' + shownResource.balance.amount : shownResource.balance.amount} currency="SAR"/>
-        : 'يحتاج مطابقة'}</strong></div>}
+        : 'الرصيد غير متاح'}</strong></div>}
     {resource?.kind !== 'ad_account' && !(resource?.kind === 'provider' && resource.id === 'paypal') && resource?.access?.balance && (!resource.access.report || !readable) && <div className="metrics"><div className="metric accent">
       <small>الرصيد الحالي</small><strong><LedgerBalance value={signedResourceBalance(shownResource)} resource={shownResource} /></strong></div></div>}
     {resource?.access?.movements === 'own' && <p className="note">يعرض هذا الكشف الحركات التي سجّلتها أنت.</p>}
     {result?.balance_note && <p className="note">{result.balance_note}</p>}
     <WorkspaceSnapshot snapshot={result?.snapshot}/>
-    {resource?.kind === 'provider' && resource.access?.movements === 'all' && resource.access?.report &&
-      <section className="customer-adjustment-links screen-only" aria-label="رد المبالغ وتحصيل المتبقي">
-        <CustomerAdjustmentBadges summary={shownResource.customer_adjustments || shownResource.provider_position?.customer_adjustments}/>
-        {onReviewCustomerRefunds && <button className="textbtn" type="button" onClick={onReviewCustomerRefunds}>مراجعة رد مبالغ العملاء</button>}
-        {onReviewCustomerCollections && <button className="textbtn" type="button" onClick={onReviewCustomerCollections}>مراجعة تحصيل المتبقي على العملاء</button>}
-      </section>}
-    {(issueCount > 0 || issueCount === null) && onReviewOrders && <button type="button" className="issue-notice screen-only" onClick={() => onReviewOrders(resource)}>
-      <IconBox name="clipboard-list" tone="c-wait" /><span><strong>{issueLabel(issueCount)}</strong><small>{resource?.kind === 'bank' ? 'إيصالات تحويل غير معتمدة بسبب حالة الطلب' : 'عرض طلبات المراجعة في آخر احتساب'}</small></span><b>عرض الطلبات <Icon name="chevron-left" /></b></button>}
     {resource && result?.pos_summary && <dl className="detail-list">{[['إيصالات الشبكة المعتمدة','approved'],['المحوّل إلى البنوك','bank_received'],['الرسوم الفعلية','fees']]
       .map(([label, field]) => <div key={field}><dt>{label}</dt><dd><Amount value={result.pos_summary[field]} currency={resource.currency} /></dd></div>)}</dl>}
     {resource && onExpected && result?.expected_collections?.total > 0 && <button type="button" className="textbtn" onClick={() => onExpected(resource, result.expected_collections)}>

@@ -1,0 +1,59 @@
+{
+  "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
+  "status": "Billing recovery confirmed; full-CI sidebar regression corrected; updated exact-head CI pending",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/monitor-balance-separation-20261217",
+  "reviewed_base": "d69afc7f5f5158f99851c414a28bcc596521e054",
+  "scope": [
+    "Separate balance presentation from order-review and customer-adjustment exceptions.",
+    "Keep existing review evidence and authorized processing reachable through Monitoring.",
+    "Describe a missing saved monitor result truthfully without claiming a disconnected data source."
+  ],
+  "findings": [
+    "ApprovedDirectory renders legacy issue and pending-adjustment badges directly on balance cards.",
+    "ApprovedHome and ApprovedLedger also expose exception notices outside Monitoring.",
+    "A missing saved monitor header becomes coverage=not_connected; this is not a connection-health test."
+  ],
+  "boundaries": [
+    "Preserve balance calculations, unknown values, amount visibility and resource permissions.",
+    "Do not label partial financial coverage as complete or replace unknown amounts with zero.",
+    "Do not mutate source data, financial entries, provider accounts or monitoring adapters.",
+    "Keep monitor landing-page reads isolated from financial refresh and source computation.",
+    "Preserve reviewed wallet-fee changes through production base d69afc7.",
+    "Preserve the completed activation receipts and their historical hashes."
+  ],
+  "verification": {
+    "git_status_before_work": "clean",
+    "nested_agents_files": "root AGENTS.md only",
+    "regression_before_fix": "Two meaningful regressions failed as expected: exception badges on balance cards; absent saved result misrepresented as disconnected source.",
+    "focused_frontend": "12 suites / 133 tests passed, zero skips, exit 0 (Node 24.19.0 / Yarn 1.22.22).",
+    "commands": "yarn --cwd frontend test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}' --runTestsByPath [12 focused suites] --silent",
+    "coverage": "Balance amounts and unknown values, cards/home/ledger/position, owner queue navigation and old bookmarks, session/resource mismatches, amount visibility, staff review permissions, monitor landing read isolation.",
+    "backend_changes": "none",
+    "billing_retry": "Readiness run 50085713113 and Security run 50085712763 actually executed after user requested retry. Source 4a303c7 Frontend build, Backend preflight and Backend security passed.",
+    "full_frontend_previous_head": "5901 passed / 2 failed across 507 suites. Both failures exposed missing selected sidebar state on existing owner shipping-review/provider-history pages after owner reviews moved under Monitoring.",
+    "sidebar_fix": "The shared shell maps owner review navigation to Monitoring; staff review navigation remains unchanged. Three affected suites / 51 tests passed, zero skips, exit 0 after the fix.",
+    "principal_fee_contract": "Fresh existing backend suites: 108 passed / 4 skipped, exit 0 using the isolated acceptance dependencies. Includes preservation of confirmed principal when fee policy fields are unavailable or invalid; skips are not counted as passed. No backend code or money was changed."
+  },
+  "delivery_plan": [
+    "Review this crosscutting UI source separately from the monitor-only saved-result message patch.",
+    "Certify the merged UI source with an intent-only reviewed B0, without publishing Live.",
+    "Apply the already-tested monitor-only message patch on that reviewed base; its existing writer-boundary gate stays unchanged.",
+    "Build and certify the final merged source, then perform one authorized protocol-v5 Live release."
+  ],
+  "ui_completed": [
+    "Balance cards/home/ledger/position no longer render exception badges or pending customer-adjustment amounts.",
+    "Owner review and issue bookmarks redirect into Monitoring while retaining resource/search/page filters.",
+    "Explicit Monitoring navigation retains saved order reasons, provider principal exceptions and customer-adjustment evidence.",
+    "Existing staff-scoped review and authorized manual processing routes remain available.",
+    "Provider order ledgers keep factual known/unknown amounts without rendering review reasons."
+  ],
+  "monitor_message_patch": "Preserved separately until the UI base is reviewed; combined 133-test verification includes the truthful missing-result wording.",
+  "user_clarification": "Commission is a separate effect and must never prevent recording independently proven order principal. The existing engine preserves that principal; incomplete net-fee presentation must not be described as proof that the original order entry was blocked by commission.",
+  "runtime_limit": "A selected current native provider-ledger check did not establish the old sample's principal movement; that case also has a provider-share/payment-evidence hold. Do not waive evidence identity, opening, settlement, currency or refund checks to address fees.",
+  "preserved_followup_branch": "codex/monitor-saved-result-messages-wip-20261217 at d118e14815f1a63ce6c2bd79c54ee70630ed85ef; its two monitor UI/test paths remain separate until the UI B0 base is reviewed.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2488",
+  "production_changed": false,
+  "deployment": "none for this task; no release lease created",
+  "next_safe_action": "Push the corrected UI head, inspect new exact-head CI and complete normal source review only after required checks pass. Previous-head candidate artifacts are not valid for this changed source. Retain the reviewed B0 then separate monitor-only message PR then final A/B release plan; never treat fee uncertainty as missing principal proof."
+}

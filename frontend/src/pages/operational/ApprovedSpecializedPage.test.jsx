@@ -24,8 +24,8 @@ test.each([
   ['/operational-balances/customer-returns?order=123', 'tools'],
   ['/operational-balances/customer-exchanges', 'tools'],
   ['/operational-balances/access', 'tools'],
-  ['/operational-balances/provider-history?provider=paypal', 'reviews'],
-  ['/operational-balances/shipping-review', 'reviews'],
+  ['/operational-balances/provider-history?provider=paypal', 'monitor'],
+  ['/operational-balances/shipping-review', 'monitor'],
 ])('keeps the canonical specialist %s and selected sidebar in the shared shell', async (url, active) => {
   await show(url);
   expect(host.querySelectorAll('.shell')).toHaveLength(1);

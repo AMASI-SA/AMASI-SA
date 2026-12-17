@@ -65,7 +65,7 @@ function Detail({ row, name, onBack }) {
     </section>)}</>;
 }
 
-export default function ApprovedOrderIssues({ context, identity, resource, onBack, onReviewCollections }) {
+export default function ApprovedOrderIssues({ context, identity, resource, onBack, onReviewCollections, backLabel }) {
   const [params, setParams] = useSearchParams();
   const page = Math.max(1, parseInt(params.get('issue_page'), 10) || 1);
   const query = (params.get('issue_q') || '').slice(0, 160);
@@ -98,7 +98,7 @@ export default function ApprovedOrderIssues({ context, identity, resource, onBac
   if (detail) return <Detail row={detail} name={name} onBack={() => go({ issue_order: null }, { replace: true })}/>;
   const end = snapshotDate(result?.as_of);
   const subtitle = end ? name + ' · كل الطلبات غير المؤكدة حتى ' + end : name;
-  return <><Back onClick={onBack}>{scope ? 'كشف ' + name : 'تحتاج مراجعة'}</Back>
+  return <><Back onClick={onBack}>{backLabel || (scope ? 'كشف ' + name : 'تحتاج مراجعة')}</Back>
     <Heading title="طلبات تحتاج مراجعة" subtitle={subtitle}/>
     {!allowed ? <p role="alert">طلبات هذه الجهة غير متاحة ضمن صلاحياتك.</p> : <section className="panel sheet">
       <div className="section-head"><h2>{scope ? 'طلبات ' + name : 'طلبات الجهات'}</h2>
