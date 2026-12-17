@@ -52,6 +52,8 @@ export const MONITOR_SECTIONS = MONITOR_GROUPS.flatMap(group => group.items);
 const SECTIONS_BY_ID = Object.fromEntries(MONITOR_SECTIONS.map(s => [s[0], s]));
 
 const EXISTING_REVIEW_ROUTES = {
+  orders: ['/operational-balances?view=monitor&review=orders', 'فتح طلبات الأرصدة التي تحتاج مراجعة'],
+  providers: ['/operational-balances?view=monitor&review=orders', 'فتح مراجعة طلبات منصات الدفع'],
   driver_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة تحصيلات الموصلين'],
   pos_receipts: ['/operational-balances?view=reviews', 'فتح مراجعة الإيصالات'],
   shipping: ['/operational-balances/shipping-review', 'فتح مراجعة أجور الشحن'],
@@ -67,13 +69,13 @@ const stateLabel = {
 };
 const coverageLabel = {
   complete: 'مُطابَق بالمصدر', partial: 'فحص جزئي',
-  unavailable: 'المصدر غير متاح', not_connected: 'لم يُربط المصدر',
+  unavailable: 'نتيجة الفحص غير متاحة', not_connected: 'لا توجد نتيجة محفوظة',
   invalid_projection: 'نتيجة فحص غير صالحة',
   generation_changed: 'تغيرت نتيجة الفحص', generation_required: 'أعد فتح نتائج الفحص',
 };
 const initial = { loading: true, data: null, error: null };
 const dateLabel = value => {
-  if (!value) return 'لم يُفحص بعد';
+  if (!value) return 'لا يوجد فحص محفوظ';
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? 'تاريخ غير متاح' : date.toLocaleString('ar-SA');
 };
@@ -131,7 +133,7 @@ function Results({ selected, data, error, loading, onRetry, offset, onPage }) {
             ? 'تغير الفحص المحفوظ أو انتهى ارتباط الصفحة به. أعد قراءة النتائج المحفوظة للبدء من الصفحة الأولى.'
             : meta?.coverage === 'partial'
             ? 'الفحص جزئي. العناصر الظاهرة موثقة، لكن العدد الإجمالي غير معروف.'
-            : 'لم تجهز بيانات هذا المصدر للمراقبة بعد. عدم ظهور سجلات لا يعني أن القيود مكتملة.'}
+            : 'لا توجد نتيجة فحص محفوظة متاحة لهذا القسم. هذا لا يثبت انقطاع ربط المصدر، ولا يعني اكتمال القيود.'}
         </p>}
         {meta?.coverage === 'complete' && meta.count === 0 && <p className="empty">
           لم تُكتشف قيود معلقة ضمن نطاق الفحص المثبت بتاريخ أعلاه.
@@ -395,7 +397,7 @@ export default function ApprovedMonitoringCenter() {
           <Icon name="list-checks"/>
           <h2>اختر القسم الذي تريد متابعته</h2>
           <p>الطلبات المعلقة، التواصيل، الموردون، التسويات وغيرها؛ كل قسم له صفحة نتائج مستقلة.</p>
-          <p>العدد «—» يعني أن الفحص غير مكتمل أو أن المصدر غير مربوط، وليس صفر قيود مفقودة.</p>
+          <p>العدد «—» يعني أن نتيجة فحص مكتملة غير متاحة، وليس صفر قيود مفقودة أو دليلًا على انقطاع ربط المصدر.</p>
         </section> : <>
           <div className="monitor-section-heading">
             <div>

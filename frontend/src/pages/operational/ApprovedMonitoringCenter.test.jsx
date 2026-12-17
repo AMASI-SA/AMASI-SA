@@ -170,7 +170,9 @@ test('unavailable source is unknown, not a zero count or successful reconciliati
     host.querySelector('[data-testid="monitor-category-shipping"]').click();
     await flush();
   });
-  expect(host.textContent).toContain('لم تجهز بيانات هذا المصدر للمراقبة بعد');
+  expect(host.textContent).toContain('لا توجد نتيجة فحص محفوظة متاحة لهذا القسم');
+  expect(host.textContent).toContain('لا يوجد فحص محفوظ');
+  expect(host.textContent).not.toMatch(/لم يُربط المصدر|لم يُفحص بعد|المصدر غير مربوط/);
   expect(host.textContent).not.toContain('لم تُكتشف قيود معلقة ضمن نطاق الفحص');
 });
 
