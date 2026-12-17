@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "New event visibly green finished; official guard verify3 running, not yet claimed complete",
+  "status": "Live release officially verified3; lease closed; final native assets check pending",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -73,12 +73,17 @@
     "prepublish_ready": true,
     "prepublish_exact_identity": "Aef3f462/Dcc16ed312/rg5-1058d9af",
     "platform_hash": "1c17a12",
-    "completed": false,
-    "verify": "Official command running in owned Terminal4, stdout retained at /tmp/mezan-monitor-separation-verified-release-v5.json on completion. Do not claim PASS/closed lease before result.",
+    "completed": true,
+    "verify": "PASS verifiedtrue/checks3 exact A/J/D/rg5; 780 Frontend requests each round; timezone-aware boots21:45:34.983509Z and21:45:29.387366Z valid.",
     "finished_visible": "Dec18 00:46 Asia/Riyadh",
-    "platform_success_observed": true
+    "platform_success_observed": true,
+    "verify_receipt": "/tmp/mezan-monitor-separation-verified-release-v5.json",
+    "verify_receipt_sha256": "b310802e74813d80737c020c3247b691f89d49176464b2dbdd77055156c0032f",
+    "guard_status": {
+      "active": false
+    }
   },
-  "next_safe_action": "Read owned Terminal4 completion of official guard verify --url https://mezansalla.com. Require verifiedtrue/checks3 exact A/J/D/rg5 and statusfalse. If not PASS, diagnose while respecting owned lease; never republish blindly. Then preserve current workspace/env and inspect native assets/Monitoring/legacy review bookmark. Final handoff only after actual proof.",
+  "next_safe_action": "Read rendered native assets view in owned IAB product tab7; confirm financial cards load and review badges/adjustment notices absent, unknown values truthful. Do not click financial actions or recalc. Record final native evidence and completion checkpoint; no further deployment needed.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
@@ -157,6 +162,14 @@
     "D": "cc16ed312b3f481c37c600eb6cdf2d0977ed3dfc",
     "release_id": "rg5-1058d9afabc4bad9ab199ea779fb7800f4d443dabfcde6358e8fdbf01fcb5728",
     "prepare_exit": 0,
-    "receipt": "/tmp/mezan-monitor-separation-prepare-v5.json"
+    "receipt": "/tmp/mezan-monitor-separation-prepare-v5.json",
+    "state": "closed by successful official verification; no abort or forced clear"
+  },
+  "native_verification": {
+    "monitor_saved_result": "PASS shipping unknown remains unknown; accurate no-saved-result wording and no false disconnected-source claim.",
+    "owner_reviews": "PASS sidebar owner legacy Reviews entry absent; Monitoring review overview and loaded saved order reasons available, no visible error.",
+    "legacy_reviews_bookmark": "PASS ?view=reviews redirects to ?view=monitor&review=all.",
+    "assets": "Navigation started after verification; final rendered cards check pending.",
+    "financial_writes": false
   }
 }
