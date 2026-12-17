@@ -8,7 +8,7 @@
   "native_base": "242b2a77a74468bd9e8b849c44a4be98b3dc5757",
   "native_integration_pr": "https://github.com/AMASI-SA/amasi-mobile/pull/409",
   "authorization": "User explicitly requested combining the courier fixes and features with PR409, testing them together, merging and publishing one unified APK above Android95 with an installation link.",
-  "status": "wip_counters_verified_statement_and_native_implementation_pending",
+  "status": "wip_pdf_and_native_verified_visual_and_release_integration_pending",
   "requirements": [
     "Print one courier statement for an inclusive selected date range in Riyadh time, with a summary and delivery/movement table showing credits, debits and running balances.",
     "Use canonical financial amounts, preserve pre-opening carry-forwards and distinguish native unbooked delivery fees from posted money.",
@@ -19,11 +19,13 @@
   "completed": [
     "Earlier canonical pending-receipt fix checkpoint is remotely recoverable at source_parent; final-source focused88, earlier affected268 and wider549 tests passed as documented separately.",
     "Courier directory and individual detail now expose owner/driver-scoped aggregate pending_approvals counts without reading receipt bytes or amounts and without queue-page truncation.",
-    "Four new counter tests passed, including1001 bank receipts, POS separation, unresolved cancellations, fresh HTTP list/detail counts after approval, manager denial, foreign tenant exclusion and read-only empty-directory behavior."
+    "Four new counter tests passed, including1001 bank receipts, POS separation, unresolved cancellations, fresh HTTP list/detail counts after approval, manager denial, foreign tenant exclusion and read-only empty-directory behavior.",
+    "Authorized read-only dated courier PDF route uses the canonical period statement, preserves money exactly, shows prior corrections explicitly and keeps native unbooked fee metadata nonmonetary.",
+    "Final PDF and count source:22 cases passed with no skips; earlier combined PDF, statement and count run:59 passed. Includes real Mongo date boundaries, private HTTP response, full scope and print permissions, and revocation during rendering.",
+    "Native implementation is checkpointed on the task branch: Riyadh date range calendar, protected PDF print/share, complete card/tab badges and scoped lifecycle refresh. TypeScript and focused courier verifiers passed."
   ],
   "incomplete": [
-    "Canonical dated PDF route and reference-style rendering",
-    "Native date selection/printing and card/tab badges",
+    "PDF visual review and native device acceptance",
     "Combined supplier/courier runtime verification and hosted CI",
     "PR409 integration, release identity/build reservation, governed server release and signed APK publication"
   ],
@@ -31,5 +33,5 @@
   "production_financial_writes": false,
   "new_apk_published": false,
   "release_lease_or_publish": "none",
-  "next_safe_action": "Implement a read-only owner-authorized canonical statement PDF path and native UI. Validate print permissions, date bounds, monetary reconciliation, unbooked fee notes, cancellation/session behavior and supplier compatibility before freezing any release."
+  "next_safe_action": "Inspect synthetic PDF pages, run combined supplier/courier checks, checkpoint exact-source evidence, then integrate PR409 and perform the separately governed backend and signed APK release."
 }
