@@ -148,7 +148,7 @@ it('shows SAR debt with the native USD amount and keeps prepaid funds separate',
   expect(rows[1]).not.toContain('علينا');
 });
 
-it('uses the same computed provider net in cards, position lines and the headline, showing pending principal separately',async()=>{
+it('uses the same computed provider net in balance cards, position lines and the headline without review exceptions',async()=>{
   const { ResourceCard } = require('./ApprovedDirectory');
   const provider={...bank,kind:'provider',id:'paypal',name:'باي بال',access:{balance:true,movements:'all',report:true},
     balance:{visible:true,amount:'1567.66',side:'for_us'},provider_position:{currency:'SAR',complete:false,known_net:'1019.73',
@@ -156,8 +156,8 @@ it('uses the same computed provider net in cards, position lines and the headlin
   await show(<><ResourceCard resource={provider}/><ApprovedPosition context={{...context,resources:[bank,provider]}} identity="provider"/></>);
   const card=host.querySelector('.resource'), line=[...host.querySelectorAll('.mz-position-line')].find(el=>el.textContent.includes('باي بال'));
   for(const el of [card,line]) {
-    expect(el.textContent).toContain('1,019.73');expect(el.textContent).toContain('491.82');
-    expect(el.textContent).toContain('2 طلب');expect(el.textContent).toContain('غير مشمولة في الصافي المحتسب');
+    expect(el.textContent).toContain('1,019.73');
+    expect(el.textContent).not.toMatch(/491.82|2 طلب|غير مشمولة في الصافي المحتسب|يحتاج مطابقة/);
     expect(el.textContent).not.toContain('1,567.66');
   }
   expect(host.querySelectorAll('.metric')[1].textContent).toContain('1,019.73');

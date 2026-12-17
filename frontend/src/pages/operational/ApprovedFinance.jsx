@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useOptionalAuth } from '../../context/AuthContext';
 import { grantedWebLink, managedWebPages } from '../../lib/webPageAccess';
 import { simpleBalancesApi as api } from './simpleBalancesApi';
@@ -12,7 +12,7 @@ import BalanceRecoveryProof from './BalanceRecoveryProof';
 import CompletedPaymentRecovery from './CompletedPaymentRecovery';
 import AdSpendCorrections from './AdSpendCorrections';
 import WorkspaceResourcePicker from './WorkspaceResourcePicker';
-import { Amount, Heading, Icon, IconBox, isAsset } from './ApprovedFinanceUI';
+import { Amount, Heading, Icon, isAsset } from './ApprovedFinanceUI';
 import ApprovedHome from './ApprovedHome';
 import ApprovedDirectory from './ApprovedDirectory';
 import './approvedFinance.css';
@@ -41,6 +41,8 @@ const SpecializedEntry = lazy(()=>import('./SimpleBalances').then(m=>({default:m
 const History = lazy(()=>import('./SimpleBalances').then(m=>({default:m.AutomaticHistory})));
 const Reports = lazy(()=>import('./ApprovedReports'));
 const Monitoring = lazy(()=>import('./ApprovedMonitoringCenter'));
+const MonitoringReviews = lazy(()=>import('./ApprovedMonitoringReviews'));
+const ReviewOverview = lazy(()=>import('./ApprovedMonitoringReviews').then(module=>({default:module.ReviewOverview})));
 
 const navigation=[
   ['home','الرئيسية','layout-dashboard'],['assets','الأصول والحسابات','wallet'],['log','سجل الحركات','receipt-text'],
@@ -71,7 +73,7 @@ export function ApprovedFinanceShell({context,view,title,active,to,user,children
   return <div className="mz-finance" dir="rtl"><div className={'shell'+(drawer?' mobile-nav-open':'')}>
     {drawer&&<button className="mobile-mask" aria-label="إغلاق القائمة" onClick={()=>setDrawer(false)}/>}
     <aside className="side"><Link className="brand" to={firstFinance}><span className="brand-mark"><Icon name="scale"/></span><div><b>ميزان ٢</b><small>{user?.store_name||user?.company_name||'الأرصدة التشغيلية'}</small></div></Link>
-    <nav className="nav" aria-label="صفحات الأرصدة">{navigation.filter(([key])=>(key!=='monitor'||context.actor.is_owner) && (key!=='position'||context.actor.is_owner||pages) && (key!=='reports'||context.actor.is_owner) && ((key==='monitor' && context.actor.is_owner) || grantedWebLink(pages,destination(key)))).map(([key,label,icon])=>
+    <nav className="nav" aria-label="صفحات الأرصدة">{navigation.filter(([key])=>(key!=='monitor'||context.actor.is_owner) && (key!=='reviews'||!context.actor.is_owner) && (key!=='position'||context.actor.is_owner||pages) && (key!=='reports'||context.actor.is_owner) && ((key==='monitor' && context.actor.is_owner) || grantedWebLink(pages,destination(key)))).map(([key,label,icon])=>
       <Link key={key} to={destination(key)} className={active===key?'on':''} aria-current={active===key?'page':undefined}><Icon name={icon}/>{label}</Link>)}</nav>
     <div className="side-foot"><div className="profile"><span className="avatar">{context.actor.name?.slice(0,1)||'م'}</span><div><b>{context.actor.name}</b><small>{context.actor.is_owner?'مالك المؤسسة':'موظف العمليات'}</small></div></div><Link to={backTo} className="textbtn finance-return"><Icon name="chevron-left"/>العودة إلى ميزان</Link></div></aside>
     <div className="workspace"><header className="bar"><div className="trail"><button className="desktop-hide glyph-btn" aria-label="القائمة" aria-expanded={drawer} onClick={()=>setDrawer(!drawer)}><Icon name="menu"/></button><Link to={firstFinance}>ميزان ٢</Link><span className="sep">/</span><b>{title}</b></div>
@@ -133,7 +135,7 @@ function FinanceWorkspace({context:bootstrap,identity,user,view,to,params,reload
     const dest=to(name,r,more);
     navigate(grantedWebLink(pages,dest)?dest:pages?.find(page=>page.section==='balances')?.to||'/');
   };
-  const home=()=>go('home'), open=r=>go('ledger',r), issues=r=>go('issues',r);
+  const home=()=>go('home'), open=r=>go('ledger',r);
   const granted=new Set(context.operations.map(o=>typeof o==='string'?o:o.key));
   const canRefund=allowedTo('refund')&&(granted.has('customer.refund_read')||granted.has('customer.refund_request')||granted.has('customer.refund_execute'));
   const canCollect=allowedTo('collections')&&granted.has('courier.review')&&context.capabilities?.review_collections===true;
@@ -187,11 +189,10 @@ function FinanceWorkspace({context:bootstrap,identity,user,view,to,params,reload
     : <p role="status">جارٍ تحميل الحساب المحدد…</p>;
   else switch(view){
     case 'assets':case 'parties':content=<ApprovedDirectory key={view} context={context} people={view==='parties'} to={to} onAdd={canAdd?()=>add(null):null} onCreateCash={view==='assets'?createCash:null}/>;break;
-    case 'log':case 'ledger':content=view==='ledger'&&!selectedIdentity?unavailable:<Ledger key={JSON.stringify([view,selectedIdentity?.kind,selectedIdentity?.id])} {...shared} resource={selected} target={ledgerTarget} onResource={ownerLedger?receiveLedgerResource:undefined} initialMovement={selectedIdentity?.id===recovered?.id && selectedIdentity?.kind===recovered?.kind?recovered:null} initialInvoice={selectedIdentity && savedInvoice?.id===selectedIdentity.id?savedInvoice:null} onAdd={canAdd && (!supplierNeedsOtherEntry || selected.operations.some(key=>key!=='supplier.accrual')) ? (supplierNeedsOtherEntry?r=>go('special-entry',r,{mode:'movement'}):add) : null} onPurchase={selected && canPurchase?()=>navigate(purchaseLink(selected)):null} onBack={returnDirectory} onReviewOrders={allowedTo('issues')?issues:undefined}
+    case 'log':case 'ledger':content=view==='ledger'&&!selectedIdentity?unavailable:<Ledger key={JSON.stringify([view,selectedIdentity?.kind,selectedIdentity?.id])} {...shared} resource={selected} target={ledgerTarget} onResource={ownerLedger?receiveLedgerResource:undefined} initialMovement={selectedIdentity?.id===recovered?.id && selectedIdentity?.kind===recovered?.kind?recovered:null} initialInvoice={selectedIdentity && savedInvoice?.id===selectedIdentity.id?savedInvoice:null} onAdd={canAdd && (!supplierNeedsOtherEntry || selected.operations.some(key=>key!=='supplier.accrual')) ? (supplierNeedsOtherEntry?r=>go('special-entry',r,{mode:'movement'}):add) : null} onPurchase={selected && canPurchase?()=>navigate(purchaseLink(selected)):null} onBack={returnDirectory}
       canOpenOrderDetails={Boolean(context.actor?.is_owner || pages?.some(page=>page.id==='detail.order' && !page.owner_only))}
       onStatements={canStatements?(r,section)=>openSpecialist(statementTarget(r,section)):undefined}
       canUploadStatements={Boolean(canStatements && writePage('balances.statements'))}
-      onReviewCustomerRefunds={canRefund?()=>go('refund'):undefined} onReviewCustomerCollections={canCustomerCollect?()=>go('customer-collections'):undefined}
       onProviderHistory={canHistory?r=>openSpecialist('/operational-balances/provider-history?provider='+encodeURIComponent(r.id)):undefined}
       onHistory={row=>{setHistoryPage(1);setModal({history:selected?.kind===row.party_type&&selected.id===row.party_id?selected:{kind:row.party_type,id:row.party_id}})}}
       onExpected={(r,summary)=>setModal({expected:summary,resource:r})} onReviewCollections={canCollect?collections:undefined}/>;break;
@@ -217,18 +218,7 @@ function FinanceWorkspace({context:bootstrap,identity,user,view,to,params,reload
     case 'customer-collections':content=canCustomerCollect?<CustomerCollections {...shared} readOnly={!writePage('balances.customer-collections')} onBack={()=>go('entry')} onSaved={refreshAfterReview}/>:unavailable;break;
     case 'issues':content=<Issues {...shared} resource={selected} onBack={()=>selected?open(selected):go('reviews')} onReviewCollections={canCollect?collections:undefined}/>;break;
     case 'collections':content=canCollect?<ReviewCollections {...shared} readOnly={!writePage('balances.collections')} driverId={selected?.kind==='store_driver'?selected.id:''} onBack={()=>go('reviews')} onChanged={refreshAfterReview}/>:unavailable;break;
-    case 'reviews':content=<><Heading title="تحتاج مراجعة" subtitle="افتح الطلب أو الحركة لمعرفة السبب ومراجعة المصدر."/>
-      {(canRefund || canCustomerCollect) && <section className="panel sheet"><div className="section-head"><h2>مبالغ العملاء بانتظار التأكيد</h2></div>
-        {canRefund && <Link className="review-item customer-adjustment-link" to={to('refund')}><IconBox name="corner-down-left" tone="provider"/><span>رد مبالغ العملاء</span><Icon name="chevron-left" className="end"/></Link>}
-        {canCustomerCollect && <Link className="review-item customer-adjustment-link" to={to('customer-collections')}><IconBox name="arrow-down-left" tone="c-in"/><span>تحصيل المبالغ المتبقية على العملاء</span><Icon name="chevron-left" className="end"/></Link>}
-      </section>}
-      {allowedTo('issues')&&context.capabilities?.review_orders===true&&<Link to={to('issues')} className="issue-notice"><IconBox name="clipboard-list" tone="c-wait"/><span><strong>طلبات تحتاج مراجعة</strong><small>اعرض أرقام الطلبات وسبب المراجعة لكل طلب.</small></span><b>عرض الطلبات <Icon name="chevron-left"/></b></Link>}
-      {canCollect?<section className="panel sheet"><div className="section-head"><h2>حركات مالية تنتظر المراجعة</h2></div><Link className="review-item" to={to('collections')}><IconBox name="receipt-text" tone="provider"/><span><b>مراجعة تحصيلات الموصلين</b><small className="under">تحويلات العملاء وإيصالات الشبكة</small></span><Icon name="chevron-left" className="end"/></Link></section>:
-      <p className="under">تظهر لك المراجعات المتاحة لحسابك.</p>}
-      {context.actor.is_owner && <section className="panel sheet"><div className="section-head"><h2>مراجعات الأرصدة والمصادر</h2></div>
-        <Link className="review-item" to="/operational-balances/shipping-review"><IconBox name="truck" tone="party"/><span>مراجعة أجور الشحن</span><Icon name="chevron-left" className="end"/></Link>
-        <Link className="review-item" to="/operational-balances/provider-history"><IconBox name="history" tone="party"/><span>مراجعة الطلبات السابقة</span><Icon name="chevron-left" className="end"/></Link>
-      </section>}</>;break;
+    case 'reviews':content=<ReviewOverview context={context} user={user} to={to}/>;break;
     case 'position':content=context.actor.is_owner||pages?<Position {...shared} scoped={!context.actor.is_owner} onBack={home} onOpen={r=>{if(allowedTo('ledger',r))open(r)}} canOpen={r=>allowedTo('ledger',r)}/>:unavailable;break;
     case 'tools':content=<Tools {...shared} pages={pages} onBack={home}/>;break;
     case 'reports':content=context.actor.is_owner?<Reports {...shared}/>:unavailable;break;
@@ -283,12 +273,28 @@ export default function ApprovedFinance({defaultView='home'}) {
   if(!read.data)return <div className="mz-finance" dir="rtl"><main className="content"><Heading title="الأرصدة التشغيلية"/>{error?
     <><p role="alert" className="note">{error}</p><button className="button" onClick={retry}>{sessionUnavailable?'إعادة التحقق من الجلسة':'إعادة المحاولة'}</button>
     {!sessionUnavailable&&grantedWebLink(pages,'/operational-balances?view=specialized')&&<Link className="textbtn" to="/operational-balances?view=specialized">الإعدادات والعمليات المتخصصة</Link>}</>:<p role="status">{auth?.loading?'جارٍ التحقق من الجلسة…':'جارٍ تحميل الأرصدة…'}</p>}</main></div>;
+  // Preserve old bookmarks while making the owner's review queue part of
+  // Monitoring. Staff keep their existing resource-scoped review permissions.
+  if (read.data.actor?.is_owner === true && ['reviews','issues'].includes(view)) {
+    const next=new URLSearchParams(params);
+    next.set('view','monitor');
+    next.set('review',view==='issues'?'orders':'all');
+    return <Navigate replace to={location.pathname+'?'+next}/>;
+  }
   // Monitor intentionally bypasses FinanceWorkspace: no balance freshness hook,
   // resource selection, report read, or auto-refresh on monitor navigation.
   if (view === 'monitor') return <ApprovedFinanceShell context={read.data}
     user={auth?.user} view={view} title="إدارة المراقبة" active="monitor" to={to}>
     {read.data.actor?.is_owner === true
-      ? <Suspense fallback={<p role="status">جارٍ فتح إدارة المراقبة…</p>}><Monitoring/></Suspense>
+      ? <Suspense fallback={<p role="status">جارٍ فتح إدارة المراقبة…</p>}>
+        <nav className="filters screen-only" aria-label="صفحات إدارة المراقبة">
+          <Link className="button" to={to('monitor')}>أقسام المراقبة</Link>
+          <Link className="button" to={to('monitor',null,{review:'all'})}>مراجعة الطلبات والتحصيلات</Link>
+        </nav>
+        {['all','orders'].includes(params.get('review'))
+          ? <MonitoringReviews context={read.data} identity={identity} user={auth?.user} to={to}/>
+          : <Monitoring/>}
+      </Suspense>
       : <p className="note" role="alert">إدارة المراقبة متاحة للمالك فقط.</p>}
   </ApprovedFinanceShell>;
   return <FinanceWorkspace key={JSON.stringify([identity,read.data.session_scope,read.data.permission_version])} identity={identity} user={auth?.user} context={read.data} view={view} params={params} to={to} reload={read.reload}/>;

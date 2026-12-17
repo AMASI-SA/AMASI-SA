@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "WIP: source investigation complete, implementation pending",
+  "status": "UI source implemented and locally verified; normal PR review pending",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-balance-separation-20261217",
   "reviewed_base": "d69afc7f5f5158f99851c414a28bcc596521e054",
@@ -25,10 +25,28 @@
   "verification": {
     "git_status_before_work": "clean",
     "nested_agents_files": "root AGENTS.md only",
-    "tests": "not run yet"
+    "regression_before_fix": "Two meaningful regressions failed as expected: exception badges on balance cards; absent saved result misrepresented as disconnected source.",
+    "focused_frontend": "12 suites / 133 tests passed, zero skips, exit 0 (Node 24.19.0 / Yarn 1.22.22).",
+    "commands": "yarn --cwd frontend test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}' --runTestsByPath [12 focused suites] --silent",
+    "coverage": "Balance amounts and unknown values, cards/home/ledger/position, owner queue navigation and old bookmarks, session/resource mismatches, amount visibility, staff review permissions, monitor landing read isolation.",
+    "backend_changes": "none"
   },
+  "delivery_plan": [
+    "Review this crosscutting UI source separately from the monitor-only saved-result message patch.",
+    "Certify the merged UI source with an intent-only reviewed B0, without publishing Live.",
+    "Apply the already-tested monitor-only message patch on that reviewed base; its existing writer-boundary gate stays unchanged.",
+    "Build and certify the final merged source, then perform one authorized protocol-v5 Live release."
+  ],
+  "ui_completed": [
+    "Balance cards/home/ledger/position no longer render exception badges or pending customer-adjustment amounts.",
+    "Owner review and issue bookmarks redirect into Monitoring while retaining resource/search/page filters.",
+    "Explicit Monitoring navigation retains saved order reasons, provider principal exceptions and customer-adjustment evidence.",
+    "Existing staff-scoped review and authorized manual processing routes remain available.",
+    "Provider order ledgers keep factual known/unknown amounts without rendering review reasons."
+  ],
+  "monitor_message_patch": "Preserved separately until the UI base is reviewed; combined 133-test verification includes the truthful missing-result wording.",
   "pull_request": null,
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Add UI regression coverage, implement separation, run focused frontend tests and review the exact diff."
+  "next_safe_action": "Run the focused suites on the UI-only split, push a recoverable source checkpoint and open a Draft PR against current production."
 }

@@ -64,11 +64,11 @@ test('statement print is a fresh full-period permissioned read independent of th
   } finally { window.print=print; }
 });
 
-test('bank ledger opens unposted status holds separately from credited movements', async () => {
+test('bank ledger keeps credited movements separate from monitoring exceptions', async () => {
   const onReviewOrders = jest.fn();
   await render({onReviewOrders});
-  await click('إيصالات تحويل غير معتمدة بسبب حالة الطلب');
-  expect(onReviewOrders).toHaveBeenCalledWith(bank);
+  expect(host.querySelector('.issue-notice')).toBeNull();
+  expect(onReviewOrders).not.toHaveBeenCalled();
   expect(host.querySelector('tbody').textContent).not.toContain('غير معتمدة بسبب حالة الطلب');
   await render({onReviewOrders, resource:{...bank, access:{...bank.access, movements:'own'}}});
   expect(host.textContent).not.toContain('غير معتمدة بسبب حالة الطلب');
@@ -124,7 +124,7 @@ test('balance-only account opened from a directory loads its own balance without
   expect(host.textContent).toContain('170.45');
 });
 
-test('a demand provider ledger keeps saved snapshot dates with customer adjustment review actions',async()=>{
+test('a demand provider ledger keeps saved snapshot dates without customer review exceptions',async()=>{
   const provider={...bank,kind:'provider',id:'tabby',name:'تابي',order_issues_count:0,
     customer_adjustments:{currency:'SAR',refund_pending_count:1,refund_pending_amount:'100.00',collection_pending_count:2,collection_pending_amount:'25.00'}};
   api.ledger.mockImplementation(async(kind,id,params)=>({...paged(params),resource:provider,provider_orders:true,
@@ -132,11 +132,8 @@ test('a demand provider ledger keeps saved snapshot dates with customer adjustme
   const onReviewCustomerRefunds=jest.fn(),onReviewCustomerCollections=jest.fn();
   await render({resource:provider,context:{...ctx,demandOnly:true,resources:[]},onReviewCustomerRefunds,onReviewCustomerCollections});
   expect(host.querySelector('[aria-label="تاريخ البيانات المحفوظة"]').textContent).toContain('تجهيز هذا العرض');
-  const actions=host.querySelector('[aria-label="رد المبالغ وتحصيل المتبقي"]');
-  expect(actions.querySelector('.adjustment-badge.refund').textContent).toContain('100.00');
-  expect(actions.querySelector('.adjustment-badge.collection').textContent).toContain('25.00');
-  await click('مراجعة رد مبالغ العملاء');await click('مراجعة تحصيل المتبقي على العملاء');
-  expect(onReviewCustomerRefunds).toHaveBeenCalledTimes(1);expect(onReviewCustomerCollections).toHaveBeenCalledTimes(1);
+  expect(host.querySelector('.adjustment-badges, .customer-adjustment-links, .issue-notice')).toBeNull();
+  expect(onReviewCustomerRefunds).not.toHaveBeenCalled();expect(onReviewCustomerCollections).not.toHaveBeenCalled();
   expect(api.ledger).toHaveBeenCalledTimes(1);expect(api.ledger.mock.calls[0][3].demand).toBe(true);
   expect(api.movements).not.toHaveBeenCalled();expect(api.statement).not.toHaveBeenCalled();
 });

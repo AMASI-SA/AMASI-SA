@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { useOptionalAuth } from '../../context/AuthContext';
 import ApprovedFinance from './ApprovedFinance';
 import { simpleBalancesApi as api } from './simpleBalancesApi';
+import { operationalMonitoringApi as monitoring } from './operationalMonitoringApi';
 
 jest.mock('react-router-dom', () => { global.TextEncoder = require('util').TextEncoder; return jest.requireActual('react-router'); });
 jest.mock('../../context/AuthContext', () => ({ useOptionalAuth: jest.fn() }));
@@ -14,6 +15,9 @@ jest.mock('./simpleBalancesApi', () => ({ simpleBalancesApi: {
   ledger: jest.fn(), movements: jest.fn(), resource: jest.fn(), statement: jest.fn(),
   customerAdjustments: jest.fn(),
 }, simpleBalanceError: () => 'تعذر تحميل البيانات.' }));
+jest.mock('./operationalMonitoringApi', () => ({ operationalMonitoringApi: {
+  overview: jest.fn().mockResolvedValue({ categories: [] }), section: jest.fn(),
+} }));
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 const flush = async () => { for (let n = 0; n < 16; n += 1) await Promise.resolve(); };
@@ -32,6 +36,7 @@ const ledgerPage = (item, extra = {}) => ({ resource: item, items: [], total: 0,
 let host, root;
 beforeEach(() => {
   jest.clearAllMocks(); jest.useFakeTimers();
+  monitoring.overview.mockResolvedValue({ categories: [] });
   api.selection.mockReset(); api.ledger.mockReset(); api.movements.mockReset(); api.resource.mockReset(); api.statement.mockReset();
   Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
   Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
@@ -52,6 +57,19 @@ test('home requests only bootstrap and exact compact home, never totals its card
   expect(host.querySelectorAll('.homecards .resource')).toHaveLength(1);
 });
 
+test('home keeps its recorded totals when saved review exceptions exist', async () => {
+  api.home.mockResolvedValue({ ...home(), has_order_issues: true,
+    resources: [{ ...resource('منصة الاختبار', '37.12'), kind: 'provider', order_issues_count: 4,
+      customer_adjustments: { currency: 'SAR', refund_pending_count: 1, refund_pending_amount: '9.00' } }] });
+  await open();
+  expect(host.querySelector('.hero .big').textContent).toContain('810.34');
+  expect(host.querySelector('.resource .number').textContent).toContain('37.12');
+  expect(host.querySelector('.issue-notice, .issue-badge, .adjustment-badge')).toBeNull();
+  expect(host.querySelector('main').textContent).not.toMatch(/تحتاج مراجعة|ينتظر التأكيد/);
+  expect(api.customerAdjustments).not.toHaveBeenCalled();
+  expect(api.directory).not.toHaveBeenCalled();
+});
+
 test('opening a directory directly never prepares home or other pages', async () => {
   await open('/operational-balances?view=parties');
   expect(api.directory).toHaveBeenCalledWith({ group: 'parties', page: 1, page_size: 24 }, expect.objectContaining({ demand: true }));
@@ -64,13 +82,15 @@ test('reviews use bootstrap capabilities and retain customer adjustment links wi
     capabilities:{review_orders:true,review_collections:true}});
   await open('/operational-balances?view=reviews');
   const links=[...host.querySelectorAll('main a')].map(anchor=>anchor.getAttribute('href'));
-  for(const view of ['refund','customer-collections','issues','collections']) expect(links).toContain('/operational-balances?view='+view);
+  for(const view of ['refund','customer-collections','collections']) expect(links).toContain('/operational-balances?view='+view);
+  expect(links).toContain('/operational-balances?view=monitor&review=orders');
+  expect(host.querySelector('nav.nav [aria-current="page"]').textContent).toBe('إدارة المراقبة');
   expect(host.textContent).toContain('مبالغ العملاء بانتظار التأكيد');
   expect(api.bootstrap).toHaveBeenCalledTimes(1);
   for(const read of [api.home,api.directory,api.options,api.context,api.selection]) expect(read).not.toHaveBeenCalled();
 });
 
-test('demand provider cards retain snapshot dates and separate refund and collection amounts', async () => {
+test('demand provider cards retain snapshot dates without refund and collection exceptions', async () => {
   const provider={...resource('تابي','500.00'),kind:'provider',access:{balance:true,movements:'all',report:true},order_issues_count:0,
     customer_adjustments:{currency:'SAR',refund_pending_count:2,refund_pending_amount:'100.00',collection_pending_count:1,collection_pending_amount:'25.00'}};
   api.directory.mockResolvedValue({...page([provider]),snapshot:{display_only:true,as_of:'2026-11-18T12:00:00Z',generated_at:'2026-11-22T09:00:00Z'}});
@@ -78,8 +98,7 @@ test('demand provider cards retain snapshot dates and separate refund and collec
   expect(host.querySelector('[aria-label="تاريخ البيانات المحفوظة"]').textContent).toContain('آخر احتساب للمصادر');
   const card=host.querySelector('.resource');
   expect(card.querySelector('.number').textContent).toContain('500.00');
-  expect(card.querySelector('.adjustment-badge.refund').textContent).toContain('2 طلب · رد ينتظر التأكيد 100.00');
-  expect(card.querySelector('.adjustment-badge.collection').textContent).toContain('1 طلب · تحصيل ينتظر التأكيد 25.00');
+  expect(card.querySelector('.adjustment-badge')).toBeNull();
   expect(card.querySelector('.issue-badge')).toBeNull();
   expect(api.directory).toHaveBeenCalledTimes(1);expect(api.home).not.toHaveBeenCalled();expect(api.context).not.toHaveBeenCalled();
 });
@@ -178,9 +197,9 @@ test('an owner opens one ledger without a selection read and exposes only its va
 });
 
 test.each([
-  ['refund', 'مراجعة رد مبالغ العملاء', 'إرجاع مبلغ لعميل'],
-  ['collection', 'مراجعة تحصيل المتبقي على العملاء', 'تحصيل متبقي طلب'],
-])('one owner provider ledger reveals validated customer adjustments before opening %s review', async (direction, action, title) => {
+  ['refund', 'إرجاع مبلغ لعميل'],
+  ['collection', 'تحصيل متبقي طلب'],
+])('owner provider ledger omits exceptions and opens %s review through Monitoring', async (direction, title) => {
   const summary = { currency: 'SAR', refund_pending_count: 2, refund_pending_amount: '100.00',
     collection_pending_count: 1, collection_pending_amount: '25.00' };
   const item = ownerResource('tabby', { kind: 'provider', name: 'تابي من الكشف الموثق',
@@ -202,18 +221,16 @@ test.each([
 
   await act(async () => { finishLedger(ledgerPage(item, { provider_orders: true,
     snapshot: { display_only: true, as_of: '2026-11-18T12:00:00Z', generated_at: '2026-11-22T09:00:00Z' } })); await flush(); });
-  const actions = host.querySelector('[aria-label="رد المبالغ وتحصيل المتبقي"]');
   expect(host.querySelector('h1').textContent).toContain(item.name);
-  expect(actions.querySelector('.adjustment-badge.refund').textContent).toContain('2 طلب · رد ينتظر التأكيد 100.00');
-  expect(actions.querySelector('.adjustment-badge.collection').textContent).toContain('1 طلب · تحصيل ينتظر التأكيد 25.00');
-  expect([...actions.querySelectorAll('button')].map(button => button.textContent)).toEqual([
-    'مراجعة رد مبالغ العملاء', 'مراجعة تحصيل المتبقي على العملاء']);
+  expect(host.querySelector('.adjustment-badges, .customer-adjustment-links, .issue-notice')).toBeNull();
   expect(host.querySelector('[aria-label="تاريخ البيانات المحفوظة"]').textContent).toContain('تجهيز هذا العرض');
   expect(api.ledger).toHaveBeenCalledTimes(1);
   expect(api.selection).not.toHaveBeenCalled();
   expect(api.customerAdjustments).not.toHaveBeenCalled();
 
-  await act(async () => { [...actions.querySelectorAll('button')].find(button => button.textContent === action).click(); await flush(); });
+  await go('monitor');
+  await act(async () => { host.querySelector('a[href="/operational-balances?view=monitor&review=all"]').click(); await flush(); });
+  await act(async () => { host.querySelector('a[href="/operational-balances?view='+(direction === 'refund' ? 'refund' : 'customer-collections')+'"]').click(); await flush(); });
   expect(host.querySelector('h1').textContent).toBe(title);
   expect(host.querySelector('.trail b').textContent).toBe(title);
   expect(host.querySelector('nav.nav [aria-current="page"]').getAttribute('href')).toBe('/operational-balances?view=home');

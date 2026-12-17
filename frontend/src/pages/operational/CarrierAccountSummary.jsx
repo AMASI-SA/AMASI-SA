@@ -16,7 +16,7 @@ export default function CarrierAccountSummary({ summary, resource }) {
   return <section className="panel sheet carrier-summary" aria-label="تحصيلات الشركة وأجور الشحن">
     <div className="section-head"><h2>تحصيلات الشركة وأجور الشحن</h2><Icon name="truck"/></div>
     <p className="subtitle">من بداية الأرصدة إلى آخر احتساب: {date(summary.as_of)}. هذا ملخص الحساب كاملًا، مستقل عن تصفية الفترة والحركات أدناه.</p>
-    {!summary.complete && <p className="note warning">بعض الإثباتات أو توزيعات السداد تحتاج مراجعة. المبلغ غير المتاح ليس صفرًا، ولا يُخصم تلقائيًا من التحصيل.</p>}
+    {!summary.complete && <p className="under">تعتمد المبالغ على الإثباتات وتوزيعات السداد المحفوظة. المبلغ غير المتاح ليس صفرًا، ولا يُخصم تلقائيًا من التحصيل.</p>}
     <div className="metrics">
       <div className="metric"><small>{summary.complete ? 'إجمالي ما لنا لدى الشركة' : 'المثبت لنا لدى الشركة'}</small><strong>{money(summary.receivable, summary.currency)}</strong></div>
       <div className="metric"><small>{summary.complete ? 'إجمالي ما علينا للشركة' : 'المثبت علينا للشركة'}</small><strong>{money(summary.payable, summary.currency)}</strong></div>

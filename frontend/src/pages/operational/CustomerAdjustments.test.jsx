@@ -10,16 +10,19 @@ let host,root;
 beforeEach(()=>{jest.clearAllMocks();host=document.createElement('div');document.body.appendChild(host);root=createRoot(host);});
 afterEach(()=>{act(()=>root.unmount());host.remove();});
 const render=async element=>act(async()=>root.render(element));
-test('provider adjustments use separate colored amounts and counts without changing the computed balance or fee issue count',async()=>{
+test('balance cards retain their amount without exposing review or adjustment exceptions',async()=>{
   const resource={kind:'provider',id:'salla',name:'سلة',currency:'SAR',access:{balance:true,movements:'all',report:true},balance:{visible:true,amount:'390.00'},order_issues_count:3,
     provider_position:{complete:true,net:'390.00',currency:'SAR',paid_orders:4,uncomputed_principal:'0.00',
       customer_adjustments:{refund_pending_count:1,refund_pending_amount:'100.00',collection_pending_count:2,collection_pending_amount:'30.00',currency:'SAR'}}};
   await render(<ResourceCard resource={resource}/>);
   expect(host.querySelector('.number').textContent).toContain('390.00');
-  expect(host.querySelector('.issue-badge').textContent).toContain('3 طلبات');
-  expect(host.querySelector('.adjustment-badge.refund').textContent).toContain('100.00');
-  expect(host.querySelector('.adjustment-badge.collection').textContent).toContain('2 طلب');
-  expect(host.querySelector('.adjustment-badge.collection').textContent).toContain('30.00');
+  expect(host.querySelector('.issue-badge, .adjustment-badge')).toBeNull();
+  expect(host.textContent).not.toMatch(/تحتاج مراجعة|ينتظر التأكيد/);
+  await render(<ResourceCard resource={{...resource,provider_position:{...resource.provider_position,
+    complete:false,net:null,known_net:'37.12',uncomputed_principal:'351.00',uncomputed_orders:3}}}/>);
+  expect(host.querySelector('.number').textContent).toContain('37.12');
+  expect(host.textContent).toContain('الصافي المحتسب');
+  expect(host.textContent).not.toMatch(/390.00|351.00|يحتاج مطابقة|غير المحتسبة|مكتمل/);
   await render(<ResourceCard resource={{...resource,access:{...resource.access,movements:'own'}}}/>);
   expect(host.querySelector('.adjustment-badge')).toBeNull();
 });

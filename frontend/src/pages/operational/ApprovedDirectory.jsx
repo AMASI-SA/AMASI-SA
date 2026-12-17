@@ -1,29 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AdBalance, Amount, Heading, Icon, ResourceIcon, assetGroups, isAsset, issueLabel, partyGroups, searchable, styleOf } from './ApprovedFinanceUI';
+import { AdBalance, Amount, Heading, Icon, ResourceIcon, assetGroups, isAsset, partyGroups, searchable, styleOf } from './ApprovedFinanceUI';
 import { minorUnits, signedResourceBalance } from './simpleBalancesModel';
 import { simpleBalancesApi as api } from './simpleBalancesApi';
 import { assertWorkspace, retryWorkspaceRead, useWorkspaceRead, validResourcePage } from './workspaceReadHooks';
 import WorkspaceSnapshot from './WorkspaceSnapshot';
-import { CustomerAdjustmentBadges } from './CustomerAdjustments';
 
 export function ProviderAmount({ resource }) {
   const position=resource.provider_position;
   if (!resource.access?.balance || resource.balance?.visible===false) return <small>عرض الحساب</small>;
   if (!position) {
     const balance=resource.balance;
-    return minorUnits(balance?.amount)===null ? <small>يحتاج مطابقة</small> :
+    return minorUnits(balance?.amount)===null ? <small>الرصيد غير متاح</small> :
       <><Amount value={balance.side==='for_party'?'-'+balance.amount:balance.amount} currency={resource.currency}/><small className="under">الرصيد المسجّل</small></>;
   }
   const value=position.complete ? position.net : position.known_net;
   const available=minorUnits(value)!==null;
-  return <>{available ? <Amount value={value} currency={position.currency}/> : <small>يحتاج مطابقة</small>}
-    {available && !position.complete && <small className="under">الصافي المحتسب · يحتاج مطابقة</small>}
-    {(minorUnits(position.uncomputed_principal)>0n || position.uncomputed_principal_complete===false) &&
-      <small className="under">قيمة الطلبات غير المحتسبة قبل العمولة: <Amount value={position.uncomputed_principal} currency={position.currency}/>
-        {position.uncomputed_principal_complete===false && ' · القيمة المعروفة فقط'}
-        {resource.access.movements==='all' && resource.access.report && Number.isInteger(position.uncomputed_orders) && ` · ${position.uncomputed_orders} طلب`}
-        <span className="under">غير مشمولة في الصافي المحتسب · تحتاج مطابقة</span></small>}
+  return <>{available ? <Amount value={value} currency={position.currency}/> : <small>الرصيد غير متاح</small>}
+    {available && !position.complete && <small className="under">الصافي المحتسب</small>}
     {resource.access.movements==='all' && resource.access.report && Number.isInteger(position.paid_orders) &&
       <small className="under">الطلبات المدفوعة · {position.paid_orders}</small>}</>;
 }
@@ -38,8 +32,6 @@ export function ResourceCard({ resource, href }) {
     <strong>{resource.name}</strong><div className="number">{resource.kind==='provider' ? <ProviderAmount resource={resource}/> :
       visible ? (resource.kind === 'ad_account' ? <AdBalance resource={resource} /> : <Amount value={actual} currency={resource.currency} />) : <small>عرض الحساب</small>}</div>
     {visible && !isAsset(resource.kind) && <span className="under">{value.side==='for_party'?'له عند المؤسسة':value.side==='for_us'?'عليه للمؤسسة':'الحساب متوازن'}</span>}
-    {resource.order_issues_count > 0 && <span className="issue-badge"><Icon name="circle-alert"/>{issueLabel(resource.order_issues_count)}</span>}
-    {resource.kind === 'provider' && resource.access?.movements === 'all' && resource.access?.report && <CustomerAdjustmentBadges summary={resource.customer_adjustments || resource.provider_position?.customer_adjustments}/>}
   </Card>;
 }
 

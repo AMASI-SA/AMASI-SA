@@ -98,10 +98,11 @@ test('provider cards show known partial totals and keep protected amounts and co
   await render('assets');
   const cards=[...host.querySelectorAll('.resource')];
   expect(cards[0].textContent).toContain('50.10');
-  expect(cards[0].textContent).toContain('الصافي المحتسب · يحتاج مطابقة');
+  expect(cards[0].textContent).toContain('الصافي المحتسب');
+  expect(cards[0].textContent).not.toContain('يحتاج مطابقة');
   expect(cards[0].textContent).toContain('الطلبات المدفوعة · 5');
   expect(cards[0].textContent).not.toContain('540.00');
   expect(cards[1].textContent).not.toMatch(/50.10|540.00|الطلبات المدفوعة/);
-  expect(cards[2].textContent).toContain('يحتاج مطابقة');
+  expect(cards[2].textContent).toContain('الرصيد غير متاح');
   expect(cards[2].textContent).not.toContain('0.00');
 });

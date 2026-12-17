@@ -62,6 +62,5 @@ function HomeContents({context,to,onDetail,canAdd,onCreateCash,allowedTo=()=>tru
       <tbody>{recent.map(row=><tr key={row.event_id||row.id}><td><button className="tablelink" onClick={()=>onDetail(row)}><MovementIcon type={row.movement_type}/><span>{movementTitle(row)}<small>{movementDate(row)} · {movementRecorder(row)}</small></span></button></td>
       <td>{row.from_name && row.to_name ? <>{row.from_name} ← {row.to_name}</> : row.party_name}</td><td><Amount value={row.amount} currency={row.currency}/></td><td><span className="pill st-done">مسجّلة</span></td><td><bdi>{row.reference||row.order_number||'—'}</bdi></td></tr>)}</tbody></table></div>:
       <p className="empty">{Array.isArray(recent)?'لا توجد حركات مسجّلة متاحة لك.':'يمكنك فتح سجل الحركات لعرض التفاصيل.'}</p>}</section>
-    {allowedTo('reviews')&&(context.summary ? context.has_order_issues : context.resources.some(r=>r.order_issues_count>0 || r.order_issues_count===null)) && <Link className="section issue-notice" to={to('reviews')}><IconBox name="clock-3" tone="c-wait"/><strong>طلبات تحتاج مراجعة</strong><b>عرض الطلبات <Icon name="chevron-left"/></b></Link>}
   </>;
 }
