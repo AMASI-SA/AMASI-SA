@@ -97,7 +97,13 @@ def project_supplier_invoice_display(lines, pieces, *, expected_total_halalas=No
                 raise ValueError("supplier_display_source_product_mismatch")
             identity = (str(original["product_id"]), str(original.get("sku") or ""),
                         str(original.get("variant_id") or original.get("salla_variant_id") or ""))
-            group_key = json.dumps([*identity, cost.numerator, cost.denominator], ensure_ascii=False, separators=(",", ":"))
+            # Only the updated mobile draft opts in. Keep finalized/legacy display
+            # contracts and original per-line service rounding intact.
+            grouping = [*identity, cost.numerator, cost.denominator]
+            choices = original.get("invoice_choice_labels")
+            if isinstance(choices, list) and choices and all(isinstance(x, str) for x in choices):
+                grouping.extend([base, sorted(set(choices))])
+            group_key = json.dumps(grouping, ensure_ascii=False, separators=(",", ":"))
             rendered_services = []
             amount = base
             for service, (unit, source_total, allocated) in zip(services, allocations):
