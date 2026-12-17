@@ -82,10 +82,15 @@ def _products(stored, *, opening_cached_options=False):
         if opening_cached_options or 'mezan_inventory_option_policy' in row:
             from operational_opening_options import opening_option_source
             row=opening_option_source(row)
+        if opening_cached_options:
+            from salla_stock_opening import normalize_variants, cached_counts
+            row=normalize_variants(row)
         options,issues=option_contract(row)
         policy = row.get('mezan_inventory_option_policy')
         revision = policy.get('revision', 0) if isinstance(policy, dict) else 0
         result.append({'id':identity,'kind':'product','name':row['name'],'image_url':image_url(row.get('main_image')),'sku':row.get('sku') or '', 'unit':row.get('unit') or 'piece','options':options,'configuration_issues':issues,'selection_combinations':combinations(row,options),'conditional_rules_verified':not issues,'configuration_contract_version':2,'physical_option_ids':[option['id'] for option in options if option.get('stock_identity')], 'inventory_option_policy_revision': revision})
+        if opening_cached_options and row.get('salla_openings_v1'):
+            result[-1]['salla_counts'] = cached_counts(row)
     return result
 
 
