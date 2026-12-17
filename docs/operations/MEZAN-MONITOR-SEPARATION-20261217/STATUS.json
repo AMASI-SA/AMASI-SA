@@ -1,6 +1,6 @@
 {
   "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
-  "status": "All source merged; exact final A candidate building; no Live publication yet",
+  "status": "Exact final A official manual candidate building after expected Production source-push refusal",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/monitor-saved-result-messages-wip-20261217",
   "ui_source_branch": "codex/monitor-balance-separation-20261217",
@@ -65,7 +65,7 @@
   "user_response": "User will resolve the GitHub billing issue later. Leave #2488 as Draft; do not merge or publish while required checks cannot run.",
   "production_changed": false,
   "deployment": "none for this task; no release lease created",
-  "next_safe_action": "Read official exact-A push candidate run50159637195. Require success, verify downloaded artifact ZIP and independently compare full Git manifests/identity. Commit only exact candidate intent as final B on codex/monitor-balance-final-release-20261217; normal required checks and both Linux clean-clone rehearsals, normal merge. Only then fresh cloud status and guarded one Live release.",
+  "next_safe_action": "Require official workflow_dispatch candidate50159990825 on exact Aef3f462 and reviewed Jui d346c7000 to succeed. Download/verify actual artifact ZIP and Git manifests/identity, freeze intent-only final B, normal required checks and both Linux clean-clone rehearsals, normal merge. Then fresh cloud status and one guarded v5 Live release.",
   "ui_source_merge": "87ad3dc81aa48ff195f75051ab54e8f0a10034a2",
   "ui_source_tree": "c467fd1592025943ea0a9ed45c18f0c1d040679d",
   "certificate": {
@@ -107,8 +107,9 @@
     "A": "ef3f462a2898510224b09634661de8d8be47bd6a",
     "source_tree": "2f5fdd4bbb839ff58cbacba1c357091835d7984d",
     "reviewed_J": "d346c70001b153f84762d5c81494e9de1bd9d051",
-    "candidate_run": 50159637195,
+    "candidate_run": 50159990825,
     "resolver": "Exact J accepted by official Git resolver; no full-history intent event in J..A.",
-    "ci": "All four required source checks, unchanged writer boundary, Monitoring focused Python and synthetic browser/compile acceptance PASS. #2491 merged normally; source merge tree equivalent to 9e9dc956e."
+    "ci": "All four required source checks, unchanged writer boundary, Monitoring focused Python and synthetic browser/compile acceptance PASS. #2491 merged normally; source merge tree equivalent to 9e9dc956e.",
+    "automatic_push_result": "50159637195 frontend refused source A by explicit rule: Production push must be reviewed schema-2 B, not candidate A. Not treated as PASS; no workflow/resolver/guard changed."
   }
 }
