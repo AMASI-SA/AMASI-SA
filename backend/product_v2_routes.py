@@ -190,7 +190,7 @@ async def ensure_product_v2_indexes(db: Any) -> None:
 
 
 async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
-    from salla_stock_opening import capture_openings
+    from salla_stock_opening import capture_openings, return_index
     await ensure_product_v2_indexes(db)
     run_id = uuid.uuid4().hex
     started_at = _now()
@@ -213,6 +213,7 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
     error_sample: list[dict[str, Any]] = []
 
     try:
+        evidence = await return_index(db, user_id)
         cost_changed = False
         page = 1
         while page <= MAX_PRODUCT_PAGES:
@@ -247,6 +248,9 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                             "variants_count": 1,
                             "details_synced_at": 1,
                             "salla_openings_v1": 1,
+                            "quantity": 1,
+                            "unlimited_quantity": 1,
+                            "salla_product_id": 1,
                         },
                     )
                     fresh = dict(doc)
@@ -257,7 +261,7 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                             or len(existing["variants"])
                         )
                     if existing and existing.get("source_revision") == doc["source_revision"]:
-                        await capture_openings(db[PRODUCTS], fresh, existing)
+                        await capture_openings(db[PRODUCTS], fresh, existing, evidence)
                         unchanged += 1
                         await db[PRODUCTS].update_one(
                             {"user_id": str(user_id), "salla_product_id": doc["salla_product_id"]},
@@ -275,7 +279,7 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                         upsert=True,
                         return_document=ReturnDocument.BEFORE,
                     )
-                    await capture_openings(db[PRODUCTS], fresh, existing)
+                    await capture_openings(db[PRODUCTS], fresh, existing, evidence)
                     if result is None:
                         created += 1
                     else:
