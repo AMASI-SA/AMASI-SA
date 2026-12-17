@@ -1,0 +1,34 @@
+{
+  "task_id": "MEZAN-MONITOR-SEPARATION-20261217",
+  "status": "WIP: source investigation complete, implementation pending",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/monitor-balance-separation-20261217",
+  "reviewed_base": "d69afc7f5f5158f99851c414a28bcc596521e054",
+  "scope": [
+    "Separate balance presentation from order-review and customer-adjustment exceptions.",
+    "Keep existing review evidence and authorized processing reachable through Monitoring.",
+    "Describe a missing saved monitor result truthfully without claiming a disconnected data source."
+  ],
+  "findings": [
+    "ApprovedDirectory renders legacy issue and pending-adjustment badges directly on balance cards.",
+    "ApprovedHome and ApprovedLedger also expose exception notices outside Monitoring.",
+    "A missing saved monitor header becomes coverage=not_connected; this is not a connection-health test."
+  ],
+  "boundaries": [
+    "Preserve balance calculations, unknown values, amount visibility and resource permissions.",
+    "Do not label partial financial coverage as complete or replace unknown amounts with zero.",
+    "Do not mutate source data, financial entries, provider accounts or monitoring adapters.",
+    "Keep monitor landing-page reads isolated from financial refresh and source computation.",
+    "Preserve reviewed wallet-fee changes through production base d69afc7.",
+    "Preserve the completed activation receipts and their historical hashes."
+  ],
+  "verification": {
+    "git_status_before_work": "clean",
+    "nested_agents_files": "root AGENTS.md only",
+    "tests": "not run yet"
+  },
+  "pull_request": null,
+  "production_changed": false,
+  "deployment": "none for this task; no release lease created",
+  "next_safe_action": "Add UI regression coverage, implement separation, run focused frontend tests and review the exact diff."
+}
