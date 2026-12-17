@@ -723,7 +723,7 @@ def make_operational_balance_router(db, current_user):
 
             actor, owner, _ = await scope(db, user, 'reports')
             if actor.get("role") == "owner":
-                return await projection(db, owner)
+                return await projection(db, owner, include_salla=True)
             if await delegated_page_owner(db, actor, INVENTORY_PAGE) != owner:
                 fail("web_page_permission_required", "لا توجد صلاحية لعرض المخزون", 403)
             result = await projection(db, owner)

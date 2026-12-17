@@ -190,6 +190,7 @@ async def ensure_product_v2_indexes(db: Any) -> None:
 
 
 async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
+    from salla_stock_opening import capture_openings
     await ensure_product_v2_indexes(db)
     run_id = uuid.uuid4().hex
     started_at = _now()
@@ -245,8 +246,10 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                             "variants": 1,
                             "variants_count": 1,
                             "details_synced_at": 1,
+                            "salla_openings_v1": 1,
                         },
                     )
+                    fresh = dict(doc)
                     if not doc.get("variants") and (existing or {}).get("variants"):
                         doc["variants"] = existing["variants"]
                         doc["variants_count"] = int(
@@ -254,6 +257,7 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                             or len(existing["variants"])
                         )
                     if existing and existing.get("source_revision") == doc["source_revision"]:
+                        await capture_openings(db[PRODUCTS], fresh, existing)
                         unchanged += 1
                         await db[PRODUCTS].update_one(
                             {"user_id": str(user_id), "salla_product_id": doc["salla_product_id"]},
@@ -271,6 +275,7 @@ async def run_product_v2_sync(db: Any, user_id: str) -> dict[str, Any]:
                         upsert=True,
                         return_document=ReturnDocument.BEFORE,
                     )
+                    await capture_openings(db[PRODUCTS], fresh, existing)
                     if result is None:
                         created += 1
                     else:
