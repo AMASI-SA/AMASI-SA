@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final2510_new_visible_green_official_verify3_running_ownedlease_active",
-  "updated_at": "2026-12-18T14:54:32.777710+00:00",
+  "state": "final2510_officialverify_PASS_lease_closed_new_user_payroll_cutoff_fix_in_progress",
+  "updated_at": "2026-12-18T15:16:18.353124+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -517,7 +517,7 @@
         "lease_created": true,
         "published": false,
         "Live_grant_configured": false,
-        "next": "observe same event green then officialverify3 exactD2/A2/identity, statusfalse; no repeatpublish",
+        "next": "User now identifies June payroll before Nov1. Finish isolated cutoff fix/financial-date verification, new reviewed release; Salla narrow-read restoration remains outstanding",
         "Readiness_run": 50315193973,
         "Security_run": 50315193842,
         "Host20_job": 155203943785,
@@ -553,15 +553,31 @@
         "publication_started_Riyadh": "2026-12-18T17:39+03:00",
         "publication_state": "Deployment Started/Publishing; not completion",
         "new_green_observed": true,
-        "official_verify": "RUNNING in owned IAB Terminal4; three internal probes; do not start another guard or change/app/Live/source",
-        "lease_active": true,
+        "official_verify": "PASS",
+        "lease_active": false,
         "no_manual_financial_provider_ad_write": true,
         "new_green_event": "6d287594-e1d8-5107-90b7-f3be46a5ba73",
         "publication_finished_native_Riyadh": "Dec18 17:51",
         "green_color_visually_confirmed": true,
         "platform_publish_hash": "c09564c",
         "verify_receipt_path": "/tmp/principal-contract-20261218-verified.json",
-        "completion_not_claimed_until_verify3_and_statusfalse": true
+        "completion_not_claimed_until_verify3_and_statusfalse": true,
+        "verified": true,
+        "checks": 3,
+        "verify_exit": 0,
+        "verify_elapsed_seconds": 952.95,
+        "verify_receipt_sha256": "b734c7ada778b60aca77c1ee6af0a11bf3a70b31055342d92c88eceebba68c38",
+        "guard_active_after": false,
+        "code_publication_complete": true,
+        "native_assets_acceptance": {
+          "cards": 17,
+          "review_badges": false,
+          "unmatched_order_warnings": false,
+          "old_review_nav": false,
+          "monitor_nav": true,
+          "loaded": true,
+          "errors": false
+        }
       },
       "full_Operational": {
         "run": 50313658803,
@@ -573,5 +589,28 @@
         "old_contrary_fee_test_split_now_passes": true
       }
     }
+  },
+  "payroll_cutoff_increment": {
+    "branch": "codex/monitor-payroll-cutoff-20261218",
+    "worktree": "mezan-monitor-payroll-cutoff-20261218/AMASI-SA",
+    "reviewed_J": "664879c7fc61a534c52941a7a1e31198d04f8f62",
+    "user_requirement": "Operational start Nov1; June and not-yet-due salaries must not appear as current pending operational liabilities",
+    "state": "local isolated edits, not yet committed/pushed; no shared app/Live change",
+    "root_cause": "saved payroll collector reads Employee OS liabilities without operational start metadata; status inconsistencies can also alert future months",
+    "reproduction": "3 local cases fail with observed_count1 instead0 for June unpaid, June inconsistent status and future inconsistent status",
+    "fix": "owner-bound active state metadata only; aware started_at converted to inclusive Riyadh date; exclude before start or after as-of, preserve valid current-period review",
+    "tests": "45 payroll PASS;123 adjacent saved-cycle/worker/read-capability/isolation/publisher PASS",
+    "financial_writer_changed": false,
+    "financial_data_changed_by_fix": false,
+    "native_financial_read": {
+      "revision": 18324,
+      "started_at": "2026-10-31T21:30:01.284707+00:00",
+      "local_start_day": "2026-11-01",
+      "as_of": "2026-12-18T14:56:27.419252+00:00",
+      "salary_days": 752,
+      "actual_record_date_range_verified": false,
+      "limitation": "MCP salary-day keys are private aliases; selected values omit dates, do not infer June effect from monitor rows"
+    },
+    "pending": "add/execute actual Mongo+original owner acceptance; verify actual financial cutoff/period; source PR/CI then actualA3/B3 release, retaining principal rule/read gate and current verified code"
   }
 }
