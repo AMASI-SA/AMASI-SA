@@ -3,6 +3,7 @@ import asyncio
 import sys
 import types
 from copy import deepcopy
+from datetime import datetime, timezone
 
 import pytest
 
@@ -75,6 +76,29 @@ def test_source_prior_to_opening_is_not_a_new_payment():
     value=classify([movement(movement_date="2026-11-29")])
     assert value["findings"]==[]
     assert value["count"] is None
+
+
+def test_future_bank_business_day_is_not_a_current_unclassified_receipt():
+    value=classify([movement(movement_date="2099-06-30",amount="NaN")])
+    assert value["findings"]==[] and value["count"] is None
+
+
+def test_bank_upper_day_uses_riyadh_not_utc_and_keeps_native_seal_immutable():
+    now=datetime(2026,12,12,21,30,tzinfo=timezone.utc)
+    rows=[movement(movement_date="2026-12-13")]
+    before=deepcopy(rows)
+    value=prepared_saved_bank_receipt_reviews(state(),rows,owner_id="owner",as_of=now)
+    assert value["observed_count"]==1 and rows==before
+    assert value["financial_posting_performed"] is False
+    out=prepared_saved_bank_receipt_reviews(state(),[movement(movement_date="2026-12-14")],
+        owner_id="owner",as_of=now)
+    assert out["findings"]==[] and out["count"] is None
+
+
+@pytest.mark.parametrize("clock", [datetime(2026,12,18), "2026-12-18T00:00:00Z"])
+def test_bank_observation_requires_aware_clock(clock):
+    with pytest.raises(ValueError,match="observation"):
+        prepared_saved_bank_receipt_reviews(state(),[],owner_id="owner",as_of=clock)
 
 
 def test_wrong_owner_or_unapproved_status_cannot_be_laundered_as_a_bank_issue():

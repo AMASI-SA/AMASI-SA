@@ -19,6 +19,8 @@ from zoneinfo import ZoneInfo
 
 CATEGORY = "payroll"
 SOURCE = "liabilities"
+OPERATIONAL_STATE = "operational_balance_states_v1"
+PERIOD_FIELDS = {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1}
 MAX_ROWS = 350
 RIYADH = ZoneInfo("Asia/Riyadh")
 STATES = frozenset({"unpaid", "partial", "paid"})
@@ -64,11 +66,28 @@ def _date(value):
     return d
 
 
-def prepared_saved_payroll_review(rows, *, owner_id, as_of_date):
+def _first_day(started_at, today):
+    try:
+        if (type(started_at) is not str or not started_at
+                or started_at != started_at.strip()):
+            raise ValueError("missing operational start")
+        start = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+        if start.utcoffset() is None:
+            raise ValueError("operational start has no timezone")
+        first = start.astimezone(RIYADH).date()
+        if first > today:
+            raise ValueError("operational period has not started")
+        return first
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValueError("payroll monitor operational period invalid") from exc
+
+
+def prepared_saved_payroll_review(rows, *, owner_id, as_of_date, started_at):
     """Only classify saved obligation status and due-date inconsistencies."""
     if not _id(owner_id) or type(rows) not in (tuple, list) or len(rows) > MAX_ROWS:
         raise ValueError("payroll monitor owner or source scope invalid")
     today = _date(as_of_date)
+    first = _first_day(started_at, today)
     seen, findings = set(), []
     for row in rows:
         if (type(row) is not dict or row.get("user_id") != owner_id
@@ -82,6 +101,12 @@ def prepared_saved_payroll_review(rows, *, owner_id, as_of_date):
             raise ValueError("payroll liability identity or status invalid")
         seen.add(uid)
         due = _date(row.get("due_date"))
+        # Employee OS keeps historical and future monthly liabilities. Only
+        # the current operational period belongs in this monitor's queue.
+        # Even a conflicting saved status outside that period cannot make an
+        # old or not-yet-due salary a current missing-accounting incident.
+        if due < first or due > today:
+            continue
         expected = _money(row.get("expected_amount"))
         paid = _money(row.get("paid_amount"))
         advance = _money(row.get("advance_deducted", 0))
@@ -125,6 +150,14 @@ async def collect_saved_payroll_review(db, owner_id):
     """Unscheduled bounded owner-scoped metadata read, no payroll/GL writes."""
     if not _id(owner_id):
         raise ValueError("payroll monitor owner invalid")
+    period = await db[OPERATIONAL_STATE].find_one(
+        {"_id": owner_id, "owner_id": owner_id}, PERIOD_FIELDS, max_time_ms=1500,
+    )
+    if (type(period) is not dict or period.get("_id") != owner_id
+            or period.get("owner_id") != owner_id or period.get("status") != "active"):
+        raise ValueError("payroll monitor owner operational period unavailable")
+    today = datetime.now(RIYADH).date().isoformat()
+    _first_day(period.get("started_at"), _date(today))
     cursor = db[SOURCE].find(
         {"user_id": owner_id, "kind": "salary",
          "status": {"$in": sorted(STATES)}},
@@ -135,5 +168,5 @@ async def collect_saved_payroll_review(db, owner_id):
         raise ValueError("payroll monitor source truncated")
     return prepared_saved_payroll_review(
         rows, owner_id=owner_id,
-        as_of_date=datetime.now(RIYADH).date().isoformat(),
+        as_of_date=today, started_at=period["started_at"],
     )

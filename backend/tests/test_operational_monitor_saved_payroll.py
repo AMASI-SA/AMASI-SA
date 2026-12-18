@@ -1,5 +1,6 @@
 """Synthetic salary liability review; never pays, accrues or posts payroll."""
 import asyncio
+from copy import deepcopy
 import pytest
 
 from operational_monitor_saved_payroll import (
@@ -10,6 +11,13 @@ from operational_monitor_partial_candidate_bridge import candidate_proof
 
 OWNER = "owner-fixture"
 DATE = "2026-12-14"
+START = "2026-10-31T21:30:01+00:00"  # November 1 in Riyadh.
+OPERATIONAL_STATE = "operational_balance_states_v1"
+
+
+def snapshot(**changes):
+    return {"_id": OWNER, "owner_id": OWNER, "status": "active",
+            "started_at": START, **changes}
 
 
 def salary(**changes):
@@ -31,7 +39,7 @@ def salary(**changes):
 def review(rows=None, owner=OWNER, as_of=DATE):
     return prepared_saved_payroll_review(
         [salary()] if rows is None else rows,
-        owner_id=owner, as_of_date=as_of,
+        owner_id=owner, as_of_date=as_of, started_at=START,
     )
 
 
@@ -173,14 +181,63 @@ class Collection:
         return self.cursor
 
 
+class StateCollection:
+    def __init__(self, state):
+        self.state = state
+        self.reads = []
+
+    async def find_one(self, query, fields, **kwargs):
+        self.reads.append((deepcopy(query), deepcopy(fields)))
+        return deepcopy(self.state)
+
+
 class DB:
-    def __init__(self, rows):
+    def __init__(self, rows, *, state=None):
         self.collection = Collection(rows)
+        self.state = StateCollection(snapshot() if state is None else state)
         self.reads = []
     def __getitem__(self, name):
         self.reads.append(name)
+        if name == OPERATIONAL_STATE:
+            return self.state
         assert name == SOURCE
         return self.collection
+
+
+@pytest.mark.parametrize("changes", [
+    {"due_date": "2026-06-30"},
+    {"due_date": "2026-06-13", "status": "paid", "paid_amount": 100},
+    {"due_date": "2099-06-30", "status": "paid", "paid_amount": 100},
+])
+def test_collector_excludes_pre_start_and_future_salary_liabilities(changes):
+    db = DB([salary(**changes)])
+    original = deepcopy(db.collection.rows)
+    out = asyncio.run(collect_saved_payroll_review(db, OWNER))
+    assert out["observed_count"] == 0 and out["findings"] == []
+    assert out["count"] is None and out["coverage"] == "partial"
+    assert out["financial_posting_performed"] is False
+    assert db.collection.rows == original
+
+
+def test_collector_uses_inclusive_riyadh_start_day():
+    db = DB([salary(id="before", due_date="2026-10-31"),
+             salary(id="first", due_date="2026-11-01")])
+    out = asyncio.run(collect_saved_payroll_review(db, OWNER))
+    assert out["observed_count"] == 1
+    assert out["findings"][0]["reference"].startswith("راتب 2026-11-01")
+
+
+@pytest.mark.parametrize("changes", [
+    {"_id": "foreign"}, {"owner_id": "foreign"}, {"status": "closed"},
+    {"started_at": ""}, {"started_at": "2026-11-01"},
+    {"started_at": "2026-11-01T00:00:00"},
+    {"started_at": "2099-11-01T00:00:00+03:00"},
+])
+def test_collector_rejects_unknown_or_foreign_operational_period(changes):
+    db = DB([salary()], state=snapshot(**changes))
+    with pytest.raises(ValueError):
+        asyncio.run(collect_saved_payroll_review(db, OWNER))
+    assert SOURCE not in db.reads
 
 
 def test_collector_is_metadata_only_owner_scoped_bounded_and_read_only():
@@ -188,7 +245,9 @@ def test_collector_is_metadata_only_owner_scoped_bounded_and_read_only():
     out = asyncio.run(collect_saved_payroll_review(db, OWNER))
     assert out["financial_posting_performed"] is False
     assert out["category"] == CATEGORY
-    assert db.reads == [SOURCE]
+    assert db.reads == [OPERATIONAL_STATE, SOURCE]
+    assert db.state.reads == [({"_id": OWNER, "owner_id": OWNER},
+                               {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1})]
     assert db.collection.query == {
         "user_id": OWNER, "kind": "salary",
         "status": {"$in": sorted(STATES)}

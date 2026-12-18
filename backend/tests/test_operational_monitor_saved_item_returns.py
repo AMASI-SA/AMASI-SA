@@ -2,6 +2,8 @@
 import asyncio
 import sys
 import types
+from copy import deepcopy
+from datetime import datetime, timezone
 
 import pytest
 
@@ -23,12 +25,15 @@ def item_case(**patch):
         "id": "case-1", "order_id": "order-123",
         "order_number": "123",
         "case_type": "item_return", "status": "pending",
+        "created_at": "2026-12-12T10:00:00+03:00",
         "items": [{"id": "piece-1", "quantity": 1}],
         "shipping": {"kind": "courier", "status": "pending", "reference": "RET-1"},
         "customer_phone": "SECRET-DO-NOT-LEAK",
         "note": "PRIVATE CUSTOMER NOTE",
     }
     result.update(patch)
+    if result["status"] == "refunded":
+        result.setdefault("refunded_at", "2026-12-13T10:00:00+03:00")
     return result
 
 
@@ -117,3 +122,71 @@ def test_worker_reads_just_owner_scoped_saved_return_metadata(monkeypatch):
     assert value["category"] == "returns"
     assert value["observed_count"] == 1
     assert value["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("category", ["returns", "return_shipping"])
+@pytest.mark.parametrize("created_at", [
+    "2026-06-30T12:00:00+03:00", "2099-06-30T12:00:00+03:00",
+])
+def test_pending_return_request_outside_period_is_not_current_gap(category, created_at):
+    result = classify(category, [item_case(created_at=created_at, shipping=None)])
+    assert result["findings"] == []
+    assert result["count"] is None and result["coverage"] == "partial"
+
+
+@pytest.mark.parametrize("refunded_at", [
+    "2026-06-30T12:00:00+03:00", "2099-06-30T12:00:00+03:00",
+])
+def test_refund_execution_outside_period_is_not_current_missing_account(refunded_at):
+    result = classify(cases=[item_case(
+        status="refunded", created_at="2026-05-01T12:00:00+03:00",
+        refunded_at=refunded_at, refund_source_type=None,
+    )])
+    assert result["findings"] == []
+
+
+def test_old_return_request_with_current_refund_execution_stays_visible():
+    result = classify(cases=[item_case(
+        status="refunded", created_at="2026-06-30T12:00:00+03:00",
+        refunded_at="2026-12-12T12:00:00+03:00", refund_source_type=None,
+    )])
+    assert result["findings"][0]["reason_code"] == "item_return_payout_account_unverified"
+
+
+@pytest.mark.parametrize("category", ["returns", "return_shipping"])
+@pytest.mark.parametrize("created_at", [None, "2026-12-12T10:00:00", "invalid"])
+def test_pending_return_unknown_action_date_remains_unknown(category, created_at):
+    result = classify(category, [item_case(created_at=created_at)])
+    assert result["observed_count"] == 1
+    assert result["findings"][0]["status"] == "source_unavailable"
+    assert result["findings"][0]["reason_code"] == "item_return_action_date_unverified"
+
+
+def test_refunded_case_without_execution_date_stays_unknown():
+    result = classify(cases=[item_case(status="refunded", refunded_at=None)])
+    assert result["findings"][0]["status"] == "source_unavailable"
+    assert result["findings"][0]["reason_code"] == "item_return_action_date_unverified"
+
+
+@pytest.mark.parametrize("category", ["returns", "return_shipping"])
+def test_case_action_at_exact_start_and_now_is_included_even_for_older_order(category):
+    saved = {**snapshot([item_case(created_at="2026-11-01T00:30:01+03:00",
+                                 order_created_at="2026-06-01T00:00:00+03:00")]),
+             "started_at":"2026-10-31T21:30:01Z"}
+    before = deepcopy(saved)
+    out = prepared_saved_item_returns(saved,owner_id="owner",category=category,
+        as_of=datetime(2026,10,31,21,30,1,tzinfo=timezone.utc))
+    assert out["observed_count"] == 1 and out["financial_posting_performed"] is False
+    assert saved == before
+
+
+@pytest.mark.parametrize("clock", [datetime(2026,12,18), "2026-12-18T00:00:00Z"])
+def test_return_period_requires_actual_aware_observation(clock):
+    with pytest.raises(ValueError, match="window"):
+        prepared_saved_item_returns(snapshot(),owner_id="owner",category="returns",as_of=clock)
+
+
+@pytest.mark.parametrize("started", ["invalid", "2026-12-01T00:00:00", "2099-01-01T00:00:00Z"])
+def test_unknown_or_future_return_opening_never_silently_publishes_zero(started):
+    with pytest.raises(ValueError, match="window"):
+        prepared_saved_item_returns({**snapshot(),"started_at":started},owner_id="owner",category="returns")

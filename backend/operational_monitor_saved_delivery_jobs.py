@@ -44,7 +44,14 @@ def _date(value):
         raise ValueError("delivery source time invalid") from exc
 
 
-def prepared_delivery_job_cases(snapshot, events, *, owner_id, category):
+def _observation(as_of):
+    now = datetime.now(timezone.utc) if as_of is None else as_of
+    if not isinstance(now, datetime) or now.utcoffset() is None:
+        raise ValueError("delivery job observation timezone invalid")
+    return now.astimezone(timezone.utc)
+
+
+def prepared_delivery_job_cases(snapshot, events, *, owner_id, category, as_of=None):
     if category not in SOURCE:
         raise ValueError("unsupported delivery job monitor category")
     if (not isinstance(owner_id, str) or not owner_id
@@ -54,6 +61,9 @@ def prepared_delivery_job_cases(snapshot, events, *, owner_id, category):
             or snapshot.get("status") != "active"):
         raise ValueError("delivery job monitor owner/source invalid")
     start = _date(snapshot.get("started_at"))
+    now = _observation(as_of)
+    if start > now:
+        raise ValueError("delivery job opening is in the future")
     if not isinstance(events, (list, tuple)) or len(events) > MAX_ROWS:
         raise ValueError("saved delivery job monitor cursor too large")
     group, jobkey, markerkey = SOURCE[category]
@@ -79,7 +89,7 @@ def prepared_delivery_job_cases(snapshot, events, *, owner_id, category):
         if not (method == "cash" if group == "cash"
                 else method in (None, "card_terminal", "bank_transfer")):
             continue
-        if _date(event.get("occurred_at")) < start:
+        if not start <= _date(event.get("occurred_at")) <= now:
             continue
         job = event.get(jobkey)
         if not isinstance(job, dict):
@@ -121,10 +131,16 @@ async def collect_saved_delivery_job_cases(db, owner_id, *, category):
     """Worker-only bounded saved delivery event read; no binary or PII."""
     if category not in SOURCE or not isinstance(owner_id, str) or not owner_id.strip():
         raise ValueError("delivery monitor reader scope invalid")
+    observed_at = _observation(None)
     from operational_state_pages import read_view
     snapshot = await read_view(
         db, {"_id": owner_id, "owner_id": owner_id},
         {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1},
+    )
+    # An empty advancing cursor has no page on which to run validation.
+    # Check the same active period and observation clock before source reads.
+    prepared_delivery_job_cases(
+        snapshot, [], owner_id=owner_id, category=category, as_of=observed_at,
     )
     group, jobkey, _ = SOURCE[category]
     methods = ["cash"] if group == "cash" else [None, "card_terminal", "bank_transfer"]
@@ -134,6 +150,6 @@ async def collect_saved_delivery_job_cases(db, owner_id, *, category):
     from operational_monitor_source_batches import source_batches, combine_candidates
     pages = []
     async for rows in source_batches(db, EVENTS, query, FIELDS, owner_id=owner_id, size=MAX_ROWS):
-        pages.append(prepared_delivery_job_cases(snapshot, rows, owner_id=owner_id, category=category))
+        pages.append(prepared_delivery_job_cases(snapshot, rows, owner_id=owner_id, category=category, as_of=observed_at))
     return combine_candidates(category, pages,
         "paged_saved_delivery_post_job_metadata_not_committed_effect_inventory")
