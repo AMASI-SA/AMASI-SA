@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "visible_green_cloud_success_official_verify3_next",
-  "updated_at": "2026-12-18T03:39:43.429581+00:00",
+  "state": "release_verified_Live24partial_advertising_unavailable_cause_repair_required",
+  "updated_at": "2026-12-18T04:13:59.000011+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -66,14 +66,14 @@
   },
   "release": {
     "deployment_D": "c0d19f2912fe676650e33253d3d3b45c0423b022",
-    "latest_actual_guard_active": true,
+    "latest_actual_guard_active": false,
     "latest_actual_app_HEAD": "c0d19f2912fe676650e33253d3d3b45c0423b022",
     "latest_app_tracked_clean": true,
     "latest_untracked_directory_entries": 15,
     "app_updated_by_this_task": true,
     "owned_lease_created": true,
     "published_by_this_task": true,
-    "verify3": false,
+    "verify3": true,
     "Live_monitor_activation_changed": false,
     "tree_equals_B": true,
     "A_to_D_intent_only": true,
@@ -105,7 +105,12 @@
     "Live_saved_monitor_enabled_observed": true,
     "Live_saved_monitor_owner_matches_existing_owner": true,
     "Live_monitor_settings_changed_by_this_task": false,
-    "Live_saved_monitor_previously_enabled_discovered_during_publication": true
+    "Live_saved_monitor_previously_enabled_discovered_during_publication": true,
+    "official_verify_exit": 0,
+    "official_verify_seconds": 838.58,
+    "official_verified": true,
+    "official_checks": 3,
+    "official_verify_receipt_sha256": "b9f3903b2611b21017b7118677cc1f19940e3b398e6f26bf9f7fd3c72c9696da"
   },
   "source_cause_findings": {
     "Salla_collection_reads_globally_paused_since_prior_permissions_incident": true,
@@ -125,14 +130,31 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Official verify3 on exactD/A/release identity, keep/app/source/ownedlease unchanged",
-    "Require official statusfalse, then inspect actual saved worker cycle and all25-category/pagination native Live readback",
-    "Existing Live saved-monitor flag already true and correct-owner bound; do not edit or republish redundant settings",
-    "Finish demonstrated source/posting causes after queue availability; no financial writes until both green and verify3"
+    "Preserve frozen A/B/D; current source and intent remain remotely recoverable",
+    "Diagnose actual Live advertising saved reader failure in an isolated new task branch; no financial/provider/ad writes",
+    "Repair demonstrated acquisition/posting causes, including separately verified Salla collection-read permission; commission never blocks proven principal",
+    "Any further deployment requires new reviewed A/B, CI/rehearsals, actualinactive guard, officialadapter/prepare/prepublish/green/verify3"
   ],
   "production_branch_changed": true,
   "production_branch_change_evidence": "normal source-only merge2500 76facb5f959bb333c7a9c662ce5a50a8d56cd4ee",
   "live_changed_by_this_task": false,
-  "checkpoint_parent_git_sha": "3ec001b0577c5e13c94370bc8f5c733188adf803",
-  "status_branch_NEVER_MERGE": "codex/operational-monitor-recovery-status-20261218"
+  "checkpoint_parent_git_sha": "d8026a896f1d82d7c640a5c24008244e9f7104a0",
+  "status_branch_NEVER_MERGE": "codex/operational-monitor-recovery-status-20261218",
+  "live_acceptance": {
+    "native_categories_opened": 25,
+    "native_categories_saved_partial": 24,
+    "native_unavailable_categories": [
+      "advertising"
+    ],
+    "saved_scan_native_Riyadh": "2026-12-18 06:50:01",
+    "orders_receipts_supplier_invoices_shipping_available": true,
+    "shipping_second_page_26_to_50": true,
+    "all_Live_pages_claimed": false,
+    "all_saved_original_stage_pages_verified": true,
+    "complete_financial_coverage_certified": false,
+    "source_financial_replay_performed": false,
+    "flag_already_enabled_and_correct_owner": true,
+    "settings_changed_by_this_task": false,
+    "MongoViewer_UI_unavailable": "fresh sessions repeatedly lost active form before access; no database writes and temporary error tabs closed"
+  }
 }
