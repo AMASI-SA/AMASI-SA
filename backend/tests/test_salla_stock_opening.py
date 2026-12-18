@@ -143,3 +143,22 @@ def test_independent_opening_dates_for_colors():
     before = capture(store, colors(20, 0))
     after = capture(store, colors(21, 1), before)
     assert [r['initial'] for r in cached_counts(after)] == [20, 1]
+
+
+def test_option_cost_is_independent_and_never_borrowed_from_parent():
+    p = colors(2, 1)
+    p['cost_price_from_salla'] = 99
+    p['variants'][0]['cost_price'] = {'amount': 20, 'currency': 'SAR'}
+    pink, white = cached_counts(p)
+    assert (pink['cost'], white['cost']) == (20, None)
+    assert pink['opening'] != white['opening']
+    p['variants'][0]['cost_price']['currency'] = 'USD'
+    assert cached_counts(p)[0]['cost'] is None
+
+
+def test_shared_quantity_never_repeats_across_descriptive_options():
+    p = colors(2, 1)
+    p['raw_salla']['customized_sku_quantity'] = False
+    p.update(quantity=3, cost_price_from_salla=18)
+    row, = cached_counts(p)
+    assert (row['variant'], row['quantity'], row['cost']) == ('', 3, 18)
