@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period_D2500_green_f17d4a3_officialverify_running_ownleaseACTIVE",
-  "updated_at": "2026-12-18T16:27:08.648625+00:00",
+  "state": "period_D2500_verified3_all25_native_PASS_bounded_Salla_read_PASS_partial_sources_remain",
+  "updated_at": "2026-12-18T16:46:15.287535+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -658,12 +658,243 @@
       "fresh_salary_date_range_proved": false
     },
     "Live_monitor": {
-      "all25": "partial",
-      "advertising_observed": 105,
-      "worker_new_observations_seen": true
+      "worker": {
+        "schema": "saved-monitor-worker-v1",
+        "stored_date_encoding": "naive Mongo UTC timestamps; not external civil dates",
+        "last_started_at": "2026-12-18T16:41:20.955000",
+        "last_finished_at": "2026-12-18T16:41:42.451000",
+        "next_run_at": "2026-12-18T16:56:20.955000",
+        "last_status": "cycle_completed",
+        "categories": 25,
+        "payroll": "published_partial",
+        "orders": "published_partial",
+        "other23": "unchanged_partial",
+        "source_reads_performed": true,
+        "source_coverage": "partial",
+        "financial_posting_performed": false
+      },
+      "native_sections": [
+        {
+          "category": "orders",
+          "label": "الطلبات المعلقة",
+          "observed_count": 10721,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "order_payments",
+          "label": "تحصيلات الطلبات",
+          "observed_count": 112,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "returns",
+          "label": "المرتجعات الكلية والجزئية",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "refund_sources",
+          "label": "استرجاعات دون حساب صرف",
+          "observed_count": 289,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "return_shipping",
+          "label": "شحن المرتجعات",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "suppliers",
+          "label": "فواتير الموردين",
+          "observed_count": 1,
+          "displayed_rows": 1,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "supplier_payments",
+          "label": "سداد الموردين",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "inventory",
+          "label": "المخزون والتكلفة",
+          "observed_count": 6044,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "shipping",
+          "label": "شركات الشحن المعلقة",
+          "observed_count": 7456,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "drivers",
+          "label": "التواصيل المعلقة",
+          "observed_count": 290,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "driver_receipts",
+          "label": "إيصالات الموصلين غير المعتمدة",
+          "observed_count": 31,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "pos_receipts",
+          "label": "إيصالات الشبكة",
+          "observed_count": 22,
+          "displayed_rows": 22,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "cash_receipts",
+          "label": "إيصالات النقد",
+          "observed_count": 22,
+          "displayed_rows": 22,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "providers",
+          "label": "منصات الدفع",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "gateway_fees",
+          "label": "رسوم بوابات الدفع",
+          "observed_count": 35,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "settlements",
+          "label": "التسويات والكشوف",
+          "observed_count": 117,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "bank_transfers",
+          "label": "التحويلات البنكية",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "commissions",
+          "label": "العمولات",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "expenses",
+          "label": "المصروفات",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "advertising",
+          "label": "الإعلانات",
+          "observed_count": 105,
+          "displayed_rows": 25,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "payroll",
+          "label": "الرواتب",
+          "observed_count": 1,
+          "displayed_rows": 1,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "custody",
+          "label": "العهد والسلف",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "taxes",
+          "label": "الضرائب",
+          "observed_count": 0,
+          "displayed_rows": 0,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "fx",
+          "label": "فروقات العملات",
+          "observed_count": 14,
+          "displayed_rows": 14,
+          "coverage": "partial",
+          "unbound": false
+        },
+        {
+          "category": "other",
+          "label": "قيود وتسويات أخرى",
+          "observed_count": 3,
+          "displayed_rows": 3,
+          "coverage": "partial",
+          "unbound": false
+        }
+      ],
+      "payroll": {
+        "previous_observed_count": 15,
+        "current_observed_count": 1,
+        "dated_June_salary_rows": 0,
+        "retained_undated_source_incidents": 1
+      },
+      "assets": {
+        "observed_at": "2026-12-18T16:38:36.216Z",
+        "asset_cards": 17,
+        "review_warnings": 0,
+        "old_review_navigation": false,
+        "monitor_navigation": true,
+        "source_as_of_native_Riyadh": "Dec18 18:21",
+        "display_generated_native_Riyadh": "Dec18 16:38",
+        "snapshot_is_not_current_financial_completeness_certificate": true
+      },
+      "all25": "partial, all UI sections connected/readable; not financial completeness certification"
     },
     "last_actual_guard_active": false,
-    "last_actual_cloud_HEAD": "664879c7fc61a534c52941a7a1e31198d04f8f62",
+    "last_actual_cloud_HEAD": "2500239219fe81b4901efb9b31c7106a97b873ca",
     "source_frozen": true,
     "empty_source_correction": {
       "root": "inbox/delivery validator was skipped with no source pages",
@@ -717,7 +948,7 @@
       "shared_app_changed": true,
       "Live_grant_configured": true,
       "lease_created": true,
-      "published": false,
+      "published": true,
       "deployment_D": "2500239219fe81b4901efb9b31c7106a97b873ca",
       "D_tree_equals_B": true,
       "B_ancestor_D": true,
@@ -730,7 +961,7 @@
       "Host24_job": 155262833637,
       "source_Backend_full": "SUCCESS50329887188/155254656876:9222PASS/151subtests/1150.40s; demand113PASS;shipping16PASS/18subtests",
       "merged": true,
-      "next": "Finish official verify; read current all25/payroll and worker cycle; prove exact Native Salla bounded read; no extra publish/source/config changes or financial replay",
+      "next": "Release and date-window correction accepted; standing native monitor continues each15min; retained partial/undated source findings require original evidence, not fabricated posting or hidden zero",
       "cloud_HEAD": "2500239219fe81b4901efb9b31c7106a97b873ca",
       "cloud_tracked_clean": true,
       "untracked_files_preserved": 1426,
@@ -749,12 +980,12 @@
       "actor": "monitor-period-20261218-01a279e1",
       "prepared_at": "2026-12-18T16:10:28.087815+00:00",
       "prepare_sha256": "c09ffb36425af02e64c1b176be47fdcff034433f8be9cee33a134f304cc9c842",
-      "lease_active": true,
+      "lease_active": false,
       "pre_save_prepublish": "SUCCESS exactA/D/runtime",
       "pre_save_prepublish_sha256": "79cda1d2fe4421178dfd2429b9a4b57d8b018473ed2ba463e2d651311a15c508",
       "Live_saved_exact_readback": true,
       "Test_value_disabled": true,
-      "Live_setting_applied": "pending newruntime",
+      "Live_setting_applied": "PASS native existing bounded order refresh returned transaction row after publication; no transactions_unavailable warning",
       "Live_setting_ui": "Your changes are saved and will reflect when you re-publish your website",
       "final_prepublish": "SUCCESS newlyexecuted immediatelybeforePublishchanges",
       "final_prepublish_sha256": "79cda1d2fe4421178dfd2429b9a4b57d8b018473ed2ba463e2d651311a15c508",
@@ -762,11 +993,34 @@
       "Publish_changes_clicked_once": true,
       "publication_event": "d6c39b41-7cfe-5608-96ee-a1e5a4813eda",
       "publication_started_native_Riyadh": "Dec18 07:13PM",
-      "publication_state": "GREEN Deployment finished; official verify running, NOT completion",
+      "publication_state": "VERIFIED: visible new GREEN + official3checks + subsequent actualstatusfalse",
       "new_green_observed": true,
-      "official_verify": "running once in own Terminal4; await 3 rounds and actual statusfalse",
+      "official_verify": {
+        "exit": 0,
+        "elapsed_seconds": 914.09,
+        "receipt": "/tmp/monitor-period-20261218-verified.json",
+        "receipt_sha256": "9e0722124ef26ece7e30a2708e60f5602c97e1a67ba08de91ba0ba51d5c16ae1",
+        "verified": true,
+        "checks": 3,
+        "source_git_sha": "d50631a35bca6dd1d6e6b963bcc2834f3980b138",
+        "deployment_git_sha": "2500239219fe81b4901efb9b31c7106a97b873ca",
+        "release_id": "rg5-8e0cbe33877f6d910d7244026335a869d282bd016678eaa19a6df51e016631fd",
+        "boot_started_at_observations": [
+          "2026-12-18T16:24:55.622393+00:00",
+          "2026-12-18T16:24:55.621932+00:00"
+        ],
+        "frontend_checked_requests_per_round": 780,
+        "guard_active": false
+      },
       "new_green_native_Riyadh": "Dec18 07:25PM",
-      "platform_hash": "f17d4a3"
+      "platform_hash": "f17d4a3",
+      "Live_acceptance_private_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-period-release-20261218\\live-monitor-acceptance.json",
+      "Live_acceptance_sha256": "812c61b454328e107024426ab4b671039fa59cb4b0682fdab65290d565c50d3a",
+      "final_workspace": {
+        "guard_active": false,
+        "HEAD": "2500239219fe81b4901efb9b31c7106a97b873ca",
+        "tracked_clean": true
+      }
     }
   },
   "salla_fresh_permission_read": {
@@ -800,7 +1054,28 @@
     "normalizer": "existing native_transaction_evidence; references.order_id shape",
     "token_refresh": false,
     "provider_write": false,
-    "grant_draft": "saved exact Live readback; Testdisabled; applies at current publication; native runtime validation pending",
-    "no_capture_date_invented": true
-  }
+    "grant_draft": "saved exact Live; Testdisabled; current publication applied and native bounded read PASS",
+    "no_capture_date_invented": true,
+    "native_runtime_acceptance": {
+      "observed_at": "2026-12-18T16:44:37.883Z",
+      "origin": "Native existing order activity explicit bounded refresh after official verify",
+      "known_bound_order": true,
+      "transaction_row_visible": true,
+      "transaction_unavailable_warning": false,
+      "history_read_visible": true,
+      "source_observation_cache_only": true,
+      "financial_posting_invoked": false,
+      "capture_datetime_certified": false,
+      "financial_completeness_certified": false,
+      "raw_owner_order_customer_tokens_excluded": true
+    }
+  },
+  "current_release_path": "payroll_cutoff_increment.release; older top-level release fields retained as history",
+  "current_evidence_limits": [
+    "Native UI first page each of all25 sections; complete all-pages execution acceptance was on isolated non-atomic Dec16 original archive only",
+    "All25 saved source coverage partial; source incidents retained rather than financial completeness certified",
+    "Payroll remaining1 undated source incident is not a dated June salary liability",
+    "Native transaction date display is not independently proven capture datetime",
+    "Fresh Live stored salary-day date range not proved by the MCP aliases; no cutover approval or financial recalc performed"
+  ]
 }
