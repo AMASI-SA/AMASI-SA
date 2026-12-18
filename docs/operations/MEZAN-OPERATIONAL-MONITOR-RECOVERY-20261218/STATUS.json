@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_official_verify3_passed_new_worker_cause_observed_salla_checks_pass",
-  "updated_at": "2026-12-18T13:15:00+00:00",
+  "state": "diagnostic_verified_salla_and_advertising_reader_repair_5c4_pushed_CI_pending",
+  "updated_at": "2026-12-18T13:26:00+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -158,7 +158,7 @@
   ],
   "next_safe_actions": [
     "Diagnostic release complete, own lease closed; fresh guard status required before any subsequent app change/rehearsal",
-    "Reproduce installed native Snapchat selected-account count through unchanged restricted read adapter, then repair the reader using existing pure aggregation capability",
+    "Complete exact5c4 combined reader CI and normal review; do not change the unchanged monitor read/write adapter or guard/resolver",
     "In a separate new source branch from reviewed diagnostic D, repair current owner per-order transactions gate using proven200; leave shipments and unverified/all-transaction reads paused; inspect two transaction states before selecting a capture",
     "Do not change governed source during release or merge next source until current lease closes; no financial writes before full official release proof"
   ],
@@ -235,6 +235,7 @@
     "runtime_identity": "rg5-658729db2967196aeb4c5d010e69682a6262b4ba6fe7b428ad0c9e84f1bd6048",
     "exact_B_required_checks": "SUCCESS",
     "exact_B_both_clean_clone_rehearsals": "SUCCESS run50295555319 Host20 job155137026550/Host24 job155137026639",
+    "exact_B_full_Operational_and_CodeQL": "SUCCESS run50295555331 all4 Operational jobs and CodeQL50295555320",
     "app_changed_by_this_increment": true,
     "published_by_this_increment": "COMPLETE new green plus official verify3 PASS",
     "deployment_D": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
@@ -290,21 +291,25 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "narrow default-off current-owner/merchant/scope order read policy; all4 required checks and real Salla CI passed; native advertising reader repair next",
+    "state": "Salla narrow default-off current-binding gate plus demonstrated native Snapchat reader compatibility repair; combined100 tests/32subtests and90 adjacent PASS; exact5c4 CI pending",
     "production_merge_allowed_before_current_lease_closes": false,
-    "source_head": "5fe59aacb483f080a3b35fe264e9730c906d2616",
+    "source_head": "5c4fdcfd98d40761eaf4a8197537d5a993d57008",
     "PR": 2506,
     "draft": true,
-    "paths": 6,
+    "paths": 8,
     "policy_transport_default_pause_tests": "39 PASS",
     "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
     "disposable_Mongo_27018_stopped": true,
     "old_head_CI_failure": "cbef Salla run50299477882:620 PASS/53 subtests;3 setup errors from67-byte database names, now corrected; not counted as pass",
     "exact_5fe_Salla_CI": "SUCCESS run50301410060 job155156068958;623 PASS/53 subtests including3 actual real-Mongo tests",
     "exact_5fe_required_checks": "all4 SUCCESS Readiness50301409949 Security50301410012",
+    "exact_5c4_combined_local": "100 PASS/32 subtests including6 actual disposable replica-set cases; additional90 Ads Manager/saved advertising/read-boundary/native Snapchat PASS",
+    "advertising_root_reproduction": "Installed native Snapchat _v2_snapshot raises PermissionError at count_documents through unchanged restricted adapter; regression failed for that exact reason before fix",
+    "advertising_reader_fix": "Use existing pure match/count aggregation, identical owner/provider/connected/selected predicate, deadline1500ms; count exact above50; all monitor capability/financial-writer source unchanged",
+    "exact_5c4_CI": "pending; Salla50303849338, Readiness50303849336, Security50303849597, Snapchat50303849456",
     "exact_5fe_TrackF": "FAIL run50301410049:890 PASS/549 subtests, one static V2 collection isolation failure",
     "TrackF_baseline_proof": "Same static test fails on unchanged reviewed diagnostic B6e2; failing test and2 owner-stage source files byte-identical to current5fe; no guard/test bypass or modification",
-    "latest_native_worker_read": "13:04Z read still previous12:43:58 cycle, no new diagnostic_schema yet; current owner_id verified",
+    "latest_native_worker_read": "New13:09:38Z to13:10:10Z cycle, same owner_id; saved-monitor-failure-v1 advertising access_rejected present",
     "Live_grant_configured": false,
     "financial_writer_or_capture_selection_changed": false
   }
