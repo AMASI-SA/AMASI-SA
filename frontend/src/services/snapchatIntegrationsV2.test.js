@@ -91,6 +91,21 @@ describe("Snapchat Integrations V2 client", () => {
         );
     });
 
+    test("profile reauthorization starts the existing cookie-bound flow with its exact scope", async () => {
+        api.post.mockResolvedValue({ data: {
+            authorization_url: "https://accounts.snapchat.com/login/oauth2/authorize?scope=snapchat-marketing-api%20snapchat-profile-api&state=signed",
+            scopes: ["snapchat-marketing-api", "snapchat-profile-api"],
+        } });
+        const result = await startSnapchatConnection({ publicProfile: true });
+        expect(api.post).toHaveBeenCalledWith("/integrations-v2/snapchat/connect/start", undefined,
+            { params: { public_profile: true }, _mezanAuthRetried: true });
+        expect(result.scopes).toContain("snapchat-profile-api");
+        api.post.mockResolvedValue({ data: {
+            authorization_url: "https://accounts.snapchat.com/login/oauth2/authorize?scope=snapchat-marketing-api&state=signed",
+        } });
+        await expect(startSnapchatConnection({ publicProfile: true })).rejects.toThrow("snapchat_public_profile_scope_missing");
+    });
+
     test("rejects a trusted host with the wrong path", async () => {
         api.post.mockResolvedValue({
             data: {
