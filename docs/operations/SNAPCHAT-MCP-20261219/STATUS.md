@@ -92,8 +92,21 @@ the supported Secrets/owner authorization paths.
 A read attempt against the Preview database returned no selected Snapchat
 accounts; it is not accepted as evidence about Production OAuth or Public
 Profile access. Preview is not connected to Production to complete these tests.
-The final native/UI tests, exact-new-head CI, source/intent handoff, fresh shared
+The exact-new-head CI, source/intent handoff, fresh shared
 lease check, merge, prepare/prepublish, explicit Deployment Succeeded and three
 verify probes remain required. Issue #1006 rejected a checkpoint comment because
 GitHub disables comments after2500; this tracked record and the PR body are the
 continuation records instead.
+
+## Verified source checkpoint above #2520
+
+Remote source checkpoint before this record:
+`90398e468303d3b4c465f73a60d2d405a5a02d98` on the current task branch.
+Fresh combined final backend run: **408 passed**, exit0,28.39s. The six warnings
+are existing dependency/deprecation notices. Final frontend evidence remains
+**137 passed in7 suites**; application sources compare identical to source
+3a6234e61 (only the newer baseline intent and this continuation record differ).
+`git diff --check` passed, and the task worktree is clean at the remote checkpoint.
+Both account scenarios exercise the existing native executor, with no paid
+provider writes. A fresh Draft PR and new source/intent pair must replace #2521;
+that PR's frozen pair is superseded and must never be deployed above #2520.
