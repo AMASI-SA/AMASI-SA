@@ -3,6 +3,7 @@ import {Link, useSearchParams} from 'react-router-dom';
 import {ArrowsClockwise, WarningCircle} from '@phosphor-icons/react';
 import {operationalApi as api, messageFor} from './operational/api';
 import InventoryAvailability from './operational/InventoryAvailability';
+import SallaOpenings from './operational/SallaOpenings';
 import StandaloneInventoryEntry from './operational/StandaloneInventoryEntry';
 import InventoryPurchases from './operational/InventoryPurchases';
 import InventoryPurchaseReceipts from './operational/InventoryPurchaseReceipts';
@@ -65,7 +66,7 @@ function InventoryManagement({ embedded }) {
   const countCapabilities=stocktakeContext?.capabilities||{};
   const tabs = [
     ...(permissions.reports ? [['home', 'الرئيسية'], ['stock', 'الأصناف والمخزون'], ['reports', 'التقارير'], ['purchases', 'فواتير شراء المخزون']] : []),
-    ...(context?.can_manage_inventory_opening === true ? [['opening', 'إضافة المخزون'], ['receipts','استلام مشتريات المخزون']] : []),
+    ...(context?.can_manage_inventory_opening === true ? [['salla','مخزون سلة'], ['opening', 'إضافة المخزون'], ['receipts','استلام مشتريات المخزون']] : []),
     ...(permissions.move ? [['purchase', 'شراء مخزون']] : []),
     ...(countCapabilities.view===true ? [['stocktake','الجرد'],...((countCapabilities.review===true||countCapabilities.post===true)?[['adjustments','التسويات']]:[]),['movements','حركة المخزون']] : []),
   ];
@@ -73,7 +74,7 @@ function InventoryManagement({ embedded }) {
   const selected = requested || tabs[0]?.[0] || 'home';
   const allowed = tabs.some(([id]) => id === selected);
   const navigate = (value,item) => setParams(tabQuery(params,value,item));
-  const frameActive = ({stock:'catalog',opening:'entry',purchase:'purchases',purchases:'purchases',receipts:'receiving'})[selected] || selected;
+  const frameActive = ({stock:'catalog',salla:'catalog',opening:'entry',purchase:'purchases',purchases:'purchases',receipts:'receiving'})[selected] || selected;
   const titles={opening:['إضافة المخزون','سجّل الكميات الموجودة ومواصفاتها وتكلفتها وموقعها.'],purchase:['شراء مخزون','تسجيل شراء مستقل لبضاعة مخزنية للطلبات القادمة.'],purchases:['فواتير شراء المخزون','مراجعة فواتير المخزون المسجلة من المسار الحالي.'],receipts:['استلام مشتريات المخزون','سجّل وصول البضاعة كاملة أو على دفعات من الفاتورة الأصلية.']};
   const capabilityError=!allowed?(['stocktake','adjustments','movements'].includes(selected)?stocktakeError:error):'';
   return <WorkspaceFrame embedded={embedded} active={frameActive}>
@@ -87,6 +88,7 @@ function InventoryManagement({ embedded }) {
             initialSelectedId={params.get('item')||''} onNavigate={navigate}
             onOpeningInventory={context.can_manage_inventory_opening===true?()=>navigate('opening'):undefined}/>}
           {titles[selected]&&<InventoryPageHeader title={titles[selected][0]} description={titles[selected][1]}/>}
+          {selected==='salla'&&<SallaOpenings context={context}/>}
           {selected==='opening'&&<div className="mz-stock-native-form"><StandaloneInventoryEntry key={"opening:"+context.session_scope} context={context}/></div>}
           {selected==='purchase'&&<div className="mz-stock-native-form"><p className="mz-stock-notice">تسجّل الفاتورة التزام المورد؛ إثبات الاستلام بالموقع والتقييم عمليتان مستقلتان. هذه الصفحة لا تنشئ شراءً لطلب عميل.</p><InventoryPurchases key={"purchase:"+context.session_scope} context={context}/></div>}
           {selected==='purchases'&&<div className="mz-stock-native-form"><InventoryPurchases key={"purchase-reports:"+context.session_scope} context={context} mode="reports"/></div>}
