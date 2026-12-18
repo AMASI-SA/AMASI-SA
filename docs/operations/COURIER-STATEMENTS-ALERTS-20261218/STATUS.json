@@ -1,7 +1,7 @@
 {
   "task_id": "COURIER-STATEMENTS-ALERTS-20261218",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/courier-unified-android96-v4-20261218",
+  "branch": "codex/courier-unified-96-release-status-20261218",
   "current_production_source_checkpoint": "c0d19f2912fe676650e33253d3d3b45c0423b022",
   "preserved_A3_B3": {
     "source": "571e21b0d69aabce0c06c7e78a9bb8d1b689f1fb",
@@ -29,7 +29,7 @@
   "native_base": "242b2a77a74468bd9e8b849c44a4be98b3dc5757",
   "native_integration_pr": "https://github.com/AMASI-SA/amasi-mobile/pull/409",
   "authorization": "User explicitly requested combining the courier fixes and features with PR409, testing them together, merging and publishing one unified APK above Android95 with an installation link.",
-  "status": "backend_publish_observed_official_verify_pending_native_login_required",
+  "status": "backend_verified_three_probes_native96_merged_live_acceptance_passed",
   "release_handoff": {
     "status_branch": "codex/courier-unified-96-release-status-20261218",
     "status_branch_is_not_a_release_candidate": true,
@@ -48,9 +48,14 @@
     "emergent_publish_id": "3aa9c55",
     "visible_result": "New green Deployment finished Dec18 01:53PM; prior db256b9 is now listed as previous. No republish after restoring the browser.",
     "public_health": "Read-only probe returned exact A4/runtime, ok:true, verified_identity_available:true, critical_file_hashes_match:true, frontend_build_verified:true; boot2026-12-18T13:52:54.393313+03:00. This is not a substitute for the official three-probe command.",
-    "official_verify": "Started from/app after checking exact own active lease. Awaiting result; never clear/borrow/reprepare or republish. Receipt target/app/.release-preserved/courier96-verify-20261218.json.",
-    "native_acceptance": "Signed96 preserved and installed on the original AVD. It was closed after the host interruption, then resumed with data intact. Session expired and login is requested again. User input pending; no credentials guessed, financial write, receipt approval or cancellation decision.",
-    "next_safe_action": "Read official verify result and inactive status; finish native Nov1-to-today PDF/account/count acceptance after login, merge native409 at5640fcf, and deliver the verified96 installation artifact. Do not merge this status branch into the frozen release pair."
+    "official_verify": "PASS: official verify --url https://mezansalla.com returned verified:true, protocol5, checks:3, exact A4/deployment/runtime. Receipt read through the Emergent Code file viewer at/app/.release-preserved/courier96-verify-20261218.json. Backend1685/control365 source manifests and frontend artifact tree matched;780 frontend request variants were checked per probe, including canonical/cache-busted JSON and service-worker/cache controls.",
+    "verified_boot_started_at": "2026-12-18T10:52:47.567679+00:00",
+    "verified_frontend_artifact_tree_sha256": "a7bdc4be31d4ba96fbc766054644e058bb575aa5ac0e440f15e2cd584f3a838c",
+    "lease_followup": "Successful official verification removes only its exact matching lease before returning verified:true, as confirmed in the frozen guard source. A separate subsequent status command has not been observed: the cloud Code IDE fails to load with NLS MISSING4602. Do not invent an inactive status receipt, repeat verify, prepare, abort or republish; read status when the command UI recovers.",
+    "native_merge": "e8d2205f4624ae917748bef37915aae77103ada2",
+    "native_acceptance": "User logged in to installed signed96 on the original AVD. Actual courier directory/detail pending badges matched review queues. Native inclusive Nov1-Dec18 selection generated and printed the deployed21-page PDF; A4 landscape Save as PDF succeeded. All21 pages visually inspected without clipping/overlap; independent canonical reconciliation and last posted delivery matched the fresh account display. Existing unmatched delivery-fee metadata remains explicitly flagged. Customer evidence remains private; no receipt/cancellation decision, opening balance or financial posting.",
+    "native_apk_url": "https://expo.dev/artifacts/eas/6_o2DhUXPI-1Cl9k1lK4gVzvAtdGC8IiBIk6BaQHfQE.apk",
+    "next_safe_action": "Deliver the already hosted, tested signed96 installation link and private PDF. Read the non-mutating follow-up official status when the cloud command UI recovers; do not repeat publication or build, merge status-only documentation into frozen A4/B4, or silently post unmatched financial metadata."
   },
   "production_base_J": "c0d19f2912fe676650e33253d3d3b45c0423b022",
   "native_candidate": "5640fcfadd036b7fb5c8c98b9d12795a5ebc121a",
@@ -75,16 +80,18 @@
     "Final merged-production-base source:158 pending-liability, real Mongo review, responsibility, canonical statement, PDF and count tests passed without skips in134.34seconds.",
     "All20 synthetic PDF pages inspected across standard, empty, correction and a15-page long statement; no overlap or clipping.",
     "The scheduling regression was reproduced locally as one failed/one passed. The corrected contract explicitly requires the pending-receipt source exactly once, preserves all33 primary reads, the four-reader concurrency limit, prioritized orders, sorted scheduling, complete joins and failure cleanup.",
-    "Corrected scheduling and pending-receipt suites:42 passed without skips using the owned local replica set. An initial run without an explicit local Mongo selector was safely refused before DB access; it is not counted as a pass."
+    "Corrected scheduling and pending-receipt suites:42 passed without skips using the owned local replica set. An initial run without an explicit local Mongo selector was safely refused before DB access; it is not counted as a pass.",
+    "Final B4 full Operational Balance50220988092, Stock50220988103 and readiness50220988148 passed, including both clean-clone adapter hosts. All other applicable PR2503 checks passed before normal preserving merge.",
+    "Configured actual/app adapter, own prepare/prepublish, one new green finished deployment and exact official three-probe verification passed. Frozen A4/B4 unchanged; unrelated and untracked/app files preserved.",
+    "Native PR409 merged normally at e8d2205f4624ae917748bef37915aae77103ada2; merged tree equals exact tested signed APK source5640fcfadd036b7fb5c8c98b9d12795a5ebc121a. Final hosted CI, export, native lifecycle/release lint, supplier/courier contracts and actual native PDF/count acceptance passed."
   ],
   "incomplete": [
-    "Native device acceptance",
-    "Combined supplier/courier runtime verification and hosted CI",
-    "PR409 integration, release identity/build reservation, governed server release and signed APK publication"
+    "Separate post-verification official status command output is unavailable because the cloud Code IDE fails to load. The successful verify receipt and frozen guard source prove exact matching lease removal before success, but no separate active:false output is claimed.",
+    "Final user installation-link/private PDF delivery. Existing unmatched financial metadata is a reconciliation item, not permission to backfill or alter opening balances."
   ],
   "production_changed": true,
   "production_financial_writes": false,
-  "new_apk_published": false,
-  "release_lease_or_publish": "own_publish_started_once_official_verify_in_progress",
+  "new_apk_published": true,
+  "release_lease_or_publish": "official_three_probes_passed_exact_matching_lease_removed_before_success_separate_status_unobserved",
   "next_safe_action": "Follow release_handoff.next_safe_action; frozen A4/B4 and merged production remain unchanged."
 }
