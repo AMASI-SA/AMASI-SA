@@ -127,7 +127,7 @@ class ProspectiveCapturePlanTests(unittest.TestCase):
 
     def test_bad_proofs_do_not_change_any_original_money(self):
         for case in ("old_order", "stale_receipt", "future_receipt", "tampered", "wrong_owner",
-                     "wrong_order", "pending", "source_version", "fee_changed", "fee_wrong_owner",
+                     "wrong_order", "pending", "source_version", "fee_wrong_owner",
                      "cancelled", "prior_effect", "wrong_signed_amount"):
             with self.subTest(case=case):
                 s, args = fixture()
@@ -147,8 +147,6 @@ class ProspectiveCapturePlanTests(unittest.TestCase):
                     args["source"]["salla_provider_capture_pending"] = "acquiring"
                 elif case == "source_version":
                     args["source"]["g47_salla_snapshot"]["source_updated_at"] = "2026-11-24T02:53:00+03:00"
-                elif case == "fee_changed":
-                    args["fee_documents"][0]["policies"][0]["percentage"] = "8.00"
                 elif case == "fee_wrong_owner":
                     args["fee_documents"][0]["user_id"] = "other"
                 elif case == "cancelled":
@@ -165,6 +163,55 @@ class ProspectiveCapturePlanTests(unittest.TestCase):
                 with self.assertRaises(InitialCaptureHold):
                     plan_prospective_full_capture(s, **args)
                 self.assertEqual(s, before)
+
+    def test_fee_review_does_not_stop_independently_proved_full_or_partial_principal(self):
+        for partial in (False, True):
+            for gap in ("missing", "empty", "changed", "duplicate", "malformed", "cached_missing"):
+                with self.subTest(partial=partial, gap=gap):
+                    s, args = partial_fixture() if partial else fixture()
+                    if gap == "missing":
+                        args["fee_documents"] = []
+                    elif gap == "empty":
+                        args["fee_documents"][0]["policies"] = []
+                    elif gap == "changed":
+                        args["fee_documents"][0]["policies"][0]["percentage"] = "8.00"
+                    elif gap == "duplicate":
+                        args["fee_documents"] *= 2
+                    elif gap == "malformed":
+                        args["fee_documents"][0]["policies"] = None
+                    else:
+                        s["engine"]["provider_fee_inputs"]["policies"] = []
+                    before = copy.deepcopy(s)
+                    candidate, outcome = plan_prospective_full_capture(
+                        s, **args, allow_native_partial=partial)
+                    key = "provider:580626783"
+                    self.assertEqual(outcome["effect"]["status"], "posted")
+                    self.assertEqual(candidate["engine"]["obligations"][key]["confirmed"],
+                                     "100.00" if partial else "173.99")
+                    self.assertFalse(candidate["engine"]["obligations"][key]["fee_estimate_complete"])
+                    self.assertNotIn(key, candidate["engine"]["provider_reports"])
+                    self.assertEqual(candidate["engine"]["provider_fee_inputs"], before["engine"]["provider_fee_inputs"])
+                    self.assertEqual(candidate["engine"]["as_of"], before["engine"]["as_of"])
+                    self.assertEqual(s, before)
+                    replay, repeated = plan_prospective_full_capture(
+                        candidate, **args, allow_native_partial=partial)
+                    self.assertEqual(repeated["effect"]["status"], "already_posted")
+                    self.assertEqual(replay, candidate)
+
+    def test_unpaid_zero_forecast_without_fee_projection_is_not_a_financial_overlap(self):
+        s, args = fixture()
+        add_zero_forecast(s)
+        key = "provider:580626783"
+        s["engine"]["provider_reports"].pop(key)
+        s["engine"]["obligations"][key].pop("projection")
+        s["engine"]["obligations"][key].update(expected="0.00", fee_estimate_complete=False)
+        s["engine"]["provider_fee_inputs"]["policies"] = []
+        args["fee_documents"] = []
+        candidate, outcome = plan_prospective_full_capture(s, **args, allow_zero_forecast=True)
+        self.assertEqual(outcome["effect"]["status"], "posted")
+        self.assertEqual(len(candidate["engine"]["obligations"]), 1)
+        self.assertEqual(candidate["engine"]["obligations"][key]["confirmed"], "173.99")
+        self.assertFalse(candidate["engine"]["obligations"][key]["fee_estimate_complete"])
 
 
 if __name__ == "__main__":

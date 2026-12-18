@@ -182,14 +182,18 @@ class ClaimedCaptureTests(unittest.TestCase):
                     asyncio.run(acquire_claimed_capture(db, item, cutoff=args["cutoff"], clock=lambda:now))
                 self.pages.side_effect = None
 
-    def test_fee_authority_change_after_acquisition_has_no_effect(self):
+    def test_fee_authority_change_defers_fee_forecast_without_blocking_principal(self):
         s, args, db, item, row, now = sources()
         self.pages.return_value = [row]
         proof = asyncio.run(acquire_claimed_capture(db, item, cutoff=args["cutoff"], clock=lambda:now))
         db["mz2_provider_fee_policies_v2"].rows[0]["policies"][0]["percentage"] = "20"
         before = deepcopy(s)
-        with self.assertRaisesRegex(InitialCaptureHold, "prospective_fee_authority_changed"):
-            asyncio.run(preview_acquired_capture(db, item, proof, s, clock=lambda:now))
+        candidate, outcome = asyncio.run(preview_acquired_capture(db, item, proof, s, clock=lambda:now))
+        self.assertEqual(outcome["effect"]["status"], "posted")
+        key = "provider:580626783"
+        self.assertEqual(candidate["engine"]["obligations"][key]["confirmed"], "173.99")
+        self.assertFalse(candidate["engine"]["obligations"][key]["fee_estimate_complete"])
+        self.assertNotIn(key, candidate["engine"]["provider_reports"])
         self.assertEqual(s,before)
 
 

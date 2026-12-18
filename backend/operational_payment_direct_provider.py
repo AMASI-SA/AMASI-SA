@@ -2,8 +2,9 @@
 
 The one-step posting gate is deliberately narrow. It admits ONLY a first,
 FULL (or independently verified opt-in partial), SAR provider capture newer than the last successful operational
-source snapshot, after the operational start boundary, with an unambiguous
-saved fee policy and no existing provider/order effects. Additions, refunds,
+source snapshot, after the operational start boundary, with no existing
+provider/order effects. Missing or uncertain commissions remain a separate
+review and never veto independently proved principal. Additions, refunds,
 COD, cross-currency, pre-existing/historical captures and source conflicts
 remain under their existing reviewed workflows.
 
@@ -16,7 +17,7 @@ from __future__ import annotations
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation
 
-from operational_provider_fees import provider_projection
+from operational_provider_fees import provider_projection, independent_capture_without_fee_policy
 from operational_statement_payment import statement_records
 
 RIYADH = timezone(timedelta(hours=3))
@@ -65,7 +66,10 @@ def _zero_forecast(state, *, order_id, provider, currency, gross, captured_at, l
     report = engine["provider_reports"].get(key)
     try:
         version = _instant(engine["order_versions"][order_id])
-        if not isinstance(row, dict) or not isinstance(report, dict):
+        unknown_forecast = (report is None and isinstance(row, dict)
+                            and row.get("fee_estimate_complete") is False
+                            and row.get("projection") is None)
+        if not isinstance(row, dict) or (not isinstance(report, dict) and not unknown_forecast):
             return False
         if (not version <= last_source < captured_at
                 or row.get("id") != key or row.get("kind") != "provider"
@@ -75,7 +79,16 @@ def _zero_forecast(state, *, order_id, provider, currency, gross, captured_at, l
                 or row.get("projection") != report):
             return False
         from operational_provider_fees import money
-        if (money(row["confirmed"]) != 0 or money(report["confirmed_receivable"]) != 0
+        if money(row["confirmed"]) != 0:
+            return False
+        if unknown_forecast:
+            # A wholly unpaid canonical forecast has no money to allocate.
+            # Missing fee forecasts cannot veto the independently proved new
+            # capture. Every native/statement/manual/settlement overlap fence
+            # below remains in force.
+            if money(row["expected"]) != 0:
+                return False
+        elif (money(report["confirmed_receivable"]) != 0
                 or money(report["gross"]) != gross or money(report["cancelled"]) != 0
                 or money(report["refunded"]) != 0
                 or money(row["expected"]) != money(report["expected_receivable"])):
@@ -104,8 +117,8 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
                                  allow_zero_forecast=False, allow_native_partial=False):
     """Apply exactly one new canonical capture & provider claim to a CAS COPY.
 
-    This function intentionally does not handle fees separately: provider
-    projection and obligation are the same shape as the refresh engine uses.
+    Provider projection and principal-only obligations use the same shapes as
+    canonical refresh. Unknown fees never become estimated zero commission.
     Calling it without authenticated Salla evidence and CAS is unsafe.
     """
     if state.get("status") != "active" or not state.get("started_at"):
@@ -261,22 +274,42 @@ def apply_first_provider_capture(state, *, order_id, order_number, normalized, a
             raise InitialCaptureHold("provider_pooled_settlement_review_required")
 
     policies = fee_inputs.get("policies")
-    if not isinstance(policies, list) or not policies:
-        raise InitialCaptureHold("provider_fee_policy_missing")
     policy_day = captured_at.astimezone(RIYADH).date()
     terms = {key: normalized[key] for key in
              ("provider", "currency", "gross", "plan_id", "payment_method")
              if key in normalized}
     terms["refunds"] = []
     try:
+        if (normalized.get("fee_basis_unavailable") or not isinstance(policies, list)
+                or not policies):
+            raise ValueError("provider_fee_policy_incomplete_or_ambiguous")
         projection = provider_projection(terms, policies, policy_day,
                                          earliest_date=policy_day,
                                          as_of_date=at.astimezone(RIYADH).date())
-    except (ValueError, TypeError, KeyError, InvalidOperation):
-        raise InitialCaptureHold("provider_fee_policy_ambiguous") from None
-    expected = Decimal(projection["expected_receivable"])
-    if not expected.is_finite():
-        raise InitialCaptureHold("provider_fee_projection_invalid")
+        expected = Decimal(projection["expected_receivable"])
+        if not expected.is_finite():
+            raise ValueError("provider_fee_projection_invalid")
+    except (ValueError, TypeError, KeyError, InvalidOperation) as exc:
+        if (not isinstance(exc, ValueError) or not independent_capture_without_fee_policy(
+                normalized, policies, policy_day, exc, created=created_at, as_of=at)):
+            raise InitialCaptureHold("provider_fee_policy_ambiguous") from None
+        # Same principal-only representation as canonical reconciliation.
+        # No net/fee projection or estimated zero commission is manufactured.
+        issues = engine.setdefault("issues", [])
+        if not isinstance(issues, list):
+            raise InitialCaptureHold("canonical_ledger_source_incomplete")
+        issue = {"code": "provider_fee_estimate_unavailable", "source_id": obligation_key}
+        from operational_balance_engine import set_obligation
+        facts[capture_key] = {"order_id": order_id, "provider": provider,
+                              "amount": format(captured, ".2f")}
+        reports.pop(obligation_key, None)
+        set_obligation(obligations, obligation_key, "provider", provider, "provider", currency,
+                       confirmed=captured, direction="receivable", business_date=policy_day,
+                       fee_estimate_complete=False)
+        if issue not in issues:
+            issues.append(issue)
+        return {"status": "posted", "provider": provider, "reference": native_ref,
+                "order_number": order_number, "amount": format(captured, ".2f")}
 
     # FINANCIAL WRITE: same canonical capture key and provider obligation as
     # operational_balance_engine.reconcile. A later refresh recognizes the

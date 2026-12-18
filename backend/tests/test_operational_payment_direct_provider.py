@@ -169,12 +169,58 @@ class DirectProviderTests(unittest.TestCase):
         with self.assertRaisesRegex(InitialCaptureHold, "preexisting_order"):
             post(s)
 
-    def test_missing_fee_policy_is_blocker_not_fake_net(self):
+    def test_missing_fee_policy_preserves_principal_without_inventing_net(self):
         s = state()
         s["engine"]["provider_fee_inputs"]["policies"] = []
-        with self.assertRaisesRegex(InitialCaptureHold, "fee_policy_missing"):
-            post(s)
-        self.assertFalse(s["engine"]["facts"])
+        before = copy.deepcopy(s)
+        self.assertEqual(post(s)["status"], "posted")
+        claim = s["engine"]["obligations"]["provider:order1"]
+        self.assertEqual(claim["confirmed"], "300.00")
+        self.assertFalse(claim["fee_estimate_complete"])
+        self.assertNotIn("projection", claim)
+        self.assertNotIn("provider:order1", s["engine"]["provider_reports"])
+        self.assertEqual(s["engine"]["issues"], [{"code": "provider_fee_estimate_unavailable", "source_id": "provider:order1"}])
+        self.assertEqual(s["movements"], before["movements"])
+        self.assertEqual(s["openings"], before["openings"])
+        posted = copy.deepcopy(s)
+        self.assertEqual(post(s)["status"], "already_posted")
+        self.assertEqual(s, posted)
+
+    def test_unknown_fee_principal_matches_actual_full_reconciliation_for_each_provider(self):
+        from operational_balance_engine import reconcile
+        from test_operational_balance_native_payment_evidence import native, source, PAID, START, NOW
+        for method, provider in (("credit_card", "salla"), ("tamara_installment", "tamara"), ("tabby_installment", "tabby")):
+            for ambiguous in (False, True):
+                with self.subTest(provider=provider, ambiguous=ambiguous):
+                    sources = source(native(method, payment={"method": method, "status": "paid", "paid_at": PAID}))
+                    policies = sources["fee_policies"]
+                    policies[:] = [*policies, {**policies[0], "id": "conflicting-policy"}] if ambiguous else []
+                    before = state()
+                    before.update(owner_id="owner", started_at=START, openings={}, movements=[])
+                    before["engine"]["as_of"] = START
+                    before["engine"]["provider_fee_inputs"]["policies"] = copy.deepcopy(policies)
+                    order = sources["orders"][0]
+                    # Compare the same already-normalized native capture in
+                    # both monetary reducers. The source collector's separate
+                    # paid-page fallback must not fabricate a dated capture.
+                    payment = {**normalized(provider=provider, captured_at=PAID),
+                               "order_created_at": order["created_at"]}
+                    sources["orders"][0]["payment"] = copy.deepcopy(payment)
+                    direct = copy.deepcopy(before)
+                    self.assertEqual(apply_first_provider_capture(direct, order_id="100", order_number=order["order_number"],
+                        normalized=payment, as_of=NOW)["status"], "posted")
+                    refreshed = reconcile(before, sources, NOW)
+                    repeated = reconcile(direct, sources, NOW)
+                    key = "provider:100"
+                    for result in (direct, refreshed, repeated):
+                        claim = result["engine"]["obligations"][key]
+                        self.assertEqual(claim["confirmed"], "300.00")
+                        self.assertFalse(claim["fee_estimate_complete"])
+                        self.assertNotIn(key, result["engine"]["provider_reports"])
+                        self.assertEqual(result["movements"], [])
+                        self.assertEqual(result["openings"], {})
+                    self.assertEqual(direct["engine"]["obligations"][key]["business_date"],
+                                     repeated["engine"]["obligations"][key]["business_date"])
 
     def test_malformed_currency_or_provider_rejected(self):
         s = state()

@@ -1,4 +1,4 @@
-# WIP — verified Salla order reads and saved advertising read compatibility
+# WIP — source reads and principal independent of commission
 
 Fresh owner-authorized native reads verified the current store and one exact
 order/reference. `/store/info`, `/orders/{id}` and `/transactions?order_id={id}`
@@ -29,8 +29,10 @@ persisted denial; a newly verified operator epoch is required.
 
 Unconfigured reads, general lists and all shipment collection reads retain the
 original pause. Other endpoint and refresh behavior stays in the original
-transport. No financial writer, commission/principal policy, date fallback,
-capture selection, financial retry, OAuth scope or deployment guard is changed.
+transport. The further principal/commission repair below changes the existing
+canonical first-capture route only. Existing date fallback, capture selection,
+OAuth scopes and deployment guards remain unchanged. No Live financial replay
+or write has been performed.
 
 Initial policy-only tests: 20 passed. Policy, actual mocked-HTTP transport,
 revocation/epoch checks and the unchanged default-pause suite: 39 passed with
@@ -70,3 +72,31 @@ run passed 100 tests and 32 subtests, with six actual real-Mongo cases across
 Salla and the installed Snapchat/Ads Manager reader. Fresh exact-head CI is
 still required. No provider HTTP,
 advertising mutation or automatic accounting repair is introduced.
+
+## Principal is independent of commission
+
+The existing direct first-capture reducer and prospective planner still held
+an independently proved capture when commission configuration was absent or
+changed. A regression reproduced provider_fee_policy_missing; the planner's
+missing/empty/changed/duplicate/malformed/cached-missing cases also failed.
+The writer is enabled in Live, but an owner-filtered native inbox search found
+no current prospective hold containing fee; this is a demonstrated software
+contract defect, not a claim that current held orders are all fee-only.
+
+The existing reducer now uses the same proved-gross representation as full
+reconciliation when a fee estimate is unavailable: the native capture fact,
+confirmed provider claim, fee_estimate_complete=false and a separate existing
+provider_fee_estimate_unavailable review. It does not create a net forecast,
+zero commission, bank movement or GL entry. Current exact fee authority still
+permits the unchanged known-fee forecast; stale or ambiguous authority defers
+that forecast while principal remains eligible. An exact fee document is fenced
+only when its forecast is actually used. Owner/source/claim/native-history,
+atomic owner CAS, duplicate-reference, opening/payout and refund gates remain.
+
+The pure regression now posts missing-fee principal once. Actual full canonical
+reconciliation agrees for Salla, Tamara and Tabby with absent/ambiguous policies
+(six synthetic domain cases; this is not Live UAT). Broader unit and real-Mongo
+atomic commit/rollback verification of this further increment is still pending.
+The earlier 100+90 test and original-data acceptance receipts apply to the
+unchanged reader source5c4, not this later financial increment. The final source
+must complete fresh verification before review, merge, candidate or publishing.
