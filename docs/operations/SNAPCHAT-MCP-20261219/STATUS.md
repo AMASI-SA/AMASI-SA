@@ -1,67 +1,79 @@
 # Snapchat MCP management — 2026-12-19
 
-Task branch: `codex/snapchat-mcp-complete-20261219`, repository AMASI-SA/AMASI-SA.
-Reviewed production starting point: `4773a2172` (PR #2517).
-Production changed by this task: **no**. No advertising or financial writes.
+Task branch: `codex/snapchat-mcp-release-2524`, repository AMASI-SA/AMASI-SA.
+Reviewed Production base J: `95236d502080171e8c8892ff25b68bacbd57600a`
+(#2524, including source #2522 and inventory #2519/#2520).
+Production changed by this task: **no**. No paid advertising or financial writes.
 
-Implemented: native MCP tools and file transfer; exact product search; Public
-Profile diagnostics/reauthorization; lifetime/daily budget and native campaign
-cap; account schedule/timezone; targeting/placement/bid controls; saved draft;
-readback/reconciliation. See `docs/integrations/mezan-mcp-snapchat.md`.
+## Completed source
 
-Fresh verification completed before the first checkpoint:
+The existing native Snapchat paths now expose20 separately scoped MCP tools:
+accounts/profiles/pixels, exact current product lookup, official targeting,
+private ChatGPT MP4 upload and processing, complete draft/preview/publication,
+readback/recovery, governed pause/resume/settings and saved performance reports.
+Daily/lifetime budgets, a real Snapchat campaign lifetime cap, account currency
+and timezone, dates, targeting, purchase optimization, bids and placements reuse
+the existing native executor and accounting boundaries.
 
-- MCP authorization/file-native lifecycle: 14 passed, exit 0. Covers missing
-  scopes/binding, disabled owner, signed-URL secrecy, unknown-write recovery,
-  no duplicate upload, processing readiness, native write gates, country-option
-  parser and interrupted-publication continuation.
-- Frontend combined affected seven suites: 133 passed, exit 0. Windows runner
-  used existing dependency installation through a local ignored junction and
-  explicit Jest testMatch; this is not a governed release build.
-- Profile/search/native media/connection suite: 115 passed, exit 0.
-- Publication and management/settings suites: 204 passed, exit 0.
-- `git diff --check`: exit 0.
+SKU100/Salla1632717766 service/unlimited products are supported and exact
+matches rank before fuzzy100-* results. Parent unlimited inventory uses current
+parent evidence when no variant is selected; tracked/variant safety stays strict.
+Public Profile failures now retain scope/HTTP/account-link evidence and expose
+an explicit existing signed-state reauthorization flow. Snap app allowlisting
+and actual owner roles are not inferred from an isolated403 or local tests.
+See `docs/integrations/mezan-mcp-snapchat.md` for the operator/tool contract.
 
-Unresolved at this checkpoint: final integrated backend environment/bootstrap,
-native custom-placement correction and current inventory proof regression,
-fresh exact-commit CI, frozen v5 A/B release intent, remote production lease,
-deployment and three-probe verification. No success is claimed for these.
+## Verified evidence
 
-Live read-only evidence: Mezan/Salla returned product 1632717766, SKU100,
-service, active/sale, unlimited_quantity=true, quantity=null, price82.41SAR,
-current image and customer URL. Both USD America/Los_Angeles and SAR
-Asia/Riyadh ad accounts are visible. The actual profile403 cause still needs
-provider/permission evidence; scope addition alone is not called a repair.
+- Fresh combined run on the current #2524 baseline: **481 passed,29 skipped**,
+  exit0,29.80s across the17 workflow backend suites. Skips require optional
+  external setup; the six warnings are inherited deprecations. No paid writes.
+- Final integrated backend:408 passed, exit0,28.39s; six inherited deprecation
+  warnings. Frontend:137 passed in7 suites, exit0. Existing MCP/Google/product
+  boundary:148 passed,29 optional external-setup skips, exit0.
+- The complete native MCP SKU100/service/unlimited/maleSaudi/total50 scenario
+  passes forUSD andSAR using a synthetic provider; dedicated real-Mongo variants
+  passed publication CI at a72f2e99da. No live paid acceptance ad was created.
+- Native publication, settings, media, authorization, retry and approval checks,
+  and both clean-clone Host20.20.2/24.19.0 rehearsals passed at a72f2e99da in
+  release workflow50408662492. This identity is now superseded by newer source.
+- Current Snapchat application source compares identical to2be4d3e000. The
+  current branch carries only source commits777712e6eb andf4cb79d88a onto J;
+  previous intent commits were not carried or rewritten.
 
-Next safe action: finish focused regressions, run combined suites and PR CI,
-then follow the current repository v5 protocol and the user's mandatory
-prepare/prepublish/verify gates. Never clear another owner's lease, reuse the
-old intent, reset the shared workspace or run a paid acceptance ad.
+Live read-only product evidence: SKU100,1632717766, active/sale, service,
+unlimited_quantity=true, quantity=null,82.41SAR, image and customer URL.
+Both USD America/Los_Angeles and SAR Asia/Riyadh accounts are visible.
+Connected ChatGPT grants were inspected read-only: existing Google/product/
+finance scopes are present; Snapchat scopes are absent. New owner OAuth consent
+and an explicit Snapchat actor binding remain required after source deployment.
 
-## Integrated checkpoint
+## Release and continuation
 
-Draft PR: https://github.com/AMASI-SA/AMASI-SA/pull/2521.
-First remote checkpoint: `87383ccbcba1ef3004c72731d35b1ac5c8cb8bc9`.
+Superseded checkpoints: closed PR#2521 (source3a6234e61/intent a528b08674)
+and PR#2523 (source2be4d3e000/intent a72f2e99da). Concurrent source/intent
+releases #2520 and #2522/#2524 require the current fresh pair. Never publish
+an old identity above the newer Production source.
 
-Fresh combined Snapchat backend: **406 passed**, exit0, 40.06s. A separate
-existing MCP/Google/product boundary run: **148 passed,29 skipped**, exit0,
-15.65s; skipped cases require their optional external-test setup. Fresh affected
-frontend: **137 passed in7 suites**, exit0,15.287s. Custom placement uses explicit
-CHAT_FEED+USER/CONTENT bundles for Saudi purchase optimization; no silent
-placement changes. Current unlimited parent inventory no longer depends on stale
-variant-details freshness when no variant is selected; tracked/variant guards
-remain strict. Numeric Salla IDs remain owner-scoped.
+Shared `/app` was observed clean and later updated by its lease owner to5f608.
+The active lease `stock-review-2519` and its Publishing job belong to another
+conversation and were not changed/cleared. The old isolated3a6234e61 rehearsal
+finished successfully but cannot qualify the new source SHA. The ignored
+Preview environment has two appended feature-discovery keys with existing-key
+preservation; no owner binding, OAuth scope, provider role or Live secret value
+was changed. Preview database has no selected Snapchat accounts and is not
+accepted as Production permission evidence.
 
-The exact SKU100, service/unlimited, maleSaudi, total50-native-currency MCP
-scenario passes through the real native draft/preview/approval/executor/readback
-with a synthetic Snapchat HTTP transport for USD and SAR. Dedicated real-Mongo
-variants are added to publication CI; they are not live ad acceptance.
+Next safe action: create the current Draft PR, pass exact-source CI and build a
+fresh candidate intent, commit only the intent as B without squash/rebase,
+pass exact-B checks and both rehearsals. Wait for active:false before shared
+workspace changes or local rehearsal. Then fresh fetch, clean Production branch,
+merge, adapter rehearsal, prepare/prepublish, one authorized publication,
+newer explicit Deployment Succeeded, official verify3 and statusfalse.
+Recheck the remote baseline before freezing/merging. Never clear another lease,
+reset shared files, connect Preview to Production or run a paid test ad.
 
-Initial PR release readiness failed because production advanced to `a1946d3ae`
-after the starting point; integrate the current production head before freezing
-any intent. Initial settings-scope guard rejected the new MCP/search files;
-the exact task paths are added to its allowlist, retaining its rejection logic.
-
-Emergent project UI opened and exposes the existing Code view. Its VSCode
-browser endpoint currently remains blank/unreachable. No remote guard command,
-lease, workspace update, publish, permission change or paid ad was performed.
+Issue#1006 rejects new comments after GitHub's2500-comment limit. This tracked
+record and the current PR body are the recoverable continuation records. The
+new source/intent SHAs and runtime identity must be recorded in that PR body;
+this source record cannot contain its own commit SHA.
