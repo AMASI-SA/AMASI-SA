@@ -77,3 +77,32 @@ Next safe action: inspect the current cloud release lease read-only; reproduce
 and classify the eight original snapshot collector failures. No financial
 posting, source-data repair, release lease, or publication has been performed
 for this new task at this checkpoint.
+## Reproduced baseline on original isolated data
+
+The new checkout's 25 collectors were executed with the existing independent
+read-only Mongo identity, an application network boundary admitting only
+127.0.0.1:27316, and monitor writes denied. Result: 17 readable partial adapters,
+8 unavailable. These are fresh observations on the pinned source, not inferred
+from the historical acceptance report.
+
+| Category | Reproduced software failure |
+| --- | --- |
+| inventory | Entire category rejected when customer workflow inventory exceeds one small batch |
+| advertising | Protected DB adapter lacks attribute-style collection access used by native read service |
+| commissions | Saved event inventory exceeds one small batch |
+| providers | Same protected DB collection-access mismatch |
+| shipping | Saved issue inventory exceeds one small batch before classification |
+| orders | Signed inbox inventory exceeds one small batch |
+| cash_receipts | Existing delivery source has order_id but no order_number; reader rejects its identity |
+| drivers | Saved delivery job inventory exceeds one small batch |
+
+Supplier receiving reads now succeed using the existing restricted snapshot
+session support. Historical missing-client errors are not current failures.
+Actual source inventories require multi-page publication and readback: raising
+a one-page limit or slicing off later cases would lose known exceptions.
+
+The original signed inbox also records provider HTTP403 reads. That is a
+separate acquisition/permissions reason; it is not commission arithmetic and
+must not be bypassed or treated as proof of payment. Original dates, carrier
+identity, payment allocation, and refund execution gaps remain independently
+necessary evidence. No source/financial data was modified by this reproduction.
