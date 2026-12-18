@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "release2508_both_clean_clones_pass_frontend_required_and_full_backend_pending",
-  "updated_at": "2026-12-18T14:07:56.986176+00:00",
+  "state": "release2508_normally_merged_cloud_preparation_pending_full_backend_assessment",
+  "updated_at": "2026-12-18T14:09:51.570173+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -424,8 +424,8 @@
       "A_to_B_intent_only": true,
       "independent_git_modes_blobs_verified": true,
       "intent_PR": 2508,
-      "draft": true,
-      "four_required_checks": "3 SUCCESS; frontend dependency/CSP running",
+      "draft": false,
+      "four_required_checks": "all4 SUCCESS",
       "both_official_clean_clones": "SUCCESS",
       "shared_app_changed": false,
       "Live_grant_configured": false,
@@ -434,7 +434,16 @@
       "Security_run": 50311165449,
       "Host20_job": 155190321830,
       "Host24_job": 155190322391,
-      "source_full_Operational_Backend": "still in progress155182459495; publication must assess"
+      "source_full_Operational_Backend": "still running; no publication before assessment",
+      "deployment_D": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
+      "D_tree_equals_B": true,
+      "A_to_D_intent_only": true,
+      "B_ancestor_D": true,
+      "four_required_B": "SUCCESS",
+      "both_clean_clones_B": "SUCCESS",
+      "publication": false,
+      "intent_PR_merged": true,
+      "next_safe": "fresh actual inactive status then preserve untracked/env, FF exactD, official adapter; no lease until ready"
     }
   }
 }
