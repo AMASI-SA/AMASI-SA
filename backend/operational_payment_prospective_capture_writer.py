@@ -261,9 +261,8 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
         fee_docs = await db[FEE_COLLECTION].find(
             {"user_id": owner}, {"_id": 1, "user_id": 1, "policies": 1},
             max_time_ms=1500, session=session).limit(17).to_list(17)
-        # One current owner configuration document is the normal authority.
-        # Ambiguous configuration is a review, never choose a latest row.
-        require(len(fee_docs) == 1, "prospective_fee_authority_ambiguous")
+        # Only an exact single current document may authorize a fee forecast.
+        # Missing/ambiguous fees are a separate review, never a principal hold.
         scoped = SnapshotReads(db, owner, session)
         stored = await scoped[STATES].find_one({"_id": owner, "owner_id": owner})
         require(isinstance(stored, dict) and stored.get("status") == "active",
@@ -301,7 +300,10 @@ async def _commit_acquired_capture(db, item, proof, *, clock, recovery_owner_che
         await active_gate(scoped, owner, stored)
         await _fence_document(db, "salla_integrations", binding, owner, session)
         await _fence_document(db, "unified_orders", source, owner, session)
-        await _fence_document(db, FEE_COLLECTION, fee_docs[0], owner, session)
+        if (effect["status"] == "posted"
+                and "provider:" + scope["order_id"] in candidate["engine"]["provider_reports"]):
+            require(len(fee_docs) == 1, "prospective_fee_authority_ambiguous")
+            await _fence_document(db, FEE_COLLECTION, fee_docs[0], owner, session)
         require(activation_current(),
                 "prospective_activation_changed")
         await _save_batch(db, scope, proof["transaction_batch"], session, stamp)

@@ -169,12 +169,22 @@ class DirectProviderTests(unittest.TestCase):
         with self.assertRaisesRegex(InitialCaptureHold, "preexisting_order"):
             post(s)
 
-    def test_missing_fee_policy_is_blocker_not_fake_net(self):
+    def test_missing_fee_policy_preserves_principal_without_inventing_net(self):
         s = state()
         s["engine"]["provider_fee_inputs"]["policies"] = []
-        with self.assertRaisesRegex(InitialCaptureHold, "fee_policy_missing"):
-            post(s)
-        self.assertFalse(s["engine"]["facts"])
+        before = copy.deepcopy(s)
+        self.assertEqual(post(s)["status"], "posted")
+        claim = s["engine"]["obligations"]["provider:order1"]
+        self.assertEqual(claim["confirmed"], "300.00")
+        self.assertFalse(claim["fee_estimate_complete"])
+        self.assertNotIn("projection", claim)
+        self.assertNotIn("provider:order1", s["engine"]["provider_reports"])
+        self.assertEqual(s["engine"]["issues"], [{"code": "provider_fee_estimate_unavailable", "source_id": "provider:order1"}])
+        self.assertEqual(s["movements"], before["movements"])
+        self.assertEqual(s["openings"], before["openings"])
+        posted = copy.deepcopy(s)
+        self.assertEqual(post(s)["status"], "already_posted")
+        self.assertEqual(s, posted)
 
     def test_malformed_currency_or_provider_rejected(self):
         s = state()

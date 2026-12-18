@@ -58,12 +58,12 @@ def _policy_rows(documents, *, owner, provider):
             "prospective_fee_authority_unavailable")
     result = []
     for document in documents:
-        require(type(document) is dict and document.get("user_id") == owner
-                and type(document.get("policies")) is list,
+        require(type(document) is dict and document.get("user_id") == owner,
                 "prospective_fee_authority_scope_invalid")
+        require(type(document.get("policies")) is list, "prospective_fee_authority_unavailable")
         for row in document["policies"]:
-            require(type(row) is dict and row.get("user_id") in (None, owner),
-                    "prospective_fee_authority_scope_invalid")
+            require(type(row) is dict, "prospective_fee_authority_unavailable")
+            require(row.get("user_id") in (None, owner), "prospective_fee_authority_scope_invalid")
             result.append({k: v for k, v in row.items() if k not in ("_id", "user_id")})
             require(len(result) <= MAX_POLICY_ROWS, "prospective_fee_authority_unavailable")
     return _policy_fingerprints(result, provider)
@@ -77,8 +77,11 @@ def _policy_fingerprints(policies, provider):
                 if row.get("provider") == provider and row.get("currency") == "SAR"]
     require(bool(relevant), "prospective_fee_authority_unavailable")
     # Exact comparison, not an estimated fee or a policy ID alone.
-    return sorted(json.dumps(row, sort_keys=True, separators=(",", ":"),
-                             ensure_ascii=False, allow_nan=False) for row in relevant)
+    try:
+        return sorted(json.dumps(row, sort_keys=True, separators=(",", ":"),
+                                 ensure_ascii=False, allow_nan=False) for row in relevant)
+    except (TypeError, ValueError, OverflowError):
+        raise InitialCaptureHold("prospective_fee_authority_unavailable") from None
 
 
 def plan_prospective_full_capture(state, *, owner, order_id, order_number,
@@ -190,9 +193,18 @@ def plan_prospective_full_capture(state, *, owner, order_id, order_number,
                     and all(expected_capture.get(k) == normalized.get(k) for k in ("plan_id", "payment_method")),
                     "prospective_signed_capture_conflict")
         provider = normalized["provider"]
-        require(_policy_rows(fee_documents, owner=owner, provider=provider)
-                == _policy_fingerprints(engine["provider_fee_inputs"]["policies"], provider),
-                "prospective_fee_authority_changed")
+        try:
+            current_fees = _policy_rows(fee_documents, owner=owner, provider=provider)
+            cached_inputs = engine.get("provider_fee_inputs")
+            cached_fees = _policy_fingerprints(
+                cached_inputs.get("policies") if isinstance(cached_inputs, dict) else None, provider)
+            fee_authority_matches = len(fee_documents) == 1 and current_fees == cached_fees
+        except InitialCaptureHold as exc:
+            if str(exc) != "prospective_fee_authority_unavailable":
+                raise  # In particular, never borrow another owner's policy.
+            fee_authority_matches = False
+        if not fee_authority_matches:
+            normalized = {**normalized, "fee_basis_unavailable": True}
         normalized = {**normalized, "order_created_at": created.isoformat()}
         # Do not change the shared source-health timestamp to admit a payment.
         # The existing reducer checks old effects, pooled settlements, openings,

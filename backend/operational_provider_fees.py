@@ -231,16 +231,15 @@ def _components_projection(payment, policy):
 def independent_capture_without_fee_policy(payment, policies, transaction_date, error, *, created, as_of):
     """Only an independently verified positive capture; never guess a fee or refund."""
     reason = str(error)
-    if reason not in {'provider_fee_policy_incomplete_or_ambiguous', 'provider_payment_method_required_for_fee',
-                      'provider_fee_transaction_date_required'}:
+    if (not reason.startswith('provider_fee_') and reason not in {
+            'provider_payment_method_required_for_fee', 'provider_payment_plan_conflict',
+            'provider_component_fee_cap_unsupported', 'fee_tax_policy_incomplete',
+            'percentage_incomplete', 'fixed_amount_incomplete', 'vat_treatment_incomplete',
+            'refund_fee_treatment_incomplete', 'cancellation_fee_treatment_incomplete'}):
         return False
-    # Ambiguous active contracts and plan selection errors require their own review.
-    if reason == 'provider_fee_policy_incomplete_or_ambiguous' and any(
-           p.get('provider') == payment['provider'] and p.get('currency') == payment['currency']
-           and (not p.get('payment_method') or p.get('payment_method') == payment.get('payment_method'))
-           and p.get('status') == 'active' and day(p['effective_from']) <= transaction_date
-           and (not p.get('effective_to') or transaction_date <= day(p['effective_to'])) for p in policies):
-        return False
+    # A missing, malformed or ambiguous fee contract is a separate review.
+    # It cannot invalidate independently proved principal. Event, allocation,
+    # refund and capture-identity failures are deliberately not fee reasons.
     captures = payment.get('captures')
     if not isinstance(captures, list) or len(captures) != 1 or payment.get('refunds') or payment.get('cancellations'):
         return False

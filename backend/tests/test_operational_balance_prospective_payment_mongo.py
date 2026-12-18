@@ -98,7 +98,7 @@ def test_two_different_signed_events_for_same_capture_never_double_credit(monkey
     run(scenario)
 
 
-@pytest.mark.parametrize("block", ["disabled", "before_cutoff", "native_phase", "changed_fee",
+@pytest.mark.parametrize("block", ["disabled", "before_cutoff", "native_phase",
                                    "other_order_ref", "expired_lease", "abort_after_batch"])
 def test_refusal_or_transaction_abort_never_changes_money_or_acknowledges(monkeypatch, block):
     async def scenario(db):
@@ -111,9 +111,6 @@ def test_refusal_or_transaction_abort_never_changes_money_or_acknowledges(monkey
             monkeypatch.setenv(CUTOFF, (now - timedelta(minutes=1)).isoformat())
         elif block == "native_phase":
             await db["mz2_atomic_owners"].insert_one({"_id":"merchant1","ledger_backend_state":"v2_active"})
-        elif block == "changed_fee":
-            await db[FEE_COLLECTION].update_one({"user_id":"merchant1"},
-                                                 {"$set":{"policies.0.percentage":"20.00"}})
         elif block == "other_order_ref":
             await db["unified_orders"].insert_one({"user_id":"merchant1","order_number":"999",
                 "raw_by_source":{"salla_direct":{"id":999,"payment":{"reference":"t-transaction-01"}}}})
@@ -137,6 +134,55 @@ def test_refusal_or_transaction_abort_never_changes_money_or_acknowledges(monkey
         saved = await db[INBOX].find_one({"_id":item["_id"]})
         assert saved["state"] == "pending" and MARKER not in saved
         assert FENCE not in await db["unified_orders"].find_one({"_id":"canonical"})
+    run(scenario)
+
+
+@pytest.mark.parametrize("gap", ["missing", "empty", "changed", "duplicate", "malformed"])
+def test_fee_review_commits_proved_principal_and_receipt_once_without_fee_or_bank_write(monkeypatch, gap):
+    async def scenario(db):
+        original, args, item, row, now = await seed(db)
+        enable(monkeypatch, args)
+        native(monkeypatch, row)
+        if gap == "missing":
+            await db[FEE_COLLECTION].delete_many({"user_id": "merchant1"})
+        elif gap == "empty":
+            await db[FEE_COLLECTION].update_one({"user_id": "merchant1"}, {"$set": {"policies": []}})
+        elif gap == "changed":
+            await db[FEE_COLLECTION].update_one({"user_id": "merchant1"}, {"$set": {"policies.0.percentage": "20.00"}})
+        elif gap == "malformed":
+            await db[FEE_COLLECTION].update_one({"user_id": "merchant1"}, {"$set": {"policies": None}})
+        else:
+            copy = await db[FEE_COLLECTION].find_one({"user_id": "merchant1"})
+            copy.pop("_id")
+            await db[FEE_COLLECTION].insert_one(copy)
+        fees_before = await db[FEE_COLLECTION].find({}).sort("_id", 1).to_list(None)
+        result = await post_claimed_full_capture(db, item, clock=lambda: now)
+        assert result["status"] == "posted", result
+        saved = await read(db, "merchant1")
+        key = "provider:580626783"
+        assert saved["engine"]["obligations"][key]["confirmed"] == "173.99"
+        assert saved["engine"]["obligations"][key]["fee_estimate_complete"] is False
+        assert key not in saved["engine"]["provider_reports"]
+        assert saved["engine"]["as_of"] == original["engine"]["as_of"]
+        assert saved["engine"]["provider_fee_inputs"] == original["engine"]["provider_fee_inputs"]
+        assert saved["movements"] == original["movements"] and saved["openings"] == original["openings"]
+        assert await db[FEE_COLLECTION].find({}).sort("_id", 1).to_list(None) == fees_before
+        receipt = await db[INBOX].find_one({"_id": item["_id"]})
+        assert receipt["state"] == "done" and receipt[MARKER]["revision"] == 2
+        second = another_event(item)
+        await db[INBOX].insert_one(deepcopy(second))
+        again = await post_claimed_full_capture(db, second, clock=lambda: now)
+        assert again["status"] == "already_posted", again
+        repeated = await read(db, "merchant1")
+        # A second signed event adds its legitimate evidence provenance and
+        # may advance the aggregate revision; no monetary component changes.
+        for component in ("engine", "openings", "movements", "audit"):
+            assert repeated[component] == saved[component]
+        assert len(repeated["payment_event_evidence_inbox"]) == 1
+        assert await db[FEE_COLLECTION].find({}).sort("_id", 1).to_list(None) == fees_before
+        assert await db[INBOX].count_documents({"state": "done"}) == 2
+        assert await db[COLLECTION].count_documents({"user_id": "merchant1"}) == 1
+        assert await db.general_ledger.count_documents({}) == 0
     run(scenario)
 
 
