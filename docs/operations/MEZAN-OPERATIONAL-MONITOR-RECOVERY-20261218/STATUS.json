@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "deployment_intent_merged_local_rehearsal_pending",
-  "updated_at": "2026-12-18T02:40:32.198905+00:00",
+  "state": "deployment_workspace_exact_D_official_adapter_running",
+  "updated_at": "2026-12-18T03:01:05.335086+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -60,21 +60,33 @@
     "full_operational_backend_frontend_browser_mobile": "SUCCESS",
     "candidate_A": "SUCCESS",
     "intent_B_four_required_checks": "SUCCESS exactbeb6",
-    "intent_B_both_clean_clone_rehearsals": "SUCCESS run50209498116, Host20 job154850800447, Host24 job154850800513"
+    "intent_B_both_clean_clone_rehearsals": "SUCCESS run50209498116, Host20 job154850800447, Host24 job154850800513",
+    "intent_B_full_operational_backend_frontend_browser_mobile": "SUCCESS run50209498158 all4jobs",
+    "intent_B_CodeQL": "SUCCESS run50209498301 both languages"
   },
   "release": {
     "deployment_D": "c0d19f2912fe676650e33253d3d3b45c0423b022",
     "latest_actual_guard_active": false,
-    "latest_actual_app_HEAD": "49448dad91c97436bec1050f7b83fc27053f5d4b",
+    "latest_actual_app_HEAD": "c0d19f2912fe676650e33253d3d3b45c0423b022",
     "latest_app_tracked_clean": true,
     "latest_untracked_directory_entries": 15,
-    "app_updated_by_this_task": false,
+    "app_updated_by_this_task": true,
     "owned_lease_created": false,
     "published_by_this_task": false,
     "verify3": false,
     "Live_monitor_activation_changed": false,
     "tree_equals_B": true,
-    "A_to_D_intent_only": true
+    "A_to_D_intent_only": true,
+    "latest_untracked_files_preserved": 1420,
+    "env_files_byte_identical": 2,
+    "workspace_preservation_sha256": "ed7ba396e4c6253fa00cce5a97b294ff3b4f37be8dc656d74a0141a0c0eb4adb",
+    "first_local_adapter": "REFUSED preexisting ignored backend/__pycache__; no bypass",
+    "ignored_bytecode_preserved_outside_app": {
+      "directories": 1,
+      "files": 2,
+      "manifest_sha256": "ccbfa3a4aa16bc2bc22a7cbdc09c97f075bf3c4bfdc889e71fab7267e25aec34"
+    },
+    "second_local_adapter": "running official yarn build with reviewed client origin"
   },
   "source_cause_findings": {
     "Salla_collection_reads_globally_paused_since_prior_permissions_incident": true,
@@ -94,16 +106,16 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Do not change frozen A/B source; this status branch NEVER MERGE",
-    "Fresh actual inactive guard, preserve all /app untracked/env and unsaved user editor; FF exactD without reset",
-    "Official local adapter must match reviewed intent before own prepare",
-    "Own prepare then immediate prepublish, ONE publish, newer visible success, official verify3/statusfalse",
-    "Authorized correct-owner Live monitor activation and fresh native25-category saved acceptance; any extra env publication requires fresh gates",
-    "Then repair actual source acquisition/posting causes; no fabricated dates/payments/refunds/opening/settlement proof"
+    "Do not change frozen A/B; this metadata branch NEVER MERGE",
+    "Await successful official adapter, require materialized identity exact reviewed intent and unchanged unrelated files",
+    "Fresh status inactive; own prepare then immediate prepublish and ONE publication",
+    "Newer visible green platform success and official verify3/statusfalse before Live activation",
+    "Activate only saved monitor with verified genuine owner; repeat release gates for env publication and inspect all25 saved categories",
+    "Finish demonstrated source acquisition/posting causes; commission never blocks proven principal, no fabricated financial facts"
   ],
   "production_branch_changed": true,
   "production_branch_change_evidence": "normal source-only merge2500 76facb5f959bb333c7a9c662ce5a50a8d56cd4ee",
   "live_changed_by_this_task": false,
-  "checkpoint_parent_git_sha": "065b7a35d89606b77050ef8440b3e42187b02cae",
+  "checkpoint_parent_git_sha": "4d8255a4ae77cb4cd4e603afd88a9d9b1abcde04",
   "status_branch_NEVER_MERGE": "codex/operational-monitor-recovery-status-20261218"
 }
