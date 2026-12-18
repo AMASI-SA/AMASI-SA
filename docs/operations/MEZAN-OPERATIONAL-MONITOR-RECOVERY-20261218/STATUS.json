@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "all25_period_source2512_frozen_CI_and_original_after_fingerprint_in_progress",
-  "updated_at": "2026-12-18T15:41:16.230325+00:00",
+  "state": "final_period_source_a8_PR2512_2028unit_17Mongo_PASS_exactCI_and_owner_acceptance",
+  "updated_at": "2026-12-18T15:47:58.640155+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -599,7 +599,7 @@
     "root_cause": "saved payroll collector reads Employee OS liabilities without operational start metadata; status inconsistencies can also alert future months",
     "reproduction": "3 local cases fail with observed_count1 instead0 for June unpaid, June inconsistent status and future inconsistent status",
     "fix": "owner-bound active state metadata only; aware started_at converted to inclusive Riyadh date; exclude before start or after as-of, preserve valid current-period review",
-    "tests": "integrated focused2001 PASS; realMongo worker-service16 PASS; reproduced3payroll+4receipt+23commerce regressions, nowPASS",
+    "tests": "2028 full focused PASS on final source;17 realMongo PASS; independent135+139 PASS",
     "financial_writer_changed": false,
     "financial_data_changed_by_fix": false,
     "native_financial_read": {
@@ -611,8 +611,8 @@
       "actual_record_date_range_verified": false,
       "limitation": "MCP salary-day keys are private aliases; selected values omit dates, do not infer June effect from monitor rows"
     },
-    "pending": "after446 fingerprints/summary + CI/independent review; normal source merge actualA; exactA/J6648 official candidate and final intent-only release; narrow current-binding grant still absent",
-    "source_head": "0c26c66dab696724fc5dd535bdd4c7d3e1a1b5c2",
+    "pending": "finalsource original cycles; required4 and Mongo CI then normal2512 merge actualA; exactA candidate/intent B; newrelease and existing bounded grant after verified reader proof; no sourcechanges after freeze",
+    "source_head": "a8a728bfcb5ccc5bb3d61ba9bdf564179db2bcf4",
     "all25_period_audit": "source/domain audit complete; 8 dated read-only adapters corrected, unknown source incidents preserved",
     "synthetic_test_server": {
       "port": 27306,
@@ -627,14 +627,12 @@
     "PR": 2512,
     "runtime_paths": 8,
     "all25_source_acceptance": {
-      "source_head": "0c26c66dab696724fc5dd535bdd4c7d3e1a1b5c2",
-      "two_actual_cycles": "PASS",
-      "all25_allpages": "PASS",
-      "old_salary_work_excluded": true,
-      "driver31_POS22_preserved": true,
-      "before446_fingerprints_complete": true,
-      "after446_fingerprints": "running",
-      "source_and_financial_writes_allowed": false,
+      "source_head": "a8a728bfcb5ccc5bb3d61ba9bdf564179db2bcf4",
+      "before446_complete": true,
+      "execution": "next, exactsource plus actualmergetreeeq before finalafter",
+      "after": "pending",
+      "private_root": "mezan-all25-period-final-acceptance-20261218",
+      "financial_writes_allowed": false,
       "production_connected": false
     },
     "archived_financial_date_audit": {
@@ -660,7 +658,29 @@
       "worker_new_observations_seen": true
     },
     "last_actual_guard_active": false,
-    "last_actual_cloud_HEAD": "664879c7fc61a534c52941a7a1e31198d04f8f62"
+    "last_actual_cloud_HEAD": "664879c7fc61a534c52941a7a1e31198d04f8f62",
+    "source_frozen": true,
+    "empty_source_correction": {
+      "root": "inbox/delivery validator was skipped with no source pages",
+      "reproduced": "21 synthetic FAIL and1 actualMongo FAIL before correction",
+      "fixed": "validate exact active owner and period before query, even empty",
+      "financial_writer_changed": false
+    },
+    "source_CI": {
+      "Readiness": 50329887102,
+      "Security": 50329887107,
+      "Mongo": 50329887138,
+      "focused": 50329887202,
+      "writer_boundary": 50329886998,
+      "real_history": 50329887321,
+      "required": "3PASS; Frontend dependency/CSP pending"
+    },
+    "preliminary_original_acceptance": {
+      "source_head": "0c26c66dab696724fc5dd535bdd4c7d3e1a1b5c2",
+      "protected446_unchanged": true,
+      "all25_allpages_twocycles": true,
+      "summary_sha256": "a7c4cbede2f7c86ba515d7085fe24c9550ee6d3145762f36963adab93aa82c68"
+    }
   },
   "salla_fresh_permission_read": {
     "observed_at": "2026-12-18T15:36:51.482926+00:00",
