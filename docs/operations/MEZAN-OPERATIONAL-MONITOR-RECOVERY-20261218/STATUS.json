@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-18T23:27:00.308006+00:00",
+  "updated_at": "2026-12-18T23:38:19.664820+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "source_and_intent_merged_actual_A_acceptance_PASS_waiting_full_source_backend_and_other_lease",
+    "state": "fully_reviewed_source_and_intent_waiting_previous_official_verify_lock",
     "source_PR": 2522,
     "source_branch": "codex/monitor-party-observations-v3-20261219",
     "reviewed_source_head": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
@@ -1098,7 +1098,7 @@
       "React_with_finance_isolation_passed": 48,
       "real_component_isolated_Vite_compile": true
     },
-    "other_CI": "S3 stock/G47/CodeQL now PASS; full Operational backend remains running. B CodeQL/full Operational remain assessed; required4 and both rehearsals all PASS.",
+    "other_CI": "All15 source-S3 workflows/17runs SUCCESS; every applicable B workflow SUCCESS, conditional TikTok workflow skipped as designed. No CI blocker.",
     "original_stage": {
       "port": 27316,
       "owned_pid": 38880,
@@ -1131,7 +1131,7 @@
       "Actual-A original worker/parity execution and after446 proof",
       "Fresh real lease, guarded publication, officialverify3/statusfalse and Live grouped acceptance"
     ],
-    "ci_all_15_workflows": "Preserved S2 SUCCESS; fresh S3 pending",
+    "ci_all_15_workflows": "Fresh S3 all15 unique workflows/17 runs SUCCESS",
     "latest_upstream": {
       "production": "5f608cdcbc62a03baabb871ccf722082ae570b53",
       "source_PR": 2519,
@@ -1190,7 +1190,15 @@
       "runtime_identity": "rg5-293da9b49b3845674d3ca4688efa085566278535331953bccc2536e963ad9644",
       "prepared_at": "2026-12-18T23:07:39.352423+00:00",
       "event": "202507c2-653c-556b-83e3-6fef8fba861d",
-      "observed_state": "DeploymentStarted/Packaging latest changes; guardactive=true; own source staging only no_app_changes"
+      "observed_state": "DeploymentStarted/Packaging latest changes; guardactive=true; own source staging only no_app_changes",
+      "new_green_native_Riyadh": "Dec19 02:24AM",
+      "platform_hash": "a6f1775",
+      "new_green_observed": true,
+      "visible_green_confirmed_screenshot": true,
+      "latest_real_status_command": "running read-only in IAB14 Terminal2; guardstatus may wait for other official verify lock; DO NOT paste another command until result/prompt",
+      "status_not_yet_returned": true,
+      "head_not_changed_by_this_increment": true,
+      "latest_read_observation": "IAB14 Terminal2 still python/read-onlystatus waiting at approximately23:38UTC, no command pasted while pending"
     },
     "release": {
       "source_A": "608b38139e7cff1f13133ac6c87faaa539b93b02",
@@ -1229,7 +1237,12 @@
       "deployment_D": "95236d502080171e8c8892ff25b68bacbd57600a",
       "deployment_merge_tree_equals_B": true,
       "A_to_D_intent_only": true,
-      "deployment_merge_proof_sha256": "8acc32087d6225052a86973c4788fe077e5590813d1dbd9080f6f17f45a7c797"
+      "deployment_merge_proof_sha256": "8acc32087d6225052a86973c4788fe077e5590813d1dbd9080f6f17f45a7c797",
+      "broader_B_all_applicable_workflows_success": true,
+      "conditional_TikTok_candidate_skipped_as_designed": true,
+      "broader_B_full_Operational_and_CodeQL": "SUCCESS",
+      "all_material_CI_before_own_publication": "PASS",
+      "intent_B_exact_head_CI_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\intent-B-exact-head-CI.json"
     },
     "original_actual_A_acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\original-data-acceptance.json",
     "original_actual_A_acceptance_sha256": "2f0e0d4fdd30f6f66a857790646bcca4357a94f496b5b887f29023e61748d57e",
@@ -1239,6 +1252,136 @@
     "private_Mongo_orderly_stopped_verified": true,
     "private_Mongo_listener_count": 0,
     "private_data_and_logs_preserved": true,
-    "coordination_permission_question": "pending human response: messaging chat أصلح وأكمل إعلانات Snapchat; no message sent"
+    "coordination_permission_question": "APPROVED directly by user: اسمح بالتنسيق معها",
+    "Snapchat_coordination": {
+      "thread": "01a28b43-d1ff-76e2-ab64-ac04251d0b0d",
+      "title": "أصلح وأكمل إعلانات Snapchat",
+      "message_delivered": true,
+      "purpose": "Hold Production D and shared /app/Live stable through monitor publication and officialverify3/statusfalse; no changes to other lease",
+      "acknowledgment": "CONFIRMED in that chat commentary: waits monitor completion before merge or Live settings; continues isolated checks",
+      "wait_cursor": "5732e14a-7a66-4bff-b234-db08ae0602a9:1",
+      "followup_sent": "All15 source workflows PASS and Preview.env/untracked will be preserved; final handoff only after own newGREEN/officialverify3/statusfalse",
+      "peer_prepared_only": {
+        "source_PR": 2525,
+        "source_A": "5ab8c2145461d2f95893704a8b4d96bcd66d39f8",
+        "intent_B": "8602a1b4b173dfb9123bcc8ce7e220c16bb6e940",
+        "peer_waits_before_merge_and_Live": true
+      }
+    },
+    "cloud_ff_helper": {
+      "local_private_file": "cloud_preserve_and_ff.py",
+      "prepared_only_not_executed": true,
+      "expected_D": "95236d502080171e8c8892ff25b68bacbd57600a",
+      "sha256": "3d7a4a1f5a20b176038949daa0f11e72ccab4dc6175488f3a06b7a943993ba98"
+    },
+    "fresh_source_S3_final_CI": {
+      "source": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
+      "unique_workflows": 15,
+      "successful_runs": 17,
+      "workflows": [
+        {
+          "id": 50408462817,
+          "name": "Snapchat Settings Management V2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50408462881,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708696,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708706,
+          "name": "Qoyod Payment Freshness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708724,
+          "name": "Operational Monitoring Real Provider History Parity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708759,
+          "name": "Operational Monitoring Focused Acceptance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708712,
+          "name": "Snapchat Settings Management V2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708730,
+          "name": "Operational Monitor Financial Writer Boundary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708635,
+          "name": "Operational Monitoring Frontend Preview Build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708781,
+          "name": "G47 Focused Integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708839,
+          "name": "Mezan Release Readiness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708728,
+          "name": "Operational Monitoring Isolated Mongo Acceptance",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708647,
+          "name": "Mobile Order Tracking",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708743,
+          "name": "Security Gate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708678,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708756,
+          "name": "Operational Stock Eligibility",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50407708670,
+          "name": "Operational Balance Web",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
   }
 }
