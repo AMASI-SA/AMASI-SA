@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "source2509_contract_expectation_correction_frozen_CI_pending_no_new_publication",
-  "updated_at": "2026-12-18T14:18:01.227190+00:00",
+  "state": "source2509_normally_merged_exactA2_candidate_dispatched",
+  "updated_at": "2026-12-18T14:23:13.927467+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -472,7 +472,7 @@
       "source_tree": "1fd6e50f49344f3975da83994410cebfc4bf381a",
       "reviewed_J": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
       "PR": 2509,
-      "draft": true,
+      "draft": false,
       "paths": 3,
       "runtime_changes": false,
       "original_failed_assertion_reproduced": true,
@@ -485,7 +485,15 @@
       "Production_published": false,
       "lease_created": false,
       "cloud_HEAD_still": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
-      "next": "fresh CI normal merge2509, actual A2 candidate/J7539, new immutable intent B2; do not reuse release2508 identity"
+      "next": "exactA2 candidate ZIP/manifests, intent-onlyB2/4required/bothrehearsals normalmergeD2, fresh full cloud protocol",
+      "merged": true,
+      "source_A": "4ed78e9ffb563e1947444e64f94c1bae3efff26c",
+      "merge_tree_equals_S2": true,
+      "required4": "SUCCESS Readiness50313664686 Security50313658645",
+      "Salla_CI": "SUCCESS run50313658857 job155198055829:896PASS/96subtests including68 complete native transaction cases",
+      "release_branch": "codex/principal-contract-release-20261218",
+      "official_exact_A2_candidate": "dispatched explicitJ7539",
+      "full_Operational_Backend": "50313658803/155198057241 stillrunning; old contrary assertion now fixed, runtime unchanged"
     }
   }
 }
