@@ -74,6 +74,7 @@ async def preview(db, user, payload):
     request = request_body(payload)
     actor = await owner_actor(db, user)
     if request['request_id'].startswith('salla-opening-'):
+        await check_review(db, actor['id'], request['request_id'])
         key = digest([SOURCE, actor['id'], request['request_id']])
         if await db[ENTRIES].find_one({'_id': key, 'user_id': actor['id']}):
             fail('salla_opening_recorded', 'سبق تثبيت الرصيد الافتتاحي لهذا الصنف.', 409)
@@ -94,6 +95,7 @@ async def save(db, user, payload):
             if previous['request_hash'] != fingerprint or previous['preview_hash'] != expected:
                 fail('standalone_inventory_request_conflict', 'مرجع الحفظ مستخدم لبيانات مختلفة', 409)
             return previous['result']
+        await check_review(scoped, owner, request['request_id'])
         compiled = await compile_preview(scoped, owner, request, standalone=True)
         if compiled['preview_hash'] != expected:
             fail('opening_inventory_preview_changed', 'تغير المنتج أو الموقع؛ أعد تحميل بيانات الحفظ', 409)
@@ -121,3 +123,109 @@ async def validate_update(db, owner, name, query, update):
         if not allows_standalone_entry(warehouse):
             return False
     return await opening_update(db, owner, name, query, update, source=SOURCE)
+
+
+REVIEWS = 'mezan_salla_opening_reviews_v1'
+
+
+class OpeningDecision(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    opening: str = Field(pattern=r'^salla-opening-[a-f0-9]{64}$')
+    product: str = Field(min_length=1, max_length=180)
+    excluded: bool
+    revision: int = Field(ge=0)
+    reason: str = Field(min_length=1, max_length=240)
+
+
+async def check_review(db, owner, token):
+    if token.startswith('salla-opening-') and await db[REVIEWS].find_one({
+            'user_id': owner, '_id': digest([SOURCE, owner, token]), 'excluded': True}):
+        fail('opening_excluded', 'هذا الرصيد مستبعد. أعده للمراجعة أولاً.', 409)
+
+
+async def decide(db, user, decision):
+    from accounting_atomic import _owner_transaction
+    from salla_stock_opening import cached_counts
+    owner = (await owner_actor(db, user))['id']
+    key = digest([SOURCE, owner, decision.opening])
+
+    async def commit(scoped):
+        await owner_actor(scoped, user, owner)
+        product = await scoped['mezan_products_v2'].find_one(
+            {'user_id': owner, 'mezan_product_id': decision.product})
+        query = {'_id': key, 'user_id': owner}
+        previous = await scoped[REVIEWS].find_one(query) or {}
+        if (not decision.reason.strip() or previous.get('revision', 0) != decision.revision
+                or previous.get('excluded', False) == decision.excluded
+                or not any(r['opening'] == decision.opening for r in cached_counts(product or {}))
+                or await scoped[ENTRIES].find_one(query)):
+            fail('opening_decision_changed', 'تغيرت حالة الرصيد. حدّث الصفحة.', 409)
+        event = {'excluded': decision.excluded, 'reason': decision.reason.strip(),
+                 'actor': owner, 'at': now(), 'revision': decision.revision + 1}
+        await scoped[REVIEWS].update_one(query, {'$set': event, '$push': {'history': event}}, upsert=True)
+        return {'ok': True}
+    return await _owner_transaction(root_db(db), owner, commit, control=True)
+
+
+async def opening_review(db, user):
+    from salla_stock_opening import cached_counts
+    owner = (await owner_actor(db, user))['id']
+    catalog = await context(db, user)
+    products_by_id = {p['id']: p for p in catalog['products']}
+    keys = {}
+    async for product in db['mezan_products_v2'].find({'user_id': owner}):
+        pid = product.get('mezan_product_id')
+        if pid not in products_by_id:
+            continue
+        rows = cached_counts(product)
+        products_by_id[pid]['salla_counts'] = rows
+        for row in rows:
+            keys[digest([SOURCE, owner, row['opening']])] = row
+    ids = list(keys)
+    for offset in range(0, len(ids), 1000):
+        query = {'user_id': owner, '_id': {'$in': ids[offset:offset+1000]}}
+        async for review in db[REVIEWS].find(query, {'history': 0}):
+            keys[review['_id']].update(excluded=review['excluded'], revision=review['revision'],
+                                       reason=review['reason'])
+        async for entry in db[ENTRIES].find(query, {'result.lines': 1}):
+            line = entry['result']['lines'][0]
+            keys[entry['_id']].update(approved=True, approved_cost=line.get('unit_cost'))
+    return catalog
+
+
+async def check_source(db, user, product_id, opening):
+    """Only capture a missing baseline after a matching live product read."""
+    from salla_stock_opening import cached_counts
+    from salla_integration.service import call_salla
+    from product_v2_routes import normalize_salla_product
+    from datetime import datetime, timezone
+    owner = (await owner_actor(db, user))['id']
+    products = db['mezan_products_v2']
+    query = {'user_id': owner, 'mezan_product_id': product_id}
+    stored = await products.find_one(query)
+    pid = str((stored or {}).get('salla_product_id') or '')
+    cached = next((r for r in cached_counts(stored or {}) if r['opening'] == opening), None)
+    if not cached or not pid.isascii() or not pid.isdigit() or not cached['quantity']:
+        fail('opening_unavailable', 'لم تثبت هوية المنتج أو كميته.', 409)
+    response = await call_salla(db, owner, 'GET', '/products/' + pid)
+    raw = response.get('data') or {}
+    if raw.get('managed_by_branches') is not False or raw.get('customized_sku_quantity') is not bool(cached['variant']):
+        fail('opening_scope_changed', 'تعذر تأكيد نطاق مخزون المنتج في سلة.', 409)
+    stamp = datetime.now(timezone.utc)
+    remote = normalize_salla_product(raw, user_id=owner, synced_at=stamp)
+    live = next((r for r in cached_counts(remote) if r['opening'] == opening), None)
+    if not live or not live['quantity'] or live['quantity'] != cached['quantity'] or live['choices'] != cached['choices']:
+        fail('opening_source_changed', 'اختلفت بيانات سلة. حدّث المنتجات ثم راجع الكمية.', 409)
+    prior = stored.get('salla_openings_v1') or {}
+    if any(bool(v.get('variant')) != bool(live['variant']) for v in prior.values()):
+        fail('opening_scope_changed', 'تغير توزيع الخيارات. راجع الرصيد السابق.', 409)
+    if cached['initial'] is None:
+        path = 'salla_openings_v1.' + opening
+        result = await products.update_one({**query, 'source_revision': stored['source_revision'],
+            'salla_openings_v1': prior if 'salla_openings_v1' in stored else {'$exists': False}},
+            {'$set': {path: {'quantity': live['quantity'], 'variant': live['variant'],
+                              'label': live['label'], 'captured': stamp.isoformat(),
+                              'source_revision': stored['source_revision']}}})
+        if result.modified_count != 1:
+            fail('opening_source_changed', 'تغيرت البيانات. أعد تحميل الصفحة.', 409)
+    return {'cost': live['cost'], 'initial': cached['initial'] or live['quantity']}
