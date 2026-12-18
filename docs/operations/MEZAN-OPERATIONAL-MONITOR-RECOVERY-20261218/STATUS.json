@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_newgreen_official_verify3_running_salla_fixture_corrected",
-  "updated_at": "2026-12-18T13:08:00+00:00",
+  "state": "diagnostic_official_verify3_passed_new_worker_cause_observed_salla_checks_pass",
+  "updated_at": "2026-12-18T13:15:00+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -66,7 +66,7 @@
   },
   "release": {
     "deployment_D": "c0d19f2912fe676650e33253d3d3b45c0423b022",
-    "latest_actual_guard_active": true,
+    "latest_actual_guard_active": false,
     "latest_actual_app_HEAD": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "latest_app_tracked_clean": true,
     "latest_untracked_directory_entries": 15,
@@ -157,8 +157,8 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Await current own official verify3 without interrupting Terminal4; no app/source/Live change or Production merge while lease active",
-    "Read new actual worker diagnostic after verified diagnostic publication; then fix demonstrated advertising failure",
+    "Diagnostic release complete, own lease closed; fresh guard status required before any subsequent app change/rehearsal",
+    "Reproduce installed native Snapchat selected-account count through unchanged restricted read adapter, then repair the reader using existing pure aggregation capability",
     "In a separate new source branch from reviewed diagnostic D, repair current owner per-order transactions gate using proven200; leave shipments and unverified/all-transaction reads paused; inspect two transaction states before selecting a capture",
     "Do not change governed source during release or merge next source until current lease closes; no financial writes before full official release proof"
   ],
@@ -211,7 +211,7 @@
     "local_wide_first_attempt": "collection failed due missing Windows tzdata; no assertion failure; retest uses existing private timezone dataset",
     "wide_retest": "1896 PASS on82dc using existing private tzdata",
     "CI": "exact source required checks, full Operational, Stock and CodeQL SUCCESS; exact intent required checks and both clean clones SUCCESS",
-    "deployed": "new visible green; official verify3 running",
+    "deployed": "new visible green and official verify3 PASS; own lease closed",
     "production_changed": true,
     "source_PR_merged": true,
     "source_A": "7b86b02cb720a5b2887859dd2b0e839666a76050",
@@ -236,7 +236,7 @@
     "exact_B_required_checks": "SUCCESS",
     "exact_B_both_clean_clone_rehearsals": "SUCCESS run50295555319 Host20 job155137026550/Host24 job155137026639",
     "app_changed_by_this_increment": true,
-    "published_by_this_increment": "new visible green observed; official verification pending",
+    "published_by_this_increment": "COMPLETE new green plus official verify3 PASS",
     "deployment_D": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "intent_PR_merged": true,
     "deployment_tree": "cdad98eab1fd3ecf41aa0e0e43c54fae12ac43ce",
@@ -261,12 +261,27 @@
     "prepare_receipt_sha256": "91127939961f5b5fc07afd309820bf9ac527d6f82a8b38d7b05d52fec0e6c682",
     "immediate_final_prepublish": "SUCCESS exit0 exactD/A/rg5",
     "prepublish_receipt_sha256": "8ecb7b6c6eff72fd85dd02d2dc022dbd1a21f3548ed68fd6dbaa8150a82ea60f",
-    "owned_lease_active": true,
+    "owned_lease_active": false,
     "publication_clicks": 1,
     "publication_event": "1e9d9193-01ee-57d6-a837-4bb3e79c175e",
     "publication_started_native_Riyadh": "Dec18 15:42",
     "new_visible_green_success": true,
-    "official_verify3": "running in own Terminal4; do not interrupt/retry",
+    "official_verify3": "PASS exit0 verified=true checks3 seconds952.8 exactD/A/rg5",
+    "official_verify_receipt_sha256": "3b623016a13112bc79093c9649b777daff403144b046aa618fb357d925ee7aae",
+    "guard_active_after_verify": false,
+    "new_actual_worker_cycle": "2026-12-18T13:09:38.646000 to13:10:10.715000; saved-monitor-failure-v1 present; same owner_id verified",
+    "actual_advertising_diagnostic": {
+      "stage": "read_source",
+      "kind": "access_rejected",
+      "locations": [
+        {"source": "operational_monitor_saved_worker.py", "line": 48},
+        {"source": "operational_monitor_saved_advertising.py", "line": 153},
+        {"source": "ads_manager/service.py", "line": 2069},
+        {"source": "integrations_control_center/service.py", "line": 752},
+        {"source": "integrations_control_center/service.py", "line": 744},
+        {"source": "operational_monitor_worker_service.py", "line": 144}
+      ]
+    },
     "publication_finished_native_Riyadh": "Dec18 15:53",
     "platform_publish_hash": "3df6f35"
   },
@@ -275,7 +290,7 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "narrow default-off current-owner/merchant/scope order read policy and durable denial/CAS; fresh CI after fixture correction pending",
+    "state": "narrow default-off current-owner/merchant/scope order read policy; all4 required checks and real Salla CI passed; native advertising reader repair next",
     "production_merge_allowed_before_current_lease_closes": false,
     "source_head": "5fe59aacb483f080a3b35fe264e9730c906d2616",
     "PR": 2506,
@@ -285,6 +300,10 @@
     "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
     "disposable_Mongo_27018_stopped": true,
     "old_head_CI_failure": "cbef Salla run50299477882:620 PASS/53 subtests;3 setup errors from67-byte database names, now corrected; not counted as pass",
+    "exact_5fe_Salla_CI": "SUCCESS run50301410060 job155156068958;623 PASS/53 subtests including3 actual real-Mongo tests",
+    "exact_5fe_required_checks": "all4 SUCCESS Readiness50301409949 Security50301410012",
+    "exact_5fe_TrackF": "FAIL run50301410049:890 PASS/549 subtests, one static V2 collection isolation failure",
+    "TrackF_baseline_proof": "Same static test fails on unchanged reviewed diagnostic B6e2; failing test and2 owner-stage source files byte-identical to current5fe; no guard/test bypass or modification",
     "latest_native_worker_read": "13:04Z read still previous12:43:58 cycle, no new diagnostic_schema yet; current owner_id verified",
     "Live_grant_configured": false,
     "financial_writer_or_capture_selection_changed": false
