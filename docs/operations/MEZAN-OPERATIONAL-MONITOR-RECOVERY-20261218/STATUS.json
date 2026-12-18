@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "financial_commission_decoupling_c54_WIP_real_atomic_tests_running",
-  "updated_at": "2026-12-18T13:40:06.834388+00:00",
+  "state": "source04af_frozen_final_CI_pending_original_financial_source_acceptance_passed",
+  "updated_at": "2026-12-18T13:53:35.334067+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -157,10 +157,11 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Collect financial exactc54 local and CI evidence; fix actual failures before source review/merge",
-    "Do not use old5c4 reader acceptance as financial proof; run native atomic commit/rollback/idempotency and canonical parity plus final source monitor acceptance",
-    "Normal exact-head source merge only after all required checks; then actualA candidate/freeze intentB/clean clones/fresh real guard/adapter/prepare/prepublish/newgreen/verify3",
-    "Only after verified code release restore proven per-order read setting; no new OAuth scope or unproved financial replay"
+    "Await final04af required4 checks plus actual financial/source acceptance CI; triage new failures without touching guards/resolver/monitor boundary",
+    "Fresh actual cloud guard read and Production ref; normal source PR2506 merge only after exact-head review; record actualA and tree equality to frozenS",
+    "Build candidate on actualmergeA with reviewedJ e2b using official workflow; independently verify artifact/manifests/identity; freeze intent-onlyB, requiredchecks and both cleanclones, normal intent mergeD",
+    "Fresh inactive guard before shared app change/rehearsal; preserve untracked/env bytes, FF exactD, official adapter/identity/prepare/immediateprepublish/onepublish/newgreen/officialverify3/statusfalse",
+    "Only after code release verified: fresh same-owner/store/order200 proof then restore narrow per-order read setting; no new OAuth scope or forced financial posting; verify all25 native saved monitor sections"
   ],
   "production_branch_changed": true,
   "production_branch_change_evidence": "normal source-only merge2500 76facb5f959bb333c7a9c662ce5a50a8d56cd4ee",
@@ -309,12 +310,12 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "Salla/advertising readers plus user-required commission-independent proved principal; new financial exact-head verification pending",
+    "state": "Frozen source for final exact-head review/CI; no further source change planned absent a demonstrated failure",
     "production_merge_allowed_before_current_lease_closes": false,
-    "source_head": "c54fc6c387d11abb3938bf5ff6e631adcab2afda",
+    "source_head": "04af3e2babd74ca6d94b606e4a8cc905e7b243aa",
     "PR": 2506,
     "draft": true,
-    "paths": 16,
+    "paths": 17,
     "policy_transport_default_pause_tests": "39 PASS",
     "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
     "disposable_Mongo_27018_stopped": true,
@@ -347,16 +348,60 @@
       "private_stage27316_stopped": true
     },
     "commission_increment": {
-      "source_head": "c54fc6c387d11abb3938bf5ff6e631adcab2afda",
+      "source_head": "e2a851ee72a2aa1edd9d685e7c82fe1bbde0e76b",
       "user_requirement": "Commission must never veto independently proved principal; unknown fee/net is separate monitoring",
       "Live_direct_and_prospective_flags_observed_enabled": true,
       "native_current_owner_prospective_fee_hold_search": "0 results; do not claim every current hold is fee-only",
       "root_reproduction": "Missing-fee direct regression raises provider_fee_policy_missing; planner missing/empty/changed/duplicate/malformed/cached-missing cases reproduce holds",
       "implemented": "Canonical proved-gross obligation, fee_estimate_complete=false, no fee/net projection, existing fee review. Preserve owner/source/native/history/claim/atomic fences; use exact fee document fence only when forecast used. Zero unpaid unknown-fee forecast stays nonmonetary",
-      "preliminary_tests": "Direct/date/pooled30PASS; revised planner matrix43 subtests and same-domain actual full-reconcile parity for Salla/Tamara/Tabby6 subtests; complete fresh combined result pending",
-      "real_atomic_tests": "running own session84440 on disposable loopback27018 PID39128; do not stop until collected",
+      "preliminary_tests": "74 PASS/49 subtests selected financial actual-Mongo atomic commit/rollback/distinct-event monetary idempotency;31 workflow modules264 unittest methods PASS;179 source/native-payment/guarded-reader PASS",
+      "real_atomic_tests": "PASS, all disposable servers now orderly stopped, data retained",
       "Production_changed": false,
-      "financial_provider_ad_writes": false
+      "financial_provider_ad_writes": false,
+      "runtime_financial_source_unchanged_in_final04af": true,
+      "exact_e2a_Salla_CI": "SUCCESS 50307427480 job155176704569:826 PASS/96 subtests"
+    },
+    "source_tree": "f66a18b93e7d22bd8def9121f0ef261fa24f2e38",
+    "source_history_intent_events": 0,
+    "source_base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
+    "financial_source_original_acceptance": {
+      "source_S": "e2a851ee72a2aa1edd9d685e7c82fe1bbde0e76b",
+      "summary_sha256": "7844ad3ca1da232bcd510371afb3dc5bda2e8c810ef8d12f0da881b3c037093a",
+      "all25_partial_all_pages_two_cycles": true,
+      "before_then_execution_then_after_ordered": true,
+      "warmup_not_used_as_acceptance": true,
+      "native_catalogs_selection_stale_error_wrappers_installed": true,
+      "full_server_lifespan_started": false,
+      "protected_collections": 446,
+      "original_raw_BSON_counts_indexes_unchanged": true,
+      "production_connected": false,
+      "financial_writes_performed": false,
+      "atomic_backup": false,
+      "full_financial_coverage_certified": false,
+      "private_stage27316_stopped": true
+    },
+    "final_permission_correction": {
+      "head": "04af3e2babd74ca6d94b606e4a8cc905e7b243aa",
+      "reproduction": "same binding token_revision rotates before denial CAS: old selector loses marker and next replica reopens without new proof",
+      "fix": "Remove credential revision only from denial selector; exact owner/merchant/full-scope/status/previous-marker fences retained. Token rotation cannot prove permission",
+      "tests": "44 PASS including3 actual Mongo denial/CAS tests and transport403/scoped401 in-flight rotation",
+      "changed_after_e2a": [
+        "backend/salla_integration/order_transaction_read_policy.py",
+        "backend/tests/test_salla_order_transaction_read_grant_mongo.py",
+        "backend/tests/test_salla_order_transaction_read_policy.py",
+        "docs/operations/SALLA_ORDER_TRANSACTIONS_RECOVERY_20261218.md"
+      ],
+      "financial_monitor_native_reader_modules_byte_identical_to_accepted_e2a": true
+    },
+    "exact_final_CI": {
+      "state": "pending",
+      "head": "04af3e2babd74ca6d94b606e4a8cc905e7b243aa",
+      "Readiness": 50309049309,
+      "Security": 50309049535,
+      "Salla_real_Mongo": 50309049211,
+      "payment_policy": 50309049452,
+      "Snapchat": 50309049347,
+      "full_Operational": 50309049439
     }
   }
 }
