@@ -153,15 +153,39 @@ def test_late_dated_capture_after_start_books_once_without_fee_schedule():
     assert out["movements"]==[] and out["openings"]=={}
 
 
-def test_bad_ambiguous_plan_or_postsettlement_refund_cannot_become_gross_only():
+def test_ambiguous_fee_plan_keeps_proved_gross_and_separate_fee_review():
     from operational_balance_engine import reconcile
+    from operational_balance_service import report
     payment,_=recognize(source_order("mada"),[stored()])
     base={"id":"p","status":"active","provider":"salla","currency":"SAR","effective_from":"2020-01-01"}
     start={"status":"active","started_at":"2026-10-05T00:00:00+00:00","movements":[],"openings":{}}
-    for p,policies in [(payment,[base,{**base,"id":"p2"}]),({**payment,"refunds":[{"id":"r","status":"executed","amount":"1"}]},[])]:
-        out=reconcile(start,{"orders":[{"id":ORDER,"order_number":NUMBER,"currency":"SAR","created_at":CREATED,
-                     "updated_at":PAID,"payment":p}],"fee_policies":policies},NOW)
-        assert "capture:capture-A" not in out["engine"]["facts"] and "provider:"+ORDER not in out["engine"]["obligations"]
+    sources={"orders":[{"id":ORDER,"order_number":NUMBER,"currency":"SAR","created_at":CREATED,
+                        "updated_at":PAID,"payment":payment}],"fee_policies":[base,{**base,"id":"p2"}]}
+    original=deepcopy((start,sources))
+    out=reconcile(start,sources,NOW)
+    key="provider:"+ORDER
+    assert out["engine"]["facts"]["capture:capture-A"]["amount"]=="57.19"
+    claim=out["engine"]["obligations"][key]
+    assert claim["confirmed"]=="57.19" and claim["fee_estimate_complete"] is False
+    assert key not in out["engine"]["provider_reports"]
+    assert {"code":"provider_fee_estimate_unavailable","source_id":key} in out["engine"]["issues"]
+    row,=report(out)["details"]["provider_balances"]["SAR"]
+    assert row["gross"]=="57.19" and row["fees"] is None and row["net"] is None
+    assert out["movements"]==[] and out["openings"]=={}
+    assert reconcile(out,sources,NOW)==out
+    assert (start,sources)==original
+
+
+def test_postsettlement_refund_cannot_become_gross_only():
+    from operational_balance_engine import reconcile
+    payment,_=recognize(source_order("mada"),[stored()])
+    start={"status":"active","started_at":"2026-10-05T00:00:00+00:00","movements":[],"openings":{}}
+    payment={**payment,"refunds":[{"id":"r","status":"executed","amount":"1"}]}
+    out=reconcile(start,{"orders":[{"id":ORDER,"order_number":NUMBER,"currency":"SAR","created_at":CREATED,
+                 "updated_at":PAID,"payment":payment}],"fee_policies":[]},NOW)
+    assert "capture:capture-A" not in out["engine"]["facts"]
+    assert "provider:"+ORDER not in out["engine"]["obligations"]
+    assert out["movements"]==[] and out["openings"]=={}
 
 
 def test_scoped_native_transaction_source_to_gross_claim_does_not_touch_order_or_bank():

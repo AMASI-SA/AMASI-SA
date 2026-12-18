@@ -16,6 +16,7 @@ on:
       - 'backend/tests/test_operational_payment_prospective_capture_*'
       - 'backend/tests/test_operational_balance_prospective_payment_mongo.py'
       - 'backend/tests/test_operational_balance_native_payment_evidence.py'
+      - 'backend/tests/test_operational_balance_transaction_capture.py'
       - 'backend/tests/test_qoyod_auto_send_authoritative_payment.py'
       - 'backend/tests/test_qoyod_auto_send_keyword_forwarding.py'
       - 'backend/orders_db.py'
@@ -113,6 +114,7 @@ jobs:
             tests/test_operational_payment_prospective_capture_source.py \
             tests/test_operational_balance_prospective_payment_mongo.py \
             tests/test_operational_balance_native_payment_evidence.py \
+            tests/test_operational_balance_transaction_capture.py \
             tests/test_salla_paused_webhook_http.py \
             tests/test_salla_manual_sync_serialization.py \
             tests/test_salla_scheduled_reconciliation.py \
@@ -135,7 +137,7 @@ jobs:
           root = ET.parse('../evidence/salla-recovery.xml').getroot()
           cases = root.findall('.//testcase')
           assert len(cases) >= 200, 'Focused acceptance cases did not execute'
-          for module, minimum in [('test_salla_status_snapshot_runtime', 20), ('test_salla_sync_component_snapshot', 34), ('test_operational_balance_prospective_payment_mongo', 20)]:
+          for module, minimum in [('test_salla_status_snapshot_runtime', 20), ('test_salla_sync_component_snapshot', 34), ('test_operational_balance_prospective_payment_mongo', 20), ('test_operational_balance_transaction_capture', 20)]:
               executed = [case for case in cases if module in case.get('classname', '').split('.')]
               assert len(executed) >= minimum, f'{module}: required runtime cases did not execute'
           assert not root.findall('.//skipped'), 'Real Mongo acceptance must not be skipped'

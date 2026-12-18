@@ -120,3 +120,15 @@ module byte-identical to that accepted source. Its policy/default-pause and
 actual Mongo denial/CAS tests passed44 cases, including in-flight rotation.
 Final exact-head CI and normal review remain required before source merge,
 an actual-merge source candidate, immutable intent and official publishing.
+
+The first final full Operational suite ran 9220 passing tests and151 subtests,
+with one old combined fee-ambiguity/refund assertion failing. Its fee case
+required withholding independently proved principal solely because two fee
+policies overlap, contradicting the owner's explicit commission-independent
+contract. The two cases are now separate: fee ambiguity must retain the exact
+gross claim with unknown fee/net and replay safety; the original executed-refund
+case still forbids the gross-only fallback. No runtime code or financial gate
+changes in this correction. The complete native transaction-capture module is
+also added to focused Salla CI, with mandatory execution and no skipped cases.
+Release2508 was prepared but never published; a new exact-merge A/B release is
+required for this test/workflow/documentation correction.
