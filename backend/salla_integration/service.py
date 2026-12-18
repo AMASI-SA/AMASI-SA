@@ -49,6 +49,9 @@ log = logging.getLogger("salla.oauth")
 # different workers, page refreshes and scheduled retries. Token rotation and
 # elapsed time cannot grant a scope; reopening requires a separately verified
 # permission change. Keep order sync and all other endpoint policies unchanged.
+# The separately configured order-transaction policy below may reopen only
+# one verified owner/merchant/scope epoch and a bounded order_id query.
+# Unconfigured transaction reads and every shipment collection stay paused.
 _PAUSED_COLLECTION_READS = frozenset({"/transactions", "/shipments"})
 
 # Required scopes — official Salla format per docs.salla.dev.
@@ -802,12 +805,49 @@ async def call_salla(
     Its caller owns durable dispatch reservation and readback reconciliation.
     """
     collection_path = path.split("?", 1)[0].rstrip("/")
-    if method.upper() == "GET" and collection_path in _PAUSED_COLLECTION_READS:
-        raise SallaError(
+    transaction_grant = None
+
+    def paused_read():
+        return SallaError(
             f"Salla GET {collection_path} is paused pending verified read permission",
-            needs_reauth=False,
-            status_code=403,
+            needs_reauth=False, status_code=403,
         )
+
+    async def current_transaction_grant():
+        from .order_transaction_read_policy import (
+            ReadPolicyUnavailable, authorize_order_transaction_read,
+        )
+        try:
+            return await authorize_order_transaction_read(db, user_id, path, params)
+        except ReadPolicyUnavailable:
+            raise SallaError("Salla transaction read authorization unavailable",
+                             needs_reauth=False, status_code=503) from None
+
+    async def enforce_transaction_grant():
+        if transaction_grant is None:
+            return None
+        from .order_transaction_read_policy import same_grant
+        current = await current_transaction_grant()
+        if not same_grant(transaction_grant, current):
+            raise paused_read()
+        return current
+
+    async def retain_transaction_denial(context=None):
+        if transaction_grant is None:
+            return
+        from .order_transaction_read_policy import ReadPolicyUnavailable, deny_order_transaction_grant
+        current = context if context is not None else await enforce_transaction_grant()
+        try:
+            await deny_order_transaction_grant(db, current)
+        except ReadPolicyUnavailable:
+            raise SallaError("Salla transaction read denial could not be retained",
+                             needs_reauth=False, status_code=503) from None
+
+    if method.upper() == "GET" and collection_path in _PAUSED_COLLECTION_READS:
+        if collection_path == "/transactions":
+            transaction_grant = await current_transaction_grant()
+        if transaction_grant is None:
+            raise paused_read()
 
     single_post_attempt = single_post_attempt and method.upper() == "POST"
     token = await ensure_fresh_access_token(
@@ -817,8 +857,9 @@ async def call_salla(
     )
 
     async def _do_request(tok: str) -> httpx.Response:
+        current_grant = await enforce_transaction_grant()
         async with httpx.AsyncClient(timeout=httpx.Timeout(30.0)) as client:
-            return await client.request(
+            response = await client.request(
                 method,
                 f"{SALLA_API_BASE}{path}",
                 headers={"Authorization": f"Bearer {tok}"},
@@ -826,6 +867,14 @@ async def call_salla(
                 json=json,
                 **({"follow_redirects": False} if single_post_attempt else {}),
             )
+        if current_grant is not None:
+            if response.status_code == 403 or _is_scope_401(response):
+                await retain_transaction_denial(current_grant)
+                raise paused_read()
+            # Revocation or a binding/configuration change during the GET
+            # must discard its result before a caller can use the source.
+            await enforce_transaction_grant()
+        return response
 
     async def _access_token_is_still_valid(tok: str) -> Optional[bool]:
         """Probe a low-risk endpoint to classify an ambiguous Salla 401.
@@ -871,6 +920,7 @@ async def call_salla(
         # token itself is rejected using the low-risk store-info endpoint.
         first_probe = await _access_token_is_still_valid(token)
         if first_probe is True:
+            await retain_transaction_denial()
             raise SallaError(
                 _scope_error_message(resp, path),
                 needs_reauth=False,
@@ -921,6 +971,7 @@ async def call_salla(
             # workflows connected.
             probe_result = await _access_token_is_still_valid(token)
             if probe_result is True:
+                await retain_transaction_denial()
                 raise SallaError(
                     _scope_error_message(resp, path),
                     needs_reauth=False,
