@@ -6,6 +6,7 @@ An approved review is not proof of a committed monetary effect; this candidate
 scan always has PARTIAL coverage until validated financial facts are supplied.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -114,6 +115,7 @@ def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id, started_a
         if status in {"rejected", "cancelled"}:
             continue
         row = {
+            **identity_fields(owner_id, "receipt", rid, "store_driver", driver),
             "source_id": rid, "reference": str(number),
             "source_type": "store_driver_payment_receipt",
             "currency": "SAR",

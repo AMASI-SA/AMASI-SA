@@ -56,6 +56,7 @@ def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id,
         }:
             raise ValueError("pos receipt monitor unexpected review status")
         out = {
+            **{key: value for key, value in item.items() if key.startswith("monitor_")},
             "source_id": item["source_id"],  # original shared review ID
             "reference": item["reference"],
             "source_type": "saved_store_driver_card_terminal_receipt",

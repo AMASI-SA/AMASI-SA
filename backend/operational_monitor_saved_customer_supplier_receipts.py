@@ -10,6 +10,7 @@ Does not read the live Salla API, modify workflow readiness, consume stock,
 create a supplier receipt, write a supplier invoice, or post accounting.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from hashlib import sha256
 import re
@@ -157,6 +158,7 @@ def prepared_customer_supplier_receipt_reviews(
              + "\0" + piece_id).encode("utf-8")
         ).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "piece", piece_id),
             "source_id": "supplier-piece:" + identity,
             "reference": "طلب " + piece["order_number"] + " / قطعة " + piece_id[-8:],
             "source_type": "saved_customer_order_supplier_piece_receiving",

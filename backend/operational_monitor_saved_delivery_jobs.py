@@ -6,6 +6,7 @@ candidates, NEVER proof that a second journal entry should be created.
 Unscheduled, owner scoped, bounded and off all finance/report request paths.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import datetime, timezone
 
@@ -113,6 +114,7 @@ def prepared_delivery_job_cases(snapshot, events, *, owner_id, category, as_of=N
             # Do not flag it as missing money without explicit hold evidence.
             continue
         findings.append({
+            **identity_fields(owner_id, "event", identity),
             "source_id": identity, "reference": str(number),
             "source_type": "saved_cash_delivery_job" if group == "cash"
                             else "saved_noncash_driver_job",

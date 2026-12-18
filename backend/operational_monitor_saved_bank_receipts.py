@@ -9,6 +9,7 @@ or a ledger entry; only the existing accountant approval flow can consume it.
 Other personal/merchant banking sources are outside this reader's scope.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields, identifier
 
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -121,6 +122,8 @@ def prepared_saved_bank_receipt_reviews(snapshot, rows, *, owner_id, as_of=None)
             continue
         amount = _exact_money(row.get("amount"))
         candidates.append({
+            **identity_fields(owner_id, "receipt", identity,
+                              *(("bank", row["bank_account_id"]) if identifier(row.get("bank_account_id")) else ())),
             "source_id": identity,
             "reference": "كشف بنكي " + business.isoformat(),
             "source_type": "saved_courier_bank_statement_incoming",

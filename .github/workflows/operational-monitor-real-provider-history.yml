@@ -16,6 +16,10 @@ on:
       - 'backend/tests/test_operational_monitor_real_provider_history.py'
       - 'backend/tests/test_operational_monitor_real_bank_seal_parity.py'
       - 'backend/operational_monitor_saved_bank_receipts.py'
+      - 'backend/operational_monitor_order_parties.py'
+      - 'backend/operational_monitor_party_groups.py'
+      - 'backend/operational_monitoring_routes.py'
+      - 'backend/tests/test_operational_monitor_real_party_groups.py'
       - '.github/workflows/operational-monitor-real-provider-history.yml'
   workflow_dispatch:
 
@@ -60,4 +64,5 @@ jobs:
           backend/tests/test_operational_monitor_real_bank_seal_parity.py
           backend/tests/test_operational_monitor_real_paid_page.py
           backend/tests/test_operational_monitor_real_same_order_refund_lines.py
+          backend/tests/test_operational_monitor_real_party_groups.py
           --tb=short -ra

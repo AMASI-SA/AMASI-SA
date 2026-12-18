@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Heading, Icon } from './ApprovedFinanceUI';
 import { operationalMonitoringApi as api } from './operationalMonitoringApi';
@@ -6,12 +6,17 @@ import SettlementReceiptPreview from './SettlementReceiptPreview';
 import http from '../../lib/api';
 import { demandRead } from '../../lib/demandRead';
 import PaymentFeeReview from './ApprovedMonitoringCenterFeeReview';
+import MonitoringOrderParties from './ApprovedMonitoringCenterOrderParties';
+import MonitoringSavedParties from './ApprovedMonitoringCenterSavedParties';
+import { useOptionalAuth } from '../../context/AuthContext';
+import { authIdentity } from './simpleBalancesHooks';
 import './approvedMonitoring.css';
+import './ApprovedMonitoringCenterParties.css';
 
 // Presentation taxonomy only. No category triggers a live scan on page load.
 export const MONITOR_GROUPS = [
   { id: 'sales', title: 'الطلبات والاسترجاعات', items: [
-    ['orders', 'الطلبات المعلقة', 'shopping-bag', 'الطلبات المؤهلة التي لم تُسجل قيودها.'],
+    ['orders', 'الطلبات المعلقة', 'shopping-bag', 'طلبات عليها ملاحظات تحتاج مراجعة التسجيل أو دليل المصدر.'],
     ['order_payments', 'تحصيلات الطلبات', 'credit-card', 'دفعات الطلبات الجزئية أو الإضافية غير المسجلة.'],
     ['returns', 'المرتجعات الكلية والجزئية', 'arrow-left-right', 'مبالغ الاسترجاع والتعويض التي لم يكتمل إثباتها.'],
     ['refund_sources', 'استرجاعات دون حساب صرف', 'wallet', 'استرجاع تم رصده لكن لم يُحدد البنك أو المنصة التي أعادت المبلغ.'],
@@ -23,17 +28,17 @@ export const MONITOR_GROUPS = [
     ['inventory', 'المخزون والتكلفة', 'package-check', 'حركات الاستلام وتكلفة المبيعات التي تستوجب قيدًا.'],
   ]},
   { id: 'shipping', title: 'شركات الشحن والموصلون', items: [
-    ['shipping', 'شركات الشحن المعلقة', 'truck', 'أجرة الشحن والتحصيل والتسويات غير المسجلة.'],
-    ['drivers', 'التواصيل المعلقة', 'users', 'العهد والتحصيلات ومستحقات التوصيل غير المسجلة.'],
+    ['shipping', 'شركات الشحن المعلقة', 'truck', 'طلبات عليها ملاحظات في أجور الشحن والتحصيل والتسويات.'],
+    ['drivers', 'التواصيل المعلقة', 'users', 'طلبات عليها ملاحظات في عهد الموصلين وتحصيلاتهم ومستحقاتهم.'],
     ['driver_receipts', 'إيصالات الموصلين غير المعتمدة', 'receipt-text', 'إيصالات شبكة أو كاش بانتظار اعتماد المسؤول.'],
   ]},
   { id: 'payments', title: 'التحصيلات والمنصات والتسويات', items: [
     ['pos_receipts', 'إيصالات الشبكة', 'credit-card', 'الإيصالات التي تحتاج اعتمادًا أو إثبات وصول البنك.'],
     ['cash_receipts', 'إيصالات النقد', 'banknote', 'المبالغ المقبوضة دون استكمال تسجيلها.'],
-    ['providers', 'منصات الدفع', 'wallet', 'مدفوعات المنصات واسترداداتها غير المسجلة.'],
+    ['providers', 'منصات الدفع', 'wallet', 'طلبات عليها ملاحظات في مدفوعات المنصات واسترداداتها.'],
     ['gateway_fees', 'رسوم بوابات الدفع', 'coins', 'العمولات الفعلية والرسوم المحسومة ولم تُثبت.'],
     ['settlements', 'التسويات والكشوف', 'list-checks', 'كشف معتمد لم تُطابق أو تُرحّل حركاته المستحقة.'],
-    ['bank_transfers', 'التحويلات البنكية', 'landmark', 'حوالات مثبتة لم تسجل آثارها على الحساب الصحيح.'],
+    ['bank_transfers', 'التحويلات البنكية', 'landmark', 'طلبات عليها ملاحظات في ربط الحوالات بالحساب الصحيح.'],
   ]},
   { id: 'obligations', title: 'الالتزامات والمصروفات', items: [
     ['commissions', 'العمولات', 'coins', 'عمولات بيع وشحن وموصلين مستحقة لم تُثبت.'],
@@ -50,6 +55,7 @@ export const MONITOR_GROUPS = [
 ];
 export const MONITOR_SECTIONS = MONITOR_GROUPS.flatMap(group => group.items);
 const SECTIONS_BY_ID = Object.fromEntries(MONITOR_SECTIONS.map(s => [s[0], s]));
+const NATIVE_ORDER_REVIEWS = { orders: undefined, providers: 'provider', shipping: 'courier', drivers: 'store_driver', bank_transfers: 'bank' };
 
 const EXISTING_REVIEW_ROUTES = {
   orders: ['/operational-balances?view=monitor&review=orders', 'فتح طلبات الأرصدة التي تحتاج مراجعة'],
@@ -90,12 +96,10 @@ function Coverage({ meta }) {
   </span>;
 }
 
-function SectionCard({ entry, meta, onOpen, active = false }) {
+function SectionCard({ entry, meta, onOpen, active = false, nativeReview = false, reviewMeta }) {
   const [id, title, icon, description] = entry;
-  const known = meta?.coverage === 'complete' && Number.isSafeInteger(meta?.count) && meta.count >= 0;
-  const partial = meta?.coverage === 'partial'
-    && Number.isSafeInteger(meta?.observed_count) && meta.observed_count >= 0;
-  const count = known ? meta.count : partial ? meta.observed_count : null;
+  const reviewCount = Number.isSafeInteger(reviewMeta?.available) && reviewMeta.available >= 0 ? reviewMeta.available : null;
+  const count = !nativeReview && reviewCount === 0 && reviewMeta?.unattributed_note_count > 0 ? null : reviewCount;
   return <button type="button"
     className={'monitor-category' + (active ? ' monitor-category-active' : '')}
     onClick={() => onOpen(id)} aria-current={active ? 'page' : undefined}
@@ -104,10 +108,11 @@ function SectionCard({ entry, meta, onOpen, active = false }) {
       <Icon name={icon}/><strong>{title}</strong>
     </span>
     <span className="monitor-category-count"
-      aria-label={known ? count + ' حالة معلقة مثبتة بنطاق الفحص'
-        : partial ? count + ' حالة مرصودة جزئيًا، الإجمالي غير معروف' : 'عدد غير معروف'}>
+      aria-label={nativeReview ? count == null ? 'عدد الطلبات التي عليها ملاحظات غير معروف' : count + ' طلبًا عليه ملاحظات في لقطة التحقق'
+        : count == null ? 'عدد المستندات التي عليها ملاحظات غير معروف' : count + ' مستندًا عليه ملاحظات في الفحص المحفوظ'}>
       <b>{count == null ? '—' : count.toLocaleString('ar-SA')}</b>
-      {partial && <small>مرصود جزئيًا</small>}
+      {count != null && <small>عليها ملاحظات</small>}
+      {!nativeReview && reviewMeta?.unattributed_note_count > 0 && <small>توجد ملاحظات لم تُربط بجهة</small>}
     </span>
   </button>;
 }
@@ -285,12 +290,23 @@ function FeeComparison({ from, to }) {
   </section>;
 }
 
-export default function ApprovedMonitoringCenter() {
+export default function ApprovedMonitoringCenter(props = {}) {
+  const auth = useOptionalAuth(), identity = authIdentity(auth);
+  return <MonitoringCenterBody key={JSON.stringify([identity, props.sessionScope, props.permissionVersion])}
+    actorId={auth?.user?.id} sessionScope={props.sessionScope} permissionVersion={props.permissionVersion}/>;
+}
+
+function MonitoringCenterBody({ sessionScope, permissionVersion, actorId } = {}) {
   const [params, setParams] = useSearchParams();
   const requested = params.get('section');
   const selected = SECTIONS_BY_ID[requested] || null;
   const isSourcePanel = Boolean(selected && ['orders', 'settlements'].includes(selected[0])
     && params.get('detail') === 'source');
+  const nativeReview = Boolean(selected && Object.hasOwn(NATIVE_ORDER_REVIEWS, selected[0]));
+  const isPartyReview = Boolean(selected && !isSourcePanel && params.get('detail') !== 'incidents');
+  const isNativeReview = nativeReview && isPartyReview;
+  const [nativeSummaries, setNativeSummaries] = useState({});
+  const onNativeSummary = useCallback(data => setNativeSummaries(previous => ({ ...previous, [requested]: data })), [requested]);
   const [overview, setOverview] = useState(initial);
   const [result, setResult] = useState(initial);
   const [page, setPage] = useState({ category: null, offset: 0, generation: null });
@@ -298,7 +314,7 @@ export default function ApprovedMonitoringCenter() {
   const category = selected?.[0];
   const offset = page.category === category ? page.offset : 0;
   const generation = page.category === category ? page.generation : null;
-  const requestKey = selected && !isSourcePanel
+  const requestKey = selected && !isSourcePanel && !isPartyReview
     ? JSON.stringify([category, offset, generation, reload]) : null;
   // Never paint the previous category/page while the next effect starts.
   const visibleResult = result.requestKey === requestKey ? result : initial;
@@ -317,7 +333,7 @@ export default function ApprovedMonitoringCenter() {
   useEffect(() => {
     // Read the currently displayed saved section only. Opening a native
     // source panel must not start a hidden saved-results fetch.
-    if (!selected || isSourcePanel) {
+    if (!selected || isSourcePanel || isPartyReview) {
       setResult({ loading: false, data: null, error: null });
       return;
     }
@@ -332,7 +348,7 @@ export default function ApprovedMonitoringCenter() {
       if (!controller.signal.aborted) setResult({ loading: false, data: null, error, requestKey });
     });
     return () => controller.abort();
-  }, [selected, category, isSourcePanel, offset, generation, requestKey]);
+  }, [selected, category, isSourcePanel, isPartyReview, offset, generation, requestKey]);
 
   const byId = useMemo(() => Object.fromEntries((overview.data?.categories || [])
     .map(item => [item.category, item])), [overview.data]);
@@ -346,9 +362,10 @@ export default function ApprovedMonitoringCenter() {
     setParams(next);
   };
   const setDetail = detail => {
-    if (!selected || !['orders', 'settlements'].includes(selected[0])) return;
+    if (!selected) return;
     const next = new URLSearchParams(params);
     if (detail === 'source') next.set('detail', 'source');
+    else if (detail === 'incidents') next.set('detail', 'incidents');
     else next.delete('detail');
     setParams(next);
   };
@@ -375,6 +392,10 @@ export default function ApprovedMonitoringCenter() {
             <h2 className="monitor-group-title">{group.title}</h2>
             <div className="monitor-nav-items">{group.items.map(entry =>
               <SectionCard key={entry[0]} entry={entry} meta={byId[entry[0]]}
+                nativeReview={Object.hasOwn(NATIVE_ORDER_REVIEWS, entry[0])}
+                reviewMeta={(actorId ? nativeSummaries[entry[0]]?.actor_id === actorId
+                  : nativeSummaries[entry[0]]?.session_scope === sessionScope
+                    && nativeSummaries[entry[0]]?.permission_version === permissionVersion) ? nativeSummaries[entry[0]] : null}
                 active={selected?.[0] === entry[0]} onOpen={select}/>)}</div>
           </section>)}
         </nav>
@@ -397,7 +418,7 @@ export default function ApprovedMonitoringCenter() {
           <Icon name="list-checks"/>
           <h2>اختر القسم الذي تريد متابعته</h2>
           <p>الطلبات المعلقة، التواصيل، الموردون، التسويات وغيرها؛ كل قسم له صفحة نتائج مستقلة.</p>
-          <p>العدد «—» يعني أن نتيجة فحص مكتملة غير متاحة، وليس صفر قيود مفقودة أو دليلًا على انقطاع ربط المصدر.</p>
+          <p>العدد «—» يعني أن ملاحظات الجهات لم تُقرأ بعد أو أن نتيجتها غير متاحة. افتح القسم لعرض عدد الطلبات أو المستندات التي عليها ملاحظات.</p>
         </section> : <>
           <div className="monitor-section-heading">
             <div>
@@ -406,23 +427,31 @@ export default function ApprovedMonitoringCenter() {
               <h2>{selected[1]}</h2>
               <p>{selected[3]}</p>
             </div>
-            <Coverage meta={byId[selected[0]]}/>
+            {nativeReview ? <span className="monitor-status">ملاحظات لقطة الأرصدة</span> : <Coverage meta={byId[selected[0]]}/>}
           </div>
           {selected[0] === 'gateway_fees' && <FeeComparison key={params.toString()} from={params.get('from')} to={params.get('to')}/>}
-          {['orders', 'settlements'].includes(selected[0]) && <div
+          <div
               className="monitor-detail-tabs" aria-label="طريقة عرض القسم">
-            <button type="button" aria-pressed={!isSourcePanel}
+            <button type="button" aria-pressed={isPartyReview}
+              data-testid="monitor-tab-parties" className={isPartyReview ? 'monitor-detail-active' : ''}
+              onClick={() => setDetail('parties')}>الملاحظات حسب الجهة</button>
+            <button type="button" aria-pressed={!isSourcePanel && !isPartyReview}
               data-testid="monitor-tab-saved"
-              className={!isSourcePanel ? 'monitor-detail-active' : ''}
-              onClick={() => setDetail('saved')}>العمليات المعلقة</button>
-            <button type="button" aria-pressed={isSourcePanel}
+              className={!isSourcePanel && !isPartyReview ? 'monitor-detail-active' : ''}
+              onClick={() => setDetail('incidents')}>ملاحظات المصدر المحفوظة</button>
+            {['orders', 'settlements'].includes(selected[0]) && <button type="button" aria-pressed={isSourcePanel}
               data-testid="monitor-tab-source"
               className={isSourcePanel ? 'monitor-detail-active' : ''}
               onClick={() => setDetail('source')}>
               {selected[0] === 'orders' ? 'طلبات سلة التي لم تصل' : 'معاينة سندات القبض'}
-            </button>
-          </div>}
-          {!isSourcePanel && <Results selected={selected} data={visibleResult.data}
+            </button>}
+          </div>
+          {isNativeReview && <MonitoringOrderParties key={category} sessionScope={sessionScope} actorId={actorId}
+            permissionVersion={permissionVersion} category={category}
+            reviewKind={NATIVE_ORDER_REVIEWS[category]} onSummary={onNativeSummary}/>}
+          {isPartyReview && !nativeReview && <MonitoringSavedParties key={category} category={category}
+            sessionScope={sessionScope} actorId={actorId} permissionVersion={permissionVersion} onSummary={onNativeSummary}/>}
+          {!isSourcePanel && !isPartyReview && <Results selected={selected} data={visibleResult.data}
             error={visibleResult.error} loading={visibleResult.loading}
             onRetry={() => {
               setPage({ category, offset: 0, generation: null });

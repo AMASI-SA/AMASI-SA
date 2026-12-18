@@ -8,6 +8,7 @@ that a commission has (or has not) been recognized in the financial GL.
 No external provider calls, source normalization, approval, retry or write.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
@@ -103,6 +104,8 @@ def prepared_saved_commission_review(snapshot, *, owner_id):
             continue
         opaque = sha256(("\0".join(("provider-accepted-fee-review-v1", owner_id, key))).encode()).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "event", key,
+                              *(("provider", provider) if is_verified_identity else ())),
             "source_id": "provider-fee:" + opaque,
             "reference": "عمولة كشف " + opaque[:12],
             "source_type": "saved_approved_provider_fee_event",

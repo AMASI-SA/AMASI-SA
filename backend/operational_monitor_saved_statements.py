@@ -7,6 +7,7 @@ It reads no original XLSX bytes, bank statements, customer data or journal;
 the result is ALWAYS partial until the entire provider ledger is matched.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from hashlib import sha256
 import json
@@ -66,6 +67,7 @@ def prepared_saved_statement_reviews(snapshot, documents, *, owner_id):
         provider = metadata["provider"]
         summary = summaries.get(identity)
         base = {
+            **identity_fields(owner_id, "statement", identity, "provider", provider),
             "source_id": identity, "reference": identity[:16],
             "source_type": "saved_provider_statement_" + provider,
         }
