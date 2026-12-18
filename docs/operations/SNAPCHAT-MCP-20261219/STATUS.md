@@ -1,6 +1,11 @@
 # Snapchat MCP management — 2026-12-19
 
-Task branch: `codex/snapchat-mcp-complete-20261219`, repository AMASI-SA/AMASI-SA.
+Current task branch: `codex/snapchat-mcp-release-2520`, repository AMASI-SA/AMASI-SA.
+Current reviewed production base: `5f608cdcbc62a03baabb871ccf722082ae570b53`
+(PR #2520, including the source changes in #2519).
+The previous branch/PR #2521 is preserved as a superseded checkpoint, never a
+release to publish above #2520. Its source code was carried unchanged onto the
+current base; a new source SHA, candidate build and intent-only commit are required.
 Reviewed production starting point: `4773a2172` (PR #2517).
 Production changed by this task: **no**. No advertising or financial writes.
 
@@ -65,3 +70,30 @@ the exact task paths are added to its allowlist, retaining its rejection logic.
 Emergent project UI opened and exposes the existing Code view. Its VSCode
 browser endpoint currently remains blank/unreachable. No remote guard command,
 lease, workspace update, publish, permission change or paid ad was performed.
+
+## Current integration above PR #2520
+
+The previous source/intent pair was valid and its two Host clean-clone rehearsals
+passed, but a concurrent production intent-only release #2520 made that pair
+stale. A fresh branch carries only the two source checkpoints; the old intent
+commit is not carried or rewritten. A direct comparison against previous source
+3a6234e61 shows identical application source, with the newer reviewed baseline
+intent retained until the new build freezes it.
+
+Remote Code access is now working. Shared `/app` reports `active:false`, tracked
+files clean, HEAD4773a2172; unrelated untracked files and another unsaved editor
+document are preserved. A source3a/Ba528 isolated rehearsal was started before
+#2520 arrived; it cannot qualify the new source SHA. Two new feature-discovery
+keys were appended to the ignored Preview backend environment with existing-key
+preservation; no OAuth scope, owner binding, provider role or ad was changed.
+Production secret values and connector grants still need verification through
+the supported Secrets/owner authorization paths.
+
+A read attempt against the Preview database returned no selected Snapchat
+accounts; it is not accepted as evidence about Production OAuth or Public
+Profile access. Preview is not connected to Production to complete these tests.
+The final native/UI tests, exact-new-head CI, source/intent handoff, fresh shared
+lease check, merge, prepare/prepublish, explicit Deployment Succeeded and three
+verify probes remain required. Issue #1006 rejected a checkpoint comment because
+GitHub disables comments after2500; this tracked record and the PR body are the
+continuation records instead.
