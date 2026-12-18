@@ -1,9 +1,10 @@
-"""Prospective, reserved noncash collection responsibility.
+"""Reserved noncash collection responsibility from proved post-opening deliveries.
 
 A submitted bank/POS receipt is a driver's financial responsibility, not
 physical cash. Only an exact accountant approval with its destination effect
-can release it. The caller must authenticate the new durable delivery event
-and commit through the owner transaction. No historical replay.
+can release it. The caller authenticates either a durable delivery event or
+the ordinary source reconciliation, and commits through the owner transaction.
+Pre-opening settled/carry-forward history is never replayed.
 """
 from copy import deepcopy
 from decimal import Decimal

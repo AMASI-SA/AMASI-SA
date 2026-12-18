@@ -346,6 +346,8 @@ def make_store_delivery_driver_router(db: Any, current_user: Callable[..., Any])
             {"_id": 0, "driver_id": 1, "status": 1},
         ).to_list(length=100000)
         counts = _driver_delivery_counts(assignment_rows)
+        from store_delivery_review_counts import pending_review_counts
+        approvals = await pending_review_counts(db, user_id, [item['id'] for item in items])
         empty_counts = {
             "assigned_count": 0,
             "out_for_delivery_count": 0,
@@ -354,6 +356,7 @@ def make_store_delivery_driver_router(db: Any, current_user: Callable[..., Any])
         }
         for item in items:
             item["delivery_counts"] = counts.get(normalize_text(item.get("id")), empty_counts.copy())
+            item['pending_approvals'] = approvals[item['id']]
         return {"items": items, "total": len(items), "coverage_mode": "shipping_company"}
 
     @router.get("/shipping-companies")
@@ -366,7 +369,10 @@ def make_store_delivery_driver_router(db: Any, current_user: Callable[..., Any])
     @router.get("/{driver_id}")
     async def get_driver(driver_id: str, user: dict = Depends(current_user)) -> dict[str, Any]:
         actor = _require_manager(user); user_id = _merchant_user_id(actor)
-        return _public_driver(await _driver_or_404(db, user_id, driver_id))
+        item = _public_driver(await _driver_or_404(db, user_id, driver_id))
+        from store_delivery_review_counts import pending_review_counts
+        item['pending_approvals'] = (await pending_review_counts(db, user_id, [driver_id]))[driver_id]
+        return item
 
     @router.patch("/{driver_id}")
     async def update_driver(driver_id: str, payload: DriverUpdate, user: dict = Depends(current_user)) -> dict[str, Any]:

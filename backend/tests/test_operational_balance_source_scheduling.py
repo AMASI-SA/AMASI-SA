@@ -55,7 +55,10 @@ async def test_orders_enter_first_bounded_wave_and_every_primary_source_is_joine
         release.set()
         with pytest.raises(PrimaryComplete):
             await asyncio.wait_for(task, 2)
-        assert len(started) == len(set(started)) == 32
+        assert len(started) == len(set(started)) == 33
+        # Pending receipt responsibility is an independent primary source.
+        # It joins the same four-reader budget; no existing source is replaced.
+        assert started.count('store_delivery_payment_reviews') == 1
         assert Counter(started) == Counter(finished) and not running
         assert started[1:] == sorted(started[1:])
         assert options == [{'concurrency': 4, 'per_read_timeout': 15,
