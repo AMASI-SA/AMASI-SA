@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-18T23:09:21.832857+00:00",
+  "updated_at": "2026-12-18T23:15:47.880349+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "fresh_source_S3_exact_CI_and_before_fingerprint_running",
+    "state": "source_merged_actual_A_candidate_and_original_execution_in_progress",
     "source_PR": 2522,
     "source_branch": "codex/monitor-party-observations-v3-20261219",
     "reviewed_source_head": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
@@ -1098,7 +1098,7 @@
       "React_with_finance_isolation_passed": 48,
       "real_component_isolated_Vite_compile": true
     },
-    "other_CI": "Fresh S3 exact-head workflows in progress",
+    "other_CI": "S3 full Operational backend, stock, G47 and CodeQL still assessed; no rejected assertions",
     "original_stage": {
       "port": 27316,
       "owned_pid": 38880,
@@ -1171,6 +1171,25 @@
       "frontend_Chromium": 50407708635,
       "isolated_Mongo": 50407708728,
       "full_Operational": 50407708670
+    },
+    "source_A": "608b38139e7cff1f13133ac6c87faaa539b93b02",
+    "source_merge_tree_equals_reviewed_head": true,
+    "source_PR_merged": true,
+    "required_four_on_S3": "SUCCESS natural normal merge",
+    "official_exact_A_candidate_run": 50408593523,
+    "final_A_branch": "codex/monitor-party-source-final-a-20261219",
+    "intent_branch": "codex/monitor-party-intent-final-b-20261219",
+    "release_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-monitor-party-release-20261219\\AMASI-SA",
+    "actual_A_execution": "running; first actual cycle25 unchanged_partial",
+    "fresh_before_446_matches_S2_after": true,
+    "other_publication": {
+      "actor": "stock-review-2519",
+      "deployment": "5f608cdcbc62a03baabb871ccf722082ae570b53",
+      "source": "a1946d3aeea5de8258fb123a8bc25f41ecc274f9",
+      "runtime_identity": "rg5-293da9b49b3845674d3ca4688efa085566278535331953bccc2536e963ad9644",
+      "prepared_at": "2026-12-18T23:07:39.352423+00:00",
+      "event": "202507c2-653c-556b-83e3-6fef8fba861d",
+      "observed_state": "DeploymentStarted/Packaging latest changes; guardactive=true; own source staging only no_app_changes"
     }
   }
 }
