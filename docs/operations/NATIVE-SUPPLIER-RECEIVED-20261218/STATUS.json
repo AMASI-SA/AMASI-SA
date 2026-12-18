@@ -11,7 +11,7 @@
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2507",
   "base_sha": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
   "native_release_sha_unchanged": "e8d2205f4624ae917748bef37915aae77103ada2",
-  "stage": "local_and_focused_hosted_checks_verified_final_ci_pending",
+  "stage": "code_fix_verified_awaiting_separate_production_release_decision",
   "root_causes": [
     "Native supplier creation requests /suppliers-v2/workspace, which was absent from the employee request bridge, returning mobile_app_route_not_allowed.",
     "The installed historical workspace guard did not accept received_only, although the native workspace route always supplied that keyword, causing a server error."
@@ -28,7 +28,11 @@
     "scope": "Synthetic isolated in-memory Mongo only. Covers category-only supplier creation, tenant isolation, permission revocation, denied financial routes, 105 received files, native/monitoring parity, current status changes and no receipt/history mutation.",
     "broader_command": "python -m pytest -q tests/test_native_supplier_received_regressions.py tests/test_mobile_app_request_context.py tests/test_supplier_category_contract.py tests/test_mobile_employee_monitoring_workspace_owner.py tests/test_preparation_route_history.py tests/test_preparation_supplier_dispatch.py tests/test_mobile_app_permissions.py --tb=short --disable-warnings",
     "broader_result": "exit 0; 127 passed; no skips; 12.67 seconds",
-    "hosted_focused": "Stage-count job 50305171311 succeeded:88 passed on isolated Mongo, including the new HTTP regressions. Readiness frontend build, security contracts, tracking, review and CodeQL also succeeded. Final broad Operational Balance Backend and Stock Eligibility jobs remain pending at this checkpoint.",
+    "hosted_focused": "Stage-count job 50305171311 succeeded:88 passed on isolated Mongo, including the new HTTP regressions.",
+    "hosted_final": "PR2507 source c3884ca2ac380a75b8aae938a61713bb04602b8e:24 successful checks,0 failures,0 pending. Six explicit skips:four unrelated advertising jobs, and the two release-only jobs requiring a reviewed intent-only B. Source readiness frontend build, security, CodeQL, review/tracking, G47, worker boundary and browser/mobile acceptance all succeeded. This is source-code verification, not production release completion.",
+    "operational_backend": "Run50305171373:9211 passed and151 subtests,882.94s; durable demand-read113 passed; shipping summary16 passed and18 subtests. No skipped test cases.",
+    "stock_eligibility": "Run50305171365:7503 passed and97 subtests,948.14s; no skipped test cases. Counts from overlapping suites are not additive.",
+    "final_remote_proof": "Fresh fetch confirmed unchanged Production e2b2a1cae9f2195e7a76707cced26a42671922ec and exact remote task source c3884ca2ac380a75b8aae938a61713bb04602b8e. PR is Draft with mergeStateStatus CLEAN. Synthetic PR merge c92a375d038ffbc01d85cf3ad34f2f34974d231f has the identical source tree24a5655206df3207901d18d8acdbb04637bdb050.",
     "native_commands": [
       "node frontend/scripts/verify-supplier-category-services.cjs",
       "node frontend/scripts/verify-operations-monitoring.cjs",
@@ -43,5 +47,5 @@
   "apk_changed": false,
   "release_lease_created": false,
   "unrelated_work_preserved": "Original dirty checkout, existing release worktrees and peer production monitor diagnostics are untouched.",
-  "next_safe_action": "Observe the remaining PR2507 CI, retain the final status/continuation ledger, and present the tested source-only Draft PR. This documentation branch must not be deployed or merged into a frozen release pair. A separately authorized publication requires a fresh production base, reviewed intent-only B, the actual Linux package adapter and the full current release gate; no old release identity may be reused."
+  "next_safe_action": "Present the concrete tested Draft PR2507 for the separate new production-release decision. After authorization, freshly revalidate the production base and source, preserve A, freeze the reviewed intent-only B from verified governed outputs, complete the release-only CI/actual Linux package adapter, and follow current lease/prepare/prepublish/visible success/three-probe verification. Only then verify both flows in the existing APK96. This documentation branch must not be deployed or merged into a frozen release pair; no old release identity may be reused."
 }
