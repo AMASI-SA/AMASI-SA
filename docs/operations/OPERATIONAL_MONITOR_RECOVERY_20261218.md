@@ -138,3 +138,32 @@ necessary evidence. No source/financial data was modified by this reproduction.
 Production remains unchanged by this task. Actual cloud guard was active for
 another publisher; no /app update, lease change, rehearsal or publication was
 attempted. Preserve all newer inventory/WhatsApp and unrelated Qoyod work.
+
+## Full-service reproduction and second repair milestone
+
+The first genuine full service attempt on source
+`3f87a266acc7fe22f72505ee12acb0da3985fc5b` failed its unchanged120-second
+budget while staging large queues one row at a time. This is **not PASS**.
+Already published categories and invisible orphan staging were retained; no
+financial/source write was permitted. A bounded, monitor-ITEMS-only immutable
+staging capability now uses setOnInsert batches of at most2,000 rows and checks
+the active owner/lease before and after each batch. Generic bulk writes,
+financial collections, foreign owners and mutable IDs remain forbidden. The
+120-second budget and180-second lease were not increased.
+
+Every pre-existing saved operational incident is also classified into a
+separate Monitoring category (unknown types stay in Other). Identified shipping
+incidents use the existing shipping reader; anonymous incidents remain unknown
+source cases. These saved incidents are **not** certified missing journals.
+Specific known order holds now show their actual static diagnostic reason,
+including source-read pause/denial, authentication, current paid basis and date
+cutoff. Commission gaps explicitly remain separate from proven principal.
+The incident inventory must be readable before a newer combined generation
+can replace the preceding queue. No original incident or financial state is
+changed. Focused second-milestone tests: **109 PASS**.
+
+Cloud workspace diagnostics found the intended active owner but no integration
+row for that owner in the workspace-configured database. This is not evidence
+about Live bindings: workspace `.env` is not Live configuration. No external
+Salla HTTP, token refresh or pause-policy change occurred. Use the authenticated
+native Live settings page for the next current-binding observation.

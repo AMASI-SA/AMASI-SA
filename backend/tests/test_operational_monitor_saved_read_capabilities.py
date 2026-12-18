@@ -2,6 +2,7 @@
 import asyncio
 import pytest
 from operational_monitor_worker_service import ScopedDatabase
+from operational_monitor_snapshot_publisher import ITEMS, SCHEMA, fingerprint
 
 
 class Cursor:
@@ -78,3 +79,38 @@ def test_native_aggregation_checks_owner_after_each_cursor_read(revoke):
             asyncio.run(scenario())
     else:
         assert asyncio.run(scenario()) == [{"saved": True}]
+
+
+@pytest.mark.parametrize("corrupt",["financial_collection","foreign_owner","mutable_id","mixed_generation","oversize"])
+def test_batched_staging_cannot_expand_monitor_write_scope(corrupt):
+    class Raw:
+        async def bulk_write(self,*args,**kwargs):pytest.fail("invalid batch reached raw database")
+    generation="a"*64
+    row={"_id":fingerprint(["monitor-row",generation,0]),"owner_id":"owner","schema":SCHEMA,
+         "category":"orders","generation":generation,"sort_key":0}
+    rows=[dict(row)];name=ITEMS
+    if corrupt=="financial_collection":name="general_ledger"
+    elif corrupt=="foreign_owner":rows[0]["owner_id"]="other"
+    elif corrupt=="mutable_id":rows[0]["_id"]="arbitrary"
+    elif corrupt=="mixed_generation":rows.append({**row,"generation":"b"*64})
+    else:rows=rows*2001
+    async def authorized():pass
+    scoped=ScopedDatabase({name:Raw()},"owner",authorized,authorized)
+    with pytest.raises(PermissionError):asyncio.run(scoped[name].stage_monitor_items(rows))
+
+
+def test_batch_is_set_on_insert_only_and_revocation_prevents_header_publication():
+    calls=[];revoked=[False]
+    class Raw:
+        async def bulk_write(self,operations,*,ordered):
+            assert ordered is False
+            assert all(set(op._doc)=={"$setOnInsert"} and op._upsert for op in operations)
+            calls.append(len(operations));revoked[0]=True
+    async def authorized():
+        if revoked[0]:raise PermissionError("revoked after stage")
+    scoped=ScopedDatabase({ITEMS:Raw()},"owner",authorized,authorized)
+    generation="a"*64
+    rows=[{"_id":fingerprint(["monitor-row",generation,i]),"owner_id":"owner","schema":SCHEMA,
+           "category":"orders","generation":generation,"sort_key":i} for i in range(20)]
+    with pytest.raises(PermissionError):asyncio.run(scoped[ITEMS].stage_monitor_items(rows))
+    assert calls==[20]

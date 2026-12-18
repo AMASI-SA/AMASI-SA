@@ -127,6 +127,12 @@ def prepared_saved_order_inbox(snapshot, events, *, owner_id):
             # Never surface signed event, merchant ID, token, customer data,
             # or a guessed amount/provider from fulfillment status.
         })
+        hold = event.get("operational_prospective_hold")
+        from operational_monitor_saved_source_issues import HOLD_LABELS
+        reason = hold.get("reason") if isinstance(hold,dict) else None
+        if isinstance(reason,str) and reason in HOLD_LABELS and code in {"pending_order_financial_source_hold", "completed_order_event_requires_financial_review"}:
+            found[-1]["reason_code"] = reason
+            found[-1]["reason_label"] = HOLD_LABELS[reason]
     return {
         "category": "orders", "coverage": "partial", "count": None,
         "observed_count": len(found), "findings": found,

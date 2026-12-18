@@ -70,10 +70,18 @@ async def publish_segmented_projection(db, proof, findings, *, expected_generati
     if current == header["generation"]:
         return {"published": False, "reason": "already_published", "generation": current,
                 "financial_posting_performed": False}
-    for row in rows:
-        await db[ITEMS].update_one(
-            {k: row[k] for k in ("_id", "owner_id", "generation")},
-            {"$setOnInsert": row}, upsert=True)
+    collection = db[ITEMS]
+    # Use only an explicitly implemented restricted capability. Motor's
+    # dynamic attribute lookup must never be mistaken for a safe bulk method.
+    stage = getattr(type(collection), "stage_monitor_items", None)
+    if callable(stage):
+        for offset in range(0, len(rows), MAX_SNAPSHOT_ROWS):
+            await collection.stage_monitor_items(rows[offset:offset + MAX_SNAPSHOT_ROWS])
+    else:
+        for row in rows:
+            await collection.update_one(
+                {k: row[k] for k in ("_id", "owner_id", "generation")},
+                {"$setOnInsert": row}, upsert=True)
     for segment in segments:
         segment_query = {k: segment[k] for k in ("_id", "owner_id", "schema", "category", "generation")}
         existing = await db[HEADERS].find_one(segment_query)

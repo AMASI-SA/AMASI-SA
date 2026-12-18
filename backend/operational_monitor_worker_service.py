@@ -193,6 +193,34 @@ class _Collection:
         return (isinstance(doc, dict) and doc.get("owner_id") == self.db.owner
                 and doc.get("schema") == SCHEMA)
 
+    async def stage_monitor_items(self, rows):
+        """One bounded immutable cache batch, with no generic bulk capability."""
+        from operational_monitor_projection_integrity import MAX_SNAPSHOT_ROWS
+        from operational_monitor_snapshot_publisher import VALID_CATEGORIES
+        if (self.name != ITEMS or not isinstance(rows, list) or not rows
+                or len(rows) > MAX_SNAPSHOT_ROWS):
+            raise PermissionError("monitor staging scope forbidden")
+        generation, category = rows[0].get("generation"), rows[0].get("category")
+        if not isinstance(generation, str) or category not in VALID_CATEGORIES:
+            raise PermissionError("monitor staging identity forbidden")
+        seen = set()
+        for row in rows:
+            if (not self._owner_document(row) or row.get("generation") != generation
+                    or row.get("category") != category or type(row.get("sort_key")) is not int
+                    or row["sort_key"] < 0
+                    or row.get("_id") != fingerprint(["monitor-row", generation, row["sort_key"]])
+                    or row["_id"] in seen):
+                raise PermissionError("monitor staging row scope forbidden")
+            seen.add(row["_id"])
+        from pymongo import UpdateOne
+        operations = [UpdateOne(
+            {k: row[k] for k in ("_id", "owner_id", "generation")},
+            {"$setOnInsert": row}, upsert=True) for row in rows]
+        await self.db.write_authorize()
+        result = await self.raw.bulk_write(operations, ordered=False)
+        await self.db.write_authorize()
+        return result
+
     async def insert_one(self, doc, **kwargs):
         if (self.name != HEADERS or not self._owner_document(doc)
                 or kwargs.get("session") is not None):

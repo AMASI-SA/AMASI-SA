@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import os
 
 from operational_monitor_snapshot_publisher import HEADERS, SCHEMA, fingerprint
+from operational_monitor_saved_source_issues import collect_saved_source_issues
 
 ENABLED = "MEZAN_MONITOR_SAVED_SCAN_ENABLED"
 CATEGORIES = ("refund_sources", "driver_receipts", "pos_receipts", "inventory", "suppliers", "supplier_payments", "advertising", "gateway_fees", "expenses", "payroll", "commissions", "custody", "taxes", "fx", "providers", "other", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping", "bank_transfers")
@@ -128,14 +129,25 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
                 "financial_posting_performed": False, "categories": []}
     stamp = _stamp(observed_at)
     from operational_monitor_partial_candidate_bridge import publish_partial_candidates
+    from operational_monitor_source_batches import combine_candidates
+    try:
+        saved_issues = await collect_saved_source_issues(db, owner_id)
+    except Exception:
+        # Never erase prior incident cases by publishing a weaker source
+        # subset when the saved incident inventory cannot be verified.
+        saved_issues = None
     results = []
     # Deliberately one category at a time to bound connection pressure on the
     # existing financial owner state. This is outside all web request paths.
     for category in categories:
         try:
+            if saved_issues is None:
+                raise ValueError("saved incident inventory unavailable")
             candidate = await _read_category(db, owner_id, category)
             if not isinstance(candidate, dict) or candidate.get("category") != category:
                 raise ValueError("monitor candidate category invalid")
+            candidate = combine_candidates(category, [candidate, saved_issues[category]],
+                "saved_source_adapters_plus_existing_operational_incidents")
             identity = fingerprint(["monitor-header", owner_id, category])
             previous = await db[HEADERS].find_one(
                 {"_id": identity, "owner_id": owner_id,

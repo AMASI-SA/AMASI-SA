@@ -63,13 +63,14 @@ def prepared_saved_shipping_issues(snapshot, *, owner_id):
         reference = reference if isinstance(reference, str) and reference.strip() else source
         if len(reference) > 180:
             raise ValueError("shipping order reference overlong")
+        from operational_monitor_saved_source_issues import issue_label
         results.append({
             "source_id": identity,
             "source_type": "saved_shipping_source_exception",
             "reference": reference,
             "status": "needs_review",
             "reason_code": code,
-            "reason_label": "حركة شحن أو رسوم توصيل تحتاج مطابقة دليل المصدر والقيد المحاسبي",
+            "reason_label": issue_label(code),
             "currency": "SAR",
         })
     if len(results) > MAX_FINDINGS:

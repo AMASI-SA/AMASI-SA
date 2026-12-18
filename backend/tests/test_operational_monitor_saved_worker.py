@@ -7,6 +7,15 @@ import pytest
 import operational_monitor_saved_worker as worker
 
 
+@pytest.fixture(autouse=True)
+def saved_incident_inventory(monkeypatch):
+    async def read(_db,_owner):
+        return {category:{"category":category,"coverage":"partial","count":None,
+            "observed_count":0,"findings":[],"source_reads_performed":True,
+            "financial_posting_performed":False} for category in worker.CATEGORIES}
+    monkeypatch.setattr(worker,"collect_saved_source_issues",read)
+
+
 def candidate(category):
     return {
         "category":category, "coverage":"partial", "count":None,
@@ -139,6 +148,17 @@ def test_invalid_prior_header_timestamp_preserves_old_generation(monkeypatch):
                                 categories=("suppliers",)))
     assert result["categories"][0]["status"]=="source_unavailable"
     assert result["categories"][0]["certified_count"] is None
+
+
+def test_saved_incident_source_outage_preserves_previous_queue_and_suppresses_private_error(monkeypatch):
+    monkeypatch.setenv(worker.ENABLED,"true")
+    async def unavailable(*args):raise RuntimeError("PRIVATE SOURCE DETAILS")
+    monkeypatch.setattr(worker,"collect_saved_source_issues",unavailable)
+    result,calls,db=asyncio.run(run(monkeypatch,saved={"coverage":"partial","generation":"a"*64}))
+    assert not calls
+    assert all(r["status"]=="source_unavailable" for r in result["categories"])
+    assert "PRIVATE" not in repr(result)
+    assert db[worker.HEADERS].value["generation"]=="a"*64
 
 
 def test_saved_shipping_candidates_are_the_fourth_independent_partial_source(monkeypatch):
