@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period_D2500_cloud_adapter_PASS_grant_draft_staged_notSaved_noLease",
-  "updated_at": "2026-12-18T16:09:31.807794+00:00",
+  "state": "period_own_lease_prepared_exactLivegrant_saved_noPublish_yet",
+  "updated_at": "2026-12-18T16:12:06.921375+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -715,8 +715,8 @@
       "both_clean_clones": "bothSUCCESS",
       "source_ci_Mongo": "35+48+211 PASS",
       "shared_app_changed": true,
-      "Live_grant_configured": false,
-      "lease_created": false,
+      "Live_grant_configured": true,
+      "lease_created": true,
       "published": false,
       "deployment_D": "2500239219fe81b4901efb9b31c7106a97b873ca",
       "D_tree_equals_B": true,
@@ -728,9 +728,9 @@
       "Security_run": 50332045665,
       "Host20_job": 155262833407,
       "Host24_job": 155262833637,
-      "source_Backend_full": "stillpending, must assess before publication",
+      "source_Backend_full": "SUCCESS50329887188/155254656876:9222PASS/151subtests/1150.40s; demand113PASS;shipping16PASS/18subtests",
       "merged": true,
-      "next": "assess fullsourceBackend; prepareownlease/prepublish thenSaveLivegrant (onlynewkey, Testdisabled) andobserveifconfig-only; freshprepublishbeforeonePublish; officialverify3/statusfalse; no manualfinancialreplay",
+      "next": "fresh prepublish immediately before Republish; if review modal opens then freshfinalprepublish beforePublishchanges; oneactualpublish/newgreen/officialverify3/statusfalse; nativeall25/readgrantcheck, nofinancialreplay",
       "cloud_HEAD": "2500239219fe81b4901efb9b31c7106a97b873ca",
       "cloud_tracked_clean": true,
       "untracked_files_preserved": 1426,
@@ -743,9 +743,19 @@
       "adapter_log_sha256": "98c168e74d69b378c1be1fde218ed43908fe00654000ac77a4a504c7eb35af07",
       "preservation_sha256": "73620978151ea81e01bab7cef3760fa059ebd8716e19370d17d2954fa3b1a47b",
       "guard_active_after_adapter": false,
-      "grant_draft_staged": true,
-      "grant_draft_saved": false,
-      "grant_sha256": "7def8adfddc797cba9cd2bfe4b67831c76e292b0218e380c7f1ddbba6205cd0a"
+      "grant_draft_staged": false,
+      "grant_draft_saved": true,
+      "grant_sha256": "7def8adfddc797cba9cd2bfe4b67831c76e292b0218e380c7f1ddbba6205cd0a",
+      "actor": "monitor-period-20261218-01a279e1",
+      "prepared_at": "2026-12-18T16:10:28.087815+00:00",
+      "prepare_sha256": "c09ffb36425af02e64c1b176be47fdcff034433f8be9cee33a134f304cc9c842",
+      "lease_active": true,
+      "pre_save_prepublish": "SUCCESS exactA/D/runtime",
+      "pre_save_prepublish_sha256": "79cda1d2fe4421178dfd2429b9a4b57d8b018473ed2ba463e2d651311a15c508",
+      "Live_saved_exact_readback": true,
+      "Test_value_disabled": true,
+      "Live_setting_applied": false,
+      "Live_setting_ui": "Your changes are saved and will reflect when you re-publish your website"
     }
   },
   "salla_fresh_permission_read": {
