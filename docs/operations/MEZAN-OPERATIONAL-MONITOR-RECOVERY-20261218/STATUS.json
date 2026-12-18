@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-18T23:15:47.880349+00:00",
+  "updated_at": "2026-12-18T23:27:00.308006+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "source_merged_actual_A_candidate_and_original_execution_in_progress",
+    "state": "source_and_intent_merged_actual_A_acceptance_PASS_waiting_full_source_backend_and_other_lease",
     "source_PR": 2522,
     "source_branch": "codex/monitor-party-observations-v3-20261219",
     "reviewed_source_head": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
@@ -1098,7 +1098,7 @@
       "React_with_finance_isolation_passed": 48,
       "real_component_isolated_Vite_compile": true
     },
-    "other_CI": "S3 full Operational backend, stock, G47 and CodeQL still assessed; no rejected assertions",
+    "other_CI": "S3 stock/G47/CodeQL now PASS; full Operational backend remains running. B CodeQL/full Operational remain assessed; required4 and both rehearsals all PASS.",
     "original_stage": {
       "port": 27316,
       "owned_pid": 38880,
@@ -1112,7 +1112,8 @@
       "acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\source-S\\original-data-acceptance.json",
       "acceptance_sha256": "801c886af5186decc7fadab51e17dadd3710274936601504b61bb33c9bbcef99",
       "execution_sha256": "4f071084be674db3e26b35201113225a4f81bb2f046956f1ab7dd4f4eef78325",
-      "source_head": "49d5b6260fef41b775de0bd6de747e3708daef9f"
+      "source_head": "49d5b6260fef41b775de0bd6de747e3708daef9f",
+      "owned_pid_state": "38880 orderly stopped; exact config/exe/loopback listener proved; data and logs preserved"
     },
     "shared_app_changed": false,
     "Live_configuration_changed": false,
@@ -1180,7 +1181,7 @@
     "final_A_branch": "codex/monitor-party-source-final-a-20261219",
     "intent_branch": "codex/monitor-party-intent-final-b-20261219",
     "release_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-monitor-party-release-20261219\\AMASI-SA",
-    "actual_A_execution": "running; first actual cycle25 unchanged_partial",
+    "actual_A_execution": "PASS two actual cycles/all25/allpages/20 grouped and native parity",
     "fresh_before_446_matches_S2_after": true,
     "other_publication": {
       "actor": "stock-review-2519",
@@ -1190,6 +1191,54 @@
       "prepared_at": "2026-12-18T23:07:39.352423+00:00",
       "event": "202507c2-653c-556b-83e3-6fef8fba861d",
       "observed_state": "DeploymentStarted/Packaging latest changes; guardactive=true; own source staging only no_app_changes"
-    }
+    },
+    "release": {
+      "source_A": "608b38139e7cff1f13133ac6c87faaa539b93b02",
+      "reviewed_J": "5f608cdcbc62a03baabb871ccf722082ae570b53",
+      "intent_B": "d682a9fb1bb39d114f6781b92a322b0558b3f6dd",
+      "tree": "dd8b9e54fcd474027e2e16c507b185f3732e3780",
+      "intent_sha256": "9df03b4eb11e3ad9ab22ffe0fa7f333d664f9acf3fea6803b96126299f778a00",
+      "runtime_identity": "rg5-54dcc83c25e4289ad72bab0d729544d9aea48b5f7401436a7a8a516997c74e64",
+      "A_to_B_intent_only": true,
+      "Git_blob_equals_actual_artifact": true,
+      "official_exact_A_candidate_run": 50408593523,
+      "artifact_id": 17276316136,
+      "artifact_bytes": 498133,
+      "artifact_sha256": "6b689aae9fcce56c5e420fa7ef9d575fbd460c549e101192011f2a78c987ed61",
+      "intent_PR": 2524,
+      "intent_PR_draft": false,
+      "Readiness_run": 50409306309,
+      "Security_run": 50409306421,
+      "both_Host20_and_Host24_actual_clean_clone_rehearsals": "SUCCESS",
+      "required_B_checks": "ALL FOUR SUCCESS naturally",
+      "independent_git_validation": {
+        "source_git_sha": "608b38139e7cff1f13133ac6c87faaa539b93b02",
+        "source_base_git_sha": "5f608cdcbc62a03baabb871ccf722082ae570b53",
+        "source_tree": "7fb25d32f6164ce9ae55a86be7d94695d851787c",
+        "frontend_files_verified": 1491,
+        "backend_files_verified": 1690,
+        "control_files_verified": 365,
+        "critical_files_verified": 6,
+        "release_id": "rg5-54dcc83c25e4289ad72bab0d729544d9aea48b5f7401436a7a8a516997c74e64",
+        "intent_sha256": "9df03b4eb11e3ad9ab22ffe0fa7f333d664f9acf3fea6803b96126299f778a00",
+        "git_object_validation": "passed",
+        "limitation": "Git modes/blobs validated here. Official POSIX filesystem/package validation remains required in Linux CI/rehearsal."
+      },
+      "published": false,
+      "intent_PR_merged": true,
+      "deployment_D": "95236d502080171e8c8892ff25b68bacbd57600a",
+      "deployment_merge_tree_equals_B": true,
+      "A_to_D_intent_only": true,
+      "deployment_merge_proof_sha256": "8acc32087d6225052a86973c4788fe077e5590813d1dbd9080f6f17f45a7c797"
+    },
+    "original_actual_A_acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\original-data-acceptance.json",
+    "original_actual_A_acceptance_sha256": "2f0e0d4fdd30f6f66a857790646bcca4357a94f496b5b887f29023e61748d57e",
+    "original_before_actual_source": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
+    "original_after_actual_source": "608b38139e7cff1f13133ac6c87faaa539b93b02",
+    "original_446_documents_counts_indexes_unchanged": true,
+    "private_Mongo_orderly_stopped_verified": true,
+    "private_Mongo_listener_count": 0,
+    "private_data_and_logs_preserved": true,
+    "coordination_permission_question": "pending human response: messaging chat أصلح وأكمل إعلانات Snapchat; no message sent"
   }
 }
