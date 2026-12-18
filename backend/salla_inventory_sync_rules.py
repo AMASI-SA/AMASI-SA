@@ -420,6 +420,101 @@ def build_branch_sync_plan(
     return {"rows": rows, "issues": issues}
 
 
+# Internal grouping keys only. Never send these as provider identifiers.
+PRODUCT_SCOPE = "product-total"
+ALL_LOCATIONS = "all-active-warehouses"
+
+
+def product_scope_plan(products, profiles, stock_rows, details):
+    """Reconcile fresh product or variant IDs against one pooled inventory."""
+    selected = {}
+    remote = []
+    seen = set()
+    for product in details:
+        pid = _text(product.get("id"))
+        split = product.get("customized_sku_quantity")
+        if not pid or pid in selected or product.get("managed_by_branches") is not False:
+            raise ValueError("inventory_direct_scope_unknown")
+        if type(split) is not bool:
+            raise ValueError("inventory_direct_scope_unknown")
+        variants = product.get("skus") if split else []
+        if split and (not isinstance(variants, list) or not variants):
+            raise ValueError("inventory_direct_variants_missing")
+        selected[pid] = []
+        labels = {
+            _text(v.get("id")): _text(v.get("name"))
+            for option in product.get("options") or [] if isinstance(option, dict)
+            for v in option.get("values") or [] if isinstance(v, dict)
+        }
+        for record in variants or [product]:
+            if not isinstance(record, dict):
+                raise ValueError("inventory_direct_scope_unknown")
+            vid = _text(record.get("id")) if split else ""
+            if split:
+                if not vid.isdecimal() or vid in seen or _text(record.get("product_id")) not in ("", pid):
+                    raise ValueError("inventory_direct_variants_missing")
+                seen.add(vid)
+                name = " / ".join(labels.get(_text(v), _text(v))
+                                  for v in record.get("related_option_values") or [])
+                selected[pid].append({"id": vid, "display_name": name or vid})
+            unlimited = record.get("unlimited_quantity")
+            qty = record.get("stock_quantity" if split else "quantity")
+            if type(unlimited) is not bool or (not unlimited and (type(qty) is not int or qty < 0)):
+                raise ValueError("inventory_direct_quantity_unknown")
+            remote.append({"id": pid, "sku_id": vid, "quantity": qty, "unlimited_quantity": unlimited})
+
+    # Keep all catalog identifiers for collision detection; only selected
+    # products can generate targets. No fallback from variant ID to SKU.
+    catalog = []
+    for product in products:
+        pid = _text(product.get("salla_product_id"))
+        if pid in selected:
+            variants = selected[pid]
+            product = {**product, "variants": variants, "variants_count": len(variants)}
+        catalog.append(product)
+    pooled = [{**row, "warehouse_id": ALL_LOCATIONS} for row in stock_rows]
+    # Do not publish a parent total while Mezan still holds split lots.
+    for product in catalog:
+        pid = _text(product.get("salla_product_id"))
+        if pid in selected and not selected[pid]:
+            ids = _product_identifiers(product)
+            if any(row.get("salla_variant_id") and not ids.isdisjoint(row.get("identifiers") or ())
+                   for row in pooled):
+                raise ValueError("inventory_direct_identity_conflict")
+    tracked = {
+        _text(p.get("salla_product_id")) for p in profiles
+        if p.get("inventory_policy") == INVENTORY_POLICY_BRANCH_STOCK
+    }
+    # Use the same identity checks for read-only comparisons. A missing
+    # operational profile may never create a publishable stock adjustment.
+    view_profiles = [
+        {"salla_product_id": pid, "inventory_policy": INVENTORY_POLICY_BRANCH_STOCK}
+        for pid in selected
+    ]
+    targets = build_mezan_branch_targets(
+        products=catalog, profiles=view_profiles,
+        stock_rows=pooled, warehouse_id=ALL_LOCATIONS,
+    )
+    issues = targets["issues"]
+    if any(p.get("salla_product_id") in selected for p in targets["skipped"]):
+        raise ValueError("inventory_direct_not_tracked")
+    if issues:
+        raise ValueError("inventory_direct_identity_conflict")
+    plan = build_branch_sync_plan(
+        salla_branch_id=PRODUCT_SCOPE, warehouse_id=ALL_LOCATIONS,
+        targets=targets["targets"], remote_quantities=remote,
+    )
+    if plan["issues"] or not remote or len(plan["rows"]) != len(remote):
+        raise ValueError("inventory_direct_identity_conflict")
+    for row in plan["rows"]:
+        row["product_scope"] = True
+        if not row["has_stock_evidence"] or row["salla_product_id"] not in tracked:
+            # A missing balance is not an instruction to zero the listing.
+            row.update(operation="noop", operation_quantity=0, comparison_only=True)
+    return {**plan, "skipped": [], "branch_summaries": [],
+            "plan_signature": plan_signature(plan["rows"])}
+
+
 def manual_policy_plan(plan, selections):
     """Return only explicitly selected changes, priced in live available units."""
     if not selections or len(selections) > 100:
@@ -444,7 +539,7 @@ def manual_policy_plan(plan, selections):
             raise ValueError("inventory_sync_preview_stale")
         if (row["salla_branch_id"], row["salla_product_id"]) in affected:
             raise ValueError("inventory_policy_review_required")
-        if not requested and not row.get("has_stock_evidence"):
+        if row.get("comparison_only") or (not requested and not row.get("has_stock_evidence")):
             raise ValueError("inventory_policy_stock_unproven")
         rows.append({
             **row, "manual_policy": True, "desired_unlimited": requested,
@@ -469,6 +564,8 @@ def executable_payload_row(
     reason_id: str,
 ) -> dict[str, Any] | None:
     operation = row.get("operation")
+    if row.get("comparison_only"):
+        return None
     if operation == "overwrite":
         if (row.get("manual_policy") is not True
                 or row.get("remote_unlimited") == row.get("desired_unlimited")
@@ -481,7 +578,7 @@ def executable_payload_row(
         "identifer": row["identifier"],
         "quantity": int(row["operation_quantity"]),
         "mode": operation,
-        "branch": row["salla_branch_id"],
+        **({} if row.get("product_scope") else {"branch": row["salla_branch_id"]}),
         "reason_id": (
             int(reason_id)
             if str(reason_id).isdigit()
@@ -496,6 +593,8 @@ def plan_signature(rows: list[dict[str, Any]]) -> str:
         {
             "target_key": row.get("target_key"),
             "manual_policy": bool(row.get("manual_policy")),
+            "product_scope": bool(row.get("product_scope")),
+            "comparison_only": bool(row.get("comparison_only")),
             "salla_product_id": row.get("salla_product_id"),
             "mezan_product_id": row.get("mezan_product_id"),
             "identifier": row.get("identifier"),
@@ -530,6 +629,7 @@ __all__ = [
     "build_branch_sync_plan",
     "build_mezan_branch_targets",
     "executable_payload_row",
+    "product_scope_plan",
     "manual_policy_plan",
     "plan_signature",
     "remote_quantity_key",
