@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-18T22:30:41.084178+00:00",
+  "updated_at": "2026-12-18T22:50:08.098077+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "source_draft_ci_green_original_acceptance_running",
+    "state": "source_S_all15_CI_and_original_acceptance_PASS_waiting_new_reviewed_production_base",
     "source_PR": 2518,
     "source_branch": "codex/monitor-party-observations-v2-20261219",
     "reviewed_source_head": "49d5b6260fef41b775de0bd6de747e3708daef9f",
@@ -1107,7 +1107,7 @@
       "monitor_frontend_and_Chromium": 50400559983,
       "isolated_Mongo": 50400559982
     },
-    "other_CI": "Operational/stock/G47/CodeQL still being assessed",
+    "other_CI": "All Operational, stock, G47, CodeQL, Snapchat, Qoyod and mobile workflows SUCCESS",
     "original_stage": {
       "port": 27316,
       "owned_pid": 38880,
@@ -1115,8 +1115,12 @@
       "ttl_monitor_disabled_verified": true,
       "before_protected_collections": 446,
       "before_matches_previous_accepted_original_copy": true,
-      "source_cycles_and_grouping": "running",
-      "production_connected": false
+      "source_cycles_and_grouping": "PASS: two actual cycles,25 categories/all pages,20 verified grouped queues/native parity",
+      "production_connected": false,
+      "original_protected_collections_unchanged": 446,
+      "acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\source-S\\original-data-acceptance.json",
+      "acceptance_sha256": "801c886af5186decc7fadab51e17dadd3710274936601504b61bb33c9bbcef99",
+      "execution_sha256": "4f071084be674db3e26b35201113225a4f81bb2f046956f1ab7dd4f4eef78325"
     },
     "shared_app_changed": false,
     "Live_configuration_changed": false,
@@ -1133,6 +1137,21 @@
       "Build official candidate from actual merge A and freeze intent B only",
       "Clean rehearsals, fresh real lease, official publish and verify3/statusfalse",
       "Verify Live grouped counts and standing monitor cycle"
-    ]
+    ],
+    "ci_all_15_workflows": "SUCCESS",
+    "latest_upstream": {
+      "production": "a1946d3aeea5de8258fb123a8bc25f41ecc274f9",
+      "source_PR": 2519,
+      "intent_PR": 2520,
+      "intent_head": "6a09c7b921860eda03d3ced806affc70a5dca08c",
+      "intent_state": "in CI; await reviewed merge before fresh source branch",
+      "previous_source_preserved": true
+    },
+    "cloud_read_only_status": {
+      "active": false,
+      "HEAD": "4773a2172558046ae1eb154950eda9da53c27eaa",
+      "tracked_clean": true,
+      "no_app_changes": true
+    }
   }
 }
