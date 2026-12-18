@@ -306,3 +306,14 @@ def test_unlimited_variant_stays_unlimited_with_ready_inventory_and_stale_payloa
     assert row["desired_unlimited"] and row["operation"] == "noop"
     stale = {**row, "operation": "overwrite", "operation_quantity": 3, "desired_unlimited": False}
     assert executable_payload_row(stale, reason_id="1") is None
+
+
+def test_legacy_configuration_hold_does_not_publish_zero_or_partial_balance():
+    held = _stock(remaining=0, eligibility_reason="receipt_identity_or_configuration_reconciliation_required")
+    for rows in ([held], [held, _stock(key="other", remaining=4)]):
+        result = build_mezan_branch_targets(
+            products=[_product()], profiles=[_profile()],
+            stock_rows=rows, warehouse_id="wh-1",
+        )
+        assert result["targets"] == []
+        assert result["issues"][0]["code"] == "stock_configuration_requires_reconciliation"
