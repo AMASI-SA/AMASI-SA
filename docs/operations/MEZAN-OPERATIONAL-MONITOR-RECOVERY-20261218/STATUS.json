@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final_period_source_a8_PR2512_2028unit_17Mongo_PASS_exactCI_and_owner_acceptance",
-  "updated_at": "2026-12-18T15:47:58.640155+00:00",
+  "state": "period2512_merged_actualA_genuine_original_execution_PASS_candidate_running",
+  "updated_at": "2026-12-18T15:52:15.172951+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -611,7 +611,7 @@
       "actual_record_date_range_verified": false,
       "limitation": "MCP salary-day keys are private aliases; selected values omit dates, do not infer June effect from monitor rows"
     },
-    "pending": "finalsource original cycles; required4 and Mongo CI then normal2512 merge actualA; exactA candidate/intent B; newrelease and existing bounded grant after verified reader proof; no sourcechanges after freeze",
+    "pending": "finalafter446/summary and candidateactualZIP/independentmanifests, intent-onlyB/required4/bothcleanclones/normalD, freshfullcloudprotocol + existingboundedreadgrant",
     "source_head": "a8a728bfcb5ccc5bb3d61ba9bdf564179db2bcf4",
     "all25_period_audit": "source/domain audit complete; 8 dated read-only adapters corrected, unknown source incidents preserved",
     "synthetic_test_server": {
@@ -629,11 +629,13 @@
     "all25_source_acceptance": {
       "source_head": "a8a728bfcb5ccc5bb3d61ba9bdf564179db2bcf4",
       "before446_complete": true,
-      "execution": "next, exactsource plus actualmergetreeeq before finalafter",
-      "after": "pending",
+      "execution": "exactS a8 and actualA d506 each2genuinecycles/all25/allpages PASS",
+      "after": "next final446; no source or financial write; both actualexecutions recorded separately",
       "private_root": "mezan-all25-period-final-acceptance-20261218",
       "financial_writes_allowed": false,
-      "production_connected": false
+      "production_connected": false,
+      "actual_A": "d50631a35bca6dd1d6e6b963bcc2834f3980b138",
+      "actual_A_execution_seconds": 49.09
     },
     "archived_financial_date_audit": {
       "salary_days": 720,
@@ -680,7 +682,15 @@
       "protected446_unchanged": true,
       "all25_allpages_twocycles": true,
       "summary_sha256": "a7c4cbede2f7c86ba515d7085fe24c9550ee6d3145762f36963adab93aa82c68"
-    }
+    },
+    "source_A": "d50631a35bca6dd1d6e6b963bcc2834f3980b138",
+    "source_merged": true,
+    "source_merge_tree_equals_S": true,
+    "source_tree": "5d052ed1489f79aad63a27aec7b64435e5e84069",
+    "source_required4": "SUCCESS exacta8",
+    "source_Mongo_CI": "SUCCESS50329887138",
+    "release_branch": "codex/monitor-period-release-20261218",
+    "official_exact_A_candidate_run": 50331129272
   },
   "salla_fresh_permission_read": {
     "observed_at": "2026-12-18T15:36:51.482926+00:00",
