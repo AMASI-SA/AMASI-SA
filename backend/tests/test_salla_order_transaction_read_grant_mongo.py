@@ -26,12 +26,12 @@ async def db(monkeypatch):
     assert os.environ.get("MZ2_TEST_MONGO_URI") == URI, "explicit disposable replica set required"
     client = AsyncIOMotorClient(URI, serverSelectionTimeoutMS=5000)
     await client.admin.command("ping")
-    name = "salla_transaction_grant_acceptance_" + uuid4().hex
+    name = "salla_tx_grant_" + uuid4().hex
     database = client[name]
-    await database.users.insert_one({"id": OWNER, "role": "owner", "is_active": True})
-    await database.salla_integrations.insert_one(deepcopy(BINDING))
-    monkeypatch.setenv(GRANT_ENV, "v1:" + binding_fingerprint(OWNER, BINDING) + ":" + "a" * 32)
     try:
+        await database.users.insert_one({"id": OWNER, "role": "owner", "is_active": True})
+        await database.salla_integrations.insert_one(deepcopy(BINDING))
+        monkeypatch.setenv(GRANT_ENV, "v1:" + binding_fingerprint(OWNER, BINDING) + ":" + "a" * 32)
         yield database
     finally:
         await client.drop_database(name)  # Only this fixture-created unique database.

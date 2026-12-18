@@ -35,7 +35,15 @@ capture selection, financial retry, OAuth scope or deployment guard is changed.
 Initial policy-only tests: 20 passed. Policy, actual mocked-HTTP transport,
 revocation/epoch checks and the unchanged default-pause suite: 39 passed with
 the repository-pinned respx dependency installed in a private test directory.
-Real Mongo denial/CAS/replica tests are added to the existing isolated Salla
-workflow, along with the unchanged pause suite; their execution remains pending.
+The local disposable Mongo replica-set run, policy/transport/default-pause,
+token strategy/resilience and unchanged prospective-capture source/plan tests
+passed: 70 tests and 32 subtests. The three real-Mongo tests cover durable
+denial/CAS/replica behavior and preservation of financial source collections.
+The disposable loopback server was shut down after the run, retaining its logs.
+The first CI run passed 620 tests and 53 subtests but three new Mongo fixtures
+failed setup because their database names exceeded MongoDB's 63-byte limit.
+The fixture now uses a shorter unique name and always cleans up after setup;
+the complete local run above includes that correction. Fresh exact-head CI
+is required before review/merge; the old CI failure is not counted as a pass.
 No Live grant setting, financial posting or activation has been performed.
 Do not merge this source while the diagnostic deployment lease is active.
