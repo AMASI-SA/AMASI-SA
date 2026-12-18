@@ -178,7 +178,7 @@ def test_unlinked_variant_stock_is_blocked_from_publication():
     assert result["issues"][0]["quantity"] == 9
 
 
-def test_plan_uses_atomic_delta_and_overwrite_only_for_policy_change():
+def test_plan_uses_atomic_delta_and_preserves_unlimited_sales():
     targets = build_mezan_branch_targets(
         products=[_product()],
         profiles=[_profile()],
@@ -219,8 +219,10 @@ def test_plan_uses_atomic_delta_and_overwrite_only_for_policy_change():
             "unlimited_quantity": True,
         }],
     )["rows"][0]
-    assert policy_change["operation"] == "overwrite"
-    assert policy_change["operation_quantity"] == 8
+    assert policy_change["operation"] == "noop"
+    assert policy_change["operation_quantity"] == 0
+    assert policy_change["desired_unlimited"] is True
+    assert executable_payload_row(policy_change, reason_id="1") is None
 
 
 def test_plan_signature_changes_when_either_side_changes():
@@ -258,3 +260,49 @@ def test_shared_stock_advisory_preserves_total(option, warn):
     target, = result["targets"]
     assert target["shared_stock_warning"] is warn
     assert target["desired_quantity"] == 37
+
+
+def test_duplicate_sku_blocks_both_targets_but_not_unrelated_stock():
+    result = build_mezan_branch_targets(
+        products=[_product(), _product(salla_product_id="p-2", mezan_product_id="mp-2"),
+                  _product(salla_product_id="p-3", mezan_product_id="mp-3", sku="OTHER")],
+        profiles=[_profile(), _profile("p-2"), _profile("p-3")],
+        stock_rows=[_stock(remaining=10), _stock(identifiers={"mp-3"}, remaining=4)],
+        warehouse_id="wh-1",
+    )
+    assert [(r["target_key"], r["desired_quantity"]) for r in result["targets"]] == [
+        ("product:p-3", 4)
+    ]
+    assert len(result["issues"]) == 2
+    assert all(r["blocking"] and r["code"] == "ambiguous_stock_product"
+               for r in result["issues"])
+
+
+def test_duplicate_legacy_variant_sku_requires_explicit_variant_id():
+    product = _product(variants_count=2, variants=[
+        {"id": "a", "sku": "Same"}, {"id": "b", "sku": "SAME"},
+    ])
+    row = _stock(identifiers={"mp-1", "same"}, remaining=3)
+    args = dict(products=[product], profiles=[_profile()], warehouse_id="wh-1")
+    blocked = build_mezan_branch_targets(stock_rows=[row], **args)
+    assert not blocked["targets"]
+    assert blocked["issues"][0]["code"] == "ambiguous_stock_variant"
+    exact = build_mezan_branch_targets(stock_rows=[{**row, "salla_variant_id": "a"}], **args)
+    assert {r["identifier"]: r["desired_quantity"] for r in exact["targets"]} == {"a": 3, "b": 0}
+
+
+def test_unlimited_variant_stays_unlimited_with_ready_inventory_and_stale_payload():
+    target = build_mezan_branch_targets(
+        products=[_product(variants_count=1, variants=[{"id": "v"}])],
+        profiles=[_profile(stockout="allow_preorder")],
+        stock_rows=[_stock(salla_variant_id="v", remaining=3)], warehouse_id="wh-1",
+    )["targets"][0]
+    plan = build_branch_sync_plan(
+        salla_branch_id="b", warehouse_id="wh-1", targets=[target],
+        remote_quantities=[{"sku_id": "v", "unlimited_quantity": True}],
+    )
+    row, = plan["rows"]
+    assert row["desired_quantity"] == 3
+    assert row["desired_unlimited"] and row["operation"] == "noop"
+    stale = {**row, "operation": "overwrite", "operation_quantity": 3, "desired_unlimited": False}
+    assert executable_payload_row(stale, reason_id="1") is None
