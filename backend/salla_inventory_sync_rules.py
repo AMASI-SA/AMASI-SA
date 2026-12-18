@@ -272,6 +272,7 @@ def build_mezan_branch_targets(
                     ),
                     "sku": variant.get("sku") or product.get("sku"),
                     "warehouse_id": warehouse_id,
+                    "has_stock_evidence": any(not row.get("eligibility_reason") for row in matching),
                     "desired_quantity": available,
                     "desired_unlimited": desired_unlimited,
                     "stockout_policy": stockout_policy,
@@ -315,6 +316,7 @@ def build_mezan_branch_targets(
         )
         targets.append({
             "target_key": f"product:{salla_product_id}",
+            "has_stock_evidence": any(not row.get("eligibility_reason") for row in base_rows),
             "shared_stock_warning": _has_shared_stock_options(product, base_rows),
             "identifier_type": "id",
             "identifier": salla_product_id,
@@ -352,16 +354,21 @@ def build_branch_sync_plan(
     targets: list[dict[str, Any]],
     remote_quantities: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
-    remote_by_key = {
-        key: row
-        for row in remote_quantities
-        if (key := remote_quantity_key(row))
-    }
+    remote_by_key = {}
+    duplicates = set()
+    for remote in remote_quantities:
+        key = remote_quantity_key(remote)
+        if key in remote_by_key:
+            duplicates.add(key)
+        remote_by_key[key] = remote
     rows: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     for target in targets:
         key = target["target_key"]
         remote = remote_by_key.get(key)
+        if remote and (key in duplicates or type(remote.get("unlimited_quantity")) is not bool):
+            issues.append({**target, "code": "inventory_remote_policy_ambiguous", "blocking": True})
+            continue
         if not remote:
             issues.append({
                 **target,
@@ -372,16 +379,9 @@ def build_branch_sync_plan(
         remote_quantity = _whole_available(remote.get("quantity"))
         remote_unlimited = bool(remote.get("unlimited_quantity"))
         desired_quantity = _whole_available(target.get("desired_quantity"))
-        desired_unlimited = bool(target.get("desired_unlimited"))
-        # Stock publication cannot opt a merchant out of unlimited sales.
-        # Retain Mezan's ready count for internal planning and verification.
+        # A normal refresh never toggles a sales policy, even at zero.
+        target = {**target, "desired_unlimited": remote_unlimited}
         if remote_unlimited:
-            target = {**target, "desired_unlimited": True}
-            desired_unlimited = True
-        if remote_unlimited != desired_unlimited:
-            operation = "overwrite"
-            operation_quantity = desired_quantity
-        elif desired_unlimited:
             operation = "noop"
             operation_quantity = 0
         else:
@@ -398,7 +398,7 @@ def build_branch_sync_plan(
         if desired_quantity <= 0:
             health_status = (
                 "preorder"
-                if target.get("stockout_policy") == STOCKOUT_POLICY_PREORDER
+                if remote_unlimited
                 else "out_of_stock"
             )
         elif desired_quantity <= int(
@@ -420,13 +420,61 @@ def build_branch_sync_plan(
     return {"rows": rows, "issues": issues}
 
 
+def manual_policy_plan(plan, selections):
+    """Return only explicitly selected changes, priced in live available units."""
+    if not selections or len(selections) > 100:
+        raise ValueError("inventory_policy_review_required")
+    affected = set()
+    for issue in plan["issues"]:
+        if not issue.get("salla_product_id") or not issue.get("salla_branch_id"):
+            raise ValueError("inventory_policy_review_required")
+        affected.add((issue["salla_branch_id"], issue["salla_product_id"]))
+    lookup = {}
+    for row in plan["rows"]:
+        key = (row["salla_branch_id"], row["warehouse_id"], row["target_key"])
+        if key in lookup:
+            raise ValueError("inventory_policy_review_required")
+        lookup[key] = row
+    rows = []
+    for selection in selections:
+        key = (selection["salla_branch_id"], selection["warehouse_id"], selection["target_key"])
+        row = lookup.pop(key, None)
+        requested = selection["unlimited"]
+        if not row or type(requested) is not bool or requested == row["remote_unlimited"]:
+            raise ValueError("inventory_sync_preview_stale")
+        if (row["salla_branch_id"], row["salla_product_id"]) in affected:
+            raise ValueError("inventory_policy_review_required")
+        if not requested and not row.get("has_stock_evidence"):
+            raise ValueError("inventory_policy_stock_unproven")
+        rows.append({
+            **row, "manual_policy": True, "desired_unlimited": requested,
+            "operation": "overwrite", "operation_quantity": row["desired_quantity"],
+        })
+    summaries = []
+    for branch in sorted({row["salla_branch_id"] for row in rows}):
+        selected = [row for row in rows if row["salla_branch_id"] == branch]
+        summaries.append({
+            "salla_branch_id": branch, "warehouse_id": selected[0]["warehouse_id"],
+            "sync_rows": len(selected), "changes": len(selected),
+        })
+    return {
+        "rows": rows, "issues": [], "skipped": [], "branch_summaries": summaries,
+        "plan_signature": plan_signature(rows),
+    }
+
+
 def executable_payload_row(
     row: dict[str, Any],
     *,
     reason_id: str,
 ) -> dict[str, Any] | None:
     operation = row.get("operation")
-    if operation == "noop" or row.get("remote_unlimited"):
+    if operation == "overwrite":
+        if (row.get("manual_policy") is not True
+                or row.get("remote_unlimited") == row.get("desired_unlimited")
+                or row.get("operation_quantity") != row.get("desired_quantity")):
+            return None
+    elif operation == "noop" or row.get("remote_unlimited") or row.get("desired_unlimited"):
         return None
     return {
         "identifer_type": row["identifier_type"],
@@ -447,6 +495,11 @@ def plan_signature(rows: list[dict[str, Any]]) -> str:
     material = [
         {
             "target_key": row.get("target_key"),
+            "manual_policy": bool(row.get("manual_policy")),
+            "salla_product_id": row.get("salla_product_id"),
+            "mezan_product_id": row.get("mezan_product_id"),
+            "identifier": row.get("identifier"),
+            "identifier_type": row.get("identifier_type"),
             "salla_branch_id": row.get("salla_branch_id"),
             "warehouse_id": row.get("warehouse_id"),
             "desired_quantity": int(row.get("desired_quantity") or 0),
@@ -477,6 +530,7 @@ __all__ = [
     "build_branch_sync_plan",
     "build_mezan_branch_targets",
     "executable_payload_row",
+    "manual_policy_plan",
     "plan_signature",
     "remote_quantity_key",
     "validate_branch_mappings",
