@@ -95,7 +95,10 @@ def statement_model(period, deliveries):
         row = grouped.get(key) if delivery else None
         if row is None:
             row = {'business_date': day, 'at': item.get('recorded_at') or '', 'order_number': number,
-                'label': 'توصيلة' if delivery else item.get('description') or item.get('label') or 'حركة مسجلة',
+                'label': 'توصيلة' if delivery else (
+                    {'payment': 'دفعة للموصل', 'collection': 'توريد من الموصل', 'correction': 'تصحيح موثّق'}.get(reason, 'حركة مسجلة')
+                    if (item.get('description') or item.get('label') or reason) == reason
+                    else item.get('description') or item.get('label') or 'حركة مسجلة'),
                 'credit': Decimal(0), 'debit': Decimal(0), 'notes': [], 'delivery': delivery,
                 'sequence': index, 'pending': False, 'unbooked': False}
             rows.append(row)

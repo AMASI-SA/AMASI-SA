@@ -8,7 +8,10 @@
   "native_base": "242b2a77a74468bd9e8b849c44a4be98b3dc5757",
   "native_integration_pr": "https://github.com/AMASI-SA/amasi-mobile/pull/409",
   "authorization": "User explicitly requested combining the courier fixes and features with PR409, testing them together, merging and publishing one unified APK above Android95 with an installation link.",
-  "status": "wip_pdf_and_native_verified_visual_and_release_integration_pending",
+  "status": "source_candidate_verified_local_hosted_CI_and_release_intent_pending",
+  "production_base_J": "49448dad91c97436bec1050f7b83fc27053f5d4b",
+  "native_candidate": "2c8a68fcc614694619777ae778a989b2af2e97c6",
+  "native_version_code": 96,
   "requirements": [
     "Print one courier statement for an inclusive selected date range in Riyadh time, with a summary and delivery/movement table showing credits, debits and running balances.",
     "Use canonical financial amounts, preserve pre-opening carry-forwards and distinguish native unbooked delivery fees from posted money.",
@@ -22,10 +25,12 @@
     "Four new counter tests passed, including1001 bank receipts, POS separation, unresolved cancellations, fresh HTTP list/detail counts after approval, manager denial, foreign tenant exclusion and read-only empty-directory behavior.",
     "Authorized read-only dated courier PDF route uses the canonical period statement, preserves money exactly, shows prior corrections explicitly and keeps native unbooked fee metadata nonmonetary.",
     "Final PDF and count source:22 cases passed with no skips; earlier combined PDF, statement and count run:59 passed. Includes real Mongo date boundaries, private HTTP response, full scope and print permissions, and revocation during rendering.",
-    "Native implementation is checkpointed on the task branch: Riyadh date range calendar, protected PDF print/share, complete card/tab badges and scoped lifecycle refresh. TypeScript and focused courier verifiers passed."
+    "Native implementation is checkpointed on the task branch and integrated into PR409: Riyadh date range calendar, protected PDF print/share, complete card/tab badges and scoped lifecycle refresh. TypeScript, zero-error lint and combined courier/supplier focused contracts passed.",
+    "Final merged-production-base source:158 pending-liability, real Mongo review, responsibility, canonical statement, PDF and count tests passed without skips in134.34seconds.",
+    "All20 synthetic PDF pages inspected across standard, empty, correction and a15-page long statement; no overlap or clipping."
   ],
   "incomplete": [
-    "PDF visual review and native device acceptance",
+    "Native device acceptance",
     "Combined supplier/courier runtime verification and hosted CI",
     "PR409 integration, release identity/build reservation, governed server release and signed APK publication"
   ],
@@ -33,5 +38,5 @@
   "production_financial_writes": false,
   "new_apk_published": false,
   "release_lease_or_publish": "none",
-  "next_safe_action": "Inspect synthetic PDF pages, run combined supplier/courier checks, checkpoint exact-source evidence, then integrate PR409 and perform the separately governed backend and signed APK release."
+  "next_safe_action": "Require exact-source Linux CI and candidate release intent for this source; create intent-only commit B without rewriting A. Before any /app rehearsal require a fresh inactive official guard. Complete native CI and signed96 verification before merge/publication."
 }
