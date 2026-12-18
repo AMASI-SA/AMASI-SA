@@ -194,6 +194,16 @@ def build_mezan_branch_targets(
             })
             continue
         base_rows = matches.get(salla_product_id, [])
+        # Old receipts may only prove a legacy, collapsed configuration key.
+        # A reconciliation hold is not evidence of zero sellable inventory.
+        if any(row.get("eligibility_reason") == "receipt_identity_or_configuration_reconciliation_required"
+               for row in base_rows):
+            issues.append({
+                "code": "stock_configuration_requires_reconciliation",
+                "salla_product_id": salla_product_id,
+                "blocking": True,
+            })
+            continue
         variants = [
             row
             for row in product.get("variants") or []
