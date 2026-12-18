@@ -196,6 +196,70 @@ async def approved(environment):
         publication.PublicationApproval(confirm_token=preview["confirm_token"], expected_revision=preview["revision"]))
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("currency,timezone_name", [("USD", "America/Los_Angeles"), ("SAR", "Asia/Riyadh")])
+async def test_mcp_gift_video_product_100_total_50_native_chain(publication_environment, monkeypatch, currency, timezone_name):
+    """Owner MCP -> real Mongo/native executor -> synthetic HTTP, never live ads."""
+    from mezan_mcp import snapchat
+    from mezan_mcp.google_ads import BINDINGS, binding_id
+    from mezan_mcp.security import Principal
+
+    e = publication_environment
+    issuer = "https://snapchat-mcp-test.example/"
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", issuer)
+    monkeypatch.setenv("MEZAN_MCP_SNAPCHAT_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_SNAPCHAT_WRITE_ENABLED", "true")
+    principal = Principal("test-owner-subject", OWNER,
+        frozenset({"mezan:read", snapchat.READ_SCOPE, snapchat.WRITE_SCOPE}))
+    await e.db.users.insert_one({"id": OWNER, "role": "owner"})
+    await e.db[BINDINGS].insert_one({"_id": binding_id(issuer, principal.subject, OWNER),
+        "issuer": issuer, "subject": principal.subject, "tenant_id": OWNER, "actor_id": OWNER,
+        "enabled": True, "snapchat_ads_read_enabled": True, "snapchat_ads_write_enabled": True})
+    await e.db["mezan_integration_accounts_v2"].update_one({"user_id": OWNER},
+        {"$set": {"currency": currency, "timezone": timezone_name}})
+    await e.db[PRODUCTS].update_one({"user_id": OWNER}, {"$set": {
+        "salla_product_id": "1632717766", "mezan_product_id": "mpv2_1632717766", "sku": "100",
+        "name": "سلسال وردة ولؤلؤة من أماسي", "product_type": "service",
+        "quantity": None, "unlimited_quantity": True, "variants": [],
+        "raw_salla": {"id": 1632717766, "url": "https://store.example/product100"}}})
+    original_response = e.provider.response
+    def response(plural, singular, entities):
+        if plural == "adaccounts":
+            entities = [{**row, "currency": currency, "timezone": timezone_name} for row in entities]
+        return original_response(plural, singular, entities)
+    monkeypatch.setattr(e.provider, "response", response)
+    products = await snapchat.invoke(e.db, "mezan_snapchat_search_products", principal, {"query": "100"})
+    assert products["items"][0]["salla_product_id"] == "1632717766"
+    assert products["items"][0]["unlimited_quantity"] is True
+    body = plan().model_dump(mode="json", exclude_none=True)
+    body.pop("daily_budget_micro")
+    body.pop("product_variant_id")
+    body.update(currency=currency, product_id="1632717766", lifetime_budget_micro=50_000_000,
+        end_time=(media._now() + timedelta(days=3)).isoformat(),
+        targeting={"geos": [{"country_code": "sa"}], "demographics": [{"gender": "MALE", "min_age": 18}]})
+    draft = await snapchat.invoke(e.db, "mezan_snapchat_save_draft", principal, body)
+    assert draft["status"] == "draft" and e.provider.creates == []
+    preview = await snapchat.invoke(e.db, "mezan_snapchat_preview", principal, body)
+    assert preview["publication_id"] == draft["publication_id"] and e.provider.creates == []
+    args = {"publication_id": preview["publication_id"], "confirm_token": preview["confirm_token"],
+            "expected_revision": preview["revision"]}
+    await snapchat.invoke(e.db, "mezan_snapchat_execute", principal, args)
+    worker = publication._WORKERS[(id(e.db), OWNER, preview["publication_id"])]
+    await asyncio.wait_for(asyncio.shield(worker), timeout=20)
+    result = await snapchat.invoke(e.db, "mezan_snapchat_publication", principal,
+        {"publication_id": preview["publication_id"]})
+    assert result["status"] == "completed", result
+    await assert_completed_chain(e, preview["publication_id"])
+    campaign = next(iter(e.provider.entities["campaigns"].values()))
+    group = next(iter(e.provider.entities["adsquads"].values()))
+    assert campaign["lifetime_spend_cap_micro"] == group["lifetime_budget_micro"] == 50_000_000
+    assert group["delivery_constraint"] == "LIFETIME_BUDGET" and group["optimization_goal"] == "PIXEL_PURCHASE"
+    assert group["targeting"]["demographics"][0]["gender"] == "MALE"
+    assert result["review"]["creative_review_status"] == "PENDING_REVIEW"
+    await snapchat.invoke(e.db, "mezan_snapchat_execute", principal, args)
+    assert e.provider.creates == ACTIONS
+
+
 class ReadBarrierCollection:
     """Both callers receive actual Mongo rows at the same immutable revision."""
     def __init__(self, collection, publication_id, status):

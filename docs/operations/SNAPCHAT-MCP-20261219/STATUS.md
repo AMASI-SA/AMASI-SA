@@ -37,3 +37,31 @@ Next safe action: finish focused regressions, run combined suites and PR CI,
 then follow the current repository v5 protocol and the user's mandatory
 prepare/prepublish/verify gates. Never clear another owner's lease, reuse the
 old intent, reset the shared workspace or run a paid acceptance ad.
+
+## Integrated checkpoint
+
+Draft PR: https://github.com/AMASI-SA/AMASI-SA/pull/2521.
+First remote checkpoint: `87383ccbcba1ef3004c72731d35b1ac5c8cb8bc9`.
+
+Fresh combined Snapchat backend: **406 passed**, exit0, 40.06s. A separate
+existing MCP/Google/product boundary run: **148 passed,29 skipped**, exit0,
+15.65s; skipped cases require their optional external-test setup. Fresh affected
+frontend: **137 passed in7 suites**, exit0,15.287s. Custom placement uses explicit
+CHAT_FEED+USER/CONTENT bundles for Saudi purchase optimization; no silent
+placement changes. Current unlimited parent inventory no longer depends on stale
+variant-details freshness when no variant is selected; tracked/variant guards
+remain strict. Numeric Salla IDs remain owner-scoped.
+
+The exact SKU100, service/unlimited, maleSaudi, total50-native-currency MCP
+scenario passes through the real native draft/preview/approval/executor/readback
+with a synthetic Snapchat HTTP transport for USD and SAR. Dedicated real-Mongo
+variants are added to publication CI; they are not live ad acceptance.
+
+Initial PR release readiness failed because production advanced to `a1946d3ae`
+after the starting point; integrate the current production head before freezing
+any intent. Initial settings-scope guard rejected the new MCP/search files;
+the exact task paths are added to its allowlist, retaining its rejection logic.
+
+Emergent project UI opened and exposes the existing Code view. Its VSCode
+browser endpoint currently remains blank/unreachable. No remote guard command,
+lease, workspace update, publish, permission change or paid ad was performed.
