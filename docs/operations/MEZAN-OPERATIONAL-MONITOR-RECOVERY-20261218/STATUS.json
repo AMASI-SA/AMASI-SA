@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_intent2505_frozen_exactB_CI_pending",
-  "updated_at": "2026-12-18T12:34:19.149138+00:00",
+  "state": "diagnostic_intent2505_merged_cloud_release_next",
+  "updated_at": "2026-12-18T12:38:23.714645+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -126,13 +126,18 @@
       "owner_and_merchant_binding_verified": true,
       "store_info_http": 200,
       "transactions_first_attempt": "ReadTimeout at10s; not a permission result",
-      "transaction_permission_verified": false,
+      "transaction_permission_verified": true,
       "token_refresh": false,
       "provider_writes": false,
       "first_receipt_sha256": "1fbedf38ea700198b48907308008b8a385864feb6070315efe4852a4baa0b967",
       "standard30s_attempt": "ReadTimeout after store_info200 and same-merchant verification; no transactions HTTP result",
       "standard_receipt_sha256": "e75f5e5bb33b71cdefc45ce584c28c8f05c99e37cb13ce7c495fb19391622d45",
-      "specific_order_query": "in progress with native owner UI source identity; actual writer uses order_id rather than general list; no posting"
+      "specific_order_query": "SUCCESS: same owner native UI order/reference, store_info200 + order_details200 + order_id-filtered transactions200",
+      "specific_order_rows": 2,
+      "all_returned_rows_bound_to_order": true,
+      "specific_receipt_sha256": "edbb6e6666a683668f16feb266c251a641c4822b93aee97adc7b2c5ed4299c6e",
+      "financial_eligibility_verified": false,
+      "global_pause_still_closed": true
     }
   },
   "preserved": [
@@ -143,10 +148,10 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Verify exact82dc CI and real-Mongo persistence; this is diagnosis, not a financial repair claim",
-    "Preserve frozen prior A/B/D and later courier release; no app mutation without fresh guardinactive",
-    "After diagnosis release official verify3, read actual next coordinator diagnostic and repair demonstrated advertising cause",
-    "Continue separately verified Salla read acquisition and existing writer eligibility; commission cannot hold proven principal"
+    "Fresh actual cloud guardinactive; preserve current unrelated untracked/env bytes and FF exactD; official adapter/identity/prepare/prepublish/newgreen/verify3",
+    "Read new actual worker diagnostic after verified diagnostic publication; then fix demonstrated advertising failure",
+    "In a separate new source branch from reviewed diagnostic D, repair current owner per-order transactions gate using proven200; leave shipments and unverified/all-transaction reads paused; inspect two transaction states before selecting a capture",
+    "Do not change governed source during release or merge next source until current lease closes; no financial writes before full official release proof"
   ],
   "production_branch_changed": true,
   "production_branch_change_evidence": "normal source-only merge2500 76facb5f959bb333c7a9c662ce5a50a8d56cd4ee",
@@ -207,7 +212,7 @@
     "four_required_checks": "SUCCESS exact82dc",
     "isolated_real_mongo": "SUCCESS 28+48+211 job155129658175",
     "writer_boundary": "SUCCESS unchanged",
-    "full_backend": "running",
+    "full_backend": "SUCCESS source run50293606144 all4jobs",
     "candidate": "SUCCESS exactA/J",
     "official_A_candidate_run": 50294958553,
     "candidate_artifact_id": 17226212428,
@@ -219,9 +224,16 @@
     "intent_only_after_A": true,
     "intent_sha256": "e78bdf2f95ee25f36d6b7777b64bd83a63e48238c306be842d76cce854be169c",
     "runtime_identity": "rg5-658729db2967196aeb4c5d010e69682a6262b4ba6fe7b428ad0c9e84f1bd6048",
-    "exact_B_required_checks": "pending",
-    "exact_B_both_clean_clone_rehearsals": "pending",
+    "exact_B_required_checks": "SUCCESS",
+    "exact_B_both_clean_clone_rehearsals": "SUCCESS run50295555319 Host20 job155137026550/Host24 job155137026639",
     "app_changed_by_this_increment": false,
-    "published_by_this_increment": false
+    "published_by_this_increment": false,
+    "deployment_D": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
+    "intent_PR_merged": true,
+    "deployment_tree": "cdad98eab1fd3ecf41aa0e0e43c54fae12ac43ce",
+    "deployment_tree_equals_B": true,
+    "A_to_D_intent_only": true,
+    "source_Stock": "SUCCESS",
+    "source_CodeQL": "SUCCESS"
   }
 }
