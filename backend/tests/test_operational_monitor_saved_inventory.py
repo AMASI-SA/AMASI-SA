@@ -94,8 +94,13 @@ def test_collector_runs_two_read_only_sources_in_sequence(monkeypatch):
     assert out["financial_posting_performed"] is False
 
 
-def test_combined_source_over_publisher_limit_rejected():
+def test_combined_source_spans_more_than_one_old_page_without_losing_cases():
     first = partial([f"internal:{i}" for i in range(1000)])
     second = partial([f"customer:{i}" for i in range(501)])
+    assert combo.combine_saved_inventory_receiving(first, second)["observed_count"] == 1501
+
+
+def test_combined_source_over_segmented_inventory_bound_rejected(monkeypatch):
+    monkeypatch.setattr(combo, "MAX_FINDINGS", 3)
     with pytest.raises(ValueError, match="over limit"):
-        combo.combine_saved_inventory_receiving(first, second)
+        combo.combine_saved_inventory_receiving(partial(["a","b"]), partial(["c","d"]))

@@ -128,4 +128,14 @@ async def collect_saved_commission_review(db, owner_id):
         {"_id": 1, "owner_id": 1, "status": 1,
          "started_at": 1, SOURCE_PATH: 1},
     )
-    return prepared_saved_commission_review(snapshot, owner_id=owner_id)
+    state = snapshot.get("provider_statement_reconciliation") if isinstance(snapshot, dict) else None
+    events = state.get("events") if isinstance(state, dict) else None
+    if not isinstance(events, dict):
+        raise ValueError("commission source missing")
+    from operational_monitor_source_batches import combine_candidates
+    keys, pages = sorted(events), []
+    for offset in range(0, max(1, len(keys)), MAX_EVENTS):
+        view = {**snapshot, "provider_statement_reconciliation": {
+            **state, "events": {key: events[key] for key in keys[offset:offset + MAX_EVENTS]}}}
+        pages.append(prepared_saved_commission_review(view, owner_id=owner_id))
+    return combine_candidates(CATEGORY, pages, "paged_saved_approved_fee_consistency_not_ledger_effect_inventory")

@@ -11,7 +11,7 @@ from starlette.requests import Request
 
 from operational_balance_store import fail
 from operational_visible_report_read import run_visible_report_read
-from operational_monitor_read_model import CATEGORIES, overview, section
+from operational_monitor_read_model import CATEGORIES, MAX_OFFSET, overview, section
 
 
 def attach_monitoring_routes(router, db, current_user, scope):
@@ -36,7 +36,7 @@ def attach_monitoring_routes(router, db, current_user, scope):
 
     @router.get("/workspace/monitoring/{category}")
     async def monitoring_category(request: Request, response: Response, category: str,
-                                  offset: int = Query(0, ge=0, le=10000),
+                                  offset: int = Query(0, ge=0, le=MAX_OFFSET),
                                   limit: int = Query(25, ge=1, le=25),
                                   generation: str | None = Query(None, pattern=r"^[0-9a-f]{64}$"),
                                   user=Depends(current_user)):

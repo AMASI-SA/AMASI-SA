@@ -18,7 +18,8 @@ from operational_monitor_saved_customer_supplier_receipts import (
 )
 
 CATEGORY = "inventory"
-MAX_FINDINGS = 1500
+from operational_monitor_projection_integrity import MAX_PROJECTION_ROWS
+MAX_FINDINGS = MAX_PROJECTION_ROWS
 
 
 def combine_saved_inventory_receiving(internal, customer):

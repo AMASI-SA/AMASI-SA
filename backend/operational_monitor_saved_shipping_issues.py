@@ -63,13 +63,14 @@ def prepared_saved_shipping_issues(snapshot, *, owner_id):
         reference = reference if isinstance(reference, str) and reference.strip() else source
         if len(reference) > 180:
             raise ValueError("shipping order reference overlong")
+        from operational_monitor_saved_source_issues import issue_label
         results.append({
             "source_id": identity,
             "source_type": "saved_shipping_source_exception",
             "reference": reference,
             "status": "needs_review",
             "reason_code": code,
-            "reason_label": "حركة شحن أو رسوم توصيل تحتاج مطابقة دليل المصدر والقيد المحاسبي",
+            "reason_label": issue_label(code),
             "currency": "SAR",
         })
     if len(results) > MAX_FINDINGS:
@@ -92,4 +93,18 @@ async def collect_saved_shipping_issue_candidates(db, owner_id):
         {"_id": 1, "owner_id": 1, "status": 1,
          "started_at": 1, "engine.as_of": 1, "engine.issues": 1},
     )
-    return prepared_saved_shipping_issues(snapshot, owner_id=owner_id)
+    issues = (snapshot.get("engine") or {}).get("issues") if isinstance(snapshot, dict) else None
+    if not isinstance(issues, list):
+        raise ValueError("saved shipping issues unavailable")
+    from operational_monitor_source_batches import combine_candidates
+    # Filter by the same source classifier before each bounded transform;
+    # unrelated saved issues must not consume the shipping page allowance.
+    relevant = [issue for issue in issues if shipping_issue(issue)]
+    pages = []
+    for offset in range(0, max(1, len(relevant)), MAX_FINDINGS):
+        view = {**snapshot, "engine": {**snapshot["engine"], "issues": relevant[offset:offset + MAX_FINDINGS]}}
+        pages.append(prepared_saved_shipping_issues(view, owner_id=owner_id))
+    result = combine_candidates("shipping", pages, "paged_saved_shipping_issues_not_complete_source_inventory",
+                                deduplicate=True)
+    result["saved_balance_as_of"] = snapshot["engine"]["as_of"]
+    return result

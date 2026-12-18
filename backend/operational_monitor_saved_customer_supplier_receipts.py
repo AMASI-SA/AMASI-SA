@@ -171,45 +171,38 @@ def prepared_customer_supplier_receipt_reviews(
 
 
 async def collect_customer_supplier_receipt_reviews(db, owner_id):
-    """Bounded sequential owner-scoped source checks; no writes or live calls."""
+    """Advancing bounded source pages; no prefix truncation, writes or live calls."""
     if not _id(owner_id, 256):
         raise ValueError("customer supplier monitor owner invalid")
-    cursor = db[WORKFLOWS].find(
-        {"user_id": owner_id, "stage": {"$in": sorted(FINISHED)},
-         "claimed_by": {"$nin": ["", None]}},
-        WORKFLOW_FIELDS, max_time_ms=1500,
-    ).sort([("order_number", 1)]).limit(MAX_WORKFLOWS + 1)
-    workflows = await cursor.to_list(MAX_WORKFLOWS + 1)
-    if len(workflows) > MAX_WORKFLOWS:
-        raise ValueError("customer workflow scan truncated")
-    if not workflows:
-        return prepared_customer_supplier_receipt_reviews(
-            [], [], [], owner_id=owner_id)
-    numbers = [row.get("order_number") for row in workflows]
-    if any(not _id(x) for x in numbers) or len(numbers) != len(set(numbers)):
-        raise ValueError("customer workflow source order duplicate")
-    cursor = db[PIECES].find(
-        {"user_id": owner_id, "order_number": {"$in": sorted(numbers)},
-         REFERENCE_FIELD + ".version": 1,
-         "bundle_supplier_retired": {"$ne": True}},
-        PIECE_FIELDS, max_time_ms=1500,
-    ).sort([("order_number", 1), ("piece_id", 1)]).limit(MAX_PIECES + 1)
-    pieces = await cursor.to_list(MAX_PIECES + 1)
-    if len(pieces) > MAX_PIECES:
-        raise ValueError("customer supplier piece scan truncated")
-    if not pieces:
-        return prepared_customer_supplier_receipt_reviews(
-            workflows, [], [], owner_id=owner_id)
-    ids = [piece.get("piece_id") for piece in pieces]
-    if any(not _id(pid) for pid in ids) or len(ids) != len(set(ids)):
-        raise ValueError("customer supplier piece IDs invalid")
-    cursor = db[EVENTS].find(
-        {"user_id": owner_id, "piece_id": {"$in": sorted(ids)},
-         "event_type": EVENT_TYPE},
-        EVENT_FIELDS, max_time_ms=1500,
-    ).sort([("piece_id", 1)]).limit(MAX_EVENTS + 1)
-    events = await cursor.to_list(MAX_EVENTS + 1)
-    if len(events) > MAX_EVENTS:
-        raise ValueError("customer supplier receipt events truncated")
-    return prepared_customer_supplier_receipt_reviews(
-        workflows, pieces, events, owner_id=owner_id)
+    from operational_monitor_source_batches import source_batches, combine_candidates
+    pages, orders_seen, pieces_seen = [], set(), set()
+    workflow_query = {"user_id": owner_id, "stage": {"$in": sorted(FINISHED)},
+                      "claimed_by": {"$nin": ["", None]}}
+    async for workflows in source_batches(db, WORKFLOWS, workflow_query, WORKFLOW_FIELDS,
+                                          owner_id=owner_id, size=MAX_WORKFLOWS, max_time_ms=1500):
+        # Validate every workflow even when it has no materialized pieces.
+        pages.append(prepared_customer_supplier_receipt_reviews(workflows, [], [], owner_id=owner_id))
+        numbers = [row["order_number"] for row in workflows]
+        if orders_seen.intersection(numbers):
+            raise ValueError("customer workflow source order duplicate")
+        orders_seen.update(numbers)
+        piece_query = {"user_id": owner_id, "order_number": {"$in": sorted(numbers)},
+                       REFERENCE_FIELD + ".version": 1, "bundle_supplier_retired": {"$ne": True}}
+        async for pieces in source_batches(db, PIECES, piece_query, PIECE_FIELDS,
+                                           owner_id=owner_id, size=MAX_PIECES, max_time_ms=1500):
+            ids = [row.get("piece_id") for row in pieces]
+            if (any(not _id(pid) for pid in ids) or len(ids) != len(set(ids))
+                    or pieces_seen.intersection(ids)):
+                raise ValueError("customer supplier piece IDs invalid")
+            pieces_seen.update(ids)
+            cursor = db[EVENTS].find(
+                {"user_id": owner_id, "piece_id": {"$in": sorted(ids)}, "event_type": EVENT_TYPE},
+                EVENT_FIELDS, max_time_ms=1500).sort([("piece_id", 1)]).limit(MAX_EVENTS + 1)
+            events = await cursor.to_list(MAX_EVENTS + 1)
+            # More events than pieces is an ambiguous receipt identity, not
+            # permission to drop a duplicate or accept its financial marker.
+            if len(events) > MAX_EVENTS:
+                raise ValueError("customer supplier receipt events truncated")
+            pages.append(prepared_customer_supplier_receipt_reviews(workflows, pieces, events, owner_id=owner_id))
+    return combine_candidates(CATEGORY, pages,
+        "paged_saved_materialized_customer_supplier_pieces_not_complete_order_inventory")

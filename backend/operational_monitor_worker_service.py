@@ -57,6 +57,20 @@ class _Cursor:
         self._cursor = self._cursor.limit(*args, **kwargs)
         return self
 
+    def __aiter__(self):
+        self._iterator = self._cursor.__aiter__()
+        return self
+
+    async def __anext__(self):
+        await self._authorize()
+        try:
+            row = await self._iterator.__anext__()
+        except StopAsyncIteration:
+            await self._authorize()
+            raise
+        await self._authorize()
+        return row
+
     async def to_list(self, length):
         await self._authorize()
         rows = await self._cursor.to_list(length)
@@ -152,9 +166,60 @@ class _Collection:
         self._read_kwargs(kwargs)
         return value
 
+    def aggregate(self, pipeline, **kwargs):
+        # Native saved BNPL/advertising readers use pure aggregation. Never
+        # forward writes, cross-collection joins, or executable expressions.
+        stages = {"$match", "$group", "$project", "$sort", "$limit", "$unwind", "$count", "$replaceRoot"}
+        forbidden = {"$out", "$merge", "$lookup", "$unionWith", "$function", "$accumulator", "$where"}
+        def safe(value):
+            if isinstance(value, dict):
+                return not forbidden.intersection(value) and all(safe(v) for v in value.values())
+            if isinstance(value, (list, tuple)):
+                return all(safe(v) for v in value)
+            return True
+        if (not isinstance(pipeline, list) or not pipeline or len(pipeline) > 20
+                or any(not isinstance(stage, dict) or len(stage) != 1
+                       or not set(stage).issubset(stages) for stage in pipeline)
+                or not safe(pipeline)
+                or set(kwargs) - {"session", "maxTimeMS", "allowDiskUse"}):
+            raise PermissionError("monitor aggregation must be a pure saved-source read")
+        cursor = self.raw.aggregate(pipeline, **self._read_kwargs(kwargs))
+        async def authorize():
+            await self.db.read_authorize()
+            self._read_kwargs(kwargs)
+        return _Cursor(cursor, authorize)
+
     def _owner_document(self, doc):
         return (isinstance(doc, dict) and doc.get("owner_id") == self.db.owner
                 and doc.get("schema") == SCHEMA)
+
+    async def stage_monitor_items(self, rows):
+        """One bounded immutable cache batch, with no generic bulk capability."""
+        from operational_monitor_projection_integrity import MAX_SNAPSHOT_ROWS
+        from operational_monitor_snapshot_publisher import VALID_CATEGORIES
+        if (self.name != ITEMS or not isinstance(rows, list) or not rows
+                or len(rows) > MAX_SNAPSHOT_ROWS):
+            raise PermissionError("monitor staging scope forbidden")
+        generation, category = rows[0].get("generation"), rows[0].get("category")
+        if not isinstance(generation, str) or category not in VALID_CATEGORIES:
+            raise PermissionError("monitor staging identity forbidden")
+        seen = set()
+        for row in rows:
+            if (not self._owner_document(row) or row.get("generation") != generation
+                    or row.get("category") != category or type(row.get("sort_key")) is not int
+                    or row["sort_key"] < 0
+                    or row.get("_id") != fingerprint(["monitor-row", generation, row["sort_key"]])
+                    or row["_id"] in seen):
+                raise PermissionError("monitor staging row scope forbidden")
+            seen.add(row["_id"])
+        from pymongo import UpdateOne
+        operations = [UpdateOne(
+            {k: row[k] for k in ("_id", "owner_id", "generation")},
+            {"$setOnInsert": row}, upsert=True) for row in rows]
+        await self.db.write_authorize()
+        result = await self.raw.bulk_write(operations, ordered=False)
+        await self.db.write_authorize()
+        return result
 
     async def insert_one(self, doc, **kwargs):
         if (self.name != HEADERS or not self._owner_document(doc)
@@ -200,6 +265,18 @@ class ScopedDatabase:
 
     def __getitem__(self, name):
         return _Collection(self, name)
+
+    def __getattr__(self, name):
+        # Attribute-style access in the existing read services must still
+        # return this restricted collection, never a raw Motor capability.
+        if name in {
+            "ads_currency_settings", "bnpl_settings", "settings", "users",
+            "payment_transactions", "payment_refunds", "accounts",
+            "account_transactions", "settlement_entries", "settlement_files",
+            "counterparties", "general_ledger", "accounting_cutoffs",
+        }:
+            return self[name]
+        raise AttributeError(name)
 
 
 def _identity(owner):

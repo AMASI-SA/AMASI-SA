@@ -107,7 +107,8 @@ class Cursor:
         self.rows=self.rows[:n]
         return self
     async def to_list(self,n):
-        return self.rows[:n]
+        rows,self.rows=self.rows[:n],self.rows[n:]
+        return rows
 
 class Collection:
     def __init__(self,rows):

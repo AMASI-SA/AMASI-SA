@@ -13,7 +13,8 @@ from operational_monitor_snapshot_publisher import (
 )
 
 ALLOWED_CANDIDATES = frozenset({"refund_sources", "driver_receipts", "pos_receipts", "inventory", "suppliers", "supplier_payments", "advertising", "gateway_fees", "expenses", "payroll", "commissions", "custody", "taxes", "fx", "providers", "other", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping", "bank_transfers"})
-MAX_FINDINGS = 1500
+from operational_monitor_projection_integrity import MAX_PROJECTION_ROWS, MAX_SNAPSHOT_ROWS
+MAX_FINDINGS = MAX_PROJECTION_ROWS
 
 
 def candidate_proof(owner_id, result, *, observed_at):
@@ -70,7 +71,11 @@ async def publish_partial_candidates(db, owner_id, result, *,
                                      observed_at, expected_generation=None):
     """Optional explicit worker action; never invoked by report or posting API."""
     proof, rows = candidate_proof(owner_id, result, observed_at=observed_at)
-    value = await publish_verified_projection(
+    publisher = publish_verified_projection
+    if len(rows) > MAX_SNAPSHOT_ROWS:
+        from operational_monitor_segmented_projection import publish_segmented_projection
+        publisher = publish_segmented_projection
+    value = await publisher(
         db, proof, rows, expected_generation=expected_generation,
     )
     return {**value, "source_coverage_certified": False,

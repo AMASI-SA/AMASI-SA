@@ -87,8 +87,12 @@ async def test_actual_saved_cycle_only_changes_monitor_collections(db):
     await db.financial_movements.insert_many([
         expense, {**expense, "_id": "foreign", "id": "foreign", "user_id": "other-owner"}])
     await db.general_ledger.insert_one({"_id": "saved-journal", "amount": "7.00"})
+    await db.operational_balance_states_v1.insert_one({
+        "_id":"owner-one","owner_id":"owner-one","status":"active","revision":1,
+        "started_at":"2026-12-01T00:00:00+00:00",
+        "engine":{"as_of":"2026-12-18T00:00:00+00:00","issues":[]}})
     before = {name: await db[name].find({}).sort("_id", 1).to_list(None)
-              for name in ("financial_movements", "general_ledger", "users")}
+              for name in ("financial_movements", "general_ledger", "users", "operational_balance_states_v1")}
     await service.ensure_monitor_index(db)
     first = await service.run_cycle(db)
     assert first["status"] == "cycle_completed"
