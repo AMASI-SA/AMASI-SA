@@ -11,6 +11,7 @@ from salla_inventory_sync_rules import (
     build_mezan_branch_targets,
     executable_payload_row,
     manual_policy_plan,
+    product_scope_plan,
     plan_signature,
     validate_branch_mappings,
 )
@@ -394,3 +395,83 @@ def test_manual_variant_policy_uses_variant_id_and_rejects_duplicate_provider_ro
     assert row["identifier"] == "v1" and row["operation_quantity"] == 2
     blocked = build_branch_sync_plan(**args, remote_quantities=remote + remote)
     assert not blocked["rows"] and len(blocked["issues"]) == 2
+
+
+def _direct_detail(split=False):
+    return {
+        "id": 123, "managed_by_branches": False, "customized_sku_quantity": split,
+        "quantity": 3, "unlimited_quantity": False,
+        "skus": [
+            {"id": 91, "product_id": 123, "stock_quantity": 2,
+             "unlimited_quantity": False, "related_option_values": [71]},
+            {"id": 92, "product_id": 123, "stock_quantity": 1,
+             "unlimited_quantity": False, "related_option_values": [72]},
+        ] if split else [],
+        "options": [{"values": [{"id": 71, "name": "وردي"}, {"id": 72, "name": "أبيض"}]}],
+    }
+
+
+def _direct_plan_test(detail, stock, tracked=True):
+    return product_scope_plan(
+        [_product(salla_product_id="123")], [_profile("123")] if tracked else [],
+        stock, [detail],
+    )
+
+
+def test_direct_product_sums_remaining_across_warehouses_without_branch():
+    plan = _direct_plan_test(_direct_detail(), [_stock(remaining=2), _stock(warehouse="w2", remaining=4)])
+    row, = plan["rows"]
+    assert row["desired_quantity"] == 6
+    payload = executable_payload_row(row, reason_id="9")
+    assert payload == {"identifer_type": "id", "identifer": "123", "quantity": 3,
+                       "mode": "increment", "unlimited_quantity": False, "reason_id": 9}
+
+
+def test_direct_split_only_exact_ids_no_parent_or_invented_zero():
+    plan = _direct_plan_test(_direct_detail(True), [_stock(salla_variant_id="91", remaining=4)])
+    rows = {r["target_key"]: r for r in plan["rows"]}
+    assert set(rows) == {"variant:91", "variant:92"}
+    assert rows["variant:91"]["variant_name"] == "وردي"
+    payload = executable_payload_row(rows["variant:91"], reason_id="9")
+    assert payload["identifer_type"] == "variant_id" and payload["identifer"] == "91"
+    assert "branch" not in payload and payload["quantity"] == 2
+    assert rows["variant:92"]["comparison_only"]
+    assert executable_payload_row(rows["variant:92"], reason_id="9") is None
+
+
+def test_direct_untracked_or_missing_stock_is_comparison_only():
+    for stock, tracked in [([], True), ([_stock()], False)]:
+        plan = _direct_plan_test(_direct_detail(), stock, tracked)
+        row, = plan["rows"]
+        assert row["comparison_only"] and row["operation"] == "noop"
+
+
+def test_direct_policy_changes_only_selected_option_with_live_available():
+    detail = _direct_detail(True)
+    detail["skus"][0].update(unlimited_quantity=True, stock_quantity=None)
+    plan = _direct_plan_test(detail, [_stock(salla_variant_id="91", remaining=7)])
+    first = next(r for r in plan["rows"] if r["identifier"] == "91")
+    assert executable_payload_row(first, reason_id="2") is None
+    pick = {k: first[k] for k in ("salla_branch_id", "warehouse_id", "target_key")}
+    scoped = manual_policy_plan(plan, [{**pick, "unlimited": False}])
+    selected, = scoped["rows"]
+    payload = executable_payload_row(selected, reason_id="2")
+    assert payload["mode"] == "overwrite" and payload["quantity"] == 7
+    assert "branch" not in payload and not payload["unlimited_quantity"]
+
+
+def test_direct_rejects_ambiguous_quantities_branch_management_and_unknown_options():
+    for detail in [
+        {**_direct_detail(), "managed_by_branches": True},
+        {**_direct_detail(), "managed_by_branches": None},
+        {**_direct_detail(), "quantity": None},
+        {**_direct_detail(True), "skus": []},
+        {**_direct_detail(True), "skus": _direct_detail(True)["skus"] * 2},
+        _direct_detail(True),
+    ]:
+        try:
+            _direct_plan_test(detail, [_stock(remaining=1)])
+        except ValueError as exc:
+            assert str(exc).startswith("inventory_direct_")
+        else:
+            raise AssertionError("Expected a blocked direct plan")
