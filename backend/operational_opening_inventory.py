@@ -315,7 +315,10 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
                     fail('opening_inventory_variant_required', 'اختر تركيبة منتج واحدة مثبتة في ميزان 2', 422)
                 variant = matches[0]['id']
             if standalone and str(request.get('request_id', '')).startswith('salla-opening-'):
-                if not valid_opening(raw, variant, line, request['request_id'], locs):
+                # A descriptive SKU can identify the physical configuration
+                # while Salla owns a single quantity for the whole product.
+                source_variant = None if (raw.get('raw_salla') or {}).get('customized_sku_quantity') is False else variant
+                if not valid_opening(raw, source_variant, line, request['request_id'], locs):
                     fail('salla_opening_changed', 'يوجد مخزون سابق أو تغيرت كمية سلة أو الخيار. راجع الرصيد قبل الإضافة.', 409)
             state = 'ready_complete' if config['state'] == 'ready' else 'requires_preparation'
             sku = str((matches[0].get('sku') if variants else None) or raw.get('sku') or product['id'])

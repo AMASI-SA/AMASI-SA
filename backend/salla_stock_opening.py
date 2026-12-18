@@ -38,7 +38,10 @@ def cached_counts(product):
     labels = {(str(o.get('id')), str(v.get('id'))): str(v.get('name') or '')
               for o in options if isinstance(o, dict) and isinstance(o.get('values'), list)
               for v in o['values'] if isinstance(v, dict)}
-    if not variants and (raw.get('skus') or raw.get('customized_sku_quantity') or raw.get('variants_count') or raw.get('has_variants')):
+    shared = raw.get('customized_sku_quantity') is False
+    if shared:
+        variants = []
+    if not shared and not variants and (raw.get('skus') or raw.get('customized_sku_quantity') or raw.get('variants_count') or raw.get('has_variants')):
         return []
     result, seen = [], set()
     for row in variants or [product]:
@@ -67,7 +70,12 @@ def cached_counts(product):
         key = json.dumps([str(pid), vid], separators=(',', ':')).encode()
         token = 'salla-opening-' + sha256(key).hexdigest()
         saved = (product.get('salla_openings_v1') or {}).get(token) or {}
-        result.append({'initial': saved.get('quantity'), 'captured': saved.get('captured'),
+        cost = row.get('cost_price', row.get('cost')) if vid else product.get('cost_price_from_salla')
+        if isinstance(cost, dict):
+            cost = cost.get('amount') if cost.get('currency', 'SAR') == 'SAR' else None
+        if type(cost) not in (int, float, str):
+            cost = None
+        result.append({'cost': cost, 'initial': saved.get('quantity'), 'captured': saved.get('captured'),
                        'variant': vid, 'label': label, 'quantity': quantity,
                        'unlimited': unlimited, 'synced': str(product.get('last_synced_at') or ''),
                        'choices': dict(pairs), 'opening': token})
