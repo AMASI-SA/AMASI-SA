@@ -24,7 +24,7 @@ from operational_balance_service import (entity, save_opening, create_movement, 
 
 
 from operational_opening_inventory import OpeningRequest as StockOpeningRequest, OpeningApproval as StockOpeningApproval
-from standalone_inventory_entry import EntryControl
+from standalone_inventory_entry import EntryControl, OpeningDecision
 
 
 class Input(BaseModel):
@@ -673,6 +673,21 @@ def make_operational_balance_router(db, current_user):
     async def update_inventory_option_roles(product_id: str, payload: InventoryOptionRoles, user=Depends(current_user)):
         from inventory_option_policy import save_policy
         return await save_policy(db, user, product_id, payload.model_dump())
+
+    @router.get('/standalone-inventory/salla')
+    async def salla_review(user=Depends(current_user)):
+        from standalone_inventory_entry import opening_review
+        return await opening_review(db, user)
+
+    @router.post('/standalone-inventory/salla/check')
+    async def check_opening_source(product: str, opening: str, user=Depends(current_user)):
+        from standalone_inventory_entry import check_source
+        return await check_source(db, user, product, opening)
+
+    @router.post('/standalone-inventory/salla/decision')
+    async def salla_decision(payload: OpeningDecision, user=Depends(current_user)):
+        from standalone_inventory_entry import decide
+        return await decide(db, user, payload)
 
     @router.get('/standalone-inventory/context')
     async def standalone_inventory_context(user=Depends(current_user)):
@@ -1516,4 +1531,3 @@ def make_operational_balance_router(db, current_user):
     from operational_payment_native_capture_routes import attach_native_capture_preview
     attach_native_capture_preview(router, db, current_user, scope)
     return router
-
