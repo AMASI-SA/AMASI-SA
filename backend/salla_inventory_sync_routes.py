@@ -6,7 +6,7 @@ import os
 import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Any, Callable
+from typing import Annotated, Any, Callable
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -28,6 +28,8 @@ from salla_inventory_sync_rules import (
     build_branch_sync_plan,
     build_mezan_branch_targets,
     executable_payload_row,
+    manual_policy_plan,
+    product_scope_plan, PRODUCT_SCOPE, ALL_LOCATIONS,
     plan_signature,
     validate_branch_mappings,
 )
@@ -142,8 +144,7 @@ async def _require_provider_scopes(
                 "code": "salla_inventory_scopes_required",
                 "missing_scopes": missing,
                 "message": (
-                    "فعّل صلاحيات الفروع والمنتجات في تطبيق سلة "
-                    "ثم أعد ربط المتجر."
+                    "تحقق من صلاحيات الاتصال المطلوبة في تطبيق سلة."
                 ),
             },
         )
@@ -265,9 +266,11 @@ async def _fetch_salla_quantities(
             },
         )
         rows = response.get("data") if isinstance(response, dict) else None
-        if not isinstance(rows, list) or not rows:
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise HTTPException(409, detail={"code": "inventory_sync_scope_incomplete"})
+        if not rows:
             break
-        result.extend(row for row in rows if isinstance(row, dict))
+        result.extend(rows)
         total_pages = _pagination_total_pages(response)
         if total_pages > MAX_PROVIDER_PAGES:
             raise HTTPException(
@@ -279,6 +282,8 @@ async def _fetch_salla_quantities(
             )
         if total_pages and page >= total_pages:
             break
+    else:
+        raise HTTPException(409, detail={"code": "inventory_sync_scope_incomplete"})
     return result
 
 
@@ -318,10 +323,30 @@ class SaveBranchMappingsRequest(BaseModel):
     )
 
 
+class PolicySelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    salla_branch_id: str = Field(default=PRODUCT_SCOPE, min_length=1, max_length=120)
+    warehouse_id: str = Field(default=ALL_LOCATIONS, min_length=1, max_length=120)
+    target_key: str = Field(min_length=1, max_length=240)
+    unlimited: bool
+
+
+def _policy_preview(plan, selections):
+    try:
+        return manual_policy_plan(plan, selections)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail={"code": str(exc)}) from exc
+
+
 class InventorySyncPreviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     reason_id: str = Field(min_length=1, max_length=120)
+    product_codes: list[Annotated[str, Field(min_length=1, max_length=120)]] = Field(
+        default_factory=list, max_length=20,
+    )
+    policy_targets: list[PolicySelection] = Field(default_factory=list, max_length=100)
 
 
 class InventorySyncPublishRequest(BaseModel):
@@ -331,6 +356,7 @@ class InventorySyncPublishRequest(BaseModel):
     confirm_token: str = Field(min_length=16, max_length=240)
     idempotency_key: str = Field(min_length=8, max_length=160)
     acknowledge_issues: bool = False
+    confirm_policy_change: bool = Field(default=False, strict=True)
 
 
 async def ensure_salla_inventory_sync_indexes(db: Any) -> None:
@@ -393,7 +419,7 @@ async def _inventory_facts(
             "raw_salla.options.display_type": 1,
             "raw_salla.options.type": 1,
         },
-    ).to_list(length=30000)
+    ).to_list(length=30001)
     profiles = await db[PRODUCT_OPERATION_PROFILES].find(
         {"user_id": merchant_id},
         {
@@ -403,7 +429,7 @@ async def _inventory_facts(
             "stockout_policy": 1,
             "low_stock_threshold": 1,
         },
-    ).to_list(length=30000)
+    ).to_list(length=30001)
     locations = await db[LOCATIONS].find(
         {
             "user_id": merchant_id,
@@ -419,7 +445,9 @@ async def _inventory_facts(
             "occupancy": 1,
                 **INVENTORY_LOCATION_ELIGIBILITY_FIELDS,
         },
-    ).to_list(length=50000)
+    ).to_list(length=50001)
+    if len(products) > 30000 or len(profiles) > 30000 or len(locations) > 50000:
+        raise HTTPException(409, detail={"code": "inventory_sync_scope_incomplete"})
     from fulfillment_v2_routes import _load_inventory_evidence
     stock_rows = _inventory_rows(locations, await _load_inventory_evidence(db, merchant_id, locations))
     reservations = await db[INVENTORY_RESERVATIONS].find(
@@ -428,7 +456,9 @@ async def _inventory_facts(
             "status": "active",
         },
         {"_id": 0},
-    ).to_list(length=100000)
+    ).to_list(length=100001)
+    if len(reservations) > 100000:
+        raise HTTPException(409, detail={"code": "inventory_sync_scope_incomplete"})
     _apply_inventory_reservations(
         stock_rows,
         reservations,
@@ -542,17 +572,61 @@ async def _build_live_plan(
     }
 
 
+def _direct_write_enabled():
+    return _text(os.getenv("MEZAN_SALLA_PRODUCT_SYNC_WRITE_ENABLED")).lower() == "true"
+
+
+async def _direct_plan(db, merchant_id, codes):
+    warehouses = await db[WAREHOUSES].find(
+        {"user_id": merchant_id, "status": {"$ne": "disabled"}},
+        {"_id": 0, "id": 1},
+    ).to_list(501)
+    if len(warehouses) > 500 or any(not _text(w.get("id")) for w in warehouses):
+        raise HTTPException(409, detail={"code": "inventory_sync_scope_incomplete"})
+    products, profiles, stock = await _inventory_facts(
+        db, merchant_id=merchant_id, warehouse_ids=sorted({_text(w["id"]) for w in warehouses}),
+    )
+    ids = set()
+    for code in codes:
+        candidates = [p for p in products if code.strip().casefold() in {
+            _text(p.get("salla_product_id")), _text(p.get("sku")).casefold(),
+        }]
+        if not code.strip() or len(candidates) != 1:
+            raise HTTPException(409, detail={"code": "inventory_direct_lookup"})
+        pid = _text(candidates[0].get("salla_product_id"))
+        if not pid.isascii() or not pid.isdigit() or pid in ids:
+            raise HTTPException(409, detail={"code": "inventory_direct_lookup"})
+        ids.add(pid)
+    details = []
+    for pid in sorted(ids):
+        response = await call_salla(db, merchant_id, "GET", f"/products/{pid}")
+        detail = response.get("data") if isinstance(response, dict) else None
+        if not isinstance(detail, dict) or _text(detail.get("id")) != pid:
+            raise HTTPException(409, detail={"code": "inventory_direct_lookup"})
+        details.append(detail)
+    try:
+        plan = product_scope_plan(products, profiles, stock, details)
+    except ValueError as exc:
+        raise HTTPException(409, detail={"code": str(exc)}) from exc
+    if len(plan["rows"]) > MAX_SYNC_ROWS:
+        raise HTTPException(422, detail={"code": "inventory_sync_plan_too_large"})
+    return plan
+
+
+async def _rebuild_plan(db, merchant_id, run):
+    if run.get("product_codes"):
+        return await _direct_plan(db, merchant_id, run["product_codes"])
+    _require_branch_sync_enabled()
+    return await _build_live_plan(db, merchant_id=merchant_id, mappings=run.get("mappings") or [])
+
+
 async def _verify_run(
     db: Any,
     *,
     merchant_id: str,
     run: dict[str, Any],
 ) -> dict[str, Any]:
-    current = await _build_live_plan(
-        db,
-        merchant_id=merchant_id,
-        mappings=run.get("mappings") or [],
-    )
+    current = await _rebuild_plan(db, merchant_id, run)
     intended = {
         (
             _text(row.get("salla_branch_id")),
@@ -562,6 +636,7 @@ async def _verify_run(
             bool(row.get("desired_unlimited")),
         )
         for row in run.get("rows") or []
+        if not row.get("comparison_only")
     }
     current_by_key = {
         (
@@ -573,7 +648,7 @@ async def _verify_run(
     mismatches = []
     for key, expected in intended.items():
         row = current_by_key.get(key)
-        if not row:
+        if not row or row.get("comparison_only"):
             mismatches.append({
                 "salla_branch_id": key[0],
                 "target_key": key[1],
@@ -631,6 +706,30 @@ def make_salla_inventory_sync_router(
         prefix="/inventory-v2/salla-sync",
         tags=["Mezan Salla Inventory Sync V2"],
     )
+
+    @router.get("/product-catalog")
+    async def product_catalog(user: dict = Depends(current_user)) -> dict[str, Any]:
+        context = await _actor_context(db, user)
+        _require_permission(context, "inventory.salla_sync.read")
+        merchant_id = context["merchant_id"]
+        state = await _require_provider_scopes(db, merchant_id=merchant_id)
+        try:
+            reasons = await _fetch_salla_quantity_reasons(db, merchant_id=merchant_id)
+        except (SallaError, httpx.TimeoutException, httpx.NetworkError) as exc:
+            _raise_salla(exc)
+        runs = await db[SALLA_INVENTORY_SYNC_RUNS].find(
+            {"user_id": merchant_id, "product_codes.0": {"$exists": True}},
+            {"_id": 0, "id": 1, "status": 1, "changes_count": 1, "issues_count": 1,
+             "product_codes": 1},
+        ).sort("created_at", -1).limit(20).to_list(length=20)
+        return {
+            "feature": {"enabled": True}, "quantity_reasons": reasons, "recent_runs": runs,
+            "salla_connection": {"missing_scopes": [], "products_read_write": state["products_read_write"]},
+            "permissions": {
+                "can_publish": "inventory.salla_sync.publish" in context["permissions"],
+                "direct_write": _direct_write_enabled() and state["products_read_write"],
+            },
+        }
 
     @router.get("/catalog")
     async def catalog(
@@ -900,16 +999,18 @@ def make_salla_inventory_sync_router(
     ) -> dict[str, Any]:
         context = await _actor_context(db, user)
         _require_permission(context, "inventory.salla_sync.read")
+        selections = [item.model_dump() for item in payload.policy_targets]
+        if selections:
+            _require_permission(context, "inventory.salla_sync.publish")
         await ensure_salla_inventory_sync_indexes(db)
         merchant_id = context["merchant_id"]
-        _require_branch_sync_enabled()
-        await _require_provider_scopes(
-            db,
-            merchant_id=merchant_id,
-        )
-        mapping = await _mapping_document(db, merchant_id)
+        direct = bool(payload.product_codes)
+        if not direct:
+            _require_branch_sync_enabled()
+        await _require_provider_scopes(db, merchant_id=merchant_id)
+        mapping = {} if direct else await _mapping_document(db, merchant_id)
         mappings = mapping.get("mappings") or []
-        if not mappings:
+        if not direct and not mappings:
             raise HTTPException(
                 status_code=422,
                 detail={"code": "inventory_branch_mapping_required"},
@@ -926,11 +1027,9 @@ def make_salla_inventory_sync_router(
                     status_code=422,
                     detail={"code": "inventory_quantity_reason_invalid"},
                 )
-            plan = await _build_live_plan(
-                db,
-                merchant_id=merchant_id,
-                mappings=mappings,
-            )
+            plan = await _rebuild_plan(db, merchant_id, {
+                "product_codes": payload.product_codes, "mappings": mappings,
+            })
         except HTTPException:
             raise
         except (
@@ -940,12 +1039,19 @@ def make_salla_inventory_sync_router(
         ) as exc:
             _raise_salla(exc)
         now = _now_dt()
+        if selections:
+            plan = _policy_preview(plan, selections)
         run_id = f"sallainv_{uuid.uuid4().hex}"
         confirm_token = secrets.token_urlsafe(32)
         run = {
             "id": run_id,
             "user_id": merchant_id,
             "status": "previewed",
+            "policy_targets": selections,
+            "product_codes": payload.product_codes,
+            # The existing compound unique sparse index includes user_id.
+            # Reserve a distinct key for each preview until publication.
+            "publish_idempotency_key": "preview:" + run_id,
             "mapping_revision": int(mapping.get("revision") or 0),
             "mappings": mappings,
             "reason_id": _text(payload.reason_id),
@@ -990,12 +1096,13 @@ def make_salla_inventory_sync_router(
         _require_permission(context, "inventory.salla_sync.publish")
         await ensure_salla_inventory_sync_indexes(db)
         merchant_id = context["merchant_id"]
-        _require_branch_sync_enabled()
         await _require_provider_scopes(
             db,
             merchant_id=merchant_id,
             write=True,
         )
+        if payload.idempotency_key.startswith("preview:"):
+            raise HTTPException(422, detail={"code": "inventory_sync_reserved_key"})
         duplicate = await db[SALLA_INVENTORY_SYNC_RUNS].find_one(
             {
                 "user_id": merchant_id,
@@ -1004,6 +1111,8 @@ def make_salla_inventory_sync_router(
             {"_id": 0},
         )
         if duplicate:
+            if duplicate["id"] != payload.preview_id:
+                raise HTTPException(409, detail={"code": "inventory_sync_publish_conflict"})
             return {
                 "ok": True,
                 "duplicate": True,
@@ -1049,6 +1158,9 @@ def make_salla_inventory_sync_router(
                 status_code=403,
                 detail={"code": "inventory_sync_confirmation_invalid"},
             )
+        selections = run.get("policy_targets") or []
+        if bool(selections) != payload.confirm_policy_change:
+            raise HTTPException(409, detail={"code": "inventory_policy_confirmation_required"})
         if run.get("issues") and not payload.acknowledge_issues:
             raise HTTPException(
                 status_code=409,
@@ -1057,7 +1169,10 @@ def make_salla_inventory_sync_router(
                     "issues_count": len(run.get("issues") or []),
                 },
             )
-        mapping = await _mapping_document(db, merchant_id)
+        direct = bool(run.get("product_codes"))
+        if direct and not _direct_write_enabled():
+            raise HTTPException(409, detail={"code": "inventory_direct_write_disabled"})
+        mapping = {} if direct else await _mapping_document(db, merchant_id)
         if int(mapping.get("revision") or 0) != int(
             run.get("mapping_revision") or 0
         ):
@@ -1066,17 +1181,15 @@ def make_salla_inventory_sync_router(
                 detail={"code": "inventory_sync_mapping_changed"},
             )
         try:
-            live_plan = await _build_live_plan(
-                db,
-                merchant_id=merchant_id,
-                mappings=run.get("mappings") or [],
-            )
+            live_plan = await _rebuild_plan(db, merchant_id, run)
         except (
             SallaError,
             httpx.TimeoutException,
             httpx.NetworkError,
         ) as exc:
             _raise_salla(exc)
+        if selections:
+            live_plan = _policy_preview(live_plan, selections)
         if live_plan["plan_signature"] != run.get("plan_signature"):
             await db[SALLA_INVENTORY_SYNC_RUNS].update_one(
                 {"user_id": merchant_id, "id": payload.preview_id},
@@ -1107,6 +1220,7 @@ def make_salla_inventory_sync_router(
                     "publish_started_at": _now(),
                     "published_by": context["actor_id"],
                     "issues_acknowledged": payload.acknowledge_issues,
+                    "policy_change_confirmed": payload.confirm_policy_change,
                 },
             },
         )
@@ -1251,7 +1365,6 @@ def make_salla_inventory_sync_router(
     ) -> dict[str, Any]:
         context = await _actor_context(db, user)
         _require_permission(context, "inventory.salla_sync.read")
-        _require_branch_sync_enabled()
         merchant_id = context["merchant_id"]
         run = await db[SALLA_INVENTORY_SYNC_RUNS].find_one(
             {"user_id": merchant_id, "id": run_id},

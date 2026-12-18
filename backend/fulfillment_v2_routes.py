@@ -46,6 +46,7 @@ from product_inventory_rules import (
     canonical_specifications,
     PREPARATION_STATES,
     choose_inventory_rows,
+    plan_partial_ready_stock,
     order_item_specifications,
 )
 from product_option_cost_routes import BINDINGS, RESOURCES
@@ -457,6 +458,9 @@ def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = Non
                 "location_id": _text(location.get("id")),
                 "warehouse_id": warehouse_id,
                 "identifiers": identifiers,
+                "partial_product_ids": {value for value in (
+                    _text(item.get("product_id")), _text(item.get("mezan_product_id")),
+                ) if value},
                 "on_hand": quantity,
                 "remaining": 0.0 if reason else max(0.0, quantity - (evidence or {}).get("bundle_product_holds", {}).get(
                     (_text(location.get("id")), _text(item.get("receipt_id") or item.get("lot_id"))), 0.0)),
@@ -1157,6 +1161,7 @@ async def build_order_fulfillment_decision(
             ),
         })
 
+    plan_partial_ready_stock(lines, stock_rows)
     decision = evaluate_order_fulfillment(order=order, lines=lines)
     if any(row.get("bundle") and not row.get("bundle_ready") for row in lines):
         decision["blockers"] = list(dict.fromkeys([*decision["blockers"], "bundle_components_incomplete"]))
