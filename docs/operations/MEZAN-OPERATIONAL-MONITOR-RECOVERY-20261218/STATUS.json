@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final2510_full_source_Operational_PASS_ownlease_prepared_publish_next",
-  "updated_at": "2026-12-18T14:38:44.870745+00:00",
+  "state": "final2510_publication_started_await_new_green_then_officialverify",
+  "updated_at": "2026-12-18T14:40:00.757011+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -517,7 +517,7 @@
         "lease_created": true,
         "published": false,
         "Live_grant_configured": false,
-        "next": "immediateprepublish then one authorizedpublish, newerGREEN, officialverify3/statusfalse; nofinancialwrite",
+        "next": "observe same event green then officialverify3 exactD2/A2/identity, statusfalse; no repeatpublish",
         "Readiness_run": 50315193973,
         "Security_run": 50315193842,
         "Host20_job": 155203943785,
@@ -545,7 +545,17 @@
         "guard_active_after_adapter": false,
         "actor": "monitor-principal-contract-20261218-01a279e1",
         "prepared_at": "2026-12-18T14:38:04.103690+00:00",
-        "prepare_sha256": "13775c31061d47f4fc14711ca2713deec1a03941643202f8ecedc9a2ab6698d9"
+        "prepare_sha256": "13775c31061d47f4fc14711ca2713deec1a03941643202f8ecedc9a2ab6698d9",
+        "prepublish_succeeded": true,
+        "prepublish_sha256": "aee13d9d928e3f5b7584c266176fa2273c05fdd9d94083a7289efae5fc6c3eb7",
+        "publish_clicked_once": true,
+        "publication_event": "6d287594-e1d8-5107-90b7-f3be46a5ba73",
+        "publication_started_Riyadh": "2026-12-18T17:39+03:00",
+        "publication_state": "Deployment Started/Publishing; not completion",
+        "new_green_observed": false,
+        "official_verify": "not yet; await visible newer green",
+        "lease_active": true,
+        "no_manual_financial_provider_ad_write": true
       },
       "full_Operational": {
         "run": 50313658803,
