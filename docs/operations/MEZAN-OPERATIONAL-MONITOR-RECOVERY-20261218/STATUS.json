@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_newgreen_observed_official_verify3_next_owned_lease_active",
-  "updated_at": "2026-12-18T12:57:00.721444+00:00",
+  "state": "diagnostic_newgreen_official_verify3_running_salla_fixture_corrected",
+  "updated_at": "2026-12-18T13:08:00+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -157,7 +157,7 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Fresh actual cloud guardinactive; preserve current unrelated untracked/env bytes and FF exactD; official adapter/identity/prepare/prepublish/newgreen/verify3",
+    "Await current own official verify3 without interrupting Terminal4; no app/source/Live change or Production merge while lease active",
     "Read new actual worker diagnostic after verified diagnostic publication; then fix demonstrated advertising failure",
     "In a separate new source branch from reviewed diagnostic D, repair current owner per-order transactions gate using proven200; leave shipments and unverified/all-transaction reads paused; inspect two transaction states before selecting a capture",
     "Do not change governed source during release or merge next source until current lease closes; no financial writes before full official release proof"
@@ -210,9 +210,9 @@
     "focused_tests": "60 PASS",
     "local_wide_first_attempt": "collection failed due missing Windows tzdata; no assertion failure; retest uses existing private timezone dataset",
     "wide_retest": "1896 PASS on82dc using existing private tzdata",
-    "CI": "pending exact head",
-    "deployed": false,
-    "production_changed": false,
+    "CI": "exact source required checks, full Operational, Stock and CodeQL SUCCESS; exact intent required checks and both clean clones SUCCESS",
+    "deployed": "new visible green; official verify3 running",
+    "production_changed": true,
     "source_PR_merged": true,
     "source_A": "7b86b02cb720a5b2887859dd2b0e839666a76050",
     "merge_tree": "474b7a6a0c9351ea67cf6a64e5c46876deb8d877",
@@ -236,7 +236,7 @@
     "exact_B_required_checks": "SUCCESS",
     "exact_B_both_clean_clone_rehearsals": "SUCCESS run50295555319 Host20 job155137026550/Host24 job155137026639",
     "app_changed_by_this_increment": true,
-    "published_by_this_increment": "started not complete",
+    "published_by_this_increment": "new visible green observed; official verification pending",
     "deployment_D": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "intent_PR_merged": true,
     "deployment_tree": "cdad98eab1fd3ecf41aa0e0e43c54fae12ac43ce",
@@ -266,7 +266,7 @@
     "publication_event": "1e9d9193-01ee-57d6-a837-4bb3e79c175e",
     "publication_started_native_Riyadh": "Dec18 15:42",
     "new_visible_green_success": true,
-    "official_verify3": "next from ownTerminal4",
+    "official_verify3": "running in own Terminal4; do not interrupt/retry",
     "publication_finished_native_Riyadh": "Dec18 15:53",
     "platform_publish_hash": "3df6f35"
   },
@@ -275,14 +275,17 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "narrow default-off current-owner/merchant/scope order read policy and durable denial/CAS; WIP CI pending",
+    "state": "narrow default-off current-owner/merchant/scope order read policy and durable denial/CAS; fresh CI after fixture correction pending",
     "production_merge_allowed_before_current_lease_closes": false,
-    "source_head": "cbef71fa1357356b89e04f07d848026174f63642",
+    "source_head": "5fe59aacb483f080a3b35fe264e9730c906d2616",
     "PR": 2506,
     "draft": true,
     "paths": 6,
     "policy_transport_default_pause_tests": "39 PASS",
-    "real_Mongo_and_neighbour_tests": "collect result from own local session17491",
+    "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
+    "disposable_Mongo_27018_stopped": true,
+    "old_head_CI_failure": "cbef Salla run50299477882:620 PASS/53 subtests;3 setup errors from67-byte database names, now corrected; not counted as pass",
+    "latest_native_worker_read": "13:04Z read still previous12:43:58 cycle, no new diagnostic_schema yet; current owner_id verified",
     "Live_grant_configured": false,
     "financial_writer_or_capture_selection_changed": false
   }
