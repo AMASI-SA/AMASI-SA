@@ -227,3 +227,36 @@ test("lifetime budget requires end time and selecting product fills canonical UR
     expect(container.querySelector('input[type="url"]').value).toBe("https://amasi.sa/product/1632717766");
     expect(service.executeSnapchatPublication).not.toHaveBeenCalled();
 });
+
+
+test.each([
+    ["CHAT_USER", ["CHAT_FEED", "INTERSTITIAL_USER"]],
+    ["CHAT_CONTENT", ["CHAT_FEED", "INTERSTITIAL_CONTENT"]],
+])("custom web purchase selection %s sends the exact explicit chat bundle", async (choice, positions) => {
+    await render();
+    const placement = container.querySelector('[data-testid="publication-placement"]');
+    expect([...placement.options].map((option) => option.value)).toEqual(["AUTOMATIC", "CHAT_USER", "CHAT_CONTENT"]);
+    await input(placement, choice);
+    await act(async () => [...container.querySelectorAll("button")].find((button) => button.textContent === "بحث").click());
+    await input(container.querySelector('[data-testid="publication-product"]'), "product-1");
+    await input(container.querySelector('[data-testid="publication-start"]'), "2027-01-01T12:00");
+    await input(container.querySelector('[data-testid="publication-budget"]'), "50");
+    await input(container.querySelector('[data-testid="publication-country"]'), "SA");
+    await click('[data-testid="choose-real-upload"]');
+    await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    expect(service.previewSnapchatPublication).toHaveBeenCalledWith(expect.objectContaining({
+        country: "SA", placement_v2: { config: "CUSTOM", platforms: ["SNAPCHAT"], snapchat_positions: positions },
+    }));
+    expect(service.executeSnapchatPublication).not.toHaveBeenCalled();
+});
+
+test("reopening a saved plan displays its approved custom placements", async () => {
+    service.listSnapchatPublications.mockResolvedValue([{ ...job, plan: { ...job.plan,
+        placement_v2: { config: "CUSTOM", platforms: ["SNAPCHAT"],
+            snapchat_positions: ["CHAT_FEED", "INTERSTITIAL_CONTENT"] } } }]);
+    await render();
+    const saved = [...container.querySelectorAll("button")].find((button) => button.textContent.includes("Campaign"));
+    await act(async () => saved.click());
+    expect(container.textContent).toContain("المواضع المعتمدة في الخطة: المحادثات، بين محتوى الناشرين");
+    expect(service.executeSnapchatPublication).not.toHaveBeenCalled();
+});

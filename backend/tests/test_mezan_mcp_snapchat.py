@@ -168,3 +168,16 @@ async def test_interrupted_publication_resumes_same_native_identity(harness, mon
         "confirm_token": "original-approval-token", "expected_revision": 1}))["result"]
     assert not result["isError"]
     assert calls == ["native_grant_checked", row["publication_id"]]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("currency,timezone_name", [("USD", "America/Los_Angeles"), ("SAR", "Asia/Riyadh")])
+async def test_complete_native_mcp_scenario_on_local_isolated_store(monkeypatch, currency, timezone_name):
+    # The same scenario also runs on actual Mongo in the native publication CI.
+    # Here only Mongo is an in-memory collaborator; native APIs and the HTTP
+    # boundary remain real. Never replace native authorization or write fences.
+    from .test_snapchat_campaign_publication_mongo import (
+        publication_environment, test_mcp_gift_video_product_100_total_50_native_chain,
+    )
+    environment = await publication_environment.__wrapped__(AsyncMongoMockClient().test, monkeypatch)
+    await test_mcp_gift_video_product_100_total_50_native_chain(environment, monkeypatch, currency, timezone_name)

@@ -1038,11 +1038,19 @@ async def capture_decision_baseline(
     inventory_rows: list[dict[str, Any]] = []
     catalog_lookup_ids = linked_product_ids | observed_campaign_product_ids
     if catalog_lookup_ids:
+        # Historical catalogue rows can store Salla's numeric identity as an
+        # integer. Product references remain strings; match both BSON types
+        # within the same owner boundary without dropping a verified product.
+        salla_lookup_values: list[Any] = sorted(catalog_lookup_ids)
+        salla_lookup_values.extend(
+            int(value) for value in sorted(catalog_lookup_ids)
+            if value.isascii() and value.isdigit() and len(value) <= 18
+        )
         cursor = db[PRODUCTS].find(
             {
                 "user_id": user_id,
                 "$or": [
-                    {"salla_product_id": {"$in": sorted(catalog_lookup_ids)}},
+                    {"salla_product_id": {"$in": salla_lookup_values}},
                     {"mezan_product_id": {"$in": sorted(catalog_lookup_ids)}},
                 ],
             },
@@ -1137,6 +1145,7 @@ async def capture_decision_baseline(
         details_synced_at = row.get("details_synced_at")
         inventory_uses_variant_details = bool(requested_variant_ids) or bool(
             product_quantity is None and variants
+            and row.get("unlimited_quantity") is not True
         )
         inventory_synced_at = (
             details_synced_at if inventory_uses_variant_details else last_synced_at
