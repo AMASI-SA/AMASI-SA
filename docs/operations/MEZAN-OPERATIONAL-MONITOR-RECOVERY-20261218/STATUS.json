@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period_D2500_publishing_eventd6c39b_ownleaseACTIVE_notCompletion",
-  "updated_at": "2026-12-18T16:14:24.689696+00:00",
+  "state": "period_D2500_green_f17d4a3_officialverify_running_ownleaseACTIVE",
+  "updated_at": "2026-12-18T16:27:08.648625+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -678,7 +678,7 @@
       "focused": 50329887202,
       "writer_boundary": 50329886998,
       "real_history": 50329887321,
-      "required": "3PASS; Frontend dependency/CSP pending"
+      "required": "all4SUCCESS exacta8; fullBackend9222PASS; all4OperationaljobsSUCCESS"
     },
     "preliminary_original_acceptance": {
       "source_head": "0c26c66dab696724fc5dd535bdd4c7d3e1a1b5c2",
@@ -730,7 +730,7 @@
       "Host24_job": 155262833637,
       "source_Backend_full": "SUCCESS50329887188/155254656876:9222PASS/151subtests/1150.40s; demand113PASS;shipping16PASS/18subtests",
       "merged": true,
-      "next": "Watchsameeventd6c39b untilnewvisibleGREEN/platformhash; officialguardverify3 exactD/A/rg5-8e0 thenactualstatusfalse; no anotherpublish/source/app/configchange; no manualfinancialreplay",
+      "next": "Finish official verify; read current all25/payroll and worker cycle; prove exact Native Salla bounded read; no extra publish/source/config changes or financial replay",
       "cloud_HEAD": "2500239219fe81b4901efb9b31c7106a97b873ca",
       "cloud_tracked_clean": true,
       "untracked_files_preserved": 1426,
@@ -762,9 +762,11 @@
       "Publish_changes_clicked_once": true,
       "publication_event": "d6c39b41-7cfe-5608-96ee-a1e5a4813eda",
       "publication_started_native_Riyadh": "Dec18 07:13PM",
-      "publication_state": "Deployment Started/Publishing; NOT completion",
-      "new_green_observed": false,
-      "official_verify": "notstarted untilnewGREEN"
+      "publication_state": "GREEN Deployment finished; official verify running, NOT completion",
+      "new_green_observed": true,
+      "official_verify": "running once in own Terminal4; await 3 rounds and actual statusfalse",
+      "new_green_native_Riyadh": "Dec18 07:25PM",
+      "platform_hash": "f17d4a3"
     }
   },
   "salla_fresh_permission_read": {
@@ -798,7 +800,7 @@
     "normalizer": "existing native_transaction_evidence; references.order_id shape",
     "token_refresh": false,
     "provider_write": false,
-    "grant_draft": "controlledfill/Keep in ownLivefield; readmasked; notSaved; Testdisabled",
+    "grant_draft": "saved exact Live readback; Testdisabled; applies at current publication; native runtime validation pending",
     "no_capture_date_invented": true
   }
 }
