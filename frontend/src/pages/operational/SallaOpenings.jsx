@@ -1,0 +1,185 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {Link} from 'react-router-dom';
+import {ArrowsClockwise,Cube,Clock,Check,WarningCircle} from '@phosphor-icons/react';
+import {operationalApi as api,messageFor} from './api';
+import {syncProductsV2} from '../../services/mezanProductsV2';
+import {InventoryProductOptions} from '../../components/inventory/suite/InventoryProductFields';
+import {inventoryConfiguration,validateInventoryConfiguration} from '../../lib/inventoryProductConfiguration';
+import {inventoryOptionPolicyRevision} from '../../lib/inventoryOptionPolicy';
+import './sallaOpenings.css';
+
+const states=['بانتظار الاعتماد','متطابق','مستبعد','غير محدود','فرق في الكمية','ميزان فقط','تحتاج مراجعة'];
+const tabs=['جميع الوحدات',states[0],'الأرصدة الافتتاحية','مستبعد من التأسيس','فروقات المخزون',states[5],states[3]];
+const types=['كل الأنواع','حسب الخيار','إجمالي المنتج','مخزون ميزان فقط'];
+const money=x=>x==null||x===''||!Number.isFinite(+x)?'—':Number(x).toFixed(2);
+const spec=x=>Object.entries(x.specifications||{}).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>k+' '+v).join(' · ');
+const belongs=(r,n)=>[true,r.state===0,r.approved,r.state===2,r.state===4,r.state===5,r.state===3][n];
+
+export function reviewRows(products,items){
+  const groups=new Map(),rows=[],used=new Set();
+  for(const item of items.filter(x=>x.kind==='product')){
+    const id=String(item.product_id);
+    if(!groups.has(id))groups.set(id,[]);
+    groups.get(id).push(item);
+  }
+  function add(p,c,lots,type){
+    const sum=k=>lots.length&&lots.every(l=>l[k]!=null)?lots.reduce((a,l)=>a+Number(l[k]),0):null;
+    const available=sum('available');
+    const state=type===3?5:c.excluded?2:c.unlimited?3:c.quantity==null?6:
+      available!=null?(available===c.quantity?1:4):lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
+    const costs=new Set(lots.map(l=>l.unit_cost));
+    rows.push({...c,p,lots,type,state,physical:sum('physical'),reserved:sum('reserved'),held:sum('held'),available,
+      unit:c.approved_cost??(costs.size===1?lots[0].unit_cost:null)});
+  }
+  for(const p of products){
+    const lots=groups.get(String(p.id))||[];
+    for(const c of p.salla_counts||[]){
+      const matched=lots.filter(l=>!c.variant||String(l.variant_id||'')===c.variant);
+      if(!c.quantity&&!c.initial&&!c.excluded&&!c.unlimited&&!c.approved&&!matched.length)continue;
+      add(p,c,matched,c.variant?1:2);
+      matched.forEach(l=>{used.add(l);});
+    }
+  }
+  for(const list of groups.values()){
+    const sets=new Map();
+    for(const l of list.filter(x=>!used.has(x))){
+      const key=JSON.stringify([l.variant_id, Object.entries(l.specifications||{}).sort()]);
+      if(!sets.has(key))sets.set(key,[]);
+      sets.get(key).push(l);
+    }
+    for(const [key,lots] of sets){
+      const l=lots[0];
+      add({id:l.product_id,name:l.name,sku:l.sku},{opening:'local:'+l.product_id+key,
+        label:spec(l)||(l.variant_id?'خيار '+l.variant_id:'إجمالي المنتج')},lots,3);
+    }
+  }
+  return rows;
+}
+
+function Review({row:r,catalog,close,done}){
+  const ref=useRef(null),lock=useRef(false);
+  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[why,reason]=useState('');
+  const [cost,setCost]=useState(Number(r.cost)>0?money(r.cost):''),[location,place]=useState('');
+  const [config,configure]=useState(()=>{
+    const base=inventoryConfiguration(r.p);
+    const selections=Object.entries(r.choices||{}).map(([option_id,value_id])=>({option_id,value_id}));
+    return {...base,selections,deferred_option_ids:(base.deferred_option_ids||[]).filter(id=>!(id in (r.choices||{})))};
+  });
+  const [stage,change]=useState(r.state===0?'review':'details'),[command,preview]=useState(null);
+  useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close();},[]);
+  async function submit(){
+    if(lock.current)return;
+    lock.current=true;setBusy(true);setError('');
+    try{
+      if(stage==='exclude'||r.excluded){
+        if(!why.trim())throw Error('اكتب سبب القرار.');
+        await api.sallaDecision({opening:r.opening,product:r.p.id,revision:r.revision||0,excluded:!r.excluded,reason:why.trim()});
+        done('حُفظ القرار دون تغيير الكميات.');return;
+      }
+      if(stage==='review'){
+        if(!location||!/^\d+(\.\d{1,2})?$/.test(cost)||+cost<=0)throw Error('اختر موقع التخزين وأدخل تكلفة موجبة.');
+        validateInventoryConfiguration(r.p,config);
+        const body={request_id:r.opening,lines:[{kind:'product',item_id:r.p.id,location_id:location,
+          quantity:r.initial,unit_cost:cost,inventory_option_policy_revision:inventoryOptionPolicyRevision(r.p),purchase_configuration:config}]};
+        const result=await api.previewStandaloneInventory(body);
+        if(!result.preview_hash||result.writer_disabled||result.fulfillment_eligible!==false)throw Error('الإدخال متوقف أو تعذر إعداد المعاينة.');
+        preview({...body,preview_hash:result.preview_hash});change('confirm');return;
+      }
+      if(stage==='confirm'&&command){
+        const live=await api.sallaCheck({product:r.p.id,opening:r.opening});
+        if(live.initial!==r.initial||money(live.cost)!==money(r.cost))throw Error('تغيرت بيانات سلة، أغلق النافذة وأعد المراجعة.');
+        const saved=await api.saveStandaloneInventory(command);
+        if(saved.status!=='approved')throw Error('لم يصل تأكيد الحفظ. حدّث الصفحة قبل المحاولة مجددًا.');
+        done('تم تثبيت الرصيد والتكلفة في ميزان.');
+      }
+    }catch(e){setError(e.response?messageFor(e):e.message);}
+    finally{lock.current=false;setBusy(false);}
+  }
+  return <dialog ref={ref} onCancel={e=>{e.preventDefault();if(!busy)close();}}>
+    <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy} onClick={close}>إغلاق</button></div>
+    <h3>{r.p.name} · {r.label}</h3>
+    <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {r.initial??'—'}　 •　 المتاح {r.available??'—'}</p>
+    <p>تكلفة سلة {money(r.cost)}　 •　 تكلفة ميزان {money(r.unit)} ر.س</p>
+    {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
+    {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المتاح {l.available??'—'}</p>)}
+    {r.excluded&&<p>سبب الاستبعاد · {r.reason}</p>}
+    <fieldset disabled={busy}>
+      {stage==='review'&&<>
+        <label>موقع التخزين<select value={location} onChange={e=>place(e.target.value)}><option value="">اختر المستودع والخانة</option>{catalog.locations.map(l=><option key={l.id} value={l.id}>{l.warehouse_name} · {l.name||l.code}</option>)}</select></label>
+        <InventoryProductOptions product={r.p} config={config} onChange={configure}/>
+        <label>تكلفة القطعة المعتمدة في ميزان (ر.س)<input inputMode="decimal" value={cost} onChange={e=>setCost(e.target.value)}/></label>
+        <p>تعديل التكلفة لا يغيّر سلة. إجمالي التكلفة {money(+cost*r.initial)} ر.س</p>
+        {(catalog.writer_disabled||!catalog.locations.length)&&<Link to="/inventory-v2?tab=opening">راجع تفعيل الإدخال ومواقع التخزين</Link>}
+        <div className="line"><button className="primary" disabled={catalog.writer_disabled||!catalog.locations.length} onClick={submit}>معاينة الاعتماد</button><button onClick={()=>change('exclude')}>استبعاد</button></div>
+      </>}
+      {stage==='confirm'&&<><p>تأكد أن القطع موجودة ولم تُسجل سابقًا. تثبيت {r.initial} × {cost} ر.س في {catalog.locations.filter(l=>l.id===location).map(l=>[l.warehouse_name,l.name||l.code].join(' · '))}. لا يُنشأ قيد مالي.</p>
+        <button className="primary" onClick={submit}>تأكيد اعتماد الرصيد</button> <button onClick={()=>change('review')}>تعديل</button></>}
+      {(stage==='exclude'||r.excluded)&&<><label>سبب القرار<input maxLength={240} value={why} onChange={e=>reason(e.target.value)}/></label><button className="primary" onClick={submit}>{r.excluded?'إعادة للمراجعة':'تأكيد الاستبعاد'}</button></>}
+    </fieldset>
+    {busy&&<p role="status">جارٍ التحقق…</p>}{error&&<p role="alert">{error}</p>}
+  </dialog>;
+}
+
+export default function SallaOpenings(){
+  const [data,setData]=useState(null),[busy,working]=useState(true),[note,notify]=useState(''),[row,select]=useState(null);
+  const [q,search]=useState(''),[tab,go]=useState(0),[type,kind]=useState(0),[status,filter]=useState(-1),[limit,more]=useState(60);
+  const serial=useRef(0);
+  async function load(sync=false,message=''){
+    const id=++serial.current;
+    working(true);notify(sync?'جارٍ تحديث المنتجات من سلة…':message);
+    try{
+      if(sync){
+        const result=await syncProductsV2();
+        message=result.errors_count||result.ok!==true?'لم يكتمل تحديث جميع المنتجات. راجع سجل المزامنة.':'اكتمل تحديث المنتجات من سلة.';
+      }
+      const [catalog,stock]=await Promise.all([api.sallaReview(),api.inventoryAvailability()]);
+      if(!Array.isArray(stock.items)||stock.source!=='warehouse_locations'||stock.read_only!==true)throw Error();
+      if(id===serial.current){setData({catalog,stock});notify(message);}
+    }catch(e){if(id===serial.current){setData(null);notify(messageFor(e));}}
+    finally{if(id===serial.current)working(false);}
+  }
+  useEffect(()=>{load();return ()=>{serial.current++;};},[]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rows=useMemo(()=>data?reviewRows(data.catalog.products,data.stock.items):[],[data]);
+  const found=rows.filter(r=>(!type||r.type===type)&&(status===-1||r.state===status)&&belongs(r,tab)&&
+    [r.p.name,r.p.sku,r.label,...r.lots.map(spec)].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
+  const pick=n=>{go(n);filter(-1);more(60);};
+  async function open(r){
+    if(r.state!==0){select(r);return;}
+    working(true);notify('');
+    try{
+      const live=await api.sallaCheck({product:r.p.id,opening:r.opening});
+      select({...r,initial:live.initial,cost:live.cost});
+    }catch(e){notify(messageFor(e));}
+    finally{working(false);}
+  }
+  return <div dir="rtl" className="mz-salla-v3">
+    <div className="bar"><div><h1>مخزون سلة</h1><p className="muted">راجع كميات سلة وحدّد ما يدخل في الرصيد الافتتاحي لميزان.</p></div>
+      <div className="line"><button disabled={busy} onClick={()=>load()}>إعادة القراءة</button>
+      <button className="primary" disabled={busy} onClick={()=>load(true)}><ArrowsClockwise size={19}/> تحديث المخزون من سلة إلى ميزان</button></div></div>
+    <p style={{background:'#e5f3ec',padding:14,borderRadius:12,marginTop:16}}>جميع المستودعات · التحديث يقرأ بيانات المنتجات ولا يضيف الكميات للمستودع. الاعتماد مرة واحدة لكل منتج أو خيار.</p>
+    <div role="status">{note||(busy?'جارٍ قراءة المخزون…':'')}</div>
+    {data&&<>
+      <div className="cards">{[0,1,2,4].map((n,i)=>{
+        const Icon=[Cube,Clock,Check,WarningCircle][i];
+        return <button key={n} className={'card '+(tab===n?'selected':'')} onClick={()=>pick(n)}>
+          <i className={'c'+[3,0,1,4][i]}><Icon size={22}/></i>{tabs[n]}<strong>{rows.filter(r=>belongs(r,n)).length}</strong>
+          <small>{['المنتجات وخياراتها','تحتاج مراجعة الكمية والتكلفة','المعتمدة من سلة','بين سلة والمتاح في ميزان'][i]}</small></button>;
+      })}</div>
+      <section><nav>{tabs.map((t,i)=><button className={tab===i?'active':''} key={t} onClick={()=>pick(i)}>{t}<em>{rows.filter(r=>belongs(r,i)).length}</em></button>)}</nav>
+        <div className="bar filters"><div className="line"><input type="search" aria-label="بحث المخزون" placeholder="ابحث باسم المنتج أو رقمه أو الخيار" value={q} onChange={e=>search(e.target.value)}/>
+        <select aria-label="نوع المخزون" value={type} onChange={e=>kind(+e.target.value)}>{types.map((t,i)=><option key={t} value={i}>{t}</option>)}</select>
+        <select aria-label="حالة المخزون" value={status} onChange={e=>{go(0);filter(+e.target.value);}}><option value="-1">كل الحالات</option>{states.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div><small>التكاليف بالريال للقطعة</small></div>
+        <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
+          <td><div className="name"><div><b>{r.p.name}</b><small>{r.p.sku}</small></div></div></td>
+          <td>{r.label}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.unit)}</td>
+          <td>{r.approved?r.initial:'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
+          <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
+          <td><button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===4?'فحص الفرق':'التفاصيل'}</button></td>
+        </tr>)}</tbody></table></div>
+        <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>
+      </section>
+      {row&&<Review row={row} catalog={data.catalog} close={()=>select(null)} done={msg=>{select(null);load(false,msg);}}/>}
+    </>}
+  </div>;
+}
