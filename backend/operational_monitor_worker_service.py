@@ -57,6 +57,20 @@ class _Cursor:
         self._cursor = self._cursor.limit(*args, **kwargs)
         return self
 
+    def __aiter__(self):
+        self._iterator = self._cursor.__aiter__()
+        return self
+
+    async def __anext__(self):
+        await self._authorize()
+        try:
+            row = await self._iterator.__anext__()
+        except StopAsyncIteration:
+            await self._authorize()
+            raise
+        await self._authorize()
+        return row
+
     async def to_list(self, length):
         await self._authorize()
         rows = await self._cursor.to_list(length)
@@ -152,6 +166,29 @@ class _Collection:
         self._read_kwargs(kwargs)
         return value
 
+    def aggregate(self, pipeline, **kwargs):
+        # Native saved BNPL/advertising readers use pure aggregation. Never
+        # forward writes, cross-collection joins, or executable expressions.
+        stages = {"$match", "$group", "$project", "$sort", "$limit", "$unwind", "$count", "$replaceRoot"}
+        forbidden = {"$out", "$merge", "$lookup", "$unionWith", "$function", "$accumulator", "$where"}
+        def safe(value):
+            if isinstance(value, dict):
+                return not forbidden.intersection(value) and all(safe(v) for v in value.values())
+            if isinstance(value, (list, tuple)):
+                return all(safe(v) for v in value)
+            return True
+        if (not isinstance(pipeline, list) or not pipeline or len(pipeline) > 20
+                or any(not isinstance(stage, dict) or len(stage) != 1
+                       or not set(stage).issubset(stages) for stage in pipeline)
+                or not safe(pipeline)
+                or set(kwargs) - {"session", "maxTimeMS", "allowDiskUse"}):
+            raise PermissionError("monitor aggregation must be a pure saved-source read")
+        cursor = self.raw.aggregate(pipeline, **self._read_kwargs(kwargs))
+        async def authorize():
+            await self.db.read_authorize()
+            self._read_kwargs(kwargs)
+        return _Cursor(cursor, authorize)
+
     def _owner_document(self, doc):
         return (isinstance(doc, dict) and doc.get("owner_id") == self.db.owner
                 and doc.get("schema") == SCHEMA)
@@ -200,6 +237,18 @@ class ScopedDatabase:
 
     def __getitem__(self, name):
         return _Collection(self, name)
+
+    def __getattr__(self, name):
+        # Attribute-style access in the existing read services must still
+        # return this restricted collection, never a raw Motor capability.
+        if name in {
+            "ads_currency_settings", "bnpl_settings", "settings", "users",
+            "payment_transactions", "payment_refunds", "accounts",
+            "account_transactions", "settlement_entries", "settlement_files",
+            "counterparties", "general_ledger",
+        }:
+            return self[name]
+        raise AttributeError(name)
 
 
 def _identity(owner):
