@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period2512_merged_actualA_genuine_original_execution_PASS_candidate_running",
-  "updated_at": "2026-12-18T15:52:15.172951+00:00",
+  "state": "period_finalB2513_frozen_original446_PASS_waiting_finalCI",
+  "updated_at": "2026-12-18T15:56:44.472114+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -616,12 +616,12 @@
     "all25_period_audit": "source/domain audit complete; 8 dated read-only adapters corrected, unknown source incidents preserved",
     "synthetic_test_server": {
       "port": 27306,
-      "running": true,
+      "running": false,
       "loopback_only": true
     },
     "original_owner_server": {
       "port": 27316,
-      "running": true,
+      "running": false,
       "loopback_only": true
     },
     "PR": 2512,
@@ -630,12 +630,15 @@
       "source_head": "a8a728bfcb5ccc5bb3d61ba9bdf564179db2bcf4",
       "before446_complete": true,
       "execution": "exactS a8 and actualA d506 each2genuinecycles/all25/allpages PASS",
-      "after": "next final446; no source or financial write; both actualexecutions recorded separately",
+      "after": "PASS all446 BSON/count/index fingerprints unchanged",
       "private_root": "mezan-all25-period-final-acceptance-20261218",
       "financial_writes_allowed": false,
       "production_connected": false,
       "actual_A": "d50631a35bca6dd1d6e6b963bcc2834f3980b138",
-      "actual_A_execution_seconds": 49.09
+      "actual_A_execution_seconds": 49.09,
+      "genuine_execution_A": "PASS2cycles/all25/allpages",
+      "genuine_execution_S": "PASS2cycles/all25/allpages",
+      "summary_sha256": "87dfe81bf44d447d20722745267fd831f924723467f9ccab2224d53b83753d5d"
     },
     "archived_financial_date_audit": {
       "salary_days": 720,
@@ -690,7 +693,32 @@
     "source_required4": "SUCCESS exacta8",
     "source_Mongo_CI": "SUCCESS50329887138",
     "release_branch": "codex/monitor-period-release-20261218",
-    "official_exact_A_candidate_run": 50331129272
+    "official_exact_A_candidate_run": 50331129272,
+    "private_data_and_logs_retained": true,
+    "release": {
+      "source_A": "d50631a35bca6dd1d6e6b963bcc2834f3980b138",
+      "reviewed_J": "664879c7fc61a534c52941a7a1e31198d04f8f62",
+      "intent_B": "1a1bcb7d734deb24faae261f6aef1a5be42819c8",
+      "tree": "80711842793ccaca7a2ce6d99e10d8813995ef5a",
+      "intent_sha256": "123e107fcf29cfdc5c1faf10653900e3c4fae32db140597547b52db6e9b9de48",
+      "runtime_identity": "rg5-8e0cbe33877f6d910d7244026335a869d282bd016678eaa19a6df51e016631fd",
+      "A_to_B_intent_only": true,
+      "Git_blob_equals_actual_artifact": true,
+      "official_exact_A_candidate_run": 50331129272,
+      "artifact_id": 17240758959,
+      "artifact_bytes": 497177,
+      "artifact_sha256": "13ad4ebf2b14d11ad7aeeabebfab20fd345c0412bf8c91861e336f5d78a3d839",
+      "PR": 2513,
+      "draft": true,
+      "independent_Git_manifests": "PASS1484frontend/1687backend/365control/6critical",
+      "required4": "pending",
+      "both_clean_clones": "pending",
+      "source_ci_Mongo": "35+48+211 PASS",
+      "shared_app_changed": false,
+      "Live_grant_configured": false,
+      "lease_created": false,
+      "published": false
+    }
   },
   "salla_fresh_permission_read": {
     "observed_at": "2026-12-18T15:36:51.482926+00:00",
