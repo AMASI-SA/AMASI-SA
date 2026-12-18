@@ -2,6 +2,7 @@ import api from "../lib/api";
 import {
     publicationAmountToMicro, previewSnapchatPublication, approveSnapchatPublication,
     executeSnapchatPublication, reconcileSnapchatPublication, getSnapchatPublicationByKey,
+    publicationDateTimeInAccount, saveSnapchatPublicationDraft,
 } from "./snapchatCampaignPublication";
 
 jest.mock("../lib/api", () => ({ post: jest.fn(), get: jest.fn() }));
@@ -40,5 +41,29 @@ test("execution and reconciliation always address the existing durable job", asy
     ]);
     expect(api.get).toHaveBeenCalledWith("/integrations-v2/snapchat_ads/management/publications/current",
         { params: { idempotency_key: "stable-key" } });
+});
+
+test.each([
+    ["2027-01-15T12:30", "Asia/Riyadh", "2027-01-15T09:30:00.000Z"],
+    ["2027-01-15T12:30", "America/Los_Angeles", "2027-01-15T20:30:00.000Z"],
+    ["2027-07-15T12:30", "America/Los_Angeles", "2027-07-15T19:30:00.000Z"],
+])("interprets %s in account timezone %s", (value, zone, expected) => {
+    expect(publicationDateTimeInAccount(value, zone)).toBe(expected);
+});
+
+test.each(["2027-03-14T02:30", "2027-11-07T01:30"])("rejects ambiguous or nonexistent DST time %s", (value) => {
+    expect(() => publicationDateTimeInAccount(value, "America/Los_Angeles")).toThrow();
+});
+
+test("rejects invalid dates and missing account timezone", () => {
+    expect(() => publicationDateTimeInAccount("2027-02-30T12:30", "Asia/Riyadh")).toThrow();
+    expect(() => publicationDateTimeInAccount("2027-01-15T12:30", "")).toThrow();
+});
+
+test("saving a complete draft never posts approval or execution", async () => {
+    const request = { account_id: "account-1", lifetime_budget_micro: 50000000, idempotency_key: "draft-key" };
+    await saveSnapchatPublicationDraft(request);
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post).toHaveBeenCalledWith("/integrations-v2/snapchat_ads/management/publications/draft", request);
 });
 

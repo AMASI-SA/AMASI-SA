@@ -14,6 +14,34 @@ USER_ID = "owner-1"
 NOW = datetime(2026, 8, 28, 12, 0, tzinfo=timezone.utc)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("entity_type", "entity_id", "field", "parent_id"), [
+    ("campaign", CAMPAIGN_ID, "lifetime_spend_cap_micro", None),
+    ("ad_squad", AD_SQUAD_ID, "lifetime_budget_micro", CAMPAIGN_ID),
+])
+async def test_native_lifetime_control_is_available_without_daily_budget(entity_type, entity_id, field, parent_id):
+    db = DB(accounts=[account()], entities=[entity(entity_type, entity_id,
+        campaign_id=parent_id, snapshot={field: 50_000_000})])
+    item = await module.resolve_financial_management_settings(db, USER_ID, entity_type, entity_id,
+        provider_entity_id=entity_id, parent_unified_id=parent_id, now=NOW)
+    assert item[field] == 50_000_000
+    assert item[field.removesuffix("_micro") + "_account_currency"] == 50
+    assert item["quality"]["financial_field_controls"][field.removesuffix("_micro")]["allowed"] is True
+    assert item["daily_budget_micro"] is None
+    assert db.write_log == []
+
+
+@pytest.mark.asyncio
+async def test_stale_lifetime_snapshot_never_authorizes_budget_edit():
+    db = DB(accounts=[account()], entities=[entity("ad_squad", AD_SQUAD_ID,
+        campaign_id=CAMPAIGN_ID, observed_at=(NOW - timedelta(hours=1)).isoformat(),
+        snapshot={"lifetime_budget_micro": 50_000_000})])
+    item = await module.resolve_financial_management_settings(db, USER_ID, "ad_squad", AD_SQUAD_ID,
+        provider_entity_id=AD_SQUAD_ID, parent_unified_id=CAMPAIGN_ID, now=NOW)
+    assert item["quality"]["financial_field_controls"]["lifetime_budget"]["allowed"] is False
+    assert db.write_log == []
+
+
 def _matches(row, query):
     for key, expected in query.items():
         actual = row.get(key)

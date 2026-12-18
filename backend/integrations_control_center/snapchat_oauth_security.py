@@ -31,6 +31,7 @@ SNAPCHAT_REQUESTED_SCOPES = (
     "snapchat-marketing-api",
     "snapchat-offline-conversions-api",
 )
+SNAPCHAT_PUBLIC_PROFILE_SCOPE = "snapchat-profile-api"
 SNAPCHAT_CAPABILITY_EVIDENCE = (
     "campaigns.read",
     "budgets.read",
@@ -182,6 +183,10 @@ def requested_snapchat_scopes() -> tuple[str, ...]:
         return tuple(
             dict.fromkeys(scope for scope in explicit.replace(",", " ").split() if scope)
         )
+    # Public Profile API access is allowlisted separately by Snap. Requesting
+    # its scope before activation can break the existing Marketing login.
+    if os.environ.get("SNAPCHAT_PUBLIC_PROFILE_API_ENABLED", "").lower() == "true":
+        return (*SNAPCHAT_REQUESTED_SCOPES, SNAPCHAT_PUBLIC_PROFILE_SCOPE)
     return SNAPCHAT_REQUESTED_SCOPES
 
 
@@ -208,7 +213,16 @@ async def ensure_snapchat_connection_indexes(db: Any) -> None:
     )
 
 
-async def start_snapchat_connection(db: Any, user_id: str) -> dict[str, Any]:
+async def start_snapchat_connection(
+    db: Any, user_id: str, *, require_public_profile: bool = False,
+) -> dict[str, Any]:
+    if require_public_profile and SNAPCHAT_PUBLIC_PROFILE_SCOPE not in requested_snapchat_scopes():
+        raise HTTPException(status_code=409, detail={
+            "code": "snapchat_public_profile_app_access_required",
+            "message": "يجب تفعيل Public Profile API لتطبيق ميزان لدى سناب ثم إتاحة صلاحية snapchat-profile-api قبل إعادة التفويض.",
+            "owner_action": "request_snap_app_allowlisting",
+            "documentation_url": "https://developers.snap.com/marketing-api/Public-Profile-API/GetStarted",
+        })
     missing = snapchat_oauth_missing_configuration()
     if missing:
         raise HTTPException(
