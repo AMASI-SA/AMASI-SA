@@ -173,7 +173,9 @@ async def opening_review(db, user):
     catalog = await context(db, user)
     products_by_id = {p['id']: p for p in catalog['products']}
     keys = {}
+    display_only = {}
     async for product in db['mezan_products_v2'].find({'user_id': owner}, {
+            'name': 1, 'sku': 1, 'status': 1, 'is_deleted': 1, 'deleted': 1, 'is_archived': 1,
             'mezan_product_id': 1, 'salla_product_id': 1, 'salla_openings_v1': 1,
             'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
             'variants': 1, 'variants_count': 1, 'options': 1, 'raw_salla.options': 1,
@@ -182,11 +184,26 @@ async def opening_review(db, user):
             'last_synced_at': 1, 'archived': 1, 'deleted_at': 1}):
         pid = product.get('mezan_product_id')
         if pid not in products_by_id:
+            # Visibility only. Never add these records to the command catalog.
+            if (isinstance(pid, str) and pid and product.get('status') in ('inactive', 'hidden')
+                    and product.get('name') and not any(product.get(k) for k in
+                    ('archived', 'deleted_at', 'is_deleted', 'deleted', 'is_archived'))):
+                if pid in display_only:
+                    display_only[pid] = None
+                else:
+                    display_only[pid] = {'id': pid, 'sku': product.get('sku'), 'name': product['name'],
+                                         'options': [], 'variants': [], 'display_only': True,
+                                         'salla_counts': cached_counts(product)}
             continue
         rows = cached_counts(product)
         products_by_id[pid]['salla_counts'] = rows
         for row in rows:
             keys[digest([SOURCE, owner, row['opening']])] = row
+    for item in display_only.values():
+        if item and item['salla_counts']:
+            catalog['products'].append(item)
+            for row in item['salla_counts']:
+                keys[digest([SOURCE, owner, row['opening']])] = row
     ids = list(keys)
     for offset in range(0, len(ids), 1000):
         query = {'user_id': owner, '_id': {'$in': ids[offset:offset+1000]}}
