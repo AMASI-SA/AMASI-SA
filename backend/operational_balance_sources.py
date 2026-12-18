@@ -62,7 +62,7 @@ ALLOWED_COLLECTIONS = frozenset(ENTITY_COLLECTIONS.values()) | {
     'unified_orders', 'mezan_products_v2', 'mezan_product_cost_profiles_v2',
     'mezan_product_resource_bindings_v2', 'mezan_product_option_cost_bindings_v2', 'mezan_cost_resources_v2',
     'mezan_preparation_pieces_v1', 'mezan_supplier_invoices_v2',
-    'store_delivery_assignments', 'store_delivery_collections',
+    'store_delivery_assignments', 'store_delivery_collections', 'store_delivery_payment_reviews', 'store_delivery_events',
     'store_delivery_driver_earnings', 'store_delivery_driver_settlements',
     'mezan_employee_salary_contracts_v2', 'operating_recurring_obligations_v2',
     'operating_recurring_invoices_v2', 'mz2_operational_owner_beneficiaries_v2',
@@ -393,8 +393,12 @@ def usable(row):
 
 
 def _source_cursor(db, owner, collection, *, refresh=False, fields=None, selected_ids=None):
-    if not owner or collection not in ALLOWED_COLLECTIONS or collection in {OPERATIONAL_STATEMENTS, TXN_COLLECTION, DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'users', 'settings', 'accounts', 'mz2_operational_bank_accounts'}:
+    if not owner or collection not in ALLOWED_COLLECTIONS or collection in {OPERATIONAL_STATEMENTS, TXN_COLLECTION, DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'store_delivery_events', 'users', 'settings', 'accounts', 'mz2_operational_bank_accounts'}:
         raise ValueError('operational_source_rejected')
+    if collection == 'store_delivery_payment_reviews':
+        from operational_driver_pending_receipts import REVIEW_FIELDS
+        return db[collection].find({'user_id': owner, 'status': {'$in': ['pending', 'rejected']}},
+                                   {'_id': 0, **dict.fromkeys(REVIEW_FIELDS, 1)})
     if fields is not None:
         query = {'user_id': owner}
         if selected_ids is not None:
@@ -1220,6 +1224,9 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                                and c.get('driver_id') == party_id
                                and (not delivery_event or (str(c.get('order_id')) == identity
                                     and str(c.get('order_number')) == order_number))]
+                from operational_driver_pending_receipts import attach as attach_pending_receipt
+                attach_pending_receipt(data, order, delivery_event, assignments[0], collections,
+                    owner=owner, started_at=started_at, as_of=now, total=total, out=out)
                 if delivery_event and cod and 'cod' in order and len(collections) == 1:
                     try:
                         _event_collection_valid(collections[0], delivery_event, total, now)
@@ -1390,11 +1397,13 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         # Orders get bounded full-cohort headroom within the inherited/request
         # deadline; other reads retain 15s and the same four-reader concurrency.
         source_names = sorted(ALLOWED_COLLECTIONS - BUNDLE_READ_COLLECTIONS - STATEMENT_COLLECTIONS - {OPERATIONAL_STATEMENTS, TXN_COLLECTION,
-            DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'users', 'settings', 'expense_categories',
+            DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'store_delivery_events', 'users', 'settings', 'expense_categories',
             'mezan_products_v2', 'mz2_opening_facts_v2', 'accounts', 'mz2_operational_bank_accounts'},
             key=lambda name: (name != 'unified_orders', name))
         data = await load_collections(db, owner, source_names, reader=refresh_source_rows,
                                       per_read_timeouts={'unified_orders': 20}, observe_primary_orders=True)
+        from operational_driver_pending_receipts import delivery_events as pending_delivery_events
+        data['_pending_event_index'] = await pending_delivery_events(db, owner, data['store_delivery_payment_reviews'])
     if on_primary_reads_complete is not None:
         on_primary_reads_complete()
     with refresh_stage('source_fee_settings'):
@@ -1591,6 +1600,8 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
             assignment_index = await prepare_in_thread(build_delivery_assignment_index, data['store_delivery_assignments'], owner)
             data['_assignment_index'] = assignment_index
             data['_collection_index'] = await prepare_in_thread(build_delivery_collection_index, data['store_delivery_collections'], owner)
+            from operational_driver_pending_receipts import review_index
+            data['_pending_review_index'] = await prepare_in_thread(review_index, data['store_delivery_payment_reviews'])
             cost_catalog_index = await prepare_in_thread(build_cost_catalog_index, data, unique_index)
             option_authority = await prepare_in_thread(option_authority_scope.build)
             courier_hold_lookup = await prepare_in_thread(build_courier_hold_lookup, operational_state)

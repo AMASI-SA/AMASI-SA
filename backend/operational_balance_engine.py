@@ -1041,6 +1041,10 @@ def reconcile(state, sources, as_of):
         engine[name] = dict(mapping)
     obligations, facts = engine["obligations"], engine["facts"]
 
+    from operational_driver_pending_receipts import apply as apply_pending_receipts
+    apply_pending_receipts(result, (order["driver_pending_receipt"] for order, _ in order_inputs
+                                  if "driver_pending_receipt" in order), as_of, issue)
+
     if engine.get('provider_fee_inputs', {}).get('statement_payment_events'):
         from operational_provider_statement_fees import freeze_statement_fee_events
         freeze_statement_fee_events(result)
