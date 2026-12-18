@@ -8,7 +8,7 @@ import uuid
 from typing import Any, Callable
 from urllib.parse import parse_qs, urlsplit
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import RedirectResponse
 
 from .snapchat_discovery import discover_snapchat_accounts
@@ -309,6 +309,7 @@ def attach_snapchat_connection_routes(
     async def snapchat_connect_start(
         response: Response,
         user: dict = Depends(current_user),
+        public_profile: bool = Query(default=False),
     ) -> dict:
         owner = require_owner(user)
         if not os.environ.get("FRONTEND_URL", "").strip():
@@ -320,7 +321,8 @@ def attach_snapchat_connection_routes(
                     "missing": ["FRONTEND_URL"],
                 },
             )
-        result = await start_snapchat_connection(db, str(owner["id"]))
+        result = await start_snapchat_connection(db, str(owner["id"]),
+            **({"require_public_profile": True} if public_profile else {}))
         state_token = _state_from_authorization_url(result["authorization_url"])
         if not state_token:
             raise HTTPException(

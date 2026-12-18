@@ -2,17 +2,19 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import Panel from "./SnapchatCampaignPublicationPanel";
 import { getSnapchatManagementReadiness } from "../../services/snapchatCampaignManagement";
-import { listProductsV2 } from "../../services/mezanProductsV2";
+import { searchCampaignProductsV2 } from "../../services/mezanProductsV2";
 import * as service from "../../services/snapchatCampaignPublication";
 
 jest.mock("../../services/snapchatCampaignManagement", () => ({ getSnapchatManagementReadiness: jest.fn() }));
-jest.mock("../../services/mezanProductsV2", () => ({ listProductsV2: jest.fn() }));
+jest.mock("../../services/mezanProductsV2", () => ({ searchCampaignProductsV2: jest.fn() }));
 jest.mock("../../services/snapchatCampaignPublication", () => ({
     approveSnapchatPublication: jest.fn(), executeSnapchatPublication: jest.fn(),
     getSnapchatPublication: jest.fn(), getSnapchatPublicationByKey: jest.fn(),
     listSnapchatPublications: jest.fn(), previewSnapchatPublication: jest.fn(),
     reconcileSnapchatPublication: jest.fn(), reviewSnapchatPublication: jest.fn(),
+    saveSnapchatPublicationDraft: jest.fn(),
     publicationAmountToMicro: (value) => Number(value) * 1000000,
+    publicationDateTimeInAccount: (value) => new Date(value + ":00+03:00").toISOString(),
     publicationError: (error) => error.message,
 }));
 jest.mock("./SnapchatMediaUploadPanel", () => function FakeUpload(props) {
@@ -35,11 +37,11 @@ beforeEach(() => {
     global.IS_REACT_ACT_ENVIRONMENT = true;
     jest.clearAllMocks();
     getSnapchatManagementReadiness.mockResolvedValue({ execution_enabled: true, activation_enabled: true, accounts: ["account-1", "account-2"].map((id) => ({
-        account_id: id, display_name: id, currency: "SAR", management_allowed: true, creative_allowed: true,
+        account_id: id, display_name: id, currency: "SAR", timezone: "Asia/Riyadh", management_allowed: true, creative_allowed: true,
         pixels: [{ pixel_id: "pixel-1", display_name: "Pixel" }],
     })) });
     service.listSnapchatPublications.mockResolvedValue([]);
-    listProductsV2.mockResolvedValue({ items: [{ salla_product_id: "product-1", name: "Product",
+    searchCampaignProductsV2.mockResolvedValue({ items: [{ salla_product_id: "product-1", name: "Product",
         variants: [{ id: "variant-1", name: "Option" }] }] });
     service.previewSnapchatPublication.mockResolvedValue({ ...job, status: "previewed", confirm_token: "token", revision: 1 });
     service.approveSnapchatPublication.mockResolvedValue(job);
@@ -201,4 +203,27 @@ test("publication offers the approved shopping CTA choices and defaults to shop 
     await click('[data-testid="choose-real-upload"]');
     await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
     expect(service.previewSnapchatPublication).toHaveBeenCalledWith(expect.objectContaining({ call_to_action: "ORDER_NOW" }));
+});
+
+test("a failed publication history cannot hide current account readiness", async () => {
+    service.listSnapchatPublications.mockRejectedValue(new Error("history unavailable"));
+    await render();
+    expect(container.querySelector('[data-testid="publication-account"]').options).toHaveLength(3);
+    expect(container.textContent).not.toContain("تنفيذ عمليات Snapchat متوقف حاليًا");
+    expect(container.textContent).not.toContain("التشغيل المباشر غير متاح حاليًا");
+    expect(service.executeSnapchatPublication).not.toHaveBeenCalled();
+});
+
+test("lifetime budget requires end time and selecting product fills canonical URL", async () => {
+    searchCampaignProductsV2.mockResolvedValue({ items: [{ salla_product_id: "1632717766",
+        name: "سلسال وردة ولؤلؤة", destination_url: "https://amasi.sa/product/1632717766", price: 49 }] });
+    await render();
+    await input(container.querySelector('[data-testid="publication-budget-mode"]'), "lifetime");
+    expect(container.querySelector('[data-testid="publication-end"]').required).toBe(true);
+    expect(container.textContent).toContain("Asia/Riyadh");
+    const search = [...container.querySelectorAll("button")].find((button) => button.textContent === "بحث");
+    await act(async () => search.click());
+    await input(container.querySelector('[data-testid="publication-product"]'), "1632717766");
+    expect(container.querySelector('input[type="url"]').value).toBe("https://amasi.sa/product/1632717766");
+    expect(service.executeSnapchatPublication).not.toHaveBeenCalled();
 });

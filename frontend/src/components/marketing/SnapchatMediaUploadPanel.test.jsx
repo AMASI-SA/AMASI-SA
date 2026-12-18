@@ -5,6 +5,9 @@ import {
     createSnapchatMediaUploadPreview, getSnapchatMediaProfiles, prepareSnapchatVideoFile,
     reconcileSnapchatMediaUpload, uploadSnapchatVideoFile,
 } from "../../services/snapchatMediaUpload";
+import { startSnapchatConnection } from "../../services/snapchatIntegrationsV2";
+
+jest.mock("../../services/snapchatIntegrationsV2", () => ({ startSnapchatConnection: jest.fn() }));
 
 jest.mock("../../services/snapchatMediaUpload", () => ({
     prepareSnapchatVideoFile: jest.fn(), getSnapchatMediaProfiles: jest.fn(),
@@ -150,4 +153,28 @@ test("missing profile access is shown as blocked without a manual-id field", asy
     expect(container.textContent).toContain("تعذّر جلب ملفات سناب المتاحة لهذا الحساب");
     expect(container.querySelector('[data-testid="snapchat-media-profile-select"]').value).toBe("");
     expect(container.querySelector('input[type="text"]')).toBeNull();
+});
+
+test("denied profile access explains the separate prerequisites and can start reauthorization", async () => {
+    getSnapchatMediaProfiles.mockRejectedValueOnce({ response: { data: { detail: { diagnostics: {
+        status: "provider_permission_denied", profile_scope_granted: false,
+        reauthorization_available: true,
+    } } } } });
+    startSnapchatConnection.mockRejectedValueOnce(new Error("owner-flow-test"));
+    await render();
+    expect(container.querySelector('[data-testid="snapchat-media-profile-remediation"]').textContent).toContain("تفعيل Public Profile API");
+    const reconnect = container.querySelector('[data-testid="snapchat-media-profile-reauthorize"]');
+    expect(reconnect).not.toBeNull();
+    await act(async () => reconnect.click());
+    expect(startSnapchatConnection).toHaveBeenCalledWith({ publicProfile: true });
+    expect(container.querySelector('input[type="text"]')).toBeNull();
+});
+
+test("profile permission denial cannot offer a scope that is not enabled for the app", async () => {
+    getSnapchatMediaProfiles.mockRejectedValueOnce({ response: { data: { detail: { diagnostics: {
+        status: "provider_permission_denied", reauthorization_available: false,
+    } } } } });
+    await render();
+    expect(container.querySelector('[data-testid="snapchat-media-profile-reauthorize"]')).toBeNull();
+    expect(container.querySelector('[data-testid="snapchat-media-profile-remediation"]')).not.toBeNull();
 });

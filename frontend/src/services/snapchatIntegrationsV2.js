@@ -41,8 +41,11 @@ function normalizePerformanceAccount(account = {}) {
     };
 }
 
-export async function startSnapchatConnection() {
-    const response = await api.post("/integrations-v2/snapchat/connect/start");
+export async function startSnapchatConnection({ publicProfile = false } = {}) {
+    const path = "/integrations-v2/snapchat/connect/start";
+    const response = publicProfile
+        ? await api.post(path, undefined, { params: { public_profile: true }, _mezanAuthRetried: true })
+        : await api.post(path);
     const authorizationUrl = String(response.data?.authorization_url || "").trim();
     if (!authorizationUrl) throw new Error("snapchat_authorization_url_missing");
 
@@ -56,8 +59,12 @@ export async function startSnapchatConnection() {
         parsed.protocol !== "https:"
         || parsed.hostname !== "accounts.snapchat.com"
         || parsed.pathname !== "/login/oauth2/authorize"
+        || parsed.username || parsed.password || parsed.port || parsed.hash
     ) {
         throw new Error("snapchat_authorization_url_untrusted");
+    }
+    if (publicProfile && !(parsed.searchParams.get("scope") || "").split(/\s+/).includes("snapchat-profile-api")) {
+        throw new Error("snapchat_public_profile_scope_missing");
     }
     return {
         authorization_url: authorizationUrl,
