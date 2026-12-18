@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period_finalB2513_frozen_original446_PASS_waiting_finalCI",
-  "updated_at": "2026-12-18T15:56:44.472114+00:00",
+  "state": "period2513_normal_merged_exactD_ready_cloud_preparation",
+  "updated_at": "2026-12-18T16:01:40.587377+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -709,15 +709,28 @@
       "artifact_bytes": 497177,
       "artifact_sha256": "13ad4ebf2b14d11ad7aeeabebfab20fd345c0412bf8c91861e336f5d78a3d839",
       "PR": 2513,
-      "draft": true,
+      "draft": false,
       "independent_Git_manifests": "PASS1484frontend/1687backend/365control/6critical",
-      "required4": "pending",
-      "both_clean_clones": "pending",
+      "required4": "all4SUCCESS",
+      "both_clean_clones": "bothSUCCESS",
       "source_ci_Mongo": "35+48+211 PASS",
       "shared_app_changed": false,
       "Live_grant_configured": false,
       "lease_created": false,
-      "published": false
+      "published": false,
+      "deployment_D": "2500239219fe81b4901efb9b31c7106a97b873ca",
+      "D_tree_equals_B": true,
+      "B_ancestor_D": true,
+      "A_to_D_intent_only": true,
+      "required4_B": "SUCCESS",
+      "both_clean_clones_B": "SUCCESS",
+      "Readiness_run": 50332045565,
+      "Security_run": 50332045665,
+      "Host20_job": 155262833407,
+      "Host24_job": 155262833637,
+      "source_Backend_full": "stillpending, must assess before publication",
+      "merged": true,
+      "next": "Fresh actualstatusfalse, preserve1426untracked+twoenv exceptintentionalnewdisabledpreviewkey; FFexactD; officialadapter; no lease/publication until sourceBackendassessed and exactLivegrantready"
     }
   },
   "salla_fresh_permission_read": {
