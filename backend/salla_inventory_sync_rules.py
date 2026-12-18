@@ -83,19 +83,28 @@ def _product_identifiers(product: dict[str, Any]) -> set[str]:
     return values
 
 
-def _matching_base_rows(
-    *,
-    product: dict[str, Any],
-    stock_rows: list[dict[str, Any]],
-    warehouse_id: str,
-) -> list[dict[str, Any]]:
-    identifiers = _product_identifiers(product)
-    return [
-        row
-        for row in stock_rows
-        if _text(row.get("warehouse_id")) == warehouse_id
-        and not identifiers.isdisjoint(row.get("identifiers") or set())
-    ]
+def _warehouse_matches(products, stock_rows, warehouse_id):
+    """Index once. An ambiguous match must never become a zero-stock write."""
+    owners = {}
+    for product in products:
+        pid = _text(product.get("salla_product_id"))
+        if pid:
+            for identifier in _product_identifiers(product):
+                owners.setdefault(identifier, set()).add(pid)
+
+    matches = {}
+    ambiguous = set()
+    for row in stock_rows:
+        if _text(row.get("warehouse_id")) != warehouse_id:
+            continue
+        candidates = set()
+        for identifier in row.get("identifiers") or ():
+            candidates.update(owners.get(_text(identifier), ()))
+        if len(candidates) > 1:
+            ambiguous.update(candidates)
+        elif candidates:
+            matches.setdefault(candidates.pop(), []).append(row)
+    return matches, ambiguous
 
 
 def _has_shared_stock_options(product, rows):
@@ -135,6 +144,7 @@ def build_mezan_branch_targets(
     issues: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
 
+    matches, ambiguous = _warehouse_matches(products, stock_rows, warehouse_id)
     for product in products:
         salla_product_id = _text(product.get("salla_product_id"))
         if not salla_product_id:
@@ -176,11 +186,14 @@ def build_mezan_branch_targets(
         except (TypeError, ValueError, OverflowError):
             low_stock_threshold = DEFAULT_LOW_STOCK_THRESHOLD
 
-        base_rows = _matching_base_rows(
-            product=product,
-            stock_rows=stock_rows,
-            warehouse_id=warehouse_id,
-        )
+        if salla_product_id in ambiguous:
+            issues.append({
+                "code": "ambiguous_stock_product",
+                "salla_product_id": salla_product_id,
+                "blocking": True,
+            })
+            continue
+        base_rows = matches.get(salla_product_id, [])
         variants = [
             row
             for row in product.get("variants") or []
@@ -198,7 +211,10 @@ def build_mezan_branch_targets(
             continue
 
         if variants:
-            assigned_row_keys: set[str] = set()
+            # Explicit variant IDs win. Legacy rows must match exactly one SKU.
+            assigned = set()
+            start = len(targets)
+            collision = False
             for variant in variants:
                 variant_id = _text(variant.get("id"))
                 variant_sku = _text(variant.get("sku")).upper()
@@ -221,7 +237,9 @@ def build_mezan_branch_targets(
                         )
                     ):
                         matching.append(row)
-                        assigned_row_keys.add(_text(row.get("key")))
+                        if id(row) in assigned:
+                            collision = True
+                        assigned.add(id(row))
                 available = sum(
                     _whole_available(row.get("remaining"))
                     for row in matching
@@ -249,10 +267,18 @@ def build_mezan_branch_targets(
                     "stockout_policy": stockout_policy,
                     "low_stock_threshold": low_stock_threshold,
                 })
+            if collision:
+                del targets[start:]
+                issues.append({
+                    "code": "ambiguous_stock_variant",
+                    "salla_product_id": salla_product_id,
+                    "blocking": True,
+                })
+                continue
             unassigned = [
                 row
                 for row in base_rows
-                if _text(row.get("key")) not in assigned_row_keys
+                if id(row) not in assigned
                 and _whole_available(row.get("remaining")) > 0
             ]
             if unassigned:
@@ -337,6 +363,11 @@ def build_branch_sync_plan(
         remote_unlimited = bool(remote.get("unlimited_quantity"))
         desired_quantity = _whole_available(target.get("desired_quantity"))
         desired_unlimited = bool(target.get("desired_unlimited"))
+        # Stock publication cannot opt a merchant out of unlimited sales.
+        # Retain Mezan's ready count for internal planning and verification.
+        if remote_unlimited:
+            target = {**target, "desired_unlimited": True}
+            desired_unlimited = True
         if remote_unlimited != desired_unlimited:
             operation = "overwrite"
             operation_quantity = desired_quantity
@@ -385,7 +416,7 @@ def executable_payload_row(
     reason_id: str,
 ) -> dict[str, Any] | None:
     operation = row.get("operation")
-    if operation == "noop":
+    if operation == "noop" or row.get("remote_unlimited"):
         return None
     return {
         "identifer_type": row["identifier_type"],
