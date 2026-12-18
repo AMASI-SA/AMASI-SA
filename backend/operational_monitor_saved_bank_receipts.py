@@ -10,7 +10,7 @@ Other personal/merchant banking sources are outside this reader's scope.
 """
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
@@ -67,7 +67,7 @@ def _exact_money(value):
         raise ValueError("bank statement amount invalid") from exc
 
 
-def prepared_saved_bank_receipt_reviews(snapshot, rows, *, owner_id):
+def prepared_saved_bank_receipt_reviews(snapshot, rows, *, owner_id, as_of=None):
     if (not isinstance(owner_id, str) or not owner_id
             or not isinstance(snapshot, dict)
             or snapshot.get("_id") != owner_id
@@ -76,6 +76,11 @@ def prepared_saved_bank_receipt_reviews(snapshot, rows, *, owner_id):
         raise ValueError("bank statement monitor owner scope invalid")
     started = snapshot.get("started_at")
     opening = _stamp(started)
+    now = datetime.now(timezone.utc) if as_of is None else as_of
+    if (not isinstance(now, datetime) or now.utcoffset() is None
+            or datetime.fromisoformat(started.replace("Z", "+00:00")) > now):
+        raise ValueError("bank monitor observation or opening invalid")
+    today = now.astimezone(ZoneInfo("Asia/Riyadh")).date()
     if not isinstance(rows, (tuple, list)) or len(rows) > MAX_ROWS:
         raise ValueError("saved bank receipt inventory incomplete")
     candidates, seen = [], set()
@@ -110,8 +115,10 @@ def prepared_saved_bank_receipt_reviews(snapshot, rows, *, owner_id):
             business = date.fromisoformat(row["movement_date"])
         except ValueError as exc:
             raise ValueError("saved bank receipt date invalid") from exc
-        if business <= opening:
-            continue  # Prior opening is historical, never a new due receipt.
+        if not opening < business <= today:
+            # The native bank reader excludes the opening day and future
+            # movement days; neither is a receipt currently due for review.
+            continue
         amount = _exact_money(row.get("amount"))
         candidates.append({
             "source_id": identity,

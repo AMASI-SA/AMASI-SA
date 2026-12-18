@@ -7,6 +7,8 @@ module reads saved metadata, not Salla or a bank, and never posts/retries.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 MAX_CASES = 600
 ALLOWED_STATUSES = frozenset({
     "pending", "refunded", "salla_refund_recorded",
@@ -15,7 +17,17 @@ ALLOWED_STATUSES = frozenset({
 CATEGORIES = frozenset({"returns", "return_shipping"})
 
 
-def prepared_saved_item_returns(snapshot, *, owner_id, category):
+def _instant(value):
+    if not isinstance(value, str) or not value or value != value.strip():
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return stamp.astimezone(timezone.utc) if stamp.utcoffset() is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def prepared_saved_item_returns(snapshot, *, owner_id, category, as_of=None):
     if category not in CATEGORIES:
         raise ValueError("return monitor category invalid")
     if (not isinstance(owner_id, str) or not owner_id
@@ -26,6 +38,11 @@ def prepared_saved_item_returns(snapshot, *, owner_id, category):
             or not isinstance(snapshot.get("started_at"), str)
             or not snapshot["started_at"]):
         raise ValueError("return monitor owner state invalid")
+    now = datetime.now(timezone.utc) if as_of is None else as_of
+    start = _instant(snapshot["started_at"])
+    if (not isinstance(now, datetime) or now.utcoffset() is None
+            or start is None or start > now):
+        raise ValueError("return monitor active window invalid")
     cases = snapshot.get("customer_returns", [])
     if not isinstance(cases, list) or len(cases) > MAX_CASES:
         raise ValueError("return monitor source not bounded")
@@ -53,6 +70,24 @@ def prepared_saved_item_returns(snapshot, *, owner_id, category):
             "source_type": "saved_item_return",
             "currency": "SAR",
         }
+        shipping = case.get("shipping")
+        if category == "return_shipping" and isinstance(shipping, dict) and shipping.get("kind") in (None, "none"):
+            continue
+        # Native shipping obligations use the return CASE date; this is not
+        # the original order date. An actual refunded item uses refunded_at,
+        # so a current refund on an older case stays in the current review.
+        action_at = _instant(case.get(
+            "refunded_at" if category == "returns" and status == "refunded" else "created_at"
+        ))
+        if action_at is None:
+            findings.append({
+                **base, "status": "source_unavailable",
+                "reason_code": "item_return_action_date_unverified",
+                "reason_label": "تاريخ إجراء المرتجع غير مثبت؛ لا يمكن نسبته للفترة الحالية",
+            })
+            continue
+        if not start <= action_at <= now:
+            continue
         if status not in ALLOWED_STATUSES:
             if category == "returns":
                 findings.append({
@@ -80,7 +115,6 @@ def prepared_saved_item_returns(snapshot, *, owner_id, category):
                         "reason_label": "مرتجع منتجات منفذ دون تحديد حساب الصرف الفعلي",
                     })
         else:
-            shipping = case.get("shipping")
             if not isinstance(shipping, dict):
                 findings.append({
                     **base, "status": "source_unavailable",

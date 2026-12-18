@@ -187,6 +187,64 @@ async def test_real_payroll_unknown_period_never_certifies_no_pending_salaries(d
 
 
 @pytest.mark.asyncio
+async def test_real_receipt_periods_preserve_current_approval_of_old_submission(db):
+    from bson import BSON
+    await owner(db)
+    await db.operational_balance_states_v1.insert_one({
+        "_id":"owner-one", "owner_id":"owner-one", "status":"active", "revision":1,
+        "started_at":"2026-10-31T21:30:01+00:00",
+        "engine":{"as_of":"2026-12-18T00:00:00+00:00", "issues":[]},
+    })
+    base = {"user_id":"owner-one", "driver_id":"driver-one", "order_id":"native-order",
+            "payment_method":"card_terminal", "amount":"200.00", "currency":"SAR", "status":"pending"}
+    rows = []
+    for name, submitted, extra in [
+        ("current", "2026-11-01T00:30:01+03:00", {}),
+        ("June", "2026-06-30T12:00:00+03:00", {}),
+        ("future", "2099-01-01T00:00:00Z", {}),
+        ("old-approved-now", "2026-06-30T12:00:00+03:00", {
+            "status":"approved", "reviewed_at":"2026-12-01T00:00:00Z",
+            "manual_approval_policy":"employee_manual_receipt_approval_v1",
+            "manual_approval_event_id":"a"*64, "financial_source":"manual",
+            "accounting_posting_status":"queued"}),
+        ("unknown", None, {}),
+    ]:
+        rows.append({"_id":name, "id":name, "assignment_id":name, "order_number":name,
+                     "receipt_reference":name, "submitted_at":submitted, **base, **extra})
+    await db.store_delivery_payment_reviews.insert_many(rows)
+    await db.store_delivery_receipts.insert_many([
+        {"_id":r["id"], "user_id":"owner-one", "assignment_id":r["id"],
+         "driver_id":"driver-one", "token":r["id"], "status":"bound", "sha256":"b"*64,
+         "content":b"PRIVATE-IMAGE"} for r in rows
+    ])
+    protected = ("users", "operational_balance_states_v1", "store_delivery_payment_reviews", "store_delivery_receipts")
+    before = {n:[BSON.encode(r) for r in await db[n].find({}).sort("_id",1).to_list(None)] for n in protected}
+    indexes = {n:await db[n].index_information() for n in protected}
+    await service.ensure_monitor_index(db)
+    for number in range(2):
+        if number:
+            await db[service.STATE].update_one({"_id":service._identity("owner-one")},
+                [{"$set":{"next_run_at":{"$subtract":["$$NOW",1]}}}])
+        result = await service.run_cycle(db)
+        assert result["status"] == "cycle_completed" and not result["financial_posting_performed"]
+        for category in ("driver_receipts", "pos_receipts"):
+            state = next(r for r in result["categories"] if r["category"] == category)
+            assert state["status"] == ("unchanged_partial" if number else "published_partial")
+            page = await section(db, "owner-one", category)
+            assert page["coverage"] == "partial" and page["count"] is None
+            items = {r["source_id"]:r for r in page["items"]}
+            assert set(items) == {"current", "old-approved-now", "unknown"}
+            assert items["current"]["status"] == "awaiting_approval"
+            assert items["old-approved-now"]["status"] == "awaiting_execution"
+            assert items["unknown"]["status"] == "source_unavailable"
+            assert "amount" not in items["unknown"]
+            assert "PRIVATE" not in repr(page)
+    for name in protected:
+        assert [BSON.encode(r) for r in await db[name].find({}).sort("_id",1).to_list(None)] == before[name]
+        assert await db[name].index_information() == indexes[name]
+
+
+@pytest.mark.asyncio
 async def test_failure_diagnosis_survives_actual_mongo_control_pipeline_only(db):
     from operational_monitor_failure_diagnostics import DIAGNOSTIC_SCHEMA, failure_diagnostic
     await owner(db)

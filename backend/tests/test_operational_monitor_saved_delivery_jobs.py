@@ -2,6 +2,7 @@
 import asyncio
 import sys
 import types
+from copy import deepcopy
 from datetime import datetime, timezone
 import pytest
 
@@ -77,6 +78,36 @@ def test_pending_or_retried_worker_is_not_falsely_missing_ledger(status):
 def test_deliveries_outside_opening_not_enrolled_as_historical_ledger():
     x=scan(events=[event(occurred_at="2026-11-01T12:00:00+03:00")])
     assert x["findings"]==[]
+
+
+@pytest.mark.parametrize("category,method", [("cash_receipts","cash"),("drivers","card_terminal")])
+def test_future_delivery_event_is_not_current_held_cash_or_fee(category, method):
+    value=scan(category,events=[event(method,occurred_at="2099-06-30T12:00:00Z")])
+    assert value["findings"]==[] and value["count"] is None
+
+
+@pytest.mark.parametrize("category,method", [("cash_receipts","cash"),("drivers","card_terminal")])
+def test_delivery_at_current_observation_stays_eligible_and_source_is_immutable(category,method):
+    now=datetime(2026,12,12,21,0,tzinfo=timezone.utc)
+    rows=[event(method,occurred_at="2026-12-13T00:00:00+03:00")]
+    before=deepcopy(rows)
+    value=prepared_delivery_job_cases(snapshot(),rows,owner_id="owner",category=category,as_of=now)
+    assert value["observed_count"]==1 and rows==before
+    assert value["financial_posting_performed"] is False
+    rows[0]["occurred_at"]="2026-12-13T00:00:00.000001+03:00"
+    assert prepared_delivery_job_cases(snapshot(),rows,owner_id="owner",category=category,as_of=now)["findings"]==[]
+
+
+@pytest.mark.parametrize("clock", [datetime(2026,12,18), "2026-12-18T00:00:00Z"])
+def test_delivery_observation_requires_timezone(clock):
+    with pytest.raises(ValueError,match="observation"):
+        prepared_delivery_job_cases(snapshot(),[],owner_id="owner",category="cash_receipts",as_of=clock)
+
+
+@pytest.mark.parametrize("occurred_at", [None,"2026-12-12T21:00:00"])
+def test_delivery_without_zoned_event_time_does_not_become_false_zero(occurred_at):
+    with pytest.raises(ValueError,match="time"):
+        scan(events=[event(occurred_at=occurred_at)])
 
 
 def test_ambiguous_merchant_or_delivery_event_id_fails_closed():

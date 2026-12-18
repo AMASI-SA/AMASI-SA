@@ -37,7 +37,14 @@ def _utc(value):
     return value.astimezone(timezone.utc)
 
 
-def prepared_saved_order_inbox(snapshot, events, *, owner_id):
+def _observation(as_of):
+    now = datetime.now(timezone.utc) if as_of is None else as_of
+    if not isinstance(now, datetime) or now.utcoffset() is None:
+        raise ValueError("signed order monitor observation timezone invalid")
+    return now.astimezone(timezone.utc)
+
+
+def prepared_saved_order_inbox(snapshot, events, *, owner_id, as_of=None):
     if (not isinstance(owner_id, str) or not owner_id.strip()
             or not isinstance(snapshot, dict)
             or snapshot.get("_id") != owner_id
@@ -51,6 +58,9 @@ def prepared_saved_order_inbox(snapshot, events, *, owner_id):
             raise ValueError("opening timezone invalid")
     except (TypeError, ValueError) as exc:
         raise ValueError("signed order monitor opening invalid") from exc
+    now = _observation(as_of)
+    if start > now:
+        raise ValueError("signed order monitor opening is in the future")
     if not isinstance(events, (list, tuple)) or len(events) > MAX_EVENTS:
         raise ValueError("signed order monitor inbox exceeds bounded scope")
 
@@ -68,7 +78,7 @@ def prepared_saved_order_inbox(snapshot, events, *, owner_id):
             raise ValueError("signed order monitor event identity invalid")
         seen.add(event_id)
         created = _utc(event.get("created_at"))
-        if created < start.astimezone(timezone.utc):
+        if not start.astimezone(timezone.utc) <= created <= now:
             continue
         type_ = (event.get("event") or {}).get("event")
         if type_ not in SOURCE_EVENTS:
@@ -145,6 +155,7 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
     """Dedicated worker read, never in finance route or Salla writer."""
     if not isinstance(owner_id, str) or not owner_id.strip():
         raise ValueError("signed order monitor owner invalid")
+    observed_at = _observation(None)
     from operational_state_pages import read_view
     state = await read_view(
         db, {"_id": owner_id, "owner_id": owner_id},
@@ -170,6 +181,6 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
     from operational_monitor_source_batches import source_batches, combine_candidates
     pages = []
     async for events in source_batches(db, INBOX, query, FIELDS, owner_id=owner_id, size=MAX_EVENTS):
-        pages.append(prepared_saved_order_inbox(state, events, owner_id=owner_id))
+        pages.append(prepared_saved_order_inbox(state, events, owner_id=owner_id, as_of=observed_at))
     return combine_candidates("orders", pages,
         "paged_saved_signed_order_event_inbox_without_complete_paid_inventory")

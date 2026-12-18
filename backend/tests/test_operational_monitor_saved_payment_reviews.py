@@ -3,6 +3,8 @@ import asyncio
 import hashlib
 import sys
 import types
+from copy import deepcopy
+from datetime import datetime, timezone
 
 import pytest
 
@@ -21,6 +23,7 @@ def review(**changes):
         "event_type": "order.payment.updated",
         "reason_codes": ["provider_capture_evidence_incomplete"],
         "status": "pending_evidence", "source_ref": "private-source-event-id",
+        "created_at": "2026-12-12T10:00:00+03:00",
         "customer_phone": "DO-NOT-LEAK", "amount": "500.00",
     }
     row.update(changes)
@@ -94,3 +97,44 @@ def test_worker_reads_existing_saved_queue_without_salla_or_posting(monkeypatch)
     assert value["observed_count"] == 1
     assert value["source_reads_performed"] is True
     assert value["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("created_at", [
+    "2026-06-30T12:00:00+03:00", "2099-06-30T12:00:00+03:00",
+])
+def test_review_action_outside_current_period_is_not_current_payment_gap(created_at):
+    result = scan({KEY: review(created_at=created_at, provider="invalid")})
+    assert result["findings"] == []
+    assert result["count"] is None and result["coverage"] == "partial"
+
+
+@pytest.mark.parametrize("created_at", [None, "2026-12-12", "2026-12-12T10:00:00", "invalid"])
+def test_review_without_zoned_action_date_remains_unknown(created_at):
+    result = scan({KEY: review(created_at=created_at)})
+    assert result["observed_count"] == 1
+    assert result["findings"][0]["status"] == "source_unavailable"
+    assert result["findings"][0]["reason_code"] == "payment_evidence_review_date_unverified"
+
+
+def test_current_review_on_old_order_uses_inclusive_action_instants_and_keeps_sources_immutable():
+    record = review(created_at="2026-11-01T00:30:01+03:00",
+                    order_created_at="2026-06-30T12:00:00+03:00")
+    saved = {**state({KEY: record}), "started_at": "2026-10-31T21:30:01Z"}
+    before = deepcopy(saved)
+    now = datetime(2026,10,31,21,30,1,tzinfo=timezone.utc)
+    out = prepared_saved_payment_reviews(saved,owner_id="owner",as_of=now)
+    assert out["observed_count"] == 1
+    assert out["findings"][0]["reason_code"] == "payment_capture_evidence_pending"
+    assert saved == before and out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("clock", [datetime(2026,12,18), "2026-12-18T00:00:00Z"])
+def test_unzoned_or_non_datetime_observation_cannot_certify_payment_period(clock):
+    with pytest.raises(ValueError, match="window"):
+        prepared_saved_payment_reviews(state(),owner_id="owner",as_of=clock)
+
+
+@pytest.mark.parametrize("started", ["invalid", "2026-12-01T00:00:00", "2099-01-01T00:00:00Z"])
+def test_bad_or_future_start_cannot_publish_empty_payment_review_period(started):
+    with pytest.raises(ValueError, match="window"):
+        prepared_saved_payment_reviews({**state({}),"started_at":started},owner_id="owner")

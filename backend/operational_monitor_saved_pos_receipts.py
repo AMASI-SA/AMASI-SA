@@ -15,6 +15,7 @@ from operational_monitor_saved_driver_receipts import (
     MAX_REVIEWS, MAX_RECEIPTS, REVIEWS, RECEIPTS,
     FIELDS_REVIEW, FIELDS_RECEIPT,
     prepared_driver_receipt_candidates,
+    receipt_operational_period,
 )
 
 CATEGORY = "pos_receipts"
@@ -24,7 +25,8 @@ LABEL_PENDING = "إيصال شبكة موصل محفوظ بانتظار اعتم
 LABEL_APPROVED = "تم اعتماد إيصال شبكة الموصل ولم تتأكد مطابقة أثره المحاسبي؛ لا تُكرر القيد"
 
 
-def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id):
+def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id,
+                                          started_at, as_of=None):
     """Project ONLY card-terminal review candidates into monitor-only fields.
 
     Reuses validation of original receipt token, immutable image digest,
@@ -45,7 +47,7 @@ def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id):
             raise ValueError("pos monitor review source out of scope")
 
     scoped = prepared_driver_receipt_candidates(
-        reviews, receipts, owner_id=owner_id,
+        reviews, receipts, owner_id=owner_id, started_at=started_at, as_of=as_of,
     )
     findings = []
     for item in scoped["findings"]:
@@ -80,12 +82,13 @@ def prepared_saved_pos_receipt_candidates(reviews, receipts, *, owner_id):
     }
 
 
-async def collect_saved_pos_receipt_candidates(db, owner_id):
+async def collect_saved_pos_receipt_candidates(db, owner_id, *, as_of=None):
     """Optional worker-only bounded metadata read; no original image/GL read."""
     if (type(owner_id) is not str or not owner_id.strip()
             or len(owner_id) > 256):
         raise ValueError("pos monitor owner invalid")
 
+    start, clock = await receipt_operational_period(db, owner_id, as_of=as_of)
     cursor = db[REVIEWS].find(
         {"user_id": owner_id, "payment_method": METHOD,
          "status": {"$in": sorted(ACCEPTED)}},
@@ -97,7 +100,8 @@ async def collect_saved_pos_receipt_candidates(db, owner_id):
 
     ids = [row.get("assignment_id") for row in reviews if isinstance(row, dict)]
     if not reviews:
-        return {**prepared_saved_pos_receipt_candidates([], [], owner_id=owner_id),
+        return {**prepared_saved_pos_receipt_candidates(
+                    [], [], owner_id=owner_id, started_at=start, as_of=clock),
                 "source_reads_performed": True}
     if (len(ids) != len(reviews)
             or any(type(x) is not str or not x.strip() for x in ids)):
@@ -113,6 +117,6 @@ async def collect_saved_pos_receipt_candidates(db, owner_id):
         raise ValueError("pos monitor receipt source truncated")
 
     result = prepared_saved_pos_receipt_candidates(
-        reviews, receipts, owner_id=owner_id,
+        reviews, receipts, owner_id=owner_id, started_at=start, as_of=clock,
     )
     return {**result, "source_reads_performed": True}

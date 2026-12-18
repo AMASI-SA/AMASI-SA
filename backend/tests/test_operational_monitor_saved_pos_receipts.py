@@ -3,6 +3,7 @@
 These tests never contact bank/POS APIs or production and cannot post/approve.
 """
 import asyncio
+from copy import deepcopy
 
 import pytest
 
@@ -12,9 +13,12 @@ from operational_monitor_saved_pos_receipts import (
     collect_saved_pos_receipt_candidates, prepared_saved_pos_receipt_candidates,
 )
 from operational_monitor_partial_candidate_bridge import candidate_proof
+from operational_monitor_saved_driver_receipts import OPERATIONAL_STATE, PERIOD_FIELDS
 
 
 OWNER = "owner-fixture"
+START = "2026-10-31T21:30:01.284707Z"
+NOW = "2026-12-18T12:00:00Z"
 
 
 def review(**changes):
@@ -27,6 +31,8 @@ def review(**changes):
         "receipt_reference": "private-receipt-token",
         "customer_phone": "PRIVATE-CUSTOMER-PHONE",
         "bank_account": "PRIVATE-BANK-ID",
+        "submitted_at": "2026-12-14T12:00:00Z",
+        "reviewed_at": "2026-12-15T12:00:00Z",
     }
     value.update(changes)
     return value
@@ -44,11 +50,11 @@ def receipt(**changes):
     return value
 
 
-def project(reviews=None, receipts=None, *, owner_id=OWNER):
+def project(reviews=None, receipts=None, *, owner_id=OWNER, started_at=START, as_of=NOW):
     return prepared_saved_pos_receipt_candidates(
         [review()] if reviews is None else reviews,
         [receipt()] if receipts is None else receipts,
-        owner_id=owner_id,
+        owner_id=owner_id, started_at=started_at, as_of=as_of,
     )
 
 
@@ -134,7 +140,8 @@ def test_no_image_customer_phone_bank_or_private_token_in_projection():
 
 def test_same_original_review_id_in_pos_and_driver_is_not_new_financial_event():
     from operational_monitor_saved_driver_receipts import prepared_driver_receipt_candidates
-    underlying = prepared_driver_receipt_candidates([review()], [receipt()], owner_id=OWNER)
+    underlying = prepared_driver_receipt_candidates(
+        [review()], [receipt()], owner_id=OWNER, started_at=START, as_of=NOW)
     narrowed = project()
     assert narrowed["findings"][0]["source_id"] == underlying["findings"][0]["source_id"]
     assert narrowed["findings"][0]["status"] == underlying["findings"][0]["status"]
@@ -182,13 +189,25 @@ class Collection:
         return self.cursor
 
 
+class PeriodCollection:
+    def __init__(self, value):
+        self.value, self.reads = value, []
+    async def find_one(self, query, fields, *, max_time_ms):
+        self.reads.append((query, fields, max_time_ms))
+        return deepcopy(self.value)
+
+
 class Database:
     def __init__(self, reviews, receipts):
         self.reviews = Collection(reviews)
         self.receipts = Collection(receipts)
+        self.period = PeriodCollection({"_id": OWNER, "owner_id": OWNER,
+                                        "status": "active", "started_at": START})
         self.collections_read = []
     def __getitem__(self, collection):
         self.collections_read.append(collection)
+        if collection == OPERATIONAL_STATE:
+            return self.period
         if collection == REVIEWS:
             return self.reviews
         if collection == RECEIPTS:
@@ -198,11 +217,12 @@ class Database:
 
 def test_collector_queries_only_owner_scoped_card_terminal_metadata():
     db = Database([review()], [receipt()])
-    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER))
+    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
     assert out["category"] == CATEGORY
     assert out["source_reads_performed"] is True
     assert out["financial_posting_performed"] is False
-    assert db.collections_read == [REVIEWS, RECEIPTS]
+    assert db.collections_read == [OPERATIONAL_STATE, REVIEWS, RECEIPTS]
+    assert db.period.reads == [({"_id": OWNER, "owner_id": OWNER}, PERIOD_FIELDS, 1500)]
     assert db.reviews.query == {
         "user_id": OWNER, "payment_method": METHOD,
         "status": {"$in": sorted(ACCEPTED)},
@@ -223,24 +243,24 @@ def test_collector_queries_only_owner_scoped_card_terminal_metadata():
 
 def test_no_pos_reviews_cannot_trigger_receipt_query_or_claim_complete():
     db = Database([], [])
-    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER))
+    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
     assert out["observed_count"] == 0
     assert out["count"] is None
-    assert db.collections_read == [REVIEWS]
+    assert db.collections_read == [OPERATIONAL_STATE, REVIEWS]
 
 
 def test_truncated_source_refuses_to_show_completeness():
     db = Database([review(id=f"review-{n}") for n in range(MAX_REVIEWS + 1)], [])
     with pytest.raises(ValueError, match="truncated"):
-        asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER))
+        asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
     db = Database([review()], [receipt(token=f"receipt-{n}") for n in range(MAX_RECEIPTS + 1)])
     with pytest.raises(ValueError, match="truncated"):
-        asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER))
+        asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
 
 
 def test_partial_monitor_candidate_never_certifies_accounting_effects():
     db = Database([review()], [receipt()])
-    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER))
+    out = asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
     proof, rows = candidate_proof(
         OWNER, out, observed_at="2026-12-14T04:00:00+00:00"
     )
@@ -266,10 +286,68 @@ def test_shared_pos_view_keeps_original_manual_receipt_accounting_stage(
         accounting_posting_status=stage)
     pos=project(reviews=[row])
     from operational_monitor_saved_driver_receipts import prepared_driver_receipt_candidates
-    driver=prepared_driver_receipt_candidates([row], [receipt()], owner_id=OWNER)
+    driver=prepared_driver_receipt_candidates(
+        [row], [receipt()], owner_id=OWNER, started_at=START, as_of=NOW)
     assert pos["findings"][0]["status"]==driver["findings"][0]["status"]==expected
     assert pos["findings"][0]["reason_code"]==driver["findings"][0]["reason_code"]
     assert pos["findings"][0]["source_id"]==driver["findings"][0]["source_id"]
     assert pos["financial_posting_performed"] is False
     assert pos["coverage"]=="partial" and pos["count"] is None
     assert "recorded_effect_id" not in pos["findings"][0]
+
+
+@pytest.mark.parametrize("action_at", ["2026-06-30T12:00:00Z", "2099-01-01T12:00:00Z"])
+def test_pending_pos_outside_operational_period_is_not_current_work(action_at):
+    out = project(reviews=[review(submitted_at=action_at)])
+    assert out["observed_count"] == 0
+    assert out["findings"] == [] and out["count"] is None
+
+
+def test_current_pos_approval_of_old_submission_is_preserved_in_both_views():
+    row = review(status="approved", submitted_at="2026-06-30T12:00:00Z",
+                 reviewed_at="2026-12-18T11:00:00Z",
+                 manual_approval_policy="employee_manual_receipt_approval_v1",
+                 manual_approval_event_id="b" * 64,
+                 financial_source="manual", accounting_posting_status="queued")
+    out = project(reviews=[row])
+    from operational_monitor_saved_driver_receipts import prepared_driver_receipt_candidates
+    driver = prepared_driver_receipt_candidates(
+        [row], [receipt()], owner_id=OWNER, started_at=START, as_of=NOW)
+    assert out["observed_count"] == driver["observed_count"] == 1
+    assert out["findings"][0]["status"] == driver["findings"][0]["status"] == "awaiting_execution"
+    assert out["findings"][0]["source_id"] == driver["findings"][0]["source_id"]
+
+
+@pytest.mark.parametrize("status,field", [("pending", "submitted_at"), ("approved", "reviewed_at")])
+@pytest.mark.parametrize("bad", [None, "2026-12-14T12:00:00", "invalid"])
+def test_unproved_pos_action_date_is_unknown_without_amount_or_reposting(status, field, bad):
+    out = project(reviews=[review(status=status, **{field: bad})])
+    row = out["findings"][0]
+    assert row["status"] == "source_unavailable"
+    assert row["reason_code"] == "driver_receipt_action_date_unverified"
+    assert "amount" not in row and "expected_effect" not in row
+    assert out["count"] is None and out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("bad", [None, {"_id": OWNER, "owner_id": "foreign", "status": "active", "started_at": START},
+                                    {"_id": "foreign", "owner_id": OWNER, "status": "active", "started_at": START},
+                                    {"_id": OWNER, "owner_id": OWNER, "status": "closed", "started_at": START},
+                                    {"_id": OWNER, "owner_id": OWNER, "status": "active", "started_at": "2026-11-01"}])
+def test_pos_requires_exact_active_owner_period_before_source_query(bad):
+    db = Database([review()], [receipt()])
+    db.period = PeriodCollection(bad)
+    with pytest.raises(ValueError, match="period"):
+        asyncio.run(collect_saved_pos_receipt_candidates(db, OWNER, as_of=NOW))
+    assert db.collections_read == [OPERATIONAL_STATE]
+    assert db.reviews.query is None and db.receipts.query is None
+
+
+def test_pos_requires_aware_period_and_preserves_source_rows():
+    rows, evidence = [review()], [receipt()]
+    original = deepcopy((rows, evidence))
+    with pytest.raises(ValueError, match="period"):
+        project(rows, evidence, started_at="2026-11-01")
+    with pytest.raises(ValueError, match="period"):
+        project(rows, evidence, as_of="2026-12-18T12:00:00")
+    project(rows, evidence)
+    assert (rows, evidence) == original

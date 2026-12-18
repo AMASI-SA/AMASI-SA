@@ -3,6 +3,7 @@ import asyncio
 import hashlib
 import sys
 import types
+from copy import deepcopy
 from datetime import datetime, timezone
 
 import pytest
@@ -79,6 +80,34 @@ def test_wrong_prospective_marker_needs_review_not_automatic_retry():
 def test_signed_event_prior_to_opening_is_excluded_without_backfill():
     result=classify([event(created_at=datetime(2026,11,1,tzinfo=timezone.utc))])
     assert result["findings"]==[] and result["count"] is None
+
+
+def test_future_signed_event_is_not_a_current_payment_hold():
+    result=classify([event(created_at=datetime(2099,6,30,tzinfo=timezone.utc),
+                           state="done", operational_prospective_payment={"status":"invalid"})])
+    assert result["findings"]==[] and result["count"] is None
+
+
+def test_signed_event_at_observation_is_inclusive_and_metadata_not_mutated():
+    now=datetime(2026,12,12,23,0,tzinfo=timezone.utc)
+    rows=[event(created_at=now)]
+    before=deepcopy(rows)
+    value=prepared_saved_order_inbox(saved(),rows,owner_id="owner",as_of=now)
+    assert value["observed_count"]==1 and rows==before
+    assert value["financial_posting_performed"] is False
+    rows[0]["created_at"]=datetime(2026,12,12,23,0,0,1,tzinfo=timezone.utc)
+    assert prepared_saved_order_inbox(saved(),rows,owner_id="owner",as_of=now)["findings"]==[]
+
+
+@pytest.mark.parametrize("clock", [datetime(2026,12,18), "2026-12-18T00:00:00Z"])
+def test_signed_inbox_observation_requires_timezone(clock):
+    with pytest.raises(ValueError,match="observation"):
+        prepared_saved_order_inbox(saved(),[],owner_id="owner",as_of=clock)
+
+
+def test_missing_native_inbox_timestamp_keeps_source_unknown():
+    with pytest.raises(ValueError,match="timestamp"):
+        classify([event(created_at=None)])
 
 def test_unknown_payment_event_and_invalid_owner_are_fenced():
     result=classify([event(event={"event":"some.other.event"})])
