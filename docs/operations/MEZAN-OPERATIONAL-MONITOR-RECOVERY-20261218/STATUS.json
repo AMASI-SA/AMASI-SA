@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "source04af_frozen_final_CI_pending_original_financial_source_acceptance_passed",
-  "updated_at": "2026-12-18T13:53:35.334067+00:00",
+  "state": "source2506_normally_merged_exactA_candidate_pending_no_new_publication",
+  "updated_at": "2026-12-18T14:00:27.081682+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -310,11 +310,11 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "Frozen source for final exact-head review/CI; no further source change planned absent a demonstrated failure",
+    "state": "Source normally merged after4 required SUCCESS and828 Salla tests; exactA candidate and full Operational Backend pending",
     "production_merge_allowed_before_current_lease_closes": false,
     "source_head": "04af3e2babd74ca6d94b606e4a8cc905e7b243aa",
     "PR": 2506,
-    "draft": true,
+    "draft": false,
     "paths": 17,
     "policy_transport_default_pause_tests": "39 PASS",
     "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
@@ -394,14 +394,21 @@
       "financial_monitor_native_reader_modules_byte_identical_to_accepted_e2a": true
     },
     "exact_final_CI": {
-      "state": "pending",
+      "state": "4 required SUCCESS; Salla828 PASS/96 subtests; payment policy and Snapchat SUCCESS; full Operational Backend pending",
       "head": "04af3e2babd74ca6d94b606e4a8cc905e7b243aa",
       "Readiness": 50309049309,
       "Security": 50309049535,
       "Salla_real_Mongo": 50309049211,
       "payment_policy": 50309049452,
       "Snapchat": 50309049347,
-      "full_Operational": 50309049439
-    }
+      "full_Operational": 50309049439,
+      "TrackF": "one unchanged baseline static V2-isolation failure,890 PASS/549 subtests; not suppressed"
+    },
+    "source_A": "b62f423b9fe9fb3f666df1ad1bf3fbbf00e4db9c",
+    "source_merge_tree_equals_reviewed_head": true,
+    "release_branch": "codex/principal-readers-release-20261218",
+    "last_cloud_actual_guard_active": false,
+    "last_cloud_HEAD": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
+    "Production_published_this_increment": false
   }
 }
