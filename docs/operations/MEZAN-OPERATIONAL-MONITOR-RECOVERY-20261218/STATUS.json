@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_cloud_FF_verified_official_adapter_running",
-  "updated_at": "2026-12-18T12:39:41.910855+00:00",
+  "state": "diagnostic_publication_started_owned_lease_wait_newgreen_then_verify3",
+  "updated_at": "2026-12-18T12:43:05.636300+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -227,7 +227,7 @@
     "exact_B_required_checks": "SUCCESS",
     "exact_B_both_clean_clone_rehearsals": "SUCCESS run50295555319 Host20 job155137026550/Host24 job155137026639",
     "app_changed_by_this_increment": true,
-    "published_by_this_increment": false,
+    "published_by_this_increment": "started not complete",
     "deployment_D": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "intent_PR_merged": true,
     "deployment_tree": "cdad98eab1fd3ecf41aa0e0e43c54fae12ac43ce",
@@ -241,6 +241,30 @@
     "untracked_files_preserved_across_FF": 1426,
     "env_files_byte_identical": 2,
     "workspace_preservation_sha256": "6a4cba936cb219a187d94d70fd4345f1eedb45cdda81dc413314f2ee25cec453",
-    "official_adapter": "running no lease"
+    "official_adapter": "PASS exit0 72.72s",
+    "materialized_identity_equals_intent_runtime_identity": true,
+    "materialized_identity_sha256": "191eaee495b435166bb905c1bf8231cbcb929563f664f96963806b01fc475a99",
+    "adapter_log_sha256": "d733ae905a74f98214cf7396591091bc48890cb9ad6655fc47596a72d7ad532b",
+    "unrelated_untracked_unchanged_after_adapter": 1426,
+    "env_files_byte_identical_after_adapter": 2,
+    "actor": "monitor-diagnostics-20261218-01a279e1",
+    "prepared_at": "2026-12-18T12:41:42.237075+00:00",
+    "prepare_receipt_sha256": "91127939961f5b5fc07afd309820bf9ac527d6f82a8b38d7b05d52fec0e6c682",
+    "immediate_final_prepublish": "SUCCESS exit0 exactD/A/rg5",
+    "prepublish_receipt_sha256": "8ecb7b6c6eff72fd85dd02d2dc022dbd1a21f3548ed68fd6dbaa8150a82ea60f",
+    "owned_lease_active": true,
+    "publication_clicks": 1,
+    "publication_event": "1e9d9193-01ee-57d6-a837-4bb3e79c175e",
+    "publication_started_native_Riyadh": "Dec18 15:42",
+    "new_visible_green_success": false,
+    "official_verify3": false
+  },
+  "salla_recovery_increment": {
+    "branch": "codex/salla-order-transactions-recovery-20261218",
+    "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
+    "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
+    "edits": false,
+    "state": "created attached; actual order_id GET200 proves global pause is blocking valid current-owner read; transaction states and narrow gate to review",
+    "production_merge_allowed_before_current_lease_closes": false
   }
 }
