@@ -6,9 +6,12 @@
   ],
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/supplier-categories-received-20261218",
+  "source_checkpoint": "c3884ca2ac380a75b8aae938a61713bb04602b8e",
+  "status_branch": "codex/supplier-received-status-20261218",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2507",
   "base_sha": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
   "native_release_sha_unchanged": "e8d2205f4624ae917748bef37915aae77103ada2",
-  "stage": "local_affected_suites_verified_hosted_ci_pending",
+  "stage": "local_and_focused_hosted_checks_verified_final_ci_pending",
   "root_causes": [
     "Native supplier creation requests /suppliers-v2/workspace, which was absent from the employee request bridge, returning mobile_app_route_not_allowed.",
     "The installed historical workspace guard did not accept received_only, although the native workspace route always supplied that keyword, causing a server error."
@@ -25,6 +28,14 @@
     "scope": "Synthetic isolated in-memory Mongo only. Covers category-only supplier creation, tenant isolation, permission revocation, denied financial routes, 105 received files, native/monitoring parity, current status changes and no receipt/history mutation.",
     "broader_command": "python -m pytest -q tests/test_native_supplier_received_regressions.py tests/test_mobile_app_request_context.py tests/test_supplier_category_contract.py tests/test_mobile_employee_monitoring_workspace_owner.py tests/test_preparation_route_history.py tests/test_preparation_supplier_dispatch.py tests/test_mobile_app_permissions.py --tb=short --disable-warnings",
     "broader_result": "exit 0; 127 passed; no skips; 12.67 seconds",
+    "hosted_focused": "Stage-count job 50305171311 succeeded:88 passed on isolated Mongo, including the new HTTP regressions. Readiness frontend build, security contracts, tracking, review and CodeQL also succeeded. Final broad Operational Balance Backend and Stock Eligibility jobs remain pending at this checkpoint.",
+    "native_commands": [
+      "node frontend/scripts/verify-supplier-category-services.cjs",
+      "node frontend/scripts/verify-operations-monitoring.cjs",
+      "node frontend/scripts/verify-build20-receiving-flow.cjs"
+    ],
+    "native_results": "All three commands exit0; existing category/service picker and monitoring bindings verified, plus all46 receiving/invoice scenarios. No real network calls or business writes; post-fix live device acceptance requires deployment.",
+    "candidate_intent": "Governed source build artifact 17230593236 from run50305171296 names exact source c3884ca2ac380a75b8aae938a61713bb04602b8e and base e2b2a1cae9f2195e7a76707cced26a42671922ec. Windows standalone candidate loading refused POSIX source permissions .env:0666; no validator was weakened. Actual Linux package-adapter rehearsal, intent-only commit, lease and production verification have not been performed for this fix.",
     "live_before": "The installed signed native build reproduced the reported My Products received-page error. No live supplier was created."
   },
   "production_changed": false,
@@ -32,5 +43,5 @@
   "apk_changed": false,
   "release_lease_created": false,
   "unrelated_work_preserved": "Original dirty checkout, existing release worktrees and peer production monitor diagnostics are untouched.",
-  "next_safe_action": "Run affected existing suites, inspect the complete diff, push a recoverable task checkpoint and open a Draft PR against the freshly verified production branch. Complete all applicable CI before any release decision."
+  "next_safe_action": "Observe the remaining PR2507 CI, retain the final status/continuation ledger, and present the tested source-only Draft PR. This documentation branch must not be deployed or merged into a frozen release pair. A separately authorized publication requires a fresh production base, reviewed intent-only B, the actual Linux package adapter and the full current release gate; no old release identity may be reused."
 }
