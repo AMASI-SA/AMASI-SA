@@ -1,0 +1,36 @@
+{
+  "task_id": "NATIVE-SUPPLIER-RECEIVED-20261218",
+  "scope": [
+    "Allow the native supplier category/service catalog GET for employees with the suppliers page permission.",
+    "Restore My Products workspace reads with the installed route guard and preserve the complete current-received-piece contract."
+  ],
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/supplier-categories-received-20261218",
+  "base_sha": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
+  "native_release_sha_unchanged": "e8d2205f4624ae917748bef37915aae77103ada2",
+  "stage": "local_affected_suites_verified_hosted_ci_pending",
+  "root_causes": [
+    "Native supplier creation requests /suppliers-v2/workspace, which was absent from the employee request bridge, returning mobile_app_route_not_allowed.",
+    "The installed historical workspace guard did not accept received_only, although the native workspace route always supplied that keyword, causing a server error."
+  ],
+  "changes": [
+    "Exact GET-only catalog permission bridge; unrelated supplier financial/payment routes remain excluded.",
+    "Forward received_only through the installed wrapper. The canonical bounded received-stage read retains its complete files/counts without the generic historical file cap or route-transition writes.",
+    "HTTP regressions run with the real identity bridge and installed guard; CI executes them alongside the existing stage, permission and supplier contracts."
+  ],
+  "verification": {
+    "baseline": "4 expected regression failures, 6 passing permission controls. Catalog returned 403; native workspaces returned 500.",
+    "focused_command": "python -m pytest -q tests/test_native_supplier_received_regressions.py --tb=short --disable-warnings",
+    "focused_result": "exit 0; 10 passed; 3.34 seconds",
+    "scope": "Synthetic isolated in-memory Mongo only. Covers category-only supplier creation, tenant isolation, permission revocation, denied financial routes, 105 received files, native/monitoring parity, current status changes and no receipt/history mutation.",
+    "broader_command": "python -m pytest -q tests/test_native_supplier_received_regressions.py tests/test_mobile_app_request_context.py tests/test_supplier_category_contract.py tests/test_mobile_employee_monitoring_workspace_owner.py tests/test_preparation_route_history.py tests/test_preparation_supplier_dispatch.py tests/test_mobile_app_permissions.py --tb=short --disable-warnings",
+    "broader_result": "exit 0; 127 passed; no skips; 12.67 seconds",
+    "live_before": "The installed signed native build reproduced the reported My Products received-page error. No live supplier was created."
+  },
+  "production_changed": false,
+  "financial_writes": false,
+  "apk_changed": false,
+  "release_lease_created": false,
+  "unrelated_work_preserved": "Original dirty checkout, existing release worktrees and peer production monitor diagnostics are untouched.",
+  "next_safe_action": "Run affected existing suites, inspect the complete diff, push a recoverable task checkpoint and open a Draft PR against the freshly verified production branch. Complete all applicable CI before any release decision."
+}
