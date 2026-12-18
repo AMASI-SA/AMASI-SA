@@ -48,6 +48,8 @@ async def test_real_denial_is_durable_and_only_changes_exact_integration_metadat
     await db.general_ledger.insert_one(deepcopy(financial))
     context = await authorized(db)
     assert context is not None and "PRIVATE" not in repr(context)
+    # A token refresh racing the denied GET is not a new permission proof.
+    await db.salla_integrations.update_one({"_id": "binding"}, {"$inc": {"token_revision": 1}})
     assert await deny_order_transaction_grant(db, context)
     assert await authorized(db) is None
     await db.salla_integrations.update_one({"_id": "binding"}, {"$inc": {"token_revision": 1}})
@@ -55,7 +57,7 @@ async def test_real_denial_is_durable_and_only_changes_exact_integration_metadat
     binding = await db.salla_integrations.find_one({"_id": "binding"})
     assert binding[BLOCK_FIELD] == {"schema": 1, "grant_sha256": context.grant_sha256, "status_code": 403}
     del binding[BLOCK_FIELD]
-    assert binding == {**BINDING, "token_revision": 4}
+    assert binding == {**BINDING, "token_revision": 5}
     assert await db.general_ledger.find_one({"_id": financial["_id"]}) == financial
     assert set(await db.list_collection_names()) == {"users", "salla_integrations", "general_ledger"}
 

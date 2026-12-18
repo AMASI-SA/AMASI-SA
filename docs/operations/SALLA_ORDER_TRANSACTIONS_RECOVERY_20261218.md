@@ -22,10 +22,14 @@ the integration unique and connected, the merchant key exact and
 after OAuth and after HTTP; revoked reads discard their results.
 
 A real permission denial closes that exact epoch in the existing integration
-document. The metadata update uses an exact binding/credential/previous-marker
+document. The metadata update uses an exact binding/previous-marker
 comparison, never upserts, and never touches a financial or receipt collection.
 Later replicas stop before OAuth/HTTP. Token rotation alone does not clear a
 persisted denial; a newly verified operator epoch is required.
+An independently reproduced token-rotation race showed that including credential
+revision in the denial CAS could lose the marker. Credential revision is now
+excluded from that denial selector; binding and previous-epoch fences remain.
+Both transport and real-Mongo regressions exercise rotation during the read.
 
 Unconfigured reads, general lists and all shipment collection reads retain the
 original pause. Other endpoint and refresh behavior stays in the original
@@ -95,8 +99,24 @@ atomic owner CAS, duplicate-reference, opening/payout and refund gates remain.
 
 The pure regression now posts missing-fee principal once. Actual full canonical
 reconciliation agrees for Salla, Tamara and Tabby with absent/ambiguous policies
-(six synthetic domain cases; this is not Live UAT). Broader unit and real-Mongo
-atomic commit/rollback verification of this further increment is still pending.
-The earlier 100+90 test and original-data acceptance receipts apply to the
-unchanged reader source5c4, not this later financial increment. The final source
-must complete fresh verification before review, merge, candidate or publishing.
+(six synthetic domain cases; this is not Live UAT). Financial atomic commit,
+rollback and distinct signed-event monetary idempotency checks passed in a real
+disposable replica set: 74 tests and 49 subtests across the selected financial
+modules. A second signed event may add evidence provenance/revision while its
+engine, openings, movements and monetary audit remain identical.
+
+All 31 existing payment-policy workflow modules passed (264 unittest methods),
+plus 179 source/native-payment/guarded-reader tests. Exact financial source
+e2a851ee72a2aa1edd9d685e7c82fe1bbde0e76b passed the combined real-Mongo Salla CI
+(826 tests and96 subtests). Its separate original-owner stage acceptance ran
+all25 partial sections/all pages/two actual cycles with native advertising
+catalog/selection wrappers installed. Independent446 original BSON/count/index
+fingerprints were unchanged; the stage was stopped and data retained. Summary
+SHA2567844ad3ca1da232bcd510371afb3dc5bda2e8c810ef8d12f0da881b3c037093a.
+The archive is non-atomic and this does not certify financial completeness.
+
+The later permission-denial correction leaves every financial and monitor
+module byte-identical to that accepted source. Its policy/default-pause and
+actual Mongo denial/CAS tests passed44 cases, including in-flight rotation.
+Final exact-head CI and normal review remain required before source merge,
+an actual-merge source candidate, immutable intent and official publishing.

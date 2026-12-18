@@ -102,8 +102,9 @@ async def authorize_order_transaction_read(db, owner, path, params):
         selector = {name: binding[name] for name in (
             "_id", "user_id", "store_id", "merchant_binding_key", "scope", "status",
         )}
-        for name in ("token_revision", BLOCK_FIELD):
-            selector[name] = binding[name] if name in binding else {"$exists": False}
+        # Credential rotation does not prove a permission change. A denial
+        # must close this same binding/epoch even if tokens rotate in flight.
+        selector[BLOCK_FIELD] = binding[BLOCK_FIELD] if BLOCK_FIELD in binding else {"$exists": False}
         return OrderTransactionReadGrant(owner, fingerprint, configured[1], selector)
     except Exception:
         raise ReadPolicyUnavailable("Salla transaction read authorization unavailable") from None
@@ -120,7 +121,7 @@ def same_grant(first, second):
 async def deny_order_transaction_grant(db, context):
     """A real endpoint denial closes this epoch across replicas, without OAuth.
 
-    No upsert. Exact binding/credential/previous-marker CAS prevents a late
+    No upsert. Exact binding/previous-marker CAS prevents a late
     response from overwriting a newer binding or another denial observation.
     Token rotation alone cannot reopen a successfully persisted denial.
     """

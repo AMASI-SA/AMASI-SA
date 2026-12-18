@@ -196,7 +196,8 @@ def test_transport_rechecks_configuration_after_oauth_before_sending(monkeypatch
     (403, {"message": "Forbidden"}),
     (401, {"message": "Token does not have required scope transactions.read"}),
 ])
-def test_transport_endpoint_denial_is_saved_and_future_replicas_stop_before_oauth(monkeypatch, status, payload):
+@pytest.mark.parametrize("rotate_before_denial", [False, True])
+def test_transport_endpoint_denial_is_saved_and_future_replicas_stop_before_oauth(monkeypatch, status, payload, rotate_before_denial):
     import httpx
     import respx
     from unittest.mock import AsyncMock
@@ -205,9 +206,13 @@ def test_transport_endpoint_denial_is_saved_and_future_replicas_stop_before_oaut
     db = Database()
     ensure = AsyncMock(return_value="fixture-access")
     monkeypatch.setattr(service, "ensure_fresh_access_token", ensure)
+    def denied(request):
+        if rotate_before_denial:
+            db.salla_integrations.rows[0]["token_revision"] += 1
+        return httpx.Response(status, json=payload)
     with respx.mock:
         route = respx.get(service.SALLA_API_BASE + "/transactions").mock(
-            return_value=httpx.Response(status, json=payload))
+            side_effect=denied)
         for _ in range(2):
             with pytest.raises(service.SallaError) as caught:
                 asyncio.run(service.call_salla(db, OWNER, "GET", "/transactions", params={"order_id": "98765"}))
