@@ -167,3 +167,30 @@ row for that owner in the workspace-configured database. This is not evidence
 about Live bindings: workspace `.env` is not Live configuration. No external
 Salla HTTP, token refresh or pause-policy change occurred. Use the authenticated
 native Live settings page for the next current-binding observation.
+
+## Genuine isolated service acceptance on0548
+
+- Source `0548f78cb0cb245b3a061629c5b89054caecca2a`: actual existing
+  owner-bound service completed all25 categories in32.79s, within the original
+  120s/180s limits. All categories published partial generations; every saved
+  public page, including all large queue tails, was read back independently.
+  A second actual cycle retained identical generations and row/header counts.
+- Independent read-only observer compared original raw BSON, row counts and
+  index fingerprints for446 protected collections before/after: **unchanged**.
+  Only the three existing monitor cache/control collections were writable.
+  No Production connection or financial/source posting was used by the stage.
+- Private acceptance summary SHA256:
+  `ceff68b46a346442749821128228ff48ffb676bbeb50ba3da282258bf17876a5`.
+  The genuine archive is not an atomic snapshot. This proves saved monitor
+  behavior and no original-data mutation, not complete financial coverage,
+  current Live inventory, external clearing, or payment posting eligibility.
+- Exact0548 Linux focused CI:1882 PASS; one new driver-boundary unit test
+  failed because that intentionally dependency-free runner has no PyMongo.
+  Corrected that unit fixture to use a constructor spy; actual PyMongo remains
+  exercised by real-Mongo and genuine original-stage execution. Corrected
+  capability suite16 PASS. No dependency/CI workflow or runtime change for this
+  fixture correction. Fresh exact-head full CI remains required.
+- Native authenticated Live Salla settings confirms connected store and an
+  existing transactions.read grant, without a shipping.read grant. That is
+  declared scope evidence, not proof that a transaction/shipment GET succeeds.
+  Existing global read pause has not been opened; no new access was granted.

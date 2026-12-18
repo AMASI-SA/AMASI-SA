@@ -99,12 +99,21 @@ def test_batched_staging_cannot_expand_monitor_write_scope(corrupt):
     with pytest.raises(PermissionError):asyncio.run(scoped[name].stage_monitor_items(rows))
 
 
-def test_batch_is_set_on_insert_only_and_revocation_prevents_header_publication():
+def test_batch_is_set_on_insert_only_and_revocation_prevents_header_publication(monkeypatch):
+    # The focused suite deliberately has no Mongo driver dependency. This
+    # constructor spy tests the driver boundary; original-stage execution and
+    # real-Mongo service tests exercise the actual PyMongo write model.
+    import sys,types
+    class UpdateOne:
+        def __init__(self,query,update,*,upsert):
+            self.query,self.update,self.upsert=query,update,upsert
+    monkeypatch.setitem(sys.modules,"pymongo",types.SimpleNamespace(UpdateOne=UpdateOne))
     calls=[];revoked=[False]
     class Raw:
         async def bulk_write(self,operations,*,ordered):
             assert ordered is False
-            assert all(set(op._doc)=={"$setOnInsert"} and op._upsert for op in operations)
+            assert all(set(op.update)=={"$setOnInsert"} and op.upsert
+                       and set(op.query)=={"_id","owner_id","generation"} for op in operations)
             calls.append(len(operations));revoked[0]=True
     async def authorized():
         if revoked[0]:raise PermissionError("revoked after stage")
