@@ -173,7 +173,13 @@ async def opening_review(db, user):
     catalog = await context(db, user)
     products_by_id = {p['id']: p for p in catalog['products']}
     keys = {}
-    async for product in db['mezan_products_v2'].find({'user_id': owner}):
+    async for product in db['mezan_products_v2'].find({'user_id': owner}, {
+            'mezan_product_id': 1, 'salla_product_id': 1, 'salla_openings_v1': 1,
+            'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
+            'variants': 1, 'variants_count': 1, 'options': 1, 'raw_salla.options': 1,
+            'raw_salla.quantity': 1, 'raw_salla.customized_sku_quantity': 1,
+            'raw_salla.skus.id': 1, 'raw_salla.has_variants': 1, 'raw_salla.variants_count': 1,
+            'last_synced_at': 1, 'archived': 1, 'deleted_at': 1}):
         pid = product.get('mezan_product_id')
         if pid not in products_by_id:
             continue
@@ -212,6 +218,8 @@ async def check_source(db, user, product_id, opening):
     if raw.get('managed_by_branches') is not False or raw.get('customized_sku_quantity') is not bool(cached['variant']):
         fail('opening_scope_changed', 'تعذر تأكيد نطاق مخزون المنتج في سلة.', 409)
     stamp = datetime.now(timezone.utc)
+    if not cached['variant'] and (raw.get('quantity') is None or isinstance(raw.get('quantity'), bool)):
+        fail('opening_unavailable', 'كمية المنتج غير مؤكدة.', 409)
     remote = normalize_salla_product(raw, user_id=owner, synced_at=stamp)
     live = next((r for r in cached_counts(remote) if r['opening'] == opening), None)
     if not live or not live['quantity'] or live['quantity'] != cached['quantity'] or live['choices'] != cached['choices']:
