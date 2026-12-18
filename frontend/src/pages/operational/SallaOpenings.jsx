@@ -65,7 +65,7 @@ function Review({row:r,catalog,close,done}){
     const selections=Object.entries(r.choices||{}).map(([option_id,value_id])=>({option_id,value_id}));
     return {...base,selections,deferred_option_ids:(base.deferred_option_ids||[]).filter(id=>!(id in (r.choices||{})))};
   });
-  const [stage,change]=useState(r.state===0?'review':'details'),[command,preview]=useState(null);
+  const [stage,change]=useState(r.excludeOnly?'exclude':r.state===0?'review':'details'),[command,preview]=useState(null);
   useEffect(()=>{const el=ref.current;el.showModal();return ()=>el.close();},[]);
   async function submit(){
     if(lock.current)return;
@@ -172,10 +172,13 @@ export default function SallaOpenings(){
         <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
         <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
           <td><div className="name"><div><b>{r.p.name}</b><small>{r.p.sku}</small></div></div></td>
-          <td>{r.label}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.unit)}</td>
+          <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
+            const key=spec(l)||'دون خيارات';
+            return map.set(key,(map.get(key)||0)+l.physical);
+          },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?r.initial:'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
           <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span></td>
-          <td><button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===4?'فحص الفرق':'التفاصيل'}</button></td>
+          <td><button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===4?'فحص الفرق':'التفاصيل'}</button>{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
         <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>
       </section>
