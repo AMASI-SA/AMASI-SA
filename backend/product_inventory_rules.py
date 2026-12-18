@@ -28,13 +28,15 @@ def normalize_specification_text(value: Any) -> str:
 def normalize_specification_name(value: Any) -> str:
     key = normalize_specification_text(value)
     compact = key.replace("_", " ").replace("-", " ")
-    if "لون" in compact or compact in {"color", "colour"}:
+    # Only known aliases are interchangeable. Qualified fields such as
+    # fabric colour and print colour are independent identity dimensions.
+    if compact in {"لون", "اللون", "لون السلسال", "color", "colour"}:
         return "اللون"
-    if "مقاس" in compact or "حجم" in compact or compact == "size":
+    if compact in {"مقاس", "المقاس", "حجم", "الحجم", "size"}:
         return "المقاس"
-    if "خامة" in compact or "مادة" in compact or compact == "material":
+    if compact in {"خامة", "الخامة", "مادة", "المادة", "material"}:
         return "الخامة"
-    if "الاسم" in compact or compact in {"اسم", "name", "customer name"}:
+    if compact in {"الاسم", "اسم", "الاسم المراد كتابته", "name", "customer name"}:
         return "الاسم"
     return key
 
@@ -130,6 +132,10 @@ def order_item_specifications(item: Any) -> dict[str, str]:
         )
         if name not in (None, "") and value not in (None, "", [], {}):
             values[str(name)] = value
+
+    # The personalization toggle describes a service, not the printed name.
+    if any(normalize_specification_name(key) == "الاسم" for key in values):
+        values.pop("إضافة الاسم", None)
 
     for name, value in (
         ("اللون", getattr(item, "color", None)),
@@ -286,3 +292,49 @@ __all__ = [
     "specifications_are_compatible_base",
     "specifications_are_exact",
 ]
+
+
+def plan_partial_ready_stock(
+    lines: list[dict[str, Any]], rows: list[dict[str, Any]],
+) -> None:
+    """Explain remaining demand after full allocations. Never create holds.
+
+    Only fully prepared, exactly matching stock with a product ID is eligible.
+    Plan on copies so the same unit cannot be proposed twice within an order,
+    and no proposal can reach the component consumption or reservation fields.
+    """
+    pending = [
+        line for line in lines
+        if line.get("requires_branch_inventory") is True
+        and line.get("inventory_available") is False
+        and not line.get("inventory_allocations")
+        and not line.get("bundle")
+    ]
+    if not pending:
+        return
+    pool = [
+        dict(row) for row in rows
+        if row.get("preparation_state") == PREPARATION_STATE_READY_COMPLETE
+        and row.get("warehouse_id") and float(row.get("remaining") or 0) > 0
+    ]
+    for line in pending:
+        ids = {str(line[k]) for k in ("mezan_product_id", "salla_product_id") if line.get(k)}
+        if not ids:
+            continue
+        specs = line.get("order_specifications")
+        candidates = [
+            row for row in pool
+            if not ids.isdisjoint(row.get("partial_product_ids") or ())
+            and specifications_are_exact(row.get("specifications"), specs)
+        ]
+        ready = sum(float(row["remaining"]) for row in candidates)
+        requested = float(line.get("quantity") or 0)
+        if not 0 < ready < requested:
+            continue
+        line["partial_ready_preview"] = {
+            "ready_quantity": ready,
+            "uncovered_quantity": requested - ready,
+            "reserved": False,
+        }
+        for row in candidates:
+            row["remaining"] = 0

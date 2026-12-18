@@ -44,8 +44,8 @@ export async function receiveStockPreparationOrder(orderId, payload) {
     return response.data;
 }
 
-export async function loadSallaInventorySyncCatalog() {
-    const response = await api.get("/inventory-v2/salla-sync/catalog");
+export async function loadSallaInventorySyncCatalog(productScope = false) {
+    const response = await api.get(productScope ? "/inventory-v2/salla-sync/product-catalog" : "/inventory-v2/salla-sync/catalog");
     return response.data;
 }
 
