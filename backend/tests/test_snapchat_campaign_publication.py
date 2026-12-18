@@ -971,6 +971,9 @@ async def test_legacy_shop_now_plan_and_request_fingerprint_are_reusable(environ
     row = env.db[module.PUBLICATION_COLLECTION].rows[0]
     legacy_request = intent.model_dump(mode="json")
     legacy_request.pop("call_to_action")
+    for key in ("lifetime_budget_micro", "lifetime_spend_cap_micro", "end_time", "account_timezone",
+            "targeting", "placement_v2", "bid_strategy", "bid_micro"):
+        legacy_request.pop(key, None)
     row["request_fingerprint"] = module._hash(legacy_request)
     row["plan"].pop("call_to_action")
     row["plan_fingerprint"] = module._hash(row["plan"])
@@ -981,3 +984,149 @@ async def test_legacy_shop_now_plan_and_request_fingerprint_are_reusable(environ
     result = await module.run_publication(env.db, "owner", job["publication_id"])
     assert result["status"] == "completed"
     assert env.entities["provider-creative-1"]["call_to_action"] == "SHOP_NOW"
+
+
+def lifetime_payload(**changes):
+    values = payload().model_dump()
+    values.pop("daily_budget_micro")
+    values.update(lifetime_budget_micro=50_000_000,
+        end_time=(media._now() + timedelta(days=3)).isoformat())
+    values.update(changes)
+    return module.PublicationInput.model_validate(values)
+
+
+@pytest.mark.asyncio
+async def test_lifetime_publication_uses_native_campaign_and_squad_limits(environment):
+    env = environment
+    intent = lifetime_payload(targeting={"geos": [{"country_code": "sa"}],
+        "demographics": [{"gender": "MALE", "min_age": "18"}],
+        "interests": [{"category_id": ["SLC_1"]}],
+        "segments": [{"segment_id": ["audience-1"], "operation": "INCLUDE"}]},
+        bid_strategy="TARGET_COST", bid_micro=8_000_000,
+        placement_v2={"config": "CUSTOM", "platforms": ["SNAPCHAT"],
+            "snapchat_positions": ["CHAT_FEED", "INTERSTITIAL_USER"]})
+    preview = await module.preview_publication(env.db, "owner", intent)
+    assert preview["budget"]["campaign_spend_cap_micro"] == 50_000_000
+    assert preview["budget"]["estimated_fees_micro"] is None
+    job = await module.approve_publication(env.db, "owner", preview["publication_id"],
+        module.PublicationApproval(confirm_token=preview["confirm_token"], expected_revision=preview["revision"]))
+    result = await module.run_publication(env.db, "owner", job["publication_id"])
+    assert result["status"] == "completed"
+    campaign, squad = env.entities["provider-campaign-1"], env.entities["provider-ad_squad-1"]
+    assert campaign["lifetime_spend_cap_micro"] == 50_000_000
+    assert campaign["end_time"] == intent.end_time
+    assert squad["lifetime_budget_micro"] == 50_000_000
+    assert squad["delivery_constraint"] == "LIFETIME_BUDGET"
+    assert "daily_budget_micro" not in squad
+    assert squad["end_time"] == intent.end_time
+    assert squad["targeting"] == intent.targeting
+    assert squad["bid_strategy"] == "TARGET_COST" and squad["bid_micro"] == 8_000_000
+    assert squad["placement_v2"] == intent.placement_v2
+    assert (await module.run_publication(env.db, "owner", job["publication_id"]))["status"] == "completed"
+    assert env.writes == list(module.ACTIONS)
+
+
+@pytest.mark.parametrize("changes", [
+    {"daily_budget_micro": 5_000_000}, {"end_time": None},
+    {"end_time": "2020-01-01T00:00:00+00:00"},
+    {"lifetime_spend_cap_micro": 60_000_000},
+    {"lifetime_budget_micro": 0}, {"lifetime_budget_micro": True},
+    {"bid_strategy": "TARGET_COST"}, {"bid_strategy": "MIN_ROAS"},
+    {"targeting": {"geos": [{"country_code": "sa"}], "unsupported": True}},
+    {"targeting": {"geos": [{"country_code": "us"}]}},
+])
+def test_lifetime_publication_rejects_unsafe_or_conflicting_controls(changes):
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        lifetime_payload(**changes)
+
+
+@pytest.mark.asyncio
+async def test_draft_is_local_idempotent_and_promotes_to_same_preview(environment):
+    env, intent = environment, lifetime_payload()
+    draft = await module.save_publication_draft(env.db, "owner", intent)
+    assert draft["status"] == "draft" and "confirm_token" not in draft
+    assert env.writes == []
+    assert (await module.save_publication_draft(env.db, "owner", intent))["revision"] == draft["revision"]
+    preview = await module.preview_publication(env.db, "owner", intent)
+    assert preview["status"] == "previewed" and preview["confirm_token"]
+    assert preview["publication_id"] == draft["publication_id"]
+    assert len(env.db[module.PUBLICATION_COLLECTION].rows) == 1
+    assert env.writes == []
+
+
+@pytest.mark.asyncio
+async def test_publication_refuses_changed_native_account_timezone(environment, monkeypatch):
+    env = environment
+    monkeypatch.setattr(management.SnapchatManagementProvider, "read_account", AsyncMock(return_value={
+        "id": "account-1", "currency": "SAR", "timezone": "Asia/Riyadh"}))
+    with pytest.raises(HTTPException) as caught:
+        await module.preview_publication(env.db, "owner", lifetime_payload(account_timezone="America/New_York"))
+    assert caught.value.detail["code"] == "snapchat_publication_timezone_not_verified"
+    assert env.writes == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("currency", "zone"), [("USD", "America/Los_Angeles"), ("SAR", "Asia/Riyadh")])
+async def test_account_currency_total_and_timezone_are_not_implicitly_converted(environment, monkeypatch, currency, zone):
+    env = environment
+    env.account["currency"] = currency
+    env.account["timezone"] = zone
+    monkeypatch.setattr(management.SnapchatManagementProvider, "read_account", AsyncMock(return_value={
+        "id": "account-1", "currency": currency, "timezone": zone}))
+    preview = await module.preview_publication(env.db, "owner", lifetime_payload(currency=currency, account_timezone=zone))
+    assert preview["plan"]["lifetime_budget_micro"] == 50_000_000
+    assert preview["plan"]["lifetime_spend_cap_micro"] == 50_000_000
+    assert preview["budget"]["currency"] == currency
+    assert preview["plan"]["account_timezone"] == zone
+    assert env.writes == []
+
+
+@pytest.mark.parametrize("positions", [
+    ["INTERSTITIAL_USER"], ["INTERSTITIAL_CONTENT"], ["INSTREAM"],
+    ["INTERSTITIAL_SPOTLIGHT"], ["CHAT_FEED"], ["CHAT_FEED", "INSTREAM"],
+    ["CHAT_FEED", "INTERSTITIAL_SPOTLIGHT"],
+    ["CHAT_FEED", "INTERSTITIAL_USER", "FEED"],
+    ["CHAT_FEED", "INTERSTITIAL_USER", "CAMERA"],
+    ["CHAT_FEED", "INTERSTITIAL_USER", "POST_CAPTURE_CAROUSEL"],
+])
+def test_sa_web_purchase_custom_placements_reject_incompatible_or_incomplete_bundle(positions):
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        lifetime_payload(placement_v2={"config": "CUSTOM", "platforms": ["SNAPCHAT"],
+            "snapchat_positions": positions})
+
+
+@pytest.mark.parametrize("positions", [
+    ["CHAT_FEED", "INTERSTITIAL_USER"],
+    ["INTERSTITIAL_CONTENT", "CHAT_FEED"],
+    ["CHAT_FEED", "INTERSTITIAL_USER", "INTERSTITIAL_CONTENT", "INTERSTITIAL_SPOTLIGHT",
+        "INSTREAM", "PUBLIC_STORIES_INSTREAM"],
+])
+def test_sa_web_purchase_custom_bundle_is_preserved_exactly_as_approved(positions):
+    placement = {"config": "CUSTOM", "platforms": ["SNAPCHAT"], "snapchat_positions": positions}
+    intent = lifetime_payload(placement_v2=placement)
+    assert intent.placement_v2 == placement
+
+
+def test_automatic_placements_accept_no_explicit_positions_and_add_no_defaults():
+    from pydantic import ValidationError
+    intent = lifetime_payload(placement_v2={"config": "AUTOMATIC"})
+    assert intent.placement_v2 == {"config": "AUTOMATIC"}
+    with pytest.raises(ValidationError):
+        lifetime_payload(placement_v2={"config": "AUTOMATIC", "snapchat_positions": []})
+
+
+@pytest.mark.parametrize("position", ["FEED", "CAMERA", "POST_CAPTURE_CAROUSEL"])
+def test_webview_rejects_story_or_lens_placement_even_without_chat_country_requirement(position):
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        lifetime_payload(country="kr", placement_v2={"config": "CUSTOM", "platforms": ["SNAPCHAT"],
+            "snapchat_positions": [position]})
+
+
+def test_chat_feed_is_rejected_outside_documented_eligible_countries():
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        lifetime_payload(country="kr", placement_v2={"config": "CUSTOM", "platforms": ["SNAPCHAT"],
+            "snapchat_positions": ["CHAT_FEED", "INTERSTITIAL_USER"]})

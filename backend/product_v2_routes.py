@@ -14,7 +14,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 
 from product_cost_revision import bump_product_cost_revision, salla_cost_fingerprint
@@ -433,6 +433,21 @@ def make_product_v2_router(db: Any, current_user: Callable[..., Any]) -> APIRout
             },
             "meta": {"source": PRODUCTS, "legacy_dependency": False, "read_only": True},
         }
+
+    @router.get("/ad-catalog")
+    async def ad_catalog(
+        response: Response,
+        user: dict = Depends(current_user),
+        q: str = Query(default="", max_length=200),
+        limit: int = Query(default=30, ge=1, le=100),
+        offset: int = Query(default=0, ge=0, le=100000),
+    ) -> dict[str, Any]:
+        from campaign_product_catalog import get_snapchat_ad_products
+
+        if str(user.get("role") or "").lower() != "owner":
+            raise HTTPException(403, detail={"code": "snapchat_ad_catalog_owner_required"})
+        response.headers["Cache-Control"] = "no-store"
+        return await get_snapchat_ad_products(db, str(user["id"]), q, limit, offset)
 
     @router.get("/summary")
     async def products_v2_summary(user: dict = Depends(current_user)) -> dict[str, Any]:

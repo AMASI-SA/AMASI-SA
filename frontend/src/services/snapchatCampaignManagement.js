@@ -71,6 +71,8 @@ export function normalizeSnapchatEntitySettings(payload = {}) {
         provider_parent_id: text(value.provider_parent_id || value.parent_provider_id) || null,
         account_currency: accountCurrency,
         daily_budget_micro: dailyBudgetMicro,
+        lifetime_budget_micro: number(value.lifetime_budget_micro),
+        lifetime_spend_cap_micro: number(value.lifetime_spend_cap_micro),
         daily_budget_usd: usdAllowed ? microToNativeAmount(dailyBudgetMicro) : null,
         bid_micro: bidMicro,
         bid_usd: usdAllowed ? microToNativeAmount(bidMicro) : null,
@@ -156,6 +158,7 @@ function baseFinancialSettingsReady(value, accountId = "") {
 
 function financialControlKey(field) {
     if (field === "daily_budget_micro") return "daily_budget";
+    if (["lifetime_budget_micro", "lifetime_spend_cap_micro"].includes(field)) return field.replace(/_micro$/, "");
     if (["bid_micro", "bid_strategy"].includes(field)) return "bid";
     return field;
 }

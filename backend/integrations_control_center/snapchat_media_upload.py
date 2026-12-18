@@ -254,6 +254,66 @@ async def available_public_profile_ids(provider: Any, account_id: str) -> set[st
     raise _failure(409, "snapchat_media_profile_catalog_incomplete")
 
 
+async def public_profile_access_diagnostics(db: Any, user_id: str) -> dict[str, Any]:
+    """Observe grants without inferring that a 403 uniquely means a missing scope."""
+    from .snapchat_oauth_security import (
+        SNAPCHAT_CREDENTIALS_COLLECTION, SNAPCHAT_PUBLIC_PROFILE_SCOPE,
+        requested_snapchat_scopes,
+    )
+    from .snapchat_projection import normalize_snapchat_scopes
+
+    credentials = await _collection(db, SNAPCHAT_CREDENTIALS_COLLECTION).find_one(
+        {"user_id": user_id, "provider": SNAPCHAT_PROVIDER_ID}, {"_id": 0, "scope": 1})
+    scopes = normalize_snapchat_scopes((credentials or {}).get("scope"))
+    scope_known = bool(scopes)
+    scope_present = SNAPCHAT_PUBLIC_PROFILE_SCOPE in scopes if scope_known else None
+    configured = SNAPCHAT_PUBLIC_PROFILE_SCOPE in requested_snapchat_scopes()
+    return {
+        "granted_scopes": scopes, "scope_evidence_available": scope_known,
+        "profile_scope_granted": scope_present,
+        "profile_scope_requested_on_reconnect": configured,
+        "app_allowlist_verified": False,
+        "reauthorization_available": configured and scope_present is not True,
+        "reauthorization_start_path": "/api/integrations-v2/snapchat/connect/start?public_profile=true",
+        "owner_settings_url": "https://mezansalla.com/integrations-v2?provider=snapchat_ads",
+        "documentation_url": "https://developers.snap.com/marketing-api/Public-Profile-API/GetStarted",
+        "sharing_documentation_url": "https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement",
+    }
+
+
+async def get_public_profile_catalog(
+    db: Any, user_id: str, account_id: str, *, provider: Any = None,
+) -> dict[str, Any]:
+    """Account-linked identity proof shared by the existing UI and MCP."""
+    account_id = _identifier(account_id, field="account_id")
+    provider = provider or SnapchatMediaProvider(db, user_id)
+    await _guard(db, user_id, account_id, provider, writes=False)
+    diagnostics = await public_profile_access_diagnostics(db, user_id)
+    try:
+        profile_ids = sorted(await available_public_profile_ids(provider, account_id))
+    except HTTPException as exc:
+        detail = exc.detail if isinstance(exc.detail, dict) else {}
+        if detail.get("code") in {"snapchat_media_profile_permission_required",
+                "snapchat_media_profile_authorization_required", "snapchat_media_needs_reauth"}:
+            diagnostics["status"] = ("authorization_required"
+                if detail.get("provider_http_status") == 401 or detail.get("code") == "snapchat_media_needs_reauth"
+                else "provider_permission_denied")
+            diagnostics["owner_actions"] = [
+                "verify_snap_public_profile_api_allowlist_for_oauth_client",
+                "reauthorize_profile_scope_after_app_access_is_enabled",
+                "verify_profile_admin_role_and_ad_account_sharing",
+            ]
+            raise HTTPException(exc.status_code, detail={**detail, "diagnostics": diagnostics}) from exc
+        raise
+    diagnostics.update(status="available" if profile_ids else "no_profile_linked",
+        app_allowlist_verified=True, reauthorization_available=False)
+    if not profile_ids:
+        diagnostics["owner_actions"] = ["link_public_profile_to_selected_ad_account_in_snap_business_manager"]
+    return {"provider": SNAPCHAT_PROVIDER_ID, "account_id": account_id, "complete": True,
+        "profiles": [{"profile_id": value, "display_name": f"ملف سناب · {value[-8:]}"}
+            for value in profile_ids], "diagnostics": diagnostics}
+
+
 async def verify_creative_media_dependencies(
     provider: Any, *, account_id: str, operation: dict[str, Any],
 ) -> dict[str, Any]:
@@ -758,12 +818,8 @@ def attach_snapchat_media_upload_routes(
             account_id = _identifier(account_id, field="account_id")
         except ValueError as exc:
             raise _failure(422, "snapchat_media_account_invalid") from exc
-        provider = provider_factory(db, user_id)
-        await _guard(db, user_id, account_id, provider, writes=False)
-        profile_ids = sorted(await available_public_profile_ids(provider, account_id))
-        return {"provider": SNAPCHAT_PROVIDER_ID, "account_id": account_id,
-                "complete": True, "profiles": [{"profile_id": value,
-                    "display_name": f"ملف سناب · {value[-8:]}"} for value in profile_ids]}
+        return await get_public_profile_catalog(db, user_id, account_id,
+            provider=provider_factory(db, user_id))
 
     @router.post(f"{base}/preview", status_code=201)
     async def preview(payload: SnapchatMediaPreviewInput, user: dict = Depends(current_user)) -> dict[str, Any]:
