@@ -14,6 +14,7 @@ import os
 
 from operational_monitor_snapshot_publisher import HEADERS, SCHEMA, fingerprint
 from operational_monitor_saved_source_issues import collect_saved_source_issues
+from operational_monitor_failure_diagnostics import failure_diagnostic
 
 ENABLED = "MEZAN_MONITOR_SAVED_SCAN_ENABLED"
 CATEGORIES = ("refund_sources", "driver_receipts", "pos_receipts", "inventory", "suppliers", "supplier_payments", "advertising", "gateway_fees", "expenses", "payroll", "commissions", "custody", "taxes", "fx", "providers", "other", "shipping", "order_payments", "orders", "cash_receipts", "drivers", "settlements", "returns", "return_shipping", "bank_transfers")
@@ -132,23 +133,29 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
     from operational_monitor_source_batches import combine_candidates
     try:
         saved_issues = await collect_saved_source_issues(db, owner_id)
-    except Exception:
+    except Exception as error:
         # Never erase prior incident cases by publishing a weaker source
         # subset when the saved incident inventory cannot be verified.
         saved_issues = None
+        inventory_failure = failure_diagnostic(error, "saved_incidents")
     results = []
     # Deliberately one category at a time to bound connection pressure on the
     # existing financial owner state. This is outside all web request paths.
     for category in categories:
+        if saved_issues is None:
+            results.append({"category": category, "status": "source_unavailable",
+                            "certified_count": None, "diagnostic": inventory_failure})
+            continue
+        stage = "read_source"
         try:
-            if saved_issues is None:
-                raise ValueError("saved incident inventory unavailable")
             candidate = await _read_category(db, owner_id, category)
             if not isinstance(candidate, dict) or candidate.get("category") != category:
                 raise ValueError("monitor candidate category invalid")
+            stage = "combine_sources"
             candidate = combine_candidates(category, [candidate, saved_issues[category]],
                 "saved_source_adapters_plus_existing_operational_incidents")
             identity = fingerprint(["monitor-header", owner_id, category])
+            stage = "read_previous"
             previous = await db[HEADERS].find_one(
                 {"_id": identity, "owner_id": owner_id,
                  "schema": SCHEMA, "category": category},
@@ -167,6 +174,7 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
                 if last > stamp:
                     results.append({"category": category, "status": "newer_generation_preserved"})
                     continue
+            stage = "publish_partial"
             outcome = await publish_partial_candidates(
                 db, owner_id, candidate, observed_at=stamp,
                 expected_generation=previous.get("generation") if previous else None,
@@ -178,11 +186,12 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
                 "coverage": "partial",
                 "certified_count": None,
             })
-        except Exception:
+        except Exception as error:
             # A failure cannot erase an earlier header or invent a zero count.
             # Do not leak customer/receipt/DB exceptions in these worker results.
             results.append({"category": category, "status": "source_unavailable",
-                            "certified_count": None})
+                            "certified_count": None,
+                            "diagnostic": failure_diagnostic(error, stage)})
     return {"enabled": True, "source_reads_performed": True,
             "financial_posting_performed": False, "categories": results,
             "observed_at": stamp}

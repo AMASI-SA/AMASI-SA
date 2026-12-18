@@ -115,6 +115,32 @@ async def test_actual_saved_cycle_only_changes_monitor_collections(db):
 
 
 @pytest.mark.asyncio
+async def test_failure_diagnosis_survives_actual_mongo_control_pipeline_only(db):
+    from operational_monitor_failure_diagnostics import DIAGNOSTIC_SCHEMA, failure_diagnostic
+    await owner(db)
+    original = {"_id": "saved-journal", "amount": "17.00", "private_note": "PRIVATE"}
+    await db.general_ledger.insert_one(dict(original))
+    assert await service._claim(db, "owner-one", "diagnostic-holder")
+    diagnostic = failure_diagnostic(AttributeError("PRIVATE SECRET"), "read_source")
+    result = service._result("cycle_completed", source_reads_performed=True, categories=[
+        {"category": "advertising", "status": "source_unavailable",
+         "diagnostic": diagnostic, "private_source": "SECRET"},
+        {"category": "shipping", "status": "published_partial"},
+    ])
+    assert await service._finish(db, "owner-one", "diagnostic-holder", result)
+    control = await db[service.STATE].find_one({"owner_id": "owner-one"})
+    assert control["diagnostic_schema"] == DIAGNOSTIC_SCHEMA
+    assert control["categories"] == [
+        {"category": "advertising", "status": "source_unavailable", "diagnostic": diagnostic},
+        {"category": "shipping", "status": "published_partial"},
+    ]
+    assert "PRIVATE" not in repr(control) and "SECRET" not in repr(control)
+    assert "lease_token" not in control
+    assert await db.general_ledger.find_one({"_id": original["_id"]}) == original
+    assert set(await db.list_collection_names()) == {"users", "general_ledger", service.STATE}
+
+
+@pytest.mark.asyncio
 async def test_real_server_lease_excludes_another_replica(db, monkeypatch):
     await owner(db)
     entered, release = asyncio.Event(), asyncio.Event()
