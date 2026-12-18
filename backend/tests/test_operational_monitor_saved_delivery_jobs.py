@@ -184,3 +184,42 @@ def test_delivery_reader_reads_cases_beyond_first_source_batch(monkeypatch):
     result=asyncio.run(collect_saved_delivery_job_cases(db,"owner",category="cash_receipts"))
     assert result["observed_count"]==MAX_ROWS+7
     assert len({r["source_id"] for r in result["findings"]})==MAX_ROWS+7
+
+
+@pytest.mark.parametrize("category", ["cash_receipts","drivers"])
+@pytest.mark.parametrize("patch", [
+    {"started_at":"2099-01-01T00:00:00Z"},
+    {"started_at":"invalid"},
+    {"started_at":"2026-12-01T00:00:00"},
+    {"started_at":None},
+    {"_id":"foreign"},
+    {"owner_id":"foreign"},
+    {"status":"closed"},
+])
+def test_empty_delivery_cursor_validates_active_period_before_read(monkeypatch,category,patch):
+    async def read_view(*args):return {**snapshot(),**patch}
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    collection=Collection([])
+    with pytest.raises(ValueError):
+        asyncio.run(collect_saved_delivery_job_cases({EVENTS:collection},"owner",category=category))
+    assert collection.calls==[]
+
+
+@pytest.mark.parametrize("category", ["cash_receipts","drivers"])
+def test_empty_delivery_cursor_without_start_cannot_publish_zero(monkeypatch,category):
+    state=snapshot();state.pop("started_at")
+    async def read_view(*args):return state
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    collection=Collection([])
+    with pytest.raises(ValueError):
+        asyncio.run(collect_saved_delivery_job_cases({EVENTS:collection},"owner",category=category))
+    assert collection.calls==[]
+
+
+@pytest.mark.parametrize("category", ["cash_receipts","drivers"])
+def test_valid_empty_delivery_cursor_never_certifies_financial_zero(monkeypatch,category):
+    async def read_view(*args):return snapshot()
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    result=asyncio.run(collect_saved_delivery_job_cases({EVENTS:Collection([])},"owner",category=category))
+    assert result["observed_count"]==0 and result["coverage"]=="partial"
+    assert result["count"] is None and result["financial_posting_performed"] is False

@@ -165,3 +165,41 @@ def test_saved_signed_inbox_reader_never_reads_payload_or_writes(monkeypatch):
     assert "signed_event" not in FIELDS
     assert "customer_phone" not in FIELDS
     assert result["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("patch", [
+    {"started_at":"2099-01-01T00:00:00Z"},
+    {"started_at":"invalid"},
+    {"started_at":"2026-12-01T00:00:00"},
+    {"started_at":None},
+    {"_id":"foreign"},
+    {"owner_id":"foreign"},
+    {"status":"closed"},
+])
+def test_empty_signed_inbox_validates_active_period_before_source_cursor(monkeypatch,patch):
+    async def read_view(*args):
+        return {**saved(),**patch}
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    collection=Collection([])
+    with pytest.raises(ValueError):
+        asyncio.run(collect_saved_order_inbox_candidates({INBOX:collection},"owner"))
+    assert collection.calls==[]
+
+
+def test_empty_signed_inbox_without_start_cannot_publish_zero(monkeypatch):
+    state=saved();state.pop("started_at")
+    async def read_view(*args):return state
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    collection=Collection([])
+    with pytest.raises(ValueError):
+        asyncio.run(collect_saved_order_inbox_candidates({INBOX:collection},"owner"))
+    assert collection.calls==[]
+
+
+def test_valid_empty_signed_inbox_is_still_partial_without_certified_count(monkeypatch):
+    async def read_view(*args):return saved()
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    collection=Collection([])
+    result=asyncio.run(collect_saved_order_inbox_candidates({INBOX:collection},"owner"))
+    assert result["observed_count"]==0 and result["coverage"]=="partial"
+    assert result["count"] is None and result["financial_posting_performed"] is False

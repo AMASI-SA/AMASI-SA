@@ -161,12 +161,10 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
         db, {"_id": owner_id, "owner_id": owner_id},
         {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1},
     )
-    try:
-        start = datetime.fromisoformat(state["started_at"].replace("Z", "+00:00"))
-        if start.utcoffset() is None:
-            raise ValueError("opening must be zoned")
-    except (AttributeError, TypeError, ValueError) as exc:
-        raise ValueError("signed order monitor opening invalid") from exc
+    # source_batches yields no page for an empty cursor. Validate the exact
+    # owner's active period before querying, even when there are no events.
+    prepared_saved_order_inbox(state, [], owner_id=owner_id, as_of=observed_at)
+    start = datetime.fromisoformat(state["started_at"].replace("Z", "+00:00"))
     # Query only events that have an *explicit* financial review/receipt fact.
     # Normal completed/no-money order updates must never crowd out genuine
     # cases on this small, owner-scoped candidate screen.

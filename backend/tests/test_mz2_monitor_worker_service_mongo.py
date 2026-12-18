@@ -245,6 +245,23 @@ async def test_real_receipt_periods_preserve_current_approval_of_old_submission(
 
 
 @pytest.mark.asyncio
+async def test_real_empty_native_queues_cannot_accept_a_future_operational_period(db):
+    await owner(db)
+    await db.operational_balance_states_v1.insert_one({
+        "_id":"owner-one", "owner_id":"owner-one", "status":"active", "revision":1,
+        "started_at":"2099-11-01T00:00:00+03:00",
+        "engine":{"as_of":"2026-12-18T00:00:00+00:00", "issues":[]},
+    })
+    result = await service.run_cycle(db)
+    assert result["status"] == "cycle_completed"
+    assert not result["financial_posting_performed"]
+    for category in ("orders", "cash_receipts", "drivers"):
+        assert next(r for r in result["categories"] if r["category"] == category)["status"] == "source_unavailable"
+        page = await section(db, "owner-one", category)
+        assert page["coverage"] != "complete" and page["count"] is None and page["items"] == []
+
+
+@pytest.mark.asyncio
 async def test_failure_diagnosis_survives_actual_mongo_control_pipeline_only(db):
     from operational_monitor_failure_diagnostics import DIAGNOSTIC_SCHEMA, failure_diagnostic
     await owner(db)

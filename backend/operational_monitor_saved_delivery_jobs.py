@@ -137,6 +137,11 @@ async def collect_saved_delivery_job_cases(db, owner_id, *, category):
         db, {"_id": owner_id, "owner_id": owner_id},
         {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1},
     )
+    # An empty advancing cursor has no page on which to run validation.
+    # Check the same active period and observation clock before source reads.
+    prepared_delivery_job_cases(
+        snapshot, [], owner_id=owner_id, category=category, as_of=observed_at,
+    )
     group, jobkey, _ = SOURCE[category]
     methods = ["cash"] if group == "cash" else [None, "card_terminal", "bank_transfer"]
     query = {"user_id": owner_id, "event_type": "store_delivery_delivered",

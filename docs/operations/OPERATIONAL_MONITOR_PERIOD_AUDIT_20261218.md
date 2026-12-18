@@ -60,7 +60,7 @@ this date correction requires its own reviewed release.
 The original payroll three-case regression, four driver/POS regressions and23
 commerce period regressions failed before their respective fixes. Dedicated
 payroll45, driver/POS94 and commerce/adjacent160 tests passed. The integrated
-actual-Mongo worker-service file passed16 tests, including two cycles for both
+actual-Mongo worker-service file initially passed16 tests, including two cycles for both
 payroll and shared driver/POS views, unknown-date preservation, current approval
 of an old submission, and unchanged original BSON/indexes. Initial local async
 runner setup failed before tests; using the workflow's explicit asyncio auto
@@ -68,3 +68,20 @@ mode passed. Full focused suite, original-owner two-cycle/all-page acceptance,
 independent source fingerprints, exact-head CI and new A/B release remain
 required before completion. No financial source, operational balance or release
 guard/workflow capability boundary is changed by this patch.
+
+Independent cross-review found that an empty signed-inbox/delivery cursor could
+bypass period validation.21 focused regressions and one actual-Mongo regression
+reproduced invalid/future context being reported as a partial empty observation.
+Both collectors now validate the exact active owner/period before querying,
+even with no events.135 focused/adjacent checks passed, then the complete actual
+Mongo worker-service suite passed17. A separate cross-review passed139 payroll
+and receipt checks. The preliminary integrated focused suite passed2001 and
+the preliminary source completed two original-owner cycles/all25/allpages with
+all446 raw BSON/count/index fingerprints unchanged. Final exact-source CI and
+original-owner acceptance are repeated for the empty-cursor correction.
+
+A read-only Live cutover-day preview displayed160 recorded/source reconciliation
+messages and explicitly reported no balance changes. It was not approved and
+cannot certify the fresh salary date range; the independently verified archive
+range above remains separate evidence. No salary policy or recorded accrual was
+altered to hide these reconciliation requirements.
