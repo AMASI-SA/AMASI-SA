@@ -10,6 +10,7 @@ from salla_inventory_sync_rules import (
     build_branch_sync_plan,
     build_mezan_branch_targets,
     executable_payload_row,
+    manual_policy_plan,
     plan_signature,
     validate_branch_mappings,
 )
@@ -317,3 +318,79 @@ def test_legacy_configuration_hold_does_not_publish_zero_or_partial_balance():
         )
         assert result["targets"] == []
         assert result["issues"][0]["code"] == "stock_configuration_requires_reconciliation"
+
+
+def _policy_fixture(ready=3):
+    targets = build_mezan_branch_targets(
+        products=[_product()], profiles=[_profile(stockout="allow_preorder")],
+        stock_rows=[_stock(remaining=ready)], warehouse_id="wh-1",
+    )["targets"]
+    plans = [
+        build_branch_sync_plan(
+            salla_branch_id=branch, warehouse_id="wh-1", targets=targets,
+            remote_quantities=[{"id": "p-1", "quantity": 7, "unlimited_quantity": unlimited}],
+        )
+        for branch, unlimited in [("A", True), ("B", False)]
+    ]
+    return {"rows": [p["rows"][0] for p in plans], "issues": []}, {
+        "target_key": "product:p-1", "warehouse_id": "wh-1",
+        "salla_branch_id": "A", "unlimited": False,
+    }
+
+
+def test_only_confirmed_policy_target_is_overwritten_with_available_quantity():
+    plan, pick = _policy_fixture()
+    assert plan["rows"][1]["operation"] == "decrement"
+    result = manual_policy_plan(plan, [pick])
+    row, = result["rows"]
+    assert row["remote_unlimited"] and not row["desired_unlimited"]
+    assert plan["rows"][0]["operation"] == "noop"
+    assert executable_payload_row(row, reason_id="1") == {
+        "identifer_type": "id", "identifer": "p-1", "quantity": 3,
+        "mode": "overwrite", "branch": "A", "reason_id": 1, "unlimited_quantity": False,
+    }
+    assert manual_policy_plan(_policy_fixture(2)[0], [pick])["plan_signature"] != result["plan_signature"]
+
+
+def test_normal_sync_at_zero_does_not_reopen_limited_preorder():
+    plan, pick = _policy_fixture(0)
+    a, b = plan["rows"]
+    assert a["operation"] == "noop"
+    assert b["operation"] == "decrement" and b["desired_unlimited"] is False
+    reverse = {**pick, "salla_branch_id": "B", "unlimited": True}
+    rows = manual_policy_plan(plan, [pick, reverse])["rows"]
+    assert [r["desired_unlimited"] for r in rows] == [False, True]
+    assert all(r["operation_quantity"] == 0 for r in rows)
+
+
+def test_policy_input_fails_closed_on_repeats_changed_mode_unknown_stock_and_conflicts():
+    plan, pick = _policy_fixture()
+    bad = [
+        (plan, [pick, pick]), (plan, [{**pick, "warehouse_id": "wrong"}]),
+        (plan, [{**pick, "unlimited": True}]), (plan, [{**pick, "unlimited": "false"}]),
+        ({**plan, "issues": [{"salla_branch_id": "A", "salla_product_id": "p-1"}]}, [pick]),
+        ({**plan, "rows": [{**plan["rows"][0], "has_stock_evidence": False}]}, [pick]),
+    ]
+    for candidate, selected in bad:
+        try:
+            manual_policy_plan(candidate, selected)
+        except ValueError as exc:
+            assert str(exc).startswith("inventory_")
+        else:
+            raise AssertionError("Unsafe policy preview was accepted")
+
+
+def test_manual_variant_policy_uses_variant_id_and_rejects_duplicate_provider_rows():
+    variants = [{"id": "v1"}, {"id": "v2"}]
+    targets = build_mezan_branch_targets(
+        products=[_product(variants_count=2, variants=variants)], profiles=[_profile()],
+        stock_rows=[_stock(salla_variant_id="v1", remaining=2)], warehouse_id="wh-1",
+    )["targets"]
+    remote = [{"sku_id": v["id"], "unlimited_quantity": True} for v in variants]
+    args = dict(salla_branch_id="A", warehouse_id="wh-1", targets=targets)
+    plan = build_branch_sync_plan(**args, remote_quantities=remote)
+    pick = {"target_key": "variant:v1", "salla_branch_id": "A", "warehouse_id": "wh-1", "unlimited": False}
+    row, = manual_policy_plan(plan, [pick])["rows"]
+    assert row["identifier"] == "v1" and row["operation_quantity"] == 2
+    blocked = build_branch_sync_plan(**args, remote_quantities=remote + remote)
+    assert not blocked["rows"] and len(blocked["issues"]) == 2
