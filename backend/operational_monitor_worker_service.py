@@ -327,16 +327,22 @@ def _result(status, **extra):
 
 
 async def _finish(db, owner, token, result):
-    # Fixed coordinator fields only; never save source payloads or exceptions.
-    categories = [
-        {"category": row["category"], "status": row["status"]}
-        for row in result.get("categories", [])
-    ]
+    # Fixed coordinator fields only; never save source payloads or error text.
+    from operational_monitor_failure_diagnostics import DIAGNOSTIC_SCHEMA, sanitized_diagnostic
+    categories = []
+    for row in result.get("categories", []):
+        item = {"category": row["category"], "status": row["status"]}
+        if row["status"] == "source_unavailable":
+            diagnostic = sanitized_diagnostic(row.get("diagnostic"))
+            if diagnostic is not None:
+                item["diagnostic"] = diagnostic
+        categories.append(item)
     saved = await db[STATE].update_one(
         {"_id": _identity(owner), "owner_id": owner, "lease_token": token},
         [{"$set": {
             "last_finished_at": "$$NOW", "lease_expires_at": "$$NOW",
             "last_status": result["status"], "categories": categories,
+            "diagnostic_schema": DIAGNOSTIC_SCHEMA,
             "source_reads_performed": result.get("source_reads_performed"),
             "source_coverage": "partial", "financial_posting_performed": False,
         }}, {"$unset": "lease_token"}],
