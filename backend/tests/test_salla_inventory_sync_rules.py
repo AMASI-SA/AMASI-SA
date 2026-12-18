@@ -475,3 +475,11 @@ def test_direct_rejects_ambiguous_quantities_branch_management_and_unknown_optio
             assert str(exc).startswith("inventory_direct_")
         else:
             raise AssertionError("Expected a blocked direct plan")
+
+
+def test_direct_return_does_not_convert_unlimited_product_to_one():
+    detail = dict(_direct_detail(), unlimited_quantity=True, quantity=None)
+    plan = _direct_plan_test(detail, [_stock(remaining=1)])
+    row, = plan["rows"]
+    assert row["remote_unlimited"] and row["operation"] == "noop"
+    assert executable_payload_row(row, reason_id="2") is None
