@@ -28,13 +28,15 @@ def normalize_specification_text(value: Any) -> str:
 def normalize_specification_name(value: Any) -> str:
     key = normalize_specification_text(value)
     compact = key.replace("_", " ").replace("-", " ")
-    if "لون" in compact or compact in {"color", "colour"}:
+    # Only known aliases are interchangeable. Qualified fields such as
+    # fabric colour and print colour are independent identity dimensions.
+    if compact in {"لون", "اللون", "لون السلسال", "color", "colour"}:
         return "اللون"
-    if "مقاس" in compact or "حجم" in compact or compact == "size":
+    if compact in {"مقاس", "المقاس", "حجم", "الحجم", "size"}:
         return "المقاس"
-    if "خامة" in compact or "مادة" in compact or compact == "material":
+    if compact in {"خامة", "الخامة", "مادة", "المادة", "material"}:
         return "الخامة"
-    if "الاسم" in compact or compact in {"اسم", "name", "customer name"}:
+    if compact in {"الاسم", "اسم", "الاسم المراد كتابته", "name", "customer name"}:
         return "الاسم"
     return key
 
@@ -130,6 +132,10 @@ def order_item_specifications(item: Any) -> dict[str, str]:
         )
         if name not in (None, "") and value not in (None, "", [], {}):
             values[str(name)] = value
+
+    # The personalization toggle describes a service, not the printed name.
+    if any(normalize_specification_name(key) == "الاسم" for key in values):
+        values.pop("إضافة الاسم", None)
 
     for name, value in (
         ("اللون", getattr(item, "color", None)),
