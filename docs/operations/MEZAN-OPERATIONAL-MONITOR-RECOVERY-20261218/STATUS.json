@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final_release2510_A2_artifact_verified_B2_frozen_CI_pending",
-  "updated_at": "2026-12-18T14:26:18.066906+00:00",
+  "state": "release2510_both_clean_clones_pass_final_required_frontend_running",
+  "updated_at": "2026-12-18T14:30:29.247544+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -510,14 +510,19 @@
         "independent_Git_manifest_mode_validation": true,
         "PR": 2510,
         "draft": true,
-        "four_required": "pending",
-        "both_clean_clones": "pending",
+        "four_required": "3 SUCCESS, frontend dependency/CSP155203324764 stillrunning",
+        "both_clean_clones": "SUCCESS",
         "no_new_source_after_A2": true,
         "shared_app_still_previous_D": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
         "lease_created": false,
         "published": false,
         "Live_grant_configured": false,
-        "next": "exactB2 required4/bothcleanclones, normalD2; assess corrected source fullBackend, freshguard/preserve/FF/officialadapter/prepare/prepublish/onepublish/verify3"
+        "next": "exactB2 required4/bothcleanclones, normalD2; assess corrected source fullBackend, freshguard/preserve/FF/officialadapter/prepare/prepublish/onepublish/verify3",
+        "Readiness_run": 50315193973,
+        "Security_run": 50315193842,
+        "Host20_job": 155203943785,
+        "Host24_job": 155203943679,
+        "source_full_Operational": "50313658803/155198057241 stillrunning"
       }
     }
   }
