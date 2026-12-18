@@ -1138,7 +1138,7 @@ def install_workspace_routes(router, db, current_user, scope):
         with read_diagnostics.phase("directory_state_read"):
             return await read_view(db, {"_id": owner, "owner_id": owner}, fields) or initial(owner)
 
-    async def checked_read(user, callback, *, ad_bank_fx=False, selected_resource=None, invoice_headers=False, invoice_detail=None, directory_only=False, balance_only=False, forecast_only=False, provider_positions=False, provider_orders=False, selected_kind=None):
+    async def checked_read(user, callback, *, ad_bank_fx=False, selected_resource=None, invoice_headers=False, invoice_detail=None, directory_only=False, balance_only=False, forecast_only=False, provider_positions=False, provider_orders=False, selected_kind=None, courier_pdf=False):
         from operational_financial_position_state import read_financial_position_state
         with read_diagnostics.phase("access_initial"):
             actor, owner, source, policy = await load(user)
@@ -1157,6 +1157,13 @@ def install_workspace_routes(router, db, current_user, scope):
             await fill_historical_headers(db, owner, resources, computed, state, policy)
         result = await prepare_in_thread(read_diagnostics.thread_call("project", callback),
                                         actor, owner, policy, state, resources, computed)
+        if courier_pdf:
+            if result['scope'] != 'all' or result['resource'].get('balance') is None:
+                fail('operational_print_forbidden', 'يتطلب الكشف الكامل صلاحية الرصيد وجميع الحركات والطباعة', 403)
+            from operational_driver_statement_pdf import delivery_metadata, render_pdf
+            deliveries = await delivery_metadata(db, owner, selected_resource[1], result['date_from'],
+                                                  result['date_to'], result['generated_at'])
+            result = await prepare_in_thread(render_pdf, result, deliveries, as_of=state.get('engine', {}).get('as_of'))
         if invoice_detail:
             from operational_workspace_supplier_invoices import read_invoice
             result = await read_invoice(db, owner, selected_resource[1], invoice_detail, policy, result)
@@ -1487,6 +1494,24 @@ def install_workspace_routes(router, db, current_user, scope):
             add_reversal_actions(result["items"], state, policy, reversals)
             return result
         return await run_visible_report_read(request, lambda: checked_read(user, project, selected_resource=(kind, id) if kind is not None else None, invoice_headers=True))
+
+    @router.get('/workspace/statements/store_driver/{identity}/pdf')
+    async def courier_statement_pdf(request: Request, identity: str,
+                        date_from: str = Query(pattern=r'^\d{4}-\d{2}-\d{2}$'),
+                        date_to: str = Query(pattern=r'^\d{4}-\d{2}-\d{2}$'), user=Depends(current_user)):
+        from fastapi import Response
+        def project(actor, owner, policy, state, resources, computed):
+            resource = next((r for r in resources if (r['kind'], r['id']) == ('store_driver', identity)), None)
+            if not resource or resource['access']['movements'] == 'none':
+                fail('operational_workspace_not_found', 'الكشف غير متاح', 404)
+            return period_statement(resource, ledger_items(state, computed, resource, policy),
+                date_from=date_from, date_to=date_to, actor=_actor_snapshot(actor), generated_at=now(),
+                purpose='print', started_at=state.get('started_at'), already_projected=True)
+        content = await run_visible_report_read(request, lambda: checked_read(user, project,
+            selected_resource=('store_driver', identity), courier_pdf=True))
+        return Response(content, media_type='application/pdf', headers={
+            'Content-Disposition': f'attachment; filename="courier-statement-{date_from}-{date_to}.pdf"',
+            'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff'})
 
     @router.get("/workspace/statements/{kind}/{identity}")
     async def statement(request: Request, kind: str, identity: str,

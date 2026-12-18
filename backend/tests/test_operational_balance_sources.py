@@ -62,6 +62,29 @@ def check_statement_query(query, projection):
 class Collection:
     def __init__(self, db, name): self.db, self.name = db, name
     def find(self, query, projection=None):
+        if self.name == 'store_delivery_events':
+            identities = query['assignment_id']['$in']
+            assert query == {'user_id': 'owner', 'event_type': 'store_delivery_delivered',
+                             'assignment_id': {'$in': identities}, 'operational_noncash_source': {'$exists': True}}
+            assert identities and len(identities) <= src.MAX_ROWS
+            fields = ('id', 'user_id', 'event_type', 'assignment_id', 'order_id', 'order_number',
+                      'driver_id', 'occurred_at', 'payment_method', 'currency')
+            assert projection == {'_id': 0, **dict.fromkeys(fields, 1)}
+            self.db.reads.append(self.name)
+            return Cursor([{k: v for k, v in row.items() if k in fields}
+                for row in self.db.data.get(self.name, []) if row.get('user_id') == 'owner'
+                and row.get('event_type') == 'store_delivery_delivered' and row.get('assignment_id') in identities
+                and 'operational_noncash_source' in row])
+        if self.name == 'store_delivery_payment_reviews':
+            assert query == {'user_id': 'owner', 'status': {'$in': ['pending', 'rejected']}}
+            fields = ('id', 'user_id', 'assignment_id', 'order_id', 'order_number', 'driver_id',
+                'currency', 'payment_method', 'amount', 'status', 'submitted_at', 'receipt_reference',
+                'ledger_txn_group_id', 'financial_txn_group_id', 'accounting_operation_id')
+            assert projection == {'_id': 0, **dict.fromkeys(fields, 1)}
+            self.db.reads.append(self.name)
+            return Cursor([{k: v for k, v in row.items() if k in fields}
+                for row in self.db.data.get(self.name, [])
+                if row.get('user_id') == 'owner' and row.get('status') in {'pending', 'rejected'}])
         if self.name == 'operational_provider_statements_v1':
             check_statement_query(query, projection)
             assert not self.db.data.get(self.name), 'Use a statement-source fixture for populated saved evidence'
@@ -478,6 +501,7 @@ HARD_SOURCE_ALLOWLIST = frozenset({'mz2_bank_transfer_bindings',
     'unified_orders', 'mezan_products_v2', 'mezan_product_cost_profiles_v2', 'mezan_product_resource_bindings_v2',
     'mezan_product_option_cost_bindings_v2', 'mezan_cost_resources_v2', 'mezan_preparation_pieces_v1',
     'mezan_supplier_invoices_v2', 'store_delivery_assignments', 'store_delivery_collections',
+    'store_delivery_payment_reviews',  # Pending/rejected metadata only; no receipt bytes or bank details.
     'store_delivery_driver_earnings', 'store_delivery_driver_settlements',
     'mezan_employee_salary_contracts_v2', 'operating_recurring_obligations_v2', 'operating_recurring_invoices_v2',
     'mz2_operational_owner_beneficiaries_v2',  # Explicit non-auth operational withdrawal registry.
@@ -486,7 +510,7 @@ HARD_SOURCE_ALLOWLIST = frozenset({'mz2_bank_transfer_bindings',
 })
 
 HARD_SCOPED_TXN_READS = {"order_payment_transactions_v2", "order_activity_events_v2",
-                         "mz2_shipping_accounting_events", "mz2_shipping_native_events_v2"}
+                         "mz2_shipping_accounting_events", "mz2_shipping_native_events_v2", "store_delivery_events"}
 HARD_SCOPED_STATEMENT_READS = frozenset({'operational_provider_statements_v1'})
 
 class HardBoundaryDB(DB):
