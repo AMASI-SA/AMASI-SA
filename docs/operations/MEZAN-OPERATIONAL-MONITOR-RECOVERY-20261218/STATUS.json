@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "release2508_cloud_adapter_passed_no_lease_backend_assessment_pending",
-  "updated_at": "2026-12-18T14:13:36.143400+00:00",
+  "state": "source2509_contract_expectation_correction_frozen_CI_pending_no_new_publication",
+  "updated_at": "2026-12-18T14:18:01.227190+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -454,7 +454,38 @@
       "materialized_identity_equals_intent": true,
       "materialized_identity_sha256": "2557ba33ce7e42fa2ebec6208da7e5728bbd81f73807ee03904fc3ddc432c473",
       "adapter_log_sha256": "0f42ead491ac641a8f1e539f84cd7682455e808651e9a20e47576e7e52d8b434",
-      "lease_created": false
+      "lease_created": false,
+      "superseded_before_publication": true,
+      "reuse_for_publishing": false
+    },
+    "full_Operational04af_result": {
+      "run": 50309049439,
+      "job": 155182459495,
+      "result": "1 failed,9220 passed,151 subtests in1251s",
+      "failed_test": "test_bad_ambiguous_plan_or_postsettlement_refund_cannot_become_gross_only",
+      "diagnosis": "old ambiguous-fee half contradicts explicit principal requirement; refund half must remain blocked",
+      "not_counted_as_all_pass": true
+    },
+    "contract_alignment": {
+      "branch": "codex/principal-contract-alignment-20261218",
+      "source_head": "3f1f3f9503074beb24bc0311bd7e404fe619e2ac",
+      "source_tree": "1fd6e50f49344f3975da83994410cebfc4bf381a",
+      "reviewed_J": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
+      "PR": 2509,
+      "draft": true,
+      "paths": 3,
+      "runtime_changes": false,
+      "original_failed_assertion_reproduced": true,
+      "local_tests": "198 PASS full native transaction/native-payment/direct-provider modules",
+      "refund_hold_preserved": true,
+      "fee_case_asserts": "exact gross; unknown fee/net; existing separate fee issue; monetary replay safety; input immutability",
+      "focused_Salla_workflow_adds_complete_transaction_capture_module_and_required_case_count": true,
+      "no_intent_history_events": true,
+      "source_frozen": true,
+      "Production_published": false,
+      "lease_created": false,
+      "cloud_HEAD_still": "7539d34d6745a2c3312aaa736cec4a2941b6e5ca",
+      "next": "fresh CI normal merge2509, actual A2 candidate/J7539, new immutable intent B2; do not reuse release2508 identity"
     }
   }
 }
