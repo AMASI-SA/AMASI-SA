@@ -1,0 +1,226 @@
+{
+  "CI": {
+    "all_CI_green_claimed": false,
+    "provenance": "Observed task ledger metadata for the exact A/B handoff; no CI was rerun for this documentation edit",
+    "reviewed_B_catalog": {
+      "result": "SUCCESS",
+      "run_id": 50185279437
+    },
+    "reviewed_B_readiness": {
+      "host_node_rehearsals": [
+        "20.20.2",
+        "24.19.0"
+      ],
+      "required_contexts_passed": 4,
+      "result": "SUCCESS",
+      "run_id": 50185279472
+    },
+    "source_A_catalog": {
+      "result": "SUCCESS",
+      "run_id": 50183478143,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50183478143"
+    },
+    "source_A_readiness": {
+      "frontend_job_id": 154762194936,
+      "result": "SUCCESS",
+      "run_id": 50183478150
+    }
+  },
+  "evidence": [
+    {
+      "file": "mezan-publication-completion-observed.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "fb931090b7311843f85dccc79d80d6255d20da0e2449b3a41c2b775af52a9880"
+    },
+    {
+      "file": "mezan-shared-app-checkpoint.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "e627b6eaeeb3af378297cde08b62ac346b808cb010949c6cfe41e92f914c4255"
+    },
+    {
+      "file": "mezan-clean-rehearsal-and-cache-proof.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "356ace3857432c1a5e427280c995fbae42280081c486e362d862fad40117d825"
+    },
+    {
+      "file": "mezan-publication-started-proof.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "94b76c4ab99b0bf5e7caf4b56ea3c2e59957b071da06f1831f86d858d1128e74"
+    },
+    {
+      "file": "mezan-merged-deployment-preparation.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "391b03d97052113b18598eab68ed62e79f1cdad6fbdf2d244db32176f0a84ed6"
+    },
+    {
+      "file": "mezan-reviewed-b-checkpoint.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "122d67249c666d878316650743d864fe402bf3952a30b2aee2c05b73a81a61df"
+    },
+    {
+      "file": "mezan-trackf-baseline-failure.json",
+      "kind": "Sanitized owner-observed metadata; raw payload is not copied here",
+      "sha256": "f160297d80670bdf3f9cc50d3ff3697f57c875a31f263b4787131efb6a18014c"
+    }
+  ],
+  "identity": {
+    "A_is_ancestor_of_M": true,
+    "A_to_M_changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "M_tree_equals_B": true,
+    "deployment_commit_M": "49448dad91c97436bec1050f7b83fc27053f5d4b",
+    "frontend_artifact_tree_sha256": "a7bdc4be31d4ba96fbc766054644e058bb575aa5ac0e440f15e2cd584f3a838c",
+    "intent_commit_B": "469f253df8cc90a712d7759a38883d45a716d6ec",
+    "reviewed_intent_sha256": "8e1028a2cd33fe1af3c2c8a24b46a4492d2885b5048d5d2c62904959c900c908",
+    "runtime_release_id": "rg5-9d6fe987211418fe6a2af349a6497182a8717ddaa6bba05df11cf913577c9463",
+    "source_A": "e001f1059c1f0111b9d061b0e682d135ffec9f3b",
+    "source_base_J": "8d3aec77461d36acffc391803036d74030af1490"
+  },
+  "issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2495",
+  "known_track_F": {
+    "baseline_full_ci_rerun_performed": false,
+    "candidate_B_job": 154768306782,
+    "candidate_B_result": "1 failed,890passed,549subtests passed",
+    "candidate_B_run": 50185279309,
+    "classification": "KNOWN_UNCHANGED_NONREQUIRED_TRACK_F_FAILURE",
+    "evidence_sha256": "f160297d80670bdf3f9cc50d3ff3697f57c875a31f263b4787131efb6a18014c",
+    "failed_test": "test_v2_collection_names_are_absent_from_other_backend_production_modules",
+    "financial_modules_modified_for_this_failure": false,
+    "source_A_run": 50183478128,
+    "source_test_and_offender_blobs_unchanged_between_J_and_B": true
+  },
+  "limits": {
+    "OVH": {
+      "CSA_app_candidate_source": "19d10bcb754da9ed140d9bc00cf2c59d8d8c9986",
+      "CSA_app_candidate_state": "Full application acceptance and package publication completed; not deployed to OVH",
+      "OVH_successor_cutover": "PENDING",
+      "changed_by_this_Mezan_publication": false,
+      "genuine373": "PENDING",
+      "observed_release_generation": "369",
+      "post_successor_live_WhatsApp_QA": "PENDING"
+    },
+    "all_CI_green_claimed": false,
+    "current_origin_still_M_claimed": false,
+    "documentation_edit": {
+      "Git_commit_push_merge_performed_by_documentation_author": false,
+      "base_commit": "49448dad91c97436bec1050f7b83fc27053f5d4b",
+      "branch": "codex/whatsapp-option-graph-32-completion-20261218",
+      "do_not_merge_into_existing_A_to_M_production_handoff": true,
+      "production_changed": false
+    },
+    "later_origin_production_head": {
+      "not_a_deployment_proof": true,
+      "observation": "Owner fresh fetch after this deployment",
+      "sha": "76facb5f959bb333c7a9c662ce5a50a8d56cd4ee"
+    },
+    "record_scope": "Historical observed completion of this Mezan deployment, not a claim about the latest branch head or all later live deployments",
+    "signed_product_pricing_or_WhatsApp_end_to_end_after_publication": "NOT_ESTABLISHED_BY_THIS_PUBLICATION_RECORD"
+  },
+  "next_action": "Review and preserve a documentation-only checkpoint on this dedicated branch. Do not merge it into the existing production A-to-M handoff or replay publication. Complete genuine373, successor controller acceptance/cutover and live WhatsApp QA through their separate approvals and evidence.",
+  "production_changed": {
+    "Mezan": true,
+    "OVH": false,
+    "by_this_documentation_edit": false
+  },
+  "publication": {
+    "final_guard_status": {
+      "active": false
+    },
+    "no_financial_advertising_order_or_payment_writes": true,
+    "official_verification": {
+      "boot_started_at_first_observation": "2026-12-18T00:36:07.586820+00:00",
+      "checks": 3,
+      "command": "python scripts/production_release_guard.py verify --url https://mezansalla.com",
+      "count_projection_source": "scripts/production_release_guard.py:1751-1779",
+      "counts_interpretation": "Three consecutive verification observations. Two distinct boot timestamps do not establish a replica count. The 780 checked_requests entries belong to the first frontend observation returned by the verifier; this is not a total across all three observations, customer traffic or publish count.",
+      "deployment_M": "49448dad91c97436bec1050f7b83fc27053f5d4b",
+      "distinct_boot_started_at_observations": 2,
+      "exit_status": 0,
+      "protocol_version": 5,
+      "reported_frontend_lists_from_first_observation": {
+        "checked_requests": 780,
+        "service_workers": 2,
+        "shell_cache": 3
+      },
+      "runtime_release_id": "rg5-9d6fe987211418fe6a2af349a6497182a8717ddaa6bba05df11cf913577c9463",
+      "source_A": "e001f1059c1f0111b9d061b0e682d135ffec9f3b",
+      "stdout_bytes": 43685,
+      "stdout_sha256": "59bfe913b3013d27dbb4a44966c81267bfd01443881ac9cc6b7c6320c8ac3122",
+      "verified": true
+    },
+    "prepare": {
+      "actor": "Codex-WhatsApp373-Mezan2495",
+      "exit_status": 0,
+      "full_status_sha256": "f2f9245d17d9e1c831a4af53f26cdfddf7285322b8eeb90a33a56b637700b238",
+      "original_protocol_version": 5,
+      "prepared_at": "2026-12-18T00:23:26.206472+00:00"
+    },
+    "prepublish": {
+      "original_command_exit_status": 0,
+      "stdout_sha256": "43715cf618e24e1d8085a9e4622d9a5ce6e312b3d2fcb06e1c6a1bcbf6acf08e"
+    },
+    "republish_clicks": 1,
+    "ui": {
+      "completion_reference_utc": "2026-12-18T00:36:00+00:00",
+      "displayed_time": "Dec 18 03:36 AM",
+      "new_marker": "f827d68",
+      "observed_color": "green",
+      "observed_label": "Deployment finished",
+      "preceding_marker": "0065088",
+      "preceding_marker_moved_to_history": true,
+      "publish_count_display_capped_at": 100,
+      "publish_count_increase_claimed": false,
+      "reference_time_precision": "minute, as observed by owner"
+    }
+  },
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2496",
+  "recorded_at_utc": "2026-12-18T02:53:22.282534+00:00",
+  "runtime_change": "Only conditional graph record bound 8 -> 32",
+  "schema": "amasi-whatsapp-option-graph-32-completion-v1",
+  "status": "VERIFIED",
+  "strict_rehearsal_and_cache_handling": {
+    "A_B_source_or_intent_rewritten": false,
+    "canonical_shared_app_R3": {
+      "exit": 0,
+      "independent_output_and_package_checks_passed": true,
+      "log_bytes": 357008,
+      "log_sha256": "4fa67d7703be7d4e7714043683220a1bd1df502429e4930dc8e7c7f20ab1db13"
+    },
+    "clean_clone_R2": {
+      "exit": 0,
+      "frontend_artifact_tree_sha256_observed": "a7bdc4be31d4ba96fbc766054644e058bb575aa5ac0e440f15e2cd584f3a838c",
+      "independent_verify_frontend_and_packages_passed": true,
+      "log_bytes": 357444,
+      "log_sha256": "38cd1e36b9165663f6622fccd00e5b4ce16dee19feaf6451a3c29609e3cc33b7"
+    },
+    "reversible_preservation": {
+      "bytes": 120563,
+      "bytes_modes_inodes_preserved": true,
+      "cloud_metadata_path": "/app/.release-preserved/whatsapp-2495-e001f105-cache-r1/backend-pycache",
+      "deleted": false,
+      "files": 2,
+      "guard_active_before": false,
+      "kind": ".pyc generated cache outputs",
+      "manifest_sha256": "f1f053f67655b404bd53e4b183588dd63a7d51c70d5b8322ae0e8d1f000e6c66"
+    },
+    "strict_guards_weakened": false,
+    "strict_shared_app_R1": {
+      "build_intent_accepted": false,
+      "exit_status": 1,
+      "lease_or_publish_performed": false,
+      "log_bytes": 1652,
+      "log_sha256": "bd7a0eaceb1df76ef368a4e9cb8ae6f2f89997403f5aa7133cdb8ecd5e14c435",
+      "refusal": "Backend runtime source contains prepackaged bytecode: __pycache__"
+    }
+  },
+  "task_id": "WHATSAPP-OPTION-GRAPH-32-20261218",
+  "unchanged_contracts": [
+    "v1 wire shape and auth",
+    "identity and options_verified checks",
+    "explicit source fee and stock markers",
+    "condition operators, parent/value references and cycles",
+    "advanced/date/SKU refusal",
+    "12 values per option; no customer-fee or tax conversion"
+  ]
+}
