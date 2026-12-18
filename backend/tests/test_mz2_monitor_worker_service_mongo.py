@@ -115,6 +115,78 @@ async def test_actual_saved_cycle_only_changes_monitor_collections(db):
 
 
 @pytest.mark.asyncio
+async def test_real_payroll_cycle_respects_riyadh_cutoff_and_preserves_source_bson(db):
+    from bson import BSON
+    await owner(db)
+    await db.operational_balance_states_v1.insert_one({
+        "_id": "owner-one", "owner_id": "owner-one", "status": "active",
+        "started_at": "2026-10-31T21:30:01+00:00",
+        "engine": {"as_of": "2026-12-18T00:00:00+00:00", "issues": []},
+    })
+    base = {"user_id": "owner-one", "kind": "salary", "employee_salary_id": "employee-one",
+            "expected_amount": 3000, "paid_amount": 0, "advance_deducted": 0,
+            "status": "unpaid", "private_note": "PRIVATE", "original_bytes": b"PRIVATE"}
+    await db.liabilities.insert_many([
+        {**base, "_id": "june", "id": "june", "due_date": "2026-06-30"},
+        {**base, "_id": "old-conflict", "id": "old-conflict", "due_date": "2026-06-13",
+         "status": "paid", "paid_amount": 100},
+        {**base, "_id": "future", "id": "future", "due_date": "2099-06-30",
+         "status": "paid", "paid_amount": 100},
+        {**base, "_id": "prior-day", "id": "prior-day", "due_date": "2026-10-31"},
+        {**base, "_id": "start-day", "id": "start-day", "due_date": "2026-11-01"},
+        {**base, "_id": "november", "id": "november", "due_date": "2026-11-30"},
+        {**base, "_id": "foreign", "id": "foreign", "due_date": "2026-11-30",
+         "user_id": "other-owner"},
+    ])
+    protected = ("users", "liabilities", "operational_balance_states_v1")
+    before = {name: [BSON.encode(r) for r in await db[name].find({}).sort("_id", 1).to_list(None)]
+              for name in protected}
+    indexes = {name: await db[name].index_information() for name in protected}
+    await service.ensure_monitor_index(db)
+    for number in range(2):
+        if number:
+            await db[service.STATE].update_one(
+                {"_id": service._identity("owner-one")},
+                [{"$set": {"next_run_at": {"$subtract": ["$$NOW", 1]}}}])
+        result = await service.run_cycle(db)
+        assert result["status"] == "cycle_completed"
+        payroll = next(x for x in result["categories"] if x["category"] == "payroll")
+        assert payroll["status"] == ("unchanged_partial" if number else "published_partial")
+        page = await section(db, "owner-one", "payroll")
+        assert page["coverage"] == "partial" and page["count"] is None
+        assert len(page["items"]) == 2
+        assert {x["reference"].split(" / ")[0] for x in page["items"]} == {
+            "راتب 2026-11-01", "راتب 2026-11-30"}
+        assert "PRIVATE" not in repr(page) and "foreign" not in repr(page)
+        assert result["financial_posting_performed"] is False
+    for name in protected:
+        assert [BSON.encode(r) for r in await db[name].find({}).sort("_id", 1).to_list(None)] == before[name]
+        assert await db[name].index_information() == indexes[name]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("period", [None,
+    {"owner_id": "other-owner", "status": "active", "started_at": "2026-11-01T00:00:00+03:00"},
+    {"owner_id": "owner-one", "status": "closed", "started_at": "2026-11-01T00:00:00+03:00"},
+    {"owner_id": "owner-one", "status": "active", "started_at": "2026-11-01T00:00:00"},
+])
+async def test_real_payroll_unknown_period_never_certifies_no_pending_salaries(db, period):
+    await owner(db)
+    if period is not None:
+        await db.operational_balance_states_v1.insert_one({"_id": "owner-one", **period})
+    await db.liabilities.insert_one({
+        "id": "saved-salary", "user_id": "owner-one", "kind": "salary",
+        "employee_salary_id": "employee-one", "due_date": "2026-11-30",
+        "expected_amount": 3000, "paid_amount": 0, "advance_deducted": 0, "status": "unpaid",
+    })
+    result = await service.run_cycle(db)
+    assert next(x for x in result["categories"] if x["category"] == "payroll")["status"] == "source_unavailable"
+    page = await section(db, "owner-one", "payroll")
+    assert page["coverage"] != "complete" and page["count"] is None and page["items"] == []
+    assert result["financial_posting_performed"] is False
+
+
+@pytest.mark.asyncio
 async def test_failure_diagnosis_survives_actual_mongo_control_pipeline_only(db):
     from operational_monitor_failure_diagnostics import DIAGNOSTIC_SCHEMA, failure_diagnostic
     await owner(db)
