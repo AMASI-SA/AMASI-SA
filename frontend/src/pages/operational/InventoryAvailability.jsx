@@ -51,6 +51,8 @@ export default function InventoryAvailability({context,onOpeningInventory,view='
       <label>المستودع<select value={warehouse} onChange={e=>{setWarehouse(e.target.value);setMobileDetail(false);}}><option value="">كل المستودعات</option>{warehouses.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
       <label>حالة المخزون<select value={condition} onChange={e=>{setCondition(e.target.value);setMobileDetail(false);}}><option value="">كل الحالات</option>{availableConditions.map(value=><option key={value} value={value}>{conditions[value]||'غير محدد'}</option>)}</select></label>
     </div>}
+    {view==='stock'&&context.can_manage_inventory_opening===true&&onNavigate&&
+      <div className="mz-stock-surface" style={{padding:16}}><button className="op-primary" onClick={()=>onNavigate('salla')}>مخزون سلة · مراجعة الأرصدة والتكاليف والاعتماد والاستبعاد</button></div>}
     {view==='stock'&&!loading&&!error&&result?.salla_comparison?.length>0&&
       <details className="mz-stock-surface" style={{padding:14}}>
         <summary style={{cursor:'pointer',fontWeight:700}}>أرصدة سلة الافتتاحية ومخزون ميزان ({comparison.length})</summary>
