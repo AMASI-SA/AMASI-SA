@@ -16,6 +16,15 @@ const EMPTY = { campaignName: "", groupName: "", creativeName: "", adName: "",
     window: "SWIPE_28DAY_VIEW_1DAY", product: "", variant: "", reason: "" };
 const STAGES = ["الحملة", "المجموعة", "الإبداع", "الإعلان"];
 const NAME_FIELDS = ["campaign_name", "group_name", "creative_name", "ad_name"];
+const PLACEMENT_BUNDLES = {
+    CHAT_USER: ["CHAT_FEED", "INTERSTITIAL_USER"],
+    CHAT_CONTENT: ["CHAT_FEED", "INTERSTITIAL_CONTENT"],
+};
+const PLACEMENT_LABELS = {
+    CHAT_FEED: "المحادثات", INTERSTITIAL_USER: "بين قصص الأصدقاء",
+    INTERSTITIAL_CONTENT: "بين محتوى الناشرين", INTERSTITIAL_SPOTLIGHT: "بين محتوى Spotlight",
+    INSTREAM: "داخل محتوى الناشرين", PUBLIC_STORIES_INSTREAM: "داخل القصص العامة",
+};
 const STATUS = { draft: "مسودة محفوظة", previewed: "معاينة بانتظار الاعتماد", approved: "معتمدة بانتظار التنفيذ",
     running: "جارٍ الإنشاء النشط والتحقق", interrupted: "العملية تحتاج مراجعة أو استئنافًا", completed: "تم الإنشاء والتحقق بحالة نشطة" };
 const productId = (product) => String(product?.salla_product_id || product?.mezan_product_id || product?.id || "");
@@ -174,7 +183,7 @@ export default function SnapchatCampaignPublicationPanel({ ownerId, accountId = 
                     bid_strategy: form.bidStrategy,
                     ...(form.bidStrategy !== "AUTO_BID" ? { bid_micro: publicationAmountToMicro(form.bidAmount) } : {}),
                     placement_v2: form.placement === "AUTOMATIC" ? { config: "AUTOMATIC" }
-                        : { config: "CUSTOM", platforms: ["SNAPCHAT"], snapchat_positions: [form.placement] },
+                        : { config: "CUSTOM", platforms: ["SNAPCHAT"], snapchat_positions: PLACEMENT_BUNDLES[form.placement] },
                     conversion_window: form.window, reason: form.reason,
                     idempotency_key: "mzpub-" + window.crypto.randomUUID(),
                 };
@@ -270,11 +279,11 @@ export default function SnapchatCampaignPublicationPanel({ ownerId, accountId = 
                     {form.bidStrategy !== "AUTO_BID" && <Field label={"قيمة المزايدة · " + (account?.currency || "عملة الحساب")}
                         value={form.bidAmount} onChange={(v) => field("bidAmount", v)} />}
                     <label className="block text-sm">المواضع الإعلانية<select className={cls} value={form.placement}
+                        data-testid="publication-placement"
                         onChange={(event) => field("placement", event.target.value)}>
-                        <option value="AUTOMATIC">تلقائية</option><option value="INTERSTITIAL_USER">قصص الأصدقاء</option>
-                        <option value="INTERSTITIAL_CONTENT">بين محتوى الناشرين والمنشئين</option>
-                        <option value="INTERSTITIAL_SPOTLIGHT">Spotlight</option><option value="INSTREAM">داخل محتوى الناشرين</option>
-                        <option value="PUBLIC_STORIES_INSTREAM">داخل قصص المنشئين</option><option value="FEED">Discover</option>
+                        <option value="AUTOMATIC">تلقائية</option>
+                        <option value="CHAT_USER">المحادثات وبين قصص الأصدقاء</option>
+                        <option value="CHAT_CONTENT">المحادثات وبين محتوى الناشرين</option>
                     </select></label>
                     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.expansion}
                         onChange={(event) => field("expansion", event.target.checked)} />السماح لسناب بتوسيع الاهتمامات والجمهور المخصص</label>
@@ -321,6 +330,9 @@ export default function SnapchatCampaignPublicationPanel({ ownerId, accountId = 
                     LOWEST_COST_WITH_MAX_BID: "أقل تكلفة مع حد للمزايدة" })[job.plan?.bid_strategy || "AUTO_BID"]}
                 {job.plan?.bid_micro ? " · " + job.plan.bid_micro / 1_000_000 + " " + job.plan.currency : ""}</p>
             <p className="text-sm">زر الدعوة: {job.plan?.call_to_action === "ORDER_NOW" ? "اطلب الآن" : "تسوق الآن"}</p>
+            <p className="text-sm">المواضع المعتمدة في الخطة: {job.plan?.placement_v2?.config === "CUSTOM"
+                ? (job.plan.placement_v2.snapchat_positions || []).map((position) => PLACEMENT_LABELS[position] || position).join("، ")
+                : "تلقائية"}</p>
             <p className="text-sm">{job.plan?.product_name} · {job.plan?.headline} · {job.plan?.destination_url}</p>
             <p className="text-sm">الخيار: {job.plan?.product_variant_id || "المنتج كاملًا"} · نافذة التحويل: {job.plan?.conversion_window}</p>
             <p className="break-all text-xs">Pixel: {job.plan?.pixel_id} · الملف العام: {job.plan?.profile_id} · الفيديو الموثق: {job.plan?.media_id}</p>

@@ -46,6 +46,8 @@ jobs:
           backend/tests/test_mezan_mcp_snapchat_video.py
           backend/tests/test_snapchat_public_profile_access.py
           backend/tests/test_snapchat_ad_product_search.py
+          backend/tests/test_snapchat_inventory_product_identity.py
+          backend/tests/test_snapchat_decision_metrics_v1.py
           backend/tests/test_snapchat_media_upload.py
           backend/tests/test_snapchat_campaign_publication.py
           backend/tests/test_snapchat_campaign_management_v1.py
