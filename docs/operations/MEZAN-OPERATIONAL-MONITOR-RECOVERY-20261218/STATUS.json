@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_verified_salla_and_advertising_reader_repair_5c4_pushed_CI_pending",
-  "updated_at": "2026-12-18T13:26:00+00:00",
+  "state": "financial_commission_decoupling_c54_WIP_real_atomic_tests_running",
+  "updated_at": "2026-12-18T13:40:06.834388+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -157,10 +157,10 @@
     "Existing /app untracked/env contents"
   ],
   "next_safe_actions": [
-    "Diagnostic release complete, own lease closed; fresh guard status required before any subsequent app change/rehearsal",
-    "Complete exact5c4 combined reader CI and normal review; do not change the unchanged monitor read/write adapter or guard/resolver",
-    "In a separate new source branch from reviewed diagnostic D, repair current owner per-order transactions gate using proven200; leave shipments and unverified/all-transaction reads paused; inspect two transaction states before selecting a capture",
-    "Do not change governed source during release or merge next source until current lease closes; no financial writes before full official release proof"
+    "Collect financial exactc54 local and CI evidence; fix actual failures before source review/merge",
+    "Do not use old5c4 reader acceptance as financial proof; run native atomic commit/rollback/idempotency and canonical parity plus final source monitor acceptance",
+    "Normal exact-head source merge only after all required checks; then actualA candidate/freeze intentB/clean clones/fresh real guard/adapter/prepare/prepublish/newgreen/verify3",
+    "Only after verified code release restore proven per-order read setting; no new OAuth scope or unproved financial replay"
   ],
   "production_branch_changed": true,
   "production_branch_change_evidence": "normal source-only merge2500 76facb5f959bb333c7a9c662ce5a50a8d56cd4ee",
@@ -275,12 +275,30 @@
       "stage": "read_source",
       "kind": "access_rejected",
       "locations": [
-        {"source": "operational_monitor_saved_worker.py", "line": 48},
-        {"source": "operational_monitor_saved_advertising.py", "line": 153},
-        {"source": "ads_manager/service.py", "line": 2069},
-        {"source": "integrations_control_center/service.py", "line": 752},
-        {"source": "integrations_control_center/service.py", "line": 744},
-        {"source": "operational_monitor_worker_service.py", "line": 144}
+        {
+          "source": "operational_monitor_saved_worker.py",
+          "line": 48
+        },
+        {
+          "source": "operational_monitor_saved_advertising.py",
+          "line": 153
+        },
+        {
+          "source": "ads_manager/service.py",
+          "line": 2069
+        },
+        {
+          "source": "integrations_control_center/service.py",
+          "line": 752
+        },
+        {
+          "source": "integrations_control_center/service.py",
+          "line": 744
+        },
+        {
+          "source": "operational_monitor_worker_service.py",
+          "line": 144
+        }
       ]
     },
     "publication_finished_native_Riyadh": "Dec18 15:53",
@@ -291,12 +309,12 @@
     "base": "e2b2a1cae9f2195e7a76707cced26a42671922ec",
     "worktree": "mezan-salla-transactions-recovery-20261218/AMASI-SA",
     "edits": true,
-    "state": "Salla narrow default-off current-binding gate plus demonstrated native Snapchat reader compatibility repair; combined100 tests/32subtests and90 adjacent PASS; exact5c4 CI pending",
+    "state": "Salla/advertising readers plus user-required commission-independent proved principal; new financial exact-head verification pending",
     "production_merge_allowed_before_current_lease_closes": false,
-    "source_head": "5c4fdcfd98d40761eaf4a8197537d5a993d57008",
+    "source_head": "c54fc6c387d11abb3938bf5ff6e631adcab2afda",
     "PR": 2506,
     "draft": true,
-    "paths": 8,
+    "paths": 16,
     "policy_transport_default_pause_tests": "39 PASS",
     "real_Mongo_and_neighbour_tests": "70 PASS and32 subtests; includes3 actual disposable Mongo replica-set cases after short database-name fixture correction",
     "disposable_Mongo_27018_stopped": true,
@@ -311,6 +329,34 @@
     "TrackF_baseline_proof": "Same static test fails on unchanged reviewed diagnostic B6e2; failing test and2 owner-stage source files byte-identical to current5fe; no guard/test bypass or modification",
     "latest_native_worker_read": "New13:09:38Z to13:10:10Z cycle, same owner_id; saved-monitor-failure-v1 advertising access_rejected present",
     "Live_grant_configured": false,
-    "financial_writer_or_capture_selection_changed": false
+    "financial_writer_or_capture_selection_changed": "Existing first-capture reducer/planner/writer changed for commission independence; capture selection and approved date fallback unchanged",
+    "financial_writer_changed": true,
+    "capture_selection_changed": false,
+    "reader_source_original_acceptance": {
+      "source_S": "5c4fdcfd98d40761eaf4a8197537d5a993d57008",
+      "all25_partial_all_pages_two_cycles": true,
+      "native_catalogs_and_selection_snapshot_installed": true,
+      "full_server_lifespan_started": false,
+      "protected_collections": 446,
+      "BSON_counts_indexes_unchanged": true,
+      "production_connected": false,
+      "financial_writes_performed": false,
+      "atomic_backup": false,
+      "full_financial_coverage_certified": false,
+      "summary_sha256": "7165da14f1955b5b33b1d2489fce8abe20fb185b298975b6743f5486a4422c83",
+      "private_stage27316_stopped": true
+    },
+    "commission_increment": {
+      "source_head": "c54fc6c387d11abb3938bf5ff6e631adcab2afda",
+      "user_requirement": "Commission must never veto independently proved principal; unknown fee/net is separate monitoring",
+      "Live_direct_and_prospective_flags_observed_enabled": true,
+      "native_current_owner_prospective_fee_hold_search": "0 results; do not claim every current hold is fee-only",
+      "root_reproduction": "Missing-fee direct regression raises provider_fee_policy_missing; planner missing/empty/changed/duplicate/malformed/cached-missing cases reproduce holds",
+      "implemented": "Canonical proved-gross obligation, fee_estimate_complete=false, no fee/net projection, existing fee review. Preserve owner/source/native/history/claim/atomic fences; use exact fee document fence only when forecast used. Zero unpaid unknown-fee forecast stays nonmonetary",
+      "preliminary_tests": "Direct/date/pooled30PASS; revised planner matrix43 subtests and same-domain actual full-reconcile parity for Salla/Tamara/Tabby6 subtests; complete fresh combined result pending",
+      "real_atomic_tests": "running own session84440 on disposable loopback27018 PID39128; do not stop until collected",
+      "Production_changed": false,
+      "financial_provider_ad_writes": false
+    }
   }
 }
