@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final2510_normally_merged_cloud_preparation_pending_full_source_Backend",
-  "updated_at": "2026-12-18T14:31:27.730474+00:00",
+  "state": "final2510_exactD2_cloud_adapter_passed_no_lease_source_fullBackend_pending",
+  "updated_at": "2026-12-18T14:34:51.983694+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -517,7 +517,7 @@
         "lease_created": false,
         "published": false,
         "Live_grant_configured": false,
-        "next": "fresh actual guardstatusfalse, preserve workspace/env, FFexactD2, officialadapter; no publish before source fullBackend assessed",
+        "next": "assess source fullBackend then fresh ownprepare/immediateprepublish/onepublish/newgreen/verify3/statusfalse; grant remainsabsent",
         "Readiness_run": 50315193973,
         "Security_run": 50315193842,
         "Host20_job": 155203943785,
@@ -531,7 +531,18 @@
         "B2_ancestor_D2": true,
         "four_required_B2": "SUCCESS",
         "both_clean_clones_B2": "SUCCESS",
-        "intent_PR_merged": true
+        "intent_PR_merged": true,
+        "cloud_HEAD": "664879c7fc61a534c52941a7a1e31198d04f8f62",
+        "cloud_tracked_clean": true,
+        "official_cloud_local_adapter_exit": 0,
+        "adapter_seconds": 65.74,
+        "materialized_identity_equals_intent": true,
+        "materialized_identity_sha256": "fdf58d5cf387441fcb6332d620dbb0fcf860ccbf09d79d3cacc9ca01a4ad3dde",
+        "adapter_log_sha256": "9addff7a8370d35bb3538ec714074da5d723919c3493e66908254c2a408bba12",
+        "preservation_sha256": "a29db9777db7968f3537baccd8d22a88581c5cca33dc3d7d61e951f4a130ac87",
+        "untracked_preserved": 1426,
+        "env_files_preserved": 2,
+        "guard_active_after_adapter": false
       }
     }
   }
