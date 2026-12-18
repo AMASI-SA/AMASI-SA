@@ -13,6 +13,116 @@ class FakeResult:
     modified_count = 1
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("selected_count", [0, 2, 55])
+@pytest.mark.parametrize("storage", ["mock", "real"])
+async def test_native_selection_guarded_snapshot_and_saved_ads_read(
+    monkeypatch, selected_count, storage,
+):
+    """Installed native selection must work without opening a raw capability.
+
+    Real storage is exercised by the explicit disposable Salla workflow. Other
+    suites still exercise the complete reader collaboration with MongoMock.
+    """
+    from dataclasses import replace
+    import os
+    from uuid import uuid4
+
+    import httpx
+    from bson import BSON
+    from integrations_control_center import service as center
+    from integrations_control_center.catalog import PROVIDER_BY_ID
+    from ads_manager import service as ads
+    from operational_monitor_worker_service import ScopedDatabase, authorize_owner
+    from operational_monitor_saved_advertising import collect_saved_advertising_gap_cases
+
+    if storage == "real":
+        uri = "mongodb://127.0.0.1:27018/?replicaSet=sallaRecoveryTest"
+        if os.environ.get("MZ2_TEST_MONGO_URI") != uri:
+            pytest.skip("requires the explicitly named disposable Salla replica set")
+        from motor.motor_asyncio import AsyncIOMotorClient
+        client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=5000)
+        await client.admin.command("ping")
+    else:
+        from mongomock_motor import AsyncMongoMockClient
+        client = AsyncMongoMockClient()
+    name = "snap_saved_read_" + uuid4().hex
+    raw = client[name]
+    owner = "selection-read-fixture-owner"
+
+    class NativeService(center.IntegrationsControlCenterService):
+        pass
+
+    # Install the actual production wrapper on an isolated class, restoring
+    # its global action decorator after this test. No service read is stubbed.
+    monkeypatch.setattr(center, "IntegrationsControlCenterService", NativeService)
+    monkeypatch.setattr(center, "_actions", center._actions)
+    selection.install_snapchat_selection_snapshot_and_actions()
+    native = replace(PROVIDER_BY_ID["snapchat_ads"], legacy_sources=())
+    monkeypatch.setattr(center, "PROVIDERS", tuple(
+        native if row.provider == native.provider else row for row in center.PROVIDERS
+    ))
+    monkeypatch.setattr(ads, "IntegrationsControlCenterService", NativeService)
+
+    async def no_provider_http(*args, **kwargs):
+        pytest.fail("saved reader attempted provider HTTP")
+
+    monkeypatch.setattr(httpx.AsyncClient, "request", no_provider_http)
+
+    async def read_authorize():
+        await authorize_owner(raw, owner)
+
+    async def no_write_authority():
+        pytest.fail("saved reader requested a write capability")
+
+    guarded = ScopedDatabase(raw, owner, read_authorize, no_write_authority)
+    try:
+        await raw.users.insert_one({"id": owner, "role": "owner", "is_active": True})
+        await raw.mezan_integrations_v2.insert_one({
+            "user_id": owner, "provider": "snapchat_ads",
+            "connection_status": "connected", "connection_provenance": "api_connection",
+        })
+        account = {"user_id": owner, "provider": "snapchat_ads",
+                   "connection_provenance": "api_connection",
+                   "connection_status": "connected", "mezan_selected": True}
+        await raw.mezan_integration_accounts_v2.insert_many([
+            *[{**account, "external_account_id": str(i)} for i in range(selected_count)],
+            {**account, "mezan_selected": False},
+            {**account, "user_id": "foreign-owner"},
+            {**account, "provider": "meta_ads"},
+            {**account, "connection_status": "disconnected"},
+        ])
+        await raw.general_ledger.insert_one({"_id": "protected-saved-entry", "amount": "17.00"})
+        protected = sorted(await raw.list_collection_names())
+
+        async def source_bytes():
+            return {key: [BSON.encode(row) for row in await raw[key].find({}).sort("_id", 1).to_list(None)]
+                    for key in protected}
+
+        before = await source_bytes()
+        snapshot, _ = await NativeService(guarded)._v2_snapshot(owner, native)
+        assert snapshot["selected_account_count"] == selected_count
+        assert snapshot["account_selection_required"] is (selected_count == 0)
+        result = await collect_saved_advertising_gap_cases(guarded, owner)
+        assert result["category"] == "advertising" and result["coverage"] == "partial"
+        assert result["source_reads_performed"] is True
+        assert result["financial_posting_performed"] is False
+        assert result["findings"] and all(row["status"] == "source_unavailable" for row in result["findings"])
+        assert await source_bytes() == before
+        # The fix must use existing read capabilities; neither forbidden method
+        # becomes available to the monitor, even on a successful report.
+        with pytest.raises(PermissionError):
+            guarded["mezan_integration_accounts_v2"].count_documents({"user_id": owner})
+        with pytest.raises(PermissionError):
+            await guarded["general_ledger"].insert_one({"owner_id": owner})
+        await raw.users.update_one({"id": owner}, {"$set": {"disabled": True}})
+        with pytest.raises(PermissionError):
+            await NativeService(guarded)._v2_snapshot(owner, native)
+    finally:
+        await client.drop_database(name)  # Only this test's unique disposable database.
+        client.close()
+
+
 class FakeCursor:
     def __init__(self, rows):
         self.rows = deepcopy(list(rows))

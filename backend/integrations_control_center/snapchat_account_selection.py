@@ -775,18 +775,24 @@ def install_snapchat_selection_snapshot_and_actions() -> None:
             if not result or definition.provider != SNAPCHAT_PROVIDER_ID:
                 return result
             snapshot, health = result
-            selected_count = await _collection(
+            # Use a pure read aggregation supported by the saved-monitor
+            # adapter, without granting it the general count/write API. Keep
+            # the exact owner/provider/selection predicate and count all rows,
+            # independently of the bounded public account snapshot above.
+            counts = await _collection(
                 self.db,
                 "mezan_integration_accounts_v2",
-            ).count_documents(
-                {
+            ).aggregate([
+                {"$match": {
                     "user_id": user_id,
                     "provider": SNAPCHAT_PROVIDER_ID,
                     "connection_provenance": "api_connection",
                     "connection_status": "connected",
                     "mezan_selected": True,
-                }
-            )
+                }},
+                {"$count": "selected_count"},
+            ], maxTimeMS=1500).to_list(length=1)
+            selected_count = counts[0]["selected_count"] if counts else 0
             safe_snapshot = dict(snapshot)
             safe_snapshot["selected_account_count"] = int(selected_count)
             safe_snapshot["account_selection_required"] = selected_count == 0

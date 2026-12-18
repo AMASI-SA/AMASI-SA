@@ -1,4 +1,4 @@
-# WIP — current-binding Salla order transaction reads
+# WIP — verified Salla order reads and saved advertising read compatibility
 
 Fresh owner-authorized native reads verified the current store and one exact
 order/reference. `/store/info`, `/orders/{id}` and `/transactions?order_id={id}`
@@ -46,4 +46,27 @@ The fixture now uses a shorter unique name and always cleans up after setup;
 the complete local run above includes that correction. Fresh exact-head CI
 is required before review/merge; the old CI failure is not counted as a pass.
 No Live grant setting, financial posting or activation has been performed.
-Do not merge this source while the diagnostic deployment lease is active.
+The separate diagnostic release completed its visible green deployment and
+official three-round verification; its owned lease is closed. A fresh guard
+status remains required before any next shared workspace change or rehearsal.
+
+## Demonstrated advertising reader incompatibility
+
+The actual new owner-bound worker cycle recorded read_source/access_rejected
+through the native integration snapshot into the restricted collection adapter.
+An installed Snapchat selection snapshot called count_documents, which the
+monitor correctly refuses. The regression reproduced that PermissionError.
+The reader now uses the adapter's existing pure match/count aggregation with
+the identical owner/provider/connected/selected predicate and a read deadline.
+The monitor adapter and every financial/write boundary remain unchanged.
+
+Three in-memory Mongo collaboration cases now pass for zero, two and 55 selected
+accounts, including the complete saved Ads Manager comparison, foreign-owner
+exclusion, protected source-byte preservation and revoked-owner rejection.
+The count remains exact beyond the public snapshot's 50-account page. The same
+three cases also passed against the explicitly named disposable real replica
+set, including protected source BSON-byte preservation. The combined local
+run passed 100 tests and 32 subtests, with six actual real-Mongo cases across
+Salla and the installed Snapchat/Ads Manager reader. Fresh exact-head CI is
+still required. No provider HTTP,
+advertising mutation or automatic accounting repair is introduced.

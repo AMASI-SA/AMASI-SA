@@ -98,6 +98,7 @@ jobs:
             tests/test_salla_order_transaction_read_policy.py \
             tests/test_salla_order_transaction_read_grant_mongo.py \
             tests/test_salla_paused_reads.py \
+            tests/test_snapchat_account_selection_v2.py \
             tests/test_salla_paused_webhook_http.py \
             tests/test_salla_manual_sync_serialization.py \
             tests/test_salla_scheduled_reconciliation.py \
