@@ -54,7 +54,7 @@ jobs:
           bcrypt==4.1.3 PyJWT==2.13.0 python-multipart==0.0.20 email-validator==2.3.0
           mongomock-motor==0.0.36 reportlab==5.0.1 Pillow==12.3.0
           qrcode==8.2 arabic-reshaper==3.0.1 python-bidi==0.6.11
-          PyMuPDF==1.28.2 tzdata==2026.4
+          PyMuPDF==1.28.2 tzdata==2026.4 respx==0.23.1
       - name: Start disposable loopback Mongo replica set
         run: |
           set -euo pipefail
@@ -95,6 +95,9 @@ jobs:
             tests/test_salla_webhook_deferred_outbox.py \
             tests/test_salla_webhook_monitor_queue.py \
             tests/test_salla_webhook_monitor_reads.py \
+            tests/test_salla_order_transaction_read_policy.py \
+            tests/test_salla_order_transaction_read_grant_mongo.py \
+            tests/test_salla_paused_reads.py \
             tests/test_salla_paused_webhook_http.py \
             tests/test_salla_manual_sync_serialization.py \
             tests/test_salla_scheduled_reconciliation.py \

@@ -32,7 +32,10 @@ original pause. Other endpoint and refresh behavior stays in the original
 transport. No financial writer, commission/principal policy, date fallback,
 capture selection, financial retry, OAuth scope or deployment guard is changed.
 
-Initial policy-only tests: 20 passed. The transport increment is WIP: local
-verification currently needs the repository-pinned respx test dependency.
+Initial policy-only tests: 20 passed. Policy, actual mocked-HTTP transport,
+revocation/epoch checks and the unchanged default-pause suite: 39 passed with
+the repository-pinned respx dependency installed in a private test directory.
+Real Mongo denial/CAS/replica tests are added to the existing isolated Salla
+workflow, along with the unchanged pause suite; their execution remains pending.
 No Live grant setting, financial posting or activation has been performed.
 Do not merge this source while the diagnostic deployment lease is active.
