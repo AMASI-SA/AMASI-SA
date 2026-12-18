@@ -14,7 +14,7 @@ jest.mock('react-router-dom', () => {
 jest.mock('./operationalMonitoringApi', () => ({
   operationalMonitoringApi: {
     overview: jest.fn(), section: jest.fn(), nativeSallaGaps: jest.fn(),
-    receiptPreview: jest.fn(),
+    receiptPreview: jest.fn(), partyGroups: jest.fn(),
   },
 }));
 
@@ -27,6 +27,14 @@ beforeEach(() => {
   document.body.appendChild(host);
   root = createRoot(host);
   api.overview.mockResolvedValue({ categories: [] });
+  api.partyGroups.mockImplementation(async category => ({ category, session_scope: 'a'.repeat(64),
+    coverage: 'not_connected', parties: [], documents: [], document_count: null, note_count: null,
+    unattributed_note_count: null, source_reads_performed: false, financial_posting_performed: false }));
+  Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+  Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+  http.get.mockImplementation(async url => ({ data: { category: url.split('/').at(-2),
+    session_scope: 'a'.repeat(64), permission_version: 1,
+    available: 0, parties: [], as_of: '2026-12-19T00:00:00Z' } }));
   api.nativeSallaGaps.mockResolvedValue({
     category: 'orders', origin: 'original_salla_source',
     coverage: 'not_connected', count: null, items: [], observed_count: null,
@@ -43,7 +51,7 @@ afterEach(async () => {
 });
 const open = () => act(async () => {
   root.render(<MemoryRouter initialEntries={['/operational-balances?view=monitor']}>
-    <ApprovedMonitoringCenter />
+    <ApprovedMonitoringCenter sessionScope={'a'.repeat(64)} permissionVersion={1}/>
   </MemoryRouter>);
   await flush();
 });
@@ -58,6 +66,10 @@ const clickText = async text => act(async () => {
   [...host.querySelectorAll('button')].find(button => button.textContent === text).click();
   await flush();
 });
+const selectSaved = async category => {
+  await act(async () => { host.querySelector('[data-testid="monitor-category-' + category + '"]').click(); await flush(); });
+  await act(async () => { host.querySelector('[data-testid="monitor-tab-saved"]').click(); await flush(); });
+};
 
 test('next and previous pages retain the saved generation, while retry starts fresh', async () => {
   api.section.mockResolvedValueOnce(savedPage('FIRST-PAGE'))
@@ -65,7 +77,7 @@ test('next and previous pages retain the saved generation, while retry starts fr
     .mockResolvedValueOnce(savedPage('FIRST-PAGE'))
     .mockResolvedValueOnce(savedPage('NEW-SCAN', { generation: 'b'.repeat(64) }));
   await open();
-  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await selectSaved('pos_receipts');
   await clickText('التالي');
   expect(api.section).toHaveBeenLastCalledWith('pos_receipts', 25, expect.anything(), 'a'.repeat(64));
   expect(host.textContent).toContain('SECOND-PAGE');
@@ -83,7 +95,7 @@ test('changed generation clears old rows and retry opens the latest first page',
       count: null, generation: null, items: [], next_offset: null })
     .mockResolvedValueOnce(savedPage('LATEST-SCAN', { generation: 'c'.repeat(64) }));
   await open();
-  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await selectSaved('pos_receipts');
   await clickText('التالي');
   expect(host.textContent).not.toContain('OLD-SCAN');
   expect(host.textContent).not.toContain('لم تُكتشف قيود معلقة ضمن نطاق الفحص');
@@ -99,11 +111,11 @@ test('switching category clears a pinned page and ignores a late response', asyn
     .mockImplementationOnce(() => new Promise(resolve => { resolveOld = resolve; }))
     .mockResolvedValueOnce(savedPage('SUPPLIER-ONLY', { category: 'suppliers' }));
   await open();
-  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await selectSaved('pos_receipts');
   await clickText('التالي');
   expect(host.textContent).not.toContain('OWNED-FIRST');
   const oldSignal = api.section.mock.calls[1][2];
-  await act(async () => { host.querySelector('[data-testid="monitor-category-suppliers"]').click(); await flush(); });
+  await selectSaved('suppliers');
   expect(oldSignal.aborted).toBe(true);
   expect(api.section).toHaveBeenCalledTimes(3);
   expect(api.section).toHaveBeenLastCalledWith('suppliers', 0, expect.anything());
@@ -115,7 +127,7 @@ test('switching category clears a pinned page and ignores a late response', asyn
 test.each([null, 'invalid-generation'])('unbound saved result cannot paginate (%s)', async generation => {
   api.section.mockResolvedValueOnce(savedPage('UNBOUND', { generation }));
   await open();
-  await act(async () => { host.querySelector('[data-testid="monitor-category-pos_receipts"]').click(); await flush(); });
+  await selectSaved('pos_receipts');
   const next = [...host.querySelectorAll('button')].find(button => button.textContent === 'التالي');
   expect(next.disabled).toBe(true);
   expect(api.section).toHaveBeenCalledTimes(1);
@@ -156,8 +168,7 @@ test('opens selected category lazily and clearly distinguishes pending approval'
     next_offset: null,
   });
   await open();
-  const target = host.querySelector('[data-testid="monitor-category-pos_receipts"]');
-  await act(async () => { target.click(); await flush(); });
+  await selectSaved('pos_receipts');
   expect(api.section).toHaveBeenCalledWith('pos_receipts', 0, expect.anything());
   expect(host.textContent).toContain('POS-123');
   expect(host.textContent).toContain('بانتظار الاعتماد');
@@ -168,6 +179,10 @@ test('unavailable source is unknown, not a zero count or successful reconciliati
   await open();
   await act(async () => {
     host.querySelector('[data-testid="monitor-category-shipping"]').click();
+    await flush();
+  });
+  await act(async () => {
+    host.querySelector('[data-testid="monitor-tab-saved"]').click();
     await flush();
   });
   expect(host.textContent).toContain('لا توجد نتيجة فحص محفوظة متاحة لهذا القسم');
@@ -202,6 +217,7 @@ test('partial refund missing payout account is explicit and the existing refund 
     host.querySelector('[data-testid="monitor-category-refund_sources"]').click();
     await flush();
   });
+  await act(async () => { host.querySelector('[data-testid="monitor-tab-saved"]').click(); await flush(); });
   expect(api.section).toHaveBeenCalledWith('refund_sources', 0, expect.anything());
   expect(host.textContent).toContain('جزئي');
   expect(host.textContent).toContain('80.00');
@@ -211,7 +227,7 @@ test('partial refund missing payout account is explicit and the existing refund 
   expect(host.textContent).not.toContain('لا توجد قيود مفقودة');
 });
 
-test('overview shows observed partial findings but never certifies total or zero', async () => {
+test('overview raw incident counts never substitute for distinct document verification', async () => {
   api.overview.mockResolvedValueOnce({ categories: [
     { category: 'refund_sources', coverage: 'partial', count: null,
       observed_count: 3, scanned_at: '2026-12-13T01:00:00Z' },
@@ -221,14 +237,14 @@ test('overview shows observed partial findings but never certifies total or zero
   await open();
   const refund = host.querySelector('[data-testid="monitor-category-refund_sources"]');
   const driver = host.querySelector('[data-testid="monitor-category-driver_receipts"]');
-  expect(refund.textContent).toContain('مرصود جزئيًا');
+  expect(refund.textContent).not.toContain('مرصود جزئيًا');
   expect(refund.querySelector('.monitor-category-count').getAttribute('aria-label'))
-    .toContain('الإجمالي غير معروف');
-  expect(refund.textContent).toContain((3).toLocaleString('ar-SA'));
-  expect(driver.textContent).toContain('مرصود جزئيًا');
+    .toContain('غير معروف');
+  expect(refund.querySelector('.monitor-category-count b').textContent).toBe('—');
+  expect(driver.textContent).not.toContain('مرصود جزئيًا');
   expect(driver.querySelector('.monitor-category-count').getAttribute('aria-label'))
-    .toContain('الإجمالي غير معروف');
-  expect(driver.textContent).toContain((0).toLocaleString('ar-SA'));
+    .toContain('غير معروف');
+  expect(driver.querySelector('.monitor-category-count b').textContent).toBe('—');
   expect(api.section).not.toHaveBeenCalled();
 });
 
@@ -251,7 +267,8 @@ test('orders shows the original Salla never-imported source separately from paym
     host.querySelector('[data-testid="monitor-category-orders"]').click();
     await flush();
   });
-  expect(api.section).toHaveBeenCalledWith('orders', 0, expect.anything());
+  expect(api.section).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="monitor-order-parties"]')).not.toBeNull();
   expect(api.nativeSallaGaps).not.toHaveBeenCalled();
   expect(host.querySelector('[data-testid="monitor-original-salla-source-gaps"]')).toBeNull();
   await act(async () => {
@@ -277,7 +294,8 @@ test('other finance monitor categories do not read native Salla source audits', 
     host.querySelector('[data-testid="monitor-category-suppliers"]').click();
     await flush();
   });
-  expect(api.section).toHaveBeenCalledWith('suppliers', 0, expect.anything());
+  expect(api.section).not.toHaveBeenCalled();
+  expect(api.partyGroups).toHaveBeenCalledWith('suppliers', undefined, 0, undefined, expect.anything());
   expect(api.nativeSallaGaps).not.toHaveBeenCalled();
 });
 
@@ -314,10 +332,11 @@ test('settlements preview is mounted only in settlements and never reads until o
     host.querySelector('[data-testid="monitor-category-settlements"]').click();
     await flush();
   });
-  expect(api.section).toHaveBeenCalledWith('settlements', 0, expect.anything());
+  expect(api.section).not.toHaveBeenCalled();
+  expect(api.partyGroups).toHaveBeenCalledWith('settlements', undefined, 0, undefined, expect.anything());
   expect(api.receiptPreview).not.toHaveBeenCalled();
   expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
-  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-saved-parties"]')).not.toBeNull();
   await act(async () => {
     host.querySelector('[data-testid="monitor-tab-source"]').click();
     await flush();
@@ -359,8 +378,30 @@ test('mobile top selector contains every category and offers one section at a ti
   });
   expect(picker.value).toBe('drivers');
   expect(host.querySelector('[data-testid="monitor-empty-category"]')).toBeNull();
-  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
-  expect(api.section).toHaveBeenCalledWith('drivers', 0, expect.anything());
+  expect(host.querySelector('[data-testid="monitor-order-parties"]')).not.toBeNull();
+  expect(api.section).not.toHaveBeenCalled();
+  expect(http.get).toHaveBeenCalledWith('/operational-balances/workspace/monitoring/drivers/parties',
+    expect.objectContaining({ signal: expect.any(AbortSignal) }));
+});
+
+test('native party verification replaces raw source-row counts and source incidents remain separately accessible', async () => {
+  api.overview.mockResolvedValue({ categories: [{ category: 'orders', coverage: 'partial', observed_count: 10730 }] });
+  http.get.mockResolvedValue({ data: { category: 'orders', session_scope: 'a'.repeat(64), permission_version: 1, available: 79,
+    parties: [{ kind: 'provider', id: 'salla', name: 'سلة', identified_count: 78, unidentified_count: 0 },
+      { kind: 'provider', id: 'paypal', name: 'باي بال', identified_count: 1, unidentified_count: 0 }] } });
+  api.section.mockResolvedValue(savedPage('SOURCE-CASE', { category: 'orders' }));
+  await open();
+  const orders = host.querySelector('[data-testid="monitor-category-orders"]');
+  expect(orders.textContent).not.toContain((10730).toLocaleString('ar-SA'));
+  await act(async () => { orders.click(); await flush(); });
+  expect(host.querySelector('[data-testid="monitor-party-provider-salla"]').textContent).toContain((78).toLocaleString('ar-SA'));
+  expect(host.querySelector('[data-testid="monitor-party-provider-paypal"]').textContent).toContain((1).toLocaleString('ar-SA'));
+  expect(orders.textContent).toContain((79).toLocaleString('ar-SA'));
+  expect(api.section).not.toHaveBeenCalled();
+  await act(async () => { host.querySelector('[data-testid="monitor-tab-saved"]').click(); await flush(); });
+  expect(host.textContent).toContain('SOURCE-CASE');
+  expect(host.querySelector('[data-testid="monitor-order-parties"]')).toBeNull();
+  expect(api.section).toHaveBeenCalledWith('orders', 0, expect.anything());
 });
 
 test('settlements and orders never stack saved results with source previews', async () => {
@@ -369,7 +410,7 @@ test('settlements and orders never stack saved results with source previews', as
     host.querySelector('[data-testid="monitor-category-settlements"]').click();
     await flush();
   });
-  expect(host.querySelector('[data-testid="monitor-results"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="monitor-saved-parties"]')).not.toBeNull();
   expect(host.querySelector('[data-testid="monitor-receipt-preview"]')).toBeNull();
   await act(async () => {
     host.querySelector('[data-testid="monitor-tab-source"]').click();

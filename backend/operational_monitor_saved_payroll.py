@@ -11,6 +11,7 @@ The actual accrual calculation can be dynamic and may not need a journal.
 Never invoke salary generators, POST /pay, account transactions or ledger.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -133,6 +134,7 @@ def prepared_saved_payroll_review(rows, *, owner_id, as_of_date, started_at):
             continue
         key = sha256(("\0".join(("payroll-saved-review-v1", owner_id, uid))).encode()).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "salary", uid, "employee_salary", employee),
             "source_id": "salary-liability:" + key,
             "reference": "راتب " + due.isoformat() + " / " + key[:8],
             "source_type": "saved_salary_liability_review",

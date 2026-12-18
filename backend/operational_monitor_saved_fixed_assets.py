@@ -10,6 +10,7 @@ NOT proof of a missing GL journal, and a linked marker is NOT proof its
 entries are correct. Never retry, post, or change the original movement.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from hashlib import sha256
 
@@ -70,6 +71,7 @@ def prepared_saved_fixed_asset_review(rows, *, owner_id):
             ("\0".join(("fixed-asset-source-review-v1", owner_id, ident))).encode()
         ).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "asset", ident),
             "source_id": "fixed-asset:" + digest,
             "reference": "أصل ثابت / " + digest[:12],
             "source_type": "saved_fixed_asset_financial_movement",

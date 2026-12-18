@@ -11,6 +11,7 @@ This default-OFF optional source covers Tabby, Tamara, Emkan only. It does
 NOT cover Salla pay rails, bank devices or every provider/accounting event.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 import asyncio
 from datetime import datetime, timedelta
@@ -124,6 +125,8 @@ def prepared_saved_bnpl_provider_reviews(reports, *, owner_id,
                 # period do NOT prove all captures, refunds or GL effects.
                 continue
         findings.append({
+            **identity_fields(owner_id, "period", provider + ":" + expected_from + ":" + expected_to,
+                              "provider", provider),
             "source_id": ("bnpl-provider-week:" + provider + ":"
                           + expected_from + ":" + expected_to),
             "reference": ("تسوية " + provider + " / "

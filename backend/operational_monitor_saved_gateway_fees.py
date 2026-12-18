@@ -10,6 +10,7 @@ This adapter is only called from the separately enabled saved-monitor worker.
 No source refresh, bank transfer, journal posting, or scheduler is added here.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from decimal import Decimal, InvalidOperation
 
@@ -95,6 +96,7 @@ def prepared_saved_gateway_fee_reviews(snapshot, documents, *, owner_id):
                 code = "provider_statement_fee_review_pending"
                 label = "كشف يتضمن رسوم بوابة دفع ولم تكتمل مراجعته؛ قد يظهر أيضًا بقسم التسويات"
         findings.append({
+            **identity_fields(owner_id, "statement", statement_id, "provider", provider),
             # Immutable saved statement ID, not bank reference or order ID.
             "source_id": "gateway-fee-review:" + statement_id,
             "reference": "كشف رسوم " + provider + " " + statement_id[:12],

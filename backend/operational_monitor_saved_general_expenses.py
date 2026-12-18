@@ -10,6 +10,7 @@ an unposted debit. Other expense rails require separate validated adapters.
 Explicitly outside startup, HTTP reports and financial posting requests.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 COLLECTION = "financial_movements"
 CATEGORY = "expenses"
@@ -77,6 +78,7 @@ def prepared_saved_general_expense_candidates(rows, *, owner_id):
             # No alert is appropriate until the GL source is checked.
             continue
         findings.append({
+            **identity_fields(owner_id, "movement", rid),
             "source_id": rid,
             "reference": "مصروف " + rid[-12:],
             "source_type": "saved_general_expense_financial_movement",

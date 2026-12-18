@@ -1,0 +1,9 @@
+.monitor-party-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:16px 0}
+.monitor-party-card{display:grid;gap:12px;min-width:0;padding:18px;border:1px solid #e5d8df;border-radius:14px;background:#fff;color:#442c3d;text-decoration:none;text-align:start;cursor:pointer}
+.monitor-party-card:hover,.monitor-party-card:focus-visible{border-color:#a16b8b;background:#fcf8fa;outline:2px solid #b782a033;outline-offset:2px}
+.monitor-party-card>span:first-child{display:flex;gap:10px;align-items:center;min-width:0}
+.monitor-party-card strong{overflow-wrap:anywhere}
+.monitor-party-card>b{font-size:1rem;font-variant-numeric:tabular-nums}
+.monitor-party-card>small{color:#886a38;line-height:1.8}
+.monitor-document{border-block-end:1px solid #e8e0e6;padding:1rem;overflow-wrap:anywhere}
+.monitor-document li{padding-block:.3rem}

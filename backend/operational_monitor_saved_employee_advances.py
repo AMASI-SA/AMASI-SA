@@ -10,6 +10,7 @@ create/repay/consume an advance, or imply every employee custody record is
 included. Cash custody/grants and transfers use other source workflows.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
@@ -98,6 +99,7 @@ def prepared_saved_employee_advance_review(rows, *, owner_id):
             continue
         opaque = sha256(("\0".join(("salary-advance-review-v1", owner_id, ident))).encode()).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "advance", ident, "employee_salary", employee),
             "source_id": "employee-advance:" + opaque,
             "reference": "سلفة موظف / " + opaque[:12],
             "source_type": "saved_employee_salary_advance",

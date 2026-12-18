@@ -12,6 +12,8 @@ FIELDS = (
     "status", "expected_effect", "recorded_effect_id", "business_date",
     "amount", "currency", "case_id", "refund_reference", "refund_scope",
     "refund_source_type", "refund_source_id", "refund_source_label",
+    "monitor_party_kind", "monitor_party_key", "monitor_party_name",
+    "monitor_document_kind", "monitor_document_key",
 )
 
 

@@ -9,6 +9,7 @@ This is deliberately **not** mounted in a finance request, source scheduler,
 or startup event. Only the separately authorized saved-monitor worker may run it.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -121,6 +122,8 @@ def prepared_saved_advertising_gap_cases(result, *, owner_id,
                 code = "advertising_period_evidence_incomplete"
                 label = "تغطية مصدر الإعلانات غير مكتملة أو محدودة؛ يجب مراجعة المصدر قبل اعتبار فرق الصرف مؤكدًا"
         findings.append({
+            **identity_fields(owner_id, "period", provider + ":" + expected_from + ":" + expected_to,
+                              "advertising", provider),
             "source_id": "ads-saved-period:" + provider + ":" + expected_from + ":" + expected_to,
             "reference": "إعلانات " + provider + " " + expected_from + " / " + expected_to,
             "source_type": "saved_ads_manager_provider_vs_booked_expense",
