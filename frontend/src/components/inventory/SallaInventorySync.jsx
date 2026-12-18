@@ -33,7 +33,13 @@ const EMPTY = {
 };
 
 const ERRORS = {
-    inventory_policy_review_required: "تعذرت مطابقة الوحدة أو الفرع. راجع الربط قبل تغيير السياسة.",
+    inventory_direct_scope_unknown: "تعذّر تأكيد أن سلة تدير الكمية مباشرة على المنتج. راجع إعدادات المخزون.",
+    inventory_direct_variants_missing: "تعذر تحديد خيارات المخزون بدقة في سلة.",
+    inventory_direct_quantity_unknown: "لم ترسل سلة كمية أو سياسة بيع مؤكدة.",
+    inventory_direct_lookup: "راجع أرقام المنتجات. يجب أن يشير كل رقم إلى منتج واحد محفوظ في ميزان.",
+    inventory_direct_identity_conflict: "يوجد رصيد ملتبس أو خيار غير مربوط. راجع بيانات المنتج قبل النشر.",
+    inventory_direct_write_disabled: "النشر المباشر غير مفعّل. يمكنك المعاينة فقط.",
+    inventory_policy_review_required: "تعذرت مطابقة الوحدة المخزنية. راجع الربط قبل تغيير السياسة.",
     inventory_policy_stock_unproven: "تحتاج الوحدة إلى رصيد مثبت في المستودع قبل تحديد الكمية.",
     inventory_policy_confirmation_required: "راجع سياسة البيع وأكّد تغييرها بشكل مستقل.",
     inventory_sync_scope_incomplete: "قراءة المخزون غير مكتملة. أُوقف النشر لحين المراجعة.",
@@ -45,8 +51,8 @@ const ERRORS = {
     inventory_sync_preview_expired: "انتهت صلاحية المعاينة. أنشئ معاينة جديدة.",
     inventory_sync_issues_acknowledgement_required: "راجع المشكلات ووافق على استبعاد العناصر غير الآمنة.",
     inventory_sync_publish_uncertain: "قبلت سلة جزءًا من العملية أو تعذر التأكد. لا تعِد النشر؛ استخدم التحقق.",
-    salla_inventory_api_error: "تعذر الوصول إلى فروع أو كميات سلة. قد يحتاج الربط إلى صلاحيات الفروع والمنتجات.",
-    salla_inventory_scopes_required: "فعّل branches.read و products.read_write في تطبيق سلة ثم أعد ربط المتجر.",
+    salla_inventory_api_error: "تعذرت قراءة كميات سلة. راجع صلاحيات المنتجات.",
+    salla_inventory_scopes_required: "راجع صلاحيات الاتصال المطلوبة في تطبيق سلة.",
     salla_branch_inventory_sync_frozen: "مزامنة فروع سلة مجمّدة حتى توافق سلة على الصلاحية.",
     fulfillment_permission_required: "لا توجد صلاحية لهذه العملية.",
 };
@@ -73,7 +79,9 @@ function branchName(row) {
     return row?.name || row?.salla_branch?.name || row?.salla_branch_id || "فرع سلة";
 }
 
-export default function SallaInventorySync() {
+export default function SallaInventorySync({ productScope = true }) {
+    const [codes, setCodes] = useState("");
+    const productCodes = [...new Set(codes.split(/[,،\s]+/).filter(Boolean))];
     const [data, setData] = useState(EMPTY);
     const [mappings, setMappings] = useState([]);
     const [reasonId, setReasonId] = useState("");
@@ -112,7 +120,7 @@ export default function SallaInventorySync() {
     const load = useCallback(async ({ quiet = false } = {}) => {
         if (!quiet) setLoading(true);
         try {
-            const result = { ...EMPTY, ...(await loadSallaInventorySyncCatalog()) };
+            const result = { ...EMPTY, ...(await loadSallaInventorySyncCatalog(productScope)) };
             setData(result);
             const saved = new Map(
                 (result.mapping?.mappings || []).map(
@@ -135,11 +143,11 @@ export default function SallaInventorySync() {
                 ));
             }
         } catch (error) {
-            toast.error(errorMessage(error, "تعذر تحميل ربط المخازن مع سلة."));
+            toast.error(errorMessage(error, "تعذر تحميل إعدادات مزامنة سلة."));
         } finally {
             if (!quiet) setLoading(false);
         }
-    }, []);
+    }, [productScope]);
 
     useEffect(() => { load(); }, [load]);
 
@@ -175,6 +183,10 @@ export default function SallaInventorySync() {
     }
 
     async function makePreview(policyTargets = []) {
+        if (productScope && (!productCodes.length || productCodes.length > 20)) {
+            toast.error("أدخل من رقم منتج واحد إلى 20 رقمًا.");
+            return;
+        }
         if (!reasonId) {
             toast.error("اختر سبب تعديل الكمية.");
             return;
@@ -183,6 +195,7 @@ export default function SallaInventorySync() {
         try {
             const result = await createSallaInventorySyncPreview({
                 reason_id: reasonId,
+                ...(productScope ? { product_codes: productCodes } : {}),
                 ...(policyTargets.length ? { policy_targets: policyTargets } : {}),
             });
             if (policyTargets.length && result.run?.policy_targets?.length !== policyTargets.length) {
@@ -206,14 +219,14 @@ export default function SallaInventorySync() {
     function previewPolicy() {
         if (!selected.length || busy) return;
         makePreview(selected.map((row) => ({
-            salla_branch_id: row.salla_branch_id,
-            warehouse_id: row.warehouse_id,
+            ...(productScope ? {} : { salla_branch_id: row.salla_branch_id, warehouse_id: row.warehouse_id }),
             target_key: row.target_key,
             unlimited: !row.remote_unlimited,
         })));
     }
 
     async function publish() {
+        if (productScope && !data.permissions?.direct_write) return;
         if (!preview || !confirmToken || busy || picking || (isPolicy && !policyConfirmed)) return;
         setBusy("publish");
         try {
@@ -266,7 +279,7 @@ export default function SallaInventorySync() {
         return <div className="flex min-h-[300px] items-center justify-center"><SpinnerGap size={32} className="animate-spin text-violet-700" /></div>;
     }
 
-    if (data.feature?.enabled === false) {
+    if (!productScope && data.feature?.enabled === false) {
         return (
             <div className="space-y-5" dir="rtl" data-testid="salla-inventory-sync-frozen">
                 <section className="rounded-3xl border border-amber-300 bg-amber-50 p-6 shadow-sm">
@@ -303,12 +316,12 @@ export default function SallaInventorySync() {
                     <ShieldCheck size={28} className="mt-0.5 shrink-0 text-emerald-700" weight="duotone" />
                     <div>
                         <h2 className="text-lg font-black text-emerald-950">ميزان هو المصدر الرئيسي للمخزون</h2>
-                        <p className="mt-1 text-sm leading-6 text-emerald-900">المنتج عام للمتجر ولا يرتبط بفرع. الذي يرتبط بالفرع هو الكمية فقط، وسلة تستقبل نسخة من الكمية المتاحة بعد خصم الحجوزات.</p>
+                        <p className="mt-1 text-sm leading-6 text-emerald-900">{productScope ? "تُقرأ الكمية العامة للمنتج أو كمية كل خيار من سلة. يجمع ميزان المتاح من المستودعات النشطة بعد استبعاد المحجوز وغير الصالح للبيع." : "تُقارن كميات الفروع بالمستودعات المرتبطة."}</p>
                     </div>
                 </div>
             </section>
 
-            {(data.salla_connection?.missing_scopes || []).length > 0 && (
+            {!productScope && (data.salla_connection?.missing_scopes || []).length > 0 && (
                 <section className="rounded-3xl border border-amber-300 bg-amber-50 p-5">
                     <div className="flex items-start gap-3">
                         <WarningCircle size={26} className="mt-0.5 shrink-0 text-amber-700" />
@@ -321,6 +334,15 @@ export default function SallaInventorySync() {
                 </section>
             )}
 
+            {productScope ? (
+                <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <label className="block text-lg font-black text-slate-950" htmlFor="direct-stock-products">1. المنتجات والخيارات</label>
+                    <p className="my-2 text-sm text-slate-600">أدخل رقم المنتج في سلة أو رمز SKU. افصل بين المنتجات بفاصلة، حتى 20 منتجًا في المعاينة.</p>
+                    <input id="direct-stock-products" dir="ltr" className={controlClass} value={codes} placeholder="AMS13339, AMS12049"
+                        disabled={Boolean(busy)} onChange={(event) => { discardPreview(); setCodes(event.target.value); }} />
+                    {!data.permissions?.direct_write && <p className="mt-3 text-sm text-amber-900">المعاينة متاحة للقراءة فقط. النشر المباشر غير مفعّل أو صلاحية كتابة المنتجات غير متاحة.</p>}
+                </section>
+            ) : (
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -365,6 +387,7 @@ export default function SallaInventorySync() {
                     {(data.salla_branches || []).length === 0 && <div className="rounded-xl border border-dashed p-6 text-center text-slate-500">لم تُرجع سلة أي فروع.</div>}
                 </div>
             </section>
+            )}
 
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -387,7 +410,7 @@ export default function SallaInventorySync() {
                     <div className="mt-5 space-y-4">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                             <div className="rounded-xl bg-violet-50 p-3 text-center"><div className="text-xs text-violet-700">ستتغير</div><div className="mt-1 text-2xl font-black text-violet-950">{preview.changes_count || 0}</div></div>
-                            <div className="rounded-xl bg-emerald-50 p-3 text-center"><div className="text-xs text-emerald-700">متطابقة</div><div className="mt-1 text-2xl font-black text-emerald-950">{preview.unchanged_count || 0}</div></div>
+                            <div className="rounded-xl bg-emerald-50 p-3 text-center"><div className="text-xs text-emerald-700">بلا تغيير</div><div className="mt-1 text-2xl font-black text-emerald-950">{preview.unchanged_count || 0}</div></div>
                             <div className="rounded-xl bg-amber-50 p-3 text-center"><div className="text-xs text-amber-700">تحتاج مراجعة</div><div className="mt-1 text-2xl font-black text-amber-950">{preview.issues_count || 0}</div></div>
                             <div className="rounded-xl bg-slate-50 p-3 text-center"><div className="text-xs text-slate-500">الحالة</div><div className="mt-2 text-sm font-black text-slate-900">{STATUS_LABELS[preview.status] || preview.status}</div></div>
                         </div>
@@ -399,8 +422,8 @@ export default function SallaInventorySync() {
                                     {picking ? "إلغاء الاختيار" : "تغيير سياسة البيع"}
                                 </button>
                                 {picking && <>
-                                    <p>حدّد حتى 100 صف حسب الفرع والخيار. تُعرض التغييرات المقترحة للمراجعة قبل النشر. لن تُرسل فروقات المنتجات الأخرى.</p>
-                                    <input className={controlClass} aria-label="بحث في وحدات البيع" placeholder="المنتج أو الرقم أو الخيار أو الفرع" value={search}
+                                    <p>حدّد حتى 100 صف حسب المنتج والخيار. تُعرض التغييرات المقترحة للمراجعة قبل النشر. لن تُرسل فروقات المنتجات الأخرى.</p>
+                                    <input className={controlClass} aria-label="بحث في وحدات البيع" placeholder="المنتج أو الرقم أو الخيار" value={search}
                                         onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
                                     <button type="button" disabled={Boolean(busy) || !selected.length} onClick={previewPolicy}
                                         className="rounded-lg bg-emerald-800 px-4 py-2 font-bold text-white disabled:opacity-50">
@@ -438,7 +461,7 @@ export default function SallaInventorySync() {
 
                         <div className="overflow-x-auto rounded-2xl border border-slate-200">
                             <table className="min-w-full text-right text-sm">
-                                <thead className="bg-slate-50 text-xs text-slate-500"><tr><th className="p-3">المنتج</th><th className="p-3">فرع سلة</th><th className="p-3">في سلة</th><th className="p-3">ميزان المتاح</th><th className="p-3">الإجراء</th></tr></thead>
+                                <thead className="bg-slate-50 text-xs text-slate-500"><tr><th className="p-3">المنتج</th><th className="p-3">{productScope ? "نطاق الكمية" : "فرع سلة"}</th><th className="p-3">في سلة</th><th className="p-3">ميزان المتاح</th><th className="p-3">الإجراء</th></tr></thead>
                                 <tbody className="divide-y divide-slate-100">
                                     {rows.slice(page * pageSize, (page + 1) * pageSize).map((row) => (
                                         <tr key={`${row.salla_branch_id}:${row.target_key}`}>
@@ -449,10 +472,10 @@ export default function SallaInventorySync() {
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="p-3 text-slate-600">{row.salla_branch?.name || row.salla_branch_id}</td>
+                                            <td className="p-3 text-slate-600">{productScope ? (row.salla_variant_id ? "حسب الخيار" : "إجمالي المنتج") : row.salla_branch?.name || row.salla_branch_id}</td>
                                             <td className="p-3">{row.remote_unlimited ? "غير محدود" : row.remote_quantity}</td>
-                                            <td className="p-3 font-black">{row.desired_quantity}</td>
-                                            <td className="p-3">{picking ? (
+                                            <td className="p-3 font-black">{row.comparison_only && !row.has_stock_evidence ? "غير مثبت" : row.desired_quantity}</td>
+                                            <td className="p-3">{row.comparison_only ? "للمقارنة فقط" : picking ? (
                                                 row.remote_unlimited && !row.has_stock_evidence ? "يتطلب رصيدًا مثبتًا" :
                                                 <label className="inline-flex items-center gap-2">
                                                     <input type="checkbox" checked={selected.includes(row)}
@@ -481,9 +504,9 @@ export default function SallaInventorySync() {
                                 <p className="mt-1 text-xs leading-5 text-rose-800">هذا الزر وحده يغيّر كميات سلة. قبل التنفيذ يعيد النظام القراءة، ويلغي المعاينة إذا تغيّر أي رصيد.</p>
                                 {isPolicy && <label className="mt-3 flex items-center gap-2 font-bold">
                                     <input type="checkbox" checked={policyConfirmed} disabled={Boolean(busy)} onChange={(event) => setPolicyConfirmed(event.target.checked)} />
-                                    راجعت الفروع والخيارات والكميات وأوافق على تغيير سياسة البيع في سلة.
+                                    راجعت المنتجات والخيارات والكميات وأوافق على تغيير سياسة البيع في سلة.
                                 </label>}
-                                <button type="button" onClick={publish} disabled={Boolean(busy) || !preview.changes_count || (isPolicy && !policyConfirmed) || (preview.issues_count > 0 && !acknowledgeIssues)} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-rose-700 px-5 py-3 text-sm font-black text-white disabled:opacity-50">
+                                <button type="button" onClick={publish} disabled={Boolean(busy) || (productScope && !data.permissions?.direct_write) || !preview.changes_count || (isPolicy && !policyConfirmed) || (preview.issues_count > 0 && !acknowledgeIssues)} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-rose-700 px-5 py-3 text-sm font-black text-white disabled:opacity-50">
                                     {busy === "publish" ? <SpinnerGap className="animate-spin" /> : <ShieldCheck />} {isPolicy ? "تأكيد تغيير سياسة البيع في سلة" : "تأكيد نشر الكميات"} ({preview.changes_count || 0})
                                 </button>
                             </div>
@@ -494,7 +517,7 @@ export default function SallaInventorySync() {
                                 <ArrowCounterClockwise className={busy === `verify:${preview.id}` ? "animate-spin" : ""} /> تحقق الآن من تطبيق سلة
                             </button>
                         )}
-                        {preview.status === "verified" && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-black text-emerald-900"><CheckCircle /> كميات الفروع في سلة مطابقة للمتاح في ميزان.</div>}
+                        {preview.status === "verified" && <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-black text-emerald-900"><CheckCircle /> كميات سلة مطابقة للمتاح في ميزان.</div>}
                     </div>
                 )}
             </section>
@@ -507,7 +530,7 @@ export default function SallaInventorySync() {
                 <div className="mt-3 space-y-2">
                     {(data.recent_runs || []).map((run) => (
                         <div key={run.id} className="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between">
-                            <div><div className="font-mono text-xs text-slate-500">{run.id}</div><div className="mt-1 text-sm font-black">{STATUS_LABELS[run.status] || run.status}</div></div>
+                            <div><div className="font-mono text-xs text-slate-500">{run.product_codes?.join("، ") || run.id}</div><div className="mt-1 text-sm font-black">{STATUS_LABELS[run.status] || run.status}</div></div>
                             {["accepted_pending_verification", "publish_uncertain"].includes(run.status) && (
                                 <button type="button" disabled={Boolean(busy)} className="rounded-lg border px-3 py-2" onClick={() => verify(run)}>تحقق من النتيجة</button>
                             )}
