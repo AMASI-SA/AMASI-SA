@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_source2504_merged_candidate_required",
-  "updated_at": "2026-12-18T12:26:05.225701+00:00",
+  "state": "diagnostic_intent2505_frozen_exactB_CI_pending",
+  "updated_at": "2026-12-18T12:34:19.149138+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -130,7 +130,9 @@
       "token_refresh": false,
       "provider_writes": false,
       "first_receipt_sha256": "1fbedf38ea700198b48907308008b8a385864feb6070315efe4852a4baa0b967",
-      "standard30s_attempt": "await result in cloudTerminal2"
+      "standard30s_attempt": "ReadTimeout after store_info200 and same-merchant verification; no transactions HTTP result",
+      "standard_receipt_sha256": "e75f5e5bb33b71cdefc45ce584c28c8f05c99e37cb13ce7c495fb19391622d45",
+      "specific_order_query": "in progress with native owner UI source identity; actual writer uses order_id rather than general list; no posting"
     }
   },
   "preserved": [
@@ -206,6 +208,20 @@
     "isolated_real_mongo": "SUCCESS 28+48+211 job155129658175",
     "writer_boundary": "SUCCESS unchanged",
     "full_backend": "running",
-    "candidate": "next dispatch exactA/J"
+    "candidate": "SUCCESS exactA/J",
+    "official_A_candidate_run": 50294958553,
+    "candidate_artifact_id": 17226212428,
+    "candidate_artifact_bytes": 496971,
+    "candidate_artifact_sha256": "1742494d334ac60f672feba8fde030a3b5bf03ce03aece02464f9325bd3d46a4",
+    "independent_git_manifest_validation": "PASS 1484frontend/1686backend/365control/6critical",
+    "intent_B": "6e2c41343b6733f2b29c4ca48c15f003646aa935",
+    "intent_PR": 2505,
+    "intent_only_after_A": true,
+    "intent_sha256": "e78bdf2f95ee25f36d6b7777b64bd83a63e48238c306be842d76cce854be169c",
+    "runtime_identity": "rg5-658729db2967196aeb4c5d010e69682a6262b4ba6fe7b428ad0c9e84f1bd6048",
+    "exact_B_required_checks": "pending",
+    "exact_B_both_clean_clone_rehearsals": "pending",
+    "app_changed_by_this_increment": false,
+    "published_by_this_increment": false
   }
 }
