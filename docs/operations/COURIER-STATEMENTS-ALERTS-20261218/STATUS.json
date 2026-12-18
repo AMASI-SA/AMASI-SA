@@ -29,7 +29,29 @@
   "native_base": "242b2a77a74468bd9e8b849c44a4be98b3dc5757",
   "native_integration_pr": "https://github.com/AMASI-SA/amasi-mobile/pull/409",
   "authorization": "User explicitly requested combining the courier fixes and features with PR409, testing them together, merging and publishing one unified APK above Android95 with an installation link.",
-  "status": "source_candidate_verified_local_hosted_CI_and_release_intent_pending",
+  "status": "backend_publish_observed_official_verify_pending_native_login_required",
+  "release_handoff": {
+    "status_branch": "codex/courier-unified-96-release-status-20261218",
+    "status_branch_is_not_a_release_candidate": true,
+    "frozen_source_branch": "codex/courier-unified-android96-v4-20261218",
+    "source_A4": "b86c632ccaa36ddca4ddda5d26be0208d94747fc",
+    "intent_B4": "02fb05f6ada85fa070df25201b2723251400592d",
+    "backend_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2503",
+    "backend_merge": "fe4fa124853ae95602e39eea571e308a6574d5df",
+    "release_id": "rg5-c69456d8aecde5856128d2cfbfcd4a10f862511e3d5faf0f6e99b7c0d9495739",
+    "checks": "All applicable PR checks passed, including both clean-clone adapters; standalone exact-B4 operational and stock workflows also passed.",
+    "actual_adapter": "Configured yarn build passed in108.78seconds on the exact merge; log SHA256286858920f2f380b88fd51aa532e6facecbe6ec2e2313c049c64fe0eba0b0a41. Earlier bytecode refusal and failed cross-device move are not counted as passes; subsequent preview restart preserved source.",
+    "prepare_actor": "courier-unified-android96-20261218",
+    "prepared_at": "2026-12-18T10:38:04.176084+00:00",
+    "prepare_and_prepublish_exit": 0,
+    "publish_clicks": 1,
+    "emergent_publish_id": "3aa9c55",
+    "visible_result": "New green Deployment finished Dec18 01:53PM; prior db256b9 is now listed as previous. No republish after restoring the browser.",
+    "public_health": "Read-only probe returned exact A4/runtime, ok:true, verified_identity_available:true, critical_file_hashes_match:true, frontend_build_verified:true; boot2026-12-18T13:52:54.393313+03:00. This is not a substitute for the official three-probe command.",
+    "official_verify": "Started from/app after checking exact own active lease. Awaiting result; never clear/borrow/reprepare or republish. Receipt target/app/.release-preserved/courier96-verify-20261218.json.",
+    "native_acceptance": "Signed96 preserved and installed on the original AVD. It was closed after the host interruption, then resumed with data intact. Session expired and login is requested again. User input pending; no credentials guessed, financial write, receipt approval or cancellation decision.",
+    "next_safe_action": "Read official verify result and inactive status; finish native Nov1-to-today PDF/account/count acceptance after login, merge native409 at5640fcf, and deliver the verified96 installation artifact. Do not merge this status branch into the frozen release pair."
+  },
   "production_base_J": "c0d19f2912fe676650e33253d3d3b45c0423b022",
   "native_candidate": "5640fcfadd036b7fb5c8c98b9d12795a5ebc121a",
   "native_eas_build": "4f24fca7-69a5-4b2a-b452-f96c9a3dbd74",
@@ -60,9 +82,9 @@
     "Combined supplier/courier runtime verification and hosted CI",
     "PR409 integration, release identity/build reservation, governed server release and signed APK publication"
   ],
-  "production_changed": false,
+  "production_changed": true,
   "production_financial_writes": false,
   "new_apk_published": false,
-  "release_lease_or_publish": "none",
-  "next_safe_action": "Require exact-source Linux CI and candidate release intent for this source; create intent-only commit B without rewriting A. Before any /app rehearsal require a fresh inactive official guard. Complete native CI and signed96 verification before merge/publication."
+  "release_lease_or_publish": "own_publish_started_once_official_verify_in_progress",
+  "next_safe_action": "Follow release_handoff.next_safe_action; frozen A4/B4 and merged production remain unchanged."
 }
