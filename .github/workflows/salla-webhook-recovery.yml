@@ -15,6 +15,7 @@ on:
       - 'backend/tests/test_operational_payment_direct_provider.py'
       - 'backend/tests/test_operational_payment_prospective_capture_*'
       - 'backend/tests/test_operational_balance_prospective_payment_mongo.py'
+      - 'backend/tests/test_operational_balance_native_payment_evidence.py'
       - 'backend/tests/test_qoyod_auto_send_authoritative_payment.py'
       - 'backend/tests/test_qoyod_auto_send_keyword_forwarding.py'
       - 'backend/orders_db.py'
@@ -111,6 +112,7 @@ jobs:
             tests/test_operational_payment_prospective_capture_plan.py \
             tests/test_operational_payment_prospective_capture_source.py \
             tests/test_operational_balance_prospective_payment_mongo.py \
+            tests/test_operational_balance_native_payment_evidence.py \
             tests/test_salla_paused_webhook_http.py \
             tests/test_salla_manual_sync_serialization.py \
             tests/test_salla_scheduled_reconciliation.py \

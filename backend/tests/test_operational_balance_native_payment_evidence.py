@@ -290,3 +290,34 @@ def test_customer_return_read_rejects_conflicting_original_platform(monkeypatch)
     ('payment_methods',[None]),('payment_actions',{'refund_action':[]}),('payment_actions',{'refund_action':{'refunded_transactions':{}}})])
 def test_unhashable_or_malformed_nested_data_cannot_abort_other_orders(container,value):
     p,issues=normalize(native(**{container:value}));assert p is None and issues[0]['code']=='provider_payment_shape_invalid'
+
+
+@pytest.mark.parametrize('method,provider', [('credit_card','salla'),('tamara_installment','tamara'),('tabby_installment','tabby')])
+@pytest.mark.parametrize('ambiguous', [False, True])
+def test_unknown_fee_principal_matches_actual_full_reconciliation(method, provider, ambiguous):
+    from operational_payment_direct_provider import apply_first_provider_capture
+    from test_operational_payment_direct_provider import state as direct_state, normalized
+    sources = source(native(method, payment={'method': method, 'status': 'paid', 'paid_at': PAID}))
+    policies = sources['fee_policies']
+    policies[:] = [*policies, {**policies[0], 'id': 'conflicting-policy'}] if ambiguous else []
+    before = direct_state()
+    before.update(owner_id='owner', started_at=START, openings={}, movements=[])
+    before['engine']['as_of'] = START
+    before['engine']['provider_fee_inputs']['policies'] = deepcopy(policies)
+    order = sources['orders'][0]
+    # Both reducers receive the same independently proved normalized capture.
+    # The source collector's separate paid-page fallback supplies no fake date.
+    payment = {**normalized(provider=provider, captured_at=PAID), 'order_created_at': order['created_at']}
+    sources['orders'][0]['payment'] = deepcopy(payment)
+    direct = deepcopy(before)
+    assert apply_first_provider_capture(direct, order_id='100', order_number=order['order_number'],
+        normalized=payment, as_of=NOW)['status'] == 'posted'
+    refreshed = reconcile(before, sources, NOW)
+    repeated = reconcile(direct, sources, NOW)
+    key = 'provider:100'
+    for result in (direct, refreshed, repeated):
+        claim = result['engine']['obligations'][key]
+        assert claim['confirmed'] == '300.00' and claim['fee_estimate_complete'] is False
+        assert key not in result['engine']['provider_reports']
+        assert result['movements'] == [] and result['openings'] == {}
+    assert direct['engine']['obligations'][key]['business_date'] == repeated['engine']['obligations'][key]['business_date']

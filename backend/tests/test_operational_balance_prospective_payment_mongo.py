@@ -174,7 +174,12 @@ def test_fee_review_commits_proved_principal_and_receipt_once_without_fee_or_ban
         again = await post_claimed_full_capture(db, second, clock=lambda: now)
         assert again["status"] == "already_posted", again
         repeated = await read(db, "merchant1")
-        assert repeated == saved
+        # A second signed event adds its legitimate evidence provenance and
+        # may advance the aggregate revision; no monetary component changes.
+        for component in ("engine", "openings", "movements", "audit"):
+            assert repeated[component] == saved[component]
+        assert len(repeated["payment_event_evidence_inbox"]) == 1
+        assert await db[FEE_COLLECTION].find({}).sort("_id", 1).to_list(None) == fees_before
         assert await db[INBOX].count_documents({"state": "done"}) == 2
         assert await db[COLLECTION].count_documents({"user_id": "merchant1"}) == 1
         assert await db.general_ledger.count_documents({}) == 0
