@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "period_D2500_verified3_all25_native_PASS_bounded_Salla_read_PASS_partial_sources_remain",
-  "updated_at": "2026-12-18T16:46:15.287535+00:00",
+  "state": "party_observations_followup_source_review_in_progress",
+  "updated_at": "2026-12-18T22:30:41.084178+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1077,5 +1077,62 @@
     "Payroll remaining1 undated source incident is not a dated June salary liability",
     "Native transaction date display is not independently proven capture datetime",
     "Fresh Live stored salary-day date range not proved by the MCP aliases; no cutover approval or financial recalc performed"
-  ]
+  ],
+  "party_observations_increment": {
+    "date_riyadh": "2026-12-19",
+    "state": "source_draft_ci_green_original_acceptance_running",
+    "source_PR": 2518,
+    "source_branch": "codex/monitor-party-observations-v2-20261219",
+    "reviewed_source_head": "49d5b6260fef41b775de0bd6de747e3708daef9f",
+    "reviewed_J": "4773a2172558046ae1eb154950eda9da53c27eaa",
+    "original_commit_preserved": "876f1b606",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-monitor-party-observations-20261219\\AMASI-SA",
+    "implementation": "Native order-review authority unchanged; distinct orders per party; other saved queues use sealed native document keys; unknown/source notes remain separate.",
+    "paths": 48,
+    "intent_changed": false,
+    "official_resolver_selects_J": true,
+    "protected_financial_and_crosscutting_files_changed": false,
+    "local_tests": {
+      "pure_monitoring_passed": 2045,
+      "native_ASGI_and_existing_review_passed": 17,
+      "React_with_finance_isolation_passed": 48,
+      "real_component_isolated_Vite_compile": true
+    },
+    "ci_success_runs": {
+      "readiness": 50400559911,
+      "security": 50400560155,
+      "monitor_writer_boundary": 50400560010,
+      "monitor_focused": 50400560158,
+      "monitor_real_native": 50400560001,
+      "monitor_frontend_and_Chromium": 50400559983,
+      "isolated_Mongo": 50400559982
+    },
+    "other_CI": "Operational/stock/G47/CodeQL still being assessed",
+    "original_stage": {
+      "port": 27316,
+      "owned_pid": 38880,
+      "loopback_only": true,
+      "ttl_monitor_disabled_verified": true,
+      "before_protected_collections": 446,
+      "before_matches_previous_accepted_original_copy": true,
+      "source_cycles_and_grouping": "running",
+      "production_connected": false
+    },
+    "shared_app_changed": false,
+    "Live_configuration_changed": false,
+    "production_lease_taken": false,
+    "published": false,
+    "limitations": [
+      "78 and1 are synthetic parity examples, not fixed Live counts",
+      "Partial and unattributed source findings do not establish missing principal",
+      "Archived original data is non-atomic and does not certify current Live financial completeness"
+    ],
+    "next": [
+      "Complete exact-S original cycles/grouped parity",
+      "Assess exact-head required checks and finish normal source review/merge",
+      "Build official candidate from actual merge A and freeze intent B only",
+      "Clean rehearsals, fresh real lease, official publish and verify3/statusfalse",
+      "Verify Live grouped counts and standing monitor cycle"
+    ]
+  }
 }
