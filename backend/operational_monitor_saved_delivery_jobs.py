@@ -62,6 +62,12 @@ def prepared_delivery_job_cases(snapshot, events, *, owner_id, category):
         if not isinstance(event, dict) or event.get("user_id") != owner_id:
             raise ValueError("delivery job tenant mismatch")
         identity, number = event.get("id"), event.get("order_number")
+        if number in (None, ""):
+            # Native saved delivery events link order_id, not order_number.
+            # Label that actual source identifier without inventing a number.
+            order_id = event.get("order_id")
+            if isinstance(order_id, str) and 0 < len(order_id) <= 140:
+                number = "معرف الطلب " + order_id
         if (not isinstance(identity, str) or not identity or len(identity) > 160
                 or identity in seen or not isinstance(number, (str, int))
                 or not str(number).strip() or len(str(number)) > 160):
@@ -122,13 +128,12 @@ async def collect_saved_delivery_job_cases(db, owner_id, *, category):
     )
     group, jobkey, _ = SOURCE[category]
     methods = ["cash"] if group == "cash" else [None, "card_terminal", "bank_transfer"]
-    cursor = db[EVENTS].find(
-        {"user_id": owner_id, "event_type": "store_delivery_delivered",
+    query = {"user_id": owner_id, "event_type": "store_delivery_delivered",
          "payment_method": {"$in": methods},
-         jobkey + ".status": {"$in": ["held", "done"]}}, FIELDS,
-    ).sort([("id", 1)]).limit(MAX_ROWS + 1)
-    rows = await cursor.to_list(MAX_ROWS + 1)
-    if len(rows) > MAX_ROWS:
-        raise ValueError("delivery job monitor source cursor incomplete")
-    return prepared_delivery_job_cases(
-        snapshot, rows, owner_id=owner_id, category=category)
+         jobkey + ".status": {"$in": ["held", "done"]}}
+    from operational_monitor_source_batches import source_batches, combine_candidates
+    pages = []
+    async for rows in source_batches(db, EVENTS, query, FIELDS, owner_id=owner_id, size=MAX_ROWS):
+        pages.append(prepared_delivery_job_cases(snapshot, rows, owner_id=owner_id, category=category))
+    return combine_candidates(category, pages,
+        "paged_saved_delivery_post_job_metadata_not_committed_effect_inventory")

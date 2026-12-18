@@ -179,6 +179,7 @@ class Cursor:
     def __init__(self, rows):
         self.rows = rows
         self.sort_spec = self.limit_spec = None
+        self.read_sizes = []
     def sort(self, value):
         self.sort_spec = value
         return self
@@ -186,8 +187,11 @@ class Cursor:
         self.limit_spec = value
         return self
     async def to_list(self, count):
-        assert count == self.limit_spec
-        return self.rows[:count]
+        if self.limit_spec is not None:
+            assert count == self.limit_spec
+        self.read_sizes.append(count)
+        rows,self.rows=self.rows[:count],self.rows[count:]
+        return rows
 
 
 class Collection:
@@ -196,7 +200,11 @@ class Collection:
         self.query = self.fields = self.timeout = self.cursor = None
     def find(self, query, fields, *, max_time_ms):
         self.query, self.fields, self.timeout = query, fields, max_time_ms
-        self.cursor = Cursor(self.rows)
+        rows = [{**r,"_id":r.get("_id",f"mongo-{i}")} for i,r in enumerate(self.rows)]
+        for key in ("order_number", "piece_id"):
+            if isinstance(query.get(key),dict) and "$in" in query[key]:
+                rows=[r for r in rows if r.get(key) in query[key]["$in"]]
+        self.cursor = Cursor(rows)
         return self.cursor
 
 
@@ -221,15 +229,15 @@ def test_collector_reads_only_bounded_owner_scoped_saved_workflows_pieces_events
     assert db.names == [WORKFLOWS, PIECES, EVENTS]
     assert db.rows[WORKFLOWS].query["user_id"] == OWNER
     assert db.rows[WORKFLOWS].query["stage"]["$in"] == sorted(FINISHED)
-    assert db.rows[WORKFLOWS].fields == WORKFLOW_FIELDS
+    assert db.rows[WORKFLOWS].fields == {**WORKFLOW_FIELDS,"_id":1}
     assert db.rows[PIECES].query["user_id"] == OWNER
     assert db.rows[PIECES].query["order_number"]["$in"] == [ORDER]
-    assert db.rows[PIECES].fields == PIECE_FIELDS
+    assert db.rows[PIECES].fields == {**PIECE_FIELDS,"_id":1}
     assert db.rows[EVENTS].query["user_id"] == OWNER
     assert db.rows[EVENTS].query["piece_id"]["$in"] == [PIECE_ID]
     assert db.rows[EVENTS].fields == EVENT_FIELDS
-    assert db.rows[WORKFLOWS].cursor.limit_spec == MAX_WORKFLOWS + 1
-    assert db.rows[PIECES].cursor.limit_spec == MAX_PIECES + 1
+    assert db.rows[WORKFLOWS].cursor.read_sizes == [MAX_WORKFLOWS]
+    assert db.rows[PIECES].cursor.read_sizes == [MAX_PIECES]
     assert db.rows[EVENTS].cursor.limit_spec == MAX_EVENTS + 1
     assert all(row.timeout == 1500 for row in db.rows.values())
     assert "customer_name" not in PIECE_FIELDS
@@ -244,13 +252,16 @@ def test_empty_workflows_do_not_read_customer_supplier_pieces():
     assert db.names == [WORKFLOWS]
 
 
-def test_truncated_workflows_pieces_or_events_fail_closed():
+def test_large_workflow_and_piece_inventories_advance_without_prefix_truncation():
     db = Db([workflow(order_number=str(i)) for i in range(MAX_WORKFLOWS + 1)], [], [])
-    with pytest.raises(ValueError, match="truncated"):
-        asyncio.run(collect_customer_supplier_receipt_reviews(db, OWNER))
+    assert asyncio.run(collect_customer_supplier_receipt_reviews(db, OWNER))["observed_count"] == 0
+    assert db.rows[WORKFLOWS].cursor.read_sizes == [MAX_WORKFLOWS, MAX_WORKFLOWS]
     db = Db([workflow()], [piece(piece_id=f"piece-{i}") for i in range(MAX_PIECES + 1)], [])
-    with pytest.raises(ValueError, match="truncated"):
-        asyncio.run(collect_customer_supplier_receipt_reviews(db, OWNER))
-    db = Db([workflow()], [piece()], [event(piece_id=f"piece-{i}") for i in range(MAX_EVENTS + 1)])
+    assert asyncio.run(collect_customer_supplier_receipt_reviews(db, OWNER))["observed_count"] == MAX_PIECES+1
+    assert db.rows[PIECES].cursor.read_sizes == [MAX_PIECES, MAX_PIECES]
+
+
+def test_ambiguous_excess_receipt_events_are_not_silently_truncated():
+    db = Db([workflow()], [piece()], [event() for i in range(MAX_EVENTS + 1)])
     with pytest.raises(ValueError, match="truncated"):
         asyncio.run(collect_customer_supplier_receipt_reviews(db, OWNER))

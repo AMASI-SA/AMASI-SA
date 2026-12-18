@@ -245,7 +245,7 @@ class ScopedDatabase:
             "ads_currency_settings", "bnpl_settings", "settings", "users",
             "payment_transactions", "payment_refunds", "accounts",
             "account_transactions", "settlement_entries", "settlement_files",
-            "counterparties", "general_ledger",
+            "counterparties", "general_ledger", "accounting_cutoffs",
         }:
             return self[name]
         raise AttributeError(name)

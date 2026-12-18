@@ -4,6 +4,9 @@ import json
 
 ROW_INTEGRITY_SCHEMA = "operational-monitor-row-content-v2"
 MAX_SNAPSHOT_ROWS = 2000
+SEGMENT_INTEGRITY_SCHEMA = "operational-monitor-segmented-content-v1"
+MAX_SNAPSHOT_SEGMENTS = 256
+MAX_PROJECTION_ROWS = MAX_SNAPSHOT_ROWS * MAX_SNAPSHOT_SEGMENTS
 FIELDS = (
     "reference", "source_type", "source_id", "reason_code", "reason_label",
     "status", "expected_effect", "recorded_effect_id", "business_date",
@@ -27,3 +30,28 @@ def row_digest(owner, category, generation, position, row):
 
 
 EMPTY_ITEMS_DIGEST = fingerprint(["monitor-items-v1", []])
+
+
+def segment_identity(owner, category, generation, ordinal):
+    return fingerprint([SEGMENT_INTEGRITY_SCHEMA, owner, category, generation, ordinal])
+
+
+def segment_digest(owner, category, generation, ordinal, digests):
+    return fingerprint([SEGMENT_INTEGRITY_SCHEMA, owner, category, generation, ordinal, digests])
+
+
+def valid_segments(header):
+    """Bound the root manifest independently of the number of saved cases."""
+    import re
+    count = header.get("count")
+    hashes = header.get("segment_digests")
+    return (
+        header.get("row_integrity_schema") == SEGMENT_INTEGRITY_SCHEMA
+        and header.get("coverage") == "partial"
+        and type(count) is int and MAX_SNAPSHOT_ROWS < count <= MAX_PROJECTION_ROWS
+        and header.get("segment_size") == MAX_SNAPSHOT_ROWS
+        and type(hashes) is list
+        and len(hashes) == (count + MAX_SNAPSHOT_ROWS - 1) // MAX_SNAPSHOT_ROWS
+        and len(hashes) <= MAX_SNAPSHOT_SEGMENTS
+        and all(type(v) is str and re.fullmatch(r"[a-f0-9]{64}", v) for v in hashes)
+    )

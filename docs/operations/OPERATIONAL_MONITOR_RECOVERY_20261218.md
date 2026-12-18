@@ -106,3 +106,35 @@ separate acquisition/permissions reason; it is not commission arithmetic and
 must not be bypassed or treated as proof of payment. Original dates, carrier
 identity, payment allocation, and refund execution gaps remain independently
 necessary evidence. No source/financial data was modified by this reproduction.
+
+## Verified source-reading repair milestone (not release readiness)
+
+- Restricted native read compatibility: attribute collection access stays on
+  guarded collections; asynchronous cursor reads reauthorize before/after each
+  row; pure aggregate stages reject writes, joins and executable expressions.
+  Focused boundary suite: 42 PASS.
+- Orders, delivery jobs, customer supplier workflows/pieces, saved shipping
+  issues and accepted commissions now advance through bounded batches. Native
+  delivery order_id is explicitly labeled when no order_number exists.
+- Large partial queues use immutable sealed segments, keeping each original
+  row-manifest page at 2,000 rows. Only after every row and manifest is staged
+  does a single CAS replace the category header. Missing/tampered segments,
+  stale generations and publication interruption remain unknown/preserve the
+  preceding generation. Public pages remain 25 rows and owner scoped. No
+  unproved complete financial coverage is introduced.
+- Focused reader/source/segmented-publisher suite: **150 PASS**, including all
+  large-queue pages, last case, cross-page duplicates, manifest corruption,
+  interruption, privacy, and generation changes.
+- Fresh read-only original-data probes: all eight previously unavailable
+  categories now readable. Full 25-category service execution and independent
+  after-fingerprint comparison remain to perform on the final source.
+- Discovered transport policy: native Salla transaction/shipment collections
+  are explicitly paused globally since the prior permissions incident. The
+  archived integration declares transaction-read scope, which alone is not
+  current successful provider permission. Cloud workspace lookup did not find
+  a unique connected binding; no external HTTP, refresh, source write or policy
+  change occurred. Bind the actual owner exactly before any capability probe.
+
+Production remains unchanged by this task. Actual cloud guard was active for
+another publisher; no /app update, lease change, rehearsal or publication was
+attempted. Preserve all newer inventory/WhatsApp and unrelated Qoyod work.

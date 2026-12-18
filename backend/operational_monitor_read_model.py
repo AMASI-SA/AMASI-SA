@@ -10,7 +10,7 @@ import re
 
 from operational_monitor_projection_integrity import (
     EMPTY_ITEMS_DIGEST, FIELDS, MAX_SNAPSHOT_ROWS, ROW_INTEGRITY_SCHEMA,
-    fingerprint, row_digest,
+    fingerprint, row_digest, MAX_PROJECTION_ROWS, SEGMENT_INTEGRITY_SCHEMA, valid_segments,
 )
 
 SCHEMA = "operational-accounting-monitor-v1"
@@ -34,7 +34,7 @@ STATES = frozenset({
 })
 _GENERATION = re.compile(r"[a-f0-9]{64}\Z")
 MAX_ITEMS = 25
-MAX_OFFSET = 10000
+MAX_OFFSET = MAX_PROJECTION_ROWS
 
 
 def unknown(category, reason="not_connected"):
@@ -56,9 +56,10 @@ def public_header(raw, category):
         raw.get("schema") != SCHEMA or raw.get("category") != category
         or not isinstance(generation, str) or not _GENERATION.fullmatch(generation)
         or coverage not in COVERAGE
-        or type(counted) is not int or not 0 <= counted <= MAX_SNAPSHOT_ROWS
+        or type(counted) is not int or not 0 <= counted <= MAX_PROJECTION_ROWS
         or not isinstance(scanned_at, str) or not scanned_at
-        or raw.get("row_integrity_schema") != ROW_INTEGRITY_SCHEMA
+        or not ((raw.get("row_integrity_schema") == ROW_INTEGRITY_SCHEMA and counted <= MAX_SNAPSHOT_ROWS)
+                or valid_segments(raw))
         or not isinstance(raw.get("items_digest"), str)
         or not _GENERATION.fullmatch(raw["items_digest"])
         or (counted == 0 and raw["items_digest"] != EMPTY_ITEMS_DIGEST)
@@ -100,7 +101,7 @@ async def overview(db, owner):
         {"owner_id": owner, "schema": SCHEMA, "category": {"$in": list(CATEGORIES)}},
         {"_id": 0, "category": 1, "schema": 1, "generation": 1,
          "coverage": 1, "count": 1, "scanned_at": 1, "message": 1,
-         "row_integrity_schema": 1, "items_digest": 1},
+         "row_integrity_schema": 1, "items_digest": 1, "segment_size": 1, "segment_digests": 1},
     ).limit(len(CATEGORIES)).to_list(len(CATEGORIES))
     by_category = {row.get("category"): row for row in raw if isinstance(row, dict)}
     return {
@@ -129,7 +130,8 @@ async def section(db, owner, category, offset=0, limit=MAX_ITEMS, *, expected_ge
         {"owner_id": owner, "schema": SCHEMA, "category": category},
         {"_id": 0, "category": 1, "schema": 1, "generation": 1,
          "coverage": 1, "count": 1, "scanned_at": 1, "message": 1,
-         "row_integrity_schema": 1, "items_digest": 1, "row_digests": 1},
+         "row_integrity_schema": 1, "items_digest": 1, "row_digests": 1,
+         "segment_size": 1, "segment_digests": 1},
     )
     header = public_header(raw, category)
     if header["coverage"] not in {"complete", "partial"}:
@@ -137,7 +139,8 @@ async def section(db, owner, category, offset=0, limit=MAX_ITEMS, *, expected_ge
     if expected_generation is not None and header["generation"] != expected_generation:
         return {**unknown(category, "generation_changed"), "items": [], "next_offset": None}
     digests = raw.get("row_digests")
-    if (type(digests) is not list or len(digests) != raw["count"]
+    segmented = raw.get("row_integrity_schema") == SEGMENT_INTEGRITY_SCHEMA
+    if not segmented and (type(digests) is not list or len(digests) != raw["count"]
             or any(type(value) is not str or not _GENERATION.fullmatch(value) for value in digests)):
         return {**unknown(category, "invalid_projection"), "items": [], "next_offset": None}
     query = {"owner_id": owner, "schema": SCHEMA, "category": category,
@@ -157,6 +160,12 @@ async def section(db, owner, category, offset=0, limit=MAX_ITEMS, *, expected_ge
     if len(rows) != expected_visible + expected_lookahead:
         return {**unknown(category, "invalid_projection"), "items": [],
                 "next_offset": None}
+    if segmented:
+        from operational_monitor_segmented_projection import read_segment_digests
+        positions = list(range(total - offset - len(rows), total - offset))
+        digests = await read_segment_digests(db, owner, category, raw, positions)
+        if digests is None:
+            return {**unknown(category, "invalid_projection"), "items": [], "next_offset": None}
     for index, row in enumerate(rows):
         position = total - offset - index - 1
         try:

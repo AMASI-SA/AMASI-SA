@@ -109,13 +109,15 @@ class Cursor:
         self.rows=self.rows[:n]
         return self
     async def to_list(self,n):
-        return self.rows[:n]
+        rows,self.rows=self.rows[:n],self.rows[n:]
+        return rows
 class Collection:
     def __init__(self,rows):
         self.rows=rows;self.calls=[]
     def find(self,q,fields):
         self.calls.append((q,fields))
-        return Cursor([r for r in self.rows if r.get("user_id")==q["user_id"]])
+        return Cursor([{**r,"_id":r.get("_id",f"mongo-{i}")} for i,r in enumerate(self.rows)
+                       if r.get("user_id")==q["user_id"]])
     def __getattr__(self,name):
         if name.startswith(("insert","update","delete","replace")):
             raise AssertionError("monitor may not post")
@@ -135,3 +137,19 @@ def test_worker_reads_only_scoped_delivery_job_metadata(monkeypatch):
     assert x["financial_posting_performed"] is False
     assert "customer_name" not in FIELDS and "customer_phone" not in FIELDS
     assert db[EVENTS].calls[0][0]["user_id"]=="owner"
+
+
+def test_native_delivery_order_id_is_a_reference_without_fabricated_order_number():
+    row=event();row.pop("order_number")
+    result=scan(events=[row])
+    assert result["findings"][0]["reference"]=="معرف الطلب salla:123"
+    assert result["count"] is None
+
+
+def test_delivery_reader_reads_cases_beyond_first_source_batch(monkeypatch):
+    async def read_view(*args):return snapshot()
+    monkeypatch.setitem(sys.modules,"operational_state_pages",types.SimpleNamespace(read_view=read_view))
+    db={EVENTS:Collection([event(id=f"delivery-{i}") for i in range(MAX_ROWS+7)])}
+    result=asyncio.run(collect_saved_delivery_job_cases(db,"owner",category="cash_receipts"))
+    assert result["observed_count"]==MAX_ROWS+7
+    assert len({r["source_id"] for r in result["findings"]})==MAX_ROWS+7

@@ -92,4 +92,18 @@ async def collect_saved_shipping_issue_candidates(db, owner_id):
         {"_id": 1, "owner_id": 1, "status": 1,
          "started_at": 1, "engine.as_of": 1, "engine.issues": 1},
     )
-    return prepared_saved_shipping_issues(snapshot, owner_id=owner_id)
+    issues = (snapshot.get("engine") or {}).get("issues") if isinstance(snapshot, dict) else None
+    if not isinstance(issues, list):
+        raise ValueError("saved shipping issues unavailable")
+    from operational_monitor_source_batches import combine_candidates
+    # Filter by the same source classifier before each bounded transform;
+    # unrelated saved issues must not consume the shipping page allowance.
+    relevant = [issue for issue in issues if shipping_issue(issue)]
+    pages = []
+    for offset in range(0, max(1, len(relevant)), MAX_FINDINGS):
+        view = {**snapshot, "engine": {**snapshot["engine"], "issues": relevant[offset:offset + MAX_FINDINGS]}}
+        pages.append(prepared_saved_shipping_issues(view, owner_id=owner_id))
+    result = combine_candidates("shipping", pages, "paged_saved_shipping_issues_not_complete_source_inventory",
+                                deduplicate=True)
+    result["saved_balance_as_of"] = snapshot["engine"]["as_of"]
+    return result

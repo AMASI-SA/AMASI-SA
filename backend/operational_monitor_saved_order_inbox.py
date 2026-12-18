@@ -144,8 +144,6 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
         db, {"_id": owner_id, "owner_id": owner_id},
         {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1},
     )
-    # The owner may have many signed events; *never* silently truncate or
-    # assert complete. A future keyset-scoped inventory reader is required.
     try:
         start = datetime.fromisoformat(state["started_at"].replace("Z", "+00:00"))
         if start.utcoffset() is None:
@@ -155,18 +153,17 @@ async def collect_saved_order_inbox_candidates(db, owner_id):
     # Query only events that have an *explicit* financial review/receipt fact.
     # Normal completed/no-money order updates must never crowd out genuine
     # cases on this small, owner-scoped candidate screen.
-    cursor = db[INBOX].find(
-        {"user_id": owner_id,
+    query = {"user_id": owner_id,
          "created_at": {"$gte": start.astimezone(timezone.utc)},
          "event.event": {"$in": sorted(SOURCE_EVENTS)},
          "$or": [
              {"operational_prospective_hold.reason": {"$exists": True}},
              {"manual_payment_check.status": {"$exists": True}},
              {"operational_prospective_payment": {"$exists": True}},
-         ]},
-        FIELDS,
-    ).sort([("created_at", -1), ("_id", 1)]).limit(MAX_EVENTS + 1)
-    events = await cursor.to_list(MAX_EVENTS + 1)
-    if len(events) > MAX_EVENTS:
-        raise ValueError("signed order monitor source exceeds scan capacity")
-    return prepared_saved_order_inbox(state, events, owner_id=owner_id)
+         ]}
+    from operational_monitor_source_batches import source_batches, combine_candidates
+    pages = []
+    async for events in source_batches(db, INBOX, query, FIELDS, owner_id=owner_id, size=MAX_EVENTS):
+        pages.append(prepared_saved_order_inbox(state, events, owner_id=owner_id))
+    return combine_candidates("orders", pages,
+        "paged_saved_signed_order_event_inbox_without_complete_paid_inventory")
