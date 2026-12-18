@@ -25,7 +25,7 @@ export function reviewRows(products,items){
   function add(p,c,lots,type){
     const sum=k=>lots.length&&lots.every(l=>l[k]!=null)?lots.reduce((a,l)=>a+Number(l[k]),0):null;
     const available=sum('available');
-    const state=type===3?5:c.excluded?2:c.unlimited?3:c.quantity==null?6:
+    const state=type===3?5:c.excluded?2:c.unlimited?3:p.display_only?6:c.quantity==null?6:
       available!=null?(available===c.quantity?1:4):lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
     const costs=new Set(lots.map(l=>l.unit_cost));
     rows.push({...c,p,lots,type,state,physical:sum('physical'),reserved:sum('reserved'),held:sum('held'),available,
@@ -100,6 +100,7 @@ function Review({row:r,catalog,close,done}){
     <h3>{r.p.name} · {r.label}</h3>
     <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {r.initial??'—'}　 •　 المتاح {r.available??'—'}</p>
     <p>تكلفة سلة {money(r.cost)}　 •　 تكلفة ميزان {money(r.unit)} ر.س</p>
+    {r.p.display_only&&<p>منتج غير نشط في ميزان. الكميات للعرض فقط ولا يمكن اعتمادها من هنا.</p>}
     {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
     {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المتاح {l.available??'—'}</p>)}
     {r.excluded&&<p>سبب الاستبعاد · {r.reason}</p>}
@@ -114,7 +115,7 @@ function Review({row:r,catalog,close,done}){
       </>}
       {stage==='confirm'&&<><p>تأكد أن القطع موجودة ولم تُسجل سابقًا. تثبيت {r.initial} × {cost} ر.س في {catalog.locations.filter(l=>l.id===location).map(l=>[l.warehouse_name,l.name||l.code].join(' · '))}. لا يُنشأ قيد مالي.</p>
         <button className="primary" onClick={submit}>تأكيد اعتماد الرصيد</button> <button onClick={()=>change('review')}>تعديل</button></>}
-      {(stage==='exclude'||r.excluded)&&<><label>سبب القرار<input maxLength={240} value={why} onChange={e=>reason(e.target.value)}/></label><button className="primary" onClick={submit}>{r.excluded?'إعادة للمراجعة':'تأكيد الاستبعاد'}</button></>}
+      {!r.p.display_only&&(stage==='exclude'||r.excluded)&&<><label>سبب القرار<input maxLength={240} value={why} onChange={e=>reason(e.target.value)}/></label><button className="primary" onClick={submit}>{r.excluded?'إعادة للمراجعة':'تأكيد الاستبعاد'}</button></>}
     </fieldset>
     {busy&&<p role="status">جارٍ التحقق…</p>}{error&&<p role="alert">{error}</p>}
   </dialog>;
@@ -171,7 +172,7 @@ export default function SallaOpenings(){
         <select aria-label="حالة المخزون" value={status} onChange={e=>{go(0);filter(+e.target.value);}}><option value="-1">كل الحالات</option>{states.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div><small>التكاليف بالريال للقطعة</small></div>
         <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
         <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
-          <td><div className="name"><div><b>{r.p.name}</b><small>{r.p.sku}</small></div></div></td>
+          <td><div className="name"><div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
           <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
