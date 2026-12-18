@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "final2510_publication_started_await_new_green_then_officialverify",
-  "updated_at": "2026-12-18T14:40:00.757011+00:00",
+  "state": "final2510_new_visible_green_official_verify3_running_ownedlease_active",
+  "updated_at": "2026-12-18T14:54:32.777710+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -552,10 +552,16 @@
         "publication_event": "6d287594-e1d8-5107-90b7-f3be46a5ba73",
         "publication_started_Riyadh": "2026-12-18T17:39+03:00",
         "publication_state": "Deployment Started/Publishing; not completion",
-        "new_green_observed": false,
-        "official_verify": "not yet; await visible newer green",
+        "new_green_observed": true,
+        "official_verify": "RUNNING in owned IAB Terminal4; three internal probes; do not start another guard or change/app/Live/source",
         "lease_active": true,
-        "no_manual_financial_provider_ad_write": true
+        "no_manual_financial_provider_ad_write": true,
+        "new_green_event": "6d287594-e1d8-5107-90b7-f3be46a5ba73",
+        "publication_finished_native_Riyadh": "Dec18 17:51",
+        "green_color_visually_confirmed": true,
+        "platform_publish_hash": "c09564c",
+        "verify_receipt_path": "/tmp/principal-contract-20261218-verified.json",
+        "completion_not_claimed_until_verify3_and_statusfalse": true
       },
       "full_Operational": {
         "run": 50313658803,
