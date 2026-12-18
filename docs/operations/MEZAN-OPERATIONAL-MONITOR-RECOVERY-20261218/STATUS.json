@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
-  "state": "diagnostic_source_PR2504_CI_pending_Live24partial_advertising_unavailable",
-  "updated_at": "2026-12-18T12:18:36.167262+00:00",
+  "state": "diagnostic_source2504_merged_candidate_required",
+  "updated_at": "2026-12-18T12:26:05.225701+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -121,7 +121,17 @@
     "workspace_env_is_not_Live_database": true,
     "no_new_access_granted": true,
     "no_external_Salla_HTTP_or_token_refresh_by_diagnostics": true,
-    "managed_Live_Mongo_direct_cloud_read": "one bounded read attempt ServerSelectionTimeoutError before source read; no retry or network/security change"
+    "managed_Live_Mongo_direct_cloud_read": "one bounded read attempt ServerSelectionTimeoutError before source read; no retry or network/security change",
+    "Salla_actual_read_probe": {
+      "owner_and_merchant_binding_verified": true,
+      "store_info_http": 200,
+      "transactions_first_attempt": "ReadTimeout at10s; not a permission result",
+      "transaction_permission_verified": false,
+      "token_refresh": false,
+      "provider_writes": false,
+      "first_receipt_sha256": "1fbedf38ea700198b48907308008b8a385864feb6070315efe4852a4baa0b967",
+      "standard30s_attempt": "await result in cloudTerminal2"
+    }
   },
   "preserved": [
     "All latest inventory/WhatsApp source",
@@ -178,14 +188,24 @@
     "source_head": "82dc75f44f55c1e609b0fb84509ca08a28449f70",
     "reviewed_base": "fe4fa124853ae95602e39eea571e308a6574d5df",
     "PR": 2504,
-    "draft": true,
+    "draft": false,
     "paths": 6,
     "purpose": "Persist fixed safe failure stage/classification and up to6 allowlisted source locations in existing monitor control; no exception text or private data",
     "focused_tests": "60 PASS",
     "local_wide_first_attempt": "collection failed due missing Windows tzdata; no assertion failure; retest uses existing private timezone dataset",
-    "wide_retest": "running",
+    "wide_retest": "1896 PASS on82dc using existing private tzdata",
     "CI": "pending exact head",
     "deployed": false,
-    "production_changed": false
+    "production_changed": false,
+    "source_PR_merged": true,
+    "source_A": "7b86b02cb720a5b2887859dd2b0e839666a76050",
+    "merge_tree": "474b7a6a0c9351ea67cf6a64e5c46876deb8d877",
+    "merge_tree_equals_S": true,
+    "release_branch": "codex/operational-monitor-diagnostics-release-20261218",
+    "four_required_checks": "SUCCESS exact82dc",
+    "isolated_real_mongo": "SUCCESS 28+48+211 job155129658175",
+    "writer_boundary": "SUCCESS unchanged",
+    "full_backend": "running",
+    "candidate": "next dispatch exactA/J"
   }
 }
