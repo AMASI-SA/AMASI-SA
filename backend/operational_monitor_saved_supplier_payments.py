@@ -9,6 +9,7 @@ empty partial result is NOT evidence all supplier payments were recorded.
 This collector MUST NOT be mounted in finance pages or startup hooks.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 import re
 
@@ -74,6 +75,7 @@ def prepared_saved_supplier_payment_cases(rows, *, owner_id):
             raise ValueError("supplier payment monitor status unexpected")
         public_status, reason_code, reason_label = LABELS[status]
         findings.append({
+            **identity_fields(owner_id, "payment", operation_id, "supplier", supplier_id),
             "source_id": operation_id,
             "reference": "عملية سداد " + operation_id[-12:],
             "source_type": "saved_mz2_supplier_payment_operation",

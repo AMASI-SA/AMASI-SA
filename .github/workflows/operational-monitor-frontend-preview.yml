@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - 'frontend/src/pages/operational/SettlementReceiptPreview.jsx'
-      - 'frontend/src/pages/operational/ApprovedMonitoringCenter.jsx'
+      - 'frontend/src/pages/operational/ApprovedMonitoringCenter*'
       - 'frontend/src/pages/operational/operationalMonitoringApi.js'
       - 'frontend/src/pages/operational/approvedMonitoring.css'
       - 'backend/operational_monitoring_routes.py'
@@ -68,7 +68,10 @@ jobs:
           # No API server, live browser, production data or release runner.
           yarn test --watchAll=false --runInBand --runTestsByPath \
             src/pages/operational/SettlementReceiptPreview.test.jsx \
-            src/pages/operational/ApprovedMonitoringCenter.test.jsx
+            src/pages/operational/ApprovedMonitoringCenter.test.jsx \
+            src/pages/operational/ApprovedMonitoringCenterOrderParties.test.jsx \
+            src/pages/operational/ApprovedMonitoringCenterSavedParties.test.jsx \
+            src/pages/operational/ApprovedFinance.monitorIsolation.test.jsx
       - name: Install Chromium for synthetic owner staging acceptance
         run: |
           set -euo pipefail

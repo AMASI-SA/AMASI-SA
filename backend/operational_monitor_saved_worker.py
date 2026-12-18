@@ -131,6 +131,7 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
     stamp = _stamp(observed_at)
     from operational_monitor_partial_candidate_bridge import publish_partial_candidates
     from operational_monitor_source_batches import combine_candidates
+    from operational_monitor_party_identity import label_parties
     try:
         saved_issues = await collect_saved_source_issues(db, owner_id)
     except Exception as error:
@@ -154,6 +155,8 @@ async def run_saved_monitor_cycle(db, *, owner_id, bound_owner_id,
             stage = "combine_sources"
             candidate = combine_candidates(category, [candidate, saved_issues[category]],
                 "saved_source_adapters_plus_existing_operational_incidents")
+            stage = "label_parties"
+            candidate = await label_parties(db, owner_id, candidate)
             identity = fingerprint(["monitor-header", owner_id, category])
             stage = "read_previous"
             previous = await db[HEADERS].find_one(

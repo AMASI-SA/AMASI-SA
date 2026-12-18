@@ -130,12 +130,16 @@ def test_no_source_fields_secrets_or_original_reports_leak():
     data["providers"][0] = provider("snapchat", "drift", "account_day_aligned")
     data["private_ledger_entries"] = ["SECRET_LEDGER"]
     data["providers"][0]["private_bank"] = "SECRET_BANK"
-    text = str(project(data))
+    result = project(data)
+    text = str(result)
     assert "SECRET_LEDGER" not in text
     assert "SECRET_BANK" not in text
     assert "DO_NOT_EXPOSE" not in text
     assert "gap_sar" not in text
-    assert "200" not in text
+    # Opaque grouping hashes can coincidentally contain the digits "200".
+    # No actual monetary value or original report field may be exported.
+    assert all(value not in (200, "200", "200.00") for row in result["findings"] for value in row.values())
+    assert all("amount" not in row and "gap_sar" not in row for row in result["findings"])
 
 
 @pytest.mark.parametrize("change", [

@@ -6,6 +6,7 @@ does not retry posting, and does not claim an absent financial journal.
 No changes to order/payment writers or operational reports.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import datetime, timezone
 
@@ -91,6 +92,7 @@ def prepared_saved_payment_reviews(snapshot, *, owner_id, as_of=None):
             })
             continue
         findings.append({
+            **identity_fields(owner_id, "order", order_id, "provider", provider),
             "source_id": key, "reference": order_id,
             "source_type": "existing_salla_payment_evidence_review",
             "status": "needs_review",

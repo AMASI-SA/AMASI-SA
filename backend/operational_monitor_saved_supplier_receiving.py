@@ -5,6 +5,7 @@ check on an accounting writer. This is an unmounted/unscheduled monitoring
 adapter for operational_supplier_invoice_preview(receiving_only=True).
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields, identifier
 
 from decimal import Decimal, InvalidOperation
 
@@ -63,6 +64,8 @@ def prepared_receiving_candidates(preview, *, owner_id):
         approved = row.get("approved_at")
         date = approved[:10] if isinstance(approved, str) and len(approved) >= 10 else None
         base = {
+            **identity_fields(owner_id, "invoice", iid,
+                              *(('supplier', row['supplier_id']) if identifier(row.get('supplier_id')) else ())),
             "reference": reference, "source_type": "approved_supplier_receiving_invoice",
             "currency": "SAR", **({"business_date": date} if date else {}),
         }

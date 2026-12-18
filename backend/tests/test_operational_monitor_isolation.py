@@ -55,9 +55,10 @@ def test_monitor_workers_never_run_in_existing_financial_writers_or_reports():
 
 def test_monitoring_router_exposes_only_owner_scoped_get_endpoints():
     text = source("operational_monitoring_routes.py")
-    # Three saved-monitor reads plus one independently default-off owner
+    # Four saved-monitor reads plus one independently default-off owner
     # receipt-preview GET. No financial mutation or automatic source scan.
-    assert text.count("@router.get(") == 4
+    assert text.count("@router.get(") == 5
+    assert '@router.get("/workspace/monitoring/{category}/parties")' in text
     assert '@router.get("/workspace/monitoring/orders/native-salla-gaps")' in text
     assert '@router.get("/workspace/monitoring/settlements/receipt-preview")' in text
     assert "MEZAN_MONITOR_PROVIDER_RECEIPT_HTTP_PREVIEW_ENABLED" in text

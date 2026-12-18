@@ -9,24 +9,26 @@ import os
 from fastapi import Depends, Query, Response
 from starlette.requests import Request
 
-from operational_balance_store import fail
+from operational_balance_store import digest, fail
 from operational_visible_report_read import run_visible_report_read
 from operational_monitor_read_model import CATEGORIES, MAX_OFFSET, overview, section
 
 
 def attach_monitoring_routes(router, db, current_user, scope):
+    from operational_monitor_order_parties import NATIVE_CATEGORIES, SummaryCache, native_order_parties
+    native_summaries = SummaryCache()
     async def owner_scope(user):
         actor, owner, source = await scope(db, user, "workspace")
         if source != "mezan2" or actor.get("role") != "owner" or actor.get("id") != owner:
             fail("operational_monitor_owner_required", "إدارة المراقبة متاحة للمالك فقط", 403)
         return actor["id"], owner
 
-    async def checked_read(user, get_result):
+    async def checked_read(user, get_result, *, scoped=False):
         actor_id, owner = await owner_scope(user)
         value = await get_result(owner)
         if await owner_scope(user) != (actor_id, owner):
             fail("operational_monitor_owner_changed", "تغيرت جلسة المراقبة", 409)
-        return value
+        return {**value, "session_scope": digest([owner, actor_id]), "actor_id": actor_id} if scoped else value
 
     @router.get("/workspace/monitoring")
     async def monitoring_overview(request: Request, response: Response, user=Depends(current_user)):
@@ -47,6 +49,26 @@ def attach_monitoring_routes(router, db, current_user, scope):
             request, lambda: checked_read(
                 user, lambda owner: section(
                     db, owner, category, offset, limit, expected_generation=generation)))
+
+    @router.get("/workspace/monitoring/{category}/parties")
+    async def monitoring_parties(
+            request: Request, response: Response, category: str,
+            party_key: str | None = Query(None, pattern=r"^(unattributed|[0-9a-f]{64})$"),
+            offset: int = Query(0, ge=0, le=MAX_OFFSET),
+            generation: str | None = Query(None, pattern=r"^[0-9a-f]{64}$"),
+            user=Depends(current_user)):
+        response.headers["Cache-Control"] = "no-store"
+        if category not in CATEGORIES:
+            fail("operational_monitor_category_invalid", "قسم المراقبة غير معروف", 404)
+        if category in NATIVE_CATEGORIES:
+            if party_key is not None or offset or generation is not None:
+                fail("operational_monitor_native_filter_invalid", "افتح مراجعة الجهة لعرض طلباتها", 422)
+            return await run_visible_report_read(request, lambda: native_order_parties(
+                db, user, scope, native_summaries, category))
+        from operational_monitor_party_groups import saved_party_groups
+        return await run_visible_report_read(request, lambda: checked_read(
+            user, lambda owner: saved_party_groups(db, owner, category, party_key=party_key,
+                offset=offset, expected_generation=generation), scoped=True))
 
     @router.get("/workspace/monitoring/orders/native-salla-gaps")
     async def monitoring_original_salla_gaps(

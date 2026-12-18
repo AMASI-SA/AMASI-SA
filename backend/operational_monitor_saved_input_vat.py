@@ -10,6 +10,7 @@ This represents one narrow tax SOURCE only; output-VAT, refunds, other
 supplier tax, returns and filing reconciliation remain unconnected.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from hashlib import sha256
 import re
@@ -107,6 +108,7 @@ def prepared_saved_purchase_input_vat_review(rows, *, owner_id):
             continue
         opaque = sha256(("\0".join(("saved-input-vat-review-v1", owner_id, rid))).encode()).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "invoice", rid),
             "source_id": "supplier-input-vat:" + opaque,
             "reference": "ضريبة فاتورة / " + opaque[:12],
             "source_type": "saved_supplier_native_input_vat",

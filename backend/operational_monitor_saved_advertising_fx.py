@@ -9,6 +9,7 @@ or the bank/journal ledger; it cannot certify missing or incorrect GL entries.
 SAVED snapshots only. No live rate lookup, posting, account edits or sources.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
 from hashlib import sha256
@@ -116,6 +117,7 @@ def prepared_saved_advertising_fx_reviews(rows, *, owner_id):
 
         opaque = sha256(("\0".join(("ads-fx-saved-review-v1", owner_id, ident))).encode()).hexdigest()
         findings.append({
+            **identity_fields(owner_id, "invoice", ident),
             "source_id": "advertising-fx:" + opaque,
             "reference": "تحويل إعلان / " + opaque[:12],
             "source_type": "saved_ad_liability_currency_snapshot",

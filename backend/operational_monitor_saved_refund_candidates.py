@@ -7,6 +7,7 @@ coverage because the cached Salla order view cannot certify original-source
 completeness or actual posted ledger effects.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import datetime, timezone
 from typing import Callable
@@ -121,6 +122,7 @@ def prepared_candidates(snapshot, documents, *, owner_id: str,
         # new liability, even if its status says completed.
         for case in by_order[order_id]:
             findings.append({
+                **identity_fields(owner_id, "order", order_id),
                 "source_id": order_id,
                 "reference": str(case.get("order_number") or order_id),
                 "case_id": case["id"],

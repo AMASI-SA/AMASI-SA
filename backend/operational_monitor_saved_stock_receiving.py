@@ -12,6 +12,7 @@ inventory valuation, cost of goods or a missing financial ledger entry.
 No startup hook, scheduler, inventory decrement, receipt approval or journal.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from hashlib import sha256
 import re
@@ -66,6 +67,7 @@ def prepared_saved_stock_receiving_candidates(orders, receipts, *, owner_id):
 
     order_items = {}
     order_status = {}
+    order_employees = {}
     for order in orders:
         if not isinstance(order, dict) or order.get("user_id") != owner_id:
             raise ValueError("inventory monitor order owner invalid")
@@ -89,6 +91,7 @@ def prepared_saved_stock_receiving_candidates(orders, receipts, *, owner_id):
         if not isinstance(items, list) or not 1 <= len(items) <= MAX_ITEMS:
             raise ValueError("inventory monitor items invalid")
         order_status[oid] = (reference, order["status"])
+        order_employees[oid] = order["assigned_employee_id"]
         for item in items:
             if not isinstance(item, dict):
                 raise ValueError("inventory monitor line invalid")
@@ -163,6 +166,7 @@ def prepared_saved_stock_receiving_candidates(orders, receipts, *, owner_id):
         if len(findings) >= MAX_FINDINGS:
             raise ValueError("inventory monitor findings over publication bound")
         findings.append({
+            **identity_fields(owner_id, "stock_order", oid, "workspace_user", order_employees[oid]),
             "source_id": "stock-receiving:" + identity,
             "reference": reference + " / " + line[-8:],
             "source_type": "saved_internal_stock_preparation_receiving",

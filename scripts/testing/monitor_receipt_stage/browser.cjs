@@ -75,6 +75,17 @@ function createServer(){
           status:'needs_review',reason_code:'shipping_not_recorded',
           reason_label:'قيد شحن قديم محفوظ لا يُغلق بالمعاينة',amount:'50.00',currency:'SAR'}],
         next_offset:null});
+      if(url.pathname===pref+'/settlements/parties')return send(200,{
+        category:'settlements',session_scope:'a'.repeat(64),generation:'b'.repeat(64),
+        coverage:'partial',count:null,observed_count:2,scanned_at:stamp,
+        source_reads_performed:false,financial_posting_performed:false,
+        document_count:1,note_count:2,unattributed_note_count:0,
+        parties:[{key:'c'.repeat(64),kind:'provider',name:'سلة — اختبار اصطناعي',document_count:1,note_count:2}],
+        selected_party:url.searchParams.has('party_key')?{name:'سلة — اختبار اصطناعي'}:null,
+        documents:url.searchParams.has('party_key')?[{kind:'statement',key:'d'.repeat(64),
+          reference:'SYN-STATEMENT-1',note_count:2,notes:[
+            {reason_code:'source',reason_label:'مطابقة أصل الكشف'},
+            {reason_code:'fee',reason_label:'مطابقة رسوم الكشف'}]}]:[],next_offset:null});
       if(url.pathname===pref+'/settlements/receipt-preview'){
         const offset=Number(url.searchParams.get('offset')||'0');
         if(!Number.isSafeInteger(offset)||![0,25].includes(offset)||
@@ -127,10 +138,14 @@ async function main(){
       assert(await page.getByTestId('monitor-category-orders').count()===1);
     });
     await page.getByTestId('monitor-category-settlements').click();
-    await page.getByTestId('monitor-results').waitFor();
-    await test('Selecting settlements shows saved alert only and never reads vouchers',async()=>{
+    await page.getByTestId('monitor-saved-parties').waitFor();
+    await test('Selecting settlements groups one statement with two notes and never reads vouchers',async()=>{
       assert.equal(countReads(),0);
-      await page.getByText('SHIP-SYN-MISSING-1').waitFor();
+      await page.getByTestId('monitor-saved-party-'+'c'.repeat(64)).click();
+      await page.getByText('SYN-STATEMENT-1',{exact:false}).waitFor();
+      await page.getByText('مطابقة أصل الكشف',{exact:true}).waitFor();
+      await page.getByText('مطابقة رسوم الكشف',{exact:true}).waitFor();
+      assert.equal(await page.locator('.monitor-document').count(),1);
       assert.equal(await page.getByTestId('monitor-receipt-preview').count(),0);
       assert.equal(await page.getByTestId('monitor-tab-source').count(),1);
     });
@@ -193,7 +208,7 @@ async function main(){
     await small.goto(origin+'/operational-balances?view=monitor');
     const mobilePicker=small.getByTestId('monitor-mobile-select');
     await mobilePicker.selectOption('settlements');
-    await small.getByTestId('monitor-results').waitFor();
+    await small.getByTestId('monitor-saved-parties').waitFor();
     assert.equal(await mobilePicker.inputValue(),'settlements');
     await small.getByTestId('monitor-tab-source').click();
     await small.getByTestId('monitor-receipt-preview').waitFor();

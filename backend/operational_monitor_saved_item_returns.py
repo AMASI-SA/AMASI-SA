@@ -6,6 +6,7 @@ none of their pending states proves an unrecorded money movement. This
 module reads saved metadata, not Salla or a bank, and never posts/retries.
 """
 from __future__ import annotations
+from operational_monitor_party_identity import identity_fields
 
 from datetime import datetime, timezone
 
@@ -65,6 +66,7 @@ def prepared_saved_item_returns(snapshot, *, owner_id, category, as_of=None):
             continue  # financial refund/compensation is monitored elsewhere
         status = case.get("status")
         base = {
+            **identity_fields(owner_id, "return", case_id),
             "source_id": case_id, "case_id": case_id,
             "reference": str(number)[:160],
             "source_type": "saved_item_return",

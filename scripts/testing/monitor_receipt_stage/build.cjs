@@ -28,10 +28,16 @@ if(!out||!path.isAbsolute(out)||path.resolve(out)===root||path.resolve(out).star
   });
   const original=[
     'frontend/src/pages/operational/ApprovedMonitoringCenter.jsx',
+    'frontend/src/pages/operational/ApprovedMonitoringCenterOrderParties.jsx',
+    'frontend/src/pages/operational/ApprovedMonitoringCenterSavedParties.jsx',
+    'frontend/src/pages/operational/ApprovedMonitoringCenterParties.css',
     'frontend/src/pages/operational/SettlementReceiptPreview.jsx',
     'frontend/src/pages/operational/operationalMonitoringApi.js',
     'frontend/src/pages/operational/approvedMonitoring.css',
     'backend/operational_monitoring_routes.py',
+    'backend/operational_monitor_order_parties.py',
+    'backend/operational_monitor_party_groups.py',
+    'backend/operational_monitor_party_identity.py',
     'backend/operational_web_page_policy.py',
     'scripts/testing/monitor_receipt_stage/main.jsx',
     'scripts/testing/monitor_receipt_stage/browser.cjs',

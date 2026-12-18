@@ -3,7 +3,7 @@ from __future__ import annotations
 
 DIAGNOSTIC_SCHEMA = "saved-monitor-failure-v1"
 STAGES = frozenset({"saved_incidents", "read_source", "combine_sources",
-                    "read_previous", "publish_partial"})
+                    "label_parties", "read_previous", "publish_partial"})
 KINDS = frozenset({"source_contract_rejected", "reader_interface_mismatch",
                    "access_rejected", "read_timeout", "source_type_invalid",
                    "source_field_unavailable", "source_exception"})
@@ -18,6 +18,7 @@ SOURCES = frozenset({
     "operational_monitor_snapshot_publisher.py",
     "operational_monitor_segmented_projection.py",
     "operational_monitor_projection_integrity.py", "operational_state_pages.py",
+    "operational_monitor_party_identity.py",
 })
 MAX_LOCATIONS = 6
 
