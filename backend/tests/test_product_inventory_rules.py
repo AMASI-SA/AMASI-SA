@@ -219,3 +219,24 @@ def test_separate_name_and_size_dimensions_survive_order_normalization():
     fields = {"الاسم الأول": "عبير", "الاسم الثاني": "نورة",
               "مقاس الخاتم": "7", "مقاس السوار": "16"}
     assert order_item_specifications(Obj(options_normalized=fields)) == fields
+
+
+def test_partial_preview_does_not_double_count_or_reserve_ready_units():
+    from product_inventory_rules import plan_partial_ready_stock
+
+    line = dict(salla_product_id="p", quantity=2, inventory_available=False,
+                requires_branch_inventory=True, inventory_allocations=[],
+                order_specifications={"الاسم": "عبير"})
+    ready = dict(partial_product_ids={"p"}, warehouse_id="w", remaining=1,
+                 preparation_state="ready_complete", specifications={"الاسم": "عبير"})
+    rows = [ready, {**ready, "specifications": {"الاسم": "نورة"}},
+            {**ready, "preparation_state": "requires_preparation"}]
+    lines = [{**line, "bundle": True}, dict(line), dict(line)]
+    plan_partial_ready_stock(lines, rows)
+    assert lines[1]["partial_ready_preview"] == {
+        "ready_quantity": 1, "uncovered_quantity": 1, "reserved": False,
+    }
+    assert "partial_ready_preview" not in lines[0]
+    assert "partial_ready_preview" not in lines[2]
+    assert not lines[1]["inventory_available"] and not lines[1]["inventory_allocations"]
+    assert ready["remaining"] == 1
