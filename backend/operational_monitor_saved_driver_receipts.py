@@ -7,6 +7,7 @@ scan always has PARTIAL coverage until validated financial facts are supplied.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import re
 
@@ -15,6 +16,8 @@ MAX_RECEIPTS = 500
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 REVIEWS = "store_delivery_payment_reviews"
 RECEIPTS = "store_delivery_receipts"
+OPERATIONAL_STATE = "operational_balance_states_v1"
+PERIOD_FIELDS = {"_id": 1, "owner_id": 1, "status": 1, "started_at": 1}
 MANUAL_POLICY = "employee_manual_receipt_approval_v1"
 FIELDS_REVIEW = {
     "_id": 0, "user_id": 1, "id": 1, "assignment_id": 1,
@@ -24,12 +27,48 @@ FIELDS_REVIEW = {
     "manual_approval_policy": 1, "manual_approval_event_id": 1,
     "financial_source": 1, "accounting_posting_status": 1,
     "operational_event_id": 1,
+    "submitted_at": 1, "reviewed_at": 1,
 }
 FIELDS_RECEIPT = {
     "_id": 0, "user_id": 1, "assignment_id": 1, "driver_id": 1,
     "token": 1, "status": 1, "sha256": 1, "review_status": 1,
     # No `content`, `receipt_url`, bank identifiers, address or phone.
 }
+
+
+def _instant(value):
+    if isinstance(value, datetime):
+        result = value
+    elif type(value) is str and value and value == value.strip():
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    else:
+        raise ValueError("receipt action date invalid")
+    if result.utcoffset() is None:
+        raise ValueError("receipt action date has no timezone")
+    return result.astimezone(timezone.utc)
+
+
+def _period(started_at, as_of):
+    try:
+        start = _instant(started_at)
+        clock = _instant(as_of if as_of is not None else datetime.now(timezone.utc))
+        if start > clock:
+            raise ValueError("operational period has not started")
+        return start, clock
+    except (ValueError, TypeError, OverflowError) as exc:
+        raise ValueError("receipt monitor operational period invalid") from exc
+
+
+async def receipt_operational_period(db, owner_id, *, as_of=None):
+    """Read only the active exact owner's period, before source queue reads."""
+    period = await db[OPERATIONAL_STATE].find_one(
+        {"_id": owner_id, "owner_id": owner_id}, PERIOD_FIELDS,
+        max_time_ms=1500,
+    )
+    if (type(period) is not dict or period.get("_id") != owner_id
+            or period.get("owner_id") != owner_id or period.get("status") != "active"):
+        raise ValueError("receipt monitor operational period unavailable")
+    return _period(period.get("started_at"), as_of)
 
 
 def _amount(value):
@@ -42,12 +81,14 @@ def _amount(value):
         return None
 
 
-def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id):
+def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id, started_at,
+                                       as_of=None):
     if not isinstance(owner_id, str) or not owner_id.strip():
         raise ValueError("driver monitor owner missing")
     if (not isinstance(reviews, (list, tuple)) or len(reviews) > MAX_REVIEWS
             or not isinstance(receipts, (list, tuple)) or len(receipts) > MAX_RECEIPTS):
         raise ValueError("driver monitor source scope too large")
+    start, clock = _period(started_at, as_of)
     by_assignment = {}
     for receipt in receipts:
         if not isinstance(receipt, dict) or receipt.get("user_id") != owner_id:
@@ -77,6 +118,20 @@ def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id):
             "source_type": "store_driver_payment_receipt",
             "currency": "SAR",
         }
+        # Pending work belongs to the submission's period. Approval is a
+        # separate current action, so an old receipt approved now is retained.
+        # Every native approval rail stores reviewed_at; a missing timestamp
+        # cannot be replaced by the submission date or today's date.
+        try:
+            action = _instant(review.get("reviewed_at" if status == "approved" else "submitted_at"))
+        except (ValueError, TypeError, OverflowError):
+            row.update(
+                status="source_unavailable", reason_code="driver_receipt_action_date_unverified",
+                reason_label="تاريخ تقديم الإيصال أو اعتماده غير مثبت؛ يلزم دليل التاريخ لتحديد فترة المتابعة")
+            found.append(row)
+            continue
+        if action < start or action > clock:
+            continue
         amount = _amount(review.get("amount")) if review.get("currency", "SAR") == "SAR" else None
         if amount is None:
             row.update(
@@ -159,24 +214,29 @@ def prepared_driver_receipt_candidates(reviews, receipts, *, owner_id):
     }
 
 
-async def collect_saved_driver_receipt_candidates(db, owner_id):
+async def collect_saved_driver_receipt_candidates(db, owner_id, *, as_of=None):
     """Worker-only DB collector. Never approve receipts or read their binary."""
     if not isinstance(owner_id, str) or not owner_id.strip():
         raise ValueError("driver monitor owner missing")
+    start, clock = await receipt_operational_period(db, owner_id, as_of=as_of)
     reviews = await db[REVIEWS].find(
         {"user_id": owner_id, "status": {"$in": ["pending", "approved"]}},
-        FIELDS_REVIEW,
+        FIELDS_REVIEW, max_time_ms=1500,
     ).sort([("id", 1)]).limit(MAX_REVIEWS + 1).to_list(MAX_REVIEWS + 1)
     if len(reviews) > MAX_REVIEWS:
         raise ValueError("driver monitor review cursor not fully bounded")
     assignment_ids = [r.get("assignment_id") for r in reviews]
     if not assignment_ids:
-        return prepared_driver_receipt_candidates([], [], owner_id=owner_id)
+        return {**prepared_driver_receipt_candidates(
+            [], [], owner_id=owner_id, started_at=start, as_of=clock,
+        ), "source_reads_performed": True}
     receipts = await db[RECEIPTS].find(
         {"user_id": owner_id, "assignment_id": {"$in": assignment_ids},
-         "status": "bound"}, FIELDS_RECEIPT,
+         "status": "bound"}, FIELDS_RECEIPT, max_time_ms=1500,
     ).sort([("assignment_id", 1), ("token", 1)]).limit(MAX_RECEIPTS + 1).to_list(MAX_RECEIPTS + 1)
     if len(receipts) > MAX_RECEIPTS:
         raise ValueError("driver monitor receipt cursor not fully bounded")
-    result = prepared_driver_receipt_candidates(reviews, receipts, owner_id=owner_id)
+    result = prepared_driver_receipt_candidates(
+        reviews, receipts, owner_id=owner_id, started_at=start, as_of=clock,
+    )
     return {**result, "source_reads_performed": True}

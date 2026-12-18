@@ -5,9 +5,12 @@ from copy import deepcopy
 import pytest
 
 from operational_monitor_saved_driver_receipts import (
-    MAX_REVIEWS, MAX_RECEIPTS, REVIEWS, RECEIPTS,
+    MAX_REVIEWS, MAX_RECEIPTS, REVIEWS, RECEIPTS, OPERATIONAL_STATE, PERIOD_FIELDS,
     prepared_driver_receipt_candidates, collect_saved_driver_receipt_candidates,
 )
+
+START = "2026-10-31T21:30:01.284707Z"
+NOW = "2026-12-18T12:00:00Z"
 
 
 def review(**patch):
@@ -18,6 +21,8 @@ def review(**patch):
         "status": "pending", "payment_method": "card_terminal",
         "receipt_reference": "token-1", "amount": "200.00", "currency": "SAR",
         "customer_phone": "DO-NOT-LEAK",
+        "submitted_at": "2026-12-14T12:00:00Z",
+        "reviewed_at": "2026-12-15T12:00:00Z",
     }
     row.update(patch)
     return row
@@ -34,11 +39,11 @@ def receipt(**patch):
     return row
 
 
-def scan(reviews=None, receipts=None):
+def scan(reviews=None, receipts=None, *, started_at=START, as_of=NOW):
     return prepared_driver_receipt_candidates(
         [review()] if reviews is None else reviews,
         [receipt()] if receipts is None else receipts,
-        owner_id="owner",
+        owner_id="owner", started_at=started_at, as_of=as_of,
     )
 
 
@@ -120,7 +125,8 @@ class Collection:
     def __init__(self, rows):
         self.rows=rows
         self.reads=[]
-    def find(self, query, projection):
+    def find(self, query, projection, *, max_time_ms):
+        assert max_time_ms == 1500
         self.reads.append((query,projection))
         return Cursor([row for row in self.rows if row.get("user_id")==query["user_id"]
                        and (not isinstance(query.get("status"),dict)
@@ -131,30 +137,45 @@ class Collection:
         raise AttributeError(name)
 
 
+class PeriodCollection:
+    def __init__(self, value):
+        self.value, self.reads = value, []
+    async def find_one(self, query, fields, *, max_time_ms):
+        self.reads.append((query, fields, max_time_ms))
+        return deepcopy(self.value)
+
+
+def database(reviews, receipts):
+    return {REVIEWS: Collection(reviews), RECEIPTS: Collection(receipts),
+            OPERATIONAL_STATE: PeriodCollection({
+                "_id": "owner", "owner_id": "owner", "status": "active", "started_at": START})}
+
+
 def test_worker_only_collects_projected_metadata_with_owner_scope_and_no_receipt_bytes():
-    db={REVIEWS:Collection([review()]), RECEIPTS:Collection([receipt()])}
-    result=asyncio.run(collect_saved_driver_receipt_candidates(db,"owner"))
+    db=database([review()], [receipt()])
+    result=asyncio.run(collect_saved_driver_receipt_candidates(db,"owner", as_of=NOW))
     assert result["source_reads_performed"] is True
     assert result["financial_posting_performed"] is False
     assert result["observed_count"] == 1
     assert "content" not in db[RECEIPTS].reads[0][1]
     assert db[REVIEWS].reads[0][0]["user_id"]=="owner"
     assert db[RECEIPTS].reads[0][0]["user_id"]=="owner"
+    assert db[OPERATIONAL_STATE].reads == [(
+        {"_id": "owner", "owner_id": "owner"}, PERIOD_FIELDS, 1500)]
 
 
 def test_empty_owner_review_read_is_unknown_and_never_posts_or_scans_receipts():
-    db={REVIEWS:Collection([]), RECEIPTS:Collection([])}
-    result=asyncio.run(collect_saved_driver_receipt_candidates(db,"owner"))
+    db=database([], [])
+    result=asyncio.run(collect_saved_driver_receipt_candidates(db,"owner", as_of=NOW))
     assert result["count"] is None
     assert result["observed_count"]==0
     assert not db[RECEIPTS].reads
 
 
 def test_bounded_review_cursor_does_not_truncate_and_claim_completeness():
-    db={REVIEWS:Collection([review(id=f"r-{i}") for i in range(MAX_REVIEWS+1)]),
-        RECEIPTS:Collection([])}
+    db=database([review(id=f"r-{i}") for i in range(MAX_REVIEWS+1)], [])
     with pytest.raises(ValueError,match="bounded"):
-        asyncio.run(collect_saved_driver_receipt_candidates(db,"owner"))
+        asyncio.run(collect_saved_driver_receipt_candidates(db,"owner", as_of=NOW))
 
 
 @pytest.mark.parametrize("stage,financial,expected_status,expected_code", [
@@ -203,3 +224,73 @@ def test_saved_driver_review_projection_keeps_only_queue_status_not_source_paylo
     for secret in ("content", "receipt_url", "customer_phone", "review_note",
                    "accounting_posting_note", "bank_name_snapshot"):
         assert secret not in FIELDS_REVIEW
+
+
+@pytest.mark.parametrize("action_at", ["2026-06-30T12:00:00Z", "2099-01-01T12:00:00Z"])
+def test_pending_receipt_outside_operational_period_is_not_current_work(action_at):
+    out = scan(reviews=[review(submitted_at=action_at)])
+    assert out["observed_count"] == 0
+    assert out["findings"] == [] and out["count"] is None
+
+
+def test_current_manual_approval_of_old_submission_remains_current_work():
+    out = scan(reviews=[review(
+        status="approved", submitted_at="2026-06-30T12:00:00Z",
+        reviewed_at="2026-12-18T11:00:00Z",
+        manual_approval_policy="employee_manual_receipt_approval_v1",
+        manual_approval_event_id="b" * 64,
+        financial_source="manual", accounting_posting_status="queued",
+    )])
+    assert out["observed_count"] == 1
+    assert out["findings"][0]["reason_code"] == "manual_driver_receipt_accounting_queued"
+    assert out["findings"][0]["status"] == "awaiting_execution"
+    assert "not_posted" not in repr(out["findings"])
+
+
+@pytest.mark.parametrize("action_at", ["2026-06-30T12:00:00Z", "2099-01-01T12:00:00Z"])
+def test_out_of_period_approval_is_excluded_before_amount_review(action_at):
+    out = scan(reviews=[review(status="approved", reviewed_at=action_at, amount="bad")])
+    assert out["findings"] == []
+
+
+@pytest.mark.parametrize("status,field", [("pending", "submitted_at"), ("approved", "reviewed_at")])
+@pytest.mark.parametrize("bad", [None, "", "2026-12-14", "2026-12-14T12:00:00", "invalid"])
+def test_unproved_action_date_remains_unknown_without_monetary_claim(status, field, bad):
+    out = scan(reviews=[review(status=status, **{field: bad})])
+    row = out["findings"][0]
+    assert row["status"] == "source_unavailable"
+    assert row["reason_code"] == "driver_receipt_action_date_unverified"
+    assert "amount" not in row and "expected_effect" not in row
+    assert out["count"] is None and out["financial_posting_performed"] is False
+
+
+@pytest.mark.parametrize("action_at", [START, "2026-11-01T00:30:01.284707+03:00", NOW])
+def test_action_period_boundaries_are_inclusive_aware_instants(action_at):
+    assert scan(reviews=[review(submitted_at=action_at)])["observed_count"] == 1
+
+
+@pytest.mark.parametrize("bad", [None, "", "2026-11-01", "2026-11-01T00:30:00", "2099-01-01T00:00:00Z"])
+def test_invalid_operational_start_never_produces_fake_empty_queue(bad):
+    with pytest.raises(ValueError, match="period"):
+        scan(reviews=[], receipts=[], started_at=bad)
+
+
+@pytest.mark.parametrize("bad", [None, {"owner_id": "foreign", "_id": "owner", "status": "active", "started_at": START},
+                                    {"owner_id": "owner", "_id": "foreign", "status": "active", "started_at": START},
+                                    {"owner_id": "owner", "_id": "owner", "status": "closed", "started_at": START},
+                                    {"owner_id": "owner", "_id": "owner", "status": "active", "started_at": "2026-11-01"}])
+def test_missing_or_wrong_owner_period_blocks_source_reads(bad):
+    db = database([review()], [receipt()])
+    db[OPERATIONAL_STATE] = PeriodCollection(bad)
+    with pytest.raises(ValueError, match="period"):
+        asyncio.run(collect_saved_driver_receipt_candidates(db, "owner", as_of=NOW))
+    assert not db[REVIEWS].reads and not db[RECEIPTS].reads
+
+
+def test_unzoned_as_of_is_rejected_and_source_rows_are_unchanged():
+    rows, evidence = [review()], [receipt()]
+    original = deepcopy((rows, evidence))
+    with pytest.raises(ValueError, match="period"):
+        scan(rows, evidence, as_of="2026-12-18T12:00:00")
+    scan(rows, evidence)
+    assert (rows, evidence) == original

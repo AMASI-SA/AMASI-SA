@@ -7,6 +7,8 @@ No changes to order/payment writers or operational reports.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 from operational_payment_evidence_review import (
     PENDING_KEY, ALLOWED_PROVIDERS, ALLOWED_EVENTS, ALLOWED_REASONS,
 )
@@ -15,7 +17,17 @@ MAX_REVIEWS = 600
 MAX_ID = 256
 
 
-def prepared_saved_payment_reviews(snapshot, *, owner_id):
+def _instant(value):
+    if not isinstance(value, str) or not value or value != value.strip():
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return stamp.astimezone(timezone.utc) if stamp.utcoffset() is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def prepared_saved_payment_reviews(snapshot, *, owner_id, as_of=None):
     if (not isinstance(owner_id, str) or not owner_id.strip()
             or not isinstance(snapshot, dict)
             or snapshot.get("_id") != owner_id
@@ -24,6 +36,11 @@ def prepared_saved_payment_reviews(snapshot, *, owner_id):
             or not isinstance(snapshot.get("started_at"), str)
             or not snapshot["started_at"]):
         raise ValueError("payment evidence monitor owner or active window invalid")
+    now = datetime.now(timezone.utc) if as_of is None else as_of
+    start = _instant(snapshot["started_at"])
+    if (not isinstance(now, datetime) or now.utcoffset() is None
+            or start is None or start > now):
+        raise ValueError("payment evidence monitor active window invalid")
     reviews = snapshot.get(PENDING_KEY, {})
     if not isinstance(reviews, dict) or len(reviews) > MAX_REVIEWS:
         raise ValueError("saved payment evidence review inventory unbounded")
@@ -42,6 +59,22 @@ def prepared_saved_payment_reviews(snapshot, *, owner_id):
             continue
         order_id, provider, event = (
             record.get("order_id"), record.get("provider"), record.get("event_type"))
+        # This is the date the native workflow queued a SOURCE REVIEW, not
+        # a capture date. An old order may have a current review action.
+        reviewed_at = _instant(record.get("created_at"))
+        if reviewed_at is None:
+            findings.append({
+                "source_id": key,
+                "reference": order_id if isinstance(order_id, str) and 0 < len(order_id) <= MAX_ID
+                             else "مراجعة غير محددة",
+                "source_type": "existing_salla_payment_evidence_review",
+                "status": "source_unavailable",
+                "reason_code": "payment_evidence_review_date_unverified",
+                "reason_label": "تاريخ إنشاء مراجعة دليل الدفع غير مثبت؛ لا يمكن نسبتها للفترة الحالية",
+            })
+            continue
+        if not start <= reviewed_at <= now:
+            continue
         reasons = record.get("reason_codes")
         if (not isinstance(order_id, str) or not order_id or len(order_id) > MAX_ID
                 or provider not in ALLOWED_PROVIDERS or event not in ALLOWED_EVENTS
