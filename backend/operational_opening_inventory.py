@@ -214,6 +214,15 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
     metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review)
     candidates = {(p['kind'], p['id']): p for p in metadata + await components(db, owner)}
     raw_products = await records(db, owner, 'mezan_products_v2')
+    if salla_review:
+        from salla_stock_opening import physical_key, service_candidate
+        from standalone_inventory_entry import REVIEWS
+        pid = request['lines'][0]['item_id']
+        raw = next((r for r in raw_products if r.get('mezan_product_id') == pid), None)
+        if ('product', pid) in candidates and service_candidate(raw or {}):
+            policy = await db[REVIEWS].find_one({'user_id': owner, '_id': physical_key(owner, raw)},
+                                               {'history': 0})
+            candidates[('product', pid)]['local_stock_policy'] = policy or {}
     raw_components = await records(db, owner, 'mezan_cost_resources_v2')
     raw_warehouses = await records(db, owner, 'warehouse_locations_warehouses')
     available = {l['id']: l for l in await locations(db, owner)}
@@ -290,9 +299,17 @@ def _compile_preview_rows(owner, request, standalone, locs, candidates, raw_prod
             if product.get('configuration_issues'):
                 fail('opening_inventory_options_incomplete', 'أكمل خيارات المنتج في ميزان 2 قبل إدخال افتتاحيته', 422)
             definition = definitions.get(product['id'])
-            if (raw.get('product_type') in {'service', 'digital', 'composite', 'bundle'}
-                    or raw.get('type') in {'service', 'digital'} or definition and definition.get('product_type') == 'composite'):
+            if (raw.get('product_type') in {'digital', 'composite', 'bundle'}
+                    or raw.get('type') in {'digital', 'composite', 'bundle'}
+                    or definition and definition.get('product_type') in {'composite', 'bundle', 'digital'}):
                 fail('opening_inventory_nonphysical_product', 'هذا المنتج يتطلب مسار مكونات أو منتج غير مخزني', 422)
+            if raw.get('product_type') == 'service' or raw.get('type') == 'service':
+                from salla_stock_opening import physical_allowed
+                policy = product.get('local_stock_policy', {})
+                if not (standalone and request['request_id'].startswith('salla-opening-')
+                        and physical_allowed(raw, definition, policy)):
+                    fail('opening_inventory_nonphysical_product', 'راجع تصنيف المنتج كسلعة فعلية في مخزون سلة أولاً.', 422)
+                snapshots.append(['local_physical', policy['revision']])
             from operational_purchase_metadata import require_inventory_option_policy
             require_inventory_option_policy(line, product)
             config, labels = configuration(line['purchase_configuration'], product)
