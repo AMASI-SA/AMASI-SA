@@ -1491,6 +1491,10 @@ def make_operational_balance_router(db, current_user):
         actor, owner, _ = await scope(db, user, "manage")
         return await supplier_return(db, owner, actor["id"], payload.model_dump())
 
+    # Owner-only, default-off recorded-ledger preview. It never runs on the
+    # existing /financial-position or writer/monitor request paths.
+    from operational_recorded_scope_routes import attach_recorded_scope_preview
+    attach_recorded_scope_preview(router, db, current_user, scope)
     from operational_financial_activity_routes import attach_financial_activity_routes
     attach_financial_activity_routes(router, db, current_user, scope)
     from operational_completed_shipping_routes import attach_completed_shipping_routes
