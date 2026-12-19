@@ -128,6 +128,38 @@ async def validate_update(db, owner, name, query, update):
 REVIEWS = 'mezan_salla_opening_reviews_v1'
 
 
+class PhysicalDecision(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    product: str = Field(min_length=1, max_length=180)
+    provider_id: str = Field(pattern=r'^[0-9]{1,30}$')
+    physical: bool
+    revision: int = Field(ge=0)
+
+
+async def classify_physical(db, user, decision):
+    from accounting_atomic import _owner_transaction
+    from salla_stock_opening import service_candidate, physical_key
+    owner = (await owner_actor(db, user))['id']
+
+    async def commit(scoped):
+        await owner_actor(scoped, user, owner)
+        product = await scoped['mezan_products_v2'].find_one(
+            {'user_id': owner, 'mezan_product_id': decision.product})
+        definition = await scoped['mezan_bundle_definitions_v2'].find_one(
+            {'user_id': owner, 'product_id': decision.product})
+        if (not service_candidate(product or {}) or str(product['salla_product_id']) != decision.provider_id
+                or (definition or {}).get('product_type') in ('bundle', 'composite', 'digital')):
+            fail('stock_classification_invalid', 'تغير تعريف المنتج أو يتطلب مسار المكونات.', 409)
+        query = {'user_id': owner, '_id': physical_key(owner, product)}
+        previous = await scoped[REVIEWS].find_one(query) or {}
+        if previous.get('revision', 0) != decision.revision or previous.get('physical', False) == decision.physical:
+            fail('stock_classification_stale', 'تغير التصنيف. أعد قراءة المخزون.', 409)
+        event = {**decision.model_dump(), 'revision': decision.revision + 1, 'actor': owner, 'at': now()}
+        await scoped[REVIEWS].update_one(query, {'$set': event, '$push': {'history': event}}, upsert=True)
+        return {'ok': True, 'physical': decision.physical, 'revision': event['revision']}
+    return await _owner_transaction(root_db(db), owner, commit, control=True)
+
+
 class OpeningDecision(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     opening: str = Field(pattern=r'^salla-opening-[a-f0-9]{64}$')
@@ -174,8 +206,11 @@ async def opening_review(db, user):
     catalog = await context(db, user, salla_review=True)
     products_by_id = {p['id']: p for p in catalog['products']}
     keys = {}
+    from salla_stock_opening import service_candidate, physical_key
+    policies = {}
     display_only = {}
     async for product in db['mezan_products_v2'].find({'user_id': owner}, {
+            'product_type': 1, 'type': 1, 'raw_salla.type': 1, 'raw_salla.product_type': 1,
             'main_image': 1, 'name': 1, 'sku': 1, 'status': 1, 'is_deleted': 1, 'deleted': 1, 'is_archived': 1,
             'mezan_product_id': 1, 'salla_product_id': 1, 'salla_openings_v1': 1,
             'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
@@ -198,6 +233,10 @@ async def opening_review(db, user):
                                          'salla_counts': cached_counts(product)}
             continue
         rows = cached_counts(product)
+        if service_candidate(product):
+            classification = {'provider_id': str(product['salla_product_id']), 'physical': False, 'revision': 0}
+            products_by_id[pid]['classification'] = classification
+            policies[physical_key(owner, product)] = classification
         products_by_id[pid]['salla_counts'] = rows
         for row in rows:
             keys[digest([SOURCE, owner, row['opening']])] = row
@@ -206,6 +245,11 @@ async def opening_review(db, user):
             catalog['products'].append(item)
             for row in item['salla_counts']:
                 keys[digest([SOURCE, owner, row['opening']])] = row
+    policy_ids = list(policies)
+    for offset in range(0, len(policy_ids), 1000):
+        query = {'user_id': owner, '_id': {'$in': policy_ids[offset:offset+1000]}}
+        async for policy in db[REVIEWS].find(query, {'physical': 1, 'revision': 1}):
+            policies[policy['_id']].update(physical=policy.get('physical') is True, revision=policy['revision'])
     ids = list(keys)
     for offset in range(0, len(ids), 1000):
         query = {'user_id': owner, '_id': {'$in': ids[offset:offset+1000]}}
