@@ -32,7 +32,7 @@ def request_body(payload, approval=False):
     return request
 
 
-async def context(db, user):
+async def context(db, user, *, salla_review=False):
     actor = await owner_actor(db, user); owner = actor['id']
     warehouses = await db['warehouse_locations_warehouses'].find(
         {'user_id': owner, 'status': 'active'}, {'_id': 0}).to_list(20001)
@@ -41,7 +41,7 @@ async def context(db, user):
     ids = {w['id'] for w in warehouses if allows_standalone_entry(w)}
     control = await read_control(root_db(db), owner) or {}
     entries = await db[ENTRIES].find({'user_id': owner}, {'_id': 0}).sort('recorded_at', -1).limit(100).to_list(100)
-    return {'products': await products(db, owner, opening_cached_options=True),
+    return {'products': await products(db, owner, opening_cached_options=True, salla_review=salla_review),
             'components': await components(db, owner),
             'locations': [l for l in await locations(db, owner) if l['warehouse_id'] in ids],
             'writer_disabled': standalone_writes_paused(control),
@@ -171,7 +171,7 @@ async def opening_review(db, user):
     from operational_balance_inventory import image_url
     from salla_stock_opening import cached_counts
     owner = (await owner_actor(db, user))['id']
-    catalog = await context(db, user)
+    catalog = await context(db, user, salla_review=True)
     products_by_id = {p['id']: p for p in catalog['products']}
     keys = {}
     display_only = {}

@@ -162,3 +162,37 @@ def test_shared_quantity_never_repeats_across_descriptive_options():
     p.update(quantity=3, cost_price_from_salla=18)
     row, = cached_counts(p)
     assert (row['variant'], row['quantity'], row['cost']) == ('', 3, 18)
+
+
+def test_hidden_opening_keeps_options_and_identity_without_publication():
+    from operational_purchase_metadata import _products
+    from copy import deepcopy
+    p = colors(2, 1)
+    p.update(status='inactive', name='Bag')
+    p['raw_salla']['options'][0].update(name='Color', required=True, type='select')
+    p = capture(Catalog(), p)
+    before = deepcopy(p)
+    assert not _products([p], opening_cached_options=True)
+    row, = _products([p], opening_cached_options=True, salla_review=True)
+    assert row['salla_hidden'] and len(row['selection_combinations']) == 2
+    assert [c['quantity'] for c in row['salla_counts']] == [2, 1]
+    assert p == before
+    first = row['salla_counts'][0]
+    assert valid_opening(p, '2', {'quantity': 2}, first['opening'], [])
+    assert not valid_opening(p, '3', {'quantity': 2}, first['opening'], [])
+    visible = dict(p, status='sale')
+    assert cached_counts(visible)[0]['opening'] == first['opening']
+    occupied = [{'occupancy': {'items': [{'mezan_product_id': 'm', 'salla_variant_id': '2'}]}}]
+    assert not valid_opening(visible, '2', {'quantity': 2}, first['opening'], occupied)
+
+
+def test_hidden_opening_rejects_invalid_records():
+    from operational_purchase_metadata import _products
+    p = product(status='hidden', name='Bag', quantity=2)
+    def review(*rows):
+        return _products(rows, opening_cached_options=True, salla_review=True)
+    assert review(p) and not review(p, p)
+    for change in (dict(deleted=True), dict(deleted_at='today'), dict(is_archived=True),
+                   dict(active=False), dict(is_active=False), dict(salla_product_id=None),
+                   dict(status='suspended'), dict(status='archived')):
+        assert not review(dict(p, **change))
