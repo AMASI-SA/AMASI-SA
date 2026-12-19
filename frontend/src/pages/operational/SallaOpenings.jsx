@@ -16,6 +16,7 @@ const spec=x=>Object.entries(x.specifications||{}).sort(([a],[b])=>a.localeCompa
 const belongs=(r,n)=>[true,r.state===0,r.approved,r.state===2,r.state===4,r.state===5,r.state===3][n];
 
 export function reviewRows(products,items){
+  const catalog=new Map(products.map(p=>[String(p.id),p]));
   const groups=new Map(),rows=[],used=new Set();
   for(const item of items.filter(x=>x.kind==='product')){
     const id=String(item.product_id);
@@ -28,13 +29,18 @@ export function reviewRows(products,items){
     const state=type===3?5:c.excluded?2:c.unlimited?3:p.display_only?6:c.quantity==null?6:
       available!=null?(available===c.quantity?1:4):lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
     const costs=new Set(lots.map(l=>l.unit_cost));
-    rows.push({...c,p,lots,type,state,physical:sum('physical'),reserved:sum('reserved'),held:sum('held'),available,
+    rows.push({...c,p,lots,type,state,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical:sum('physical'),reserved:sum('reserved'),held:sum('held'),available,
       unit:c.approved_cost??(costs.size===1?lots[0].unit_cost:null)});
   }
   for(const p of products){
     const lots=groups.get(String(p.id))||[];
     for(const c of p.salla_counts||[]){
       const matched=lots.filter(l=>!c.variant||String(l.variant_id||'')===c.variant);
+      // Reserved or held stock is still physical even when available is zero.
+      if(c.unlimited && !matched.some(l=>Number(l.physical)>0)){
+        matched.forEach(l=>used.add(l));
+        continue;
+      }
       if(!c.quantity&&!c.initial&&!c.excluded&&!c.unlimited&&!c.approved&&!matched.length)continue;
       add(p,c,matched,c.variant?1:2);
       matched.forEach(l=>{used.add(l);});
@@ -49,11 +55,19 @@ export function reviewRows(products,items){
     }
     for(const [key,lots] of sets){
       const l=lots[0];
-      add({id:l.product_id,name:l.name,sku:l.sku},{opening:'local:'+l.product_id+key,
+      add({id:l.product_id,name:l.name,sku:l.sku,image_url:catalog.get(String(l.product_id))?.image_url},{opening:'local:'+l.product_id+key,
         label:spec(l)||(l.variant_id?'خيار '+l.variant_id:'إجمالي المنتج')},lots,3);
     }
   }
   return rows;
+}
+
+function ProductThumb({src}){
+  const [failed,setFailed]=useState(false);
+  const style={width:44,height:44,borderRadius:8,flexShrink:0,background:'#f2f6f4'};
+  return src&&!failed
+    ? <img alt="" src={src} loading="lazy" referrerPolicy="no-referrer" style={{...style,objectFit:'cover'}} onError={()=>setFailed(true)}/>
+    : <span title="الصورة غير متوفرة" style={{...style,display:'grid',placeItems:'center'}}><Cube size={22}/></span>;
 }
 
 function Review({row:r,catalog,close,done}){
@@ -172,7 +186,9 @@ export default function SallaOpenings(){
         <select aria-label="حالة المخزون" value={status} onChange={e=>{go(0);filter(+e.target.value);}}><option value="-1">كل الحالات</option>{states.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div><small>التكاليف بالريال للقطعة</small></div>
         <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
         <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
-          <td><div className="name"><div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
+          <td><div className="name">
+            <ProductThumb key={r.image||'empty'} src={r.image}/>
+            <div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
           <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
