@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-18T23:49:21.308054+00:00",
+  "updated_at": "2026-12-19T11:16:56.257712+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "OWN_PUBLICATION_STARTED_WAIT_NEW_GREEN_THEN_OFFICIAL_VERIFY3",
+    "state": "OWN_NEW_GREEN_OFFICIAL_VERIFY_IN_PROGRESS_LIVE_UI_ACCEPTANCE",
     "source_PR": 2522,
     "source_branch": "codex/monitor-party-observations-v3-20261219",
     "reviewed_source_head": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
@@ -1261,7 +1261,7 @@
         "new_bytecode_disabled_in_Terminal2_env": true,
         "official_adapter_attempt2": "SUCCESS exit0; materialized identity equals intent; original1426 and1env unchanged",
         "adapter_log": "/tmp/monitor-party-20261219-local-adapter-attempt2.log",
-        "publication_dialog": "IAB15 open; Publishchanges button292 observed; NOT CLICKED",
+        "publication_dialog": "Publishchanges accepted once; dialog closed; Manage shows Publishing",
         "own_prepare_or_lease": true,
         "Publish_changes_clicked": true,
         "official_adapter_proof": "/tmp/monitor-party-20261219-local-adapter-proof.json",
@@ -1277,11 +1277,25 @@
         "Publish_changes_click_count": 1,
         "publication_event": "f56388b0-3ea7-5c10-97e1-2d90985240d1",
         "publication_started_native_Riyadh": "Dec19 02:48AM",
-        "publication_state": "Publishing / Packaging your latest changes; NOT completed",
-        "new_green_observed": false,
-        "official_verify_started": false,
+        "publication_state": "NEW GREEN Deployment finished Dec19 03:00 Riyadh; 100th publish 4f7ff3f",
+        "new_green_observed": true,
+        "official_verify_started": true,
         "production_financial_writes_performed": false,
-        "details_click_transient_CDP_timeout": "No retry of Publish; later fresh AX proved correct new event and Packaging"
+        "details_click_transient_CDP_timeout": "No retry of Publish; later fresh AX proved correct new event and Packaging",
+        "resumed_monitoring_at": "2026-12-18T23:56:45+00:00",
+        "no_republish_on_resume": true,
+        "new_green_native_Riyadh": "2026-12-19T03:00:00+03:00",
+        "current_observation_utc": "2026-12-19T11:13:57.071865+00:00",
+        "fresh_origin_still_D": "95236d502080171e8c8892ff25b68bacbd57600a",
+        "preview_wake_requested": true,
+        "platform_hash": "4f7ff3f",
+        "platform_publish": 100,
+        "preview_restored": true,
+        "fresh_preverify_status_actor_confirmed": true,
+        "official_verify_started_at": "2026-12-19T11:16:24.103277+00:00",
+        "official_verify_receipt": "/tmp/monitor-party-20261219-verified.json",
+        "official_verify_complete": false,
+        "actual_final_status_false": false
       }
     },
     "original_actual_A_acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\original-data-acceptance.json",
@@ -1306,7 +1320,8 @@
         "source_A": "5ab8c2145461d2f95893704a8b4d96bcd66d39f8",
         "intent_B": "8602a1b4b173dfb9123bcc8ce7e220c16bb6e940",
         "peer_waits_before_merge_and_Live": true
-      }
+      },
+      "resume_notice_sent": true
     },
     "cloud_ff_helper": {
       "local_private_file": "cloud_preserve_and_ff.py",
@@ -1422,6 +1437,19 @@
           "conclusion": "success"
         }
       ]
+    },
+    "Live_UI_acceptance": {
+      "state": "IN_PROGRESS",
+      "new_bundle_after_reload": true,
+      "orders_known_union": 2902,
+      "provider_card_counts": {
+        "salla": 89,
+        "tabby": 17,
+        "tamara": 30,
+        "paypal": 1
+      },
+      "same_native_drilldown": "IN_PROGRESS",
+      "complete_financial_coverage_certified": false
     }
   }
 }
