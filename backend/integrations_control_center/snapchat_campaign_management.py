@@ -71,6 +71,8 @@ FINANCIAL_CONTROL_FIELDS = {
 }
 SETTINGS_PROVEN_UPDATE_FIELDS = {
     "daily_budget_micro",
+    "lifetime_budget_micro",
+    "lifetime_spend_cap_micro",
     "bid_micro",
     "bid_strategy",
 }
@@ -488,12 +490,18 @@ def _operation_financial_fields(operation: dict[str, Any]) -> set[str]:
 
 
 def _assert_settings_proven_update_scope(
-    action: str, financial_fields: set[str]
+    action: str, financial_fields: set[str], settings_proof: dict[str, Any] | None = None,
 ) -> None:
     """Reject update controls absent from the native settings proof contract."""
     if action not in SETTINGS_MANAGED_UPDATE_ACTIONS:
         return
-    unsupported = sorted(financial_fields.intersection(SETTINGS_UNPROVEN_UPDATE_FIELDS))
+    proof = settings_proof or {}
+    quality = proof.get("quality") if isinstance(proof.get("quality"), dict) else {}
+    controls = proof.get("financial_field_controls") or quality.get("financial_field_controls")
+    controls = controls if isinstance(controls, dict) else {}
+    unsupported = sorted(field for field in financial_fields.intersection(SETTINGS_UNPROVEN_UPDATE_FIELDS)
+        if proof.get(field) is None or not isinstance(controls.get(field.removesuffix("_micro")), dict)
+        or controls[field.removesuffix("_micro")].get("allowed") is not True)
     if unsupported:
         raise HTTPException(
             status_code=409,
@@ -508,7 +516,7 @@ def _assert_settings_proven_update_scope(
 
 
 def _financial_proof_value(field: str, value: Any) -> Any:
-    if field in {"daily_budget_micro", "bid_micro"}:
+    if field in {"daily_budget_micro", "lifetime_budget_micro", "lifetime_spend_cap_micro", "bid_micro"}:
         if value is None or isinstance(value, bool):
             return None
         try:
@@ -663,6 +671,8 @@ def _safe_settings_proof(settings: dict[str, Any]) -> dict[str, Any]:
         ),
         "account_currency_proof": _settings_value(settings, "account_currency_proof"),
         "daily_budget_micro": _settings_value(settings, "daily_budget_micro"),
+        "lifetime_budget_micro": _settings_value(settings, "lifetime_budget_micro"),
+        "lifetime_spend_cap_micro": _settings_value(settings, "lifetime_spend_cap_micro"),
         "daily_budget_usd": _settings_value(settings, "daily_budget_usd"),
         "bid_micro": _settings_value(settings, "bid_micro"),
         "bid_usd": _settings_value(settings, "bid_usd"),
@@ -830,7 +840,7 @@ async def _resolve_management_settings_proof(
         if operation is not None
         else set(payload.payload).intersection(FINANCIAL_CONTROL_FIELDS)
     )
-    _assert_settings_proven_update_scope(payload.action, financial_fields)
+    _assert_settings_proven_update_scope(payload.action, financial_fields, proof)
     field_controls = (
         proof.get("financial_field_controls")
         if isinstance(proof.get("financial_field_controls"), dict)
@@ -838,15 +848,7 @@ async def _resolve_management_settings_proof(
     )
     daily_control = field_controls.get("daily_budget")
     bid_control = field_controls.get("bid")
-    daily_required = bool(
-        financial_fields.intersection(
-            {
-                "daily_budget_micro",
-                "lifetime_budget_micro",
-                "lifetime_spend_cap_micro",
-            }
-        )
-    )
+    daily_required = "daily_budget_micro" in financial_fields
     bid_required = bool(financial_fields.intersection({"bid_micro", "bid_strategy"}))
     field_coverage_allowed = bool(
         (
@@ -859,6 +861,9 @@ async def _resolve_management_settings_proof(
             not bid_required
             or (isinstance(bid_control, dict) and bid_control.get("allowed") is True)
         )
+        and all(isinstance(field_controls.get(field.removesuffix("_micro")), dict)
+            and field_controls[field.removesuffix("_micro")].get("allowed") is True
+            for field in financial_fields.intersection(SETTINGS_UNPROVEN_UPDATE_FIELDS))
     )
     if require_financial and (
         proof.get("settings_status") != "settings_complete"
@@ -3057,7 +3062,7 @@ async def create_snapchat_management_proposal(
 ) -> dict[str, Any]:
     request_fingerprint = snapchat_management_request_fingerprint(payload)
     _assert_settings_proven_update_scope(
-        payload.action, set(payload.payload).intersection(FINANCIAL_CONTROL_FIELDS)
+        payload.action, set(payload.payload).intersection(FINANCIAL_CONTROL_FIELDS), payload.settings_proof
     )
     existing = await _collection(db, PROPOSAL_COLLECTION).find_one(
         {"user_id": user_id, "idempotency_key": payload.idempotency_key},

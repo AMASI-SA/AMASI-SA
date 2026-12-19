@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { startSnapchatConnection } from "../../services/snapchatIntegrationsV2";
 import {
     createSnapchatMediaUploadPreview, getSnapchatMediaProfiles, prepareSnapchatVideoFile,
     reconcileSnapchatMediaUpload, snapchatMediaUploadError, uploadSnapchatVideoFile,
@@ -28,6 +29,8 @@ export default function SnapchatMediaUploadPanel({
     const [profiles, setProfiles] = useState([]);
     const [profilesLoading, setProfilesLoading] = useState(false);
     const [profileError, setProfileError] = useState("");
+    const [profileRecovery, setProfileRecovery] = useState(null);
+    const [reauthorizing, setReauthorizing] = useState(false);
     const epoch = useRef(0);
     const profileEpoch = useRef(0);
     const busyRef = useRef(false);
@@ -51,6 +54,7 @@ export default function SnapchatMediaUploadPanel({
         busyRef.current = false;
         setBusy(false); setFile(null); setMetadata(null); setJob(null);
         setPhase("idle"); setProgress(0); setAiGenerated(false); setError("");
+        setReauthorizing(false);
         callbacks.current.onClear?.({ ownerId: String(ownerId || ""), accountId: String(accountId || "") });
         return () => { epoch.current += 1; request.current?.abort(); };
     }, [ownerId, accountId]);
@@ -61,7 +65,7 @@ export default function SnapchatMediaUploadPanel({
         profileRequest.current?.abort();
         const controller = new AbortController();
         profileRequest.current = controller;
-        setProfiles([]); setProfileError("");
+        setProfiles([]); setProfileError(""); setProfileRecovery(null);
         if (!ownerId || !accountId || !allowed) {
             setProfilesLoading(false);
             return;
@@ -83,10 +87,27 @@ export default function SnapchatMediaUploadPanel({
                 ownerId: String(ownerId), accountId: String(accountId),
             });
             setProfileError(snapchatMediaUploadError(problem, "تعذّر جلب ملفات سناب المتاحة لهذا الحساب."));
+            const detail = problem?.response?.data?.detail;
+            if (detail?.diagnostics) setProfileRecovery(detail.diagnostics);
         } finally {
             if (profileEpoch.current === generation && currentScope.current === expectedScope) setProfilesLoading(false);
         }
     }, [ownerId, accountId, allowed]);
+
+    async function reauthorizeProfiles() {
+        if (!profileRecovery?.reauthorization_available || reauthorizing || !ownerId || !accountId) return;
+        setReauthorizing(true);
+        const expectedScope = scope;
+        try {
+            const result = await startSnapchatConnection({ publicProfile: true });
+            if (currentScope.current === expectedScope) window.location.assign(result.authorization_url);
+        } catch (problem) {
+            if (currentScope.current === expectedScope) setProfileError(snapchatMediaUploadError(problem,
+                "تعذّر بدء إعادة التفويض. راجع تفعيل Public Profile API لتطبيق ميزان لدى سناب."));
+        } finally {
+            if (currentScope.current === expectedScope) setReauthorizing(false);
+        }
+    }
 
     useEffect(() => {
         loadProfiles();
@@ -253,6 +274,18 @@ export default function SnapchatMediaUploadPanel({
                     </select>
                 </label>
                 {profileError && <p role="alert" className="mt-2 text-xs text-rose-700">{profileError}</p>}
+                {profileRecovery?.status === "provider_permission_denied" && (
+                    <p className="mt-2 text-xs text-slate-700" data-testid="snapchat-media-profile-remediation">
+                        يجب التحقق من تفعيل Public Profile API لتطبيق ميزان لدى سناب، ثم تفويض مالك الملف وربطه بالحساب الإعلاني المحدد.
+                        {profileRecovery.profile_scope_granted === false && " التفويض المحفوظ لا يتضمن صلاحية Public Profile."}
+                    </p>
+                )}
+                {profileRecovery?.reauthorization_available === true && (
+                    <button type="button" onClick={reauthorizeProfiles} disabled={unavailable || busy || reauthorizing}
+                        data-testid="snapchat-media-profile-reauthorize" className="mt-2 min-h-10 rounded-lg border border-sky-300 bg-white px-3 text-xs font-bold text-sky-900 disabled:opacity-40">
+                        {reauthorizing ? "جارٍ بدء التفويض…" : "إعادة تفويض Public Profile"}
+                    </button>
+                )}
                 <button type="button" onClick={loadProfiles} disabled={unavailable || busy || profilesLoading}
                     data-testid="snapchat-media-profiles-refresh" className="mt-2 min-h-9 text-xs font-bold text-sky-800 disabled:opacity-40">
                     تحديث ملفات سناب

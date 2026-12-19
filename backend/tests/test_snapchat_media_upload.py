@@ -23,7 +23,7 @@ class Collection:
     def matches(row, query):
         return all(row.get(key) == value for key, value in query.items())
 
-    async def find_one(self, query):
+    async def find_one(self, query, projection=None):
         row = next((r for r in self.rows.values() if self.matches(r, query)), None)
         return deepcopy(row)
 
