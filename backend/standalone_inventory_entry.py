@@ -168,6 +168,7 @@ async def decide(db, user, decision):
 
 
 async def opening_review(db, user):
+    from operational_balance_inventory import image_url
     from salla_stock_opening import cached_counts
     owner = (await owner_actor(db, user))['id']
     catalog = await context(db, user)
@@ -175,7 +176,7 @@ async def opening_review(db, user):
     keys = {}
     display_only = {}
     async for product in db['mezan_products_v2'].find({'user_id': owner}, {
-            'name': 1, 'sku': 1, 'status': 1, 'is_deleted': 1, 'deleted': 1, 'is_archived': 1,
+            'main_image': 1, 'name': 1, 'sku': 1, 'status': 1, 'is_deleted': 1, 'deleted': 1, 'is_archived': 1,
             'mezan_product_id': 1, 'salla_product_id': 1, 'salla_openings_v1': 1,
             'cost_price_from_salla': 1, 'quantity': 1, 'unlimited_quantity': 1,
             'variants': 1, 'variants_count': 1, 'options': 1, 'raw_salla.options': 1,
@@ -192,6 +193,7 @@ async def opening_review(db, user):
                     display_only[pid] = None
                 else:
                     display_only[pid] = {'id': pid, 'sku': product.get('sku'), 'name': product['name'],
+                                         'image_url': image_url(product.get('main_image')),
                                          'options': [], 'variants': [], 'display_only': True,
                                          'salla_counts': cached_counts(product)}
             continue
