@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-19T11:16:56.257712+00:00",
+  "updated_at": "2026-12-19T11:29:35.342816+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1295,7 +1295,15 @@
         "official_verify_started_at": "2026-12-19T11:16:24.103277+00:00",
         "official_verify_receipt": "/tmp/monitor-party-20261219-verified.json",
         "official_verify_complete": false,
-        "actual_final_status_false": false
+        "actual_final_status_false": false,
+        "official_verify_progress": {
+          "pid": 4344,
+          "observed_elapsed_seconds": 749.7,
+          "state": "running do_sys_poll",
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "no_parallel_verify_or_status": true
+        }
       }
     },
     "original_actual_A_acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\original-data-acceptance.json",
@@ -1439,7 +1447,7 @@
       ]
     },
     "Live_UI_acceptance": {
-      "state": "IN_PROGRESS",
+      "state": "ALL25_UI_AND_FOUR_PROVIDER_PARITIES_PASS_WORKER_HEARTBEAT_PENDING",
       "new_bundle_after_reload": true,
       "orders_known_union": 2902,
       "provider_card_counts": {
@@ -1448,8 +1456,16 @@
         "tamara": 30,
         "paypal": 1
       },
-      "same_native_drilldown": "IN_PROGRESS",
-      "complete_financial_coverage_certified": false
+      "same_native_drilldown": "PASS all4 Salla89 Tabby17 Tamara30 PayPal1",
+      "complete_financial_coverage_certified": false,
+      "all_25_category_summaries_read": true,
+      "first_page_UI_scope_only": true,
+      "driver_receipt_documents": 31,
+      "driver_receipt_parties": 5,
+      "selected_driver_19_documents_rendered": true,
+      "private_receipt": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\live-ui-acceptance.json",
+      "private_receipt_sha256": "e2691c03ee0a660279044bcb795905310c6ad3e7d440f4636fbc80528f4e9d8b",
+      "production_worker_heartbeat": "Native viewer stale session expired; fresh native launch pending; unchanged generation timestamps are not heartbeat proof"
     }
   }
 }
