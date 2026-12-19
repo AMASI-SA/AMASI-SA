@@ -67,7 +67,7 @@ class LocalAssemblyTests(unittest.IsolatedAsyncioTestCase):
         self.assignment_uncertain = False
         self.external = AsyncMock(side_effect=AssertionError("local review/assembly called Salla"))
         for replacement in (
-            patch.object(review, "call_salla", self.external),
+            # Base fixture supplies the read-only Salla eligibility transport.
             patch.object(review, "_sync_salla_reviewed", self.external),
             patch.object(review, "refresh_order_from_salla", self.external),
             # The explicit all-pieces-routed preparation transition is separate
@@ -78,6 +78,7 @@ class LocalAssemblyTests(unittest.IsolatedAsyncioTestCase):
         ):
             replacement.start()
             self.patches.append(replacement)
+            self.addCleanup(replacement.stop)
 
     async def test_paid_review_commits_when_its_component_ack_enables_display_balance(self):
         await self.assert_paid_component_ack("mada")
