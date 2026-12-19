@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-MONITOR-RECOVERY-20261218",
   "state": "party_observations_followup_source_review_in_progress",
-  "updated_at": "2026-12-19T11:29:35.342816+00:00",
+  "updated_at": "2026-12-19T11:37:26.077761+00:00",
   "scope": [
     "All stalled order,receipt,supplier invoice,shipping and other saved source incidents in independent Monitoring",
     "Fix demonstrated software causes; commission never blocks independently proven principal"
@@ -1080,7 +1080,7 @@
   ],
   "party_observations_increment": {
     "date_riyadh": "2026-12-19",
-    "state": "OWN_NEW_GREEN_OFFICIAL_VERIFY_IN_PROGRESS_LIVE_UI_ACCEPTANCE",
+    "state": "PUBLICATION_COMPLETE_ALL25_UI_PASS_NATIVE_WORKER_HEARTBEAT_AUTH_REQUIRED",
     "source_PR": 2522,
     "source_branch": "codex/monitor-party-observations-v3-20261219",
     "reviewed_source_head": "876c92ce1f9bbf9bcf4106ff40106e29c1d498d9",
@@ -1277,7 +1277,7 @@
         "Publish_changes_click_count": 1,
         "publication_event": "f56388b0-3ea7-5c10-97e1-2d90985240d1",
         "publication_started_native_Riyadh": "Dec19 02:48AM",
-        "publication_state": "NEW GREEN Deployment finished Dec19 03:00 Riyadh; 100th publish 4f7ff3f",
+        "publication_state": "COMPLETE newGREEN + officialverify3 + actualstatusfalse + all25 Live UI acceptance",
         "new_green_observed": true,
         "official_verify_started": true,
         "production_financial_writes_performed": false,
@@ -1294,8 +1294,8 @@
         "fresh_preverify_status_actor_confirmed": true,
         "official_verify_started_at": "2026-12-19T11:16:24.103277+00:00",
         "official_verify_receipt": "/tmp/monitor-party-20261219-verified.json",
-        "official_verify_complete": false,
-        "actual_final_status_false": false,
+        "official_verify_complete": true,
+        "actual_final_status_false": true,
         "official_verify_progress": {
           "pid": 4344,
           "observed_elapsed_seconds": 749.7,
@@ -1303,7 +1303,23 @@
           "stdout_bytes": 0,
           "stderr_bytes": 0,
           "no_parallel_verify_or_status": true
-        }
+        },
+        "verified": true,
+        "checks": 3,
+        "official_verify_receipt_sha256": "21a98339ad63bff766e6392339fa34d348d9e86cb0fc50402612fc9f5d585f7a",
+        "durable_official_verify_receipt": "/app/.release-preserved/monitor-party-20261219/verified.json",
+        "frontend_requests_each_round": 780,
+        "boot_started_at_observations": [
+          "2026-12-19T07:56:49.039583+00:00"
+        ],
+        "latest_actual_app_HEAD": "95236d502080171e8c8892ff25b68bacbd57600a",
+        "latest_actual_app_tracked_clean": true,
+        "current_untracked_files": 1431,
+        "own_post_verify_receipts_added": 5,
+        "old_tmp_baseline_after_preview_wake": "unavailable; do not claim fresh comparison against lost baseline",
+        "private_summary_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\cloud-verified-release-summary.json",
+        "private_summary_sha256": "4d3f83487197dbc6315c43860a63c1457a814bba52eaa0cdbfa52b6b8b5f5ac4",
+        "no_more_app_or_Live_writes_after_handoff": true
       }
     },
     "original_actual_A_acceptance_file": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\original-data-acceptance.json",
@@ -1329,7 +1345,9 @@
         "intent_B": "8602a1b4b173dfb9123bcc8ce7e220c16bb6e940",
         "peer_waits_before_merge_and_Live": true
       },
-      "resume_notice_sent": true
+      "resume_notice_sent": true,
+      "official_final_window_handoff_delivered": true,
+      "worker_read_only_outside_release_window": true
     },
     "cloud_ff_helper": {
       "local_private_file": "cloud_preserve_and_ff.py",
@@ -1464,8 +1482,14 @@
       "driver_receipt_parties": 5,
       "selected_driver_19_documents_rendered": true,
       "private_receipt": "C:\\Users\\amasi\\.codex\\private\\mezan-monitor-party-observations-20261219\\live-ui-acceptance.json",
-      "private_receipt_sha256": "e2691c03ee0a660279044bcb795905310c6ad3e7d440f4636fbc80528f4e9d8b",
-      "production_worker_heartbeat": "Native viewer stale session expired; fresh native launch pending; unchanged generation timestamps are not heartbeat proof"
+      "private_receipt_sha256": "f4eeac1fbda313185e2fb087f398bca970d7c6c3f08e453854c9d2f20f86efcc",
+      "production_worker_heartbeat": "NOT freshly verified: old native MongoViewer session expired; fresh native viewer needs manual connection re-entry; no alternate credential extraction or submitted connection"
+    },
+    "pending_user_step": {
+      "scope": "Native MongoViewer read-only connection authentication only",
+      "purpose": "Read current saved monitor worker heartbeat, not enable or change financial writers",
+      "no_secrets_in_chat": true,
+      "no_new_publication_or_lease_required": true
     }
   }
 }
