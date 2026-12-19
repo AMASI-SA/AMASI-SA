@@ -254,21 +254,45 @@ async def waiting_cards(db: Any, *, user_id: str, employee_id: str, after: str =
 
     if after and (not after.startswith("g:") or not after[2:]):
         raise HTTPException(status_code=400, detail="invalid_waiting_group_cursor")
+    from supplier_dispatch_waiting_policy import annotate_waiting_pieces
+
     pipeline = [
         {"$match": _waiting_query(user_id, employee_id)},
-        {"$group": {"_id": _waiting_group_expression(),
-            "product_id": {"$first": "$product_id"}, "product_name": {"$first": "$product_name"},
-            "sku": {"$first": "$sku"}, "image_url": {"$first": {"$ifNull": [
-                "$selected_image_url", {"$ifNull": ["$resolved_image_url", "$image_url"]}]}}}},
+        {"$project": {"_id": 0, "key": _waiting_group_expression(), "order_number": 1,
+                      "product_id": 1, "product_name": 1, "sku": 1,
+                      "image_url": {"$ifNull": ["$selected_image_url", {"$ifNull": [
+                          "$resolved_image_url", "$image_url"]}]}}},
     ]
-    # Stable product identity, not a changing count, is the page boundary. The
-    # aggregation never reads or validates individual customer options here.
     if after:
-        pipeline.append({"$match": {"_id": {"$gt": after[2:]}}})
-    pipeline.extend([{"$sort": {"_id": 1}}, {"$limit": 11}])
-    groups = await db[PIECES].aggregate(pipeline).to_list(11)
-    next_cursor = "g:" + groups[9]["_id"] if len(groups) > 10 else None
+        pipeline.append({"$match": {"key": {"$gt": after[2:]}}})
+    pipeline.append({"$sort": {"key": 1}})
+    cursor = db[PIECES].aggregate(pipeline)
+    groups = []
+    eligibility = {}
+    try:
+        while len(groups) < 11:
+            batch = await cursor.to_list(length=128)
+            if not batch:
+                break
+            numbers = {_text(row.get("order_number")) for row in batch} - {""}
+            missing = numbers.difference(eligibility)
+            if missing:
+                annotated = await annotate_waiting_pieces(db, user_id=user_id,
+                    pieces=[{"order_number": number} for number in sorted(missing)])
+                eligibility.update({row["order_number"]: row["waiting_review_eligible"] for row in annotated})
+            for row in batch:
+                if not eligibility.get(_text(row.get("order_number"))):
+                    continue
+                if groups and groups[-1]["key"] == row["key"]:
+                    continue
+                groups.append({field: row.get(field) for field in
+                               ("key", "product_id", "product_name", "sku", "image_url")})
+                if len(groups) == 11:
+                    break
+    finally:
+        await cursor.close()
+    next_cursor = "g:" + groups[9]["key"] if len(groups) > 10 else None
     return {"ok": True, "employee_id": employee_id, "read_only": True,
-        "groups": [{"key": row.pop("_id"), **row, "lazy": True} for row in groups[:10]],
+        "groups": [{**row, "lazy": True} for row in groups[:10]],
         "next_cursor": next_cursor,
         "suppliers": []}
