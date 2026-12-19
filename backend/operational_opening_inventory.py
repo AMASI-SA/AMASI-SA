@@ -208,7 +208,10 @@ async def compile_preview(db, owner, request, *, standalone=False, allow_duplica
                  'mz2_opening_inventory_initializations', 'mz2_inventory_cost_states'):
         if not standalone and await db[name].find_one({'user_id': owner}):
             fail('opening_inventory_existing_stock', 'توجد حركة أو قيمة مخزون سابقة؛ يلزم مسار مطابقة')
-    metadata = await products(db, owner, opening_cached_options=True)
+    salla_review = (standalone and not allow_duplicate_lines and configuration_snapshots is None
+                    and len(request['lines']) == 1 and request['lines'][0]['kind'] == 'product'
+                    and str(request.get('request_id', '')).startswith('salla-opening-'))
+    metadata = await products(db, owner, opening_cached_options=True, salla_review=salla_review)
     candidates = {(p['kind'], p['id']): p for p in metadata + await components(db, owner)}
     raw_products = await records(db, owner, 'mezan_products_v2')
     raw_components = await records(db, owner, 'mezan_cost_resources_v2')
