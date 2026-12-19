@@ -8,13 +8,79 @@ operational aggregate. Never mutates the supplied snapshot.
 from __future__ import annotations
 
 from collections import Counter
+from hashlib import sha256
+import json
+from bson.json_util import default as bson_default, CANONICAL_JSON_OPTIONS
 from decimal import Decimal, InvalidOperation
+
+from operational_financial_activity_runtime import preparation_checkpoint
+from operational_payment_integrity_groups import CaptureGroups
+
+
+class IntegrityLimit(ValueError):
+    """The entire financial section is unavailable; never imply zero receipts."""
+
+
+def bounded(rows, kind, code):
+    if not isinstance(rows, kind):
+        raise ValueError(code)
+    if len(rows) > MAX_CASES:
+        raise IntegrityLimit(code.replace('_invalid', '_limit'))
+
+
+def checked(rows):
+    for index, row in enumerate(rows):
+        if index % 128 == 0:
+            preparation_checkpoint()
+        yield row
 
 MAX_CASES = 20000
 MAX_ISSUES = 100
 
 
+def preservation(state):
+    """Hash both complete saved sections. A missing section is never a zero balance."""
+    result = {}
+    encoder = json.JSONEncoder(sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False,
+                               default=lambda value: bson_default(value, json_options=CANONICAL_JSON_OPTIONS))
+    for key, kind in (('openings', dict), ('movements', list)):
+        rows = state.get(key)
+        if rows is None:
+            result[key] = None
+            continue
+        if not isinstance(rows, kind):
+            raise ValueError('operational_' + key + '_scope_invalid')
+        h = sha256()
+        for block in checked(encoder.iterencode(rows)):
+            h.update(block.encode('utf-8'))
+        result[key] = {'count': len(rows), 'sha256': h.hexdigest()}
+    return result
+
+
+def bank_candidates(cases, movements):
+    """Index only referenced movements; preserve exact existing monetary matching."""
+    refs = {case['reference']: [] for case in checked(cases) if isinstance(case, dict)
+            and case.get('status') == 'confirmed' and case.get('destination_type') == 'bank'
+            and isinstance(case.get('reference'), str) and case['reference']}
+    if not refs:
+        return refs
+    if not isinstance(movements, list):
+        raise ValueError('operational_movements_scope_invalid')
+    for movement in checked(movements):
+        if not isinstance(movement, dict):
+            raise ValueError('operational_movements_scope_invalid')
+        first, second = movement.get('reference'), movement.get('bank_transaction_reference')
+        for ref in ((first,) if first == second else (first, second)):
+            if isinstance(ref, str) and ref in refs:
+                refs[ref].append(movement)
+            elif ref is not None and not isinstance(ref, (str, int, float, bool)):
+                raise ValueError('operational_movements_scope_invalid')
+    return refs
+
+
 def _money(value):
+    if not isinstance(value, (str, int, float, Decimal)) or isinstance(value, bool) or len(str(value)) > 32:
+        return None
     try:
         result = Decimal(str(value))
         if not result.is_finite() or result <= 0 or result != result.quantize(Decimal("0.01")):
@@ -36,10 +102,9 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
     if type(max_issues) is not int or not 0 <= max_issues <= MAX_ISSUES:
         raise ValueError("operational_issue_limit_invalid")
     cases = state.get("customer_collections", [])
-    if not isinstance(cases, list) or len(cases) > MAX_CASES:
-        raise ValueError("operational_collection_scope_invalid")
+    bounded(cases, list, "operational_collection_scope_invalid")
     facts = state.get("engine", {}).get("facts", {})
-    if not isinstance(facts, dict) or len(facts) > MAX_CASES:
+    if not isinstance(facts, dict):
         raise ValueError("operational_fact_scope_invalid")
 
     from operational_customer_collection_effects import collection_reference_match
@@ -58,7 +123,9 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
                               if isinstance(case.get(key), str) and len(case[key]) <= 160})
             issues.append(entry)
 
-    for case in cases:
+    groups = CaptureGroups(state, record)
+    indexed_banks = bank_candidates(cases, state.get("movements", []))
+    for case in checked(cases):
         if not isinstance(case, dict):
             record("collection_case_invalid")
             continue
@@ -73,7 +140,7 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
         seen_ids.add(identifier)
         kind, provider, ref = (case.get("destination_type"), case.get("destination_id"), case.get("reference"))
         order, amount, currency = (case.get("order_id"), _money(case.get("amount")), case.get("currency"))
-        if kind not in {"provider", "bank"} or not isinstance(provider, str) or not provider or not isinstance(ref, str) or not ref or amount is None or not order or currency != "SAR":
+        if not isinstance(kind, str) or kind not in {"provider", "bank"} or not isinstance(provider, str) or not provider or not isinstance(ref, str) or not ref or amount is None or not order or currency != "SAR":
             record("collection_financial_fields_invalid", case)
             continue
         key = (kind, provider, ref)
@@ -84,8 +151,9 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
             continue
         keys[key] = signature
         try:
-            link = collection_reference_match(state, case)
-        except (ValueError, KeyError, TypeError):
+            source = {**state, "movements": indexed_banks[ref]} if kind == "bank" else state
+            link = collection_reference_match(source, case)
+        except (ValueError, KeyError, TypeError, ArithmeticError, AttributeError):
             record("collection_source_conflict", case)
             continue
         if link:
@@ -94,9 +162,10 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
             record("collection_source_unmatched", case)
 
     inbox = state.get("payment_event_evidence_inbox", {})
-    if not isinstance(inbox, dict) or len(inbox) > MAX_CASES:
-        raise ValueError("operational_payment_inbox_scope_invalid")
-    for evidence in inbox.values():
+    bounded(inbox, dict, "operational_payment_inbox_scope_invalid")
+    for key, evidence in checked(inbox.items()):
+        if isinstance(evidence, dict):
+            groups.evidence(key, evidence)
         if not isinstance(evidence, dict):
             record("payment_evidence_record_invalid")
         elif evidence.get("status") == "already_recognized":
@@ -109,9 +178,8 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
             record("payment_evidence_status_invalid")
 
     reviews = state.get("payment_evidence_review_inbox", {})
-    if not isinstance(reviews, dict) or len(reviews) > MAX_CASES:
-        raise ValueError("operational_payment_review_scope_invalid")
-    for pending in reviews.values():
+    bounded(reviews, dict, "operational_payment_review_scope_invalid")
+    for pending in checked(reviews.values()):
         if not isinstance(pending, dict):
             record("payment_review_record_invalid")
         elif pending.get("status") == "pending_evidence":
@@ -122,14 +190,18 @@ def audit_payment_snapshot(state: dict, *, max_issues: int = MAX_ISSUES) -> dict
 
     # Capture IDs are authoritative only within the existing projection.
     # Never invent a transaction from order status or a statement row alone.
-    for key, fact in facts.items():
+    for key, fact in checked(facts.items()):
         if not isinstance(key, str) or not key.startswith("capture:"):
             continue
         counts["canonical_capture_facts"] += 1
-        if not isinstance(fact, dict) or not fact.get("order_id") or not fact.get("provider") or _money(fact.get("amount")) is None:
-            record("capture_fact_invalid")
+        if counts["canonical_capture_facts"] > MAX_CASES:
+            raise IntegrityLimit("operational_capture_scope_limit")
+        groups.capture(key[len("capture:"):], fact)
+    canonical = groups.result()
     return {
-        "scope": "saved_operational_snapshot_only",
+        "status": "complete", "canonical_receipts": canonical, "preservation": preservation(state),
+        "scope": "saved_operational_snapshot_only", "enumeration_complete": True,
+        "external_payment_completeness_verified": False,
         "snapshot_as_of": state.get("engine", {}).get("as_of"),
         "revision": state.get("revision"),
         "counts": dict(sorted(counts.items())),
