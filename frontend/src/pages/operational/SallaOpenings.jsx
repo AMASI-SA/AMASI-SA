@@ -186,10 +186,10 @@ export default function SallaOpenings(){
         <select aria-label="نوع المخزون" value={type} onChange={e=>kind(+e.target.value)}>{types.map((t,i)=><option key={t} value={i}>{t}</option>)}</select>
         <select aria-label="حالة المخزون" value={status} onChange={e=>{go(0);filter(+e.target.value);}}><option value="-1">كل الحالات</option>{states.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div><small>التكاليف بالريال للقطعة</small></div>
         <div className="scroll"><table><thead><tr>{['المنتج','الخيار','كمية سلة','تكلفة سلة','تكلفة ميزان','الافتتاحي المعتمد','الفعلي','المحجوز','الموقوف','المتاح','الحالة','الإجراء'].map(h=><th key={h}>{h}</th>)}</tr></thead>
-        <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
+        <tbody>{found.slice(0,limit).map(r=><tr key={r.opening} className={r.p.salla_hidden?'salla-hidden':undefined}>
           <td><div className="name">
             <ProductThumb key={r.image||'empty'} src={r.image}/>
-            <div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.salla_hidden&&<small>مخفي في سلة</small>}{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
+            <div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.salla_hidden&&<small className="visibility-label">مخفي في سلة</small>}{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
           <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
