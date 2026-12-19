@@ -141,3 +141,26 @@ def comparison(products, items):
                            'unlimited': row['unlimited'], 'captured': row['captured'],
                            'physical': total('physical'), 'reserved': total('reserved'), 'available': total('available')})
     return result
+
+
+def service_candidate(product):
+    """A local stock decision never changes the provider's product type."""
+    raw = product.get('raw_salla') or {}
+    kinds = [product.get('product_type'), product.get('type'), raw.get('type'), raw.get('product_type')]
+    return (any(k == 'service' for k in kinds)
+            and all(k in (None, '', 'service', 'product') for k in kinds)
+            and product.get('status') not in ('deleted', 'archived', 'suspended')
+            and not any(product.get(k) for k in ('deleted', 'deleted_at', 'archived', 'is_deleted', 'is_archived'))
+            and bool(product.get('salla_product_id') and product.get('mezan_product_id')))
+
+
+def physical_key(owner, product):
+    identity = [owner, str(product['mezan_product_id']), str(product['salla_product_id'])]
+    return 'physical-' + sha256(json.dumps(identity, separators=(',', ':')).encode()).hexdigest()
+
+
+def physical_allowed(product, definition, policy):
+    return (service_candidate(product) and (definition or {}).get('product_type') not in ('bundle', 'composite', 'digital')
+            and policy.get('physical') is True and policy.get('revision', 0) > 0
+            and policy.get('product') == product.get('mezan_product_id')
+            and policy.get('provider_id') == str(product.get('salla_product_id')))

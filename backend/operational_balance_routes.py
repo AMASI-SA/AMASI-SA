@@ -24,7 +24,7 @@ from operational_balance_service import (entity, save_opening, create_movement, 
 
 
 from operational_opening_inventory import OpeningRequest as StockOpeningRequest, OpeningApproval as StockOpeningApproval
-from standalone_inventory_entry import EntryControl, OpeningDecision
+from standalone_inventory_entry import EntryControl, OpeningDecision, PhysicalDecision
 
 
 class Input(BaseModel):
@@ -685,7 +685,10 @@ def make_operational_balance_router(db, current_user):
         return await check_source(db, user, product, opening)
 
     @router.post('/standalone-inventory/salla/decision')
-    async def salla_decision(payload: OpeningDecision, user=Depends(current_user)):
+    async def salla_decision(payload: OpeningDecision | PhysicalDecision, user=Depends(current_user)):
+        if isinstance(payload, PhysicalDecision):
+            from standalone_inventory_entry import classify_physical
+            return await classify_physical(db, user, payload)
         from standalone_inventory_entry import decide
         return await decide(db, user, payload)
 

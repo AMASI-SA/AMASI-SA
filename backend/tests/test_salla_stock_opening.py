@@ -196,3 +196,24 @@ def test_hidden_opening_rejects_invalid_records():
                    dict(active=False), dict(is_active=False), dict(salla_product_id=None),
                    dict(status='suspended'), dict(status='archived')):
         assert not review(dict(p, **change))
+
+
+def test_service_requires_local_owner_policy_per_product():
+    from salla_stock_opening import physical_allowed, physical_key, service_candidate
+    bag = colors(2, 1)
+    bag.update(product_type='service', status='inactive')
+    decision = dict(product='m', provider_id='p', revision=1, physical=True)
+    assert service_candidate(bag)
+    assert not physical_allowed(bag, None, {})
+    assert physical_allowed(bag, None, decision)
+    assert not physical_allowed(bag, None, dict(decision, physical=False))
+    assert not physical_allowed(bag, None, dict(decision, product='another'))
+    assert not physical_allowed(bag, None, dict(decision, provider_id='another'))
+    assert physical_key('a', bag) != physical_key('b', bag)
+    assert physical_key('a', bag) == physical_key('a', dict(bag, status='sale', quantity=8))
+    assert bag['status'] == 'inactive' and bag['product_type'] == 'service'
+    for kind in ('digital', 'composite', 'bundle'):
+        assert not physical_allowed(bag, dict(product_type=kind), decision)
+        assert not physical_allowed(dict(bag, type=kind), None, decision)
+        assert not physical_allowed(dict(bag, raw_salla={'type': kind}), None, decision)
+    assert not physical_allowed(dict(bag, archived=True), None, decision)
