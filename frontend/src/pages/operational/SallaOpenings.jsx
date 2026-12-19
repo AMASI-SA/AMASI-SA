@@ -114,6 +114,7 @@ function Review({row:r,catalog,close,done}){
     <h3>{r.p.name} · {r.label}</h3>
     <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {r.initial??'—'}　 •　 المتاح {r.available??'—'}</p>
     <p>تكلفة سلة {money(r.cost)}　 •　 تكلفة ميزان {money(r.unit)} ر.س</p>
+    {r.p.salla_hidden&&<p>المنتج مخفي في سلة. اعتماد الرصيد والتكلفة في ميزان لا يغيّر ظهوره في المتجر.</p>}
     {r.p.display_only&&<p>منتج غير نشط في ميزان. الكميات للعرض فقط ولا يمكن اعتمادها من هنا.</p>}
     {r.captured&&<small>تاريخ الالتقاط {r.captured.slice(0,10)}</small>}
     {r.lots.map(l=><p key={l.id}>{l.warehouse_name} · {l.location_code} · {spec(l)} — الفعلي {l.physical}، المتاح {l.available??'—'}</p>)}
@@ -188,7 +189,7 @@ export default function SallaOpenings(){
         <tbody>{found.slice(0,limit).map(r=><tr key={r.opening}>
           <td><div className="name">
             <ProductThumb key={r.image||'empty'} src={r.image}/>
-            <div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
+            <div><b>{r.p.name}</b><small>{r.p.sku}</small>{r.p.salla_hidden&&<small>مخفي في سلة</small>}{r.p.display_only&&<small>غير نشط · للعرض فقط</small>}</div></div></td>
           <td>{r.label}{r.type===2&&r.lots.some(l=>spec(l))&&<details><summary>تفصيل ميزان</summary>{Array.from(r.lots.reduce((map,l)=>{
             const key=spec(l)||'دون خيارات';
             return map.set(key,(map.get(key)||0)+l.physical);
