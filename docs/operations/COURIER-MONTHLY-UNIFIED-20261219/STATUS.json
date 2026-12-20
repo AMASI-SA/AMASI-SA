@@ -8,11 +8,11 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "Backend publication officially verified and inactive; actual native PDF saved; monthly source completeness and intermittent timeout remain open.",
+  "state": "Actual source matching continues; verified candidate slices are recoverable and unpublished.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
-  "continuation_milestone": "Unified deployment complete with official three-probe/inactive proof; first actual authenticated native PDF verified. Source completeness, balance comparison and remaining native acceptance continue read-only.",
+  "continuation_milestone": "The partial recorded-view proposal was rejected and completely withdrawn. Current work requires actual financial-source completeness and proper executor evidence. Two narrowly scoped candidate slices are pushed independently of the frozen release.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2547",
   "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
   "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
@@ -30,9 +30,9 @@
     "Landscape PDF first financial row is the prior balance dated before From; all transactions retained. Synthetic normal/multi-page/empty PDFs visually inspected:7 pages across3 documents."
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
-  "native_state": "Signed APK97/sourceea66 unchanged. Authenticated selected monthly account showed source_incomplete; later resume also hit general15second timeout. These are distinct observed failures, not a proved common cause. Independent native120second PDF route succeeded. Complete monthly/ledger/fontScale/keyboard/proof acceptance and PR411 merge remain open.",
+  "native_state": "APK97 remains installed and unchanged. Candidate9c179800679e35109ca4c64c1b4cbd6c2f2c9c52 only increases bounded summary/entry GET budgets to120s; existing actual transport/TSX contracts passed. No new native build or device fix is claimed.",
   "release_state": "Sole authorized publisher observed event96f337d4 green Deployment finished Dec21 00:40 Riyadh, platform2e4b4e2. Full official verify completed naturally2026-12-20T22:00:38.630366Z exit0/verified=true/checks3/784frontend requests per probe/exact_expected_identity=true on A27a/Bfac/Dc6/RGe851. Subsequent actual official status exit0/active:false. No invented Succeeded/101st label. Final publisher checkpoint9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65. Root did not run another guard or publish.",
-  "next_safe_action": "Use a separately coordinated original financial-position read window to inspect selected-party/unassigned source reasons without refresh, recalculation, receipt decisions or balance writes. Match statement rows to original history. Preserve frozen release/APK. Finish native acceptance before PR411 merge; no new deployment or weakened gate.",
+  "next_safe_action": "Continue original Salla/source matching and inspect verified destination evidence in isolated reads. User confirmed own couriers and inclusive order creation eligibility from November 1; identifying the actual driver remains necessary. Preserve strict monthly validation and all source gaps. No cross-chat coordination or live financial writes.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -623,5 +623,17 @@
     "customer_records_location": "private evidence only; no customer name, amount, order identifier or raw PDF in Git/Issue1006",
     "longer_range_preview": "November1-to-today generated22pages; saving this second file remains unconfirmed after print UI closed. No repeated request yet."
   },
-  "monthly_account_diagnosis": "Exact operational_driver_month_source_incomplete originates in _require_complete before projection. Current active status and as_of exist. Selected-party warnings, unassigned driver-family cases or global source failures may fail coverage; exact current blocking rows still require original financial-position read. Preserve completeness/closing safeguards. General native15second timeout also reproduced; no timeout patch/recalculation. Historical conflicts are leads, not the proved current cause."
+  "monthly_account_diagnosis": "Exact operational_driver_month_source_incomplete originates in _require_complete before projection. Current active status and as_of exist. Selected-party warnings, unassigned driver-family cases or global source failures may fail coverage; exact current blocking rows still require original financial-position read. Preserve completeness/closing safeguards. General native15second timeout also reproduced; no timeout patch/recalculation. Historical conflicts are leads, not the proved current cause.",
+  "source_completion_candidates": {
+    "backend": "b3144599a23df5ad0743e8fb1626042ecf3fb267",
+    "native": "9c179800679e35109ca4c64c1b4cbd6c2f2c9c52",
+    "branch": "codex/courier-complete-source-20261221",
+    "backend_verification": "55 passed/2 existing warnings/35.47s, including four source-status/tariff combinations. Initial regression showed two intended failures. Strict source completeness and monthly HTTP guards retained.",
+    "production_changed": false,
+    "native_build_submitted": false,
+    "financial_write": false,
+    "unresolved": "Executor and real source matching remain open. Customer records, source census, native PDFs and source-history evidence stay private. Root source-address hydration investigation is not yet confirmed."
+  },
+  "cross_chat_coordination_current": "Stopped by explicit user instruction; do not send, read or wait on other chats for coordination.",
+  "user_business_rule": "Own couriers; completed deliveries for orders created from November1 inclusive are eligible. This rule does not invent an individual executor, fee, collection, original delivery timestamp or approval."
 }
