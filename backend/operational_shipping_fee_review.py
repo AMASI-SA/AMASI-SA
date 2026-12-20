@@ -7,6 +7,7 @@ support the base delivery cost. Any applicable delivery policy must agree.
 """
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
+from zoneinfo import ZoneInfo
 
 from operational_delivery_evidence import STATUS_BASIS, STATUS_SCHEMA, _instant, _text, delivery_time_matches, status_delivery
 from operational_delivery_confirmation import BASIS as OWNER_DELIVERY_BASIS
@@ -111,6 +112,8 @@ class DriverEarnings:
         self.payout_drivers = set()
         self.latest_closed_payout = {}
         self.allocation_keys = set()
+        self.fee_allocation_totals = defaultdict(Decimal)
+        self.fee_allocation_conflicts = set()
         self.aggregate = state or {}
         self.state = self.aggregate.get("engine", {})
         for a in data["store_delivery_assignments"]:
@@ -153,12 +156,37 @@ class DriverEarnings:
             else:
                 self.latest_closed_payout[driver] = max(self.latest_closed_payout.get(driver, closed), closed)
         for m in (state or {}).get("movements", []):
+            allocations = m.get("allocations") or []
             if m.get("party_type") == "store_driver" and m.get("kind") == "payment":
-                allocations = m.get("allocations") or []
                 if (not _independent_driver_payment(m) and (not allocations
                         or sum((amount(v["amount"]) for v in allocations), Decimal(0)) != amount(m["amount"]))):
                     self.payout_drivers.add(m.get("party_id"))
-            self.allocation_keys.update(v.get("obligation_id") for v in m.get("allocations", []))
+            self.allocation_keys.update(v.get("obligation_id") for v in allocations)
+            # Index once per attempt; retaining many canceled fees must not
+            # rescan every payment and allocation for every individual order.
+            counts = Counter(v.get("obligation_id") for v in allocations)
+            try:
+                balanced = (amount(m.get("amount")) > 0
+                    and sum((amount(v["amount"]) for v in allocations), Decimal(0)) == amount(m["amount"]))
+            except (ValueError, ArithmeticError, TypeError, KeyError):
+                balanced = False
+            for allocation in allocations:
+                key = allocation.get("obligation_id")
+                if not isinstance(key, str) or not key.startswith("shipping:"):
+                    continue
+                try:
+                    allocated = amount(allocation.get("amount"))
+                    target = self.state.get("obligations", {}).get(key) or {}
+                    valid = (balanced and allocated > 0 and counts[key] == 1
+                        and m.get("kind") == "payment" and m.get("direction") == "outgoing"
+                        and m.get("party_type") == target.get("party_type") == "store_driver"
+                        and m.get("party_id") == target.get("party_id")
+                        and m.get("currency") == target.get("currency") == "SAR")
+                    self.fee_allocation_totals[key] += allocated
+                except (ValueError, ArithmeticError, TypeError, KeyError, AttributeError):
+                    valid = False
+                if not valid:
+                    self.fee_allocation_conflicts.add(key)
 
     def requires_delivery_proof(self, order):
         return (order["id"] in self.native_order_ids or order["order_number"] in self.native_order_numbers
@@ -211,10 +239,16 @@ class DriverEarnings:
                 return False
             key, row = previous[0]
             fee = facts.get(key) or {}
-            if (row.get("id") != key or row.get("kind") != "shipping" or row.get("direction") != "payable"
+            if (not isinstance(fee, dict) or row.get("id") != key or row.get("kind") != "shipping" or row.get("direction") != "payable"
                     or row.get("party_type") != "store_driver" or row.get("party_id") != proof["party_id"]
                     or row.get("currency") != "SAR" or amount(row.get("confirmed")) != n
+                    or amount(row.get("expected")) != 0
+                    or row.get("business_date") != earned.astimezone(ZoneInfo("Asia/Riyadh")).date().isoformat()
                     or fee.get("currency", fee.get("fee_currency")) != "SAR" or amount(fee.get("cost")) != n):
+                return False
+            keys = {root, root + ":base_shipping"}
+            if (keys & self.fee_allocation_conflicts
+                    or sum((self.fee_allocation_totals[k] for k in keys), Decimal(0)) > n):
                 return False
             aid = proof["assignment_id"]
             if self.assignment_ids[aid] > 1 or self.has_other_assignment(order, aid):

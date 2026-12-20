@@ -70,7 +70,9 @@ def test_canceled_before_delivery_has_no_native_fee_or_driver_action(mode):
 
 
 @pytest.mark.parametrize("fault", ["unconfirmed", "fee_fact", "earning_proof", "party", "currency",
-    "current_earning_amount", "current_assignment_order", "duplicate_positive"])
+    "current_earning_amount", "current_assignment_order", "duplicate_positive", "expected",
+    "business_date_missing", "business_date_before_opening", "business_date_mismatch", "payment_total",
+    "payment_party", "payment_currency", "payment_overallocation"])
 def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     data = native_delivery()
     prior = calculate(data)
@@ -82,8 +84,22 @@ def test_cancellation_cannot_hide_a_real_recorded_fee_conflict(fault):
     elif fault == "currency": fee["currency"] = "USD"
     elif fault == "current_earning_amount": data["store_delivery_driver_earnings"][0]["amount"] = "11.00"
     elif fault == "current_assignment_order": data["store_delivery_assignments"][0]["order_id"] = "other-order"
-    else:
+    elif fault == "duplicate_positive":
         prior["engine"]["obligations"]["shipping:100"] = {**fee, "id": "shipping:100"}
+    elif fault == "expected": fee["expected"] = "999.00"
+    elif fault == "business_date_missing": fee.pop("business_date")
+    elif fault == "business_date_before_opening": fee["business_date"] = "2026-06-30"
+    elif fault == "business_date_mismatch": fee["business_date"] = "2026-11-03"
+    else:
+        payment = {"id": "bad-payment", "kind": "payment", "direction": "outgoing",
+            "party_type": "store_driver", "party_id": "driver", "currency": "SAR", "amount": "10.00",
+            "allocations": [{"obligation_id": "shipping:100:base_shipping", "amount": "10.00"}]}
+        if fault == "payment_total": payment["allocations"][0]["amount"] = "11.00"
+        elif fault == "payment_party": payment["party_id"] = "other-driver"
+        elif fault == "payment_currency": payment["currency"] = "USD"
+        else:
+            payment["amount"] = payment["allocations"][0]["amount"] = "20.00"
+        prior["movements"] = [payment]
     cancel(data, "inactive")
     before = deepcopy((prior, data))
     result = calculate(data, prior)
