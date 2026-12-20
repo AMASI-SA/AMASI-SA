@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T21:26:39.878474+00:00",
+  "checkpoint_at": "2026-12-20T21:28:52.888419+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -37,12 +37,12 @@
   },
   "actual_adapter_started": true,
   "lease_created": true,
-  "new_publication_started": "unconfirmed_no_start_receipt_observed",
+  "new_publication_started": true,
   "new_production_deploy_changed": false,
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Own lease confirmed active and exact, no new start recorded after fresh platform reload. Use unchanged python -B prepublish on existing lease, capture exit0/exactidentity; immediately one confirmed Publish changes action on reviewed dialog. No new prepare/abort/source change, no financial/outreach activation. Then newer green completion, full official verify3/inactive. Peers offCUA/guard.",
+  "next": "Follow the ONE started publication event96f337d4. Never re-click/reprepare/abort merely due elapsed time. Wait newer explicit green completion then run full unchanged python-B official verify3 without a short overall timeout, capture receipt/hash and actual inactive status. Preserve exact A/B/D/source/lease. No finance/ad/outreach activation or customer sends.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -192,5 +192,27 @@
     "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
     "proof_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-preservation-after-manual/proof.json",
     "proof_sha256": "5c7103a6355a780d5c29772b447bee5aec5e122784590a73afd976bfcbbc8578"
+  },
+  "final_prepublication": {
+    "exit_code": 0,
+    "finished_at": "2026-12-20T21:27:43.408735+00:00",
+    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "deployment_git_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+    "ready_to_publish": true,
+    "receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-prepublish-after-manual-1.json",
+    "receipt_sha256": "3399fa227ee854c879c8bf0733b6c9deb281dacbc4fdf7dc0b89244398994ec6"
+  },
+  "new_publication": {
+    "confirmed_effective_request_count": 1,
+    "event_id": "96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6",
+    "visible_start_label": "Deployment Started Dec 21, 12:27 AM",
+    "visible_start_riyadh": "2026-12-21T00:27:00+03:00",
+    "observed_stage": "Packaging your latest changes... Taking a snapshot of your latest code.",
+    "workspace_ready_observed": true,
+    "newer_than_previous_event": "5a8ef7e8-e743-5be8-98d5-0b4cc6c5d31a",
+    "success_observed": false,
+    "official_verify_passed": false,
+    "prior_failed_ui_attempts_preserved_in_history": true
   }
 }
