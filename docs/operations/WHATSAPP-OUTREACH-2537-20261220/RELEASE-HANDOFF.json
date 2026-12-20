@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T20:31:54.651172+00:00",
+  "checkpoint_at": "2026-12-20T20:43:26.617242+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Own prepared lease ACTIVE. Do not clear or replace. Run unchanged python -B guard prepublish, require exit0/exactidentity; immediately click Publish changes ONCE in reviewed correct Portal. Then await newer explicit green completion and full official verify3. No Live writes. Abort only exact owned D/runtime if justified; no parallel guard.",
+  "next": "Retain exact owned lease and shared window. Restore UI, inspect actual publication state before any further final click. If no start, rerun fresh prepublish immediately before one confirmed request. Try supported longer locator operation deadline for slow browser. No live write/activation/claim of successful publish. Do not abort a potentially started publish without actual evidence.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -101,5 +101,33 @@
     "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
     "receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-prepare-root.json",
     "receipt_sha256": "28b42c2464c0e8c01169d0023f1fb599111a7ff2c349fd7198466ff6b2e97ace"
+  },
+  "prepublish_successes": [
+    {
+      "finished_at": "2026-12-20T20:37:39.466378+00:00",
+      "exit_code": 0,
+      "receipt": "mc6-prepublish-root.json"
+    },
+    {
+      "finished_at": "2026-12-20T20:40:40.455085+00:00",
+      "exit_code": 0,
+      "receipt": "mc6-prepublish-root-final-2.json"
+    }
+  ],
+  "prepublish_receipt_directory": "/app/.release-preserved/whatsapp-outreach-2537-20261220",
+  "prepublish_receipt_sha256": "3399fa227ee854c879c8bf0733b6c9deb281dacbc4fdf7dc0b89244398994ec6",
+  "publication_ui_attempts": {
+    "native_final_button_attempt": "DOM.resolveNode timed out; subsequent fresh DOM still showed Publish changes and100th/2bd653f",
+    "playwright_final_button_attempt": "Runtime.evaluate timed out before observed dispatch; no start receipt observed",
+    "latest_publication_start_observed": false,
+    "latest_publication_completion_observed": false,
+    "do_not_blindly_repeat": true
+  },
+  "browser_recovery": {
+    "code_10": "RootTerminal3 may contain unsubmitted partial finalGateCmd after pressSequentially timeout; do not press Return blindly",
+    "code_11": "Root-owned Terminal2 fresh prepublish final-2 succeeded and returned prompt; protected Terminal1/Untitled1 untouched",
+    "code_14": "New fallback editor failed to load; no terminal commands",
+    "portal_13": "Original reviewed domain/free publish dialog; final click success unconfirmed",
+    "portal_9": "Sameproject latest event still old5a8/21:25 on last successful read; Republish-dialog attempt timed out, no final action here"
   }
 }
