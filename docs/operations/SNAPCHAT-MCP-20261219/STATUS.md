@@ -168,3 +168,64 @@ Emergent authenticated database-viewer session, verify the exact current
 issuer/subject/tenant/actor and active owner record, then update only the two
 explicit flags with read-back proof. Issued connector scopes still require
 reauthorization, and Snapchat Public Profile approval remains independent.
+
+## Owner identity verified; new-key activation blocked — 2026-12-20T15:22Z
+
+The owner restored the native MongoDB Viewer session. Production was explicitly
+selected after its initial Preview view. The connected published project is
+salla-analytics and its Production database is salla-analytics-test_database.
+The loaded inventory lists450 collections; `mezan_mcp_actor_bindings_v1` is
+absent. No database binding was created or changed.
+
+A read-only users filter returned2 owner records. The active owner record
+matching the existing Live Google MCP operator binding was verified by exact
+actor ID; the configured actor equals tenant and its issuer matches the
+current OAuth issuer. No identity was inferred from email. The existing Live
+binding is enabled and its schema has the expected7 Google fields. Its Test
+value is an empty object; it must not be copied as a Live owner mapping.
+Identity values and credentials are intentionally absent from this report.
+
+The existing configuration therefore uses the supported operator fallback.
+Both Snapchat feature gates are enabled in Live, but the Snapchat owner-binding
+key is absent. For this installation the least disruptive activation is one
+`MEZAN_MCP_SNAPCHAT_OWNER_BINDING` configuration object with exactly8 fields:
+schema_version, issuer, subject, tenant_id, actor_id, enabled,
+snapchat_ads_read_enabled and snapchat_ads_write_enabled. Reuse only the exact
+verified Live owner tuple and the native schema, with both Snapchat grants
+explicitly approved. Creating a common database binding without preserving
+all existing grants would shadow the current Google/product/finance fallbacks.
+Earlier chat guidance about using only a database record is superseded by
+this verified installation-specific finding; the2 flags are not separate
+environment keys.
+
+Emergent's Add custom key dialog explicitly requires adding the key in Preview
+before its Live/Test values can be edited here. The existing Google-key editor
+was opened only for inspection, left unchanged and dismissed. New-key help
+was also closed without a save. The users New Document form was inspected and
+canceled without submission; do not reopen it for this task because its
+inferred schema contains unrelated sensitive user fields.
+
+Code remains the concrete blocker. The existing editor retains the unrelated
+unsaved Untitled buffer, but new-terminal controls do not produce a connected
+shell. No shell command, release status, prepare or mutation was executed.
+A fresh editor at the observed project URL reports The editor failed to load;
+a hard refresh did not restore it. The duplicate editor was closed, and the
+original editor and current database/portal sessions were preserved.
+
+Next safe action after restoring Code: read actual Release Guard status with
+python -B and inherited PYTHONDONTWRITEBYTECODE=1. Proceed with an /app change
+only on active:false; never clear a foreign lease. Preserve the current env
+bytes and unrelated files, then register only an empty Preview placeholder for
+the missing Snapchat binding key. Re-read the current Live owner tuple from
+the existing binding UI, prepare the exact8-field Live object, and obtain the
+browser-policy action-time approval before saving its expanded permissions.
+Read back the Live mapping and retain the existing Test and all other keys.
+If Emergent requires a republish, coordinate a new protocol-v5 release window;
+do not reuse the completed Snapchat lease or assume a saved key is active.
+Then reauthorize the connector's2 scopes and verify authenticated read tools.
+No paid ad should be launched as this acceptance check.
+
+Production changed: no. No owner role, subject mapping, database document,
+environment value, /app file, Production source, lease, advertising entity or
+financial record was changed. The2 Snapchat owner grants remain pending;
+Public Profile approval and Snapchat reauthorization remain separate gates.
