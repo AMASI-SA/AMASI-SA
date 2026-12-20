@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from option_preparation_plan import ROUTES
-from product_inventory_rules import normalize_specification_name
+from product_inventory_rules import normalize_specification_name, normalize_specification_text
 
 
 FIELD = "mezan_preparation_routes_v1"
@@ -22,14 +22,26 @@ def build_policy(options, payload):
                 or (option.get("stock_identity") and not rule["physical"])):
             raise ValueError("option")
         names.add(name)
-        result.append(dict(id=key, name=name, route=rule["route"], physical=rule["physical"]))
+        values = [{"id": str(v["id"]), "text": normalize_specification_text(v["name"])}
+                  for v in option.get("values") or []]
+        result.append(dict(id=key, name=name, route=rule["route"], physical=rule["physical"],
+                           values=values))
     if len({r["id"] for r in result}) != len(result) or len(result) != len(rules):
         raise ValueError("catalog")
     return dict(default_route=payload["default_route"], options=result)
 
 
+def _catalog(row):
+    from operational_purchase_metadata import _products
+    from operational_balance_store import fail
+    products = _products([row], opening_cached_options=True, salla_review=True)
+    if len(products) != 1 or products[0].get("configuration_issues"):
+        fail("preparation_catalog", "تعذر التحقق من خيارات المنتج.", 409)
+    return products[0]
+
+
 async def policy(db, user, product_id, payload=None):
-    from inventory_option_policy import _product, _catalog, _selector, PRODUCTS
+    from inventory_option_policy import _product, _selector, PRODUCTS
     from operational_opening_inventory import owner_actor
     from operational_balance_store import digest, fail
 
@@ -82,7 +94,38 @@ def resolve(policy, specs, ids, quantity, stock):
     line = dict(**ids, quantity=quantity, selected_options=selected,
                 physical_specifications=physical, default_route=policy["default_route"],
                 rules={o["id"]: o for o in policy["options"]})
-    matching = [r for r in stock if not set(ids.values()).isdisjoint(r.get("partial_product_ids") or ())]
+    from inventory_option_configuration import configuration_specifications
+    config = {"selections": [], "inputs": []}
+    for name, value in physical.items():
+        opt = by_name[name]
+        if opt.get("values"):
+            matches = [v["id"] for v in opt["values"] if v["text"] == value]
+            if len(matches) != 1:
+                raise ValueError("ambiguous_value")
+            config["selections"].append({"option_id": opt["id"], "value_id": matches[0]})
+        else:
+            config["inputs"].append({"option_id": opt["id"], "value": value})
+    stable = canonical_specifications(configuration_specifications(config))
+    pending_allowed = {o["id"] for o in policy["options"] if not o["physical"]}
+    matching = []
+    product_ids = set(ids.values()) - {None, ""}
+    for row in stock:
+        if product_ids.isdisjoint(row.get("partial_product_ids") or ()):
+            continue
+        snapshot = row.get("purchase_configuration")
+        if isinstance(snapshot, dict) and "deferred_option_ids" in snapshot:
+            if canonical_specifications(row.get("specifications")) != stable:
+                continue
+            deferred = set(snapshot["deferred_option_ids"])
+            if deferred and not deferred.issubset(pending_allowed):
+                continue
+            exact = dict(row, specifications=physical)
+            if (deferred and snapshot.get("state") == "raw"
+                    and row.get("preparation_state") == "requires_preparation"):
+                exact["preparation_state"] = "ready_complete"
+            matching.append(exact)
+        else:
+            matching.append(row)
     plan = plan_options([line], matching)[0]
     parts = plan["parts"]
     if plan["review_required"] or not parts:
@@ -91,6 +134,10 @@ def resolve(policy, specs, ids, quantity, stock):
     if covered and covered != quantity:
         raise ValueError("partial_stock")
     route = parts[0]["route"]
+    if (not covered and policy["default_route"] == "direct_assembly"
+            and not any(o["physical"] and o["route"] != "direct_assembly"
+                        and o["name"] in physical for o in policy["options"])):
+        raise ValueError("review_stock")
     if covered and route == SUPPLIER:
         raise ValueError("external_work_on_stock")
     if route == SUPPLIER and any(o["route"] == INTERNAL for o in by_name.values()
@@ -98,6 +145,7 @@ def resolve(policy, specs, ids, quantity, stock):
         raise ValueError("mixed_work")
     return dict(route=route, physical=physical, covered=bool(covered),
                 keys=[p["inventory_row_key"] for p in parts if p.get("inventory_row_key")],
+                stable=stable, allowed_deferred=sorted(pending_allowed),
                 revision=policy["revision"])
 
 
@@ -119,7 +167,7 @@ def apply_route(state, result, order_number, item_id, quantity):
 
 
 async def current_policy(db, owner, product):
-    from inventory_option_policy import _product, _catalog
+    from inventory_option_policy import _product
     from operational_balance_store import digest
     row = await _product(db, owner, product["mezan_product_id"])
     saved = row.get(FIELD) or {}
@@ -128,3 +176,30 @@ async def current_policy(db, owner, product):
     if saved.get("token") != token or row.get("salla_product_id") != product.get("salla_product_id"):
         raise ValueError("stale_catalog")
     return saved
+
+
+def allocation_rows(plan, rows, ids):
+    """Recheck the original stock keys. Only project verified rows onto
+    the order signature for the existing allocator. Keep receipt proof intact.
+    """
+    from product_inventory_rules import canonical_specifications
+    candidates = []
+    for row in rows:
+        if (row["key"] not in plan["keys"] or not row.get("partial_product_ids")
+                or not ids.issuperset(row["partial_product_ids"])):
+            continue
+        config = row.get("purchase_configuration") or {}
+        specs = canonical_specifications(row.get("specifications"))
+        if "deferred_option_ids" in config:
+            if specs != plan["stable"]:
+                continue
+            pending = set(config["deferred_option_ids"])
+            if not pending.issubset(plan["allowed_deferred"]):
+                continue
+            if pending and config.get("state") == "raw" and row.get("preparation_state") == "requires_preparation":
+                row = dict(row, preparation_state="ready_complete")
+        elif specs != plan["physical"]:
+            continue
+        if row.get("preparation_state") == "ready_complete":
+            candidates.append(dict(row, specifications=plan["physical"]))
+    return candidates
