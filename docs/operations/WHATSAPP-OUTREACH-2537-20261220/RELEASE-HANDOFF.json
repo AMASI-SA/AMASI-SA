@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T21:19:04.603083+00:00",
+  "checkpoint_at": "2026-12-20T21:26:39.878474+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Publication-only HOLD lifted after direct human messages independently read in authorized publisher chat. Wait for actual manual-control return; no CUA until then. After return inspect actual platform dispatch/stage and exact owned guard lease first. If no start, fresh prepublish directly before one confirmed publish; if started, follow without interruption/repetition. Require newer explicit green completion, full unchanged verify3 and inactive before acceptance. No new prepare/abort/source/pair change or balance write. Outreach cap/connection/activation remain unapplied.",
+  "next": "Own lease confirmed active and exact, no new start recorded after fresh platform reload. Use unchanged python -B prepublish on existing lease, capture exit0/exactidentity; immediately one confirmed Publish changes action on reviewed dialog. No new prepare/abort/source change, no financial/outreach activation. Then newer green completion, full official verify3/inactive. Peers offCUA/guard.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -129,9 +129,9 @@
     "code_14": "New fallback editor failed to load; no terminal commands",
     "portal_13": "Original reviewed domain/free publish dialog; final click success unconfirmed",
     "portal_9": "Sameproject latest event still old5a8/21:25 on last successful read; Republish-dialog attempt timed out, no final action here",
-    "latest": "Existing Portal9/13 actions/reads fail intermittently with focus/dispatch deadlines; fresh Portal creation also failed webview attachment. Code11RootTerminal2 last executed final-2 prepublish successfully. No new publication start/completion observed. Supported manual recovery required before further commands/clicks."
+    "latest": "Control restored and own Terminal3 one-character pending command cleared without execution; fresh official status read, Portal reloaded and reviewed same project/domain/latest100th2bd653f with no newer start event. Review dialog opened successfully. Protected Terminal1/Untitled1 untouched."
   },
-  "manual_recovery_required": true,
+  "manual_recovery_required": false,
   "new_publication_completion_observed": false,
   "official_new_verify_started": false,
   "lease_closed": false,
@@ -166,5 +166,31 @@
     "limits": "One read-only response from old running identity; does not prove every replica, absence of publication dispatch, or correctness/currentness of courier balances."
   },
   "financial_review_open": true,
-  "manual_browser_takeover_still_pending": true
+  "manual_browser_takeover_still_pending": false,
+  "manual_browser_takeover_return_user_item": "01a29554-e4af-77d1-a3c5-c6c82b2b0da9",
+  "manual_return_independently_read": true,
+  "actual_status_after_manual": {
+    "observed_at": "2026-12-20T21:24:14.336010+00:00",
+    "exit_code": 0,
+    "active": true,
+    "actor": "codex-whatsapp-unified-2547-20261220",
+    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "deployment_git_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+    "receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-status-after-manual-1.json",
+    "receipt_sha256": "55c77830770dbe209c91ddc3fce442615bca080dd402d440e119d30632472ab3"
+  },
+  "preservation_after_manual": {
+    "observed_at": "2026-12-20T21:26:06.041356+00:00",
+    "records": 1481,
+    "other_originals_unchanged": 1480,
+    "actual_env_unchanged": true,
+    "same_metadata_name_set": true,
+    "current_name_entries": 22034,
+    "current_copy_preserved_privately": true,
+    "tracked_clean": true,
+    "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "proof_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-preservation-after-manual/proof.json",
+    "proof_sha256": "5c7103a6355a780d5c29772b447bee5aec5e122784590a73afd976bfcbbc8578"
+  }
 }
