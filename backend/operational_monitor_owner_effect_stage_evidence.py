@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+from accounting_ledger_v2 import stage_evidence_fields
+
 SCHEMA = "mezan-monitor-owner-effect-stage-evidence-v1"
 HEX40 = re.compile(r"[a-f0-9]{40}\Z")
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
@@ -23,9 +25,7 @@ MAX_ROWS_PER_COLLECTION = 1_000_000_000
 PROTECTED = (
     "mezan_supplier_invoices_v2",
     "mezan_supplier_receiving_sessions_v1",
-    "accounting_journal_groups_v2",
-    "accounting_general_ledger_v2",
-    "accounting_audit_log_v2",
+    *stage_evidence_fields(include_audit=True),
     "financial_movements",
     "general_ledger",
     "account_transactions",

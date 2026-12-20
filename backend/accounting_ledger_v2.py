@@ -29,6 +29,15 @@ GENERAL_LEDGER_COLLECTION = "accounting_general_ledger_v2"
 AUDIT_COLLECTION = "accounting_audit_log_v2"
 SEQUENCES_COLLECTION = "accounting_ledger_sequences_v2"
 
+def stage_evidence_fields(*, include_audit: bool) -> tuple[str, ...]:
+    """Required snapshot keys in the existing offline evidence v1 format.
+
+    No database handles or ledger operations are involved.
+    """
+    fields = (GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION)
+    return fields + (AUDIT_COLLECTION,) if include_audit else fields
+
+
 OPERATION_ID = "MZ2-FIN-CUTOVER-001"
 if CONTRACT_OPERATION_ID != OPERATION_ID:
     raise RuntimeError("Accounting V2 operation identity diverged from its module contract")

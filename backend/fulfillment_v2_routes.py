@@ -623,7 +623,7 @@ async def _persist_order_inventory_reservations(
                     "id": reservation_id,
                     "status": "active",
                     "allocations": allocations,
-                    "quantity": float(line.get("quantity") or 0),
+                    "quantity": float(line.get("stock_quantity") or line.get("quantity") or 0),
                     "product_id": line.get("salla_product_id"),
                     "mezan_product_id": line.get("mezan_product_id"),
                     "sku": line.get("sku"),
@@ -1135,13 +1135,16 @@ async def build_order_fulfillment_decision(
                 "supplier_export_eligible": plan["route"] == SUPPLIER,
                 "direct_assembly": direct_assembly,
                 "option_preparation_route": plan["route"],
+                "stock_quantity": plan["stock_quantity"],
+                "direct_prefix": plan["direct_prefix"],
+                "internal_units": int(quantity) if plan["route"] == "internal_preparation" else 0,
             }
         if classification["requires_branch_inventory"]:
             selection = choose_inventory_rows(
                 rows=(allocation_rows(plan, stock_rows, {product_id, product.get("mezan_product_id")} - {None, ""})
                       if plan else stock_rows),
                 identifiers=identifiers,
-                quantity=quantity,
+                quantity=plan["stock_quantity"] if plan else quantity,
                 order_specifications=plan["physical"] if plan else specifications,
                 preparation_required=False if plan else classification["requires_preparation"],
             )
@@ -1217,7 +1220,7 @@ async def build_order_fulfillment_decision(
         if row.get("blocks_order_completion") is not False
     ]
     direct_assembly_lines = [
-        row for row in lines if row.get("direct_assembly") is True
+        row for row in lines if row.get("direct_assembly") is True or row.get("direct_prefix")
     ]
     # Assembly-only work must reach the assembly screen. Its readiness is
     # enforced there and may not create supplier/preparation blockers here.

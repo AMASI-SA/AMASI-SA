@@ -76,8 +76,8 @@ async def policy(db, user, product_id, payload=None):
 
 
 def resolve(policy, specs, ids, quantity, stock):
-    """Resolve a whole review line. The current workflow cannot represent
-    multiple routes for one item, so ambiguous or mixed lines stop review.
+    """Reserve a contiguous prefix of ready units and export only the suffix.
+    Combinations requiring independent internal and supplier work stop review.
     """
     from option_preparation_plan import plan_options, INTERNAL, SUPPLIER
     from product_inventory_rules import canonical_specifications
@@ -131,19 +131,22 @@ def resolve(policy, specs, ids, quantity, stock):
     if plan["review_required"] or not parts:
         raise ValueError("review_stock")
     covered = sum(p["quantity"] for p in parts if p.get("inventory_row_key"))
-    if covered and covered != quantity:
-        raise ValueError("partial_stock")
-    route = parts[0]["route"]
+    split = 0 < covered < quantity
+    if split and (parts[-1]["route"] != SUPPLIER or any(
+            p["route"] != "direct_assembly" for p in parts[:-1])):
+        raise ValueError("mixed_work")
+    route = parts[-1]["route"]
     if (not covered and policy["default_route"] == "direct_assembly"
             and not any(o["physical"] and o["route"] != "direct_assembly"
                         and o["name"] in physical for o in policy["options"])):
         raise ValueError("review_stock")
-    if covered and route == SUPPLIER:
+    if covered and not split and route == SUPPLIER:
         raise ValueError("external_work_on_stock")
     if route == SUPPLIER and any(o["route"] == INTERNAL for o in by_name.values()
                                  if o["name"] in specs and not o["physical"]):
         raise ValueError("mixed_work")
     return dict(route=route, physical=physical, covered=bool(covered),
+                stock_quantity=int(covered), direct_prefix=int(covered) if split else 0,
                 keys=[p["inventory_row_key"] for p in parts if p.get("inventory_row_key")],
                 stable=stable, allowed_deferred=sorted(pending_allowed),
                 revision=policy["revision"])
@@ -160,8 +163,8 @@ def apply_route(state, result, order_number, item_id, quantity):
                  direct_assembly_piece_ids=[
                      "direct_" + hashlib.sha256(
                          f"{order_number}:{item_id}:{i}".encode("utf-8")).hexdigest()[:32]
-                     for i in range(1, int(quantity) + 1)
-                 ] if route == READY else [])
+                     for i in range(1, (int(quantity) if route in (READY, INTERNAL) else result["direct_prefix"]) + 1)
+                 ])
     if route != INTERNAL:
         state["assigned_employee_id"] = None
 

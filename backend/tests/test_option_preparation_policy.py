@@ -42,9 +42,15 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(plan["route"], SUPPLIER)
         self.assertFalse(plan["covered"])
 
-    def test_partial_stops_export(self):
-        with self.assertRaisesRegex(ValueError, "partial_stock"):
-            resolve(self.policy, {"الاسم": "عبير"}, self.ids, 2, [self.row])
+    def test_partial_stock_first(self):
+        plan = resolve(self.policy, {"الاسم": "عبير"}, self.ids, 3, [dict(self.row, remaining=2)])
+        state = {}
+        apply_route(state, plan, "o", "i", 3)
+        self.assertEqual(plan["stock_quantity"], 2)
+        self.assertEqual(plan["direct_prefix"], 2)
+        self.assertEqual(len(state["direct_assembly_piece_ids"]), 2)
+        self.assertEqual(state["preparation_route"], SUPPLIER)
+        self.assertTrue(state["supplier_export"])
 
     def test_unknown_option(self):
         with self.assertRaises(ValueError):

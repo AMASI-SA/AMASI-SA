@@ -10,6 +10,8 @@ import argparse
 import json
 from pathlib import Path
 
+from accounting_ledger_v2 import stage_evidence_fields
+
 import operational_monitor_owner_effect_stage_evidence as base
 
 SCHEMA = "mezan-monitor-owner-manual-courier-stage-evidence-v1"
@@ -30,8 +32,7 @@ PROTECTED = (
     "mz2_daily_movements",
     "mz2_daily_movement_files",
     "accounting_source_files",
-    "accounting_journal_groups_v2",
-    "accounting_general_ledger_v2",
+    *stage_evidence_fields(include_audit=False),
     "general_ledger",
     "accounts",
     "operational_accounting_monitor_headers_v1",
