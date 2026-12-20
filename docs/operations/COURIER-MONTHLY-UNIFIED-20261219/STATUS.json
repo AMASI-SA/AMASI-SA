@@ -347,5 +347,26 @@
     "all_tar_member_hashes_verified_before_ff": true,
     "raw_tar_env_manifest_private_only": true,
     "post_ff_original_hash_comparison": "failed at one file; all differences need diagnosis; bytecode not yet confirmed"
+  },
+  "native_acceptance_plan": {
+    "documentation": "https://developer.android.com/studio/run/emulator-console",
+    "state": "Method researched only; no AVD restart, touch injection or acceptance success claimed.",
+    "prerequisites": [
+      "Complete backend explicitSuccess/officialverify3/inactive gates.",
+      "Wait independent OVH emulator resource release and enough RAM.",
+      "Resume existing data-preserved AVD and normal saved login/MFA; keep APK97 unchanged."
+    ],
+    "read_only_capability_checks": [
+      "adb -s emulator-5554 emu event codes EV_ABS",
+      "adb -s emulator-5554 shell getevent -lp",
+      "Read actual display dimensions, density and fontScale; preserve baseline1080x2400/density420/fontScale1.0."
+    ],
+    "pinch_plan": "Official console documentation describes two active ProtocolB slots and coordinated MT tracking/position events. Check installed emulator support and input ranges first; use adb emu event send, synchronize frames, move two contacts apart/together, and release both in finally. Derive coordinates from fresh proof-viewer screenshot and actual input ranges. Do not use gRPC/new services, disable console authentication or guess unsupported event codes.",
+    "execution_boundary": "Only completed-order proof viewer over a screen without financial action controls, after observed correct image. Capture before/held-contacts/after zoom and reset; actual gesture verification still pending. If supported commands do not work, do not claim pinch acceptance.",
+    "remaining_native_checks": [
+      "Talal monthly account/current and archived months/carry/net metrics/10-row ledger pagination and drills.",
+      "Read-only financial dialogs: narrow/wide/fontScale/keyboard/input retention; no real submit or keyboard action that confirms payment.",
+      "Proof viewer image fit/buttons/pan/pinch; landscape PDF export/view; restore temporary device display/input diagnostics."
+    ]
   }
 }
