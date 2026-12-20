@@ -2,17 +2,22 @@
   "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
   "status_branch_only_never_merge": true,
   "source_pr": 2533,
-  "verified_source_head": "d8556d503051250dd0232f836d1e8d1134143c79",
+  "verified_source_head": "47182a802bed6ce35f5b849d022d30d7ed5f3eb4",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Complete native census and local source verification; exact-head CI and release pending",
-  "native_saved_snapshot_as_of": "2026-12-20T12:41:18.038571+00:00",
+  "phase": "Source PR2533 merged normally; exact actual merge A candidate pending; cloud editor disconnected",
+  "native_saved_snapshot_as_of": "2026-12-20T15:41:18.038571+03:00",
   "population": {
     "driver_identities": 11,
     "drivers_with_reviews": 6,
     "distinct_review_orders": 62,
     "unidentified_references": 0,
-    "completed_first_resource_pages": [8, 8, 8, 2],
+    "completed_first_resource_pages": [
+      8,
+      8,
+      8,
+      2
+    ],
     "completed_first_resource_distinct_orders": 26,
     "actual_native_pages": 12,
     "current_order_statuses_checked": 62,
@@ -25,7 +30,7 @@
     "delivered_rejected_receipt_reviews": 3
   },
   "evidence": "Actual authenticated native summary and all 12 review pages share one saved as-of and reconcile 62 unique identified orders. Every current status was read through canonical MCP/native lookup. Five complete active-driver lists independently match 14 ongoing orders and show the remaining binding absent. Original December 16 observer-only proof accepts all three rejected receipt provenance chains and their sealed original rejection decisions; financial fingerprint unchanged. Ten of the current 18 provider-review cases exist as review cases in that older snapshot and all ten project outside driver scope. This is explicitly not proof that the older snapshot contains all current reviews. Private evidence retains per-order details and owner executor clarifications; no customer/order/driver records are committed.",
-  "verified_source_behavior": "Source PR2533 separates status/payment/delivery reviews, excludes internal carrier completion and unrelated courier dispatch checks, preserves earned fees, accepts matching rejection/resubmission provenance without approval, and gives specific assignment/receipt/earning guidance. 315 backend cases PASS using a dedicated disposable real Mongo replica set; 9 rendered frontend cases PASS. Zero skipped/deselected backend cases. Official source-base resolver accepts exact reviewed J1575 and no intent event exists in J..source head.",
+  "verified_source_behavior": "Final reviewed source: 455 backend cases PASS on disposable real Mongo including canonical assignment-index contracts; 9 frontend cases PASS. Two independent review findings reproduced and fixed. Exact47182 four required checks PASS; no failed checks at source-only normal merge.",
   "findings_in_progress": [
     "Current in-transit deliveries can carry unrelated courier validation warnings",
     "Canceled cases can retain fee warnings, including inactive-shipment warnings requiring separate admission analysis",
@@ -40,5 +45,9 @@
   ],
   "production_changed_by_this_task": false,
   "deployment": "No lease or /app/Live mutation by this task. Snapchat handed the next window back after newer GREEN/verify3/actual statusfalse. Current IAB Code link cannot reconnect and Portal is loading; request only the current Code URL through the already authorized coordination chat. Do not infer current guard state from the prior handoff.",
-  "next_safe_action": "Finish exact-head source CI/review, normal source-only merge, build actual merge A with official J1575, freeze new intent-only B, then follow protocol v5. Independently read actual guard before /app changes. Restore cloud UI access through the current Code/Portal, without another publisher's lease or bypass. Do not merge this status branch."
+  "next_safe_action": "Wait for official candidate50640587747 on actual merge A1b374/J1575; validate artifact exact Git manifests/digest/identity; freeze fresh intent-only B on codex/delivery-review-final-release-20261220. Do not reuse artifact17370750837/Sd855. Restore cloud terminal and read actual guard before any /app change or rehearsal. No new lease or publish.",
+  "source_merge_a": "1b3740cc67224282677ba1cb1150e353e8939468",
+  "final_candidate_run": 50640587747,
+  "production_branch_changed": true,
+  "live_deployment_changed": false
 }
