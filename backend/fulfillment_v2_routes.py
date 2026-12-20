@@ -944,6 +944,7 @@ async def build_order_fulfillment_decision(
             "_id": 0,
             "salla_product_id": 1,
             "mezan_product_id": 1,
+            "mezan_preparation_routes_v1": 1,
             "sku": 1,
             "name": 1,
         },
@@ -1100,16 +1101,51 @@ async def build_order_fulfillment_decision(
         inventory_allocations: list[dict[str, Any]] = []
         preparation_satisfied_by_ready_stock = False
         specifications = order_item_specifications(item)
+        from option_preparation_policy import FIELD, apply_route, current_policy, resolve
+        from option_preparation_plan import READY, SUPPLIER
+        plan = review_state.get("option_plan")
+        if (review_state.get("_resolve_options") and product.get(FIELD)
+                and bundle_line is None and not plan):
+            try:
+                if (len(locations) >= 20000 or len(existing_reservations) >= 50000
+                        or not specifications and (getattr(item, "options_raw", None)
+                                                   or review_state.get("options"))):
+                    raise ValueError("incomplete_input")
+                policy = await current_policy(db, user_id, product)
+                plan = resolve(policy, specifications,
+                               {"salla_product_id": product_id, "mezan_product_id": product["mezan_product_id"]},
+                               quantity, stock_rows)
+                if (review_state.get("supplier_export") is False
+                        and review_state.get("route_source") != "product_default"
+                        and plan["route"] == SUPPLIER):
+                    raise ValueError("manual_exclusion")
+                apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
+            except ValueError as exc:
+                raise HTTPException(409, detail={"code": "option_preparation_review",
+                    "reason": str(exc), "order_item_id": item.order_item_id,
+                    "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if plan:
+            direct_assembly = plan["route"] == READY
+            classification = {
+                **classification, "configured": True,
+                "resolved_type": FULFILLMENT_TYPE_INSTANT if direct_assembly else "requires_preparation",
+                "requires_preparation": not direct_assembly,
+                "requires_branch_inventory": plan["covered"],
+                "supplier_export_eligible": plan["route"] == SUPPLIER,
+                "direct_assembly": direct_assembly,
+                "option_preparation_route": plan["route"],
+            }
         if classification["requires_branch_inventory"]:
             selection = choose_inventory_rows(
-                rows=stock_rows,
+                rows=([r for r in stock_rows if r["key"] in plan["keys"]
+                       and r.get("preparation_state") == "ready_complete"] if plan else stock_rows),
                 identifiers=identifiers,
                 quantity=quantity,
-                order_specifications=specifications,
-                preparation_required=classification[
-                    "requires_preparation"
-                ],
+                order_specifications=plan["physical"] if plan else specifications,
+                preparation_required=False if plan else classification["requires_preparation"],
             )
+            if plan and not selection["available"]:
+                raise HTTPException(409, detail={"code": "option_stock_changed"})
             inventory_available = selection["available"]
             available_quantity = selection["available_quantity"]
             warehouse_ids = selection["warehouse_ids"]
@@ -1166,7 +1202,7 @@ async def build_order_fulfillment_decision(
     if any(row.get("bundle") and not row.get("bundle_ready") for row in lines):
         decision["blockers"] = list(dict.fromkeys([*decision["blockers"], "bundle_components_incomplete"]))
         decision.update(ready_to_ship=False, route_stage="reviewed", preparation_stages_required=True)
-    if bundle_lines:
+    if bundle_lines or any(row.get("option_preparation_route") for row in lines):
         decision["supplier_export_order_required"] = any(
             row.get("supplier_export_eligible") for row in lines)
     assembly_operational_items = [
