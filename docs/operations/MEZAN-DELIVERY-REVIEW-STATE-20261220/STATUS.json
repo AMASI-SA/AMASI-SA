@@ -2,7 +2,7 @@
   "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
   "branch": "codex/monitor-delivery-state-20261220",
   "reviewed_base": "711d8046982a4067ff5c3917c7b342a2bd90b7e3",
-  "phase": "WIP: source classification regression slice verified; status display pending",
+  "phase": "WIP: classification and saved status display verified; native integration and exact-head CI pending",
   "scope": [
     "Do not attribute provider statement conflicts to a driver solely through a shared order",
     "Exclude active native driver assignments before validating an unrelated courier dispatch tariff",
@@ -22,9 +22,13 @@
     "exit_status": 0,
     "passed": 41,
     "deselected_mongo_integration_cases": 3,
-    "limits": "Original archive observations are from December 16, not current production census; current UI/source status and payment were read separately. Broader integration and UI verification pending."
+    "status_display_tests": "46 backend cases passed, including scoped HTTP paging/access tests and stale/ambiguous/foreign status rejection; 7 rendered frontend cases passed",
+    "original_archive_projection": "Native report-state reader plus real review_groups projects the delivered case only in Salla with provider_statement_identity_conflict, not under its driver. In-memory financial evidence fingerprints unchanged; observer-only database connection.",
+    "integration_progress": "First broad run: 217 passed, 4 failed before execution because dedicated local Mongo URI was not set. Disposable loopback replica set supplied for fresh full run; result pending.",
+    "limits": "Original archive observations are from December 16, not current production census; current UI/source status and payment were read separately. Full native integration and CI still pending. Windows CRA test discovery required explicit src testMatch; 7 tests actually executed."
   },
   "production_changed": false,
   "deployment": "Not started; no lease owned and no shared /app changes",
-  "next_safe_action": "Add bounded authorized status display, verify relevant source and native review regressions, inspect diff, then open a draft source PR. Refresh production ref and actual guard status before any release work."
+  "continuation_ledger": "Issue 1006 comment rejected with GitHub 403 because it exceeds 2500 comments; use the existing monitoring continuation issue 2436 without overwriting other sections.",
+  "next_safe_action": "Complete disposable real-Mongo integration, inspect the complete diff, then open a draft source PR and exact-head CI. Refresh production ref and actual guard status before any release work."
 }

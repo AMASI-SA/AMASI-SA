@@ -1,8 +1,8 @@
 """Attach proven canonical order references without changing financial evidence.
 
 The query is restricted to the current owner's exact Salla source IDs. Only
-identity and refresh metadata are read; numbers, balances and settlements come
-unchanged from the operational report supplied by the caller.
+identity and refresh metadata are read, with optional saved order status for
+review pages. Balances and settlements remain unchanged from the caller's report.
 """
 from collections import defaultdict
 from copy import deepcopy
@@ -65,13 +65,15 @@ def _mark(details, reason):
         notes.append(NOTES[reason])
 
 
-async def attach_order_numbers(db, owner, result):
+async def attach_order_numbers(db, owner, result, *, include_status=False):
     """Return a copied report with labels proven by one bounded read only."""
     enriched = deepcopy(result)
     targets = []
 
     def target(row, containers):
         row['order_number'] = None
+        if include_status:
+            row['order_status'] = row['order_status_name'] = None
         identity = _identity(row.get('order_id'))
         if identity is None:
             _mark(containers, 'identity')
@@ -119,7 +121,8 @@ async def attach_order_numbers(db, owner, result):
             variants.append(int(identity))
     query = {"user_id": owner, "raw_by_source.salla_direct.id": {"$in": variants}}
     try:
-        documents = await asyncio.wait_for(db['unified_orders'].find(query, PROJECTION)
+        projection = {**PROJECTION, "raw_by_source.salla_direct.status": 1} if include_status else PROJECTION
+        documents = await asyncio.wait_for(db['unified_orders'].find(query, projection)
             .limit(MAX_ROWS + 1).to_list(length=MAX_ROWS + 1), timeout=10)
     except (PyMongoError, asyncio.TimeoutError):
         for details, _, _ in targets:
@@ -143,7 +146,7 @@ async def attach_order_numbers(db, owner, result):
             return enriched
         grouped[identity].append(document)
 
-    numbers, problems = {}, {}
+    numbers, statuses, problems = {}, {}, {}
     for identity in identities:
         matches = grouped[identity]
         if len(matches) != 1:
@@ -164,6 +167,11 @@ async def attach_order_numbers(db, owner, result):
             problems[identity] = "missing"
         else:
             numbers[identity] = number
+            if include_status and isinstance(raw.get('status'), (str, dict)):
+                from operational_delivery_register import order_status
+                key, label = order_status(raw)
+                if _text(key) and _text(label):
+                    statuses[identity] = (key, label)
     by_number = defaultdict(set)
     for identity, number in numbers.items():
         by_number[number].add(identity)
@@ -176,4 +184,6 @@ async def attach_order_numbers(db, owner, result):
             _mark(details, problems[identity])
         else:
             row["order_number"] = numbers[identity]
+            if include_status and identity in statuses:
+                row['order_status'], row['order_status_name'] = statuses[identity]
     return enriched
