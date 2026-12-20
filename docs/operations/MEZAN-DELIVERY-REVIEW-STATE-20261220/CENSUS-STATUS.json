@@ -5,7 +5,7 @@
   "verified_source_head": "a20e548737b6ac26715b10fe5a792f6cc97e9393",
   "status_branch": "codex/delivery-review-census-status-20261220",
   "request": "Classify every current order-review case across all native store drivers, resolve underlying defects, and show in-transit status separately from real financial exceptions.",
-  "phase": "Cloud workspace FF to reviewed D complete; all1456 originals unchanged; official adapter/lease/publish pending; NOT LIVE",
+  "phase": "Cloud D reviewed; all originals retained, one documented append-only internal log; official adapter/lease/publish pending; NOT LIVE",
   "native_saved_snapshot_as_of": "2026-12-20T15:41:18.038571+03:00",
   "population": {
     "driver_identities": 11,
@@ -45,11 +45,11 @@
   ],
   "production_changed_by_this_task": false,
   "deployment": "Not started: no adapter, lease, prepare/prepublish or publish at this checkpoint.",
-  "next_safe_action": "Run fresh actual guard statusfalse, official Cloud yarn build adapter with pinned public origin and bytecode disabled, capture sanitized log, verify identity equals intent and preserved entries. Only then own prepare/immediate prepublish/one publish/newer GREEN/officialverify3/actualstatusfalse; then genuine Live monitoring/heartbeat acceptance.",
+  "next_safe_action": "Run the reviewed private orchestration after fresh actualstatusfalse: preserve the explicit metadata anchor and require append-only retention there, exact equality elsewhere; run official Cloud yarn build with reviewed origin/bytecode disabled. Require identity/package/preservation proof before own prepare/immediate prepublish/one publish/newer GREEN/officialverify3/actualstatusfalse.",
   "production_branch_changed": true,
   "live_deployment_changed": false,
   "initial_source_pr": 2533,
-  "checkpoint_observed_at": "2026-12-20T17:17:48.635105+00:00",
+  "checkpoint_observed_at": "2026-12-20T17:27:49.170794+00:00",
   "reviewed_current_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
   "final_actual_source_merge": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
   "final_intent_b": "e18fbe2a33dcbcea75ae61d4610d40a8718cec22",
@@ -111,7 +111,7 @@
     "control_dir": "/app/.release-preserved/monitor-driver-2541-20261220",
     "preserved_entries": 1456,
     "env_files": 2,
-    "all_original_bytes_and_modes_same": true,
+    "all_original_bytes_and_modes_same": false,
     "baseline_sha256": "8337b427edef326e28cbfb2e0e99f71153d5e26ed9901fd66ed657a0999a181a",
     "baseline_archive_bytes": 104058880,
     "ff_proof_sha256": "a6351cba98e69d85d20bfb0b29a742daea0409f03a4a10697e52ce43bcd99e73",
@@ -123,7 +123,25 @@
     "publish_started": false,
     "live_changed": false,
     "financial_or_source_data_write": false,
-    "coordination": "Snapchat chat acknowledged receipt; no Live save/source/lease/publish until our GREEN+officialverify3+actualstatusfalse handoff."
+    "coordination": "Snapchat chat acknowledged receipt; no Live save/source/lease/publish until our GREEN+officialverify3+actualstatusfalse handoff.",
+    "ff_all_original_bytes_and_modes_same": true,
+    "all_original_entries_retained": true,
+    "exact_original_entries_after_append": 1455,
+    "preservation_preflight": "First orchestration attempt stopped before yarn/start/result: unexpected byte equality change in one untracked internal metadata log. No official adapter executed.",
+    "documented_append_only_metadata": {
+      "path": ".emergent/stripped_env_names",
+      "mode": 420,
+      "original_bytes": 745803,
+      "original_sha256": "1f926c9670572bc903414da65af9f7a01d5e7ec5dc1aa37b0497b59fbfe1ab76",
+      "observed_bytes": 746518,
+      "observed_sha256": "06b86f69a881b3ea8ee51820be8bf4f8eed9ae33a4d8af9cd21db93ba564b825",
+      "original_is_exact_prefix": true,
+      "appended_bytes": 715,
+      "original_verified_from_baseline_tar": true,
+      "repo_writer_search": "No occurrence in scripts/backend/frontend/workflows; do not infer a writer identity from the path alone."
+    },
+    "next_orchestration_boundary": "Keep original baseline immutable. Verify only this non-governed untracked path may append; preserve its full current anchor separately. Every other entry must remain exact, including env files. Official guard/source/intent/package checks unchanged.",
+    "reviewed_orchestration_source_sha256": "bbb44b5c3ff4dd078e4583b4fbc9889ae512a586b52eb8722c3f6c22585a9def"
   },
   "preview_workspace_changed": true
 }
