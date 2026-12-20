@@ -615,3 +615,29 @@ verification. It is not an Auth0 or Live configuration handoff. Root continues
 without CUA or configuration changes until the explicit newer GREEN,
 official verify3 and actual statusfalse handoff. No additional owner browser
 restoration or publication approval is requested by Root.
+
+## Shared2547 formally published; Auth0 read window queued
+
+The authorized coordinator relayed the publisher's successful full verification
+and actual statusfalse for event96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6. New GREEN
+was Dec21 00:40 Asia/Riyadh/platform2e4b4e2; unchanged official verify finished
+2026-12-20T22:00:38.630366Z with exit0/verified=true/checks3 and784 frontend
+requests per round. The exact identity is A27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a /
+Dc6a40a9a17ced4efed7033b83ac98c48b8d9afe8 /
+rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77.
+
+Root independently read GitHub PR2547's natural merge and tracked release
+intent, and the coordinator's exact safe receipt comment. These corroborate
+the identities and reported receipt metadata. Root did not rerun Guard verify,
+read the remote receipt file or recompute its filesystem hash. The new source
+manifest retains the reviewed gateway and Snapchat blobs, so the scope/binding
+diagnostic boundary is unchanged. Metadata and limits are retained in
+shared-publication-c6a40a9a-20261221.json.
+
+Formal release completion does not establish balance/statement acceptance or
+permission to activate sending, make financial corrections or launch paid ads.
+The coordinator scheduled an explicit-release functional reader window, then
+a five-minute monitoring Native window, then a separately coordinated five-
+minute Auth0 read-only window. Root requested/acknowledged its place but has
+not received a start cue. Do not start CUA or save Live until that cue; no
+Root source, environment, database, grant, financial or advertising write occurred.

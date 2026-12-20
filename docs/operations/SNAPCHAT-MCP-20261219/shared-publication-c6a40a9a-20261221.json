@@ -1,0 +1,53 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "evidence_kind": "Delegated official publication proof with independent GitHub metadata corroboration",
+  "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+  "intent_git_sha": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+  "deployment_git_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+  "event_id": "96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6",
+  "visible_green_as_reported": "2026-12-21 00:40 Asia/Riyadh",
+  "platform_version_as_reported": "2e4b4e2",
+  "publisher_official_verification": {
+    "exit_code": 0,
+    "verified": true,
+    "checks": 3,
+    "frontend_requests_per_round": 784,
+    "finished_at": "2026-12-20T22:00:38.630366Z",
+    "boots_as_reported": [
+      "2026-12-20T21:39:40.933641Z",
+      "2026-12-20T21:39:46.125122Z"
+    ],
+    "subsequent_guard_status_exit": 0,
+    "subsequent_guard_status_active": false,
+    "abort_performed": false
+  },
+  "publisher_reported_receipt_metadata": {
+    "raw_receipt_sha256": "58d4fcadedc7aa21618367d20ac59426c02f1de5748791825c75cd74f167a320",
+    "summary_sha256": "c56042deb2ee3d4bcafc78948df734ab4965dcb203c57a8077217c2453f9dfa7",
+    "status_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "safe_receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-post-verification-proof/safe-handoff.json",
+    "safe_receipt_sha256": "893a969cb6a9cc2e8e5b369907806ae90f252a017cd4d50503a53053787ff5b4",
+    "hashes_independently_recomputed_by_root": false
+  },
+  "independent_github_reads": {
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2547",
+    "pr_merged": true,
+    "intent_blob_sha": "6d0f505c0a61d55fdea8ecc79f03989a8d08aaf5",
+    "intent_source_and_release_identity_match_report": true,
+    "receipt_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2436#issuecomment-7895471843",
+    "receipt_comment_updated_at": "2026-12-20T22:06:19Z",
+    "receipt_comment_read": true,
+    "reviewed_gateway_git_blob_retained": "d600ee14ba4a61f51fa6ff28b0e397af577a3f76",
+    "reviewed_snapchat_git_blob_retained": "f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a"
+  },
+  "root_limits": {
+    "guard_verify_run": false,
+    "remote_receipt_file_read": false,
+    "financial_acceptance_claimed": false,
+    "activation_or_sending_authorized_by_this_record": false,
+    "root_cua_window_handed_off": false,
+    "root_production_configuration_or_data_write": false
+  },
+  "next_safe_action": "Wait for the functional readers' explicit releases and the coordinator's Auth0 read-only start cue; no concurrent CUA or Live save."
+}
