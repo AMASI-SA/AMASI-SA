@@ -411,3 +411,24 @@ browser action-time confirmation before saving expanded permissions. Verify
 saved versus runtime-effective configuration separately, then reauthorize
 the two connector scopes and run authenticated read-only Snapchat acceptance.
 No old release identity, foreign lease or stale prepared payload may be reused.
+
+## Retry requested; current publisher owns the window — 2026-12-20T19:45Z
+
+The owner requested another attempt. Fresh read-only chat status shows the
+next publisher actively using CUA and preparing its /app baseline; no final
+GREEN/verify3/statusfalse handoff has been received. Root has not opened CUA,
+changed /app or saved Live during that window. The authorized monitoring
+coordinator was asked to provide its actual completion/handoff and arrange a
+limited Snapchat configuration window afterward, without interrupting it.
+
+A fresh Plugin Management permission read still records seven Primary OAuth
+scopes, with neither Snapchat read nor write. Existing app permission settings
+were inspected only, not modified. The available management tools expose no
+connector reauthorization operation; their permission preference is not an
+OAuth scope grant. No alternative plugin or binding store was created.
+
+Live saving, required action-time approval, runtime verification, connector
+reauthorization and Public Profile remain pending. Continue from the explicit
+next-publisher handoff; do not treat a statusfalse read during its baseline as
+permission to interfere with its browser/configuration window. Production
+changed by Root in this retry: no. This is a waiting checkpoint, not completion.
