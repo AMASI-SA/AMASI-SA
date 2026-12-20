@@ -1,0 +1,72 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "client_date_asia_riyadh": "2026-12-21",
+  "observed_interval_utc": ["2026-12-20T22:38:45Z", "2026-12-20T22:50:01Z"],
+  "scope": "Direct Auth0 administrative read and unsaved preparation of two user-delegated client permissions",
+  "owner_stopped_cross_chat_coordination": true,
+  "further_cross_chat_messages_or_waits_performed": false,
+  "api_settings": {
+    "expected_mezan_mcp_identifier_matches": true,
+    "permission_definitions": 8,
+    "snapchat_read_definition_present": true,
+    "snapchat_write_definition_present": true,
+    "rbac_enabled": false,
+    "user_delegated_access_policy": "Per-app authorization",
+    "client_access_policy": "No apps allowed",
+    "allow_skipping_user_consent": true,
+    "allow_offline_access": true,
+    "settings_changed": false
+  },
+  "selected_existing_chatgpt_grant": {
+    "persisted_user_delegated_permission_count": 6,
+    "available_permission_count": 8,
+    "existing_permissions": [
+      "mezan:read",
+      "mezan:google_ads:read",
+      "mezan:google_ads:write",
+      "mezan:finance:read",
+      "mezan:products:read",
+      "mezan:products:write"
+    ],
+    "missing_permissions": ["mezan:snapchat_ads:read", "mezan:snapchat_ads:write"],
+    "always_grant_all_current_and_future_permissions": false,
+    "other_visible_chatgpt_grants_have_one_permission_each": true,
+    "unique_visible_chatgpt_grant_with_existing_six_permissions": true
+  },
+  "reconnect_log_correlation": {
+    "selected_client_login_utc": "2026-12-20T20:17:25.901Z",
+    "selected_client_code_exchange_utc": "2026-12-20T20:17:39.491Z",
+    "event_type": "seacft",
+    "same_client_as_selected_six_permission_grant": true,
+    "login_and_code_exchange_subjects_equal": true,
+    "code_exchange_audience_matches_expected_mcp_api": true,
+    "client_is_first_party": false,
+    "code_exchange_log_scope_field": null,
+    "authorize_request_scopes_independently_proven": false,
+    "exact_current_tool_caller_subject_matched_to_live_owner_tuple": false,
+    "raw_event_credentials_or_identity_tuple_recorded": false,
+    "limits": "The null scope field in this log is not proof of an unscoped token. Correlation establishes the selected existing client's recent MCP reconnect flow; it does not decode the current tool token or independently verify the Live owner mapping."
+  },
+  "staged_form": {
+    "read_scope_selected": true,
+    "write_scope_selected": true,
+    "existing_six_selection_classes_unchanged": true,
+    "eight_selected_permissions_visually_verified": true,
+    "always_grant_all_permissions_checked": false,
+    "save_button_enabled": true,
+    "save_clicked": false,
+    "persisted_count_still_six": true,
+    "tab_marked_for_continuation": true,
+    "action_time_confirmation_required_before_save": true
+  },
+  "external_changes": {
+    "navigation_tip_dismissed": true,
+    "auth0_permission_or_policy_saved": false,
+    "production_live_or_test_environment_changed": false,
+    "database_changed": false,
+    "governed_source_or_release_lease_changed": false,
+    "financial_or_advertising_write_performed": false
+  },
+  "official_policy_reference": "https://auth0.com/docs/get-started/applications/application-access-to-apis-client-grants",
+  "next_action": "Obtain action-time confirmation to save only the two explicit Snapchat permissions to this existing user-delegated ChatGPT grant, verify persisted eight-of-eight access, then verify a newly issued OAuth grant before retrying Snapchat reads. Live owner mapping and Snapchat Public Profile authorization remain separate, incomplete checks."
+}

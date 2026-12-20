@@ -673,3 +673,42 @@ administrative inspection, followed only by an evidenced minimal correction.
 No additional generic reconnect or paid test was requested. The chronological
 manual-control/lease entries above are superseded by formal2547 completion and
 this explicitly closed read attempt; they are retained as historical evidence.
+
+## Direct Auth0 inspection and staged two-permission correction
+
+On2026-12-21 Asia/Riyadh the owner explicitly stopped coordination with the
+other chat. Root sent no further cross-chat message and performed no further
+cross-chat wait. The Snapchat task continued directly. The Auth0 browser/tab
+was successfully recovered using its known URL; no Portal/Code, source,
+environment, database or release-lease operation was needed.
+
+Direct settings show the correct Mezan MCP API with eight definitions, RBAC
+disabled, User-delegated Access set to Per-app authorization and Client Access
+set to No apps allowed. The existing ChatGPT user-delegated grant with the six
+previous Mezan API permissions lacks exactly the two Snapchat permissions.
+Other visible ChatGPT grants have one permission each. No API policy, RBAC
+toggle, global third-party default or machine-to-machine setting was changed.
+
+The selected client's latest login and code-exchange logs correlate to its
+recent reconnect flow, with identical subjects and the expected MCP audience.
+The code-exchange log's scope field is null: it does not independently prove
+the actual authorize-request scopes or an unscoped current tool token. The
+selected-client correlation is not a substitute for matching the current
+caller to the Live owner tuple before any later binding write. Raw log
+credentials, identities and tuple values were not recorded.
+
+Root staged only mezan:snapchat_ads:read and mezan:snapchat_ads:write in that
+existing User-delegated Access form. All six previous permission selections
+are unchanged; the eight selected chips were visually verified and Always
+grant all permissions remains unchecked. Save is enabled but has NOT been
+clicked: the persisted grant still reports six of eight. Tab9 was marked for
+continuation at the ready Save action. Browser action-time confirmation is
+required before this access expansion, even with the earlier general request.
+
+Details and limits are in auth0-client-grant-review-20261221.json. The next
+step is that specific save after confirmation, its persisted readback, then
+verification of newly issued scopes and authenticated Snapchat reads. Live
+owner binding and Snapchat Public Profile app/provider authorization remain
+incomplete. No paid ad, budget, financial, source, database, Live/Test or
+release write occurred. The old scheduling dependency is superseded by the
+owner's explicit stop-coordination instruction.

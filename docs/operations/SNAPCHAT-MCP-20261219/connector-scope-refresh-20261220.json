@@ -8,14 +8,15 @@
     "control_returned_to_publisher": true,
     "publisher_post_verify_lease_active_as_relayed": false,
     "publisher_formal_release_complete": true,
-    "other_functional_read_windows_pending": true,
-    "root_auth0_or_live_window_granted": false,
-    "root_auth0_read_window_requested_minutes": 5,
-    "root_cua_start_cue_received": true,
+    "coordination_with_other_chats_stopped_by_owner": true,
+    "root_no_longer_awaits_foreign_chat_window": true,
     "new_verified_publication_received": true,
-    "root_cua_handoff_received": true,
     "root_cua_read_attempted": true,
-    "root_read_window_closed_and_returned": true,
+    "root_auth0_administrative_read_succeeded": true,
+    "root_client_grant_two_scope_change_staged_unsaved": true,
+    "root_auth0_save_clicked": false,
+    "action_time_confirmation_required_before_save": true,
+    "root_browser_handoff_tab_preserved": true,
     "status_run_by_root": false,
     "root_cua_or_configuration_change": false
   },
@@ -67,7 +68,8 @@
     "another_generic_reconnect_prescribed": false,
     "consent_absence_alone_treated_as_defect": false,
     "actual_authorize_request_scopes_verified": false,
-    "current_rbac_and_owner_client_grants_inspected": false,
+    "current_api_rbac_and_selected_client_grant_inspected": true,
+    "owner_rbac_role_assignment_required_by_current_api_policy": false,
     "coordinated_auth0_read_only_window_requested": true
   },
   "public_auth0_inspection": {
@@ -79,7 +81,7 @@
     "oidc_scope_list_used_to_diagnose_custom_scope_absence": false,
     "auth0_provisioning_action_or_client_grant_source_found_in_searched_paths": false,
     "searched_paths": [".github", "scripts", "docs", "backend"],
-    "administrative_settings_inspection_complete": false,
+    "administrative_settings_inspection_complete": true,
     "cua_opened_during_publisher_window": false,
     "explicit_admin_window_deferred_until_publisher_verified_handoff": true
   },
@@ -164,12 +166,13 @@
     "snapchat_owner_binding_accepted": false,
     "writes_performed": false
   },
+  "current_administrative_evidence": "auth0-client-grant-review-20261221.json",
   "pending": [
-    "The bounded Auth0 read window was returned after two connection timeouts. Wait for browser restoration and a new explicit coordinated read window; do not resume in the publisher's returned window.",
-    "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
-    "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",
+    "Respect the owner's instruction to stop coordination with other chats; do not send or wait for more cross-chat scheduling messages.",
+    "The two Snapchat permissions are staged in the selected ChatGPT user-delegated grant form. Obtain browser action-time confirmation, then save only this explicit addition and verify the persisted grant changes from six to eight.",
+    "Auth0 RBAC is disabled, user-delegated access requires a per-app grant, and the selected existing ChatGPT grant lacks both Snapchat scopes. Do not enable all future permissions, machine-to-machine access or broader API policies.",
     "Verify newly issued scopes before another connected capability call; do not repeat generic reconnects without changing or verifying the scope request.",
-    "Save owner binding only in a coordinated configuration window with current Guard status and action-time confirmation.",
+    "Before any Live binding save, check current Guard status and verify the exact current caller/owner tuple and any database binding that can shadow the environment fallback. Obtain the applicable browser action-time confirmation.",
     "Verify Public Profile app approval and provider authorization separately."
   ],
   "no_root_writes": [
