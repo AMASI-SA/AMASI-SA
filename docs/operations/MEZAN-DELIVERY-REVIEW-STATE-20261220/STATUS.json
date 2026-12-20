@@ -3,7 +3,7 @@
   "branch": "codex/native-cancel-fee-reviewed-20261220",
   "reviewed_base": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
   "previous_preserved_checkpoint": "codex/monitor-delivery-state-20261220 @ 5a1a300e28b727a3849eabcbd9db5b52afa86b59",
-  "phase": "Historical D18991 official adapter2 PASS; origin advanced to reviewed D2cd727; root release withheld during concurrent publication; Live acceptance pending",
+  "phase": "Historical D18991 official adapter2 PASS; current reviewed D2cd727 publication started once21:14Riyadh under its owner; newer GREEN/verify3/monitor acceptance pending",
   "cancellation_followup": {
     "reviewed_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
     "intermediate_certificate_pr": 2538,
@@ -77,7 +77,7 @@
   "source_pr": 2540,
   "reviewed_current_base": "4c976b0d3a487b13d4e0bd5f732158f3e6ce1378",
   "status_branch_only_never_merge": true,
-  "checkpoint_observed_at": "2026-12-20T18:10:25.639933+00:00",
+  "checkpoint_observed_at": "2026-12-20T18:16:17.748621+00:00",
   "production_branch_changed": true,
   "production_change_scope": "Own actions: reviewed GitHub source/intent merges, Preview FF/empty-key preservation, bytecode quarantine and successful adapter2; no own Live deployment or financial/source-data write. Later origin and concurrent publication recorded separately.",
   "final_actual_source_merge": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
@@ -201,7 +201,29 @@
     },
     "production_origin_observed": "2cd727749ec1e0f07e192942386af219e1664eca",
     "production_origin_review": "Fresh local fetch: D18991 ancestor; reviewed default-off WhatsApp core/integration and intent added through2539/2543/2545. Required B checks and both clean-clone rehearsals pass. No reset/reversion or obsolete D preparation allowed.",
-    "concurrent_publisher_observation": "Read-only recent chat status: WhatsApp owner executing its own prepublish on D2cd727/A393c8e9/rg5-00f6becc; root does not own or touch that lease, terminal or publication.",
+    "concurrent_publisher_observation": "Read-only recent chat status: WhatsApp owner prepared its own lease at18:06:41.956094Z; final prepublish exit0 at18:14:02.789031Z then requested publication once. Root does not own or touch that lease, terminal or publication.",
+    "concurrent_publication": {
+      "event_id": "5a8ef7e8-e743-5be8-98d5-0b4cc6c5d31a",
+      "started_at_riyadh": "2026-12-20T21:14:00+03:00",
+      "actor": "codex-whatsapp-outreach-2537-20261220",
+      "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+      "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+      "request_count_reported": 1,
+      "phase_reported": "Packaging latest changes",
+      "new_GREEN_observed": false,
+      "official_verify3_observed": false,
+      "actual_statusfalse_observed": false,
+      "evidence_boundary": "Read-only latest publisher chat/its durable checkpoint, not an independently operated root deployment."
+    },
+    "public_before_new_release": {
+      "observed_by_root": "Cloud IAB GET /api/health at approximately18:15Z",
+      "source_git_sha": "c2351a1cb0e546863cb9c3a31ab5750549185a40",
+      "release_id": "rg5-a2d33b9a280512d4ccff6d03ef5954d3099b9656483ac4b82da52048ef77ba2d",
+      "identity_critical_frontend_verified": true,
+      "boot_started_at": "2026-12-20T15:39:43.471050+00:00",
+      "new_monitor_source_live": false
+    },
     "workspace_sha_boundary": "workspace_sha records our historical verified FF only; current shared /app may have advanced under the concurrent publisher. Root has not independently re-read current guard/workspace.",
     "root_prepare_started": false,
     "root_publish_started": false
