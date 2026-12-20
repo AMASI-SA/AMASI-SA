@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "exact_B_linux_adapters_reviewed_final_backend_checks_in_progress",
+  "state": "merged_verified_B_awaiting_fresh_app_baseline_and_publication",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -18,7 +18,7 @@
   "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
   "handoff_document": "HANDOFF.md",
   "contract": "CONTRACT.md",
-  "verification": "Fresh corrected combined backend suite:290 passed,6 warnings,10 subtests,391.51s,exit0 using both explicit disposable real-Mongo URIs. After merging exact current Production cancellation-fee source:180 passed725.36s,exit0 including monthly/archive/PDF/correction/cancellation invariants. Fresh post-merge actual native-to-FastAPI contract38 ASGI requests passed,exit0 and fixture cleanup verified. These runs overlap and are not additive. Native AMASI Mobile CI50649184919 succeeded at exact ea66e5cd2956768c118cec8945b109bf04b757fe; all PR411 checks complete/green or deliberate scope skips. Android97 production-profile Metro/Hermes export succeeded with one7.12MB bundle; source checkout clean. Final backend Linux CI and protocol-v5 candidate/rehearsal gates still pending.",
+  "verification": "Fresh finalB Linux CI all applicable checks green. Operational50668117849 backend9377passed151subtests13warnings1005.73s, then113passed60.28s and16passed18subtests0.45s; selectors overlap and are not additive. Browser/mobile/frontend/canonical-worker allgreen. ExactB release50668118067 SUCCESS including both actual Host20/24 Linux clean-clone adapters, complete intent and isolated package checks. ExactA scoped WhatsApp50667357754:230realMongo backend tests zero skips plus3frontend, no source changes afterA. Earlier corrected local realMongo290passed10subtests, postcancellation180 and cross-language38HTTP requests passed. Native fullLinuxCI50649184919 and sole signed97 binary/update proofs complete; actual native acceptance awaits backend publication and resource handoff.",
   "production_changed": false,
   "financial_writes": false,
   "release_lease_created": false,
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "Frozen A27a80/Bfac reviewed and pushed; DraftPR2547. ExactB release workflow50668118067 SUCCESS including actual HostNode20/24 clean-clone adapters; downloaded full evidence independently checked against intent and identical isolated package boundaries. Final3 broad backend checks remain running with no failure observed. No own app change/baseline/lease/prepare/prepublish/publish. Snapchat window then separately timed monitor window must end before shared release work.",
-  "next_safe_action": "Await final3 exact-B checks (Operational Backend, stock eligibility and real-Mongo review); both actual Linux adapters already passed. Await explicit Snapchat completion then the separate monitor refresh/census window completion and CUA release. No baseline, app update or lease until that handoff. If checks pass, ready and normal source-preserving merge exact B, then fresh official inactive status, preserve untracked files, synchronize exact fresh origin, run configured adapter, prepare/prepublish, one publish, explicit newer Succeeded and full official3-probe verification followed by inactive status. Resume preserved AVD only after independent OVH resource release; complete real native acceptance and merge411, then deliver existing verified97.",
+  "release_state": "PR2547 merged normally2026-12-20T19:36:54Z as c6a40a9a17ced4efed7033b83ac98c48b8d9afe8. Fresh fetched merge is exactly Bfac tree; A27 ancestor and only intent differs afterA. All finalB checks complete:38SUCCESS/6scopeSKIP/1NEUTRAL, no pending/failure. Production runtime unchanged and app not updated; no own lease/prepare/publish. Snapchat then monitor windows explicitly ended; fresh post-refresh baseline is required before app/prepare.",
+  "next_safe_action": "CUA handoff is explicit. Restore CUA documentation, run fresh official inactive guard status, capture actual post-monitor baseline and confirm outreach disabled/inflight0, then preserve unrelated/untracked files and safely fast-forward app to exact fresh origin c6a40a9a17ced4efed7033b83ac98c48b8d9afe8. Run configured adapter without lease; prepare/prepublish immediately before one publish. Require newer explicit Deployment Succeeded and full official3-probe verify, then inactive status. Deliver exact identity proof to outreach owner. Resume preserved AVD only after independent OVH resource release; finish native account/font/keyboard/proof/PDF acceptance, merge411 and deliver existing verified97. No financial test writes.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -173,9 +173,9 @@
     "abort_performed": false
   },
   "shared_app_hold": {
-    "state": "Snapchat limited Live-binding window remains active through outreach/monitor relay; last report no value saved yet. After explicit Snapchat completion, a separate five-minute monitor refresh/census timing slot was accepted while finalCI runs. Each participant owns its authorization and gates. Root waits both completion reports and CUA release before baseline/app/prepare/lease.",
-    "root_actions_during_hold": "GitHub and isolated CI evidence only; no CUA or Live write",
-    "financial_or_ad_write_authorization_granted_by_timing": false
+    "state": "Released explicitly2026-12-20T19:34:59.023Z via authorized outreach owner. Snapchat deferred without any Live save; monitor window completed within5min. Root may continue fresh baseline and protocol gates. Other chats keep CUA/Live writes stopped until final proof.",
+    "monitor_refresh_observation": "Original refresh19:33:12.929Z timed out; saved snapshot remained18:16. No retry and no successful fresh census receipt. Source-cache partial internal effects were not excluded; capture new actual baseline, never reuse pre-refresh baseline.",
+    "own_live_writes": false
   },
   "outreach_ingress_pending": {
     "state": "integrated_and_independently_accepted_pending_combined_publication",
@@ -270,23 +270,20 @@
   },
   "exact_B_ci": {
     "head_sha": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+    "state": "all_complete",
+    "success": 38,
+    "scope_skips": 6,
+    "neutral_summary": 1,
+    "pending": [],
+    "failures": [],
     "release_workflow": 50668118067,
-    "release_conclusion": "success",
-    "adapter_jobs": [
+    "operational_balance_workflow": 50668117849,
+    "backend_results": "9377passed151subtests;113passed;16passed18subtests; overlapping selectors not additive",
+    "actual_linux_adapter_jobs": [
       156346631482,
       156346631463
     ],
-    "adapter_evidence_review": "passed; source/runtime/artifact match intent, identical package boundaries on Linux hosts20.20.2 and24.19.0; actual Production Cloud snapshot ordering remains unobserved",
-    "backend_isolated_files": 1709,
-    "frontend_package_files": 1884,
-    "operational_balance_workflow": 50668117849,
-    "pending_observed": [
-      "Operational Balance Backend",
-      "Stock eligibility, reservation and consumption on isolated Mongo",
-      "real-mongo-review"
-    ],
-    "failures_observed": [],
-    "checkpoint_at": "2026-12-20T19:26:03.381924+00:00"
+    "downloaded_evidence_review": "passed, identical isolated package boundaries and exact intent match; actual Production Cloud snapshot ordering not inferred"
   },
   "first_rehearsal_gate": {
     "official_command": "cd /app && python scripts/production_release_guard.py status",
@@ -299,5 +296,19 @@
   "superseded_pull_requests": {
     "2535": "closed; continuity branch retained",
     "2542": "closed; frozen v1 branch retained"
-  }
+  },
+  "release_merge_proof": {
+    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "reviewed_intent_b": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+    "production_branch_merge_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "merged_at": "2026-12-20T19:36:54Z",
+    "same_tree_as_B": true,
+    "source_A_ancestor": true,
+    "only_intent_changed_after_A": true,
+    "production_runtime_changed": false,
+    "shared_app_updated": false,
+    "lease_created": false,
+    "next": "Wait explicit coordinated CUA handoff, then fresh official inactive status before baseline and app synchronization."
+  },
+  "production_branch_head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8"
 }
