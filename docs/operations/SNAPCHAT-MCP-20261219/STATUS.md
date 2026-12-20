@@ -641,3 +641,35 @@ a five-minute monitoring Native window, then a separately coordinated five-
 minute Auth0 read-only window. Root requested/acknowledged its place but has
 not received a start cue. Do not start CUA or save Live until that cue; no
 Root source, environment, database, grant, financial or advertising write occurred.
+
+## Auth0 read window returned after connection failure — 2026-12-21
+
+The coordinator explicitly granted Auth0-only read access from
+2026-12-20T22:22:06Z through22:27:06Z. Root received the cue after continuity
+restoration, checked the clock at22:25:26Z and attempted the existing tab
+immediately. rewriteDocumentation reported an inactive-kernel reset without
+execution. Two standalone getTab calls for the known Auth0 tab then timed out
+after20 and15 seconds, resetting the kernel without returning any initial UI.
+No RBAC state, access policy, requested authorize scopes or user/client grant
+was read. No new cause is established from those failures.
+
+Root closed its CUA activity and explicitly returned the window to the
+authorized coordinator at22:26:15Z, before its end. No Portal/Code operation,
+grant, Live/environment, database, source, lease, financial or advertising
+write occurred. Do not start another browser action in the returned window;
+the next read requires restored browser connectivity and a new explicit cue.
+
+An independent existing-connection metadata read at22:21:54.653370Z succeeded:
+mezan_google_ads_accounts returned one expected store account from
+mezan_google_ads_connections. This establishes that the current caller can
+resolve the existing approved store context. It does not independently reveal
+the exact OAuth subject, distinguish database binding from environment fallback,
+prove Google provider availability or accept the separate Snapchat binding.
+No account identifiers or identity tuple values are stored in this checkpoint.
+
+Twenty Snapchat tools remain exposed, while the last Primary scope read still
+lacks both Snapchat scopes. The next substantive action remains direct Auth0
+administrative inspection, followed only by an evidenced minimal correction.
+No additional generic reconnect or paid test was requested. The chronological
+manual-control/lease entries above are superseded by formal2547 completion and
+this explicitly closed read attempt; they are retained as historical evidence.
