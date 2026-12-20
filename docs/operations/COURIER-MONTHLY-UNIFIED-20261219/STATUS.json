@@ -8,17 +8,17 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "implementation_in_progress_not_release_ready",
+  "state": "implementation_checkpoint_final_integration_and_release_pending",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "1b3740cc67224282677ba1cb1150e353e8939468",
   "integrated_production_checkpoint": "ad4fbc1d9ad7f5eecea9805a243dcb71705e70a0",
-  "continuation_milestone": "Settlement saves now accept a scoped request UUID, return the same saved confirmation request on replay, reject changed input for that UUID, and expose a GET-only status endpoint. They remain pending driver confirmation and do not post money. Focused public HTTP plus existing delivery accounting:18 passed,5 warnings,exit0 on disposable loopback replica set. Monthly account/archive, corrections/final review and proof viewer are in progress; no combined release pass claimed.",
+  "continuation_milestone": "Actual cross-language contract bridge and neutral informational ledger repair verified. Historical accounting raw-collection-name test now admits only exact SHA256-pinned existing offline metadata schema files; separate AST access guard still enforced. WIP: source integration, complete CI, actual device and release gates pending.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
   "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
   "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
   "handoff_document": "HANDOFF.md",
   "contract": "CONTRACT.md",
-  "verification": "Integrated baseline supplier regression:10 passed,6 warnings,9.27s,exit0. Fresh December20 PR2535 baseline06d4ad69:24 successful checks,6 scope/release skips,0 failed/pending. Native statement contracts and baseline frontend CI pass. No monthly-account/review/proof feature is implemented; baseline CI is not release readiness for the agreed new features.",
+  "verification": "Fresh native-to-actual-FastAPI round trip passed38 ASGI requests against a disposable real Mongo: canonical10+10+3 pages and immutable closing, source-locked save/finalize, manual queued acknowledgement then real worker posting150/residual50, complete251-item queue, actual neutral ledger list/details. Direct tsc passes; expo lint0errors48existingwarnings. Local yarn typecheck wrapper stops in the historical Windows assembly-script quoting seam; Linux CI is required. Exact6-line scoped courier route additions now covered by unchanged Auth hash pins; Build25 verifier passes. Full corrected backend combined run is pending.",
   "production_changed": false,
   "financial_writes": false,
   "release_lease_created": false,
@@ -30,7 +30,17 @@
     "Landscape PDF first financial row is the prior balance dated before From; all transactions retained. Synthetic normal/multi-page/empty PDFs visually inspected:7 pages across3 documents."
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
-  "native_state": "Unified account, ledger, correction and shared result UI implemented; focused behavioral suite passes. Durable process-loss request recovery and final integration/typecheck/device validation are still in progress on native task branch.",
+  "native_state": "Unified native UI, durable settlement attempt recovery, actual parser/component tests and real backend DTO bridge pass. Informational ledger rows now explicitly neutral; no monetary reclassification or resumming.",
   "release_state": "WIP implementation checkpoint only. No source-A/intent-B freeze, no lease, no Production write or publish, no new EAS submission. Read-only EAS inventory shows highest existing Android version96;97 is the proposed unused next version, to be rechecked before submission.",
-  "next_safe_action": "Finish native durable pending-attempt recovery and exact final DTO checks; run integrated backend/native verification, device/layout/PDF/update acceptance and remote CI on exact source. Re-fetch both release bases before integration. Only after all accepted requirements pass freeze governed sourceA/intent-onlyB, perform actual Linux adapter rehearsal and current prepare/prepublish/deployment/probe gates, then publish a signed APK above96 and provide verified link. Existing publication authorization persists. Never publish this WIP checkpoint."
+  "next_safe_action": "Collect corrected real-Mongo combined run, integrate current Production cancellation-fee source preserving peers, rerun affected regression and exact-source hosted CI. Continue rendered/device/PDF/update acceptance, then protocol-v5 reviewed sourceA/intent-onlyB and actual Linux adapter rehearsal, fresh own prepare/prepublish/visible success/three official probes. Recheck highest EAS version, build unused97 above96 with same signer and verify update before sharing link. Existing publication authorization persists; no production money/ad/receipt posting and no Play Protect investigation.",
+  "latest_actual_contract_evidence": {
+    "asgi_requests": 38,
+    "result": "passed",
+    "scope": "synthetic disposable loopback Mongo only",
+    "native_selector": "yarn verify:courier-backend-contract",
+    "backend_fixture": "backend/tests/courier_native_contract_fixture.py"
+  },
+  "backend_checkpoint": "1d9f7b6b401072d024aeb6310b7b38ef97098322",
+  "native_checkpoint": "7575effe40049f5a773f8fe2fdefe83e9fac989f",
+  "production_observed_head": "c27357d96effb6c5791c43d4ea628df6b3e5cf84"
 }
