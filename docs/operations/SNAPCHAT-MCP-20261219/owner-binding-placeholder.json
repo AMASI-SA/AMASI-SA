@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "stage": "empty_preview_key_registered_live_grant_pending",
+  "evidence_type": "coordinated_operator_receipt_not_independent_local_filesystem_read",
+  "operator_chat": "01a279e1-9301-7d71-8a75-aff9ff17739d",
+  "observed_at": "2026-12-20T17:10:10.278791Z",
+  "key_name": "MEZAN_MCP_SNAPCHAT_OWNER_BINDING",
+  "target_file": "/app/backend/.env",
+  "empty_placeholder_only": true,
+  "fresh_guard_status_in_same_command": {
+    "active": false
+  },
+  "before_bytes": 7570,
+  "after_bytes": 7606,
+  "preserved_prefix_bytes": 7570,
+  "addition_only": true,
+  "mode_uid_gid_preserved": true,
+  "before_sha256": "209efcf98e5f883d4ec4b010fcecef1037442426fd8ebcce40653c1a46fc2a9c",
+  "after_sha256": "3fb32d6e965a7ea69b6ac1e1a6c02c644088d29977fc5b9aeaf9c02ed0d2c1e3",
+  "private_backup_path": "/app/.release-preserved/snapchat-owner-binding-20261220/backend.env.before",
+  "raw_receipt_path": "/app/.release-preserved/snapchat-owner-binding-20261220/receipt.json",
+  "raw_receipt_sha256": "595c2d8e2cd281286a9ac74e346139dca9cb5a73eeeaaf45a602db1fd8e105bd",
+  "preview_env_changed": true,
+  "live_environment_changed": false,
+  "database_changed": false,
+  "governed_source_changed": false,
+  "release_lease_started": false,
+  "publication_started": false,
+  "snapchat_owner_grant_saved": false,
+  "caller_reauthorized": false,
+  "next_step": "Wait for the coordinated publication handoff with new GREEN, official verify3 and actual statusfalse; then check Secrets registration, rebuild the eight-field mapping from the current verified Live owner source, obtain browser action-time confirmation and save only Live."
+}

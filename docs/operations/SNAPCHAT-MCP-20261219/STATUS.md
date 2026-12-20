@@ -261,3 +261,48 @@ populate only Live and obtain the required browser action-time confirmation
 before saving expanded permissions. Preserve Test and all unrelated keys.
 Do not infer Live activation from preparation or from a sleeping editor.
 No Production configuration, DB, financial or advertising write occurred.
+
+## Empty Preview key registered — 2026-12-20T17:10Z
+
+The retry restored a functioning project terminal in the coordinated
+monitoring chat. After its new actual Guard statusfalse within the same
+command, that operator registered only the previously absent empty Snapchat
+owner-binding key in the real backend/.env loaded by server.py. The original
+7570 bytes remain an identical prefix of the7606-byte result; addition_only
+and mode/uid/gid preservation passed. No existing key was changed or moved.
+The delegated evidence, safe hashes, byte counts and retained receipt paths
+are recorded in `owner-binding-placeholder.json`. This is a projection of
+the coordinated operator's receipt, not an independent workstation read of
+the remote env file or a copy of its secret contents.
+
+The complete before-file backup and raw receipt are retained under
+/app/.release-preserved/snapchat-owner-binding-20261220. Root's separate
+Code20 terminal attempted only a read-only marker; it did not establish a
+timestamp/status result and made no env or source write. Ownership of the
+single placeholder step was explicitly handed back before the successful
+operator command, so no second registration is authorized or needed.
+
+Only Preview configuration changed. The placeholder grants no Snapchat
+access. Live mapping and connector reauthorization remain unsaved/pending.
+At15:56Z the existing authenticated Mezan MCP Google connection still read
+the selected Amasi SAR account; this is connection metadata, not proof of
+Google provider availability. The current Primary link still recorded7
+scopes and neither Snapchat scope. No permission preference was modified.
+
+The monitoring operator will capture its baseline after this limited change
+and proceed with its own release. No Live save was ready before its prepare
+window, so the agreed next safe action is to wait for its explicit handoff:
+new GREEN, official verify3 and actual statusfalse. The announced candidate
+is D18991e65d212df06e1074098f10660861a5424c0, but do not assume it is Live or
+substitute it for the final verified identity. Do not hold up that window
+for a separate Live approval, reuse its lease, or save Live during it.
+
+After handoff, check the new key in Secrets, re-read the current Google Live
+owner tuple and verify the native owner boundary, prepare exactly8 fields,
+and obtain action-time confirmation before saving only the Live Snapchat
+mapping. Preserve Test and every unrelated key. Verify whether the platform
+requires another governed publication; a saved key alone is not proof of
+runtime activation. Then reauthorize the2 connector scopes and test the
+authenticated Snapchat read tools. Public Profile approval remains separate.
+No advertising mutation, paid launch, financial posting, database change,
+governed source update or release lease was performed in this registration.
