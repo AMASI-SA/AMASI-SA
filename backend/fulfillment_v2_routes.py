@@ -473,6 +473,7 @@ def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = Non
                 ),
                 "preparation_state": item.get("preparation_state"),
                 "specifications": item.get("specifications") or {},
+                "purchase_configuration": item.get("purchase_configuration"),
                 "configuration_key": item.get("configuration_key"),
                 "lot_id": item.get("lot_id"),
             })
@@ -1101,7 +1102,7 @@ async def build_order_fulfillment_decision(
         inventory_allocations: list[dict[str, Any]] = []
         preparation_satisfied_by_ready_stock = False
         specifications = order_item_specifications(item)
-        from option_preparation_policy import FIELD, apply_route, current_policy, resolve
+        from option_preparation_policy import FIELD, allocation_rows, apply_route, current_policy, resolve
         from option_preparation_plan import READY, SUPPLIER
         plan = review_state.get("option_plan")
         if (review_state.get("_resolve_options") and product.get(FIELD)
@@ -1137,8 +1138,8 @@ async def build_order_fulfillment_decision(
             }
         if classification["requires_branch_inventory"]:
             selection = choose_inventory_rows(
-                rows=([r for r in stock_rows if r["key"] in plan["keys"]
-                       and r.get("preparation_state") == "ready_complete"] if plan else stock_rows),
+                rows=(allocation_rows(plan, stock_rows, {product_id, product.get("mezan_product_id")} - {None, ""})
+                      if plan else stock_rows),
                 identifiers=identifiers,
                 quantity=quantity,
                 order_specifications=plan["physical"] if plan else specifications,
@@ -1146,6 +1147,12 @@ async def build_order_fulfillment_decision(
             )
             if plan and not selection["available"]:
                 raise HTTPException(409, detail={"code": "option_stock_changed"})
+            if plan:
+                for allocation in selection["allocations"]:
+                    original = [r for r in stock_rows if r["key"] == allocation["inventory_row_key"]]
+                    if len(original) != 1 or original[0]["remaining"] < allocation["quantity"]:
+                        raise HTTPException(409, detail={"code": "option_stock_ambiguous"})
+                    original[0]["remaining"] -= allocation["quantity"]
             inventory_available = selection["available"]
             available_quantity = selection["available_quantity"]
             warehouse_ids = selection["warehouse_ids"]
