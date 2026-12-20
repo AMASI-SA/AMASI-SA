@@ -1,93 +1,168 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "Official delegated release handoff complete: same event96f337d4, green Deployment finished00:40Riyadh/platform2e4b4e2; full verify exit0/verifiedtrue/checks3/784 per probe finished22:00:38Z, then actual statusfalse. Root/Snapchat CUA still await the other publisher's short functional-printing read window; financial acceptance and corrections/recalculation/activation remain held.",
-  "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "phase": "Authenticated Native acceptance captured after verified release: complete observed driver-review cohort has four unique orders; existing owner automation is enabled with a recorded successful run. Full saved-monitor-cycle receipt and historical balance-delta cause remain unverified; financial investigation stays read-only.",
+  "previous_checkpoint": "158d0afee573f2ab86d66b9c82e7c1cefe518007",
+  "historical_status_recoverable_from_git": "158d0afee573f2ab86d66b9c82e7c1cefe518007",
   "current_verified_live_deployment": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_source": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
   "prior_monitor_source_fix": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
-  "private_live_failure_projection_sha256": "6dcb452c56cc78fc1413e0c253a592250f17231fa2379c709000e3bdd8a01f56",
-  "problem": "The original visible-page source refresh timed out before completing source collection, so the native driver review still projects the previous financial snapshot. Publishing the reviewed source fix did not rebuild that snapshot.",
-  "observed_original_refresh": {
-    "requested_at": "2026-12-20T19:33:12.929Z",
-    "failure_logged_at": "2026-12-20T19:34:41.176Z",
-    "ui_click_count": 1,
-    "last_successful_as_of": "2026-12-20T18:16:08.071165+00:00",
-    "native_evidence_ms": 27995.541,
-    "snapshot_unpack_ms": 13090.677,
-    "primary_orders_rows_retained": 21595,
-    "primary_orders_read_ms": 14265.973,
-    "primary_orders_read_outcome": "complete",
-    "source_setup_ms": 17038.204,
-    "source_collection_ms_at_cancel": 43715.734,
-    "aggregate_ms_at_cancel": 56985.6,
-    "cancelled_stages": [
-      "source_delivery_history",
-      "profit_product_supplier",
-      "profit_products",
-      "source_collection",
-      "aggregate"
+  "official_release_handoff_evidence": {
+    "source": "Delegated full official verifier/status/receipt report by authorized publisher; Root did not independently read raw FS bytes or rerun guard",
+    "ui_label": "Deployment finished",
+    "ui_green_time_riyadh": "Dec21 00:40; UI minute precision",
+    "platform_version": "2e4b4e2",
+    "boots_utc": [
+      "2026-12-20T21:39:40.933641+00:00",
+      "2026-12-20T21:39:46.125122+00:00"
     ],
-    "timings_overlap_do_not_sum": true,
-    "no_new_successful_snapshot_confirmed": true,
-    "source_cache_effects_not_independently_enumerated": true
+    "raw_reported_sha256": "58d4fcadedc7aa21618367d20ac59426c02f1de5748791825c75cd74f167a320",
+    "completed_summary_reported_sha256": "c56042deb2ee3d4bcafc78948df734ab4965dcb203c57a8077217c2453f9dfa7",
+    "actual_status_reported_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "safe_receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-post-verification-proof/safe-handoff.json",
+    "safe_receipt_reported_sha256": "893a969cb6a9cc2e8e5b369907806ae90f252a017cd4d50503a53053787ff5b4",
+    "private_delegated_projection_sha256": "1d570768c7129bcc9175152db1db31353572593c77987c36fbdab649ccc8d51c",
+    "financial_statement_monitor_cycle_acceptance": "Release proof is separate; current Native account/cohort and owner automation were subsequently read by Root. Full saved-monitor-cycle receipt remains unverified.",
+    "root_cua_window_granted": true,
+    "next": "Release is complete; do not repeat publication or verifier. Read-only Native capture has completed and focus was explicitly returned."
+  },
+  "independent_native_acceptance": {
+    "method": "Original authenticated owner GET responses plus rendered monitoring UI; no explicit refresh or financial write",
+    "private_curated_projection_sha256": "b8117fc3fdc8ebeb881714a661af9409b82ca5e56cef56640b8961993a85a38e",
+    "projection_is_raw_database_export": false,
+    "capture_finished_at": "2026-12-20T22:13:42.538Z",
+    "snapshot": {
+      "revision": 18459,
+      "as_of": "2026-12-20T20:07:33.303811+00:00",
+      "started_at": "2026-10-31T21:30:01.284707+00:00"
+    },
+    "authorized_parties": 11,
+    "parties_with_cases": 3,
+    "identified_unique_orders": 4,
+    "unidentified_orders": 0,
+    "all_nonzero_party_pages_read": true,
+    "pages_read": 3,
+    "nonzero_party_counts": [
+      1,
+      1,
+      2
+    ],
+    "duplicate_orders": 0,
+    "same_as_of_on_all_pages": true,
+    "visible_ui_review_count": 4,
+    "delivered_evidence_conflicts": 3,
+    "ongoing_delivery_active_binding_evidence_required": 1,
+    "canceled_orders_in_observed_cohort": 0,
+    "normal_ongoing_delivery_or_provider_only_notes_in_observed_cohort": 0,
+    "requested_target_orders_absent_from_complete_observed_cohort": 2,
+    "current_account_composition_independently_read_and_arithmetic_checked": true,
+    "historical_display_transition_cause_verified": false,
+    "names_order_numbers_and_financial_values": "Private projection only; deliberately excluded from Git and issue comments"
+  },
+  "existing_large_cohort_path": {
+    "visible_request_seconds": 85,
+    "scheduled_request_seconds": 300,
+    "owner_enabled_status_verified_at_capture": true,
+    "owner_enabled": true,
+    "interval_seconds": 7200,
+    "last_attempt_at": "2026-12-20T20:06:55.802000+00:00",
+    "last_success_at": "2026-12-20T20:07:33.303811+00:00",
+    "next_due_at_as_observed_not_a_future_promise": "2026-12-20T22:10:03.596000+00:00",
+    "last_outcome": "success",
+    "last_error_code": null,
+    "consecutive_failures": 0,
+    "aggregate_duration_ms": 149669.529,
+    "source_collection_duration_ms": 105036.529,
+    "primary_orders_rows_retained": 21598,
+    "primary_orders_read_elapsed_ms": 14949.91,
+    "financial_coverage_verified": false,
+    "enabled_toggled_or_due_time_reset_by_root": false,
+    "native_read_only_status_route": "/api/operational-balances/automation",
+    "conclusion": "The existing scheduled path completed this workload within its unchanged deadline. Do not add a speculative performance patch or increase capacity/timeouts; the earlier manual-request timeout remains historical evidence, not a proven scheduled-path failure."
   },
   "current_monitor_liveness": {
     "method": "Authenticated original GET /api/integrations/qoyod/worker/status",
     "background_running": true,
-    "background_updated_at_native_mongo_utc": "2026-12-20T19:30:25.492000",
+    "background_updated_at_native_mongo_utc": "2026-12-20T22:12:18.453000",
     "saved_monitor_task_running": true,
+    "qoyod_last_run_ok_is_not_saved_monitor_cycle_proof": true,
     "completed_saved_monitor_cycle_receipt_verified": false
   },
-  "contract": {
-    "observable_outcome": "A measured reduction in the failing original refresh critical path, within the unchanged request deadlines and reader bounds, with identical financial/evidence semantics and current driver-review acceptance after a normal successful refresh.",
-    "environments": [
-      "Owned local checkout",
-      "Disposable or separately isolated original-data benchmark only"
-    ],
-    "scope": [
-      "One demonstrated read/CPU duplication or serial dependency in the original refresh preparation",
-      "Focused regression/performance evidence",
-      "Task documentation"
-    ],
-    "unchanged": [
-      "Principal and commission independence",
-      "Earned driver fees and cancellation rules",
-      "Original delivery/capture/source identity and period evidence",
-      "All owner/session checks",
-      "Revision/CAS and complete immutable archive validation",
-      "Failure/cancellation cleanup and worker isolation",
-      "Financial source writers and approvals",
-      "Production source and current publisher A/B freeze",
-      "Request timeouts, capacity limits and release guard"
-    ],
-    "risks": [
-      "Stale cross-request/owner state reuse",
-      "Loss or corruption of archived history",
-      "Unbounded read/CPU concurrency",
-      "Detached cancellation work",
-      "Incomplete projections or changes to accounting results"
-    ],
-    "completion_evidence": [
-      "Repeatable before/after baseline on the same workload",
-      "Focused regression that detects the original defect",
-      "Financial/archive/evidence parity and negative/cancellation checks",
-      "Proportionate integrated tests and ordinary exact-head CI",
-      "Separate guarded release after the current publisher handoff",
-      "Successful original Live refresh plus complete current Native census and genuine monitoring-cycle evidence"
-    ]
+  "saved_monitor_coverage": {
+    "headers_read": 25,
+    "valid_headers": 25,
+    "partial_headers": 25,
+    "unknown_headers": 0,
+    "zero_observed_count_proves_complete": false,
+    "header_dates_alone_prove_worker_stopped": false,
+    "payroll_observed_count": 1,
+    "payroll_observed_reason": "employee_salary_contract_incomplete",
+    "dated_june_salary_rows_in_observed_page": 0,
+    "undated_source_incident_assigned_a_business_date": false,
+    "full_current_saved_monitor_cycle_receipt_verified": false
   },
-  "diagnosis": {
-    "root": "Native evidence acquisition and critical path; integration owner",
-    "parallel_read_only_snapshot_review": "Existing audit_commerce_cutoff agent; no writes",
-    "parallel_read_only_source_profit_review": "Existing audit_financial_cutoff agent; no writes",
-    "chosen_patch": null,
-    "benchmark_complete": false,
+  "later_storage_header_observed": {
+    "revision": 18460,
+    "as_of": "2026-12-20T22:17:38.200753+00:00",
+    "release": {
+      "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+      "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-20T21:39:40.933641+00:00"
+    },
+    "kind": "storage_manifest",
+    "selected_content_verified": false,
+    "does_not_revalidate_prior_native_counts_or_balances": true
+  },
+  "owner_balance_report_hold": {
+    "active_financial_investigation": true,
+    "publication_hold": false,
+    "financial_write_manual_refresh_recalculation_restore_or_activation_allowed": false,
+    "current_native_account_composition_verified_at_observed_snapshot": true,
+    "historical_balance_transition_or_earlier_cross_app_difference_cause_verified": false,
+    "existing_automation_enabled_state_observed_without_change": true,
+    "all_business_source_immutability_claimed": false,
+    "next": "Review original source binding, executor, earning and receipt evidence; do not invent a balancing movement, delivery time, fee or bank approval."
+  },
+  "coordination": {
+    "root_native_window": "Explicitly released after capture; no Root CUA activity remains open",
+    "snapchat_auth0_window": "Read-only attempt started 22:25:26Z and explicitly released 22:26:15Z; UI failed, no settings readback or writes",
+    "current_cua_owner": "Authorized WhatsApp chat for its scoped save-error diagnosis; Root has acknowledged and remains outside CUA",
+    "root_app_source_env_db_guard_lease_or_live_write": false,
+    "another_window_requires_explicit_coordinated_handoff": true
+  },
+  "performance_diagnosis": {
+    "runtime_patch_chosen": null,
     "runtime_changed": false,
-    "snapshot_review": "No material duplicate full decode; do not change archive or authorization gates for a two-checkpoint saving.",
-    "candidate_hypothesis": "Repeated iteration of the existing encrypted lookup spool repeats decode/BSON work during shipping history preparation; measure before proposing one fused pure pass. Cipher, validation, full source rows and query limits unchanged.",
-    "profile_scope": "Observer-only original archive; ordinary source read profile, not end-to-end Live deadline/financial acceptance.",
-    "ordinary_source_profile": {
+    "scheduled_path_fresh_success_verified": true,
+    "manual_85_second_request_timeout_fixed": false,
+    "speculative_patch_or_deadline_increase_needed_for_observed_scheduled_success": false,
+    "historical_failed_manual_refresh": {
+      "requested_at": "2026-12-20T19:33:12.929Z",
+      "failure_logged_at": "2026-12-20T19:34:41.176Z",
+      "ui_click_count": 1,
+      "last_successful_as_of": "2026-12-20T18:16:08.071165+00:00",
+      "native_evidence_ms": 27995.541,
+      "snapshot_unpack_ms": 13090.677,
+      "primary_orders_rows_retained": 21595,
+      "primary_orders_read_ms": 14265.973,
+      "primary_orders_read_outcome": "complete",
+      "source_setup_ms": 17038.204,
+      "source_collection_ms_at_cancel": 43715.734,
+      "aggregate_ms_at_cancel": 56985.6,
+      "cancelled_stages": [
+        "source_delivery_history",
+        "profit_product_supplier",
+        "profit_products",
+        "source_collection",
+        "aggregate"
+      ],
+      "timings_overlap_do_not_sum": true,
+      "no_new_successful_snapshot_confirmed": true,
+      "source_cache_effects_not_independently_enumerated": true
+    },
+    "historical_observer_profile": {
       "result": "failed at bounded primary-order read; not an end-to-end financial refresh",
       "snapshot_unpack_ms": 7341.208,
       "orders": 21357,
@@ -100,217 +175,56 @@
       "baseline_sha256": null,
       "failure_projection_sha256": "ce0b439f36d1266ae3bcedf12654181d32c62a6359b6bdf5b8021d31da1e8bea"
     },
-    "archive_gate_review": {
-      "source": "Independent read-only source review and original fixtures on immutableD2cd",
-      "roots": 2,
-      "pages": 39,
-      "snapshot_authorization_calls": 36,
-      "only_adjacent_duplicate_checkpoints": 2,
-      "runtime_changes_made": false,
-      "decision": "Insufficient material gain; preserve archive and authorization code unchanged."
+    "observer_database": {
+      "port": 27316,
+      "bind": "127.0.0.1",
+      "process_id": 22324,
+      "original_archive_date": "2026-12-16",
+      "source_revision": 18151,
+      "original_unified_orders": 21357,
+      "observer_read_only_privileges_verified": true,
+      "production_connected": false,
+      "source_or_financial_write": false,
+      "owner_role_verified_from_archived_users": true,
+      "data_and_auth_paths": "Existing private mezan-owner-stage-20261216; credentials not exported",
+      "shutdown_required_after_profile": false,
+      "stopped": true,
+      "owned_pid_and_listener_verified_before_graceful_shutdown": true,
+      "data_and_evidence_retained": true,
+      "whole_archive_immutable_reverified": false
     },
-    "history_query_profile": {
-      "archive_collection_documents": 100,
-      "indexes": [
-        "_id_"
-      ],
-      "queries_first_batch_returned": 0,
-      "millis": [
-        0,
-        1
-      ],
-      "source": "Read-only original Dec16 archive; raw-BSON diagnostic metadata avoided unrelated invalid UTF8 serverInfo decoding without weakening source decoding.",
-      "fresh_live_plan_proved": false,
-      "index_change_proposed_or_made": false
-    }
-  },
-  "coordination": "Authorized WhatsApp chat accepted sole publication responsibility for frozenA27a/Bfac/Dc6a after the other publisher handed it over before any lease. Its latest report confirms successful preparation and its owned lease; final prepublish/publication/verify remain its responsibility. Root CUA, automation reads and Snapchat Auth0/Live windows are explicitly deferred until handoff. No root app/source/Live/lease/publish action in parallel.",
-  "publisher_handoff_pending": {
-    "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
-    "deployment_git_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
-    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
-    "reviewed_runtime_release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
-    "reported_prepare_at": "2026-12-20T20:29:57Z",
-    "reported_prepublish_at": "2026-12-20T21:27:43.408735Z",
-    "reported_prepublish_ready": true,
-    "reported_publish_started": true,
-    "publish_event_id": "96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6",
-    "publish_started_riyadh_ui": "Dec21 00:27 Riyadh; UI minute precision",
-    "publish_phase": "Publisher official full verification and actual inactive handoff received",
-    "reported_lease_active": false,
-    "latest_actual_status_reported_at": "2026-12-20T21:24:14Z",
-    "latest_actual_status_source": "Delegated actual guard read by the authorized publisher; not Root's independent current gate",
-    "manual_control_returned_to_publisher": true,
-    "root_or_snapchat_cua_window_granted": false,
-    "actual_current_status_independently_run_by_root": false,
-    "source": "Explicit authorized publisher message; reviewed identity independently read from local frozen intent, not a new Live acceptance",
-    "blocker": "Release completed and lease closed normally. CUA was explicitly assigned first to the other publisher's short source_incomplete/printing read window; Root/Snapchat need separate explicit timing after its release.",
-    "publisher_checkpoint": "cdca3988b60df54b5794f998be658d0ecf516652",
-    "resume_only_after": "Publisher explicit handoff with new GREEN, official unchanged verify3 and actual statusfalse, or its explicit safe closure before publication. Respect any manual takeover and later lease.",
-    "root_actions_deferred": ["Native driver census", "Owner automation GET/activation acceptance", "Saved monitor cycle receipt"],
-    "snapchat_auth0_window": "Requested, explicitly deferred by publisher; relay delivered. No Root or Snapchat CUA/Live action authorized by timing."
-  },
-  "owner_balance_report_hold": {
-    "active": true,
-    "report_source": "Original later owner clarifications now supply displayed before/after amounts and a separate earlier staff-versus-driver difference. Values are preserved privately, not published. Exact cents, matching timestamps and the actual current Native DTO remain unverified; no duplicate question sent.",
-    "publication_hold": false,
-    "financial_write_or_automation_activation_hold": true,
-    "rollback_restore_or_lease_abort": false,
-    "manual_takeover_pending": false,
-    "current_guard_status": "Publisher actual post-verification status exit0 active:false after full completion22:00:38Z; no Root guard run and no abort. CUA focus not yet handed to Root.",
-    "latest_independent_read": {
-      "revision": 18459,
-      "as_of": "2026-12-20T20:07:33.303811+00:00",
-      "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
-      "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
-      "boot_started_at": "2026-12-20T21:39:46.125122+00:00",
-      "scope": "storage_manifest only; no balance recalculation, selected-content or complete-aggregate proof",
-      "movements": 791,
-      "audit": 973,
-      "courier_reports": 279,
-      "fixed_counts_do_not_prove_balance_or_source_immutability": true,
-      "all_replicas_or_no_dispatch_proved": false
-    },
-    "bounded_source_review": "The c273 booked canceled-driver-fee shortcut is guarded by exact prior identity/money/date/evidence/allocation checks. Existing tests assert exact obligation/fact/movement preservation; this is not a reproduction or dismissal of the live balance report. No patch or redundant test rerun.",
-    "owner_report_root_cause": "not determined",
-    "source_account_trace": {
-      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
-      "driver_app_route": "/api/store-delivery/app/accounts/summary",
-      "owner_route_template": "/api/store-delivery/settlements/driver/{driver_id}/summary",
-      "shared_totals": "store_delivery_settlement_routes._totals -> operational_driver_account_read.read_accounts",
-      "net_basis": "Canonical outstanding_receivable minus outstanding_payable, including openings and reserved noncash responsibilities",
-      "cash_basis": "Separate COD cash less remitted; not the account-net field",
-      "required_sources_beyond_movement_pages": ["driver_payment_review_facts", "engine.obligations", "engine.delivery_register", "validated settlement links"],
-      "same_live_values_or_current_cause_verified": false,
-      "evidence_method": "Read exact accepted source A393 with git show; no access to a driver session and no CUA/API call or auth change",
-      "manual_takeover_still_pending": false,
-      "timing_confirmed_by_publisher": "Actual control returned to publisher after owner confirmation; its release window remains exclusive. Root and Snapchat CUA remain deferred until explicit handoff.",
-      "private_comparison_projection_sha256": "45fec939285213a4a79add2866dd84f79d883edad1c6093b15ea0c86923db2f0",
-      "decision": "Keep both the temporal change and earlier cross-app difference separate. A historical rejected-receipt sum is a hypothesis, not proof of the current financial delta. Inspect the original owner Native summary after control return; do not fabricate a balancing movement."
-    },
-    "next_safe_action": "Respect the owner's scoped publication permission and publisher's recovered exclusive control. It checks actual dispatch/lease and follows fresh gates or continues an already started deployment without a duplicate click. After its explicit handoff, keep balance investigation read-only and compare Native account/statement fields, movements, earned fees and pending/rejected collection responsibilities. No refresh, monetary correction, approval, restore, financial automation activation or lease abort."
-  },
-  "scoped_publication_permission": {
-    "source": "Root directly read the original owner messages in the existing publisher chat",
-    "owner_message_ids": ["01a29551-53ec-76d1-9be8-56bd84af6256", "01a29551-5a47-7b33-ae1e-14454afa0459", "01a29551-6b06-7581-8bfc-a002ad7338ab"],
-    "allowed": "Publish the reviewed frozen update to print statements and review their contents",
-    "financial_investigation_open": true,
-    "financial_correction_recalculation_restore_or_activation_allowed_by_this_permission": false,
-    "advertising_or_message_activation_allowed": false,
-    "manual_takeover_returned_to_publisher": true,
-    "root_or_snapchat_cua_window_granted": false,
-    "actual_current_dispatch_guard_state": "Publisher actual guard21:24:14Z active=true/exact tuple; fresh prepublish21:27:43Z then exactly one confirmed new deployment event96f337d4. No current inactive-state or completion claim.",
-    "new_green_reported": true,
-    "official_verify3_received": true,
-    "actual_statusfalse_received": true,
-    "publisher_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195",
-    "root_action": "Relayed the exact scoped change to authorized WhatsApp and Snapchat chats; no CUA, app, Live, financial, lease or publication operation"
-  },
-  "official_verifier_execution": {
-    "source": "Explicit publisher report of its actual full original verifier launch, not a Root guard call",
-    "started_at": "2026-12-20T21:43:51.127422Z",
-    "finished_at": "2026-12-20T22:00:38.630366Z",
-    "exit_code": 0,
-    "verified": true,
-    "checks": 3,
-    "frontend_requests_per_probe": 784,
-    "child_pid": 196349,
-    "parent_pid": 196348,
-    "unchanged_full_verifier": true,
-    "overall_launcher_timeout": false,
-    "parallel_guard_or_root_status_call": false,
-    "successful_result_or_actual_inactive_received": true,
-    "cua_focus": "Other publisher has a separately allocated short read-only functional/statement window after the completed release; Root/Snapchat remain deferred.",
-    "next": "Do not rerun preparation or publish. Await explicit focus release and Root read-only timing, then perform Native acceptance. No financial recalculation, correction or activation."
-  },
-  "official_release_handoff_evidence": {
-    "source": "Delegated full official verifier/status/receipt report by authorized publisher; Root did not independently read raw FS bytes or rerun guard",
-    "ui_label": "Deployment finished",
-    "ui_green_time_riyadh": "Dec21 00:40; UI minute precision",
-    "platform_version": "2e4b4e2",
-    "boots_utc": ["2026-12-20T21:39:40.933641+00:00", "2026-12-20T21:39:46.125122+00:00"],
-    "raw_reported_sha256": "58d4fcadedc7aa21618367d20ac59426c02f1de5748791825c75cd74f167a320",
-    "completed_summary_reported_sha256": "c56042deb2ee3d4bcafc78948df734ab4965dcb203c57a8077217c2453f9dfa7",
-    "actual_status_reported_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
-    "safe_receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-post-verification-proof/safe-handoff.json",
-    "safe_receipt_reported_sha256": "893a969cb6a9cc2e8e5b369907806ae90f252a017cd4d50503a53053787ff5b4",
-    "private_delegated_projection_sha256": "1d570768c7129bcc9175152db1db31353572593c77987c36fbdab649ccc8d51c",
-    "financial_statement_monitor_cycle_acceptance": false,
-    "root_cua_window_granted": false,
-    "next": "Other publisher must explicitly release its short functional read window before Root or Snapchat CUA. Root will read account/monitor/automation metadata only; no refresh or activation."
-  },
-  "after_green_runtime_observation": {
-    "method": "One independent connected Mezan storage-manifest response; not CUA or an official guard run",
-    "revision": 18459,
-    "as_of": "2026-12-20T20:07:33.303811+00:00",
-    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
-    "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
-    "boot_started_at": "2026-12-20T21:39:46.125122+00:00",
-    "verified_identity_available": true,
-    "selected_content_or_complete_aggregate_verified": false,
-    "all_replicas_runtime_or_balance_equality_proved": false,
-    "tool_call_recalculated_balances": false,
-    "official_verify3_or_inactive_proved": false,
-    "private_projection_sha256": "f75505b0fccb7d88a4c917047344f2269dce758d47fe656c4629244ceb5282f3",
-    "next": "Await publisher complete official verifier and actual inactive handoff, then read original Native account/statement/monitor metadata. No financial/source mutation."
+    "historical_only": "The failed manual request and isolated profile are not a current acceptance failure of the successful scheduled run."
   },
   "accepted_vs_candidate_account_source_review": {
     "before_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
     "after_source": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
-    "byte_identical": ["backend/operational_driver_account_read.py", "backend/operational_balance_service.py", "backend/operational_party_projection_state.py"],
+    "byte_identical": [
+      "backend/operational_driver_account_read.py",
+      "backend/operational_balance_service.py",
+      "backend/operational_party_projection_state.py"
+    ],
     "settlement_totals_ast_equal": true,
-    "changed_validators": ["backend/operational_driver_responsibility.py", "backend/operational_driver_review_report.py"],
+    "changed_validators": [
+      "backend/operational_driver_responsibility.py",
+      "backend/operational_driver_review_report.py"
+    ],
     "validator_scope": "Adds validation and display of approved operational_driver_payment_correction_v1 effects. No claim all account semantics are unchanged where that policy is stored.",
     "current_reported_driver_has_that_policy_proved": false,
     "method": "Immutable Git blob byte comparison and parsed AST only; no backend execution, DB access, alias reversal or CUA",
     "private_projection_sha256": "0b7fdb1f9eb6e5cd4bdfcdb756b881a6089c12cba09aed136cd6fad0af06defc",
     "not_claimed": "Live input/financial/display parity or incident cause"
   },
-  "production_changed_by_this_perf_task": false,
-  "not_claimed": [
-    "All stalled financial entries resolved",
-    "A fresh complete driver census",
-    "A successful current saved monitor cycle",
-    "Unchanged business sources after native evidence acquisition",
-    "A fix or benchmark success before execution"
-  ],
-  "next_safe_action": "Respect the sole publisher's recovered exclusive CUA/release window; no new approval or manual takeover is requested by Root. After explicit handoff read owner automation enabled/last_success/next_due/outcome and current Native driver/statement data only. Keep financial automation activation, refresh/recalculation and balance corrections deferred while the financial investigation remains open. Follow genuine outcomes without due-time resets or speculative performance/source changes; obtain actual monitor-cycle acceptance independently of task liveness.",
-  "isolated_profile_stage": {
-    "port": 27316,
-    "bind": "127.0.0.1",
-    "process_id": 22324,
-    "original_archive_date": "2026-12-16",
-    "source_revision": 18151,
-    "original_unified_orders": 21357,
-    "observer_read_only_privileges_verified": true,
-    "production_connected": false,
-    "source_or_financial_write": false,
-    "owner_role_verified_from_archived_users": true,
-    "data_and_auth_paths": "Existing private mezan-owner-stage-20261216; credentials not exported",
-    "shutdown_required_after_profile": false,
-    "stopped": true,
-    "owned_pid_and_listener_verified_before_graceful_shutdown": true,
-    "data_and_evidence_retained": true,
-    "whole_archive_immutable_reverified": false
-  },
-  "existing_large_cohort_path": {
-    "visible_request_seconds": 85,
-    "scheduled_request_seconds": 300,
-    "source": "backend/operational_demand_refresh.py constants/comment and operational_balance_automation.py",
-    "owner_enabled_status_currently_verified": false,
-    "owner_last_outcome_currently_verified": false,
-    "background_task_liveness_is_not_owner_enabled_or_success_proof": true,
-    "native_read_only_status_route": "/api/operational-balances/automation",
-    "timing_request": "Authorized WhatsApp chat may read safe metadata when it does not interrupt active publisher; otherwise after handoff. No run/save/flag/due-time change requested."
-  },
-  "selected_financial_evidence": {
+  "earlier_bounded_stored_financial_evidence": {
     "revision": 18447,
     "as_of": "2026-12-20T20:07:33.303811+00:00",
     "provider_reports": {
       "records_read": 16,
       "section_complete": true,
       "selected_content_verified": true,
-      "available_record_fields": ["gross", "net"],
+      "available_record_fields": [
+        "gross",
+        "net"
+      ],
       "unsupported_fields_omitted": 224,
       "named_provider_order_principal_or_fee_matching_proved": false
     },
@@ -327,29 +241,41 @@
       "all_order_invoice_and_shipping_postings_verified": false
     },
     "limitations": [
-      "Stored selected-root evidence only; not a current balance calculation or complete ledger.",
-      "Provider gross/net rows do not prove that principal or commission reconciliation is complete.",
-      "Native fresh driver classification and an actual owner automation receipt remain unverified.",
+      "Historical stored selected-root evidence, not a current complete ledger.",
+      "Provider gross/net rows do not prove principal or commission reconciliation completeness.",
+      "Subsequent Native cohort/account and owner automation are documented separately above.",
       "No aliases reversed, financial writes, manual refresh, owner flag or due-time resets."
     ],
     "private_safe_projection_sha256": "766cd73cabac9be2eb9dd8f8dd9e357e267d228dc72e9137236b31667c987450"
   },
-  "later_storage_header_observed": {
-    "revision": 18444,
-    "as_of": "2026-12-20T20:07:33.303811+00:00",
-    "release": {
-      "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
-      "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
-      "protocol_version": 5,
-      "verified_identity_available": true,
-      "boot_started_at": "2026-12-20T19:39:44.965294+00:00"
-    },
-    "source": "Independent connected Mezan read-only manifest after user resume; storage manifest only",
-    "selected_content_verified": false,
-    "complete_aggregate_verified": false,
-    "owner_automation_receipt_verified": false,
-    "fresh_native_driver_census_complete": false,
-    "projection_sha256": "73247d42746eae4c5e24b5e2b2ae48544feb508e9eee7cf7935af01b6a01a931",
-    "action": "No new refresh or write; observe actual owner automation and Native counts after current release window."
-  }
+  "scoped_publication_permission": {
+    "source": "Root directly read the original owner messages in the existing publisher chat",
+    "owner_message_ids": [
+      "01a29551-53ec-76d1-9be8-56bd84af6256",
+      "01a29551-5a47-7b33-ae1e-14454afa0459",
+      "01a29551-6b06-7581-8bfc-a002ad7338ab"
+    ],
+    "allowed": "Publish the reviewed frozen update to print statements and review their contents",
+    "financial_investigation_open": true,
+    "financial_correction_recalculation_restore_or_activation_allowed_by_this_permission": false,
+    "advertising_or_message_activation_allowed": false,
+    "manual_takeover_returned_to_publisher": true,
+    "root_or_snapchat_cua_window_granted": true,
+    "actual_current_dispatch_guard_state": "Publication completed; publisher full verify finished 22:00:38Z and subsequent actual status was inactive. No new guard read or lease action by Root.",
+    "new_green_reported": true,
+    "official_verify3_received": true,
+    "actual_statusfalse_received": true,
+    "publisher_checkpoint": "9e74c8d4f147dccdff6f967a9e7ad95a36ef8a65",
+    "root_action": "Completed coordinated authenticated read-only Native window; no financial correction, refresh, activation, source, environment or lease write."
+  },
+  "production_changed_by_this_perf_task": false,
+  "not_claimed": [
+    "All stalled financial entries or all four remaining source cases resolved",
+    "A full successful saved-monitor cycle receipt",
+    "Complete financial/source coverage for any partial section",
+    "Historical balance-delta root cause or a corrected balance",
+    "Native counts or account values revalidated for the later storage header",
+    "A new financial activation, manual refresh, deadline increase or runtime performance fix"
+  ],
+  "next_safe_action": "Preserve the four-case classification and successful owner-automation evidence. During a later explicitly coordinated read-only window, inspect original source/earning evidence and the actual owner-filtered saved-monitor-cycle receipt if the official Production viewer is available. Honor the financial investigation hold; no refresh, correction, approval, activation or duplicate publication. Do not deploy this documentation branch."
 }
