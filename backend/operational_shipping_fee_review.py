@@ -107,6 +107,7 @@ class DriverEarnings:
         self.assignments_by_order = defaultdict(set)
         self.assignments_by_number = defaultdict(set)
         self.assignment_ids = Counter()
+        self.assignment_rows = {}
         self.payout_drivers = set()
         self.latest_closed_payout = {}
         self.allocation_keys = set()
@@ -114,6 +115,7 @@ class DriverEarnings:
         self.state = self.aggregate.get("engine", {})
         for a in data["store_delivery_assignments"]:
             self.assignment_ids[a.get("id")] += 1
+            self.assignment_rows[a.get("id")] = a
             if a.get("status") == "delivered" and (a.get("financial_source") == NATIVE or a.get("delivery_fee_snapshot") is not None):
                 self.native_order_ids.add(_text(a.get("order_id")))
                 self.native_order_numbers.add(_text(a.get("order_number")))
@@ -165,6 +167,87 @@ class DriverEarnings:
     def has_other_assignment(self, order, assignment_id=None):
         claims = self.assignments_by_order.get(order["id"], set()) | self.assignments_by_number.get(order["order_number"], set())
         return bool(claims) if assignment_id is None else bool(claims - {assignment_id})
+
+    def has_booked_fee(self, order, event):
+        """Retain an exact saved native fee, without admitting or repricing one.
+
+        A cancellation may deactivate or remove its delivery assignment. The
+        recorded fee and original earning remain the authority for that service;
+        existing contradictory money/identity evidence still requires review.
+        """
+        from operational_driver_original_dates import PREFIX, earning_fact
+        oid, root = order["id"], "shipping:" + order["id"]
+        facts, obligations = self.state.get("facts", {}), self.state.get("obligations", {})
+        stored, original = facts.get("native_driver_earning:" + oid), facts.get(PREFIX + oid)
+        try:
+            if self.aggregate.get("owner_id") != self.owner or not isinstance(event, dict):
+                return False
+            if stored is not None:
+                evidence = {**stored, "earned_at": stored.get("earned_at") or stored.get("delivered_at")}
+            elif original is not None:
+                evidence = {**original, "candidate_amount": original.get("amount")}
+            else:
+                return False
+            proof = earning_fact(self.owner, order, evidence)
+            earned, n = _instant(proof["earned_at"]), amount(proof["amount"])
+            if (original is not None and original != proof or n <= 0
+                    or not max(self.start, _instant(order["created_at"])) <= earned <= self.as_of
+                    or event.get("party_type") != "store_driver" or event.get("party_id") != proof["party_id"]
+                    or event.get("order_id") != oid or event.get("order_number") != order["order_number"]
+                    or event.get("assignment_id") != proof["assignment_id"]):
+                return False
+            frozen = facts.get(root)
+            if stored is not None and stored.get("delivered_at") is not None:
+                if (not isinstance(frozen, dict) or frozen.get("party_type") != "store_driver"
+                        or frozen.get("id") != proof["party_id"]
+                        or not delivery_time_matches(frozen, earned, order_id=oid, native_driver_earning=stored)
+                        or _instant(event.get("delivered_at")) != earned):
+                    return False
+            elif original is None:
+                return False
+            previous = [(key, obligations[key]) for key in (root, root + ":base_shipping")
+                        if key in obligations and amount(obligations[key].get("confirmed")) > 0]
+            if len(previous) != 1:
+                return False
+            key, row = previous[0]
+            fee = facts.get(key) or {}
+            if (row.get("id") != key or row.get("kind") != "shipping" or row.get("direction") != "payable"
+                    or row.get("party_type") != "store_driver" or row.get("party_id") != proof["party_id"]
+                    or row.get("currency") != "SAR" or amount(row.get("confirmed")) != n
+                    or fee.get("currency", fee.get("fee_currency")) != "SAR" or amount(fee.get("cost")) != n):
+                return False
+            aid = proof["assignment_id"]
+            if self.assignment_ids[aid] > 1 or self.has_other_assignment(order, aid):
+                return False
+            assignment = self.assignment_rows.get(aid)
+            if assignment is not None and (
+                    assignment.get("user_id") != self.owner or assignment.get("driver_id") != proof["party_id"]
+                    or _text(assignment.get("order_id")) != oid
+                    or _text(assignment.get("order_number")) != order["order_number"]
+                    or not self._native_assignment(assignment) or assignment.get("currency", "SAR") != "SAR"
+                    or assignment.get("financial_handoff_status") != PENDING
+                    or assignment.get("accounting_status") != "operational_only"
+                    or assignment.get("ledger_txn_group_id") or assignment.get("accounting_operation_id")
+                    or assignment.get("delivery_fee_snapshot") is not None and amount(assignment["delivery_fee_snapshot"]) != n
+                    or assignment.get("delivered_at") and _instant(assignment["delivered_at"]) != earned):
+                return False
+            current = self.by_assignment.get(aid, [])
+            if len(current) > 1:
+                return False
+            if current:
+                e = current[0]
+                if (e.get("id") != proof["earning_id"] or self.earning_ids[e["id"]] != 1
+                        or e.get("user_id") != self.owner or e.get("driver_id") != proof["party_id"]
+                        or _text(e.get("order_id")) != oid or _text(e.get("order_number")) != order["order_number"]
+                        or e.get("currency", "SAR") != "SAR" or e.get("status") != "due"
+                        or e.get("financial_source") != NATIVE or e.get("financial_handoff_status") != PENDING
+                        or e.get("accounting_status") != "operational_only"
+                        or e.get("ledger_txn_group_id") or e.get("accounting_operation_id")
+                        or amount(e.get("amount")) != n or _instant(e.get("earned_at")) != earned):
+                    return False
+            return True
+        except (ValueError, ArithmeticError, TypeError, KeyError):
+            return False
 
     def _native_assignment(self, assignment):
         if assignment.get("financial_source") == NATIVE:
