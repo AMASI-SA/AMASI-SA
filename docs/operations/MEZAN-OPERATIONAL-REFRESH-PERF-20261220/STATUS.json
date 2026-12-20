@@ -1,8 +1,8 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "Authenticated Native acceptance captured after verified release: complete observed driver-review cohort has four unique orders; existing owner automation is enabled with a recorded successful run. Full saved-monitor-cycle receipt and historical balance-delta cause remain unverified; financial investigation stays read-only.",
-  "previous_checkpoint": "158d0afee573f2ab86d66b9c82e7c1cefe518007",
+  "phase": "Direct follow-up after user stopped chat coordination: current Native snapshot 18460 and rendered UI independently retain four unique driver-review cases. Owner automation enabled with another recorded success at22:17:38Z; heartbeat and25 partial headers read. Official Production viewer remains unavailable, so full saved-monitor-cycle receipt and historical balance-delta cause are unverified. No financial or runtime change.",
+  "previous_checkpoint": "595d8f040e1f71616859e20d8a20b2e301a8a9b0",
   "historical_status_recoverable_from_git": "158d0afee573f2ab86d66b9c82e7c1cefe518007",
   "current_verified_live_deployment": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_source": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
@@ -28,12 +28,12 @@
   },
   "independent_native_acceptance": {
     "method": "Original authenticated owner GET responses plus rendered monitoring UI; no explicit refresh or financial write",
-    "private_curated_projection_sha256": "b8117fc3fdc8ebeb881714a661af9409b82ca5e56cef56640b8961993a85a38e",
+    "private_curated_projection_sha256": "1bca87bf1e8b9236671436ddab83b1fac7373e352729d01ba27d186eb7ca984f",
     "projection_is_raw_database_export": false,
-    "capture_finished_at": "2026-12-20T22:13:42.538Z",
+    "capture_finished_at": "2026-12-20T22:46:51.824Z",
     "snapshot": {
-      "revision": 18459,
-      "as_of": "2026-12-20T20:07:33.303811+00:00",
+      "revision": 18460,
+      "as_of": "2026-12-20T22:17:38.200753+00:00",
       "started_at": "2026-10-31T21:30:01.284707+00:00"
     },
     "authorized_parties": 11,
@@ -57,7 +57,8 @@
     "requested_target_orders_absent_from_complete_observed_cohort": 2,
     "current_account_composition_independently_read_and_arithmetic_checked": true,
     "historical_display_transition_cause_verified": false,
-    "names_order_numbers_and_financial_values": "Private projection only; deliberately excluded from Git and issue comments"
+    "names_order_numbers_and_financial_values": "Private projection only; deliberately excluded from Git and issue comments",
+    "visible_ui_as_of_riyadh": "2026-12-21 01:17:38"
   },
   "existing_large_cohort_path": {
     "visible_request_seconds": 85,
@@ -65,28 +66,34 @@
     "owner_enabled_status_verified_at_capture": true,
     "owner_enabled": true,
     "interval_seconds": 7200,
-    "last_attempt_at": "2026-12-20T20:06:55.802000+00:00",
-    "last_success_at": "2026-12-20T20:07:33.303811+00:00",
-    "next_due_at_as_observed_not_a_future_promise": "2026-12-20T22:10:03.596000+00:00",
+    "last_attempt_at": "2026-12-20T22:16:58.806000+00:00",
+    "last_success_at": "2026-12-20T22:17:38.200753+00:00",
+    "next_due_at_as_observed_not_a_future_promise": "2026-12-21T00:21:04.040000+00:00",
     "last_outcome": "success",
     "last_error_code": null,
     "consecutive_failures": 0,
-    "aggregate_duration_ms": 149669.529,
-    "source_collection_duration_ms": 105036.529,
-    "primary_orders_rows_retained": 21598,
-    "primary_orders_read_elapsed_ms": 14949.91,
     "financial_coverage_verified": false,
     "enabled_toggled_or_due_time_reset_by_root": false,
     "native_read_only_status_route": "/api/operational-balances/automation",
-    "conclusion": "The existing scheduled path completed this workload within its unchanged deadline. Do not add a speculative performance patch or increase capacity/timeouts; the earlier manual-request timeout remains historical evidence, not a proven scheduled-path failure."
+    "conclusion": "Two successful owner-automation outcomes are directly observed. The prior measured workload fits the existing300s scheduled request. No speculative performance patch, deadline/capacity increase, toggle or due reset was performed.",
+    "prior_successful_workload_measurement": {
+      "as_of": "2026-12-20T20:07:33.303811+00:00",
+      "aggregate_duration_ms": 149669.529,
+      "source_collection_duration_ms": 105036.529,
+      "primary_orders_rows_retained": 21598,
+      "primary_orders_read_elapsed_ms": 14949.91
+    },
+    "latest_status_observed_at": "2026-12-20T22:42:18.193Z",
+    "latest_run_duration_measured": false
   },
   "current_monitor_liveness": {
     "method": "Authenticated original GET /api/integrations/qoyod/worker/status",
     "background_running": true,
-    "background_updated_at_native_mongo_utc": "2026-12-20T22:12:18.453000",
+    "background_updated_at_native_mongo_utc": "2026-12-20T22:45:36.153000",
     "saved_monitor_task_running": true,
     "qoyod_last_run_ok_is_not_saved_monitor_cycle_proof": true,
-    "completed_saved_monitor_cycle_receipt_verified": false
+    "completed_saved_monitor_cycle_receipt_verified": false,
+    "observed_at": "2026-12-20T22:45:47.461Z"
   },
   "saved_monitor_coverage": {
     "headers_read": 25,
@@ -99,7 +106,10 @@
     "payroll_observed_reason": "employee_salary_contract_incomplete",
     "dated_june_salary_rows_in_observed_page": 0,
     "undated_source_incident_assigned_a_business_date": false,
-    "full_current_saved_monitor_cycle_receipt_verified": false
+    "full_current_saved_monitor_cycle_receipt_verified": false,
+    "observed_at": "2026-12-20T22:46:12.573Z",
+    "source_reads_performed_by_overview": false,
+    "financial_posting_performed_by_overview": false
   },
   "later_storage_header_observed": {
     "revision": 18460,
@@ -113,7 +123,9 @@
     },
     "kind": "storage_manifest",
     "selected_content_verified": false,
-    "does_not_revalidate_prior_native_counts_or_balances": true
+    "does_not_revalidate_prior_native_counts_or_balances": true,
+    "subsequent_native_cohort_and_account_verified": true,
+    "subsequent_native_projection_sha256": "1bca87bf1e8b9236671436ddab83b1fac7373e352729d01ba27d186eb7ca984f"
   },
   "owner_balance_report_hold": {
     "active_financial_investigation": true,
@@ -123,14 +135,19 @@
     "historical_balance_transition_or_earlier_cross_app_difference_cause_verified": false,
     "existing_automation_enabled_state_observed_without_change": true,
     "all_business_source_immutability_claimed": false,
-    "next": "Review original source binding, executor, earning and receipt evidence; do not invent a balancing movement, delivery time, fee or bank approval."
+    "next": "Review original source binding, executor, earning and receipt evidence; do not invent a balancing movement, delivery time, fee or bank approval.",
+    "current_native_account_snapshot": {
+      "revision": 18460,
+      "as_of": "2026-12-20T22:17:38.200753+00:00",
+      "started_at": "2026-10-31T21:30:01.284707+00:00"
+    }
   },
   "coordination": {
-    "root_native_window": "Explicitly released after capture; no Root CUA activity remains open",
-    "snapchat_auth0_window": "Read-only attempt started 22:25:26Z and explicitly released 22:26:15Z; UI failed, no settings readback or writes",
-    "current_cua_owner": "Authorized WhatsApp chat for its scoped save-error diagnosis; Root has acknowledged and remains outside CUA",
-    "root_app_source_env_db_guard_lease_or_live_write": false,
-    "another_window_requires_explicit_coordinated_handoff": true
+    "stopped_by_user": true,
+    "outgoing_chat_messages_or_coordination_polling_after_stop": false,
+    "subsequent_work": "Direct read-only first-party Native/UI and connected Mezan reads in this chat only",
+    "root_cua_activity": "Closed; monitoring UI left with four cases at the latest verified as_of",
+    "root_app_source_env_db_guard_lease_or_live_write": false
   },
   "performance_diagnosis": {
     "runtime_patch_chosen": null,
@@ -270,12 +287,89 @@
   },
   "production_changed_by_this_perf_task": false,
   "not_claimed": [
-    "All stalled financial entries or all four remaining source cases resolved",
-    "A full successful saved-monitor cycle receipt",
-    "Complete financial/source coverage for any partial section",
-    "Historical balance-delta root cause or a corrected balance",
-    "Native counts or account values revalidated for the later storage header",
-    "A new financial activation, manual refresh, deadline increase or runtime performance fix"
+    "All four remaining original-source evidence cases financially corrected",
+    "Historical balance-display transition or earlier cross-app difference audited",
+    "Full successful saved-monitor-cycle receipt read",
+    "Complete financial/source coverage for partial sections",
+    "Unchanged business sources or every replica independently verified",
+    "New activation, manual refresh, financial correction, deadline increase or runtime fix"
   ],
-  "next_safe_action": "Preserve the four-case classification and successful owner-automation evidence. During a later explicitly coordinated read-only window, inspect original source/earning evidence and the actual owner-filtered saved-monitor-cycle receipt if the official Production viewer is available. Honor the financial investigation hold; no refresh, correction, approval, activation or duplicate publication. Do not deploy this documentation branch."
+  "next_safe_action": "Continue direct work in this chat only. Keep the four-case original-source action list and current owner-automation proof. Resolve genuine assignment/executor/earning evidence through the original workflow only when the financial investigation permits it; do not invent fees, timestamps or balancing entries. Obtain a genuine owner-scoped saved-monitor-cycle receipt when the official Production viewer is usable. No chat coordination, duplicate publication, financial refresh, activation or limit increase. Do not deploy this documentation branch.",
+  "earlier_native_acceptance": {
+    "method": "Original authenticated owner GET responses plus rendered monitoring UI; no explicit refresh or financial write",
+    "private_curated_projection_sha256": "b8117fc3fdc8ebeb881714a661af9409b82ca5e56cef56640b8961993a85a38e",
+    "projection_is_raw_database_export": false,
+    "capture_finished_at": "2026-12-20T22:13:42.538Z",
+    "snapshot": {
+      "revision": 18459,
+      "as_of": "2026-12-20T20:07:33.303811+00:00",
+      "started_at": "2026-10-31T21:30:01.284707+00:00"
+    },
+    "authorized_parties": 11,
+    "parties_with_cases": 3,
+    "identified_unique_orders": 4,
+    "unidentified_orders": 0,
+    "all_nonzero_party_pages_read": true,
+    "pages_read": 3,
+    "nonzero_party_counts": [
+      1,
+      1,
+      2
+    ],
+    "duplicate_orders": 0,
+    "same_as_of_on_all_pages": true,
+    "visible_ui_review_count": 4,
+    "delivered_evidence_conflicts": 3,
+    "ongoing_delivery_active_binding_evidence_required": 1,
+    "canceled_orders_in_observed_cohort": 0,
+    "normal_ongoing_delivery_or_provider_only_notes_in_observed_cohort": 0,
+    "requested_target_orders_absent_from_complete_observed_cohort": 2,
+    "current_account_composition_independently_read_and_arithmetic_checked": true,
+    "historical_display_transition_cause_verified": false,
+    "names_order_numbers_and_financial_values": "Private projection only; deliberately excluded from Git and issue comments"
+  },
+  "latest_runtime_observation": {
+    "source": "One read-only connected manifest after Native capture; not another full official verifier",
+    "release": {
+      "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+      "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2026-12-20T22:27:58.503107+00:00"
+    },
+    "revision": 18460
+  },
+  "direct_source_date_cross_check": {
+    "private_projection_sha256": "585d945fa7da220c7c95de292a5511b6a5d5ce22ab53a302874aa2d50e7b976b",
+    "new_direct_order_reads": 3,
+    "retained_previous_direct_order_read": 1,
+    "creation_dates_on_opening_day_or_later_in_november": true,
+    "date_precision": "day only",
+    "creation_date_proves_original_earning_or_delivery_timestamp": false,
+    "original_earning_evidence_still_required_for_opening_day_case": true
+  },
+  "mcp_ready_read_copy_status": {
+    "private_projection_sha256": "5f5f9aa088eeb2adcb1e1715ce9445a1945a05342b1b86af5c8863abe1618c1c",
+    "source_revision": 18460,
+    "update_state": "failed",
+    "last_error_code": "finance_mcp_capacity_exceeded",
+    "capacity_failure": {
+      "reason": "paged_root_bytes",
+      "actual": 188613404,
+      "limit": 33554432
+    },
+    "native_automation_or_posting_failure_proved_by_copy_error": false,
+    "limit_increase_or_build_triggered_by_root": false
+  },
+  "saved_monitor_cycle_receipt_blocker": {
+    "official_viewer_connection_form_visible": true,
+    "official_copy_control_toast_seen": true,
+    "virtual_clipboard_empty": true,
+    "connection_uri_obtained_or_pasted": false,
+    "secure_access_submitted": false,
+    "database_query_executed": false,
+    "other_stale_viewer_failed_to_attach": true,
+    "fresh_portal_tab_blank_and_closed": true,
+    "actual_completed_cycle_receipt_read": false
+  }
 }
