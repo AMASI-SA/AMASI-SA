@@ -2,7 +2,7 @@
   "task_id": "MEZAN-DELIVERY-REVIEW-STATE-20261220",
   "branch": "codex/monitor-delivery-state-20261220",
   "reviewed_base": "711d8046982a4067ff5c3917c7b342a2bd90b7e3",
-  "phase": "WIP: classification and saved status display verified; native integration and exact-head CI pending",
+  "phase": "Source and rendered status display verified; exact-head CI and release pending",
   "scope": [
     "Do not attribute provider statement conflicts to a driver solely through a shared order",
     "Exclude active native driver assignments before validating an unrelated courier dispatch tariff",
@@ -18,17 +18,17 @@
   ],
   "verification": {
     "before_fix": "6 synthetic regressions fail on the original implementation; fixture shape corrected before validating the payment regression",
-    "command": "python -B -m pytest backend/tests/test_operational_delivery_review_classification.py backend/tests/test_operational_balance_party_coverage.py backend/tests/test_operational_courier_dispatch.py -q -k 'not concurrent and not approval and not native_courier_ledger'",
+    "command": "python -B -m pytest backend/tests/test_operational_balance_delivery_review_classification.py backend/tests/test_operational_courier_dispatch.py backend/tests/test_operational_balance_sources.py backend/tests/test_operational_balance_source_fixes.py backend/tests/test_operational_balance_party_coverage.py backend/tests/test_operational_balance_delivery_report_coverage.py backend/tests/test_operational_balance_workspace_order_issues.py backend/tests/test_operational_balance_financial_order_labels.py backend/tests/test_operational_balance_driver_reviewed_fees.py -q",
     "exit_status": 0,
-    "passed": 41,
-    "deselected_mongo_integration_cases": 3,
+    "passed": 221,
+    "deselected_mongo_integration_cases": 0,
     "status_display_tests": "46 backend cases passed, including scoped HTTP paging/access tests and stale/ambiguous/foreign status rejection; 7 rendered frontend cases passed",
     "original_archive_projection": "Native report-state reader plus real review_groups projects the delivered case only in Salla with provider_statement_identity_conflict, not under its driver. In-memory financial evidence fingerprints unchanged; observer-only database connection.",
-    "integration_progress": "First broad run: 217 passed, 4 failed before execution because dedicated local Mongo URI was not set. Disposable loopback replica set supplied for fresh full run; result pending.",
-    "limits": "Original archive observations are from December 16, not current production census; current UI/source status and payment were read separately. Full native integration and CI still pending. Windows CRA test discovery required explicit src testMatch; 7 tests actually executed."
+    "integration_progress": "First broad run: 217 passed, 4 failed before execution because dedicated local Mongo URI was not set. Fresh full run against a dedicated disposable loopback replica set: 221 passed, zero skipped/deselected, exit 0; includes receipt approvals/rejections and concurrent fee refresh.",
+    "limits": "Original archive observations are from December 16, not current production census; current UI/source status and payment were read separately. Exact-head CI and deployment still pending. Windows CRA test discovery required explicit src testMatch; 7 tests actually executed."
   },
   "production_changed": false,
   "deployment": "Not started; no lease owned and no shared /app changes",
   "continuation_ledger": "Issue 1006 comment rejected with GitHub 403 because it exceeds 2500 comments; use the existing monitoring continuation issue 2436 without overwriting other sections.",
-  "next_safe_action": "Complete disposable real-Mongo integration, inspect the complete diff, then open a draft source PR and exact-head CI. Refresh production ref and actual guard status before any release work."
+  "next_safe_action": "Preserve this checkpoint. Transfer the same source-only commits onto a fresh branch directly from reviewed Production 1575e6d1f23ca54b3f36e30c2cfbc5078a41397b, verify no intent event in J..HEAD, open Draft source PR and exact-head CI. Snapchat publisher owns the active window; no Production merge or /app/Live/release preparation until their GREEN + official verify3 + actual statusfalse handoff."
 }
