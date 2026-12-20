@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "Publisher reports new GREEN for event96f337d4. Root independently observed A27/RGe851 via one read-only Mezan storage-manifest reply. Full official verify3 and actual statusfalse handoff remain pending; no Root/Snapchat CUA, financial corrections, recalculation or activation.",
+  "phase": "Publisher full unchanged official verifier actually started21:43:51Z, PID196349/parent196348, after reported new GREEN for event96f337d4 on A27/Dc6/RGe851. No total launcher cutoff or parallel guard. Result3/actualinactive still pending; Root/Snapchat CUA and financial mutations remain deferred.",
   "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
   "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
@@ -144,8 +144,8 @@
     "root_or_snapchat_cua_window_granted": false,
     "actual_current_status_independently_run_by_root": false,
     "source": "Explicit authorized publisher message; reviewed identity independently read from local frozen intent, not a new Live acceptance",
-    "blocker": "Publisher exclusively owns release work after control recovery; Root must await explicit handoff. It will establish actual dispatch before any further click.",
-    "publisher_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195",
+    "blocker": "Publisher owns the running full verifier and lease; Root must await its official result and actual inactive handoff. CUA focus is separately reserved for owner emulator login; no Root/Snapchat window.",
+    "publisher_checkpoint": "cdca3988b60df54b5794f998be658d0ecf516652",
     "resume_only_after": "Publisher explicit handoff with new GREEN, official unchanged verify3 and actual statusfalse, or its explicit safe closure before publication. Respect any manual takeover and later lease.",
     "root_actions_deferred": ["Native driver census", "Owner automation GET/activation acceptance", "Saved monitor cycle receipt"],
     "snapchat_auth0_window": "Requested, explicitly deferred by publisher; relay delivered. No Root or Snapchat CUA/Live action authorized by timing."
@@ -205,6 +205,18 @@
     "actual_statusfalse_received": false,
     "publisher_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195",
     "root_action": "Relayed the exact scoped change to authorized WhatsApp and Snapchat chats; no CUA, app, Live, financial, lease or publication operation"
+  },
+  "official_verifier_in_progress": {
+    "source": "Explicit publisher report of its actual full original verifier launch, not a Root guard call",
+    "started_at": "2026-12-20T21:43:51.127422Z",
+    "child_pid": 196349,
+    "parent_pid": 196348,
+    "unchanged_full_verifier": true,
+    "overall_launcher_timeout": false,
+    "parallel_guard_or_root_status_call": false,
+    "successful_result_or_actual_inactive_received": false,
+    "cua_focus": "Publisher paused CUA during an explicitly reserved owner emulator-sign-in window. Root and Snapchat remain deferred; no authorization to view credentials or use focus.",
+    "next": "Wait for full original result and actual inactive handoff. Do not stop, shorten, parallelize or replace the official verifier."
   },
   "after_green_runtime_observation": {
     "method": "One independent connected Mezan storage-manifest response; not CUA or an official guard run",
