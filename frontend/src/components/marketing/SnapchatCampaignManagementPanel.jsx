@@ -33,7 +33,7 @@ import {
     snapchatFinancialFieldReady,
     snapchatFinancialSettingsReady,
 } from "../../services/snapchatCampaignManagement";
-import { listProductsV2 } from "../../services/mezanProductsV2";
+import { searchCampaignProductsV2 } from "../../services/mezanProductsV2";
 import { useOptionalAuth } from "../../context/AuthContext";
 import SnapchatMediaUploadPanel from "./SnapchatMediaUploadPanel";
 import SnapchatCampaignPublicationPanel from "./SnapchatCampaignPublicationPanel";
@@ -133,6 +133,8 @@ export function initialForm({ action = "campaign.create", selectedCampaign, sele
         name: "",
         startTime: localStartTime(),
         dailyBudget: action.endsWith(".update") ? "" : "50",
+        lifetimeBudget: "",
+        lifetimeCap: "",
         bidAmount: "",
         bidStrategy: "",
         objective: "SALES",
@@ -268,7 +270,7 @@ function proposalFinancialFields(proposal) {
         ...(proposal?.preview?.changed_fields || []),
         ...(proposal?.field_changes || []).map((item) => item?.field),
     ]);
-    return ["daily_budget_micro", "bid_micro", "bid_strategy"].filter((field) => fields.has(field));
+    return ["daily_budget_micro", "lifetime_budget_micro", "lifetime_spend_cap_micro", "bid_micro", "bid_strategy"].filter((field) => fields.has(field));
 }
 
 function proposalHasFinancialChanges(proposal) {
@@ -324,7 +326,7 @@ function formatAuditValue(change, side, accountCurrency) {
     const value = changeSide(change, side);
     if (value === null || value === undefined || value === "") return "غير متاح";
     const field = String(change?.field || "");
-    if (["daily_budget_micro", "bid_micro"].includes(field)) {
+    if (["daily_budget_micro", "lifetime_budget_micro", "lifetime_spend_cap_micro", "bid_micro"].includes(field)) {
         const raw = Number(value);
         const rawText = Number.isFinite(raw) ? `${raw.toLocaleString("en-US")} micro` : String(value);
         const currency = String(accountCurrency || "").toUpperCase();
@@ -527,6 +529,8 @@ function buildProposal(form) {
             provider_parent_id: form.currentSettings.provider_parent_id || null,
             ad_account_id: form.currentSettings.ad_account_id || null,
             account_currency: form.currentSettings.account_currency || null,
+            lifetime_budget_micro: form.currentSettings.lifetime_budget_micro ?? null,
+            lifetime_spend_cap_micro: form.currentSettings.lifetime_spend_cap_micro ?? null,
             settings_synced_at: form.currentSettings.settings_synced_at || null,
             provider_updated_at: form.currentSettings.provider_updated_at || null,
             mapping_status: form.currentSettings.mapping_status || null,
@@ -576,6 +580,7 @@ function buildProposal(form) {
     } else if (form.action === "campaign.update") {
         if (form.name) payload.name = form.name;
         if (form.dailyBudget) payload.daily_budget_micro = nativeAmountToMicro(form.dailyBudget);
+        if (form.lifetimeCap) payload.lifetime_spend_cap_micro = nativeAmountToMicro(form.lifetimeCap);
         if (form.status) payload.status = form.status;
     } else if (form.action === "ad_squad.create") {
         payload = {
@@ -596,7 +601,9 @@ function buildProposal(form) {
         if (pixelOptimization) payload.conversion_window = form.conversionWindow;
     } else if (form.action === "ad_squad.update") {
         if (form.name) payload.name = form.name;
+        if (form.dailyBudget && form.lifetimeBudget) throw new Error("اختر تعديل الميزانية اليومية أو الإجمالية فقط.");
         if (form.dailyBudget) payload.daily_budget_micro = nativeAmountToMicro(form.dailyBudget);
+        if (form.lifetimeBudget) payload.lifetime_budget_micro = nativeAmountToMicro(form.lifetimeBudget);
         if (form.bidAmount) payload.bid_micro = nativeAmountToMicro(form.bidAmount);
         if (form.bidStrategy) payload.bid_strategy = form.bidStrategy;
         if (form.status) payload.status = form.status;
@@ -638,7 +645,7 @@ function buildProposal(form) {
         if (form.status) payload.status = form.status;
     }
     const protectedFields = ["campaign.create", "campaign.update", "ad_squad.create", "ad_squad.update"].includes(form.action)
-        ? ["daily_budget_micro", "bid_micro", "bid_strategy"]
+        ? ["daily_budget_micro", "lifetime_budget_micro", "lifetime_spend_cap_micro", "bid_micro", "bid_strategy"]
         : [];
     const mergedPayload = mergeAdvanced(payload, form.advancedJson, protectedFields);
     if (
@@ -945,7 +952,7 @@ export default function SnapchatCampaignManagementPanel({
         setProductsLoading(true);
         setProductError("");
         try {
-            const result = await listProductsV2({
+            const result = await searchCampaignProductsV2({
                 page: 1,
                 perPage: 30,
                 query,
@@ -1340,6 +1347,8 @@ export default function SnapchatCampaignManagementPanel({
         && BID_AMOUNT_STRATEGIES.has(effectiveBidStrategy);
     const financialFieldsRequested = [
         form.dailyBudget ? "daily_budget_micro" : null,
+        form.lifetimeBudget ? "lifetime_budget_micro" : null,
+        form.lifetimeCap ? "lifetime_spend_cap_micro" : null,
         form.bidAmount ? "bid_micro" : null,
         form.bidStrategy ? "bid_strategy" : null,
     ].filter(Boolean);
@@ -1418,6 +1427,7 @@ export default function SnapchatCampaignManagementPanel({
                             {ownerId && <SnapchatCampaignPublicationPanel
                                 ownerId={ownerId}
                                 accountId={form.accountId || accountId || ""}
+                                readiness={readiness}
                                 onChanged={onChanged}
                             />}
 
@@ -1530,6 +1540,16 @@ export default function SnapchatCampaignManagementPanel({
                                     {form.action === "campaign.create" && <TextField label="بداية الحملة" value={form.startTime} onChange={(value) => field("startTime", value)} type="datetime-local" required dir="ltr" />}
                                     {form.action === "campaign.create" && <SelectField label="الهدف" value={form.objective} onChange={(value) => field("objective", value)}><option value="SALES">المبيعات</option><option value="TRAFFIC">الزيارات</option><option value="LEADS">العملاء المحتملون</option><option value="AWARENESS_AND_ENGAGEMENT">الوعي والتفاعل</option><option value="APP_PROMOTION">التطبيق</option></SelectField>}
                                     {showsBudget && <TextField label={isUpdate ? `قيمة ميزانية يومية جديدة (${selectedAccount?.currency || "عملة الحساب"}) · اختياري` : `الميزانية اليومية (${selectedAccount?.currency || "عملة الحساب"})`} value={form.dailyBudget} onChange={(value) => field("dailyBudget", value)} type="number" required={!isUpdate} disabled={campaignBudgetUnsupported} dir="ltr" testId="snapchat-management-new-daily-budget" />}
+                                    {form.action === "campaign.update" && <TextField
+                                        label={`سقف إنفاق الحملة الإجمالي الجديد (${selectedAccount?.currency || "عملة الحساب"}) · اختياري`}
+                                        value={form.lifetimeCap} onChange={(value) => field("lifetimeCap", value)} type="number"
+                                        disabled={!snapchatFinancialFieldReady(currentSettings, "lifetime_spend_cap_micro", form.accountId)}
+                                        dir="ltr" testId="snapchat-management-new-lifetime-cap" />}
+                                    {form.action === "ad_squad.update" && <TextField
+                                        label={`ميزانية المجموعة الإجمالية الجديدة (${selectedAccount?.currency || "عملة الحساب"}) · اختياري`}
+                                        value={form.lifetimeBudget} onChange={(value) => field("lifetimeBudget", value)} type="number"
+                                        disabled={!snapchatFinancialFieldReady(currentSettings, "lifetime_budget_micro", form.accountId)}
+                                        dir="ltr" testId="snapchat-management-new-lifetime-budget" />}
                                     {form.action === "ad_squad.update" && <TextField label={bidAmountAllowed ? `قيمة ${snapchatBidLabel(effectiveBidStrategy)} جديدة (${selectedAccount?.currency || "عملة الحساب"}) · اختياري` : effectiveBidStrategy === "AUTO_BID" ? "bid_micro غير مستخدم مع AUTO_BID" : "Bid جديد غير متاح حتى تكتمل قراءة الاستراتيجية"} value={form.bidAmount} onChange={(value) => field("bidAmount", value)} type="number" disabled={!bidAmountAllowed} dir="ltr" testId="snapchat-management-new-bid" />}
                                     {form.action === "ad_squad.update" && <SelectField label="استراتيجية مزايدة جديدة · اختيارية" value={form.bidStrategy} onChange={(value) => field("bidStrategy", value)} testId="snapchat-management-new-bid-strategy"><option value="">بدون تغيير</option><option value="AUTO_BID">AUTO_BID</option><option value="TARGET_COST">TARGET_COST</option><option value="LOWEST_COST_WITH_MAX_BID">LOWEST_COST_WITH_MAX_BID</option></SelectField>}
                                     {form.action === "ad_squad.create" && <TextField label="رمز الدولة" value={form.country} onChange={(value) => field("country", value)} required dir="ltr" />}

@@ -62,7 +62,7 @@ jest.mock("./SnapchatCampaignPublicationPanel", () => function PublicationMount(
 });
 
 jest.mock("../../services/mezanProductsV2", () => ({
-    listProductsV2: jest.fn(),
+    searchCampaignProductsV2: jest.fn(),
 }));
 
 import {
@@ -77,7 +77,7 @@ import {
     reconcileSnapchatManagementProposal,
     resumeSnapchatManagementProposal,
 } from "../../services/snapchatCampaignManagement";
-import { listProductsV2 } from "../../services/mezanProductsV2";
+import { searchCampaignProductsV2 } from "../../services/mezanProductsV2";
 import SnapchatCampaignManagementPanel, {
     initialForm,
     proposalSettingsProofMatchesCurrent,
@@ -176,7 +176,7 @@ describe("SnapchatCampaignManagementPanel decision context", () => {
             }],
         });
         listSnapchatManagementProposals.mockResolvedValue([]);
-        listProductsV2.mockResolvedValue({
+        searchCampaignProductsV2.mockResolvedValue({
             items: [{
                 mezan_product_id: "mpv2_710474094",
                 salla_product_id: "710474094",
@@ -253,7 +253,7 @@ describe("SnapchatCampaignManagementPanel decision context", () => {
             await Promise.resolve();
         });
 
-        expect(listProductsV2).toHaveBeenCalledWith({
+        expect(searchCampaignProductsV2).toHaveBeenCalledWith({
             page: 1,
             perPage: 30,
             query: "",

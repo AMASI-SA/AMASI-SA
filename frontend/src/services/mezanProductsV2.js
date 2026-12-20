@@ -62,6 +62,14 @@ export async function listProductsV2({ page = 1, perPage = 30, query = "", statu
     return (await api.get("/products-v2", { params })).data;
 }
 
+export async function searchCampaignProductsV2({ page = 1, perPage = 30, query = "" } = {}) {
+    // Always read the current catalogue; exact SKU/IDs come before partial
+    // name matches and untracked stock remains selectable.
+    return (await api.get("/products-v2/ad-catalog", {
+        params: { q: query.trim(), limit: perPage, offset: (page - 1) * perPage },
+    })).data;
+}
+
 export async function listWorkspaceProducts({
     page = 1,
     perPage = 30,

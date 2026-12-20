@@ -2749,3 +2749,62 @@ async def test_creative_rollback_final_fence_blocks_scope_drift_during_token_ref
     assert row["rollback_write_state"] == "not_attempted"
     assert row["rollback_write_uncertain"] is False
     assert provider.entities[("creative", "creative-1")]["headline"] == "هدية الشتاء"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("kind", "field", "parent_id"), [
+    ("campaign", "lifetime_spend_cap_micro", None),
+    ("ad_squad", "lifetime_budget_micro", "campaign-1"),
+])
+@pytest.mark.parametrize("currency", ["USD", "SAR"])
+async def test_native_lifetime_update_reuses_settings_approval_execution_and_readback(
+        monkeypatch, kind, field, parent_id, currency):
+    from unittest.mock import AsyncMock
+    db, provider = DB(), Provider()
+    provider.entities[("campaign", "campaign-1")] = {
+        "id": "campaign-1", "ad_account_id": "account-1", "status": "PAUSED",
+        "lifetime_spend_cap_micro": 100_000_000}
+    if kind == "ad_squad":
+        provider.entities[(kind, "squad-1")] = {"id": "squad-1", "campaign_id": "campaign-1",
+            "status": "PAUSED", "lifetime_budget_micro": 100_000_000}
+    target_id = "campaign-1" if kind == "campaign" else "squad-1"
+    proof = {"unified_entity_id": target_id, "provider_entity_id": target_id,
+        "provider_parent_id": parent_id, "ad_account_id": "account-1", "mapping_status": "verified",
+        "mapping_verified": True, "settings_status": "settings_complete", "currency": currency,
+        "financial_controls_allowed": False, field: 100_000_000,
+        "financial_field_controls": {field.removesuffix("_micro"): {"allowed": True}},
+        **fresh_settings_timestamps()}
+    monkeypatch.setattr(module, "_selected_account", AsyncMock(return_value={
+        "ad_account_id": "account-1", "currency": currency, "connection_provenance": "api_connection",
+        "connection_status": "connected", "timezone": "Asia/Riyadh"}))
+    provider.read_account = AsyncMock(return_value={"id": "account-1", "currency": currency})
+    monkeypatch.setattr(module, "resolve_financial_management_settings", AsyncMock(return_value=proof))
+    monkeypatch.setattr(module, "_capture_proposal_baseline", AsyncMock(return_value={
+        "windows": [], "inventory_delivery_blocked": False}))
+    monkeypatch.setattr(module, "_upsert_entity", AsyncMock(return_value=True))
+    for name in ("_ensure_proposal_product_links", "_refresh_verified_entity_cache_deferred_safe",
+            "_adopt_proposal_products_deferred_safe", "_record_management_decision_deferred_safe"):
+        monkeypatch.setattr(module, name, AsyncMock(return_value=True))
+    monkeypatch.setenv(module.MUTATIONS_ENABLED_ENV, "true")
+    request = module.SnapchatManagementProposalInput(action=kind + ".update", account_id="account-1",
+        target_id=target_id, parent_id=parent_id, payload={field: 50_000_000}, settings_proof=proof,
+        reason="تخفيض الحد الإجمالي وفق اعتماد المالك", idempotency_key=f"lifetime-{kind}-{currency}")
+    preview = await module.create_snapchat_management_proposal(db, "owner-1", "owner-1", request, provider=provider)
+    assert provider.executions == []
+    assert preview["field_changes"][field]["before_micro"] == 100_000_000
+    assert preview["field_changes"][field]["after_micro"] == 50_000_000
+    await module.approve_snapchat_management_proposal(db, "owner-1", "owner-1", preview["proposal_id"],
+        module.SnapchatManagementApprovalInput(confirm_token=preview["confirm_token"], expected_revision=preview["revision"]))
+    completed = await module.execute_snapchat_management_proposal(db, "owner-1", "owner-1", preview["proposal_id"], provider=provider)
+    assert completed["status"] == "completed"
+    assert provider.entities[(kind, target_id)][field] == 50_000_000
+    assert len(provider.executions) == 1
+
+
+def test_lifetime_client_proof_does_not_replace_native_snapshot():
+    with pytest.raises(HTTPException) as raised:
+        module._assert_provider_financial_snapshot_matches_proof(operation={
+            "changes": {"lifetime_spend_cap_micro": 50_000_000}},
+            provider_snapshot={"id": "campaign-1", "lifetime_spend_cap_micro": 100_000_000},
+            settings_proof={"lifetime_spend_cap_micro": 90_000_000})
+    assert raised.value.detail["mismatched_fields"] == ["lifetime_spend_cap_micro"]

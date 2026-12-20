@@ -463,6 +463,27 @@ def _base_item(
         },
     }
 
+    lifetime_fields: dict[str, Any] = {}
+    for key, supported in (("lifetime_budget_micro", entity_type == "ad_squad"),
+            ("lifetime_spend_cap_micro", entity_type == "campaign")):
+        raw_value, present = _provider_field(row, key)
+        micro_value = _micro_integer(raw_value)
+        available = bool(supported and present and micro_value is not None and micro_value > 0)
+        lifetime_fields[key] = deepcopy(raw_value) if present else None
+        lifetime_fields[key.removesuffix("_micro") + "_account_currency"] = (
+            micro_to_account_currency(micro_value) if available else None)
+        lifetime_fields[key.removesuffix("_micro") + "_availability"] = (
+            "available" if available else "provider_field_missing" if not present else "invalid_provider_value")
+        # A lifetime-only squad can legitimately have no daily budget. Its
+        # lifetime control uses the same freshness, mapping and currency fences.
+        if supported and present:
+            allowed = bool(available and quality["settings_status"] == _COMPLETE
+                and mapping_status == "verified"
+                and (account_currency == "USD" or (account_currency == "SAR" and native_currency_verified)))
+            quality["financial_field_controls"][key.removesuffix("_micro")] = {
+                "allowed": allowed,
+                "reason": "available" if allowed else lifetime_fields[key.removesuffix("_micro") + "_availability"]}
+
     def provider_setting(name: str) -> Any:
         value, present = _provider_field(row, name)
         return value if present else None
@@ -489,6 +510,7 @@ def _base_item(
         "account_currency_raw": account_currency_raw,
         "account_currency_proof": currency_proof,
         "daily_budget_micro": deepcopy(daily_raw) if daily_present else None,
+        **lifetime_fields,
         "daily_budget_account_currency": (
             micro_to_account_currency(daily_micro)
             if daily_availability == "available" and account_currency

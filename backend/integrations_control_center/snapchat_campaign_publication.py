@@ -13,11 +13,12 @@ import hmac
 import json
 import re
 import secrets
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
 from . import snapchat_campaign_management as management
 from . import snapchat_media_upload as media
@@ -78,9 +79,17 @@ class PublicationInput(BaseModel):
     headline: str = Field(min_length=1, max_length=34)
     call_to_action: str = Field(default="SHOP_NOW", pattern=r"^(SHOP_NOW|ORDER_NOW)$")
     destination_url: str = Field(min_length=8, max_length=2048)
-    daily_budget_micro: StrictInt
+    daily_budget_micro: StrictInt | None = None
+    lifetime_budget_micro: StrictInt | None = None
+    lifetime_spend_cap_micro: StrictInt | None = None
     start_time: str
+    end_time: str | None = None
+    account_timezone: str | None = None
     country: str = Field(pattern=r"^[a-zA-Z]{2}$")
+    targeting: dict[str, Any] | None = None
+    placement_v2: dict[str, Any] | None = None
+    bid_strategy: Literal["AUTO_BID", "LOWEST_COST_WITH_MAX_BID", "TARGET_COST"] = "AUTO_BID"
+    bid_micro: StrictInt | None = None
     conversion_window: str
     reason: str = Field(min_length=5, max_length=500)
     idempotency_key: str = Field(min_length=8, max_length=128)
@@ -116,10 +125,16 @@ class PublicationInput(BaseModel):
             raise ValueError("an HTTPS destination without credentials or fragment is required")
         return value
 
-    @field_validator("daily_budget_micro")
+    @field_validator("daily_budget_micro", "lifetime_budget_micro", "lifetime_spend_cap_micro", "bid_micro")
     @classmethod
-    def budget(cls, value: int) -> int:
-        management._budget_guard({"daily_budget_micro": value})
+    def budget(cls, value: int | None, info: Any) -> int | None:
+        if value is None:
+            return None
+        management._budget_guard({info.field_name: value})
+        if value <= 0:
+            raise ValueError("budget and bid amounts must be positive")
+        if info.field_name == "lifetime_spend_cap_micro" and value < 20_000_000:
+            raise ValueError("campaign lifetime cap must be at least 20000000 micro-currency")
         return value
 
     @field_validator("conversion_window")
@@ -129,9 +144,11 @@ class PublicationInput(BaseModel):
             raise ValueError("unsupported conversion window")
         return value
 
-    @field_validator("start_time")
+    @field_validator("start_time", "end_time")
     @classmethod
-    def start(cls, value: str) -> str:
+    def start(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         parsed = media._date(value)
         if parsed is None:
             raise ValueError("timezone-aware start time required")
@@ -141,6 +158,110 @@ class PublicationInput(BaseModel):
     @classmethod
     def country_value(cls, value: str) -> str:
         return value.lower()
+
+    @field_validator("account_timezone")
+    @classmethod
+    def timezone_value(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError("a valid IANA account timezone is required") from None
+        return value
+
+    @field_validator("targeting")
+    @classmethod
+    def targeting_value(cls, value: dict[str, Any] | None) -> dict[str, Any] | None:
+        if value is None:
+            return None
+        # Preserve both documented compact and expanded specs. Identifiers must
+        # come from Snap discovery; never translate an interest name into an ID.
+        allowed = {"app_install_states", "demographics", "devices", "geos", "interests",
+            "locations", "regulated_content", "segments", "auto_expansion_options",
+            "enable_targeting_expansion", "product_audiences"}
+        if set(value) - allowed:
+            raise ValueError("unsupported Snapchat targeting fields")
+        value = management._bounded_payload(value)
+        geos = value.get("geos")
+        if not isinstance(geos, list) or not geos or len(geos) > 100:
+            raise ValueError("at least one native geo is required")
+        for geo in geos:
+            if not isinstance(geo, dict) or not re.fullmatch(r"[a-zA-Z]{2}", str(geo.get("country_code") or "")):
+                raise ValueError("native geo country_code is required")
+            if geo.get("operation", "INCLUDE") not in {"INCLUDE", "EXCLUDE"}:
+                raise ValueError("invalid geo operation")
+        for key in ("app_install_states", "demographics", "devices", "interests", "locations", "segments", "product_audiences"):
+            if key in value and (not isinstance(value[key], list) or len(value[key]) > 1000
+                    or any(not isinstance(item, dict) for item in value[key])):
+                raise ValueError(f"{key} must contain native targeting objects")
+        if not any(geo.get("operation", "INCLUDE") == "INCLUDE" for geo in geos):
+            raise ValueError("an included geo is required")
+        return value
+
+    @field_validator("placement_v2")
+    @classmethod
+    def placement_value(cls, value: dict[str, Any] | None, info: Any) -> dict[str, Any] | None:
+        if value is None:
+            return None
+        value = management._bounded_payload(value)
+        if set(value) - {"config", "platforms", "snapchat_positions"}:
+            raise ValueError("unsupported placement fields")
+        if value.get("config") == "AUTOMATIC":
+            if "platforms" in value or "snapchat_positions" in value:
+                raise ValueError("automatic placement cannot contain custom positions")
+        elif value.get("config") == "CUSTOM":
+            positions = value.get("snapchat_positions")
+            # This publication always creates a WEB_VIEW / REMOTE_WEBPAGE ad.
+            # FEED belongs to STORY; CAMERA/POST_CAPTURE_CAROUSEL belong to LENS.
+            # https://developers.snap.com/marketing-api/Ads-API/ad-squads
+            allowed = {"INTERSTITIAL_USER", "INTERSTITIAL_CONTENT", "INTERSTITIAL_SPOTLIGHT",
+                "PUBLIC_STORIES_INSTREAM", "INSTREAM", "CHAT_FEED"}
+            if (value.get("platforms") != ["SNAPCHAT"] or not isinstance(positions, list) or not positions
+                    or any(not isinstance(position, str) or position not in allowed for position in positions)
+                    or len(set(positions)) != len(positions)):
+                raise ValueError("custom placements must be compatible with REMOTE_WEBPAGE ads")
+            # The official Sponsored Snaps country list expanded 27 July 2026.
+            # SALES / PIXEL_PURCHASE in these countries requires an explicit
+            # CHAT_FEED bundle. Refuse an incomplete plan; never silently add
+            # a placement after the owner approved its exact fingerprint.
+            chat_countries = frozenset(("ae ar at au be bg bh br ca ch cl co cr cz de dk do dz ec eg es fi fr "
+                "gr hk hr hu id ie il in iq it jo jp ke kw kz lb lt lu ma mc mx my ng nl no nz om pe ph "
+                "pk pl pr ps pt qa ro rs ru sa se sg si sk th tn tr uk um us uy za").split())
+            country = info.data.get("country")
+            if country in chat_countries:
+                if "CHAT_FEED" not in positions or not {"INTERSTITIAL_USER", "INTERSTITIAL_CONTENT"}.intersection(positions):
+                    raise ValueError("PIXEL_PURCHASE custom placement requires CHAT_FEED with INTERSTITIAL_USER or INTERSTITIAL_CONTENT")
+            elif "CHAT_FEED" in positions:
+                raise ValueError("CHAT_FEED is unavailable in the selected country")
+            if positions == ["INTERSTITIAL_SPOTLIGHT"]:
+                raise ValueError("INTERSTITIAL_SPOTLIGHT cannot be the only placement")
+        else:
+            raise ValueError("placement config must be AUTOMATIC or CUSTOM")
+        return value
+
+    @model_validator(mode="after")
+    def controls(self) -> "PublicationInput":
+        if (self.daily_budget_micro is None) == (self.lifetime_budget_micro is None):
+            raise ValueError("exactly one daily or lifetime budget is required")
+        if self.end_time and media._date(self.end_time) <= media._date(self.start_time):
+            raise ValueError("end_time must be after start_time")
+        if self.lifetime_budget_micro is not None:
+            if not self.end_time:
+                raise ValueError("lifetime budget requires end_time")
+            cap = self.lifetime_spend_cap_micro or self.lifetime_budget_micro
+            if cap < 20_000_000 or cap > self.lifetime_budget_micro:
+                raise ValueError("campaign cap must be at least 20000000 and cannot exceed the approved lifetime budget")
+        if self.daily_budget_micro and self.lifetime_spend_cap_micro and self.daily_budget_micro > self.lifetime_spend_cap_micro:
+            raise ValueError("daily budget cannot exceed the approved campaign cap")
+        if self.bid_strategy != "AUTO_BID" and self.bid_micro is None:
+            raise ValueError("this bid strategy requires bid_micro")
+        if self.bid_strategy == "AUTO_BID" and self.bid_micro is not None:
+            raise ValueError("AUTO_BID does not use an owner-entered target bid")
+        if self.targeting and any(str(geo["country_code"]).lower() != self.country
+                for geo in self.targeting["geos"] if geo.get("operation", "INCLUDE") == "INCLUDE"):
+            raise ValueError("targeting countries must match the approved publication country")
+        return self
 
 
 class PublicationApproval(BaseModel):
@@ -167,6 +288,14 @@ def _public(row: dict[str, Any], token: str | None = None) -> dict[str, Any]:
         "steps", "failure", "finished_at", "last_event", "review", "events", "approval_revision",
     )}
     result["provider"] = "snapchat_ads"
+    plan = row.get("plan") or {}
+    result["budget"] = {"currency": plan.get("currency"),
+        "daily_budget_micro": plan.get("daily_budget_micro"),
+        "lifetime_budget_micro": plan.get("lifetime_budget_micro"),
+        "campaign_spend_cap_micro": plan.get("lifetime_spend_cap_micro"),
+        "estimated_fees_micro": None, "estimated_taxes_micro": None,
+        "fees_and_taxes_status": "not_available_from_provider",
+        "limit_enforcement": "snapchat_native_campaign_and_ad_squad"}
     result["requested_delivery_status"] = row.get("plan", {}).get("delivery_status")
     result["configured_delivery_status"] = "ACTIVE" if row.get("status") == "completed" else None
     result["provider_delivery_status"] = deepcopy((row.get("review") or {}).get("ad_delivery_status"))
@@ -206,8 +335,11 @@ async def _save(db: Any, row: dict[str, Any], values: dict[str, Any]) -> dict[st
 async def _product(db: Any, user_id: str, plan: dict[str, Any]) -> dict[str, Any]:
     from product_v2_routes import PRODUCTS
 
+    ids: list[Any] = [plan["product_id"]]
+    if str(plan["product_id"]).isdigit():
+        ids.append(int(plan["product_id"]))
     cursor = _collection(db, PRODUCTS).find({"user_id": user_id, "$or": [
-        {"salla_product_id": plan["product_id"]}, {"mezan_product_id": plan["product_id"]},
+        {"salla_product_id": {"$in": ids}}, {"mezan_product_id": {"$in": ids}},
     ]}, {"_id": 0}).limit(2)
     rows = await cursor.to_list(length=2)
     if len(rows) != 1:
@@ -228,6 +360,8 @@ async def _dependencies(db: Any, user_id: str, plan: dict[str, Any], provider: A
     if (raw.get("id") != plan["account_id"] or raw.get("currency") != plan["currency"]
             or str(account.get("currency") or "").upper() != plan["currency"]):
         raise _fail("currency_not_verified")
+    if plan.get("account_timezone") and raw.get("timezone") != plan["account_timezone"]:
+        raise _fail("timezone_not_verified")
     await management._verify_native_currency(provider, account, plan["account_id"])
     for action in ("campaign.create", "creative.create"):
         provider._management_roles_cache.pop(plan["account_id"], None)
@@ -263,48 +397,106 @@ async def _inventory_proof(db: Any, user_id: str, plan: dict[str, Any],
         "inventory_checked_at": media._iso(), "historic_baseline_available": bool(baseline.get("windows"))}
 
 
-async def preview_publication(db: Any, user_id: str, payload: PublicationInput) -> dict[str, Any]:
-    publication_id = _hash([user_id, payload.idempotency_key])
-    existing = await _jobs(db).find_one({"_id": publication_id, "user_id": user_id})
+def _request_values(payload: PublicationInput) -> dict[str, Any]:
     request = payload.model_dump(mode="json")
-    # Preserve legacy SHOP_NOW fingerprints and immutable saved plans. The
-    # nondefault CTA is explicit intent and cannot reuse their retry key.
+    # Preserve fingerprints of saved daily-budget plans from before the typed
+    # lifetime/targeting fields existed. Nondefault controls always bind intent.
+    for key in ("lifetime_budget_micro", "lifetime_spend_cap_micro", "end_time",
+            "account_timezone", "targeting", "placement_v2", "bid_micro"):
+        if request.get(key) is None:
+            request.pop(key, None)
+    if request.get("daily_budget_micro") is None:
+        request.pop("daily_budget_micro", None)
+    if request.get("bid_strategy") == "AUTO_BID":
+        request.pop("bid_strategy", None)
     if request["call_to_action"] == "SHOP_NOW":
         request.pop("call_to_action")
+    return request
+
+
+def _new_document(user_id: str, publication_id: str, request: dict[str, Any],
+        plan: dict[str, Any], *, token: str | None) -> dict[str, Any]:
+    at = media._now()
+    state = "previewed" if token else "draft"
+    return {"_id": publication_id, "publication_id": publication_id, "user_id": user_id,
+        "account_id": plan["account_id"], "request_fingerprint": _hash(request),
+        "plan": plan, "plan_fingerprint": _hash(plan), "status": state, "revision": 1,
+        "current_step": 0, "lease_token": None, "confirm_token_hash": _hash(token) if token else None,
+        "created_at": at.isoformat(), "expires_at": (at + APPROVAL_TTL).isoformat() if token else None,
+        "approval_revision": None,
+        "events": [{"event": state, "actor_id": user_id, "at": at.isoformat(),
+            "revision": 1, "approval_revision": None}],
+        "steps": [{"action": action, "idempotency_key": "mzpub-" + publication_id[:32] + "-" + str(i),
+            "proposal_id": None, "provider_entity_id": None, "status": "pending"} for i, action in enumerate(ACTIONS)],
+        "last_event": {"event": state, "actor_id": user_id, "at": at.isoformat()}}
+
+
+async def _prepare_plan(db: Any, user_id: str, payload: PublicationInput,
+        request: dict[str, Any]) -> dict[str, Any]:
+    source = await media._load(db, user_id, payload.media_upload_id)
+    if source.get("account_id") != payload.account_id:
+        raise _fail("media_not_verified")
+    plan = {**request, "call_to_action": payload.call_to_action, "media_id": source.get("provider_media_id"),
+        "publication_contract": PROOF_CONTRACT, "delivery_status": "ACTIVE"}
+    if payload.lifetime_budget_micro is not None:
+        plan["lifetime_spend_cap_micro"] = payload.lifetime_spend_cap_micro or payload.lifetime_budget_micro
+    product = await _product(db, user_id, plan)
+    plan["product_name"] = str(product.get("name") or "")[:300]
+    return plan
+
+
+async def save_publication_draft(db: Any, user_id: str, payload: PublicationInput) -> dict[str, Any]:
+    """Save the same immutable plan used for publication, without provider writes."""
+    publication_id = _hash([user_id, payload.idempotency_key])
+    request = _request_values(payload)
+    existing = await _jobs(db).find_one({"_id": publication_id, "user_id": user_id})
+    if existing:
+        if existing.get("request_fingerprint") != _hash(request):
+            raise _fail("idempotency_conflict")
+        return _public(await _load(db, user_id, publication_id))
+    account = await management._selected_account(db, user_id, payload.account_id)
+    if str(account.get("currency") or "").upper() != payload.currency:
+        raise _fail("currency_not_verified")
+    plan = await _prepare_plan(db, user_id, payload, request)
+    document = _new_document(user_id, publication_id, request, plan, token=None)
+    await _jobs(db).update_one({"_id": publication_id}, {"$setOnInsert": document}, upsert=True)
+    row = await _load(db, user_id, publication_id)
+    if row.get("request_fingerprint") != _hash(request):
+        raise _fail("idempotency_conflict")
+    return _public(row)
+
+
+async def preview_publication(db: Any, user_id: str, payload: PublicationInput, *,
+        provider: Any = None) -> dict[str, Any]:
+    publication_id = _hash([user_id, payload.idempotency_key])
+    existing = await _jobs(db).find_one({"_id": publication_id, "user_id": user_id})
+    request = _request_values(payload)
     if existing:
         if existing.get("request_fingerprint") != _hash(request):
             raise _fail("idempotency_conflict")
         row = await _load(db, user_id, publication_id)
         if row["plan"].get("publication_contract") != PROOF_CONTRACT or row["plan"].get("delivery_status") != "ACTIVE":
             raise _fail("new_active_plan_preview_required")
-        if row["status"] != "previewed":
+        if row["status"] not in {"draft", "previewed"}:
             return _public(row)
-        if _server_date(row["expires_at"]) is None or _server_date(row["expires_at"]) <= media._now():
+        if row["status"] == "previewed" and (_server_date(row["expires_at"]) is None or _server_date(row["expires_at"]) <= media._now()):
             raise _fail("approval_expired")
-        token = secrets.token_urlsafe(32)
-        row = await _save(db, row, {"confirm_token_hash": _hash(token)})
-        return _public(row, token)
+        if row["status"] == "previewed":
+            token = secrets.token_urlsafe(32)
+            row = await _save(db, row, {"confirm_token_hash": _hash(token)})
+            return _public(row, token)
     if media._date(payload.start_time) <= media._now():
         raise _fail("start_time_must_be_future")
-    source = await media._load(db, user_id, payload.media_upload_id)
-    plan = {**request, "call_to_action": payload.call_to_action, "media_id": source.get("provider_media_id"),
-        "publication_contract": PROOF_CONTRACT, "delivery_status": "ACTIVE"}
-    product = await _product(db, user_id, plan)
-    plan["product_name"] = str(product.get("name") or "")[:300]
-    await _dependencies(db, user_id, plan, management.SnapchatManagementProvider(db, user_id))
+    plan = await _prepare_plan(db, user_id, payload, request)
+    await _dependencies(db, user_id, plan, provider or management.SnapchatManagementProvider(db, user_id))
     await _inventory_proof(db, user_id, plan)
     token, at = secrets.token_urlsafe(32), media._now()
-    document = {"_id": publication_id, "publication_id": publication_id, "user_id": user_id,
-        "account_id": payload.account_id, "request_fingerprint": _hash(request),
-        "plan": plan, "plan_fingerprint": _hash(plan), "status": "previewed", "revision": 1,
-        "current_step": 0, "lease_token": None, "confirm_token_hash": _hash(token),
-        "created_at": at.isoformat(), "expires_at": (at + APPROVAL_TTL).isoformat(),
-        "approval_revision": None,
-        "events": [{"event": "previewed", "actor_id": user_id, "at": at.isoformat(),
-            "revision": 1, "approval_revision": None}],
-        "steps": [{"action": action, "idempotency_key": "mzpub-" + publication_id[:32] + "-" + str(i),
-            "proposal_id": None, "provider_entity_id": None, "status": "pending"} for i, action in enumerate(ACTIONS)],
-        "last_event": {"event": "previewed", "actor_id": user_id, "at": at.isoformat()}}
+    if existing:
+        row = await _save(db, row, {"plan": plan, "plan_fingerprint": _hash(plan), "status": "previewed",
+            "confirm_token_hash": _hash(token), "expires_at": (at + APPROVAL_TTL).isoformat(),
+            "last_event": {"event": "draft_previewed"}})
+        return _public(row, token)
+    document = _new_document(user_id, publication_id, request, plan, token=token)
     await _jobs(db).update_one({"_id": publication_id}, {"$setOnInsert": document}, upsert=True)
     row = await _load(db, user_id, publication_id)
     if row["request_fingerprint"] != _hash(request):
@@ -377,13 +569,20 @@ def _request(row: dict[str, Any], index: int) -> dict[str, Any]:
     if index == 0:
         body = {"name": name, "start_time": p["start_time"], "status": "ACTIVE",
             "objective_v2_properties": {"objective_v2_type": "SALES"}}
+        for key in ("end_time", "lifetime_spend_cap_micro"):
+            if p.get(key) is not None:
+                body[key] = p[key]
     elif index == 1:
         parent = _verified_id(row, 0)
-        body = {"name": name, "type": "SNAP_ADS", "targeting": {"regulated_content": False,
-            "geos": [{"country_code": p["country"]}]}, "placement_v2": {"config": "AUTOMATIC"},
-            "billing_event": "IMPRESSION", "bid_strategy": "AUTO_BID", "optimization_goal": "PIXEL_PURCHASE",
-            "daily_budget_micro": p["daily_budget_micro"], "pixel_id": p["pixel_id"], "status": "ACTIVE",
+        body = {"name": name, "type": "SNAP_ADS", "targeting": deepcopy(p.get("targeting") or {
+            "regulated_content": False, "geos": [{"country_code": p["country"]}]}),
+            "placement_v2": deepcopy(p.get("placement_v2") or {"config": "AUTOMATIC"}),
+            "billing_event": "IMPRESSION", "bid_strategy": p.get("bid_strategy", "AUTO_BID"),
+            "optimization_goal": "PIXEL_PURCHASE", "pixel_id": p["pixel_id"], "status": "ACTIVE",
             "conversion_window": p["conversion_window"], "start_time": p["start_time"]}
+        for key in ("daily_budget_micro", "lifetime_budget_micro", "end_time", "bid_micro"):
+            if p.get(key) is not None:
+                body[key] = p[key]
     elif index == 2:
         body = {"name": name, "type": "WEB_VIEW", "headline": p["headline"], "call_to_action": p.get("call_to_action", "SHOP_NOW"),
             "top_snap_media_id": p["media_id"], "profile_properties": {"profile_id": p["profile_id"]},
@@ -908,6 +1107,10 @@ def attach_snapchat_campaign_publication_routes(router: APIRouter, db: Any,
     @router.post(base + "/preview", status_code=201)
     async def preview(payload: PublicationInput, user: dict = Depends(current_user)) -> dict:
         return await preview_publication(db, str(require_owner(user)["id"]), payload)
+
+    @router.post(base + "/draft", status_code=201)
+    async def draft(payload: PublicationInput, user: dict = Depends(current_user)) -> dict:
+        return await save_publication_draft(db, str(require_owner(user)["id"]), payload)
 
     @router.get(base)
     async def listing(user: dict = Depends(current_user)) -> dict:

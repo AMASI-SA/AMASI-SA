@@ -64,6 +64,28 @@ jobs:
           owned_changed=false
           for changed_path in "${changed_paths[@]}"; do
             case "${changed_path}" in
+              backend/campaign_product_catalog.py|\
+              backend/product_v2_routes.py|\
+              backend/integrations_control_center/snapchat_connections.py|\
+              backend/integrations_control_center/snapchat_oauth_security.py|\
+              backend/integrations_control_center/snapchat_decision_metrics.py|\
+              backend/mezan_mcp/gateway.py|\
+              backend/mezan_mcp/security.py|\
+              backend/mezan_mcp/snapchat.py|\
+              backend/mezan_mcp/snapchat_file_upload.py|\
+              backend/mezan_mcp/snapchat_reporting.py|\
+              backend/tests/test_mezan_mcp_snapchat.py|\
+              backend/tests/test_mezan_mcp_snapchat_video.py|\
+              backend/tests/test_snapchat_ad_product_search.py|\
+              backend/tests/test_snapchat_public_profile_access.py|\
+              backend/tests/test_snapchat_inventory_product_identity.py|\
+              frontend/src/services/mezanProductsV2.js|\
+              frontend/src/services/snapchatIntegrationsV2.js|\
+              frontend/src/services/snapchatIntegrationsV2.test.js|\
+              docs/integrations/mezan-mcp-snapchat.md|\
+              docs/operations/SNAPCHAT-MCP-20261219/STATUS.md|\
+              scripts/verify_mezan_mcp_snapchat.py|\
+              .github/workflows/snapchat-mcp-management.yml|\
               backend/integrations_control_center/snapchat_entity_settings.py|\
               backend/integrations_control_center/snapchat_campaign_management.py|\
               backend/integrations_control_center/snapchat_campaign_publication.py|\
@@ -132,6 +154,28 @@ jobs:
           rejected=0
           for changed_path in "${changed_paths[@]}"; do
             case "${changed_path}" in
+              backend/campaign_product_catalog.py|\
+              backend/product_v2_routes.py|\
+              backend/integrations_control_center/snapchat_connections.py|\
+              backend/integrations_control_center/snapchat_oauth_security.py|\
+              backend/integrations_control_center/snapchat_decision_metrics.py|\
+              backend/mezan_mcp/gateway.py|\
+              backend/mezan_mcp/security.py|\
+              backend/mezan_mcp/snapchat.py|\
+              backend/mezan_mcp/snapchat_file_upload.py|\
+              backend/mezan_mcp/snapchat_reporting.py|\
+              backend/tests/test_mezan_mcp_snapchat.py|\
+              backend/tests/test_mezan_mcp_snapchat_video.py|\
+              backend/tests/test_snapchat_ad_product_search.py|\
+              backend/tests/test_snapchat_public_profile_access.py|\
+              backend/tests/test_snapchat_inventory_product_identity.py|\
+              frontend/src/services/mezanProductsV2.js|\
+              frontend/src/services/snapchatIntegrationsV2.js|\
+              frontend/src/services/snapchatIntegrationsV2.test.js|\
+              docs/integrations/mezan-mcp-snapchat.md|\
+              docs/operations/SNAPCHAT-MCP-20261219/STATUS.md|\
+              scripts/verify_mezan_mcp_snapchat.py|\
+              .github/workflows/snapchat-mcp-management.yml|\
               backend/integrations_control_center/snapchat_entity_settings.py|\
               backend/integrations_control_center/snapchat_campaign_management.py|\
               backend/integrations_control_center/snapchat_campaign_publication.py|\
