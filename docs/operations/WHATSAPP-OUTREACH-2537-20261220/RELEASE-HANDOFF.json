@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T22:42:25Z",
+  "checkpoint_at": "2026-12-20T22:50:29Z",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -349,6 +349,45 @@
     },
     "production_changed_by_followup": false,
     "lease_created": false,
-    "next": "Independently finish exact-source checks, fresh guard status, review/freeze the authentic Linux candidate intent and require complete reviewed-B gates before any further publication."
+    "next": "Finish all exact-B checks and actual Linux Host20/24 clean-clone rehearsals. Preserve frozen A/B. Then normal reviewed merge, fresh inactive guard, file preservation, FF-only, actual adapter, own prepare/prepublish, one publish, newer visible success, official verify3 and inactive before native cap/readback or secure credentials.",
+    "frozen_pair": {
+      "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
+      "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
+      "source_base_j": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+      "runtime_id": "rg5-5ade68c167f79a4c9beed9f439106a922436a134df4c7a735d099ff79b464560",
+      "intent_sha256": "8910091c65c8680e99333c7f924298d75115f0fcd0f2b62ad04ea54a785e377e",
+      "intent_only_diff_verified": true,
+      "raw_artifact_bytes_identical_to_b": true,
+      "frontend_artifact_tree_sha256": "bc4355fd47ffb322560d78185e8db8ea11be2ecf167e08c1b1cfab977bf7639a",
+      "frontend_source_files": 1493,
+      "backend_runtime_source_files": 1708,
+      "release_control_source_files": 368,
+      "producer_run": 50689928746,
+      "producer_linux_candidate_validation": "passed",
+      "independent_git_blob_byte_mode_review": "passed 2026-12-20T22:47:22.549555Z",
+      "windows_official_loader": "not passed due NTFS0666; no guard/permission change. Linux producer proof and mandatory Linux reviewed-B rehearsals remain authoritative.",
+      "reviewed_b_run": 50690714245,
+      "reviewed_b_ci": "in_progress",
+      "actual_cloud_guard_before_b": {
+        "active": false,
+        "head": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+        "branch": "hotfix/prod-snap-meta-final",
+        "tracked_clean": true,
+        "source": "Native Code10 Terminal4 official guard command; ended naturally to prompt."
+      },
+      "merged": false,
+      "new_lease": false,
+      "new_publication": false
+    },
+    "focused_results": {
+      "backend_passed": 244,
+      "backend_warnings": 4,
+      "backend_seconds": 15.03,
+      "real_mongo": true,
+      "no_skips": true,
+      "frontend_passed": 4,
+      "frontend_seconds": 1.368,
+      "frontend_build_seconds": 7.87
+    }
   }
 }
