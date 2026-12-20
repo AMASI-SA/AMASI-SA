@@ -1,5 +1,7 @@
 # Courier unified release — handoff requested by the user
 
+> Continuation checkpoint, December20: the implementation described below is now in progress in chat `01a2940d-3491-7543-a4bf-51a0ae70f814`. Read current `STATUS.json` first. Monthly/archive, corrected receipt finalization, proof API/viewer and the unified native UI have been implemented locally with focused passing evidence. Final integration, native process-loss recovery, CI, device acceptance and publication remain. The original "not implemented" descriptions below record the incoming handoff, not the latest implementation state. Production is unchanged by this continuation; do not publish its WIP checkpoint.
+
 ## Authority and current state
 
 The user explicitly authorized finishing all agreed fixes and publishing a new unified APK, then requested that another chat take over. Play Protect investigation is deferred. Do not ask for the same publication authorization again. Still obey all current release, identity, lease and verification gates.

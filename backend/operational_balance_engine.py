@@ -332,8 +332,23 @@ def reconcile(state, sources, as_of):
         index_shipping_key(key)
         return payload
 
+    correction_cod_effects = {}
+    for corrected in result.get('driver_payment_review_facts', {}).values():
+        if corrected.get('approval_policy') == 'operational_driver_payment_correction_v1' and corrected.get('payment_method') == 'cash':
+            correction_cod_effects.setdefault(corrected.get('obligation_id'), []).append(corrected)
+
     def put(key, kind, party, party_type, currency, expected=ZERO, confirmed=ZERO,
             direction="payable", business_date=None, **metadata):
+        if kind == 'cod' and key in correction_cod_effects:
+            from operational_driver_payment_correction_effects import valid_correction_fact
+            corrections = correction_cod_effects[key]
+            if (len(corrections) != 1 or not valid_correction_fact(result, corrections[0]['id'], corrections[0])
+                    or party_type != 'store_driver' or party != corrections[0]['driver_id'] or currency != 'SAR'
+                    or direction != 'receivable' or amount(confirmed) != corrections[0]['amount']):
+                raise ValueError('operational_driver_corrected_cash_source_conflict')
+            # Keep the approval-time financial date and immutable effect tag.
+            # The ordinary delivery refresh cannot redate or recreate this COD.
+            return
         # A post-opening Salla delivered STATUS may have earned its fee at
         # first observation, without proof of the original delivery time.
         # If a dated native delivery arrives later, keep the exact original

@@ -48,6 +48,14 @@ def validated_review_facts(state):
             requested.add(row['movement_id'])
     indexed = _index_review_movements(state, requested)
     for identity, row, ok in candidates:
+        if isinstance(row, dict) and row.get('approval_policy') == 'operational_driver_payment_correction_v1':
+            from operational_driver_payment_correction_effects import valid_correction_fact
+            if valid_correction_fact(state, identity, row):
+                valid.append(deepcopy(row))
+            else:
+                issues.append({'code': 'operational_driver_review_effect_conflict', 'source_id': identity,
+                    'message': 'تعذر مطابقة تصحيح التحصيل بأثره المالي المعتمد.'})
+            continue
         if ok and row.get('payment_method') == 'bank_transfer':
             movement_id = row.get('movement_id')
             if indexed is not None and type(movement_id) is str:
@@ -108,12 +116,15 @@ def link_review_destinations(state, deliveries):
             issues.append({'code': 'operational_driver_review_executor_conflict', 'source_id': fact['order_id'],
                            'message': 'منفذ التوصيل لا يطابق اعتماد التحصيل.'})
             continue
+        courier_cash = fact['destination_type'] == 'store_driver'
         row.update(collection_status='confirmed', payment_method=fact['payment_method'],
-            collection_destination='store_bank_account' if fact['destination_type'] == 'bank' else 'store_pos_receivable',
+            collection_destination={'bank': 'store_bank_account', 'pos_receivable': 'store_pos_receivable',
+                'cash': 'store_cashbox', 'store_driver': 'store_driver'}.get(fact['destination_type'], 'unavailable'),
             destination_id=fact['destination_id'], destination_name=fact['destination_name'],
             collection_approved_at=fact['approved_at'], operational_review_event_id=fact['id'],
-            collection_amount=fact['amount'], store_collection=fact['amount'], driver_custody='0.00',
-            collection_settled='0.00', collection_outstanding='0.00')
+            collection_amount=fact['amount'], store_collection='0.00' if courier_cash else fact['amount'],
+            driver_custody=fact['amount'] if courier_cash else '0.00',
+            collection_settled='0.00', collection_outstanding=fact['amount'] if courier_cash else '0.00')
         # Only the existing operational allocations prove that POS funds arrived.
         settled = sum((Decimal(a['amount']) for m in state.get('movements', []) for a in m.get('allocations', [])
                        if fact.get('obligation_id') and a.get('obligation_id') == fact['obligation_id']), Decimal(0))

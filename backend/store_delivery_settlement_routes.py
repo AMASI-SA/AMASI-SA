@@ -206,9 +206,10 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
         return str(uuid.uuid5(uuid.NAMESPACE_URL, digest([owner, actor, driver, str(request_id)])))
 
     async def saved_request(owner, actor, driver, request_id, *, fingerprint=None):
+        actor_id = normalize_text(actor.get('_mobile_actor_id') or actor.get('id'))
         row = await db[SETTLEMENTS].find_one({'user_id': owner, 'driver_id': driver,
-            'id': request_identity(owner, actor['id'], driver, request_id),
-            'created_by': actor['id'], 'request_id': str(request_id)}, {'_id': 0, 'user_id': 0})
+            'id': request_identity(owner, actor_id, driver, request_id),
+            'created_by': actor_id, 'request_id': str(request_id)}, {'_id': 0, 'user_id': 0})
         if not row:
             return None
         if fingerprint is not None and row.get('request_fingerprint') != fingerprint:
@@ -389,7 +390,7 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             if account.get("account_type") not in {"bank", "cash"}:
                 raise HTTPException(status_code=422, detail={"code": "settlement_account_must_be_bank_or_cash"})
         now = _now()
-        settlement_id = (request_identity(user_id, actor['id'], driver_id, payload.request_id)
+        settlement_id = (request_identity(user_id, normalize_text(actor.get('_mobile_actor_id') or actor.get('id')), driver_id, payload.request_id)
                          if payload.request_id else str(uuid.uuid4()))
         row = {
             "id": settlement_id, "user_id": user_id, "driver_id": driver_id,
