@@ -1,0 +1,56 @@
+{
+  "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
+  "branch": "codex/operational-refresh-performance-20261220",
+  "phase": "WIP diagnosis only; no runtime edit or new deployment",
+  "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+  "prior_monitor_source_fix": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
+  "private_live_failure_projection_sha256": "6dcb452c56cc78fc1413e0c253a592250f17231fa2379c709000e3bdd8a01f56",
+  "problem": "The original visible-page source refresh timed out before completing source collection, so the native driver review still projects the previous financial snapshot. Publishing the reviewed source fix did not rebuild that snapshot.",
+  "observed_original_refresh": {
+    "requested_at": "2026-12-20T19:33:12.929Z",
+    "failure_logged_at": "2026-12-20T19:34:41.176Z",
+    "ui_click_count": 1,
+    "last_successful_as_of": "2026-12-20T18:16:08.071165+00:00",
+    "native_evidence_ms": 27995.541,
+    "snapshot_unpack_ms": 13090.677,
+    "primary_orders_rows_retained": 21595,
+    "primary_orders_read_ms": 14265.973,
+    "primary_orders_read_outcome": "complete",
+    "source_setup_ms": 17038.204,
+    "source_collection_ms_at_cancel": 43715.734,
+    "aggregate_ms_at_cancel": 56985.6,
+    "cancelled_stages": ["source_delivery_history", "profit_product_supplier", "profit_products", "source_collection", "aggregate"],
+    "timings_overlap_do_not_sum": true,
+    "no_new_successful_snapshot_confirmed": true,
+    "source_cache_effects_not_independently_enumerated": true
+  },
+  "current_monitor_liveness": {
+    "method": "Authenticated original GET /api/integrations/qoyod/worker/status",
+    "background_running": true,
+    "background_updated_at_native_mongo_utc": "2026-12-20T19:30:25.492000",
+    "saved_monitor_task_running": true,
+    "completed_saved_monitor_cycle_receipt_verified": false
+  },
+  "contract": {
+    "observable_outcome": "A measured reduction in the failing original refresh critical path, within the unchanged request deadlines and reader bounds, with identical financial/evidence semantics and current driver-review acceptance after a normal successful refresh.",
+    "environments": ["Owned local checkout", "Disposable or separately isolated original-data benchmark only"],
+    "scope": ["One demonstrated read/CPU duplication or serial dependency in the original refresh preparation", "Focused regression/performance evidence", "Task documentation"],
+    "unchanged": ["Principal and commission independence", "Earned driver fees and cancellation rules", "Original delivery/capture/source identity and period evidence", "All owner/session checks", "Revision/CAS and complete immutable archive validation", "Failure/cancellation cleanup and worker isolation", "Financial source writers and approvals", "Production source and current publisher A/B freeze", "Request timeouts, capacity limits and release guard"],
+    "risks": ["Stale cross-request/owner state reuse", "Loss or corruption of archived history", "Unbounded read/CPU concurrency", "Detached cancellation work", "Incomplete projections or changes to accounting results"],
+    "completion_evidence": ["Repeatable before/after baseline on the same workload", "Focused regression that detects the original defect", "Financial/archive/evidence parity and negative/cancellation checks", "Proportionate integrated tests and ordinary exact-head CI", "Separate guarded release after the current publisher handoff", "Successful original Live refresh plus complete current Native census and genuine monitoring-cycle evidence"]
+  },
+  "diagnosis": {
+    "root": "Native evidence acquisition and critical path; integration owner",
+    "parallel_read_only_snapshot_review": "Existing audit_commerce_cutoff agent; no writes",
+    "parallel_read_only_source_profit_review": "Existing audit_financial_cutoff agent; no writes",
+    "chosen_patch": null,
+    "benchmark_complete": false,
+    "runtime_changed": false
+  },
+  "coordination": "Five-minute CUA window closed at19:34:59Z and explicitly returned to authorized WhatsApp chat/next publisher. The latter may prepare/publish c6a; no root CUA/app/source push to Production/lease/publish in parallel. Snapchat Live save failed without changes and is deferred. Any later root patch stays isolated until handoff.",
+  "production_changed_by_this_perf_task": false,
+  "not_claimed": ["All stalled financial entries resolved", "A fresh complete driver census", "A successful current saved monitor cycle", "Unchanged business sources after native evidence acquisition", "A fix or benchmark success before execution"],
+  "next_safe_action": "Finish read-only root-cause review, choose one falsifiable small hypothesis, reproduce and measure locally before editing runtime. Do not retry Live refresh or raise budgets to manufacture acceptance. Keep current publisher freeze intact."
+}
