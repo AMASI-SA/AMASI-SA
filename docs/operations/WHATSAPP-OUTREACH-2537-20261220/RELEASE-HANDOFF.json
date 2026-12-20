@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:22:50.035486+00:00",
+  "checkpoint_at": "2026-12-20T23:24:57.524529+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Recheck private originals then own prepare on935/Aed/RG5ade, fresh prepublish immediately before one UI publish. Observe newer explicit success and run unchanged full official verify with three internal probes, unbounded launcher, then sequential status inactive. No live outreach settings or send before proof.",
+  "next": "Fresh prepublish on existing owned lease, then immediate ONE Publish changes to mezansalla.com (free republish dialog confirmed). Do not repeat if dispatch ambiguous. Follow newer explicit success then unchanged full official verify3 without short timeout and sequential status inactive. No setup activation/send before proof.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -348,8 +348,8 @@
       "in_flight_count": 0
     },
     "production_changed_by_followup": false,
-    "lease_created": false,
-    "next": "Recheck private originals then own prepare on935/Aed/RG5ade, fresh prepublish immediately before one UI publish. Observe newer explicit success and run unchanged full official verify with three internal probes, unbounded launcher, then sequential status inactive. No live outreach settings or send before proof.",
+    "lease_created": true,
+    "next": "Fresh prepublish on existing owned lease, then immediate ONE Publish changes to mezansalla.com (free republish dialog confirmed). Do not repeat if dispatch ambiguous. Follow newer explicit success then unchanged full official verify3 without short timeout and sequential status inactive. No setup activation/send before proof.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -376,7 +376,7 @@
         "source": "Native Code10 Terminal4 official guard command; ended naturally to prompt."
       },
       "merged": true,
-      "new_lease": false,
+      "new_lease": true,
       "new_publication": false,
       "all_checks": {
         "success": 23,
@@ -443,6 +443,17 @@
       "backend_package_files": 1709,
       "backend_package_tree": "ee45c0b12e6692ab8224215cbcc77271385a5f175eb430d05fa1efc59a056c8f",
       "isolated_health_identity_json_routes_verified": true
+    },
+    "prepared": {
+      "actor": "codex-whatsapp-settings-2549-20261221",
+      "prepared_at": "2026-12-20T23:23:54.255655+00:00",
+      "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
+      "deployment_d": "935a19c1d5fd50dac00ebb5a2111aa8c64f96c6f",
+      "runtime_id": "rg5-5ade68c167f79a4c9beed9f439106a922436a134df4c7a735d099ff79b464560",
+      "receipt_path": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/prepare-1.json",
+      "receipt_sha256": "c27a4a762820366d9a1139f2e320860664c9e81d60f1e2b4539255a3db074c26",
+      "exit_code": 0,
+      "all_1507_originals_exact_before_prepare": true
     }
   }
 }
