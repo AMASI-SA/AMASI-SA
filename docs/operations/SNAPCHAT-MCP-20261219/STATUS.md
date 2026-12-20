@@ -602,3 +602,16 @@ Live window, newer GREEN/verify/statusfalse or fresh lease state was handed
 to Root. Auth0 administrative reads and Live binding therefore remain pending.
 Root has made no browser, grant, environment, source, lease or Production write.
 Await the explicit safe handoff; do not restore/abort or publish on its behalf.
+
+## Manual control returned to publisher; exclusive release window continues
+
+The owner returned browser control to the publisher. The coordinator relayed
+its new actual Guard status at2026-12-20T21:24:14Z: active=true for that
+publisher's same prepared bundle. This supersedes the earlier unread lease
+state and pending-manual-return condition; Root did not run the status command.
+
+The window remains exclusive to its final gate, single publication and
+verification. It is not an Auth0 or Live configuration handoff. Root continues
+without CUA or configuration changes until the explicit newer GREEN,
+official verify3 and actual statusfalse handoff. No additional owner browser
+restoration or publication approval is requested by Root.

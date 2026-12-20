@@ -1,6 +1,18 @@
 {
   "task": "SNAPCHAT-MCP-20261219",
   "date": "2026-12-20",
+  "current_gate_state": {
+    "publisher_status_observed_utc_as_relayed": "2026-12-20T21:24:14Z",
+    "evidence_source": "Coordinator relay of publisher's actual Guard status",
+    "manual_takeover_pending": false,
+    "control_returned_to_publisher": true,
+    "publisher_lease_active": true,
+    "exclusive_release_window_continues": true,
+    "root_auth0_or_live_window_granted": false,
+    "new_verified_handoff_received": false,
+    "status_run_by_root": false,
+    "root_cua_or_configuration_change": false
+  },
   "production_changed_by_root": false,
   "owner_report": {
     "initial_reconnect_completed": true,
