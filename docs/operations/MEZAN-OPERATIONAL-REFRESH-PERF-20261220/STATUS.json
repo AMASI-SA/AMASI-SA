@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "No runtime patch. Later storage as_of20:07:33Z retained at revision18447 on verifiedA393. Selected provider-report and movement roots read consistently; fresh Native driver census and owner automation receipt still await the exclusive publisher handoff.",
+  "phase": "No runtime patch. Selected financial evidence saved at18447/as_of20:07:33Z. Final Native census and automation acceptance await the sole publisher's manual browser recovery; new publication has not been confirmed started and its owned lease remains in place.",
   "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
   "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
@@ -125,6 +125,24 @@
     }
   },
   "coordination": "Authorized WhatsApp chat accepted sole publication responsibility for frozenA27a/Bfac/Dc6a after the other publisher handed it over before any lease. Its latest report confirms successful preparation and its owned lease; final prepublish/publication/verify remain its responsibility. Root CUA, automation reads and Snapchat Auth0/Live windows are explicitly deferred until handoff. No root app/source/Live/lease/publish action in parallel.",
+  "publisher_handoff_pending": {
+    "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
+    "deployment_git_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "reviewed_runtime_release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+    "reported_prepare_at": "2026-12-20T20:29:57Z",
+    "reported_prepublish_at": "2026-12-20T20:40:40Z",
+    "reported_prepublish_ready": true,
+    "reported_publish_started": false,
+    "reported_lease_active": true,
+    "actual_current_status_independently_run_by_root": false,
+    "source": "Explicit authorized publisher message; reviewed identity independently read from local frozen intent, not a new Live acceptance",
+    "blocker": "Publisher CUA failed before clicking Publish and it is requesting manual browser recovery. No root or Snapchat CUA window granted.",
+    "publisher_checkpoint": "9166e4d12aadfffd865fe3760ef813be6a21b5a6",
+    "resume_only_after": "Publisher explicit handoff with new GREEN, official unchanged verify3 and actual statusfalse, or its explicit safe closure before publication. Respect any manual takeover and later lease.",
+    "root_actions_deferred": ["Native driver census", "Owner automation GET/activation acceptance", "Saved monitor cycle receipt"],
+    "snapchat_auth0_window": "Requested, explicitly deferred by publisher; relay delivered. No Root or Snapchat CUA/Live action authorized by timing."
+  },
   "production_changed_by_this_perf_task": false,
   "not_claimed": [
     "All stalled financial entries resolved",
