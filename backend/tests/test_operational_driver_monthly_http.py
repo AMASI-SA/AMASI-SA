@@ -128,6 +128,9 @@ def test_close_is_idempotent_immutable_carries_gross_components_and_never_posts_
         assert saved["revision"] == before["revision"] + 1
         assert saved["movements"] == before["movements"] and saved["openings"] == before["openings"]
         assert saved["engine"] == before["engine"] and list(saved[ROOT]["driver"]) == ["2026-11"]
+        from operational_balance_engine import reconcile
+        refreshed = reconcile(saved, {}, saved["engine"]["as_of"])
+        assert refreshed[ROOT] == saved[ROOT]
         frozen = await monthly(client, "2026-11")
         assert frozen["status"] == "closed" and frozen["snapshot_id"] == november["snapshot_id"]
         december = await monthly(client)

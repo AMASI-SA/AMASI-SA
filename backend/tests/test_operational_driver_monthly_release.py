@@ -135,4 +135,12 @@ def test_existing_manual_full_or_partial_release_preserves_original_month_and_re
         assert november["closing"]["pending"] == format(remaining, ".2f")
         assert november["closing"]["net"] == format(net, ".2f")
         assert november["monthly"]["pending_released"] == amount
+        if remaining:
+            assert november["pending_cases"] == [{"assignment_id": assignment, "order_number": "1",
+                "amount": "50.00", "currency": "SAR", "review_status": "approved",
+                "can_correct": False, "can_approve": False,
+                "reason": "approved_partial_responsibility_remaining"}]
+            assert november["pending_count"] == 1
+        else:
+            assert november["pending_cases"] == [] and november["pending_count"] == 0
     run(scenario)

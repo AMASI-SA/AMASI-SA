@@ -192,6 +192,11 @@ def build_month(rows, *, driver_id, name, month, revision, as_of, started_at,
         if row["component"] == "pending" and not row.get("informational") and row["business_date"] <= last:
             key = row.get("source_entry_id") or row["id"]
             pending_cases[key] = pending_cases.get(key, Decimal(0)) + _component_delta(row)["pending"]
+    residuals = {}
+    for row in safe:
+        case = row.get("pending_case")
+        if isinstance(case, dict) and row["business_date"] <= last:
+            residuals[case["assignment_id"]] = deepcopy(case)
     result = {"driver_id": driver_id, "name": name, "month": month, "date_from": first,
         "date_to": last, "through_date": min(last, as_of_day), "currency": "SAR", "revision": revision,
         "as_of": as_of, "source_through_date": source_day, "started_at": started_at, "session_scope": session_scope,
@@ -204,6 +209,7 @@ def build_month(rows, *, driver_id, name, month, revision, as_of, started_at,
         "ledger_count": len(items), "entitlement_count": sum(r["component"] == "entitlement" for r in economic),
         "cash_count": sum(r["component"] == "cash" for r in economic),
         "pending_count": sum(value > 0 for value in pending_cases.values()),
+        "pending_cases": [residuals[key] for key in sorted(residuals)],
         "can_close": last < source_day and month < current_month, "can_print": bool(can_print),
         "predecessor_snapshot_id": predecessor.get("snapshot_id") if predecessor else None,
         "late_correction_policy": "effective_current_open_month_preserve_closed_source"}
@@ -351,11 +357,20 @@ def driver_monthly_rows(state, computed, resource, policy, *, require_complete=F
         destination = fact.get("destination_type")
         reference_kind = "bank" if destination == "bank" else "pos_receivable" if destination == "pos_receivable" else "cash" if destination == "cash" else "store_driver"
         destination_id = fact.get("destination_id") or resource["id"]
+        residual = _amount(item.get("outstanding", "0"))
+        pending_case = None
+        if manual and residual > 0:
+            pending_case = {"assignment_id": fact["assignment_id"],
+                "order_number": original.get("order_number") or fact.get("order_number"),
+                "amount": decimal_text(residual), "currency": "SAR", "review_status": "approved",
+                "can_correct": False, "can_approve": False,
+                "reason": "approved_partial_responsibility_remaining"}
         historical.append({**common, "id": key, "event_id": key, "reason": "driver_responsibility_release", "amount": release_amount,
             "business_date": day_at(release_at), "recorded_at": release_at,
             "side": "for_party", "description": "اعتماد التحصيل غير النقدي",
             "reference": fact.get("transaction_reference") if policy.can_reference(reference_kind, destination_id) else None,
             "_reference_resources": [{"kind": reference_kind, "id": destination_id}],
+            **({"pending_case": pending_case} if pending_case else {}),
             "source_entry_id": item["id"]})
     projected, status = with_running_balances(resource, [row for row in rows if row["id"] not in replaced] + historical)
     if status != "available" and require_complete:
