@@ -141,3 +141,30 @@ application access policy, Production source, /app, Live environment, release
 lease or Public Profile approval was changed by this operation. No advertising
 or financial operation was performed. The updated Auth0 Permissions page was
 left open for the owner's review.
+
+## Owner binding activation attempt — 2026-12-20T15:01Z
+
+The user explicitly requested enabling `snapchat_ads_read_enabled` and
+`snapchat_ads_write_enabled` on the owner's existing Mezan binding. The
+coordinated monitoring chat confirmed that it held no release lease and had no
+ongoing Live database invariance capture; this narrow permission change does
+not authorize changes to monitoring, financial records or release controls.
+
+Read-only native Mezan MCP access still returns the selected Amasi Google
+account. The published Emergent management panel identifies salla-analytics
+and mezansalla.com, but its official database-viewer link returns
+`Session Ended` / `Token has expired`, including from a fresh portal session.
+The existing code-server URL also returns `The editor failed to load` in a new
+tab. Copy Mongo URL displays a success toast, but the documented browser
+clipboard does not receive a Mongo URI. Credentials were not displayed,
+exported or supplied to a different service.
+
+The Production binding collection and owner user record have therefore not
+been read or modified. Neither Snapchat binding flag is claimed enabled.
+No owner role, OAuth subject mapping, existing Google/product/finance grant,
+environment value, /app file, Production source, lease, advertisement or
+financial record was changed. The next step is to restore the existing
+Emergent authenticated database-viewer session, verify the exact current
+issuer/subject/tenant/actor and active owner record, then update only the two
+explicit flags with read-back proof. Issued connector scopes still require
+reauthorization, and Snapchat Public Profile approval remains independent.
