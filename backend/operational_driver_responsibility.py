@@ -155,7 +155,10 @@ def pending_for_review(state, delivery, review, collection):
 
 
 def matches_approval(s, fact):
-    return (all(fact.get(k) == s[k] for k in ("assignment_id", "order_id", "order_number", "driver_id",
+    source_fact = fact
+    if fact.get('approval_policy') == 'operational_driver_payment_correction_v1':
+        source_fact = {**fact, 'payment_method': fact.get('original_payment_method'), 'amount': fact.get('original_amount')}
+    return (all(source_fact.get(k) == s[k] for k in ("assignment_id", "order_id", "order_number", "driver_id",
                                                "review_id", "payment_method", "amount", "currency"))
             and fact.get("source_collection_id") == s["collection_id"]
             and instant(fact["delivered_at"]) == instant(s["delivered_at"])

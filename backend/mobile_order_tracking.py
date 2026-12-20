@@ -559,6 +559,7 @@ async def _delivery_steps(db, owner, number, source):
     if identity:
         selector["order_id"] = identity
     assignment_projection = {"_id": 0, "id": 1, "driver_id": 1, "driver_name_snapshot": 1,
+        "delivery_proof_reference": 1,
         "delivery_exception_code": 1, "delivery_exception_at": 1, "delivery_exception_note": 1,
         **{field: 1 for field in _DELIVERY_ASSIGNMENT_FIELDS}}
     assignments = await db.store_delivery_assignments.find(selector, assignment_projection
@@ -583,9 +584,12 @@ async def _delivery_steps(db, owner, number, source):
     counts = Counter(_text(row.get("id")) for row in assignments)
     by_id = {_text(row.get("id")): row for row in assignments
              if _text(row.get("id")) and counts[_text(row.get("id"))] == 1}
+    from mobile_order_delivery_proof import delivery_photos
+    photos = await delivery_photos(db, owner=owner, number=number, order_id=identity,
+                                  assignments=list(by_id.values()))
     result = []
 
-    def add(label, actor, timestamp, note=None):
+    def add(label, actor, timestamp, note=None, *, photo=None):
         at = _iso(timestamp)
         if at:
             step = _step(label, actor, at)
@@ -593,12 +597,14 @@ async def _delivery_steps(db, owner, number, source):
             # fields or arbitrary provider history title in the public row.
             if isinstance(note, str) and note.strip():
                 step["note"] = note.strip()[:2000]
+            if photo:
+                step.update(kind="store_delivery_delivered", delivery_proof=photo)
             result.append(step)
 
     for row in by_id.values():
         name = row.get("driver_name_snapshot")
         for field, label in _DELIVERY_ASSIGNMENT_FIELDS.items():
-            add(label, name, row.get(field))
+            add(label, name, row.get(field), photo=photos.get(row["id"]) if field == "delivered_at" else None)
         code = _text(row.get("delivery_exception_code"))
         label = _DELIVERY_EVENT_LABELS.get("store_delivery_" + code)
         if label and code.startswith("customer_"):
@@ -611,7 +617,9 @@ async def _delivery_steps(db, owner, number, source):
             continue
         add(_DELIVERY_EVENT_LABELS[event["event_type"]],
             event.get("driver_name_snapshot") or assignment.get("driver_name_snapshot"), event.get("occurred_at"),
-            event.get("note"))
+            event.get("note"), photo=photos.get(assignment["id"])
+            if event["event_type"] == "store_delivery_delivered"
+            and _iso(event.get("occurred_at")) == _iso(assignment.get("delivered_at")) else None)
     for event in legacy[:MAX_HISTORY]:
         add(_LEGACY_COURIER_LABELS[event["event_type"]], event.get("courier_name"), event.get("occurred_at"),
             event.get("note"))
@@ -625,9 +633,9 @@ def _merge_delivery_steps(original, delivery):
     for row in original + delivery:
         key = (row["source"], row["label"], row["at"], row.get("actor_name"))
         prior = rows.get(key)
+        rows[key] = {**(prior or {}), **row}
         if prior and prior.get("note") and not row.get("note"):
-            continue
-        rows[key] = row
+            rows[key]["note"] = prior["note"]
     named = {(row["source"], row["label"], row["at"]) for row in rows.values() if row.get("actor_name")}
     result = [row for row in rows.values() if row.get("actor_name")
               or (row["source"], row["label"], row["at"]) not in named]
@@ -864,6 +872,31 @@ async def read_order_tracking(db: Any, *, owner: str, number: str) -> dict:
 
 def make_mobile_order_tracking_router(db: Any, current_user: Callable[..., Any]) -> APIRouter:
     router = APIRouter(prefix="/mobile/order-tracking", tags=["mobile-order-tracking"])
+
+    @router.get("/{order_number}/delivery-proof/{assignment_id}")
+    async def delivery_proof(order_number: str, assignment_id: str, user: dict = Depends(current_user)):
+        owner = await _owner_scope(db, user)
+        if not re.fullmatch(r"[0-9]{1,32}", order_number) or not 1 <= len(assignment_id) <= 160:
+            raise HTTPException(422, detail={"code": "mobile_delivery_proof_identity_invalid"})
+        order = await db.unified_orders.find_one({"user_id": owner, "order_number": order_number},
+                                                {"_id": 0, "order_id": 1})
+        if order is None:
+            raise HTTPException(404, detail={"code": "mobile_order_tracking_not_found"})
+        order_id = _text(order.get("order_id") or order_number)
+        assignments = await db.store_delivery_assignments.find({"user_id": owner, "order_number": order_number,
+            "order_id": order_id, "id": assignment_id}, {"_id": 0, "id": 1, "driver_id": 1,
+            "delivered_at": 1, "delivery_proof_reference": 1}).limit(2).max_time_ms(1500).to_list(2)
+        if len(assignments) != 1 or not _iso(assignments[0].get("delivered_at")):
+            raise HTTPException(404, detail={"code": "mobile_delivery_proof_not_found"})
+        from mobile_order_delivery_proof import delivery_photos, image_response
+        photos = await delivery_photos(db, owner=owner, number=order_number, order_id=order_id,
+                                      assignments=assignments, content=True)
+        photo = photos.get(assignment_id, {})
+        if photo.get("state") == "absent":
+            raise HTTPException(404, detail={"code": "mobile_delivery_proof_not_found"})
+        if photo.get("state") != "available":
+            raise HTTPException(409, detail={"code": "mobile_delivery_proof_unavailable"})
+        return image_response(photo["_record"])
 
     @router.get("/lookup")
     async def lookup(response: Response, query: str = Query(min_length=1, max_length=128),

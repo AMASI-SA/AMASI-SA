@@ -12,6 +12,7 @@ from typing import Any, Callable, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, ConfigDict, Field
+from pymongo.errors import DuplicateKeyError
 
 from store_delivery_domain import money, normalize_text
 from store_delivery_driver_app_routes import DRIVER_COLLECTIONS, DRIVER_EARNINGS
@@ -57,6 +58,7 @@ class SettlementCreate(BaseModel):
     account_id: str | None = Field(default=None, max_length=200)
     reference: str = Field(default="", max_length=240)
     note: str = Field(default="", max_length=1000)
+    request_id: uuid.UUID | None = None
 
 
 async def ensure_store_delivery_settlement_indexes(db: Any) -> None:
@@ -199,6 +201,40 @@ async def _totals(db: Any, user_id: str, driver_id: str, *, account_snapshot=Non
 def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., Any]) -> APIRouter:
     router = APIRouter(prefix="/store-delivery/settlements", tags=["Store Delivery Settlements"])
 
+    def request_identity(owner, actor, driver, request_id):
+        from operational_balance_store import digest
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, digest([owner, actor, driver, str(request_id)])))
+
+    async def saved_request(owner, actor, driver, request_id, *, fingerprint=None):
+        actor_id = normalize_text(actor.get('_mobile_actor_id') or actor.get('id'))
+        row = await db[SETTLEMENTS].find_one({'user_id': owner, 'driver_id': driver,
+            'id': request_identity(owner, actor_id, driver, request_id),
+            'created_by': actor_id, 'request_id': str(request_id)}, {'_id': 0, 'user_id': 0})
+        if not row:
+            return None
+        if fingerprint is not None and row.get('request_fingerprint') != fingerprint:
+            raise HTTPException(409, detail={'code': 'store_delivery_settlement_request_conflict'})
+        # Reading an earlier receipt never grants a revoked financial action.
+        context = await _operational_context(db, owner)
+        if context is not None:
+            from operational_balance_access import guard_access
+            resources = [('store_driver', driver)]
+            account = row.get('operational_account_snapshot')
+            if account:
+                resources.append((account['kind'], account['id']))
+            async with guard_access(db, actor, owner, _settlement_operations(row['settlement_type']), resources):
+                pass
+        return {'settlement': row, 'summary': await _totals(db, owner, driver)}
+
+    @router.get('/driver/{driver_id}/operation-status')
+    async def operation_status(driver_id: str, request_id: uuid.UUID, user: dict = Depends(current_user)):
+        actor = _require_accountant(user)
+        owner = _merchant_user_id(actor)
+        await _driver_or_404(db, owner, driver_id)
+        result = await saved_request(owner, actor, driver_id, request_id)
+        return {'status': 'completed' if result else 'not_found', 'operation': 'settlement',
+                'request_id': str(request_id), 'driver_id': driver_id, 'result': result}
+
     @router.get("/accounts")
     async def settlement_accounts(user: dict = Depends(current_user)) -> dict[str, Any]:
         actor = _require_accountant(user)
@@ -296,6 +332,12 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
         user_id = _merchant_user_id(actor)
         driver = await _driver_or_404(db, user_id, driver_id)
         await ensure_store_delivery_settlement_indexes(db)
+        from operational_balance_store import digest
+        fingerprint = digest([settlement_type, payload.model_dump(mode='json')])
+        if payload.request_id:
+            prior = await saved_request(user_id, actor, driver_id, payload.request_id, fingerprint=fingerprint)
+            if prior is not None:
+                return prior
         totals = await _totals(db, user_id, driver_id)
         amount = float(money(payload.amount))
         earning_offset = float(money(payload.earning_offset))
@@ -348,7 +390,8 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             if account.get("account_type") not in {"bank", "cash"}:
                 raise HTTPException(status_code=422, detail={"code": "settlement_account_must_be_bank_or_cash"})
         now = _now()
-        settlement_id = str(uuid.uuid4())
+        settlement_id = (request_identity(user_id, normalize_text(actor.get('_mobile_actor_id') or actor.get('id')), driver_id, payload.request_id)
+                         if payload.request_id else str(uuid.uuid4()))
         row = {
             "id": settlement_id, "user_id": user_id, "driver_id": driver_id,
             "driver_name_snapshot": driver.get("name"), "settlement_type": settlement_type,
@@ -375,6 +418,20 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
             "created_by": normalize_text(actor.get("id")),
             "created_by_name": normalize_text(actor.get("name") or actor.get("email")),
         }
+        if payload.request_id:
+            row.update(request_id=str(payload.request_id), request_fingerprint=fingerprint)
+
+        async def insert_request():
+            try:
+                await db[SETTLEMENTS].insert_one(row)
+            except DuplicateKeyError:
+                if not payload.request_id:
+                    raise
+                prior = await saved_request(user_id, actor, driver_id, payload.request_id, fingerprint=fingerprint)
+                if prior is None:
+                    raise
+                return prior
+            return None
         if operational is not None:
             # Existing resource/operation grants are checked at the mutation
             # boundary. Receipt review alone cannot authorize either cash leg.
@@ -391,9 +448,11 @@ def make_store_delivery_settlement_router(db: Any, current_user: Callable[..., A
                         "schema": CASH_SCHEMA, "owner_id": user_id, "id": account["id"], "kind": account["kind"],
                         "currency": "SAR", "name": account["name"], "actor_id": policy.actor["id"],
                         "validated_at": now, "revision": operational["revision"]}
-                await db[SETTLEMENTS].insert_one(row)
+                existing = await insert_request()
         else:
-            await db[SETTLEMENTS].insert_one(row)
+            existing = await insert_request()
+        if existing is not None:
+            return existing
         await db[EVENTS].insert_one({
             "id": str(uuid.uuid4()),
             "user_id": user_id,
