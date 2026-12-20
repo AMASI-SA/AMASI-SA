@@ -306,3 +306,35 @@ runtime activation. Then reauthorize the2 connector scopes and test the
 authenticated Snapchat read tools. Public Profile approval remains separate.
 No advertising mutation, paid launch, financial posting, database change,
 governed source update or release lease was performed in this registration.
+
+## Shared release result read-only check — 2026-12-20T18:09Z
+
+Within the authorized release coordination, the monitoring operator paused
+its browser interactions and requested only a read of its adapter2 result.
+Root opened the exact metadata path through Code20's File > Open File UI;
+the existing nonempty result was displayed. No terminal, adapter, source,
+env, database, Live, restart, lease, prepare, publish or verify command was
+executed for this check, and the unrelated unsaved Untitled buffer remained.
+Browser control was returned immediately after the selected fields were read.
+
+The result records adapter_exit0 and completion at17:42:36.027309Z for the
+announced D18991/A c273/RG3319 identity. Materialized identity equals intent,
+all1456 inventoried original entries are retained, tracked_clean is true and
+unexpected_drift_paths is empty. all_original_bytes_and_modes_same is false;
+do not describe this as an unqualified full-byte preservation pass. Its
+documented .emergent/stripped_env_names metadata has original745803,
+anchor746518 and current747233 bytes:715 beyond the anchor and1430 beyond
+the original inventory. These exact values were sent to the release owner.
+
+The UI captured selected visible fields; the final root brace was outside
+the rendered portion. No full-document parse or raw-file SHA256 was claimed.
+`shared-adapter2-ui-readback.json` preserves this limited evidence and its
+scope. The result's lease_created/publish_started false values describe that
+completed attempt; they are not a fresh Guard status or deployment proof.
+
+During the read the coordinator reported origin Production had advanced to
+2cd727749ec1e0f07e192942386af219e1664eca and was auditing that change locally.
+Root did not independently fetch that branch in this check. Success of the
+older D adapter does not authorize preparing or publishing it against a new
+origin, and no build was rerun. Snapchat Live binding remains deferred until
+the final actual release's new GREEN + official verify3 + statusfalse handoff.

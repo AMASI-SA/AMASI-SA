@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-20T18:09:29Z",
+  "read_method": "Code20 File > Open File; selected visible fields from rendered editor DOM",
+  "remote_path": "/app/.release-preserved/monitor-driver-2541-20261220/adapter2-result.json",
+  "whole_document_captured": false,
+  "raw_file_sha256": null,
+  "recorded_result": {
+    "adapter_exit": 0,
+    "started_at": "2026-12-20T17:41:07.860937+00:00",
+    "finished_at": "2026-12-20T17:42:36.027309+00:00",
+    "deployment_git_sha": "18991e65d212df06e1074098f10660861a5424c0",
+    "source_git_sha": "c27357d96effb6c5791c43d4ea628df6b3e5cf84",
+    "runtime_release_id": "rg5-3319afca4cccf22110ba051fd3f65fd6e35d325dca1c01d0888946b3d685a8ea",
+    "materialized_identity_equals_intent": true,
+    "all_original_entries_retained": true,
+    "original_entries_checked": 1456,
+    "all_original_bytes_and_modes_same": false,
+    "tracked_clean": true,
+    "unexpected_drift_paths": [],
+    "lease_created": false,
+    "publish_started": false
+  },
+  "documented_append_only_metadata": {
+    "path": ".emergent/stripped_env_names",
+    "original_bytes": 745803,
+    "anchor_bytes": 746518,
+    "current_bytes": 747233,
+    "delta_from_anchor": 715,
+    "delta_from_original": 1430
+  },
+  "coordinator_reported_origin_production_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "origin_update_independently_fetched_by_this_check": false,
+  "current_guard_status_checked": false,
+  "deployment_verified": false,
+  "this_read_only_check": {
+    "adapter_rerun": false,
+    "source_env_db_live_modified": false,
+    "restart_or_lease_or_publish_action": false,
+    "unsaved_untitled_buffer_preserved": true
+  }
+}
