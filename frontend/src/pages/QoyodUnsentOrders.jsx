@@ -122,7 +122,14 @@ export default function QoyodUnsentOrders() {
       const { data: result } = await api.post(
         `${QOYOD_BASE}/manual/recheck-payment/${encodeURIComponent(orderNumber)}`,
       );
-      setPaymentCheckResults([result]);
+      if (prepaidOnly) {
+        const attempt = await api.get(
+          `${QOYOD_BASE}/manual/attempt/${encodeURIComponent(orderNumber)}`,
+        ).then((response) => response.data).catch(() => ({ status: "unavailable" }));
+        setPaymentCheckResults([{ ...result, attempt }]);
+      } else {
+        setPaymentCheckResults([result]);
+      }
     } catch (requestError) {
       const detail = requestError?.response?.data?.detail;
       setPaymentCheckResults([{
@@ -573,6 +580,9 @@ export default function QoyodUnsentOrders() {
                 <span className="font-mono">{result.order_number}</span>
                 <span className="mx-2 font-bold">{result.outcome}</span>
                 <span>{result.message}</span>
+                {result.attempt && <span>حالة المحاولة اليدوية في ميزان فقط
+                  <bdi dir="ltr"> {result.attempt.status} {result.attempt.code}</bdi>
+                </span>}
               </div>
             ))}
           </div>

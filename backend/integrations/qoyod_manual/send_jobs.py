@@ -130,6 +130,19 @@ async def read_job(db, *, user, job_id):
     return _public(row)
 
 
+async def read_order_attempt(db, *, user, order_number):
+    """Expose only the current owner's status and refusal code, never a retry."""
+    actor = await require_qoyod_security_owner(db, user)
+    reference = str(order_number).strip()
+    row = await db.qoyod_manual_send_jobs.find_one(
+        {"_id": _key(actor["id"], reference), "orders_user_id": actor["id"],
+         "order_number": reference},
+        {"status": 1, "error.code": 1, "_id": 0})
+    if not row:
+        return {"status": "no_manual_job"}
+    return {"status": row["status"], "code": (row.get("error") or {}).get("code")}
+
+
 def _result(result, order_number):
     return {"ok": True, "order_number": order_number,
             **{key: result[key] for key in
