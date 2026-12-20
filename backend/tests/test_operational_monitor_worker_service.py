@@ -281,6 +281,18 @@ def test_existing_background_jobs_are_unchanged_apart_from_the_opt_in_hook():
     start = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef)
                  and n.name == "start_tasks")
     body = next(n for n in start.body if isinstance(n, ast.Try)).body
+    # The separately owner-controlled WhatsApp sender is an explicit new
+    # hook. Verify its exact shape, then keep the original frozen digest for
+    # every pre-existing job and the monitor hook below.
+    outreach_indexes = [i for i, n in enumerate(body) if isinstance(n, ast.ImportFrom)
+                        and n.module == "whatsapp_outreach.worker"]
+    assert len(outreach_indexes) == 1
+    outreach_expected = ast.parse(
+        "from whatsapp_outreach.worker import run as whatsapp_outreach\n"
+        "tasks.append(asyncio.create_task(whatsapp_outreach(db), name='whatsapp-template-outreach'))\n").body
+    outreach_index = outreach_indexes[0]
+    assert [ast.dump(n) for n in body[outreach_index:outreach_index+2]] == [ast.dump(n) for n in outreach_expected]
+    del body[outreach_index:outreach_index+2]
     indexes = [i for i, n in enumerate(body) if isinstance(n, ast.ImportFrom)
                and n.module == "operational_monitor_worker_service"]
     assert len(indexes) == 1
