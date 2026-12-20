@@ -65,6 +65,18 @@
     "cua_opened_during_publisher_window": false,
     "explicit_admin_window_deferred_until_publisher_verified_handoff": true
   },
+  "published_scope_contract_check": {
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "snapchat_blob_sha": "f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a",
+    "gateway_blob_sha": "d600ee14ba4a61f51fa6ff28b0e397af577a3f76",
+    "fetched_from_github": true,
+    "local_git_blobs_match": true,
+    "scopes_checked_before_binding_lookup": true,
+    "binding_failure_does_not_emit_incremental_scope_challenge": true,
+    "source_or_security_boundary_change_proposed": false,
+    "bounded_auth0_read_pause_requested": true,
+    "coordinator_has_granted_start_time": false
+  },
   "pending": [
     "Inspect the actual authorize scope request, API RBAC state and applicable owner/client grants in a coordinated Auth0 read-only window.",
     "Prepare only the evidenced minimal scope/grant correction, preserve security boundaries and obtain action-time confirmation for a UI access expansion.",

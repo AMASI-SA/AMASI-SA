@@ -531,3 +531,15 @@ configuration in .github, scripts, docs or backend. No source edit or scope
 policy workaround was made. Administrative RBAC, client access policy, owner
 permissions and the real authorize request remain uninspected pending the
 coordinated window. The requested inspection is not claimed complete.
+
+The scope/binding error separation was subsequently checked against the last
+formally verified shared source A393c8e9c15cf805b80e3e712b66e753bdd223bfc,
+not only an old checkout. GitHub returned snapchat.py blob
+f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a and gateway.py blob
+d600ee14ba4a61f51fa6ff28b0e397af577a3f76; both exactly match the local Git blobs.
+The actor resolver checks OAuth scopes before binding lookup. The gateway
+attaches incremental OAuth challenges only to Snapchat read/write scope
+failures; owner-binding failures remain distinct. No source/security change
+is warranted from that check alone. Root requested a bounded two-minute
+Auth0-only read pause if the publisher can explicitly yield CUA; the
+coordinator acknowledged the request but has not yet granted a start time.
