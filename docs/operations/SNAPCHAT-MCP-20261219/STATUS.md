@@ -338,3 +338,33 @@ Root did not independently fetch that branch in this check. Success of the
 older D adapter does not authorize preparing or publishing it against a new
 origin, and no build was rerun. Snapchat Live binding remains deferred until
 the final actual release's new GREEN + official verify3 + statusfalse handoff.
+
+## Actual shared publication formally verified — 2026-12-20
+
+The authorized monitoring chat relayed the WhatsApp publisher's formal
+completion receipt for the actual newer release: A393c8e9c15cf805b80e3e712b66e753bdd223bfc,
+D2cd727749ec1e0f07e192942386af219e1664eca and RG00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c.
+The reported event5a8ef7e8 displayed GREEN21:25 Asia/Riyadh, platform2bd653f.
+The unchanged official verify exited0 at18:52:54Z with verified=true,
+checks=3 and784 frontend requests per round, followed by actual active:false.
+`shared-publication-2cd727749e.json` records the exact identities, safe hashes,
+receipt location and evidence source. Root did not run verify or claim a
+separate filesystem read of that receipt.
+
+Root independently fetched the Snapchat authorization contract at the exact
+published source A393, lines142-195, via GitHub. Blob
+f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a confirms the same strict8-field
+operator schema, stored-binding precedence, actor/tenant equality and active
+owner requirement. The installed code therefore still requires checking
+whether a database binding now exists before relying on an env fallback.
+
+The formal publication proof is not yet a CUA/Live handoff: the monitoring
+operator reserved a short Native/worker acceptance window, with the publisher
+also holding browser interactions. Root acknowledged it and made no browser,
+/app, env, database or Live change. Wait for its explicit acceptance/handoff
+and coordination with the next publisher before opening or saving Live.
+The empty Preview key is complete once; it must not be added again. Rebuild
+the current owner mapping from its source at execution time and request the
+required action-time approval before saving expanded permissions. Connector
+Snapchat reauthorization, authenticated acceptance and Public Profile remain
+separate pending steps; no paid ad was launched.

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "stage_at_report": "formal_publication_verified_native_acceptance_and_browser_handoff_pending",
+  "evidence_type": "publisher_receipt_relayed_by_authorized_monitoring_chat_not_independent_root_verify",
+  "relay_chat": "01a279e1-9301-7d71-8a75-aff9ff17739d",
+  "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+  "deployment_git_sha": "2cd727749ec1e0f07e192942386af219e1664eca",
+  "runtime_release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+  "event_id_prefix": "5a8ef7e8",
+  "platform_version": "2bd653f",
+  "green_display": {
+    "date": "2026-12-20",
+    "time": "21:25",
+    "timezone": "Asia/Riyadh",
+    "precision": "minute"
+  },
+  "official_verify_reported": {
+    "completed_at": "2026-12-20T18:52:54Z",
+    "exit_code": 0,
+    "verified": true,
+    "checks": 3,
+    "frontend_requests_per_round": 784
+  },
+  "post_verify_guard_status_reported": {
+    "active": false
+  },
+  "raw_receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/official-verify-2cd727749e-full.json",
+  "raw_receipt_sha256": "ed0c92aa9f19dcec40cccb79c41d92fefa8f7af4430e736a0b49736d2c60e69a",
+  "summary_sha256": "f140181cacbb2292962258bd717b37e2d66e89b483b37f2a5a58a556ef0c9edd",
+  "root_independent_deployment_verify_executed": false,
+  "root_verified_published_source_contract": {
+    "source_ref": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "path": "backend/mezan_mcp/snapchat.py",
+    "github_blob_sha": "f01b6062ec67c5bb1b0bc210adc6a7ad10c48d6a",
+    "checked_lines": [142, 195],
+    "operator_binding_fields": 8,
+    "stored_database_binding_takes_precedence": true,
+    "actor_must_equal_tenant": true,
+    "active_owner_role_still_required": true
+  },
+  "browser_and_live_window_handed_back": false,
+  "snapchat_live_mapping_saved_by_this_task": false,
+  "next_step": "Wait for the explicit Native/worker acceptance and CUA/Live handoff, coordinated with the next publisher. Recheck the current binding store before choosing the operator fallback, rebuild the verified owner mapping, obtain action-time confirmation and save only the authorized Snapchat grants."
+}
