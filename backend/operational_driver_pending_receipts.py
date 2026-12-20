@@ -21,6 +21,8 @@ REVIEW_FIELDS = (
     "id", "user_id", "assignment_id", "order_id", "order_number", "driver_id",
     "currency", "payment_method", "amount", "status", "submitted_at", "receipt_reference",
     "ledger_txn_group_id", "financial_txn_group_id", "accounting_operation_id",
+    "financial_source", "operational_event_id", "operational_review_revision", "operational_approval_status",
+    "reviewed_at", "reviewed_by", "revision", "resubmitted_at",
 )
 COLLECTION_FIELDS = (
     "id", "user_id", "assignment_id", "order_id", "order_number", "driver_id",
@@ -35,6 +37,46 @@ def review_index(rows):
         calculation_checkpoint()
         result.setdefault(row.get("assignment_id"), []).append(row)
     return result
+
+
+def _require_collection_provenance(assignment, collection, review, delivery, owner, as_of):
+    from operational_balance_sources import instant
+
+    if collection.get("financial_source") == "store_delivery_operational":
+        return
+    # Receipt rejection stamps all three original records as operational. It
+    # does not approve the receipt, clear the driver's debt, or undo the service.
+    revision = review.get("operational_review_revision")
+    require(type(revision) is int and revision >= 1 and bool(review.get("id")))
+    key = digest([owner, "operational-driver-review", review["id"], revision])
+    reviewer, reviewed = assignment.get("reviewed_by"), instant(assignment["reviewed_at"])
+    require(isinstance(reviewer, str) and bool(reviewer.strip())
+            and instant(delivery["delivered_at"]) <= reviewed <= instant(as_of)
+            and assignment.get("payment_reviewed_by") == reviewer
+            and instant(assignment["payment_reviewed_at"]) == reviewed)
+    for row in (assignment, collection, review):
+        require(row.get("financial_source") == "operational" and row.get("operational_event_id") == key
+                and type(row.get("operational_review_revision")) is int
+                and row["operational_review_revision"] == revision
+                and row.get("operational_approval_status") == "rejected")
+    require(collection.get("reviewed_by") == reviewer and instant(collection["reviewed_at"]) == reviewed)
+    require(collection.get("payment_confirmed") is False and assignment.get("payment_confirmed") is False)
+    if review.get("status") == "rejected":
+        require(type(review.get("revision", 1)) is int and review.get("revision", 1) == revision
+                and review.get("reviewed_by") == reviewer
+                and instant(review["reviewed_at"]) == reviewed
+                and instant(review["submitted_at"]) <= reviewed
+                and collection.get("review_status") == "rejected"
+                and assignment.get("payment_review_status") == "rejected"
+                and collection.get("payment_status") == assignment.get("payment_status") == "payment_evidence_rejected")
+    else:
+        # The native resubmission writer retains the rejection identity and
+        # original collection, advances one review revision, and binds a new receipt.
+        require(type(review.get("revision")) is int and review["revision"] == revision + 1
+                and review.get("reviewed_by") is None and review.get("reviewed_at") is None
+                and reviewed <= instant(review["resubmitted_at"]) == instant(review["submitted_at"])
+                and collection.get("review_status") == "pending_accountant_review"
+                and assignment.get("payment_review_status") == "pending_accountant_review")
 
 
 async def delivery_events(db, owner, reviews):
@@ -73,11 +115,11 @@ def attach(data, order, delivery, assignment, collections, *, owner, started_at,
                 and assignment.get("financial_source") in {"store_delivery_operational", "operational"}
                 and assignment.get("collection_method") == collection.get("payment_method")
                 and money(assignment.get("collection_amount")) == money(collection.get("amount"))
-                and collection.get("financial_source") == "store_delivery_operational"
                 and collection.get("payment_confirmed") is not True
                 and bool(collection.get("receipt_reference"))
                 and collection.get("receipt_reference") == review.get("receipt_reference")
                 and instant(delivery["delivered_at"]) <= instant(review["submitted_at"]) <= instant(as_of))
+        _require_collection_provenance(assignment, collection, review, delivery, owner, as_of)
         for row in (assignment, collection):
             require(row.get("accounting_status") == "operational_only"
                     and row.get("financial_handoff_status") == "pending_mz2_driver_balance_link")

@@ -105,3 +105,17 @@ test('payment statement identity review is explicitly labelled as payment eviden
   expect(host.textContent).toContain('المدفوع المثبت في صفحة الطلب: 300.00 SAR');
   expect(host.textContent).toContain('طابق هوية الطلب ورقمه مع سطر العملية في كشف المنصة.');
 });
+
+test.each([
+  ['operational_driver_responsibility_conflict', 'تم التوصيل', 'مطابقة إيصال المندوب', 'مع إبقاء قرار الرفض'],
+  ['operational_delivery_driver_assignment_required', 'جاري التوصيل', 'ربط المندوب', 'حالة جاري التوصيل طبيعية'],
+])('driver review %s identifies its independent issue', async (code, status, label, advice) => {
+  http.get.mockResolvedValue({data:result([{...rows[0], order_status_name:status,
+    groups:[{...driver, known:null, reasons:[{code,message:'دليل مستقل يحتاج مطابقة.'}]}]}], 1)});
+  await render();
+  expect(host.querySelectorAll('tbody tr td')[1].textContent).toBe(status);
+  expect(host.querySelectorAll('tbody tr td')[2].textContent).toBe(label);
+  await click('عرض السبب');
+  expect(host.textContent).toContain(advice);
+  expect(http.get).toHaveBeenCalledTimes(1);
+});

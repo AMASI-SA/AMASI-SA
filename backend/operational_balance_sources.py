@@ -1328,9 +1328,9 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                         from operational_historical_shipping_fee import register_candidate
                         register_candidate(out, data['_fee_review_numbers'], delivery_event,
                                            rate=rate, quote=quote, earning=evidence)
-                    from operational_shipping_fee_review import REASONS
+                    from operational_shipping_fee_review import review_action
                     issue(out, reason, identity, component='shipping_fee', recognition_state='confirmed',
-                          driver_fee_review=evidence, required_action=REASONS[reason])
+                          driver_fee_review=evidence, required_action=review_action(reason, evidence))
                     return
                 from operational_historical_shipping_fee import register_candidate
                 register_candidate(out, data['_fee_review_numbers'], delivery_event,

@@ -8,6 +8,8 @@ const pageSize = 8;
 const subject = { bank: 'التحويلات البنكية', provider: 'مستحقات منصة الدفع', courier: 'الشحن', store_driver: 'التوصيل والتحصيل', unassigned: 'جهة التوصيل' };
 const category = code => {
   if (code === 'operational_order_bank_status_ineligible') return 'اعتماد إيصال التحويل البنكي';
+  if (code === 'operational_driver_responsibility_conflict') return 'مطابقة إيصال المندوب';
+  if (code === 'operational_delivery_driver_assignment_required') return 'ربط المندوب';
   if (code.includes('refund')) return 'استرجاع العميل';
   if (code.includes('fee') && code.startsWith('provider_')) return 'عمولة الدفع';
   if (code.includes('settlement') || code.includes('settled_capture')) return 'تسوية المنصة';
@@ -18,6 +20,8 @@ const category = code => {
   return '';
 };
 const guidance = {
+  'مطابقة إيصال المندوب': ['الإيصال لا يثبت وصول المبلغ إلى البنك؛ تبقى مسؤولية المندوب حتى اعتماد الدليل.', 'طابق حالة الإيصال ومبلغه ورقم الطلب مع أصل التحصيل، مع إبقاء قرار الرفض إن كان مرفوضًا.'],
+  'ربط المندوب': ['حالة جاري التوصيل طبيعية؛ الملاحظة تخص ربط الإسناد فقط.', 'طابق المنفّذ الفعلي مع الإسناد النشط لهذا الطلب، دون تحويله إلى تسليم مكتمل أو إنشاء أجرة غير مستحقة.'],
   'اعتماد إيصال التحويل البنكي': ['لم يُضف مبلغ هذا الإيصال إلى رصيد البنك.', 'راجع حالة الطلب وإيصال التحويل في سلة.'],
   'عمولة الدفع': ['تعتمد قيمة صافي المستحق على مطابقة العمولة.', 'طابق رقم الطلب ومرجع العملية مع سطر العمولة في كشف المنصة.'],
   'تسوية المنصة': ['تحتاج حصة هذا الطلب من التسوية إلى مطابقة.', 'راجع مرجع الدفعة والمبلغ في كشف التسوية.'],

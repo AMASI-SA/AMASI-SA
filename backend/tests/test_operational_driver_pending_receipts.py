@@ -52,6 +52,59 @@ def prior_state():
     return state
 
 
+def rejected_operational_receipt():
+    from operational_balance_store import digest
+    data = receipt_data(status="rejected")
+    assignment = data["store_delivery_assignments"][0]
+    collection = data["store_delivery_collections"][0]
+    review = data["store_delivery_payment_reviews"][0]
+    meta = dict(financial_source="operational", operational_event_id=digest([
+        "owner", "operational-driver-review", review["id"], 1]), operational_review_revision=1,
+        operational_approval_status="rejected", reviewed_at=NOW, reviewed_by="accountant")
+    for row in (assignment, collection, review):
+        row.update(meta)
+    assignment.update(payment_reviewed_at=NOW, payment_reviewed_by="accountant",
+        payment_review_status="rejected", payment_status="payment_evidence_rejected", payment_confirmed=False)
+    collection.update(review_status="rejected", payment_status="payment_evidence_rejected")
+    return data
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["valid", "event", "revision", "decision", "reviewer", "time",
+    "unreviewed_collection", "confirmed", "posted", "resubmitted", "resubmission_revision"])
+async def test_operational_rejection_provenance_preserves_one_responsibility_without_approval(case):
+    data = rejected_operational_receipt()
+    assignment, collection, review = (data[k][0] for k in
+        ("store_delivery_assignments", "store_delivery_collections", "store_delivery_payment_reviews"))
+    if case == "event": collection["operational_event_id"] = "0" * 64
+    elif case == "revision": review["operational_review_revision"] = True
+    elif case == "decision": collection["operational_approval_status"] = "approved"
+    elif case == "reviewer": collection["reviewed_by"] = "another-accountant"
+    elif case == "time": review["reviewed_at"] = DELIVERED
+    elif case == "unreviewed_collection": collection.pop("reviewed_at")
+    elif case == "confirmed": collection["payment_confirmed"] = True
+    elif case == "posted": collection["ledger_txn_group_id"] = "original-posting"
+    elif case in {"resubmitted", "resubmission_revision"}:
+        review.update(status="pending", revision=2 if case == "resubmitted" else 3,
+                      submitted_at=NOW, resubmitted_at=NOW, reviewed_at=None, reviewed_by=None,
+                      receipt_reference="replacement-receipt")
+        collection.update(review_status="pending_accountant_review", payment_status="pending_accountant_review",
+                          receipt_reference="replacement-receipt")
+        assignment.update(payment_review_status="pending_accountant_review", payment_status="pending_accountant_review")
+    db = AsyncMongoMockClient().operational_rejection_provenance
+    await seed(db, data)
+    before = prior_state()
+    result = await calculate(db, before)
+    valid = case in {"valid", "resubmitted"}
+    assert driver(result).get("pending_noncash_receivable", "0.00") == ("200.00" if valid else "0.00")
+    assert any(i["code"] == "operational_driver_responsibility_conflict"
+               for i in result["engine"]["issues"]) is not valid
+    assert result["movements"] == before["movements"] and result["openings"] == before["openings"]
+    assert await calculate(db, result) == result
+    assert (await db.store_delivery_payment_reviews.find_one({}))["status"] == review["status"]
+    assert not await db.general_ledger.count_documents({})
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("method", ["bank_transfer", "card_terminal"])
 async def test_existing_poststart_pending_receipt_reconciles_into_the_common_balance_once(method):

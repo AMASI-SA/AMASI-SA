@@ -214,6 +214,12 @@ def _current_shipping(raw, source, *, require_delivered=True, require_label=True
     return current, shipment, waybill
 
 
+def is_store_delivery_carrier(current):
+    return any(normalize_shipping_company(str(current.get(field) or ""))[0] in {"mandoob", "mandoob_riyadh", "pickup"}
+               or _status(current.get(field)) in {"store_driver", "store-driver", "store driver", "store_delivery", "local_delivery", "pickup"}
+               for field in ("company_code", "company_name", "method"))
+
+
 def _courier(setup, owner, current):
     from operational_courier_tariffs import matches as matches_key
     if not isinstance(setup, dict) or setup.get("user_id") != owner:
@@ -222,9 +228,7 @@ def _courier(setup, owner, current):
     key = code or _text(current.get("company_name"))
     if not key:
         _fail("courier_identity_missing")
-    if any(normalize_shipping_company(str(current.get(field) or ""))[0] in {"mandoob", "mandoob_riyadh", "pickup"}
-           or _status(current.get(field)) in {"store_driver", "store-driver", "store driver", "store_delivery", "local_delivery", "pickup"}
-           for field in ("company_code", "company_name", "method")):
+    if is_store_delivery_carrier(current):
         _fail("driver_assignment_required")
     couriers = setup.get("couriers") or []
     if not isinstance(couriers, list) or any(not isinstance(row, dict) for row in couriers):

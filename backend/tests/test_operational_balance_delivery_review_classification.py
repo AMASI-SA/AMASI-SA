@@ -1,5 +1,6 @@
 """A pending delivery is not a fee failure; payment reviews stay with payment."""
 from copy import deepcopy
+from datetime import datetime
 
 import pytest
 
@@ -50,6 +51,21 @@ def test_cancellation_before_any_delivery_does_not_invent_a_missing_shipping_fee
     assert result["movements"] == state["movements"]
 
 
+@pytest.mark.parametrize("carrier", ["mandoob_riyadh", "mandoob", "pickup"])
+def test_canceled_internal_delivery_with_old_completion_is_not_an_external_courier_failure(carrier):
+    from operational_courier_transitions import COMPLETED_PROOF
+    state, data = driver_order("canceled", active=False)
+    current = data["unified_orders"][0]["salla_shipping_current"]
+    current.update(company_code=carrier, status="canceled", active=False)
+    current[COMPLETED_PROOF] = {"target_status": "completed"}
+    before = deepcopy((state, data))
+    result, sources = calculate(state, data)
+    assert not any(i["code"] in {"operational_delivery_shipment_inactive",
+        "shipping_identity_or_rate_incomplete"} for i in sources["issues"])
+    assert not sources["completed_shipping_events"] and not sources["delivery_events"]
+    assert (state, data) == before and result["movements"] == state["movements"]
+
+
 def test_payment_statement_conflict_does_not_become_a_delivery_or_collection_failure():
     state = state_for()
     obligation(state, "shipping:100", "shipping", "store_driver", "12.00", party="driver")
@@ -71,3 +87,31 @@ def test_payment_statement_conflict_does_not_become_a_delivery_or_collection_fai
     assert party["pending_orders"] == 0 and party["delivered_orders"] == 1
     assert issue in projected["issues"]
     assert state == before
+
+
+def test_driver_fee_guidance_identifies_missing_earning_without_changing_the_conflict_gate():
+    from operational_shipping_fee_review import DriverEarnings, review_action
+    from test_operational_balance_verified_shipping_fees import fixture
+    from test_operational_balance_delivery_cutover import START, NOW
+    data = fixture()
+    data["store_delivery_driver_earnings"] = []
+    assignment = data["store_delivery_assignments"][0]
+    order = dict(id="100", order_number="10", created_at="2026-10-06T09:00:00+00:00", currency="SAR")
+    checker = DriverEarnings(data, "owner", {}, datetime.fromisoformat(START), datetime.fromisoformat(NOW))
+    before = deepcopy(data)
+    evidence, reason = checker.check(assignment, order, None, 0)
+    assert reason == "driver_fee_evidence_conflict"
+    assert "سجل استحقاق الأجرة الأصلي غير موجود" in review_action(reason, evidence)
+    assignment.update(status="out_for_delivery", delivered_at=None)
+    evidence, reason = checker.check(assignment, order, None, 0)
+    assert reason == "driver_fee_evidence_conflict"
+    assert "إسناد المندوب لم يؤكد التسليم" in review_action(reason, evidence)
+    assert before["store_delivery_driver_earnings"] == data["store_delivery_driver_earnings"] == []
+
+
+def test_successful_driver_earning_keeps_its_existing_immutable_proof_shape():
+    from test_operational_balance_verified_shipping_fees import fixture, calculated
+    result = calculated(fixture())
+    original = result["engine"]["facts"]["native_driver_earning:100"]
+    assert not {"assignment_status", "native_earning_count"}.intersection(original)
+    assert calculated(fixture(), result)["engine"]["facts"]["native_driver_earning:100"] == original

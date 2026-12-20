@@ -3,12 +3,15 @@
   "branch": "codex/delivery-review-source-2532-20261220",
   "reviewed_base": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
   "previous_preserved_checkpoint": "codex/monitor-delivery-state-20261220 @ 5a1a300e28b727a3849eabcbd9db5b52afa86b59",
-  "phase": "Source and rendered status display verified; exact-head CI and release pending",
+  "phase": "Complete native driver census reconciled; expanded source fixes verified locally; exact-head CI and release pending",
   "scope": [
     "Do not attribute provider statement conflicts to a driver solely through a shared order",
     "Exclude active native driver assignments before validating an unrelated courier dispatch tariff",
     "Do not require a fee for a cancellation without delivered service or native earning evidence",
-    "Show saved canonical order status separately from any financial review reason"
+    "Show saved canonical order status separately from any financial review reason",
+    "Exclude internal delivery from external courier completion validation even when an old completion marker survives cancellation",
+    "Recognize matching original rejected-receipt provenance after the receipt writer stamps the records operational; keep rejection and one unapproved responsibility",
+    "Explain missing original earnings, unfinished native delivery, missing assignment and receipt matching separately"
   ],
   "invariants": [
     "No production financial writes, source edits, posting or replay",
@@ -21,15 +24,34 @@
     "before_fix": "6 synthetic regressions fail on the original implementation; fixture shape corrected before validating the payment regression",
     "command": "python -B -m pytest backend/tests/test_operational_balance_delivery_review_classification.py backend/tests/test_operational_courier_dispatch.py backend/tests/test_operational_balance_sources.py backend/tests/test_operational_balance_source_fixes.py backend/tests/test_operational_balance_party_coverage.py backend/tests/test_operational_balance_delivery_report_coverage.py backend/tests/test_operational_balance_workspace_order_issues.py backend/tests/test_operational_balance_financial_order_labels.py backend/tests/test_operational_balance_driver_reviewed_fees.py -q",
     "exit_status": 0,
-    "passed": 221,
+    "passed": 315,
     "deselected_mongo_integration_cases": 0,
     "status_display_tests": "46 backend cases passed, including scoped HTTP paging/access tests and stale/ambiguous/foreign status rejection; 7 rendered frontend cases passed",
     "original_archive_projection": "Native report-state reader plus real review_groups projects the delivered case only in Salla with provider_statement_identity_conflict, not under its driver. In-memory financial evidence fingerprints unchanged; observer-only database connection.",
     "integration_progress": "First broad run: 217 passed, 4 failed before execution because dedicated local Mongo URI was not set. Fresh full run against a dedicated disposable loopback replica set: 221 passed, zero skipped/deselected, exit 0; includes receipt approvals/rejections and concurrent fee refresh.",
-    "limits": "Original archive observations are from December 16, not current production census; current UI/source status and payment were read separately. Exact-head CI and deployment still pending. Windows CRA test discovery required explicit src testMatch; 7 tests actually executed."
+    "expanded_regressions": "Before fixes, 3 canceled internal-carrier cases and both real receipt rejection writers failed; 2 approval controls passed. After fixes, 315 backend cases passed against a disposable loopback Mongo replica set, zero skips/deselections. Includes rejection provenance tampering, resubmission, retained responsibility, immutable earning proof, courier completion and concurrency. 9 rendered frontend cases passed.",
+    "limits": "Original archive observations are from December 16, not current production census. The current native review census and every current order status were read independently. Exact-head CI and deployment still pending. No source-data correction, receipt approval or financial replay was performed."
   },
+  "native_census": {
+    "as_of": "2026-12-20T12:41:18.038571+00:00",
+    "driver_identities": 11,
+    "drivers_with_reviews": 6,
+    "actual_pages": 12,
+    "unique_identified_orders": 62,
+    "unidentified_references": 0,
+    "current_statuses_verified": 62,
+    "current_in_transit": 15,
+    "in_transit_active_assignments_verified": 14,
+    "in_transit_missing_active_binding": 1,
+    "canceled": 23,
+    "delivered_provider_statement_scope": 18,
+    "delivered_fee_evidence_review": 3,
+    "delivered_rejected_receipt_provenance": 3,
+    "private_evidence": "Complete order-level census and owner clarifications retained outside GitHub; no customer data in this checkpoint."
+  },
+  "remaining_data_cases": "Owner clarified one external courier executor, one registered native driver and one missing active driver binding. Preserve these source conflicts until an original authorized workflow can correct the evidence; do not invent a delivery date, native earning, collection approval or assignment.",
   "production_changed": false,
   "deployment": "Not started; no lease owned and no shared /app changes",
   "continuation_ledger": "Issue 1006 comment rejected with GitHub 403 because it exceeds 2500 comments; use the existing monitoring continuation issue 2436 without overwriting other sections.",
-  "next_safe_action": "Verify identical reviewed application/test bytes against the preserved checkpoint, no intent event in J..HEAD and official resolver acceptance. Open Draft source PR and exact-head CI. Snapchat publisher owns the active window; no Production merge or /app/Live/release preparation until their GREEN + official verify3 + actual statusfalse handoff."
+  "next_safe_action": "Push expanded source checkpoint to Draft PR2533, inspect exact-head checks and independently verify original archived financial projection and rejected receipt records. Snapchat handed the next window back after GREEN/verify3/statusfalse; independently read the current guard before any /app change. Normal source merge, exact actual-merge A candidate and new intent-only B remain required before release."
 }
