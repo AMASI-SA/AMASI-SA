@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "coordinated_single_publisher_accepted_release_in_progress",
+  "state": "waiting_for_publisher_manual_browser_restore_with_owned_lease",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -19,9 +19,9 @@
   "handoff_document": "HANDOFF.md",
   "contract": "CONTRACT.md",
   "verification": "Fresh finalB Linux CI all applicable checks green. Operational50668117849 backend9377passed151subtests13warnings1005.73s, then113passed60.28s and16passed18subtests0.45s; selectors overlap and are not additive. Browser/mobile/frontend/canonical-worker allgreen. ExactB release50668118067 SUCCESS including both actual Host20/24 Linux clean-clone adapters, complete intent and isolated package checks. ExactA scoped WhatsApp50667357754:230realMongo backend tests zero skips plus3frontend, no source changes afterA. Earlier corrected local realMongo290passed10subtests, postcancellation180 and cross-language38HTTP requests passed. Native fullLinuxCI50649184919 and sole signed97 binary/update proofs complete; actual native acceptance awaits backend publication and resource handoff.",
-  "production_changed": false,
+  "production_changed": null,
   "financial_writes": false,
-  "release_lease_created": false,
+  "release_lease_created": true,
   "apk_submitted": true,
   "implemented_in_continuation": [
     "Canonical Riyadh monthly account, immutable report-only closing/rollover, separate carried components, late-period adjustments, scoped stable ten-entry ledger/drill-down pages and archive-consistent arbitrary-date statements/PDF.",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "All finalCI green and normal source-preserving merge/appFF Mc6 complete.1481-file private backup/tar verified; only duplicate-only untracked env-name descriptor differs with both actualenvfiles and1480 others exact. That limited descriptor drift is accepted with original/current private preservation and no guard waiver. Authorized outreach owner explicitly accepted sole publication responsibility; actualadapter/prepare/publish/officialverify completion not yet claimed. Root performs no parallel CUA/guard/app action.",
-  "next_safe_action": "Follow authorized publisher with wait_threads and inspect returned source/deployment/runtime, actualadapter proof, newer explicit DeploymentSucceeded, full officialverify3 receipt/hash and inactive status. Root must not run CUA, Guard, prepare, verifier or any app modification concurrently. Do not claim deployment from a started/finished row alone or rerun the old2cd preservation helper. A27/Bfac/Mc6 remain immutable. After final proof, finish native acceptance using existing signed97 only after independent OVH resource release, normal login, real monthly/ledger/archive/dialog/font/keyboard/proof/pinch/PDF checks without financial submits; merge native411 and deliver existing APK.",
+  "release_state": "Reviewed code and signed97 are ready; appMc6/immutableA27-Bfac and private preservation verified. Actualadapter2 passed after safe bytecode preservation. Sole publisher owns active preparedlease and latestprepublish succeeded20:40:40Z. Browser click dispatch uncertain and manual browser restore now requested. No official newdeployment completion proof yet. Root must not claim success, run parallel Guard/CUA, abort publisher lease or perform financial tests. Production globalstate unknown pending platform read; single Root publichealth GET still saw priorrelease.",
+  "next_safe_action": "Wait actual human browser return to publisher: Code tab only, no manual publish request. Publisher retains sole lease and CUA ownership. After return inspect platform state without blind retry, renewprepublish if no release began, click once, require newer explicitSucceeded and fullofficialverify3/inactive plus receipt/hashes. Root then independently reviews final identity and completes native acceptance only after OVH resource release; no financial test submits, no newAPKbuild, nativePR411 stillpending. Do not mistake this pending-user state or old healthyrelease for task completion.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -391,15 +391,17 @@
     "decision": "Accept only duplicate-only name descriptor drift outside the reviewed tracked source; preserve old archive and a current private copy. Actual env values/files and1480 other records are unchanged. No attribution of producer, restoration, source/environment/DB edit, guard waiver or broader drift exception. New name-set/env/other-file drift requires a stop."
   },
   "publication_owner_transfer": {
-    "state": "accepted_active",
+    "state": "accepted_active_lease_waiting_for_user_browser_restore",
     "owner_thread": "01a28b6a-3dff-7310-af93-b739068989be",
     "owner_chat": "إصلاح عدم وصول كود واتساب",
     "acceptance": "Explicit acceptance received; replaces previous root-only publisher agreement before any lease.",
     "scope": "Exact reviewed release: actualadapter then ownprepare/prepublish/onepublish/full officialverify3/inactive; safe preservation reports.",
     "root_lease_created": false,
-    "root_CUA_and_shared_guard": "off until final handoff",
+    "root_CUA_and_shared_guard": "off; manual takeover requested by publisher, do not intervene",
     "other_CUA_windows": "monitor and Snapchat deferred until verify/inactive",
-    "outreach_activation": "still off, separately authorized after proof"
+    "outreach_activation": "still off, separately authorized after proof",
+    "publisher_actor": "codex-whatsapp-unified-2547-20261220",
+    "prepared_at": "2026-12-20T20:29:57.948161Z"
   },
   "native_adb_toolchain": {
     "adb": "37.0.1-15733141",
@@ -407,5 +409,60 @@
     "device_list": "empty",
     "avd_restarted": false,
     "resource_hold": "OVH release remains pending"
+  },
+  "production_state": "Publish dispatch uncertain; no confirmed newer DeploymentStarted/Succeeded or officialverify. One read-only publichealth observation still returned priorA393/RG00f6; not proof that no rolling deployment started.",
+  "root_lease_created": false,
+  "publisher_progress": {
+    "operator_checkpoint": "9166e4d12aadfffd865fe3760ef813be6a21b5a6",
+    "actual_adapter": "Second actual configured adapter succeeded and matched reviewed release after preserving2 ignored backend bytecode files/120563bytes outside package. Guard/source/env unchanged.",
+    "bytecode_preservation_checkpoint": "a5375a981fde319e597d2f91e28da2d2282d98e0",
+    "prepare": "Own prepare succeeded20:29:57.948161Z on exactA27/Dc6/RGe851; publisher holds the lease.",
+    "prepare_receipt_sha256_prefix_only": "28b42c",
+    "last_prepublish": {
+      "at": "2026-12-20T20:40:40.455085Z",
+      "exit_code": 0,
+      "ready": true,
+      "receipt_sha256_prefix_only": "3399fa22"
+    },
+    "publish_attempt": "Final click failed with DOM.resolveNode/Runtime errors before dispatch could be proved. Latest readable portal was100th/2bd653f and Publishchanges. Do not repeat click without reading actual platform state; renewprepublish if no release began.",
+    "official_verify_started": false,
+    "visible_new_success_confirmed": false,
+    "outreach_activation": "off"
+  },
+  "manual_browser_restore": {
+    "state": "requested_pending_user",
+    "requester_thread": "01a28b6a-3dff-7310-af93-b739068989be",
+    "requester_chat": "إصلاح عدم وصول كود واتساب",
+    "observed_request": "Publisher invoked CUA handoff and ended idle with explicit instruction: take control, open Code tab only, then return control. No manual publish click requested.",
+    "required_user_action": "In the publisher chat, take browser control, open Code only, then return control.",
+    "root_action": "No CUA or shared Guard/app action while takeover/owner lease remain pending; do not duplicate the takeover or clear the lease."
+  },
+  "single_public_live_diagnostic": {
+    "kind": "single_read_only_diagnostic_not_official_release_verification",
+    "observed_at": "2026-12-20T20:47:42.138738+00:00",
+    "ok": true,
+    "source_git_sha": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "release_id": "rg5-00f6becc7333f9617d8edc3ba66858b2f8c299ad8e24ff9b8a1228bdf05f7f8c",
+    "boot_started_at": "2026-12-20T19:37:59.610347+00:00",
+    "verified_identity_available": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "backend_runtime_source_verified": true,
+    "release_control_source_bound": true,
+    "completion_proof": false
+  },
+  "post_merge_release_CI": {
+    "head_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "release_run": 50670601219,
+    "conclusion": "success",
+    "actual_clean_clone_adapter_jobs": [
+      156353854333,
+      156353854259
+    ],
+    "other_completed_successful_runs": [
+      50670601268,
+      50670601257
+    ],
+    "rerun_requested_by_root": false
   }
 }
