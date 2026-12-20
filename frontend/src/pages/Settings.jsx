@@ -502,6 +502,12 @@ export default function Settings() {
                 <div className="text-indigo-600 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">فتح ←</div>
             </button>
 
+            {user?.is_owner && <button type="button" onClick={() => navigate("/settings/whatsapp")}
+                className="rounded-xl border border-border bg-white p-6 text-right w-full">
+                <span className="block font-bold text-lg">واتساب — الرسائل التلقائية</span>
+                <span className="block text-sm text-slate-600 mt-2">تعديل الحد اليومي وإدارة رسائل السلات والتقييمات وموافقات العملاء</span>
+            </button>}
+
             {/* Login / Public-access settings (Owner only) — iter-52 */}
             {user?.is_owner && (
                 <div className="rounded-xl border border-border bg-white p-6" data-testid="login-settings-card">
