@@ -462,3 +462,38 @@ and [Profile Asset Management](https://developers.snap.com/marketing-api/Public-
 
 The retry still awaits the publisher's actual completion and coordinated
 configuration window. Root continues without CUA or any Production mutation.
+
+## Tool refresh exposes Snapchat; incremental scope request pending — 2026-12-20
+
+The owner clarified that the first reconnect had completed; the earlier
+Continue window came from a second click. Root did not treat that screenshot
+as an unfinished first login. The connection permission read still recorded
+the seven earlier scopes without either Snapchat scope. No further generic
+reconnect was prescribed as a verified remedy.
+
+Fresh public GET discovery advertises both Snapchat scopes among eight
+resource scopes. An unauthenticated, read-only MCP tools/list probe returned
+55 descriptors, including20 Snapchat descriptors with the expected OAuth
+scope metadata. These are capability discovery checks, not account access,
+release verification or publication evidence. No token was used or exported.
+
+The owner's next screenshot exposed the existing Update tools control. After
+the owner reported using Update tools and then reconnecting, all20 Snapchat
+tools became available in this chat. The new discovery milestone is complete.
+The permission record nevertheless still listed the seven earlier scopes.
+
+The first connected mezan_snapchat_capabilities call returned UNAUTHORIZED
+with action TRIGGER_REAUTHENTICATION, reason www_authenticate_reauth and
+requested_scopes [mezan:read, mezan:snapchat_ads:read]. No native account
+data was returned and neither Snapchat grant is claimed issued. This is a
+concrete incremental OAuth request, distinct from merely reconnecting the
+previous tool set. Root asked whether the actual reauthorization prompt is
+visible; wait for that answer rather than repeating generic reconnects.
+
+Compact facts and limits are in connector-scope-refresh-20261220.json. Root
+has made no Live binding, database, governed source, lease, ad or financial
+write and has not entered the publisher's CUA window. Owner binding and the
+Public Profile provider approval remain separate pending gates. The next safe
+action is to finish the new scope request if surfaced, re-read granted scopes,
+and retry only the read capability call. If no prompt appears, inspect the
+current app's OAuth scope request/settings before asking for another reconnect.

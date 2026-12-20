@@ -1,0 +1,60 @@
+{
+  "task": "SNAPCHAT-MCP-20261219",
+  "date": "2026-12-20",
+  "production_changed_by_root": false,
+  "owner_report": {
+    "initial_reconnect_completed": true,
+    "continue_window_from_second_click": true,
+    "later_tools_refreshed_then_reconnected": true
+  },
+  "public_discovery": {
+    "protected_resource_get_exit": 0,
+    "supported_resource_scope_count": 8,
+    "snapchat_read_scope_advertised": true,
+    "snapchat_write_scope_advertised": true,
+    "tools_list_exit": 0,
+    "tools_list_error": null,
+    "total_tool_descriptors": 55,
+    "snapchat_tool_descriptors": 20,
+    "snapchat_oauth_metadata_present": true,
+    "credentials_used": false,
+    "native_account_data_read": false,
+    "not_release_verification": true
+  },
+  "connected_surface_after_refresh": {
+    "snapchat_tools_available": 20,
+    "primary_recorded_scope_count": 7,
+    "snapchat_read_scope_recorded": false,
+    "snapchat_write_scope_recorded": false,
+    "permission_preference_changed_by_root": false
+  },
+  "first_connected_read": {
+    "tool": "mezan_snapchat_capabilities",
+    "is_error": true,
+    "error_code": "UNAUTHORIZED",
+    "action": "TRIGGER_REAUTHENTICATION",
+    "reason": "www_authenticate_reauth",
+    "scope_error": true,
+    "requested_scopes": [
+      "mezan:read",
+      "mezan:snapchat_ads:read"
+    ],
+    "authenticated_native_read_succeeded": false,
+    "owner_binding_checked_successfully": false
+  },
+  "pending": [
+    "Determine whether the actual new-scope authorization prompt is visible.",
+    "Complete that request if available and re-read recorded grants before another capability call.",
+    "If no prompt appears, inspect current app OAuth scope settings/request before prescribing another generic reconnect.",
+    "Save owner binding only in a coordinated configuration window with current Guard status and action-time confirmation.",
+    "Verify Public Profile app approval and provider authorization separately."
+  ],
+  "no_root_writes": [
+    "Live binding configuration",
+    "database",
+    "governed source",
+    "release lease",
+    "advertising entities or budgets",
+    "financial records"
+  ]
+}
