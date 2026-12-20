@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:26:57.954438+00:00",
+  "checkpoint_at": "2026-12-20T23:40:26.093108+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Follow ONLY eventb6153019 to newer visible success. No new click/prepare/abort, source/app changes or parallel guard. Then full unchanged official verify3 with unbounded launcher and sequential actualstatusfalse. Sending OFF; no live settings or sends yet.",
+  "next": "Launch unchanged official python-B production_release_guard.py verify --url https://mezansalla.com ONCE with unbounded parent wait; all3 internal probes required. Write raw private receipts and sequential official status only after verifier exit. No parallel guard, source/app/lease edits, native settings, financial writes or customer sends before success and inactive.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -347,9 +347,9 @@
       "callback_verified": false,
       "in_flight_count": 0
     },
-    "production_changed_by_followup": false,
+    "production_changed_by_followup": true,
     "lease_created": true,
-    "next": "Follow ONLY eventb6153019 to newer visible success. No new click/prepare/abort, source/app changes or parallel guard. Then full unchanged official verify3 with unbounded launcher and sequential actualstatusfalse. Sending OFF; no live settings or sends yet.",
+    "next": "Launch unchanged official python-B production_release_guard.py verify --url https://mezansalla.com ONCE with unbounded parent wait; all3 internal probes required. Write raw private receipts and sequential official status only after verifier exit. No parallel guard, source/app/lease edits, native settings, financial writes or customer sends before success and inactive.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -468,7 +468,13 @@
       "event_id": "b6153019-2848-5dc0-b0b1-3f4b6a120706",
       "visible_start": "Deployment Started Dec21,02:26AM Riyadh",
       "stage": "Packaging your latest changes...",
-      "completion_not_yet_observed": true
+      "completion_not_yet_observed": false,
+      "green_completion_visually_observed": true,
+      "actual_visible_completion": "Deployment finished Dec21,02:38AM Riyadh",
+      "current_version": "af8047b",
+      "current_counter": "100th publish",
+      "previous_version": "99th/2e4b4e2",
+      "literal_succeeded_word_observed": false
     }
   }
 }
