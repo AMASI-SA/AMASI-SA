@@ -8,12 +8,12 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "source_v4_verified_ready_pending_cross_chat_coordination_and_release_gates",
+  "state": "combined_frozen_pair_and_PR_ready_exact_B_CI_in_progress",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
-  "continuation_milestone": "ExactB3 functional CI9366passed151subtests with one inherited owner-settings catalog assertion failure. New v4 source preserves all runtime bytes and repairs explicit nondelegable owner-settings test inventory/HTTP boundary coverage before freezing a new identity.",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
+  "continuation_milestone": "Integrated reviewed receive-only UTC repair with courier monthly source; owner-settings inventory and real signed-staff HTTP denials verified. Exactly one combined source/intent publication planned; broad combined CI and native acceptance remain pending.",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2547",
   "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
   "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
   "handoff_document": "HANDOFF.md",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "Unfrozen source77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81 with EDF test repair ready. Agreed combined next publication will add peer UTC ingress fix before final A/B. Previous owner closed its lease via successful fullverify3 at18:52:54Z; root's fresh inactive gate is still pending the reserved monitor CUA window. No own/app change,actualrehearsal,lease orpublication.",
-  "next_safe_action": "Await reviewed fullUTC commit/CI, then preserve ancestry and merge into unfrozen v4 only after checking currentJ and no intent history changes. Freeze one final sourceA/intentB via governed candidate artifact, keeping all oldpairs intact. Respect monitor CUA window; once explicitly released, read fresh official/app status and requireinactive before reviewedB rehearsal/PR/appchange. Root owns preservingmerge/actualadapter/prepare-prepublish/singlepublish/newexplicitSucceeded/official3probes/inactive. Send final source/runtimeproof to outreach owner before its activation. Keep emulator off until separate OVH315 resource handoff, then normal login/nativeacceptance and verified APK97 delivery.",
+  "release_state": "FrozenA27a80/Bfacbf reviewed and pushed with intent-onlydiff; DraftPR2547 attached. Candidate and combined scopedCI passed, independent manifests6critical/1493frontend/1708backend/368control verified. Fresh officialinactive gate19:12:21 preceded reviewedB PR and actualcleancloneCI. FinalB checks running. No own/app changes,lease,prepare/prepublish/publish. CurrentSnapchatLivebinding must finish before baseline/prepare; do not alter frozen source/docs.",
+  "next_safe_action": "Monitor exactB PR2547/50668118067 (both actualLinuxhost adapters) and50668117849/fullrequiredchecks. Resolve failures without rewriting A/B; otherwise ready+normalmerge exactB preservingSourceA. Wait Snapchat binding/CUA handoff, then fresh officialinactive status and preservationbaseline before safely synchronizing/app to exact freshorigin. Run actual configuredadapter; ownprepare/prepublish immediatelybefore onepublish, newexplicitSucceeded and fullofficialverify3 (784HTTPrequests perprobe may take tensofminutes),theninactive. Send finalsource/runtimeproof tooutreachowner before activation. ResumeAVD onlyafter separateOVH315resourcehandoff,normalMFA/nativeaccount/font/keyboard/proof/PDFacceptance; merge native411 anddeliver existingverified97 link. No financialwrites.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -46,7 +46,7 @@
   "apk_state": "Finished and independently binary-verified EAS97/1.0.82 build ee03e330-f045-4999-81de-85044aff9892 from nativeea66. SHA2561c146547b1cf3d980dae2d60607a7d5b913b95a8cfde3b5e67b2db62033a0eb0; exact same signer as96, same native permissions and100-library membership,OTA disabled,ZIP CRC and new packaged monthly/correction/neutral ledger strings verified.",
   "apk_submission_in_flight": false,
   "implementation_checkpoint": "bd1a56981cfdf70628671ab9be42e4051b61420d",
-  "source_integration": "Fresh Production remains reviewed J2cd727749ec1e0f07e192942386af219e1664eca. V4 branches from preserved A3, before its intent-onlyB3, and adds only the focused owner-settings catalog test repair plus this status. No runtime/frontend/workflow change or frozen-pair rewrite. The existing2financial bank_manage owner reviews remain distinct and unchanged.",
+  "source_integration": "Unfrozen v4 source preserves all monthly/supplier/cancellation/outreach changes from reviewedJ2cd727. EDF is original test-only repair; peer UTC372696f was cherry-picked with original-SHA provenance asb1a3f22. All4peer file Git blobs exactly match reviewed372696f, frontend bytes unchanged sinceA3, full-history intent edits J..HEAD empty. No old frozen pair rewritten.",
   "apk_build_id": "ee03e330-f045-4999-81de-85044aff9892",
   "device_state": "Owned restart PID41688 used existing AMASI-R5-Isolated/emulator5554,1536MiB1core, no config/data clearing. Boot completed and97UID/dataDir/firstInstallTime retained. Graceful adb emu kill completed2026-12-20T18:41:42.4563762Z; owner process stopped and adb empty. Resource handoff requested by chat أكمل نشر واتساب أماسي #315 after explicit user agreement reported there. No cross-chat reply sent; do not restart until that resource priority is released. Recheck normal app login when native acceptance resumes.",
   "previous_frozen_pairs": [
@@ -111,14 +111,13 @@
     "git_diff_check": "passed",
     "runtime_frontend_workflow_changes": "none versus sourceA3"
   },
-  "branch_purpose": "Continuity only; deploy only a separately reviewed frozen source/intent pair.",
   "release_branch": "codex/courier-monthly-release-20261220-v4",
-  "release_source_a": "77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81",
-  "release_intent_b": null,
-  "release_id": null,
   "release_intent_workflow": {
-    "state": "not_started_pending_coordination_of_overlapping_owner_repair",
-    "actual_cloud_adapter_rehearsal": "not started"
+    "id": 50667357787,
+    "head_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "state": "success",
+    "full_linux_candidate_validation": "passed",
+    "actual_cloud_adapter_rehearsal": "skipped for sourceA; exactB now runs it viaPR2547"
   },
   "native_build_source": "ea66e5cd2956768c118cec8945b109bf04b757fe",
   "coordination_state": {
@@ -174,13 +173,115 @@
     "abort_performed": false
   },
   "shared_app_hold": {
-    "state": "Short CUA post-preservation read window reserved for operational-monitor chat. Await explicit timing handoff from outreach owner before any CUA/appupdate/actualrehearsal/lease.",
-    "root_actions_during_hold": "Local source review/integration and isolated non-rehearsal CI only; no shared/app or guard lifecycle action."
+    "state": "Monitor window explicitly released. Root read officialinactive status and closedCUA. Snapchat limitedLivebinding now has the CUA window via authorized outreach/monitor coordination; root waits for completion before baseline/app/prepare/lease.",
+    "root_actions_during_hold": "GitHub/source/isolatedCI only; noCUA orLivewrites"
   },
   "outreach_ingress_pending": {
     "branch": "codex/whatsapp-ingress-utc-20261220",
     "state": "Owner preparing limited receive-only UTC comparison repair and real-Mongo CI; branch not yet remotely found at first fetch, so root has not reviewed/integrated it.",
     "reported_scope": "customer_intelligence/channel_gateway handles Mongo naive UTC against aware provider timestamps; older/equal/newer,naive/offset cases covered;39localtests reported. No sending,financial,startup,keys orpermission change.",
     "required_handoff": "full immutablecommitSHA, exact diff, passingCI including realMongo; root review before merge"
+  },
+  "continuity_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
+  "source_parent_checkpoint": "77f78b4ecb4fbc8bbaa8af02cf028a0ce7ed3d81",
+  "integrated_utc_original_commit": "372696f25038cdc2f32477ed89e9da869a9bff1d",
+  "integrated_utc_local_commit": "b1a3f22e55abcf79d0a2750e675015514402d0c8",
+  "integrated_utc_review": "Root independently reviewed the11-line comparison-only change: naive BSON/provider datetimes interpreted asUTC, strict older/nonnewer predicates retained. Persistence,identity,authentication,keys,permissions,startup,sending and financial behavior unchanged. All48matrix cases and complete workflow/runbook preserved.",
+  "integrated_utc_ci": {
+    "id": 50666581294,
+    "head_sha": "372696f25038cdc2f32477ed89e9da869a9bff1d",
+    "conclusion": "success",
+    "backend_job": 156341021724,
+    "backend_result": "230passed4warnings9.34s,zero skips,27realMongo cases included",
+    "frontend_job": 156341021971,
+    "frontend_result": "3testsPASS; Linuxbuild5.43s",
+    "root_log_review": "passed; complete logs retained privately"
+  },
+  "combined_scoped_ci": {
+    "id": 50667357754,
+    "head_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "state": "success",
+    "backend": "230passed4warnings9.13s,zero skips,realMongo",
+    "frontend": "3testsPASS,build7.90s",
+    "root_log_review": "passed"
+  },
+  "changed_files": [
+    ".github/workflows/employee-stage-card-counts.yml",
+    ".github/workflows/mobile-order-tracking.yml",
+    ".github/workflows/operational-balance-web.yml",
+    ".github/workflows/whatsapp-outreach.yml",
+    "backend/customer_intelligence/channel_gateway.py",
+    "backend/mobile_app_request_context.py",
+    "backend/mobile_order_delivery_proof.py",
+    "backend/mobile_order_tracking.py",
+    "backend/operational_balance_engine.py",
+    "backend/operational_balance_workspace.py",
+    "backend/operational_driver_monthly.py",
+    "backend/operational_driver_monthly_archive.py",
+    "backend/operational_driver_monthly_routes.py",
+    "backend/operational_driver_monthly_statements.py",
+    "backend/operational_driver_payment_correction.py",
+    "backend/operational_driver_payment_correction_effects.py",
+    "backend/operational_driver_responsibility.py",
+    "backend/operational_driver_review_report.py",
+    "backend/operational_driver_review_store.py",
+    "backend/operational_driver_statement_pdf.py",
+    "backend/operational_manual_receipt_review.py",
+    "backend/operational_web_page_policy.py",
+    "backend/preparation_route_history.py",
+    "backend/store_delivery_payment_review_routes.py",
+    "backend/store_delivery_settlement_routes.py",
+    "backend/tests/courier_native_contract_fixture.py",
+    "backend/tests/test_accounting_ledger_v2.py",
+    "backend/tests/test_courier_payment_correction_edges.py",
+    "backend/tests/test_courier_payment_corrections.py",
+    "backend/tests/test_courier_settlement_request_reconciliation.py",
+    "backend/tests/test_mobile_order_delivery_proof.py",
+    "backend/tests/test_native_supplier_received_regressions.py",
+    "backend/tests/test_operational_driver_monthly.py",
+    "backend/tests/test_operational_driver_monthly_http.py",
+    "backend/tests/test_operational_driver_monthly_release.py",
+    "backend/tests/test_operational_driver_statement_pdf.py",
+    "backend/tests/test_web_page_catalog_security.py",
+    "backend/tests/test_whatsapp_channel_gateway_utc.py",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/CONTRACT.md",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/HANDOFF.md",
+    "docs/operations/COURIER-MONTHLY-UNIFIED-20261219/STATUS.json",
+    "docs/operations/NATIVE-SUPPLIER-RECEIVED-20261218/STATUS.json",
+    "docs/operations/WHATSAPP-OUTREACH-2537-UTC-OWNER.md"
+  ],
+  "branch_purpose": "Continuity only; current governed release is the separate frozen pair and PR2547.",
+  "release_pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2547",
+  "release_source_a": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+  "release_intent_b": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+  "release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+  "candidate_independent_review": {
+    "artifact_sha256": "309c043a0bb6c16c21d3b5be492091907d958dd641ff6d7901918daa05c2fd44",
+    "frontend_git_files": 1493,
+    "backend_git_files": 1708,
+    "control_git_files": 368,
+    "critical_hashes": 6,
+    "git_AB_relation": "passed",
+    "complete_frontend_git_batch_review": "passed",
+    "client_origin": "https://mezansalla.com",
+    "windows_filesystem_validation": "not claimed; fullLinux validation passed, no guard waiver"
+  },
+  "exact_B_ci": {
+    "head_sha": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+    "release_workflow": 50668118067,
+    "operational_balance_workflow": 50668117849,
+    "state": "in_progress; no failed/cancelled/timedout check observed at checkpoint"
+  },
+  "first_rehearsal_gate": {
+    "official_command": "cd /app && python scripts/production_release_guard.py status",
+    "observed_at": "2026-12-20T19:12:21Z",
+    "active": false,
+    "own_terminal": "Terminal2",
+    "app_source_changes": false,
+    "lease_created": false
+  },
+  "superseded_pull_requests": {
+    "2535": "closed; continuity branch retained",
+    "2542": "closed; frozen v1 branch retained"
   }
 }
