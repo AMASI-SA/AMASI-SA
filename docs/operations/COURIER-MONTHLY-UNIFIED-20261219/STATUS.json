@@ -8,12 +8,16 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "integration_baseline_verified_monthly_slice_next",
+  "state": "handoff_requested_new_features_not_implemented",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2535",
+  "native_pull_request": "https://github.com/AMASI-SA/amasi-mobile/pull/411",
+  "tested_baseline_sha": "06d4ad69c2709b148e27b3a0316ad6515db1ea93",
+  "handoff_document": "HANDOFF.md",
   "contract": "CONTRACT.md",
-  "verification": "Fresh integrated baseline: python -m pytest -q tests/test_native_supplier_received_regressions.py --tb=short --disable-warnings exited0,10 passed,6 warnings,9.27s. Native statement transport/calendar/print/share UI contracts also passed. No monthly-account or review feature is claimed implemented.",
+  "verification": "Integrated baseline supplier regression:10 passed,6 warnings,9.27s,exit0. Fresh December20 PR2535 baseline06d4ad69:24 successful checks,6 scope/release skips,0 failed/pending. Native statement contracts and baseline frontend CI pass. No monthly-account/review/proof feature is implemented; baseline CI is not release readiness for the agreed new features.",
   "production_changed": false,
   "financial_writes": false,
   "release_lease_created": false,
   "apk_submitted": false,
-  "next_safe_action": "Preserve this verified baseline remotely, then implement the canonical monthly read/archive seam and its native consumer before review mutations. Follow fresh protocol-v5 source/intent/adapter/lease/production gates before shipping."
+  "next_safe_action": "The user requested another chat take over. Read AGENTS/status/contract/HANDOFF and Issue1006, fetch/verify task heads, preserve unrelated changes and freshly integrate production as needed. Implement/test the canonical monthly read/archive seam and native consumer, then remaining agreed mutations/UI. Do not publish the WIP. The existing explicit publication authorization remains valid after full verification and current protocol-v5 gates."
 }
