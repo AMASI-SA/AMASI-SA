@@ -59,3 +59,26 @@ class PolicyTests(unittest.TestCase):
         del self.payload["rules"]["2"]
         with self.assertRaises(ValueError):
             build_policy(self.options, self.payload)
+
+    def test_hidden_bag_with_deferred_card_and_stable_color(self):
+        from option_preparation_policy import allocation_rows
+        from inventory_option_configuration import configuration_specifications
+        options = [dict(id="1", name="اللون", stock_identity=True,
+                        values=[dict(id="33", name="أبيض"), dict(id="44", name="وردي")]),
+                   dict(id="2", name="كرت")]
+        rules = dict(build_policy(options, self.payload), revision=2)
+        config = dict(state="raw", selections=[dict(option_id="1", value_id="33")],
+                      inputs=[], deferred_option_ids=["2"])
+        row = dict(self.row, purchase_configuration=config, preparation_state="requires_preparation",
+                   specifications=configuration_specifications(config))
+        for specs, route in [({"اللون":"أبيض"}, READY), ({"اللون":"أبيض", "كرت":"تهانينا"}, INTERNAL)]:
+            plan = resolve(rules, specs, self.ids, 1, [row])
+            self.assertEqual(plan["route"], route)
+            self.assertEqual(len(allocation_rows(plan, [row], {"m"})), 1)
+        self.assertEqual(resolve(rules, {"اللون":"وردي"}, self.ids, 1, [row])["route"], SUPPLIER)
+        self.assertEqual(row["preparation_state"], "requires_preparation")
+        self.assertEqual(row["remaining"], 1)
+
+    def test_card_does_not_hide_shortage(self):
+        with self.assertRaisesRegex(ValueError, "review_stock"):
+            resolve(self.policy, {"كرت":"تهانينا"}, self.ids, 1, [])
