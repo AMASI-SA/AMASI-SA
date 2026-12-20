@@ -2,7 +2,7 @@
   "task": "WhatsApp outreach owner settings save acceptance",
   "branch": "codex/whatsapp-settings-save-20261221",
   "base_deployment_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
-  "state": "Scoped owner-page error presentation repair; GREEN verification pending; not deployed",
+  "state": "Scoped owner-page error presentation repair verified in focused CI; underlying save failure remains open; not deployed",
   "observed": {
     "cap_save_attempts": 1,
     "ui_error_text": "[object Object]",
@@ -24,8 +24,17 @@
     "result": "RED: exactly the new error-message test failed; received [object Object]. Other three page tests passed in 0.859 seconds. Backend job156408100624 passed."
   },
   "repair": "Read nonempty sanitized detail.message in this owner page before the existing formatter. Shared formatting, save/connection/activation requests, guards and permissions remain unchanged.",
-  "verification": "GREEN focused workflow pending. The regression uses the real shared formatter, requires the readable server message, exactly one write, a reconciliation GET and no activation.",
-  "next": "Run baseline focused CI, repair the scoped page error presentation, identify the actual sanitized runtime rejection, and verify before any retry or release.",
+  "verification": {
+    "sha": "4e8d4528d9be924dda94263759492800069669d9",
+    "workflow_run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/50688099562",
+    "frontend_job": 156408765960,
+    "frontend_result": "4 passed in 0.861s; ordinary CI build passed in 5.04s",
+    "backend_job": 156408766205,
+    "backend_result": "230 passed, no skips, 4 warnings in 9.40s; real Mongo service enabled",
+    "regression_behavior": "Readable structured rejection, exactly one write, a reconciliation GET and no activation"
+  },
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2549",
+  "next": "Identify the actual sanitized runtime save rejection and verify its cause before any retry or release. Presentation repair alone does not fix or authorize the failing save.",
   "production_changed_by_this_followup": false,
   "customer_sends": 0,
   "financial_writes": 0,
