@@ -1,0 +1,27 @@
+{
+  "task": "WhatsApp outreach owner settings save acceptance",
+  "branch": "codex/whatsapp-settings-save-20261221",
+  "base_deployment_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "state": "WIP regression test; no repair or deployment yet",
+  "observed": {
+    "cap_save_attempts": 1,
+    "ui_error_text": "[object Object]",
+    "readback_version": 0,
+    "sending_enabled": false,
+    "explicit_cap_persistence_confirmed": false,
+    "ingress_configured": true,
+    "source_release_ready": true,
+    "token_present": false,
+    "callback_verified": false,
+    "in_flight_count": 0
+  },
+  "confirmed_code_finding": "The shared formatter handles detail.msg but not detail.message. The old page test replaced it with a more permissive implementation, concealing the unreadable error.",
+  "underlying_save_rejection": "Unknown; do not infer a transport or security cause from the synthetic regression fixture.",
+  "verification": "Pending baseline focused workflow. The new test uses the real formatter and synthetic structured error; it also requires one write only and a reconciliation GET.",
+  "next": "Run baseline focused CI, repair the scoped page error presentation, identify the actual sanitized runtime rejection, and verify before any retry or release.",
+  "production_changed_by_this_followup": false,
+  "customer_sends": 0,
+  "financial_writes": 0,
+  "release_lease_created": false,
+  "unrelated_work": "Original checkout, existing frozen release, shared cloud workspace, environment, customer state and financial review remain untouched."
+}
