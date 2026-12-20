@@ -1,7 +1,7 @@
 {
   "task_id": "MEZAN-OPERATIONAL-REFRESH-PERF-20261220",
   "branch": "codex/operational-refresh-performance-20261220",
-  "phase": "Manual control returned to the sole publisher. Its actual status21:24:14Z reported active=true on the same frozen A27/Dc6/RGe851 lease. It owns the exclusive fresh-prepublish/one-publish/verification window. Printing/review publication permission applies; financial investigation and financial-write/activation hold remain, with no new success claimed.",
+  "phase": "Publisher confirms one actual publication started: event96f337d4 atDec21 00:27Riyadh after fresh prepublish21:27:43Z on exact A27/Dc6/RGe851. Packaging/snapshot in progress; no new GREEN/verify3/statusfalse yet. Root and Snapchat CUA deferred, financial investigation and financial-write/activation hold remain.",
   "local_review_base": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
   "current_verified_live_deployment": "2cd727749ec1e0f07e192942386af219e1664eca",
   "current_verified_live_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
@@ -131,9 +131,12 @@
     "source_git_sha": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
     "reviewed_runtime_release_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
     "reported_prepare_at": "2026-12-20T20:29:57Z",
-    "reported_prepublish_at": "2026-12-20T20:40:40Z",
+    "reported_prepublish_at": "2026-12-20T21:27:43.408735Z",
     "reported_prepublish_ready": true,
-    "reported_publish_started": false,
+    "reported_publish_started": true,
+    "publish_event_id": "96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6",
+    "publish_started_riyadh": "2026-12-21T00:27:00+03:00",
+    "publish_phase": "Packaging/snapshot; started is not completion",
     "reported_lease_active": true,
     "latest_actual_status_reported_at": "2026-12-20T21:24:14Z",
     "latest_actual_status_source": "Delegated actual guard read by the authorized publisher; not Root's independent current gate",
@@ -142,7 +145,7 @@
     "actual_current_status_independently_run_by_root": false,
     "source": "Explicit authorized publisher message; reviewed identity independently read from local frozen intent, not a new Live acceptance",
     "blocker": "Publisher exclusively owns release work after control recovery; Root must await explicit handoff. It will establish actual dispatch before any further click.",
-    "publisher_checkpoint": "b045823a11978b4b9d3b9d2c9679324b6689bcfc",
+    "publisher_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195",
     "resume_only_after": "Publisher explicit handoff with new GREEN, official unchanged verify3 and actual statusfalse, or its explicit safe closure before publication. Respect any manual takeover and later lease.",
     "root_actions_deferred": ["Native driver census", "Owner automation GET/activation acceptance", "Saved monitor cycle receipt"],
     "snapchat_auth0_window": "Requested, explicitly deferred by publisher; relay delivered. No Root or Snapchat CUA/Live action authorized by timing."
@@ -185,7 +188,7 @@
       "private_comparison_projection_sha256": "45fec939285213a4a79add2866dd84f79d883edad1c6093b15ea0c86923db2f0",
       "decision": "Keep both the temporal change and earlier cross-app difference separate. A historical rejected-receipt sum is a hypothesis, not proof of the current financial delta. Inspect the original owner Native summary after control return; do not fabricate a balancing movement."
     },
-    "next_safe_action": "Respect the owner's scoped publication permission for the frozen package. The publisher first regains actual manual control, checks dispatch/lease and follows fresh gates or continues an already started deployment without a duplicate click. Keep balance investigation read-only: after explicit CUA timing compare Native account/statement fields, movements, earned fees and pending/rejected collection responsibilities. No refresh, monetary correction, approval, restore, financial automation activation or lease abort."
+    "next_safe_action": "Respect the owner's scoped publication permission and publisher's recovered exclusive control. It checks actual dispatch/lease and follows fresh gates or continues an already started deployment without a duplicate click. After its explicit handoff, keep balance investigation read-only and compare Native account/statement fields, movements, earned fees and pending/rejected collection responsibilities. No refresh, monetary correction, approval, restore, financial automation activation or lease abort."
   },
   "scoped_publication_permission": {
     "source": "Root directly read the original owner messages in the existing publisher chat",
@@ -196,10 +199,22 @@
     "advertising_or_message_activation_allowed": false,
     "manual_takeover_returned_to_publisher": true,
     "root_or_snapchat_cua_window_granted": false,
-    "actual_current_dispatch_guard_state": "Publisher actual guard21:24:14Z active=true/exact tuple. Portal reload still showed previous event/platform; publisher will perform fresh prepublish and establish one dispatch, not assume or repeat a prior request.",
+    "actual_current_dispatch_guard_state": "Publisher actual guard21:24:14Z active=true/exact tuple; fresh prepublish21:27:43Z then exactly one confirmed new deployment event96f337d4. No current inactive-state or completion claim.",
     "new_green_verify3_or_statusfalse": false,
-    "publisher_checkpoint": "b045823a11978b4b9d3b9d2c9679324b6689bcfc",
+    "publisher_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195",
     "root_action": "Relayed the exact scoped change to authorized WhatsApp and Snapchat chats; no CUA, app, Live, financial, lease or publication operation"
+  },
+  "accepted_vs_candidate_account_source_review": {
+    "before_source": "393c8e9c15cf805b80e3e712b66e753bdd223bfc",
+    "after_source": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "byte_identical": ["backend/operational_driver_account_read.py", "backend/operational_balance_service.py", "backend/operational_party_projection_state.py"],
+    "settlement_totals_ast_equal": true,
+    "changed_validators": ["backend/operational_driver_responsibility.py", "backend/operational_driver_review_report.py"],
+    "validator_scope": "Adds validation and display of approved operational_driver_payment_correction_v1 effects. No claim all account semantics are unchanged where that policy is stored.",
+    "current_reported_driver_has_that_policy_proved": false,
+    "method": "Immutable Git blob byte comparison and parsed AST only; no backend execution, DB access, alias reversal or CUA",
+    "private_projection_sha256": "0b7fdb1f9eb6e5cd4bdfcdb756b881a6089c12cba09aed136cd6fad0af06defc",
+    "not_claimed": "Live input/financial/display parity or incident cause"
   },
   "production_changed_by_this_perf_task": false,
   "not_claimed": [
@@ -209,7 +224,7 @@
     "Unchanged business sources after native evidence acquisition",
     "A fix or benchmark success before execution"
   ],
-  "next_safe_action": "Respect the sole publisher and pending manual takeover; no new approval is needed for the already authorized printing/review package. After explicit handoff read owner automation enabled/last_success/next_due/outcome and current Native driver/statement data only. Keep financial automation activation, refresh/recalculation and balance corrections deferred while the financial investigation remains open. Follow genuine outcomes without due-time resets or speculative performance/source changes; obtain actual monitor-cycle acceptance independently of task liveness.",
+  "next_safe_action": "Respect the sole publisher's recovered exclusive CUA/release window; no new approval or manual takeover is requested by Root. After explicit handoff read owner automation enabled/last_success/next_due/outcome and current Native driver/statement data only. Keep financial automation activation, refresh/recalculation and balance corrections deferred while the financial investigation remains open. Follow genuine outcomes without due-time resets or speculative performance/source changes; obtain actual monitor-cycle acceptance independently of task liveness.",
   "isolated_profile_stage": {
     "port": 27316,
     "bind": "127.0.0.1",
