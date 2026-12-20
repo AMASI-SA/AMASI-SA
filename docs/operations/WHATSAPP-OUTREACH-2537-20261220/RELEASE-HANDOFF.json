@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20T23:40:26.093108+00:00",
+  "checkpoint_at": "2026-12-20T23:41:50.553188+00:00",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Launch unchanged official python-B production_release_guard.py verify --url https://mezansalla.com ONCE with unbounded parent wait; all3 internal probes required. Write raw private receipts and sequential official status only after verifier exit. No parallel guard, source/app/lease edits, native settings, financial writes or customer sends before success and inactive.",
+  "next": "Wait on SAME verifier268651 unbounded. Root Code10 Terminal4 remains occupied. Root Terminal3 is idle and selected for marker/process/receipt READS ONLY; never start another guard or interrupt Terminal4. After completed proof/checks3/exactidentity/actualinactive, recheck originals then native cap save/readback while OFF. Token absent, no send.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -349,7 +349,7 @@
     },
     "production_changed_by_followup": true,
     "lease_created": true,
-    "next": "Launch unchanged official python-B production_release_guard.py verify --url https://mezansalla.com ONCE with unbounded parent wait; all3 internal probes required. Write raw private receipts and sequential official status only after verifier exit. No parallel guard, source/app/lease edits, native settings, financial writes or customer sends before success and inactive.",
+    "next": "Wait on SAME verifier268651 unbounded. Root Code10 Terminal4 remains occupied. Root Terminal3 is idle and selected for marker/process/receipt READS ONLY; never start another guard or interrupt Terminal4. After completed proof/checks3/exactidentity/actualinactive, recheck originals then native cap save/readback while OFF. Token absent, no send.",
     "frozen_pair": {
       "source_a": "ed31239ddc9206de1f2800c039911d1177109ed4",
       "intent_b": "e7fe90772dfcd9a73723234d8f362820c23eea39",
@@ -475,6 +475,19 @@
       "current_counter": "100th publish",
       "previous_version": "99th/2e4b4e2",
       "literal_succeeded_word_observed": false
+    },
+    "official_verification": {
+      "state": "running",
+      "started_at": "2026-12-20T23:41:13.260624+00:00",
+      "parent_pid": 268650,
+      "verifier_pid": 268651,
+      "overall_timeout": null,
+      "raw_receipt": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify-full.json",
+      "stderr": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify.stderr.log",
+      "running_marker": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify-running.json",
+      "completed_summary": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-verify-completed.json",
+      "post_verify_status": "/app/.release-preserved/whatsapp-settings-save-2549-files-20261221-01/official-status-after-verify.json",
+      "status_runs_sequentially_after_child_exit": true
     }
   }
 }
