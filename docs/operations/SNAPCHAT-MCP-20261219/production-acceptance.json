@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task": "SNAPCHAT-MCP-20261219",
+  "record_kind": "compact_production_acceptance",
+  "production_pr": 2532,
+  "source_git_sha": "c2351a1cb0e546863cb9c3a31ab5750549185a40",
+  "source_base_git_sha": "711d8046982a4067ff5c3917c7b342a2bd90b7e3",
+  "intent_git_sha": "47d03978576d762086068139a9a013c04491f0b1",
+  "deployment_git_sha": "1575e6d1f23ca54b3f36e30c2cfbc5078a41397b",
+  "release_id": "rg5-a2d33b9a280512d4ccff6d03ef5954d3099b9656483ac4b82da52048ef77ba2d",
+  "publication_green_observed": "2026-12-20 16:35 Asia/Riyadh",
+  "verified": true,
+  "checks": 3,
+  "frontend_requests_each_round": 782,
+  "boot_started_at_observations": [
+    "2026-12-20T13:34:20.062896+00:00",
+    "2026-12-20T13:34:42.722823+00:00"
+  ],
+  "actual_guard_status_active": false,
+  "full_receipt_path": "/app/.release-preserved/snapchat-2532/verified.json",
+  "full_receipt_sha256": "34c432efc2f05e60bf07568091888086ffefa7d429b65693131e1b548fc8929e",
+  "critical_hashes_match": true,
+  "critical_file_hashes": {
+    "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+    "integrations/qoyod_manual/routes.py": "e3950202ab1b465608124ef1d142f330038086d6f69d21418dc0be99e9fa64ce",
+    "integrations/qoyod_manual/send.py": "8900d5fd895c1240dbb81f5a650e205e9c5b3c04b08dc38f426125fe405b05b0",
+    "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+    "release_protocol_v5.py": "1961ac18a5363ec425ceec4f98f96f611d378b09e19380d4756bd6776987d8ef",
+    "server.py": "c02b1b5229898c000f1fe50e528bc828bf329966c7acaa98d22aabb86d23f4af"
+  },
+  "ci": {
+    "source_readiness_run": 50627917572,
+    "candidate_artifact": 17367065750,
+    "intent_readiness_run": 50628240357,
+    "both_host_rehearsals_passed": true,
+    "final_pr_checks_passed": 48,
+    "post_merge_runs_success": 3,
+    "backend_passed": 481,
+    "optional_google_local_skips": 29,
+    "separate_google_real_mongo_ci_passed": true,
+    "frontend_passed": 137
+  },
+  "connector": {
+    "discovery_verified": true,
+    "tool_count": 20,
+    "file_metadata_verified": true,
+    "new_scopes_advertised": true,
+    "existing_connection_has_snapchat_scopes": false,
+    "authenticated_snapchat_mcp_reads_verified": false,
+    "paid_publication_tested": false
+  },
+  "native_ui": {
+    "usd_timezone": "America/Los_Angeles",
+    "sar_timezone": "Asia/Riyadh",
+    "daily_lifetime_cap_schedule_controls_verified": true,
+    "product_sku_search_verified": true,
+    "product_name_search_verified": true,
+    "product_salla_id_search_verified": true,
+    "product_link_price_autofill_verified": true,
+    "public_profile_missing_scope_detected_both_accounts": true,
+    "snap_app_allowlisting": "unverified",
+    "profile_account_role_link": "unverified"
+  },
+  "salla_live": {
+    "observed_at": "2026-12-20T13:38:00.117849+00:00",
+    "product_id": "1632717766",
+    "sku": "100",
+    "type": "service",
+    "status": "sale",
+    "unlimited_quantity": true,
+    "quantity": null,
+    "price": 82.41,
+    "currency": "SAR",
+    "image_confirmed": true,
+    "customer_url_confirmed": true
+  },
+  "preservation": {
+    "baseline_files": 1433,
+    "unchanged_files": 1432,
+    "environment_files_unchanged": true,
+    "changed_platform_metadata": [
+      ".emergent/stripped_env_names"
+    ],
+    "old_metadata_bytes_copied": false,
+    "current_metadata_and_old_new_hashes_preserved": true,
+    "tracked_workspace_clean": true
+  },
+  "advertising_writes_performed": false,
+  "financial_posting_performed": false,
+  "test_draft_saved": false,
+  "real_video_uploaded": false
+}
