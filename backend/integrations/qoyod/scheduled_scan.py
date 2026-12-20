@@ -141,7 +141,7 @@ async def execute_scan(db, *, tenant, owner):
     from qoyod_auto_unified.queue_api import _execute_list
     view = await _execute_list(unsent_orders.snapshot_builder, db,
         user_id=tenant, orders_user_id=owner, from_date='2026-07-01',
-        limit=5000, audit=raw['_candidate_audit'], cache_summary=False)
+        limit=5000, audit=raw['_candidate_audit'], cache_summary=False, snapshot_all_rows=True)
     report = _public_reconciliation(raw)
     report['scan_metrics'] = {'returned_audit_rows': raw['_candidate_audit']['scanned_rows'],
                               'mongo_batch_size': 100, 'provider_page_size': 50}
@@ -295,9 +295,11 @@ async def read_unsent_view(db, *, tenant, owner, days=30, limit=1000,
     result = dict(result)
     date_range = resolve_candidate_date_range(from_date=from_date, to_date=to_date, days=days)
     cursor = db.qoyod_scan_views.find({'tenant': str(tenant), 'generation': saved['generation']},
-                                    {'_id': 0, 'rows': 1}).sort('offset', 1).limit(50).batch_size(1)
+                                    {'_id': 0, 'rows': 1}).sort('offset', 1).batch_size(1)
     rows = []
+    stored_count = 0
     async for chunk in cursor:
+        stored_count += len(chunk['rows'])
         for row in chunk['rows']:
             day = str(row.get('order_date') or '')[:10]
             if not date_range.from_date.isoformat() <= day <= date_range.to_date.isoformat():
@@ -315,7 +317,8 @@ async def read_unsent_view(db, *, tenant, owner, days=30, limit=1000,
     verified_refs = set(presence.get('order_numbers') or [])
     selected = [r for r in rows if not status or
                 (r['order_number'] in verified_refs if status == 'verified_absent' else r['status'] == status)]
-    complete_rows = not result.get('truncated')
+    complete_rows = (not result.get('truncated')
+                     and result.get('returned_order_count', 0) == stored_count)
     result.update(orders=selected[:max(1, min(int(limit), 5000))], counts=counts,
                   total=sum(counts.values()), matched_order_count=len(selected),
                   returned_order_count=min(len(selected), max(1, min(int(limit), 5000))),

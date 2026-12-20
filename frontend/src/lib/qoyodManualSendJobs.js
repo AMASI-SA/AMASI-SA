@@ -64,13 +64,13 @@ function pendingFailure() {
 }
 
 export async function sendQoyodManualJob(order, {
-  retry = false, signal, onProgress, maxWaitMs = 16 * 60 * 1000,
+  prepaidOnly = false, retry = false, signal, onProgress, maxWaitMs = 16 * 60 * 1000,
 } = {}) {
   if (signal?.aborted) throw abortError();
   let data;
   try {
     ({ data } = await api.post(
-      `${BASE}/${retry ? "retry-failed" : "send"}/${encodeURIComponent(order)}`,
+      `${BASE}/${prepaidOnly ? "send-prepaid" : retry ? "retry-failed" : "send"}/${encodeURIComponent(order)}`,
       undefined,
       { headers: { "Idempotency-Key": requestKey(order) }, signal, timeout: 15000 },
     ));
@@ -121,7 +121,7 @@ export async function sendQoyodManualJob(order, {
 // next submission need not wait for the browser to observe every prior result.
 // Each order retains the same durable job, refusal and unknown-outcome rules.
 export async function sendQoyodManualBatch(orderNumbers, {
-  signal, onProgress, onResult, maxWaitMs, retryOrderNumbers = [],
+  signal, onProgress, onResult, maxWaitMs, retryOrderNumbers = [], prepaidOnly = false,
 } = {}) {
   if (signal?.aborted) throw abortError();
   const orders = Array.from(new Set(orderNumbers
@@ -138,7 +138,7 @@ export async function sendQoyodManualBatch(orderNumbers, {
       let result;
       try {
         const value = await sendQoyodManualJob(orderNumber, {
-          retry: retryOrders.has(orderNumber), signal, onProgress, maxWaitMs,
+          prepaidOnly, retry: retryOrders.has(orderNumber), signal, onProgress, maxWaitMs,
         });
         result = { orderNumber, status: "fulfilled", value };
       } catch (reason) {

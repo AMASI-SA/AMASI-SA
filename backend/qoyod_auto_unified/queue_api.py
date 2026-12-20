@@ -97,6 +97,7 @@ async def _execute_list(
     to_date: Any = None,
     audit=None,
     cache_summary=True,
+    snapshot_all_rows=False,
 ) -> dict[str, Any]:
     """Execute one read model build and reuse its private audit for counts."""
     from integrations.qoyod import unsent_orders as unsent_module
@@ -200,7 +201,10 @@ async def _execute_list(
         if (reference in absent_references if status == "verified_absent"
             else not status or classification["status"] == status)
     )
-    rows = rows[:max(1, min(int(limit), 5000))]
+    # Private scan: the audit is already bounded, and the writer persists
+    # chunks of 100. Public endpoints still paginate after filtering.
+    if not snapshot_all_rows:
+        rows = rows[:max(1, min(int(limit), 5000))]
     result.update({
         "invoice_presence": presence,
         "counts": counts,
