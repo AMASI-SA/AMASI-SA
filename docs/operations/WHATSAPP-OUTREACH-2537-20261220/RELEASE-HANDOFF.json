@@ -1,6 +1,6 @@
 {
   "task": "WHATSAPP-OUTREACH-2537-20261220",
-  "checkpoint_at": "2026-12-20 21:42:21 UTC",
+  "checkpoint_at": "2026-12-20 21:44:33 UTC",
   "purpose": "Evidence-only operational handoff; NEVER merge or deploy this branch",
   "publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
   "publication_role_transfer_accepted": true,
@@ -42,7 +42,7 @@
   "live_cap_saved": false,
   "automation_enabled": false,
   "customer_sends": 0,
-  "next": "Newer explicit green Deployment finished event96f337d4/current2e4b4e2 observed. Record actual wording; do not invent Succeeded. Start full unchanged python-B official production_release_guard.py verify --url https://mezansalla.com on exact own A27/Dc6/RGe851. No short overall launcher timeout and no parallel guard; capture full3-probe receipt/hash and sequential actualstatusfalse. No finance/ad/outreach activation. Publication alone is not final acceptance.",
+  "next": "Official full verifier196349 is RUNNING with no overall launcher cutoff; never restart/kill/status/prepare in parallel. Parent196348 will save completed receipt/hash, exact A27/Dc6/RGe851/3 checks and then run status sequentially, recording active:false only if actually returned. Root pauses CUA focus for owner emulator-login-only window after explicit coordination; no other CUA/guard/app/financial/outreach changes. Printing/account timeout remains open for later read-only functional acceptance, no balance diagnosis claimed from deployment proof.",
   "root_final_preservation": {
     "observed_at": "2026-12-20T20:24:07.457971+00:00",
     "exact_origin_d_and_tracked_clean": true,
@@ -133,7 +133,7 @@
   },
   "manual_recovery_required": false,
   "new_publication_completion_observed": true,
-  "official_new_verify_started": false,
+  "official_new_verify_started": true,
   "lease_closed": false,
   "last_owned_lease_gate": "20:40:40.455085Z prepublish ready true; no later actual guard status available",
   "publication_hold": {
@@ -222,5 +222,19 @@
     "green_completion_visually_observed": true,
     "literal_succeeded_word_observed": false
   },
-  "checkpoint_write_note": "Compound local checkpoint command was rejected before execution as blocked by policy, without further reason. This scoped documentation-only GitHub contents update preserves the same authorized milestone; no Production source/guard/lease change."
+  "checkpoint_write_note": "Compound local checkpoint command was rejected before execution as blocked by policy, without further reason. This scoped documentation-only GitHub contents update preserves the same authorized milestone; no Production source/guard/lease change.",
+  "official_verification": {
+    "status": "running",
+    "started_at": "2026-12-20T21:43:51.127422+00:00",
+    "launcher_pid": 196348,
+    "verifier_pid": 196349,
+    "overall_timeout": null,
+    "raw_receipt_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-verify-full.json",
+    "stderr_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-verify-full.stderr.log",
+    "running_marker": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-verify-running.json",
+    "completed_summary": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-verify-completed.json",
+    "post_verify_status_path": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-official-status-after-verify.json",
+    "post_verify_status_sequential_only": true,
+    "no_parallel_guard": true
+  }
 }
