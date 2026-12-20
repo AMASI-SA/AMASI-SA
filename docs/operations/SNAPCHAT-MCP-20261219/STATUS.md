@@ -123,3 +123,21 @@ This task will make no further /app, Live, Production-source or lease change.
 No new Snapchat software publication is needed. The next action is the owner's
 authorization work above, followed by authenticated MCP/provider acceptance.
 Do not reuse the closed lease or publish this documentation branch.
+
+## Authorization progress — 2026-12-20
+
+The owner signed in to the existing Auth0 tenant and explicitly authorized
+saving both Snapchat permission definitions on the existing Mezan MCP API
+(identifier https://mezansalla.com/api/ai/mcp, API id6a5f87192c9bd11b9b44eb51).
+Both `mezan:snapchat_ads:read` and `mezan:snapchat_ads:write` were added in the
+Permissions UI and verified again after a page reload. The API now lists8
+permissions; the6 existing base/Google/product/finance definitions remain.
+
+This is registration of the two API scopes, not proof they have been issued to
+the installed ChatGPT connection. Owner binding grants, connection
+reauthorization and authenticated Snapchat MCP acceptance remain pending.
+No user role, RBAC setting, signing algorithm, token lifetime, credential,
+application access policy, Production source, /app, Live environment, release
+lease or Public Profile approval was changed by this operation. No advertising
+or financial operation was performed. The updated Auth0 Permissions page was
+left open for the owner's review.
