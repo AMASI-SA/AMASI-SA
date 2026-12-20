@@ -41,6 +41,27 @@ def test_driver_still_in_transit_does_not_require_a_courier_dispatch_or_delivere
     assert result["movements"] == state["movements"]
 
 
+@pytest.mark.parametrize("conflict", ["order_id", "assignment_status", "assignment_id", "driver_id",
+    "blank_assignment_id", "blank_driver_id", "duplicate_assignment_id", "active_unknown"])
+def test_only_an_exact_active_delivery_binding_can_suppress_an_unearned_fee_warning(conflict):
+    state, data = driver_order("out_for_delivery")
+    assignment = data["store_delivery_assignments"][0]
+    if conflict == "order_id": assignment["order_id"] = "other-order"
+    elif conflict == "assignment_status": assignment["status"] = "canceled"
+    elif conflict == "assignment_id": assignment["id"] = ""
+    elif conflict == "driver_id": assignment["driver_id"] = ""
+    elif conflict == "blank_assignment_id": assignment["id"] = " "
+    elif conflict == "blank_driver_id": assignment["driver_id"] = " "
+    elif conflict == "active_unknown": assignment["active"] = None
+    else: data["store_delivery_assignments"].append({**assignment, "order_id":"other", "order_number":"other"})
+    before = deepcopy((state, data))
+    result, sources = calculate(state, data)
+    assert any(i["code"] == "shipping_identity_or_rate_incomplete" for i in sources["issues"])
+    assert (state, data) == before
+    assert not any(row.get("party_type") == "store_driver" and row.get("confirmed") != "0.00"
+                   for row in result["engine"]["obligations"].values())
+
+
 @pytest.mark.parametrize("status", ["canceled", "cancelled", "ملغي"])
 def test_cancellation_before_any_delivery_does_not_invent_a_missing_shipping_fee(status):
     state, data = driver_order(status, active=False)

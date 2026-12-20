@@ -71,7 +71,8 @@ def rejected_operational_receipt():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("case", ["valid", "event", "revision", "decision", "reviewer", "time",
-    "unreviewed_collection", "confirmed", "posted", "resubmitted", "resubmission_revision"])
+    "unreviewed_collection", "confirmed", "posted", "resubmitted", "resubmission_revision",
+    "mixed_native_collection", "mixed_native_time"])
 async def test_operational_rejection_provenance_preserves_one_responsibility_without_approval(case):
     data = rejected_operational_receipt()
     assignment, collection, review = (data[k][0] for k in
@@ -84,6 +85,10 @@ async def test_operational_rejection_provenance_preserves_one_responsibility_wit
     elif case == "unreviewed_collection": collection.pop("reviewed_at")
     elif case == "confirmed": collection["payment_confirmed"] = True
     elif case == "posted": collection["ledger_txn_group_id"] = "original-posting"
+    elif case == "mixed_native_collection":
+        collection.update(financial_source="store_delivery_operational", operational_event_id="wrong", reviewed_by="wrong")
+    elif case == "mixed_native_time":
+        collection.update(financial_source="store_delivery_operational", reviewed_at="2099-01-01T00:00:00+00:00")
     elif case in {"resubmitted", "resubmission_revision"}:
         review.update(status="pending", revision=2 if case == "resubmitted" else 3,
                       submitted_at=NOW, resubmitted_at=NOW, reviewed_at=None, reviewed_by=None,

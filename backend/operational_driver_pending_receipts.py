@@ -42,7 +42,12 @@ def review_index(rows):
 def _require_collection_provenance(assignment, collection, review, delivery, owner, as_of):
     from operational_balance_sources import instant
 
-    if collection.get("financial_source") == "store_delivery_operational":
+    original = "store_delivery_operational"
+    decision_fields = ("operational_event_id", "operational_review_revision", "operational_approval_status")
+    if (assignment.get("financial_source") == collection.get("financial_source") == original
+            and review.get("financial_source") in {None, original}
+            and not any(row.get(field) is not None for row in (assignment, collection, review)
+                        for field in decision_fields)):
         return
     # Receipt rejection stamps all three original records as operational. It
     # does not approve the receipt, clear the driver's debt, or undo the service.

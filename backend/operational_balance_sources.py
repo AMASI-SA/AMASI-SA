@@ -20,7 +20,7 @@ from operational_piece_index import index_preparation_pieces
 from operational_courier_fee_history import build_recorded_courier_fee_lookup
 from operational_courier_hold_history import build_courier_hold_lookup
 from operational_cost_catalog_index import build_cost_catalog_index
-from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number
+from operational_delivery_assignment_index import build_delivery_assignment_index, active_assignments_for_number, indexed_driver_assignment
 from operational_delivery_collection_index import build_delivery_collection_index, delivery_collection_rows
 from operational_issue_index import append_issue, append_unique_issue, enable_issue_index, finish_issue_index
 from shipping_companies import normalize_shipping_company
@@ -1343,6 +1343,14 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
                     base = evidence['candidate_amount']
                     quote = {'cost': base, 'currency': evidence['currency'], 'fee_complete': True, 'component_issues': [],
                              'fee_components': [{'id': 'base_shipping', 'amount': base, 'complete': True}]}
+        native_in_progress = False
+        if (party_kind == 'store_driver' and len(assignments) == 1
+                and assignments[0].get('status') in {'assigned', 'out_for_delivery'}):
+            try:
+                native_in_progress = indexed_driver_assignment(data['store_delivery_assignments'], owner,
+                    identity, order_number, assignment_index=data.get('_assignment_index')) is assignments[0]
+            except (ValueError, TypeError, KeyError):
+                pass  # An invalid or ambiguous binding still reaches the review below.
         if party_id and quote:
             if party_kind == 'courier' and delivery_event and order_number in data['_fee_review_numbers']:
                 from operational_historical_shipping_fee import register_candidate
@@ -1352,7 +1360,7 @@ def _attach_delivery_sources(data, setup, owner, raw, order, out, now, total, co
             for problem in problems:
                 issue(out, problem['code'], identity, component=problem['component'],
                       recognition_state='confirmed' if order.get('status') in {'delivered', 'تم التوصيل'} else 'expected')
-        elif (carrier_key or assignments) and (party_kind != 'store_driver' or completed_assignment or delivery_event):
+        elif (carrier_key or assignments) and (not native_in_progress or completed_assignment or delivery_event):
             if undated and party_id and rates:
                 issue(out, 'shipping_delivery_tariff_period_unproven', identity, component='shipping_fee',
                       required_action='التوصيل مثبت؛ طابق تعرفة واحدة تغطي الفترة الممكنة من إنشاء الطلب حتى إثبات حالته، أو اعتمد دليل الأجرة الأصلي.')
