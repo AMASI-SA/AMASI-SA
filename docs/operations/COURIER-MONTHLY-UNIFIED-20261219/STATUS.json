@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "Owner requested combined publication to review account files; sole publisher awaits actual browser-control return.",
+  "state": "Unified publication started; awaiting explicit success and full official verification before native printing.",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -31,8 +31,8 @@
   ],
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
-  "release_state": "The owner explicitly requested publishing the new update, enabling account-file printing in the app and reviewing the figures from those files. This supersedes the diagnostic publication HOLD only. Frozen A27/Bfac/Mc6/RGe851 is unchanged. The sole publisher confirmed manual browser takeover is still pending; no new click, Deployment Succeeded or official verify proof. Financial diagnosis stays open with read-only review and no balance correction, recalculation, restore, rollback or activation.",
-  "next_safe_action": "Wait for actual human return of browser control to the sole publisher after opening Code. The publisher must inspect current platform/lease state before any retry, renew prepublish if no dispatch began and follow explicit newer Succeeded plus official verify3/inactive. After final identity proof, verify native read-only account PDF export and review the affected courier account from actual files. Keep independent AVD resource hold; do not restart an emulator or a database while available RAM remains constrained.",
+  "release_state": "The sole publisher restored CUA after the owner's direct completion reply, confirmed its exact prepared A27/Mc6/RGe851 lease and preserved originals, passed fresh prepublish at21:27:43Z and confirmed one effective publication request. Newer event96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6 is building production. Completion and officialverify3/inactive remain unproved. Root stays outside CUA/Guard/app. The financial discrepancy remains open for read-only review from actual printed files after verification.",
+  "next_safe_action": "Follow the existing publication event without another click or lease. Require explicit newer Deployment Succeeded and full official verify3 with exact identities/hashes plus inactive. Then independently review the proof and test actual native PDF export. AVD resource priority still applies; no balance correction, refresh, DB restore or message activation.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -413,21 +413,27 @@
   "production_state": "Publish dispatch uncertain; no confirmed newer DeploymentStarted/Succeeded or officialverify. One read-only publichealth observation still returned priorA393/RG00f6; not proof that no rolling deployment started.",
   "root_lease_created": false,
   "publisher_progress": {
-    "operator_checkpoint": "9166e4d12aadfffd865fe3760ef813be6a21b5a6",
-    "actual_adapter": "Second actual configured adapter succeeded and matched reviewed release after preserving2 ignored backend bytecode files/120563bytes outside package. Guard/source/env unchanged.",
-    "bytecode_preservation_checkpoint": "a5375a981fde319e597d2f91e28da2d2282d98e0",
-    "prepare": "Own prepare succeeded20:29:57.948161Z on exactA27/Dc6/RGe851; publisher holds the lease.",
-    "prepare_receipt_sha256_prefix_only": "28b42c",
-    "last_prepublish": {
-      "at": "2026-12-20T20:40:40.455085Z",
-      "exit_code": 0,
-      "ready": true,
-      "receipt_sha256_prefix_only": "3399fa22"
-    },
-    "publish_attempt": "Final click failed with DOM.resolveNode/Runtime errors before dispatch could be proved. Latest readable portal was100th/2bd653f and Publishchanges. Do not repeat click without reading actual platform state; renewprepublish if no release began.",
-    "official_verify_started": false,
-    "visible_new_success_confirmed": false,
-    "outreach_activation": "off"
+    "observed_at_utc": "2026-12-20 21:33:20 UTC",
+    "sole_publisher_chat": "01a28b6a-3dff-7310-af93-b739068989be",
+    "manual_control_return_confirmed": true,
+    "fresh_status_at_utc": "2026-12-20T21:24:14Z",
+    "active_lease": true,
+    "source_a": "27a80a12c7b674d8ae03873efc6ce58ff0cd2d7a",
+    "intent_b": "facbf39ddd318cb3a9b0464eb10f0038d787989f",
+    "deployment_d": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+    "runtime_id": "rg5-e851bd189d9907c7a587bc8035b7ddbce7103ca9059a336a90f7cf6db900bc77",
+    "final_prepublication_finished_utc": "2026-12-20T21:27:43.408735+00:00",
+    "prepublish_exit_code": 0,
+    "receipt": "/app/.release-preserved/whatsapp-outreach-2537-20261220/mc6-prepublish-after-manual-1.json",
+    "receipt_sha256": "3399fa227ee854c879c8bf0733b6c9deb281dacbc4fdf7dc0b89244398994ec6",
+    "confirmed_effective_publication_requests": 1,
+    "event_id": "96f337d4-d36f-5cfe-8112-dd3e6ae9f4b6",
+    "visible_start_riyadh": "2026-12-21T00:27:00+03:00",
+    "stage": "Building production",
+    "deployment_succeeded": false,
+    "official_verification_completed": false,
+    "root_cua_or_guard": false,
+    "evidence_checkpoint": "b59655a6c0fe24904917769df79f2ac57df6b195"
   },
   "manual_browser_restore": {
     "state": "requested_pending_user",
@@ -506,5 +512,12 @@
     "status": "Historical local proof confirms the affected rejected receipts were already rejected in the 16 December archive; exact decision timestamps not yet independently obtained.",
     "limits": "Historical observer database is stopped, original compressed dump not found at its recorded path, and current available RAM was 2.60GiB. No database or emulator restarted.",
     "customer_details_location": "Private only."
+  },
+  "manual_browser_restore_return": {
+    "user_reply": "Owner confirmed done after opening Code and returning control.",
+    "control_responsive_observed": true,
+    "publisher_owns_window": true,
+    "root_interference": false,
+    "prior_pending_restore_is_historical": true
   }
 }
