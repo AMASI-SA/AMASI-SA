@@ -43,14 +43,16 @@ def source_event(data, setup, source, raw, state, owner, start, end, shipment_co
     updated = raw.get("updated_at") or raw.get("date_updated")
     if updated and _instant(updated) > end:
         raise ValueError("shipping_dispatch_future_status")
+    # Native assignments earn through the driver's delivery evidence, not an
+    # unrelated courier's dispatch tariff. Decide this before courier validation.
+    from operational_delivery_assignment_index import has_active_assignment_for_number
+    if has_active_assignment_for_number(data.get("store_delivery_assignments", []), number,
+                                       owner=owner, assignment_index=assignment_index):
+        return None
     current, shipment, waybill = _current_shipping(raw, source, require_delivered=False, require_label=False)
     party, carrier_key = _courier(setup, owner, current)
     if not any(r.get("party_id") == party and _instant(r["effective_from"]) <= end
                and (not r.get("effective_to") or created < _instant(r["effective_to"])) for r in policies):
-        return None
-    from operational_delivery_assignment_index import has_active_assignment_for_number
-    if has_active_assignment_for_number(data.get("store_delivery_assignments", []), number,
-                                       owner=owner, assignment_index=assignment_index):
         return None
     if ((shipment and ("shipment", shipment) in shipment_conflicts)
             or (waybill and ("waybill", waybill) in shipment_conflicts)):

@@ -8,18 +8,24 @@ const pageSize = 8;
 const subject = { bank: 'التحويلات البنكية', provider: 'مستحقات منصة الدفع', courier: 'الشحن', store_driver: 'التوصيل والتحصيل', unassigned: 'جهة التوصيل' };
 const category = code => {
   if (code === 'operational_order_bank_status_ineligible') return 'اعتماد إيصال التحويل البنكي';
+  if (code === 'operational_driver_responsibility_conflict') return 'مطابقة إيصال المندوب';
+  if (code === 'operational_delivery_driver_assignment_required') return 'ربط المندوب';
   if (code.includes('refund')) return 'استرجاع العميل';
   if (code.includes('fee') && code.startsWith('provider_')) return 'عمولة الدفع';
   if (code.includes('settlement') || code.includes('settled_capture')) return 'تسوية المنصة';
+  if (code.startsWith('provider_statement_')) return 'مطابقة كشف الدفع';
   if (code.includes('fee') || code.includes('tariff') || code.includes('rate')) return 'أجرة الشحن';
   if (code.includes('collection')) return 'تحصيل العميل';
   if (code.includes('delivery')) return 'إثبات التوصيل';
   return '';
 };
 const guidance = {
+  'مطابقة إيصال المندوب': ['الإيصال لا يثبت وصول المبلغ إلى البنك؛ تبقى مسؤولية المندوب حتى اعتماد الدليل.', 'طابق حالة الإيصال ومبلغه ورقم الطلب مع أصل التحصيل، مع إبقاء قرار الرفض إن كان مرفوضًا.'],
+  'ربط المندوب': ['حالة جاري التوصيل طبيعية؛ الملاحظة تخص ربط الإسناد فقط.', 'طابق المنفّذ الفعلي مع الإسناد النشط لهذا الطلب، دون تحويله إلى تسليم مكتمل أو إنشاء أجرة غير مستحقة.'],
   'اعتماد إيصال التحويل البنكي': ['لم يُضف مبلغ هذا الإيصال إلى رصيد البنك.', 'راجع حالة الطلب وإيصال التحويل في سلة.'],
   'عمولة الدفع': ['تعتمد قيمة صافي المستحق على مطابقة العمولة.', 'طابق رقم الطلب ومرجع العملية مع سطر العمولة في كشف المنصة.'],
   'تسوية المنصة': ['تحتاج حصة هذا الطلب من التسوية إلى مطابقة.', 'راجع مرجع الدفعة والمبلغ في كشف التسوية.'],
+  'مطابقة كشف الدفع': ['دليل الدفع المحفوظ لهذا الطلب يحتاج مطابقة.', 'طابق هوية الطلب ورقمه مع سطر العملية في كشف المنصة.'],
   'استرجاع العميل': ['مبلغ الاسترجاع المرتبط بهذه العملية يحتاج مطابقة.', 'راجع مرجع الاسترجاع في الطلب وفي كشف المنصة.'],
   'أجرة الشحن': ['أجرة هذا الطلب تحتاج مراجعة الدليل المذكور.', 'قارن البوليصة وأجرة الشحنة في كشف الشركة بسبب المراجعة الظاهر.'],
   'تحصيل العميل': ['مبلغ التحصيل محل المراجعة يحتاج إثباتًا.', 'راجع إيصال التحصيل أو كشف الشركة الخاص بهذا الطلب.'],
@@ -49,6 +55,7 @@ function Detail({ row, name, onBack }) {
   const names = row.groups.map(group => group.name);
   return <><Back onClick={onBack}>طلبات تحتاج مراجعة · {name}</Back>
     <Heading title={row.order_number ? 'الطلب #' + row.order_number : sourceLabel(row)} subtitle={names.join('، ')}/>
+    <p className="note"><strong>حالة الطلب في المصدر:</strong> {row.order_status_name || 'غير متاحة في المصدر المحفوظ'}</p>
     {row.groups.map(group => <section className="issue-detail panel" key={group.kind + ':' + group.id}>
       <div className="issue-detail-head"><div><IconBox name={kindStyles[group.kind]?.[1] || 'truck'} tone={kindStyles[group.kind]?.[2] || 'party'}/>
         <h2>{names.length === 1 ? reasonTitle(group) : group.name}</h2></div>
@@ -114,8 +121,9 @@ export default function ApprovedOrderIssues({ context, identity, resource, onBac
       {read.loading && <p className="empty" role="status">جارٍ تحميل طلبات المراجعة…</p>}
       {result && <>{orderId && !detail && <p className="empty" role="status">لم يظهر هذا الطلب ضمن صفحة النتائج الحالية.</p>}
         {result.unidentified.map(item => <p className="note warning" key={item.name}>{item.name} · {item.count} طلبًا يحتاج مراجعة ولم تربطه اللقطة بمعرّف طلب.</p>)}
-        {result.items.length ? <div className="scroll"><table className="ledger issue-table"><thead><tr><th>رقم الطلب</th><th>{scope ? 'الجزء المتأثر' : 'الجهة'}</th><th>سبب المراجعة</th><th><span className="visually-hidden">التفاصيل</span></th></tr></thead>
+        {result.items.length ? <div className="scroll"><table className="ledger issue-table"><thead><tr><th>رقم الطلب</th><th>حالة الطلب</th><th>{scope ? 'الجزء المتأثر' : 'الجهة'}</th><th>سبب المراجعة</th><th><span className="visually-hidden">التفاصيل</span></th></tr></thead>
           <tbody>{result.items.map(row => <tr key={row.order_id}><td><button className="textbtn order-id" onClick={() => go({ issue_order: row.order_id })}><bdi>{sourceLabel(row)}</bdi></button></td>
+            <td>{row.order_status_name || 'غير متاحة في المصدر المحفوظ'}</td>
             <td>{[...new Set(row.groups.map(g => scope ? reasonTitle(g) : g.name))].join('، ')}</td>
             <td>{[...new Set(row.groups.flatMap(g => g.reasons.map(reason => reason.message)))].join('، ') || 'لم توضّح اللقطة السبب'}</td>
             <td><button className="textbtn" onClick={() => go({ issue_order: row.order_id })}><Icon name="chevron-left"/>عرض السبب</button></td></tr>)}</tbody></table></div> :
