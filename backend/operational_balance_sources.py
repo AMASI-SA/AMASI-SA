@@ -1662,6 +1662,13 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
+                if register and register.get('party_type') == 'store_driver' and not register.get('party_id'):
+                    # Service admission does not identify who earned its fee.
+                    # Keep this gap even when no external dispatch tariff runs.
+                    issue(out, 'operational_delivery_driver_assignment_required', identity,
+                          order_id=identity, order_number=order_number, party_type='store_driver',
+                          component='shipping_fee', recognition_state='confirmed',
+                          required_action='التوصيل مثبت؛ طابق الموصل الذي سلّم الطلب مع سجل الإسناد الأصلي قبل احتساب أجرته.')
                 watermark = source.get('g47_salla_snapshot') or {}
                 if not retained and watermark.get('requires_authoritative_refresh'):
                     raise ValueError('canonical_salla_refresh_required')

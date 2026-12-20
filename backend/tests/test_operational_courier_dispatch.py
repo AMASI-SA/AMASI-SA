@@ -90,6 +90,29 @@ def test_other_statuses_never_earn_dispatch_fee(status):
     assert "dispatch_shipping:100" not in result["engine"]["facts"]
 
 
+@pytest.mark.parametrize("status", ["delivered", "out_for_delivery"])
+@pytest.mark.parametrize("external_policy", [True, False])
+def test_unassigned_internal_delivery_keeps_driver_gap_without_external_dispatch_review(status, external_policy):
+    state, data = scenario(status=status)
+    if not external_policy:
+        state["courier_tariffs"] = []
+    source = data["unified_orders"][0]
+    raw = source["raw_by_source"]["salla_direct"]
+    raw["shipping"].update(company="مندوب الرياض", company_code="mandoob_riyadh")
+    source["salla_shipping_current"].update(company_name="مندوب الرياض", company_code="mandoob_riyadh")
+
+    result, sources = calculate(state, data)
+
+    assert not sources["dispatch_shipping_events"]
+    assert not any(issue.get("required_action", "").startswith("راجع مدينة التوصيل")
+                   for issue in sources["issues"]), "A courier tariff must not review an internal driver's fee"
+    if status == "delivered":
+        assert any(issue["code"] == "operational_delivery_driver_assignment_required"
+                   for issue in sources["issues"]), "The missing actual driver must remain unresolved"
+    assert "dispatch_shipping:100" not in result["engine"]["facts"]
+    assert result["movements"] == state["movements"]
+
+
 @pytest.mark.parametrize("status", ["delivering", "جاري التوصيل", {"slug": "out_for_delivery"},
                                     {"slug": "completed", "customized": {"slug": "delivering"}}])
 def test_salla_status_shapes_share_the_explicit_dispatch_rule(status):

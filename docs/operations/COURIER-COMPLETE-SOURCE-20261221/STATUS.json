@@ -1,0 +1,25 @@
+{
+  "task_id": "COURIER-COMPLETE-SOURCE-20261221",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-complete-source-20261221",
+  "base_sha": "c6a40a9a17ced4efed7033b83ac98c48b8d9afe8",
+  "state": "Verified candidate slice; overall source completion remains open.",
+  "user_contract": "Complete real sources. A partial recorded view was explicitly rejected and withdrawn. Own couriers and inclusive order-creation eligibility from November 1 were explicitly confirmed. Identify the actual executor before attributing a fee.",
+  "cross_chat_coordination": "Stopped at the user explicit request. No other chat is contacted or asked to wait.",
+  "behavior": "Internal store delivery does not enter an external dispatch tariff. A delivered internal order without an executor retains its own explicit source gap independently of external tariff configuration.",
+  "verification": {
+    "regression_initial": "Two intended failures for erroneous external tariff review.",
+    "focused_and_adjacent": "55 passed, 2 existing Pydantic warnings in 35.47s; dispatch, counterparty coverage and monthly HTTP. Includes four new combinations of delivery status and external tariff presence."
+  },
+  "financial_data": "Order details, customer records, source census, original audit and native PDFs remain private; none is committed.",
+  "production_changed": false,
+  "financial_write": false,
+  "release_lease_created": false,
+  "native_build_submitted": false,
+  "incomplete": [
+    "Actual executor and fee source matching remain open.",
+    "Root source-address hydration investigation remains unverified.",
+    "No new source intent, Production publication or signed native artifact is accepted by this checkpoint."
+  ],
+  "next_safe_action": "Continue isolated source matching and retained-delivery regressions. Preserve all unknown financial evidence until matched. Complete acceptance before a separate release gate."
+}
